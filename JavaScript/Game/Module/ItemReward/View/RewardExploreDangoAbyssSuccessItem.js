@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardExploreDangoAbyssSuccessItem = void 0;
@@ -13,21 +12,17 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 RewardSmallItemGrid_1 = require("./RewardSmallItemGrid");
 class RewardExploreDangoAbyssSuccessItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OFt = void 0;
         this.kGe = void 0;
         this.d2t = () =>
         {
-
             return this.Pfi()
         };
         this.wYt = e =>
         {
-
             this.OFt?.SetSelected(!1, !0);
             this.OFt = e.MediumItemGrid;
             var e = e.Data;
@@ -38,32 +33,26 @@ class RewardExploreDangoAbyssSuccessItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIGridLayout], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.kGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(2); this.d2t)
     }
     Refresh(e)
     {
-
         this.jqe(e.RewardItemData);
         this.Nqe(e.Progress)
     }
     Nqe(e)
     {
-
         e = Math.floor(100 * e);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "AbyssLevelProgress", e.toString())
     }
     jqe(e)
     {
-
         e.sort((e, r) =>
         {
-
             var t = e.GetDropItemType();
             s = r.GetDropItemType();
             return t !== s ? s - t : (s = e.GetTypeSortIndex()) !== (t = r.GetTypeSortIndex()) ? t - s : (t = e.GetQualityId()) !== (s = r.GetQualityId()) ? s - t : e.ConfigId - r.ConfigId
@@ -73,7 +62,6 @@ class RewardExploreDangoAbyssSuccessItem extends UiPanelBase_1.UiPanelBase
     }
     Pfi()
     {
-
         var e = new RewardSmallItemGrid_1.RewardSmallItemGrid;
         return e.BindOnCanExecuteChange(() => !1), e.BindOnExtendToggleClicked(this.wYt), e
     }

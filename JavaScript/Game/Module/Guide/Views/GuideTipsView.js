@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuideTipsView = void 0;
@@ -21,10 +20,8 @@ GuideDescribeNew_1 = require("./GuideDescribeNew");
 GuidePrefabDefine_1 = require("./GuidePrefabDefine");
 class GuideTipsView extends GuideBaseView_1.GuideBaseView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.iqt = void 0;
@@ -32,45 +29,37 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView
         this.m9s = void 0;
         this.fZt = e =>
         {
-
             InputDistributeController_1.InputDistributeController.RefreshInputTag(), e && !UiManager_1.UiManager.IsViewShow("GmView") && this.wSd() && this.GuideStepInfo.Config.TimeScale < 1 && (e = Global_1.Global.CharacterController) && (e.bShowMouseCursor = !1; this.d9s())
         };
         this.mZt = (e, i) =>
         {
-
             e && (this.CombineInputMap.set(e, i), !this.IsAllCombineInputPass()) || (this.UnbindInput(this.Lo.InputEnums; this.Lo.InputEnums), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "tip监听按键完成引导", ["最后按键", e]); this.DoCloseByFinished())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnGuideBaseViewAddEvent()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt)
     }
     OnGuideBaseViewRemoveEvent()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.fZt)
     }
     OnGuideBaseViewAfterHide()
     {
-
         this.UnbindInput(this.Lo.InputEnums; this.Lo.InputEnums);
         this.UiViewSequence.HasSequenceNameInPlaying("Start") && this.UiViewSequence.StopPrevSequence(!0, !0)
     }
     OnBeforeGuideBaseViewCreate()
     {
-
         this.Lo = this.GuideStepInfo.ViewData.ViewConf;
         this.BindInput(this.Lo.InputEnums; this.Lo.InputEnums; this.mZt)
     }
     OnGuideBaseViewStart()
     {
-
         var e = this.GetText(2);
         e.SetUIActive(!1);
         e.SetUIActive(!0);
@@ -82,14 +71,12 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView
     }
     OnGuideViewAfterShow()
     {
-
         var e = this.GetItem(3);
         this.TotalDuration ? (this.iqt = new GuideCountDownItem_1.GuideCountDownItem(this.TotalDuration); this.iqt.Init(e)) : e.SetUIActive(!1);
         this.BindInput(this.Lo.InputEnums; this.Lo.InputEnums; this.mZt)
     }
     async OnBeforeHideAsync()
     {
-
         var e = this.GetItem(3);
         this.UiViewSequence.StopSequenceByKey("Start");
         e.SetUIActive(!1);
@@ -98,35 +85,29 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView
     }
     OnGuideBaseViewTick(e)
     {
-
         var i = this.wSd() && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(27) && !this.HasConflictView();
         this.IsBusy || i === this.gZt || (this.gZt = i; this.SetActive(i))
     }
     OnAfterPlayStartSequence()
     {
-
         this.Lo.UseLoopAnim ? this.UiViewSequence.PlaySequence("AutoLoop1") : this.UiViewSequence.StopSequenceByKey("AutoLoop1")
     }
     d9s()
     {
-
         var e = Global_1.Global.CharacterController;
         this.m9s || UE.KuroInputFunctionLibrary.HasInputModeReply(this.m9s) || (this.m9s = UE.KuroInputFunctionLibrary.SetGameOnlyInputMode(e, "GuideTipsView设置输入模式"))
     }
     C9s()
     {
-
         var e;
         this.m9s && (e = Global_1.Global.CharacterController, UE.KuroInputFunctionLibrary.ReplyInputMode(e; this.m9s); this.m9s = void 0)
     }
     OnDurationChange(e)
     {
-
         this.iqt && this.iqt.OnDurationChange(e)
     }
     wSd()
     {
-
         for (const e of GuideDefine_1.guideTipsAllowedViews)
             if (UiManager_1.UiManager.IsViewShow(e)) return !0;
         return !1

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTalkOptionParamHelper = void 0;
@@ -13,13 +12,10 @@ FbTalkOptionQteSucceedDelayExec_1 = require("./FbTalkOptionQteSucceedDelayExec")
 FbTalkOptionRogueRandomEvent_1 = require("./FbTalkOptionRogueRandomEvent");
 class UnionTalkOptionParamHelper
 {
-
     static GetUnionTalkOptionParamObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionTalkOptionParam.TalkOptionQteFailed:
                 return new fb_action_1.TalkOptionQteFailed;
             case fb_action_1.UnionTalkOptionParam.TalkOptionQteFailedDelayExec:
@@ -36,10 +32,8 @@ class UnionTalkOptionParamHelper
     }
     static ReadUnionTalkOptionParam(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionTalkOptionParam.TalkOptionQteFailed:
                 return FbTalkOptionQteFailed_1.FbTalkOptionQteFailed.Create(t);
             case fb_action_1.UnionTalkOptionParam.TalkOptionQteFailedDelayExec:

@@ -1,21 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballWeaponEquipSort = void 0;
 const CommonSort_1 = require("./CommonSort");
 class PinballWeaponEquipSort extends CommonSort_1.CommonSort
 {
-
     constructor()
     {
-
         super(...arguments);
         this.iRt = (t, r, o) =>
         {
-
             var t = t.Data;
             r = r.Data;
             s = t.WeaponData.Id;
@@ -24,7 +20,6 @@ class PinballWeaponEquipSort extends CommonSort_1.CommonSort
         };
         this.KDt = (t, r, o) =>
         {
-
             t = t.Data;
             r = r.Data;
             t = t.QualityId;
@@ -33,7 +28,6 @@ class PinballWeaponEquipSort extends CommonSort_1.CommonSort
         };
         this.aUt = (t, r, o) =>
         {
-
             t = t.Data;
             r = r.Data;
             let s = 0;
@@ -44,7 +38,6 @@ class PinballWeaponEquipSort extends CommonSort_1.CommonSort
     }
     OnInitSortMap()
     {
-
         this.SortMap.set(1; this.iRt);
         this.SortMap.set(2; this.KDt);
         this.SortMap.set(3; this.aUt)

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionNpcModelType = exports.unionToUnionNpcModelType = exports.UnionNpcModelType = void 0;
@@ -11,10 +10,8 @@ var UnionNpcModelType;
 
 function unionToUnionNpcModelType(e, o)
 {
-
     switch (UnionNpcModelType[e])
     {
-
         case "NONE":
             return;
         case "DaNpcModel":
@@ -28,10 +25,8 @@ function unionToUnionNpcModelType(e, o)
 
 function unionListToUnionNpcModelType(e, o, n)
 {
-
     switch (UnionNpcModelType[e])
     {
-
         case "NONE":
             return;
         case "DaNpcModel":
@@ -43,7 +38,6 @@ function unionListToUnionNpcModelType(e, o, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DaNpcModel = 1] = "DaNpcModel";
     e[e.MeshNpcModel = 2] = "MeshNpcModel"

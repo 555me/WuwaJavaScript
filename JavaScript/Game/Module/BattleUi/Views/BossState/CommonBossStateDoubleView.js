@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonBossStateDoubleView = exports.CommonBossStateViewForDouble = void 0;
@@ -23,10 +22,8 @@ SHOW_LOCKED_ANIM_TIME = 167;
 CLOSE_LOCKED_ANIM_TIME = 167;
 class CommonBossStateViewForDouble extends CommonBossStateView_1.CommonBossStateView
 {
-
     async InitializeAsync()
     {
-
         await super.InitializeAsync();
         this.WeaknessItem && (this.WeaknessItem.SkipDestroyActor = !0; this.WeaknessItem.DisableRecycleItem())
     }
@@ -34,10 +31,8 @@ class CommonBossStateViewForDouble extends CommonBossStateView_1.CommonBossState
 exports.CommonBossStateViewForDouble = CommonBossStateViewForDouble;
 class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QMf = void 0;
         this.KMf = void 0;
@@ -53,14 +48,12 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
         this.zMf = !1;
         this.Ecu = (e, t, i) =>
         {
-
             var s;
             h = this.GetEntity()?.GetComponent(0);
             h && t && (t.Id !== h.GetSummonerId() && !h.CustomServerEntityIds.indexOf(t.Id) || ([h, t] = this.JMf(), h && t && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu), (s = this.XMf && this.YMf || !this.XMf && !this.YMf) && t ? (this.KMf?.Activate(t); this.Dst()) : !s && h && (this.QMf?.Activate(h); this.Dst())))
         };
         this.OnCharSetShowTarget = (e, t, i) =>
         {
-
             var s = e === this.QMf?.GetEntityId();
             e = e === this.KMf?.GetEntityId() && !s;
             this.O8f?.SetVisible(s, s ? SHOW_LOCKED_ANIM_TIME : CLOSE_LOCKED_ANIM_TIME);
@@ -69,12 +62,10 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async InitializeAsync(e)
     {
-
         let t = this.GetItem(0);
         var i = t.GetOwner();
         i && (this.QMf = new CommonBossStateViewForDouble; this.QMf.SkipDestroyActor = !0, await this.QMf.NewByRootActorAsync(i); this.QMf?.Initialize(i)), (i = (t = this.GetItem(1)).GetOwner()) && (this.KMf = new CommonBossStateViewForDouble; this.KMf.SkipDestroyActor = !0, await this.KMf.NewByRootActorAsync(i); this.KMf?.Initialize(i));
@@ -90,24 +81,20 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
         this.O8f = new VisibleAnimMachine_1.VisibleAnimMachine;
         this.O8f.InitCallback(e =>
         {
-
             this.B8f.Active(4, e);
             this.TBf?.SetUIActive(e)
         }; e =>
         {
-
             this.k8f.PlaySequencePurely(e ? "SleL" : "UnSleL")
         }; e =>
         {});
         this.G8f = new VisibleAnimMachine_1.VisibleAnimMachine;
         this.G8f.InitCallback(e =>
         {
-
             this.B8f.Active(5, e);
             this.bBf?.SetUIActive(e)
         }; e =>
         {
-
             this.q8f.PlaySequencePurely(e ? "SleR" : "UnSleR")
         }; e =>
         {});
@@ -118,7 +105,6 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     }
     JMf()
     {
-
         let e = void 0;
         t = void 0;
         var i = this.GetEntity();
@@ -129,18 +115,15 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
         t = i;
         else
         {
-
             this.XMf = !0;
             e = i;
             h = s?.CustomServerEntityIds;
             if (h && 0 < h.length)
                 for (const o of h)
                 {
-
                     var n = 0 < o ? ModelManager_1.ModelManager.CreatureModel.GetEntity(o) : void 0;
                     if (n?.Entity)
                     {
-
                         t = n?.Entity;
                         break
                     }
@@ -151,18 +134,15 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     }
     UpdateStyle(e)
     {
-
         this.YMf = !e || 0 === e.Slot
     }
     OnActivate()
     {
-
         var e, t;
         this.CheckEntityValid() && (super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget; this.OnCharSetShowTarget)), [e, t] = this.JMf(), e && this.QMf?.Activate(e), t && this.KMf?.Activate(t); this.Dst())
     }
     OnDeactivate()
     {
-
         this.zMf = !0, super.OnDeactivate(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu);
         var [e, t] = this.JMf();
         e && this.QMf?.Deactivate(e), t && this.KMf?.Deactivate(t);
@@ -173,7 +153,6 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     {}
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget; this.OnCharSetShowTarget), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget; this.OnCharSetShowTarget);
         this.B8f?.Clear(!0);
         this.B8f = void 0;
@@ -192,22 +171,18 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     }
     DestroyOverride()
     {
-
         return !1
     }
     Dst()
     {
-
         let e = "";
         1 !== this.GetMonsterConfig()?.BossStateInfoShowType && (t = this.GetMonsterConfig()?.TidLevelText; e = t ? PublicUtil_1.PublicUtil.GetConfigTextByKey(t) : this.GetCurrentAttributeValueById(EAttributeId.Proto_Lv).toString());
         var t = e =>
         {
-
             return e && e.GetEntity() && (e = (e.GetEntity().GetComponent(0).GetMonsterComponent()?.BossViewConfig)?.BossStateViewStyle?.MainStateTextTarget?.TidTargetName) ? PublicUtil_1.PublicUtil.GetConfigTextByKey(e) : ""
         };
         i = e =>
         {
-
             return e && e.GetEntity() ? (e = e.GetEntity().GetComponent(0), PublicUtil_1.PublicUtil.GetConfigTextByKey(e.GetEntityTidName()) + ((e = e.GetMonsterComponent()?.BossViewConfig?.TidBossSubTitle) ? PublicUtil_1.PublicUtil.GetConfigTextByKey(e) : "")) : ""
         };
         let s = t(this.QMf);
@@ -217,24 +192,20 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
     }
     Tick(e)
     {
-
         this.QMf?.Tick(e);
         this.KMf?.Tick(e), super.Tick(e)
     }
     ChangeBuff(e, t, i; s = 0)
     {
-
         s === this.QMf?.GetEntityId() ? this.QMf.ChangeBuff(e, t, i) : s === this.KMf?.GetEntityId() && this.KMf.ChangeBuff(e, t, i)
     }
     HideBossName(e)
     {
-
         this.QMf?.HideBossName(e);
         this.KMf?.HideBossName(e)
     }
     GetResourceId()
     {
-
         return "UiItem_BossStateDouble_Prefab"
     }
 }

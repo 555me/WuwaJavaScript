@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchSkillTipView = void 0;
@@ -15,32 +14,26 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 FloroRanchController_1 = require("../FloroRanchController");
 class FloroRanchSkillTipView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fqu = void 0;
         this.r1u = () =>
         {
-
             var i, e;
             ModelManager_1.ModelManager.FloroRanchGamePlayModel.CanFsmInsertSkillTask() ? (i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId; e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, FloroRanchController_1.FloroRanchController.SendFloroRanchExecuteSkillPlayRequest(i, e; this.gqu)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FloroRanchSkillCantUse")
         };
         this.dV1 = () =>
         {
-
             this.CloseMe()
         };
         this.gqu = i =>
         {
-
             i && !this.IsDestroyOrDestroying && ((i = UiManager_1.UiManager.GetViewByName("FloroRanchGamePlayView")) && i.PlayFloroAudio(0); this.CloseMe())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [9, UE.UIItem], [8, UE.UIText], [10, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.dV1], [10;
@@ -48,9 +41,7 @@ this.r1u]]
     }
     OnStart()
     {
-
         var i = {
-
             UiText: this.GetText(5),
             ViewType: 0,
             ReportType: 8,
@@ -60,7 +51,6 @@ this.r1u]]
     }
     OnBeforeShow()
     {
-
         this.fqu = this.OpenParam;
         var i = this.fqu.CheckGetComponent(4);
         e = i.SkillData;
@@ -74,7 +64,6 @@ this.r1u]]
     }
     OnBeforeDestroy()
     {
-
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
     }
 }

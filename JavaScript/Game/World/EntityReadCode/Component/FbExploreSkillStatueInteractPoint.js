@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbExploreSkillStatueInteractPoint = void 0;
 class FbExploreSkillStatueInteractPoint
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -21,27 +18,22 @@ class FbExploreSkillStatueInteractPoint
     }
     static Create(t)
     {
-
         if (t) return new FbExploreSkillStatueInteractPoint(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get PullTime()
     {
-
         return this.FWh || (this.FWh = !0; this.NWh = this.FbDataInternal.pullTime());
         this.NWh
     }
     get HangingPointList()
     {
-
         if (!this.HWh)
         {
-
             this.HWh = !0;
             this.WWh = new Array;
             var i = this.FbDataInternal.hangingPointListLength();

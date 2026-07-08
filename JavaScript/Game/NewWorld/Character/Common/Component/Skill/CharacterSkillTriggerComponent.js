@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, r, i)
 {
-
     var o;
     n = arguments.length;
     s = n < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, r) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, r, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterSkillTriggerComponent = void 0;
@@ -23,31 +21,25 @@ CombatLog_1 = require("../../../../../Utils/CombatLog");
 TriggerType_1 = require("../Abilities/Trigger/TriggerType");
 let CharacterSkillTriggerComponent = class CharacterSkillTriggerComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cBe = void 0;
         this.dHs = void 0
     }
     OnInit()
     {
-
         return this.cBe = this.Entity.CheckGetComponent(44);
         this.dHs = this.Entity.CheckGetComponent(30), !0
     }
     OnStart()
     {
-
         return !0
     }
     OnActivate()
     {
-
         for (const t of this.cBe.GetAllSkillId())
         {
-
             var e = this.cBe.GetSkillInfo(t);
             this.pVs(t, e)
         }
@@ -55,27 +47,22 @@ let CharacterSkillTriggerComponent = class CharacterSkillTriggerComponent extend
     }
     OnEnd()
     {
-
         return !0
     }
     pVs(o, t)
     {
-
         if (t)
             for (let e = 0; e < t.SkillTriggers.Num(); e++)
             {
-
                 const n = t.SkillTriggers.Get(e);
                 if (n.TriggerType in TriggerType_1.ETriggerEvent)
                 {
-
                     var r;
                     i = [];
                     if (n.TriggerPreset)
                         for (let e = 0; e < n.TriggerPreset.Num(); e++) i.push(n.TriggerPreset.Get(e));
                     TriggerType_1.ETriggerEvent[n.TriggerType] === TriggerType_1.ETriggerEvent.GlobalDamageTrigger ? CombatLog_1.CombatLog.Error("Skill"; this.Entity, "禁止白名单之外的技能使用全局伤害监听", ["skillId", o]) : (r = this.dHs.AddTrigger(
                     {
-
                         Type: n.TriggerType,
                         Preset: i,
                         Params: n.TriggerParams || "{}",
@@ -83,14 +70,12 @@ let CharacterSkillTriggerComponent = class CharacterSkillTriggerComponent extend
                         ExecuteType: TriggerType_1.EExecuteType.Default
                     }, (e, t) =>
                     {
-
                         var r = n.TriggerTarget;
                         r = r ? t?.[r] : void 0;
                         i = n.TriggerTargetSocket;
                         t = i ? t?.[i] : void 0;
                         void 0 === r || r instanceof Entity_1.Entity ? this.cBe.BeginSkill(o,
                         {
-
                             Reason: "技能触发器触发",
                             Target: r,
                             SocketName: t
@@ -102,10 +87,9 @@ let CharacterSkillTriggerComponent = class CharacterSkillTriggerComponent extend
     }
     AddSkillTriggerDebug(e, t)
     {
-
         this.pVs(e, t)
     }
 };
-CharacterSkillTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(224)], CharacterSkillTriggerComponent);
+CharacterSkillTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(226)], CharacterSkillTriggerComponent);
 exports.CharacterSkillTriggerComponent = CharacterSkillTriggerComponent;
 //# sourceMappingURL=CharacterSkillTriggerComponent.js.map

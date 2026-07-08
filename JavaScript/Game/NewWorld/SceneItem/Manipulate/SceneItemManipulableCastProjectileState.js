@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemManipulatableCastProjectileState = void 0;
@@ -15,10 +14,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 SceneItemManipulableCastState_1 = require("./SceneItemManipulableCastState");
 class SceneItemManipulatableCastProjectileState extends SceneItemManipulableCastState_1.SceneItemManipulableCastState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Vnr = void 0;
         this.Hnr = void 0;
@@ -32,7 +29,6 @@ class SceneItemManipulatableCastProjectileState extends SceneItemManipulableCast
     }
     OnEnter()
     {
-
         super.OnEnter();
         this.Qnr();
         this.jnr = this.SceneItem.ManipulateBaseConfig.抛物瞄准模式初速度;
@@ -44,7 +40,6 @@ class SceneItemManipulatableCastProjectileState extends SceneItemManipulableCast
     }
     OnTick(t)
     {
-
         t = this.jnr * t;
         this.nJo += t;
         let e = new UE.VectorDouble;
@@ -58,7 +53,6 @@ class SceneItemManipulatableCastProjectileState extends SceneItemManipulableCast
     }
     OnExit()
     {
-
         super.OnExit();
         this.SceneItem.ActorComp.GetPrimitiveComponent().SetPhysicsLinearVelocity(this.Knr.MultiplyEqual(this.jnr).ToUeVectorOld());
         this.Hnr?.IsValid() && (ActorSystem_1.ActorSystem.Put("SceneItemManipulatableCastProjectileState.OnExit1"; this.Hnr); this.Hnr = void 0; this.Vnr = void 0);
@@ -66,7 +60,6 @@ class SceneItemManipulatableCastProjectileState extends SceneItemManipulableCast
     }
     Qnr()
     {
-
         var t;
         e = this.SceneItem.LastHoldingLocation.ToUeVector();
         i = ModelManager_1.ModelManager.ManipulaterModel.GetProjectilePath();
@@ -80,7 +73,6 @@ class SceneItemManipulatableCastProjectileState extends SceneItemManipulableCast
     }
     IsNoLockCasting()
     {
-
         return !0
     }
 }

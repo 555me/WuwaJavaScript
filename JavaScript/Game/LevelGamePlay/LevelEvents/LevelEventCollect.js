@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventCollect = void 0;
@@ -14,14 +13,11 @@ LevelGeneralBase_1 = require("../LevelGeneralBase");
 LevelGeneralCommons_1 = require("../LevelGeneralCommons");
 class LevelEventCollect extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, o)
     {
-
         let r = void 0;
         switch (o.Type)
         {
-
             case 1:
                 r = o.EntityId;
                 break;

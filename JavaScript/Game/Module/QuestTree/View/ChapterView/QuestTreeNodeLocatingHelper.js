@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuestTreeNodeLocatingHelper = void 0;
@@ -11,20 +10,16 @@ UiLayerType_1 = require("../../../../Ui/Define/UiLayerType");
 UiLayer_1 = require("../../../../Ui/UiLayer");
 class QuestTreeNodeLocatingHelper
 {
-
     constructor(e)
     {
-
         this.qUt = e;
         this.Aae = new UE.Vector(0, 0, 0);
         this.MoveTweener = void 0
     }
     LocateToNode(i; s = !1; r = !1)
     {
-
         if (this.qUt && i)
         {
-
             this.qUt.StopMovement();
             var h = this.qUt.GetContent().GetUIItem();
             a = i.GetLGUISpaceAbsolutePosition();
@@ -51,7 +46,6 @@ class QuestTreeNodeLocatingHelper
     }
     Clear()
     {
-
         this.MoveTweener && (this.MoveTweener.Kill(); this.MoveTweener = void 0)
     }
 }

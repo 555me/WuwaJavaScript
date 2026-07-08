@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiCameraLoadingAnimation = void 0;
@@ -10,10 +9,8 @@ UiCameraPostEffectComponent_1 = require("../UiCamera/UiCameraComponent/UiCameraP
 UiCameraManager_1 = require("../UiCamera/UiCameraManager");
 class UiCameraLoadingAnimation
 {
-
     constructor()
     {
-
         this.Cce = 0;
         this.uAo = -0;
         this.jPo = -0;
@@ -29,7 +26,6 @@ class UiCameraLoadingAnimation
     {}
     Play(i, t, s)
     {
-
         this.XUo = UiCameraManager_1.UiCameraManager.Get();
         this.$Po = this.XUo.GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent);
         this.Cce = 0;
@@ -42,14 +38,12 @@ class UiCameraLoadingAnimation
     }
     Stop()
     {
-
         this.uAo = 0;
         this.IsPlaying = !1;
         this.XPo = void 0
     }
     Tick(i)
     {
-
         var t, s;
         this.uAo && this.IsPlaying && (this.Cce >= this.uAo ? (this.XPo?.SetResult(); this.Stop()) : (t = MathUtils_1.MathUtils.Lerp(this.KPo; this.jPo; this.Cce / this.uAo); s = MathUtils_1.MathUtils.Lerp(this.QPo; this.WPo; this.Cce / this.uAo); this.$Po.SetCameraFocalDistance(t); this.$Po.SetCameraAperture(s); this.Cce += 10))
     }

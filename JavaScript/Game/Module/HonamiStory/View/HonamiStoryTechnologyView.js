@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryTechnologyView = void 0;
@@ -22,10 +21,8 @@ HonamiStoryTechnologyNodeItem_1 = require("./Items/HonamiStoryTechnologyNodeItem
 COST_ITEM_ID = 80600001;
 class HonamiStoryTechnologyView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.Nim = void 0;
@@ -37,29 +34,24 @@ class HonamiStoryTechnologyView extends UiViewBase_1.UiViewBase
         this.Qbf = -1;
         this.gVd = e =>
         {
-
             e && (e.OnClickToggleBack || (e.OnClickToggleBack = this.jbe); this.$im || (this.Qbf === this.Nim.GetNodeDataConfig().Id ? (this.Nim.SelectNode(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.Nim.ToggleItem.RootUIComp, !0, !0); this.$im = !0) : this.Qbf === e.GetNodeDataConfig().Id && (e.SelectNode(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e.ToggleItem.RootUIComp, !0, !0), (e = this.Vim.GetItemByIndex(e.GetNodeDataConfig().Area - 1)) && this.Vim.LateScrollTo(e); this.$im = !0)))
         };
         this.Qim = () =>
         {
-
             var e;
             new UiAsyncTask_1.UiAsyncTask("TechNodeUpdate", async () =>
             {
-
                 await this.Ajd()
             }).Run();
             this.Him && (e = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(5); this.Him.SetTalkInfoTextAndPlayAudio(e))
         };
         this.CVd = () =>
         {
-
             var e = new HonamiStoryTechnologyAreaItem_1.HonamiStoryTechnologyAreaItem;
             return e.OnAfterRefreshOneNode = this.gVd, e
         };
         this.jbe = (e, i, t) =>
         {
-
             this.ebl && this.ebl !== t && this.ebl.SetToggleState(0);
             this.ebl = t;
             ModelManager_1.ModelManager.HonamiStoryModel.CurrentSelectNode = i;
@@ -68,24 +60,20 @@ class HonamiStoryTechnologyView extends UiViewBase_1.UiViewBase
         };
         this.Jvt = () =>
         {
-
             this.CloseMe()
         };
         this.Cjo = e =>
         {
-
             var i = ModelManager_1.ModelManager.HonamiStoryModel;
             i.CurrentSelectNode && 1 === i.CurrentSelectNode.GetConfig.Type && UiManager_1.UiManager.ResetToBattleView()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.Nim = new HonamiStoryTechnologyNodeItem_1.HonamiStoryTechnologyNodeItem;
         this.jim = new HonamiStoryTechnologyInfoPanel_1.HonamiStoryTechnologyInfoPanel;
@@ -104,17 +92,14 @@ this.Vim.RefreshByDataAsync(ModelManager_1.ModelManager.HonamiStoryModel.GetTech
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHonamiStoryTechNodeLevelUpdate; this.Qim), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.Cjo)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryTechNodeLevelUpdate; this.Qim), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd; this.Cjo)
     }
     async Ajd()
     {
-
         var e = [];
         i = (this.Nim && e.push(this.Nim.RefreshNodeAsync()); this.Vim.GetScrollItemList());
         for (const t of i)

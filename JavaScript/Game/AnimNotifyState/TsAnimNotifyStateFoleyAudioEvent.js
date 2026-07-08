@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,10 +9,8 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 DEFAULT_FADE_DURATION = 500;
 class FoleyEventHandle
 {
-
     constructor(t, e)
     {
-
         this.Id = 0;
         this.EventName = "";
         this.Id = t;
@@ -22,10 +19,8 @@ class FoleyEventHandle
 }
 class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Variant = 0;
         this.FadeDuration = DEFAULT_FADE_DURATION;
@@ -35,19 +30,17 @@ class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
         this.InitVariables = !1;
         this.HandleMap = void 0
     }
     K2_NotifyBegin(t, e, s)
     {
-
         this.InitVariables || (this.InitVariables = !0; this.HandleMap = new Map);
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        if ((t.GetEntityNoBlueprint()?.GetComponent(220))?.HasTag(1654452863)) return !1;
+        if ((t.GetEntityNoBlueprint()?.GetComponent(222))?.HasTag(1654452863)) return !1;
         var i = t.CharacterActorComponent;
-        t = t.GetEntityNoBlueprint()?.GetComponent(204);
+        t = t.GetEntityNoBlueprint()?.GetComponent(206);
         if (!i || !t) return !1;
         t.ChangeFoleyVariant(this.Variant);
         var r = t?.GetAkComponent();
@@ -56,12 +49,10 @@ class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, e)
     {
-
         var s;
         t = t.GetOwner();
         return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent) && ((s = this.HandleMap?.get(t.Entity.Id)) && (AudioSystem_1.AudioSystem.ExecuteAction(s.Id, 0,
         {
-
             TransitionDuration: this.FadeDuration,
             TransitionFadeCurve: this.FadeCurve
         }); this.HandleMap.delete(t.Entity.Id)), !0)

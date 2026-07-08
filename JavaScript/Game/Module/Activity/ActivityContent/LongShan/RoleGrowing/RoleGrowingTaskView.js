@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleGrowingTaskView = void 0;
@@ -20,10 +19,8 @@ ActivityLongShanController_1 = require("../ActivityLongShanController");
 LongShanTaskItem_1 = require("../LongShanTaskItem");
 class RoleGrowingTaskView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.CurrentIndex = 0;
@@ -32,7 +29,6 @@ class RoleGrowingTaskView extends UiViewBase_1.UiViewBase
         this.TaskScroll = void 0;
         this.WOe = () =>
         {
-
             var e = this.ActivityBaseData;
             i = e.StageIds[this.CurrentIndex];
             t = e.GetProgress(i);
@@ -44,19 +40,16 @@ class RoleGrowingTaskView extends UiViewBase_1.UiViewBase
         this.HOe = () => new PageDot_1.PageDot;
         this.KOe = () =>
         {
-
             this.RefreshView(this.CurrentIndex - 1)
         };
         this.QOe = () =>
         {
-
             var e = this.ActivityBaseData.StageIds[this.CurrentIndex + 1];
             this.ActivityBaseData.GetStageInfoById(e) ? this.RefreshView(this.CurrentIndex + 1) : ActivityLongShanController_1.ActivityLongShanController.ShowUnlockTip(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIScrollViewWithScrollbarComponent], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIHorizontalLayout], [8, UE.UISprite]];
         this.BtnBindInfo = [[5;
 this.KOe], [6;
@@ -64,33 +57,27 @@ this.QOe]]
     }
     async OnBeforeStartAsync()
     {
-
         var [e, i] = this.OpenParam;
         e && i && (this.ActivityBaseData = e; this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.CaptionItem.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         }); this.CaptionItem.SetTitle(this.ActivityBaseData.GetTitle()); e = this.ActivityBaseData.StageIds; this.CurrentIndex = e.indexOf(i); this.PageDotLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.HOe), await this.PageDotLayout.RefreshByDataAsync(e); this.TaskScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4); this.VOe))
     }
     OnBeforeShow()
     {
-
         ControllerHolder_1.ControllerHolder.ActivityController.CheckIsActivityClose(void 0; this.ActivityBaseData.Id);
         this.RefreshView(this.CurrentIndex)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LongShanUpdate; this.WOe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LongShanUpdate; this.WOe)
     }
     RefreshView(e)
     {
-
         this.PageDotLayout.GetLayoutItemByIndex(this.CurrentIndex).UpdateShow(!1);
         this.CurrentIndex = e;
         this.PageDotLayout.GetLayoutItemByIndex(this.CurrentIndex).UpdateShow(!0);

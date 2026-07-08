@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionActorLookAtDataHelper = void 0;
@@ -15,13 +14,10 @@ FbActorLookAtTalkerData_1 = require("./FbActorLookAtTalkerData");
 FbActorLookAtUnLock_1 = require("./FbActorLookAtUnLock");
 class UnionActorLookAtDataHelper
 {
-
     static GetUnionActorLookAtDataObject(t)
     {
-
         switch (t)
         {
-
             case fb_action_1.UnionActorLookAtData.ActorLookAtEmptyData:
                 return new fb_action_1.ActorLookAtEmptyData;
             case fb_action_1.UnionActorLookAtData.ActorLookAtEntityData:
@@ -42,10 +38,8 @@ class UnionActorLookAtDataHelper
     }
     static ReadUnionActorLookAtData(t, o)
     {
-
         if (void 0 !== o) switch (t)
         {
-
             case fb_action_1.UnionActorLookAtData.ActorLookAtEmptyData:
                 return FbActorLookAtEmptyData_1.FbActorLookAtEmptyData.Create(o);
             case fb_action_1.UnionActorLookAtData.ActorLookAtEntityData:

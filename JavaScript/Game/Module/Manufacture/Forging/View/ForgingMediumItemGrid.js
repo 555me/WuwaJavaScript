@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ForgingMediumItemGrid = void 0;
@@ -10,31 +9,25 @@ LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollM
 ForgingController_1 = require("../ForgingController");
 class ForgingMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
     OnRefresh(i, r, e)
     {
-
         var o = i.ItemId;
         t = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(o).ItemId;
         l = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
         if (l)
         {
-
             var n = i.IsUnlock;
             let e = !1;
             e = n ? ForgingController_1.ForgingController.CheckCanForging(o) : ForgingController_1.ForgingController.CheckCanUnlock(o);
             o = {
-
                 Type: 4,
                 Data: i,
                 ItemConfigId: t,

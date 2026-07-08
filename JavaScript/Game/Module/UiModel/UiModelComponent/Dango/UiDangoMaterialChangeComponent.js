@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, i)
 {
-
     var o;
     r = arguments.length;
     s = r < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, n) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiDangoMaterialChangeComponent = void 0;
@@ -26,10 +24,8 @@ UiModelComponentBase_1 = require("../UiModelComponentBase");
 SELECT_MATERIAL_PATH = "/Game/Aki/Character/NPC/Tuanzi/HYtuanzi_jinxi/Model/MI_Tuanzi_Stroke_90001.MI_Tuanzi_Stroke_90001";
 let UiDangoMaterialChangeComponent = class UiDangoMaterialChangeComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.UiModelActorComponent = void 0;
         this.MDc = void 0;
@@ -37,37 +33,30 @@ let UiDangoMaterialChangeComponent = class UiDangoMaterialChangeComponent extend
         this.IDc = [new UE.FName("OL_Hair"), new UE.FName("OL_Face"), new UE.FName("OL_Item")];
         this.Fwr = () =>
         {
-
             this.TDc()
         }
     }
     OnInit()
     {
-
         this.UiModelActorComponent = this.Owner.CheckGetComponent(1), ResourceSystem_1.ResourceSystem.LoadAsync(SELECT_MATERIAL_PATH, ue_1.MaterialInstance; e =>
         {
-
             e && e.IsValid() && (this.MDc = e)
         }, 100, "Ui.UiSceneModel")
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Fwr)
     }
     OnEnd()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Fwr)
     }
     TDc()
     {
-
         this.EDc.clear();
         var e = this.UiModelActorComponent.MainMeshComponent;
         for (const i of this.IDc)
         {
-
             var t;
             n = e.GetMaterialIndex(i);
             n < 0 || (t = e.GetMaterial(n)) && this.EDc.set(n, t)
@@ -75,11 +64,10 @@ let UiDangoMaterialChangeComponent = class UiDangoMaterialChangeComponent extend
     }
     ReplaceSelectMaterial(e)
     {
-
         var t = this.UiModelActorComponent.CharRenderingComponent;
         e ? t.SetMaterialReplaceV2(this.MDc, 0, 3, 17) : t.RemoveExternalMaterialReplaceV2(0, 3, 17)
     }
 };
-UiDangoMaterialChangeComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(33)], UiDangoMaterialChangeComponent);
+UiDangoMaterialChangeComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(34)], UiDangoMaterialChangeComponent);
 exports.UiDangoMaterialChangeComponent = UiDangoMaterialChangeComponent;
 //# sourceMappingURL=UiDangoMaterialChangeComponent.js.map

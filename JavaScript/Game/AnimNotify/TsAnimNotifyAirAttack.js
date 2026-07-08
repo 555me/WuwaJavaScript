@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -20,10 +19,8 @@ verticalAttackTag = 1699273796;
 slopeAttackTag = 1911100074;
 class TsAnimNotifyAirAttack extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Speed = 1e3;
         this.Offset = 100;
@@ -38,7 +35,6 @@ class TsAnimNotifyAirAttack extends TsAnimNotifyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.TempVector1 = Vector_1.Vector.Create();
         this.TempVector2 = Vector_1.Vector.Create();
@@ -46,7 +42,6 @@ class TsAnimNotifyAirAttack extends TsAnimNotifyBase_1.default
     }
     K2_Notify(t, i)
     {
-
         var s, e, a, r, h, o;
         t = t.GetOwner();
         return t instanceof TsBaseCharacter_1.default && (s = (t = t.CharacterActorComponent)?.Entity.GetComponent(50); e = t?.Entity.GetComponent(19), !(!(t && s && e) || (this.Speed <= 0 ? (CombatLog_1.CombatLog.Error("Skill", t.Entity, "下落攻击速度配置必须大于0", ["速度";
@@ -55,31 +50,26 @@ this.MaxDistance]), 1) : ((a = t.Entity.GetComponent(44)?.SkillTarget)?.Valid &&
     }
     GetNotifyName()
     {
-
         return "空中攻击位移"
     }
     Draw(t, i)
     {
-
         this.DrawDebug && UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World, t.ToUeVector(), i.ToUeVector(), 15, new UE.LinearColor(1, 0, 0, 1), 5, 5)
     }
     IsHit(t, i)
     {
-
         var s = SkillUtils_1.SkillUtils.GetStaticLineTrace();
         t = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s, i), TraceElementCommon_1.TraceElementCommon.LineTrace(s, "TsAnimNotifyAirAttack.IsHit"));
         return t && s.HitResult.bBlockingHit
     }
     SetVerticalSpeed(t, i)
     {
-
         t.GravityDirect.Multiply(this.Speed; this.TempVector1), CombatLog_1.CombatLog.Info("Skill", t.Entity, "空中攻击（垂直）", ["速度";
 this.TempVector1]);
         t.SetForceSpeed(this.TempVector1), i.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(verticalAttackTag))
     }
     SetSlopeSpeed(t, i, s, e, a, r)
     {
-
         CombatLog_1.CombatLog.Info("Skill", t.Entity, "空中攻击（斜向）", ["夹角", s * MathUtils_1.MathUtils.RadToDeg], ["水平距离", e], ["高度差", a], ["速度向量", r]);
         t.SetForceSpeed(r), i.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(slopeAttackTag))
     }

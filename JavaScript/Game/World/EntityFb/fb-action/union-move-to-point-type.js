@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionMoveToPointType = exports.unionToUnionMoveToPointType = exports.UnionMoveToPointType = void 0;
@@ -11,10 +10,8 @@ var UnionMoveToPointType;
 
 function unionToUnionMoveToPointType(o, n)
 {
-
     switch (UnionMoveToPointType[o])
     {
-
         case "NONE":
             return;
         case "UniformMotion":
@@ -28,10 +25,8 @@ function unionToUnionMoveToPointType(o, n)
 
 function unionListToUnionMoveToPointType(o, n, i)
 {
-
     switch (UnionMoveToPointType[o])
     {
-
         case "NONE":
             return;
         case "UniformMotion":
@@ -43,7 +38,6 @@ function unionListToUnionMoveToPointType(o, n, i)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.UniformMotion = 1] = "UniformMotion";
     o[o.VariableMotion = 2] = "VariableMotion"

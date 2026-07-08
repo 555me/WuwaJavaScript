@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiProhibitFightInputDistribute = void 0;
@@ -13,10 +12,8 @@ UiProhibitFightInputCenter_1 = require("../UiProhibit/UiProhibitFightInputCenter
 InputDistributeSetup_1 = require("./InputDistributeSetup");
 class UiProhibitFightInputDistribute extends InputDistributeSetup_1.InputDistributeSetup
 {
-
     OnRefresh()
     {
-
         var t, i;
         e = ModelManager_1.ModelManager.InputDistributeModel;
         return !!e.HasAnyNotAllowFightInputViewIsOpen() && (t = UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.CheckExtraRefreshData(), StringUtils_1.StringUtils.IsBlank(t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]禁止战斗输入的界面的输入分发，有不允许战斗输入的界面打开", ["NotAllowFightInputViewNameSet";

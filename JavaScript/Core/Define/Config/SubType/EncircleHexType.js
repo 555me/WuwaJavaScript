@@ -2,13 +2,11 @@
 var EncircleHexType;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EncircleHexType = void 0,
     function (e)
     {
-
         e[e.Plain = 0] = "Plain";
         e[e.Wall = 1] = "Wall";
         e[e.Monster = 2] = "Monster";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotHintView = void 0;
@@ -11,10 +10,8 @@ TransitionPopupById_1 = require("../../../../Core/Define/ConfigQuery/TransitionP
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 class PlotHintView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hnt = void 0;
         this.wPC = [];
@@ -24,12 +21,10 @@ class PlotHintView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         var t = this.OpenParam;
         t = TransitionPopupById_1.configTransitionPopupById.GetConfig(t.BoardId);
         i = this.GetText(0);
@@ -37,7 +32,6 @@ class PlotHintView extends UiViewBase_1.UiViewBase
     }
     Est(t)
     {
-
         var i = [];
         e = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
         s = e.Num();
@@ -47,15 +41,12 @@ class PlotHintView extends UiViewBase_1.UiViewBase
     }
     OnAfterShow()
     {
-
         var i = this.Hnt?.get(1);
         if (i && 0 < i.length)
         {
-
             this.APC = i.length;
             for (let t = this.DPC = 0; t < i.length; t++)
             {
-
                 var e;
                 s = i[t];
                 r = s.GetPlayTween();
@@ -65,27 +56,22 @@ class PlotHintView extends UiViewBase_1.UiViewBase
     }
     UPC(t)
     {
-
         return () =>
         {
-
             this.jwC(t)
         }
     }
     jwC(t)
     {
-
         this.DPC++;
         this.DPC >= this.APC && this.CloseMe()
     }
     OnBeforeDestroy()
     {
-
         var i = this.Hnt?.get(1);
         if (i && 0 < i.length)
             for (let t = 0; t < this.wPC.length; t++)
             {
-
                 var e;
                 s = this.wPC[t];
                 s && t < i.length && (e = i[t].GetPlayTween()) && e.UnregisterOnComplete(s)

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkipTaskFloroRanchRelatedView = void 0;
@@ -11,27 +10,21 @@ ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController
 SkipTask_1 = require("./SkipTask");
 class SkipTaskFloroRanchRelatedView extends SkipTask_1.SkipTask
 {
-
     constructor()
     {
-
         super(...arguments);
         this.YHt = e =>
         {
-
             this.lY_(e) || UiManager_1.UiManager.OpenView(e)
         }
     }
     OnRun(e, i, a)
     {
-
         var r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         if (r && r.IsUnLock())
         {
-
             switch (Number(e))
             {
-
                 case 1:
                     this.YHt("FloroRanchMainView");
                     break;
@@ -53,7 +46,6 @@ class SkipTaskFloroRanchRelatedView extends SkipTask_1.SkipTask
     }
     lY_(e)
     {
-
         return !!UiManager_1.UiManager.IsViewOpen(e) || void 0 !== UiManager_1.UiManager.GetViewByName(e) && (UiManager_1.UiManager.NormalResetToView(e), !0)
     }
 }

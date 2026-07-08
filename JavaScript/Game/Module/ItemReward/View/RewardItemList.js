@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardItemList = void 0;
@@ -12,10 +11,8 @@ GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 RewardSmallItemGrid_1 = require("./RewardSmallItemGrid");
 class RewardItemList extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wqe = void 0;
         this.kGe = void 0;
@@ -23,12 +20,10 @@ class RewardItemList extends UiPanelBase_1.UiPanelBase
         this.vSg = void 0;
         this.d2t = () =>
         {
-
             return this.Pfi()
         };
         this.wYt = e =>
         {
-
             this.OFt?.SetSelected(!1, !0);
             this.OFt = e.MediumItemGrid;
             var e = e.Data;
@@ -39,29 +34,24 @@ class RewardItemList extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent]];
         this.BtnBindInfo = []
     }
     OnStart()
     {
-
         this.wqe = this.GetItem(1);
         this.wqe.SetUIActive(!1);
         this.kGe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.d2t)
     }
     OnBeforeDestroy()
     {
-
         this.OFt = void 0;
         this.kGe = void 0
     }
     Refresh(e; r = !0)
     {
-
         e.sort((e, r) =>
         {
-
             var i = e.GetDropItemType();
             t = r.GetDropItemType();
             return i !== t ? t - i : (t = e.GetTypeSortIndex()) !== (i = r.GetTypeSortIndex()) ? i - t : (i = e.GetQualityId()) !== (t = r.GetQualityId()) ? t - i : e.ConfigId - r.ConfigId
@@ -71,7 +61,6 @@ class RewardItemList extends UiPanelBase_1.UiPanelBase
     }
     Pfi()
     {
-
         var e = new RewardSmallItemGrid_1.RewardSmallItemGrid;
         return e.BindOnCanExecuteChange(() => !1), e.BindOnExtendToggleClicked(this.wYt), e
     }

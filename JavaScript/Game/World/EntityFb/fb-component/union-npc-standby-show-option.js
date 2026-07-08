@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionNpcStandbyShowOption = exports.unionToUnionNpcStandbyShowOption = exports.UnionNpcStandbyShowOption = void 0;
@@ -12,10 +11,8 @@ var UnionNpcStandbyShowOption;
 
 function unionToUnionNpcStandbyShowOption(n, t)
 {
-
     switch (UnionNpcStandbyShowOption[n])
     {
-
         case "NONE":
             return;
         case "NpcStandbyShowFinitely":
@@ -31,10 +28,8 @@ function unionToUnionNpcStandbyShowOption(n, t)
 
 function unionListToUnionNpcStandbyShowOption(n, t, o)
 {
-
     switch (UnionNpcStandbyShowOption[n])
     {
-
         case "NONE":
             return;
         case "NpcStandbyShowFinitely":
@@ -48,7 +43,6 @@ function unionListToUnionNpcStandbyShowOption(n, t, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.NpcStandbyShowFinitely = 1] = "NpcStandbyShowFinitely";
     n[n.NpcStandbyShowLooply = 2] = "NpcStandbyShowLooply";

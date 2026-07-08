@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionFightMusicsSwitchType = exports.unionToUnionFightMusicsSwitchType = exports.UnionFightMusicsSwitchType = void 0;
@@ -10,10 +9,8 @@ var UnionFightMusicsSwitchType;
 
 function unionToUnionFightMusicsSwitchType(i, t)
 {
-
     switch (UnionFightMusicsSwitchType[i])
     {
-
         case "NONE":
             return;
         case "FightMusicsSwitchByTagList":
@@ -25,10 +22,8 @@ function unionToUnionFightMusicsSwitchType(i, t)
 
 function unionListToUnionFightMusicsSwitchType(i, t, s)
 {
-
     switch (UnionFightMusicsSwitchType[i])
     {
-
         case "NONE":
             return;
         case "FightMusicsSwitchByTagList":
@@ -38,7 +33,6 @@ function unionListToUnionFightMusicsSwitchType(i, t, s)
     }
 }! function (i)
 {
-
     i[i.NONE = 0] = "NONE";
     i[i.FightMusicsSwitchByTagList = 1] = "FightMusicsSwitchByTagList"
 }(UnionFightMusicsSwitchType = exports.UnionFightMusicsSwitchType || (exports.UnionFightMusicsSwitchType = {}));

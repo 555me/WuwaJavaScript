@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PreDownloadManager = exports.getLocalText = void 0;
@@ -24,10 +23,8 @@ LauncherStorageLib_1 = require("../Util/LauncherStorageLib");
 VideoResUpdate_1 = require("../DiffPatch/Update/VideoResUpdate");
 class PreDownloadConfig
 {
-
     constructor()
     {
-
         this.MixUri = "";
         this.ResUri = "";
         this.ModifyTime = 0
@@ -36,22 +33,14 @@ class PreDownloadConfig
 
 function getLocalText(e, ...o)
 {
-
     e = LauncherConfigLib_1.LauncherConfigLib.GetHotPatchText(e);
     if (void 0 === e) return "";
     let t = e;
     if (o)
         for (let e = 0; e < o.length; e++)
         {
-
             var i = o[e];
-            r = `{
-
-${
-
-e
-}
-}`;
+            r = `{${e}}`;
             t = t.split(r).join(i)
         }
     return t
@@ -59,20 +48,16 @@ e
 exports.getLocalText = getLocalText;
 class PreDownloadUiEvent
 {
-
     constructor()
     {
-
         this.qgc = void 0
     }
     SetView(e)
     {
-
         this.qgc = e
     }
     ClearView()
     {
-
         this.qgc = void 0
     }
     async WaitFrame(e)
@@ -81,27 +66,22 @@ class PreDownloadUiEvent
     {}
     async UpdateProgress(e, o, t, ...i)
     {
-
         await this.qgc?.BinPatchProgress(e, o, t, ...i)
     }
     async UpdatePatchDownProgress(e, o, t, i, r, n)
     {
-
         await this.qgc?.UpdatePatchDownProgress(e, o, "", i, r, n)
     }
     async ShowDialog(e, o, t, i, r, n, ...a)
     {
-
         return !!this.qgc && this.qgc.ShowDialog(e, o, t, i, r, n, ...a)
     }
     IsCompatible()
     {
-
         return !1
     }
     async ShowNotEnoughSpaceConfirmation(e)
     {
-
         return Promise.resolve(!0)
     }
     UpdatePatchProgress(e, o, t, i)
@@ -109,10 +89,8 @@ class PreDownloadUiEvent
 }
 class NullPreDownload
 {
-
     constructor()
     {
-
         this.IsPreDownloadEnabled = () => !1;
         this.CheckEnabledWithTick = () => !1;
         this.TryRemoveTick = () =>
@@ -145,10 +123,8 @@ class NullPreDownload
 const TICK_INTERVAL_S = 600;
 class PreDownloadManager
 {
-
     constructor()
     {
-
         this.rwi = "";
         this.Ggc = 0;
         this.Lo = void 0;
@@ -166,74 +142,57 @@ class PreDownloadManager
     }
     static Get()
     {
-
         var e, o;
-        return PreDownloadManager.Qgc || ("Android" === (e = cpp_1.KuroApplication.IniPlatformNameIncludeEditor()) || "IOS" === e ? (o = new PreDownloadManager, (PreDownloadManager.Qgc = o).Init(e)) : PreDownloadManager.Qgc = new NullPreDownload), PreDownloadManager.Qgc
+        return PreDownloadManager.Qgc || ("Android" === (e = cpp_1.KuroApplication.IniPlatformNameIncludeEditor()) || "IOS" === e || "OpenHarmony" === e ? (o = new PreDownloadManager, (PreDownloadManager.Qgc = o).Init(e)) : PreDownloadManager.Qgc = new NullPreDownload), PreDownloadManager.Qgc
     }
     async Init(e)
     {
-
         LauncherLog_1.LauncherLog.Info("PreDownloadManager Init", ["platform", e]);
         this.rwi = e, await this.CheckPreDownloadConfig();
         this.Kgc() && (LauncherLog_1.LauncherLog.Info("PreDownloadManager Init, exist preDownload config, check resource"), await this.CheckResource())
     }
     CheckEnabledWithTick()
     {
-
         LauncherLog_1.LauncherLog.Info("PreDownloadManager add tick to check preDownload config");
         this.IsPreDownloadEnabled() || this.AddTick()
     }
     TryRemoveTick()
     {
-
         this.RemoveTick()
     }
     AddTick()
     {
-
         var e;
         this.Vgc && this.Vgc.IsValid() || (e = puerts_1.argv.getByName("GameInstance"); this.Vgc = new UE.KuroTickManager(e); this.jgc = e =>
         {
-
             this.Tick(e)
         }; this.ZZt = 0; this.Vgc.AddTick(0, (0, puerts_1.toManualReleaseDelegate)(this.jgc)))
     }
     RemoveTick()
     {
-
         this.jgc && ((0, puerts_1.releaseManualReleaseDelegate)(this.jgc); this.jgc = void 0);
         this.Vgc && (this.Vgc.RemoveTick(0); this.Vgc = void 0);
         this.ZZt = 0
     }
     async Tick(e)
     {
-
         this.ZZt += e;
         this.ZZt >= TICK_INTERVAL_S && (this.ZZt -= TICK_INTERVAL_S, await this.CheckPreDownloadConfig(); this.Kgc()) && await this.CheckResource()
     }
     async CheckPreDownloadConfig()
     {
-
         LauncherLog_1.LauncherLog.Info("check remote preDownload config");
         var e = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadUpdateTime, 0) ?? 0;
         let o = e;
         var t = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList();
-        i = `${
-
-BaseConfigController_1.BaseConfigController.GetMixUri()
-}/${
-
-this.rwi
-}/PreDownload.json`;
+        i = `${BaseConfigController_1.BaseConfigController.GetMixUri()}/${this.rwi}/PreDownload.json`;
         for (const s of t)
         {
-
             var r = s + i;
             n = (LauncherLog_1.LauncherLog.Info("pre download url", ["url", r]), await (0, UrlPrefixHttpRequest_1.httpRequest)(r));
             if (200 !== n.Code) LauncherLog_1.LauncherLog.Warn("url request failed.", ["code", n.Code]);
             else if (n.Result && n.Result.trim())
             {
-
                 var n = n.Result.trim();
                 a = (0, puerts_1.$ref)(void 0);
                 if (!UE.KuroLauncherLibrary.Decrypt(n, a)) return;
@@ -247,67 +206,50 @@ this.rwi
     }
     AddEnabledEvent(e)
     {
-
         this.Kgc() ? e() : "function" == typeof e && this.Fgc.add(e)
     }
     RemoveEnabledEvent(e)
     {
-
         "function" == typeof e && this.Fgc.delete(e)
     }
     AddCompleteEvent(e)
     {
-
         "function" == typeof e && this.Ngc.add(e)
     }
     RemoveCompleteEvent(e)
     {
-
         "function" == typeof e && this.Ngc.delete(e)
     }
     Kgc()
     {
-
         return void 0 !== this.Lo
     }
     IsPreDownloadEnabled()
     {
-
         return this.Kgc() && this.$gc
     }
     SetView(e)
     {
-
         this.Hgc && this.Hgc.SetView(e)
     }
     ClearView()
     {
-
         this.Hgc && this.Hgc.ClearView()
     }
     async GetPreDownloadVersionCfg()
     {
-
         LauncherLog_1.LauncherLog.Info("get pre download version config");
-        var e = `${
-
-this.Lo.MixUri
-}/${
-
-this.rwi
-}/config.json`;
+        var e = `${this.Lo.MixUri}/${this.rwi}/config.json`;
         o = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList();
         t = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadVerCfgUpdateTime, 0) ?? 0;
         let i = void 0;
         for (const a of o)
         {
-
             var r = a + e;
             r = (LauncherLog_1.LauncherLog.Info("pre download version url", ["url", r]), await (0, UrlPrefixHttpRequest_1.httpRequest)(r));
             if (200 !== r.Code) LauncherLog_1.LauncherLog.Warn("request pre download version failed.", ["code", r.Code]);
             else if (r.Result && r.Result.trim())
             {
-
                 var r = r.Result.trim();
                 n = (0, puerts_1.$ref)(void 0);
                 if (!UE.KuroLauncherLibrary.Decrypt(r, n)) return;
@@ -320,10 +262,8 @@ this.rwi
     }
     InitPreDownloadVersion()
     {
-
         if (RemoteConfig_1.RemoteInfo.PreVerConfig)
         {
-
             LauncherLog_1.LauncherLog.Info("init pre download version config");
             var e = new Array;
             o = RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion;
@@ -332,7 +272,6 @@ this.rwi
                 if (BaseDefine_1.VersionInfo.LessThanOrEqual(r, a)) LauncherLog_1.LauncherLog.Error("next app version is invalid", ["appVer", t], ["nextAppVersion", o]);
                 else
                 {
-
                     i = RemoteConfig_1.RemoteInfo.PreVerConfig.ResVersions.get("resource");
                     if (!i) throw new Error("预下载远程版本配置中，没有resource的信息");
                     var s, h, d, c;
@@ -342,12 +281,8 @@ this.rwi
                     for (const f of LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines())
                         if (!L.has(f.AudioCode))
                         {
-
                             var l = RemoteConfig_1.RemoteInfo.PreVerConfig.ResVersions.get(f.AudioCode);
-                            if (!l) throw new Error(`预下载远程版本配置中，没有多语言${
-
-f.AudioCode
-}的信息`);
+                            if (!l) throw new Error(`预下载远程版本配置中，没有多语言${f.AudioCode}的信息`);
                             l = new ResPackageInfo_1.ResPackageInfo(u, new ResVersionInfo_1.LanguageVersionInfo(o, o, l.IndexSha1, f.AudioCode), !0);
                             L.add(f.AudioCode), e.push(l)
                         } for ([s, h] of RemoteConfig_1.RemoteInfo.PreVerConfig.ResVersions) s.startsWith("Option_") && (d = s.replace("Option_", ""); c = new ResPackageInfo_1.ResPackageInfo(u, new ResVersionInfo_1.OptionalDownloadVersionInfo(o, o, h.IndexSha1, d), !0), LauncherLog_1.LauncherLog.Info("add optional download pre download ver info", ["packName", d]), e.push(c));
@@ -361,19 +296,15 @@ f.AudioCode
     }
     async CheckResource()
     {
-
         LauncherLog_1.LauncherLog.Info("analyze pre download resources.");
         try
         {
-
             if (await this.GetPreDownloadVersionCfg(); this.InitPreDownloadVersion(); this.Wgc)
             {
-
                 var e = await this.Wgc.HasContentOnRemote();
                 if (await this.Wgc.DownloadManifests(e))
                     if (await this.Wgc.ResolveManifests())
                     {
-
                         var [, o, t] = await this.Wgc.AnalyzeRequireFiles(DiffUpdate_1.EUpdateMode.Diff);
                         this.lgc = o;
                         this.$Sr = t;
@@ -387,7 +318,6 @@ f.AudioCode
                         var i = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadRecord, "");
                         if (i === RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion)
                         {
-
                             LauncherLog_1.LauncherLog.Info("pre download is Finished.");
                             this.Ggc = 5;
                             for (const a of this.Ngc) a();
@@ -402,30 +332,24 @@ f.AudioCode
         }
         catch (e)
         {
-
             e instanceof Error && LauncherLog_1.LauncherLog.ErrorWithStack("预下载检测资源失败", e)
         }
     }
     async DownloadPreResources()
     {
-
         if (LauncherLog_1.LauncherLog.Info("download next ver res."); this.Wgc)
             if (5 === this.Ggc || 2 === this.Ggc) LauncherLog_1.LauncherLog.Warn("cause of pre download state", ["state";
 this.Ggc]);
             else
             {
-
                 LauncherLog_1.LauncherLog.Info("pre download begin ...");
                 this.Ggc = 2, LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadState, "1");
                 try
                 {
-
                     if (await this.Wgc.DownloadFiles(this.lgc; this.$Sr, !0))
                     {
-
                         if (this.Ggc = 3, LauncherLog_1.LauncherLog.Info("pre download complete."), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadState, ""), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadRecord, RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion))
                         {
-
                             LauncherLog_1.LauncherLog.Info("notify pre download complete.");
                             this.Ggc = 5;
                             for (const e of this.Ngc) e();
@@ -437,7 +361,6 @@ this.Ggc]);
                 }
                 catch (e)
                 {
-
                     LauncherLog_1.LauncherLog.Info("notify pre catch err.");
                     this.Ggc = 1, e instanceof Error && LauncherLog_1.LauncherLog.ErrorWithStack("预下载资源失败", e)
                 }
@@ -446,43 +369,35 @@ this.Ggc]);
     }
     GetDownloadSize()
     {
-
         return this.AT1
     }
     GetNeedSpace()
     {
-
         return this.$Sr
     }
     Start(e)
     {
-
         LauncherLog_1.LauncherLog.Info("start pre download.", ["mode", e]);
         this.DownloadPreResources()
     }
     Stop()
     {
-
         3 === this.Ggc ? LauncherLog_1.LauncherLog.Info("doing patch now.") : (LauncherLog_1.LauncherLog.Info("stop pre download."); this.Wgc && this.Wgc.Stop(); this.Ggc = 4)
     }
     Resume()
     {
-
         3 === this.Ggc ? LauncherLog_1.LauncherLog.Info("still doing patch now.") : (LauncherLog_1.LauncherLog.Info("resume pre download."); this.Wgc && this.Wgc.Resume(); this.DownloadPreResources())
     }
     IsDownloading()
     {
-
         return 2 === this.Ggc
     }
     IsComplete()
     {
-
         return 5 === this.Ggc
     }
     GetState()
     {
-
         return this.Ggc
     }
 }(exports.PreDownloadManager = PreDownloadManager).Qgc = void 0;

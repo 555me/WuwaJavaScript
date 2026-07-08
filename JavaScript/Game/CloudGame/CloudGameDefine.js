@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CLOUD_GAME_DEFAULT_SCREEN_HEIGHT = exports.CLOUD_GAME_DEFAULT_SCREEN_WIDTH = exports.defaultDeviceMargin = exports.deviceMarginMap = exports.CLOUD_GAME_DEFAULT_DPI = exports.cloudGameIsWeb = exports.cloudGameScreenResolution = exports.cloudGameDeviceScreenResolution = exports.cloudGameDpiRegex = exports.cloudGameDeviceRegex = exports.cloudGamePlatformRegex = void 0;

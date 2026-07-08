@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbShowTalk = void 0;
@@ -13,10 +12,8 @@ FbTalkItem_1 = require("./FbTalkItem");
 FbTalkSequenceTransition_1 = require("./FbTalkSequenceTransition");
 class FbShowTalk
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Pdh = !1;
         this.Udh = !1;
@@ -39,21 +36,17 @@ class FbShowTalk
     }
     static Create(t)
     {
-
         if (t) return new FbShowTalk(t)
     }
     get ResetCamera()
     {
-
         return this.Pdh || (this.Pdh = !0; this.Udh = this.FbDataInternal.resetCamera());
         this.Udh
     }
     get TalkItems()
     {
-
         if (!this.NCh)
         {
-
             this.NCh = !0;
             this.VCh = new Array;
             var i = this.FbDataInternal.talkItemsLength();
@@ -61,7 +54,6 @@ class FbShowTalk
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.talkItems(t, new fb_action_1.TalkItem);
                     this.VCh.push(FbTalkItem_1.FbTalkItem.Create(e))
                 }
@@ -70,22 +62,18 @@ class FbShowTalk
     }
     get TalkOutline()
     {
-
         return this.jCh || (this.jCh = !0; this.HCh = FbShowTalkOutline_1.FbShowTalkOutline.Create(this.FbDataInternal.talkOutline()));
         this.HCh
     }
     get SequenceDataAsset()
     {
-
         return this.WCh || (this.WCh = !0; this.QCh = this.FbDataInternal.sequenceDataAsset());
         this.QCh
     }
     get TalkFrameEvents()
     {
-
         if (!this.KCh)
         {
-
             this.KCh = !0;
             this.$Ch = new Array;
             var i = this.FbDataInternal.talkFrameEventsLength();
@@ -93,7 +81,6 @@ class FbShowTalk
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.talkFrameEvents(t, new fb_action_1.ShowTalkFrameEvent);
                     this.$Ch.push(FbShowTalkFrameEvent_1.FbShowTalkFrameEvent.Create(e))
                 }
@@ -102,20 +89,16 @@ class FbShowTalk
     }
     get TalkSequence()
     {
-
         if (!this.XCh)
         {
-
             this.XCh = !0;
             var i = this.FbDataInternal.talkSequenceLength();
             if (i)
             {
-
                 this.YCh = new Array;
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.talkSequence(t, new fb_var_1.IntArray);
                     s = e.valuesLength();
                     h = new Array;
@@ -128,10 +111,8 @@ class FbShowTalk
     }
     get SequenceNames()
     {
-
         if (!this.zCh)
         {
-
             this.zCh = !0;
             this.JCh = new Array;
             var i = this.FbDataInternal.sequenceNamesLength();
@@ -143,20 +124,16 @@ class FbShowTalk
     }
     get SequenceTransitions()
     {
-
         if (!this.ZCh)
         {
-
             this.ZCh = !0;
             var i = this.FbDataInternal.sequenceTransitionsLength();
             if (i)
             {
-
                 this.egh = {};
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.sequenceTransitions(t, new fb_action_1.RecordTalkSequenceTransition);
                     s = e.key();
                     h = new Array;
@@ -164,7 +141,6 @@ class FbShowTalk
                     for (let t = 0; t < r;
                         ++t)
                     {
-
                         var a = FbTalkSequenceTransition_1.FbTalkSequenceTransition.Create(e.value(t));
                         h.push(a)
                     }
@@ -176,7 +152,6 @@ class FbShowTalk
     }
     get SaveFinalPos()
     {
-
         return this.amh || (this.amh = !0; this.hmh = this.FbDataInternal.saveFinalPos());
         this.hmh
     }

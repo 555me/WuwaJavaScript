@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpponentHandArea = void 0;
@@ -16,10 +15,8 @@ OpponentHandCardItem_1 = require("./OpponentHandCardItem");
 WAIT_ADD_CARD_TIME = 40;
 class OpponentHandArea extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TotalWidth = 0;
         this.TotalHeight = 0;
@@ -31,18 +28,15 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout]]
     }
     OnStart()
     {
-
         this.Layout = this.GetHorizontalLayout(0);
         this.OriginalSpace = this.Layout.GetSpacing()
     }
     async g0u()
     {
-
         var a = new OpponentHandCardItem_1.OpponentHandCardItem;
         e = (a.SetAreaItem(this.ParentArea); this.HandCardItemList.push(a), ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "PnlPlayerItem" : "PnlPlayerItemNew");
         await a.CreateThenShowByResourceIdAsync(e; this.Layout.RootUIComp), await a.PlayMoveInSequence();
@@ -50,7 +44,6 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     iu1()
     {
-
         this.TotalWidth = PhantomArenaDefine_1.HANDCARD_LIMIT * this.GridWidth + (PhantomArenaDefine_1.HANDCARD_LIMIT - 1) * this.OriginalSpace;
         this.TotalHeight = this.Layout.RootUIComp.GetHeight();
         let a = this.OriginalSpace;
@@ -60,7 +53,6 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async Aiu()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.HasFourCostInHand() ? 1 : 0;
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.HandCardNum;
         i = [];
@@ -70,12 +62,10 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async PlayStartTimeDrawCardTween(e)
     {
-
         var t = [];
         i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.HasFourCostInHand() ? 1 : 0;
         for (let a = i; a < this.HandCardItemList.length; a++)
         {
-
             var s = this.HandCardItemList[a];
             r = (a - i + 1) * PhantomArenaDefine_1.PLAY_STARTTIME_CARD_TWEEN_DELAY;
             t.push(s.PlayStartTimeLocationTween(e, r))
@@ -84,12 +74,10 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async PlayEndTimeDiscardTween(e)
     {
-
         var t = [];
         i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.HasFourCostInHand() ? 1 : 0;
         for (let a = i; a < this.HandCardItemList.length; a++)
         {
-
             var s = this.HandCardItemList[a];
             t.push(s.PlayEndTimeLocationTween(e, (a - i + 1) * PhantomArenaDefine_1.PLAY_STARTTIME_CARD_TWEEN_DELAY))
         }
@@ -98,16 +86,13 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async PlayBackToRecycleTween(e, a)
     {
-
         var t = this.HandCardItemList.length;
         if (!(t < a))
         {
-
             var i = [];
             t = this.HandCardItemList.length - a;
             for (let a = t; a < this.HandCardItemList.length; a++)
             {
-
                 var s = this.HandCardItemList[a];
                 i.push(s.PlayBackToRecycleTween(e))
             }
@@ -118,16 +103,13 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async PlayDiscardCardTween(e, a)
     {
-
         var t = this.HandCardItemList.length;
         if (!(t < a))
         {
-
             var i = [];
             t = this.HandCardItemList.length - a;
             for (let a = t; a < this.HandCardItemList.length; a++)
             {
-
                 var s = this.HandCardItemList[a];
                 i.push(s.PlayBackToLibraryTween(e))
             }
@@ -138,13 +120,11 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async PlayAddCardTween(e)
     {
-
         var t = [];
         e = this.HandCardItemList.length - e;
         i = this.ParentArea.ViewProxy.GetOpponentCardLibraryItem();
         for (let a = e; a < this.HandCardItemList.length; a++)
         {
-
             var s = this.HandCardItemList[a];
             t.push(s.PlayAddCardTween(i))
         }
@@ -152,7 +132,6 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async AddCardList(e)
     {
-
         var t = [];
         for (let a = 0; a < e; a++) t.push(this.g0u());
         await Promise.all(t);
@@ -160,12 +139,10 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     async DestroyCardList(e)
     {
-
         var t = [];
         e = this.HandCardItemList.length - e;
         for (let a = e; a < this.HandCardItemList.length; a++)
         {
-
             var i = this.HandCardItemList[a];
             t.push(i.PlayRemoveSequence())
         }
@@ -175,44 +152,36 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase
     }
     RegisterBattleArea(a)
     {
-
         this.ParentArea = a
     }
     GetLayoutItem()
     {
-
         return this.Layout.RootUIComp
     }
     async RefreshHandCardNum(a)
     {
-
         const e = this.HandCardItemList.length;
         var t = new UiAsyncTask_1.UiAsyncTask("OpponentHandArea.RefreshHandCardNum", async () =>
         {
-
             a > e ? (await this.AddCardList(a - e), await TimerSystem_1.GameplayTimerSystem.Wait(WAIT_ADD_CARD_TIME), await this.PlayAddCardTween(a - e)) : await this.DestroyCardList(e - a), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "刷新Npc手牌", ["HandCardNum", a])
         });
         await this.RunAsyncTask(t)
     }
     async StartTimeDrawCard(a)
     {
-
         await this.Aiu(), await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME), await this.PlayStartTimeDrawCardTween(a)
     }
     async EndTimeDiscardCard(a)
     {
-
         await this.PlayEndTimeDiscardTween(a)
     }
     async BackToRecycle(a)
     {
-
         var e = this.ParentArea.ViewProxy.CardRecycle.GetRootItem();
         await this.PlayBackToRecycleTween(e, a)
     }
     async DiscardCard(a)
     {
-
         var e = this.ParentArea.ViewProxy.GetOpponentCardLibraryItem();
         await this.PlayDiscardCardTween(e, a)
     }

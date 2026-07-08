@@ -2,7 +2,6 @@
 var SceneItemInhalationComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, n)
 {
-
     var o;
     s = arguments.length;
     r = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemInhalationComponent = void 0;
@@ -26,10 +24,8 @@ EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneItemInhalationComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.Ear = void 0;
@@ -40,30 +36,25 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
         this.Zel = new Set;
         this.g_n = (t, e) =>
         {
-
             if (void 0 !== this.vtn && void 0 !== this.mBe && void 0 !== this.Ear && t !== this._ii)
             {
-
                 this._ii = t;
                 t = this.vtn.GetEntitiesInRangeLocal();
                 if (void 0 !== t)
                     for (var [, i] of t)
                     {
-
                         i = i.Entity;
-                        void 0 !== i && (this.zel(i) ? this.Zel.has(i) || (i.GetComponent(295).StartInhalation(this.Entity); this.Zel.add(i)) : this.Zel.has(i) && (i.GetComponent(295).StopInhalation(); this.Zel.delete(i)))
+                        void 0 !== i && (this.zel(i) ? this.Zel.has(i) || (i.GetComponent(299).StartInhalation(this.Entity); this.Zel.add(i)) : this.Zel.has(i) && (i.GetComponent(299).StopInhalation(); this.Zel.delete(i)))
                     }
             }
         }
     }
     OnInitData(t)
     {
-
         this.Lo = t.GetParam(SceneItemInhalationComponent_1)[0];
         var n = this.Lo.InhalationConfigs;
         for (let i = 0; i < n.length; i++)
         {
-
             var o = n[i];
             if (o.InhalationPerformance.Type !== IComponent_1.EInhalationPerformanceType.SceneItem) return !1;
             o = o.InhalationMatching.EntityMatch.SelfState;
@@ -75,52 +66,43 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
     }
     OnStart()
     {
-
-        return this.Ear = this.Entity.GetComponent(217);
-        this.vtn = this.Entity.GetComponent(93);
-        this.mBe = this.Entity.GetComponent(146);
+        return this.Ear = this.Entity.GetComponent(219);
+        this.vtn = this.Entity.GetComponent(94);
+        this.mBe = this.Entity.GetComponent(148);
         this._ii = this.mBe?.StateTagId, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), !0
     }
     OnActivate()
     {
-
         if (void 0 !== this.vtn && void 0 !== this.mBe && void 0 !== this.Ear)
         {
-
             var t = this.vtn.GetEntitiesInRangeLocal();
             if (void 0 !== t)
                 for (var [, e] of t)
                 {
-
                     e = e.Entity;
-                    void 0 !== e && this.zel(e) && (e.GetComponent(295).StartInhalation(this.Entity); this.Zel.add(e))
+                    void 0 !== e && this.zel(e) && (e.GetComponent(299).StartInhalation(this.Entity); this.Zel.add(e))
                 }
         }
     }
     OnEnd()
     {
-
         return this.vtn = void 0;
         this.mBe = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), !1
     }
     zel(t)
     {
-
-        var e = t.GetComponent(295);
+        var e = t.GetComponent(299);
         i = t.GetComponent(0)?.GetBaseInfo();
         n = e?.InhaledStrength;
         if (void 0 !== e && void 0 !== i && void 0 !== n && !e.IsHaling)
         {
-
             t = this.Jel.get(this._ii);
             if (void 0 !== t && 0 !== t.size)
                 for (const v of t)
                 {
-
                     var o = this.Lo.InhalationConfigs[v];
                     if (void 0 !== o)
                     {
-
                         var s = o.InhalationMatching.EntityMatch.EntityMatch;
                         if ((void 0 === s || (0, IUtil_1.isEntitiyMatch)(s, i.Category)) && !(n > o.InhalationMatching.InhalationStrength)) return !0
                     }
@@ -128,11 +110,9 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
             if (void 0 !== (t = this.Jel.get(-1)) && 0 !== t.size)
                 for (const a of t)
                 {
-
                     var r = this.Lo.InhalationConfigs[a];
                     if (void 0 !== r)
                     {
-
                         var h = r.InhalationMatching.EntityMatch.EntityMatch;
                         if ((void 0 === h || (0, IUtil_1.isEntitiyMatch)(h, i.Category)) && !(n > r.InhalationMatching.InhalationStrength)) return !0
                     }
@@ -141,6 +121,6 @@ let SceneItemInhalationComponent = SceneItemInhalationComponent_1 = class SceneI
         return !1
     }
 };
-SceneItemInhalationComponent = SceneItemInhalationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(296)], SceneItemInhalationComponent);
+SceneItemInhalationComponent = SceneItemInhalationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(300)], SceneItemInhalationComponent);
 exports.SceneItemInhalationComponent = SceneItemInhalationComponent;
 //# sourceMappingURL=SceneItemInhalationComponent.js.map

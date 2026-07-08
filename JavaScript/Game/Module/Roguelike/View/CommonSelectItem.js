@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonSelectItem = exports.CommonElementItem = void 0;
@@ -14,32 +13,26 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class CommonElementItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ZIt = 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture]]
     }
     Refresh(t, e, i)
     {
-
         this.Update(t);
         this.RefreshPanel()
     }
     Update(t)
     {
-
         this.ZIt = t
     }
     RefreshPanel()
     {
-
         var t;
         e = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(this.ZIt);
         e && (t = UE.Color.FromHex(e.ElementColor); this.GetSprite(0).SetColor(t); this.SetTextureByPath(e.Icon5; this.GetTexture(1)))
@@ -48,10 +41,8 @@ class CommonElementItem extends GridProxyAbstract_1.GridProxyAbstract
 exports.CommonElementItem = CommonElementItem;
 class CommonSelectItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RogueGainEntry = void 0;
         this.kao = void 0;
@@ -59,70 +50,57 @@ class CommonSelectItem extends GridProxyAbstract_1.GridProxyAbstract
         this.ClickCallBack = void 0;
         this.Fao = () =>
         {
-
             return new CommonElementItem
         };
         this.Vao = t =>
         {
-
             this.ClickCallBack?.(1 === t ? this : void 0)
         }
     }
     SetClickCallBack(t)
     {
-
         this.ClickCallBack = t
     }
     OnStart()
     {
-
         this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.Fao)
     }
     Refresh(t, e, i)
     {
-
         this.Update(t)
     }
     Update(t)
     {
-
         t.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.Proto_CommonBuff && (this.RogueGainEntry = t; this.Fq())
     }
     Fq()
     {
-
         var t = this.RogueGainEntry.GetSortElementInfoArrayByCount();
         t.length <= 0 || (this.kao = t[0]; t = new Array(this.kao.Count).fill(this.kao.ElementId); this.Sui?.RefreshByDataAsync(t).then(() =>
         {
-
             this.RefreshPanel()
         }))
     }
     SetToggleUnDetermined()
     {
-
         this.GetExtendToggle(5).SetToggleState(2)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIText], [5, UE.UIExtendToggle], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UIItem], [9, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.Vao]]
     }
     IsSelect()
     {
-
         return 1 === this.GetExtendToggle(5).GetToggleState()
     }
     RefreshPanel()
     {
-
         this.RogueGainEntry && (this.tkt(); this.Hao())
     }
     tkt()
     {
-
         this.GetItem(6).SetUIActive(this.RogueGainEntry.IsNew);
         var t;
         e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueBuffConfig(this.RogueGainEntry.ConfigId);
@@ -130,7 +108,6 @@ this.Vao]]
     }
     Hao()
     {
-
         var t = new Array(this.kao.Count).fill(this.kao.ElementId);
         this.Sui?.RefreshByDataAsync(t)
     }

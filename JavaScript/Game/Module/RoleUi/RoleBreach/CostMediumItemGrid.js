@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CostMediumItemGrid = void 0;
@@ -9,17 +8,13 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager");
 LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class CostMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnRefresh(t, e, o)
     {
-
         var r = t.ItemId;
         i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r);
         if (i)
         {
-
             var m = {
-
                 Type: 4
             };
             if (t.OnlyTextFlag) m.Type = 4;
@@ -29,7 +24,6 @@ class CostMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItem
             m.BottomText = t.Count.toString();
             else
             {
-
                 var d = t.SelectedCount;
                 s = t.Count;
                 let e = "Text_ItemEnoughText_Text";

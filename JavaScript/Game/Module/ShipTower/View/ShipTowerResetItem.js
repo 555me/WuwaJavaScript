@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerResetItem = void 0;
@@ -13,33 +12,27 @@ SmallItemGrid_1 = require("../../Common/SmallItemGrid/SmallItemGrid");
 ShipTowerDefine_1 = require("../ShipTowerDefine");
 class ShipTowerResetItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fDo = void 0;
         this.i8_ = void 0;
         this.Os_ = () =>
         {
-
             var e = this.i8_?.BuffData?.ItemId ?? 1;
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
         }
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.fDo = new SmallItemGrid_1.SmallItemGrid;
         this.fDo.Initialize(this.GetItem(0).GetOwner());
@@ -51,11 +44,9 @@ class ShipTowerResetItem extends UiPanelBase_1.UiPanelBase
     }
     UpdateData(e)
     {
-
         var i = (this.i8_ = e).BuffData?.ItemId ?? 1;
         i = (this.fDo.Apply(
         {
-
             Data: e,
             Type: 4,
             ItemConfigId: i

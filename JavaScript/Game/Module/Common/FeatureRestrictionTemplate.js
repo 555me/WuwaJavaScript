@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FeatureRestrictionTemplate = void 0;
@@ -9,10 +8,8 @@ const ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 class FeatureRestrictionTemplate
 {
-
     constructor(e; t = 0)
     {
-
         this.lNn = 0;
         this._Nn = 0;
         this.uNn = 2;
@@ -22,31 +19,25 @@ class FeatureRestrictionTemplate
     }
     mNn(e)
     {
-
         this.lNn = this.lNn | e
     }
     dNn(e, t)
     {
-
         return (e & t) === t
     }
     CNn()
     {
-
         let e = 0;
         return (ConfigManager_1.ConfigManager.CommonConfig?.GetPioneerFlag() || ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfPioneer()) && (e |= 8), e
     }
     gNn()
     {
-
         return 0
     }
     Check()
     {
-
         switch (this.cNn)
         {
-
             case 1:
                 return !0;
             case 2:
@@ -54,7 +45,6 @@ class FeatureRestrictionTemplate
         }
         switch (this.uNn)
         {
-
             case 0:
                 return this.dNn(this.CNn(); this.lNn);
             case 1:
@@ -67,7 +57,6 @@ class FeatureRestrictionTemplate
     }
     static get TemplateForPioneerClient()
     {
-
         var e;
         return FeatureRestrictionTemplate.fNn || ((e = new FeatureRestrictionTemplate(0)).mNn(8); FeatureRestrictionTemplate.fNn = e)
     }

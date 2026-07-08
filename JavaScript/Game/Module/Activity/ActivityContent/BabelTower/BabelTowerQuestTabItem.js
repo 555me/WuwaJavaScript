@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BabelTowerQuestTabItem = void 0;
@@ -13,52 +12,43 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 BabelTowerController_1 = require("./BabelTowerController");
 class BabelTowerQuestTabItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.vua = 0;
         this.OnClickToggleCallBack = void 0;
         this.kqe = () =>
         {
-
             this.OnClickToggleCallBack?.(this.GetExtendToggle(0); this.vua)
         };
         this.DMc = () =>
         {
-
             var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
             this.GetItem(2).SetUIActive(e.GetQuestTabRedDot(this.vua))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BabelTowerRefreshQuestState; this.DMc)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BabelTowerRefreshQuestState; this.DMc)
     }
     Refresh(e, t, r)
     {
-
-        this.vua = e;
-        e = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
-        this.GetItem(2).SetUIActive(e.GetQuestTabRedDot(this.vua)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BabelTowerTaskType_" + this.vua)
+        var e = 4 + (this.vua = e);
+        i = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
+        this.GetItem(2).SetUIActive(i.GetQuestTabRedDot(this.vua)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BabelTowerTaskType_" + e)
     }
     SelectToggle()
     {
-
         this.GetExtendToggle(0).SetToggleState(1, !1);
         this.OnClickToggleCallBack?.(this.GetExtendToggle(0); this.vua)
     }

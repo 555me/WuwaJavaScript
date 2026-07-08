@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymEntranceView = void 0;
@@ -22,10 +21,8 @@ LordGymController_1 = require("../LordGymController");
 LordGymItem_1 = require("./LordGymItem");
 class LordGymEntranceView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jSi = 0;
         this.WSi = void 0;
@@ -37,46 +34,37 @@ class LordGymEntranceView extends UiViewBase_1.UiViewBase
         this.T8e = void 0;
         this.YSi = () =>
         {
-
             return new LordGymItem_1.LordGymItem(this.JSi; this.zSi)
         };
         this.rOe = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.xli = () =>
         {
-
             UiManager_1.UiManager.CloseView(this.Info.Name)
         };
         this.ZSi = () =>
         {
-
             0 < this.t5e && HelpController_1.HelpController.OpenHelpById(this.t5e)
         };
         this.eyi = () =>
         {
-
             LordGymController_1.LordGymController.IsInEntranceEntity() && LordGymController_1.LordGymController.LordGymBeginRequest(this.KSi).then(e =>
             {
-
                 e && this.CloseMe()
             })
         };
         this.tyi = () =>
         {
-
             UiManager_1.UiManager.OpenView("LordGymChallengeRecordView"; this.jSi)
         };
         this.iyi = () =>
         {
-
             ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, PayShopDefine_1.LORD_GYM_TAB_INDEX)
         };
         this.JSi = e =>
         {
-
             this.KSi = e;
             var i = this.$Si?.GetGenericLayout();
             t = i?.GetLayoutItemByKey(this.KSi);
@@ -86,7 +74,6 @@ class LordGymEntranceView extends UiViewBase_1.UiViewBase
             const s = ModelManager_1.ModelManager.LordGymModel?.GetLordGymIsFinish(this.KSi);
             this.T8e.RefreshByDataAsync(r).finally(() =>
             {
-
                 for (const e of this.T8e.GetScrollItemList()) e.SetReceivedVisible(s)
             }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.PlayDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.GymTitle);
             var r = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(this.KSi);
@@ -102,7 +89,6 @@ class LordGymEntranceView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, ue_1.UIText], [1, ue_1.UIButtonComponent], [2, ue_1.UIScrollViewWithScrollbarComponent], [3, ue_1.UIItem], [4, ue_1.UIItem], [5, ue_1.UIText], [6, ue_1.UIText], [7, ue_1.UITexture], [8, ue_1.UITexture], [9, ue_1.UITexture], [10, ue_1.UIButtonComponent], [11, ue_1.UIItem], [12, ue_1.UIItem], [13, ue_1.UIText], [14, ue_1.UIText], [15, ue_1.UIText], [16, ue_1.UIScrollViewWithScrollbarComponent], [17, ue_1.UIItem], [18, ue_1.UIButtonComponent], [19, ue_1.UIButtonComponent], [21, ue_1.UIText], [20, ue_1.UIItem], [22, ue_1.UIText], [23, ue_1.UIButtonComponent], [24, ue_1.UIText], [25, ue_1.UIItem]];
         this.BtnBindInfo = [[1;
 this.xli], [10;
@@ -113,7 +99,6 @@ this.iyi]]
     }
     async ryi()
     {
-
         this.$Si = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.YSi);
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(16); this.rOe);
         this.jSi = this.OpenParam;
@@ -123,17 +108,14 @@ this.jSi])
     }
     async OnBeforeStartAsync()
     {
-
         await this.ryi()
     }
     OnAfterShow()
     {
-
         LordGymController_1.LordGymController.IsInEntranceEntity() || this.CloseMe()
     }
     OnStart()
     {
-
         var e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.WSi[0]).MonsterList[0];
         e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceName(this.jSi)), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterBigIcon(e));
         this.SetTextureByPath(e; this.GetTexture(9)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "SpecialRule"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "FirstPassReward");
@@ -141,11 +123,9 @@ this.jSi])
     }
     nyi()
     {
-
         this.XSi = this.WSi[0];
         this.WSi.forEach(e =>
         {
-
             ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(e) && ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(e) && e >= this.XSi && (this.XSi = e)
         });
         var e = this.$Si?.GetGenericLayout();
@@ -155,7 +135,6 @@ this.jSi])
     }
     OnBeforeDestroy()
     {
-
         this.$Si = void 0;
         this.T8e = void 0
     }

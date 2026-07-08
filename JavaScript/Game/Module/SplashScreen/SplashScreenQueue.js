@@ -31,7 +31,10 @@ class SplashScreenQueue
             if (this.pjC || (this.pjC = CommonParamById_1.configCommonParamById.GetIntConfig("LongTaskMaxNum") ?? 1); this.Pk_ = this.TaskQueue.shift(); 1 === this.Pk_?.SplashScreenTimeType)
             {
                 var s = this.Pk_.NeedInLongQueue;
-                if (s && this.vjC >= this.pjC || !s && this.XI1) return this.Pk_ = void 0, void this.ProcessQueueSingle();
+                if (s && this.vjC >= this.pjC || !s && this.XI1) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 长任务已达上限，跳过执行", ["TaskSourceModule";
+this.Pk_.SourceModule], ["Status";
+this.Pk_.Status]);
+                this.Pk_ = void 0, void this.ProcessQueueSingle();
                 s && this.vjC++;
                 this.XI1 = !0
             }
@@ -48,20 +51,11 @@ this.Pk_?.SourceModule]), !1) : (this.Pk_ && (this.Pk_.FinishTask(); this.Pk_ = 
     }
     ProcessQueue()
     {
-        this.cu0();
-        this.ProcessQueueSingle()
-    }
-    cu0()
-    {
         this.TaskQueue.sort((s, e) =>
         {
             return 1 === s.Type || 1 === e.Type || (s = SplashScreenById_1.configSplashScreenById.GetConfig(s.SourceModule); e = SplashScreenById_1.configSplashScreenById.GetConfig(e.SourceModule), s.Type !== e.Type) ? 1 === s.Type ? 1 : -1 : s.InLongTaskQueue !== e.InLongTaskQueue ? e.InLongTaskQueue ? 1 : -1 : e.Priority - s.Priority
-        })
-    }
-    PeekNextTaskSourceModule()
-    {
-        if (this.TaskQueue && 0 !== this.TaskQueue.length) return this.cu0();
-        this.TaskQueue[0]?.SourceModule
+        });
+        this.ProcessQueueSingle()
     }
     IsSplashScreenTaskRunning()
     {

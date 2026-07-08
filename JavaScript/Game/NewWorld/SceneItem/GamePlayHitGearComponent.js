@@ -2,7 +2,6 @@
 var GamePlayHitGearComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var n;
     s = arguments.length;
     r = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GamePlayHitGearComponent = void 0;
@@ -48,20 +46,16 @@ hitBulletTypeToIntEnum = new Map(Object.entries(IComponent_1.EHitBulletType).map
 SCENE_ITEM_PART_HIT_BATCH_REQUEST_MAX_NUM = 10;
 class EntityCondition
 {
-
     constructor(t)
     {
-
         this.PbDataId = t;
         this.TagListeners = new Map
     }
 }
 let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGearComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.Jun = void 0;
@@ -94,40 +88,33 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
         this.m5i = 0;
         this.dPl = () =>
         {
-
             this.Gce?.RemoveStopMoveCallback(this.dPl);
             this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent OnInitialSimpleMoveStopCallback");
             this.Hte?.CreatureData.GetRemoveState() || (this.ocn || (EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln); this.ocn = !0); this.hPl = !0; this.CPl())
         };
         this.gPl = (t, e) =>
         {
-
             this.pPl();
             this.fPl()
         };
         this.CPl = () =>
         {
-
             var t;
             this.Hte?.CreatureData.GetRemoveState() || this.hPl && ((t = this.vPl()) && !this.Gce?.IsSplineMoving() ? this.BDe() : !t && this.Gce?.IsSplineMoving() && this.qDe())
         };
         this.Zln = t =>
         {
-
             if (this.lcn(t) && 0 !== t.DamageId)
             {
-
-                var e = this.Entity.GetComponent(146);
+                var e = this.Entity.GetComponent(148);
                 if (!e.IsInState(3))
                     if (this.Etd(t))
                     {
-
                         this._pn?.CollectSampleAndSend(!0);
                         var i, o;
                         n = new Array;
                         switch (this.Lo.HitLogicType.Type)
                         {
-
                             case IComponent_1.EHitLogicType.ChangeTargetState:
                                 for (const s of this.Lo.HitLogicType.TargetBulletHitConfigs) SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(s.HitBullets, t; this.Entity) && LevelGeneralController_1.LevelGeneralController.CheckConditionNew(s.Conditions; this.Entity.GetComponent(1)?.Owner, LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)) && (i = hitBulletTypeToIntEnum.get(s.HitBullets.Type)) && n.push(i);
                                 break;
@@ -140,21 +127,17 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
         };
         this.lcn = t =>
         {
-
             return !ModelManager_1.ModelManager.GameModeModel.IsMulti || !!t.Attacker?.Valid && t.Attacker.GetComponent(3).IsAutonomousProxy
         }
     }
     OnInitData(t)
     {
-
         var e = t.GetParam(GamePlayHitGearComponent_1)[0];
         if (this.Lo = e; this.icn = !!e.Patrol; this.icn ? (this.zun = e.Patrol?.SplineEntityId; this.ecn = e.Patrol?.IsCircle; this.tcn = e.Patrol?.IsLookDir) : (this.zun = void 0; this.ecn = void 0; this.tcn = void 0); this.ocn = !1; this.rcn = e.HitCd || MIN_HIT_CD; this.ncn = 0, e.HitBullet)
         {
-
             var i;
             switch (e.HitBullet.Type)
             {
-
                 case IComponent_1.EHitBulletType.OnlyDropAttack:
                     this.scn = 1994027462;
                     break;
@@ -167,15 +150,13 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
                 case IComponent_1.EHitBulletType.FixedBulletId:
             }
         }
-        this.Entity.GetComponent(134).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange);
+        this.Entity.GetComponent(136).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange);
         t = this.Lo?.Patrol?.StateConditions;
         if (t && 0 < t.length)
         {
-
             this._Pl = new Map;
             for (const n of t)
             {
-
                 let t = this._Pl.get(n.EntityId);
                 t || (t = new EntityCondition(n.EntityId); this._Pl.set(n.EntityId, t));
                 var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(n.State);
@@ -188,11 +169,9 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
     }
     OnStart()
     {
-
-        if (this.Hte = this.Entity.GetComponent(217), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
-        if (this.Jun = this.Entity.GetComponent(167); this.Jun.RegisterComponent(this; this.Lo); this._pn = this.Entity.GetComponent(74); this.Gce = this.Entity.GetComponent(141); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent OnStart默认关闭"); this.icn && this.zun)
+        if (this.Hte = this.Entity.GetComponent(219), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
+        if (this.Jun = this.Entity.GetComponent(169); this.Jun.RegisterComponent(this; this.Lo); this._pn = this.Entity.GetComponent(75); this.Gce = this.Entity.GetComponent(143); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent OnStart默认关闭"); this.icn && this.zun)
         {
-
             var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.zun);
             if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[GamePlayHitGearComponent.OnStart] 无法找到Spline Entity", ["SplineEntityId";
 this.zun]), !1;
@@ -214,33 +193,26 @@ this.zun]), !1;
     }
     fPl()
     {
-
         if (this._Pl && !(this._Pl.size <= 0))
         {
-
             let t = !1;
             for (var [e] of this._Pl)
                 if (!ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.IsInit)
                 {
-
                     t = !0;
                     break
                 } if (t) this.uPl || (this.uPl = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("GamePlayHitGearComponent.TryRegisterMoveCondition", Array.from(this._Pl.keys()); t =>
             {
-
                 t ? (this.uPl = void 0; this.fPl()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[GamePlayHitGearComponent.RegisterMoveCondition] WaitEntity失败")
             }, -1, !1, !1));
             else
             {
-
                 for (var [i, o] of this._Pl)
                 {
-
                     var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
-                    n = i.Entity?.GetComponent(220);
+                    n = i.Entity?.GetComponent(222);
                     if (n)
                     {
-
                         for (var [s, r] of o.TagListeners) r || (r = n.ListenForTagAddOrRemove(s; this.CPl)) && o.TagListeners.set(s, r);
                         EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.RemoveEntity; this.gPl) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, i, EventDefine_1.EEventName.RemoveEntity; this.gPl)
                     }
@@ -253,11 +225,9 @@ this.Entity.Id], ["ConditionEntityPbDataId", i.PbDataId])
     }
     pPl()
     {
-
         if (this._Pl && !(this._Pl.size <= 0))
             for (var [t, e] of this._Pl)
             {
-
                 for (var [i, o] of e.TagListeners) o && o.EndTask(), e.TagListeners.set(i, void 0);
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
                 t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.gPl) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.gPl)
@@ -265,10 +235,8 @@ this.Entity.Id], ["ConditionEntityPbDataId", i.PbDataId])
     }
     BDe()
     {
-
         if (!this.cPl)
         {
-
             var t = [];
             e = [];
             for (const i of this.Zun.Points) t.push(i.MoveSpeed), e.push(i.StayTime ?? 0);
@@ -281,19 +249,16 @@ this.cPl]); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent StartP
     }
     qDe()
     {
-
         this.Gce?.IsSplineMoving() && (this.cEn = this.Gce.GetDistanceAloneSpline(); this.Gce.StopMove(); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent StopPatrol"))
     }
     OnEnd()
     {
-
         return this.icn && this.zun && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.zun; this.Entity.GetComponent(0).GetPbDataId()), EventSystem_1.EventSystem.HasWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln) && EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln);
         this.pPl();
         this.Jun = void 0, Info_1.Info.EnableForceTick || ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this), !0
     }
     Etd(t)
     {
-
         var e;
         i = this.rcn * THOUSAND;
         o = TimeUtil_1.TimeUtil.GetServerTimeStamp();
@@ -301,11 +266,9 @@ this.cPl]); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent StartP
     }
     Itd(t, e)
     {
-
         var i;
         this.ytd && (TimerSystem_1.TimerSystem.Next(() =>
         {
-
             this.Std && this.Mtd ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 79, "打击机关部位命中合并请求(结束)", ["FrontFrameHitPartBuffer";
 this.Std]); this.Ttd(t, e; this.Std); this.Std.length = 0, [this.Std;
 this.Mtd] = [this.Mtd;
@@ -318,15 +281,12 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame
     }
     Ttd(t, e; i = void 0)
     {
-
         LevelGamePlayController_1.LevelGamePlayController.ShootTargetHitGearStateChangeRequest(this.Entity.Id, e, t.BulletId, i; t =>
         {
-
             if (t)
                 if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearFinished) Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关已完成");
                 else
                 {
-
                     if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22388) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关不存在")
                 }
@@ -334,13 +294,11 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame
     }
     IsCanBeManipulateLock()
     {
-
-        var t = this.Entity.GetComponent(211);
+        var t = this.Entity.GetComponent(213);
         return -1590436469 === this.scn && t.HasTag(-3775711)
     }
     GetHitPoint()
     {
-
         var t = Vector_1.Vector.Create(this.acn);
         e = Vector_1.Vector.Create();
         i = Vector_1.Vector.Create();
@@ -351,14 +309,12 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame
     }
     vPl()
     {
-
         if (this._Pl && !(this._Pl.size <= 0))
             for (var [t, e] of this._Pl)
             {
-
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
                 if (!t?.Valid) return !1;
-                t = t.Entity?.GetComponent(220);
+                t = t.Entity?.GetComponent(222);
                 if (!t) return !1;
                 if (!t.HasAnyTag(e.TagListeners.keys())) return !1
             }
@@ -366,10 +322,9 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame
     }
     GetHitPartActions(t)
     {
-
         if (this.vtd && this.Lo) return this.Lo.HitLogicType.PartHitConfig[t].Actions
     }
 };
-GamePlayHitGearComponent = GamePlayHitGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(153)], GamePlayHitGearComponent);
+GamePlayHitGearComponent = GamePlayHitGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(155)], GamePlayHitGearComponent);
 exports.GamePlayHitGearComponent = GamePlayHitGearComponent;
 //# sourceMappingURL=GamePlayHitGearComponent.js.map

@@ -2,7 +2,6 @@
 var SafetyLocationComponent_1;
 __decorate = this && this.__decorate || function (t, e, n, o)
 {
-
     var i;
     r = arguments.length;
     s = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, n) : o;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SafetyLocationComponent = void 0;
@@ -24,39 +22,33 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 Global_1 = require("../../../../Global");
 let SafetyLocationComponent = SafetyLocationComponent_1 = class SafetyLocationComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.R0n = void 0;
         this.Rya = !1;
         this.Aya = t =>
         {
-
             this.Rya = t;
-            var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(107);
+            var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(108);
             e && (t ? e.AddSafetyLocationConfig(this.Entity; this.R0n) : e.RemoveSafetyLocationConfig(this.Entity))
         }
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SafetyLocationComponent_1)[0];
         return this.R0n = t, !0
     }
     OnStart()
     {
-
         return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Aya), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Aya);
         this.Rya && this.Aya(!1), !0
     }
 };
-SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(282)], SafetyLocationComponent);
+SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(285)], SafetyLocationComponent);
 exports.SafetyLocationComponent = SafetyLocationComponent;
 //# sourceMappingURL=SafetyLocationComponent.js.map

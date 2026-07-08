@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TeamChatRoomBase = void 0;
@@ -11,16 +10,13 @@ ChatContentData_1 = require("./ChatContentData");
 ChatRoom_1 = require("./ChatRoom");
 class TeamChatRoomBase extends ChatRoom_1.ChatRoom
 {
-
     AddHistoryChatContent(t)
     {
-
         this.EarliestHistoryContentUniqueId = "";
         var o = [];
         let a = void 0;
         for (const n of t)
         {
-
             var i = n.SenderPlayerId;
             s = n.Content;
             r = n.ChatContentType;

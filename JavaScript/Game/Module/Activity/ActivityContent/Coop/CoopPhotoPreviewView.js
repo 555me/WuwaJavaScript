@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CoopPhotoPreviewView = void 0;
@@ -15,10 +14,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 CoopDefines_1 = require("./CoopDefines");
 class CoopPhotoPreviewView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.Wim = void 0;
@@ -27,31 +24,26 @@ class CoopPhotoPreviewView extends UiViewBase_1.UiViewBase
         this.lqe = void 0;
         this.lPe = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIText]]
     }
     OnBeforeCreate()
     {
-
         this.Wim = this.OpenParam.ActivityData;
         this.dFe = this.OpenParam.RoleId;
         this.$U = this.Wim?.GetRoleMaxLevelTimeStamp(this.dFe) ?? 0
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.lqe.SetCloseCallBack(this.lPe)
     }
     OnBeforeShow()
     {
-
         var e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopRoleConfigByRoleId(this.dFe);
         e = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? e?.BigPhotoPathM ?? "" : e?.BigPhotoPathF ?? "";
         e = (e && this.SetTextureByPath(e; this.GetTexture(1)), TimeUtil_1.TimeUtil.GetDataFromTimeStamp(this.$U));

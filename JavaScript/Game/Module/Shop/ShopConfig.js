@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShopConfig = void 0;
@@ -14,32 +13,26 @@ ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 class ShopConfig extends ConfigBase_1.ConfigBase
 {
-
     GetTextConfig(e)
     {
-
         return ConfigManager_1.ConfigManager.TextConfig.GetTextById(e)
     }
     GetShopName(e)
     {
-
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
     GetShopInfoConfig(e)
     {
-
         var o = ShopInfoById_1.configShopInfoById.GetConfig(e);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 18, "查表ShopInfo错误", ["Id", e]), o
     }
     GetFixedShopList(e)
     {
-
         var o = ShopFixedByShopId_1.configShopFixedByShopId.GetConfigList(e);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 18, "表ShopFixed配置找不到", ["ShopId", e]), o
     }
     GetShopFixedInfoByItemId(e, o)
     {
-
         var r = ShopFixedByShopIdAndId_1.configShopFixedByShopIdAndId.GetConfig(e, o);
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 18, "表ShopFixed配置找不到", ["ShopId", e], ["Id", o]), r
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionRefreshRule = exports.unionToUnionRefreshRule = exports.UnionRefreshRule = void 0;
@@ -12,10 +11,8 @@ var UnionRefreshRule;
 
 function unionToUnionRefreshRule(e, r)
 {
-
     switch (UnionRefreshRule[e])
     {
-
         case "NONE":
             return;
         case "CdRefreshRule":
@@ -31,10 +28,8 @@ function unionToUnionRefreshRule(e, r)
 
 function unionListToUnionRefreshRule(e, r, n)
 {
-
     switch (UnionRefreshRule[e])
     {
-
         case "NONE":
             return;
         case "CdRefreshRule":
@@ -48,7 +43,6 @@ function unionListToUnionRefreshRule(e, r, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CdRefreshRule = 1] = "CdRefreshRule";
     e[e.FixedDateTimeRefreshRule = 2] = "FixedDateTimeRefreshRule";

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var o;
     n = arguments.length;
     r = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MonsterBehaviorComponent = void 0;
@@ -35,10 +33,8 @@ MONSTER_ENTER_WUYINQU_EFFCT = "/Game/Aki/Effect/DataAsset/Niagara/Common/Wuyinqu
 ELITE_MONSTER_ENTER_WUYINQU_EFFCT = "/Game/Aki/Effect/DataAsset/Niagara/Common/Wuyinqu/DA_Fx_Wuyinqu_Elite_Origin.DA_Fx_Wuyinqu_Elite_Origin";
 let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.Xte = void 0;
@@ -51,26 +47,21 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
         this.K1_ = !1;
         this.Kqr = (t, e) =>
         {
-
             var i;
             e !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte.HasTag(-1714966381) || (e = this.Hte.ActorLocationProxy, (i = Protocol_1.Aki.Protocol.Ve_.create()).l8n = e, CombatMessage_1.CombatNet.Send(27582; this.Entity, i))
         };
         this.qtn = () =>
         {
-
             ModelManager_1.ModelManager.GameModeModel.IsMulti || this.tVr.SetEnableMovementSync(!1, "MonsterBehaviorComponent LeaveFight")
         };
         this.Ntn = (t, e) =>
         {
-
             !e || ModelManager_1.ModelManager.GameModeModel.IsMulti || this.tVr.SetEnableMovementSync(!0, "MonsterBehaviorComponent InFight")
         };
         this.E7a = (t, e) =>
         {
-
             if (e)
             {
-
                 var i, s;
                 e = this.Entity?.GetComponent(3)?.SkeletalMesh;
                 e && ((i = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(this.Entity.Id)).SkeletalMeshComp = e; s = this.Llt ? MONSTER_ENTER_WUYINQU_EFFCT : ELITE_MONSTER_ENTER_WUYINQU_EFFCT; this.y7a = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e.D_GetSocketTransform(new UE.FName("Root")), s, "MonsterBehaviorComponent.DisableTag exist", i));
@@ -78,11 +69,9 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
             }
             else if (0 !== this.y7a && (EffectSystem_1.EffectSystem.StopEffectById(this.y7a, "MonsterBehaviorComponent.DisableTag do not exist", !1); this.y7a = 0); this.Entity.Enable(this.Rne, "MonsterBehaviorComponent.DisableTag do not exist"), !this.Llt)
             {
-
                 const o = this.Hte?.Actor?.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass());
                 o && (o.SetVisibility(!1), TimerSystem_1.TimerSystem.Delay(() =>
                 {
-
                     o.SetVisibility(!0)
                 }, 100))
             }
@@ -90,10 +79,9 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
     }
     OnStart()
     {
-
         this.Hte = this.Entity.CheckGetComponent(3);
-        this.Xte = this.Entity.CheckGetComponent(220);
-        this.tVr = this.Entity.CheckGetComponent(75), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiTaskWanderForResetEnd; this.qtn);
+        this.Xte = this.Entity.CheckGetComponent(222);
+        this.tVr = this.Entity.CheckGetComponent(76), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiTaskWanderForResetEnd; this.qtn);
         this.N1t = this.Xte.ListenForTagAddOrRemove(1996802261; this.Ntn);
         this.S7a = this.Xte.ListenForTagAddOrRemove(1681491134; this.E7a);
         var t = this.Entity?.GetComponent(0);
@@ -102,25 +90,22 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
     }
     OnActivate()
     {
-
-        var t = !!this.Entity.GetComponent(238);
+        var t = !!this.Entity.GetComponent(240);
         ModelManager_1.ModelManager.GameModeModel.IsMulti || t || this.tVr?.SetEnableMovementSync(!1, "MonsterBehaviorComponent OnActivate");
         this.K1_ && (MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.Hte.CreatureData.GetInitLocation()); this.Hte.Actor.KuroSetMovementMode(
         {
-
             Mode: 5,
             Context: "怪物固定位置"
-        }); this.Hte.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "怪物固定位置", !1); this.Entity.GetComponent(126)?.Disable("怪物固定位置"))
+        }); this.Hte.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "怪物固定位置", !1); this.Entity.GetComponent(128)?.Disable("怪物固定位置"))
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.Kqr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiTaskWanderForResetEnd; this.qtn);
         this.N1t && this.N1t.EndTask();
         this.N1t = void 0;
         this.S7a && (this.S7a.EndTask(); this.S7a = void 0), 0 !== this.y7a && (EffectSystem_1.EffectSystem.StopEffectById(this.y7a, "MonsterBehaviorComponent.OnEnd", !0); this.y7a = 0), !0
     }
 };
-MonsterBehaviorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(98)], MonsterBehaviorComponent);
+MonsterBehaviorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(99)], MonsterBehaviorComponent);
 exports.MonsterBehaviorComponent = MonsterBehaviorComponent;
 //# sourceMappingURL=MonsterBehaviorComponent.js.map

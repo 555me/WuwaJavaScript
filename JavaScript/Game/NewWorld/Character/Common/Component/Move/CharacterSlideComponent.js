@@ -2,7 +2,6 @@
 var CharacterSlideComponent_1;
 __decorate = this && this.__decorate || function (t, i, s, h)
 {
-
     var e;
     r = arguments.length;
     a = r < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, s, h)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterSlideComponent = void 0;
@@ -55,10 +53,8 @@ DEFAULT_SKI_MIN_SPEED = 20;
 ENTER_SKI_BUFFER_TIME = 300;
 class SkiParams
 {
-
     constructor(t)
     {
-
         this.InitSpeed = 700;
         this.BaseAccForSpeedUp = 300;
         this.BaseAccForSpeedDown = 300;
@@ -91,10 +87,8 @@ class SkiParams
 }
 let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.Gce = void 0;
@@ -138,26 +132,22 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         this.Sbd = !1;
         this.hUe = (t, i) =>
         {
-
             i !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && (this.Gce.CharacterMovement.FallingLateralFriction = 0);
             i === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && (this.o2n.DeepCopy(this.Hte.ActorForwardProxy); this.Gce.ResetTurnRate(); this.r2n.Equality(Vector_1.Vector.ZeroVectorProxy) || (this.Lz.DeepCopy(this.r2n); this.EJr.Multiply(this.Lz.DotProduct(this.EJr); this.Tz); this.Lz.Subtraction(this.Tz; this.Tz); i = Math.min(this.Tz.Size(), DEFAULT_SKI_MAX_SPEED); this.Lz.DeepCopy(this.Hte.ActorForwardProxy); this.EJr.Multiply(this.Lz.DotProduct(this.EJr); this.fHo); this.Lz.Subtraction(this.fHo; this.fHo); this.fHo.Normalize() || this.fHo.DeepCopy(this.Hte.ActorForwardProxy); this.fHo.MultiplyEqual(i); this.Gce.SetForceSpeed(this.fHo); this.r2n.Reset()))
         };
         this.SJr = !1;
         this.yJr = t =>
         {
-
             this.N8a && (this.Hte.ActorForwardProxy.Multiply(this.pJr.InitSpeed; this.Lz); this.Gce.SetForceSpeed(this.Lz); this.N8a = !1);
             this.n2n(t; this.o2n);
             this.s2n(this.Lz);
             var i = UE.KuroMovementBPLibrary.KuroSki(t; this.Gce.CharacterMovement; this.GroundNormal.ToUeVectorOld(); this.o2n.ToUeVectorOld(); this.Lz.ToUeVectorOld(); this.pJr.IgnoreStepHeight, void 0);
             i && (this.IJr() ? (this.Hte?.Actor.KuroSetMovementMode(
             {
-
                 Mode: 1,
                 Context: "[CharacterSlideComponent.OnMoveSki] Walking"
             }); this.I5r.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)) : this.Hte?.Actor.KuroSetMovementMode(
             {
-
                 Mode: 3,
                 Context: "[CharacterSlideComponent.OnMoveSki] Falling"
             }); this.SJr = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 50, "滑雪中断", ["Type", i]);
@@ -165,14 +155,12 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         };
         this.TJr = s =>
         {
-
             var h = CharacterSlideComponent_1.SlideConfig;
             e = (this.fHo.DeepCopy(this.Hte.InputDirectProxy); this.fHo);
             let t = !1;
             if (e.Normalize())
                 if (t = h.Ski; this.Lz.DeepCopy(this.SlideForward); this.Gce.GravityDirect.CrossProduct(this.Lz; this.Tz); this.Tz.CrossProduct(this.Lz; this.lJr); this.lJr.Normalize())
                 {
-
                     let t = !0;
                     h.Ski && (this.Lz.DeepCopy(this.SlideForward), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.Lz); this.Lz.Normalize(); a = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityAbsForActor(this.Hte; this.Lz, e); t = a < SKI_BRAKE_ANGLE_THRESHOLD) && (this.Lz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.Lz); this.Lz.Normalize() || this.lJr.UnaryNegation(this.Lz); a = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Lz; this.Hte.InputDirectProxy), Math.abs(a) > SKI_MAX_INPUT_ANGLE) && (this.Gce.GravityDirect.CrossProduct(this.Lz; this.Tz); a = Math.sign(a) * SKI_MAX_INPUT_ANGLE * MathUtils_1.MathUtils.DegToRad; this.Lz.MultiplyEqual(Math.cos(a)); this.Tz.MultiplyEqual(Math.sin(a)); this.Lz.Addition(this.Tz, e));
                     var r;
@@ -193,45 +181,37 @@ this.Lz]);
             n = this.gJr ? (i = 0; o = 0; _ = this.gJr.LimitSpeed) : (i = this.dJr; o = h.SlideFriction, t ? (_ = h.SkiMaxSpHor, h.SkiMaxSpVer) : (_ = h.MaxSlideHorizontalSeed, -1));
             this.Gce.CharacterMovement.KuroSlide(s, i, o; this._Jr === LEAVE_SLIDE_TIME ? this.Lz.ToUeVectorOld() : Vector_1.Vector.ZeroVector, _; this.GroundNormal.ToUeVectorOld(), n, CharacterSlideComponent_1.SpeedReduceCurve) ? this._Jr = LEAVE_SLIDE_TIME : this.Gce.CharacterMovement.Kuro_GetBlockActorWhenMove() ? (this.Hte?.Actor.KuroSetMovementMode(
             {
-
                 Mode: 1,
                 Context: "[CharacterSlideComponent.OnMoveSlide] Walking"
             }); this.SJr = !0) : (this._Jr -= s; this._Jr < 0 && this.LJr() && (this.Hte?.Actor.KuroSetMovementMode(
             {
-
                 Mode: 3,
                 Context: "[CharacterSlideComponent.OnMoveSlide] Falling"
             }); this.SJr = !0))
         };
         this.DJr = (t, i) =>
         {
-
             i || (i = t.GetComponent(39); this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && i.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki) || (this._Jr = i._Jr; this.SlideForward.DeepCopy(i.SlideForward); this.mJr = i.mJr; this.dJr = i.dJr; this.SlideSwitchThisFrame = i.SlideSwitchThisFrame; this.StandMode = i.StandMode; this.LastAngleOffset = i.LastAngleOffset; this.pJr = i.pJr; this.gJr = i.gJr; this.fJr = i.fJr)
         };
         this.txn = (t, i) =>
         {
-
             i || (this.CJr && this.Gce.StopAddMove(this.CJr); this.Gce.ResetTurnRate(); this.Lie.RemoveTagAddOrRemoveListener(378770267; this.txn))
         }
     }
     static get SlideConfig()
     {
-
         return this.SlideConfigInternal || this.SetSlideConfig(0);
         this.SlideConfigInternal
     }
     static SetSlideConfig(t)
     {
-
         if (this.SlideConfigInternal?.Id !== t.toString())
         {
-
             this.SlideConfigInternal = SlideById_1.configSlideById.GetConfig(t.toString());
             var i, s;
             h = new Array;
             for ([i, s] of this.SlideConfigInternal.FallingLateralFrictions)
             {
-
                 var e = Math.cos(i * MathUtils_1.MathUtils.DegToRad);
                 e = [e * e * e, e * e, e, 1, s];
                 h.push(e)
@@ -241,7 +221,6 @@ this.Lz]);
                 for (let i = 0; i < s;
                     ++i)
                 {
-
                     var r = h[i][s] / h[s][s];
                     for (let t = 0; t < h[s].length;
                         ++t) h[i][t] -= h[s][t] * r
@@ -249,11 +228,9 @@ this.Lz]);
             for (let s = 0; s < h.length;
                 ++s)
             {
-
                 for (let i = s + 1; i < h.length;
                     ++i)
                 {
-
                     var a = h[i][s] / h[s][s];
                     for (let t = 0; t < h[s].length;
                         ++t) h[i][t] -= h[s][t] * a
@@ -262,14 +239,12 @@ this.Lz]);
             }
             this.SlideConfigInternal.SpeedReduceCurve ? ResourceSystem_1.ResourceSystem.LoadAsync(this.SlideConfigInternal.SpeedReduceCurve, UE.CurveFloat; t =>
             {
-
                 this.SpeedReduceCurve = t
             }) : this.SpeedReduceCurve = void 0
         }
     }
     static GetSlideFallingFriction(t)
     {
-
         this.SlideConfigInternal || this.SetSlideConfig(0);
         let i = 0;
         for (const s of this.SlideFallingCoefficientArray) i = i * t + s;
@@ -277,18 +252,15 @@ this.Lz]);
     }
     static get JumpAddMoveCurve()
     {
-
         return this.RJr || (this.RJr = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SLIDE_JUMP_ADD_MOVE_CURVE, UE.CurveFloat));
         this.RJr
     }
     static get Dependencies()
     {
-
-        return [3, 191, 188]
+        return [3, 193, 190]
     }
     s2n(t)
     {
-
         let i = this.pJr.BaseAccForSpeedUp;
         s = this.pJr.BaseTargetSpeed;
         var h = this.Hte.MoveComp.GravityUp;
@@ -303,7 +275,6 @@ this.Lz]);
     }
     n2n(t, i)
     {
-
         var s = this.Lz;
         h = this.Tz;
         e = this.fHo;
@@ -311,7 +282,7 @@ this.Lz]);
         a = this.pJr.TurnSpeed;
         let o = -DEFAULT_SKI_MAX_TURN_ANGLE;
         _ = DEFAULT_SKI_MAX_TURN_ANGLE;
-        var n = this.Entity.GetComponent(120);
+        var n = this.Entity.GetComponent(122);
         n = (s.DeepCopy(this.Hte.ActorForwardProxy), n?.Active && (o = n.MinTurnAngle; _ = n.MaxTurnAngle, s.DeepCopy(n.SplineDirection)), Vector_1.Vector.DotProduct(s; this.SlideForward));
         l = (this.SlideForward.Multiply(n; this.vHo), s.SubtractionEqual(this.vHo), s.Normalize(); this.SlideForward.CrossProduct(s, e), e.Normalize() || e.DeepCopy(this.Hte.ActorRightProxy), h.DeepCopy(this.Hte.InputDirectProxy), h.Normalize() ? e.Multiply(e.DotProduct(h), h) : h.Reset(), h.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "滑雪输入中有NaN", ["Input", h]), r.DeepCopy(this.Hte.ActorVelocityProxy), r.Normalize() || r.DeepCopy(this.Hte.ActorForwardProxy); n = Vector_1.Vector.DotProduct(r; this.SlideForward); this.SlideForward.Multiply(n; this.vHo), r.SubtractionEqual(this.vHo), r.Normalize(), Math.acos(MathUtils_1.MathUtils.Clamp(r.DotProduct(s), -1, 1)) * MathUtils_1.MathUtils.RadToDeg);
         r = this.a2n(Math.sign(r.DotProduct(e)) * l);
@@ -326,7 +297,6 @@ this.Lz]);
     }
     a2n(t)
     {
-
         let i = t;
         for (; 180 < i;) i -= 360;
         for (; i < -180;) i += 360;
@@ -334,11 +304,9 @@ this.Lz]);
     }
     OnStart()
     {
-
-        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(191); this.oRe = this.Entity.GetComponent(190); this.osn = this.Entity.GetComponent(185); this.Nce = this.Entity.GetComponent(69); this.I5r = this.Entity.GetComponent(188); this.cBe = this.Entity.GetComponent(45); this.Lie = this.Entity.GetComponent(220); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(193); this.oRe = this.Entity.GetComponent(192); this.osn = this.Entity.GetComponent(187); this.Nce = this.Entity.GetComponent(70); this.I5r = this.Entity.GetComponent(190); this.cBe = this.Entity.GetComponent(45); this.Lie = this.Entity.GetComponent(222); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i; t =>
             {
-
                 this.Sri(i, t)
             }));
         this.Lie.HasTag(i) && this.uJr.add(i);
@@ -346,48 +314,40 @@ this.Lz]);
     }
     OnEnd()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hUe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSlide; this.TJr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSki; this.yJr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.DJr);
         for (const t of this.Cer) t.EndTask();
         return !(this.Cer.length = 0)
     }
     OnTick(t)
     {
-
         !this.Hte?.IsMoveAutonomousProxy || this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar || this.Gce.IsJump || this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ride && (this.cBe?.CurrentSkill ? this.I5r?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[CharacterSlideComponent.OnTick]"
         }) : this.Nce.IsInAutomaticFlightMode() || (this.F8a ? this.TickSkiMode(t) : this.TickSlideMode(t)))
     }
     UJr(t, i)
     {
-
         this.SlideSwitchThisFrame = !1;
         this.pJr ? (this.SlideSwitchThisFrame = !t && !this.StandMode; this.StandMode = !0) : t ? (this.SlideSwitchThisFrame = !1; this.StandMode = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.SlideForward) > Math.cos((i.SlideModeSwitchRange.Min + i.SlideModeSwitchRange.Max) / 2 * MathUtils_1.MathUtils.DegToRad)) : this.StandMode ? GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.SlideForward) < Math.cos(i.SlideModeSwitchRange.Max * MathUtils_1.MathUtils.DegToRad) && (this.StandMode = !1; this.SlideSwitchThisFrame = !0) : GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.SlideForward) > Math.cos(i.SlideModeSwitchRange.Min * MathUtils_1.MathUtils.DegToRad) && (this.StandMode = !0; this.SlideSwitchThisFrame = !0)
     }
     AJr(t)
     {
-
         var i, s;
         this.pJr ? (this.Lz.FromUeVector(this.Gce.CharacterMovement.Velocity); this.Hte.SetInputFacing(this.Lz, !0); this.Hte.SetOverrideTurnSpeed(this.pJr.TurnSpeed)) : (this.Lie.HasTag(-91611865) || this.StandMode ? (this.Hte.SetInputFacing(this.SlideForward, !0); this.LastAngleOffset = 0) : (t || this.Hte.InputDirectProxy.IsNearlyZero() ? this.Lz.DeepCopy(this.Hte.ActorForwardProxy) : this.Lz.DeepCopy(this.Hte.InputDirectProxy), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.Hte; this.KJ); this.KJ.Inverse(this.az); this.az.RotateVector(this.SlideForward; this.Tz); this.az.RotateVector(this.Lz; this.fHo); i = MathUtils_1.MathUtils.GetAngleByVector2D(this.Tz); s = MathUtils_1.MathUtils.GetAngleByVector2D(this.fHo); s = MathUtils_1.MathUtils.WrapAngle(s - i), (t || Math.abs(MathUtils_1.MathUtils.WrapAngle(this.LastAngleOffset - s)) > CHANGE_FORWARD_ANGLE_THRESHOLD) && (this.LastAngleOffset = 180 * Math.round(s / 180)); this.Gue.Set(0, i + this.LastAngleOffset, 0); this.KJ.Multiply(this.Gue.Quaternion(); this.az); this.Hte.SetInputRotator(this.az.Rotator())); this.Hte.SetOverrideTurnSpeed(CharacterSlideComponent_1.SlideConfig.TurnSpeed))
     }
     Sri(t, i)
     {
-
         0 === i ? this.uJr.delete(t) : this.uJr.add(t)
     }
     LJr()
     {
-
         var t = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
         t = (t.WorldContextObject = this.Hte.Actor; t.Radius = this.Hte.ScaledRadius, TraceElementCommon_1.TraceElementCommon.SetStartLocation(t; this.Hte.ActorLocationProxy); this.Lz.DeepCopy(this.Hte.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, -(this.Hte.ScaledHalfHeight - this.Hte.Radius + LEAVE_SLIDE_MIN_HEIGHT)), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t; this.Lz), TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.Hte.Actor.CapsuleComponent, t, PROFILE_KEY, PROFILE_KEY));
         return !t
     }
     IJr()
     {
-
         var t = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
         t.WorldContextObject = this.Hte.Actor;
         t.Radius = this.Hte.ScaledRadius;
@@ -398,7 +358,6 @@ this.Lz]);
     }
     PJr()
     {
-
         var t = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
         t.WorldContextObject = this.Hte.Actor;
         t.Radius = this.Hte.ScaledRadius;
@@ -413,7 +372,6 @@ this.Lz]);
     }
     E2u()
     {
-
         var t = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
         t.WorldContextObject = this.Hte.Actor;
         t.Radius = this.Hte.ScaledRadius;
@@ -428,27 +386,22 @@ this.Lz]);
     }
     OnJump()
     {
-
         this.Hte && (this.r2n.DeepCopy(this.Hte.ActorVelocityProxy); this.Lz.DeepCopy(this.Hte.ActorVelocityProxy); this.EJr.Multiply(this.Lz.DotProduct(this.EJr); this.Tz); this.Lz.Subtraction(this.Tz; this.fHo); this.CJr = this.Gce?.SetAddMoveWorld(this.fHo.ToUeVector(), 2, void 0; this.CJr, void 0, 2); this.Gce.SetTurnRate(this.pJr.JumpTurnRate); this.Lie.AddTagAddOrRemoveListener(378770267; this.txn))
     }
     SetSkiAccel(t)
     {
-
         this.I5r?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.I5r?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki || (this.fJr = t.Duration; this.gJr = t; this.gJr.InstantSpeed && (t = this.Hte.ActorVelocityProxy.Size(); t = Math.min(t + this.gJr.InstantSpeed, DEFAULT_SKI_MAX_SPEED); this.Lz.DeepCopy(this.Hte.ActorVelocityProxy); this.Lz.Normalize() || this.Lz.DeepCopy(this.Hte.ActorForwardProxy); this.Lz.MultiplyEqual(t); this.Gce.SetForceSpeed(this.Lz)); this.Lie.AddTag(-1940399338))
     }
     TickSlideMode(t)
     {
-
         if (this.SJr) this.SJr = !1;
         else if (0 < this.uJr.size || this.oRe?.Valid && this.oRe.HasKuroRootMotion) this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Slide && this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[CharacterSlideComponent.TickSlideMode]"
         });
         else
         {
-
             let t = !1;
             var i = this.Gce.CharacterMovement.Kuro_GetBlockDirectWhenMove();
             s = (this.Lz.FromUeVector(i); this.Gce.CharacterMovement.Kuro_GetBlockActorWhenMove());
@@ -456,11 +409,9 @@ this.Lz]);
             e = CharacterSlideComponent_1.SlideConfig;
             if (this.GroundNormal.Reset(); this.fHo.FromUeVector(this.Gce.CharacterMovement.Velocity), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Lz) > SLIDE_Z_THRESHOLD && (this.pJr ?? GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fHo) < -MathUtils_1.MathUtils.KindaSmallNumber) && s && !UE.KuroCollisionLibrary.ActorHasTag(s, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE, h))
             {
-
                 if (this.SlideForward.FromUeVector(i); this.GroundNormal.DeepCopy(this.SlideForward); this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && !this.PJr()) return;
                 this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide && (this.Hte?.Actor.KuroSetMovementMode(
                 {
-
                     Mode: 6,
                     CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SLIDE,
                     Context: "[CharacterSlideComponent.TickSlideMode]"
@@ -475,39 +426,32 @@ this.Lz]);
     }
     TickSkiMode(i)
     {
-
         if (0 < this.fJr && (s = this.Hte.Owner.CustomTimeDilation; this.fJr -= i * MathUtils_1.MathUtils.MillisecondToSecond * s; this.fJr < 0) && (this.fJr = 0; this.gJr = void 0; this.Lie.RemoveTag(-1940399338)); this.SJr) this.SJr = !1;
         else
         {
-
-            i = this.Entity.GetComponent(86);
-            if (!(i?.IsActive && 2 !== i.WalkOnWaterStage || this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ski))
+            i = this.Entity.GetComponent(87);
+            if (!(i?.IsActive && 2 !== i.WalkOnWaterStage || this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Floating && this.I5r.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ski))
                 if (0 < this.uJr.size || this.oRe?.Valid && this.oRe.HasKuroRootMotion) this.I5r.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki && (this.Hte?.Actor.KuroSetMovementMode(
                 {
-
                     Mode: 1,
                     Context: "[CharacterSlideComponent.TickSkiMode]"
                 }); this.I5r.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run));
                 else
                 {
-
                     this.GroundNormal.Reset();
                     this.fHo.FromUeVector(this.Gce.CharacterMovement.Velocity);
                     let t = !1;
                     var s = this.IJr();
                     if (s ? (this.exn = s.Components.Get(0); this.MJr = this.exn?.GetOwner(); this.I6g = s.ItemArray.Get(0), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(s, 0; this.EJr)) : (this.exn = void 0; this.MJr = void 0; this.I6g = 0; this.EJr.Reset()); this.ixn())
                     {
-
                         if (this.SlideForward.DeepCopy(this.EJr); this.GroundNormal.DeepCopy(this.SlideForward); this.Sbd && UE.KuroStaticLibrary.SetBaseAndSaveBaseLocation(this.Hte.Actor.CharacterMovement; this.exn); this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki)
                         {
-
                             if (!this.E2u()) return;
                             i = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
-                            s = this.Entity.GetComponent(190);
+                            s = this.Entity.GetComponent(192);
                             TraceElementCommon_1.TraceElementCommon.GetHitLocation(i.HitResult, 0; this.Lz), s?.SetLocationAndRotatorWithModelBuffer(this.Lz.ToUeVector(); this.Hte.ActorRotation, ENTER_SKI_BUFFER_TIME, "CharacterSlideComp.EnterSki");
                             this.Gce?.ActorComp?.Actor.KuroSetMovementMode(
                             {
-
                                 Mode: 6,
                                 CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI,
                                 Context: "[CharacterSlideComponent.TickSkiMode]"
@@ -526,48 +470,39 @@ this.Lz]);
     }
     EnterSkiMode(t; i = !1)
     {
-
         this.pJr || this.TKa(t) && (this.LKa(); this.Lie.AddTag(378770267); this.Lie.AddTag(-1697149502); this.F8a = !0; this.N8a = !0; this.Sbd = i; this._Jr = LEAVE_SKI_TIME; this.r2n.Reset(); this.AKa())
     }
     ExitSkiMode(t = !0)
     {
-
         this.pJr && (this.DKa(); this.Lie.RemoveTag(378770267); this.Lie.RemoveTag(-1697149502); this.pJr = void 0; this.N8a = !1; this.Sbd = !1; this.F8a = !1; this.r2n.Reset(); this.I5r.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ski && (this.IJr() ? (this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 1,
             Context: "[CharacterSlideComponent.ExitSkiMode] Walking"
         }); this.I5r.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)) : this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[CharacterSlideComponent.ExitSkiMode] Falling"
         })), t) && this.RKa()
     }
     ixn()
     {
-
         return !!this.exn && !(this.MJr && UE.KuroCollisionLibrary.ActorHasTag(this.MJr, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE; this.I6g) || this.EJr.ContainsNaN() || 0 === GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.EJr) || Math.acos(Vector_1.Vector.DotProduct(this.EJr; this.Hte.MoveComp.GravityUp)) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE)
     }
     V8a(t)
     {
-
         return !(Math.acos(Vector_1.Vector.DotProduct(this.GroundNormal; this.Hte.MoveComp.GravityUp)) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE || (this.Lz.FromUeVector(this.Hte.Actor.D_K2_GetActorLocation()), Vector_1.Vector.Dist(this.Hte.LastActorLocation; this.Lz) < t * DEFAULT_SKI_MIN_SPEED) || (this._Jr = LEAVE_SKI_TIME, 0))
     }
     AKa()
     {
-
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None;
         t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(24995, t; t =>
         {
-
             t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "请求切换滑雪模式失败"); this.ExitSkiMode(!1))
         })
     }
     RKa()
     {
-
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski;
         t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(24995, t, () =>
@@ -575,23 +510,19 @@ this.Lz]);
     }
     LKa()
     {
-
         if (this.pJr)
         {
-
             this.UKa();
             for (const t of this.pJr.TagList) this.Lie?.AddTag(t)
         }
     }
     DKa()
     {
-
         this.xKa();
         for (const t of this.pJr.TagList) this.Lie?.RemoveTag(t)
     }
     UKa()
     {
-
         this.Lie.AddTag(-451106150);
         this.Gce.SetFallingHorizontalMaxSpeed(this.pJr.JumpMaxHorizontalSpeed);
         var t = this.oRe?.MainAnimInstance;
@@ -600,7 +531,6 @@ this.Lz]);
     }
     xKa()
     {
-
         this.Lie.RemoveTag(-451106150);
         this.Gce.ClearFallingHorizontalMaxSpeed();
         var t = this.oRe?.MainAnimInstance;
@@ -609,7 +539,6 @@ this.Lz]);
     }
     TKa(t)
     {
-
         var t = t.SkiConfig;
         i = ResourceSystem_1.ResourceSystem.Load(t, UE.BP_SkiConfig_C);
         return i?.IsValid() ? (this.pJr = new SkiParams(i), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "获取滑雪参数DA失败", ["DaPath", t], ["PbDataId";

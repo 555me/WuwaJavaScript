@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventEnterMovieMode = void 0;
@@ -17,12 +16,9 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventEnterMovieMode extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, t)
     {
-
         var i = {
-
             BlendTime: e.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig("EnterMovieModeTimeThreshold") ?? 1,
             MovieCameraConfig: e.MovieCameraConfig,
             DelayDuration: e.EnableFuncConfig?.DelayDuration,
@@ -35,26 +31,21 @@ class LevelEventEnterMovieMode extends LevelGeneralBase_1.LevelEventBase
     }
     async j1f(e, t)
     {
-
         const i = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e; e =>
         {
-
             i.SetResult()
         }), t && ("BorderAnimFinished" === t.Type ? await i.Promise : "FixedTime" === t.Type && await TimerSystem_1.GameplayTimerSystem.Wait(t.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
         this.FinishExecute(!0)
     }
     ExecuteInGm(e, t)
     {
-
         this.FinishExecute(!0)
     }
     OnUpdateGuarantee()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction; this.Type; this.BaseContext,
         {
-
             Name: "ActionExitMovieMode"
         })
     }

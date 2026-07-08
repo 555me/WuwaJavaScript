@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbHideWorldEntityAndLevelPlayGroup = void 0;
 class FbHideWorldEntityAndLevelPlayGroup
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -27,21 +24,17 @@ class FbHideWorldEntityAndLevelPlayGroup
     }
     static Create(t)
     {
-
         if (t) return new FbHideWorldEntityAndLevelPlayGroup(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get HideRangeEntities()
     {
-
         if (!this.hxh)
         {
-
             this.hxh = !0;
             this.lxh = new Array;
             var i = this.FbDataInternal.hideRangeEntitiesLength();
@@ -53,10 +46,8 @@ class FbHideWorldEntityAndLevelPlayGroup
     }
     get ExcludeEntities()
     {
-
         if (!this.oxh)
         {
-
             this.oxh = !0;
             this.nxh = new Array;
             var i = this.FbDataInternal.excludeEntitiesLength();
@@ -68,10 +59,8 @@ class FbHideWorldEntityAndLevelPlayGroup
     }
     get ExcludeLevelPlays()
     {
-
         if (!this._xh)
         {
-
             this._xh = !0;
             this.cxh = new Array;
             var i = this.FbDataInternal.excludeLevelPlaysLength();
@@ -83,10 +72,8 @@ class FbHideWorldEntityAndLevelPlayGroup
     }
     get AppendEntities()
     {
-
         if (!this.uxh)
         {
-
             this.uxh = !0;
             this.dxh = new Array;
             var i = this.FbDataInternal.appendEntitiesLength();
@@ -98,10 +85,8 @@ class FbHideWorldEntityAndLevelPlayGroup
     }
     get AppendLevelPlays()
     {
-
         if (!this.P9_)
         {
-
             this.P9_ = !0;
             this.x9_ = new Array;
             var i = this.FbDataInternal.appendLevelPlaysLength();

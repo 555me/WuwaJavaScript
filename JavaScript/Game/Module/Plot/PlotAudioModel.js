@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotAudioModel = void 0;
@@ -15,17 +14,14 @@ ModelManager_1 = require("../../Manager/ModelManager");
 GLOBAL = "gl";
 class PlotAudioModel extends ModelBase_1.ModelBase
 {
-
     static GetExternalSourcesMediaName(e)
     {
-
         var a = new StringBuilder_1.StringBuilder;
         let r = !1;
         n = "";
         var t = PlotAudioModel.HL1(e.VarParams, e.FileName);
         switch (LanguageSystem_1.LanguageSystem.PackageAudio)
         {
-
             case CommonDefine_1.CHINESE_ISO639_1:
                 r = e.CheckGenderZh;
                 break;
@@ -43,14 +39,12 @@ class PlotAudioModel extends ModelBase_1.ModelBase
     }
     static GetAudioMouthAnimName(e)
     {
-
         var a = new StringBuilder_1.StringBuilder;
         let r = !1;
         n = "";
         var t = PlotAudioModel.HL1(e.VarParams, e.FileName);
         switch (LanguageSystem_1.LanguageSystem.PackageAudio)
         {
-
             case CommonDefine_1.CHINESE_ISO639_1:
                 r = e.CheckGenderZh;
                 break;
@@ -70,13 +64,11 @@ class PlotAudioModel extends ModelBase_1.ModelBase
     }
     static GetExternalSourcesMediaNameForEditor(e, a)
     {
-
         let r = !1;
         n = "";
         var t = PlotAudioModel.HL1(e.VarParams, e.FileName);
         switch (LanguageSystem_1.LanguageSystem.PackageAudio)
         {
-
             case CommonDefine_1.CHINESE_ISO639_1:
                 r = e.CheckGenderZh;
                 break;
@@ -95,25 +87,18 @@ class PlotAudioModel extends ModelBase_1.ModelBase
     }
     static Vih(e)
     {
-
         e = e.split(" ");
         const r = {};
         return e.forEach(e =>
         {
-
             var [e, a] = e.split("=");
             r[e] = a
         }), r
     }
     static HL1(e, a)
     {
-
         let r = "";
-        return StringUtils_1.StringUtils.IsBlank(e) || ("Global" === (e = PlotAudioModel.Vih(e)).VarType && (r = ModelManager_1.ModelManager.WorldModel?.GetWorldStateGeneric(e.Key) ?? ""), StringUtils_1.StringUtils.IsBlank(r)) ? a : a.replace(/\{
-
-            VarParams\
-        }
-        /g,r)
+        return StringUtils_1.StringUtils.IsBlank(e) || ("Global" === (e = PlotAudioModel.Vih(e)).VarType && (r = ModelManager_1.ModelManager.WorldModel?.GetWorldStateGeneric(e.Key) ?? ""), StringUtils_1.StringUtils.IsBlank(r)) ? a : a.replace(/\{VarParams\}/g, r)
     }
 }
 exports.PlotAudioModel = PlotAudioModel;

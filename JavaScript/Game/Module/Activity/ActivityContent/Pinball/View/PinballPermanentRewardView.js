@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballPermanentRewardView = exports.PinballTaskItem = void 0;
@@ -18,17 +17,14 @@ GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewN
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class PinballTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.T8e = void 0;
         this.sOn = void 0;
         this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.g6e = async () =>
         {
-
             this.sOn && this.sOn.IsUnclaimed && this.sOn.Data?.s5n && this.OnTaskRewardClick && await this.OnTaskRewardClick(this.sOn.Data.s5n)
         };
         this.OnTaskRewardClick = () =>
@@ -36,19 +32,16 @@ class PinballTaskItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.g6e]]
     }
     OnStart()
     {
-
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.rOe)
     }
     Refresh(e, i, t)
     {
-
         this.sOn = e;
         this.T8e.RefreshByData(e.RewardList);
         this.GetButton(6).RootUIComp.SetUIActive(e.IsUnclaimed);
@@ -64,30 +57,24 @@ this.g6e]]
 exports.PinballTaskItem = PinballTaskItem;
 class PinballPermanentRewardView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.qoh = void 0;
         this.wNe = e =>
         {
-
             e === this.CNe.Id && this.Ooh()
         };
         this.VOe = () =>
         {
-
             var e = new PinballTaskItem;
             return e.OnTaskRewardClick = this.u6C, e
         };
         this.u6C = e =>
         {
-
             var i = new UiAsyncTask_1.UiAsyncTask("PinballPermanentRewardView.RequestTaskReward", async () =>
             {
-
                 var e = this.CNe.GetClaimablePermanentTaskIdList();
                 await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestTaskRewardByTaskIds(this.CNe, e);
                 this.Ooh()
@@ -96,18 +83,15 @@ class PinballPermanentRewardView extends UiTickViewBase_1.UiTickViewBase
         };
         this.AMo = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem]]
     }
     OnStart()
     {
-
         this.CNe = this.OpenParam;
         var e = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         e.SetCloseCallBack(this.AMo);
@@ -117,20 +101,16 @@ class PinballPermanentRewardView extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     Ooh(e = !1)
     {
-
         this.qoh.RefreshByData(this.CNe.GetPermanentTaskList(), () =>
         {
-
             this.GetScrollViewWithScrollbar(1)?.SetScrollProgress(0)
         }, e)
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KillBehaviorNode = void 0;
@@ -11,10 +10,8 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ChildQuestNodeBase_1 = require("./ChildQuestNodeBase");
 class KillBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xXt = void 0;
         this.PXt = [];
@@ -22,12 +19,10 @@ class KillBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     }
     get CorrelativeEntities()
     {
-
         return this.PXt
     }
     OnCreate(e)
     {
-
         if (!super.OnCreate(e)) return !1;
         e = e.Condition;
         if (e.Type !== IQuest_1.EChildQuest.Kill) return !1;
@@ -39,17 +34,14 @@ class KillBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     }
     OnUpdateProgress(e)
     {
-
         return !!e.mEs && (this.xXt = e.mEs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEntityKilled; this.NodeId; this.xXt.SEs), !0)
     }
     GetProgress()
     {
-
         return this.IsSuccess ? this.GetProgressMax() : this.xXt?.SEs?.length.toString() ?? "0"
     }
     GetProgressMax()
     {
-
         return this.xXt ? this.xXt?.IEs?.toString() ?? "0" : this.$Xt.toString()
     }
 }

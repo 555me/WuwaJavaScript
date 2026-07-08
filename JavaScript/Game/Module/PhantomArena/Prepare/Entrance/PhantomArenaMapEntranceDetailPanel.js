@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaMapEntranceDetailPanel = void 0;
@@ -25,10 +24,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 CardElementItem_1 = require("../../Common/CardItem/Item/CardElementItem");
 class PhantomArenaMapEntranceDetailPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Mli = void 0;
         this.H3e = void 0;
@@ -40,59 +37,47 @@ class PhantomArenaMapEntranceDetailPanel extends UiPanelBase_1.UiPanelBase
         this.Asf = void 0;
         this.K3t = e =>
         {
-
             "Close" === e && this.Gh_()
         };
         this.Close = (e; t = !0) =>
         {
-
             this.Asf = e;
             this.Psf = 1, t ? this.$pt?.PlaySequence("Close") : this.Gh_()
         };
         this.Awe = () =>
         {
-
             this.Close()
         };
         this.g5m = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc);
             e ? 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc) ? this.EPf(e.TeleporterId, e.ReChallengeQuestId) : this.kwf(e.TeleporterId, e.QuestId) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntranceDetailPanel:获取挑战信息失败", ["ChallengeId";
 this.hyc])
         };
         this.YCu = () =>
         {
-
             UiManager_1.UiManager.ResetToBattleView()
         };
         this.ru_ = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc);
             if (e)
             {
-
                 var t = [];
                 i = ConfigManager_1.ConfigManager.ConditionConfig?.GetGroupConditionIds(e.OpenConditionGroupId);
                 if (i)
                 {
-
                     for (const a of i)
                     {
-
                         var n = ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionConfig(a);
                         if (n)
                         {
-
                             let e = -1;
                             if (!StringUtils_1.StringUtils.IsEmpty(n.Description))
                             {
-
                                 n.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig?.GetConfigById(n.AccessId); e = r?.SkipName ?? -1);
                                 var r = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(this.hyc);
                                 const o = {
-
                                     ConditionId: a,
                                     ConditionTextId: n.Description,
                                     IsFinished: r?.qS_.includes(a) ?? !1,
@@ -115,7 +100,6 @@ this.hyc])
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIHorizontalLayout], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIText], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIItem], [13, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.Awe], [11;
@@ -123,16 +107,13 @@ this.g5m]]
     }
     async OnBeforeStartAsync()
     {
-
         await this.Qpm()
     }
     OnStart()
     {
-
         this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), () => new CardElementItem_1.CardElementItem);
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         });
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem());
@@ -140,7 +121,6 @@ this.g5m]]
     }
     ShowPanel(e)
     {
-
         this.SetActive(!0);
         this.$pt?.ReplaySequence("Start");
         this.Refresh(e);
@@ -149,13 +129,11 @@ this.g5m]]
     }
     Gh_()
     {
-
         this.SetActive(!1);
         this.m2e()
     }
     m2e()
     {
-
         this.Psf = 2;
         this.BaseCloseCallBack?.();
         this.Asf?.();
@@ -163,23 +141,19 @@ this.g5m]]
     }
     kwf(e, t)
     {
-
         var i = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
         1 !== i && 2 !== i || (ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(t, !0, 2); i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, i.Tree.BtType, i.Tree.TreeIncId)), ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e; this.YCu)
     }
     EPf(e, t)
     {
-
         var t = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
         1 === t || 2 === t ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(423)).FunctionMap.set(2, () =>
         {
-
             ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e; this.YCu)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e; this.YCu)
     }
     Refresh(e)
     {
-
         this.hyc = e;
         var t, i;
         n = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e);
@@ -187,14 +161,12 @@ this.g5m]]
     }
     Kpm()
     {
-
         var e;
         ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc) ? (e = 0 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc); this.Wpm?.SetUiActive(!1); this.GetButton(11)?.RootUIComp.SetUIActive(!0), e && this.Dsf()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId";
 this.hyc])
     }
     Dsf()
     {
-
         var e;
         t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc);
         t ? (e = ConfigManager_1.ConfigManager.ConditionConfig?.GetGroupConditionIds(t.OpenConditionGroupId)) ? ((e = this.xsf(e)) && this.Wpm?.SetTextByTextId(e); this.Wpm?.SetUiActive(!0); this.Wpm?.SetButtonVisible(!0); this.GetButton(11)?.RootUIComp.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取条件组失败", ["OpenConditionGroupId", t.OpenConditionGroupId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId";
@@ -202,30 +174,25 @@ this.hyc])
     }
     xsf(e)
     {
-
         var t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(this.hyc);
         for (const i of e)
             if (!t?.qS_.includes(i)) return (ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionConfig(i))?.Description
     }
     async Qpm()
     {
-
         this.Wpm = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock;
         this.Wpm.ButtonCallBack = this.ru_, await this.Wpm.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
     }
     get IsUiOpen()
     {
-
         return 0 === this.Psf
     }
     get IsUiCloseComplete()
     {
-
         return 2 === this.Psf
     }
     get IsUiClose()
     {
-
         return 1 === this.Psf
     }
 }

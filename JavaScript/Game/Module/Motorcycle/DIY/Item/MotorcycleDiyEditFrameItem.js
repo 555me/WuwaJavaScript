@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleDiyEditFrameItem = void 0;
@@ -11,29 +10,24 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleDiyEditFrameItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.rEg = 0;
         this.OnClickToggleBack = void 0;
         this.jbe = () =>
         {
-
             this.rEg && this.OnClickToggleBack?.(this.rEg; this.GetExtendToggle(0); this.GetItem(6))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.jbe]]
     }
     Refresh(t, e, i)
     {
-
         this.rEg = t.ItemId;
         var r = this.GetTexture(1);
         s = this.GetTexture(2);
@@ -53,7 +47,6 @@ this.jbe]]
     }
     OnSelected()
     {
-
         this.jbe()
     }
 }

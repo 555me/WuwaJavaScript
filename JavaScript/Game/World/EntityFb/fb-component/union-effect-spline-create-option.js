@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionEffectSplineCreateOption = exports.unionToUnionEffectSplineCreateOption = exports.UnionEffectSplineCreateOption = void 0;
@@ -11,10 +10,8 @@ var UnionEffectSplineCreateOption;
 
 function unionToUnionEffectSplineCreateOption(e, n)
 {
-
     switch (UnionEffectSplineCreateOption[e])
     {
-
         case "NONE":
             return;
         case "EffectSplineEquidistantPointMode":
@@ -28,10 +25,8 @@ function unionToUnionEffectSplineCreateOption(e, n)
 
 function unionListToUnionEffectSplineCreateOption(e, n, t)
 {
-
     switch (UnionEffectSplineCreateOption[e])
     {
-
         case "NONE":
             return;
         case "EffectSplineEquidistantPointMode":
@@ -43,7 +38,6 @@ function unionListToUnionEffectSplineCreateOption(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.EffectSplineEquidistantPointMode = 1] = "EffectSplineEquidistantPointMode";
     e[e.EffectSplineWholeLineMode = 2] = "EffectSplineWholeLineMode"

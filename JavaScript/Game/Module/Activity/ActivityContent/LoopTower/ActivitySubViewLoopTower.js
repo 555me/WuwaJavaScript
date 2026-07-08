@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewLoopTower = void 0;
@@ -16,7 +15,6 @@ LocalStorageDefine_1 = require("../../../../Common/LocalStorageDefine");
 TimeUtil_1 = require("../../../../Common/TimeUtil");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
-RedDotController_1 = require("../../../../RedDot/RedDotController");
 UiManager_1 = require("../../../../Ui/UiManager");
 TowerController_1 = require("../../../TowerDetailUi/TowerController");
 TowerData_1 = require("../../../TowerDetailUi/TowerData");
@@ -27,10 +25,8 @@ ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityF
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class ActivitySubViewLoopTower extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.LNe = void 0;
@@ -40,28 +36,23 @@ class ActivitySubViewLoopTower extends ActivitySubViewBase_1.ActivitySubViewBase
         this._fe = !0;
         this.ONe = () =>
         {
-
             TowerController_1.TowerController.OpenTowerView()
         };
         this.Ita = () =>
         {
-
             ModelManager_1.ModelManager.TowerModel.SetLoopTowerIsClickShop(!0);
             this.GetItem(7)?.SetUIActive(!1), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, 0)
         };
         this.Tta = () =>
         {
-
             1 === ModelManager_1.ModelManager.TowerModel?.GetDifficultyRewardProgress(TowerData_1.VARIATION_RISK_DIFFICULTY) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("HaveAllReward"), UiManager_1.UiManager.OpenView("TowerRewardView", TowerData_1.VARIATION_RISK_DIFFICULTY, (e, t) =>
             {
-
                 UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(t)
             })
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.Ita], [5;
@@ -71,7 +62,6 @@ this.Tta]]
     {}
     async OnBeforeStartAsync()
     {
-
         var e = this.GetItem(0);
         e = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(e.GetOwner()); this.GetItem(1));
         e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(e.GetOwner()); this.GetItem(2));
@@ -80,7 +70,6 @@ this.Tta]]
     }
     OnStart()
     {
-
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
         this.DNe.SetContentByTextId(this.ActivityBaseData.LocalConfig.Desc);
@@ -88,47 +77,41 @@ this.Tta]]
     }
     OnBeforeShow()
     {
-
         this.OnRefreshView();
-        this.XJc();
-        ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = TowerData_1.VARIATION_RISK_DIFFICULTY, RedDotController_1.RedDotController.BindRedDot("TowerReward"; this.GetItem(8)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward);
+        this.XJc(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward);
         this.GetItem(7)?.SetUIActive(!ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickShop())
     }
     OnRefreshView()
     {
-
+        ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = TowerData_1.VARIATION_RISK_DIFFICULTY;
+        this.GetItem(8).SetUIActive(ModelManager_1.ModelManager.TowerModel.CanGetRewardByDifficulties(TowerData_1.VARIATION_RISK_DIFFICULTY));
         this.FNe();
         this.VNe();
         this.Lta()
     }
     OnTimer(e)
     {
-
         this._fe && this.FNe()
     }
     FNe()
     {
-
         var e = MathUtils_1.MathUtils.LongToNumber(ModelManager_1.ModelManager.TowerModel.TowerEndTime);
         e - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? (ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView(); this._fe = !1) : (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e; this.ActivityRemainTimeText); this.LNe.SetTimeTextByText(e))
     }
     kNe()
     {
-
         var e = this.ActivityBaseData.GetPreviewReward();
         this.UNe.InitGridLayout(this.UNe.InitCommonGridItem);
         this.UNe.RefreshItemLayout(e)
     }
     VNe()
     {
-
         var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead");
         e = (this.ANe.FunctionButton.SetText(e); this.ANe.FunctionButton.SetFunction(this.ONe), ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason());
         this.ANe.SetFunctionRedDotVisible(e < ModelManager_1.ModelManager.TowerModel.CurrentSeason)
     }
     XJc()
     {
-
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LoopTowerSeason) ?? -1;
         t = ModelManager_1.ModelManager.TowerModel.CurrentSeason;
         e = e !== t;
@@ -136,16 +119,10 @@ this.Tta]]
     }
     Lta()
     {
-
         var e = ModelManager_1.ModelManager.TowerModel;
         t = e.GetDifficultyMaxStars(TowerData_1.VARIATION_RISK_DIFFICULTY);
         e = e.GetDifficultyAllStars(TowerData_1.VARIATION_RISK_DIFFICULTY);
         this.GetText(6).SetText(t + "/" + e)
-    }
-    OnBeforeHide()
-    {
-
-        RedDotController_1.RedDotController.UnBindGivenUi("TowerReward"; this.GetItem(8))
     }
 }
 exports.ActivitySubViewLoopTower = ActivitySubViewLoopTower;

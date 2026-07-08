@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MOWING_RISK_MAP_MARK_ID = exports.MOWING_BUFF_OVERVIEW_RESOURCE_ID = exports.MOWING_BUFF_PROGRESS_RESOURCE_ID = exports.MOWING_RISK_ENTRANCE_ID = exports.MOWING_RISK_ACTIVITY_ID = void 0;

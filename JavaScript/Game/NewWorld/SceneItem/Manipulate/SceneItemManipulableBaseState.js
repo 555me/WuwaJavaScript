@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemManipulableBaseState = void 0;
@@ -10,10 +9,8 @@ Global_1 = require("../../../Global");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class SceneItemManipulableBaseState
 {
-
     constructor(e)
     {
-
         this.SceneItem = void 0;
         this.PropComp = void 0;
         this.Unr = void 0;
@@ -27,15 +24,12 @@ class SceneItemManipulableBaseState
     }
     ChangeMoveController(e)
     {
-
         this.OnChangeMoveController(e)
     }
     OnChangeMoveController(e)
     {
-
         if (e) switch (this.SceneItem?.GetState())
         {
-
             case 8:
             case 7:
             case 6:
@@ -48,7 +42,6 @@ class SceneItemManipulableBaseState
     }
     Enter(e)
     {
-
         e ? this.OnEnter !== SceneItemManipulableBaseState.prototype.OnEnter && this.OnEnter() : this.OnSimulateEnter !== SceneItemManipulableBaseState.prototype.OnSimulateEnter && this.OnSimulateEnter()
     }
     OnEnter()
@@ -57,7 +50,6 @@ class SceneItemManipulableBaseState
     {}
     Tick(e, t)
     {
-
         t ? this.OnTick !== SceneItemManipulableBaseState.prototype.OnTick && this.OnTick(e) : this.OnSimulateTick !== SceneItemManipulableBaseState.prototype.OnSimulateTick && this.OnSimulateTick(e)
     }
     OnTick(e)
@@ -66,7 +58,6 @@ class SceneItemManipulableBaseState
     {}
     Exit(e)
     {
-
         e ? this.OnExit !== SceneItemManipulableBaseState.prototype.OnExit && this.OnExit() : this.OnSimulateExit !== SceneItemManipulableBaseState.prototype.OnSimulateExit && this.OnSimulateExit()
     }
     OnExit()
@@ -75,39 +66,32 @@ class SceneItemManipulableBaseState
     {}
     StartCameraShake(e)
     {
-
         var t = Global_1.Global.CharacterCameraManager;
         t?.IsValid() && e?.IsValid() && (this.Unr = t.StartMatineeCameraShake(e))
     }
     StopCameraShake()
     {
-
         var e = Global_1.Global.CharacterCameraManager;
         e?.IsValid() && this.Unr?.IsValid() && e.StopCameraShake(this.Unr)
     }
     StartGamepadShake(e)
     {
-
         e?.IsValid() && ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeByManipulatable(e)
     }
     StopGamepadShake(e)
     {
-
         e?.IsValid() && ControllerHolder_1.ControllerHolder.GamepadController.StopManipulatableGamepadShake(e)
     }
     OpenPhysicsSplit()
     {
-
         this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !0)
     }
     ClosePhysicsSplit()
     {
-
         this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !1; this.UeActorComp.KuroCreatePhysicsState())
     }
     IsNoLockCasting()
     {
-
         return !1
     }
 }

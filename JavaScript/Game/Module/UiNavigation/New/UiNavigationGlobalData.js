@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiNavigationGlobalData = void 0;
@@ -10,32 +9,26 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 UiLayer_1 = require("../../../Ui/UiLayer");
 class UiNavigationGlobalData
 {
-
     static GetListenerInstanceId()
     {
-
         return ++this.KCd
     }
     static AddBlockListenerFocusTag(a)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "添加禁止切换导航对象标签", ["标签", a]);
         this.IBo.add(a)
     }
     static DeleteBlockListenerFocusTag(a)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "移除禁止切换导航对象标签", ["标签", a]);
         this.IBo.delete(a)
     }
     static get IsBlockNavigation()
     {
-
         return 0 < this.IBo.size || ControllerHolder_1.ControllerHolder.BlackScreenController.IsBlackScreenActive() || UiLayer_1.UiLayer.IsInMask()
     }
     static ClearBlockListener()
     {
-
         this.IBo.clear()
     }
 }(exports.UiNavigationGlobalData = UiNavigationGlobalData).NeedCalculateCurrentPanel = !1;

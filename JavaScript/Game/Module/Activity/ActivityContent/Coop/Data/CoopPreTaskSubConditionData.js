@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CoopPreTaskSubConditionData = void 0;
@@ -11,10 +10,8 @@ CoopDefines_1 = require("../CoopDefines");
 CoopSubConditionDataBase_1 = require("./CoopSubConditionDataBase");
 class CoopPreTaskSubConditionData extends CoopSubConditionDataBase_1.CoopSubConditionDataBase
 {
-
     constructor(e, o)
     {
-
         super(e, o);
         this.CoopPreQuestId = 0;
         o = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(e);
@@ -22,7 +19,6 @@ class CoopPreTaskSubConditionData extends CoopSubConditionDataBase_1.CoopSubCond
     }
     IsTaskDone()
     {
-
         return 0 !== this.CoopPreQuestId && ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(this.CoopPreQuestId)
     }
 }

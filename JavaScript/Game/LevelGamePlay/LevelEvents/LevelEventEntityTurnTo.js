@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventEntityTurnTo = void 0;
@@ -16,49 +15,39 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pDe = void 0;
         this.sDe = void 0;
         this.zpe = (e, t) =>
         {
-
             this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 26, "实体被移除 LevelEventEntityTurnTo保底结束", ["PbDataId", t.PbDataId]); this.ej_())
         };
         this.ej_ = () =>
         {
-
             EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe);
             this.FinishExecute(!0)
         }
     }
     ExecuteNew(e, t, o)
     {
-
         this.pDe = e;
         this.CreateWaitEntityTask(this.pDe.EntityId)
     }
     ExecuteWhenEntitiesReady()
     {
-
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.pDe.EntityId);
         if (t?.IsInit)
         {
-
-            var o = t.Entity.GetComponent(51);
+            var o = t.Entity.GetComponent(52);
             if (o)
             {
-
                 let e = void 0;
                 switch (this.pDe.Target.Type)
                 {
-
                     case 2:
                     {
-
                         const n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.pDe.Target.EntityId)?.Entity?.GetComponent(1);
                         n && (e = Vector_1.Vector.Create(n.ActorLocationProxy));
                         break
@@ -68,7 +57,6 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
                         break;
                     case 4:
                     {
-
                         const n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1);
                         n && (e = Vector_1.Vector.Create(n.ActorLocationProxy));
                         break
@@ -76,7 +64,6 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
                 }
                 if (e)
                 {
-
                     const n = t.Entity.GetComponent(1);
                     var r = Vector_1.Vector.Create();
                     i = Rotator_1.Rotator.Create();
@@ -88,11 +75,9 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
                     r.iVn = [s], Net_1.Net.Send(27928, r);
                     this.IsAsync ? (o.PerformTurn(2,
                     {
-
                         TargetLocation: e
                     }); this.FinishExecute(!0)) : (this.sDe = t, EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.zpe), o.PerformTurn(2,
                     {
-
                         TargetLocation: e
                     }, void 0; this.ej_))
                 }

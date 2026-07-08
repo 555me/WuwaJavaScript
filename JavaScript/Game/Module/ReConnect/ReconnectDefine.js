@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ellipsis = exports.reconnectMapName = exports.EBackLoginViewReason = exports.ELogoutReason = exports.EReconnectProcessStep = void 0;
@@ -9,7 +8,6 @@ const UE = require("ue");
 var EReconnectProcessStep, ELogoutReason, EBackLoginViewReason;
 ! function (e)
 {
-
     e[e.ConvGate = 0] = "ConvGate";
     e[e.ConvRet = 1] = "ConvRet";
     e[e.ProtoKeyReq = 2] = "ProtoKeyReq";
@@ -23,7 +21,6 @@ var EReconnectProcessStep, ELogoutReason, EBackLoginViewReason;
 }(EReconnectProcessStep = exports.EReconnectProcessStep || (exports.EReconnectProcessStep = {})),
 function (e)
 {
-
     e[e.GmBackLoginView = 0] = "GmBackLoginView";
     e[e.LogoutNotify = 1] = "LogoutNotify";
     e[e.SdkLogoutAccount = 2] = "SdkLogoutAccount";
@@ -39,7 +36,6 @@ function (e)
 }(ELogoutReason = exports.ELogoutReason || (exports.ELogoutReason = {})),
 function (e)
 {
-
     e[e.Logout = 0] = "Logout";
     e[e.ReconnectMax = 1] = "ReconnectMax";
     e[e.ReconnectError = 2] = "ReconnectError"

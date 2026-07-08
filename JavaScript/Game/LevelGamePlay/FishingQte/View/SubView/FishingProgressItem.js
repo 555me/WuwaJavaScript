@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingProgressItem = void 0;
@@ -15,10 +14,8 @@ PAUSE_TIME = 0;
 MIN_ANIM_TIME = 100;
 class FishingProgressItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GameConfig = void 0;
         this.GameInfo = void 0;
@@ -35,19 +32,16 @@ class FishingProgressItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
     }
     Init(t, s)
     {
-
         this.GameInfo = s;
         this.GameConfig = t;
         this.K1t = Math.max(t.HitColdTime, MIN_ANIM_TIME)
     }
     OnStart()
     {
-
         this.qt_ = this.GetItem(1);
         this.kt_ = this.GetItem(3);
         this.lc_ = this.GetItem(4);
@@ -55,21 +49,18 @@ class FishingProgressItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.qt_ = void 0;
         this.kt_ = void 0;
         this._c_ = void 0
     }
     OnTick(t)
     {
-
         var s = this.dc_();
         this.mc_(s, t);
         this.Nqe(s)
     }
     Nqe(t)
     {
-
         var s = Math.ceil(100 * t);
         this.GetText(0).SetText(s + "%");
         this.cce.Yaw = MathUtils_1.MathUtils.Lerp(PROGRESS_START_ANGLE, PROGRESS_END_ANGLE, t);
@@ -79,7 +70,6 @@ class FishingProgressItem extends UiPanelBase_1.UiPanelBase
     }
     mc_(t, s)
     {
-
         let i = t;
         this.cc_ && (this.Vbn += s; i = PAUSE_TIME < this.Vbn && this.Vbn <= PAUSE_TIME + this.K1t ? (s = (this.Vbn - PAUSE_TIME) / this.K1t, MathUtils_1.MathUtils.Lerp(this.uc_, t, s)) : (this.cc_ = !1, t));
         this.hc_.Yaw = MathUtils_1.MathUtils.Lerp(PROGRESS_START_ANGLE, PROGRESS_END_ANGLE, i);
@@ -87,21 +77,18 @@ class FishingProgressItem extends UiPanelBase_1.UiPanelBase
     }
     dc_()
     {
-
         var t = this.GameInfo.CurrentScore;
         s = this.GameConfig.MaxScore;
         return MathUtils_1.MathUtils.Clamp(t / s, 0, 1)
     }
     StartAnimProgress()
     {
-
         this.uc_ = this.dc_();
         this.Vbn = 0;
         this.cc_ = !0
     }
     EnterNextRound()
     {
-
         this.uc_ = 0
     }
 }

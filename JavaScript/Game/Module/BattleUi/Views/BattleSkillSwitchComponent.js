@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemUseComponent = exports.BattleSkillSwitchComponent = void 0;
@@ -14,10 +13,8 @@ rotatorAngles = [135, 90, 45, 0, -45, -90, -135, -180];
 ITEM_ANGLE_INDEX = 7;
 class BattleSkillSwitchComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yot = void 0;
         this.Iot = Rotator_1.Rotator.Create();
@@ -25,35 +22,28 @@ class BattleSkillSwitchComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText]]
     }
     OnStart()
     {
-
         for (const t of this.vot.values()) t()
     }
     OnBeforeDestroy()
     {
-
         this.vot.clear()
     }
     SetComponentActive(t)
     {
-
         var e = () =>
         {
-
             this.SetActive(t)
         };
         this.InAsyncLoading() ? this.vot.set("SetActive", e) : e()
     }
     RefreshSwitch()
     {
-
         var t = () =>
         {
-
             var t = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId;
             e = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData().GetRouletteIdList().indexOf(t);
             3002 === t || 3001 === t ? this.UpdateSwitch(ITEM_ANGLE_INDEX) : this.UpdateSwitch(e)
@@ -62,11 +52,9 @@ class BattleSkillSwitchComponent extends UiPanelBase_1.UiPanelBase
     }
     UpdateSwitch(s)
     {
-
         var t;
         this.yot === s || s >= rotatorAngles.length || (t = () =>
         {
-
             this.yot = s;
             var t;
             e = this.GetSprite(0);
@@ -75,20 +63,16 @@ class BattleSkillSwitchComponent extends UiPanelBase_1.UiPanelBase
     }
     UpdateNumPanel(t, e)
     {
-
         var s = () =>
         {
-
             this.GetItem(1).SetUIActive(t), t && void 0 !== e && this.GetText(2).SetText(e.toString())
         };
         this.InAsyncLoading() ? this.vot.set("UpdateNumPanel", s) : s()
     }
     UpdatePointPanel(e, s, i)
     {
-
         var t = () =>
         {
-
             var t;
             this.GetItem(3).SetUIActive(e), !e || void 0 === s || void 0 === i || s < i || (t = i + "/" + s; this.GetText(4)?.SetText(t))
         };
@@ -98,20 +82,16 @@ class BattleSkillSwitchComponent extends UiPanelBase_1.UiPanelBase
 exports.BattleSkillSwitchComponent = BattleSkillSwitchComponent;
 class ItemUseComponent extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     Refresh(t, e, s)
     {
-
         this.SetSpriteVisible(t)
     }
     SetSpriteVisible(t)
     {
-
         this.GetSprite(0).SetUIActive(t)
     }
 }

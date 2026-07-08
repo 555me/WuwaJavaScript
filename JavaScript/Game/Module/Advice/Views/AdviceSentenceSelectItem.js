@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AdviceSentenceSelectItem = void 0;
@@ -13,34 +12,28 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class AdviceSentenceSelectItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.rje = void 0;
         this.Lke = () => ModelManager_1.ModelManager.AdviceModel.CurrentSentenceSelectIndex !== this.rje;
         this.ije = () =>
         {
-
             ModelManager_1.ModelManager.AdviceModel.CurrentSentenceSelectIndex !== this.rje && (ModelManager_1.ModelManager.AdviceModel.CurrentSentenceSelectIndex = this.rje, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceSort))
         };
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         var e = this.GetExtendToggle(0);
         e.CanExecuteChange.Unbind(), e.CanExecuteChange.Bind(this.Lke)
     }
     UpdateItem(e)
     {
-
         this.GetExtendToggle(0).OnStateChange.Clear();
         this.GetExtendToggle(0).OnStateChange.Add(this.ije);
         this.rje = e;
@@ -49,14 +42,12 @@ class AdviceSentenceSelectItem extends UiPanelBase_1.UiPanelBase
     }
     Og()
     {
-
         var e = this.GetExtendToggle(0).ToggleState;
         t = ModelManager_1.ModelManager.AdviceModel.CurrentSentenceSelectIndex !== this.rje ? 0 : 1;
         e !== t && this.GetExtendToggle(0).SetToggleStateForce(t, !1)
     }
     nje()
     {
-
         let e = "";
         e = 0 === this.rje ? "AdviceFirstSentence" : "AdviceSecondSentence", LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), e)
     }

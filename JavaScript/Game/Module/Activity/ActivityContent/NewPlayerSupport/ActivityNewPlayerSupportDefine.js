@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.normalTaskTextColor = exports.finishTaskTextColor = exports.TRIAL_ROLE_LIST_ITEM_RESOURCE_ID = exports.RECEIVED_TASK_ITEM_ALPHA = exports.TRAIL_ROLE_HELP_ID = exports.roleBgColor = exports.ENewPlayerSupportStartCondition = void 0;
@@ -9,14 +8,12 @@ const UE = require("ue");
 var ENewPlayerSupportStartCondition;
 ! function (e)
 {
-
     e[e.WorldDone = 0] = "WorldDone";
     e[e.FirstShow = 1] = "FirstShow";
     e[e.UnForbidStart = 2] = "UnForbidStart"
 }(ENewPlayerSupportStartCondition = exports.ENewPlayerSupportStartCondition || (exports.ENewPlayerSupportStartCondition = {}));
 exports.roleBgColor = {
-
-[1205]: "dee7df",
+    [1205]: "dee7df",
     1302: "c04e4f",
     1304: "2bb4c3",
     1505: "2a67de",

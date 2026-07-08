@@ -1,19 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.motorPlayModeName = exports.motorMusicPlayModeIcon = void 0;
 exports.motorMusicPlayModeIcon = {
-
-[0]: "SP_BtnPlayerFuncSequential",
+    [0]: "SP_BtnPlayerFuncSequential",
     1: "SP_BtnPlayerFuncRandom",
     2: "SP_BtnPlayerFuncSingle"
 };
 exports.motorPlayModeName = {
-
-[0]: "MotorMusicTips04",
+    [0]: "MotorMusicTips04",
     1: "MotorMusicTips03",
     2: "MotorMusicTips02"
 };

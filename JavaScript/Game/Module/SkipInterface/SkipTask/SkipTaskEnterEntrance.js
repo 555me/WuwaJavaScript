@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkipTaskEnterEntrance = void 0;
@@ -13,14 +12,11 @@ WorldMapController_1 = require("../../WorldMap/WorldMapController");
 SkipTask_1 = require("./SkipTask");
 class SkipTaskEnterEntrance extends SkipTask_1.SkipTask
 {
-
     OnRun(e, o, a)
     {
-
         e = Number(e);
         InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.InstEntranceDetailRequest(e).then(e =>
         {
-
             e || this.Finish(), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceInstanceIdList.length <= 0 && (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InstanceTime"); this.Finish());
             var r;
             e = Number(o);

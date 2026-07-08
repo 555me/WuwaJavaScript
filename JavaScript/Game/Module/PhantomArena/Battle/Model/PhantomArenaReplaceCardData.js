@@ -1,26 +1,21 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaReplaceCardData = void 0;
 const PhantomCardData_1 = require("./PhantomCardData");
 class PhantomArenaReplaceCardData
 {
-
     constructor()
     {
-
         this.NQ = new Map;
         this.ReplaceNum = 0
     }
     SetReplaceCardData(a)
     {
-
         for (const e of a)
         {
-
             var t = new PhantomCardData_1.PhantomCardData;
             t.InitData(e);
             this.NQ.set(t.CardId, t)
@@ -28,12 +23,10 @@ class PhantomArenaReplaceCardData
     }
     GetReplaceCardDataList()
     {
-
         return Array.from(this.NQ.values())
     }
     ClearReplaceCardData()
     {
-
         this.NQ.clear()
     }
 }

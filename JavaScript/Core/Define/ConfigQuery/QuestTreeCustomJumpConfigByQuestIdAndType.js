@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configQuestTreeCustomJumpConfigByQuestIdAndType = void 0;
@@ -20,56 +19,31 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configQuestTreeCustomJumpConfi
 getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configQuestTreeCustomJumpConfigByQuestIdAndType.GetConfig");
 CONFIG_STAT_PREFIX = "configQuestTreeCustomJumpConfigByQuestIdAndType.GetConfig(";
 exports.configQuestTreeCustomJumpConfigByQuestIdAndType = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfig: (o, e; n = !0) =>
     {
-
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${
-
-o
-}#${
-
-e
-})`);
+        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o}#${e})`);
         i = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (i)
         {
-
             if (n)
             {
-
-                var C = KEY_PREFIX + `#${
-
-o
-}#${
-
-e
-})`;
+                var C = KEY_PREFIX + `#${o}#${e})`;
                 const m = ConfigCommon_1.ConfigCommon.GetConfig(C);
                 if (m) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
             }
             if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindString(handleId, 2, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["QuestId", o], ["PreConditionType", e]))
             {
-
                 C = void 0;
                 if ([i, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["QuestId", o], ["PreConditionType", e]), i)
                 {
-
                     const m = QuestTreeCustomJumpConfig_1.QuestTreeCustomJumpConfig.getRootAsQuestTreeCustomJumpConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return n && (i = KEY_PREFIX + `#${
-
-o
-}#${
-
-e
-})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, m)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
+                    return n && (i = KEY_PREFIX + `#${o}#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, m)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

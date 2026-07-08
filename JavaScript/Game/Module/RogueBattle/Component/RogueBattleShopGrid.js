@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleShopGrid = void 0;
@@ -11,21 +10,17 @@ LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMedi
 RogueBattleShopGridComponent_1 = require("./RogueBattleShopGridComponent");
 class RogueBattleShopGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.SelectCallback = void 0
     }
     OnRefresh(e, t, o)
     {
-
         var i;
         r = (this.Data = e)._Ic;
         r && (i = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResBuffPoolById(r.v9n)) && (i = {
-
             Type: 4,
             Data: e,
             IconPath: i.BuffIcon,
@@ -36,18 +31,15 @@ class RogueBattleShopGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
     }
     OnExtendToggleStateChanged(e)
     {
-
         1 === e && this.OnSelected(!0)
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0);
         ModelManager_1.ModelManager.RogueBattleModel.SelectGainData = this.Data, e && this.SelectCallback?.(this.GridIndex; this.Data)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1);
         ModelManager_1.ModelManager.RogueBattleModel.SelectGainData = void 0
     }

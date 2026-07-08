@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpringManorBrochureItem = exports.BrochureItemData = void 0;
@@ -13,10 +12,8 @@ LevelSequencePlayer_1 = require("../../../../../Common/LevelSequencePlayer");
 GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 class BrochureItemData
 {
-
     constructor()
     {
-
         this.ConfigId = 0;
         this.State = 0;
         this.Index = 0
@@ -25,10 +22,8 @@ class BrochureItemData
 exports.BrochureItemData = BrochureItemData;
 class SpringManorBrochureItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Yco = void 0;
         this.hNg = void 0;
@@ -37,23 +32,19 @@ class SpringManorBrochureItem extends GridProxyAbstract_1.GridProxyAbstract
         this.$pt = void 0;
         this.AIf = (e, t) =>
         {
-
             "Sequence_Brochure_Unlock" === t && this.Pe && this.Refresh(this.Pe, !1, 0)
         };
         this.eTt = () =>
         {
-
             this.Yco && this.Yco(this.Pe)
         };
         this.qOe = () =>
         {
-
             this.hNg && this.hNg(this.Pe)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UISprite], [5, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.eTt], [3;
@@ -61,23 +52,19 @@ this.qOe]]
     }
     OnStart()
     {
-
         this.RootActor?.OnSequencePlayEvent.Bind(this.AIf);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     SetToggleCallBack(e)
     {
-
         this.Yco = e
     }
     SetClickGetButtonCallBack(e)
     {
-
         this.hNg = e
     }
     Refresh(e, t, i)
     {
-
         let r = (this.Pe = e).State;
         1 === r && this.QXg(this.Pe.ConfigId) && (r = 0);
         var s, o;
@@ -86,18 +73,15 @@ this.qOe]]
     }
     d5g(e)
     {
-
         e ? this.$pt?.PlayLevelSequenceByName("Gift_Loop") : this.$pt?.StopSequenceByKey("Gift_Loop")
     }
     QXg(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SpringManorBrochureUnlockSequencePlayed);
         return !t || !t.has(e)
     }
     CheckPlayUnlockSequence()
     {
-
         var e;
         this.Pe && 1 === this.Pe.State && !(e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SpringManorBrochureUnlockSequencePlayed) ?? new Set)?.has(this.Pe.ConfigId) && (e.add(this.Pe.ConfigId), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SpringManorBrochureUnlockSequencePlayed, e); this.$pt?.PlayLevelSequenceByName("Unlock", !1))
     }

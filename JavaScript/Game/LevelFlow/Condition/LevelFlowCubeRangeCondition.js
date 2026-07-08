@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowCubeRangeCondition = void 0;
@@ -18,10 +17,8 @@ ColorUtils_1 = require("../../Utils/ColorUtils");
 LevelFlowConditionBase_1 = require("./LevelFlowConditionBase");
 class LevelFlowCubeRangeCondition extends LevelFlowConditionBase_1.LevelFlowConditionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bG = Vector_1.Vector.ZeroVectorProxy;
         this.Hme = Vector_1.Vector.ZeroVectorProxy;
@@ -34,24 +31,20 @@ class LevelFlowCubeRangeCondition extends LevelFlowConditionBase_1.LevelFlowCond
     }
     Init(t, e, i)
     {
-
         var o;
         return Global_1.Global.BaseCharacter ? (o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId))?.Valid ? (this.Xoi = o.Entity.CheckGetComponent(1); this.Xoi && (this.bG = t; this.Hme = e; this.mC = i)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid EntityId", ["targetEntityId", Global_1.Global.BaseCharacter.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid BaseCharacter"), this
     }
     OnTick(t)
     {
-
         var e;
         this.Xoi?.Valid ? (e = this.Xoi.ActorLocationProxy; this.Trm.Equals(Vector_1.Vector.ZeroVectorProxy) ? (this.brm(e; this.Trm); this.Rrm(this.Trm) && (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.FinishExecute(!0))) : (this.brm(e; this.cz); this.wrm(this.Trm; this.cz) ? (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.FinishExecute(!0)) : this.Trm.DeepCopy(this.cz)), ModelManager_1.ModelManager.LevelFlowModel.IsDebug && UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World; this.bG.ToUeVector(); this.Hme.ToUeVector(), ColorUtils_1.ColorUtils.LinearRed; this.mC.ToUeRotator(), 1, 10)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "TargetActorComponent is invalid"); this.FinishExecute(!1))
     }
     Rrm(t)
     {
-
         return Math.abs(t.X) <= this.Hme.X && Math.abs(t.Y) <= this.Hme.Y && Math.abs(t.Z) <= this.Hme.Z
     }
     brm(t, e)
     {
-
         t = t.Subtraction(this.bG, e);
         this.mC.Quaternion(this.e7o);
         this.e7o.Inverse(this.e7o);
@@ -59,21 +52,17 @@ class LevelFlowCubeRangeCondition extends LevelFlowConditionBase_1.LevelFlowCond
     }
     wrm(t, e)
     {
-
         e.Subtraction(t; this.gme);
         let h = 0;
         a = 1;
         e = (i, o, s, r) =>
         {
-
             if (Math.abs(o) < MathCommon_1.MathCommon.KindaSmallNumber)
             {
-
                 if (i < s || r < i) return !1
             }
             else
             {
-
                 let t = (s - i) / o;
                 e = (r - i) / o;
                 if (t > e && (s = t; t = e; e = s); h = Math.max(t, h); a = Math.min(e, a), h > a) return !1

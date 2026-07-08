@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CiacconaActivityRewardItem = void 0;
@@ -15,10 +14,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
 class CiacconaActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xqe = void 0;
         this.cqc = void 0;
@@ -27,19 +24,16 @@ class CiacconaActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Bqe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.uqc = () =>
         {
-
             var t = ModelManager_1.ModelManager.CiacconaGalModel.ActivityData.Id;
             ControllerHolder_1.ControllerHolder.CiacconaGalController.RequestGetActivityProgressReward(t; this.Pe.Id)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         this.cqc = new ButtonItem_1.ButtonItem;
         this.Qs_ = new ButtonItem_1.ButtonItem;
         this.Qs_.SetFunction(this.uqc);
@@ -48,12 +42,10 @@ class CiacconaActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-
         this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.Bqe)
     }
     Refresh(t, e, i)
     {
-
         this.Pe = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Desc);
         this.Qs_.SetActive(t.CanReceive && !t.IsReceived);
         this.Qs_.SetRedDotVisible(t.CanReceive && !t.IsReceived);

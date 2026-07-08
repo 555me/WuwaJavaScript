@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LinkingDotItem = void 0;
@@ -16,10 +15,8 @@ LevelSequencePlayer_1 = require("../../../Module/Common/LevelSequencePlayer");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class LinkingDotItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wAe = void 0;
         this.BAe = void 0;
@@ -38,13 +35,11 @@ class LinkingDotItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         var i = 1 === ModelManager_1.ModelManager.SignalDeviceModel.ViewType;
         this.ComponentRegisterInfos = i ? [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [6, UE.UISprite], [5, UE.UISprite], [4, UE.UIItem], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UISprite], [10, UE.UISprite], [11, UE.UISprite], [12, UE.UIItem], [13, UE.UIExtendToggle]] : [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [6, UE.UISprite], [5, UE.UISprite], [4, UE.UIItem], [7, UE.UIItem]]
     }
     OnStart()
     {
-
         this.wAe = this.GetSprite(0);
         this.BAe = this.GetSprite(1);
         this.bAe = this.GetSprite(2);
@@ -64,12 +59,10 @@ class LinkingDotItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSignalDeviceLinking; this.FAe)
     }
     InitIcon(i)
     {
-
         var t = 1 === ModelManager_1.ModelManager.SignalDeviceModel.ViewType;
         let e = LinkingDotItem.VAe.get(i);
         n = e + "Light";
@@ -88,25 +81,21 @@ class LinkingDotItem extends UiPanelBase_1.UiPanelBase
     }
     async ResetIcon()
     {
-
         var i;
         1 === ModelManager_1.ModelManager.SignalDeviceModel.ViewType ? (this.oga.SetUIActive(!1); this.GetSprite(11)?.SetUIActive(!1); i = new CustomPromise_1.CustomPromise, await this.SPe.PlaySequenceAsync("PressUp", i); this.GetExtendToggle(13).AllowEventBubbleUp = !0) : this.SetLight(!1)
     }
     async OnPressed(i)
     {
-
         var t, e;
         1 === ModelManager_1.ModelManager.SignalDeviceModel.ViewType ? (this.oga.SetUIActive(!0); t = i ? "PressDown" : "PressUp"; e = new CustomPromise_1.CustomPromise, await this.SPe.PlaySequenceAsync(t, e)) : this.SetLight(i)
     }
     async OnLinked()
     {
-
         var i;
         1 === ModelManager_1.ModelManager.SignalDeviceModel.ViewType ? (this.oga.SetUIActive(!0); this.GetSprite(11)?.SetUIActive(!0); i = new CustomPromise_1.CustomPromise, await this.SPe.PlaySequenceAsync("Activate", i); this.GetExtendToggle(13).AllowEventBubbleUp = !1) : this.SetLight(!0)
     }
     SetLight(i)
     {
-
         this.wAe.SetUIActive(!i);
         this.BAe.SetUIActive(i);
         this.bAe.SetUIActive(!i);
@@ -114,12 +103,10 @@ class LinkingDotItem extends UiPanelBase_1.UiPanelBase
     }
     SetFxBoost(i)
     {
-
         1 !== ModelManager_1.ModelManager.SignalDeviceModel.ViewType && this.kAe.SetUIActive(i)
     }
     RotateLine(i; t = 0)
     {
-
         this.GAe.SetUIActive(i);
         this.NAe.SetUIActive(i);
         i = ModelManager_1.ModelManager.SignalDeviceModel.RotateMap.get(t);

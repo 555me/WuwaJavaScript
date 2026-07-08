@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ROULETTE_FUNCTION_IN_USE = exports.ROULETTE_EXPLORE_IN_USE = exports.ROULETTE_NUM = exports.DEFAULT_ITEM_ROULETTE_GRID_INDEX = exports.ROULETTE_TEXT_EMPTY = exports.AssemblyTipsData = exports.AssemblyEquipItemGridData = exports.AssemblyFunctionGridData = exports.AssemblyExploreGridData = exports.AssemblyGridData = exports.rouletteTypeDefine = void 0;
@@ -9,17 +8,14 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
 ModelManager_1 = require("../../../Manager/ModelManager");
 exports.rouletteTypeDefine = {
-
-[0]: Protocol_1.Aki.Protocol.o6s.Proto_Explore,
+    [0]: Protocol_1.Aki.Protocol.o6s.Proto_Explore,
     1: Protocol_1.Aki.Protocol.o6s.n6s,
     3: Protocol_1.Aki.Protocol.o6s.Proto_Motorcycle
 };
 class AssemblyGridData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Index = -1;
         this.GridType = 0;
@@ -31,26 +27,21 @@ class AssemblyGridData
 }
 class AssemblyExploreGridData extends(exports.AssemblyGridData = AssemblyGridData)
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IconPath = ""
     }
     get HasNew()
     {
-
         return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RouletteAssemblyItemRedDot; this.Id)
     }
 }
 exports.AssemblyExploreGridData = AssemblyExploreGridData;
 class AssemblyFunctionGridData extends AssemblyGridData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IconPath = ""
     }
@@ -58,10 +49,8 @@ class AssemblyFunctionGridData extends AssemblyGridData
 exports.AssemblyFunctionGridData = AssemblyFunctionGridData;
 class AssemblyEquipItemGridData extends AssemblyGridData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemType = 1;
         this.QualityId = 0;
@@ -71,10 +60,8 @@ class AssemblyEquipItemGridData extends AssemblyGridData
 exports.AssemblyEquipItemGridData = AssemblyEquipItemGridData;
 class AssemblyTipsData
 {
-
     constructor()
     {
-
         this.GridType = 0;
         this.GridId = 0;
         this.Title = "";

@@ -1,39 +1,34 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStateSetPartCollision extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CompName = "";
         this.CompNames = void 0;
         this.IsBlockPawn = !1;
         this.IsBulletDetect = !1;
-        this.IsBlockCamera = !1
+        this.IsBlockCamera = !1;
+        this.IsActiveOcclusionDither = !1
     }
     Constructor()
     {}
     K2_NotifyBegin(t, s, i)
     {
-
         var e = t.GetOwner();
         if (e instanceof TsBaseCharacter_1.default)
         {
-
-            this.CompName && this.SetPartCollisionSwitch(e; this.CompName; this.IsBlockPawn; this.IsBulletDetect; this.IsBlockCamera);
+            this.CompName && this.SetPartCollisionSwitch(e; this.CompName; this.IsBlockPawn; this.IsBulletDetect; this.IsBlockCamera; this.IsActiveOcclusionDither);
             for (let t = 0; t < this.CompNames.Num(); t++)
             {
-
                 var r = this.CompNames.Get(t);
-                r && this.SetPartCollisionSwitch(e, r; this.IsBlockPawn; this.IsBulletDetect; this.IsBlockCamera)
+                r && this.SetPartCollisionSwitch(e, r; this.IsBlockPawn; this.IsBulletDetect; this.IsBlockCamera; this.IsActiveOcclusionDither)
             }
             return !0
         }
@@ -41,19 +36,16 @@ class TsAnimNotifyStateSetPartCollision extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, s)
     {
-
         var i = t.GetOwner();
         if (i instanceof TsBaseCharacter_1.default)
         {
-
             t = i.CharacterActorComponent.GetPartConf(this.CompName);
-            t && this.SetPartCollisionSwitch(i; this.CompName, t.IsBlockPawn, t.IsBulletDetect, t.IsBlockCamera);
+            t && this.SetPartCollisionSwitch(i; this.CompName, t.IsBlockPawn, t.IsBulletDetect, t.IsBlockCamera, t.IsActiveOcclusionDither, t.IsIgnoreAllChannel);
             for (let t = 0; t < this.CompNames.Num(); t++)
             {
-
                 var e = this.CompNames.Get(t);
                 r = i.CharacterActorComponent.GetPartConf(e);
-                r && this.SetPartCollisionSwitch(i, e, r.IsBlockPawn, r.IsBulletDetect, r.IsBlockCamera)
+                r && this.SetPartCollisionSwitch(i, e, r.IsBlockPawn, r.IsBulletDetect, r.IsBlockCamera, r.IsActiveOcclusionDither)
             }
             return !0
         }
@@ -61,13 +53,11 @@ class TsAnimNotifyStateSetPartCollision extends UE.KuroAnimNotifyState
     }
     GetNotifyName()
     {
-
         return "设置部位碰撞"
     }
-    SetPartCollisionSwitch(t, s, i, e, r)
+    SetPartCollisionSwitch(t, s, i, e, r, h; a = !1)
     {
-
-        t.CharacterActorComponent.SetPartCollisionSwitch(s, i, e, r)
+        t.CharacterActorComponent.SetPartCollisionSwitch(s, i, e, r, h, a)
     }
 }
 exports.default = TsAnimNotifyStateSetPartCollision;

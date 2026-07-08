@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiCameraTargetTypeUiSceneRole = void 0;
@@ -11,23 +10,18 @@ UiSceneManager_1 = require("../../UiComponent/UiSceneManager");
 UiCameraTargetTypeBase_1 = require("./UiCameraTargetTypeBase");
 class UiCameraTargetTypeUiSceneRole extends UiCameraTargetTypeBase_1.UiCameraTargetTypeBase
 {
-
     GetTargetActor()
     {
-
         return UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()
     }
     GetTargetBodyKey()
     {
-
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
         if (e)
         {
-
             var a = e.Model?.GetComponent(17);
             if (a)
             {
-
                 a = a.GetCurrentMorphData();
                 if (a) return a.RoleBody
             }
@@ -40,7 +34,6 @@ class UiCameraTargetTypeUiSceneRole extends UiCameraTargetTypeBase_1.UiCameraTar
     }
     GetTargetSkeletalMesh()
     {
-
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
         if (e) return (e.Model?.CheckGetComponent(1))?.MainMeshComponent
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryQuestFinishView = void 0;
@@ -13,44 +12,35 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 HonamiStoryDefine_1 = require("../HonamiStoryDefine");
 class HonamiStoryQuestFinishView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TMm = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText]]
     }
     OnStart()
     {
-
         this.TMm = this.OpenParam;
         this.UiViewSequence?.AddSequenceFinishEvent("Start", () =>
         {
-
             TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-
                 this.CloseMe()
             })
         })
     }
     OnBeforeShow()
     {
-
         this.Og()
     }
     Og()
     {
-
         var i = this.TMm;
         if (i)
         {
-
             var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.GetNameKey());
             r = this.GetText(1);
             i = i.Config;

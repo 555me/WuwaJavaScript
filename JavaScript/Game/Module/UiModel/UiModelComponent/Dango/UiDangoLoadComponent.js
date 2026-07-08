@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (o, e, n, t)
 {
-
     var i;
     a = arguments.length;
     r = a < 3 ? e : null === t ? t = Object.getOwnPropertyDescriptor(e, n) : t;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (o, e, n, t)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiDangoLoadComponent = void 0;
@@ -21,28 +19,23 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelLoadComponent_1 = require("../Common/UiModelLoadComponent");
 let UiDangoLoadComponent = class UiDangoLoadComponent extends UiModelLoadComponent_1.UiModelLoadComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Rpc = void 0
     }
     OnInit()
     {
-
         super.OnInit();
-        this.Rpc = this.Owner.CheckGetComponent(28)
+        this.Rpc = this.Owner.CheckGetComponent(29)
     }
     OnEnd()
     {
-
         super.OnEnd();
         this.Rpc = void 0
     }
     LoadModelByDangoId(o, e, n)
     {
-
         this.Rpc.DangoId = o;
         o = DangoManager_1.DangoManager.GetDangoData(o);
         this.UiModelDataComponent.ModelConfigId = o.ModelId;
@@ -50,6 +43,6 @@ let UiDangoLoadComponent = class UiDangoLoadComponent extends UiModelLoadCompone
         this.LoadModel(e, void 0, 1)
     }
 };
-UiDangoLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(27)], UiDangoLoadComponent);
+UiDangoLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(28)], UiDangoLoadComponent);
 exports.UiDangoLoadComponent = UiDangoLoadComponent;
 //# sourceMappingURL=UiDangoLoadComponent.js.map

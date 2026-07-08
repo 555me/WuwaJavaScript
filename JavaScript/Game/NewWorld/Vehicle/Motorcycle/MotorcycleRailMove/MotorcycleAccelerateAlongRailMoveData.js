@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleAccelerateAlongRailMoveData = void 0;
@@ -14,10 +13,8 @@ MotorcycleRailMoveConfigs_1 = require("./MotorcycleRailMoveConfigs");
 MotorcycleRailMoveDataBase_1 = require("./MotorcycleRailMoveDataBase");
 class MotorcycleAccelerateAlongRailMoveData extends MotorcycleRailMoveDataBase_1.MotorcycleRailMoveDataBase
 {
-
     constructor(t, i)
     {
-
         super("AccelerateAlongRail", t, i);
         this.MoveConfig = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig;
         this.Spline = void 0;
@@ -43,22 +40,18 @@ class MotorcycleAccelerateAlongRailMoveData extends MotorcycleRailMoveDataBase_1
     }
     get QRf()
     {
-
         return this.MoveConfig.AccelerateAlongRailConfig.LinearMoveConfig
     }
     get ojo()
     {
-
         return this.MoveConfig.AccelerateAlongRailConfig.CommonConfig
     }
     get T8f()
     {
-
         return this.MoveConfig.BasicRailMoveConfig
     }
     OnTick(t)
     {
-
         this.TickUpdateMove(t);
         this.b8f(t);
         this.Jxg();
@@ -66,7 +59,6 @@ class MotorcycleAccelerateAlongRailMoveData extends MotorcycleRailMoveDataBase_1
     }
     OnEnter(t)
     {
-
         if (!this.Spline) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: Spline is undefined", ["SplineId";
 this.RelatedRail?.GetRailSplineId()]), !1;
         if (!this.MoveGetter?.(this.I1e; this.cce)) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 拿不到位置旋转", ["SplineId";
@@ -90,29 +82,25 @@ this.RelatedRail?.GetRailSplineId()], ["SplineDir", e], ["CurrentRotForward", s]
         this.GRm || e.UnaryNegation(e);
         var r, a;
         h = Vector_1.Vector.DotProduct(e, i);
-        l = (this.lLo = MathUtils_1.MathUtils.Clamp(Math.abs(h); this.QRf.MinSpeed; this.QRf.MaxSpeed); this.Spline.GetQuaternionAtDistanceAlongSpline(this.ORm, 1, MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.GetUpVector(o), MathUtils_1.MathUtils.LookRotationForwardFirst(e, o; this.cce); this.OwnerEntity.GetComponent(220));
+        l = (this.lLo = MathUtils_1.MathUtils.Clamp(Math.abs(h); this.QRf.MinSpeed; this.QRf.MaxSpeed); this.Spline.GetQuaternionAtDistanceAlongSpline(this.ORm, 1, MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.GetUpVector(o), MathUtils_1.MathUtils.LookRotationForwardFirst(e, o; this.cce); this.OwnerEntity.GetComponent(222));
         for ([r, a] of this.ojo.ModifyVehicleTagsOnEnter) a ? l?.AddTag(r) : l?.RemoveTag(r);
         return !0
     }
     OnExit()
     {
-
         var t, i;
-        s = this.OwnerEntity.GetComponent(220);
+        s = this.OwnerEntity.GetComponent(222);
         for ([t, i] of this.ojo.ModifyVehicleTagsOnExit) i ? s?.AddTag(t) : s?.RemoveTag(t); -
         1 !== this.dag && this.mag(this.dag)
     }
     GetVelocity(t)
     {
-
         return this.Spline ? (t.Reset(); this.Spline.GetDirectionAtDistanceAlongSpline(this.ORm, 1, t), t.MultiplyEqual(MathUtils_1.MathUtils.Clamp(Math.abs(this.lLo); this.QRf.MinSpeed; this.QRf.MaxSpeed)); this.GRm || t.MultiplyEqual(-1), !0) : super.GetVelocity(t)
     }
     TickUpdateMove(e)
     {
-
         if (this.Spline)
         {
-
             var o = this.GetCurrentSegmentPointOption();
             o = (this.Txa = Math.abs(o?.MaxSpeed ?? this.T8f.DefaultMoveSpeed); this.qsn = Math.abs(o?.AbsAcceleration ?? 0), MathUtils_1.MathUtils.IsNearlyZero(this.lLo) && MathUtils_1.MathUtils.IsNearlyZero(this.qsn) && (this.lLo = this.T8f.DefaultMoveSpeed), Math.min(e; this.T8f.MaxDeltaTimeForMoveUpdate));
             e = MathUtils_1.MathUtils.Clamp(Math.abs(this.lLo); this.QRf.MinSpeed; this.QRf.MaxSpeed);
@@ -139,7 +127,6 @@ this.RelatedRail?.GetRailSplineId()], ["SplineDir", e], ["CurrentRotForward", s]
     }
     Jxg()
     {
-
         var t, i;
         this.ojo.EnableBlockingCheck && this.UEf ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] 检测到阻挡，不应用位移更新", ["BlockingTime";
 this.I8f], ["CurrentLocation";
@@ -147,22 +134,19 @@ this.I1e]) : (t = this.dHo; i = this.GetVelocity(t); this.MoveUpdater?.(this.I1e
     }
     FRm()
     {
-
         this.ojo.EnableBlockingCheck && this.UEf && this.I8f > this.ojo.MaxBlockingTimeOut ? (this.IsFinishMove = !0; this.IsFinishMoveOnFailure = !0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] Finish move on blocking", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e])) : this.Spline && (this.GRm ? this.IsFinishMove = this.ORm >= this.Spline.GetSplineLength() : this.IsFinishMove = this.ORm <= 0)
     }
     b8f(t)
     {
-
         var i, s;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(250); s = this.OwnerEntity.GetComponent(252), i && s && s.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !s.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (s = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] Blocked", ["BlockingTime";
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(252); s = this.OwnerEntity.GetComponent(254), i && s && s.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !s.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (s = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] Blocked", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e])) : this.I8f = 0)
     }
     fag()
     {
-
         var t = this.IsFinishMove ? this.GetCurrentSegmentPointIndex() : -1;
         if (void 0 !== t && this.dag !== t)
             if (-1 === t) this.mag(this.dag);
@@ -180,17 +164,14 @@ this.I1e])) : this.I8f = 0)
     }
     gag(t)
     {
-
-        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(220)?.AddTag(t.SubCameraTag)
+        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(222)?.AddTag(t.SubCameraTag)
     }
     mag(t)
     {
-
-        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(220)?.RemoveTag(t.SubCameraTag)
+        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(222)?.RemoveTag(t.SubCameraTag)
     }
     GetCurrentSegmentPointOption()
     {
-
         var t;
         if (this.Spline) return t = this.Spline.GetInputKeyAtDistanceAlongSpline(this.ORm);
         t = this.Spline.GetNearestPositionIndexAtInputKey(t);
@@ -198,14 +179,12 @@ this.I1e])) : this.I8f = 0)
     }
     GetCurrentSegmentPointIndex()
     {
-
         var t;
         if (this.Spline) return t = this.Spline.GetInputKeyAtDistanceAlongSpline(this.ORm);
         this.Spline.GetNearestPositionIndexAtInputKey(t)
     }
     GetIsMoveAlongSplineForward()
     {
-
         return this.GRm
     }
 }

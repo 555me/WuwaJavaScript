@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionAkEventTypeHelper = void 0;
@@ -11,13 +10,10 @@ FbDefaultAkEvent_1 = require("./FbDefaultAkEvent");
 FbPointAkEvent_1 = require("./FbPointAkEvent");
 class UnionAkEventTypeHelper
 {
-
     static GetUnionAkEventTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionAkEventType.BoxAkEvent:
                 return new fb_component_1.BoxAkEvent;
             case fb_component_1.UnionAkEventType.DefaultAkEvent:
@@ -30,10 +26,8 @@ class UnionAkEventTypeHelper
     }
     static ReadUnionAkEventType(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_component_1.UnionAkEventType.BoxAkEvent:
                 return FbBoxAkEvent_1.FbBoxAkEvent.Create(n);
             case fb_component_1.UnionAkEventType.DefaultAkEvent:

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionConveyorBeltFieldType = exports.unionToUnionConveyorBeltFieldType = exports.UnionConveyorBeltFieldType = void 0;
@@ -11,10 +10,8 @@ var UnionConveyorBeltFieldType;
 
 function unionToUnionConveyorBeltFieldType(e, n)
 {
-
     switch (UnionConveyorBeltFieldType[e])
     {
-
         case "NONE":
             return;
         case "DirectionalField":
@@ -28,10 +25,8 @@ function unionToUnionConveyorBeltFieldType(e, n)
 
 function unionListToUnionConveyorBeltFieldType(e, n, i)
 {
-
     switch (UnionConveyorBeltFieldType[e])
     {
-
         case "NONE":
             return;
         case "DirectionalField":
@@ -43,7 +38,6 @@ function unionListToUnionConveyorBeltFieldType(e, n, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DirectionalField = 1] = "DirectionalField";
     e[e.PointField = 2] = "PointField"

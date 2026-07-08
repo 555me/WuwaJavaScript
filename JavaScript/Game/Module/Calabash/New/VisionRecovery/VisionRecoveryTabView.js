@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionRecoveryTabView = void 0;
@@ -34,10 +33,8 @@ VisionRecoverySlotPanel_1 = require("./VisionRecoverySlotPanel");
 VisionRecoveryTabItem_1 = require("./VisionRecoveryTabItem");
 class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cMt = [];
         this.mMt = [];
@@ -57,47 +54,39 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         this.ebl = void 0;
         this.pMt = () =>
         {
-
             this.CMt.SetActive(!1);
             this.CMt.UiViewSequence.RemoveSequenceFinishEvent("SwitchB"; this.pMt)
         };
         this.Rrh = e =>
         {
-
             "Start" !== e && "ShowView" !== e && "Sle" !== e || UiLayer_1.UiLayer.SetShowMaskLayer("VisionRecoveryTabView", !0)
         };
         this.Urh = e =>
         {
-
             "Start" !== e && "ShowView" !== e && "Sle" !== e || (UiLayer_1.UiLayer.SetShowMaskLayer("VisionRecoveryTabView", !1); this.$Qc())
         };
         this.vMt = (e, i) =>
         {};
         this.LMt = () =>
         {
-
             if (this.gMt)
                 if (this.cMt.length < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_EchoLack_Text");
                 else switch (this.BO_)
                 {
-
                     case 0:
                         this.v3a(() =>
                         {
-
                             CalabashController_1.CalabashController.RequestPhantomRefiningRequest(this.cMt)
                         });
                         break;
                     case 1:
                         this.v3a(() =>
                         {
-
                             CalabashController_1.CalabashController.PhantomBatchDirectRefiningRequest(this.cMt)
                         })
                 }
             else switch (this.BO_)
             {
-
                 case 0:
                     this.M3a();
                     break;
@@ -107,12 +96,10 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.RMt = e =>
         {
-
             ModelManager_1.ModelManager.CalabashModel.HideVisionRecoveryConfirmBox = e
         };
         this.M3a = () =>
         {
-
             this.g3a = 1;
             this.cMt = [];
             this.fMt ? this.SMt(this.mMt; this.cMt) : this.MMt(this.g3a);
@@ -124,34 +111,28 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.KSg = () =>
         {
-
             ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime <= 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomRecycle_Tips02") : UiManager_1.UiManager.IsViewOpen("VisionDirectionalFusionSelectTargetView") || UiManager_1.UiManager.OpenView("VisionDirectionalFusionSelectTargetView")
         };
         this.E3a = () =>
         {
-
             if (this.gMt)
                 if (this.cMt.length < this.p3a) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_BatchEchoLack");
                 else switch (this.BO_)
                 {
-
                     case 0:
                         this.v3a(() =>
                         {
-
                             CalabashController_1.CalabashController.RequestBatchRefiningRequest(this.cMt)
                         });
                         break;
                     case 1:
                         this.v3a(() =>
                         {
-
                             CalabashController_1.CalabashController.PhantomBatchDirectRefiningRequest(this.cMt)
                         })
                 }
             else switch (this.BO_)
             {
-
                 case 0:
                     this.M3a();
                     break;
@@ -161,18 +142,15 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.UMt = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.YSg = () =>
         {
-
             var e = new VisionRecoveryTabItem_1.VisionRecoveryTabItem;
             return e.OnClickToggleCallBack = this.zSg, e
         };
         this.zSg = (e, i) =>
         {
-
             this.ebl?.SetToggleStateForce(0, !1);
             this.ebl = i;
             this.BO_ = e;
@@ -184,13 +162,11 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.AMt = e =>
         {
-
             this.cMt = e;
             this.S3a(this.cMt)
         };
         this.PMt = () =>
         {
-
             this.cMt = [];
             this.SMt(this.mMt; this.cMt);
             this.Zvt(this.cMt);
@@ -200,10 +176,8 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.wMt = e =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashQuitInternalView), UiManager_1.UiManager.OpenView("VisionRecoveryResultView", e, () =>
             {
-
                 this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList();
                 this.TMt();
                 this.Zvt(this.cMt);
@@ -213,11 +187,9 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.y3a = e =>
         {
-
             var i;
             1 === this.BO_ && (i = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime; this.f3a = i * this.p3a), UiManager_1.UiManager.OpenView("VisionRecoveryBatchResultView", e, () =>
             {
-
                 this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList();
                 this.TMt();
                 this.Zvt(this.cMt)
@@ -225,37 +197,31 @@ class VisionRecoveryTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.I3a = i =>
         {
-
             var e;
             t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(i);
             void 0 !== t && (0 <= (e = this.cMt.findIndex(e => e.IncId === i)) && t.GetIsLock() && (this.cMt.splice(e, 1); this.S3a(this.cMt)), 0 <= (t = this.dMt.findIndex(e => e.GetUniqueId() === i))) && this.CMt.UpdatePartByIndex(t)
         };
         this.JSg = () =>
         {
-
             this.QSg?.RefreshItem();
             this.XSg();
             this.Qxg()
         };
         this.ZSg = () =>
         {
-
             UiManager_1.UiManager.CloseView("CalabashRootView")
         };
         this.BMt = e =>
         {
-
             void 0 !== e && (this.dMt = e)
         };
         this.T3a = e =>
         {
-
             0 === e ? this.TMt() : this.m7a()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIText], [9, UE.UIText], [10, UE.UIButtonComponent], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIText], [16, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.LMt], [10;
@@ -263,7 +229,6 @@ this.E3a]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Xvt = new VisionRecoverySlotPanel_1.VisionRecoverySlotPanel(this.vMt, !0), await this.Xvt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.UMt);
         this.C3a = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.UMt);
@@ -279,7 +244,6 @@ this.E3a]]
     }
     OnStart()
     {
-
         ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup = 0;
         this.Zvt(this.cMt);
         var e = this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer();
@@ -287,43 +251,36 @@ this.E3a]]
         const i = ModelManager_1.ModelManager.FunctionModel.IsOpen(10100);
         this.B7t?.RefreshByData([1, 0], () =>
         {
-
             (i && 0 < ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTimeMax - ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTime ? this.B7t?.GetLayoutItemByIndex(0) : this.B7t?.GetLayoutItemByIndex(1))?.SelectToggle()
         });
         this.B7t?.GetRootUiItem()?.SetUIActive(i), ModelManager_1.ModelManager.PhantomBattleModel.RecordVisionRecoveryRedDot(!1), ModelManager_1.ModelManager.PhantomBattleModel.RecordVisionRecoveryAimRedDot(!1)
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRecoveryResult; this.wMt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionRecoveryBatchResult; this.y3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectDirectionalFusionTarget; this.JSg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomDirectRefiningWeeklyReset; this.ZSg)
     }
     OnBeforeShow()
     {
-
         this.gMt && this.SMt(this.mMt; this.cMt)
     }
     MMt(e)
     {
-
         this.fMt = !0;
         this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList();
         this.SMt(this.mMt; this.cMt)
     }
     bMt()
     {
-
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("VisionRecoveryPreviewRewardDropId");
         i = new Array;
         t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e).DropPreview;
         for (const h of t.keys())
         {
-
             var s = [
             {
-
                 IncId: 0,
                 ItemId: h
-}, t.get(h)];
+            }, t.get(h)];
             i.push(s)
         }
         this.H3e.RefreshByData(i);
@@ -331,7 +288,6 @@ this.E3a]]
     }
     SMt(e, i)
     {
-
         var t = new CommonItemSelectView_1.CommonItemSelectViewOpenViewData;
         s = new SelectableComponent_1.SelectableComponentData;
         s.IsSingleSelected = !1;
@@ -350,11 +306,9 @@ this.E3a]]
     }
     Zvt(e)
     {
-
         const i = [];
         e.forEach(e =>
         {
-
             e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.IncId);
             void 0 !== e && i.push(e)
         });
@@ -366,7 +320,6 @@ this.E3a]]
     }
     S3a(e)
     {
-
         var i;
         e = e.length;
         0 === this.BO_ && (i = Math.floor(e / this.p3a), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Text_BatchEchoSelect_Text", e; this.f3a), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Text_BatchEchoSelectNum_Text", i));
@@ -374,22 +327,18 @@ this.E3a]]
     }
     EMt()
     {
-
         this.gMt || (this.gMt = !0; this.CMt.SetActive(!0); this.UiViewSequence.PlaySequence("SwitchA"); this.CMt.UiViewSequence.PlaySequence("SwitchA"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashEnterInternalView))
     }
     xMt()
     {
-
         this.gMt && (this.gMt = !1; this.UiViewSequence.PlaySequence("SwitchB"); this.CMt.UiViewSequence.PlaySequence("SwitchB"); this.CMt.UiViewSequence.AddSequenceFinishEvent("SwitchB"; this.pMt); this.QSg?.SetUiActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashQuitInternalView))
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRecoveryResult; this.wMt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionRecoveryBatchResult; this.y3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectDirectionalFusionTarget; this.JSg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomDirectRefiningWeeklyReset; this.ZSg)
     }
     u7a()
     {
-
         this.UiViewSequence.StopPrevSequence(!1);
         this.GetItem(5).SetUIActive(!0);
         this.UiViewSequence.PlaySequence("BatchIn");
@@ -397,7 +346,6 @@ this.E3a]]
     }
     c7a()
     {
-
         this.UiViewSequence.StopPrevSequence(!1);
         this.UiViewSequence.PlaySequence("BatchOut");
         var e = ModelManager_1.ModelManager.FunctionModel.IsOpen(10100);
@@ -405,13 +353,10 @@ this.E3a]]
     }
     $Qc()
     {
-
         if (void 0 !== this.ExtraParams)
         {
-
             switch (this.ExtraParams)
             {
-
                 case 2:
                     this.KSg();
                     break;
@@ -423,11 +368,9 @@ this.E3a]]
     }
     m7a()
     {
-
         this.fMt || this.qMt();
         for (const i of this.dMt)
         {
-
             if (this.cMt.length >= this.f3a) break;
             const t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i.GetUniqueId());
             var e;
@@ -438,7 +381,6 @@ this.E3a]]
     }
     qMt()
     {
-
         this.dMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList();
         var e = ConfigManager_1.ConfigManager.SortConfig.GetSortId(33);
         e = ConfigManager_1.ConfigManager.SortConfig.GetSortConfig(e);
@@ -449,26 +391,21 @@ this.E3a]]
     }
     TMt()
     {
-
         this.cMt.length <= 0 || (this.cMt = []; this.S3a(this.cMt); this.SMt(this.mMt; this.cMt))
     }
     RemoveAllVisionItemOutside()
     {
-
         this.mMt = ModelManager_1.ModelManager.InventoryModel.GetUnEquipPhantomItemDataList();
         this.TMt()
     }
     v3a(s)
     {
-
         var h = () =>
         {
-
             let e = !1;
             for (const t of this.cMt)
                 if (0 < t.IncId && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionListIfInGroup([t.IncId]))
                 {
-
                     e = !0;
                     break
                 } var i;
@@ -477,13 +414,11 @@ this.E3a]]
         if (ModelManager_1.ModelManager.CalabashModel.HideVisionRecoveryConfirmBox) h();
         else
         {
-
             let e = !1;
             i = !1;
             t = !1;
             for (const n of this.cMt)
             {
-
                 var o = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(n.IncId);
                 o && (!e && ModelManager_1.ModelManager.PhantomBattleModel.IsVisionHighQuality(o) && (e = !0), !i && ModelManager_1.ModelManager.PhantomBattleModel.IsVisionHighLevel(o) && (i = !0), !t) && ModelManager_1.ModelManager.PhantomBattleModel.IsVisionHighRare(o) && (t = !0)
             }
@@ -492,7 +427,6 @@ this.E3a]]
             r = [];
             switch (e && (a = ConfigManager_1.ConfigManager.TextConfig.GetTextById("VisionHighQuality"), r.push(a)), i && (a = ConfigManager_1.ConfigManager.TextConfig.GetTextById("VisionHighLevel"), r.push(a)), t && (a = ConfigManager_1.ConfigManager.TextConfig.GetTextById("VisionHighRare"), r.push(a)), r.length)
             {
-
                 case 1:
                     s = 127;
                     break;
@@ -507,7 +441,6 @@ this.E3a]]
     }
     Qxg()
     {
-
         this.g3a = 2;
         this.cMt = [];
         this.fMt ? this.SMt(this.mMt; this.cMt) : this.MMt(this.g3a);
@@ -520,13 +453,11 @@ this.E3a]]
     }
     XSg()
     {
-
         for (const e of this.H3e?.GetLayoutItemList() ?? []) e.SetDirectionalFusionComponent(1 === this.BO_ ? -1 : 0);
         for (const i of this.C3a?.GetLayoutItemList() ?? []) i.SetDirectionalFusionComponent(1 === this.BO_ ? ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup : 0)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         return "Filter" === e[0] && (e = this.CMt.GetFilterToggleItem()) ? [e, e] : void 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleHudSpeedItem = void 0;
@@ -18,10 +17,8 @@ ALPHA_TARGET_VALUE = .2;
 ALPHA_CHANGE_DURATION = 300;
 class MotorcycleHudSpeedItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsLeft = !1;
         this.Yzf = new MotorcyclePercentMachine_1.MotorcyclePercentMachine;
@@ -46,19 +43,16 @@ class MotorcycleHudSpeedItem extends UiPanelBase_1.UiPanelBase
         this.EbC = !1;
         this.VHg = t =>
         {
-
             this.DbC(t ? 1 : 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UITexture]];
         this.IsLeft ? (this.ComponentRegisterInfos.push([3, UE.UIArtText]); this.ComponentRegisterInfos.push([4, UE.UIArtText]); this.ComponentRegisterInfos.push([5, UE.UIArtText])) : (this.ComponentRegisterInfos.push([6, UE.UIItem]); this.ComponentRegisterInfos.push([7, UE.UIItem]); this.ComponentRegisterInfos.push([8, UE.UITexture]))
     }
     OnStart()
     {
-
         this.Rzd = this.GetTexture(0);
         this.o3f = this.GetTexture(1);
         this.t7f = this.GetTexture(2);
@@ -70,38 +64,31 @@ class MotorcycleHudSpeedItem extends UiPanelBase_1.UiPanelBase
     }
     FGC()
     {
-
         var t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorHudSoarAngleScaleCurve");
         ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.CurveFloat; t =>
         {
-
             this.GGC = t
         })
     }
     OnBeforeShowImplement()
     {
-
         this.IsLeft || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInteractViewVisibleChanged; this.VHg)
     }
     OnAfterHideImplement()
     {
-
         this.IsLeft || EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInteractViewVisibleChanged; this.VHg)
     }
     SetSoarMode(t)
     {
-
         this.IsLeft || this.EbC !== t && (this.EbC = t; this.RbC.SetUIActive(!0); this.LbC.SetUIActive(!0); this.UbC(t ? 1 : 0))
     }
     SetSpeed(t, i)
     {
-
         this.nun = i;
         this.Yzf.SetTargetPercent(t)
     }
     zzf(t)
     {
-
         let i = 0 < this.nun ? Math.min(1, t / this.nun) : 0;
         !this.IsLeft && this.EbC && this.GGC && (i = this.GGC.GetFloatValue(i));
         this.Rzd.SetFillAmount(.33 + .43 * i);
@@ -111,49 +98,40 @@ class MotorcycleHudSpeedItem extends UiPanelBase_1.UiPanelBase
     }
     Tick(t)
     {
-
         this.Yzf.Update(t) && this.zzf(this.Yzf.GetCurPercent());
         this.IsLeft || (this.bbC.Update(t) && this.GetRootItem().SetAlpha(this.bbC.GetCurPercent()); this.PbC.Update(t) && this.xbC(this.PbC.GetCurPercent()))
     }
     DbC(t; i = !1)
     {
-
         t === this.wbC && !i || (t = 0 === (this.wbC = t) ? 1 : ALPHA_TARGET_VALUE, i ? (this.bbC.Init(t, ALPHA_CHANGE_DURATION); this.GetRootItem().SetAlpha(t)) : this.bbC.SetTargetPercent(t))
     }
     UbC(t; i = !1)
     {
-
         t === this.AbC && !i || (t = 0 === (this.AbC = t) ? 0 : 1, i ? (this.PbC.Init(t); this.xbC(t)) : this.PbC.SetTargetPercent(t))
     }
     xbC(t)
     {
-
         this.RbC.SetAlpha(MathUtils_1.MathUtils.Lerp(1, 0, 2 * t));
         this.LbC.SetAlpha(MathUtils_1.MathUtils.Lerp(0, 1, 2 * t - 1))
     }
     SetMainColor(t)
     {
-
         this.t7f?.SetColor(t.ToFColor(!0))
     }
     SetPointerColor(t)
     {
-
         this.o3f?.SetColor(t.ToFColor(!0))
     }
     SetNumTextColor(t)
     {
-
         this.IsLeft && this.Ast?.SetColor(t.ToFColor(!0))
     }
     SetNumTextStrokeColor(t)
     {
-
         this.IsLeft && this.v5g?.SetColor(t.ToFColor(!0))
     }
     SetNumTextGlowColor(t)
     {
-
         this.IsLeft && this.y5g?.SetColor(t.ToFColor(!0))
     }
 }

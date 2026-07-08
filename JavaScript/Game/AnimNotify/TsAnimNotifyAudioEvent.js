@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -16,10 +15,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 EffectUtil_1 = require("../Utils/EffectUtil");
 class TsAnimNotifyAudioEvent extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AudioEvent = void 0;
         this.SocketName = void 0;
@@ -28,17 +25,14 @@ class TsAnimNotifyAudioEvent extends TsAnimNotifyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
     GetNotifyName()
     {
-
         return this.AudioEvent ? "AudioEvent: " + (0, AudioSystem_1.parseAudioEventPath)(this.AudioEvent) : "AudioEvent"
     }
     K2_Notify(t, i)
     {
-
         if (!this.AudioEvent) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Game.AnimNotify] 无效的 AudioEvent", ["AnimNotify";
 this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
         let e = this.AudioEvent.ToAssetPathName();
@@ -47,7 +41,6 @@ this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
         r = (Info_1.Info.IsGameRunning() ? r instanceof TsBaseCharacter_1.default && (r = r.CharacterActorComponent?.GetReplaceEffect(e); e = r ?? e) : e = EffectUtil_1.EffectUtil.GetPreviewReplaceEffectPath(e), (0, AudioSystem_1.parseAudioEventPath)(e));
         if (r)
         {
-
             let e = !0;
             if (!(e = t.GetOwner()?.IsA(UE.TsBaseCharacter_C.StaticClass()) && (o = t.GetOwner().CharacterActorComponent?.Entity) ? ModelManager_1.ModelManager.GameAudioModel?.CheckAudioProbabilityInfo(o.Id, r; this.TagProbabilityInfo) ?? !1 : e)) return !0;
             this.PostAudioEvent(r, t, i)
@@ -56,17 +49,14 @@ this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
     }
     PostAudioEvent(e, t, i)
     {
-
         var o;
         r = t.GetOwner();
         if (r?.IsValid())
         {
-
             if (r instanceof TsBaseCharacter_1.default)
-                if ((r.GetEntityNoBlueprint()?.GetComponent(220))?.HasTag(1654452863)) return;
+                if ((r.GetEntityNoBlueprint()?.GetComponent(222))?.HasTag(1654452863)) return;
             if (!GlobalData_1.GlobalData.GameInstance) return (o = AudioSystem_1.AudioSystem.GetAkComponent(r,
             {
-
                 SocketName: this.SocketName
             }))?.IsValid() ? void AudioSystem_1.AudioSystem.PostEvent(e, o) : void 0;
             this.Follow ? ControllerHolder_1.ControllerHolder.GameAudioController.GetAkComponent(r; this.SocketName)?.IsValid() && (o = ControllerHolder_1.ControllerHolder.GameAudioController.PostEvent(r, e; this.SocketName), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotify] PostEvent", ["EventName", e], ["Handle", o], ["AnimNotify";

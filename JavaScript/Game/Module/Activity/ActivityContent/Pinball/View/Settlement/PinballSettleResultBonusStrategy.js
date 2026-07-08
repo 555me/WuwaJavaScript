@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballSettleResultBonusStrategy = void 0;
@@ -12,24 +11,19 @@ ActivityControllerHolder_1 = require("../../../../ActivityControllerHolder");
 PinballSettleResultStrategyBase_1 = require("./PinballSettleResultStrategyBase");
 class PinballSettleResultBonusStrategy extends PinballSettleResultStrategyBase_1.PinballSettleResultStrategyBase
 {
-
     GetIsNeedProgressRewardView()
     {
-
         return !0
     }
     RefreshTitle()
     {
-
         this.Context.ShowSuccessTips("Pinball_BattleSettlement_Fail")
     }
     RefreshProgressRewards()
     {
-
         var e = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(this.Context.GetOpenParam().LevelId);
         if (e)
         {
-
             var t, r;
             l = [];
             s = [];
@@ -41,18 +35,15 @@ this.Context.GetOpenParam().LevelId])
     }
     RefreshButtons()
     {
-
         this.Context.BindRestartButton();
         this.Context.BindBackButton()
     }
     OnClickBtnRestart(e)
     {
-
         this.Context.GetNeedAdjustFormation() ? this.OpenFormationView() : this.RestartImmediate(), e()
     }
     OnClickBtnBack(e)
     {
-
         this.Context.GetOpenParam().Score >= ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelMaxScore(this.Context.GetOpenParam().LevelId) ? this.OpenMainRootView() : ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenLevelView(this.Context.GetOpenParam().LevelId, !0), e()
     }
 }

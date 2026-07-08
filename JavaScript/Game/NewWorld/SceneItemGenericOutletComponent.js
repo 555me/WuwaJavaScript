@@ -2,7 +2,6 @@
 var SceneItemGenericOutletComponent_1;
 __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var r;
     n = arguments.length;
     s = n < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemGenericOutletComponent = void 0;
@@ -35,10 +33,8 @@ ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class SceneItemGenericOutletComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.Hte = void 0;
@@ -49,29 +45,25 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
         this.Qal = void 0;
         this.GUe = (e, t, i) =>
         {
-
             t.PbDataId === this.Qal && (this.InitMatch(t.PbDataId), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe))
         }
     }
     OnInitData(e)
     {
-
         e = e.GetParam(SceneItemGenericOutletComponent_1)[0];
         return this.Lo = e;
         this.Wal.clear(), !0
     }
     OnStart()
     {
-
-        this.Hte = this.Entity.GetComponent(217);
-        this.Oln = this.Entity.GetComponent(143);
-        this.Lie = this.Entity.GetComponent(211);
+        this.Hte = this.Entity.GetComponent(219);
+        this.Oln = this.Entity.GetComponent(145);
+        this.Lie = this.Entity.GetComponent(213);
         var e = this.Hte?.CreatureData.PbPullingFoundationEntityId;
         return void 0 !== e && 0 !== e && this.InitMatch(e), !0
     }
     OnClear()
     {
-
         return this.Lo = void 0;
         this.Hte = void 0;
         this.Wal.clear();
@@ -79,33 +71,27 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
     }
     InitMatch(e)
     {
-
         this.Qal = e;
         var t;
         i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        void 0 === i || void 0 === i.Entity ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe) : (this.EntityInSocket = i.Entity, void 0 === (i = this.EntityInSocket.GetComponent(217)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有ActorComponent", ["relationId", e]) : (this.$al(this.EntityInSocket), void 0 === (t = this.GetMatchLocation(this.EntityInSocket)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有匹配位置", ["relationId", e]) : i.SetActorLocation(t.ToUeVector(), "[SceneItemGenericOutletComponent.InitMatch]", !1)))
+        void 0 === i || void 0 === i.Entity ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe) : (this.EntityInSocket = i.Entity, void 0 === (i = this.EntityInSocket.GetComponent(219)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有ActorComponent", ["relationId", e]) : (this.$al(this.EntityInSocket), void 0 === (t = this.GetMatchLocation(this.EntityInSocket)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有匹配位置", ["relationId", e]) : i.SetActorLocation(t.ToUeVector(), "[SceneItemGenericOutletComponent.InitMatch]", !1)))
     }
     TryMatch(e)
     {
-
         return void 0 !== this.Lo && !this.Oln?.IsLocked && !this.Lie?.HasTag(-709838471) && this.Lo.Config.Type === IComponent_1.EPullingFoundation.CategoryMatching && this.$al(e)
     }
     $al(t)
     {
-
         var i = t.GetComponent(0)?.GetBaseInfo();
-        o = t.GetComponent(220);
+        o = t.GetComponent(222);
         if (void 0 !== i && void 0 !== o)
             for (let e = 0; e < this.Lo.Config.MatchingConfigs.length; e++)
             {
-
                 var r = this.Lo.Config.MatchingConfigs[e];
                 if (void 0 === r.Condition.EntityMatch || (0, IUtil_1.isEntitiyMatch)(r.Condition.EntityMatch, i.Category))
                 {
-
                     if (void 0 !== r.Condition.SelfState)
                     {
-
                         r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r.Condition.SelfState);
                         if (void 0 === r) continue;
                         if (!o.HasTag(r)) continue
@@ -117,7 +103,6 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
     }
     GetMatchLocation(e)
     {
-
         var t;
         e = this.Wal.get(e);
         if (void 0 !== e) return e = this.Lo.Config.MatchingConfigs[e], (t = Vector_1.Vector.Create()).FromConfigVector(e.Animation.MatchPos);
@@ -125,7 +110,6 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
     }
     GetMatchRotation(e)
     {
-
         var t;
         e = this.Wal.get(e);
         if (void 0 !== e) return t = (e = this.Lo.Config.MatchingConfigs[e]).Animation.MatchRot;
@@ -134,7 +118,6 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
     }
     RequestMatchOutlet(e, t, i)
     {
-
         var o = this.Hte?.CreatureData.GetCreatureDataId();
         e = e.GetComponent(0)?.GetCreatureDataId();
         r = (void 0 !== o && void 0 !== e || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "拉取雕像请求匹配雕像交互点时出错", ["outletCreatureId", o], ["selfCreatureId", e]), Protocol_1.Aki.Protocol.NC_.create());
@@ -146,11 +129,10 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
         r.l8n = o;
         r._8n = e, Net_1.Net.Call(29773, r; e =>
         {
-
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22404)
         })
     }
 };
-SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(298)], SceneItemGenericOutletComponent);
+SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(302)], SceneItemGenericOutletComponent);
 exports.SceneItemGenericOutletComponent = SceneItemGenericOutletComponent;
 //# sourceMappingURL=SceneItemGenericOutletComponent.js.map

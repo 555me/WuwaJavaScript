@@ -119,7 +119,7 @@ this.$Lc])
         static RequestRefreshLogin()
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 81, "RequestRefreshLogin");
-            CloudGameManager.Gu0 = !0, void 0 === CloudGameManager.HLc && (CloudGameManager.HLc = new CustomPromise_1.CustomPromise), CloudGameManager.SendData("RequestLoginPreLaunch")
+            CloudGameManager.ysv = !0, void 0 === CloudGameManager.HLc && (CloudGameManager.HLc = new CustomPromise_1.CustomPromise), CloudGameManager.SendData("RequestLoginPreLaunch")
         }
         static GetCloudGameSafeZone()
         {
@@ -137,7 +137,7 @@ this.$Lc])
     CloudGameManager.NLc = !1;
     CloudGameManager.nF1 = !1;
     CloudGameManager.HLc = void 0;
-    CloudGameManager.Gu0 = !1, CloudGameManager.$Lc = ue_1.KismetSystemLibrary.ConvertToAbsolutePath(ue_1.KuroLauncherLibrary.GameSavedDir() + "waiting_for_db.txt");
+    CloudGameManager.ysv = !1, CloudGameManager.$Lc = ue_1.KismetSystemLibrary.ConvertToAbsolutePath(ue_1.KuroLauncherLibrary.GameSavedDir() + "waiting_for_db.txt");
     CloudGameManager.Eh1 = ue_1.KismetSystemLibrary.ConvertToAbsolutePath(ue_1.KuroLauncherLibrary.GameSavedDir() + "SaveDownloadDone.json");
     CloudGameManager.Wu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_WIDTH;
     CloudGameManager.Qu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_HEIGHT;
@@ -217,7 +217,7 @@ this.$Lc])
                 CloudGameManager.OD_ = e.ScreenResolution.Width;
                 CloudGameManager.GD_ = e.ScreenResolution.Height;
                 e = ue_1.GameUserSettings.GetGameUserSettings();
-                if (e.SetScreenResolution(new ue_1.IntPoint(CloudGameManager.ScreenWidth, CloudGameManager.ScreenHeight)), e.ApplySettings(!0), CloudGameManager.Gu0) CloudGameManager.Gu0 = !1, CloudGameManager.HLc?.SetResult();
+                if (e.SetScreenResolution(new ue_1.IntPoint(CloudGameManager.ScreenWidth, CloudGameManager.ScreenHeight)), e.ApplySettings(!0), CloudGameManager.ysv) CloudGameManager.ysv = !1, CloudGameManager.HLc?.SetResult();
                 CloudGameManager.HLc = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 81, "OnUserLoginPreLaunch RefreshLogin Done");
                 else
                 {

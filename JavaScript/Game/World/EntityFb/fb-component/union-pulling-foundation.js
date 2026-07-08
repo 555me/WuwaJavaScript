@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPullingFoundation = exports.unionToUnionPullingFoundation = exports.UnionPullingFoundation = void 0;
@@ -10,10 +9,8 @@ var UnionPullingFoundation;
 
 function unionToUnionPullingFoundation(n, o)
 {
-
     switch (UnionPullingFoundation[n])
     {
-
         case "NONE":
             return;
         case "PullingCategoryMatchingFoundation":
@@ -25,10 +22,8 @@ function unionToUnionPullingFoundation(n, o)
 
 function unionListToUnionPullingFoundation(n, o, i)
 {
-
     switch (UnionPullingFoundation[n])
     {
-
         case "NONE":
             return;
         case "PullingCategoryMatchingFoundation":
@@ -38,7 +33,6 @@ function unionListToUnionPullingFoundation(n, o, i)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.PullingCategoryMatchingFoundation = 1] = "PullingCategoryMatchingFoundation"
 }(UnionPullingFoundation = exports.UnionPullingFoundation || (exports.UnionPullingFoundation = {}));

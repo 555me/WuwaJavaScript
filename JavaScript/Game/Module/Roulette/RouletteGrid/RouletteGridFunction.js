@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RouletteGridFunction = void 0;
@@ -11,14 +10,11 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RouletteGridBase_1 = require("./RouletteGridBase");
 class RouletteGridFunction extends RouletteGridBase_1.RouletteGridBase
 {
-
     async Init()
     {
-
         let e = !1;
         if (this.IsDataValid())
         {
-
             var t = ModelManager_1.ModelManager.RouletteModel.GetFuncDataByFuncId(this.Data.Id);
             if (!t) return void(this.Data.Id = 0);
             this.Data.Name = t.FuncName;
@@ -30,7 +26,6 @@ class RouletteGridFunction extends RouletteGridBase_1.RouletteGridBase
     }
     OnSelect(e)
     {
-
         e && this.IsDataValid() && ControllerHolder_1.ControllerHolder.RouletteController.FunctionOpenRequest(this.Data.Id)
     }
 }

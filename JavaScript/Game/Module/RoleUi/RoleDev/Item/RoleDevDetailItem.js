@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevDetailItem = void 0;
@@ -20,10 +19,8 @@ RoleDevUtils_1 = require("../RoleDevUtils");
 RoleDevDetailSubItemList_1 = require("./RoleDevDetailSubItemList");
 class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gnd = void 0;
         this.Pe = void 0;
@@ -32,7 +29,6 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Nhd = () => new RoleDevDetailSubItemList_1.RoleDevDetailSubItemList;
         this.OnBtnTrack = () =>
         {
-
             var e = this.Pe?.ItemGroup[0].ItemId ?? 0;
             t = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e);
             i = t?.SpecialJumpGroup ?? 0;
@@ -41,22 +37,18 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     OnStart()
     {
-
         this.gnd = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.Nhd)
     }
     Refresh(e)
     {
-
         this.Pe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title);
         var t = e.ItemGroup.map(e => RoleDevDetailSubItemList_1.RoleDevDetailSubItemList.CreateMaterialData(e.ItemId, e.RequiredCount));
         t = (this.gnd?.RefreshByData(t), t.every(e => e.RequiredCount <= (ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e.ItemId) ?? 0)));
@@ -71,16 +63,13 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     hKd(e)
     {
-
         const t = ConfigManager_1.ConfigManager.RoleDevConfig;
         if (t)
         {
-
             const o = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId;
             var i;
             e = e.ItemGroup.some(e =>
             {
-
                 return e.ItemId !== o && 5 === t.GetItemJumpGroupConfig(e.ItemId)?.ItemType
             });
             r = this.GetText(1);
@@ -89,10 +78,8 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     J4d()
     {
-
         if (this.Pe?.ItemGroup)
         {
-
             const t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId;
             return !this.Pe.ItemGroup.some(e => e.ItemId === t)
         }
@@ -100,25 +87,20 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     kqf(e)
     {
-
         var t = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e);
         if (t)
         {
-
             e = this.Pe?.RoleId;
             e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProjectConfig(e);
             if (e && e.SkillItemJumpType)
             {
-
                 var i = t.JumpGroup ?? [];
                 for (const o of e.SkillItemJumpType)
                     if (o && !(o.ArrayInt.length < 2))
                     {
-
                         var r = o.ArrayInt[0];
                         if (r === t.ItemType)
                         {
-
                             r = i[o.ArrayInt[1]];
                             if (r && RoleDevUtils_1.RoleDevUtils.CheckAccessPathUnlocked(r)) return this._xd(r), !0
                         }
@@ -129,16 +111,13 @@ class RoleDevDetailItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     _xd(e)
     {
-
         SkipTaskManager_1.SkipTaskManager.RunByConfigId(e; this.Pe?.ItemGroup[0].ItemId ?? 0)
     }
     oql(e)
     {
-
         var t;
         ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CantUseInMultiplayerMode") : void 0 !== (t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetPreOpenDetectionConfById(e)) && (t.Spoiler ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(380)).FunctionMap.set(2, () =>
         {
-
             ControllerHolder_1.ControllerHolder.AdventureGuideController.HandlePreOpenDetectionByPreOpenId(e)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.AdventureGuideController.HandlePreOpenDetectionByPreOpenId(e))
     }

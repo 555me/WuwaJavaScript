@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionActionParams1 = exports.unionToUnionActionParams1 = exports.UnionActionParams1 = void 0;
@@ -25,10 +24,8 @@ var UnionActionParams1;
 
 function unionToUnionActionParams1(e, r)
 {
-
     switch (UnionActionParams1[e])
     {
-
         case "NONE":
             return;
         case "SetAudioState":
@@ -70,10 +67,8 @@ function unionToUnionActionParams1(e, r)
 
 function unionListToUnionActionParams1(e, r, t)
 {
-
     switch (UnionActionParams1[e])
     {
-
         case "NONE":
             return;
         case "SetAudioState":
@@ -113,7 +108,6 @@ function unionListToUnionActionParams1(e, r, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SetAudioState = 1] = "SetAudioState";
     e[e.PerformerAiSplineMove = 2] = "PerformerAiSplineMove";

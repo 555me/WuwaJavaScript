@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSetPlayerOperationRestriction = exports.unionToUnionSetPlayerOperationRestriction = exports.UnionSetPlayerOperationRestriction = void 0;
@@ -12,10 +11,8 @@ var UnionSetPlayerOperationRestriction;
 
 function unionToUnionSetPlayerOperationRestriction(e, a)
 {
-
     switch (UnionSetPlayerOperationRestriction[e])
     {
-
         case "NONE":
             return;
         case "DisableAllPlayerOperation":
@@ -31,10 +28,8 @@ function unionToUnionSetPlayerOperationRestriction(e, a)
 
 function unionListToUnionSetPlayerOperationRestriction(e, a, r)
 {
-
     switch (UnionSetPlayerOperationRestriction[e])
     {
-
         case "NONE":
             return;
         case "DisableAllPlayerOperation":
@@ -48,7 +43,6 @@ function unionListToUnionSetPlayerOperationRestriction(e, a, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DisableAllPlayerOperation = 1] = "DisableAllPlayerOperation";
     e[e.DisableModulePlayerOperation = 2] = "DisableModulePlayerOperation";

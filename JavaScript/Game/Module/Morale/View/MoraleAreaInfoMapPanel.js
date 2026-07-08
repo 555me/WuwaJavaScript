@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleAreaInfoMapPanel = void 0;
@@ -12,10 +11,8 @@ MoraleAreaInfoFlagItem_1 = require("./MoraleAreaInfoFlagItem");
 MoraleAreaPlotPanel_1 = require("./MoraleAreaPlotPanel");
 class MoraleAreaInfoMapPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PlotPanel = void 0;
         this.FlagItemList = [];
@@ -24,30 +21,25 @@ class MoraleAreaInfoMapPanel extends UiPanelBase_1.UiPanelBase
         this.ClickCallback = void 0;
         this.G$1 = e =>
         {
-
             this.ClickCallback?.(e)
         }
     }
     async Init(e, a)
     {
-
         e = "Pnl_MoraleAreaDesc" + (this.AreaData = e).Id;
         await this.CreateThenShowByResourceIdAsync(e, a)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.PlotPanel = new MoraleAreaPlotPanel_1.MoraleAreaPlotPanel, await this.PlotPanel.Init(this.GetItem(1); this.AreaData);
         const r = [];
         this.AreaData.GetUiFlagList().forEach(e =>
         {
-
             var a = new MoraleAreaInfoFlagItem_1.MoraleAreaInfoFlagItem;
             t = this.GetItem(2);
             i = e.TypeConfig.ResId;
@@ -59,25 +51,20 @@ class MoraleAreaInfoMapPanel extends UiPanelBase_1.UiPanelBase
     }
     UpdateData()
     {
-
         this.PlotPanel.UpdateData();
         this.F$1()
     }
     UpdateFlagState()
     {
-
         this.FlagItemList.forEach(e =>
         {
-
             e.UpdateSelectState()
         })
     }
     F$1()
     {
-
         this.FlagItemList.forEach(e =>
         {
-
             e.UpdateData();
             var a = this.PlotPanel.PlotMap.get(e.FlagData.Config.FlagPosPlotId);
             a && e.UpdatePosition(a.GetRootItem())
@@ -85,16 +72,13 @@ class MoraleAreaInfoMapPanel extends UiPanelBase_1.UiPanelBase
     }
     PlayStartSequence()
     {
-
         this.FlagItemList.forEach(e =>
         {
-
             e.PlayStartSequence()
         })
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         var a;
         if (e && !(e.length <= 0) && "BossFlag" === e[0])
             for (const t of this.FlagItemList)

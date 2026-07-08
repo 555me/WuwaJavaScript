@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTargetGearGroupSuccessConditionHelper = void 0;
@@ -12,13 +11,10 @@ FbSuccessConditionSameSpecificState_1 = require("./FbSuccessConditionSameSpecifi
 FbSuccessConditionSpecificTargetState_1 = require("./FbSuccessConditionSpecificTargetState");
 class UnionTargetGearGroupSuccessConditionHelper
 {
-
     static GetUnionTargetGearGroupSuccessConditionObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionCountDownState:
                 return new fb_component_1.SuccessConditionCountDownState;
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionSameArbitraryState:
@@ -33,10 +29,8 @@ class UnionTargetGearGroupSuccessConditionHelper
     }
     static ReadUnionTargetGearGroupSuccessCondition(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionCountDownState:
                 return FbSuccessConditionCountDownState_1.FbSuccessConditionCountDownState.Create(t);
             case fb_component_1.UnionTargetGearGroupSuccessCondition.SuccessConditionSameArbitraryState:

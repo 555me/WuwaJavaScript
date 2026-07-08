@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionBvbEventDataHelper = void 0;
@@ -30,13 +29,10 @@ FbBvbStartRoundData_1 = require("./FbBvbStartRoundData");
 FbBvbWaitForGameBeginData_1 = require("./FbBvbWaitForGameBeginData");
 class UnionBvbEventDataHelper
 {
-
     static GetUnionBvbEventDataObject(e)
     {
-
         switch (e)
         {
-
             case fb_common_1.UnionBvbEventData.BvbAiBattleWinData:
                 return new fb_common_1.BvbAiBattleWinData;
             case fb_common_1.UnionBvbEventData.BvbAiChangeData:
@@ -87,10 +83,8 @@ class UnionBvbEventDataHelper
     }
     static ReadUnionBvbEventData(e, a)
     {
-
         if (void 0 !== a) switch (e)
         {
-
             case fb_common_1.UnionBvbEventData.BvbAiBattleWinData:
                 return FbBvbAiBattleWinData_1.FbBvbAiBattleWinData.Create(a);
             case fb_common_1.UnionBvbEventData.BvbAiChangeData:

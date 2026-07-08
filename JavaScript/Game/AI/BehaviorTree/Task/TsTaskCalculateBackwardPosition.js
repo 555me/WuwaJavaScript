@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -11,10 +10,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskCalculateBackwardPosition extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Distance = 0;
         this.BlackboardKey = "";
@@ -24,7 +21,6 @@ class TsTaskCalculateBackwardPosition extends TsTaskAbortImmediatelyBase_1.defau
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsDistance = 0;
@@ -32,16 +28,13 @@ class TsTaskCalculateBackwardPosition extends TsTaskAbortImmediatelyBase_1.defau
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsDistance = this.Distance; this.TsBlackboardKey = this.BlackboardKey)
     }
     ReceiveExecuteAI(e, t)
     {
-
         var r = e.AiController;
         if (r)
         {
-
             this.InitTsVariables();
             var r = r.CharActorComp;
             s = r.ActorLocationProxy;

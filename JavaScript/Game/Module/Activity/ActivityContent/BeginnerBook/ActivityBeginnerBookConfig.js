@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityBeginnerBookConfig = void 0;
@@ -10,15 +9,12 @@ WorldNewJourneyById_1 = require("../../../../../Core/Define/ConfigQuery/WorldNew
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class ActivityBeginnerBookConfig extends ConfigBase_1.ConfigBase
 {
-
     GetActivityBeginnerConfig(e)
     {
-
         return WorldNewJourneyById_1.configWorldNewJourneyById.GetConfig(e)
     }
     GetAllActivityBeginnerConfig()
     {
-
         return WorldNewJourneyAll_1.configWorldNewJourneyAll.GetConfigList()
     }
 }

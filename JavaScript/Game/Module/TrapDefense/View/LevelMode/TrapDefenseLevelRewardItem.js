@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseLevelRewardItem = void 0;
@@ -11,10 +10,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 TrapDefenseResultItem_1 = require("../Item/TrapDefenseResultItem");
 class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.ClickCallBack = void 0;
@@ -25,12 +22,10 @@ class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIText], [3, UE.UILayoutBase], [4, UE.UIItem], [5, UE.UILayoutBase], [6, UE.UIItem], [7, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var t = this.GetLayoutBase(5);
         e = this.GetItem(6)?.GetOwner();
@@ -40,10 +35,8 @@ class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t)
     {
-
         switch ((this.ItemData = t).ItemType)
         {
-
             case 0:
                 this.UpdateTalent();
                 break;
@@ -56,17 +49,14 @@ class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     IJc(t)
     {
-
         this.GetItem(1)?.SetUIActive(t)
     }
     TJc(t)
     {
-
         this.GetText(0)?.ShowTextNew(t)
     }
     UpdateTalent()
     {
-
         this.IJc(!0);
         this.LayoutBdReward.SetActive(!1);
         this.LayoutMachineReward.SetActive(!1);
@@ -76,7 +66,6 @@ class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     UpdateMachine()
     {
-
         this.LayoutMachineReward.SetActive(!0);
         this.IJc(!1);
         this.LayoutBdReward.SetActive(!1);
@@ -85,7 +74,6 @@ class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     UpdateBdBuff()
     {
-
         this.LayoutBdReward.SetActive(!0);
         this.IJc(!1);
         this.LayoutMachineReward.SetActive(!1);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryView = void 0;
@@ -9,15 +8,12 @@ const UE = require("ue");
 HonamiStroyViewBase_1 = require("./HonamiStroyViewBase");
 class HonamiStoryView extends HonamiStroyViewBase_1.HonamiStoryViewBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UISprite], [0, UE.UISprite], [3, UE.UISprite], [2, UE.UISprite], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
     }
     OnInitData()
     {
-
         this.HpTextType = 4;
         this.InTweenType = 7;
         this.OutTweenType = 8;
@@ -26,12 +22,10 @@ class HonamiStoryView extends HonamiStroyViewBase_1.HonamiStoryViewBase
     }
     OnRefreshAttribute(t, i)
     {
-
         0 === i ? (i = (t - this.DangerPercent) / this.NormalPercent; this.GetSprite(1).SetFillAmount(i); this.GetSprite(3).SetFillAmount(i)) : (i = t / this.DangerPercent; this.GetSprite(0).SetFillAmount(i); this.GetSprite(2).SetFillAmount(i))
     }
     OnRefreshState(t)
     {
-
         var i, s;
         t = 0 === t;
         this.GetItem(5).SetUIActive(t);

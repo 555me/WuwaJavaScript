@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EnrichmentAreaPanel = void 0;
@@ -13,26 +12,21 @@ WorldMapSecondaryUiLayoutA_1 = require("../WorldMapSecondaryUiLayout/WorldMapSec
 WorldMapSecondaryUiLayoutHelper_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutHelper");
 class EnrichmentAreaPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
 {
-
     constructor()
     {
-
         super(...arguments);
         this.u2o = void 0;
         this.OnDelBtnClick = () =>
         {
-
             this.u2o && (MapController_1.MapController.RequestTrackEnrichmentArea(); this.Close())
         }
     }
     GetResourceId()
     {
-
         return "UiItem_GeneralPanel_Prefab"
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         super.SetupWorldMapSecondaryUiLayout();
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
@@ -41,7 +35,6 @@ class EnrichmentAreaPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
     }
     OnShowWorldMapSecondaryUi(r)
     {
-
         this.u2o = r;
         this.LayoutContext.MarkItem = r, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonEnableClickByTeleportState(this.LayoutContext);
         var r = this.u2o.MarkConfig.MarkTitle;
@@ -55,11 +48,9 @@ class EnrichmentAreaPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
     }
     HandleTrack()
     {
-
         var r = this.LayoutContext.MarkItem;
         r && (this.CheckAndShowCrossMapTips(r), MapLogger_1.MapLogger.Debug(63, "[地图系统]->追踪", ["markId", r.MarkId], ["IsTracked", r.IsTracked]), MapController_1.MapController.RequestTrackMapMark(
         {
-
             MarkType: r.MarkType,
             MarkId: r.MarkId,
             Track: !r.IsTracked,

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SplashUiView = void 0;
@@ -18,10 +17,8 @@ LaunchUtil_1 = require("../LaunchUtil");
 ENCOMPANYNAME = "Company_en";
 class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction
 {
-
     constructor()
     {
-
         super(...arguments);
         this.YXe = void 0;
         this.Wyr = void 0;
@@ -37,19 +34,16 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction
         this.NQ = new Map;
         this.wyr = i =>
         {
-
             this.YXe = i
         };
         this.Byr = i =>
         {
-
             this.SetRootActorLaunchComponentsAction(i);
             this.Wyr = this.RootItem.GetOwner()
         }
     }
     async InitAsync(i)
     {
-
         var t;
         Platform_1.Platform.IsMobilePlatform() && ((t = UE.GameUserSettings.GetGameUserSettings()).SetFrameRateLimit(30); t.SetFramePace(30), t.ApplySettings(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(i, "r.DepthOfFieldQuality 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(i, "r.ScreenPercentage 80"));
         this.RSr = i, await LaunchUtil_1.LaunchUtil.LoadResourceAsync(LaunchUtil_1.LaunchUtil.UiRootPath; this.RSr, void 0; this.wyr, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG), await LaunchUtil_1.LaunchUtil.LoadResourceAsync("/Game/Aki/UI/Module/HotFix/Prefab/UiView_LoginLogo.UiView_LoginLogo"; this.RSr; this.YXe.RootComponent; this.Byr, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG), await this.LoadResourceAsync();
@@ -57,18 +51,15 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     async LoadResourceAsync()
     {
-
         await this.zyr("/Game/Aki/HotPatch/Splash/SplashTable.SplashTable"), await this.Zyr()
     }
     OnStart()
     {
-
         this.Kyr = LauncherLanguageLib_1.LauncherLanguageLib.GetPackageLanguage();
         this.Qyr = LauncherLanguageLib_1.LauncherLanguageLib.GetDefaultCulture(this.Kyr)
     }
     OnBeforeDestroy()
     {
-
         this.p$e && (this.p$e = void 0);
         this.Wyr = void 0;
         this.NQ = void 0;
@@ -79,25 +70,21 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     vrc()
     {
-
         this.eIr();
         this.tIr()
     }
     eIr()
     {
-
         this.GetTexture(3).SetTexture(this.$yr);
         this.GetTexture(3).SetSizeFromTexture();
         this.szs() && this.GetTexture(3).SetUIActive(!0)
     }
     szs()
     {
-
         return "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea")
     }
     tIr()
     {
-
         var i = this.szs();
         LauncherLog_1.LauncherLog.Info("TsSplash", ["ifglobal", i]);
         let t = this.iIr(this.Kyr, "SplashCautionTitle");
@@ -110,37 +97,30 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     PlayAnimationLogo(i)
     {
-
         this.szs() ? this.oIr("LogoAnimation", i) : this.oIr("LogoAnimationMain", i)
     }
     PlayWuthering(i)
     {
-
         this.oIr("WutheringWaveAnimation", i)
     }
     PlayCautionAnimation(i)
     {
-
         this.oIr("CautionAnimation", i)
     }
     PlayPreventAddictionAnimation(i)
     {
-
         this.oIr("PreventAddiction", i)
     }
     StopCurrentAnimation()
     {
-
         this.rIr()
     }
     iIr(i, t)
     {
-
         return LauncherConfigLib_1.LauncherConfigLib.GetHotPatchText(t) ?? ""
     }
     async Zyr()
     {
-
         this.Yyr = await this.nIr(this.xyr + this.Kyr), void 0 === this.Yyr && (this.Yyr = await this.nIr(this.xyr + this.Qyr));
         let i = this.Xyr + this.Kyr;
         this.szs() && (i = ENCOMPANYNAME);
@@ -148,30 +128,24 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     oIr(i, t)
     {
-
         this.rIr();
         var s = this.Wyr.GetSequencePlayContextOfKey(i);
         void 0 !== s && (s.OnFinish.Bind(() =>
         {
-
             this.Jxt = void 0, t?.()
         }); this.Jxt = i, s.ExecutePlay())
     }
     rIr()
     {
-
         var i;
         void 0 !== this.Jxt && ((i = this.Wyr.GetSequencePlayerByKey(this.Jxt)) && (this.Wyr.SequenceJumpToSecondByKey(this.Jxt, i.SequencePlayer.GetDuration().Time); this.Wyr.StopSequenceByKey(this.Jxt)); this.Jxt = void 0)
     }
     async zyr(i)
     {
-
         return new Promise(t =>
         {
-
             LauncherResourceLib_1.LauncherResourceLib.LoadAsync(i, UE.DataTable; i =>
             {
-
                 this.p$e = i;
                 this.NQ = LaunchUtil_1.LaunchUtil.GetDataTableMap(this.p$e, "path"), t(void 0)
             }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
@@ -179,21 +153,17 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     async nIr(i)
     {
-
         const s = this.NQ.get(i);
         if (s) return new Promise(t =>
         {
-
             LauncherResourceLib_1.LauncherResourceLib.LoadAsync(s, UE.Texture; i =>
             {
-
                 if (void 0 !== i) return t(i), i
             }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
         })
     }
     Destroy()
     {
-
         super.Destroy();
         this.YXe && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.YXe, !0); this.YXe = void 0);
         this.RSr && (this.RSr = void 0)

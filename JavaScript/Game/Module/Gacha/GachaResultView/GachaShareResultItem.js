@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GachaShareResultItem = void 0;
@@ -11,26 +10,21 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 GachaResultItemNew_1 = require("./GachaResultItemNew");
 class GachaShareResultItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xKt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         this.xKt = new GachaResultItemNew_1.GachaResultItemNew, await this.xKt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     Refresh(e)
     {
-
         this.xKt?.Update(e);
         this.xKt?.RefreshShare();
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.e9n.L8n).QualityId;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GiftPackageMonthlyCardItem = void 0;
@@ -14,10 +13,8 @@ PayShopDefine_1 = require("../../PayShopDefine");
 GiftPackageItem_1 = require("./GiftPackageItem");
 class GiftPackageMonthlyCardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, a)
     {
-
         super();
         this.u4i = void 0;
         this.eFi = void 0;
@@ -26,12 +23,10 @@ class GiftPackageMonthlyCardItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText]]
     }
     OnStart()
     {
-
         this.u4i = new GiftPackageItem_1.GiftPackageItem;
         this.u4i.Initialize(this.GetItem(0));
         this.u4i.SetBelongViewName("GiftPackageDetailsView");
@@ -44,26 +39,22 @@ class GiftPackageMonthlyCardItem extends UiPanelBase_1.UiPanelBase
     }
     InitDailyRewardItem()
     {
-
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("MonthCardDailyItemId");
         a = CommonParamById_1.configCommonParamById.GetIntConfig("MonthCardDailyItemCount");
         this.eFi.UpdateItem(e, a)
     }
     Update(e)
     {
-
         this.c4i = e;
         this.Refresh()
     }
     Refresh()
     {
-
         var e;
         this.InAsyncLoading() || (e = ConfigManager_1.ConfigManager.MonthCardConfig.GetConfig(this.c4i); this.u4i.UpdateItem(e.ItemId, e.Count))
     }
     BV_()
     {
-
         var e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(PayShopDefine_1.MONTH_CARD_SHOP_ID);
         a = e.HasCloudGameInfo();
         t = this.GetText(3);

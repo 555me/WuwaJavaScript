@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletChildInfo = void 0;
 class BulletChildInfo
 {
-
     constructor()
     {
-
         this.IsNumberNotEnough = !1;
         this.IsActiveSummonChildBullet = !1;
         this.HaveSpecialChildrenBullet = !1;
@@ -18,12 +15,10 @@ class BulletChildInfo
     }
     SetIsNumberNotEnough(t)
     {
-
         this.IsNumberNotEnough = t
     }
     SetIsActiveSummonChildBullet(t)
     {
-
         this.IsActiveSummonChildBullet = t
     }
 }

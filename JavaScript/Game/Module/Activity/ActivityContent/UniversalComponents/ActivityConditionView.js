@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityConditionView = void 0;
@@ -10,16 +9,13 @@ ConditionGroupData_1 = require("../../ConditionGroupData");
 CommonConditionView_1 = require("./CommonConditionView");
 class ActivityConditionView extends CommonConditionView_1.CommonConditionView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LOe = 0
     }
     OnStart()
     {
-
         var i;
         t = this.OpenParam;
         this.LOe = t.ActivityId;

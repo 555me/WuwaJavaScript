@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleExpView = void 0;
@@ -24,10 +23,8 @@ PROGRESS_ANIM_DURATION = 1e3;
 EXP_TEXT_STAY_DURATION = 2e3;
 class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TL1 = void 0;
         this.XN1 = void 0;
@@ -51,17 +48,14 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
         this.kL1 = void 0;
         this._cr = t =>
         {
-
             "Close" !== t || ModelManager_1.ModelManager.MoraleBattleModel?.IsMoraleActive() || this.SetVisible(1, !1)
         };
         this.OL1 = (i, s, e, h) =>
         {
-
             if (this.GetVisible())
                 if (h < e || s < i) this.h0u = !0;
                 else
                 {
-
                     let t = h - e;
                     0 !== t && (h === this.UQ ? --t : e === this.UQ && (t += 1));
                     var a = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleCurrentExpProgress();
@@ -75,46 +69,38 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
         };
         this.Zpe = t =>
         {
-
             this._2u && (this.GetTexture(8)?.SetUIActive(!t); this.TL1?.SetChangeColor(t; this.TL1.changeColor); this.RL1?.SetChangeColor(t; this.RL1.changeColor); this.GetTexture(9)?.SetChangeColor(t; this.GetTexture(9).changeColor); this.GetTexture(10)?.SetChangeColor(t; this.GetTexture(10).changeColor); this.GetTexture(11)?.SetChangeColor(t; this.GetTexture(11).changeColor); this.GetSprite(12)?.SetChangeColor(t; this.GetSprite(12).changeColor))
         };
         this.d0u = () =>
         {
-
             this.m0u()
         };
         this.byu = () =>
         {
-
             this.h0u && (this.GL1(); this.h0u = !1)
         };
         this.A5u = () =>
         {
-
             this.h0u = !0
         };
         this.Ryu = () =>
         {
-
             var t = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleIndomitableLevel();
             1 < t && this.iki < t && (this.Tyu = !1; this.OL1(0, 0, 1, t); this.Tyu = !0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIArtText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UITexture], [10, UE.UITexture], [11, UE.UITexture], [12, UE.UISprite]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = new MoraleAnimItem;
         i = this.GetItem(6);
         i && (await t.CreateByActorAsync(i.GetOwner()); this.s0u = t)
     }
     OnStart()
     {
-
         this.TL1 = this.GetSprite(0);
         this.XN1 = this.GetSprite(1);
         this.RL1 = this.GetArtText(2);
@@ -132,7 +118,6 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Initialize(t)
     {
-
         super.Initialize(t);
         this.InitChildType(4);
         this.SetVisible(1, !1);
@@ -140,7 +125,6 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Reset()
     {
-
         this.kre();
         this.SPe?.Clear();
         this.h0u = !1;
@@ -148,17 +132,14 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Ore()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleExpChanged; this.OL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoralePromptShow; this.d0u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoralePlayIndomitableLevelAnim; this.Ryu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoadingViewOnAfterShow; this.byu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleBattleFail; this.A5u)
     }
     kre()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleExpChanged; this.OL1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoralePromptShow; this.d0u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoralePlayIndomitableLevelAnim; this.Ryu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadingViewOnAfterShow; this.byu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleBattleFail; this.A5u)
     }
     StartShow()
     {
-
         this._2u = !0;
         this.GL1();
         this.SetVisible(1, !0);
@@ -167,13 +148,11 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     EndShow()
     {
-
         this._2u = !1;
         this.f0u()
     }
     m0u()
     {
-
         this.SPe?.StopCurrentSequence();
         this.SPe?.PlaySequencePurely("Start");
         this.s0u?.PlayStartShowAnim();
@@ -181,7 +160,6 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     f0u()
     {
-
         this.SPe?.StopCurrentSequence();
         this.SPe?.PlaySequencePurely("Close");
         this.s0u?.PlayEndShowAnim();
@@ -189,16 +167,13 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     FL1()
     {
-
         this.SPe?.IsPlayingSequence("Up") && this.SPe?.StopSequenceByKey("Up", !1, !0);
         this.SPe?.PlaySequencePurely("Up")
     }
     Tick(i)
     {
-
         if (this.GetVisible() && this.UL1)
         {
-
             MoraleExpView.Ult.Start();
             var i = i * this.UL1;
             this.xL1 += i;
@@ -212,7 +187,6 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     GL1()
     {
-
         let t = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevel();
         i = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleCurrentExpProgress();
         var s = this.h0u && 1 < ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleIndomitableLevel();
@@ -224,11 +198,9 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     qL1()
     {
-
         this.kL1 && TimerSystem_1.GameplayTimerSystem.Remove(this.kL1);
         this.kL1 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.WMt && (this.s0u?.PlayLevelUpAnim(); this.s0u?.SetUiActive(!0));
             this.wL1?.SetUIActive(!1);
             this.kL1 = void 0
@@ -236,43 +208,35 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Reu()
     {
-
         this.Wft === this.UQ ? this.GetItem(7)?.SetUIActive(!0) : this.GetItem(7)?.SetUIActive(!1)
     }
 }(exports.MoraleExpView = MoraleExpView).Ult = Stats_1.Stat.Create("[BattleView]MoraleExpView");
 class MoraleAnimItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SPe = void 0;
         this._cr = t =>
         {
-
             this.SetUiActive(!1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UIText]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe?.BindSequenceCloseEvent(this._cr)
     }
     Clear()
     {
-
         this.SPe?.Clear()
     }
     PlayStartShowAnim()
     {
-
         this.SPe?.StopCurrentSequence(!1, !0);
         this.SPe?.PlaySequencePurely("Start");
         this.SetUiActive(!0);
@@ -280,26 +244,22 @@ class MoraleAnimItem extends UiPanelBase_1.UiPanelBase
     }
     PlayEndShowAnim()
     {
-
         this.SPe?.StopCurrentSequence(!1, !0);
         this.SPe?.PlaySequencePurely("StartR");
         this.qti(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Morale_title_42")
     }
     PlayLevelUpAnim()
     {
-
         this.SPe?.StopCurrentSequence(!1, !0);
         this.SPe?.PlayLevelSequenceByName("Start");
         this.qti(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Morale_title_40")
     }
     SetText(t)
     {
-
         this.GetText(2)?.SetText(t)
     }
     qti(t)
     {
-
         this.GetTexture(0)?.SetUIActive(t)
     }
 }

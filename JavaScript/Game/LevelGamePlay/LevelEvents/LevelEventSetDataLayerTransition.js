@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventSetDataLayerTransition = void 0;
@@ -14,25 +13,20 @@ LevelGamePlayUtils_1 = require("../LevelGamePlayUtils");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventSetDataLayerTransition extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, a)
     {
-
         if (e)
         {
-
             var t = e.VolumeActor.PathName;
             r = t.split(".");
             if (r.length < 3) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[SetDataLayerTransition]actor路径错误", ["RefPath", t]);
             else
             {
-
                 r = r[1] + "." + r[2];
                 a = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, a);
                 if (a?.Valid)
                 {
-
-                    a = a.Entity?.GetComponent(176);
+                    a = a.Entity?.GetComponent(178);
                     if (a && !a.IsValidPlatFormPath(r)) return
                 }
                 var a = FNameUtil_1.FNameUtil.GetDynamicFName(r);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PowerRewardButtonItem = void 0;
@@ -12,51 +11,42 @@ ItemDefines_1 = require("../Item/Data/ItemDefines");
 LguiUtil_1 = require("../Util/LguiUtil");
 class PowerRewardButtonItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Nwn = () =>
         {
-
             this.Pe?.RewardCallBack()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.Nwn]]
     }
     OnStart()
     {
-
         this.SetItemIcon(this.GetTexture(3), ItemDefines_1.EItemId.Power)
     }
     Update(e)
     {
-
         this.Pe = e;
         this.Refresh()
     }
     Refresh()
     {
-
         var e;
         this.Pe && (this.GetText(4)?.SetText(this.Pe.PowerNum.toString()); e = this.Pe.RewardTextArgs ?? [], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.Pe.RewardTextId, ...e); this.RefreshPowerState())
     }
     RefreshPowerState()
     {
-
         var e, t;
         this.Pe && (e = this.Pe.PowerNum; e = ModelManager_1.ModelManager.PowerModel.IsPowerEnough(e), (t = this.GetText(4)).SetChangeColor(!e, t.changeColor))
     }
     SetIsEnable(e)
     {
-
         this.GetButton(0)?.SetSelfInteractive(e)
     }
 }

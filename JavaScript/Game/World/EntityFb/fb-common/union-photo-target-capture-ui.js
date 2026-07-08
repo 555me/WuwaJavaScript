@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPhotoTargetCaptureUi = exports.unionToUnionPhotoTargetCaptureUi = exports.UnionPhotoTargetCaptureUi = void 0;
@@ -13,10 +12,8 @@ var UnionPhotoTargetCaptureUi;
 
 function unionToUnionPhotoTargetCaptureUi(t, e)
 {
-
     switch (UnionPhotoTargetCaptureUi[t])
     {
-
         case "NONE":
             return;
         case "PhotoTargetCaptureUiCustomPoints":
@@ -34,10 +31,8 @@ function unionToUnionPhotoTargetCaptureUi(t, e)
 
 function unionListToUnionPhotoTargetCaptureUi(t, e, r)
 {
-
     switch (UnionPhotoTargetCaptureUi[t])
     {
-
         case "NONE":
             return;
         case "PhotoTargetCaptureUiCustomPoints":
@@ -53,7 +48,6 @@ function unionListToUnionPhotoTargetCaptureUi(t, e, r)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.PhotoTargetCaptureUiCustomPoints = 1] = "PhotoTargetCaptureUiCustomPoints";
     t[t.PhotoTargetCaptureUiEachRequiredPoints = 2] = "PhotoTargetCaptureUiEachRequiredPoints";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -14,10 +13,8 @@ AiContollerLibrary_1 = require("../../Controller/AiContollerLibrary");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskLookForSceneItem extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OutBlackboardKey = "LookForSceneItem";
         this.DetectDistance = 0;
@@ -36,7 +33,6 @@ class TsTaskLookForSceneItem extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsOutBlackboardKey = "";
@@ -49,18 +45,15 @@ class TsTaskLookForSceneItem extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsOutBlackboardKey = this.OutBlackboardKey; this.TsDetectDistance = this.DetectDistance; this.TsNavigationOn = this.NavigationOn; this.TsBotanyItem = this.BotanyItem; this.TsMineralItem = this.MineralItem; this.TsDropItem = this.DropItem; this.TmpHandles = [])
     }
     ReceiveTickAI(i, t, s)
     {
-
         this.InitTsVariables();
         var r = i.AiController;
         if (r)
             if (this.TsOutBlackboardKey)
             {
-
                 var o = r.CharActorComp.ActorLocationProxy;
                 ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(o; this.TsDetectDistance, 15; this.TmpHandles);
                 let s = MathUtils_1.MathUtils.Square(this.DetectDistance);
@@ -68,17 +61,15 @@ class TsTaskLookForSceneItem extends TsTaskAbortImmediatelyBase_1.default
                 for (const _ of this.TmpHandles)
                     if (_.Entity?.Active)
                     {
-
                         var h = _.Entity.GetComponent(1).ActorLocationProxy;
                         a = Vector_1.Vector.DistSquared(o, h);
                         if (!(a > s))
                         {
-
                             var l = _.Entity.GetComponent(0);
                             n = l.GetBaseInfo()?.Category?.CollectType;
                             l = l.GetBaseInfo()?.Category?.MainType;
                             let t = !1;
-                            !(t = !(t = !(t = this.TsBotanyItem && "Botany" === n && _.Entity.GetComponent(212)?.IsOnlyCollectOption() ? !0 : t) && this.TsMineralItem && "Mineral" === n ? !0 : t) && this.TsDropItem && "Drop" === l ? !0 : t) || this.TsNavigationOn && !AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(i, o.ToUeVector(), h.ToUeVector()) || (s = a; e = _)
+                            !(t = !(t = !(t = this.TsBotanyItem && "Botany" === n && _.Entity.GetComponent(214)?.IsOnlyCollectOption() ? !0 : t) && this.TsMineralItem && "Mineral" === n ? !0 : t) && this.TsDropItem && "Drop" === l ? !0 : t) || this.TsNavigationOn && !AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(i, o.ToUeVector(), h.ToUeVector()) || (s = a; e = _)
                         }
                     } r = r.CharActorComp.Entity.Id;
                 e ? (ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(r; this.TsOutBlackboardKey, e.Id); this.FinishExecute(!0)) : (ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(r; this.TsOutBlackboardKey); this.FinishExecute(!1))

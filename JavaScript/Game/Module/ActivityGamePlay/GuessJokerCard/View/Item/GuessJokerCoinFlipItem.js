@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerCoinFlipItem = void 0;
@@ -13,30 +12,25 @@ LoginDefine_1 = require("../../../../Login/Data/LoginDefine");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 class GuessJokerCoinFlipItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NTt = () =>
         {};
         this.YNg = !1;
         this.QJu = () =>
         {
-
             this.YNg && this.NTt()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIText], [3, UE.UITexture], [4, UE.UITexture]];
         this.BtnBindInfo = [[0;
 this.QJu]]
     }
     Refresh()
     {
-
         var e;
         i = ModelManager_1.ModelManager.GuessJokerGamePlayModel.FirstPlayerTurn;
         s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId();
@@ -45,12 +39,10 @@ this.QJu]]
     }
     SetClickCallback(e)
     {
-
         this.NTt = e
     }
     SetClickEnable(e)
     {
-
         this.YNg = e
     }
 }

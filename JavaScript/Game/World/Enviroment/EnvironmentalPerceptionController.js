@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EnvironmentalPerceptionController = void 0;
@@ -29,63 +28,52 @@ FORCE_UPDATE_SPEED = 850;
 PERCEPTION_EVENT_POOL_CAPACITY = 32;
 class EnvironmentalPerceptionController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie);
         this.Jvr = Stats_1.Stat.Create("CheckIsPlayerInMapPolygon"), !0
     }
     static OnClear()
     {
-
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie);
         this.Lie && this.Lie.RemoveTagAddOrRemoveListener(1996802261; this.v7e);
         this.Lie = void 0, !(this.Gce = void 0)
     }
     static OnLeaveLevel()
     {
-
         return !0
     }
     static OnTick(e)
     {
-
         this.zvr -= e * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, Global_1.Global.BaseCharacter && this.Gce && this.Gce.CharacterMovement && (this.Gce.IsMoving && (this.Zvr ? this.zvr -= e * TICK_DAMPING_RATIO_INFIGHT : this.zvr -= e * TICK_DAMPING_RATIO); this.Gce.GetLastUpdateVelocity().Size() > FORCE_UPDATE_SPEED && (this.zvr = -1); this.zvr < 0) && (this.zvr = TICK_INTERNVAL, SimpleNpcController_1.SimpleNpcController.UpdateDistanceLogic(); this.eMr())
     }
     static eMr()
     {
-
         var e;
         ModelManager_1.ModelManager.PlotModel.IsInPlot || (e = Global_1.Global.BaseCharacter) && (e = e.CharacterActorComponent) && (this.Jvr.Start(); e = ModelManager_1.ModelManager.MapModel.IsInMapPolygon(e.ActorLocationProxy); this.Jvr.Stop(), e ? UnopenedAreaController_1.UnopenedAreaController.OnExitUnopenedArea() : UnopenedAreaController_1.UnopenedAreaController.OnEnterUnopenedArea())
     }
     static InitializeEnvironment()
     {
-
         var t = UE.NewMap(UE.BuiltinName, UE.BuiltinInt);
         for (let e = 0; e < CreatureModel_1.globalEntityTypePerceptionType.length; e++) t.Add(new UE.FName(EntityHelper_1.globalEntityTypeQueryName[e]), CreatureModel_1.globalEntityTypePerceptionType[e]);
         t.Add(new UE.FName("CustomStabilizeLow"), 2), t.Add(new UE.FName("AlwaysTickHotFix"), 7), cpp_1.FKuroPerceptionInterface.InitializeEnvironment(3e3, 3e3, t, !0)
     }
     static CreatePlayerPerceptionEvent()
     {
-
         var e = this.tMr.Get();
         return e || this.tMr.Create()
     }
     static DestroyPlayerPerceptionEvent(e)
     {
-
         e && (e.Clear(); this.tMr.Put(e))
     }
     static CreatePerceptionRange()
     {
-
         var e = this.iMr.Get();
         return e || this.iMr.Create()
     }
     static DestroyPerceptionRange(e)
     {
-
         e && (e.Clear(); this.iMr.Put(e))
     }
 }
@@ -95,15 +83,13 @@ EnvironmentalPerceptionController.Lie = void 0;
 EnvironmentalPerceptionController.Jvr = void 0;
 EnvironmentalPerceptionController.xie = (e, t) =>
 {
-
     _a.Lie && _a.Lie.RemoveTagAddOrRemoveListener(1996802261, _a.v7e);
-    _a.Gce = EntitySystem_1.EntitySystem.GetComponent(e.Id, 191);
-    _a.Lie = EntitySystem_1.EntitySystem.GetComponent(e.Id, 220), _a.Lie?.AddTagAddOrRemoveListener(1996802261, _a.v7e)
+    _a.Gce = EntitySystem_1.EntitySystem.GetComponent(e.Id, 193);
+    _a.Lie = EntitySystem_1.EntitySystem.GetComponent(e.Id, 222), _a.Lie?.AddTagAddOrRemoveListener(1996802261, _a.v7e)
 };
 EnvironmentalPerceptionController.Zvr = !1;
 EnvironmentalPerceptionController.v7e = (e, t) =>
 {
-
     _a.Zvr = t
 };
 EnvironmentalPerceptionController.oMr = () => new PlayerPerceptionEvent_1.PlayerPerceptionEvent;

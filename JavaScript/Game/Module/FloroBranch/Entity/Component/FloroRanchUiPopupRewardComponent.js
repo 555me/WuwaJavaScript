@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, n, t)
 {
-
     var a;
     r = arguments.length;
     i = r < 3 ? o : null === t ? t = Object.getOwnPropertyDescriptor(o, n) : t;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, n, t)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchUiPopupRewardComponent = void 0;
@@ -21,10 +19,8 @@ FloroRanchComponentDefine_1 = require("../FloroRanchComponentDefine");
 FloroRanchEntityComponentBase_1 = require("./FloroRanchEntityComponentBase");
 let FloroRanchUiPopupRewardComponent = class FloroRanchUiPopupRewardComponent extends FloroRanchEntityComponentBase_1.FloroRanchEntityComponentBase
 {
-
     async ShowPopupReward(e, o)
     {
-
         var n = this.OwnerEntity.GetUiItemComponent();
         t = UiManager_1.UiManager.GetViewByName("FloroRanchGamePlayView");
         t && (n = n.GetUiItem()) && await t.ShowPopupReward(n, e, o)

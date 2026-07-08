@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BlackScreenTransitionView = void 0;
@@ -15,10 +14,8 @@ BlackScreenGlobalData_1 = require("./BlackScreenGlobalData");
 BlackScreenViewData_1 = require("./BlackScreenViewData");
 class BlackScreenTransitionView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SPe = void 0;
         this.R0t = "None";
@@ -26,18 +23,15 @@ class BlackScreenTransitionView extends UiPanelBase_1.UiPanelBase
         this.C0t = new BlackScreenViewData_1.BlackScreenViewData;
         this.f0t = e =>
         {
-
             e === this.R0t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "开始动画结束", ["动画名称", e]), BlackScreenGlobalData_1.BlackScreenGlobalData.FinishShowPromise()) : e === this.U0t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "关闭动画结束", ["动画名称", e]), BlackScreenGlobalData_1.BlackScreenGlobalData.FinishHidePromise(); this.GetTexture(0).SetAlpha(1); this.SetUiActive(!1))
         };
         this.A0t = () =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "开始显示黑屏");
             this.SetUiActive(!0), BlackScreenGlobalData_1.BlackScreenGlobalData.FinishShowPromise()
         };
         this.p0t = () =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "开始显示黑屏", ["动画名称";
 this.R0t.toString()]);
             this.SetUiActive(!0);
@@ -45,14 +39,12 @@ this.R0t.toString()]);
         };
         this.P0t = () =>
         {
-
             this.SPe.StopCurrentSequence(!0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "开始隐藏黑屏");
             this.GetTexture(0).SetAlpha(1);
             this.SetUiActive(!1), BlackScreenGlobalData_1.BlackScreenGlobalData.FinishHidePromise()
         };
         this.M0t = () =>
         {
-
             this.SPe.StopCurrentSequence(!0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "开始隐藏黑屏", ["动画名称";
 this.U0t.toString()]);
             this.SPe.PlayLevelSequenceByName(this.U0t.toString())
@@ -60,12 +52,10 @@ this.U0t.toString()]);
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.BindSequenceCloseEvent(this.f0t);
         this.C0t.RegisterStateDelegate(1; this.A0t);
@@ -77,27 +67,23 @@ this.U0t.toString()]);
     }
     OnBeforeDestroy()
     {
-
         BlackScreenGlobalData_1.BlackScreenGlobalData.ResetGlobalData();
         this.SPe?.Clear()
     }
-    _10(e)
+    Mz0(e)
     {
-
         e = "White" === e ? ColorUtils_1.ColorUtils.ColorWhile : ColorUtils_1.ColorUtils.ColorBlack;
         this.GetTexture(0).SetColor(e)
     }
     ShowTemp(e, i)
     {
-
         BlackScreenGlobalData_1.BlackScreenGlobalData.CreateShowPromise();
         var t = this.R0t;
-        i = (this.R0t = e; this._10(i), "None" !== e);
+        i = (this.R0t = e; this.Mz0(i), "None" !== e);
         this.C0t.SwitchState(i ? 2 : 1) || (this.R0t = t)
     }
     HideTemp(e)
     {
-
         BlackScreenGlobalData_1.BlackScreenGlobalData.CreateHidePromise();
         var i = this.U0t;
         e = "None" !== (this.U0t = e);

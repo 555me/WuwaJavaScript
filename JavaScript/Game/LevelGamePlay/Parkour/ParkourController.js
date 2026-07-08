@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ParkourController = void 0;
@@ -21,46 +20,37 @@ ModelManager_1 = require("../../Manager/ModelManager");
 ParkourModel_1 = require("./ParkourModel");
 class ParkourController extends ControllerBase_1.ControllerBase
 {
-
     static StartParkour(e, r, o)
     {
-
         ModelManager_1.ModelManager.ParkourModel.AddParkour(e, r, o) && this.yAe(e)
     }
     static EndParkour(e)
     {
-
         ModelManager_1.ModelManager.ParkourModel.RemoveParkour(e)
     }
     static HandleParkourPoint(e, r, o)
     {
-
         var t = ModelManager_1.ModelManager.ParkourModel.GetParkour(e);
         if (t)
         {
-
             var a = t.ParkourInfo;
             if (a)
                 if (r === a.Points.length - 1) t.CurCheckPointCount <= 0 && (this.EndParkour(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ParkourFinished, e.toString(), t.TotalScore));
                 else
                 {
-
                     var l = t.ParkourActorList[r];
                     if (l?.length > o && (o = (l = l[o]).Point, !l.IsRecycled) && o?.IsValid() && (o.ReceiveEndPlay(0), ActorSystem_1.ActorSystem.Put("ParkourController.HandleParkourPoint", o); l.IsRecycled = !0), 0 !== r)
                     {
-
                         t.CurCheckPointCount--;
                         var o = t.TotalScore;
                         l = o.get(1);
                         l = (l ? o.set(1, ++l) : o.set(1, 1), a.Points[r]);
                         if (l?.ModifiedTime && t.ParkourContext)
                         {
-
                             let e = Protocol_1.Aki.Protocol.s3s.H3m;
                             l.ModifiedTime < 0 && (e = Protocol_1.Aki.Protocol.s3s.Proto_Sub), ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestSetTimerInfo(t.ParkourContext.TreeIncId, t.ParkourContext.NodeId, "CountDownChallenge", e, l.ModifiedTime)
-                        }!a.IsRequireToEnd && t.CurCheckPointCount <= 0 && (this.EndParkour(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ParkourFinished, e.toString(), t.TotalScore)), l?.BuffId && (o = Global_1.Global.BaseCharacter)?.IsValid() && (r = o?.CharacterActorComponent.Entity)?.Valid && ((a = r.GetComponent(187)) ? a.AddBuff(l.BuffId,
+                        }!a.IsRequireToEnd && t.CurCheckPointCount <= 0 && (this.EndParkour(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ParkourFinished, e.toString(), t.TotalScore)), l?.BuffId && (o = Global_1.Global.BaseCharacter)?.IsValid() && (r = o?.CharacterActorComponent.Entity)?.Valid && ((a = r.GetComponent(189)) ? a.AddBuff(l.BuffId,
                         {
-
                             InstigatorId: a.CreatureDataId,
                             Reason: "Parkour"
                         }) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 7, "AddBuffToPlayer 获取当前角色没有AbilityComponent"))
@@ -70,22 +60,18 @@ class ParkourController extends ControllerBase_1.ControllerBase
     }
     static yAe(r)
     {
-
         var e = ModelManager_1.ModelManager.ParkourModel.GetParkour(r);
         e.ClearTotalScore(), e.ParkourActorList || (e.ParkourActorList = new Array);
         let o = 0;
         var t = e.ParkourInfo;
         for (const i of t.Points)
         {
-
             var a = new Array;
             if (i.PointGroup)
             {
-
                 let e = 0;
                 for (const s of i.PointGroup.Points)
                 {
-
                     var l = Vector_1.Vector.Create(s.X ?? 0, s.Y ?? 0, s.Z ?? 0);
                     l = UE.KismetMathLibrary.MakeTransformDouble(l.ToUeVector(), MathUtils_1.MathUtils.DefaultTransform.Rotator(), MathUtils_1.MathUtils.DefaultTransform.GetScale3D());
                     l = this.IAe(l, r, o, e++, i, t);
@@ -94,7 +80,6 @@ class ParkourController extends ControllerBase_1.ControllerBase
             }
             else
             {
-
                 var n = Vector_1.Vector.Create(i.Position.X ?? 0, i.Position.Y ?? 0, i.Position.Z ?? 0);
                 n = (e.OriginRotation && e.OriginRotation.Quaternion().RotateVector(n, n), e.OriginLocation && n.Addition(e.OriginLocation, n), UE.KismetMathLibrary.MakeTransformDouble(n.ToUeVector(), MathUtils_1.MathUtils.DefaultTransform.Rotator(), MathUtils_1.MathUtils.DefaultTransform.GetScale3D()));
                 n = this.IAe(n, r, o, 0, i, t);
@@ -105,11 +90,9 @@ class ParkourController extends ControllerBase_1.ControllerBase
     }
     static IAe(e, r, o, t, a, l)
     {
-
         var n = ActorSystem_1.ActorSystem.Get(UE.TsParkourCheckPoint_C.StaticClass(), e, void 0);
         if (n.ReceiveBeginPlay(), n.IsValid())
         {
-
             n.CheckPointIndex = o.valueOf();
             n.IndexInGroup = t;
             n.CheckTag = a.PlayerTag ?? "";
@@ -118,7 +101,6 @@ class ParkourController extends ControllerBase_1.ControllerBase
             let e = void 0;
             switch (o)
             {
-
                 case 0:
                     e = l.StartResource;
                     break;
@@ -135,7 +117,6 @@ class ParkourController extends ControllerBase_1.ControllerBase
     }
     static MatchParkourRoleConfig(e)
     {
-
         e = ModelManager_1.ModelManager.ParkourModel.GetParkour(e);
         return !!e && (!e.MatchRoleOption || e.MatchRoleOption?.length <= 0 ? !ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam : ControllerHolder_1.ControllerHolder.SceneTeamController.IsMatchRoleOption(e.MatchRoleOption))
     }

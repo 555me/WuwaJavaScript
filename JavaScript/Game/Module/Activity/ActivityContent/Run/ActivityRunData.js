@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRunData = exports.ActivityRun = void 0;
@@ -16,20 +15,16 @@ ActivityData_1 = require("../../ActivityData");
 ACTIVITYSELECTCACHEKEY = -256;
 class ActivityRun extends ActivityData_1.ActivityBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OFe = new Map;
         this.kFe = new Array
     }
     PhraseEx(i)
     {
-
         this.kFe = new Array, i.Gps.mps.forEach(t =>
         {
-
             var e = ModelManager_1.ModelManager.ActivityRunModel.CreateActivityRunData(i.s5n, t.e8n);
             e.Phrase(t);
             this.kFe.push(e);
@@ -38,27 +33,22 @@ class ActivityRun extends ActivityData_1.ActivityBaseData
     }
     GetChallengeActivityId(t)
     {
-
         return this.OFe.get(t)
     }
     GetChallengeDataArray()
     {
-
         return this.kFe
     }
     SetActivityContentIndex(t)
     {
-
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, ACTIVITYSELECTCACHEKEY; this.Id, 0, t)
     }
     GetActivityContentIndex()
     {
-
         return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, ACTIVITYSELECTCACHEKEY; this.Id, 0)
     }
     GetExDataRedPointShowState()
     {
-
         var e = this.kFe.length;
         for (let t = 0; t < e; t++)
             if (this.kFe[t].GetRedPoint()) return !0;
@@ -66,12 +56,10 @@ class ActivityRun extends ActivityData_1.ActivityBaseData
     }
     NeedSelfControlFirstRedPoint()
     {
-
         return !1
     }
     IfAllFinish()
     {
-
         var e = this.kFe.length;
         for (let t = 0; t < e; t++)
             if (!this.kFe[t].GetIfRewardAllFinished()) return !1;
@@ -81,10 +69,8 @@ class ActivityRun extends ActivityData_1.ActivityBaseData
 exports.ActivityRun = ActivityRun;
 class ActivityRunData extends ActivityData_1.ActivityExData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FFe = 0;
         this.VFe = new Array;
@@ -99,50 +85,41 @@ class ActivityRunData extends ActivityData_1.ActivityExData
     }
     get Id()
     {
-
         return this.FFe
     }
     GetMaxScore()
     {
-
         return this.xte
     }
     GetMiniTime()
     {
-
         return this.pne
     }
     GetRedPoint()
     {
-
         return !(!this.GetIsShow() || !this.GetChallengeNewLocalRedPoint() && !this.XFe())
     }
     GetScoreArray()
     {
-
         const e = new Array;
         return this.QFe.forEach(t =>
         {
-
             e.push(t[0])
         }), e
     }
     GetScoreIndexScore(t)
     {
-
         t = this.QFe.get(t);
         return t ? t[0] : 0
     }
     GetScoreIndexPreviewItem(e)
     {
-
         var i = Array.from(this.QFe.keys());
         r = i.length;
         let n = 0;
         for (let t = 0; t < r; t++)
             if (i[t] === e)
             {
-
                 var s = this.QFe.get(i[t]);
                 n = s[1];
                 break
@@ -151,20 +128,17 @@ class ActivityRunData extends ActivityData_1.ActivityExData
         if (0 < n)
             for ([t, h] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(n).DropPreview)
             {
-
                 var o = [
                 {
-
                     IncId: 0,
                     ItemId: t
-}, h];
+                }, h];
                 a.push(o)
             }
         return a
     }
     GetScoreIndex(e)
     {
-
         var i = Array.from(this.QFe.keys()).length;
         for (let t = 0; t < i; t++)
             if (e === this.QFe.get(t)?.[0]) return t;
@@ -172,7 +146,6 @@ class ActivityRunData extends ActivityData_1.ActivityExData
     }
     GetScoreIndexCannotGetReward(t)
     {
-
         var e;
         i = Array.from(this.QFe.keys());
         let r = 0;
@@ -181,7 +154,6 @@ class ActivityRunData extends ActivityData_1.ActivityExData
     }
     XFe()
     {
-
         var e = Array.from(this.QFe.keys()).length;
         for (let t = 0; t < e; t++)
             if (1 === this.GetScoreIndexCannotGetReward(t)) return !0;
@@ -189,7 +161,6 @@ class ActivityRunData extends ActivityData_1.ActivityExData
     }
     GetIfRewardAllFinished()
     {
-
         var e = Array.from(this.QFe.keys()).length;
         for (let t = 0; t < e; t++)
             if (2 !== this.GetScoreIndexCannotGetReward(t)) return !1;
@@ -197,64 +168,52 @@ class ActivityRunData extends ActivityData_1.ActivityExData
     }
     GetTitle()
     {
-
         return ConfigManager_1.ConfigManager.ActivityRunConfig.GetActivityRunTitle(this.FFe)
     }
     GetMarkId()
     {
-
         return ConfigManager_1.ConfigManager.ActivityRunConfig.GetActivityRunMarkId(this.FFe)
     }
     GetBackgroundTexturePath()
     {
-
         return ConfigManager_1.ConfigManager.ActivityRunConfig.GetActivityRunTexture(this.FFe)
     }
     SetChallengeLocalRedPointState(t)
     {
-
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.ActivityId; this.FFe, 0, 0, t ? 1 : 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRunActivityRedDot; this.FFe);
         this.RefreshActivityRedPoint()
     }
     GetChallengeNewLocalRedPoint()
     {
-
         return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.ActivityId, 1; this.FFe, 0, 0)
     }
     GetIsShow()
     {
-
         return !(!this.jFe || !this.CheckIfInShowTime())
     }
     SetIsOpen(t)
     {
-
         this.jFe = t
     }
     get BeginOpenTime()
     {
-
         return this.WFe
     }
     get EndOpenTime()
     {
-
         return this.KFe
     }
     OnGetScoreReward(t)
     {
-
         this.VFe.includes(t) || (this.VFe.push(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRunActivityRedDot; this.FFe); this.RefreshActivityRedPoint())
     }
     CheckIfInShowTime()
     {
-
         var t;
         return 0 === this.BeginOpenTime && 0 === this.EndOpenTime || (t = TimeUtil_1.TimeUtil.GetServerTime()) >= this.BeginOpenTime && t <= this.EndOpenTime
     }
     OnChallengeEnd(t)
     {
-
         this.HFe = t.SMs;
         this.Cce = t.n5n;
         this.HFe > this.xte && (this.xte = this.HFe), (this.Cce < this.pne || 0 === this.pne) && (this.pne = this.Cce), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRunActivityRedDot; this.FFe);
@@ -262,10 +221,8 @@ class ActivityRunData extends ActivityData_1.ActivityExData
     }
     Phrase(t)
     {
-
         t instanceof Protocol_1.Aki.Protocol.$5s ? (this.FFe = t.e8n; this.VFe = [], t.rBs.forEach(t =>
         {
-
             this.VFe.push(t)
         }); this.xte = t.tBs; this.pne = t.iBs) : t instanceof Protocol_1.Aki.Protocol.cks && (this.FFe = t.e8n; this.WFe = Number(MathUtils_1.MathUtils.LongToBigInt(t.cps)); this.KFe = Number(MathUtils_1.MathUtils.LongToBigInt(t.dps)));
         this.QFe || (this.QFe = ConfigManager_1.ConfigManager.ActivityRunConfig.GetActivityRunScoreMap(this.FFe)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRunActivityRedDot; this.FFe);

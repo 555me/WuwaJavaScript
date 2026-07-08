@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceItem = exports.InstanceSeriesItem = exports.InstanceDetectItem = void 0;
@@ -22,10 +21,8 @@ LguiUtil_1 = require("../Util/LguiUtil");
 InstanceDungeonMapDefine_1 = require("./Define/InstanceDungeonMapDefine");
 class InstanceDetectItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.qai = void 0;
@@ -44,18 +41,15 @@ class InstanceDetectItem extends UiPanelBase_1.UiPanelBase
     }
     async Init(t)
     {
-
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0), await this.WZt()
     }
     OnRegisterComponent()
     {
-
         this.R$l = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText]]
     }
     async WZt()
     {
-
         this.qai = new InstanceSeriesItem;
         this.qai.OpenParam = this.R$l;
         this.Gai = new InstanceItem;
@@ -75,12 +69,10 @@ this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]);
     }
     GetUsingItem(t)
     {
-
         if (1 === t.ExtraType) return this.GetText(4).GetOwner();
         var i = !ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(t.InstanceGirdId);
         if (t.InstanceSeriesTitle)
         {
-
             const e = i ? this.GetItem(0) : this.GetItem(2);
             return e.GetOwner()
         }
@@ -89,10 +81,8 @@ this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]);
     }
     Update(e, t)
     {
-
         if (this.Data = e, !this.a3C(e))
         {
-
             this.XD_(e.InstanceGirdId);
             var s = ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(e.InstanceGirdId);
             let t = this.qai;
@@ -105,13 +95,11 @@ this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]);
     }
     a3C(t)
     {
-
         var i;
         return 0 !== t.ExtraType && (1 === t.ExtraType && (this.qai.SetUiActive(!1); this.Gai.SetUiActive(!1); this.Nai.SetUiActive(!1); this.Oai.SetUiActive(!1); i = this.GetText(4), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.ExtraText); i.SetUIActive(!0)), !0)
     }
     UpdateSelf()
     {
-
         var t = this.Data;
         i = ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(t.InstanceGirdId);
         this.qai?.SetUiActive(!i);
@@ -123,7 +111,6 @@ this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]);
     }
     XD_(t)
     {
-
         let i = void 0;
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
         t && (t = t.InstSubType; i = (0, InstanceDungeonMapDefine_1.getInstanceDetectItemGetterDataMap)()[t]);
@@ -133,7 +120,6 @@ this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]);
     }
     YD_(t, i)
     {
-
         t.SubtitleTextId = this.Rja?.(i);
         t.SubtitleTextArgs = this.Uja?.(i), t.RefreshSubtitleByIdAndArgs();
         t.HasOverrideFinishState = void 0 !== this.KD_;
@@ -141,7 +127,6 @@ this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]);
     }
     UpdateSelfByText(t)
     {
-
         var i = this.Data;
         i = ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(i.InstanceGirdId);
         this.qai?.SetUiActive(!i);
@@ -149,73 +134,59 @@ this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]);
     }
     GetActiveNameText()
     {
-
         return (this.qai.IsUiActiveInHierarchy() ? this.qai : this.Gai.IsUiActiveInHierarchy() ? this.Gai : this.Nai.IsUiActiveInHierarchy() ? this.Nai : this.Oai).GetTitleText()
     }
     BindClickSeriesCallback(t)
     {
-
         this.kai = t
     }
     BindClickInstanceCallback(t)
     {
-
         this.Fai = t
     }
     BindCanExecuteChange(t)
     {
-
         this.Vai = t
     }
     BindSubtitleTextIdGetter(t)
     {
-
         this.Rja = t
     }
     BindSubtitleArgsGetter(t)
     {
-
         this.Uja = t
     }
     BindInstanceCheckFinishedGetter(t)
     {
-
         this.KD_ = t
     }
     BindCanShowRedDot(t)
     {
-
         this.c_l = t
     }
     BindIconRightPathGetter(t)
     {
-
         this.N3_ = t
     }
     ClearItem()
     {
-
         this.Destroy()
     }
     GetExtendToggleForGuide()
     {
-
         if (this.Gai.GetActive()) return this.Gai.ExtendToggle;
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导索引到了副本标题, 检查extraParam字段是否配置错误")
     }
     get InstanceId()
     {
-
         return this.Data.InstanceGirdId
     }
 }
 exports.InstanceDetectItem = InstanceDetectItem;
 class InstanceSeriesItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super();
         this.$Ve = void 0;
         this.Zqe = void 0;
@@ -236,24 +207,20 @@ class InstanceSeriesItem extends UiPanelBase_1.UiPanelBase
         this.R$l = void 0;
         this.$ai = () =>
         {
-
             var t = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();
             t && (t = t.GetActivityLevelCountdownText(this.jai); this.GetText(8).SetText(t), StringUtils_1.StringUtils.IsEmpty(t)) && (this.Xai = !1; this.Update(this.jai; this.Wai; this.Kai))
         };
         this.m_l = t =>
         {
-
             var i = this.R$l.InstanceByTitleMap.get(this.jai);
             i && i.includes(t) && this.BNe()
         };
         this.OnClickExtendToggle = t =>
         {
-
             1 === t && (this.Wai = !0; this.Zqe && this.Zqe(this.jai; this.$Ve; this.Wai); this.Hai) && this.Hai(this.jai; this.$Ve; this.CurrentData)
         };
         this.Yai = t =>
         {
-
             t = 1 === t;
             this.Wai = t;
             this.GetItem(5)?.SetUIActive(t)
@@ -261,7 +228,6 @@ class InstanceSeriesItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.R$l = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [5, UE.UIItem], [7, UE.UIItem], [6, UE.UIItem], [4, UE.UIItem], [8, UE.UIText], [9, UE.UIItem], [10, UE.UITexture]];
         this.BtnBindInfo = [[0;
@@ -269,35 +235,29 @@ this.OnClickExtendToggle]]
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChallengeInstanceRedDot; this.m_l);
         this.$Ve = this.GetExtendToggle(0);
         this.$Ve.SetToggleState(0);
         this.$Ve.OnStateChange.Add(this.Yai);
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.q7e()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChallengeInstanceRedDot; this.m_l), void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     q7e()
     {
-
         this.Xai && this.Qai?.()
     }
     GetTitleText()
     {
-
         return this.GetText(3)
     }
     GBl(t)
     {
-
         let i = void 0;
         e = void 0;
         for (var [s, h] of t) i = s;
@@ -306,20 +266,17 @@ this.OnClickExtendToggle]]
     }
     xnc()
     {
-
         var t, i;
         (TowerDefenceController_1.TowerDefenseController.CheckIsInstanceUnlock(this.jai) ? (t = TowerDefenceController_1.TowerDefenseController.CheckInstancePassedByInstanceId(this.jai), TowerDefenceController_1.TowerDefenseController.CheckIsChallengeInstanceByInstanceId(this.jai) ? (i = TowerDefenceController_1.TowerDefenseController.GetPassTimeContentByInstanceId(this.jai), t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "TowerDefenceBestTime", i) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Text_NotFinished_Text")) : (i = TowerDefenceController_1.TowerDefenseController.GetRecordByInstanceId(this.jai), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "TowerDefence_GPint", i)); this.GetItem(6).SetUIActive(t); this.GetItem(7)) : ((i = TowerDefenceController_1.TowerDefenseController.BuildInstanceCountDownText(this.jai)) && this.GetText(8)?.SetText(i); this.GetItem(7).SetUIActive(!0); this.GetItem(6))).SetUIActive(!1)
     }
     Unc(t)
     {
-
         var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.jai);
         t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.MapName), t && this.Hai && this.Hai(this.jai; this.$Ve; this.CurrentData), i.DifficultyIcon);
         t = (this.GetSprite(2)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!0); this.SetTextureByPath(t; this.GetTexture(2)); this.GetText(8)?.SetUIActive(!0), i.SubTitle);
         if (0 < t?.size) this.GBl(t);
         else
         {
-
             if (TowerDefenceController_1.TowerDefenseController.CheckInUiFlow()) return this.xnc(), !1;
             LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), i?.SubInstanceTitle)
         }
@@ -327,17 +284,14 @@ this.OnClickExtendToggle]]
     }
     Dnc()
     {
-
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTitleConfig(this.jai);
         t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.CommonText); this.GetText(8)?.SetUIActive(!1), t.IconTexture);
         t && (this.GetSprite(2)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!0); this.SetTextureByPath(t; this.GetTexture(2)))
     }
     Update(t, i; e = !1)
     {
-
         if (this.jai = t; this.Wai = i; this.Kai = e; this.$Ve.SetToggleStateForce(i ? 1 : 0); this.GetItem(5)?.SetUIActive(i); this.GetSprite(2)?.SetUIActive(!1); this.TrySetTextureByPath(this.IconRightPath; this.GetTexture(10)); this.GetItem(1)?.SetUIActive(!1); this.BNe(), e)
         {
-
             if (!this.Unc(i)) return
         }
         else this.Dnc();
@@ -348,20 +302,16 @@ this.OnClickExtendToggle]]
     }
     UpdateSubtitleByText(t)
     {
-
         this.GetText(8)?.SetText(t)
     }
     RefreshSubtitleByIdAndArgs()
     {
-
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8); this.SubtitleTextId; this.SubtitleTextArgs)
     }
     Jai(t)
     {
-
         if (ActivityMowingController_1.ActivityMowingController.IsMowingInstanceDungeon(t))
         {
-
             var i = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();
             if (!i) return !1;
             this.Qai = this.$ai;
@@ -372,43 +322,35 @@ this.OnClickExtendToggle]]
     }
     zD_()
     {
-
         this.HasOverrideFinishState && this.GetItem(6).SetUIActive(this.OverrideFinishState)
     }
     BindClickCallback(t)
     {
-
         this.Zqe = t
     }
     BindClickCallbackOnlyOneGrid(t)
     {
-
         this.Hai = t
     }
     BindCanShowRedDot(t)
     {
-
         this.c_l = t
     }
     zai(t)
     {
-
         var i = ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(this.jai);
         this.GetItem(4).SetUIActive(!t), t && (i ? (this.GetItem(7).SetUIActive(!0); this.GetItem(6).SetUIActive(!1)) : ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(this.jai) ? (this.GetItem(7).SetUIActive(!1); this.GetItem(6).SetUIActive(!0)) : (this.GetItem(7).SetUIActive(!1); this.GetItem(6).SetUIActive(!1)))
     }
     BNe()
     {
-
         this.c_l && this.c_l(this.jai) ? this.GetItem(9)?.SetUIActive(!0) : this.GetItem(9)?.SetUIActive(!1)
     }
 }
 exports.InstanceSeriesItem = InstanceSeriesItem;
 class InstanceItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super();
         this.ExtendToggle = void 0;
         this.Zqe = void 0;
@@ -417,19 +359,16 @@ class InstanceItem extends UiPanelBase_1.UiPanelBase
         this.R$l = void 0;
         this.m_l = t =>
         {
-
             this.NUe === t && this.GOl()
         };
         this.Lke = () => !this.Vai || this.Vai(this.NUe);
         this.OnClickExtendToggle = t =>
         {
-
             1 === t && this.Zqe && this.Zqe(this.NUe; this.ExtendToggle, void 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.R$l = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [2, UE.UIText], [1, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIExtendToggleTextureTransition], [6, UE.UIItem], [7, UE.UIItem]];
         this.BtnBindInfo = [[0;
@@ -437,23 +376,19 @@ this.OnClickExtendToggle]]
     }
     OnStart()
     {
-
         this.ExtendToggle = this.GetExtendToggle(0);
         this.ExtendToggle.SetToggleState(0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChallengeInstanceRedDot; this.m_l)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChallengeInstanceRedDot; this.m_l)
     }
     GetTitleText()
     {
-
         return this.GetText(2)
     }
     Update(t, i, e)
     {
-
         this.NUe = t;
         this.ExtendToggle.SetToggleStateForce(i ? 1 : 0);
         this.ExtendToggle.CanExecuteChange.Unbind();
@@ -461,18 +396,15 @@ this.OnClickExtendToggle]]
     }
     zai()
     {
-
         ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(this.NUe) ? (this.GetItem(3).SetUIActive(!0); this.GetItem(4).SetUIActive(!1)) : this.R$l.IsFinishInstance(this.NUe) ? (this.GetItem(3).SetUIActive(!1); this.GetItem(4).SetUIActive(!0)) : (this.GetItem(3).SetUIActive(!1); this.GetItem(4).SetUIActive(!1))
     }
     Zai()
     {
-
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.NUe);
         s = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.NUe, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
         e = e.SubTitle;
         if (0 < e?.size)
         {
-
             let t = void 0;
             i = void 0;
             for (var [h, r] of e) t = h;
@@ -483,30 +415,25 @@ this.OnClickExtendToggle]]
     }
     ehi()
     {
-
         var t = this.R$l.GetInstanceDetectItemIcon(this.NUe);
         StringUtils_1.StringUtils.IsBlank(t) ? this.GetItem(6)?.SetUIActive(!1) : (this.GetItem(6)?.SetUIActive(!0); this.SetTextureByPath(t; this.GetTexture(1)))
     }
     Bnc()
     {
-
         var t = this.R$l?.GetInstanceItemTextureBg(this.NUe) ?? "";
         StringUtils_1.StringUtils.IsBlank(t) || (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t); this.SetExtendToggleTextureTransitionByPath(t; this.GetUiExtendToggleTextureTransition(5), 0))
     }
     GOl()
     {
-
         var t = this.R$l?.CheckInstanceItemHasRedDot(this.NUe) ?? !1;
         this.GetItem(7)?.SetUIActive(t)
     }
     BindClickCallback(t)
     {
-
         this.Zqe = t
     }
     BindCanExecuteChange(t)
     {
-
         this.Vai = t
     }
 }

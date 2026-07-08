@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSplineMovePatternHelper = void 0;
@@ -12,13 +11,10 @@ FbRacingTrackMove_1 = require("./FbRacingTrackMove");
 FbSlideTrackMove_1 = require("./FbSlideTrackMove");
 class UnionSplineMovePatternHelper
 {
-
     static GetUnionSplineMovePatternObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionSplineMovePattern.AirPassageMove:
                 return new fb_action_1.AirPassageMove;
             case fb_action_1.UnionSplineMovePattern.PathLineMove:
@@ -33,10 +29,8 @@ class UnionSplineMovePatternHelper
     }
     static ReadUnionSplineMovePattern(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionSplineMovePattern.AirPassageMove:
                 return FbAirPassageMove_1.FbAirPassageMove.Create(t);
             case fb_action_1.UnionSplineMovePattern.PathLineMove:

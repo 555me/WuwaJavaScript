@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TimeOfDaySecondCircleAttachItem = void 0;
@@ -32,33 +31,27 @@ STONE2_BORDER_RIGHT = .625;
 NIAGARA_MIN_VALUE = .2;
 class TimeOfDaySecondCircleAttachItem extends AutoAttachItem_1.AutoAttachItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.rai = void 0;
         this.Iot = Rotator_1.Rotator.Create();
         this.nai = new UE.Vector(ANIMAL_SCALE, ANIMAL_SCALE, ANIMAL_SCALE);
         this.MLo = () =>
         {
-
             void 0 !== this.rai && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClickTimeItem, this)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[3, () =>
         {
-
             this.MLo()
-}]]
+        }]]
     }
     OnRefreshItem(E)
     {
-
         this.rai = E;
         this.GetItem(6).SetUIActive(void 0 === E);
         this.GetItem(7).SetUIActive(void 0 !== E);
@@ -68,16 +61,13 @@ class TimeOfDaySecondCircleAttachItem extends AutoAttachItem_1.AutoAttachItem
     }
     l7e()
     {
-
         var E;
         this.rai && (this.GetText(2).SetText(this.rai.ShowName); E = TimeOfDayModel_1.TodDayTime.ConvertToHourMinuteString(this.rai.SetTime); this.GetText(1).SetText(E))
     }
     gsi()
     {
-
         if (this.rai)
         {
-
             let E = this.rai.SetTime / TimeOfDayDefine_1.TOD_SECOND_PER_HOUR;
             E > MIDDLE_TIME && (E -= MIDDLE_TIME);
             var t = FULL_ANGLE - ONE_HOUR_ANGLE * E;
@@ -88,7 +78,6 @@ class TimeOfDaySecondCircleAttachItem extends AutoAttachItem_1.AutoAttachItem
     }
     OnMoveItem()
     {
-
         var E;
         t = this.GetCurrentMovePercentage();
         R = this.RootItem.RelativeScale3D;
@@ -107,7 +96,6 @@ class TimeOfDaySecondCircleAttachItem extends AutoAttachItem_1.AutoAttachItem
     {}
     OnSelect()
     {
-
         ModelManager_1.ModelManager.TimeOfDayModel.CurrentSelectTimeItemSt = this.rai, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectTimeItem)
     }
 }(exports.TimeOfDaySecondCircleAttachItem = TimeOfDaySecondCircleAttachItem).MiddleOffsetCurve = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTurntableControllerHelper = void 0;
@@ -10,13 +9,10 @@ FbFixedAngleTurntable_1 = require("./FbFixedAngleTurntable");
 FbFreeAngleTurntable_1 = require("./FbFreeAngleTurntable");
 class UnionTurntableControllerHelper
 {
-
     static GetUnionTurntableControllerObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionTurntableController.FixedAngleTurntable:
                 return new fb_component_1.FixedAngleTurntable;
             case fb_component_1.UnionTurntableController.FreeAngleTurntable:
@@ -27,10 +23,8 @@ class UnionTurntableControllerHelper
     }
     static ReadUnionTurntableController(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_component_1.UnionTurntableController.FixedAngleTurntable:
                 return FbFixedAngleTurntable_1.FbFixedAngleTurntable.Create(n);
             case fb_component_1.UnionTurntableController.FreeAngleTurntable:

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventSportsState = void 0;
@@ -13,24 +12,19 @@ LevelGeneralBase_1 = require("../LevelGeneralBase");
 LevelGeneralContextDefine_1 = require("../LevelGeneralContextDefine");
 class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, t)
     {
-
         if (e)
         {
-
             var r = e.Config;
             switch (r.Type)
             {
-
                 case "Slide":
                     CharacterSlideComponent_1.CharacterSlideComponent.SetSlideConfig(r.SlideId);
                     break;
                 case "Ski":
                     switch (r.Config.Type)
                     {
-
                         case "Open":
                             this.VRe(r.Config, t);
                             break;
@@ -46,10 +40,8 @@ class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase
     }
     VRe(e, t)
     {
-
         switch (t.Type)
         {
-
             case 1:
             case 6:
             case 5:
@@ -64,10 +56,8 @@ class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase
     }
     HRe(e, t)
     {
-
         switch (t.Type)
         {
-
             case 1:
             case 6:
             case 3:
@@ -82,16 +72,13 @@ class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase
     }
     jRe(e, t)
     {
-
         t instanceof LevelGeneralContextDefine_1.TriggerContext ? EntitySystem_1.EntitySystem.GetComponent(t.OtherEntityId, 39)?.SetSkiAccel(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "LevelEventSportsState Ski: Triggered类型必须对应TriggerContext", ["ContextType", t.Type])
     }
     thh(e)
     {
-
         let t = "";
         switch (e.Type)
         {
-
             case 1:
                 var r = EntitySystem_1.EntitySystem.GetComponent(e.EntityId, 0);
                 t = r?.GetPbDataId().toString() ?? "";

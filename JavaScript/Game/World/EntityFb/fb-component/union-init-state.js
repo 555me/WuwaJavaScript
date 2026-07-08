@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionInitState = exports.unionToUnionInitState = exports.UnionInitState = void 0;
@@ -14,10 +13,8 @@ var UnionInitState;
 
 function unionToUnionInitState(t, i)
 {
-
     switch (UnionInitState[t])
     {
-
         case "NONE":
             return;
         case "InitStateBarrierLock":
@@ -37,10 +34,8 @@ function unionToUnionInitState(t, i)
 
 function unionListToUnionInitState(t, i, n)
 {
-
     switch (UnionInitState[t])
     {
-
         case "NONE":
             return;
         case "InitStateBarrierLock":
@@ -58,7 +53,6 @@ function unionListToUnionInitState(t, i, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.InitStateBarrierLock = 1] = "InitStateBarrierLock";
     t[t.InitStateBirth = 2] = "InitStateBirth";

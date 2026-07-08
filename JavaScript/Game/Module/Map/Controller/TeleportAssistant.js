@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TeleportAssistant = void 0;
@@ -21,10 +20,8 @@ WorldMapController_1 = require("../../WorldMap/WorldMapController");
 GM_UNLOCK_ALL_TELEPORT = "activateteleport 0";
 class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this._Di = void 0;
         this.uDi = "";
@@ -33,23 +30,18 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
         this.xK = !1;
         this.dDi = e =>
         {
-
             ModelManager_1.ModelManager.MapModel.UnlockTeleports(e.BVn), ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() || this.CDi(e.BVn)
         };
         this.gDi = () =>
         {
-
             LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "BlackScreenFadeOnPlotToWorldMap", () =>
             {
-
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BlackScreenFadeOnPlotToWorldMap)
             }, 1)
         };
         this.hWe = e =>
         {
-
             e.FlowListName === this.uDi && e.FlowId === this.cDi && (this.xK = !1; 1 === this._Di.Type ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("TeleporterUnlockBig") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("TeleporterUnlock"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "Close PlotView And Open WorldMapView"); e = {
-
                 MarkType: 0,
                 MarkId: 0,
                 OpenFogId: this._Di.FogId
@@ -58,13 +50,11 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
         };
         this.fDi = e =>
         {
-
             e.toLowerCase() === GM_UNLOCK_ALL_TELEPORT && (this.mDi = !0)
         }
     }
     OnDestroy()
     {
-
         this._Di = void 0;
         this.uDi = void 0;
         this.cDi = void 0;
@@ -73,33 +63,27 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
     }
     OnRegisterNetEvent()
     {
-
         Net_1.Net.Register(28268; this.dDi)
     }
     OnUnRegisterNetEvent()
     {
-
         Net_1.Net.UnRegister(28268)
     }
     OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteServerGm; this.fDi)
     }
     OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteServerGm; this.fDi)
     }
     CDi(e)
     {
-
         var t;
         this.mDi || this.xK || e && 0 !== e.length && (e = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(e[0])) && !StringUtils_1.StringUtils.IsEmpty(e.Plot) && 2 < (t = e.Plot.split(",")).length && (this.uDi = t[0]; this.cDi = Number(t[1]); t = Number(t[2]); this._Di = e; this.xK = !0, ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.uDi; this.cDi, t))
     }
     async RequestTeleportData()
     {
-
         var e = Protocol_1.Aki.Protocol.cCs.create();
         e = await Net_1.Net.CallAsync(28752, e);
         e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 16990) : ModelManager_1.ModelManager.MapModel.UnlockTeleports(e.BVn, !0))

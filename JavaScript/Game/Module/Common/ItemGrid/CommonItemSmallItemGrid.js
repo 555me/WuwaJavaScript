@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonItemSmallItemGrid = void 0;
@@ -10,155 +9,137 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 LoopScrollSmallItemGrid_1 = require("../SmallItemGrid/LoopScrollSmallItemGrid");
 class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ConfigId = 0;
         this.thl = !0;
-        this.ShowReceivedCallBack = void 0
+        this.ShowReceivedCallBack = void 0;
+        this.ShowReceivableCallBack = void 0
     }
-    OnRefresh(e, t, i)
+    OnRefresh(e, i, t)
     {
-
         this.Refresh(e)
     }
     Refresh(e)
     {
-
-        var t = e[0];
-        i = e[1];
-        t = (this.ConfigId = t.ItemId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.ConfigId));
-        if (1 === t)
+        var i = e[0];
+        t = e[1];
+        i = (this.ConfigId = i.ItemId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.ConfigId));
+        if (1 === i)
         {
-
-            var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ConfigId);
-            const s = {
-
+            var s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ConfigId);
+            const o = {
                 Data: e,
-                ElementId: o.ElementId,
+                ElementId: s.ElementId,
                 Type: 2,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < i ? "" + i : "",
-                QualityId: o.QualityId,
-                IsReceivedVisible: this.ShowReceivedCallBack?.(e)
+                BottomText: 0 < t ? "" + t : "",
+                QualityId: s.QualityId,
+                IsReceivedVisible: this.ShowReceivedCallBack?.(e),
+                IsReceivableVisible: this.ShowReceivableCallBack?.(e)
             };
-            void this.Apply(s)
+            void this.Apply(o)
         }
-        else if (3 === t)
+        else if (3 === i)
         {
-
-            const s = {
-
+            const o = {
                 Data: e,
                 Type: 3,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < i ? "" + i : "",
-                IsReceivedVisible: this.ShowReceivedCallBack?.(e)
+                BottomText: 0 < t ? "" + t : "",
+                IsReceivedVisible: this.ShowReceivedCallBack?.(e),
+                IsReceivableVisible: this.ShowReceivableCallBack?.(e)
             };
-            void this.Apply(s)
+            void this.Apply(o)
         }
-        else if (28 === t)
+        else if (28 === i)
         {
-
-            const s = {
-
+            const o = {
                 Data: e,
                 Type: 5,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < i ? "" + i : "",
-                IsReceivedVisible: this.ShowReceivedCallBack?.(e)
+                BottomText: 0 < t ? "" + t : "",
+                IsReceivedVisible: this.ShowReceivedCallBack?.(e),
+                IsReceivableVisible: this.ShowReceivableCallBack?.(e)
             };
-            void this.Apply(s)
+            void this.Apply(o)
         }
         else
         {
-
-            const s = {
-
+            const o = {
                 Data: e,
                 Type: 4,
                 ItemConfigId: this.ConfigId,
-                BottomText: 0 < i ? "" + i : "",
-                IsReceivedVisible: this.ShowReceivedCallBack?.(e)
+                BottomText: 0 < t ? "" + t : "",
+                IsReceivedVisible: this.ShowReceivedCallBack?.(e),
+                IsReceivableVisible: this.ShowReceivableCallBack?.(e)
             };
-            this.Apply(s)
+            this.Apply(o)
         }
     }
-    RefreshByConfigId(e, t, i; o = !1)
+    RefreshByConfigId(e, i, t; s = !1; o = !1)
     {
-
         this.ConfigId = e;
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.ConfigId);
         if (1 === e)
         {
-
-            var s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ConfigId);
-            const l = {
-
-                Data: i,
+            var l = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ConfigId);
+            const a = {
+                Data: t,
                 Type: 2,
                 ItemConfigId: this.ConfigId,
-                BottomText: t && 0 < t ? "" + t : "",
-                QualityId: s.QualityId,
-                IsReceivedVisible: o
+                BottomText: i && 0 < i ? "" + i : "",
+                QualityId: l.QualityId,
+                IsReceivedVisible: s
             };
-            void this.Apply(l)
+            void this.Apply(a)
         }
         else if (3 === e)
         {
-
-            const l = {
-
-                Data: i,
+            const a = {
+                Data: t,
                 Type: 3,
-                BottomText: t && 0 < t ? "" + t : "",
+                BottomText: i && 0 < i ? "" + i : "",
                 ItemConfigId: this.ConfigId,
-                IsReceivedVisible: o
+                IsReceivedVisible: s
             };
-            void this.Apply(l)
+            void this.Apply(a)
         }
         else if (28 === e)
         {
-
-            const l = {
-
-                Data: i,
+            const a = {
+                Data: t,
                 Type: 5,
                 ItemConfigId: this.ConfigId,
-                BottomText: t && 0 < t ? "" + t : "",
-                IsReceivedVisible: o
+                BottomText: i && 0 < i ? "" + i : "",
+                IsReceivedVisible: s
             };
-            void this.Apply(l)
+            void this.Apply(a)
         }
         else
         {
-
-            const l = {
-
-                Data: i,
+            const a = {
+                Data: t,
                 Type: 4,
                 ItemConfigId: this.ConfigId,
-                BottomText: t && 0 < t ? "" + t : "",
-                IsReceivedVisible: o
+                BottomText: i && 0 < i ? "" + i : "",
+                IsReceivedVisible: s,
+                IsDoubleRewardVisible: o
             };
-            this.Apply(l)
+            this.Apply(a)
         }
     }
     OnCanExecuteChange()
     {
-
         return !1
     }
     SetAllowClickBack(e)
     {
-
         this.thl = e
     }
     OnExtendToggleClicked()
     {
-
         this.thl && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ConfigId)
     }
 }

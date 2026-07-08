@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SimpleGenericLayout = void 0;
@@ -9,10 +8,8 @@ const Log_1 = require("../../../../Core/Common/Log");
 LguiUtil_1 = require("../LguiUtil");
 class SimpleGenericLayout
 {
-
     constructor(t)
     {
-
         this.Layout = void 0;
         this.BGo = void 0;
         this.x5e = [];
@@ -22,13 +19,11 @@ class SimpleGenericLayout
     }
     RebuildLayout(t)
     {
-
         this.BGo && this.BGo.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "Layout下不存在有效的子节点");
         this.bGo = t;
         var i = this.Layout.RootUIComp;
         for (let t = this.x5e.length; t < this.bGo; t++)
         {
-
             var s = LguiUtil_1.LguiUtil.CopyItem(this.BGo, i);
             this.x5e.push(s)
         }
@@ -37,17 +32,14 @@ class SimpleGenericLayout
     }
     GetDisplayCount()
     {
-
         return this.bGo
     }
     GetItemList()
     {
-
         return this.x5e
     }
     SetActive(t)
     {
-
         this.Layout.RootUIComp.SetUIActive(t)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CiacconaGalStepPlayerReChoosePanel = void 0;
@@ -21,49 +20,40 @@ CiacconaGalDefine_1 = require("../../CiacconaGalDefine");
 CiacconaGalUtils_1 = require("../../CiacconaGalUtils");
 class CiacconaGalReChoosePlainTextItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     Refresh(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
     }
 }
 class CiacconaGalReChooseChoiceItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eTt = void 0;
         this.mRo = !1;
         this.GP1 = void 0;
         this.QUc = () =>
         {
-
             this.eTt && this.mRo && this.eTt()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIExtendToggleTextureTransition]];
         this.BtnBindInfo = [[0;
 this.QUc]]
     }
     OnBeforeDestroy()
     {
-
         this.wG1()
     }
     Refresh(e)
     {
-
         this.AG1(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Text);
         this.GetExtendToggle(0)?.SetToggleState(e.TogState);
         this.eTt = e.OnClick;
@@ -71,83 +61,68 @@ this.QUc]]
     }
     Clear()
     {
-
         this.wG1()
     }
     SetInteractive(e)
     {
-
         this.GetExtendToggle(0)?.SetSelfInteractive(e)
     }
     AG1()
     {
-
         this.mRo = !1;
         var e = CiacconaGalUtils_1.CiacconaGalUtils.GetAvgChoiceProtectingTime() * TimeUtil_1.TimeUtil.InverseMillisecond;
         this.GP1 = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.mRo = !0
         }, e)
     }
     wG1()
     {
-
         this.GP1 && TimerSystem_1.TimerSystem.Has(this.GP1) && (TimerSystem_1.TimerSystem.Remove(this.GP1); this.GP1 = void 0)
     }
     async ehi(e)
     {
-
         var i = this.GetUiExtendToggleTextureTransition(2);
         await this.SetExtendToggleTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), i)
     }
 }
 class CiacconaGalReChooseChoiceList extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eGe = void 0;
         this.rLc = () => new CiacconaGalReChooseChoiceItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0); this.rLc)
     }
     Refresh(e, i)
     {
-
         this.eGe.RefreshByData([
         {
-
             Text: CiacconaGalDefine_1.TEXT_CIACCONA_CHOICE_RESTART,
             TogState: 0,
             IconResId: "T_PlotReasoningIcon03",
             OnClick: e
-},
+        },
         {
-
             Text: CiacconaGalDefine_1.TEXT_CIACCONA_CHOICE_RETURN,
             TogState: 0,
             IconResId: "T_PlotReasoningIcon05",
             OnClick: i
-}])
+        }])
     }
 }
 class CiacconaGalStepPlayerReChoosePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.KUc = void 0;
         this.XUc = void 0;
@@ -157,12 +132,10 @@ class CiacconaGalStepPlayerReChoosePanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[4, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.KUc = new CiacconaGalReChoosePlainTextItem;
         this.XUc = new CiacconaGalReChooseChoiceItem;
         this.YUc = new CiacconaGalReChoosePlainTextItem;
@@ -175,17 +148,14 @@ this.zUc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())];
     }
     OnStart()
     {
-
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e, i)
     {
-
         this.KUc.Refresh(e.Content);
         this.KUc.SetUiActive(!!e.Content);
         this.XUc.Refresh(
         {
-
             Text: i.Content,
             TogState: 2,
             IconResId: "T_PlotReasoningIcon03"
@@ -194,22 +164,18 @@ this.zUc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())];
         this.YUc.Refresh(CiacconaGalDefine_1.TEXT_CIACCONA_RECHOOSE_LABEL);
         this.zUc.Refresh(() =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaReChooseConfirm, e, i)
         }, () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaReChooseCancel)
         })
     }
     PlayStart()
     {
-
         this.Hea?.PlayLevelSequenceByName("Start")
     }
     async PlayCloseAsync()
     {
-
         await this.Hea?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise);
         this.SetActive(!1)
     }

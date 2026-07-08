@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,10 +9,8 @@ TsEffectActor_1 = require("../../../Effect/TsEffectActor");
 GlobalData_1 = require("../../../GlobalData");
 class MaterialControllerData
 {
-
     constructor()
     {
-
         this.HandleId = -1;
         this.RenderActor = void 0;
         this.CharRenderingComponent = void 0
@@ -22,10 +19,8 @@ class MaterialControllerData
 const materialControllerStateHandleMap = new Map;
 class AnimNotifyAddMeshMaterialControllerDataGroup extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MaterialAssetData = void 0;
         this.HideMeshAfterPlay = !1
@@ -34,14 +29,11 @@ class AnimNotifyAddMeshMaterialControllerDataGroup extends UE.KuroAnimNotifyStat
     {}
     K2_NotifyBegin(e, r, t)
     {
-
         if (GlobalData_1.GlobalData.World)
             if (UE.KismetSystemLibrary.IsValid(e))
             {
-
                 if (e.SetHiddenInGame(!1); this.IsAllValid(e, r))
                 {
-
                     var a = e.GetOwner();
                     o = (a instanceof UE.TsBaseCharacter_C && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "材质控制器不应该在角色蓝图上使用此动画通知，请检查动画", ["Actor", e?.GetOwner()?.GetName()], ["动画", r?.GetName()], ["材质控制器";
 this.MaterialAssetData?.GetName()]), new MaterialControllerData);
@@ -56,18 +48,15 @@ this.MaterialAssetData?.GetName()]), new MaterialControllerData);
     }
     IsAllValid(t, e)
     {
-
         return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? !(!t || !UE.KismetSystemLibrary.IsValid(t)) || (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1)
     }
     K2_NotifyEnd(t, e)
     {
-
         var r, a;
         return !!GlobalData_1.GlobalData.World && ((r = materialControllerStateHandleMap.get(t)) && (a = r.get(this)) && (r.delete(this), r.size || materialControllerStateHandleMap.delete(t), a.CharRenderingComponent && 0 <= a.HandleId && a.CharRenderingComponent.RemoveMaterialControllerDataGroup(a.HandleId), a.RenderActor && (a.CharRenderingComponent.Destroy(), a.RenderActor.K2_DestroyActor()); this.HideMeshAfterPlay) && t.SetHiddenInGame(!0), !0)
     }
     GetNotifyName()
     {
-
         var t = this.MaterialAssetData.GetName();
         return t ? "召唤物/NPC材质控制器组:" + UE.BlueprintPathsLibrary.GetBaseFilename(t, !0) : "召唤物/NPC材质控制器组"
     }

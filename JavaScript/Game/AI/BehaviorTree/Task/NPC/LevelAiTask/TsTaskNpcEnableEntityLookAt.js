@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
@@ -9,10 +8,8 @@ ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 class TsTaskNpcEnableEntityLookAt extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Key = "";
         this.SourcePbDataId = void 0;
@@ -23,28 +20,22 @@ class TsTaskNpcEnableEntityLookAt extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
     ReceiveExecuteAI(t, e)
     {
-
         if ("" !== this.Key && !ControllerHolder_1.ControllerHolder.NpcPerformController.EntityLookAtCacheForKey.has(this.Key))
         {
-
             var s = this.TargetPbDataId?.Num() ?? 0;
             r = this.SourcePbDataId?.Num() ?? 0;
             if (s && r)
             {
-
                 var o = [];
                 for (let t = 0; t < s;
                     ++t)
                 {
-
                     var i;
                     a = {
-
                         TargetPbDataId: 0,
                         TargetPosition: Vector_1.Vector.Create(),
                         MaxAngle: 180,
@@ -59,13 +50,11 @@ class TsTaskNpcEnableEntityLookAt extends TsTaskAbortImmediatelyBase_1.default
                 for (let t = 0; t < r;
                     ++t)
                 {
-
                     var d = this.SourcePbDataId.Get(t);
                     h.push(d)
                 }
                 ControllerHolder_1.ControllerHolder.NpcPerformController.AddNpcLookAtParams(
                 {
-
                     Key: this.Key,
                     PbDataIds: h,
                     Params: o

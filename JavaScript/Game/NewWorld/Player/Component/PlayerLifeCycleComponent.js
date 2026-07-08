@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, n, o)
 {
-
     var r;
     i = arguments.length;
     a = i < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlayerLifeCycleComponent = void 0;
@@ -24,16 +22,13 @@ FormationDataController_1 = require("../../../Module/Abilities/FormationDataCont
 CombatLog_1 = require("../../../Utils/CombatLog");
 let PlayerLifeCycleComponent = class PlayerLifeCycleComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PlayerId = 0
     }
     OnInitData()
     {
-
         var t;
         e = this.Entity.CheckGetComponent(0);
         return this.PlayerId = e?.GetPlayerId() ?? 0;
@@ -45,20 +40,17 @@ this.Entity.Id]), !1)
     }
     OnStart()
     {
-
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayerEntityStarted; this.PlayerId; this.Entity), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayerEntityEnded; this.PlayerId; this.Entity), !0
     }
     OnClear()
     {
-
         return FormationDataController_1.FormationDataController.UnRegisterPlayerEntity(this.PlayerId), !0
     }
 };
-PlayerLifeCycleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(216)], PlayerLifeCycleComponent);
+PlayerLifeCycleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(218)], PlayerLifeCycleComponent);
 exports.PlayerLifeCycleComponent = PlayerLifeCycleComponent;
 //# sourceMappingURL=PlayerLifeCycleComponent.js.map

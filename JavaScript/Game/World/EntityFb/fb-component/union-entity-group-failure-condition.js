@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionEntityGroupFailureCondition = exports.unionToUnionEntityGroupFailureCondition = exports.UnionEntityGroupFailureCondition = void 0;
@@ -11,10 +10,8 @@ var UnionEntityGroupFailureCondition;
 
 function unionToUnionEntityGroupFailureCondition(t, e)
 {
-
     switch (UnionEntityGroupFailureCondition[t])
     {
-
         case "NONE":
             return;
         case "EntityGroupFailureArbitraryState":
@@ -28,10 +25,8 @@ function unionToUnionEntityGroupFailureCondition(t, e)
 
 function unionListToUnionEntityGroupFailureCondition(t, e, i)
 {
-
     switch (UnionEntityGroupFailureCondition[t])
     {
-
         case "NONE":
             return;
         case "EntityGroupFailureArbitraryState":
@@ -43,7 +38,6 @@ function unionListToUnionEntityGroupFailureCondition(t, e, i)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.EntityGroupFailureArbitraryState = 1] = "EntityGroupFailureArbitraryState";
     t[t.EntityGroupFailureSequentialState = 2] = "EntityGroupFailureSequentialState"

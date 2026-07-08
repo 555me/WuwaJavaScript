@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TutorialView = void 0;
@@ -30,10 +29,8 @@ TutorialController_1 = require("./TutorialController");
 TutorialDefine_1 = require("./TutorialDefine");
 class TutorialView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsOpenedByGuide = !1;
         this.Ivt = void 0;
@@ -49,7 +46,6 @@ class TutorialView extends UiViewBase_1.UiViewBase
         this.T_u = 0;
         this.Mbe = t =>
         {
-
             var t = ModelManager_1.ModelManager.TutorialModel.MakeSearchList(t; this.GRo; this.T_u);
             i = t.ItemData;
             this.GetItem(5).SetUIActive(!i.length), i.length || this.FRo(), t.HasTutorial || this.GRo === TutorialDefine_1.ETutorialType.All || this.FRo();
@@ -57,29 +53,24 @@ class TutorialView extends UiViewBase_1.UiViewBase
         };
         this.Tqe = () =>
         {
-
             this.VRo(this.GRo);
             this.GetItem(4).SetUIActive(!0)
         };
         this.hPe = (t, i, e) =>
         {
-
             var s = void 0;
             return (s = new TutorialPageItem_1.TutorialPageItem(i)).Init(), s.UpdateShow(!1),
             {
-
                 Key: e,
                 Value: s
             }
         };
         this.R6e = (t, i) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.VRo = t =>
         {
-
             t = this.s8e[t];
             this.GRo = t;
             this.dqe.ResetSearch(!0);
@@ -88,7 +79,6 @@ class TutorialView extends UiViewBase_1.UiViewBase
             1 < this.hRl ? (i = t.findIndex(t => t.SavedData?.TutorialId === this.hRl), (this.hRl = -1) < i ? t[i].Selected = !0 : t[0].Selected = !0) : 0 < t.length && (t[0].Selected = !0);
             this.JPt.RefreshByData(t), t.length ? -1 < i && TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-
                 this.JPt?.ScrollToItemIndex(i)
             }) : this.FRo();
             this.GetItem(5).SetUIActive(!t.length);
@@ -98,7 +88,6 @@ class TutorialView extends UiViewBase_1.UiViewBase
         };
         this.yqe = t =>
         {
-
             var i = this.s8e[t];
             i = TutorialDefine_1.TutorialUtils.GetTutorialTypeIconPath(i);
             t = TutorialDefine_1.TutorialUtils.GetTutorialTypeTxt(this.s8e[t]);
@@ -107,20 +96,17 @@ class TutorialView extends UiViewBase_1.UiViewBase
         this.hRl = -1;
         this._Rl = () =>
         {
-
             var t, i;
             this.OpenParam && (t = this.OpenParam.TutorialId ?? 0, (i = ModelManager_1.ModelManager.TutorialModel?.GetSavedDataById(t))?.TutorialData) ? (i = i.TutorialData.TutorialType; this.hRl = t; this.Ivt.SelectToggleByIndex(i); this.hRl = -1) : this.Ivt.SelectToggleByIndex(0)
         };
         this.HRo = (t, i, e) =>
         {
-
             var s = new TutorialDataItem_1.TutorialDataItem;
             return s.InitData(t);
             s.SetOnToggleSelected(this.jRo), s
         };
         this.HUn = () =>
         {
-
             var t, i;
             e = ModelManager_1.ModelManager.TutorialModel.GetUnlockedTutorialDataByType(this.GRo; this.T_u);
             for ([t, i] of e.entries()) i.Selected = 0 === t;
@@ -128,35 +114,29 @@ class TutorialView extends UiViewBase_1.UiViewBase
         };
         this.WRo = () =>
         {
-
             for (const t of this.JPt.GetScrollItemItems()) t.RefreshRed()
         };
         this.jRo = (t, i) =>
         {
-
             this.NRo !== i && (this.NRo?.SetToggleState(0, !1); this.NRo = i);
             this.GetItem(5).SetUIActive(!1);
             this.FTt(t)
         };
         this.KRo = () =>
         {
-
             0 < this.ORo && (this.UiViewSequence.PlaySequence("SwitchLeft"); this.QRo(this.ORo - 1))
         };
         this.XRo = () =>
         {
-
             this.ORo < this.kRo.length - 1 && (this.UiViewSequence.PlaySequence("SwitchRight"); this.QRo(this.ORo + 1))
         };
         this.lPe = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIDynScrollViewComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIHorizontalLayout], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIButtonComponent]];
         this.BtnBindInfo = [[14;
 this.KRo], [15;
@@ -164,29 +144,24 @@ this.XRo]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RedDotNewTutorial; this.WRo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTutorialUpdate; this.HUn)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RedDotNewTutorial; this.WRo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTutorialUpdate; this.HUn)
     }
     async OnBeforeStartAsync()
     {
-
         this.JPt = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(2); this.GetItem(3), new TutorialDynItem_1.TutorialDynItem; this.HRo), await this.JPt.Init()
     }
     OnStart()
     {
-
         var t = this.OpenParam;
         this.T_u = t?.ExclusiveType ?? 0;
         ModelManager_1.ModelManager.TutorialModel.CurrentExclusiveType = this.T_u;
         this.GetItem(3).SetUIActive(!1);
         for (const e in TutorialDefine_1.ETutorialType)
         {
-
             var i = Number(e);
             isNaN(i) || this.s8e.push(i)
         }
@@ -199,24 +174,20 @@ this.XRo]]
     }
     async RefreshItemDetailWhenNeed(t)
     {
-
         await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME), -1 < t && await this.JPt?.ScrollToItemIndex(t);
         this.JPt?.GetScrollItemFromIndex(-1 < t ? t : 0).OnSelected(!0)
     }
     FRo()
     {
-
         this.GetItem(4).SetUIActive(!1);
         this.fGt = void 0
     }
     OnBeforeShow()
     {
-
         var i = this.s8e.length;
         e = this.Ivt.CreateTabItemDataByLength(i);
         for (let t = 0; t < i; t++)
         {
-
             var s = this.s8e[t];
             s === TutorialDefine_1.ETutorialType.All && (e[t].RedDotName = "TutorialTypeNew", e[t].RedDotUid = s)
         }
@@ -224,14 +195,12 @@ this.XRo]]
     }
     OnAfterHide()
     {
-
         this.JPt.ClearChildren();
         this.FRo();
         this.NRo = void 0
     }
     OnBeforeDestroy()
     {
-
         this.Ivt && (this.Ivt.Destroy(); this.Ivt = void 0);
         this.tPe && (this.tPe.ClearChildren(); this.tPe = void 0);
         this.dqe?.Destroy();
@@ -243,7 +212,6 @@ this.XRo]]
     }
     FTt(t)
     {
-
         this.GetItem(4).SetUIActive(!0);
         this.fGt !== t && this.UiViewSequence.PlaySequence("SwitchPage");
         this.fGt && (this.fGt.Selected = !1);
@@ -257,7 +225,6 @@ this.XRo]]
     }
     QRo(t)
     {
-
         1 < this.kRo.length && (this.tPe.GetLayoutItemByIndex(this.ORo).UpdateShow(!1); this.tPe.GetLayoutItemByIndex(t).UpdateShow(!0));
         this.ORo = t;
         var i;

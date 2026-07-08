@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleDiyFrameItem = void 0;
@@ -12,10 +11,8 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleDiyFrameItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.rEg = 0;
         this.Hea = void 0;
@@ -23,25 +20,21 @@ class MotorcycleDiyFrameItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnClickToggleBack = void 0;
         this.jbe = () =>
         {
-
             this.rEg && this.OnClickToggleBack?.(this.rEg; this.GetExtendToggle(0); this.GetItem(6))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.jbe]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), Promise.resolve()
     }
     Refresh(e, t, s)
     {
-
         var i = this.rEg !== e.ItemId;
         r = (this.rEg = e.ItemId; this.GetTexture(1));
         a = this.GetTexture(2);
@@ -57,7 +50,6 @@ this.jbe]]
         g = void 0 === this.G2e || this.G2e !== c;
         switch (this.G2e = c)
         {
-
             case 2:
             case 0:
                 break;
@@ -80,7 +72,6 @@ this.jbe]]
     }
     OnSelected()
     {
-
         this.jbe()
     }
 }

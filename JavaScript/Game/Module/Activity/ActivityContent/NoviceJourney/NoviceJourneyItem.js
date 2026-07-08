@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NoviceJourneyItem = void 0;
@@ -14,10 +13,8 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 ActivityManager_1 = require("../../ActivityManager");
 class NoviceJourneyItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.kh = new Map;
         this.G2e = 0;
@@ -26,23 +23,19 @@ class NoviceJourneyItem extends GridProxyAbstract_1.GridProxyAbstract
         this.CNe = void 0;
         this.hOe = () =>
         {
-
             if (1 === this.G2e) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("NewbieCourse_LevelTips");
             else if (2 === this.G2e)
             {
-
                 ActivityManager_1.ActivityManager.GetActivityController(this.CNe.Type).RequestReward(this.Lo.Id);
                 for (const t of this.sOe) t.SetReceivableVisible(!1)
             }
         };
         this.aOe = t =>
         {
-
             2 !== this.G2e ? (t = t.Data, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.ItemId)) : ActivityManager_1.ActivityManager.GetActivityController(this.CNe.Type).RequestReward(this.Lo.Id)
         };
         this.N2e = () =>
         {
-
             this.GetItem(5).SetUIActive(!1);
             this.GetItem(7).SetUIActive(!1);
             this.GetItem(4).SetUIActive(!1);
@@ -51,7 +44,6 @@ class NoviceJourneyItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.O2e = () =>
         {
-
             this.GetItem(5).SetUIActive(!0);
             this.GetItem(7).SetUIActive(!0);
             this.GetItem(4).SetUIActive(!1);
@@ -61,7 +53,6 @@ class NoviceJourneyItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.k2e = () =>
         {
-
             this.GetItem(5).SetUIActive(!1);
             this.GetItem(7).SetUIActive(!1);
             this.GetItem(4).SetUIActive(!0);
@@ -71,21 +62,18 @@ class NoviceJourneyItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.hOe]]
     }
     async rOe(t)
     {
-
         var i = new RewardGridItem;
         i.BindOnExtendToggleClicked(this.aOe), await i.CreateThenShowByActorAsync(t);
         this.sOe.push(i)
     }
     async OnBeforeStartAsync()
     {
-
         var e = [this.GetItem(1);
 this.GetItem(2)];
         s = [];
@@ -95,31 +83,26 @@ this.GetItem(2)];
     }
     OnStart()
     {
-
         this.kh.set(1; this.N2e);
         this.kh.set(2; this.O2e);
         this.kh.set(3; this.k2e)
     }
     OnBeforeDestroy()
     {
-
         for (const t of this.sOe) this.AddChild(t)
     }
     SetActivityData(t)
     {
-
         this.CNe = t
     }
     Refresh(t, i, e)
     {
-
         this.Lo = t;
         this.GetText(0).SetText(t.Id.toString());
         var s = ConfigManager_1.ConfigManager.ActivityNoviceJourneyConfig.GetRewardList(this.Lo.Reward);
         for (let t = 0; i = this.sOe.length; t < i;
             ++t)
         {
-
             var r = this.sOe[t];
             t < s.length ? r.RefreshByData(s[t]) : r.SetActive(!1)
         }
@@ -127,30 +110,24 @@ this.GetItem(2)];
     }
     RefreshCurrentState()
     {
-
         this.G2e = this.CNe.GetRewardStateByLevel(this.Lo.Id);
         this.kh.get(this.G2e)()
     }
     GetKey(t, i)
     {
-
         return this.Lo.Id
     }
 }
 exports.NoviceJourneyItem = NoviceJourneyItem;
 class RewardGridItem extends SmallItemGrid_1.SmallItemGrid
 {
-
     OnCanExecuteChange()
     {
-
         return !1
     }
     RefreshByData(t)
     {
-
         t = {
-
             Type: 4,
             Data: t,
             ItemConfigId: t.ItemId,

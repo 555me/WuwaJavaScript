@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewSevenDayVersionSign = void 0;
@@ -15,38 +14,31 @@ ActivitySevenDaySignDefine_1 = require("./ActivitySevenDaySignDefine");
 SIGN_DAY_COUNT = 7;
 class ActivitySubViewSevenDayVersionSign extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNe = void 0;
         this.ItemList = void 0;
         this.ActivitySignData = void 0;
         this.k3e = i =>
         {
-
             this.F3e(i) && ActivitySevenDaySignController_1.ActivitySevenDaySignController.GetRewardByDay(this.ActivitySignData.Id, i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
     }
     OnSetData()
     {
-
         this.ActivitySignData = this.ActivityBaseData
     }
     async OnBeforeStartAsync()
     {
-
         var i = this.GetItem(0);
         e = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()); this.ItemList = [], []);
         for (const n of [1, 2, 3, 4, 5, 6, 7])
         {
-
             var t = this.GetItem(n);
             r = new ActivitySevenDaySignDefine_1.VersionSignRewardItem;
             this.ItemList.push(r);
@@ -58,21 +50,17 @@ class ActivitySubViewSevenDayVersionSign extends ActivitySubViewBase_1.ActivityS
     }
     OnStart()
     {
-
         this.LNe.SetActivityBaseData(this.ActivitySignData);
         this.LNe.SetTitleByText(this.ActivitySignData.GetTitle())
     }
     OnRefreshView()
     {
-
         this.jqe()
     }
     jqe()
     {
-
         for (let i = 0; i < SIGN_DAY_COUNT; i++)
         {
-
             var e;
             t = this.ActivitySignData.GetRewardByDay(i);
             r = this.ActivitySignData.GetRewardStateByDay(i);
@@ -81,18 +69,15 @@ class ActivitySubViewSevenDayVersionSign extends ActivitySubViewBase_1.ActivityS
     }
     OnTimer(i)
     {
-
         var [e, t] = this.GetTimeVisibleAndRemainTime();
         this.RefreshTimerText(e, t)
     }
     RefreshTimerText(i, e)
     {
-
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(e)
     }
     F3e(i)
     {
-
         return this.ActivitySignData.GetRewardStateByDay(i) === Protocol_1.Aki.Protocol.zps.CMs
     }
 }

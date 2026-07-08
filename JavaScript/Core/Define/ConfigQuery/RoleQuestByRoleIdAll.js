@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configRoleQuestByRoleIdAll = void 0;
@@ -20,52 +19,36 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configRoleQuestByRoleIdAll.Ini
 getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configRoleQuestByRoleIdAll.GetConfigList");
 CONFIG_LIST_STAT_PREFIX = "configRoleQuestByRoleIdAll.GetConfigList(";
 exports.configRoleQuestByRoleIdAll = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfigList: (o; e = !0) =>
     {
-
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
-        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_LIST_STAT_PREFIX + `#${
-
-o
-})`);
+        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_LIST_STAT_PREFIX + `#${o})`);
         n = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (n)
         {
-
             if (e)
             {
-
-                var i = KEY_PREFIX + `#${
-
-o
-})`;
+                var i = KEY_PREFIX + `#${o})`;
                 const l = ConfigCommon_1.ConfigCommon.GetConfig(i);
                 if (l) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
             }
             if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair))
             {
-
                 const l = new Array;
                 for (;;)
                 {
-
                     if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["RoleId", o])) break;
                     var C = void 0;
                     if ([n, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["RoleId", o]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
                     C = RoleQuest_1.RoleQuest.getRootAsRoleQuest(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
                     l.push(C)
                 }
-                return e && (i = KEY_PREFIX + `#${
-
-o
-})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, l, l.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
+                return e && (i = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, l, l.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

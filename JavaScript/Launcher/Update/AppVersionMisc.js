@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LanguageVersionMisc = exports.ResourceVersionMisc = exports.LauncherVersionMisc = exports.AppVersionMisc = void 0;
@@ -17,10 +16,8 @@ AppPathMisc_1 = require("./AppPathMisc");
 ResourceUpdate_1 = require("./ResourceUpdate");
 class AppVersionMisc
 {
-
     constructor()
     {
-
         this.PackageVersion = "";
         this.LocalResourceVersion = "";
         this.LocalResourceVersions = void 0;
@@ -37,7 +34,6 @@ class AppVersionMisc
     }
     Init(e)
     {
-
         this.PackageVersion = UE.KuroLauncherLibrary.GetAppVersion();
         this.SetVersions(LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(this.GetUpdateVersionKey(); this.PackageVersion), LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(this.GetSaveUpdateVersionKey(); this.PackageVersion); this.GetRemoteVersion(); this.GetRemoteSha1Map());
         this.UpdateVersionNodes = new Array;
@@ -48,21 +44,18 @@ class AppVersionMisc
         this.LatestVersion !== this.PackageVersion && this.UpdatePreVersionNodes.push(this.PackageVersion);
         for (let e = 0; e < this.UpdateVersionNodes.length - 1; e++)
         {
-
             var t = this.UpdateVersionNodes[e];
             this.UpdatePreVersionNodes.push(t)
         }
     }
     SetVersions(s, i, r, h)
     {
-
         let n = s.split(",");
         a = n[n.length - 1];
         o = i.split(",");
         u = o[o.length - 1];
         if (r)
         {
-
             this.LatestVersion = r;
             var [s, c] = BaseDefine_1.VersionInfo.TryParse(r), [i, L] = BaseDefine_1.VersionInfo.TryParse(a), [l, _] = BaseDefine_1.VersionInfo.TryParse(u);
             if (!s || !i || !l) throw LauncherLog_1.LauncherLog.Error("转版本号失败", ["Type";
@@ -71,18 +64,10 @@ this.GetResType()], ["latestVer", r], ["localVer", a], ["localSaveVer", u]), new
             t = !1;
             if (this.lIr = !1, BaseDefine_1.VersionInfo.PackageEquals(c, L))
             {
-
                 if (c.Patch < L.Patch)
                 {
-
                     this.lIr = !0;
-                    for (let e = c.Patch + 1; e <= L.Patch; e++) this._Ir.add(`${
-
-c.Major
-}.${
-
-c.Minor
-}.` + e)
+                    for (let e = c.Patch + 1; e <= L.Patch; e++) this._Ir.add(`${c.Major}.${c.Minor}.` + e)
                 }
             }
             else a = this.PackageVersion;
@@ -90,18 +75,10 @@ c.Minor
             e = !0;
             if (BaseDefine_1.VersionInfo.PackageEquals(c, L))
             {
-
                 if (c.Patch < _.Patch)
                 {
-
                     this.lIr = !0;
-                    for (let e = c.Patch + 1; e <= _.Patch; e++) this._Ir.add(`${
-
-c.Major
-}.${
-
-c.Minor
-}.` + e)
+                    for (let e = c.Patch + 1; e <= _.Patch; e++) this._Ir.add(`${c.Major}.${c.Minor}.` + e)
                 }
             }
             else u = this.PackageVersion;
@@ -109,7 +86,6 @@ c.Minor
             t = !0;
             if (this.lIr)
             {
-
                 this.LocalResourceVersions = new Array;
                 for (const d of n) this._Ir.has(d) || this.LocalResourceVersions.push(d);
                 this.LocalResourceVersion = this.LocalResourceVersions[this.LocalResourceVersions.length - 1];
@@ -140,56 +116,45 @@ c.Minor
     }
     NeedRevert()
     {
-
         return this.lIr
     }
     GetRevertVersions()
     {
-
         return this._Ir
     }
     HasNewResourceVersionBaseOnPackage()
     {
-
         return this.PackageVersion !== this.LatestVersion
     }
     IsBasePackageSplited()
     {
-
         return this.hIr
     }
     IsFirstUpdateResources()
     {
-
         return this.LatestVersion === this.PackageVersion ? this.hIr : this.LatestVersion !== this.LocalSaveResourceVersion
     }
     NeedCheckAppRestart()
     {
-
         return !0
     }
     HasUpdated()
     {
-
         return this.HasUpdatedResource
     }
     GetLatestVersion()
     {
-
         return this.LatestVersion
     }
     UpdateVersion(e; t = !1)
     {
-
         if (t)
         {
-
             const s = this.LocalResourceVersions.join(",");
             LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(this.GetUpdateVersionKey(), s), void(0 < UE.KuroLauncherLibrary.NeedRestartApp() && UE.KuroLauncherLibrary.SetRestartApp(1))
         }
         else
         {
-
             this.LocalResourceVersion = this.LatestVersion, (this.LocalResourceVersions.length <= 0 || this.LocalResourceVersions[this.LocalResourceVersions.length - 1] !== this.LatestVersion) && this.LocalResourceVersions.push(this.LatestVersion);
             const s = this.LocalResourceVersions.join(",");
             LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(this.GetUpdateVersionKey(), s)
@@ -197,17 +162,14 @@ c.Minor
     }
     UpdateSavedVersion(e; t = !1)
     {
-
         if (t)
         {
-
             const s = this.LocalSaveResourceVersions.join(",");
             LauncherLog_1.LauncherLog.Info("UpdateSavedVersion", ["Type";
 this.GetResType()], ["Versions", s]), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(this.GetSaveUpdateVersionKey(), s), void(0 < UE.KuroLauncherLibrary.NeedRestartApp() && UE.KuroLauncherLibrary.SetRestartApp(1))
         }
         else
         {
-
             this.LocalSaveResourceVersion = this.LatestVersion, (this.LocalSaveResourceVersions.length <= 0 || this.LocalSaveResourceVersions[this.LocalSaveResourceVersions.length - 1] !== this.LatestVersion) && this.LocalSaveResourceVersions.push(this.LatestVersion);
             const s = this.LocalSaveResourceVersions.join(",");
             LauncherLog_1.LauncherLog.Info("UpdateSavedVersion", ["Type";
@@ -216,146 +178,111 @@ this.GetResType()], ["Versions", s]), LauncherStorageLib_1.LauncherStorageLib.Se
     }
     ClearAllPatchVersion(e)
     {
-
         LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(this.GetUpdateVersionKey()), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(this.GetSaveUpdateVersionKey()), "Launcher" === this.GetResType() && LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString("__kr_blvr__")
     }
     ReadPatchFileInfoList()
     {
-
         var e = new AppPathMisc_1.AppPathMisc;
         t = this.GetIndexSavePaths(e), [, t] = ResourceUpdate_1.ResourceUpdate.ReadPatchInfoList(t; this.UpdatePreVersionNodes, this, e);
         return t
     }
     GetPackageVersion()
     {
-
         return this.PackageVersion
     }
     GetIndexSha1s()
     {
-
         return this.IndexSha1s
     }
     GetIndexSavePaths(e)
     {
-
         var t = new Array;
-        for (const s of this.GetIndexFileNames()) t.push("" + e.GetPatchSaveDir() + this.GetPackageVersion() + `/${
-
-this.GetResType()
-}/` + s);
+        for (const s of this.GetIndexFileNames()) t.push("" + e.GetPatchSaveDir() + this.GetPackageVersion() + `/${this.GetResType()}/` + s);
         return t
     }
     GetUpdatePreVersions()
     {
-
         return this.UpdatePreVersionNodes
     }
     GetIndexFileNames()
     {
-
         var e = new Array;
         for (const t of this.UpdateVersionNodes) e.push("" + this.GetIndexFilePrefix() + t + ".txt");
         return e
     }
     GetMountFilePath()
     {
-
-        return `${
-
-UE.KuroLauncherLibrary.GameSavedDir()
-}Resources/${
-
-this.GetPackageVersion()
-}/` + this.GetMountFileName()
+        return `${UE.KuroLauncherLibrary.GameSavedDir()}Resources/${this.GetPackageVersion()}/` + this.GetMountFileName()
     }
 }
 class LauncherVersionMisc extends(exports.AppVersionMisc = AppVersionMisc)
 {
-
     GetUpdateVersionKey()
     {
-
         return "LauncherVersion"
     }
     GetSaveUpdateVersionKey()
     {
-
         return "SavedLauncherVersion"
     }
     GetIndexFilePrefix()
     {
-
         return "UpdaterPatchList_"
     }
     GetMountFileName()
     {
-
         return "LauncherMount.txt"
     }
     GetResType()
     {
-
         return "Launcher"
     }
     GetRemoteVersion()
     {
-
         return RemoteConfig_1.RemoteInfo.Config.LauncherVersion
     }
     GetRemoteSha1Map()
     {
-
         return RemoteConfig_1.RemoteInfo.Config.LauncherIndexSha1
     }
 }
 exports.LauncherVersionMisc = LauncherVersionMisc;
 class ResourceVersionMisc extends AppVersionMisc
 {
-
     GetUpdateVersionKey()
     {
-
         return "ResourceVersion"
     }
     GetSaveUpdateVersionKey()
     {
-
         return "SavedResourceVersion"
     }
     GetIndexFilePrefix()
     {
-
         return "PatchList_"
     }
     GetMountFileName()
     {
-
         return "ResourceMount.txt"
     }
     GetResType()
     {
-
         return "Resource"
     }
     GetRemoteVersion()
     {
-
         return RemoteConfig_1.RemoteInfo.Config.ResourceVersion
     }
     GetRemoteSha1Map()
     {
-
         return RemoteConfig_1.RemoteInfo.Config.ResourceIndexSha1
     }
 }
 exports.ResourceVersionMisc = ResourceVersionMisc;
 class LanguageVersionMisc extends AppVersionMisc
 {
-
     constructor(e)
     {
-
         super();
         this.LanguageCode = "";
         this.uIr = void 0;
@@ -364,61 +291,45 @@ class LanguageVersionMisc extends AppVersionMisc
     }
     GetUpdateVersionKey()
     {
-
         return "LanguageVersion_" + this.LanguageCode
     }
     GetSaveUpdateVersionKey()
     {
-
         return "SavedLanguageVersion_" + this.LanguageCode
     }
     GetIndexFilePrefix()
     {
-
-        return `PatchList_${
-
-this.LanguageCode
-}_`
+        return `PatchList_${this.LanguageCode}_`
     }
     GetMountFileName()
     {
-
-        return `Resource_${
-
-this.LanguageCode
-}_Mount.txt`
+        return `Resource_${this.LanguageCode}_Mount.txt`
     }
     GetResType()
     {
-
         return "Resource_" + this.LanguageCode
     }
     GetRemoteVersion()
     {
-
         return this.cIr || (this.uIr = RemoteConfig_1.RemoteInfo.Config?.Versions?.find(e => e.Name === this.LanguageCode); this.cIr = !0);
         this.uIr?.Version
     }
     GetRemoteSha1Map()
     {
-
         return this.cIr || (this.uIr = RemoteConfig_1.RemoteInfo.Config?.Versions?.find(e => e.Name === this.LanguageCode); this.cIr = !0);
         this.uIr?.IndexSha1
     }
     ClearAllPatchVersion(e)
     {
-
         super.ClearAllPatchVersion(e), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(this.Lnh())
     }
     HasMountFile()
     {
-
         var e = this.GetMountFilePath();
         return UE.BlueprintPathsLibrary.FileExists(e)
     }
     CalculateLocalSize()
     {
-
         var e, t;
         s = this.ReadPatchFileInfoList();
         let i = BigInt(0);
@@ -428,28 +339,23 @@ this.LanguageCode
     }
     NeedUpdate()
     {
-
         var e;
         return !!Platform_1.Platform.IsCloudGame() || this.LanguageCode === LauncherLanguageLib_1.LauncherLanguageLib.GetPackageAudioLanguage() || void 0 !== (e = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(this.Lnh(), "").trim()) && 0 < e.length || this.HasNewResourceVersionBaseOnPackage() && !this.IsFirstUpdateResources()
     }
     NeedCheckAppRestart()
     {
-
         return !1
     }
     DeleteSavedVersion(e)
     {
-
         LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(this.GetSaveUpdateVersionKey(); this.PackageVersion), LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSavedString(this.Lnh())
     }
     Lnh()
     {
-
         return "UseLanguage_" + this.LanguageCode
     }
     SetUseLanguagePackage()
     {
-
         LauncherStorageLib_1.LauncherStorageLib.SetDeviceSavedString(this.Lnh(), "1")
     }
 }

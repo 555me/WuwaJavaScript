@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVisibleCondition = exports.unionToUnionVisibleCondition = exports.UnionVisibleCondition = void 0;
@@ -15,10 +14,8 @@ var UnionVisibleCondition;
 
 function unionToUnionVisibleCondition(e, r)
 {
-
     switch (UnionVisibleCondition[e])
     {
-
         case "NONE":
             return;
         case "Clock":
@@ -40,10 +37,8 @@ function unionToUnionVisibleCondition(e, r)
 
 function unionListToUnionVisibleCondition(e, r, i)
 {
-
     switch (UnionVisibleCondition[e])
     {
-
         case "NONE":
             return;
         case "Clock":
@@ -63,7 +58,6 @@ function unionListToUnionVisibleCondition(e, r, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.Clock = 1] = "Clock";
     e[e.CompareVar = 2] = "CompareVar";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FragmentMemoryConfig = void 0;
@@ -16,55 +15,44 @@ PhotoMemoryTopicById_1 = require("../../../Core/Define/ConfigQuery/PhotoMemoryTo
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class FragmentMemoryConfig extends ConfigBase_1.ConfigBase
 {
-
     GetPhotoMemoryTopicById(e)
     {
-
         return PhotoMemoryTopicById_1.configPhotoMemoryTopicById.GetConfig(e)
     }
     GetAllPhotoMemoryTopic()
     {
-
         return PhotoMemoryTopicAll_1.configPhotoMemoryTopicAll.GetConfigList()
     }
     GetPhotoMemoryCollectConfigListByTopicId(e)
     {
-
         return PhotoMemoryCollectByTopicID_1.configPhotoMemoryCollectByTopicID.GetConfigList(e)
     }
     GetPhotoMemoryCollectById(e)
     {
-
         return PhotoMemoryCollectById_1.configPhotoMemoryCollectById.GetConfig(e)
     }
     GetPhotoMemoryActivityById(e)
     {
-
         return PhotoMemoryActivityById_1.configPhotoMemoryActivityById.GetConfig(e)
     }
     GetClueEntrance(e)
     {
-
         return ClueEntranceById_1.configClueEntranceById.GetConfig(e)
     }
     GetClueContent(e)
     {
-
         return ClueContentByGroupId_1.configClueContentByGroupId.GetConfigList(e)
     }
     GetTopicNotOpenTexturePath()
     {
-
         return CommonParamById_1.configCommonParamById.GetStringConfig("FragmentMemoryNotOpenTexture")
     }
     GetTopicNotOpenTextureLightPath()
     {
-
         return CommonParamById_1.configCommonParamById.GetStringConfig("FragmentMemoryNotOpenLightTexture")
     }
     GetFragmentMemoryPreNeedItemId()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("OpenFragmentNeedItem")
     }
 }

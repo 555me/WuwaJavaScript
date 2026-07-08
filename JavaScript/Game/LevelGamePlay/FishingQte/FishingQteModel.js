@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingQteModel = void 0;
@@ -21,10 +20,8 @@ FishingQteDefine_1 = require("./FishingQteDefine");
 PERCENT_CONVERT = .01;
 class FishingQteModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentGameplayId = 0;
         this.CurrentFishingPointConfigId = 0;
@@ -43,12 +40,10 @@ class FishingQteModel extends ModelBase_1.ModelBase
     }
     get GameConfig()
     {
-
         return PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl : this.kSl
     }
     async GameplayStart(t, e)
     {
-
         t = ModelManager_1.ModelManager.FishingModel.GetFishingPointDataByPbEntityId(t);
         if (!t) return !1;
         t.IsValid() || await ControllerHolder_1.ControllerHolder.FishingController.RequestFishingPointInfo(t.SceneId, t.Id);
@@ -58,13 +53,11 @@ class FishingQteModel extends ModelBase_1.ModelBase
     }
     GameplayStartByTempFishPoint(t)
     {
-
         var e = ModelManager_1.ModelManager.FishingModel.GetTempFishingPointDataByCreatureDataId(t);
         return e ? 0 === e.CurrentCount ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[FishingQte] 交互点可捕捞次数不足", ["临时捕捞点实体Id", e.CreatureDataId]), !1) : (this.CurrentFishingPointCreatureDataId = t; this.CurrentFishingPointConfigId = 0; this.CurrentGameplayId = e.GamePlayId; this.CurrentInteractType = 1; this.CurrentFishingIconType = 0; this.Fn_(e.CurrentCount)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[FishingQte] 无法查到对应临时捕捞点信息", ["CreatureDataId", t]), !1)
     }
     Fn_(t)
     {
-
         this.cO_();
         this.NSl();
         this.GameInfo || (this.GameInfo = new FishingQteDefine_1.FishingQteGameInfo);
@@ -82,7 +75,6 @@ this.CurrentFishingPointCreatureDataId]), !0
     }
     cO_()
     {
-
         this.lO_ = 1;
         this.hO_ = 1;
         var t;
@@ -97,18 +89,15 @@ this.CurrentFishingPointCreatureDataId]), !0
     }
     NSl()
     {
-
         var t, e, i;
         PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl = ConfigManager_1.ConfigManager.FishingConfig.GetFishingQteConfig(this.CurrentGameplayId) : (e = IGlobal_1.globalConfig.FishingRouletteConfig) ? (e = (0, PublicUtil_1.getConfigPath)(e); i = (t = "", puerts_1.$ref)(""), ue_1.KuroStaticLibrary.LoadFileToString(i, e); t = (0, puerts_1.$unref)(i), (e = JSON.parse(t)) && (i = e.find(t => t.Id === this.CurrentGameplayId); this.kSl = i; this.kSl.CursorSpeed = this.g7_(i.CursorSpeed); this.kSl.RouletteRotateSpeed = this.g7_(i.RouletteRotateSpeed); this.kSl.PerfectAppearRate = this.g7_(i.PerfectAppearRate))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[FishingQte] 捕鱼转盘玩法找不到Json数据配置")
     }
     g7_(t)
     {
-
         var t = t.replace("[", "").replace("]", "").split(",");
         e = new Map;
         for (const r of t)
         {
-
             var i = r.split(":");
             e.set(Number(i[0]), Number(i[1]))
         }
@@ -116,57 +105,47 @@ this.CurrentFishingPointCreatureDataId]), !0
     }
     EnterNextRound()
     {
-
         this.GameInfo.CurrentRound = Math.min(this.GameInfo.CurrentRound + 1; this.GameInfo.MaxRound);
         this.GameInfo.CurrentRound !== this.GameInfo.MaxRound ? this.GameInfo.CurrentScore -= this.GameConfig.MaxScore : this.GameInfo.SetGameStage(4)
     }
     get ScoreUp()
     {
-
         return this.GameConfig.ScoreUp * this.lO_
     }
     get HitAreaScore()
     {
-
         return this.GameConfig.HitAreaScore * this.hO_
     }
     get PerfectScore()
     {
-
         return this.GameConfig.PerfectScore * this.hO_
     }
     set AccumulatePerfectCombo(t)
     {
-
         this.f7_ = t;
         this.C7_()
     }
     get AccumulatePerfectCombo()
     {
-
         return this.f7_
     }
     OnQteOn()
     {
-
         this.GameInfo.CurrentScore += this.HitAreaScore;
         this.AccumulatePerfectCombo++
     }
     OnPerfectOn()
     {
-
         this.GameInfo.CurrentScore += this.PerfectScore;
         this.AccumulatePerfectCombo++
     }
     OnMissOn()
     {
-
         this.GameInfo.CurrentScore = Math.max(0; this.GameInfo.CurrentScore - this.GameConfig.MistakeScore);
         this.AccumulatePerfectCombo = 0
     }
     C7_()
     {
-
         var t = this.AccumulatePerfectCombo;
         this.GameInfo.CursorSpeed = this.p7_(t; this.GameConfig.CursorSpeed);
         this.GameInfo.RingSpeed = this.p7_(t; this.GameConfig.RouletteRotateSpeed);
@@ -178,11 +157,9 @@ this.GameInfo.PerfectAppearRate])
     }
     p7_(e, t)
     {
-
         var i = Array.from(t.entries());
         for (let t = 0; t < i.length; t++)
         {
-
             var r = i[t][0];
             s = i[t][1];
             if (!(t < i.length - 1)) return s;
@@ -193,10 +170,8 @@ this.GameInfo.PerfectAppearRate])
     }
     SetTempGetDataListFromServer(t, e)
     {
-
         for (const r of t)
         {
-
             var i = new DockyardItemBlockOriginalData_1.DockyardItemBlockOriginalData(r);
             this.vt_.set(r.b9n, i);
             this._O_.set(r.b9n, e);
@@ -205,7 +180,6 @@ this.GameInfo.PerfectAppearRate])
     }
     GetTempGetDataList()
     {
-
         var t = Array.from(this.vt_.values());
         return this.vt_.clear();
         this._O_.clear();
@@ -213,17 +187,14 @@ this.GameInfo.PerfectAppearRate])
     }
     ShiftTempGetData()
     {
-
         return this.Xi_.shift()
     }
     IsTempGetDataEmpty()
     {
-
         return 0 === this.Xi_.length
     }
     GetTempGetDataTag(t)
     {
-
         return this._O_.get(t) ?? 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleDiyPresetDecorationItem = void 0;
@@ -10,35 +9,29 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleDiyPresetDecorationItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.OnClickToggleBack = void 0;
         this.jbe = () =>
         {
-
             this.Pe && this.OnClickToggleBack?.(this.Pe)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [3, UE.UITexture], [2, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.jbe]]
     }
     SetEnableClick(t)
     {
-
         t = t ? 0 : 2;
         this.GetExtendToggle(0).SetToggleState(t, !1)
     }
     Refresh(t, i, e)
     {
-
         this.Pe = t;
         var s = this.GetExtendToggle(0);
         r = this.GetTexture(1);

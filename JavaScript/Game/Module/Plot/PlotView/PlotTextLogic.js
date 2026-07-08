@@ -67,7 +67,7 @@ class PlotAudioDelegate
 exports.PlotAudioDelegate = PlotAudioDelegate;
 class PlotTextCommonLogic
 {
-    constructor(t, i, e, s, o, h, r, n, a, l, _, m, d, g, u, L, P, v)
+    constructor(t, i, e, s, o, h, r, n, a, l, _, m, d, g, u, L, P, v, T)
     {
         this.PlotItem = t;
         this.NpcName = i;
@@ -87,6 +87,7 @@ class PlotTextCommonLogic
         this.ImportantOptionTipsText = L;
         this.SetTextureByPathDelegate = P;
         this.AutoSelectTimeBar = v;
+        this.RefreshAutoPlayButtonDelegate = T;
         this.CurrentContent = void 0;
         this.$bn = "";
         this.Nra = 0;
@@ -96,7 +97,7 @@ class PlotTextCommonLogic
         this.meo = !1;
         this.CurOption = new Array;
         this.QMa = void 0;
-        this.ih0 = new PlotAutoSelectOptionComponent_1.PlotAutoSelectOptionComponent;
+        this.w40 = new PlotAutoSelectOptionComponent_1.PlotAutoSelectOptionComponent;
         this.MuteTimeLimitedOption = !1;
         this.Exm = !1;
         this.TRn = () =>
@@ -115,28 +116,17 @@ class PlotTextCommonLogic
         this.qeo = t =>
         {
             this.neo?.SetSelectedDisplay(!1), (this.neo = t).SetSelectedDisplay(!0);
-            this.ih0.OnSelectedOptionChanged()
+            this.w40.OnSelectedOptionChanged()
         };
         this.Geo = () =>
         {
-            if (this.Exm)
-            {
-                this.neo?.SetSelectedDisplay(!1);
-                var i = this.ceo.GetDisplayGridEndIndex();
-                for (let t = 0; t <= i; t++)
-                {
-                    var e = this.ceo.GetLayoutItemByIndex(t);
-                    if (e?.GetActive() && !(t < i && e.CheckToggleGray())) return this.neo = e;
-                    this.neo?.SetSelectedDisplay(!0);
-                    this.ih0.OnSelectedOptionChanged(), void UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this.neo.GetToggleItem().GetRootComponent(), !0)
-                }
-            }
+            this.Exm && (this.neo?.SetSelectedDisplay(!1); this.neo = PlotAutoSelectOptionComponent_1.PlotAutoSelectOptionComponent.GetDefaultSelectedOptionItem(this.XSv(); this.CurrentContent); this.neo) && (this.neo.SetSelectedDisplay(!0); this.w40.OnSelectedOptionChanged(), UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this.neo.GetToggleItem().GetRootComponent(), !0))
         };
         this.Txm = () =>
         {
-            this.ih0.OnOptionSelected()
+            this.w40.OnOptionSelected()
         };
-        this.rh0 = t =>
+        this.b40 = t =>
         {
             var i;
             ModelManager_1.ModelManager.SequenceModel?.IsPlaying ? ControllerHolder_1.ControllerHolder.SequenceController.SelectOption(t; this.CurrentContent.Id) : (i = this.CurrentContent.Options[t], ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(t, i.Actions))
@@ -211,7 +201,7 @@ class PlotTextCommonLogic
         this.LayOutBase && this.OptionItemBase && (this.OptionItemBase.SetUIActive(!1); this.LayOutBase.RootUIComp.SetAlpha(1); this.ceo = new GenericLayout_1.GenericLayout(this.LayOutBase; this.beo; this.OptionItemBase.GetOwner()); this.ceo.SetActive(!1));
         this.UiViewSequence?.AddSequenceFinishEvent("ChoiceClose"; this.TRn);
         this.Exm = this.Parent instanceof PlotView_1.PlotView;
-        this.ih0.Init(
+        this.w40.Init(
         {
             OptionLimitBar: this.OptionLimitBar,
             AutoSelectTimeBar: this.AutoSelectTimeBar,
@@ -221,8 +211,9 @@ class PlotTextCommonLogic
             GetCurrentContentDelegate: () => this.CurrentContent,
             GetSelectedOptionDelegate: () => this.neo,
             GetOptionItemsDelegate: () => this.Options,
-            SelectOptionByIndexDelegate: this.rh0,
-            SetTextureByPathDelegate: this.SetTextureByPathDelegate
+            SelectOptionByIndexDelegate: this.b40,
+            SetTextureByPathDelegate: this.SetTextureByPathDelegate,
+            RefreshAutoPlayButtonDelegate: this.RefreshAutoPlayButtonDelegate
         })
     }
     get Options()
@@ -242,7 +233,7 @@ class PlotTextCommonLogic
         this.ClearPlotContent();
         this.QMa?.Remove();
         this.QMa = void 0;
-        this.ih0.Clear();
+        this.w40.Clear();
         this.ceo?.SetActive(!1)
     }
     Clear()
@@ -252,7 +243,7 @@ class PlotTextCommonLogic
         this.Y2n?.Remove();
         this.Y2n = void 0;
         this.Kbn();
-        this.ih0.Clear();
+        this.w40.Clear();
         this.b1u(!1);
         this.znu = void 0
     }
@@ -261,7 +252,7 @@ class PlotTextCommonLogic
         this.HasOptions && (ModelManager_1.ModelManager.PlotModel.OptionEnable = !0; this.SetOptionsShow(!0); this.CurOption = this.jeo(this.CurrentContent.Options); this.ceo.RefreshByData(this.CurOption, () =>
         {
             this.Geo();
-            this.ih0.OnOptionsShow()
+            this.w40.OnOptionsShow()
         }))
     }
     ClearOptions()
@@ -269,15 +260,26 @@ class PlotTextCommonLogic
         this.CurOption.length = 0;
         this.SetOptionsShow(!1);
         this.neo = void 0;
-        this.ih0.Clear()
+        this.w40.Clear()
     }
     OnAutoPlayStateChanged()
     {
-        this.ih0.OnAutoPlayStateChanged()
+        this.w40.OnAutoPlayStateChanged()
     }
     OnImmersiveInputStateChange()
     {
-        this.ih0.OnImmersiveInputStateChange()
+        this.w40.OnImmersiveInputStateChange()
+    }
+    XSv()
+    {
+        var i = new Array;
+        e = this.ceo.GetDisplayGridEndIndex();
+        for (let t = 0; t <= e; t++)
+        {
+            var s = this.ceo.GetLayoutItemByIndex(t);
+            s && i.push(s)
+        }
+        return i
     }
     SetOptionsShow(t)
     {
@@ -380,7 +382,7 @@ class PlotTextCommonLogic
             {
                 ExternalSourceName: i.SubtitleSrc,
                 ExternalSourceMediaName: s,
-                CallbackMask: 1048584,
+                CallbackMask: 8,
                 CallbackHandler: (t, i) =>
                 {
                     o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 废弃的音频回调", ["id", o], ["mediaName", s], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放完毕", ["mediaName", s]); this.$2n = !0; this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, PlotTextCommonLogic.Ybn++) : 3 === t && (this.PlayDelayTime = i.Duration + e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放开始", ["mediaName", s], ["duration";
@@ -410,7 +412,7 @@ this.PlayDelayTime]); this.aZi(), ModelManager_1.ModelManager.PlotModel.PlotTemp
             o = PlotTextCommonLogic.Ybn;
             this.lZi = AudioSystem_1.AudioSystem.PostEvent(s, void 0,
             {
-                CallbackMask: 1048584,
+                CallbackMask: 8,
                 CallbackHandler: (t, i) =>
                 {
                     o !== PlotTextCommonLogic.Ybn ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotViewHud] 废弃的音频回调", ["id", o], ["eventName", s], ["type", t]) : 0 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放完毕", ["eventName", s]); this.$2n = !0; this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, PlotTextCommonLogic.Ybn++) : 3 === t && (this.PlayDelayTime = i.Duration, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 音频播放开始", ["eventName", s], ["duration";
@@ -561,7 +563,7 @@ this.Q2n]);
     }
     OnTick(t)
     {
-        this.ih0.OnTick(t; this.MuteTimeLimitedOption)
+        this.w40.OnTick(t; this.MuteTimeLimitedOption)
     }
 }(exports.PlotTextCommonLogic = PlotTextCommonLogic).Ybn = 0;
 //# sourceMappingURL=PlotTextLogic.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ConfigManager = void 0;
@@ -152,6 +151,7 @@ ConfigManager.ExploreLevelConfig = void 0;
 ConfigManager.SignalDecodeConfig = void 0;
 ConfigManager.ActivitySevenDaySignConfig = void 0;
 ConfigManager.BubbleConfig = void 0;
+ConfigManager.CommonBtConfig = void 0;
 ConfigManager.FaceExpressionConfig = void 0;
 ConfigManager.ActivityNoviceJourneyConfig = void 0;
 ConfigManager.ActivityPhantomCollectConfig = void 0;
@@ -169,6 +169,7 @@ ConfigManager.MoonChasingRewardConfig = void 0;
 ConfigManager.MoonChasingHandbookConfig = void 0;
 ConfigManager.MoonChasingMemoryConfig = void 0;
 ConfigManager.ActivityRegressConfig = void 0;
+ConfigManager.ActivityRecommendConfig = void 0;
 ConfigManager.ActivityBlackCoastConfig = void 0;
 ConfigManager.ActivityMapTravelConfig = void 0;
 ConfigManager.ViewHotKeyConfig = void 0;
@@ -261,4 +262,10 @@ ConfigManager.CyberPunkConfig = void 0;
 ConfigManager.ComicConfig = void 0;
 ConfigManager.MoonTogetherConfig = void 0;
 ConfigManager.MultiMotorConfig = void 0;
+ConfigManager.SheriffConfig = void 0;
+ConfigManager.ActivityRealmBetweenConfig = void 0;
+ConfigManager.ActivitySignGrandRewardConfig = void 0;
+ConfigManager.RecallQuestConfig = void 0;
+ConfigManager.ActivityNewcomerJourneyConfig = void 0;
+ConfigManager.NewbieMainConfig = void 0;
 //# sourceMappingURL=ConfigManager.js.map

@@ -2,13 +2,11 @@
 var GiftType;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GiftType = void 0,
     function (o)
     {
-
         o[o.Fixed = 0] = "Fixed";
         o[o.Optional = 1] = "Optional";
         o[o.Random = 2] = "Random";

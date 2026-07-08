@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponDetailTipsComponent = void 0;
@@ -20,10 +19,8 @@ LguiUtil_1 = require("../Util/LguiUtil");
 WeaponInstance_1 = require("./WeaponInstance");
 class WeaponDetailTipsComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.WeaponData = void 0;
         this.ReplaceButtonItem = void 0;
@@ -35,28 +32,24 @@ class WeaponDetailTipsComponent extends UiPanelBase_1.UiPanelBase
         this.AttributeLayout = void 0;
         this.Eko = t =>
         {
-
             var t = 1 !== t;
             e = this.GetWeaponIncId();
             e <= 0 || ControllerHolder_1.ControllerHolder.InventoryController.ItemLockRequest(e, t)
         };
         this.vke = () =>
         {
-
             return new StarItem_1.StarItem
         };
         this.G1o = () => new AttributeItem_1.AttributeItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UIExtendToggle], [4, UE.UIHorizontalLayout], [5, UE.UIVerticalLayout], [6, UE.UIText], [7, UE.UIText], [8, UE.UIText], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UISprite], [14, UE.UIItem], [15, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.Eko]]
     }
     OnStart()
     {
-
         this.ReplaceButtonItem = new ButtonItem_1.ButtonItem(this.GetItem(11));
         this.CultureButtonItem = new ButtonItem_1.ButtonItem(this.GetItem(12));
         this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.vke);
@@ -66,39 +59,32 @@ this.Eko]]
     }
     SetCanShowEquip(t = !1)
     {
-
         this.CanShowEquip = t;
         this.CanShowEquip || this.Mko?.SetIconRootItemState(!1)
     }
     SetCanShowLock(t)
     {
-
         this.CanShowLock = t
     }
     k1o(t)
     {
-
         var t = [
         {
-
             PropId: t.FirstPropId,
             CurveId: t.FirstCurve
-},
+        },
         {
-
             PropId: t.SecondPropId,
             CurveId: t.SecondCurve
-}];
+        }];
         e = this.WeaponData.GetLevel();
         i = this.WeaponData.GetBreachLevel();
         o = [];
         for (const n of t)
         {
-
             var s = n.PropId;
             a = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(n.CurveId, s.Value, e, i);
             s = {
-
                 Id: s.Id,
                 IsRatio: s.IsRatio,
                 CurValue: a,
@@ -110,14 +96,11 @@ this.Eko]]
     }
     jxt(e, i)
     {
-
         var o = new Array(i);
         for (let t = 0; t < i;
             ++t)
         {
-
             var s = {
-
                 StarOnActive: t < e,
                 StarOffActive: t >= e,
                 StarNextActive: !1,
@@ -131,11 +114,9 @@ this.Eko]]
     }
     vWt(t)
     {
-
         for (const e of ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfList())
             if (t === e.Value)
             {
-
                 this.SetSpriteByPath(e.Icon; this.GetSprite(0), !1);
                 this.SetSpriteByPath(e.Icon; this.GetSprite(13), !1);
                 break
@@ -143,7 +124,6 @@ this.Eko]]
     }
     UpdateComponent(t)
     {
-
         var e = (this.WeaponData = t).GetWeaponConfig();
         i = t.GetLevel();
         o = t.GetBreachLevel();
@@ -159,59 +139,48 @@ this.Eko]]
     }
     UpdateWeaponLock(t)
     {
-
         t = t ? 0 : 1;
         this.GetExtendToggle(3).SetToggleState(t, !1)
     }
     UpdateWeaponBreachRedDot(t)
     {
-
         this.CultureButtonItem.SetRedDotVisible(t)
     }
     SetReplaceFunction(t)
     {
-
         this.ReplaceButtonItem.SetFunction(t)
     }
     SetReplaceEnableClick(t)
     {
-
         this.ReplaceButtonItem.SetEnableClick(t)
     }
     SetCultureFunction(t)
     {
-
         this.CultureButtonItem.SetFunction(t)
     }
     UpdateEquip(t)
     {
-
         var e;
         this.CanShowEquip && (e = this.WeaponData) instanceof WeaponInstance_1.WeaponInstance && (0 === (e = e.GetRoleId()) ? (this.Mko.SetCurrentEquippedState(!1); this.Mko.SetIconRootItemState(!1); this.ReplaceButtonItem.SetEnableClick(!0)) : (this.ReplaceButtonItem.SetEnableClick(e !== t); this.Mko.SetCurrentEquippedState(!0); this.Mko.SetIconRootItemState(!0); t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e); e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t.GetRoleSkinId()); this.Mko.SetEquipIcon(e.GetRoleSkinConfig().RoleHeadIcon); this.Mko.SetEquipText("WeaponTipsRoleText", new LguiUtil_1.TableTextArgNew(e.GetName()))))
     }
     GetWeaponIncId()
     {
-
         var t = this.WeaponData;
         return t instanceof WeaponInstance_1.WeaponInstance ? t.GetIncId() ?? 0 : 0
     }
     Sko(t)
     {
-
         this.GetExtendToggle(3).RootUIComp.SetUIActive(t && this.CanShowLock)
     }
     yko(t)
     {
-
         this.ReplaceButtonItem.SetActive(t);
         this.CultureButtonItem.SetActive(t)
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         if (!(t.length < 1))
         {
-
             var e = this.GetGuideUiItem(t[1]);
             if (e) return [e, e]
         }

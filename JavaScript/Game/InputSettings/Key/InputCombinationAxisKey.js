@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InputCombinationAxisKey = void 0;
@@ -10,10 +9,8 @@ FNameUtil_1 = require("../../../Core/Utils/FNameUtil");
 InputSettings_1 = require("../InputSettings");
 class InputCombinationAxisKey
 {
-
     constructor()
     {
-
         this.AxisName = "";
         this.MainKeyName = "";
         this.SecondaryKeyName = "";
@@ -21,7 +18,6 @@ class InputCombinationAxisKey
     }
     static New(t, e, i, n)
     {
-
         var s = new InputCombinationAxisKey;
         return s.AxisName = t;
         s.MainKeyName = e;
@@ -30,17 +26,14 @@ class InputCombinationAxisKey
     }
     GetMainKey()
     {
-
         return InputSettings_1.InputSettings.GetKey(this.MainKeyName)
     }
     GetSecondaryKey()
     {
-
         return InputSettings_1.InputSettings.GetKey(this.SecondaryKeyName)
     }
     MainKeyToUeInputActionKeyMapping()
     {
-
         var t = FNameUtil_1.FNameUtil.GetDynamicFName(this.AxisName);
         e = FNameUtil_1.FNameUtil.GetDynamicFName(this.MainKeyName);
         e = new UE.Key(e);
@@ -48,7 +41,6 @@ class InputCombinationAxisKey
     }
     SecondaryKeyToUeInputActionKeyMapping()
     {
-
         var t = FNameUtil_1.FNameUtil.GetDynamicFName(this.AxisName);
         e = FNameUtil_1.FNameUtil.GetDynamicFName(this.SecondaryKeyName);
         e = new UE.Key(e);

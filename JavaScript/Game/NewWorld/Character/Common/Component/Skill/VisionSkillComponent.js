@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, s, e)
 {
-
     var h;
     n = arguments.length;
     r = n < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, s, e)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionSkillComponent = void 0;
@@ -28,10 +26,8 @@ CharacterSkillComponent_1 = require("./CharacterSkillComponent");
 useNextSkillTagId = 718290459;
 let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComponent_1.CharacterSkillComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Wpo = 0;
         this.fZo = void 0;
@@ -47,19 +43,16 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
         this.Ghh = !1;
         this.xjs = () =>
         {
-
             this.TZo || this.RZo()
         }
     }
     OnStart()
     {
-
         var t = this.Entity.GetComponent(0);
         return this.Wpo = t.GetCreatureDataId(), super.OnStart()
     }
     InitVisionSkill(t; i = !1)
     {
-
         this.vZo !== t && (this.Pjs(!0, !0); this.vZo = t; this.fZo = ModelManager_1.ModelManager.SkillCdModel.GetCurWorldSkillCdData(); t = this.Entity.Id; this.EZo || (this.EZo = this.fZo.InitMultiSkill(t); this.EZo.Init(this.vZo.Id, t); this.EZo.InitMultiSkillInfo(this.LoadedSkills)));
         this.Ujs = i;
         this.IZo = !1;
@@ -68,7 +61,6 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
     }
     BeginSkill(t; i = {})
     {
-
         if (!this.Ujs) return super.BeginSkill(t, i);
         let s = t;
         i.CheckMultiSkill && 0 !== this.SZo && (t = this.EZo.GetMultiSkillInfo(this.SZo)).NextSkillId && t.NextSkillId !== t.FirstSkillId && (s = t.NextSkillId);
@@ -78,40 +70,33 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
     }
     OnMorphEnd()
     {
-
         this.IZo || this.RZo();
         this.yZo = !1
     }
     ExitMultiSkillState()
     {
-
         this.RZo()
     }
     SetKeepMultiSkillState(t, i)
     {
-
         this.IZo = t;
         this.TZo = i
     }
     SetEnableAttackInputAction(t)
     {
-
         this.UGn = t
     }
     CanSummonerStartNextMultiSkill()
     {
-
         var t, i;
         return !(this.SZo <= 0 || this.yZo || !(t = this.EZo.GetMultiSkillInfo(this.SZo))?.NextSkillId || (t = t.NextSkillId, (i = this.GetSkill(t)) ? !this.EZo.CanStartMultiSkill(i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "幻象缺少技能", ["skillId", t]), 1)))
     }
     IsInMultiSkill()
     {
-
         return !(this.SZo <= 0 || !this.EZo.GetMultiSkillInfo(this.SZo)?.NextSkillId)
     }
     OnVisionAbilityDestroy()
     {
-
         this.fZo && (this.fZo.RemoveMultiSkill(this.Entity.Id); this.EZo?.ClearAllSkill());
         this.vZo && (this.Pjs(!0, !0); this.vZo = void 0);
         this.fZo = void 0;
@@ -120,60 +105,48 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
     }
     OnEnd()
     {
-
         return this.OnVisionAbilityDestroy(), super.OnEnd()
     }
     RZo()
     {
-
         0 !== this.SZo && (this.EZo.ResetMultiSkills(this.SZo, !0); this.SZo = 0);
         this.GJa = 0;
         this.Pjs(!0, !1)
     }
     Bjs(t, i)
     {
-
         var s;
         this.vZo?.Valid && (this.Ghh = !0; s = this.vZo.Entity, i) && !EventSystem_1.EventSystem.HasWithTarget(s, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.xjs) && EventSystem_1.EventSystem.AddWithTarget(s, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.xjs)
     }
     Pjs(t, i)
     {
-
         var s;
         this.vZo?.Valid && (this.Ghh = !1; s = this.vZo.Entity, i) && EventSystem_1.EventSystem.HasWithTarget(s, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.xjs) && EventSystem_1.EventSystem.RemoveWithTarget(s, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged; this.xjs)
     }
     LZo(t, i)
     {
-
         if (t === InputEnums_1.EInputAction.幻象2 || t === InputEnums_1.EInputAction.攻击 && this.UGn)
         {
-
             t = this.vZo.Entity.GetComponent(48);
             if (this.Wpo === t?.GetVisionCreatureDataId() && !(this.SZo <= 0))
             {
-
                 t = this.EZo.GetMultiSkillInfo(this.SZo);
                 if (t?.NextSkillId)
                 {
-
                     var s = t.NextSkillId;
                     e = this.GetSkill(s);
                     if (e)
                     {
-
                         if (this.EZo.CanStartMultiSkill(e))
                         {
-
                             var h = this.vZo;
                             if (h?.Valid && this.yZo)
                             {
-
                                 CombatLog_1.CombatLog.Info("Skill"; this.Entity, "使用幻象技能（输入触发下一段）", ["skillId", t.NextSkillId]);
                                 this.AbilityComp.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(useNextSkillTagId));
                                 h = h.Entity.CheckGetComponent(45);
                                 if (!super.BeginSkill(s,
                                     {
-
                                         Target: h.SkillTarget?.Entity,
                                         SocketName: h.SkillTargetSocket,
                                         Reason: "VisionSkill.OnCharInputPress"
@@ -190,7 +163,6 @@ let VisionSkillComponent = class VisionSkillComponent extends CharacterSkillComp
     }
     HandlePress(t, i)
     {
-
         return !!this.Ghh && this.LZo(t, i)
     }
 };

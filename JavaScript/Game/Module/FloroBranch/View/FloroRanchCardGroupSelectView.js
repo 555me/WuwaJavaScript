@@ -26,7 +26,7 @@ class FloroRanchCardGroupSelectView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.kau = void 0;
         this.kRu = [];
-        this.d_0 = new Set;
+        this.vnv = new Set;
         this.MOu = void 0;
         this.IRe = void 0;
         this.xQu = void 0;
@@ -38,8 +38,8 @@ class FloroRanchCardGroupSelectView extends UiViewBase_1.UiViewBase
         };
         this.CardToggleClick = (e, t) =>
         {
-            this.d_0.has(e) ? this.d_0.delete(e) : this.d_0.add(e);
-            this.GetButton(3).SetSelfInteractive(0 < this.d_0.size)
+            this.vnv.has(e) ? this.vnv.delete(e) : this.vnv.add(e);
+            this.GetButton(3).SetSelfInteractive(0 < this.vnv.size)
         };
         this.L3e = () =>
         {
@@ -47,7 +47,7 @@ class FloroRanchCardGroupSelectView extends UiViewBase_1.UiViewBase
             var e;
             s && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(339)).FunctionMap.set(2, () =>
             {
-                var e = [...this.d_0].map(e => this.kRu[e]);
+                var e = [...this.vnv].map(e => this.kRu[e]);
                 t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot) ?? new Set;
                 for (const o of e) t.has(o) || t.add(o);
                 LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot, t);
@@ -111,9 +111,9 @@ this.Ndu]]
         this.kau.RefreshByDataAsync(this.kRu).then(() =>
         {
             this.kWu();
-            this.d_0.clear();
-            for (let e = 0; e < this.kRu.length; e++) this.d_0.add(e);
-            this.GetButton(3).SetSelfInteractive(0 < this.d_0.size);
+            this.vnv.clear();
+            for (let e = 0; e < this.kRu.length; e++) this.vnv.add(e);
+            this.GetButton(3).SetSelfInteractive(0 < this.vnv.size);
             for (const e of this.kau.GetLayoutItemList()) e.SetToggleState(!0)
         })
     }

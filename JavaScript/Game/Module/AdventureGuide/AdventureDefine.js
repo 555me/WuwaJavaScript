@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.checkDungeonTypeCanShowHandlerMap = exports.NewSoundDetectTabItemData = exports.WORLD_LEVEL_MAX = exports.WORLD_LEVEL_MIN = exports.EDEFAULTCATEGORY = exports.matTypeDes = exports.QuestRewardViewParam = exports.BigWorldID = exports.Monster062DetectConfID = exports.SoundAreaDetectionRecord = exports.SilentAreaDetectionRecord = exports.DungeonDetectionRecord = exports.MonsterDetectionRecord = exports.periodicityChallengeTypeToTarget = exports.AdventureTaskRecord = void 0;
@@ -12,10 +11,8 @@ TowerData_1 = require("../TowerDetailUi/TowerData");
 CheckWheelTowerCanShowHandler_1 = require("./CheckDungeonTypeCanShowHandler/CheckWheelTowerCanShowHandler");
 class AdventureTaskRecord
 {
-
     constructor(e, t)
     {
-
         this.AdventureTaskBase = new AdventureTask_1.AdventureTask;
         this.Status = Protocol_1.Aki.Protocol.Aks.Proto_UnFinish;
         this.Progress = 0;
@@ -24,14 +21,12 @@ class AdventureTaskRecord
     }
     GetTotalNum()
     {
-
         return this.AdventureTaskBase.NeedProgress
     }
 }
 exports.AdventureTaskRecord = AdventureTaskRecord;
 exports.periodicityChallengeTypeToTarget = {
-
-[0]: 0,
+    [0]: 0,
     1: TowerData_1.LOW_RISK_DIFFICULTY,
     2: TowerData_1.HIGH_RISK_DIFFICULTY,
     3: TowerData_1.VARIATION_RISK_DIFFICULTY,
@@ -42,10 +37,8 @@ exports.periodicityChallengeTypeToTarget = {
 };
 class DetectionRecord
 {
-
     constructor(e, t, r)
     {
-
         this.Mat = void 0;
         this.IsLock = !1;
         this.RefreshTime = 0;
@@ -56,7 +49,6 @@ class DetectionRecord
     }
     get Conf()
     {
-
         return this.Mat
     }
 }
@@ -71,10 +63,8 @@ class SilentAreaDetectionRecord extends DetectionRecord
 exports.SilentAreaDetectionRecord = SilentAreaDetectionRecord;
 class SoundAreaDetectionRecord
 {
-
     constructor(e, t, r)
     {
-
         this.Type = void 0;
         this.DungeonDetectionRecord = void 0;
         this.SilentAreaDetectionRecord = void 0;
@@ -84,10 +74,8 @@ class SoundAreaDetectionRecord
     }
     get Conf()
     {
-
         switch (this.Type)
         {
-
             case 0:
                 return this.DungeonDetectionRecord?.Conf;
             case 1:
@@ -98,10 +86,8 @@ class SoundAreaDetectionRecord
     }
     get IsLock()
     {
-
         switch (this.Type)
         {
-
             case 0:
                 return this.DungeonDetectionRecord?.IsLock;
             case 1:
@@ -112,12 +98,10 @@ class SoundAreaDetectionRecord
     }
     GetTargetTowerDifficulty()
     {
-
         return exports.periodicityChallengeTypeToTarget[this.Conf.PeriodicityChallengeType]
     }
     GetTargetTowerIsUnlock()
     {
-
         var e = this.GetTargetTowerDifficulty();
         return !(e <= 0) && (!(0 < e - 1) || ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(e - 1))
     }
@@ -127,10 +111,8 @@ exports.Monster062DetectConfID = 10010053;
 exports.BigWorldID = 8;
 class QuestRewardViewParam
 {
-
     constructor()
     {
-
         this.IsShowExpItem = !1;
         this.RewardList = void 0;
         this.AreaId = 0;
@@ -140,8 +122,7 @@ class QuestRewardViewParam
 }
 exports.QuestRewardViewParam = QuestRewardViewParam;
 exports.matTypeDes = {
-
-[0]: "AdventureMatType_All",
+    [0]: "AdventureMatType_All",
     1: "AdventureMatType_Weapon",
     2: "AdventureMatType_Character",
     3: "AdventureMatType_Experience"
@@ -151,10 +132,8 @@ exports.WORLD_LEVEL_MIN = 1;
 exports.WORLD_LEVEL_MAX = 8;
 class NewSoundDetectTabItemData
 {
-
     constructor()
     {
-
         this.Area = 0;
         this.TabTextId = "";
         this.IconPath = "";

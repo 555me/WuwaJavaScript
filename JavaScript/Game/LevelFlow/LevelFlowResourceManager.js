@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowResourceManager = exports.EXPLOSION_EFFECT_PATH = exports.STONE_TRAIL_EFFECT_PATH = void 0;
@@ -30,10 +29,8 @@ LevelFlowAddBuffAction_1 = require("./Action/LevelFlowAddBuffAction");
 AUTO_AIM_TAG = "关卡.Common.表现.摩托车浮游炮.辅助瞄准";
 class ResourceLoadCallbackHandle
 {
-
     constructor(e, t)
     {
-
         this.Path = e;
         this.Callback = t;
         this.ResourceSystemId = ResourceSystem_1.ResourceSystem.InvalidId;
@@ -42,7 +39,6 @@ class ResourceLoadCallbackHandle
     }
 }
 const stopTrackTargetEffectParam = {
-
     AttachLocation: !1,
     AttachRotation: !1,
     AttachScale: !1,
@@ -56,17 +52,13 @@ exports.STONE_TRAIL_EFFECT_PATH = "/Game/Aki/Effect/DataAsset/Niagara/Scene/3_0/
 exports.EXPLOSION_EFFECT_PATH = "/Game/Aki/Effect/DataAsset/Niagara/Scene/3_0/3_0LuXin/DA_Fx_Sc1_LuXin_ExploderSmoke_03.DA_Fx_Sc1_LuXin_ExploderSmoke_03";
 class LevelFlowResourceManager
 {
-
     static HandleSequence(o)
     {
-
         if (o.LevelSequencePath && "None" !== o.LevelSequencePath)
         {
-
             let t = this.p1m.get(o.LevelSequencePath);
             t ? (t.UpdateSettings(o.KeepUI); this.lwr(t, o)) : this.G2_(o.LevelSequencePath, UE.LevelSequence; e =>
             {
-
                 e?.IsValid() ? ((t = new SimpleLevelSequenceActor_1.default(e)).UpdateSettings(o.KeepUI); this.p1m.set(o.LevelSequencePath, t); this.lwr(t, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "此LevelEvent只能配置在SceneActorRefComponent中")
             })
         }
@@ -74,24 +66,20 @@ class LevelFlowResourceManager
     }
     static GetLevelSequenceActor(e)
     {
-
         return this.p1m.get(e)
     }
     static ReleaseSequence(e)
     {
-
         var t = this.p1m.get(e);
         t && (t.Clear(); this.p1m.delete(e))
     }
     static ReleaseAllSequence()
     {
-
         for (var [, e] of this.p1m) e.Clear();
         this.p1m.clear()
     }
     static lwr(e, t)
     {
-
         let o = void 0;
         r = void 0;
         a = void 0;
@@ -100,7 +88,6 @@ class LevelFlowResourceManager
         var i = new RefCompDefine_1.PlayRateStruct(Math.abs(t.Rate ?? 1), 0, t.RateEase?.Duration);
         switch (t.RateEase?.Type)
         {
-
             case IAction_1.EEaseType.Transient:
                 i.EaseType = 0;
                 i.EaseDuration = 0;
@@ -122,7 +109,6 @@ class LevelFlowResourceManager
         }
         switch (t.PlayMode)
         {
-
             case "shortestPath":
                 e.PlayToMarkByCheckWay(t.Mark, r, a, i, !1);
                 break;
@@ -138,23 +124,19 @@ class LevelFlowResourceManager
     }
     static G2_(e, t, o; r = 100)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：开始加载", ["Path", e]);
         this.O2_ || (this.O2_ = new Queue_1.Queue);
         const a = new ResourceLoadCallbackHandle(e, o);
         return this.O2_.Push(a);
         a.ResourceSystemId = ResourceSystem_1.ResourceSystem.LoadAsync(e, t; e =>
         {
-
             this.F2_(a, e)
         }, r), a.ResourceSystemId
     }
     static F2_(e, t)
     {
-
         for (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：加载完成", ["Path", e.Path]); e.Asset = t; e.LoadAsyncFinished = !0; this.O2_ && !this.O2_.Empty && this.O2_.Front?.LoadAsyncFinished;)
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：执行回调", ["Path", e.Path]);
             var o = this.O2_.Pop();
             o?.Callback?.(o.Asset, o.Path)
@@ -162,39 +144,31 @@ class LevelFlowResourceManager
     }
     static Edm(e)
     {
-
         for (var [, t] of this.p1m) t.SetTimeDilation(e)
     }
     static ShowHookEffect(t, e, o)
     {
-
         if (this.v1m.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "HookCue已经存在", ["EntityId", t]);
         else
         {
-
             var r = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e), 0);
             if (r)
             {
-
                 var a = GameplayCueById_1.configGameplayCueById.GetConfig(o);
                 if (a)
                 {
-
                     var i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t);
                     if (i)
                     {
-
                         var s = i.Entity.GetComponent(0);
                         if (s)
                         {
-
                             var s = s.GetEntityType();
                             if (s !== Protocol_1.Aki.Protocol.kks.Proto_Player && s !== Protocol_1.Aki.Protocol.kks.HI_) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity不是Character或Vehicle", ["EntityId", t]);
                             else
                             {
-
                                 let e = void 0;
-                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(250), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources));
+                                e = s === Protocol_1.Aki.Protocol.kks.HI_ ? (s = i.Entity.GetComponent(252), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources)) : (s = i.Entity.GetComponent(3), GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(s.Actor, FNameUtil_1.FNameUtil.GetDynamicFName(a.Socket), r.D_K2_GetActorLocation(), a.Resources));
                                 this.v1m.set(t, e);
                                 this.y1m.set(t, r)
                             }
@@ -210,59 +184,48 @@ class LevelFlowResourceManager
     }
     static HideHookEffect(e)
     {
-
         var t = this.v1m.get(e);
         t && (t.Destroy(); this.v1m.delete(e); this.y1m.delete(e))
     }
     static TickHookEffect(e)
     {
-
         for (var [t, o] of this.v1m)
         {
-
             t = this.y1m.get(t);
             t && t.IsValid() && o.Tick(t.D_K2_GetActorLocation())
         }
     }
     static Rpm()
     {
-
         for (var [, e] of this.v1m) e.Destroy();
         this.v1m.clear();
         this.y1m.clear()
     }
     static async LoadDestructibleActor(o, r)
     {
-
         if (this.fTm.has(o)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "DestructibleActor已经存在", ["Key", o]);
         else
         {
-
             await this.tJ();
             var a = ActorSystem_1.ActorSystem.Spawn(UE.BP_KuroTrackTargetWhileRotate_C.StaticClass(), r.SpawnDestructibleParam.StartTransform, void 0);
             if (a?.IsValid())
             {
-
                 this.fTm.set(o, a);
                 var i = await this.JMm(r.SpawnDestructibleParam.KuroDestructibleAsset, UE.KuroDestructibleAsset);
                 e = await this.gTm(r.SpawnDestructibleParam.KuroDestructibleDestructionAsset, UE.KuroDestructibleDestructionAsset);
                 if (i && e)
                 {
-
                     const s = this.ZMm(o, r.SpawnDestructibleParam.StartTransform, i, e);
                     if (s?.IsValid() && s.ProxyMeshComponent?.IsValid())
                     {
-
                         s.Tags.Add(FNameUtil_1.FNameUtil.GetDynamicFName(AUTO_AIM_TAG));
                         let t = void 0;
                         t = TimerSystem_1.TimerSystem.Forever(e =>
                         {
-
                             s?.IsValid() ? s.InsertToGamePartition() : t && (TimerSystem_1.TimerSystem.Remove(t); t = void 0)
                         }, 100);
                         this.CTm.set(o, s), s.StartDestruction.Bind(() =>
                         {
-
                             t && (TimerSystem_1.TimerSystem.Remove(t); t = void 0), LevelFlowResourceManager.cTa(o), s?.IsValid() && s.KuroDestructibleDestructionAsset?.IsValid() && this.XZm(s, s.KuroDestructibleDestructionAsset.DestructionEffect, o);
                             this.pTm(o, !1, 0, 0)
                         });
@@ -270,7 +233,6 @@ class LevelFlowResourceManager
                         const c = r.SpawnDestructibleParam;
                         i?.IsValid() && c.TargetToTrack?.IsValid() && (i.ResetPhysics(); i.InitLinearSpeed = c.TrackSpeed; i.TrackMethod = c.TrackMethod; i.PredictionFactor = c.TrackPredictionFactor; i.StopTrackTargetDistance = c.StopTrackTargetDistance, i.StartTrackTarget(c.TargetToTrack), i.OnStopTrackTarget.Add(e =>
                         {
-
                             s?.IsValid() && (t && (TimerSystem_1.TimerSystem.Remove(t); t = void 0); this.pTm(o, !0, c.HitBuff, c.RevertMaxHp), LevelFlowResourceManager.cTa(o); this.XZm(s, stopTrackTargetEffectParam, o), s.StartDestruction.Unbind(), s.ApplyDamage(c.DamageAmount, s.K2_GetActorLocation(), e, 100))
                         }));
                         let e = void 0;
@@ -287,7 +249,6 @@ class LevelFlowResourceManager
     }
     static ReleaseDestructibleActor(e)
     {
-
         var t = this.CTm.get(e);
         t = (t?.IsValid() && (t.K2_DetachFromActor(1, 1, 1), ActorSystem_1.ActorSystem.Put("LevelFlowReleaseDestructibleActor", t)); this.CTm.delete(e); this.fTm.get(e));
         t?.IsValid() && ActorSystem_1.ActorSystem.Put("LevelFlowReleaseDestructibleRotateActor", t);
@@ -295,58 +256,47 @@ class LevelFlowResourceManager
     }
     static vTm()
     {
-
         for (const e of this.CTm.keys()) this.ReleaseDestructibleActor(e)
     }
     static async tJ()
     {
-
         const e = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_KuroTrackTargetWhileRotate_C", () =>
         {
-
             e.SetResult()
         }), await e.Promise
     }
     static async JMm(e, t)
     {
-
         const o = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, t, (e, t) =>
         {
-
             o.SetResult(e)
         }), o.Promise
     }
     static async gTm(e, t)
     {
-
         const o = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, t, (e, t) =>
         {
-
             o.SetResult(e)
         }), o.Promise
     }
     static cTa(e)
     {
-
         e = LevelFlowResourceManager.KZm.get(e);
         if (e)
             for (const t of e) EffectSystem_1.EffectSystem.StopEffectById(t, "LevelFlowResourceManager.PlayEffectWhenStartDestruction", !0)
     }
     static XZm(e, t, o)
     {
-
         e?.IsValid() && (e = LevelFlowResourceManager.NQt(e, t), LevelFlowResourceManager.KZm.has(o) || LevelFlowResourceManager.KZm.set(o, new Set), LevelFlowResourceManager.KZm.get(o).add(e))
     }
     static ZMm(t, e, o, r)
     {
-
         const a = UE.GameplayStatics.D_BeginDeferredActorSpawnFromClass(Global_1.Global.BaseCharacter, UE.KuroDestructibleActor.StaticClass(), e, 2);
         if (a?.IsValid()) return a.PlayEffectPostInitialized.Bind(e =>
         {
-
             LevelFlowResourceManager.XZm(a, e, t)
         });
         a.KuroDestructibleAsset = o;
@@ -354,17 +304,14 @@ class LevelFlowResourceManager
     }
     static OnTick(e)
     {
-
         this.TickHookEffect(e)
     }
     static OnTimeDilationChange()
     {
-
         this.Edm(Time_1.Time.TimeDilation)
     }
     static Release()
     {
-
         this.ReleaseAllSequence();
         this.Rpm();
         this.vTm()
@@ -379,16 +326,14 @@ LevelFlowResourceManager.KZm = new Map;
 LevelFlowResourceManager.CTm = new Map;
 LevelFlowResourceManager.NQt = (e, t) =>
 {
-
     var o = EffectSystem_1.EffectSystem.SpawnEffect(e, e.D_GetTransform(), t.EffectModelPath.toString(), "LevelFlowResourceManager.SpawnEffect");
     r = EffectSystem_1.EffectSystem.GetEffectActor(o);
     return (t.AttachLocation || t.AttachRotation || t.AttachScale) && r?.K2_AttachToActor(e, t.Socket, t.AttachLocation ? 2 : 1, t.AttachRotation ? 2 : 1, t.AttachScale ? 2 : 1, !1), r?.K2_AddActorLocalTransform(t.Offset, !1, void 0, !1), o
 };
 LevelFlowResourceManager.pTm = (e, t, o, r) =>
 {
-
     var a = _a.CTm.get(e);
     a = (a?.IsValid() && (a.K2_DetachFromActor(1, 1, 1), AudioSystem_1.AudioSystem.PostEvent(DEFAULT_AK_EVENT_NAME, a)), _a.fTm.get(e));
-    a?.IsValid() && ActorSystem_1.ActorSystem.Put("LevelFlowReleaseDestructibleRotateActor", a), _a.fTm.delete(e), !t || !o || !r || o <= 0 || r <= 0 || (a = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(185)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life)) && r < a && ModelManager_1.ModelManager.LevelFlowModel.PushDynamicAction((new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.Id, [o]))
+    a?.IsValid() && ActorSystem_1.ActorSystem.Put("LevelFlowReleaseDestructibleRotateActor", a), _a.fTm.delete(e), !t || !o || !r || o <= 0 || r <= 0 || (a = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(187)?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life)) && r < a && ModelManager_1.ModelManager.LevelFlowModel.PushDynamicAction((new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.Id, [o]))
 };
 //# sourceMappingURL=LevelFlowResourceManager.js.map

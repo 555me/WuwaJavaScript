@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BrightnessView = void 0;
@@ -20,10 +19,8 @@ SLIDER_MIN_VALUE = 0;
 SLIDER_MAX_VALUE = 100;
 class BrightnessView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MenuDataIns = void 0;
         this.IsConfirm = !1;
@@ -34,31 +31,26 @@ class BrightnessView extends UiViewBase_1.UiViewBase
         this.oBi = void 0;
         this.rBi = () =>
         {
-
             var t = this.GetSlider(2).GetValue() - STEP;
             this.nBi(t)
         };
         this._o = () =>
         {
-
             var t = this.GetSlider(2).GetValue() + STEP;
             this.nBi(t)
         };
         this.m2e = () =>
         {
-
             this.CloseMe()
         };
         this.sBi = () =>
         {
-
             ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("AdjustBrighness");
             this.IsConfirm = !0;
             this.m2e()
         };
         this.aBi = t =>
         {
-
             let i = 2.2;
             var s = this.eBi / 2;
             i = t < s ? MathUtils_1.MathUtils.Lerp(1.5, 2.2, t / s) : MathUtils_1.MathUtils.Lerp(2.2, 3.5, (t - s) / s), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetUiShowBrightnessMaterialParameterCollection(), RenderConfig_1.RenderConfig.UIShowBrightness, i);
@@ -66,7 +58,6 @@ class BrightnessView extends UiViewBase_1.UiViewBase
         };
         this.hBi = () =>
         {
-
             var t = this.MenuDataIns.SliderDefault;
             t = MenuTool_1.FunctionItemViewTool.GetSliderPosition(this.MenuDataIns.SliderRange, t * this.eBi; this.MenuDataIns.SliderDigits);
             this.GetSlider(2).SetValue(t, !0)
@@ -74,7 +65,6 @@ class BrightnessView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UISliderComponent], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UITexture], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.sBi], [1;
@@ -83,16 +73,13 @@ this.aBi]]
     }
     nBi(t; i = !0)
     {
-
         100 <= t ? this.GetButton(7).SetSelfInteractive(!1) : t <= 0 ? this.GetButton(6).SetSelfInteractive(!1) : (this.GetButton(6).SetSelfInteractive(!0); this.GetButton(7).SetSelfInteractive(!0));
         this.GetSlider(2).SetValue(MathUtils_1.MathUtils.Clamp(t, 0, 100), i)
     }
     OnStart()
     {
-
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(() =>
         {
-
             this.m2e()
         });
         this.iBi = this.OpenParam;
@@ -109,7 +96,6 @@ this.aBi]]
     }
     OnBeforeDestroy()
     {
-
         var t = this.MenuDataIns.SliderRange[0];
         i = this.MenuDataIns.SliderRange[1];
         s = this.GetSlider(2).GetValue();

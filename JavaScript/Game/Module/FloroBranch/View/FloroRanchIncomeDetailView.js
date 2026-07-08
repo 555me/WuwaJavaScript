@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchIncomeDetailView = void 0;
@@ -26,10 +25,8 @@ FloroRanchIncomeItem_1 = require("./Item/FloroRanchIncomeItem");
 FloroRanchTerrainTipItem_1 = require("./Item/FloroRanchTerrainTipItem");
 class FloroRanchIncomeDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Dvu = void 0;
         this.VRu = [];
@@ -47,7 +44,6 @@ class FloroRanchIncomeDetailView extends UiViewBase_1.UiViewBase
         this.DOu = void 0;
         this.$_u = () =>
         {
-
             var i = new FloroRanchIncomeItem_1.FloroRanchIncomeItem;
             return i.BindClickCallBack(this.$Ru);
             i.SetSelectState(!1);
@@ -55,7 +51,6 @@ class FloroRanchIncomeDetailView extends UiViewBase_1.UiViewBase
         };
         this.$Ru = (i, e) =>
         {
-
             this.aWt(i);
             var i = e.CheckGetComponent(0);
             t = i.Point;
@@ -64,7 +59,6 @@ class FloroRanchIncomeDetailView extends UiViewBase_1.UiViewBase
         };
         this.$Yl = i =>
         {
-
             this.WRu(!1; this.rVu);
             this.uju();
             this.d3u.GetRootItem().SetUIActive(!1);
@@ -73,57 +67,48 @@ class FloroRanchIncomeDetailView extends UiViewBase_1.UiViewBase
         };
         this.fbu = (i, e) =>
         {
-
             this.jRu = e;
             this.uju();
             this.sVu()
         };
         this.Suu = i =>
         {
-
             return new LguiUtil_1.TableTextArgNew(i.Name)
         };
         this.qvu = () =>
         {
-
             this.kvu = !this.kvu;
             this.uju();
             this.sVu()
         };
         this.gbu = () =>
         {
-
             this.pUt = !this.pUt;
             this.uju();
             this.sVu()
         };
         this.dV1 = () =>
         {
-
             this.DOu?.(-1);
             this.sVu();
             this.CloseMe()
         };
         this.W3u = i =>
         {
-
             "Close" === i && this.c3u?.SetUiActive(!1)
         };
         this.Q3u = i =>
         {
-
             "Close" === i && this.d3u?.SetUiActive(!1)
         };
         this.rqu = () =>
         {
-
             var i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.OwnCardEntityCount;
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Farm_ShowAllAnimal", i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[2, UE.UIText], [1, UE.UITexture], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [0, UE.UIButtonComponent], [6, UE.UIExtendToggle], [7, UE.UIExtendToggle], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.dV1], [7;
@@ -133,7 +118,6 @@ this.dV1]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DOu = this.OpenParam;
         this.IOu = new FloroRanchTipData_1.FloroRanchTipData;
         this.Dvu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.$_u);
@@ -149,7 +133,6 @@ this.dV1]]
     }
     OnBeforeShow()
     {
-
         ModelManager_1.ModelManager.FloroRanchGamePlayModel.RefreshLastIncomeEntityList();
         this.kvu = !1;
         this.pUt = !0;
@@ -159,44 +142,36 @@ this.dV1]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchCardEntityCountChange; this.rqu)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchCardEntityCountChange; this.rqu)
     }
     OnStart()
     {
-
         var i = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchFilterTypeConfigList();
         i.length <= 0 ? this.BSi.SetUiActive(!1) : (this.jRu = i[0]; this.BSi.InitScroll(i; this.Suu, 0); this.BSi.SetShowType(1); this.BSi.SetOnSelectCall(this.fbu))
     }
     aWt(i)
     {
-
         this.WRu(!1; this.rVu), i < 0 || i >= this.ypt.length || i === this.rVu ? this.rVu = -1 : this.rVu = i;
         this.WRu(!0, i)
     }
     sVu()
     {
-
         this.aWt(-1);
         this.aVu();
         this.DOu?.(-1)
     }
     hVu(e)
     {
-
         var i = e.EntityType;
         t = e.CheckGetComponent(0).Point;
         switch (i)
         {
-
             case 1:
             {
-
                 let i = void 0; -
                 1 !== t && (i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetTerrainEntityByPoint(t));
                 this.IOu.ChangeTipInfo(1, e, i)
@@ -204,7 +179,6 @@ this.dV1]]
             break;
             case 0:
             {
-
                 let i = void 0; -
                 1 !== t && (i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCardEntityByPoint(t));
                 this.IOu.ChangeTipInfo(1, i, e)
@@ -219,7 +193,6 @@ this.dV1]]
     }
     jt_(i)
     {
-
         this.hVu(i);
         var i = this.IOu.LastMainEntityData;
         e = this.IOu.LastSubEntityData;
@@ -232,17 +205,14 @@ this.dV1]]
     }
     S3u(i = !0)
     {
-
         this.f3u.PlayLevelSequenceByName("Close"), i || (this.f3u.EndSequenceLastFrame("Close"); this.d3u?.SetUiActive(!1))
     }
     p3u(i = !0)
     {
-
         this.m3u.PlayLevelSequenceByName("Close"), i || (this.m3u.EndSequenceLastFrame("Close"); this.c3u?.SetUiActive(!1))
     }
     y3u(i = !0)
     {
-
         var e = this.IOu.SubEntityData;
         e = (this.d3u.RefreshInfoTipByEntity(e); this.IOu.MainEntityData);
         this.iVu(!!e ? FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_SHORT : FloroRanchDefine_1.FLORO_RANCH_TERRAIN_TIP_HEIGHT_HIGHER);
@@ -250,11 +220,9 @@ this.dV1]]
     }
     C3u(i = !0)
     {
-
         var e = this.IOu.MainEntityData;
         this.c3u?.RefreshInfoTipByParam(
         {
-
             TipType: 0,
             EntityData: e,
             RemoveCallback: this.$Yl,
@@ -264,25 +232,21 @@ this.dV1]]
     }
     aVu()
     {
-
         this.IOu.ChangeTipInfo(0, void 0, void 0);
         this.p3u();
         this.S3u()
     }
     iVu(i)
     {
-
         var e = this.d3u?.GetRootItem();
         e && e.SetHeight(i)
     }
     WRu(i, e)
     {
-
         e < 0 || e >= this.VRu.length || this.VRu[e].SetSelectState(i)
     }
     uju()
     {
-
         this.ypt = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetLastIncomeEntityList(this.jRu; this.pUt; this.kvu);
         this.Dvu.RefreshByData(this.ypt);
         this.GetItem(11).SetUIActive(this.ypt.length <= 0)

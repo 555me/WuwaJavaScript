@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCombinationTriggerShape = exports.unionToUnionCombinationTriggerShape = exports.UnionCombinationTriggerShape = void 0;
@@ -11,10 +10,8 @@ var UnionCombinationTriggerShape;
 
 function unionToUnionCombinationTriggerShape(e, r)
 {
-
     switch (UnionCombinationTriggerShape[e])
     {
-
         case "NONE":
             return;
         case "BoxTriggerShape":
@@ -28,10 +25,8 @@ function unionToUnionCombinationTriggerShape(e, r)
 
 function unionListToUnionCombinationTriggerShape(e, r, i)
 {
-
     switch (UnionCombinationTriggerShape[e])
     {
-
         case "NONE":
             return;
         case "BoxTriggerShape":
@@ -43,7 +38,6 @@ function unionListToUnionCombinationTriggerShape(e, r, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BoxTriggerShape = 1] = "BoxTriggerShape";
     e[e.SphereTriggerShape = 2] = "SphereTriggerShape"

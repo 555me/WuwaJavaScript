@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionJigsawCompleteConditionHelper = void 0;
@@ -12,13 +11,10 @@ FbActiveRenjuPiece_1 = require("./FbActiveRenjuPiece");
 FbPutInTheSpecifiedPiece_1 = require("./FbPutInTheSpecifiedPiece");
 class UnionJigsawCompleteConditionHelper
 {
-
     static GetUnionJigsawCompleteConditionObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionJigsawCompleteCondition.ActivateAllCorrectPiece:
                 return new fb_component_1.ActivateAllCorrectPiece;
             case fb_component_1.UnionJigsawCompleteCondition.ActivateSpecifiedPiece:
@@ -33,10 +29,8 @@ class UnionJigsawCompleteConditionHelper
     }
     static ReadUnionJigsawCompleteCondition(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionJigsawCompleteCondition.ActivateAllCorrectPiece:
                 return FbActivateAllCorrectPiece_1.FbActivateAllCorrectPiece.Create(t);
             case fb_component_1.UnionJigsawCompleteCondition.ActivateSpecifiedPiece:

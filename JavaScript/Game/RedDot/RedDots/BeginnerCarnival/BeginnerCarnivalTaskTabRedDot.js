@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BeginnerCarnivalTaskTabRedDot = void 0;
@@ -10,15 +9,12 @@ BeginnerCarnivalController_1 = require("../../../Module/Activity/ActivityContent
 RedDotBase_1 = require("../../RedDotBase");
 class BeginnerCarnivalTaskTabRedDot extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RefreshBeginnerCarnivalTask]
     }
     OnCheck(e)
     {
-
         var n = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData();
         return !!n && n.GetTabRedDotShow(e)
     }

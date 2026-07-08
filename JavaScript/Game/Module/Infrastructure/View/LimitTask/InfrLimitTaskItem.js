@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InfrLimitTaskItem = void 0;
@@ -14,10 +13,8 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
 class InfrLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.OnClickToGet = i =>
@@ -27,18 +24,15 @@ class InfrLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract
         this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.zNd = () =>
         {
-
             0 !== this.Pe.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
         };
         this.U5m = () =>
         {
-
             this.GKc?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIItem], [9, UE.UIButtonComponent], [10, UE.UIButtonComponent]];
         this.BtnBindInfo = [[9;
 this.zNd], [10;
@@ -46,18 +40,15 @@ this.U5m]]
     }
     OnStart()
     {
-
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.rOe)
     }
     Refresh(i, t, e)
     {
-
         this.Pe = i;
         var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetInfrActivityTaskConfig(this.Pe.ConfigId);
         o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.Pe.TaskReward);
         o = (this.T8e.RefreshByData(o, () =>
         {
-
             this.T8e.ScrollToLeft(0)
         }), i.Status);
         this.GetArtText(0).SetText(i.Index.toString());
@@ -72,7 +63,6 @@ this.U5m]]
     }
     SetOnClickRewardCb(i)
     {
-
         this.GKc = i
     }
 }

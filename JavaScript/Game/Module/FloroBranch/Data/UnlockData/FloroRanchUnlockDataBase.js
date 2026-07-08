@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchUnlockDataBase = void 0;
 class FloroRanchUnlockDataBase
 {
-
     constructor(t, s, o, e)
     {
-
         this.Id = 0;
         this.Type = 0;
         this.IsUnLock = !1;
@@ -22,13 +19,11 @@ class FloroRanchUnlockDataBase
     }
     UpdateInfo(t, s)
     {
-
         this.IsUnLock = t;
         this.ConditionId = s
     }
     get IsDefaultUnlock()
     {
-
         return 0 === this.ConditionId
     }
 }

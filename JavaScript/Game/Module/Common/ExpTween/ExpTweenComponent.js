@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExpTweenComponent = void 0;
@@ -11,10 +10,8 @@ GlobalData_1 = require("../../../GlobalData");
 UiLayer_1 = require("../../../Ui/UiLayer");
 class ExpTweenComponent
 {
-
     constructor(t, i, s, h; e = void 0)
     {
-
         this.TweenFinishFunction = e;
         this.ExpTweener = void 0;
         this.TweenTime = 1;
@@ -31,12 +28,10 @@ class ExpTweenComponent
         this.FLt = void 0;
         this.PlayFillAmount = t =>
         {
-
             this.SetCurrentFillAmount(t)
         };
         this.PlayPreviewFillAmount = t =>
         {
-
             this.InCurrent ? this.SetAddFillAmount(t) : (this.SetNextFillAmount(t), 1 !== this.AddSprite.GetFillAmount() && this.SetAddFillAmount(1))
         };
         this.AddSprite = i;
@@ -47,98 +42,80 @@ class ExpTweenComponent
     }
     PlayTween(t, i, s, h, e)
     {
-
         var o = 1 === t ? this.CurrentSprite.GetFillAmount() : 0;
         r = t === i ? this.FinalFillAmount : 1;
         t === i && this.AddSprite.SetFillAmount(r), UiLayer_1.UiLayer.SetShowMaskLayer("ExpTweenComponent", !0);
         this.ExpTweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.Delegate, o, r, s, h, e);
         this.ExpTweener.OnCompleteCallBack.Bind(() =>
         {
-
             this.TweenCompleteCallBack(t, i, s, h, e)
         })
     }
     TweenCompleteCallBack(t, i, s, h, e)
     {
-
         this.KillExpTweener();
         this.FLt && this.FLt(t === i), t < i ? this.PlayTween(t + 1, i, s, h, e) : (UiLayer_1.UiLayer.SetShowMaskLayer("ExpTweenComponent", !1); this.TweenFinishFunction && this.TweenFinishFunction())
     }
     KillExpTweener()
     {
-
         this.ExpTweener && (this.ExpTweener.Kill(); this.ExpTweener = void 0)
     }
     PlayPreviewTween(t, i, s, h)
     {
-
         this.PreviewExpTweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.PreviewDelegate, t, i, s);
         this.PreviewExpTweener.OnCompleteCallBack.Bind(() =>
         {
-
             this.PreviewTweenCompleteCallBack(s, h)
         })
     }
     PreviewTweenCompleteCallBack(t, i)
     {
-
         this.KillPreviewExpTweener(), i ? this.PreviewTweenPlayAgainState(t) : this.PreviewTweenStopState()
     }
     PreviewTweenStopState()
     {
-
         1 === this.PreviewFinalFillAmount ? (this.SetCurrentSpriteActive(!1); this.SetNextSpriteActive(!0); this.SetNextFillAmount(this.PreviewFinalFillAmount)) : this.TargetLevel === this.CurrentLevel && (this.SetCurrentSpriteActive(!0); this.SetAddFillAmount(this.PreviewFinalFillAmount); this.SetNextSpriteActive(!1))
     }
     PreviewTweenPlayAgainState(t)
     {
-
         this.ArrivedLevel > this.TargetLevel ? (this.InCurrent = this.TargetLevel === this.CurrentLevel; this.InCurrent && (this.SetCurrentSpriteActive(!0); this.SetNextSpriteActive(!1)); this.PlayPreviewTween(1; this.PreviewFinalFillAmount, t, !1)) : this.ArrivedLevel < this.TargetLevel && (this.InCurrent = !1; this.SetCurrentSpriteActive(!1); this.SetNextSpriteActive(!0); this.PlayPreviewTween(0; this.PreviewFinalFillAmount, t, !1))
     }
     KillPreviewExpTweener(t = !1)
     {
-
         this.PreviewExpTweener?.Kill();
         this.PreviewExpTweener = void 0, t && this.PreviewTweenStopState()
     }
     BindPlayCompleteCallBack(t)
     {
-
         this.FLt = t
     }
     BindPlayCurrentFillAmountCallback(t)
     {
-
         this.kLt = t
     }
     SetCurrentFillAmount(t)
     {
-
         this.CurrentSprite.SetFillAmount(t);
         this.kLt && this.kLt(t)
     }
     SetNextFillAmount(t)
     {
-
         this.NextSprite.SetFillAmount(t)
     }
     SetAddFillAmount(t)
     {
-
         this.AddSprite.SetFillAmount(t)
     }
     SetCurrentSpriteActive(t)
     {
-
         this.CurrentSprite.SetUIActive(t)
     }
     SetNextSpriteActive(t)
     {
-
         this.NextSprite.SetUIActive(t)
     }
     PlayExpTween(t, i, s, h)
     {
-
         this.SetCurrentSpriteActive(!0);
         this.SetNextSpriteActive(!1);
         this.AddSprite.SetFillAmount(0);
@@ -148,7 +125,6 @@ class ExpTweenComponent
     }
     PlayPreviewExpTween(t, i, s, h, e)
     {
-
         this.KillPreviewExpTweener(!0);
         this.PreviewFinalFillAmount = e;
         var o = (i !== t ? this.NextSprite : this.AddSprite).GetFillAmount();
@@ -164,7 +140,6 @@ class ExpTweenComponent
     }
     Destroy()
     {
-
         UiLayer_1.UiLayer.SetShowMaskLayer("ExpTweenComponent", !1), (0, puerts_1.releaseManualReleaseDelegate)(this.PlayFillAmount), (0, puerts_1.releaseManualReleaseDelegate)(this.PlayPreviewFillAmount);
         this.Delegate = void 0;
         this.PreviewDelegate = void 0;

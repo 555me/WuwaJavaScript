@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EnrichmentAreaItemView = void 0;
@@ -11,28 +10,23 @@ EnrichmentAreaItemRangeHandle_1 = require("./Handles/EnrichmentAreaItemRangeHand
 ServerMarkItemView_1 = require("./ServerMarkItemView");
 class EnrichmentAreaItemView extends ServerMarkItemView_1.ServerMarkItemView
 {
-
     constructor(e)
     {
-
         super(e);
         this.Zbn = e =>
         {
-
             var t = this.Holder;
             t.IsSelectThisFloor = t.GetMultiMapId() === e;
             this.OnIconPathChanged(t.IconPath)
         };
         this.Qtf = () =>
         {
-
             var e = this.Holder;
             this.OnIconPathChanged(e.IconPath)
         }
     }
     OnViewRefresh()
     {
-
         this.Holder.MarkItemEntity.ViewLifeCircle.EnableVerticalPointer = !1;
         var e = this.Holder.CheckCanShowView();
         this.MarkItemRangeHandle.SetVisible(e);
@@ -41,17 +35,14 @@ class EnrichmentAreaItemView extends ServerMarkItemView_1.ServerMarkItemView
     }
     RegisterEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.Zbn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMapMark; this.Qtf)
     }
     UnRegisterEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.Zbn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMapMark; this.Qtf)
     }
     OnIconPathChanged(e)
     {
-
         var t = this.Holder.CheckCanShowIcon();
         n = this.GetSprite(1);
         t ? this.LoadIcon(n, e) : n.SetUIActive(t);
@@ -59,14 +50,12 @@ class EnrichmentAreaItemView extends ServerMarkItemView_1.ServerMarkItemView
     }
     UpdateMultiMapFloorSelectedState()
     {
-
         var e = this.Holder;
         t = this.Holder.IsSelectThisFloor;
         this.Holder.IsSelectThisFloor = e.GetIsSelectThisFloor(), t !== this.Holder.IsSelectThisFloor && this.OnIconPathChanged(e.IconPath)
     }
     CreateRangeHandle(e)
     {
-
         return new EnrichmentAreaItemRangeHandle_1.EnrichmentAreaItemRangeHandle(e)
     }
 }

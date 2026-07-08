@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleConfig = void 0;
@@ -28,101 +27,81 @@ RogueResTeamLvRuleAll_1 = require("../../../Core/Define/ConfigQuery/RogueResTeam
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class RogueBattleConfig extends ConfigBase_1.ConfigBase
 {
-
     GetRogueResBuffPoolById(e)
     {
-
         var o = RogueResBuffPoolById_1.configRogueResBuffPoolById.GetConfig(e);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", ["ConfigId", e]), o
     }
     GetRoomPoolConfig(e)
     {
-
         return RogueResRoomPoolById_1.configRogueResRoomPoolById.GetConfig(e)
     }
     GetRogueRoomType(e)
     {
-
         return RogueResRoomTypeById_1.configRogueResRoomTypeById.GetConfig(e)
     }
     GetElementLevelGain(e)
     {
-
         return ResElementLevelGainByTargetType_1.configResElementLevelGainByTargetType.GetConfig(e)
     }
     GetRogueResPokemon(e)
     {
-
         return RogueResPokemonById_1.configRogueResPokemonById.GetConfig(e)
     }
     GetRogueResAffix(e)
     {
-
         return RogueResAffixById_1.configRogueResAffixById.GetConfig(e)
     }
     GetRogueResQualityConfig(e)
     {
-
         return RogueResQualityConfigById_1.configRogueResQualityConfigById.GetConfig(e)
     }
     GetRogueResBond(e)
     {
-
         return RogueResBondById_1.configRogueResBondById.GetConfig(e)
     }
     GetAllRogueResBond()
     {
-
         return RogueResBondAll_1.configRogueResBondAll.GetConfigList()
     }
     GetRogueResBondRole(e)
     {
-
         return RogueResBondRoleByRoleId_1.configRogueResBondRoleByRoleId.GetConfig(e)
     }
     GetAllRogueResBondRole()
     {
-
         return RogueResBondRoleAll_1.configRogueResBondRoleAll.GetConfigList()
     }
     GetRogueResCharacterBuff(e)
     {
-
         return RogueResCharacterBuffById_1.configRogueResCharacterBuffById.GetConfig(e)
     }
     GetAllRogueResBondType()
     {
-
         return RogueResSynergyTypeAll_1.configRogueResSynergyTypeAll.GetConfigList()
     }
     GetRogueResBondTypeById(e)
     {
-
         return RogueResSynergyTypeById_1.configRogueResSynergyTypeById.GetConfig(e)
     }
     GetRogueResEffectById(e)
     {
-
         return RogueResEffectById_1.configRogueResEffectById.GetConfig(e)
     }
     GetRogueResEffectTagById(e)
     {
-
         return RogueResEffectTagById_1.configRogueResEffectTagById.GetConfig(e)
     }
     GetAllRogueResTeamLvRule()
     {
-
         return RogueResTeamLvRuleAll_1.configRogueResTeamLvRuleAll.GetConfigList()
     }
     GetAllRogueResSkillLvRule()
     {
-
         return RogueResSkillLvRuleAll_1.configRogueResSkillLvRuleAll.GetConfigList()
     }
     GetBondLvConfigByLv(e)
     {
-
         return RogueResBondLvByLv_1.configRogueResBondLvByLv.GetConfig(e)
     }
 }

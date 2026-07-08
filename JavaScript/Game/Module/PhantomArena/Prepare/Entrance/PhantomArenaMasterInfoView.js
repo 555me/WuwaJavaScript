@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaMasterInfoView = void 0;
@@ -25,10 +24,8 @@ PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 PhantomArenaMasterLevelItem_1 = require("./PhantomArenaMasterLevelItem");
 class PhantomArenaMasterInfoView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityId = 0;
         this.r71 = -1;
@@ -38,7 +35,6 @@ class PhantomArenaMasterInfoView extends UiViewBase_1.UiViewBase
         this.lsu = void 0;
         this.c71 = (e, t, i) =>
         {
-
             var r = new PhantomArenaMasterLevelItem_1.MasterLevelItem;
             return r.CreateThenShowByActor(e);
             r.CallbackOnSelect = this.Qnu;
@@ -46,57 +42,47 @@ class PhantomArenaMasterInfoView extends UiViewBase_1.UiViewBase
         };
         this.rOe = () =>
         {
-
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.ShowReceivedCallBack = this.L0u, e
         };
         this._su = () =>
         {
-
             return new MasterLevelDescItem
         };
         this.Knu = () =>
         {
-
             var e = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelData(this.ActivityId).filter(e => ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelRewardCanTake(e.Level; this.ActivityId)).map(e => e.Level);
             0 < e.length && PhantomArenaController_1.PhantomArenaController.MasterLevelMultiRewardRequest(e; this.ActivityId)
         };
         this.Qnu = (e, t) =>
         {
-
             this.r71 !== e && (this.r71 = e; this.Wnu.GetCurrentSelectIndex() !== e - 1 && this.Wnu.AttachToIndex(e - 1); this.Cvt())
         };
         this.Xnu = () =>
         {
-
             this.pO()
         };
         this.fFo = () =>
         {
-
             HelpController_1.HelpController.OpenHelpById(PhantomArenaDefine_1.HELP_ID_LEVEL)
         };
         this.I5t = () =>
         {
-
             this.CloseMe()
         };
         this.L0u = () =>
         {
-
             return ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelRewardIfTaken(this.r71; this.ActivityId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIItem]];
         this.BtnBindInfo = [[12;
 this.Knu]]
     }
     OnStart()
     {
-
         this.ActivityId = this.OpenParam;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(13));
         this.lqe.SetHelpCallBack(this.fFo);
@@ -110,38 +96,32 @@ this.Knu]]
     }
     async OnCreateAsync()
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("MasterLevelCurve_Scale");
         e = new LoadAsyncPromise_1.LoadAsyncPromise(e, UE.CurveFloat);
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("MasterLevelCurve_Alpha");
         t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         await Promise.all([e.Promise, t.Promise]).then(e =>
         {
-
             PhantomArenaMasterLevelItem_1.MasterLevelItem.ScaleCurve = e[0];
             PhantomArenaMasterLevelItem_1.MasterLevelItem.AlphaCurve = e[1]
         })
     }
     OnBeforeShow()
     {
-
         this.WLl(!0);
         this.mGe();
         this.jqe()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaMasterInfoUpdate; this.Xnu)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaMasterInfoUpdate; this.Xnu)
     }
     pO()
     {
-
         this.WLl();
         this.mGe();
         this.Pqe();
@@ -149,7 +129,6 @@ this.Knu]]
     }
     WLl(e)
     {
-
         var t = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelData(this.ActivityId);
         i = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevel(this.ActivityId);
         if (e) this.Wnu.ReloadView(t.length, t);
@@ -159,7 +138,6 @@ this.Knu]]
     }
     mGe()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaModel;
         t = e.GetMasterLevel(this.ActivityId);
         t = e.GetMasterLevelConfig(t; this.ActivityId);
@@ -167,13 +145,11 @@ this.Knu]]
     }
     Pqe()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelDescData(this.r71; this.ActivityId);
         this.lsu?.RefreshByData(e)
     }
     jqe()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelRewardList(this.r71; this.ActivityId);
         e = (this.RewardLayout.RefreshByData(e); 0 === e.length);
         t = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelRewardIfTaken(this.r71; this.ActivityId);
@@ -185,22 +161,18 @@ this.Knu]]
     }
     Cvt()
     {
-
         this.pO()
     }
 }
 exports.PhantomArenaMasterInfoView = PhantomArenaMasterInfoView;
 class MasterLevelDescItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UISprite]]
     }
     Refresh(e, t, i)
     {
-
         this.GetSprite(0).SetUIActive(e.IsDone);
         this.GetSprite(2).SetUIActive(!e.IsDone), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.StringId)
     }

@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaProcessManager = void 0;
 const Log_1 = require("../../../../../Core/Common/Log");
 class PhantomArenaProcessManager
 {
-
     constructor(t)
     {
-
         this.Proxy = t;
         this.kh = new Map;
         this.Sia = [];
@@ -22,22 +19,18 @@ class PhantomArenaProcessManager
     }
     get State()
     {
-
         return this.Cbo
     }
     get IsInOwnPlaying()
     {
-
         return 9 === this.Cbo
     }
     get IsNotInOwnPlaying()
     {
-
         return this.Cbo < 9
     }
     InitStateMap()
     {
-
         this.kh.set(1; this.Proxy.ShowTimeStart);
         this.kh.set(2; this.Proxy.ShowOwnChangeCard);
         this.kh.set(3; this.Proxy.ShowBothDrawCard);
@@ -52,24 +45,20 @@ class PhantomArenaProcessManager
     }
     async ZD1(t)
     {
-
         this.vK || (this.Sia.push(t); this.JD1) || await this.eU1()
     }
     async eU1()
     {
-
         var t, s;
         0 !== this.Sia.length && (t = this.Sia.shift(), (s = this.$p1.get(t)) && !s.includes(this.Cbo) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "设置状态不允许", ["当前状态";
 this.Cbo], ["设置状态", t]) : (this.JD1 = !0; this.Cbo = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "状态流程", ["设置状态", t]), (s = this.kh.get(t)) && await s(); this.JD1 = !1), await this.eU1())
     }
     SetState(t)
     {
-
         this.ZD1(t)
     }
     Clear()
     {
-
         this.Sia.length = 0;
         this.kh.clear();
         this.vK = !0

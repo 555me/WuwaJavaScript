@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiBehaviorAudio = void 0;
@@ -13,10 +12,8 @@ UiAudioModel_1 = require("../../UiAudioModel");
 AudioStateData_1 = require("./AudioStateData");
 class UiBehaviorAudio
 {
-
     constructor(i)
     {
-
         this.Dja = 0;
         this.D_r = void 0;
         this.bne = void 0;
@@ -29,7 +26,6 @@ class UiBehaviorAudio
     }
     OnAfterUiStart()
     {
-
         var i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(this.LAe.Name);
         this.AudioFilter = i.AudioFilter;
         this.AudioFilter && 0 < this.AudioFilter.length && 0 === this.Dja && (this.Dja = AudioFilterController_1.AudioFilterController.PushUiFilterState(this.AudioFilter; this.LAe.Name));
@@ -38,19 +34,16 @@ class UiBehaviorAudio
     }
     OnAfterUiShow()
     {
-
         this.D_r && this.D_r.bAudioCoverEnable && (this.R_r(), UiAudioModel_1.UiAudioModel.AddAudioStateData(this.bne), UiAudioModel_1.UiAudioModel.SetRtpcLevelOpening(this.bne.Level), UiAudioModel_1.UiAudioModel.CalculateRtpcValueAndApply());
         this.LoopAudioEvent && this.OQt.GetLoopAudioEventSwitch() ? UiAudioModel_1.UiAudioModel.SetLoopAudioEventShow(this.OQt.GetViewId(); this.OQt.GetRootActor(); this.LoopAudioEvent) : this.LAe.KeepLoopEvent && UiAudioModel_1.UiAudioModel.KeepLoopAudioEventShow(this.OQt.GetViewId(); this.OQt.GetRootActor())
     }
     OnBeforeUiHide()
     {
-
         this.D_r && this.D_r.bAudioCoverEnable && (UiAudioModel_1.UiAudioModel.SetRtpcLevelClosing(this.bne.Level), UiAudioModel_1.UiAudioModel.RemoveAudioStateData(this.bne), UiAudioModel_1.UiAudioModel.CalculateRtpcValueAndApply());
         this.LoopAudioEvent && this.OQt.GetLoopAudioEventSwitch() ? UiAudioModel_1.UiAudioModel.SetLoopAudioEventHide(this.OQt.GetViewId(); this.OQt.GetRootActor(); this.LoopAudioEvent) : this.LAe.KeepLoopEvent && UiAudioModel_1.UiAudioModel.KeepLoopAudioEventHide(this.OQt.GetViewId(); this.OQt.GetRootActor())
     }
     OnBeforeDestroy()
     {
-
         this.D_r = void 0;
         this.LoopAudioEvent && this.OQt.GetLoopAudioEventSwitch() ? UiAudioModel_1.UiAudioModel.SetLoopAudioEventDestroy(this.OQt.GetViewId(); this.OQt.GetRootActor(); this.LoopAudioEvent) : this.LAe.KeepLoopEvent && UiAudioModel_1.UiAudioModel.KeepLoopAudioEventDestroy(this.OQt.GetViewId(); this.OQt.GetRootActor());
         this.LAe.CloseAudioEvent && AudioSystem_1.AudioSystem.PostEvent(this.LAe.CloseAudioEvent);
@@ -58,7 +51,6 @@ class UiBehaviorAudio
     }
     R_r()
     {
-
         this.bne = new AudioStateData_1.AudioStateData;
         this.bne.Level = this.D_r.AudioUiCover;
         this.bne.Alpha = this.D_r.AudioUiAlpha

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GravityFlipView = void 0;
@@ -18,10 +17,8 @@ LevelSequencePlayer_1 = require("../../Module/Common/LevelSequencePlayer");
 UiViewBase_1 = require("../../Ui/Base/UiViewBase");
 class GravityFlipView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wK_ = void 0;
         this.RK_ = void 0;
@@ -33,33 +30,27 @@ class GravityFlipView extends UiViewBase_1.UiViewBase
         this.zfc = !1;
         this.lPe = () =>
         {
-
             var e;
             this.zfc || (e = this.OpenParam.SelectCallback, ControllerHolder_1.ControllerHolder.GravityFlipController.ListenTeleportCompleteEvent(e), ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp?.OnExitInteract(); this.UY_(); this.CloseMe())
         };
         this.BK_ = () =>
         {
-
             this.kK_(0)
         };
         this.qK_ = () =>
         {
-
             this.kK_(1)
         };
         this.OK_ = () =>
         {
-
             this.kK_(2)
         };
         this.Xuc = () =>
         {
-
             this.kK_(4)
         };
         this.YK_ = () =>
         {
-
             this.zK_();
             this.Hea?.PlayLevelSequenceByName("Turn_Finish");
             this.UiViewSequence?.PlaySequence("Turn_Finish");
@@ -67,13 +58,11 @@ class GravityFlipView extends UiViewBase_1.UiViewBase
         };
         this.hWe = () =>
         {
-
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe), ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp.OnNotifyUpdateGravityDirection(ModelManager_1.ModelManager.GravityFlipModel.CacheCorrectDirection)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.BK_], [1;
@@ -84,7 +73,6 @@ this.Xuc]]
     }
     OnStart()
     {
-
         this.wK_ = this.GetButton(0);
         this.AK_ = this.GetButton(1);
         this.RK_ = this.GetButton(2);
@@ -96,31 +84,25 @@ this.Xuc]]
     }
     OnBeforeShow()
     {
-
         this.zK_(!0)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGravityFlipAnimFinish; this.YK_)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGravityFlipAnimFinish; this.YK_)
     }
     kK_(s)
     {
-
         if (!this.zfc)
         {
-
             let e = -1;
             t = 0;
             i = "Turn_180";
             switch (s)
             {
-
                 case 0:
                     t = 180;
                     e = 2;
@@ -146,7 +128,6 @@ this.Xuc]]
     }
     zK_(e = !1)
     {
-
         this.Xxe(!1);
         let t = !1;
         i = !1;
@@ -156,7 +137,6 @@ this.Xuc]]
         e = (e && -1 !== this.z_e && this.GetItem(6)?.SetUIRelativeRotation(new UE.Rotator(0, r, 0)), ModelManager_1.ModelManager.GravityFlipModel.ValidGravityDirections);
         for (const o of e) switch ((360 - ModelManager_1.ModelManager.GravityFlipModel.CurrentGravityDirection + o) % 360)
         {
-
             case 270:
                 i = !0;
                 break;
@@ -172,7 +152,6 @@ this.Xuc]]
     }
     Xxe(e)
     {
-
         this.wK_?.SetSelfInteractive(e);
         this.wK_?.RootUIComp.SetUIActive(e);
         this.AK_?.SetSelfInteractive(e);
@@ -183,24 +162,19 @@ this.Xuc]]
     }
     UY_()
     {
-
         if (ModelManager_1.ModelManager.GravityFlipModel.NeedChangeGravity())
         {
-
             var e = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntityCreatureDataId;
             if (-1 === e) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipView] 未找到重力翻转实体"), ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport();
             else
             {
-
                 const i = ModelManager_1.ModelManager.GravityFlipModel.CurGravityFlipType;
                 var t = Protocol_1.Aki.Protocol.MY_.create();
                 t.bY_ = MathUtils_1.MathUtils.NumberToLong(e);
                 t.LY_ = i, Net_1.Net.Call(22827, t; e =>
                 {
-
                     switch (e.Q4n)
                     {
-
                         case Protocol_1.Aki.Protocol.Q4n.KRs:
                             break;
                         case Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNotOpen:

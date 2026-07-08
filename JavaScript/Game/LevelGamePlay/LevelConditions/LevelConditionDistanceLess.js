@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionDistanceLess = void 0;
@@ -9,10 +8,8 @@ const LevelGeneralBase_1 = require("../LevelGeneralBase");
 LevelGeneralCommons_1 = require("../LevelGeneralCommons");
 class LevelConditionDistanceLess extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, r)
     {
-
         if (!e.LimitParams) return !1;
         var s = e.LimitParams.get("StartTarget");
         n = e.LimitParams.get("EndTargetTag");

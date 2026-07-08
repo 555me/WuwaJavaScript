@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RenderUtil = void 0;
@@ -22,14 +21,11 @@ CharMaterialContainer_1 = require("../Character/Components/MaterialContainer/Cha
 CharMaterialController_1 = require("../Character/Components/MaterialController/CharMaterialController");
 class RenderUtil
 {
-
     static GetRenderComps(e, r, a)
     {
-
         var t = new Array;
         switch (r ? (t.push(new CharMaterialControllerV2_1.CharMaterialControllerV2), t.push(new CharMaterialContainerV2_1.CharMaterialContainerV2)) : (t.push(new CharMaterialController_1.CharMaterialController), t.push(new CharMaterialContainer_1.CharMaterialContainer)), e)
         {
-
             case 0:
             case 1:
                 t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharSceneInteraction_1.CharSceneInteraction), t.push(new CharPropertyModifier_1.CharPropertyModifier), t.push(new CharBodyEffect_1.CharBodyEffect), t.push(new CharDecalShadow_1.CharDecalShadow), t.push(new CharGrassInteraction_1.CharGrassInteraction), t.push(new CharEnviInteractionEffect_1.CharEnviInteractionEffect);
@@ -56,20 +52,16 @@ class RenderUtil
     }
     static GetFloat(e, r)
     {
-
         return UE.KuroCurveLibrary.GetValue_Float(e, r)
     }
     static GetColor(e, r)
     {
-
         return UE.KuroCurveLibrary.GetValue_LinearColor(e, r)
     }
     static GetFloatFromGroup(e, r)
     {
-
         switch (r.Type)
         {
-
             case 0:
                 return void 0 !== e.StartConstant ? e.StartConstant : UE.KuroCurveLibrary.GetValue_Float(e.Start, r.Factor);
             case 1:
@@ -82,10 +74,8 @@ class RenderUtil
     }
     static GetColorFromGroup(e, r)
     {
-
         switch (r.Type)
         {
-
             case 0:
                 var a = e.StartConstant;
                 return void 0 !== a ? a : UE.KuroCurveLibrary.GetValue_LinearColor(e.Start, r.Factor);
@@ -101,10 +91,8 @@ class RenderUtil
     }
     static GetTextureFromGroup(e, r)
     {
-
         switch (r.Type)
         {
-
             case 0:
                 return e.Start;
             case 1:
@@ -117,42 +105,34 @@ class RenderUtil
     }
     static Lerp(e, r, a)
     {
-
         return e + a * (r - e)
     }
     static Max(e, r)
     {
-
         return r < e ? e : r
     }
     static Min(e, r)
     {
-
         return e < r ? e : r
     }
     static Clamp(e, r, a)
     {
-
         let t = a <= e ? a : e <= r ? r : e;
         return t
     }
     static LerpVector(e, r, a, t)
     {
-
         a = this.Clamp(a, 0, 1);
         t[0] = this.Lerp(e.X, r.X, a), t[1] = this.Lerp(e.Y, r.Y, a), t[2] = this.Lerp(e.Z, r.Z, a)
     }
     static StringIsNullOrEmpty(e)
     {
-
         return 0 === e.length
     }
     static GetSelectedChannel(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return new UE.LinearColor(-1, 0, 0, 0);
             case 1:
@@ -169,52 +149,42 @@ class RenderUtil
     }
     static OpenToonSceneShadow()
     {
-
         GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ToonSceneShadowIntensity 1")
     }
     static CloseToonSceneShadow()
     {
-
         GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ToonSceneShadowIntensity 0")
     }
     static OpenMobileSpotLightShadow()
     {
-
         GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.EnableKuroSpotlightsShadow 1")
     }
     static CloseMobileSpotLightShadow()
     {
-
         GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.EnableKuroSpotlightsShadow 0")
     }
     static CloseVelocityScreenSizeCull()
     {
-
         GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.VelocityScreenSizeCull 0")
     }
     static EnableVelocityScreenSizeCull()
     {
-
         GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.VelocityScreenSizeCull 0.01")
     }
     static BeginPSOSyncMode()
     {
-
         GlobalData_1.GlobalData.World && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 46, "Begin pso sync mode"); RenderUtil.Sel = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.PSO.CompilationMode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode 1"); 2 === Info_1.Info.PlatformType ? (RenderUtil.d6c = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.OpenGL.ProgramBinarySyncCreate"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate 1")) : 3 === Info_1.Info.PlatformType && (RenderUtil.yh_ = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.DX11AsyncCompileShader"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader 0")))
     }
     static EndPSOSyncMode()
     {
-
         GlobalData_1.GlobalData.World && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 46, "End pso sync mode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode " + RenderUtil.Sel); 2 === Info_1.Info.PlatformType ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate " + RenderUtil.d6c) : 3 === Info_1.Info.PlatformType && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader " + RenderUtil.yh_))
     }
     static SetNeedRenderKuroToonDepth()
     {
-
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.NeedRenderKuroToonDepth 1")
     }
     static UnsetNeedRenderKuroToonDepth()
     {
-
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.NeedRenderKuroToonDepth 0")
     }
 }(exports.RenderUtil = RenderUtil).Sel = 0;

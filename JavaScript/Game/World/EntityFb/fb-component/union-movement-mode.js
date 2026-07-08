@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionMovementMode = exports.unionToUnionMovementMode = exports.UnionMovementMode = void 0;
@@ -10,10 +9,8 @@ var UnionMovementMode;
 
 function unionToUnionMovementMode(e, n)
 {
-
     switch (UnionMovementMode[e])
     {
-
         case "NONE":
             return;
         case "SplineMove":
@@ -25,10 +22,8 @@ function unionToUnionMovementMode(e, n)
 
 function unionListToUnionMovementMode(e, n, o)
 {
-
     switch (UnionMovementMode[e])
     {
-
         case "NONE":
             return;
         case "SplineMove":
@@ -38,7 +33,6 @@ function unionListToUnionMovementMode(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SplineMove = 1] = "SplineMove"
 }(UnionMovementMode = exports.UnionMovementMode || (exports.UnionMovementMode = {}));

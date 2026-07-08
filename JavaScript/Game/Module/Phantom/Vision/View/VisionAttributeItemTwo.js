@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionAttributeItemTwo = exports.VisionAttributeVariantTwoData = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 GenericScrollView_1 = require("../../../Util/ScrollView/GenericScrollView");
 class VisionAttributeVariantTwoData
 {
-
     constructor()
     {
-
         this.FetterId = 0;
         this.State = 0
     }
@@ -28,20 +25,16 @@ class VisionAttributeVariantTwoData
 exports.VisionAttributeVariantTwoData = VisionAttributeVariantTwoData;
 class VisionAttributeItemTwo extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.Layout = void 0;
         this.LoadingPromise = new CustomPromise_1.CustomPromise;
         this.sGe = (e, t, i) =>
         {
-
             t = new AttributeItem(t);
             return t.Update(e),
             {
-
                 Key: i,
                 Value: t
             }
@@ -50,42 +43,34 @@ class VisionAttributeItemTwo extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent]]
     }
     OnStart()
     {
-
         this.Layout = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0); this.sGe)
     }
     Update(e)
     {
-
         this.Layout.RefreshByData(e)
     }
     OnBeforeDestroy()
     {
-
         this.Layout.ClearChildren()
     }
 }
 exports.VisionAttributeItemTwo = VisionAttributeItemTwo;
 class AttributeItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.Layout = void 0;
         this.R8i = void 0;
         this.sGe = (e, t, i) =>
         {
-
             t = new AttributePhantomItem(t);
             return t.Update(e; this.R8i),
             {
-
                 Key: i,
                 Value: t
             }
@@ -94,22 +79,18 @@ class AttributeItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UILayoutBase], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Layout = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(1); this.sGe)
     }
     OnBeforeDestroy()
     {
-
         this.Layout.ClearChildren()
     }
     Update(e)
     {
-
         this.GetItem(3).SetUIActive(!1);
         this.GetItem(4).SetUIActive(!1);
         this.GetItem(5).SetUIActive(!1);
@@ -125,32 +106,26 @@ class AttributeItem extends UiPanelBase_1.UiPanelBase
 }
 class AttributePhantomItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.R8i = void 0;
         this.c8i = () =>
         {
-
             UiManager_1.UiManager.OpenView("PhantomBattleFettersObtainView"; this.R8i)
         };
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4, () =>
         {
-
             this.c8i()
-}]]
+        }]]
     }
     Update(e, t)
     {
-
         this.R8i = t, ModelManager_1.ModelManager.PhantomBattleModel.GetIfHasMonsterInInventory(e) ? (this.GetTexture(1).SetUIActive(!0); t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(e); t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(t.MonsterInfoId); this.SetTextureByPath(t; this.GetTexture(1), "VisionEquipmentView"); t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance(); this.GetSprite(2).useChangeColor = !1; this.GetSprite(3).SetUIActive(ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquipByMonsterId(e; t.GetRoleId()))) : (this.GetTexture(1).SetUIActive(!1); this.GetSprite(2).useChangeColor = !0)
     }
 }

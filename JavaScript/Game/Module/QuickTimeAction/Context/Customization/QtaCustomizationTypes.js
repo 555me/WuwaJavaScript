@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QtaCzBgAnchor = exports.QtaCzBgBarValue = exports.QtaCzBgBar = exports.QtaCzProgress = exports.QtaCzProgressData = void 0;
@@ -9,10 +8,8 @@ const MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 PERCENT = .01;
 class QtaCzProgressData
 {
-
     constructor()
     {
-
         this.Init = 0;
         this.Max = 0;
         this.AutoSpeed = 0;
@@ -20,7 +17,6 @@ class QtaCzProgressData
     }
     InitByConfig(t)
     {
-
         this.Init = t.InitProgress * PERCENT;
         this.Max = t.MaxProgress * PERCENT;
         this.AutoSpeed = t.AutoSpeed * PERCENT;
@@ -30,10 +26,8 @@ class QtaCzProgressData
 exports.QtaCzProgressData = QtaCzProgressData;
 class QtaCzProgress
 {
-
     constructor()
     {
-
         this.FmC = new QtaCzProgressData;
         this.NmC = 0;
         this.VmC = 0;
@@ -42,7 +36,6 @@ class QtaCzProgress
     }
     InitByConfig(t; s = 0)
     {
-
         this.FmC.InitByConfig(t);
         this.NmC = s;
         this.FmC.Max < 0 && (t = this.FmC.Max; this.FmC.Max = t < 0 ? 1 - Math.abs(this.FmC.Max) : t);
@@ -50,28 +43,23 @@ class QtaCzProgress
     }
     SetSpeed(t)
     {
-
         this.FmC.AutoSpeed = t
     }
     get IsFinish()
     {
-
         return this.$ne
     }
     get Progress()
     {
-
         return this.VmC
     }
     Update(t; s = !1)
     {
-
         s = (this.FmC.AutoSpeed + (s ? this.FmC.AdditionSpeed : 0)) * t * .001 * this.yT;
         this.VmC = MathUtils_1.MathUtils.Clamp(this.VmC + s, 0; this.FmC.Max);
         t = this.VmC >= this.FmC.Max || this.VmC <= 0;
         if (t) switch (this.NmC)
         {
-
             case 0:
                 break;
             case 1:
@@ -90,17 +78,14 @@ class QtaCzProgress
 exports.QtaCzProgress = QtaCzProgress;
 class QtaCzBgBar
 {
-
     constructor()
     {
-
         this.CzProgress = new QtaCzProgress;
         this.Anchor = void 0;
         this.Angle = 0
     }
     InitByConfig(t)
     {
-
         this.CzProgress.InitByConfig(t.Progress);
         this.Anchor = t.Anchor;
         this.Angle = t.Angle
@@ -109,10 +94,8 @@ class QtaCzBgBar
 exports.QtaCzBgBar = QtaCzBgBar;
 class QtaCzBgBarValue
 {
-
     constructor()
     {
-
         this.Progress = 0;
         this.Anchor = void 0;
         this.Angle = 0
@@ -121,10 +104,8 @@ class QtaCzBgBarValue
 exports.QtaCzBgBarValue = QtaCzBgBarValue;
 class QtaCzBgAnchor
 {
-
     constructor()
     {
-
         this.xuC = [];
         this.POC = 0;
         this.AOC = .25;
@@ -133,7 +114,6 @@ class QtaCzBgAnchor
     }
     InitParam(t; s = 1)
     {
-
         var i = [t.Anchor.R, t.Anchor.G, t.Anchor.B, t.Anchor.A];
         let h = 0;
         for (let t = 0; t < i.length - 1; t++) h = Math.max(.5 * Math.abs(i[t] - i[t + 1]), h);
@@ -146,7 +126,6 @@ class QtaCzBgAnchor
     }
     CheckIsValid(t, s)
     {
-
         if (1 <= s) return !0;
         var i, h;
         r = t - this.EZd * this.DOC;

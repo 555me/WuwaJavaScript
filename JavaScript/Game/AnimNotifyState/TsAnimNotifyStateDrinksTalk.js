@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,10 +9,8 @@ Rotator_1 = require("../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 class TsAnimNotifyStateDrinksTalk extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bIsTick = !1;
         this.bUseSocketPosition = !1;
@@ -32,19 +29,16 @@ class TsAnimNotifyStateDrinksTalk extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
         this.ActorLocation = Vector_1.Vector.Create();
         this.ActorRotation = Rotator_1.Rotator.Create()
     }
     K2_NotifyBegin(t, i, s)
     {
-
         return this.IsAttach = !1;
         this.CupActor = UE.KuroCollectActorComponent.GetActorWithTag(this.ActorTag, 0), !!this.CupActor && (this.ActorLocation = Vector_1.Vector.Create(); this.ActorRotation = Rotator_1.Rotator.Create(); this.ActorLocation.FromUeVector(this.CupActor.D_K2_GetActorLocation()); this.ActorRotation.FromUeRotator(this.CupActor.K2_GetActorRotation()); this.CupActor.IsTick = this.bIsTick; this.CupActor.UseLiquidSocketPosition = this.bUseSocketPosition; this.CupActor.BatchSocketName = this.BatchSocketName, !!(this.AnimSeq?.IsValid() && this.bUseSocketPosition && this.bIsPlayAnimSeq)) && (this.CupActor.UpdateGobletLiguid(); this.CupActor.Liquid.SetAnimationMode(1); this.CupActor.Liquid.PlayAnimation(this.AnimSeq, !1), !0)
     }
     K2_NotifyTick(t, i, s)
     {
-
         if (!this.CupActor?.IsValid()) return !1;
         !this.IsAttach && this.CurrentTimeLength >= this.AttachTimeLength && (this.CupActor.K2_AttachToComponent(t; this.bUseSocketPosition ? FNameUtil_1.FNameUtil.GetDynamicFName("Root") : this.AttachSocketName, 2, 2, 2, !0, !0); this.IsAttach = !0);
         t = UE.KuroCurveLibrary.GetValue_Float(this.HighCurve; this.CurrentTimeLength);
@@ -52,7 +46,6 @@ class TsAnimNotifyStateDrinksTalk extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, i)
     {
-
         if (!this.CupActor?.IsValid()) return !1;
         this.CupActor.K2_DetachFromActor(1, 1, 1);
         this.CupActor.D_K2_SetActorLocation(this.ActorLocation.ToUeVector(), !1, void 0, !1);
@@ -73,7 +66,6 @@ class TsAnimNotifyStateDrinksTalk extends UE.KuroAnimNotifyState
     }
     GetNotifyName()
     {
-
         return "春节活动饮料对话状态"
     }
 }

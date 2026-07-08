@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressCultivateTaskSubViewLoopItem = void 0;
@@ -16,10 +15,8 @@ GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollVi
 ActivityControllerHolder_1 = require("../../../../ActivityControllerHolder");
 class ActivityRegressCultivateTaskSubViewLoopItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.bOe = void 0;
@@ -28,7 +25,6 @@ class ActivityRegressCultivateTaskSubViewLoopItem extends GridProxyAbstract_1.Gr
         this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.tWt = () =>
         {
-
             var e = this.Pe.Config;
             t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(e.Id);
             0 === t ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.AccessPathId) : 1 === t && ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestClaimTaskReward(e.Id)
@@ -36,12 +32,10 @@ class ActivityRegressCultivateTaskSubViewLoopItem extends GridProxyAbstract_1.Gr
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]]
     }
     OnStart()
     {
-
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.JGe);
         var e = this.GetItem(4);
         e = (this.w_1 = new ButtonItem_1.ButtonItem(e); this.w_1.SetFunction(this.tWt); this.w_1.SetShowText("RecallActivity_Go"); this.GetItem(6));
@@ -51,7 +45,6 @@ class ActivityRegressCultivateTaskSubViewLoopItem extends GridProxyAbstract_1.Gr
     }
     Refresh(e, t, i)
     {
-
         this.Pe = e;
         this.P5e();
         this.Nqe();
@@ -60,20 +53,17 @@ class ActivityRegressCultivateTaskSubViewLoopItem extends GridProxyAbstract_1.Gr
     }
     P5e()
     {
-
         var e = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalTextNew(e; this.Pe.Config.TargetName)
     }
     Nqe()
     {
-
         var e = this.Pe.Config.Id,
             [e, t] = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskProgressTuple(e);
         this.GetText(1).SetText(e + "/" + t)
     }
     _Oe()
     {
-
         var e = this.Pe.Config.Id;
         e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(e);
         this.GetItem(7).SetUIActive(!1);
@@ -83,7 +73,6 @@ class ActivityRegressCultivateTaskSubViewLoopItem extends GridProxyAbstract_1.Gr
     }
     Z3e()
     {
-
         var e = ModelManager_1.ModelManager.ActivityRegressModel.GetDropPreviewRewardItemListForPreview(this.Pe.Config.TargetReward);
         this.bOe.RefreshByData(e)
     }

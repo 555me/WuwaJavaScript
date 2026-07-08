@@ -36,7 +36,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase
         {
             "MoonTogetherInviteView" === e.ViewName && TimerSystem_1.TimerSystem.Next(() =>
             {
-                this.B9p()
+                this.DXp()
             })
         };
         this.I2i = () =>
@@ -60,7 +60,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase
         {
             ModelManager_1.ModelManager.MoonTogetherModel.IsInMoonTogether || 0 < ModelManager_1.ModelManager.MoonTogetherModel.CurInviteRoleId ? UiManager_1.UiManager.CloseAndOpenView("MoonTogetherInviteView", "MoonTogetherMainView") : this.CloseMe()
         };
-        this.uTp = () =>
+        this.lLp = () =>
         {
             ModelManager_1.ModelManager.MoonTogetherModel.SendAndSave(), UiManager_1.UiManager.CloseAndOpenView("MoonTogetherInviteView", "MoonTogetherMainView")
         }
@@ -70,7 +70,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UILoopScrollViewComponent], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIText]];
         this.BtnBindInfo = [[5;
 this.DSi], [6;
-this.uTp]]
+this.lLp]]
     }
     OnAddEventListener()
     {
@@ -92,7 +92,7 @@ this.uTp]]
         this.fA_();
         this.x3_.SetUiActive(!1)
     }
-    B9p()
+    DXp()
     {
         let e = 0;
         this.OpenParam ? (e = this.OpenParam[0]; ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId = e) : e = ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId;

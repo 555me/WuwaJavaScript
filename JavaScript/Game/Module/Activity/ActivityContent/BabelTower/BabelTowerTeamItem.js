@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BabelTowerTeamItem = void 0;
@@ -15,10 +14,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 BabelTowerTeamRoleItem_1 = require("./BabelTowerTeamRoleItem");
 class BabelTowerTeamItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NSn = void 0;
         this.OSn = void 0;
@@ -27,21 +24,18 @@ class BabelTowerTeamItem extends UiPanelBase_1.UiPanelBase
         this.OnClickBtnCallBack = void 0;
         this.nqe = () =>
         {
-
             this.OnClickBtnCallBack?.()
         };
         this.KSn = () => new BabelTowerTeamRoleItem_1.BabelTowerTeamRoleItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.nqe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.NSn = new CommonSelectItem_1.CommonElementItem;
         this.OSn = new CommonSelectItem_1.CommonElementItem, await this.NSn.CreateByActorAsync(this.GetItem(3).GetOwner());
         this.NSn.SetActive(!0), await this.OSn.CreateByActorAsync(this.GetItem(4).GetOwner());
@@ -52,17 +46,22 @@ this.nqe]]
     }
     RefreshItem(e, t)
     {
-
         this.jSn?.RefreshByData(e);
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
         i = (this.kSn.forEach(e =>
         {
-
             e.SetActive(!1)
         }), e?.RecommendElement ?? []);
         for (let e = 0; e < i.length; e++) 0 !== i[e] && (this.kSn[e].SetActive(!0); this.kSn[e].Refresh(i[e], !1, e));
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(t, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BossRushRecommendLevel", e)
+    }
+    RefreshSkillBranchIcon()
+    {
+        this.jSn?.GetLayoutItemList().forEach(e =>
+        {
+            e.RefreshSkillBranchIcon()
+        })
     }
 }
 exports.BabelTowerTeamItem = BabelTowerTeamItem;

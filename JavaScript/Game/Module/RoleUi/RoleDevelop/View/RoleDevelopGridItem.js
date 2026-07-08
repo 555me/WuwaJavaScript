@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopGridItem = void 0;
@@ -12,20 +11,16 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class RoleDevelopGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnSelected(e)
     {
-
         this.SetSelected(!0, !0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, !0)
     }
     OnRefresh(e, r, t)
     {
-
         var o = (this.Data = e).GetId();
         i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o);
         let a = e.GetDevelopRoleData().GetName();
@@ -33,13 +28,11 @@ class RoleDevelopGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
         n = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === o;
         M = void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(o,
         {
-
             ParamType: 0,
             OnlyMyRole: !0
         });
         d = (l && (d = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o); a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_LevelShow_Text"); a = StringUtils_1.StringUtils.Format(a; d.GetLevelData().GetLevel().toString())), ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(o));
         e = {
-
             Type: 2,
             Data: e,
             ItemConfigId: o,
@@ -56,7 +49,6 @@ class RoleDevelopGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
     }
     GetKey()
     {
-
         return this.Data.GetId()
     }
 }

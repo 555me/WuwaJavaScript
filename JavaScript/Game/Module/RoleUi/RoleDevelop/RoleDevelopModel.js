@@ -22,17 +22,17 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         super(...arguments);
         this.G7d = 0;
         this.STg = "";
-        this.lGp = new Map;
-        this._Gp = void 0;
-        this.C_0 = void 0;
-        this.z8p = void 0;
-        this.tJp = void 0;
-        this.p_0 = void 0;
-        this.e7p = [];
-        this.t7p = new Set;
-        this.i7p = void 0;
-        this.r7p = !1;
-        this.uGp = e =>
+        this.iVp = new Map;
+        this.rVp = void 0;
+        this.Hnv = void 0;
+        this.SQp = void 0;
+        this.ku0 = void 0;
+        this.jnv = void 0;
+        this.IQp = [];
+        this.TQp = new Set;
+        this.RQp = void 0;
+        this.LQp = !1;
+        this.oVp = e =>
         {
             e === this.G7d && this.InvalidateNeedItemCache()
         };
@@ -42,18 +42,18 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         };
         this.To_ = e =>
         {
-            0 !== this.lGp.size && (!this.lGp.has(e) && ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e) && this.gGp(e); this.InvalidateNeedItemCache())
+            0 !== this.iVp.size && (!this.iVp.has(e) && ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e) && this.hVp(e); this.InvalidateNeedItemCache())
         };
-        this.yKp = e =>
+        this.Co0 = e =>
         {
-            if (ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && 0 !== this.lGp.size)
+            if (ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && 0 !== this.iVp.size)
             {
-                for (var [t] of this.lGp)
+                for (var [t] of this.iVp)
                     if (ModelManager_1.ModelManager.RoleModel.IsMainRole(t) && t !== e)
                     {
-                        this.lGp.delete(t);
+                        this.iVp.delete(t);
                         break
-                    }! this.lGp.has(e) && ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e) && this.gGp(e), 0 !== this.G7d && ModelManager_1.ModelManager.RoleModel.IsMainRole(this.G7d) && this.G7d !== e && this.cGp(e);
+                    }! this.iVp.has(e) && ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e) && this.hVp(e), 0 !== this.G7d && ModelManager_1.ModelManager.RoleModel.IsMainRole(this.G7d) && this.G7d !== e && this.nVp(e);
                 this.InvalidateNeedItemCache()
             }
         };
@@ -64,14 +64,14 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         this.qdi = (e, t) =>
         {
             this.G7d && this.GetNeedItemChainItemSet().has(e) && this.InvalidateNeedItemCache();
-            this.G7d && (this.IsDevelopRoleNeedItem(e) || this.GetNeedItemChainItemSet().has(e)) && (this.z8p = void 0);
-            this.t7p.has(e) && this.G7d && this.IsDevelopRoleNeedItem(e) && (t < this.GetDevelopRoleNeedItemCount(e) || (t = this.aJp(e)) && 0 !== (t = this.GetItemGroupRequirementState(t)) && 1 !== t) && this.t7p.delete(e)
+            this.G7d && (this.IsDevelopRoleNeedItem(e) || this.GetNeedItemChainItemSet().has(e)) && (this.SQp = void 0);
+            this.TQp.has(e) && this.G7d && this.IsDevelopRoleNeedItem(e) && (t < this.GetDevelopRoleNeedItemCount(e) || (t = this.Vu0(e)) && 0 !== (t = this.GetItemGroupRequirementState(t)) && 1 !== t) && this.TQp.delete(e)
         };
         this.b0i = t =>
         {
             if (t && this.G7d)
             {
-                t = this.iJp(t);
+                t = this.qu0(t);
                 if (!(t.size <= 0))
                 {
                     var i = ConfigManager_1.ConfigManager.RoleDevConfig;
@@ -81,7 +81,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
                         a = new Map;
                         let e = void 0;
                         for ([o, r] of t) this.IsDevelopRoleNeedItem(o) && (6 !== (n = i.GetItemJumpGroupConfig(o)?.ItemType) && 7 !== n || (a.set(o, r), void 0 === e && (e = o)));
-                        void 0 !== e && this.oJp(e, a)
+                        void 0 !== e && this.Ou0(e, a)
                     }
                 }
             }
@@ -89,11 +89,11 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLevelUp; this.uGp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleBreakUp; this.uGp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSkillLevelUp; this.uGp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponRoleEquipChanged; this.uGp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponRoleLevelUp; this.uGp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponRoleBreakUp; this.uGp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerLevelChanged; this.x2e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveRole; this.To_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole; this.yKp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLevelUp; this.oVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleBreakUp; this.oVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSkillLevelUp; this.oVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponRoleEquipChanged; this.oVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponRoleLevelUp; this.oVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponRoleBreakUp; this.oVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerLevelChanged; this.x2e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveRole; this.To_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole; this.Co0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), !0
     }
     OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp; this.uGp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleBreakUp; this.uGp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSkillLevelUp; this.uGp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleEquipChanged; this.uGp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleLevelUp; this.uGp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleBreakUp; this.uGp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerLevelChanged; this.x2e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveRole; this.To_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole; this.yKp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp; this.oVp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleBreakUp; this.oVp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSkillLevelUp; this.oVp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleEquipChanged; this.oVp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleLevelUp; this.oVp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponRoleBreakUp; this.oVp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerLevelChanged; this.x2e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveRole; this.To_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole; this.Co0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), !0
     }
     get Version()
     {
@@ -106,15 +106,15 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     UpdateRoleDevConfig(e)
     {
         var t = e.omd;
-        t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e.RFd && this.cGp(e.RFd), e.TIg);
+        t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e.RFd && this.nVp(e.RFd), e.TIg);
         t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevPropsProjectConfig(t), e.K7n && (this.STg = e.K7n)
     }
     UpdateDevTargetRoleId(e)
     {
-        this.cGp(e);
+        this.nVp(e);
         this.InvalidateNeedItemCache()
     }
-    cGp(t)
+    nVp(t)
     {
         if (!RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t))
         {
@@ -139,7 +139,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         var t;
         return !!RoleDevelopUtil_1.RoleDevelopUtil.IsHotRole(e) && 4 !== (t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(e).TypeId) && 0 !== t && (1 === t ? RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRoleValid(e) : 2 === t ? RoleDevelopUtil_1.RoleDevelopUtil.IsCurrentVersionProspectRoleValid(e) : 3 === t ? RoleDevelopUtil_1.RoleDevelopUtil.IsReturningRoleValid(e) : !!RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaId(e, !0))
     }
-    dGp()
+    sVp()
     {
         var e;
         t = [];
@@ -150,30 +150,30 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     GetRoleDevelopData(e)
     {
-        return this.mGp();
-        this.lGp.get(e)
+        return this.aVp();
+        this.iVp.get(e)
     }
-    mGp()
+    aVp()
     {
-        if (!(0 < this.lGp.size))
+        if (!(0 < this.iVp.size))
         {
             for (const i of ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig())
             {
                 var e;
                 t = i.Id;
-                this.lGp.has(t) || 4 !== (e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(t)).TypeId && 0 !== e.TypeId && (RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "跨版本前瞻角色未配置RoleDevProsProject", ["id", t]) : 2 === e.TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "在前瞻时间内的当前版本前瞻角色未配置RoleDevProsProject", ["id", t]) : RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) || ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(t) ? this.gGp(i.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "非前瞻的热门角色未配置RoleDevProject", ["id", t]))
+                this.iVp.has(t) || 4 !== (e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(t)).TypeId && 0 !== e.TypeId && (RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "跨版本前瞻角色未配置RoleDevProsProject", ["id", t]) : 2 === e.TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(t) && !ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "在前瞻时间内的当前版本前瞻角色未配置RoleDevProsProject", ["id", t]) : RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(t) || ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(t) ? this.hVp(i.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "非前瞻的热门角色未配置RoleDevProject", ["id", t]))
             }
-            for (const o of this.dGp()) this.lGp.has(o) || (ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(o) ? this.gGp(o) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "角色未配置RoleDevProject", ["id", o]))
+            for (const o of this.sVp()) this.iVp.has(o) || (ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(o) ? this.hVp(o) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "角色未配置RoleDevProject", ["id", o]))
         }
     }
-    gGp(e)
+    hVp(e)
     {
         var t = new RoleDevelopData_1.RoleDevelopData(e);
-        return this.lGp.set(e, t), t
+        return this.iVp.set(e, t), t
     }
     GetAllRoleDevelopData()
     {
-        return this.mGp(), Array.from(this.lGp.values())
+        return this.aVp(), Array.from(this.iVp.values())
     }
     GetAllHotRoleDevelopData(e = !1)
     {
@@ -229,16 +229,16 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
             {
                 if (D.NeededPoints <= 0) return 2;
                 if (D.AvailablePoints >= D.NeededPoints) D.AvailablePoints -= D.NeededPoints;
-                else if (!this.SKp(D, l, t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "---------\x3e 无法从材料中补齐，返回不满足状态", ["ItemId", D.ItemId]), 2
+                else if (!this.po0(D, l, t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "---------\x3e 无法从材料中补齐，返回不满足状态", ["ItemId", D.ItemId]), 2
             } return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "---------\x3e 从材料中补齐，返回可补齐状态"), 1
     }
-    SKp(e, t, i)
+    po0(e, t, i)
     {
         var o;
         r = e.NeededPoints - e.AvailablePoints;
-        return r <= 0 || (o = new Set([e.ItemId]); this.BXp(r, e.ItemId, t, o, i) <= (e.AvailablePoints = 0))
+        return r <= 0 || (o = new Set([e.ItemId]); this.gh0(r, e.ItemId, t, o, i) <= (e.AvailablePoints = 0))
     }
-    BXp(e, t, i, o, r)
+    gh0(e, t, i, o, r)
     {
         var n = ModelManager_1.ModelManager.ComposePopupModel;
         t = n.GetComposeMaterialList(t);
@@ -270,7 +270,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
                     }, i.set(p.ItemId, e)
                 }
                 f = Math.min(e.AvailablePoints, v);
-                e.AvailablePoints -= f, 0 < (v -= f) && (v = this.BXp(v, p.ItemId, i, o, r))
+                e.AvailablePoints -= f, 0 < (v -= f) && (v = this.gh0(v, p.ItemId, i, o, r))
             }
         }
         return v
@@ -282,9 +282,9 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     GetItemRequirementState(e, t)
     {
         var i, o, r;
-        return RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e) || (i = ModelManager_1.ModelManager.InventoryModel; o = ModelManager_1.ModelManager.ComposePopupModel; r = ConfigManager_1.ConfigManager.RoleDevConfig, t <= (i = i.GetItemCountByConfigId(e))) ? 0 : t <= i + (o = o.GetMaxGiftExchangeCount(e)) || (r = r.GetItemJumpGroupConfig(e)) && !(r.SynthesisValue <= 0) && (r = r.SynthesisValue * (t - i - o); t = new Set([e]); this.du0(e, r, t) <= 0) ? 1 : 2
+        return RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e) || (i = ModelManager_1.ModelManager.InventoryModel; o = ModelManager_1.ModelManager.ComposePopupModel; r = ConfigManager_1.ConfigManager.RoleDevConfig, t <= (i = i.GetItemCountByConfigId(e))) ? 0 : t <= i + (o = o.GetMaxGiftExchangeCount(e)) || (r = r.GetItemJumpGroupConfig(e)) && !(r.SynthesisValue <= 0) && (r = r.SynthesisValue * (t - i - o); t = new Set([e]); this.ogv(e, r, t) <= 0) ? 1 : 2
     }
-    du0(e, t, i)
+    ogv(e, t, i)
     {
         var o, r, n, a;
         s = ModelManager_1.ModelManager.ComposePopupModel;
@@ -296,7 +296,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         for (const _ of e)
         {
             if (h <= 0) break;
-            i.has(_.ItemId) || (i.add(_.ItemId), !(o = v.GetItemJumpGroupConfig(_.ItemId))) || o.SynthesisValue <= 0 || (n = l.GetItemCountByConfigId(_.ItemId); a = s.GetMaxGiftExchangeCount(_.ItemId); r = this.GetDevelopRoleNeedItemCount(_.ItemId); n = Math.max(0, n + a - r) * o.SynthesisValue; a = Math.min(n, h), 0 < (h -= a) && (h = this.du0(_.ItemId, h, i)))
+            i.has(_.ItemId) || (i.add(_.ItemId), !(o = v.GetItemJumpGroupConfig(_.ItemId))) || o.SynthesisValue <= 0 || (n = l.GetItemCountByConfigId(_.ItemId); a = s.GetMaxGiftExchangeCount(_.ItemId); r = this.GetDevelopRoleNeedItemCount(_.ItemId); n = Math.max(0, n + a - r) * o.SynthesisValue; a = Math.min(n, h), 0 < (h -= a) && (h = this.ogv(_.ItemId, h, i)))
         }
         return h
     }
@@ -324,7 +324,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     IsDevelopRoleNeedItem(e)
     {
-        return this.fGp().has(e)
+        return this.lVp().has(e)
     }
     IsDevelopRoleNeedItemCanBeSupplemented(e)
     {
@@ -332,20 +332,20 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     GetItemBelongingGroupRequirementState(e)
     {
-        e = this.aJp(e);
+        e = this.Vu0(e);
         return e ? this.GetItemGroupRequirementState(e) : 0
     }
     IsItemBelongingGroupCanBeSupplemented(e)
     {
         return 1 === this.GetItemBelongingGroupRequirementState(e)
     }
-    aJp(e)
+    Vu0(e)
     {
         e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e);
         if (e)
         {
             var t = e.ItemType;
-            i = this.hJp().get(t);
+            i = this.Hu0().get(t);
             if (i)
             {
                 const o = e.SubGroup;
@@ -361,16 +361,16 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
             }
         }
     }
-    hJp()
+    Hu0()
     {
-        return this.tJp || (this.tJp = this.lJp());
-        this.tJp
+        return this.ku0 || (this.ku0 = this.ju0());
+        this.ku0
     }
-    lJp()
+    ju0()
     {
         var t, i;
         o = new Map;
-        for ([t, i] of this.fGp())
+        for ([t, i] of this.lVp())
             if (!(i <= 0))
             {
                 var r = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(t);
@@ -391,11 +391,11 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     GetDevelopRoleNeedItemCount(e)
     {
-        return this.fGp().get(e) ?? 0
+        return this.lVp().get(e) ?? 0
     }
     GetAllDevelopRoleNeedItems()
     {
-        return Array.from(this.fGp(), ([e, t]) => (
+        return Array.from(this.lVp(), ([e, t]) => (
         {
             ItemId: e,
             Count: t
@@ -411,7 +411,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     CheckSettlementQuickJumpData(e, t)
     {
-        var i = this.a7p(t);
+        var i = this.UQp(t);
         if (this.G7d && 0 !== t && !(e.length <= 0))
         {
             var o = this.GetDevelopRoleIconPath();
@@ -432,7 +432,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
                             if (!(n + a.Count >= r))
                             {
                                 n = Math.max(0, r - a.Count);
-                                if (!this.IsItemCanBeSupplemented(a.ItemId, n)) return this.a7p(t)
+                                if (!this.IsItemCanBeSupplemented(a.ItemId, n)) return this.UQp(t)
                             }
                         }
                     } i.CanShow = 0 < i.MatchedItemIds.length
@@ -442,9 +442,9 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     GetDevelopRoleDeficitDetectionIdSet()
     {
-        this.z8p || (this.z8p = this.h7p());
-        var e = new Set(this.z8p);
-        for (const t of this.l7p()) e.add(t);
+        this.SQp || (this.SQp = this.AQp());
+        var e = new Set(this.SQp);
+        for (const t of this.DQp()) e.add(t);
         return e
     }
     GetDevelopRoleNeedItemDeficitCount(e)
@@ -510,10 +510,10 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     InvalidateNeedItemCache()
     {
-        this._Gp = void 0;
-        this.C_0 = void 0;
-        this.tJp = void 0;
-        this.z8p = void 0;
+        this.rVp = void 0;
+        this.Hnv = void 0;
+        this.ku0 = void 0;
+        this.SQp = void 0;
         this.ClearWorldDropTip(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged)
     }
     GetDevelopRoleHaveItemCount(e)
@@ -527,7 +527,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
             NeedCount: this.GetDevelopRoleNeedItemCount(e)
         }
     }
-    iJp(e)
+    qu0(e)
     {
         var t = new Map;
         i = e.gws;
@@ -545,18 +545,18 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
             }
         return t
     }
-    oJp(e, t)
+    Ou0(e, t)
     {
         var i;
-        o = this.aJp(e);
-        o && (i = e => 0 === e || 1 === e; t = this.GetItemGroupRequirementState(o, t); o = this.GetItemGroupRequirementState(o), !i(t)) && i(o) && this.u7p(e)
+        o = this.Vu0(e);
+        o && (i = e => 0 === e || 1 === e; t = this.GetItemGroupRequirementState(o, t); o = this.GetItemGroupRequirementState(o), !i(t)) && i(o) && this.BQp(e)
     }
-    u7p(e)
+    BQp(e)
     {
-        var t = this.c7p(e);
+        var t = this.kQp(e);
         void 0 !== t && RoleDevelopWorldDropEnoughTipsController_1.RoleDevelopWorldDropEnoughTipsController.TryShow(e, t)
     }
-    c7p(e)
+    kQp(e)
     {
         var t = ModelManager_1.ModelManager.ComposePopupModel;
         i = ConfigManager_1.ConfigManager.ItemConfig;
@@ -583,7 +583,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     EnqueueWorldDropTip(e, t)
     {
-        return !this.t7p.has(e) && (this.t7p.add(e); this.e7p.push(
+        return !this.TQp.has(e) && (this.TQp.add(e); this.IQp.push(
         {
             ItemId: e,
             DisplayItemId: t
@@ -591,45 +591,45 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
     }
     AdvanceWorldDropTipToNext()
     {
-        var e = this.e7p.shift();
-        return e ? (this.i7p = e; this.r7p = !0) : (this.i7p = void 0; this.r7p = !1)
+        var e = this.IQp.shift();
+        return e ? (this.RQp = e; this.LQp = !0) : (this.RQp = void 0; this.LQp = !1)
     }
     GetWorldDropTipCurrentEntry()
     {
-        return this.i7p
+        return this.RQp
     }
     get IsWorldDropTipShowing()
     {
-        return this.r7p
+        return this.LQp
     }
     set IsWorldDropTipShowing(e)
     {
-        this.r7p = e
+        this.LQp = e
     }
     HasPendingWorldDropTip()
     {
-        return 0 < this.e7p.length
+        return 0 < this.IQp.length
     }
     ClearWorldDropTip()
     {
-        this.e7p.length = 0;
-        this.t7p.clear();
-        this.i7p = void 0;
-        this.r7p = !1
+        this.IQp.length = 0;
+        this.TQp.clear();
+        this.RQp = void 0;
+        this.LQp = !1
     }
-    fGp()
+    lVp()
     {
-        return this._Gp || this.y_0();
-        this._Gp
+        return this.rVp || this.Wnv();
+        this.rVp
     }
     GetNeedItemChainItemSet()
     {
-        return this.C_0 || this.y_0();
-        this.C_0
+        return this.Hnv || this.Wnv();
+        this.Hnv
     }
-    S_0()
+    Knv()
     {
-        if (this.p_0) return this.p_0;
+        if (this.jnv) return this.jnv;
         var t = new Map;
         e = ConfigManager_1.ConfigManager.RoleDevConfig.GetAllItemJumpGroupConfigs();
         if (e)
@@ -639,9 +639,9 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
                 let e = t.get(i);
                 e || (e = [], t.set(i, e)), e.push(o.ItemId)
             }
-        return this.p_0 = t
+        return this.jnv = t
     }
-    y_0()
+    Wnv()
     {
         var e = new Map;
         t = new Set;
@@ -667,7 +667,7 @@ i.GetSkillPlanNeedItems()])
             }
             if (0 < l.size)
             {
-                var h = this.S_0();
+                var h = this.Knv();
                 for (const D of l)
                 {
                     var _ = h.get(D);
@@ -684,17 +684,17 @@ i.GetSkillPlanNeedItems()])
                 for (const C of r.GetGiftItemGroupById(f, !0)) a.has(C) || (a.add(C), t.add(C), s.push(C))
             }
         }
-        this._Gp = e;
-        this.C_0 = t
+        this.rVp = e;
+        this.Hnv = t
     }
-    h7p()
+    AQp()
     {
         var e = new Set;
         if (this.G7d)
         {
             var t = ConfigManager_1.ConfigManager.RoleDevConfig;
             if (t)
-                for (var [i, o] of this.fGp())
+                for (var [i, o] of this.lVp())
                     if (!RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(i))
                     {
                         var r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i);
@@ -720,7 +720,7 @@ i.GetSkillPlanNeedItems()])
         }
         return e
     }
-    l7p()
+    DQp()
     {
         var e = new Set;
         if (this.G7d)
@@ -736,7 +736,7 @@ i.GetSkillPlanNeedItems()])
         }
         return e
     }
-    a7p(e)
+    UQp(e)
     {
         return {
             CanShow: !1,

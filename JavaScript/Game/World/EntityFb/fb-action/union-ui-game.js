@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionUiGame = exports.unionToUnionUiGame = exports.UnionUiGame = void 0;
@@ -20,10 +19,8 @@ var UnionUiGame;
 
 function unionToUnionUiGame(e, n)
 {
-
     switch (UnionUiGame[e])
     {
-
         case "NONE":
             return;
         case "BrokenRock":
@@ -55,10 +52,8 @@ function unionToUnionUiGame(e, n)
 
 function unionListToUnionUiGame(e, n, i)
 {
-
     switch (UnionUiGame[e])
     {
-
         case "NONE":
             return;
         case "BrokenRock":
@@ -88,7 +83,6 @@ function unionListToUnionUiGame(e, n, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BrokenRock = 1] = "BrokenRock";
     e[e.CipherGameplay = 2] = "CipherGameplay";

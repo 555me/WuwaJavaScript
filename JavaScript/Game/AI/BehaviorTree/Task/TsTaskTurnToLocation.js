@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -15,10 +14,8 @@ TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 CURRENT_PLAYER = "_currentPlayer";
 class TsTaskTurnToLocation extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LocationKey = "";
         this.DirectionKey = "";
@@ -37,7 +34,6 @@ class TsTaskTurnToLocation extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsLocationKey = "";
@@ -52,12 +48,10 @@ class TsTaskTurnToLocation extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsLocationKey = this.LocationKey; this.TsDirectionKey = this.DirectionKey; this.TsTurnSpeed = this.TurnSpeed; this.TsContinuously = this.Continuously; this.TmpVector = Vector_1.Vector.Create(); this.TmpVector2 = Vector_1.Vector.Create(); this.TmpVector3 = Vector_1.Vector.Create(); this.TmpRotator = Rotator_1.Rotator.Create(); this.TmpRotator2 = Rotator_1.Rotator.Create())
     }
     ReceiveTickAI(t, s, i)
     {
-
         this.InitTsVariables();
         var h, o;
         r = t.AiController;

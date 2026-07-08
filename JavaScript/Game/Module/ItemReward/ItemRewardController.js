@@ -30,6 +30,8 @@ FriendController_1 = require("../Friend/FriendController");
 GachaController_1 = require("../Gacha/GachaController");
 ItemDefine_1 = require("../Item/ItemDefine");
 ItemExchangeController_1 = require("../ItemExchange/ItemExchangeController");
+ItemHintDefine_1 = require("../ItemHint/ItemHintDefine");
+RoleController_1 = require("../RoleUi/RoleController");
 RoleLevelUpSuccessController_1 = require("../RoleUi/RoleLevel/RoleLevelUpSuccessController");
 ItemRewardDefine_1 = require("./ItemRewardDefine");
 ItemRewardRoleDevelopStateTagUtil_1 = require("./ItemRewardRoleDevelopStateTagUtil");
@@ -65,6 +67,33 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
         }
         return this.RewardViewReasonArray
     }
+    static TX0(e, r, t)
+    {
+        if (e === ItemRewardDefine_1.DAILY_ACTIVITY_REWARD_REASON && ModelManager_1.ModelManager.DailyActivityModel.TryGetActiveLivenessUnionExpBonusSplitRule())
+        {
+            if (r)
+                if (Object.keys(r).some(e =>
+                    {
+                        return "0" !== e && !!(e = r[e]?.O9n)?.length && e.some(e => e.L8n === ItemHintDefine_1.EXP_ITEM_ID)
+                    })) return;
+            var o, a;
+            e = t.some(e => e.ConfigId === ItemHintDefine_1.EXP_ITEM_ID && 1 === e.GetDropItemType());
+            if (!e)
+            {
+                let r = -1;
+                for (let e = 0; e < t.length; e++)
+                {
+                    var i = t[e];
+                    if (i.ConfigId === ItemHintDefine_1.EXP_ITEM_ID && 0 === i.GetDropItemType())
+                    {
+                        if (0 <= r) return;
+                        r = e
+                    }
+                }
+                r < 0 || (a = (o = (e = t[r]).Count) - (o = Math.floor(o / 2))) <= 0 || o <= 0 || (e.Count = o, t.push(new RewardItemData_1.RewardItemData(ItemHintDefine_1.EXP_ITEM_ID, a, e.UniqueId, 1)))
+            }
+        }
+    }
     static bMC(e, r, t, o)
     {
         e === ItemRewardDefine_1.PAY_REASON ? this.OpenPayRewardView(r, t, o) : this.OpenCommonRewardView(r, t, o)
@@ -94,9 +123,9 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
         e = ModelManager_1.ModelManager.ItemRewardModel.RefreshCompositeRewardDataFromConfig(e, r, t, o);
         e && this.Open(e)
     }
-    static OpenExploreRewardView(e; r = !0, t, o, a, n, i, l, d, _, s, w, m, C, g, I, M)
+    static OpenExploreRewardView(e; r = !0, t, o, a, i, n, l, d, _, s, m, w, C, I, g, f)
     {
-        e = ModelManager_1.ModelManager.ItemRewardModel.RefreshExploreRewardDataFromConfig(e, r, t, o, a, n, i, l, d, _, w, m, C, g, I, M);
+        e = ModelManager_1.ModelManager.ItemRewardModel.RefreshExploreRewardDataFromConfig(e, r, t, o, a, i, n, l, d, _, m, w, C, I, g, f);
         return !!e && (this.Open(e, s), !0)
     }
     static OpenExploreRewardViewNew(e)
@@ -123,14 +152,14 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
     {
         var o = ModelManager_1.ModelManager.FunctionModel?.IsOpen(10098);
         a = o ? "MotorBike_Shop_CloseButton" : void 0;
-        n = o ? "MotorBike_Shop_EquipButton" : void 0;
-        let i = 0;
-        UiManager_1.UiManager.IsViewOpen("MotorSkinBuyDetailView") && (l = UiManager_1.UiManager.GetViewByName("MotorSkinBuyDetailView").GetViewData()) && (l = (l.GetCurrentGoodsData()?.GetMotorSkinData())?.GetMotorSkinShow()) && (i = l.JumpDiyRoot);
+        i = o ? "MotorBike_Shop_EquipButton" : void 0;
+        let n = 0;
+        UiManager_1.UiManager.IsViewOpen("MotorSkinBuyDetailView") && (l = UiManager_1.UiManager.GetViewByName("MotorSkinBuyDetailView").GetViewData()) && (l = (l.GetCurrentGoodsData()?.GetMotorSkinData())?.GetMotorSkinShow()) && (n = l.JumpDiyRoot);
         var l = o ? () =>
         {
-            ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenRootViewByReward(t, i)
+            ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenTargetViewByReward(t, n)
         } : void 0;
-        o = ModelManager_1.ModelManager.ItemRewardModel.RefreshCommonRewardDataFromConfig(e, "CommonRewardView", r, void 0, a, n, () =>
+        o = ModelManager_1.ModelManager.ItemRewardModel.RefreshCommonRewardDataFromConfig(e, "CommonRewardView", r, void 0, a, i, () =>
         {
             ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipFrameLockedByPlayer() && ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectedItemInfo()
         }, l, !1);
@@ -143,18 +172,8 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
             o?.()
         }, () =>
         {
-            if (0 < t.length)
-            {
-                var e = t[0].ConfigId;
-                e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e)?.RoleSkinIds;
-                if (e && 0 < e.length)
-                {
-                    e = e[0];
-                    e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e)?.GetRoleId();
-                    if (e && !ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("OrnamentShop_text_02")
-                }
-            }
-            ControllerHolder_1.ControllerHolder.SkinController.SkipToOrnamentViewByReward(t), o?.()
+            var e;
+            0 < t.length && (e = t[0].ConfigId, RoleController_1.RoleController.SkipToRoleOrnamentViewByItemId(e)), o?.()
         }, !1);
         return !!e && (this.Open(e), !0)
     }
@@ -202,12 +221,12 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
     {
         var e, r, t, o;
         a = [];
-        n = ModelManager_1.ModelManager.FriendModel;
-        i = ModelManager_1.ModelManager.OnlineModel;
-        for (const l of i.GetTeamList()) l.IsSelf || (o = l.PlayerId; r = (e = i.GetCurrentTeamListById(o)) ? ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(l.HeadId, !1).GetRoleHeadIconCircle() : ""; t = e ? ItemRewardController.$zs(e.PlayerNumber) : ""; o = {
+        i = ModelManager_1.ModelManager.FriendModel;
+        n = ModelManager_1.ModelManager.OnlineModel;
+        for (const l of n.GetTeamList()) l.IsSelf || (o = l.PlayerId; r = (e = n.GetCurrentTeamListById(o)) ? ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(l.HeadId, !1).GetRoleHeadIconCircle() : ""; t = e ? ItemRewardController.$zs(e.PlayerNumber) : ""; o = {
             PlayerId: o,
             PlayerLevel: l.Level,
-            IsMyFriend: n.IsMyFriend(o),
+            IsMyFriend: i.IsMyFriend(o),
             PlayerName: e?.PlayerName ?? "",
             PlayerDesc: e?.Signature ?? "",
             PlayerIconPath: r,
@@ -290,34 +309,34 @@ ItemRewardController.b0i = r =>
     if (t && o)
     {
         var a = r.x9n;
-        n = _a.GetRewardViewReasonArray().includes(a) ? ConfigManager_1.ConfigManager.ItemRewardConfig.GetRewardViewFromSourceConfig(a) : void 0;
-        if (n && n.RewardNotifyNotTrick) Log_1.Log.CheckInfo() && Log_1.Log.Info("Reward", 5, "[ItemRewardController]当掉落协议通知时,配置上不触发后续处理", ["rewardViewConfig", n.Id]);
+        i = _a.GetRewardViewReasonArray().includes(a) ? ConfigManager_1.ConfigManager.ItemRewardConfig.GetRewardViewFromSourceConfig(a) : void 0;
+        if (i && i.RewardNotifyNotTrick) Log_1.Log.CheckInfo() && Log_1.Log.Info("Reward", 5, "[ItemRewardController]当掉落协议通知时,配置上不触发后续处理", ["rewardViewConfig", i.Id]);
         else
         {
-            var i = [];
+            var n = [];
             l = [];
             d = [];
             let e = 0;
-            for (const R of o)
+            for (const M of o)
             {
-                var _ = t[R]?.O9n;
+                var _ = t[M]?.O9n;
                 if (_ && 0 !== _.length)
                 {
-                    var s = Number(R);
+                    var s = Number(M);
                     for (const v of _)
                     {
-                        var w = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(v.L8n);
-                        m = new RewardItemData_1.RewardItemData(v.L8n, v.m9n, v.b9n, s);
-                        v.L8n === _a.qKl && (e += v.m9n), (11 === w ? l : 14 === w && FlySkinConfigById_1.configFlySkinConfigById.GetConfig(v.L8n).IsSpecialViewAfterObtain ? d : i).push(m)
+                        var m = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(v.L8n);
+                        w = new RewardItemData_1.RewardItemData(v.L8n, v.m9n, v.b9n, s);
+                        v.L8n === _a.qKl && (e += v.m9n), (11 === m ? l : 14 === m && FlySkinConfigById_1.configFlySkinConfigById.GetConfig(v.L8n).IsSpecialViewAfterObtain ? d : n).push(w)
                     }
                 }
             }
-            ItemRewardDefine_1.fillRoleDevelopStateTagReasonIdList.includes(a) && ItemRewardRoleDevelopStateTagUtil_1.ItemRewardRoleDevelopStateTagUtil.FillRewardRoleDevelopStateTagType(i);
+            ItemRewardController.TX0(a, t, n), ItemRewardDefine_1.fillRoleDevelopStateTagReasonIdList.includes(a) && ItemRewardRoleDevelopStateTagUtil_1.ItemRewardRoleDevelopStateTagUtil.FillRewardRoleDevelopStateTagType(n);
             o = ModelManager_1.ModelManager.ItemRewardModel;
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 37, "[ItemRewardController]当掉落协议通知时", ["reasonId", a]), o.CurrentReasonId !== a && o.ClearCurrentRewardData(); o.CurrentReasonId = a, !ItemRewardDefine_1.blockReasonIdList.includes(a))
-                if (a === ItemRewardDefine_1.EXPLORE_LEVEL_RESON) ItemRewardController.OpenExploreLevelRewardView(i);
-                else if (a === ItemRewardDefine_1.ENCIRCLE_REWARD_REASON) ItemRewardController.OpenEncircleRewardView(i);
-            else if (a === ItemRewardDefine_1.ROGUE_INST_FIRST_REWARD) ModelManager_1.ModelManager.RoguelikeModel.ShowRewardList = i, KuroSdkReport_1.KuroSdkReport.OnRougeFinish();
+                if (a === ItemRewardDefine_1.EXPLORE_LEVEL_RESON) ItemRewardController.OpenExploreLevelRewardView(n);
+                else if (a === ItemRewardDefine_1.ENCIRCLE_REWARD_REASON) ItemRewardController.OpenEncircleRewardView(n);
+            else if (a === ItemRewardDefine_1.ROGUE_INST_FIRST_REWARD) ModelManager_1.ModelManager.RoguelikeModel.ShowRewardList = n, KuroSdkReport_1.KuroSdkReport.OnRougeFinish();
             else if (a === ItemRewardDefine_1.BLACK_STONE_RESON)
             {
                 o = [];
@@ -340,19 +359,19 @@ ItemRewardController.b0i = r =>
                         e = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetDungeonUpActivityFullTip([3], !1);
                         break;
                     case Protocol_1.Aki.Protocol.Z1m.Proto_FromRegress:
-                        var C, g, I, M;
-                        f = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
-                        0 !== f && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [f, C, g, I, M] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(f), f) && (f = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(M); M = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(I, C, g); e = "" + f + M)
+                        var C, I, g, f;
+                        R = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
+                        0 !== R && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [R, C, I, g, f] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(R), R) && (R = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(f); f = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(g, C, I); e = "" + R + f)
                 }
-                void ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.BLACK_STONE_CONFIG, !0, i, void 0, void 0, o, void 0, void 0, void 0, e, void 0, void 0, void 0, void 0, !0)
+                void ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.BLACK_STONE_CONFIG, !0, n, void 0, void 0, o, void 0, void 0, void 0, e, void 0, void 0, void 0, void 0, !0)
             }
             else
             {
-                if (a !== ItemRewardDefine_1.QUEST_SPECIAL_REWARD || !n) return n ? 0 < l.length ? void ControllerHolder_1.ControllerHolder.SkinController.OpenObtainSkinView(l, i) : 0 < d.length ? void ControllerHolder_1.ControllerHolder.SkinController.OpenObtainFlySkinView(d, i) : (r = n.RewardViewId, 0 < e ? void ItemRewardController.OpenCommonRewardView(r, i, () =>
+                if (a !== ItemRewardDefine_1.QUEST_SPECIAL_REWARD || !i) return i ? 0 < l.length ? void ControllerHolder_1.ControllerHolder.SkinController.OpenObtainSkinView(l, n) : 0 < d.length ? void ControllerHolder_1.ControllerHolder.SkinController.OpenObtainFlySkinView(d, n) : (r = i.RewardViewId, 0 < e ? void ItemRewardController.OpenCommonRewardView(r, n, () =>
                 {
                     _a.OpenSoarStrengthUpView(e)
-                }) : void ItemRewardController.OpenCommonRewardView(r, i)) : void ItemRewardController.AddItemList(i);
-                ItemRewardController.OpenQuestRewardView(n.RewardViewId, i)
+                }) : void ItemRewardController.OpenCommonRewardView(r, n)) : void ItemRewardController.AddItemList(n);
+                ItemRewardController.OpenQuestRewardView(i.RewardViewId, n)
             }
         }
     }
@@ -367,25 +386,25 @@ ItemRewardController.OnItemObtainNotify = (r, t) =>
     if (!(o.length <= 0))
     {
         var a = [];
-        n = [];
         i = [];
+        n = [];
         l = [];
         d = [];
-        const g = [];
+        const I = [];
         let e = 0;
-        for (const I of o)
+        for (const g of o)
         {
             var _, s;
-            w = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(I.wb_.s5n);
-            1 === w ? g.push(I) : 11 === w ? (_ = new RewardItemData_1.RewardItemData(I.wb_.s5n, I.wb_.m9n, I.wb_.b9n), n.push(_)) : 14 === w ? (_ = new RewardItemData_1.RewardItemData(I.wb_.s5n, I.wb_.m9n, I.wb_.b9n), (FlySkinConfigById_1.configFlySkinConfigById.GetConfig(I.wb_.s5n).IsSpecialViewAfterObtain ? i : a).push(_)) : 25 === w || 21 === w || 26 === w || 27 === w ? (s = new RewardItemData_1.RewardItemData(I.wb_.s5n, I.wb_.m9n, I.wb_.b9n), l.push(s), a.push(s)) : 28 === w ? (s = new RewardItemData_1.RewardItemData(I.wb_.s5n, I.wb_.m9n, I.wb_.b9n), d.push(s), a.push(s)) : (w = new RewardItemData_1.RewardItemData(I.wb_.s5n, I.wb_.m9n, I.wb_.b9n); I.wb_.s5n === _a.qKl && (e += I.wb_.m9n), a.push(w))
+            m = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(g.wb_.s5n);
+            1 === m ? I.push(g) : 11 === m ? (_ = new RewardItemData_1.RewardItemData(g.wb_.s5n, g.wb_.m9n, g.wb_.b9n), i.push(_)) : 14 === m ? (_ = new RewardItemData_1.RewardItemData(g.wb_.s5n, g.wb_.m9n, g.wb_.b9n), (FlySkinConfigById_1.configFlySkinConfigById.GetConfig(g.wb_.s5n).IsSpecialViewAfterObtain ? n : a).push(_)) : 25 === m || 21 === m || 26 === m || 27 === m ? (s = new RewardItemData_1.RewardItemData(g.wb_.s5n, g.wb_.m9n, g.wb_.b9n), l.push(s), a.push(s)) : 28 === m ? (s = new RewardItemData_1.RewardItemData(g.wb_.s5n, g.wb_.m9n, g.wb_.b9n), d.push(s), a.push(s)) : (m = new RewardItemData_1.RewardItemData(g.wb_.s5n, g.wb_.m9n, g.wb_.b9n); g.wb_.s5n === _a.qKl && (e += g.wb_.m9n), a.push(m))
         }
         var o = ModelManager_1.ModelManager.ItemRewardModel;
-        m = r.x9n;
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 37, "[ItemRewardController]当服务端通知奖励获得时", ["reasonId", m]), !ItemRewardDefine_1.blockObtainReasonIdList.includes(m) && !a.some(e => e.ConfigId === ItemRewardDefine_1.REGRESS_BP_PAY_ITEM_ID))
+        w = r.x9n;
+        if (ItemRewardController.TX0(w, void 0, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 37, "[ItemRewardController]当服务端通知奖励获得时", ["reasonId", w]), !ItemRewardDefine_1.blockObtainReasonIdList.includes(w) && !a.some(e => e.ConfigId === ItemRewardDefine_1.REGRESS_BP_PAY_ITEM_ID))
         {
-            o.CurrentReasonId !== m && o.ClearCurrentRewardData();
-            o.CurrentReasonId = m;
-            o = _a.GetRewardViewReasonArray().includes(m) ? ConfigManager_1.ConfigManager.ItemRewardConfig.GetRewardViewFromSourceConfig(m) : void 0;
+            o.CurrentReasonId !== w && o.ClearCurrentRewardData();
+            o.CurrentReasonId = w;
+            o = _a.GetRewardViewReasonArray().includes(w) ? ConfigManager_1.ConfigManager.ItemRewardConfig.GetRewardViewFromSourceConfig(w) : void 0;
             if (o)
             {
                 var C = o.RewardViewId;
@@ -393,29 +412,29 @@ ItemRewardController.OnItemObtainNotify = (r, t) =>
                 if (o !== ItemRewardDefine_1.ITEM_EXCHANGE_RESON || ItemExchangeController_1.ItemExchangeController.NeedPop)
                     if (o === ItemRewardDefine_1.QUEST_SPECIAL_REWARD) ItemRewardController.OpenQuestRewardView(C, a, t);
                     else if (o === ItemRewardDefine_1.FISHING_ITEM_AUTO_CONVERT) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Fishing_AutoMaterial");
-                else if (0 < e) ItemRewardController.bMC(m, C, a, () =>
+                else if (0 < e) ItemRewardController.bMC(w, C, a, () =>
                 {
                     _a.OpenSoarStrengthUpView(e)
                 });
                 else if (o !== ItemRewardDefine_1.BATTLE_PASS_REWARD_REASON && o !== ItemRewardDefine_1.BATTLE_PASS_REWARD_REASON1 && o !== ItemRewardDefine_1.BATTLE_PASS_REWARD_REASON2 || !ControllerHolder_1.ControllerHolder.BattlePassController.IsNeedExtraRewardView())
                     if (o === ItemRewardDefine_1.REGRESS_BP_REASON && !ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsPayRewardUnlock() && ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.IsNeedExtraRewardView()) ItemRewardController.OpenRegressBpRewardView(a);
-                    else if (m === ItemRewardDefine_1.TETRIS_REWARD_REASON) ItemRewardController.OpenCommonRewardView(C, a, () =>
+                    else if (w === ItemRewardDefine_1.TETRIS_REWARD_REASON) ItemRewardController.OpenCommonRewardView(C, a, () =>
                 {
                     var e = UiManager_1.UiManager.GetViewByName("TetrisPlayView");
                     e && e.TetrisRewardClose()
                 });
-                else if (0 < l.length && m === ItemRewardDefine_1.PAY_REASON) ItemRewardController.OpenMotorItemRewardView(C, a, l);
-                else if (0 === g.length && 0 === n.length && 0 === i.length && 0 === d.length) ItemRewardController.bMC(m, C, a, t);
-                else if (0 === a.length && 0 < g.length)
-                    for (const M of g) GachaController_1.GachaController.CommonShowRoleResult(M, !0, !1);
-                else 0 < n.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainSkinView(n, a) : 0 < i.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainFlySkinView(i, a) : 0 < d.length ? ItemRewardController.OpenOrnamentItemRewardView(C, a, d, t) : ItemRewardController.bMC(m, C, a, () =>
+                else if (0 < l.length && w === ItemRewardDefine_1.PAY_REASON) ItemRewardController.OpenMotorItemRewardView(C, a, l);
+                else if (0 === I.length && 0 === i.length && 0 === n.length && 0 === d.length) ItemRewardController.bMC(w, C, a, t);
+                else if (0 === a.length && 0 < I.length)
+                    for (const f of I) GachaController_1.GachaController.CommonShowRoleResult(f, !0, !1);
+                else 0 < i.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainSkinView(i, a) : 0 < n.length ? ControllerHolder_1.ControllerHolder.SkinController.OpenObtainFlySkinView(n, a) : 0 < d.length ? ItemRewardController.OpenOrnamentItemRewardView(C, a, d, t) : ItemRewardController.bMC(w, C, a, () =>
                 {
-                    for (const e of g) GachaController_1.GachaController.CommonShowRoleResult(e, !0, !1);
+                    for (const e of I) GachaController_1.GachaController.CommonShowRoleResult(e, !0, !1);
                     t?.()
                 });
                 else ItemRewardController.OpenBattlePassExtraRewardView(a)
             }
-            else m > ItemRewardDefine_1.DEFAULT_REWARD_UI ? (o = CommonParamById_1.configCommonParamById.GetIntConfig("DefaultConfigId")) && ItemRewardController.bMC(m, o, a, t) : (ItemRewardController.AddItemList(a), void 0 !== t && Log_1.Log.CheckError() && Log_1.Log.Error("Reward", 8, "OnItemObtainNotify err", ["notify", r]))
+            else w > ItemRewardDefine_1.DEFAULT_REWARD_UI ? (o = CommonParamById_1.configCommonParamById.GetIntConfig("DefaultConfigId")) && ItemRewardController.bMC(w, o, a, t) : (ItemRewardController.AddItemList(a), void 0 !== t && Log_1.Log.CheckError() && Log_1.Log.Error("Reward", 8, "OnItemObtainNotify err", ["notify", r]))
         }
     }
 };

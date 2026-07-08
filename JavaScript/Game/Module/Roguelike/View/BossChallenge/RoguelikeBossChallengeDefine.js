@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeBossChallengeBuffData = exports.RoguelikeBossChallengeBossData = exports.sortBossDataListStable = exports.convertProtoToBossState = exports.ROGUELIKE_BOSS_CHALLENGE_INSTANCE_SUCCESS = void 0;
@@ -9,26 +8,22 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 
 function convertProtoToBossState(t)
 {
-
     switch (t)
     {
-
-        case Protocol_1.Aki.Protocol.Hzp.Proto_Completed:
+        case Protocol_1.Aki.Protocol.hu0.Proto_Completed:
             return 0;
-        case Protocol_1.Aki.Protocol.Hzp.Proto_Selectable:
+        case Protocol_1.Aki.Protocol.hu0.Proto_Selectable:
             return 1;
         default:
-            Protocol_1.Aki.Protocol.Hzp.Y5n;
+            Protocol_1.Aki.Protocol.hu0.Y5n;
             return 2
     }
 }
 
 function getBossStateSortPriority(t)
 {
-
     switch (t)
     {
-
         case 0:
             return 0;
         case 1:
@@ -42,16 +37,13 @@ function getBossStateSortPriority(t)
 
 function sortBossDataListStable(t)
 {
-
     t = t.map((t, o) => (
     {
-
         BossData: t,
         OriginalIndex: o
     }));
     return t.sort((t, o) =>
     {
-
         var s = getBossStateSortPriority(t.BossData.State) - getBossStateSortPriority(o.BossData.State);
         return 0 != s ? s : t.OriginalIndex - o.OriginalIndex
     }), t.map(t => t.BossData)
@@ -61,10 +53,8 @@ exports.convertProtoToBossState = convertProtoToBossState;
 exports.sortBossDataListStable = sortBossDataListStable;
 class RoguelikeBossChallengeBossData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.State = 2;
         this.IsSpecial = !1
@@ -73,10 +63,8 @@ class RoguelikeBossChallengeBossData
 exports.RoguelikeBossChallengeBossData = RoguelikeBossChallengeBossData;
 class RoguelikeBossChallengeBuffData
 {
-
     constructor()
     {
-
         this.BossId = 0;
         this.Id = 0;
         this.IsNew = !1;

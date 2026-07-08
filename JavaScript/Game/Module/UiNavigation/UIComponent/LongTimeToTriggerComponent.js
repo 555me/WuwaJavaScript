@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LongTimeToTriggerComponent = void 0;
@@ -12,17 +11,14 @@ UiNavigationNewController_1 = require("../New/UiNavigationNewController");
 HotKeyComponent_1 = require("./HotKeyComponent");
 class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.vqo = 0;
         this.Mqo = void 0;
         this.Eqo = !1;
         this.Sqo = () =>
         {
-
             this.vqo += TimerSystem_1.MIN_TIME;
             var e;
             t = this.GetHotKeyConfig();
@@ -32,14 +28,12 @@ class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent
     }
     OnPress(e)
     {
-
         this.Iqo();
         this.Tqo();
         this.OnPressAction()
     }
     OnRelease(e)
     {
-
         this.vqo >= e.LongPressTime + e.ReleaseFailureTime && this.ClickButton(e.BindButtonTag);
         this.cAm(0);
         this.eJd(0);
@@ -49,42 +43,34 @@ class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent
     }
     ClickButton(e)
     {
-
         e === HotKeyViewDefine_1.EXIT_TAG ? UiNavigationNewController_1.UiNavigationNewController.HotKeyCloseView() : UiNavigationNewController_1.UiNavigationNewController.ClickButton(e)
     }
     OnUnRegisterMe()
     {
-
         this.Iqo()
     }
     Iqo()
     {
-
         this.Mqo && (TimerSystem_1.GameplayTimerSystem.Remove(this.Mqo); this.Mqo = void 0);
         this.vqo = 0
     }
     Tqo()
     {
-
         this.Mqo = TimerSystem_1.GameplayTimerSystem.Forever(this.Sqo, TimerSystem_1.MIN_TIME)
     }
     cAm(e)
     {
-
         this.CurComponent.SetLongPressState(e);
         this.OnHandleLongPressRefresh(e)
     }
     eJd(e)
     {
-
         6 === this.GetHotKeyConfig().ApplicableType && this.CurComponent.SetLongPressItemAlpha(e)
     }
     yqo()
     {
-
         if (!this.Eqo)
         {
-
             this.Eqo = !0;
             var e = ModelManager_1.ModelManager.UiNavigationModel;
             if (e)

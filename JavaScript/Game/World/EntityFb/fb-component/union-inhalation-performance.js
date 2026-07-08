@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionInhalationPerformance = exports.unionToUnionInhalationPerformance = exports.UnionInhalationPerformance = void 0;
@@ -11,10 +10,8 @@ var UnionInhalationPerformance;
 
 function unionToUnionInhalationPerformance(n, e)
 {
-
     switch (UnionInhalationPerformance[n])
     {
-
         case "NONE":
             return;
         case "RoleInhalation":
@@ -28,10 +25,8 @@ function unionToUnionInhalationPerformance(n, e)
 
 function unionListToUnionInhalationPerformance(n, e, o)
 {
-
     switch (UnionInhalationPerformance[n])
     {
-
         case "NONE":
             return;
         case "RoleInhalation":
@@ -43,7 +38,6 @@ function unionListToUnionInhalationPerformance(n, e, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.RoleInhalation = 1] = "RoleInhalation";
     n[n.SceneItemInhalation = 2] = "SceneItemInhalation"

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ColorUtils = void 0;
@@ -13,6 +12,7 @@ ColorUtils.LinearGreen = new UE.LinearColor(0, 1, 0, 0);
 ColorUtils.LinearRed = new UE.LinearColor(1, 0, 0, 0);
 ColorUtils.LinearBlue = new UE.LinearColor(0, 0, 1, 0);
 ColorUtils.LinearWhite = new UE.LinearColor(1, 1, 1, 0);
+ColorUtils.LinearWhiteOpaque = new UE.LinearColor(1, 1, 1, 1);
 ColorUtils.LinearCyan = new UE.LinearColor(0, 1, 1, 0);
 ColorUtils.LinearBlack = new UE.LinearColor(0, 0, 0, 1);
 ColorUtils.LinearClear = new UE.LinearColor(0, 0, 0, 0);

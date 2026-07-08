@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleExpItemGridComponent = void 0;
@@ -13,10 +12,8 @@ GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 RoleLevelUpCostMediumItemGrid_1 = require("./RoleLevelUpCostMediumItemGrid");
 class RoleExpItemGridComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, e, i, s, h, o; r = void 0)
     {
-
         super();
         this.A1o = t;
         this.Tuo = e;
@@ -34,33 +31,28 @@ class RoleExpItemGridComponent extends UiPanelBase_1.UiPanelBase
         this.B1o = !1;
         this.sGe = () =>
         {
-
             var t = new RoleLevelUpCostMediumItemGrid_1.RoleLevelUpCostMediumItemGrid;
             return t.BindLongPress(1; this.Jgt), t.BindOnCanExecuteChange(() => !1), t.BindReduceLongPress(this.Puo), t
         };
         this.Jgt = (t, e, i) =>
         {
-
             i = i.ItemId;
             (t || this.Ruo(i)) && this.Luo(i)
         };
         this.Puo = (t, e, i) =>
         {
-
             i = i.ItemId;
             this.Uuo(i) && this.Duo(i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[7, UE.UITexture], [8, UE.UIText], [4, UE.UIItem], [5, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIButtonComponent], [9, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [15, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.Tuo]]
     }
     OnStart()
     {
-
         this.p4e = new ButtonItem_1.ButtonItem(this.GetItem(11));
         this.p4e.SetFunction(this.A1o);
         var t = this.GetScrollViewWithScrollbar(5);
@@ -68,20 +60,17 @@ this.Tuo]]
     }
     Update(t, e, i)
     {
-
         this.UpdateByDataList(t);
         this.UpdateMoney(e, i)
     }
     UpdateByDataList(t)
     {
-
         this.ypt = t;
         this.ScrollView.RefreshByData(this.ypt);
         this.UpdateAutoButtonState()
     }
     UpdateMoney(t, e)
     {
-
         this.x1o = t;
         this.w1o = e;
         this.SetItemIcon(this.GetTexture(7); this.x1o);
@@ -93,39 +82,32 @@ this.Tuo]]
     }
     GetIsMoneyEnough()
     {
-
         return this.B1o
     }
     UpdateAutoButtonState()
     {
-
         for (const t of this.ypt)
             if (0 < t.SelectedCount) return void(this.Auo = 1);
         this.Auo = 0
     }
     GetAutoButtonState()
     {
-
         return this.Auo
     }
     GetDataList()
     {
-
         return this.ypt
     }
     SetMaxItemActive(t)
     {
-
         this.GetItem(12).SetUIActive(t)
     }
     SetLockItemActive(t)
     {
-
         this.GetItem(13).SetUIActive(t)
     }
     SetButtonItemActive(t)
     {
-
         this.p4e.SetActive(t)
     }
     SetMaxText(t)
@@ -134,17 +116,14 @@ this.Tuo]]
     {}
     SetButtonItemText(t)
     {
-
         this.p4e.SetLocalText(t)
     }
     SetAutoButtonText(t)
     {
-
         this.GetText(15).ShowTextNew(t)
     }
     GetGenericScrollView()
     {
-
         return this.ScrollView
     }
 }

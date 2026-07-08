@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.IosHotPatchProcedure = void 0;
@@ -10,15 +9,12 @@ LauncherTextLib_1 = require("../Util/LauncherTextLib");
 MobileHotPatchProcedure_1 = require("./MobileHotPatchProcedure");
 class IosHotPatchProcedure extends MobileHotPatchProcedure_1.MobileHotPatchProcedure
 {
-
     constructor(e, o)
     {
-
         super(e, o)
     }
     async DownloadFiles(e, ...o)
     {
-
         return BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && this.UpdateSize && 0n < this.UpdateSize && await this.ViewMgr?.ShowDialog(!1, "DownloadTitle", "FirstDownloadTip", void 0, void 0, "ConfirmText", LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.UpdateSize)), super.DownloadFiles(e, ...o)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CALABASH_CONFIG_TAG = exports.CALABASH_SKIN_DEFAULT_ID = exports.CALABASH_SKIN_HELP_ID = exports.CALABASH_SWITCH_MATERIAL_ID = exports.CALABASH_SWITCH_EFFECT_ID = exports.DEFAULT_CALABASH_SKIN_CASE = void 0;

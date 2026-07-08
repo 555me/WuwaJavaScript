@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DebugDrawManager = void 0;
@@ -10,10 +9,8 @@ GlobalData_1 = require("../../GlobalData");
 RenderDataManager_1 = require("../Data/RenderDataManager");
 class EffectDebugDrawInfo
 {
-
     constructor()
     {
-
         this.Index = 0;
         this.Type = void 0;
         this.VectorA = void 0;
@@ -24,21 +21,17 @@ class EffectDebugDrawInfo
 }
 class DebugDrawManager
 {
-
     constructor()
     {
-
         this.DebugDrawMap = void 0;
         this.Counter = 0
     }
     static EnsureInstance()
     {
-
         this.Instance || (this.Instance = new DebugDrawManager; this.Instance.Counter = 0; this.Instance.DebugDrawMap = new Map)
     }
     static AddDebugLineFromPlayer(t, a, e)
     {
-
         this.EnsureInstance();
         var i = new EffectDebugDrawInfo;
         return i.Index = this.Instance.Counter;
@@ -51,7 +44,6 @@ class DebugDrawManager
     }
     static AddDebugBox(t, a, e)
     {
-
         this.EnsureInstance();
         var i = new EffectDebugDrawInfo;
         return i.Index = this.Instance.Counter;
@@ -64,25 +56,20 @@ class DebugDrawManager
     }
     static RemoveDebugDraw(t)
     {
-
         this.Instance && this.Instance.DebugDrawMap.delete(t)
     }
     static ClearDebugDraw()
     {
-
         this.Instance && this.Instance.DebugDrawMap.clear()
     }
     static Initialize()
     {}
     static Tick(t)
     {
-
         if (this.Instance) this.Instance.DebugDrawMap.forEach((t, a) =>
         {
-
             switch (t.Type)
             {
-
                 case 0:
                     UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetCurrentCharacterPosition().ToUeVector(), t.VectorA.ToUeVector(), t.ColorA, .01, t.NumberA);
                     break;
@@ -93,7 +80,6 @@ class DebugDrawManager
     }
     static Destroy()
     {
-
         this.Instance && (this.Instance = void 0)
     }
 }(exports.DebugDrawManager = DebugDrawManager).Instance = void 0;

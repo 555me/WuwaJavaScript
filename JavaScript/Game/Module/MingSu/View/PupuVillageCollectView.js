@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PupuVillageItemView = void 0;
@@ -20,10 +19,8 @@ CollectItemViewBase_1 = require("./CollectItemViewBase");
 CollectSmallItemGrid_1 = require("./CollectSmallItemGrid");
 class PupuVillageItemView extends CollectItemViewBase_1.CollectItemViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.aPi = 0;
         this.Nbi = void 0;
@@ -31,30 +28,25 @@ class PupuVillageItemView extends CollectItemViewBase_1.CollectItemViewBase
         this.Kbi = !1;
         this.d2t = () =>
         {
-
             var e = new CollectSmallItemGrid_1.CollectSmallItemGrid;
             return e.BindOnExtendToggleRelease(this.Qbi), e.BindOnCanExecuteChange(() => !1), e
         };
         this.Qbi = e =>
         {
-
             e.MediumItemGrid.IsHover && (e = e.Data, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemInfo.Id))
         };
         this.EVt = () =>
         {
-
             this.CurrentShowLevel--;
             this.bl()
         };
         this.IVt = () =>
         {
-
             this.CurrentShowLevel++;
             this.bl()
         };
         this.ZWi = () =>
         {
-
             var e, t;
             this.Kbi ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[CollectionItemDisplay]当点击交付按钮时，在播放等级提升动画，不做任何响应", ["PoolConfigId";
 this.PoolConfigId]) : (t = (e = ModelManager_1.ModelManager.MingSuModel).GetTargetDragonPoolLevelById(this.PoolConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[CollectionItemDisplay]当点击交付按钮时", ["CurrentShowLevel";
@@ -64,18 +56,15 @@ this.PoolConfigId]), MingSuController_1.MingSuController.SendHandInMingSuRequest
         };
         this.tqi = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.CollectItemConfigId)
         };
         this.Vgt = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UISprite], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UITexture], [15, UE.UITexture], [16, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.EVt], [1;
@@ -86,7 +75,6 @@ this.Vgt]]
     }
     OnBegined()
     {
-
         var e = this.GetItem(5);
         this.Nbi = new GenericLayout_1.GenericLayout(e.GetOwner().GetComponentByClass(UE.UILayoutBase.StaticClass()); this.d2t);
         this.GAr = this.GetSprite(2);
@@ -95,58 +83,48 @@ this.Vgt]]
     }
     OnEnded()
     {
-
         this.Nbi = void 0;
         this.GAr = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExitNpcInteract)
     }
     OnUpdateDragonPoolView()
     {
-
         this.NAr()
     }
     OnSubmitItemLevelUp()
     {
-
         this.SetActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HangPlotViewHud, !0)
     }
     OnSubmitItemLevelMax()
     {
-
         this.SetActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HangPlotViewHud, !0)
     }
     OnLevelUpSequenceFinished()
     {
-
         this.SetActive(!0);
         this.Kbi = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HangPlotViewHud, !1)
     }
     OnLevelMaxSequenceFinished()
     {
-
         this.CloseMe()
     }
     OnSubmitItemLevelUpSequencePlayFail()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[CollectionItemDisplay]当交付等级提升Sequence播放失败时，重新显示提交道具界面");
         this.Kbi = !1;
         this.SetActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HangPlotViewHud, !1)
     }
     OnCollectItemCountChanged(e)
     {
-
         this.Jbi()
     }
     OnCloseRewardView()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[CollectionItemDisplay]当关闭了交付奖励结算界面时，重新显示提交道具界面");
         this.Kbi = !1;
         this.SetActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HangPlotViewHud, !1)
     }
     NAr()
     {
-
         var e = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.PoolConfigId);
         t = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolLevelById(this.PoolConfigId);
         this.CurrentShowLevel = Math.min(e, t + 1);
@@ -154,7 +132,6 @@ this.Vgt]]
     }
     bl()
     {
-
         this.oqi(this.CurrentShowLevel);
         this.rqi();
         this.K0i();
@@ -166,7 +143,6 @@ this.Vgt]]
     }
     BOt()
     {
-
         var e = this.GetTexture(14);
         t = this.GetTexture(15);
         i = ConfigManager_1.ConfigManager.CollectItemConfig.GetDragonPoolConfigById(this.PoolConfigId);
@@ -175,7 +151,6 @@ this.Vgt]]
     }
     oqi(e)
     {
-
         var t = this.GetText(3);
         i = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.PoolConfigId);
         i = Math.min(i, e);
@@ -185,14 +160,12 @@ this.Vgt]]
     }
     rqi()
     {
-
         var e = this.GetButton(0);
         t = this.GetButton(1);
         (1 === this.CurrentShowLevel ? (e.RootUIComp.SetUIActive(!1), t) : (this.CurrentShowLevel === ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.PoolConfigId) ? t.RootUIComp.SetUIActive(!1) : t.RootUIComp.SetUIActive(!0), e)).RootUIComp.SetUIActive(!0)
     }
     K0i()
     {
-
         var i = ModelManager_1.ModelManager.MingSuModel;
         s = i.GetTargetDragonPoolLevelById(this.PoolConfigId);
         h = i.GetTargetDragonPoolMaxLevelById(this.PoolConfigId);
@@ -200,7 +173,6 @@ this.Vgt]]
         o = i.GetTargetDragonPoolActiveById(this.PoolConfigId);
         if (this.CurrentShowLevel === s + 1 || this.CurrentShowLevel === s && this.CurrentShowLevel === h)
         {
-
             let e = s;
             this.aPi = 1;
             2 === o && (this.aPi = 0);
@@ -215,20 +187,17 @@ this.Vgt]]
     }
     jqe()
     {
-
         var e = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolLevelRewardById(this.PoolConfigId; this.CurrentShowLevel - 1);
         this.Nbi.RefreshByData(e)
     }
     sqi()
     {
-
         var e = this.GetText(6);
         2 === ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolActiveById(this.PoolConfigId) && (this.aPi = 3);
         1 === this.aPi ? e.SetUIActive(!1) : 0 === this.aPi ? (LguiUtil_1.LguiUtil.SetLocalTextNew(e, "MingSuDoneTips"); e.SetUIActive(!0)) : 2 === this.aPi ? (LguiUtil_1.LguiUtil.SetLocalTextNew(e, "MingSuNotDoneTips"); e.SetUIActive(!0)) : 3 === this.aPi && (LguiUtil_1.LguiUtil.SetLocalTextNew(e, "MingSuDoneTips"); e.SetUIActive(!1))
     }
     M3e()
     {
-
         var e = this.GetText(8);
         t = 2 === ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolActiveById(this.PoolConfigId);
         this.GetItem(9).SetUIActive(!t);
@@ -236,7 +205,6 @@ this.Vgt]]
     }
     Jbi()
     {
-
         var e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.CollectItemConfigId);
         this.GetText(10).SetText(e.toString())
     }

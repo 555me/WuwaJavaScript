@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreLevelRewardView = void 0;
@@ -15,29 +14,24 @@ RewardItemList_1 = require("../../ItemReward/View/RewardItemList");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ExploreLevelRewardView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$Tt = void 0;
         this.sOe = void 0;
         this.lyt = () =>
         {
-
             UiManager_1.UiManager.CloseView("ExploreLevelRewardView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIText], [5, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.lyt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.$Tt = this.OpenParam;
         var e, i;
         t = this.$Tt.GetItemList();
@@ -46,12 +40,10 @@ this.lyt]]
     }
     OnBeforeDestroy()
     {
-
         this.sOe = void 0
     }
     OnAfterDestroy()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExploreRewardShowEnd)
     }
 }

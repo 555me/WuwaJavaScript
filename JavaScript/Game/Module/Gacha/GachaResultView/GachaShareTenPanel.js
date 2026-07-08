@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GachaShareTenPanel = void 0;
@@ -12,25 +11,20 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 GachaShareResultItem_1 = require("./GachaShareResultItem");
 class GachaShareTenPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bWt = void 0;
         this.HWt = () => new GachaShareResultItem_1.GachaShareResultItem
     }
     async OnBeforeStartAsync()
     {
-
         this.bWt = new GenericLayout_1.GenericLayout(this.GetGridLayout(0); this.HWt);
         var e = this.OpenParam;
         const n = e =>
         {
-
             switch (e)
             {
-
                 case 1:
                     return 2;
                 case 2:
@@ -42,7 +36,6 @@ class GachaShareTenPanel extends UiPanelBase_1.UiPanelBase
         e = [...e];
         e.sort((e, a) =>
         {
-
             var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.e9n.L8n)?.QualityId ?? 0;
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(a.e9n.L8n)?.QualityId ?? 0;
             return r === t ? (e = n(ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e.e9n.L8n)), n(ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(a.e9n.L8n)) - e) : t - r
@@ -50,17 +43,14 @@ class GachaShareTenPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIGridLayout]]
     }
     GetGachaResultItemLayout()
     {
-
         return this.GetGridLayout(0)
     }
     OnBeforeDestroy()
     {
-
         this.bWt?.ClearChildren()
     }
 }

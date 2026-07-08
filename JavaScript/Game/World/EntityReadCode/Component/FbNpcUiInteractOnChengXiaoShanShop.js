@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbNpcUiInteractOnChengXiaoShanShop = void 0;
 const FbPlayFlow_1 = require("../Action/FbPlayFlow");
 class FbNpcUiInteractOnChengXiaoShanShop
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -36,66 +33,55 @@ class FbNpcUiInteractOnChengXiaoShanShop
     }
     static Create(t)
     {
-
         if (t) return new FbNpcUiInteractOnChengXiaoShanShop(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get EnterMontage()
     {
-
         return this.K4h || (this.K4h = !0; this.$4h = this.FbDataInternal.enterMontage());
         this.$4h
     }
     get StandByMontage()
     {
-
         return this.X4h || (this.X4h = !0; this.Y4h = this.FbDataInternal.standByMontage());
         this.Y4h
     }
     get ShopSuccessMontage()
     {
-
         return this.z4h || (this.z4h = !0; this.J4h = this.FbDataInternal.shopSuccessMontage());
         this.J4h
     }
     get EnterFlow()
     {
-
         return this.Z4h || (this.Z4h = !0; this.e6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.enterFlow()));
         this.e6h
     }
     get ShopFailedFlow()
     {
-
         return this.t6h || (this.t6h = !0; this.i6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.shopFailedFlow()));
         this.i6h
     }
     get ShopSuccessFlow()
     {
-
         return this.r6h || (this.r6h = !0; this.o6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.shopSuccessFlow()));
         this.o6h
     }
     get UpgradeSequence()
     {
-
         return this.n6h || (this.n6h = !0; this.s6h = this.FbDataInternal.upgradeSequence());
         this.s6h
     }
     get FinishDeliverySequence()
     {
-
         return this.c6h || (this.c6h = !0; this.u6h = this.FbDataInternal.finishDeliverySequence());
         this.u6h
     }
     get ShowNpcWhilePlayingSequence()
     {
-
         return this.d6h || (this.d6h = !0; this.m6h = this.FbDataInternal.showNpcWhilePlayingSequence());
         this.m6h
     }

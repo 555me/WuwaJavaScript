@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionEnableSubLevelTransition = exports.unionToUnionEnableSubLevelTransition = exports.UnionEnableSubLevelTransition = void 0;
@@ -10,10 +9,8 @@ var UnionEnableSubLevelTransition;
 
 function unionToUnionEnableSubLevelTransition(e, n)
 {
-
     switch (UnionEnableSubLevelTransition[e])
     {
-
         case "NONE":
             return;
         case "EnableSubLevelTransitionWithSceneCapture":
@@ -25,10 +22,8 @@ function unionToUnionEnableSubLevelTransition(e, n)
 
 function unionListToUnionEnableSubLevelTransition(e, n, t)
 {
-
     switch (UnionEnableSubLevelTransition[e])
     {
-
         case "NONE":
             return;
         case "EnableSubLevelTransitionWithSceneCapture":
@@ -38,7 +33,6 @@ function unionListToUnionEnableSubLevelTransition(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.EnableSubLevelTransitionWithSceneCapture = 1] = "EnableSubLevelTransitionWithSceneCapture"
 }(UnionEnableSubLevelTransition = exports.UnionEnableSubLevelTransition || (exports.UnionEnableSubLevelTransition = {}));

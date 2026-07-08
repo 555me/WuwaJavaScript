@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalRoleShowView = void 0;
@@ -14,10 +13,8 @@ PersonalController_1 = require("../Controller/PersonalController");
 PersonalRoleMediumItemGrid_1 = require("./PersonalRoleMediumItemGrid");
 class PersonalRoleShowView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xqe = void 0;
         this.Wke = void 0;
@@ -27,16 +24,13 @@ class PersonalRoleShowView extends UiViewBase_1.UiViewBase
         this.UVi = void 0;
         this.sOt = () =>
         {
-
             var i = ModelManager_1.ModelManager.PersonalModel.GetRoleShowList();
             t = i.length;
             s = [];
             if (0 === this.RVi)
             {
-
                 for (let e = 0; e < t; e++)
                 {
-
                     var r = i[e];
                     s.push(r.Q6n)
                 }
@@ -45,14 +39,12 @@ class PersonalRoleShowView extends UiViewBase_1.UiViewBase
             else if (2 === this.RVi)
                 for (let e = 0; e < t; e++)
                 {
-
                     var h = i[e];
                     h.Q6n !== this.nVi && s.push(h.Q6n)
                 }
             else if (1 === this.RVi)
                 for (let e = 0; e < t; e++)
                 {
-
                     var o = i[e];
                     o.Q6n === this.nVi ? s.push(this.DVi) : o.Q6n === this.DVi ? s.push(this.nVi) : s.push(o.Q6n)
                 }
@@ -61,18 +53,15 @@ class PersonalRoleShowView extends UiViewBase_1.UiViewBase
         };
         this.nFe = (e, i, t) =>
         {
-
             var s = new PersonalRoleMediumItemGrid_1.PersonalRoleMediumItemGrid;
             return s.Initialize(i.GetOwner()), s.Refresh(e, !1, t), s.BindOnExtendToggleStateChanged(this.sVi),
             {
-
                 Key: t,
                 Value: s
             }
         };
         this.sVi = e =>
         {
-
             this.UVi?.SetSelected(!1);
             this.UVi = e.MediumItemGrid;
             this.UVi?.SetSelected(!0);
@@ -82,20 +71,17 @@ class PersonalRoleShowView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIButtonComponent], [2, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.sOt]]
     }
     OnStart()
     {
-
         this.DVi = this.OpenParam;
         this.xqe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0); this.nFe)
     }
     Refresh(e)
     {
-
         this.nVi = e;
         var e = this.DVi === this.nVi;
         i = ModelManager_1.ModelManager.PersonalModel.GetRoleShowList();
@@ -104,12 +90,10 @@ this.sOt]]
     }
     odi(e)
     {
-
         this.RVi = e;
         var i = this.GetText(2);
         switch (e)
         {
-
             case 0:
                 LguiUtil_1.LguiUtil.SetLocalText(i, "JoinText");
                 break;
@@ -122,26 +106,22 @@ this.sOt]]
     }
     IsRoleInShow(e)
     {
-
         var i = ModelManager_1.ModelManager.PersonalModel.GetRoleShowList();
         t = i.length;
         let s = !1;
         for (let e = 0; e < t; e++)
             if (i[e].Q6n === this.nVi)
             {
-
                 s = !0;
                 break
             } return s
     }
     OnAfterShow()
     {
-
         this.Wke = ModelManager_1.ModelManager.RoleModel.GetRoleIdList(), 0 < this.Wke.length && (this.xqe.RefreshByData(this.Wke); this.nVi = this.Wke[0]; this.UVi = this.xqe.GetScrollItemList()[0]; this.UVi.SetSelected(!0); this.Refresh(this.nVi))
     }
     OnBeforeDestroy()
     {
-
         this.xqe && (this.xqe.ClearChildren(); this.xqe = void 0)
     }
 }

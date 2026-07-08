@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbForceOccupations = void 0;
 class FbForceOccupations
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.sEh = !1;
         this.aEh = void 0;
@@ -19,21 +16,17 @@ class FbForceOccupations
     }
     static Create(t)
     {
-
         if (t) return new FbForceOccupations(t)
     }
     get OccupationType()
     {
-
         return this.sEh || (this.sEh = !0; this.aEh = this.FbDataInternal.occupationType());
         this.aEh
     }
     get Occupations()
     {
-
         if (!this.hEh)
         {
-
             this.hEh = !0;
             this.lEh = new Array;
             var s = this.FbDataInternal.occupationsLength();

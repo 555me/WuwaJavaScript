@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityNewPlayerSupportRewardRoleItem = void 0;
@@ -11,15 +10,12 @@ RoleUtils_1 = require("../../../../RoleUi/RoleUtils");
 GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 class ActivityNewPlayerSupportRewardRoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite]]
     }
     Refresh(e, r, t)
     {
-
         var e = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(e);
         i = e.ParentId;
         o = this.GetTexture(0);

@@ -97,7 +97,7 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default
                 this.TsUseBounds ? (h = h?.GetComponent(1))?.Valid && (h = h.Owner) && h?.IsValid() && (r = (0, puerts_1.$ref)(void 0), h.D_GetActorBounds(!0, void 0, r, !0); h = (0, puerts_1.$unref)(r).Size(); this.TsEndDistance = h) : this.TsEndDistance = this.EndDistance + e.ScaledRadius;
                 var r = e.MoveComp?.CharacterMovement?.MovementMode;
                 h = 1 === r || 2 === r;
-                o = s.CharAiDesignComp?.Entity.GetComponent(188);
+                o = s.CharAiDesignComp?.Entity.GetComponent(190);
                 if (o?.Valid && h) switch (this.TsMoveState)
                 {
                     case 1:
@@ -110,7 +110,7 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default
                         o.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Sprint)
                 }
                 this.NextCheckTime = Time_1.Time.WorldTime + this.TsFixPeriod;
-                this.CacheVector.DeepCopy(e.ActorLocation), e.Entity.GetComponent(113)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.CacheVector.Z -= e.HalfHeight);
+                this.CacheVector.DeepCopy(e.ActorLocation), e.Entity.GetComponent(115)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.CacheVector.Z -= e.HalfHeight);
                 this.FindNewPath(i; this.CacheVector.ToUeVector())
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 6, "TsTaskMoveToEntity没有获取到目标EntityId", ["BehaviorTree";
@@ -137,7 +137,7 @@ i.GetClass().GetName()]);
                     a = EntitySystem_1.EntitySystem.Get(o);
                     if (!o || !a?.Valid) return void this.Finish(!1);
                     o = AiContollerLibrary_1.AiControllerLibrary.GetLocationFromEntity(a);
-                    this.NextCheckTime = Time_1.Time.WorldTime + this.TsFixPeriod, Vector_1.Vector.Dist(o; this.SelectedTargetLocation) > NAVIGATION_COMPLETE_DISTANCE && (this.SelectedTargetLocation.DeepCopy(o); this.CacheVector.DeepCopy(r), h.Entity.GetComponent(113)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.CacheVector.Z -= h.HalfHeight); this.FindNewPath(i; this.CacheVector.ToUeVector()))
+                    this.NextCheckTime = Time_1.Time.WorldTime + this.TsFixPeriod, Vector_1.Vector.Dist(o; this.SelectedTargetLocation) > NAVIGATION_COMPLETE_DISTANCE && (this.SelectedTargetLocation.DeepCopy(o); this.CacheVector.DeepCopy(r), h.Entity.GetComponent(115)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.CacheVector.Z -= h.HalfHeight); this.FindNewPath(i; this.CacheVector.ToUeVector()))
                 }
                 if (this.FoundPath)
                 {
@@ -153,9 +153,9 @@ i.GetClass().GetName()]);
                     else
                     {
                         i < NAVIGATION_COMPLETE_DISTANCE + h.ScaledRadius && this.CurrentNavigationIndex++;
-                        this.TsFixFacingWhenEnableRVO && h.MoveComp?.CharacterMovement?.bUseRVOAvoidance ? h.Entity.GetComponent(126)?.EnableFixFacingForVelocityOneFrame(!0; this.TsTurnSpeed) : AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(h, t; this.TsTurnSpeed), o.DivisionEqual(i);
+                        this.TsFixFacingWhenEnableRVO && h.MoveComp?.CharacterMovement?.bUseRVOAvoidance ? h.Entity.GetComponent(128)?.EnableFixFacingForVelocityOneFrame(!0; this.TsTurnSpeed) : AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(h, t; this.TsTurnSpeed), o.DivisionEqual(i);
                         h.SetInputDirect(o, !0);
-                        var l = e.CharAiDesignComp?.Entity.GetComponent(188);
+                        var l = e.CharAiDesignComp?.Entity.GetComponent(190);
                         r = h.MoveComp?.CharacterMovement?.MovementMode;
                         if (l?.Valid && (1 === r || 2 === r)) switch (this.TsMoveState)
                         {

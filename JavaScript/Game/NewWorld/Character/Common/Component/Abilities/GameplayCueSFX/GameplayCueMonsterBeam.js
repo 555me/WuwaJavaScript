@@ -15,14 +15,14 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam
     constructor()
     {
         super(...arguments);
-        this.qVp = DEFAULT_FALLBACK_FORWARD_OFFSET;
+        this.Yjp = DEFAULT_FALLBACK_FORWARD_OFFSET;
         this.FPo = void 0;
         this.Yoi = ""
     }
     OnInit()
     {
         super.OnInit();
-        this.qVp = this.GVp("FallbackForwardOffset", DEFAULT_FALLBACK_FORWARD_OFFSET)
+        this.Yjp = this.zjp("FallbackForwardOffset", DEFAULT_FALLBACK_FORWARD_OFFSET)
     }
     OnTick(e)
     {
@@ -48,9 +48,9 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam
     }
     GetBeamPoints()
     {
-        return this.FQd() ? [GameplayCueMonsterBeam.Ch0(this.ActorInternal; this.Sockets?.[0]);
-this.ph0()] : [GameplayCueMonsterBeam.Ch0(this.ActorInternal; this.Sockets?.[0]);
-this.gip()]
+        return this.FQd() ? [GameplayCueMonsterBeam.OV0(this.ActorInternal; this.Sockets?.[0]);
+this.FV0()] : [GameplayCueMonsterBeam.OV0(this.ActorInternal; this.Sockets?.[0]);
+this.fip()]
     }
     FQd()
     {
@@ -62,11 +62,11 @@ this.gip()]
         {
             Target: e,
             Socket: t
-        } = this.vh0();
+        } = this.NV0();
         this.FPo = e;
         this.Yoi = t
     }
-    vh0()
+    NV0()
     {
         let e = void 0;
         t = "";
@@ -82,7 +82,7 @@ this.gip()]
             Socket: ""
         }
     }
-    ph0()
+    FV0()
     {
         var e = this.FPo;
         t = e.Mesh;
@@ -90,19 +90,19 @@ this.gip()]
         let a = this.Yoi ? FNameUtil_1.FNameUtil.GetDynamicFName(this.Yoi) : this.Sockets?.[1];
         return a && t.DoesSocketExist(a) || (a = CharacterNameDefines_1.CharacterNameDefines.HIT_CASE_NAME), t.D_GetSocketLocation(a)
     }
-    gip()
+    fip()
     {
         var e = this.ActorInternal.D_K2_GetActorLocation();
         t = this.ActorInternal.GetActorForwardVector();
-        a = this.qVp;
+        a = this.Yjp;
         return new UE.VectorDouble(e.X + t.X * a, e.Y + t.Y * a, e.Z + t.Z * a)
     }
-    static Ch0(e, t)
+    static OV0(e, t)
     {
         var a = e.Mesh;
         return t && a ? a.D_GetSocketLocation(t) : e.D_K2_GetActorLocation()
     }
-    GVp(a, r)
+    zjp(a, r)
     {
         var i = this.CueConfig.Parameters;
         if (i)

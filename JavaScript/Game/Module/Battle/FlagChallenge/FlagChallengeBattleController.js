@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengeBattleController = void 0;
@@ -16,36 +15,28 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
 class FlagChallengeBattleController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return Net_1.Net.Register(21385; this.lsC), Net_1.Net.Register(29060; this._sC), Net_1.Net.Register(26195; this.usC), Net_1.Net.Register(19660; this.pmC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeStrongholdOccupied; this.dsC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate; this.msC), !0
     }
     static OnClear()
     {
-
         return Net_1.Net.UnRegister(21385), Net_1.Net.UnRegister(29060), Net_1.Net.UnRegister(26195), Net_1.Net.UnRegister(19660), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeStrongholdOccupied; this.dsC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate; this.msC), !0
     }
     static OnLeaveLevel()
     {
-
         return ModelManager_1.ModelManager.FlagChallengeBattleModel.OnLeaveInstance(), !0
     }
     static LeaveFlagChallengeInstance()
     {
-
         ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest().then(e =>
         {
-
             e && (ModelManager_1.ModelManager.FlagChallengeBattleModel.IsNeedShowMainView = !0, ModelManager_1.ModelManager.FlagChallengeBattleModel.OnLeaveInstance())
         })
     }
     static OpenOccupiedSuccessView(e)
     {
-
         e = {
-
             ActivityId: ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
             StrongholdId: e
         };
@@ -53,17 +44,14 @@ class FlagChallengeBattleController extends ControllerBase_1.ControllerBase
     }
     static OpenSettleView()
     {
-
         UiManager_1.UiManager.OpenView("FlagChallengeSettleView")
     }
     static OpenPauseView()
     {
-
         UiManager_1.UiManager.OpenView("FlagChallengePauseView")
     }
 }(exports.FlagChallengeBattleController = FlagChallengeBattleController).lsC = e =>
 {
-
     var l;
     a = e.V2g;
     e = e.q2g;
@@ -72,7 +60,6 @@ class FlagChallengeBattleController extends ControllerBase_1.ControllerBase
 };
 FlagChallengeBattleController._sC = e =>
 {
-
     var l = e.V2g;
     l = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(l).ActivityId;
     a = ModelManager_1.ModelManager.FlagChallengeBattleModel;
@@ -80,26 +67,22 @@ FlagChallengeBattleController._sC = e =>
 };
 FlagChallengeBattleController.usC = e =>
 {
-
     var e = e.V2g;
     l = ModelManager_1.ModelManager.FlagChallengeBattleModel;
     l.HandleSettleNotify(e), FlagChallengeBattleController.OpenSettleView(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "关卡结算通知", ["活动ID", l.ActivityId], ["关卡配置ID", e], ["副本ID", l.InstanceId])
 };
 FlagChallengeBattleController.pmC = e =>
 {
-
     var l = e.V2g;
     a = ModelManager_1.ModelManager.FlagChallengeBattleModel;
     l === a.LevelId && (e = e.wnC, Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "宝箱经验通知", ["关卡ID", l], ["宝箱经验", e]), a.UpdateBoxExp(e); l = a.GetPreTotalLevel(), (e = a.GetTotalLevel()) !== l) && ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(a.ActivityId).CheckBuffStatusChange(l, e)
 };
 FlagChallengeBattleController.dsC = e =>
 {
-
     ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon && FlagChallengeBattleController.OpenOccupiedSuccessView(e)
 };
 FlagChallengeBattleController.msC = (e, l, a) =>
 {
-
     var t = ModelManager_1.ModelManager.FlagChallengeBattleModel;
     e === t.ActivityId && (t.UpdateRoleLevelData(l, a); l = t.GetPreTotalLevel(), (a = t.GetTotalLevel()) !== l) && ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e).CheckBuffStatusChange(l, a)
 };

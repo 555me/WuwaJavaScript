@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySpring25SubView = void 0;
@@ -19,10 +18,8 @@ ActivityTitleTypeA_1 = require("../../UniversalComponents/Title/ActivityTitleTyp
 ActivitySpring25Controller_1 = require("../Controller/ActivitySpring25Controller");
 class ActivitySpring25SubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNe = void 0;
         this.DNe = void 0;
@@ -30,24 +27,20 @@ class ActivitySpring25SubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = void 0;
         this.kZs = () =>
         {
-
             ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleConfirmClickInActivitySubView()
         };
         this.gkl = () =>
         {
-
             var i = ModelManager_1.ModelManager.Spring25Model.BuildActivitySubViewData();
             this.GetText(5)?.SetText(i.Current), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), i.TotalTextId, i.TotalTextArg)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UITexture], [8, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));
         e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA; this.GetItem(2));
@@ -59,7 +52,6 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())])
     }
     OnStart()
     {
-
         var i = this.ActivityBaseData.LocalConfig;
         t = ModelManager_1.ModelManager.Spring25Model.BuildActivitySubViewData();
         i = (this.LNe.SetActivityBaseData(this.ActivityBaseData); this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()); this.LNe.SetSubTitleVisible(!StringUtils_1.StringUtils.IsEmpty(i?.DescTheme)), i?.DescTheme && this.LNe.SetSubTitleByTextId(i.DescTheme); this.FNe(); this.DNe.SetContentVisible(!StringUtils_1.StringUtils.IsEmpty(i?.Desc)), i?.Desc && this.DNe.SetContentByTextId(i.Desc); this.ActivityBaseData.GetPreviewReward());
@@ -74,34 +66,28 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())])
     }
     OnBeforeShow()
     {
-
         super.OnBeforeShow();
         this.ANe.FunctionButton.BindRedDot("Spring25Enter")
     }
     OnAfterHide()
     {
-
         super.OnAfterHide();
         this.ANe.FunctionButton.UnBindGivenUid(0)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.Spring25InviteDone; this.gkl)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.Spring25InviteDone; this.gkl)
     }
     OnTimer(i)
     {
-
         this.FNe()
     }
     FNe()
     {
-
         var [i, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }

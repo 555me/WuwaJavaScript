@@ -252,9 +252,12 @@ exports.ELevelGeneralCondition = void 0,
         e.CheckRhythmShipSubLevelHasRank = "CheckRhythmShipSubLevelHasRank";
         e.CheckDropCatchGameplayId = "CheckDropCatchGameplayId";
         e.CheckTetrisScore = "CheckTetrisScore";
+        e.CheckNewPlayerSupportV2 = "CheckNewPlayerSupportV2";
         e.CheckPinballLevelPass = "CheckPinballLevelPass";
         e.CheckPinballWeaponCount = "CheckPinballWeaponCount";
         e.OnNormalTopViewChange = "OnNormalTopViewChange";
-        e.CheckPopIsTargetOrEmpty = "CheckPopIsTargetOrEmpty"
+        e.CheckPopIsTargetOrEmpty = "CheckPopIsTargetOrEmpty";
+        e.CheckKurotatoLevelWave = "CheckKurotatoLevelWave";
+        e.CheckKurotatoLevelFinished = "CheckKurotatoLevelFinished"
     }(ELevelGeneralCondition = exports.ELevelGeneralCondition || (exports.ELevelGeneralCondition = {}));
 //# sourceMappingURL=LevelGeneralDefine.js.map

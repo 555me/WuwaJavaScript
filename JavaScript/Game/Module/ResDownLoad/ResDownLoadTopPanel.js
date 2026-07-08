@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ResDownLoadTopPanel = void 0;
@@ -15,102 +14,81 @@ UiManager_1 = require("../../Ui/UiManager");
 BattleVisibleChildView_1 = require("../BattleUi/Views/BattleChildView/BattleVisibleChildView");
 class ResDownLoadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TDe = void 0;
         this.jF1 = () =>
         {
-
             UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
         };
         this.AF1 = () =>
         {
-
             ModelManager_1.ModelManager.SubPackageDownLoadModel.NeedShowBattleViewButton() ? this.Update() : this.EndShow()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIButtonComponent], [2, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.jF1]]
     }
     Initialize(e)
     {
-
         super.Initialize(e);
         this.InitChildType(4);
         this.SetVisible(1, !1)
     }
     Reset()
     {
-
         super.Reset()
     }
     LZs()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.AF1)
     }
     DZs()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.AF1)
     }
     Update()
     {
-
         this.Refresh()
     }
     Refresh()
     {
-
-        this.GetText(2).SetUIActive(!0);
-        var e = this.GetTexture(0);
-        i = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadPercentage();
-        e.SetFillAmount(i[0]);
-        1 === i[1] ? (this.GetTexture(0).SetChangeColor(!1, e.changeColor); this.GetText(2).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s")) : (this.GetTexture(0).SetChangeColor(!0, e.changeColor); this.GetText(2).SetText(Math.floor(100 * i[0]) + "%"))
+        var e, i;
+        0 === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId && 0 === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId ? (this.GetText(2).SetUIActive(!1); this.GetTexture(0).SetFillAmount(0)) : (this.GetText(2).SetUIActive(!0); e = this.GetTexture(0); i = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadPercentage(); e.SetFillAmount(i[0]); 1 === i[1] ? (this.GetTexture(0).SetChangeColor(!1, e.changeColor); this.GetText(2).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s")) : (this.GetTexture(0).SetChangeColor(!0, e.changeColor); this.GetText(2).SetText(Math.floor(100 * i[0]) + "%")))
     }
     StartShow()
     {
-
         this.Update();
         this.SetVisible(1, !0);
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0);
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.Update()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     EndShow()
     {
-
         this.SetVisible(1, !1);
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     SetOtherHide(e)
     {
-
         this.SetVisible(2, !e)
     }
     OnBeforeDestroy()
     {
-
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     OnBeforeShow()
     {
-
         this.LZs()
     }
     OnBeforeHide()
     {
-
         this.DZs()
     }
 }

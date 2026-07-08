@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPortalViewDistanceConfig = exports.unionToUnionPortalViewDistanceConfig = exports.UnionPortalViewDistanceConfig = void 0;
@@ -13,10 +12,8 @@ var UnionPortalViewDistanceConfig;
 
 function unionToUnionPortalViewDistanceConfig(e, i)
 {
-
     switch (UnionPortalViewDistanceConfig[e])
     {
-
         case "NONE":
             return;
         case "CustomViewDistance":
@@ -34,10 +31,8 @@ function unionToUnionPortalViewDistanceConfig(e, i)
 
 function unionListToUnionPortalViewDistanceConfig(e, i, n)
 {
-
     switch (UnionPortalViewDistanceConfig[e])
     {
-
         case "NONE":
             return;
         case "CustomViewDistance":
@@ -53,7 +48,6 @@ function unionListToUnionPortalViewDistanceConfig(e, i, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CustomViewDistance = 1] = "CustomViewDistance";
     e[e.HighViewDistance = 2] = "HighViewDistance";

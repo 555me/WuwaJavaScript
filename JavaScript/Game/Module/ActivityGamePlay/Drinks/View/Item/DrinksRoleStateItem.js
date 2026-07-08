@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DrinksRoleStateItem = void 0;
@@ -18,10 +17,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 DrinksRoleRequireItem_1 = require("./DrinksRoleRequireItem");
 class DrinksRoleStateItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Tweener = void 0;
         this.Delegate = void 0;
@@ -35,33 +32,28 @@ class DrinksRoleStateItem extends UiPanelBase_1.UiPanelBase
         this.LXf = () => new DrinksRoleRequireItem_1.DrinksRoleRequireItem;
         this.cEo = i =>
         {
-
             this.RefreshLikeTxt(i, !1);
             this.GetItem(10)?.SetUIActive(i >= this.MaxScore), 0 <= i ? (this.GetSprite(6)?.SetFillAmount(0); this.GetSprite(7)?.SetFillAmount(i / this.MaxScore)) : (this.GetSprite(6)?.SetFillAmount(-i / this.MaxScore); this.GetSprite(7)?.SetFillAmount(0));
             this.CurLikeness = i
         };
         this.Mmu = () =>
         {
-
             this.CurLikeness = this.EndLikeness;
             this.Tweener && (this.Tweener = void 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIVerticalLayout], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UITexture], [9, UE.UITexture], [10, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("DrinksCurve");
         i = new LoadAsyncPromise_1.LoadAsyncPromise(i, UE.CurveFloat);
         this.Curve = await i.Promise
     }
     OnStart()
     {
-
         this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(4));
         this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2); this.LXf);
         this.GetSprite(6)?.SetFillAmount(0);
@@ -74,18 +66,15 @@ class DrinksRoleStateItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.Delegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.cEo); this.Delegate = void 0)
     }
     RefreshCurState()
     {
-
         var [i, e] = ModelManager_1.ModelManager.DrinksModel.GetRoleState();
         this.Layout?.RefreshByData(e), i !== this.EndLikeness && (this.EndLikeness = i; this.Tweener && (this.Tweener.Kill(); this.Tweener = void 0); this.Tweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.Delegate; this.CurLikeness, i, .5); this.Tweener) && (this.Tweener.OnCompleteCallBack.Bind(this.Mmu); this.Tweener.SetCurveFloat(this.Curve))
     }
     InitCurState()
     {
-
         var [, i] = ModelManager_1.ModelManager.DrinksModel.GetRoleState();
         this.Layout?.RefreshByData(i);
         this.EndLikeness = 0;
@@ -95,11 +84,9 @@ class DrinksRoleStateItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshLikeTxt(e, t)
     {
-
         let s = 1;
         if ((s = e < 0 ? 0 : 0 === e ? 1 : e >= this.MaxScore ? 3 : 2) !== this.CurLikenessState || t)
         {
-
             this.CurLikenessState = s;
             let i = "";
             t = e < 0 ? 1 : .5;

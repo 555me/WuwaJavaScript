@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.StaticSceneUtils = void 0;
@@ -9,17 +8,13 @@ const Log_1 = require("../../../Core/Common/Log");
 ModelManager_1 = require("../../Manager/ModelManager");
 class StaticSceneUtils
 {
-
     static GetActorRefByPbDataId(e)
     {
-
         if (e)
         {
-
             var t = ModelManager_1.ModelManager.CreatureModel.GetActorRefData();
             if (t)
             {
-
                 var a = ModelManager_1.ModelManager.GameModeModel.MapPath;
                 o = a.split("/");
                 a = a + "." + o[o.length - 1];

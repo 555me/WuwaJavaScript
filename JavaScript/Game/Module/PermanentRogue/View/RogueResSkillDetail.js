@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueResSkillDetail = void 0;
@@ -18,33 +17,27 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 ActivityPermanentRogueController_1 = require("../ActivityPermanentRogueController");
 class RogueResSkillDetail extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.Ilo = () =>
         {
-
             var e = RogueResTalentTreeById_1.configRogueResTalentTreeById.GetConfig(this.Data.Id);
             e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e.SeasonId);
             e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCurrency(e.SkillItem);
             i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(this.Data.Id);
             e < (this.Data?.Consule[i] ?? 0) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200003_Text") : ActivityPermanentRogueController_1.ActivityPermanentRogueController.RequestRogueResTalentSkillLevel(this.Data.Id).then(() =>
             {
-
                 this.Refresh(this.Data);
                 var e = RogueResTalentTreeDescById_1.configRogueResTalentTreeDescById.GetConfig(this.Data.Describe);
                 e = {
-
                     Title: "Text_ResonanceUnlockSuccess_Text",
                     TextList: [
                     {
-
                         TextId: e.TalentDesc,
                         Params: e.Args
-}]
+                    }]
                 };
                 RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessEffectView(e)
             })
@@ -52,14 +45,12 @@ class RogueResSkillDetail extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [3, UE.UIText], [4, UE.UIText], [6, UE.UIText], [7, UE.UIText], [9, UE.UIButtonComponent], [8, UE.UIText], [1, UE.UISprite], [2, UE.UIItem], [5, UE.UIItem], [10, UE.UIText], [11, UE.UIItem], [12, UE.UITexture], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIText], [16, UE.UIItem]];
         this.BtnBindInfo = [[9;
 this.Ilo]]
     }
     OnStart()
     {
-
         this.GetItem(2)?.SetUIActive(!1);
         this.GetItem(5)?.SetUIActive(!1);
         this.GetText(0)?.SetText("");
@@ -71,7 +62,6 @@ this.Ilo]]
     }
     Refresh(e)
     {
-
         this.Data = e;
         var i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(e.Id);
         t = RogueResTalentTreeDescById_1.configRogueResTalentTreeDescById.GetConfig(e.Describe);
@@ -89,7 +79,6 @@ this.Ilo]]
     }
     UpdateDetail(e, i)
     {
-
         e < 0 ? (this.GetItem(2).SetUIActive(!1); this.GetItem(5).SetUIActive(!1); this.GetItem(16).SetUIActive(!1); this.GetButton(9).RootUIComp.SetUIActive(!1); this.GetItem(14).SetUIActive(!0); this.GetItem(13).SetUIActive(!1)) : 0 === e ? (this.GetItem(2).SetUIActive(!1); this.GetItem(5).SetUIActive(!1); this.GetItem(16).SetUIActive(!0); this.GetButton(9).RootUIComp.SetUIActive(!0); this.GetItem(14).SetUIActive(!1); this.GetItem(13).SetUIActive(!1)) : (this.GetItem(2).SetUIActive(!i); this.GetItem(5).SetUIActive(!i); this.GetItem(16).SetUIActive(!i); this.GetButton(9).RootUIComp.SetUIActive(!i); this.GetItem(14).SetUIActive(!1); this.GetItem(13).SetUIActive(i))
     }
 }

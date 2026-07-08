@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotQuestViewTab = void 0;
@@ -12,18 +11,14 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotQuestViewTab extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.OnQuestRedDotStateChange]
     }
     OnCheck(e)
     {
-
         for (const n of ConfigManager_1.ConfigManager.QuestNewConfig.GetQuesTypesByMainType(e))
         {
-
             var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(n.Id);
             if (r)
                 for (const o of r)
@@ -34,12 +29,10 @@ class RedDotQuestViewTab extends RedDotBase_1.RedDotBase
     }
     IsMultiple()
     {
-
         return !0
     }
     IsAllEventParamAsUId()
     {
-
         return !1
     }
 }

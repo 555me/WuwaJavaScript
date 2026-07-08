@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionHookInteractConfig = exports.unionToUnionHookInteractConfig = exports.UnionHookInteractConfig = void 0;
@@ -17,10 +16,8 @@ var UnionHookInteractConfig;
 
 function unionToUnionHookInteractConfig(o, n)
 {
-
     switch (UnionHookInteractConfig[o])
     {
-
         case "NONE":
             return;
         case "ChargeSlashHook":
@@ -46,10 +43,8 @@ function unionToUnionHookInteractConfig(o, n)
 
 function unionListToUnionHookInteractConfig(o, n, e)
 {
-
     switch (UnionHookInteractConfig[o])
     {
-
         case "NONE":
             return;
         case "ChargeSlashHook":
@@ -73,7 +68,6 @@ function unionListToUnionHookInteractConfig(o, n, e)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.ChargeSlashHook = 1] = "ChargeSlashHook";
     o[o.FixedPointHook = 2] = "FixedPointHook";

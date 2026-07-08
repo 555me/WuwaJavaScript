@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BusinessTipsCurrencyItem = void 0;
@@ -10,10 +9,8 @@ CommonCurrencyItem_1 = require("../../../../../../Common/CommonCurrencyItem");
 MoonChasingDefine_1 = require("../../MoonChasingDefine");
 class BusinessTipsCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GOe = void 0
     }
@@ -23,20 +20,17 @@ class BusinessTipsCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem
     {}
     OnBeforeDestroy()
     {
-
         super.OnBeforeDestroy();
         this.xHe()
     }
     PlayReduceTweener(e, s)
     {
-
         void 0 !== this.GOe && this.xHe();
         let t = 0;
         i = e;
         const r = MoonChasingDefine_1.BUSINESS_TIPS_CURRENCY_TWEEN_TIME;
         this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(e =>
         {
-
             t = Math.min(t + e, r);
             e = i + Math.floor((s - i) * (e / r) * Math.random());
             i = e;
@@ -45,7 +39,6 @@ class BusinessTipsCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem
     }
     xHe()
     {
-
         this.GOe && TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0)
     }
 }

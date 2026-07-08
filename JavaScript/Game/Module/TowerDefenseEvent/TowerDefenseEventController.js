@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseEventController = void 0;
@@ -35,10 +34,8 @@ TowerDefenseEventRaycastResult_1 = require("./TowerDefenseEventRaycastResult");
 TowerDefenseEventUtility_1 = require("./TowerDefenseEventUtility");
 class TowerDefenseTrapTemplateInfo extends TowerDefenseEventEntityModel_1.TowerDefenseEventEntityModel
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ConfigId = 0;
         this.PrevConfigId = 0;
@@ -55,17 +52,14 @@ class TowerDefenseTrapTemplateInfo extends TowerDefenseEventEntityModel_1.TowerD
     }
     IsValid()
     {
-
         return !1
     }
     IsInPreview()
     {
-
         return 0 < this.ConfigId
     }
     Reset()
     {
-
         super.Reset();
         this.ConfigId = 0;
         this.PrevConfigId = 0;
@@ -81,95 +75,77 @@ class TowerDefenseTrapTemplateInfo extends TowerDefenseEventEntityModel_1.TowerD
     }
     BeginInit(e)
     {
-
         this.PrevConfigId = this.ConfigId;
         this.ConfigId = e
     }
     EndInit()
     {
-
         this.Degree = this.CanRotate ? this.GlobalDegree : 0
     }
     IsTargetLevel(e)
     {
-
         return this.ConfigId === e
     }
     Rotate()
     {
-
         this.CanRotate && (this.GlobalDegree += 90, 180 < this.GlobalDegree && (this.GlobalDegree -= 360); this.Degree = this.GlobalDegree)
     }
     GetConfigDirtyAndReset()
     {
-
         var e = this.ConfigId !== this.PrevConfigId;
         return this.PrevConfigId = this.ConfigId, e
     }
 }
 class TowerDefenseEventController extends ControllerBase_1.ControllerBase
 {
-
     static get ProcessStatus()
     {
-
         return this.rYc
     }
     static IsInPreview()
     {
-
         return 1 === this.rYc
     }
     static IsFighting()
     {
-
         return 2 === this.rYc
     }
     static ResetWorldAttr()
     {
-
         this.VCd = 0;
         this.NCd = 0
     }
     static IsTowerDefenseEventInstance()
     {
-
         return !!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && 37 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType
     }
     static InitMap()
     {
-
         this.Tju(), Net_1.Net.Register(25112, TowerDefenseEventController.bJu), Net_1.Net.Register(15809, TowerDefenseEventController.Ded)
     }
     static OnWorldDone()
     {
-
         this.IsWorldInit = !0;
         this.ResetWorldAttr()
     }
     static OnWorldReset()
     {
-
         this.IsWorldInit && (this.IsWorldInit = !1, Net_1.Net.UnRegister(25112), Net_1.Net.UnRegister(15809); this.nHu())
     }
     static OnEntityRemoved(e, t)
     {
-
         if (e.IsPreview) this.vYu.RemovePreviewMonster(e.CreatureDataId);
         else
         {
-
             var r = ModelManager_1.ModelManager.TowerDefenseEventModel.GetEntity(e.CreatureDataId);
             if (r)
             {
-
                 e.ReasonName !== KscData_1.KscEntityRemoveReason.LandFire && r.Position.DeepCopy(e.Location);
                 var s = Protocol_1.Aki.Protocol.RWc.create();
                 i = Protocol_1.Aki.Protocol.Gks.create();
                 i = (i.X = r.Position.X; i.Y = r.Position.Y; i.Z = r.Position.Z; s.DJc = i, FNameUtil_1.FNameUtil.GetDynamicFName(e.ReasonName.toString()));
                 switch (i)
                 {
-
                     case KscData_1.KscEntityRemoveReason.Dead:
                         var o = Protocol_1.Aki.Protocol.hfd.create();
                         o.F4n = e.KillerId;
@@ -191,12 +167,10 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
                         break;
                     case KscData_1.KscEntityRemoveReason.LandFire:
                     {
-
                         o = Protocol_1.Aki.Protocol.LWc.create();
                         const n = [];
                         ControllerHolder_1.ControllerHolder.BuildingGridController.LandFireGrids(r.Position, e.EffectRange, e.ClearCell, (e, t) =>
                         {
-
                             var r = Protocol_1.Aki.Protocol.jfu.create();
                             r.bPu = e;
                             r.iPs = t.X;
@@ -216,23 +190,18 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static Xod(e, t)
     {
-
         if (t && !(t.Num() <= 0))
         {
-
             var r = UE.NewMap(UE.BuiltinInt, UE.BuiltinFloat);
             for (let e = 0; e < t.Num(); e++)
             {
-
                 var s = t.GetKey(e);
                 i = t.Get(s);
                 void 0 !== i && r.Set(s, i)
             }
             e.ExtraInfo = {
-
-[1]:
+                [1]:
                 {
-
                     Params: r
                 }
             }
@@ -240,19 +209,16 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static YKu(e)
     {
-
         return (0, TowerDefenseEventEntityModel_1.isTypeOfMonsterInfo)(e) && 1 === e.DeathType ? ControllerHolder_1.ControllerHolder.BuildingGridController.PolluteGrids(e.Position, e.PolluteRadius) : []
     }
     static Tju()
     {
-
         var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id;
         e = TrapDefenseActivityByInstId_1.configTrapDefenseActivityByInstId.GetConfig(e);
         ModelManager_1.ModelManager.TowerDefenseEventModel.InitInstance(e)
     }
     static nHu()
     {
-
         this.rYc = 0;
         this.RaycastResult.Reset();
         this.sHu("TowerDefenseEventController.ResetTowerDefenseEventInstance");
@@ -263,17 +229,14 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static RJu(e)
     {
-
         this.vYu.Init(e.IKu), e.A8s ? ModelManager_1.ModelManager.TrapDefenseModel.BattleData.SetShopOpen(0 < e.A8s.Szc.length) : ModelManager_1.ModelManager.TrapDefenseModel.BattleData.SetShopOpen(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefenseEvent", 10, "塔防进入准备阶段"), e.A8s && ModelManager_1.ModelManager.TrapDefenseModel.ProtoShopInitNotify(e.A8s)
     }
     static wJu(e)
     {
-
         this.vYu.Reset(), ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.SetPreviewCountDown(e.gjc), ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.SetSpecialShow(e.CWc), Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefenseEvent", 10, "塔防进入战斗阶段")
     }
     static OnTick(e)
     {
-
         this.IsInPreview() && this.vYu.OnTick(e);
         this.IsFighting() && ((e = ModelManager_1.ModelManager.TrapDefenseModel.BattleData.GetBatch()) !== this.NCd && (KscEnv_1.KscEnv.KscWorld?.SetWorldAttr(3, e); this.NCd = e), (e = ModelManager_1.ModelManager.TrapDefenseModel.BattleData.GetGoldNum()) !== this.VCd) && (KscEnv_1.KscEnv.KscWorld?.SetWorldAttr(2, e); this.VCd = e);
         e = this.IsInPreview() && 0 < ModelManager_1.ModelManager.TowerDefenseEventModel.CurrentTrapCount || this.gku.IsInPreview();
@@ -285,18 +248,15 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static e3u()
     {
-
         this.gku.IsInPreview() && this.mku && this.mku.IsValid() && this.mku.Hide()
     }
     static get BuildTipsType()
     {
-
         return this.gku.IsInPreview || (this.J$u = 0);
         this.J$u
     }
     static Z$u()
     {
-
         let e = 0;
         this.RaycastResult.IsCanBuild ? e |= 1 : this.gku.IsInPreview() && (e |= 16);
         this.RaycastResult.IsCanRecycle && (e |= 4);
@@ -306,13 +266,10 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static async t3u()
     {
-
         if (this.IsInPreview())
         {
-
             if (TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("SpawnMonster"))
             {
-
                 var e = Protocol_1.Aki.Protocol.cFu.create();
                 e = await Net_1.Net.CallAsync(28404, e);
                 if (e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return !0;
@@ -324,45 +281,37 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static fku(e)
     {
-
         e = ModelManager_1.ModelManager.TowerDefenseEventModel.GetMachineIdByIndex(e);
         e && !this.gku.IsTargetLevel(e) && this.PreviewTrap(e)
     }
     static HandleTowerDefenseSelect(e)
     {
-
         TDPlayerController_1.TowerDefensePlayerController.EnablePlayerFollower(!1);
         this.fku(e)
     }
     static CancelCurrentPreviewTrap()
     {
-
         var e;
         this.mku && (e = this.mku.GetTapModel()) && this.gku.IsTargetLevel(e.ConfigId) && (this.gku.Reset(); this.sHu("TowerDefenseEventController.CancelCurrentPreviewTrap"))
     }
     static async ExecuteStartFighting()
     {
-
         return this.t3u()
     }
     static async ExecuteOccupyTrap()
     {
-
         return this.OccupyTrap()
     }
     static async ExecuteUnOccupyTrap()
     {
-
         return this.UnOccupyTrap()
     }
     static ExecuteRotateTrap()
     {
-
         this.RotateTrap()
     }
     static PreviewTrap(e)
     {
-
         this.RaycastResult.Reset();
         this.gku.BeginInit(e);
         var t = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(this.gku);
@@ -377,35 +326,29 @@ this.gku.PrefabPath]), !1) : (this.pku(), EventSystem_1.EventSystem.Emit(EventDe
     }
     static pku()
     {
-
         this.mku || (this.mku = ActorSystem_1.ActorSystem.Get(UE.TsTowerDefenseEventActor_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble));
         this.mku.Init(this.gku)
     }
     static sHu(e)
     {
-
         this.mku && this.mku.IsValid() && this.mku.Destroy(e);
         this.mku = void 0
     }
     static RotateTrap()
     {
-
         this.gku.Rotate()
     }
     static IsEnoughGoldToBuildTrap()
     {
-
         return ModelManager_1.ModelManager.TowerDefenseEventModel.IsEnoughGoldToBuildTrap(this.gku)
     }
     static async OccupyTrap()
     {
-
         var e, t, r;
         return !(!this.RaycastResult.IsCanBuild || !this.gku.IsInPreview() || ((t = this.RaycastResult.Grid)?.IsValid() ? !TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("ConstructTrap") || ((e = TowerDefenseEventEntityModel_1.TowerDefenseEventTrapModel.GetTrapModel(this.gku)).UpdateData(t.GetBuildingGridGuidString(); this.RaycastResult.Coords), (r = (t = await this.vku(e)) === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "占用陷阱失败，服务器请求失败", ["errorCode", t]), e.Release(), !r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "占用陷阱失败，网格无效"), 1)))
     }
     static async vku(e)
     {
-
         var t = Protocol_1.Aki.Protocol.Dfu.create();
         r = (t.v9n = e.ConfigId, Protocol_1.Aki.Protocol.jfu.create());
         r = (r.bPu = e.GridId; r.iPs = e.Coords.X; r.rPs = e.Coords.Y; r.Nfu = TowerDefenseEventUtility_1.TowerDefenseEventUtility.ConvertDegree2Direction(e.Degree); t.Vfu = r, await Net_1.Net.CallAsync(16486, t));
@@ -413,20 +356,17 @@ this.gku.PrefabPath]), !1) : (this.pku(), EventSystem_1.EventSystem.Emit(EventDe
     }
     static async UnOccupyTrap()
     {
-
         var e, t;
         return !!this.RaycastResult.IsCanRecycle && (this.RaycastResult.Grid?.IsValid() ? (e = this.RaycastResult.RaycastTarget.GetTapModel()) && e.IsValid() && (0, TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(e) ? !!TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("RecycleTrap") && ((t = (e = await this.Sku(e)) === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "占用陷阱失败，服务器请求失败", ["errorCode", e]), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "取消占用陷阱失败，陷阱数据无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "取消占用陷阱失败，网格无效"), !1))
     }
     static async Sku(e)
     {
-
         var t = Protocol_1.Aki.Protocol.kfu.create();
         e = (t.s5n = e.Uid, await Net_1.Net.CallAsync(20223, t));
         return e?.Q4n
     }
     static rPd()
     {
-
         var e = this.RaycastResult.RaycastTarget?.GetTapModel();
         t = e ? e.Uid : void 0;
         this.oPd !== t && (this.oPd = t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseRecycleRaycastNotify, e.DeconstructReturn)
@@ -448,15 +388,12 @@ TowerDefenseEventController.VCd = 0;
 TowerDefenseEventController.NCd = 0;
 TowerDefenseEventController.Ded = e =>
 {
-
     _a.EntityRedirectFilter.UpdateEntity(e)
 };
 TowerDefenseEventController.bJu = e =>
 {
-
     switch (_a.MId.Start(), e.aJu)
     {
-
         case "oJu":
             _a.rYc = 1;
             var t = e.oJu;

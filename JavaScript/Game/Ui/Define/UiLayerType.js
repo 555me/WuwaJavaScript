@@ -2,13 +2,11 @@
 var ELayerType;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SE_COVER_LOADING_VIEW_NODE_TYPE = exports.LOADING_VIEW_NODE_TYPE = exports.MOBILE_SWITCH_ALLOW_VIEW_TYPE = exports.MULTIPLE_VIEW_TYPE = exports.BLOCKCLICK_TYPE = exports.UIBLUR_TYPE = exports.IGNORE_MASK_TYPE = exports.NORMAL_PLOT_CONTAINER_TYPE = exports.PLOT_CONTAINER_TYPE = exports.NORMAL_CONTAINER_TYPE = exports.BATTLE_VIEW_UNIT_COUNT = exports.LOADING_LAYER_UNIT_COUNT = exports.TIP_LAYER_UNIT_COUNT = exports.LayerTypeEnumValues = exports.ELayerType = void 0,
     function (e)
     {
-
         e[e.HUD = 1] = "HUD";
         e[e.Normal = 2] = "Normal";
         e[e.Plot = 4] = "Plot";

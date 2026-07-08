@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AvignonStageItem = void 0;
@@ -17,17 +16,14 @@ ScrollingTipsController_1 = require("../../../../../ScrollingTips/ScrollingTipsC
 LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class AvignonStageItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xOe = 0;
         this.GSc = void 0;
         this.NSc = void 0;
         this.zAc = () =>
         {
-
             this.NSc = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(this.xOe);
             var e = this.NSc.GetTaskProgress();
             e = (this.GetText(4).SetText(e + "<size=-18>%</size>"); this.NSc.StageState);
@@ -36,23 +32,19 @@ class AvignonStageItem extends UiPanelBase_1.UiPanelBase
         };
         this.jYe = () =>
         {
-
             this.NSc && (this.NSc.IsUnlock ? UiManager_1.UiManager.OpenView("AvignonStageTaskView"; this.xOe) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.NSc.GetLockConditionText()))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UISprite], [6, UE.UITexture], [7, UE.UISprite], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.jYe]]
     }
     OnBeforeShow()
     {
-
         if (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zAc); this.xOe = this.OpenParam; this.GSc = ConfigManager_1.ConfigManager.AvignonConfig.GetStageConfigById(this.xOe); this.NSc = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(this.xOe); this.GSc)
         {
-
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3); this.GSc.Title);
             let e = this.GSc.Icon;
             0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && (e = this.GSc.FemaleIcon);
@@ -63,12 +55,10 @@ this.jYe]]
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zAc)
     }
     jSc()
     {
-
         var e = this.NSc.StageState;
         this.GetItem(1).SetUIActive(0 === e);
         this.zAc();

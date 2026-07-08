@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchGameplayModifierMgr = void 0;
@@ -9,10 +8,8 @@ const TimeUtil_1 = require("../../../../../../Common/TimeUtil");
 DropCatchGameplayBaseMgr_1 = require("./DropCatchGameplayBaseMgr");
 class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchGameplayBaseMgr
 {
-
     constructor()
     {
-
         super(...arguments);
         this.VKg = new Map;
         this.HKg = 0;
@@ -22,7 +19,6 @@ class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
     }
     Init()
     {
-
         this.VKg.clear();
         this.HKg = 0;
         this.jKg.clear();
@@ -30,11 +26,9 @@ class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
     }
     OnTick(i)
     {
-
         this.jKg.clear();
         for (var [e, s] of this.VKg)
         {
-
             this.$Kg.clear();
             let t = !1;
             for (var [r, o] of s) !o.Duration || o.Duration <= 0 || (o.Duration -= i, o.Duration <= 0 && (this.$Kg.add(r); t = !0));
@@ -45,14 +39,12 @@ class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
     }
     AddModifierToAttr(t, i, e, s)
     {
-
         let r = this.VKg.get(t);
         o = (r || (r = new Map; this.VKg.set(t, r)), s);
         o && (o *= TimeUtil_1.TimeUtil.InverseMillisecond);
         s = ++this.HKg;
         return r.set(s,
         {
-
             Type: i,
             Value: e,
             Duration: o
@@ -61,25 +53,21 @@ class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
     }
     RemoveModifierFromAttr(t, i)
     {
-
         var e = this.VKg.get(t);
         e && (e.delete(i); 0 === e.size && this.VKg.delete(t); this.KKg(t))
     }
     KKg(t)
     {
-
         var i = t.GetBaseValue();
         s = this.VKg.get(t);
         let r = i;
         if (s && 0 < s.size)
         {
-
             let t = void 0;
             i = 1;
             e = 0;
             for (const o of s.values()) switch (o.Type)
             {
-
                 case "Override":
                     t = o.Value;
                     break;
@@ -95,18 +83,15 @@ class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
     }
     AddSkillModifier(t, i)
     {
-
         this.WKg.set(t, i)
     }
     ClearAllSkillModifiers()
     {
-
         for (var [t, i] of this.WKg) this.RemoveModifierFromAttr(t, i);
         this.WKg.clear()
     }
     Destroy()
     {
-
         this.VKg.clear();
         this.jKg.clear();
         this.$Kg.clear()

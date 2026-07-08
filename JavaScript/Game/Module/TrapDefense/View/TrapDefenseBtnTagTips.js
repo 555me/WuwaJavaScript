@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseBtnTagTips = void 0;
@@ -10,22 +9,18 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class TrapDefenseBtnTagTips extends UiPanelBase_1.UiPanelBase
 {
-
     async Init(e)
     {
-
         await this.CreateByActorAsync(e.GetOwner())
     }
     OnBeforeCreate()
     {}
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync()
     }
     OnStart()
@@ -36,11 +31,9 @@ class TrapDefenseBtnTagTips extends UiPanelBase_1.UiPanelBase
     {}
     UpdateQuality(e)
     {
-
         var t = this.GetSprite(2);
         switch (e)
         {
-
             case 4:
                 this.O9u(1);
                 t.SetChangeColor(!0, t.changeColor);
@@ -56,10 +49,8 @@ class TrapDefenseBtnTagTips extends UiPanelBase_1.UiPanelBase
     }
     UpdateDescForBuffSelect(e)
     {
-
         switch (e)
         {
-
             case 4:
                 this.SetDesc("TrapDefense_BdBuffSelect_PurpleBuffToPool");
                 break;
@@ -72,16 +63,13 @@ class TrapDefenseBtnTagTips extends UiPanelBase_1.UiPanelBase
     }
     O9u(t)
     {
-
-[1, 0].forEach(e =>
+        [1, 0].forEach(e =>
         {
-
             this.GetItem(e)?.SetUIActive(e === t)
         })
     }
     SetDesc(e, ...t)
     {
-
         var s = this.GetText(3);
         LguiUtil_1.LguiUtil.SetLocalTextNew(s, e, ...t)
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -25,10 +24,8 @@ BLACKBOARD_KEY_SWIM_LOCATION = "SwimLocation";
 PROFILE_KEY = "TsTaskQuerySwimLocation";
 class TsTaskQuerySwimLocation extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Angle = 0;
         this.InnerDiameter = 0;
@@ -53,7 +50,6 @@ class TsTaskQuerySwimLocation extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsAngle = 0;
@@ -74,16 +70,13 @@ class TsTaskQuerySwimLocation extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsAngle = this.Angle; this.TsInnerDiameter = this.InnerDiameter; this.TsOuterDiameter = this.OuterDiameter; this.TsDebugMode = this.DebugMode; this.HaveRangeConfig = !1; this.RangeInited = !1; this.Center = Vector_1.Vector.Create(); this.Size = Vector_1.Vector.Create(); this.Rotator = Rotator_1.Rotator.Create(); this.TargetVector = Vector_1.Vector.Create(); this.VectorCache = Vector_1.Vector.Create(); this.VectorCache2 = Vector_1.Vector.Create())
     }
     ReceiveExecuteAI(t, i)
     {
-
         var s = t.AiController;
         if (s)
         {
-
             this.InitTsVariables();
             this.InitTraceElement();
             var h;
@@ -91,7 +84,6 @@ class TsTaskQuerySwimLocation extends TsTaskAbortImmediatelyBase_1.default
             const e = s.CreatureData;
             if (this.HaveRangeConfig = this.InitRange(e), !this.InitZ)
             {
-
                 const e = s.CreatureData;
                 this.InitZ = e.GetInitLocation().Z ?? s.ActorLocationProxy.Z
             }
@@ -105,10 +97,8 @@ t.GetClass().GetName()]);
     }
     InitRange(t)
     {
-
         if (!this.RangeInited)
         {
-
             var i = t.GetPbEntityInitData().ComponentsData;
             i = (0, IComponent_1.getComponent)(i, "AnimalComponent");
             if (!i || void 0 === i.MoveRange) return !1;
@@ -129,7 +119,6 @@ t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
     }
     InitCenter(t, i)
     {
-
         this.Center || (this.Center = Vector_1.Vector.Create());
         this.Center.X = t?.Pos.X ?? 0;
         this.Center.X += i.Center.X ?? 0;
@@ -140,7 +129,6 @@ t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
     }
     InitSize(t, i)
     {
-
         this.Size || (this.Size = Vector_1.Vector.Create());
         this.Size.X = i.Size.X ?? 0;
         this.Size.X *= t?.Scale?.X ?? 1;
@@ -151,7 +139,6 @@ t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
     }
     InitRotator(t, i)
     {
-
         this.Rotator || (this.Rotator = Rotator_1.Rotator.Create());
         this.Rotator.Pitch = i.Rotator?.Y ?? 0;
         this.Rotator.Pitch += t?.Rot?.Y ?? 0;
@@ -162,36 +149,30 @@ t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
     }
     static RandomPointInBoxRange2D(t, i, s)
     {
-
         var t = MathUtils_1.MathUtils.GetRandomRange(-t, t);
         i = MathUtils_1.MathUtils.GetRandomRange(-i, i);
         s = s * MathUtils_1.MathUtils.DegToRad;
         h = Math.cos(s);
         s = Math.sin(s);
         return {
-
             X: t * h - i * s,
             Y: t * s + i * h
         }
     }
     static RandomPointInFanRing(t, i, s, h)
     {
-
         return h < s || i < t || t < 0 ?
         {
-
             X: 0,
             Y: 0
         } : (t = MathUtils_1.MathUtils.GetRandomRange(t * t, i * i); i = MathUtils_1.MathUtils.GetRandomRange(s, h),
         {
-
             X: (s = Math.sqrt(t)) * Math.cos(i),
             Y: s * Math.sin(i)
         })
     }
     IsInBoxRange2D(t)
     {
-
         this.VectorCache2.DeepCopy(t);
         this.VectorCache2.SubtractionEqual(this.Center);
         var t = this.VectorCache2.X;
@@ -205,7 +186,6 @@ t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
     }
     InitTraceElement()
     {
-
         this.TraceElement || (this.TraceElement = UE.NewObject(UE.TraceLineElement.StaticClass()); this.TraceElement.bIsSingle = !0; this.TraceElement.bIgnoreSelf = !0; this.TraceElement.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water); this.TraceElement.SetDrawDebugTrace(this.TsDebugMode ? 2 : 0), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.TraceElement, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.TraceElement, ColorUtils_1.ColorUtils.LinearRed));
         this.ShallowTraceElement || (this.ShallowTraceElement = UE.NewObject(UE.TraceBoxElement.StaticClass()); this.ShallowTraceElement.bIsSingle = !1; this.ShallowTraceElement.bIgnoreSelf = !0; this.ShallowTraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic); this.ShallowTraceElement.SetDrawDebugTrace(this.TsDebugMode ? 2 : 0), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.ShallowTraceElement, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.ShallowTraceElement, ColorUtils_1.ColorUtils.LinearRed));
         this.TraceElement.WorldContextObject = this.GetWorld();
@@ -213,32 +193,26 @@ t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
     }
     CheckInWater(t)
     {
-
         return this.VectorCache.DeepCopy(t);
         this.VectorCache.Z = t.Z + DISTANCE_FROM_WATER_SURFACE, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.TraceElement; this.VectorCache), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.TraceElement, t), !!TraceElementCommon_1.TraceElementCommon.LineTrace(this.TraceElement, PROFILE_KEY)
     }
     CheckReachable(t, i)
     {
-
         var s = RenderConfig_1.RenderConfig.WaterCollisionProfileName;
         t = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.ShallowTraceElement, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.ShallowTraceElement, i), TraceElementCommon_1.TraceElementCommon.BoxTrace(this.ShallowTraceElement, PROFILE_KEY));
         if (t && this.ShallowTraceElement.HitResult.bBlockingHit)
         {
-
             var h = this.ShallowTraceElement.HitResult.Actors;
             e = this.ShallowTraceElement.HitResult.Components;
             o = this.ShallowTraceElement.HitResult.ItemArray;
             for (let t = 0; t < h.Num(); t++)
             {
-
                 var r = h.Get(t);
                 if (void 0 !== r)
                 {
-
                     r = e.Get(t);
                     if (r)
                     {
-
                         var a = o.Get(t);
                         if (!s.op_Equality(UE.KuroCollisionLibrary.GetCollisionProfileName(r, a))) return !1
                     }
@@ -249,12 +223,10 @@ t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
     }
     DebugDraw(t, i)
     {
-
         GlobalData_1.GlobalData.IsPlayInEditor && this.TsDebugMode && UE.KismetSystemLibrary.D_DrawDebugSphere(this, t.ToUeVector(), 30, 10, i, 1.5)
     }
     DebugDrawRange()
     {
-
         GlobalData_1.GlobalData.IsPlayInEditor && this.TsDebugMode && this.HaveRangeConfig && UE.KismetSystemLibrary.D_DrawDebugBox(this; this.Center.ToUeVector(); this.Size.ToUeVector(), ColorUtils_1.ColorUtils.LinearGreen; this.Rotator.ToUeRotator(), 1.5)
     }
 }

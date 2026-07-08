@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldMapFishingCageTipListItem = void 0;
@@ -13,27 +12,22 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 WorldMapSecondaryTipListItem_1 = require("../Common/TipList/WorldMapSecondaryTipListItem");
 class WorldMapFishingCageTipListItem extends WorldMapSecondaryTipListItem_1.WorldMapSecondaryTipListItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TDe = void 0;
         this.Cfe = 0
     }
     Refresh(i, e, t)
     {
-
         0 === i.TipItemType ? this.xn_(i) : 1 === i.TipItemType && this.Rn_(i)
     }
     OnBeforeHide()
     {
-
         this.cG()
     }
     xn_(i)
     {
-
         var e = i.RelativeId;
         t = ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Fishing_MarkText5");
         this.GetNameTxt().SetText(t);
@@ -43,7 +37,6 @@ class WorldMapFishingCageTipListItem extends WorldMapSecondaryTipListItem_1.Worl
     }
     Rn_(i)
     {
-
         var i = i.RelativeId;
         i = ModelManager_1.ModelManager.FishingModel.GetShipCageCapacityInfoTuple(i);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Fishing_MarkText1");
@@ -53,23 +46,19 @@ class WorldMapFishingCageTipListItem extends WorldMapSecondaryTipListItem_1.Worl
     }
     wn_(i)
     {
-
         this.cG();
         var e = TimeUtil_1.TimeUtil.InverseMillisecond;
         this.TDe = TimerSystem_1.RealTimeTimerSystem.Forever(() =>
         {
-
             this.Un_(i)
         }, e)
     }
     Un_(i)
     {
-
         this.Pn_(i)
     }
     Pn_(i)
     {
-
         var e;
         i = i.RelativeId;
         i = ModelManager_1.ModelManager.FishingModel.GetShipCageCapacityInfoTuple(i);
@@ -77,7 +66,6 @@ class WorldMapFishingCageTipListItem extends WorldMapSecondaryTipListItem_1.Worl
     }
     cG()
     {
-
         this.TDe && TimerSystem_1.RealTimeTimerSystem.Has(this.TDe) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
 }

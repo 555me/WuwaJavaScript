@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DreamLinkRewardViewLimit = void 0;
@@ -34,10 +33,8 @@ DreamLinkRewardLimitTimeItem_1 = require("./SubView/DreamLinkRewardLimitTimeItem
 DreamLinkRewardSpecialItem_1 = require("./SubView/DreamLinkRewardSpecialItem");
 class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.boh = void 0;
         this.Ntl = !0;
@@ -54,41 +51,34 @@ class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase
         this.Ngl = void 0;
         this.TTi = () =>
         {
-
             this.Mcl(this.Cua);
             this.v4e(this.Cua);
             this.pcl.Refresh()
         };
         this.jdi = (e, i) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.Wdi = e =>
         {
-
             this.v4e(e)
         };
         this.yqe = e =>
         {
-
             var [e, i] = this.boh.GetTypeInfoByTabId(e + 1);
             return new CommonTabData_1.CommonTabData(i, new CommonTabTitleData_1.CommonTabTitleData(e))
         };
         this.VOe = () =>
         {
-
             return new DreamLinkRewardLimitTimeItem_1.DreamLinkRewardLimitTimeItem
         };
         this.Vtl = () =>
         {
-
             var e;
             this.Ntl && ((e = this.boh.GetLimitTimeEndTime()) - TimeUtil_1.TimeUtil.GetServerTime() < 0 ? (this.Ntl = !1, ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()) : (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e; this.Ftl); this.GetText(2).SetText(e)))
         };
         this.Fgl = () =>
         {
-
             var e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("WeaponRoot"), 1);
             e = (this.Ngl = new DreamLinkWeaponModelHandle_1.DreamLinkWeaponModelHandle(e), CommonParamById_1.configCommonParamById.GetIntConfig("DreamLinkModelRotateTime"));
             this.Ngl.SetRotateParam(e);
@@ -97,18 +87,15 @@ class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.boh = DreamLinkController_1.DreamLinkController.GetCurrentActivityData();
         var e = [];
         i = (this.qoh = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.VOe), new CommonTabComponentData_1.CommonTabComponentData(this.jdi; this.Wdi; this.yqe));
         i = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), i, () =>
         {
-
             this.CloseMe()
         }); this.ICi());
         i = (e.push(this.Ivt.RefreshTabItemAsync(i)); this.boh.GetLimitTimeRewardListByTabId(5));
@@ -120,7 +107,6 @@ class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase
     }
     OnStart()
     {
-
         this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
         var e = this.boh.GetPreviewWeaponId();
         i = new WeaponTrialData_1.WeaponTrialData;
@@ -131,28 +117,23 @@ class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DreamLinkLimitRewardRefresh; this.TTi)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DreamLinkLimitRewardRefresh; this.TTi)
     }
     OnTick(e)
     {
-
         this.Vtl();
         this.Ngl?.Tick(e)
     }
     OnHandleLoadScene()
     {
-
-        this.AHt = ModelManager_1.ModelManager.CameraModel.CurrentCameraActor;
+        this.AHt = ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor;
         this.vcl = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DoorCamera"), 1), ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.vcl, "DreamLinkRewardViewLimit.OpenAndStartSequence");
         for (const t of [UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Weapon1"), 1), UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Weapon2"), 1)])
         {
-
             var e = t.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass());
             e.SetTickableWhenPaused(!0);
             e.SetForcedLOD(1)
@@ -162,7 +143,6 @@ class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase
     }
     OnBeforeDestroy()
     {
-
         ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.AHt, "DreamLinkRewardViewLimit.OnBeforeDestroy");
         this.AHt = void 0;
         this.vcl = void 0;
@@ -173,28 +153,23 @@ class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase
     }
     ICi()
     {
-
         return this.Ivt.CreateTabItemDataByLength(this.boh.GetLimitTimeRewardTypeLength())
     }
     Mcl(e)
     {
-
         var i = e + 1;
         this.Ivt.GetTabItemByIndex(e).SetRedDotState(this.boh.CheckHasLimitTimeTabReward(i))
     }
     async v4e(e)
     {
-
         this.Cua = e;
         e = this.boh.GetLimitTimeRewardListByTabId(e + 1);
         await this.qoh.RefreshByDataAsync(e, !0)
     }
     PlaySceneLevelSequence(e, r)
     {
-
         this.$pt && (this.$pt.Stop(); this.$pt = void 0), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LevelSequence; e =>
         {
-
             var i, t;
             ObjectUtils_1.ObjectUtils.IsValid(e) && ((i = ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0)).SetSequence(e), (t = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !1; t.bPauseAtEnd = !0; i.PlaybackSettings = t; i.SetTickableWhenPaused(!0), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(e, !0); this.b2t = i; this.$pt = i.SequencePlayer; this.b2t.bOverrideInstanceData = !0; t = this.b2t.DefaultInstanceData; e = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(RenderModuleController_1.RenderModuleController.GetKuroCurrentUiSceneTransform()); t.TransformOrigin = e; this.$pt.PlayTo(new UE.MovieSceneSequencePlaybackParams(this.$pt.GetEndTime().Time, 0, "A", 2, 0)), r?.())
         }, 100; this.MemoryTag)

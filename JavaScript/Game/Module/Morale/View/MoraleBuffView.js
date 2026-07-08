@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleBuffView = void 0;
@@ -20,10 +19,8 @@ MoraleLvInfoItem_1 = require("./MoraleLvInfoItem");
 MoraleUnbreakableLvInfoItem_1 = require("./MoraleUnbreakableLvInfoItem");
 class MoraleBuffView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.PopupCaption = void 0;
@@ -37,42 +34,35 @@ class MoraleBuffView extends UiViewBase_1.UiViewBase
         this.RoleAttrAddPanel = void 0;
         this.UJ1 = () =>
         {
-
             this.RoleAttrAddPanel.SetActive(!0)
         };
         this.Os_ = e =>
         {
-
             this.DJ1(e);
             this.BuffInfoPanel.UpdateData(e);
             this.BuffItemList.forEach(e =>
             {
-
                 e.UpdateToggleState()
             })
         };
         this.V2i = () =>
         {
-
             this.CloseMe()
         };
         this.Zdu = () =>
         {
-
             ModelManager_1.ModelManager.MoraleModel.ClearNewActiveAreaBuff();
             this.UpdateAreaBuffRedDot()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIArtText], [8, UE.UIArtText], [9, UE.UIButtonComponent], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIScrollViewWithScrollbarComponent], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIText], [17, UE.UIItem]];
         this.BtnBindInfo = [[9;
 this.UJ1]]
     }
     Es_()
     {
-
         this.BuffDataList = ModelManager_1.ModelManager.MoraleModel.BuffList;
         var e = this.BuffDataList.find(e => e.Id === this.OpenParam?.BuffId);
         this.SelectBuff = e ?? ModelManager_1.ModelManager.MoraleModel.GetStageBuffData();
@@ -81,7 +71,6 @@ this.OpenParam])
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_(), await super.OnBeforeStartAsync();
         this.GetItem(5).SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
@@ -98,7 +87,6 @@ this.OpenParam])
     }
     async BJ1()
     {
-
         const s = [];
         var e = ModelManager_1.ModelManager.MoraleModel.BuffList;
         const a = this.GetItem(4);
@@ -106,7 +94,6 @@ this.OpenParam])
         h = this.GetItem(6);
         e.forEach((e, t) =>
         {
-
             var t = t % 2 == 0 ? h : r;
             t = LguiUtil_1.LguiUtil.CopyItem(t, a);
             i = new MoraleBuffItem_1.MoraleBuffItem;
@@ -121,26 +108,21 @@ this.OpenParam])
     {}
     OnBeforeShow()
     {
-
         this.Slo();
         const e = this.GetScrollViewWithScrollbar(13);
         e.OnLateUpdate.Bind(() =>
         {
-
             TimerSystem_1.TimerSystem.Next(this.UpdateProgressAndJump.bind(this)), e?.OnLateUpdate.Unbind()
         })
     }
     UpdateProgressAndJump()
     {
-
         this.IsDestroyOrDestroying || (this.UpdateLvProgress(); this.UpdateScrollJumpPos())
     }
     Slo()
     {
-
         this.BuffItemList.forEach(e =>
         {
-
             e.UpdateData()
         });
         this.SelectBuff && this.BuffInfoPanel.UpdateData(this.SelectBuff);
@@ -156,28 +138,23 @@ this.OpenParam])
     }
     UpdateScrollJumpPos()
     {
-
         var e, t, i;
         this.SelectBuff && (e = Math.max(0; this.SelectBuff.Index - 2); e = this.BuffItemList[e]) && (t = this.GetScrollViewWithScrollbar(13); i = (0, puerts_1.$ref)(new UE.Vector2D(t.ContentUIItem.RelativeLocation)), t.ScrollToLeft(i; e.GetRootItem()))
     }
     DJ1(e)
     {
-
         this.SelectBuff = e;
         this.OJ1()
     }
     OJ1()
     {
-
         this.BuffDataList.forEach(e =>
         {
-
             e.SetSelectState(e.Id === this.SelectBuff?.Id)
         })
     }
     UpdateLvProgress(e, t)
     {
-
         var i, s, a, r;
         h = this.GetSprite(2);
         o = h?.GetWidth() ?? 0;
@@ -185,7 +162,6 @@ this.OpenParam])
     }
     GetLvProgress(e)
     {
-
         var t = 2 * this.BuffItemList.length - 1;
         i = ModelManager_1.ModelManager.MoraleModel.GetStageBuffDataByLv(e);
         s = Math.max(i.StartStageLv - 1, 0);
@@ -197,7 +173,6 @@ this.OpenParam])
     }
     UpdateExpAddDesc()
     {
-
         var e = this.GetText(16);
         t = ModelManager_1.ModelManager.MoraleBattleModel.GetExpRatio();
         i = t / 100;
@@ -206,7 +181,6 @@ this.OpenParam])
     }
     UpdateAreaBuffRedDot()
     {
-
         var e = ModelManager_1.ModelManager.MoraleModel.RedDotAreaBuff();
         this.GetItem(17)?.SetUIActive(e)
     }

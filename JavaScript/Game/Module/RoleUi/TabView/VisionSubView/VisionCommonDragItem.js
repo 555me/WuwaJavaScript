@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionCommonDragItem = void 0;
@@ -26,10 +25,8 @@ MOVEPARENTDELAYTIME = 1;
 HEIGHTCANVASSORT = 100;
 class VisionCommonDragItem
 {
-
     constructor(t, i, s, e)
     {
-
         this.CeaseAnimationPromise = void 0;
         this.YCo = void 0;
         this.Xy = -1;
@@ -83,17 +80,14 @@ class VisionCommonDragItem
         this.Ggo = !1;
         this.Ngo = t =>
         {
-
             ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCanDrag() && !this.Sgo && (ModelManager_1.ModelManager.PhantomBattleModel.SetCurrentDragIndex(this.Xy); this.lgo = !1; this.Uqe = 0; this.ugo = !1; this._go = !1; this.hgo = void 0; this.cgo = !1; this.Gyt = TickSystem_1.TickSystem.Add(() =>
             {
-
                 this.Ogo();
                 this.Uqe += Time_1.Time.DeltaTime
             }, "DragTick", 0, !0, void 0, !0).Id; this.$8i) && this.JCo?.(this.GetCurrentIndex())
         };
         this.kgo = t =>
         {
-
             var i;
             this.Fgo();
             this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["OnPointUp";
@@ -102,27 +96,22 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
         };
         this.Agt = t =>
         {
-
             this.Ggo || ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && this.$8i && (this.hgo = t; this.Uqe < CLICKTIME || this.TickCheckDrag())
         };
         this.Pgt = t =>
         {
-
             this.Ggo || ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && (this.$8i ? (this.Mgo = []; this._go = !0; this.cgo = !0) : ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex())
         };
         this.Kgo = t =>
         {
-
             this.Ggo || this.$8i && (this._go && (this.Uqe < CLICKTIME ? this.jgo() : this.xgo || this.ago?.(this; this.Mgo; this.xgo); this._go = !1); this.xgo) && (this.xgo = !1; this.Ego = !1; this.ego?.(this.GetCurrentIndex(); this.$8i))
         };
         this.K3t = t =>
         {
-
             "Cease" === t && (this.CeaseAnimationPromise.SetResult(!0); this.sgo?.(this.GetCurrentIndex()))
         };
         this.TickDoCeaseAnimation = async t =>
         {
-
             var i = await ControllerHolder_1.ControllerHolder.PhantomBattleController.GetProgressCurveValue(t; this.bgo.X; this.wgo.X);
             t = await ControllerHolder_1.ControllerHolder.PhantomBattleController.GetProgressCurveValue(t; this.bgo.Y; this.wgo.Y);
             this.Bgo && this.qgo && this.Ugo.SetLGUISpaceAbsolutePosition(new UE.Vector(i, t, 0))
@@ -140,17 +129,14 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     GetNormalParent()
     {
-
         return this.Dgo
     }
     SetActive(t)
     {
-
         this.YCo?.RootUIComp.SetUIActive(t)
     }
     SetScrollViewItem(t)
     {
-
         var i = t.GetLGUISpaceAbsolutePositionByPivot(new Vector2D_1.Vector2D(.5, .5).ToUeVector2D());
         s = t.Width / 2;
         e = i.X - s;
@@ -162,39 +148,32 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     Refresh(t, i)
     {
-
         this.$8i = t;
         this.Ggo = i
     }
     StartClickCheckTimer()
     {
-
         this.Vgo();
         this.mgo = TickSystem_1.TickSystem.Add(() =>
         {
-
             0 === this.Qgo() && (this.kgo(void 0); this.Vgo())
         }, "DragTick", 0, !0, void 0, !0).Id
     }
     GetAnimationTargetPos()
     {
-
         return this.Tgo
     }
     SetDragItemHierarchyMax()
     {
-
         this.Ugo.SetAsLastHierarchy();
         this.fLt.SetSortOrder(HEIGHTCANVASSORT + 1, !0)
     }
     GetCurrentData()
     {
-
         return this.$8i
     }
     CacheStartDragPosition()
     {
-
         var t = this.YCo.RootUIComp.GetLGUISpaceAbsolutePosition();
         i = this.YCo.RootUIComp.GetLGUISpaceAbsolutePosition();
         this.Igo = new Vector2D_1.Vector2D(i.X, i.Y);
@@ -202,7 +181,6 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     Xgo()
     {
-
         this.YCo.RootUIComp.SetAnchorAlign(4, 4);
         var t = new UE.Vector(1, 1, 1);
         this.YCo.RootUIComp.SetUIItemScale(t);
@@ -213,7 +191,6 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     StartDragState()
     {
-
         this.CacheStartDragPosition();
         this.Sgo = !0;
         this.xgo = !1;
@@ -226,7 +203,6 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     ResetPosition()
     {
-
         this.SPe.StopSequenceByKey("Drag", !1, !0);
         this.Ego && this.$go();
         this.Ego = !1;
@@ -236,118 +212,95 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     {}
     SetToNormalParent()
     {
-
         this.SetToTargetParentAndSetStretch(this.Lgo)
     }
     SetDragSuccessCallBack(t)
     {
-
         this.ago = t
     }
     SetMoveToScrollViewCallBack(t)
     {
-
         this.tgo = t
     }
     SetRemoveFromScrollViewCallBack(t)
     {
-
         this.igo = t
     }
     SetEndDragWhenOnScrollViewCallBack(t)
     {
-
         this.ego = t
     }
     SetOnUnOverlayCallBack(t)
     {
-
         this.ZCo = t
     }
     SetOnOverlayCallBack(t)
     {
-
         this.zCo = t
     }
     SetPointerDownCallBack(t)
     {
-
         this.JCo = t
     }
     SetOnDragAnimationStartFunction(t)
     {
-
         this.ngo = t
     }
     SetOnDragAnimationEndFunction(t)
     {
-
         this.sgo = t
     }
     SetOnClickCallBack(t)
     {
-
         this.Tbt = t
     }
     SetOnClickFailCallBack(t)
     {
-
         this.ogo = t
     }
     SetOnBeginDragCall(t)
     {
-
         this.rgo = t
     }
     SetDragCheckItem(t)
     {
-
         this.Cgo = t
     }
     GetCurrentIndex()
     {
-
         return this.Xy
     }
     TickCheckDrag()
     {
-
         this.ygo <= MOVEPARENTDELAYTIME ? this.ygo++ : (this.SetItemToPointerPosition(); this.Ygo())
     }
     ClearStayingItem()
     {
-
         this.Mgo = []
     }
     GetStayingItem()
     {
-
         return this.Mgo
     }
     SetItemToPointerPosition()
     {
-
         var t, i, s;
         this.Sgo && (s = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0), (s = Vector2D_1.Vector2D.Create(s.X, s.Y)).FromUeVector2D(UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(s.ToUeVector2D(!0))); i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetX() * ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetXDir(); t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetY() * ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetYDir(); i = s.X + i; s = s.Y + t; this.dgo.X === i && this.dgo.Y === s || (this.dgo.X = i; this.dgo.Y = s; this.YCo.RootUIComp.SetLGUISpaceAbsolutePosition(new UE.Vector(i, s, 0))))
     }
     Vgo()
     {
-
         this.mgo !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.mgo); this.mgo = TickSystem_1.TickSystem.InvalidId)
     }
     CheckAndGetCurrentClickState()
     {
-
         return this.lgo
     }
     Fgo()
     {
-
         this.Gyt !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Gyt); this.Gyt = TickSystem_1.TickSystem.InvalidId)
     }
     Qgo()
     {
-
         var t = LguiEventSystemManager_1.LguiEventSystemManager.IsPressComponentIsValid(0);
         i = LguiEventSystemManager_1.LguiEventSystemManager.IsPressComponentIsValid(1);
         let s = 0;
@@ -355,74 +308,60 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     DoCeaseSequence()
     {
-
         this.Ego = !1;
         this.CeaseAnimationPromise = new CustomPromise_1.CustomPromise;
         this.SPe.PlayLevelSequenceByName("Cease")
     }
     GetCeaseAnimationPromise()
     {
-
         return this.CeaseAnimationPromise
     }
     $go()
     {
-
         this.Ego && (this.SPe.PlayLevelSequenceByName("Fail"); this.sgo?.(this.GetCurrentIndex()))
     }
     Jgo()
     {
-
         this.Ggo || (this.TickCheckDrag(); this.SPe.PlayLevelSequenceByName("Drag"); this.Ego = !0; this.ngo?.(this.GetCurrentIndex()))
     }
     Ogo()
     {
-
         2 <= this.Qgo() || 0 === this.Qgo() ? this.Fgo() : this.Uqe >= CLICKTIME && (this.Fgo(); this.$8i) && (this.ugo || (this.Jgo(); this.ugo = !0); this.rgo && this.rgo(this.Xy); this.hgo) && this.Agt(this.hgo)
     }
     jgo(t = !1)
     {
-
         return t || this.Wgo() ? (this.Tbt?.(this.Xy); this.L6e = TimeUtil_1.TimeUtil.GetServerTime(); this.lgo = !0) : (this.lgo = !1; this.ogo?.(this.Xy), !1)
     }
     Hgo()
     {
-
         return !!Info_1.Info.IsInGamepad() || TimeUtil_1.TimeUtil.GetServerTime() - this.L6e > CLICKCALLGAP
     }
     Wgo()
     {
-
         return this.Uqe < CLICKTIME && this.Hgo()
     }
     Ygo()
     {
-
         const i = new Array;
         this.Cgo?.forEach(t =>
         {
-
             t.CheckIfSelfItem(this.Xy) || t.CheckOverlap(this.zgo(); this.Zgo()) && i.push(t)
         });
         this.Mgo.forEach(t =>
         {
-
             i.includes(t) || t.e0o()
         }), i.forEach(t =>
         {
-
             this.Mgo.includes(t) || t.t0o()
         });
         this.Mgo = i, 0 !== this.Ago.X && (this.CheckOverlap(this.Ago; this.Pgo) ? this.xgo || (this.tgo?.(this.GetCurrentIndex()); this.xgo = !0) : this.xgo && (this.igo?.(this.GetCurrentIndex()); this.xgo = !1))
     }
     CheckIfSelfItem(t)
     {
-
         return t === this.Xy
     }
     CheckOverlap(t, i)
     {
-
         var s = t.X;
         t = t.Y;
         e = i.X;
@@ -435,7 +374,6 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     zgo()
     {
-
         var t = this.YCo.RootUIComp;
         i = this.ggo / 2;
         s = t.GetLGUISpaceCenterAbsolutePosition().X - i;
@@ -446,7 +384,6 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     Zgo()
     {
-
         var t = this.YCo.RootUIComp;
         i = this.fgo / 2;
         s = t.GetLGUISpaceCenterAbsolutePosition().Y - i;
@@ -457,23 +394,19 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     e0o()
     {
-
         this.ZCo?.(this.GetCurrentIndex())
     }
     t0o()
     {
-
         this.zCo?.(this.GetCurrentIndex())
     }
     GetMiddlePosition()
     {
-
         return [this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().X;
 this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().Y]
     }
     static GetOverlapIndex(t, i)
     {
-
         var s = i.length;
         t = t.GetMiddlePosition();
         let e = i[0].GetCurrentIndex();
@@ -483,7 +416,6 @@ this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().Y]
         let o = Math.abs(r - h[0] * h[0]) + Math.abs(a - h[1] * h[1]);
         for (let t = 0; t < s; t++)
         {
-
             var h = i[t].GetMiddlePosition();
             n = Math.abs(r - h[0] * h[0]) + Math.abs(a - h[1] * h[1]);
             o > n && (o = n; e = i[t].GetCurrentIndex())
@@ -492,7 +424,6 @@ this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().Y]
     }
     SetDragComponentToTargetPositionParam(t)
     {
-
         this.Bgo = !0;
         this.wgo.X = t.X;
         this.wgo.Y = t.Y;
@@ -502,7 +433,6 @@ this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().Y]
     }
     SetMovingState(t)
     {
-
         this.qgo = t
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSetAlertValueTypeHelper = void 0;
@@ -12,13 +11,10 @@ FbMaxAlertValue_1 = require("./FbMaxAlertValue");
 FbMinAlertValue_1 = require("./FbMinAlertValue");
 class UnionSetAlertValueTypeHelper
 {
-
     static GetUnionSetAlertValueTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionSetAlertValueType.AddOrSubAlertValue:
                 return new fb_action_1.AddOrSubAlertValue;
             case fb_action_1.UnionSetAlertValueType.CustomAlertValue:
@@ -33,10 +29,8 @@ class UnionSetAlertValueTypeHelper
     }
     static ReadUnionSetAlertValueType(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionSetAlertValueType.AddOrSubAlertValue:
                 return FbAddOrSubAlertValue_1.FbAddOrSubAlertValue.Create(t);
             case fb_action_1.UnionSetAlertValueType.CustomAlertValue:

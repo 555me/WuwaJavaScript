@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TipsWeaponItem = void 0;
@@ -14,27 +13,22 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 UiComponentUtil_1 = require("../../Util/UiComponentUtil");
 class TipsWeaponItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tqt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[8, UE.UIText], [0, UE.UIText], [7, UE.UIText], [1, UE.UIText], [3, UE.UIItem], [2, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.tqt = [];
         var i = [];
         t = this.GetItem(3).GetAttachUIChildren();
         for (let e = 0; e < t.Num(); e++)
         {
-
             var a = t.Get(e);
             r = new StarItem_1.StarItem;
             i.push(r.CreateThenShowByActorAsync(a.GetOwner()));
@@ -44,7 +38,6 @@ class TipsWeaponItem extends UiPanelBase_1.UiPanelBase
     }
     UpdateItem(e, i, t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "WeaponResonanceItemLevelText", i);
         var a = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(e.ResonId, i);
         t = (this.GetText(8).SetText(t), a && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), a.Name), ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(e, i));

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerFightFinishItem = void 0;
@@ -10,21 +9,17 @@ Log_1 = require("../../../../Core/Common/Log");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class ShipTowerFightFinishItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText]]
     }
     Refresh(i)
     {
-
         var t = (this.fGt = i).ScoreA + i.ScoreB;
         this.GetText(0).SetText(t.toString());
         this.GetText(1).SetText(i.ScoreA.toString());

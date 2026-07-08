@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseRoundTips = void 0;
@@ -13,22 +12,18 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class TrapDefenseRoundTips extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.TDe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UIItem], [2, UE.UIText]]
     }
     OnStart()
     {
-
         this.Data = this.OpenParam;
         this.GetArtText(0)?.SetText(this.Data.Round.toString());
         var e = ModelManager_1.ModelManager.TrapDefenseModel.GetCurrentBatchData();
@@ -38,24 +33,20 @@ class TrapDefenseRoundTips extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         var e = this.Data?.Callback;
         e && e();
         this.cG()
     }
     tGo()
     {
-
         this.TDe = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.TDe = void 0;
             this.CloseMe()
         }, 3e3)
     }
     cG()
     {
-
         this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
 }

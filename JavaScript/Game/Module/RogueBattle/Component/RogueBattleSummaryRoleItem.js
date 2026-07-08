@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleSummaryRoleItem = void 0;
@@ -16,21 +15,17 @@ GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 RogueBattleMapRoleListGrid_1 = require("./RogueBattleMapRoleListGrid");
 class RogueBattleSummaryRoleItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Spt = void 0;
         this.AttributeItemList = [];
         this.I2i = () =>
         {
-
             return new RogueBattleMapRoleListGrid_1.RogueBattleMapRoleLayoutGrid
         };
         this.zb1 = () =>
         {
-
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems()[0];
             e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.GetConfigId);
             UiManager_1.UiManager.OpenView("RoleAttributeDetailView"; e.GetShowAttrList())
@@ -38,20 +33,17 @@ class RogueBattleSummaryRoleItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIScrollViewWithScrollbarComponent], [6, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.zb1]]
     }
     OnStart()
     {
-
         this.Spt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5); this.I2i);
         this.Uho()
     }
     OnBeforeShow()
     {
-
         this.UpdateAttribute();
         this.Jb1()
     }
@@ -59,22 +51,18 @@ this.zb1]]
     {}
     OnBeforeDestroy()
     {
-
         this.Spt = void 0;
         for (const e of this.AttributeItemList) e.Destroy();
         this.AttributeItemList = []
     }
     Jb1()
     {
-
         var t = [];
         i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
         r = [i[0].GetConfigId];
         for (let e = 1; e < i.length; e++)
         {
-
             var a = {
-
                 ConfigId: i[e].GetConfigId,
                 IsGain: !0,
                 NeedLevel: !1
@@ -86,7 +74,6 @@ this.zb1]]
     }
     Uho()
     {
-
         var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6");
         i = this.GetItem(1);
         r = this.GetItem(2);
@@ -95,7 +82,6 @@ this.zb1]]
         for (let e = 0; e < o;
             ++e)
         {
-
             a = 0 === e ? r : LguiUtil_1.LguiUtil.CopyItem(r, i);
             var s = t[e];
             l = new AttributeItem_1.AttributeItem;
@@ -105,14 +91,12 @@ this.zb1]]
     }
     UpdateAttribute()
     {
-
         var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6");
         e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems()[0];
         i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.GetConfigId);
         for (let e = 0; e < this.AttributeItemList.length;
             ++e)
         {
-
             var r = this.AttributeItemList[e];
             a = t[e];
             a = i.GetShowAttributeValueById(a);

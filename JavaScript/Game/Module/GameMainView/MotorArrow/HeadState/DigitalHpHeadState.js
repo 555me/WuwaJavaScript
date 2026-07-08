@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DigitalHpHeadStateHeadState = void 0;
@@ -22,10 +21,8 @@ SCROLL_DURATION = 500;
 DEFAULT_SCALE = 2.5;
 class DigitalHpHeadStateHeadState extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ZAg = -1;
         this.eDg = -1;
@@ -40,12 +37,10 @@ class DigitalHpHeadStateHeadState extends UiPanelBase_1.UiPanelBase
     }
     GetResourceId()
     {
-
         return "UiItem_BattleHpMonster"
     }
     CreateHeadStateView(t, i)
     {
-
         var e = this.GetResourceId();
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         this.DividerCount = Math.max(MIN_CELL_COUNT, Math.ceil(i.Shield / DAMAGEABSORPTION_PERCELL));
@@ -56,18 +51,15 @@ class DigitalHpHeadStateHeadState extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UIArtText], [3, UE.UIItem], [4, UE.UISprite], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.RootItem.SetUIItemScale(new UE.Vector(DEFAULT_SCALE, DEFAULT_SCALE, DEFAULT_SCALE))
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.HpText = this.GetArtText(2);
         this.ShieldBarLine = this.GetItem(3);
@@ -79,25 +71,20 @@ class DigitalHpHeadStateHeadState extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-
         this.SequencePlayer.PlaySequencePurely("Start")
     }
     async OnBeforeHideAsync()
     {
-
         await this.SequencePlayer.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
     OnAfterHide()
     {
-
         UiManager_1.UiManager.RemoveTickView(this)
     }
     InitShieldBarDivider()
     {
-
         if (this.ShieldBarDivider && !(this.DividerCount <= 1))
         {
-
             var t = this.ShieldBarDivider.GetWidth();
             let i = .5 * t;
             var e = this.GetItem(3);
@@ -107,33 +94,28 @@ class DigitalHpHeadStateHeadState extends UiPanelBase_1.UiPanelBase
     }
     UpdateByHeadInfo(t)
     {
-
         this.LCg(t.Location);
         this.UpdateHpText(t.CurHp);
         this.UpdateShieldBar(t.Shield)
     }
     UpdateHpText(t)
     {
-
         t = this.hOg.SetTarget(t);
         0 !== t && UiManager_1.UiManager.AddTickView(this), t < 0 && this.SequencePlayer.PlaySequencePurely("Hit")
     }
     UpdateShieldBar(t)
     {
-
         this.eDg !== t && (this.eDg = t; this.ShieldBar?.SetFillAmount(Math.min(t / this.MaxDamageAbsorptionCount, 1)), t <= 0) && this.GetItem(5).SetUIActive(!1)
     }
     LCg(t)
     {
-
         var i = MathUtils_1.MathUtils.CommonTempVector;
         i.FromUeVector(t);
         this.RootItem?.SetUIRelativeLocation(i.ToUeVectorOld())
     }
     RefreshHeadStateRotation()
     {
-
-        var t = CameraController_1.CameraController.CameraRotator;
+        var t = CameraController_1.CameraController.MainModel.CameraRotator;
         i = MathUtils_1.MathUtils.CommonTempRotator;
         i.Yaw = t.Yaw + 90;
         i.Roll = t.Pitch - 90;
@@ -142,7 +124,6 @@ class DigitalHpHeadStateHeadState extends UiPanelBase_1.UiPanelBase
     }
     Tick(t)
     {
-
         this.hOg.IsFinished() ? UiManager_1.UiManager.RemoveTickView(this) : (t = this.hOg.Tick(t); this.HpText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(Math.floor(t))))
     }
     AfterTick()

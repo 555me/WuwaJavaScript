@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EntityJumpFixTimeAction = void 0;
@@ -13,10 +12,8 @@ CharacterActorComponent_1 = require("../../../../NewWorld/Character/Common/Compo
 EntityBaseMoveAction_1 = require("./EntityBaseMoveAction");
 class EntityJumpFixTimeAction extends EntityBaseMoveAction_1.EntityMoveAction
 {
-
     constructor()
     {
-
         super(...arguments);
         this.V4f = 0;
         this.BDc = 0;
@@ -26,7 +23,6 @@ class EntityJumpFixTimeAction extends EntityBaseMoveAction_1.EntityMoveAction
     }
     OnExecuteAction()
     {
-
         var t;
         i = this.GetMoveActorComp();
         i ? (t = this.Config; this.V4f = 0; this._ae.DeepCopy(i.ActorLocationProxy); i = this.TargetLocation.Z - this._ae.Z; this.BDc = 0 <= i ? MathCommon_1.MathCommon.Clamp(i / t.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(i / t.MaxFallHeightEdge, -1, 0)) : this.FinishExecute()
@@ -35,17 +31,14 @@ class EntityJumpFixTimeAction extends EntityBaseMoveAction_1.EntityMoveAction
     {}
     TickAction(i)
     {
-
         var e = this.GetMoveActorComp();
         if (e)
         {
-
             var o = this.Config;
             if (this.V4f += i; this.V4f >= o.JumpTime) e.SetActorLocationAndRotation(this.TargetLocation.ToUeVector(); this.TargetRotator.ToUeRotator(), "EntityJumpFixTimeAction"), e instanceof CharacterActorComponent_1.CharacterActorComponent && e.SetInputRotator(this.cie);
             this.FinishExecute();
             else
             {
-
                 var s = MathCommon_1.MathCommon.Clamp(this.V4f / o.JumpTime, 0, 1);
                 h = (Vector_1.Vector.Lerp(this._ae; this.TargetLocation, s; this.cz); this.FDc(s, 2));
                 let t = 0;
@@ -60,7 +53,6 @@ class EntityJumpFixTimeAction extends EntityBaseMoveAction_1.EntityMoveAction
     }
     FDc(t, i)
     {
-
         return 1 - Math.pow(Math.abs(2 * t - 1), i)
     }
 }

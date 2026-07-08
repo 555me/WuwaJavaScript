@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbBeamCastComponent = void 0;
 const FbCylinderTriggerShape_1 = require("../Shape/FbCylinderTriggerShape");
 class FbBeamCastComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -30,48 +27,40 @@ class FbBeamCastComponent
     }
     static Create(t)
     {
-
         if (t) return new FbBeamCastComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get EffectPath()
     {
-
         return this.xEh || (this.xEh = !0; this.REh = this.FbDataInternal.effectPath());
         this.REh
     }
     get DelayDestroyEffect()
     {
-
         return this.w5l || (this.w5l = !0; this.P5l = this.FbDataInternal.delayDestroyEffect());
         this.P5l
     }
     get HitEffectPath()
     {
-
         return this.gQh || (this.gQh = !0; this.fQh = this.FbDataInternal.hitEffectPath());
         this.fQh
     }
     get Range()
     {
-
         return this.M_h || (this.M_h = !0; this.E_h = FbCylinderTriggerShape_1.FbCylinderTriggerShape.Create(this.FbDataInternal.range()));
         this.E_h
     }
     get TargetState()
     {
-
         return this.IOh || (this.IOh = !0; this.TOh = this.FbDataInternal.targetState());
         this.TOh
     }
     get IgnoreMonsterCollision()
     {
-
         return this.QP_ || (this.QP_ = !0; this.KP_ = this.FbDataInternal.ignoreMonsterCollision());
         this.KP_
     }

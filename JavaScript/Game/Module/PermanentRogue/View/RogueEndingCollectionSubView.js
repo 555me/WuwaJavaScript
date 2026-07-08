@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueResEndingSubView = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 RogueEndingCollectionItem_1 = require("./RogueEndingCollectionItem");
 class RogueResEndingSubView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.Ps1 = void 0;
@@ -32,25 +29,21 @@ class RogueResEndingSubView extends UiViewBase_1.UiViewBase
         this.$pt = void 0;
         this._5e = () =>
         {
-
             this.CloseMe()
         };
         this.q5c = () =>
         {
-
             var i = this.Ds1.indexOf(this.xs1);
             0 !== i && (1 === i ? this.GetButton(1)?.RootUIComp?.SetUIActive(!1) : this.GetButton(1)?.RootUIComp?.SetUIActive(!0); this.GetButton(2)?.RootUIComp?.SetUIActive(!0); this.xs1 = this.Ds1[i - 1]; this.RefreshEnding(); this.$pt?.IsPlayingSequence("SwitchRight") && this.$pt?.StopCurrentSequence(); this.$pt?.IsPlayingSequence("SwitchLeft") ? this.$pt?.ReplaySequenceByKey("SwitchLeft") : this.$pt?.PlayLevelSequenceByName("SwitchLeft"))
         };
         this.QOe = () =>
         {
-
             var i = this.Ds1.indexOf(this.xs1);
             i !== this.Ds1.length - 1 && ((i === this.Ds1.length - 2 ? (this.GetButton(2)?.RootUIComp?.SetUIActive(!1); this.GetButton(1)) : (this.GetButton(1)?.RootUIComp?.SetUIActive(!0); this.GetButton(2)))?.RootUIComp?.SetUIActive(!0); this.xs1 = this.Ds1[i + 1]; this.RefreshEnding(); this.$pt?.IsPlayingSequence("SwitchLeft") && this.$pt?.StopCurrentSequence(); this.$pt?.IsPlayingSequence("SwitchRight") ? this.$pt?.ReplaySequenceByKey("SwitchRight") : this.$pt?.PlayLevelSequenceByName("SwitchRight"))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.q5c], [2;
@@ -58,7 +51,6 @@ this.QOe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetHelpBtnActive(!1);
         this.lqe.SetCloseCallBack(this._5e);
@@ -66,7 +58,6 @@ this.QOe]]
     }
     OnStart()
     {
-
         this.xs1 = this.OpenParam;
         var i = RogueResEndById_1.configRogueResEndById.GetConfig(this.xs1);
         i = (this.aF1 = i.SeasonId, ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEndingListBySeasonId(i.SeasonId));
@@ -76,11 +67,9 @@ this.QOe]]
     }
     OnBeforeShow()
     {
-
         var i = this.Ds1.indexOf(this.xs1);
         for (let i = 0; i < this.Ds1.length; i++)
         {
-
             var t = this.Ds1[i];
             ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEndingIsUnlock(t) && !ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCacheEndingOpen(t) && this.Wk1.set(t, i)
         }
@@ -90,7 +79,6 @@ this.QOe]]
     }
     OnBeforeDestroy()
     {
-
         this.lqe = void 0;
         this.Ps1 = void 0;
         this.$pt = void 0;
@@ -98,11 +86,9 @@ this.QOe]]
     }
     RefreshEnding()
     {
-
         var i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEndingIsUnlock(this.xs1);
         t = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEndingListBySeasonId(this.aF1);
         t = (this.Us1.get(this.xs1) || (t = {
-
             ConfigId: this.xs1,
             Index: t.indexOf(this.xs1) + 1,
             IsSubView: !0,
@@ -113,7 +99,6 @@ this.QOe]]
     }
     BNe()
     {
-
         var i = this.xs1;
         ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCacheEndingOpen(i) && this.Wk1.has(i) && this.Wk1.delete(i);
         let t = !1;

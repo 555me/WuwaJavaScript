@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchBuffData = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
 class FloroRanchBuffData
 {
-
     constructor()
     {
-
         this.NUe = 0;
         this.Mne = 0;
         this.hma = 0;
@@ -20,7 +17,6 @@ class FloroRanchBuffData
     }
     RefreshBuffData(t)
     {
-
         this.NUe = t.Tru;
         this.Mne = t.s5n;
         this.hma = t.Fru;
@@ -29,37 +25,30 @@ class FloroRanchBuffData
     }
     GetBuffName()
     {
-
         return this.Pdu?.Name ?? ""
     }
     get RemindDay()
     {
-
         return this.hma
     }
     GetPlies()
     {
-
         return this.Adu
     }
     GetInstanceId()
     {
-
         return this.NUe
     }
     GetConfigId()
     {
-
         return this.Mne
     }
     get IsShowOnTip()
     {
-
         return this.Pdu.IsShowOnTip
     }
     get IsShowEffect()
     {
-
         return this.Pdu.IsShowEffect
     }
 }

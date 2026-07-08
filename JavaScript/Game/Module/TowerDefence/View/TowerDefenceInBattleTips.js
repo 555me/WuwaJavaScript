@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseInBattleTips = void 0;
@@ -15,37 +14,30 @@ TowerDefenceController_1 = require("../TowerDefenceController");
 WAITING_TO_CLOSE = 2e3;
 class TowerDefenseInBattleTips extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DOt = void 0;
         this.ioa = 1
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DOt = new SmallItemGrid_1.SmallItemGrid, await this.DOt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     OnStart()
     {
-
         this.bl()
     }
     OnAfterDestroy()
     {
-
         TowerDefenceController_1.TowerDefenseController.TryReopenInBattleTip()
     }
     bl()
     {
-
         this.ioa = ModelManager_1.ModelManager.TowerDefenseModel.GetCurrentPhantomLevelInBattle();
         var e = TowerDefenceController_1.TowerDefenseController.BuildPhantomIconInBattleData();
         e = (this.DOt.Apply(e), TowerDefenceController_1.TowerDefenseController.BuildPhantomTipsInBattleData());
@@ -53,17 +45,14 @@ class TowerDefenseInBattleTips extends UiTickViewBase_1.UiTickViewBase
     }
     OnAfterPlayStartSequence()
     {
-
         this.ZMa().finally(() =>
         {
-
             TowerDefenceController_1.TowerDefenseController.ResetCurrentPhantomLevelUpFlag(this.ioa);
             this.CloseMe()
         })
     }
     async ZMa()
     {
-
         await TimerSystem_1.TimerSystem.Wait(WAITING_TO_CLOSE)
     }
 }

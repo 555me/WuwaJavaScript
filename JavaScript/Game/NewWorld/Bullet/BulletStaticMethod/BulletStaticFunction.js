@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HitStaticFunction = exports.BulletStaticFunction = void 0;
@@ -29,10 +28,8 @@ collisionColor = new UE.LinearColor(255, 80, 77, 1);
 DRAW_SECTOR_ANGLE_PERIOD = 30;
 class BulletStaticFunction
 {
-
     static CreateMultipleBoxToFan(e, i, o, a, l, r)
     {
-
         let s = void 0;
         s = o < MathCommon_1.MathCommon.FlatAngle ? BulletConstant_1.BulletConstant.FactorBoxSix : BulletConstant_1.BulletConstant.FactorBoxTwelve;
         var n = new UE.Transform;
@@ -44,7 +41,6 @@ class BulletStaticFunction
         for (let t = 0; t < s / 2;
             ++t)
         {
-
             f.FromUeVector(Vector_1.Vector.ForwardVectorProxy), f.RotateAngleAxis(_, Vector_1.Vector.UpVectorProxy, f), f.MultiplyEqual(i / 2), f.AdditionEqual(Vector_1.Vector.Create(a));
             n.SetLocation(f.ToUeVectorOld()), f.Reset();
             c.Yaw = _;
@@ -57,7 +53,6 @@ class BulletStaticFunction
         for (let t = 0; t < s / 2;
             ++t)
         {
-
             f.FromUeVector(Vector_1.Vector.ForwardVectorProxy), f.RotateAngleAxis(_, Vector_1.Vector.UpVectorProxy, f), f.MultiplyEqual(i / 2), f.AdditionEqual(Vector_1.Vector.Create(a));
             n.SetLocation(f.ToUeVectorOld()), f.Reset();
             c.Yaw = _;
@@ -70,7 +65,6 @@ class BulletStaticFunction
     }
     static CompCurveVector(t, e, i)
     {
-
         var o = (0, puerts_1.$ref)(0);
         a = (0, puerts_1.$ref)(0);
         e = (i.GetTimeRange(a, o); o = (0, puerts_1.$unref)(o); a = (0, puerts_1.$unref)(a), MathUtils_1.MathUtils.IsNearlyZero(e, MathUtils_1.MathUtils.KindaSmallNumber) ? MathUtils_1.MathUtils.KindaSmallNumber : e);
@@ -78,7 +72,6 @@ class BulletStaticFunction
     }
     static CompCurveFloat(t, e, i)
     {
-
         var o = (0, puerts_1.$ref)(0);
         a = (0, puerts_1.$ref)(0);
         e = (i.GetTimeRange(a, o); o = (0, puerts_1.$unref)(o); a = (0, puerts_1.$unref)(a), MathUtils_1.MathUtils.IsNearlyZero(e, MathUtils_1.MathUtils.KindaSmallNumber) ? MathUtils_1.MathUtils.KindaSmallNumber : e);
@@ -86,19 +79,16 @@ class BulletStaticFunction
     }
     static DebugDrawRing(t, e, i, o, a)
     {
-
         var l;
         i <= 0 || (l = new UE.VectorDouble(o.X + a.X * t, o.Y + a.Y * t, o.Z + a.Z * t); o = new UE.VectorDouble(o.X - a.X * t, o.Y - a.Y * t, o.Z - a.Z * t), 0 < e && UE.KismetSystemLibrary.D_DrawDebugCylinder(GlobalData_1.GlobalData.GameInstance, l, o, e, 32, collisionColor), UE.KismetSystemLibrary.D_DrawDebugCylinder(GlobalData_1.GlobalData.GameInstance, l, o, i, 32, collisionColor))
     }
     static DebugDrawRingWithRotation(t, e, i, o, a)
     {
-
         var l;
         i <= 0 || (l = a.RotateVectorDouble(new UE.VectorDouble(0, 0, t)).op_Addition(o.ToUeVector()); a = a.RotateVectorDouble(new UE.VectorDouble(0, 0, -t)).op_Addition(o.ToUeVector()), 0 < e && UE.KismetSystemLibrary.D_DrawDebugCylinder(GlobalData_1.GlobalData.GameInstance, l, a, e, 32, collisionColor), UE.KismetSystemLibrary.D_DrawDebugCylinder(GlobalData_1.GlobalData.GameInstance, l, a, i, 32, collisionColor))
     }
     static DebugDrawSector(t, e, i, o, a, l, r, s)
     {
-
         o.RotateVector(l; this.dHo);
         this.dHo.Multiply(t; this.CHo);
         this.dHo.Multiply(-t; this.gHo), a.Addition(this.CHo; this.dHo), a.Addition(this.gHo; this.Tz), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.GameInstance; this.dHo.ToUeVector(); this.Tz.ToUeVector(), r ?? collisionColor, s);
@@ -108,7 +98,6 @@ class BulletStaticFunction
         for (let t = 1; t <= c;
             ++t)
         {
-
             this.dHo.FromUeVector(this.pHo);
             this.Tz.FromUeVector(this.vHo);
             var f = -n + _ * t;
@@ -121,41 +110,35 @@ class BulletStaticFunction
     }
     static SpawnHitEffect(t, e, i)
     {
-
         t.EffectInfo.HandOver || (e = t.EffectInfo.EffectData.EffectOnHit.get(e)) && BulletStaticFunction.PlayBulletEffect(t.Actor, e, t.ActorComponent.ActorTransform, t, i)
     }
     static BulletHitEffect(t, e)
     {
-
         var i = t.EffectInfo.EffectData.EffectOnHit.get(2);
         i && (e = new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, e, Vector_1.Vector.OneVectorDouble), BulletStaticFunction.PlayBulletEffect(t.Actor, i, e, t, "[BulletStaticFunction.BulletHitEffect]"))
     }
     static PlayBulletEffect(t, e, i, o, a)
     {
-
         let l = void 0;
         o.AttackerActorComp?.Valid && ((l = o.AttackerAudioComponent ? ((s = new EffectAudioContext_1.EffectAudioContext).FromPrimaryRole = 0 === o.AttackerAudioComponent.CurrentPriority, s) : new EffectContext_1.EffectContext).EntityId = o.Attacker ? o.Attacker.Id : void 0; l.SourceObject = o.AttackerActorComp.Owner; l.DisablePostProcess = o.EffectInfo.DisablePostProcess);
         let r = void 0;
         var s = o.BulletInitParams.Owner.GetComponent(1);
         s = (s && (r = s.GetReplaceEffect(e)), EffectSystem_1.EffectSystem.SpawnEffect(t, i, r || e, a, l, 0));
-        t = (EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, s, o.Attacker?.GetComponent(135)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), EffectSystem_1.EffectSystem.GetNiagaraComponent(s));
+        t = (EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, s, o.Attacker?.GetComponent(137)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), EffectSystem_1.EffectSystem.GetNiagaraComponent(s));
         return o.AttackerActorComp?.Valid && (i = o.AttackerActorComp.Owner; e = o.Attacker ? o.Attacker.Id : void 0, i) && e && (a = i.GetComponentByClass(UE.KuroEnviInteractionComponent.StaticClass())) && a.IsValid() && a.bUseSPModelShiftColor && (t instanceof UE.NiagaraComponent ? a.SetNiagaraCompShiftColor(t) : t instanceof NiagaraComponentHandle_1.NiagaraComponentHandle && t.SetEnviInteractionComp(a)), s
     }
     static DestroyEffect(t; e = !0)
     {
-
         var i;
         o = t.EffectInfo;
-        o.HandOver || o.IsEffectDestroy || (o.IsEffectDestroy = !0, EffectSystem_1.EffectSystem.IsValid(o.Effect) && ((i = EffectSystem_1.EffectSystem.GetSureEffectActor(o.Effect))?.IsValid() && i.K2_DetachFromActor(1, 1, 1), o.IsFinishAuto ? (e && (EffectSystem_1.EffectSystem.SetTimeScale(o.Effect, 1); i = t.Attacker?.GetComponent(135)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, o.Effect, i)), EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=true", !1)) : EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=false", !0)))
+        o.HandOver || o.IsEffectDestroy || (o.IsEffectDestroy = !0, EffectSystem_1.EffectSystem.IsValid(o.Effect) && ((i = EffectSystem_1.EffectSystem.GetSureEffectActor(o.Effect))?.IsValid() && i.K2_DetachFromActor(1, 1, 1), o.IsFinishAuto ? (e && (EffectSystem_1.EffectSystem.SetTimeScale(o.Effect, 1); i = t.Attacker?.GetComponent(137)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, o.Effect, i)), EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=true", !1)) : EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=false", !0)))
     }
     static SetBulletEffectTimeScale(t, e; i = !1)
     {
-
         EffectSystem_1.EffectSystem.IsValid(t.Effect) && EffectSystem_1.EffectSystem.SetTimeScale(t.Effect, e, i)
     }
     static HandOverEffects(t, e)
     {
-
         var t = t.EffectInfo;
         i = e.EffectInfo;
         this.DestroyEffect(e);
@@ -167,21 +150,18 @@ class BulletStaticFunction
     }
     static HandOverEffectsAfterInitTransform(t)
     {
-
         var e = t.EffectInfo;
         e = EffectSystem_1.EffectSystem.GetEffectActor(e.Effect);
         e?.IsValid() ? e.K2_AttachToActor(t.Actor, FNameUtil_1.FNameUtil.NONE, 1, 1, 1, !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "接收父子弹特效为空")
     }
     static GetNiagaraQualityLevel(t)
     {
-
         var e = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.NIAGARAQUALITY) ?? 0;
         let i = Math.min(e, t);
         return i = Info_1.Info.IsPcOrGamepadPlatform() ? 0 < i ? 2 : 1 : 0 < i ? 1 : 0
     }
     static UpdateEffectQualityLevel(t)
     {
-
         var e = t.EffectInfo;
         EffectSystem_1.EffectSystem.IsValid(e.Effect) && (t = t.BulletDataMain.Render.EffectBulletParams.get(5)) && (t = BulletStaticFunction.GetNiagaraQualityLevel(Number(t)), EffectSystem_1.EffectSystem.SetEffectQualityLevel(e.Effect, t))
     }
@@ -194,25 +174,20 @@ BulletStaticFunction.pHo = Vector_1.Vector.Create();
 BulletStaticFunction.vHo = Vector_1.Vector.Create();
 class HitStaticFunction
 {
-
     static PlayHitAudio(t, e, i, o)
     {
-
         5 === t && this.PlayHitAudioByActor(EffectSystem_1.EffectSystem.GetSureEffectActor(e), i, o)
     }
     static PlayHitAudioByActor(t, e, i)
     {
-
         !e || StringUtils_1.StringUtils.IsBlank(e) || ControllerHolder_1.ControllerHolder.EffectAudioController.CheckHitEffectCooldownTime(4, e) || (ControllerHolder_1.ControllerHolder.EffectAudioController.AddPlayEffectAudio(e, t?.D_GetTransform(), 4; 0 === i ? 0 : 2, void 0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 20, "播放子弹命中音效", ["Event", e]))
     }
     static CreateEffectContext(e, i)
     {
-
         if (e)
         {
-
             var o;
-            a = e.GetComponent(56);
+            a = e.GetComponent(57);
             l = e.GetComponent(1);
             let t = void 0;
             return l?.Valid && ((t = a ? ((o = new EffectAudioContext_1.EffectAudioContext).FromPrimaryRole = 0 === a.CurrentPriority, o) : new EffectContext_1.EffectContext).SourceObject = l?.Owner; t.EntityId = e.Id; t.DisablePostProcess = i), t

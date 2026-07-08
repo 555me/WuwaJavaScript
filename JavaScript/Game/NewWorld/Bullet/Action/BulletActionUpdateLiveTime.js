@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActionUpdateLiveTime = void 0;
@@ -12,17 +11,14 @@ BulletController_1 = require("../BulletController");
 BulletActionBase_1 = require("./BulletActionBase");
 class BulletActionUpdateLiveTime extends BulletActionBase_1.BulletActionBase
 {
-
     OnExecute()
     {
-
         this.BulletInfo.LiveTime = 0;
         this.BulletInfo.LiveTimeAddDelta = 0;
         this.BulletInfo.CreateFrame = 0
     }
     AfterTick(t)
     {
-
         var e;
         0 === this.BulletInfo.CreateFrame && (this.BulletInfo.CreateFrame = Time_1.Time.Frame);
         this.BulletInfo.LiveTime = this.BulletInfo.LiveTimeAddDelta;
@@ -33,7 +29,6 @@ this.BulletInfo.BulletRowName]))
     }
     HVo()
     {
-
         BulletController_1.BulletController.DestroyBullet(this.BulletInfo.BulletEntityId, !1);
         this.IsFinish = !0
     }

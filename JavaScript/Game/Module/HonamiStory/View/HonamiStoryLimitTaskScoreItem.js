@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryLimitTaskScoreItem = void 0;
@@ -14,10 +13,8 @@ HonamiStoryDefine_1 = require("../HonamiStoryDefine");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class HonamiStoryLimitTaskScoreItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.gOe = void 0;
@@ -26,18 +23,15 @@ class HonamiStoryLimitTaskScoreItem extends GridProxyAbstract_1.GridProxyAbstrac
         this.JIm = void 0;
         this.hJs = () =>
         {
-
             1 === this.Pe.State ? this.OnClickToGet?.() : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UIItem], [3, UE.UIText]]
     }
     OnStart()
     {
-
         this.gOe = new SmallItemGrid_1.SmallItemGrid;
         this.gOe.Initialize(this.GetItem(0).GetOwner());
         this.gOe.BindOnCanExecuteChange(() => !1);
@@ -46,13 +40,11 @@ class HonamiStoryLimitTaskScoreItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     OnBeforeDestroy()
     {
-
         this.JIm?.Clear();
         this.JIm = void 0
     }
     Refresh(e, i, t)
     {
-
         this.Pe = e;
         this.GetText(3).SetText(e.Score.toString());
         var r = HonamiStoryDefine_1.collectStateToScoreRewardMap.get(e.State);
@@ -64,12 +56,10 @@ class HonamiStoryLimitTaskScoreItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     cNe()
     {
-
         var e = 0 === this.Pe.State;
         i = 1 === this.Pe.State;
         t = 2 === this.Pe.State;
         t = {
-
             Data: this.Pe,
             Type: 4,
             ItemConfigId: this.qsi[0].ItemId,

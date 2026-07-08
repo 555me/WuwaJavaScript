@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GROUP_CHOOSE = exports.GROUP_TARGET = exports.GROUP_EYE = exports.GROUP_NORMAL = void 0;

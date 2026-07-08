@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreMissionView = void 0;
@@ -14,42 +13,34 @@ ExploreAreaMissionData_1 = require("../ExploreAreaMissionData");
 ExploreMissionItem_1 = require("./ExploreMissionItem");
 class ExploreMissionView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.L9e = 0;
         this.ejs = [];
         this.tjs = void 0;
         this.cHe = () =>
         {
-
             return new ExploreMissionItem_1.ExploreMissionItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIItem], [2, UE.UIText]]
     }
     OnStart()
     {
-
         this.L9e = this.OpenParam;
         var e = ConfigManager_1.ConfigManager.ExploreProgressConfig.GetAreaMissionConfigByAreaId(this.L9e);
         if (e)
         {
-
             for (const r of e)
             {
-
                 var s = new ExploreAreaMissionData_1.ExploreAreaMissionData(r);
                 this.ejs.push(s)
             }
             this.ejs.sort((i, e) =>
             {
-
                 var s = i.IsQuestVisible();
                 return s !== e.IsQuestVisible() ? s ? -1 : 1 : (s = i.QuestStatus) !== e.QuestStatus ? 3 === s ? 1 : -1 : (s = i.IsBranchQuest()) !== e.IsBranchQuest() ? s ? 1 : -1 : i.QuestId - e.QuestId
             });
@@ -62,7 +53,6 @@ class ExploreMissionView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         this.L9e = 0;
         this.ejs.length = 0
     }

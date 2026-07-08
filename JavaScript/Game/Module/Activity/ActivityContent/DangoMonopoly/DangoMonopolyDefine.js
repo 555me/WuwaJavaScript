@@ -1,12 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DANGO_MONOPOLY_TIPS_SHOW_TIME = exports.DANGO_MONOPOLY_HELP_ID = exports.dangoMonopolyTextKey = void 0;
 exports.dangoMonopolyTextKey = {
-
     DangoMonopolyRoundTip: "DangoMonopoly_title_1",
     DangoMonopolyBuffTips: "DangoMonopoly_title_2",
     DangoMonopolyRoundSum: "DangoMonopoly_title_3",

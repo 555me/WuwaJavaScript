@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ComboTeachingController = void 0;
@@ -15,33 +14,26 @@ UiManager_1 = require("../../Ui/UiManager");
 CheckCondtions_1 = require("./Conditions/CheckCondtions");
 class ComboTeachingController extends UiControllerBase_1.UiControllerBase
 {
-
     static OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ComboTeachingViewOpen, ComboTeachingController.OnOpenComboTeachingView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, ComboTeachingController.OnWorldDone)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComboTeachingViewOpen, ComboTeachingController.OnOpenComboTeachingView), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, ComboTeachingController.OnWorldDone)
     }
     static OnAddOpenViewCheckFunction()
     {
-
         UiManager_1.UiManager.AddOpenViewCheckFunction("ComboTeachingView", ComboTeachingController.CheckOpenComboTeachingView, "ComboTeachingController.CheckOpenComboTeachingView")
     }
     static OnRemoveOpenViewCheckFunction()
     {
-
         UiManager_1.UiManager.RemoveOpenViewCheckFunction("ComboTeachingView", ComboTeachingController.CheckOpenComboTeachingView)
     }
     static GetSuccessChecker(e, n)
     {
-
         switch (e)
         {
-
             case 0:
                 return new CheckCondtions_1.CheckSkillIdSuccessCondition(n, !0);
             case 5:
@@ -71,10 +63,8 @@ class ComboTeachingController extends UiControllerBase_1.UiControllerBase
     }
     static GetFailChecker(e, n)
     {
-
         switch (e)
         {
-
             case 0:
                 return new CheckCondtions_1.CheckSkillIdFailCondition(n, !1);
             case 2:
@@ -98,12 +88,10 @@ class ComboTeachingController extends UiControllerBase_1.UiControllerBase
     }
 }(exports.ComboTeachingController = ComboTeachingController).OnOpenComboTeachingView = e =>
 {
-
     ModelManager_1.ModelManager.ComboTeachingModel.RecoveryComboId = e, UiManager_1.UiManager.OpenView("ComboTeachingView", e)
 };
 ComboTeachingController.OnWorldDone = () =>
 {
-
     ModelManager_1.ModelManager.ComboTeachingModel.InitStart = !0
 };
 ComboTeachingController.CheckOpenComboTeachingView = () => ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();

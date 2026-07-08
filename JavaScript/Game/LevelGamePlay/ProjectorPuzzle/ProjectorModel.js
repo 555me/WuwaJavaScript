@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ProjectorModel = void 0;
@@ -11,10 +10,8 @@ Rotator_1 = require("../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
 class ProjectorModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EntityId = 0;
         this.IsActive = !1;
@@ -45,7 +42,6 @@ class ProjectorModel extends ModelBase_1.ModelBase
     }
     InitFromComponent(t, s, i, h, e, o)
     {
-
         this.IsActive = !0;
         this.EntityId = t;
         this.RotationSpeed = s;
@@ -59,12 +55,10 @@ class ProjectorModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.Reset(), !0
     }
     ResetInputState()
     {
-
         this.HasLastArcballVector = !1;
         this.DragCenterX = 0;
         this.DragCenterY = 0;
@@ -77,7 +71,6 @@ class ProjectorModel extends ModelBase_1.ModelBase
     }
     Reset()
     {
-
         this.EntityId = 0;
         this.IsActive = !1;
         this.IsCompleted = !1;

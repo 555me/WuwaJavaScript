@@ -386,8 +386,9 @@ this.Acl]]
     }
     gFm()
     {
-        var i, t;
-        1 === this.Pe?.ForFunction ? this.GetButton(9).RootUIComp.SetUIActive(!1) : (i = this.CurSelectRole?.GetDataId(), (t = this.Pe?.GetDetailButtonVisible) ? this.GetButton(9).RootUIComp.SetUIActive(t(i)) : this.GetButton(9).RootUIComp.SetUIActive(!0))
+        let i = !1;
+        var t, e;
+        (i = !(!ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && 1 !== this.Pe?.ForFunction) || i) ? this.GetButton(9).RootUIComp.SetUIActive(!1): (t = this.CurSelectRole?.GetDataId(), (e = this.Pe?.GetDetailButtonVisible) ? this.GetButton(9).RootUIComp.SetUIActive(e(t)) : this.GetButton(9).RootUIComp.SetUIActive(!0))
     }
     Kdf()
     {

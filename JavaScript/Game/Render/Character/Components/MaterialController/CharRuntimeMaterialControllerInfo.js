@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharMaterialControlRuntimeData = exports.CharMaterialControlDataCache = exports.CharMaterialControlTextureGroup = exports.CharMaterialControlColorGroup = exports.CharMaterialControlFloatGroup = exports.InterpolateFactor = void 0;
@@ -19,31 +18,25 @@ RenderModuleController_1 = require("../../../Manager/RenderModuleController");
 RenderUtil_1 = require("../../../Utils/RenderUtil");
 class InterpolateFactor
 {
-
     constructor()
     {
-
         this.f8o = 0;
         this.Factor = 0
     }
     get Type()
     {
-
         return this.f8o
     }
     set Type(t)
     {
-
         this.f8o !== t && (this.f8o = t)
     }
 }
 exports.InterpolateFactor = InterpolateFactor;
 class CharMaterialControlFloatGroup
 {
-
     constructor(t, i, h)
     {
-
         this.End = void 0;
         this.Loop = void 0;
         this.Start = void 0;
@@ -55,10 +48,8 @@ class CharMaterialControlFloatGroup
 exports.CharMaterialControlFloatGroup = CharMaterialControlFloatGroup;
 class CharMaterialControlColorGroup
 {
-
     constructor(t, i, h)
     {
-
         this.End = void 0;
         this.Loop = void 0;
         this.Start = void 0;
@@ -70,10 +61,8 @@ class CharMaterialControlColorGroup
 exports.CharMaterialControlColorGroup = CharMaterialControlColorGroup;
 class CharMaterialControlTextureGroup
 {
-
     constructor(t, i, h)
     {
-
         this.End = void 0;
         this.Loop = void 0;
         this.Start = void 0;
@@ -85,10 +74,8 @@ class CharMaterialControlTextureGroup
 exports.CharMaterialControlTextureGroup = CharMaterialControlTextureGroup;
 class CharMaterialControlDataCache
 {
-
     constructor(t, i)
     {
-
         this.Data = void 0;
         this.DataName = void 0;
         this.RefCount = 0;
@@ -186,52 +173,44 @@ class CharMaterialControlDataCache
         let s = h.Num();
         if (0 < s)
         {
-
             this.OtherCases = new Set;
             for (let t = 0; t < s; t++) this.OtherCases.add(h.Get(t))
         }
         var r = i.WeaponCases;
         if (0 < (s = r.Num()))
         {
-
             this.WeaponCases = new Set;
             for (let t = 0; t < s; t++) this.WeaponCases.add(r.Get(t))
         }
         var a = i.SpecifiedParts;
         if (0 < (s = a.Num()))
         {
-
             this.SpecifiedParts = new Array(s);
             for (let t = 0; t < s; t++) this.SpecifiedParts[t] = a.Get(t)
         }
         var e = i.CustomPartNames;
         if (0 < (s = e.Num()))
         {
-
             this.CustomPartNames = new Array(s);
             for (let t = 0; t < s; t++) this.CustomPartNames[t] = e.Get(t)
         }
         var o = i.CustomExcludePartNames;
         if (0 < (s = o.Num()))
         {
-
             this.CustomExcludePartNames = new Array(s);
             for (let t = 0; t < s; t++) this.CustomExcludePartNames[t] = o.Get(t)
         }
         if (this.UseRim = i.UseRim; this.UseRim && (this.RimUseTex = i.RimUseTex ? 1 : 0; this.RimChannel = RenderUtil_1.RenderUtil.GetSelectedChannel(i.RimChannel); this.RimRevertProperty = i.RimRevertProperty; t = i.RimRange; this.RimRange = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); t = i.RimColor; this.RimColor = new CharMaterialControlColorGroup(t.End, t.Loop, t.Start); t = i.RimIntensity; this.RimIntensity = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start)); this.UseDissolve = i.UseDissolve; this.UseDissolve && (t = i.DissolveChannel; this.DissolveChannel = 0 === t ? new UE.LinearColor(1, 0, 0, 0) : RenderUtil_1.RenderUtil.GetSelectedChannel(i.DissolveChannel); t = i.DissolveProgress; this.DissolveProgress = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); t = i.DissolveSmooth; this.DissolveSmooth = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); t = i.DissolveColorIntensity; this.DissolveColorIntensity = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); t = i.DissolveColor; this.DissolveColor = new CharMaterialControlColorGroup(t.End, t.Loop, t.Start); this.DissolveRevertProperty = i.DissolveRevertProperty); this.UseOutline = i.UseOutline; this.UseOutline && (this.OutlineRevertProperty = i.OutlineRevertProperty; this.OutlineUseTex = i.OutlineUseTex ? 1 : 0; this.UseOuterOutlineEffect = i.UseOuterOutlineEffect; t = i.OutlineWidth; this.OutlineWidth = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); t = i.OutlineColor; this.OutlineColor = new CharMaterialControlColorGroup(t.End, t.Loop, t.Start); t = i.OutlineIntensity; this.OutlineIntensity = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start)), GlobalData_1.GlobalData.IsEs3 && i.MobileUseDifferentMaterial && i.ReplaceMaterialMobile ? this.ReplaceMaterialInterface = i.ReplaceMaterialMobile : this.ReplaceMaterialInterface = i.ReplaceMaterial; this.ReplaceMaterialInterface)
         {
-
             this.UseParameterModify = i.UseParameterModify;
             this.RevertMaterial = i.RevertMaterial;
             var l = i.ColorParameters;
             if (0 < (s = l.Num()))
             {
-
                 this.ColorParameterNames = new Array;
                 this.ColorParameterValues = new Array;
                 for (let t = 0; t < s; t++)
                 {
-
                     var n = l.Get(t);
                     n.ParameterName.op_Equality(FNameUtil_1.FNameUtil.NONE) || (this.ColorParameterNames.push(n.ParameterName); n = n.ParameterValue; this.ColorParameterValues.push(new CharMaterialControlColorGroup(n.End, n.Loop, n.Start)))
                 }
@@ -239,12 +218,10 @@ class CharMaterialControlDataCache
             var C = i.FloatParameters;
             if (0 < (s = C.Num()))
             {
-
                 this.FloatParameterNames = new Array;
                 this.FloatParameterValues = new Array;
                 for (let t = 0; t < s; t++)
                 {
-
                     var d = C.Get(t);
                     d.ParameterName.op_Equality(FNameUtil_1.FNameUtil.NONE) || (this.FloatParameterNames.push(d.ParameterName); d = d.ParameterValue; this.FloatParameterValues.push(new CharMaterialControlFloatGroup(d.End, d.Loop, d.Start)))
                 }
@@ -252,10 +229,8 @@ class CharMaterialControlDataCache
         }
         if (this.UseColor = i.UseColor; this.UseColor && (t = i.BaseColor; this.BaseColor = new CharMaterialControlColorGroup(t.End, t.Loop, t.Start); t = i.EmissionColor; this.EmissionColor = new CharMaterialControlColorGroup(t.End, t.Loop, t.Start); t = i.EmissionIntensity; this.EmissionIntensity = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); t = i.BaseColorIntensity; this.BaseColorIntensity = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); this.BaseUseTex = i.BaseUseTex ? 1 : 0; this.EmissionUseTex = i.EmissionUseTex ? 1 : 0; this.ColorRevertProperty = i.ColorRevertProperty); this.UseTextureSample = i.UseTextureSample; this.UseTextureSample)
         {
-
             switch (this.MaskTexture = i.MaskTexture; this.UseScreenUv = 0, i.UVSelection)
             {
-
                 case 0:
                     this.UvSelection = new UE.LinearColor(1, 0, 0, 0);
                     break;
@@ -286,17 +261,14 @@ class CharMaterialControlDataCache
         }
         if (this.UseMotionOffset = i.UseMotionOffset; this.UseMotionOffset && (this.MotionAffectVertexRange = i.MotionAffectVertexRange; this.MotionOffsetLength = i.MotionOffsetLength; t = i.MotionNoiseSpeed; this.MotionNoiseSpeed = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); this.MotionOffsetRevertProperty = i.MotionOffsetRevertProperty); this.UseDitherEffect = i.UseDitherEffect; this.UseDitherEffect && (t = i.DitherValue; this.DitherValue = new CharMaterialControlFloatGroup(t.End, t.Loop, t.Start); this.DitherRevertProperty = i.DitherRevertProperty); this.UseCustomMaterialEffect = i.UseCustomMaterialEffect; this.UseCustomMaterialEffect)
         {
-
             this.CustomRevertProperty = i.CustomRevertProperty;
             var v = i.CustomColorParameters;
             if (0 < (s = v.Num()))
             {
-
                 this.CustomColorParameterNames = new Array;
                 this.CustomColorParameterValues = new Array;
                 for (let t = 0; t < s; t++)
                 {
-
                     var M = v.Get(t);
                     M.ParameterName.op_Equality(FNameUtil_1.FNameUtil.NONE) || (this.CustomColorParameterNames.push(M.ParameterName); M = M.ParameterValue; this.CustomColorParameterValues.push(new CharMaterialControlColorGroup(M.End, M.Loop, M.Start)))
                 }
@@ -304,12 +276,10 @@ class CharMaterialControlDataCache
             var c = i.CustomFloatParameters;
             if (0 < (s = c.Num()))
             {
-
                 this.CustomFloatParameterNames = new Array;
                 this.CustomFloatParameterValues = new Array;
                 for (let t = 0; t < s; t++)
                 {
-
                     var u = c.Get(t);
                     u.ParameterName.op_Equality(FNameUtil_1.FNameUtil.NONE) || (this.CustomFloatParameterNames.push(u.ParameterName); u = u.ParameterValue; this.CustomFloatParameterValues.push(new CharMaterialControlFloatGroup(u.End, u.Loop, u.Start)))
                 }
@@ -317,12 +287,10 @@ class CharMaterialControlDataCache
             var f = i.CustomTextureParameters;
             if (0 < (s = f.Num()))
             {
-
                 this.CustomTextureParameterNames = new Array;
                 this.CustomTextureParameterValues = new Array;
                 for (let t = 0; t < s; t++)
                 {
-
                     var p = f.Get(t);
                     p.ParameterName.op_Equality(FNameUtil_1.FNameUtil.NONE) || (this.CustomTextureParameterNames.push(p.ParameterName); p = p.ParameterValue; this.CustomTextureParameterValues.push(new CharMaterialControlTextureGroup(p.End, p.Loop, p.Start)))
                 }
@@ -335,10 +303,8 @@ class CharMaterialControlDataCache
 exports.CharMaterialControlDataCache = CharMaterialControlDataCache;
 class CharMaterialControlDataCacheMgr
 {
-
     constructor()
     {
-
         this.DataCacheMap = new Map;
         this.DataCacheGcCountDownTime = new Map;
         this.WaitingRemoveDataCacheNames = new Array;
@@ -346,22 +312,18 @@ class CharMaterialControlDataCacheMgr
         this.e8 = 0;
         this.r6 = t =>
         {
-
             if (this.e8 -= t, !(0 < this.e8))
             {
-
                 this.gW.Start();
                 var t = GlobalData_1.GlobalData.IsPlayInEditor ? CharMaterialControlDataCacheMgr.qlr : CharMaterialControlDataCacheMgr.Glr;
                 i = t - this.e8;
                 for (const s of this.DataCacheGcCountDownTime.keys())
                 {
-
                     var h = this.DataCacheGcCountDownTime.get(s) - i;
                     h <= 0 ? this.WaitingRemoveDataCacheNames.push(s) : this.DataCacheGcCountDownTime.set(s, h)
                 }
                 if (0 < this.WaitingRemoveDataCacheNames.length)
                 {
-
                     for (const r of this.WaitingRemoveDataCacheNames) this.DataCacheGcCountDownTime.delete(r);
                     this.DataCacheMap.has(r) && this.DataCacheMap.delete(r);
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "DataCache删除", ["数量";
@@ -377,16 +339,13 @@ this.WaitingRemoveDataCacheNames.length]);
     }
     static Get()
     {
-
         return this.Me || (this.Me = new CharMaterialControlDataCacheMgr, TickSystem_1.TickSystem.Add(this.Me.r6, "CharMaterialControlDataCacheMgr.Tick", 3));
         this.Me
     }
     GetOrCreateDataCache(i)
     {
-
         if (i)
         {
-
             var h = i.GetName();
             let t = this.DataCacheMap.get(h);
             return t || (t = new CharMaterialControlDataCache(h, i); this.DataCacheMap.set(h, t)), ++t.RefCount;
@@ -395,7 +354,6 @@ this.WaitingRemoveDataCacheNames.length]);
     }
     RecycleDataCache(t)
     {
-
         var i;
         h = this.DataCacheMap.get(t);
         h ? (--h.RefCount, h.RefCount <= 0 && (i = GlobalData_1.GlobalData.IsPlayInEditor ? CharMaterialControlDataCacheMgr.Nlr : CharMaterialControlDataCacheMgr.Olr; this.DataCacheGcCountDownTime.set(t, i), h.RefCount < 0) && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "RecycleDataCache: dataCache引用计数出错")) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "RecycleDataCache: dataCache不存在")
@@ -408,10 +366,8 @@ CharMaterialControlDataCacheMgr.qlr = 10;
 CharMaterialControlDataCacheMgr.Me = void 0;
 class CharMaterialControlRuntimeData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.DataCache = void 0;
         this.UserData = void 0;
@@ -436,7 +392,6 @@ class CharMaterialControlRuntimeData
     }
     Init(t, i, h)
     {
-
         this.Id = t;
         this.DataCache = CharMaterialControlDataCacheMgr.Get().GetOrCreateDataCache(i);
         this.CurrentTimeCounter = 0;
@@ -459,13 +414,10 @@ class CharMaterialControlRuntimeData
     }
     Destroy()
     {
-
         if (CharMaterialControlDataCacheMgr.Get().RecycleDataCache(this.DataCache.DataName); this.DataCache = void 0; this.Flr)
         {
-
             if (this.klr?.Start(); this.Flr)
             {
-
                 for (const t of this.Flr) t(this.Id);
                 this.ClearDestroyCallback()
             }
@@ -474,51 +426,41 @@ class CharMaterialControlRuntimeData
     }
     ClearDestroyCallback()
     {
-
         this.Flr = void 0
     }
     AddDestroyCallback(t)
     {
-
         return !!t && (this.Flr || (this.Flr = new Set), !this.Flr.has(t)) && (this.Flr.add(t), !0)
     }
     RemoveDestroyCallback(t)
     {
-
         return !!t && !!this.Flr && this.Flr.delete(t)
     }
     SetSpecifiedMaterialIndex(i)
     {
-
         this.SelectedAllParts = 0 === this.DataCache.SpecifiedSlotType && void 0 === this.DataCache.SpecifiedParts && void 0 === this.DataCache.CustomPartNames && void 0 === this.DataCache.CustomExcludePartNames, RenderModuleConfig_1.RenderStats.StatCharRenderingComponentRuntimeDataSetSpecified.Start();
         let h = void 0;
         if (0 === this.DataCache.SpecifiedBodyType)
         {
-
             h = [];
             for (const t of i.AllBodyInfoList.keys()) h.push(t)
         }
         else h = RenderConfig_1.RenderConfig.GetBodyNamesByBodyType(this.DataCache.SpecifiedBodyType);
         if (h && h.length)
         {
-
             for (let t = 0; t < h.length; t++)
             {
-
                 var s = h[t];
                 r = i.AllBodyInfoList.get(s);
                 if (r)
                 {
-
                     var a = r.BodyType;
                     if ((1 !== a || void 0 === this.DataCache.WeaponCases || this.DataCache.WeaponCases.has(s)) && (3 !== a || void 0 === this.DataCache.OtherCases || this.DataCache.OtherCases.has(s)))
                     {
-
                         var e = r.SpecifiedSlotList[this.DataCache.SpecifiedSlotType];
                         o = new Array;
                         for (let h = 0; h < e.length; h++)
                         {
-
                             var l = e[h];
                             n = r.MaterialSlotList[l];
                             let i = !1;
@@ -526,16 +468,13 @@ class CharMaterialControlRuntimeData
                             var C = this.DataCache.SpecifiedParts;
                             if (void 0 !== C)
                             {
-
                                 var d = C.length;
                                 if (0 < d)
                                 {
-
                                     t = !1;
                                     for (let t = 0; t < d; t++)
                                         if (n.MaterialPartType === C[t])
                                         {
-
                                             i = !0;
                                             break
                                         }
@@ -544,16 +483,13 @@ class CharMaterialControlRuntimeData
                             var v = this.DataCache.CustomPartNames;
                             if (void 0 !== v)
                             {
-
                                 var M = v.length;
                                 if (0 < M)
                                 {
-
                                     t = !1;
                                     for (let t = 0; t < M; t++)
                                         if (n.SlotName.includes(v[t]))
                                         {
-
                                             i = !0;
                                             break
                                         }
@@ -561,18 +497,15 @@ class CharMaterialControlRuntimeData
                             }
                             if (i || t)
                             {
-
                                 i = !0;
                                 var c = this.DataCache.CustomExcludePartNames;
                                 if (void 0 !== c)
                                 {
-
                                     var u = c.length;
                                     if (0 < u)
                                         for (let t = 0; t < u; t++)
                                             if (n.SlotName.includes(c[t]))
                                             {
-
                                                 i = !1;
                                                 break
                                             }
@@ -591,7 +524,6 @@ this.DataCache.SpecifiedBodyType])
     }
     UpdateState(i, h)
     {
-
         if (this.IsDead) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "RuntimeData UpdateState: 已经结束的效果，还在更新", ["id";
 this.Id], ["updated";
 this.G8a], ["data";
@@ -605,7 +537,6 @@ this.DataCache.DataName]);
         this.IsDead = !0;
         else if (this.DataCache.IgnoreTimeDilation || !RenderModuleController_1.RenderModuleController.IsGamePaused)
         {
-
             RenderModuleConfig_1.RenderStats.StatCharRenderingComponentRuntimeDataUpdateState.Start();
             let t = i;
             this.DataCache.IgnoreTimeDilation || (t = i * h);
@@ -623,17 +554,14 @@ this.DataCache.DataName]);
     }
     RequestEffectStateEnter()
     {
-
         3 === this.EffectState ? this.EffectState = 0 : 2 === this.EffectState && (this.EffectState = 1)
     }
     RequestEffectStateRevert()
     {
-
         1 === this.EffectState ? this.EffectState = 2 : 0 === this.EffectState && (this.EffectState = 3)
     }
     UpdateEffect(t)
     {
-
         RenderModuleConfig_1.RenderStats.StatCharRenderingComponentRuntimeDataUpdateEffect.Start();
         this.DataCache.StatCharMaterialControlUpdate.Start();
         this.IsDead && this.RequestEffectStateRevert(), 3 !== this.EffectState && (0 === this.EffectState ? (t.StateEnter(this); this.EffectState = 1, t.StateUpdate(this)) : 2 === this.EffectState ? (t.StateRevert(this); this.EffectState = 3) : t.StateUpdate(this));
@@ -641,17 +569,14 @@ this.DataCache.DataName]);
     }
     Vlr(t)
     {
-
         var i = this.DataCache.DataLoopStart;
         h = this.DataCache.DataLoopTime;
         !this.ReadyToDie && this.WholeLoopTimeCounter <= i - t ? (0 !== this.InterpolateFactor.Type && (this.LoopTimeCounter = 0); this.InterpolateFactor.Type = 0) : !this.ReadyToDie && this.WholeLoopTimeCounter <= i + h - t ? (1 !== this.InterpolateFactor.Type && (this.LoopTimeCounter = 0); this.InterpolateFactor.Type = 1) : this.WholeLoopTimeCounter <= this.DataCache.WholeLoopTime && (2 !== this.InterpolateFactor.Type && (this.LoopTimeCounter = 0); this.ReadyToDie || 1 !== this.DataCache.DataType ? this.InterpolateFactor.Type = 2 : (this.InterpolateFactor.Type = 1; this.WholeLoopTimeCounter -= h))
     }
     SetReadyToDie()
     {
-
         if (this.ReadyToDie = !0; 2 === this.InterpolateFactor.Type)
         {
-
             var t = this.DataCache.WholeLoopTime - this.WholeLoopTimeCounter;
             if (t < this.DataCache.DataLoopEnd) return void(this.CurrentTimeCounter = this.DataCache.DataLoopEnd - t);
             Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "SetReadyToDie: End阶段的剩余时间小于End时间", ["leftTime", t], ["WholeLoopTimeCounter";
@@ -663,12 +588,10 @@ this.DataCache.DataLoopEnd])
     }
     SetProgress(t)
     {
-
         2 === this.DataCache.DataType && (t = MathUtils_1.MathUtils.Clamp(t, 0, 1); t = this.DataCache.WholeLoopTime * t; this.Hlr(t))
     }
     Hlr(t)
     {
-
         var i = this.DataCache.DataLoopStart;
         h = this.DataCache.DataLoopTime;
         t <= i ? (this.InterpolateFactor.Type = 0; this.InterpolateFactor.Factor = MathUtils_1.MathUtils.SafeDivide(t, i)) : t <= i + h ? (this.InterpolateFactor.Type = 1; this.InterpolateFactor.Factor = MathUtils_1.MathUtils.SafeDivide(t - i, h)) : t <= this.DataCache.WholeLoopTime && (this.InterpolateFactor.Type = 2; this.InterpolateFactor.Factor = MathUtils_1.MathUtils.SafeDivide(t - i - h; this.DataCache.DataLoopEnd));
@@ -676,10 +599,8 @@ this.DataCache.DataLoopEnd])
     }
     GetSpecifiedLoopTime(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return this.DataCache.DataLoopStart ?? 0;
             case 1:

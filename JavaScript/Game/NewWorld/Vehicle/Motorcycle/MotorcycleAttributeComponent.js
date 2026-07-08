@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var r;
     o = arguments.length;
     h = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleAttributeComponent = void 0;
@@ -28,101 +26,83 @@ specialEnergyBuffIdsUpgraded = [7100000059, 7100000060, 7100000061];
 CANNOT_RECOVER_SP_EN_TIMER = 500;
 let MotorcycleAttributeComponent = class MotorcycleAttributeComponent extends CharacterAttributeComponent_1.CharacterAttributeComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lie = void 0;
-        this.pEp = !1;
-        this.WVp = void 0;
-        this.KVp = !1;
-        this.yEp = !1;
-        this.SEp = !1;
-        this.MEp = !1;
+        this.UIp = !1;
+        this.n$p = void 0;
+        this.s$p = !1;
+        this.xIp = !1;
+        this.BIp = !1;
+        this.kIp = !1;
         this.cFm = (t, e) =>
         {
-
             this.BeRidden = !!e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "MotorAttribute", ["BeRidden";
 this.BeRidden])
         };
-        this.EEp = (t, e) =>
+        this.qIp = (t, e) =>
         {
-
             this.TwoWheelOnGround = 1 === t || 0 === t
         };
-        this.IEp = (t, e, i) =>
+        this.GIp = (t, e, i) =>
         {
-
             this.NeedRecoverSpEn = e < this.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1Max);
             this.SpEnEmpty = e < 100, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "MotorAttribute", ["AttrSpEn", e], ["NeedRecoverSpEn";
 this.NeedRecoverSpEn])
         };
-        this.QVp = () =>
+        this.a$p = () =>
         {
-
-            this.TEp()
+            this.OIp()
         }
     }
     get BeRidden()
     {
-
-        return this.pEp
+        return this.UIp
     }
     set BeRidden(t)
     {
-
-        this.pEp !== t && (this.pEp = t; this.TEp())
+        this.UIp !== t && (this.UIp = t; this.OIp())
     }
     get TwoWheelOnGround()
     {
-
-        return this.KVp
+        return this.s$p
     }
     set TwoWheelOnGround(t)
     {
-
-        t ? (void 0 !== this.WVp && (TimerSystem_1.TimerSystem.Remove(this.WVp); this.WVp = void 0); this.KVp = !0; this.TEp()) : this.WVp || (this.WVp = TimerSystem_1.TimerSystem.Delay(() =>
+        t ? (void 0 !== this.n$p && (TimerSystem_1.TimerSystem.Remove(this.n$p); this.n$p = void 0); this.s$p = !0; this.OIp()) : this.n$p || (this.n$p = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
-            this.WVp = void 0;
-            this.KVp = !1;
-            this.TEp()
+            this.n$p = void 0;
+            this.s$p = !1;
+            this.OIp()
         }, CANNOT_RECOVER_SP_EN_TIMER))
     }
     get NeedRecoverSpEn()
     {
-
-        return this.yEp
+        return this.xIp
     }
     set NeedRecoverSpEn(t)
     {
-
-        this.yEp !== t && (this.yEp = t; this.TEp())
+        this.xIp !== t && (this.xIp = t; this.OIp())
     }
     get BuffForRecoverSpEn()
     {
-
-        return this.SEp
+        return this.BIp
     }
     set BuffForRecoverSpEn(t)
     {
-
-        if (this.SEp !== t)
-            if (this.SEp = t)
+        if (this.BIp !== t)
+            if (this.BIp = t)
             {
-
                 t = this.Lie?.HasTag(-1422019999) ? specialEnergyBuffIdsUpgraded : specialEnergyBuffIds;
                 this.BuffComponent?.AddBuff(t[0],
                 {
-
                     InstigatorId: this.BuffComponent.CreatureDataId,
                     Reason: "蓄能飞跃体力"
                 }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "MotorAttribute.AddBuff", ["Id", t[0]])
             }
         else
         {
-
             t = this.Lie?.HasTag(-1422019999) ? specialEnergyBuffIdsUpgraded : specialEnergyBuffIds;
             for (const e of t) this.BuffComponent?.RemoveBuff(e, -1, "蓄能飞跃体力");
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "MotorAttribute.RemoveBuff", ["Buffs", t])
@@ -130,51 +110,44 @@ this.NeedRecoverSpEn])
     }
     get SpEnEmpty()
     {
-
-        return this.MEp
+        return this.kIp
     }
     set SpEnEmpty(t)
     {
-
-        this.MEp !== t && ((this.MEp = t) ? this.Lie?.AddTag(-1880160816) : this.Lie?.RemoveTag(-1880160816))
+        this.kIp !== t && ((this.kIp = t) ? this.Lie?.AddTag(-1880160816) : this.Lie?.RemoveTag(-1880160816))
     }
     OnStart()
     {
-
         var t = super.OnStart();
-        return t && (this.Lie = this.Entity.GetComponent(220); this.REp(), !0)
+        return t && (this.Lie = this.Entity.GetComponent(222); this.FIp(), !0)
     }
     OnEnd()
     {
-
-        return this.LEp();
-        this.WVp && (TimerSystem_1.TimerSystem.Remove(this.WVp); this.WVp = void 0), super.OnEnd()
+        return this.NIp();
+        this.n$p && (TimerSystem_1.TimerSystem.Remove(this.n$p); this.n$p = void 0), super.OnEnd()
     }
-    REp()
+    FIp()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "MotorAttribute.AddMotorListen");
-        this.BeRidden = void 0 !== this.Entity.GetComponent(253)?.Driver, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm);
-        var t = this.Entity.GetComponent(268)?.MotorSubState;
-        this.TwoWheelOnGround = 1 === t || 0 === t, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.EEp);
+        this.BeRidden = void 0 !== this.Entity.GetComponent(256)?.Driver, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm);
+        var t = this.Entity.GetComponent(271)?.MotorSubState;
+        this.TwoWheelOnGround = 1 === t || 0 === t, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.qIp);
         this.NeedRecoverSpEn = this.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1) < this.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1Max);
-        this.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1; this.IEp);
-        this.Lie?.AddTagAddOrRemoveListener(353314508; this.QVp);
-        this.TEp()
+        this.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1; this.GIp);
+        this.Lie?.AddTagAddOrRemoveListener(353314508; this.a$p);
+        this.OIp()
     }
-    LEp()
+    NIp()
     {
-
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.EEp);
-        this.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1; this.IEp);
-        this.Lie?.RemoveTagAddOrRemoveListener(353314508; this.QVp)
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleDriverChange; this.cFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.qIp);
+        this.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1; this.GIp);
+        this.Lie?.RemoveTagAddOrRemoveListener(353314508; this.a$p)
     }
-    TEp()
+    OIp()
     {
-
         this.BuffForRecoverSpEn = !this.Lie?.HasTag(353314508) && this.BeRidden && this.NeedRecoverSpEn && this.TwoWheelOnGround
     }
 };
-MotorcycleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(364)], MotorcycleAttributeComponent);
+MotorcycleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(370)], MotorcycleAttributeComponent);
 exports.MotorcycleAttributeComponent = MotorcycleAttributeComponent;
 //# sourceMappingURL=MotorcycleAttributeComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, s, n)
 {
-
     var o;
     i = arguments.length;
     r = i < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, s) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, s, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PawnSensoryComponent = void 0;
@@ -24,10 +22,8 @@ PawnSensoryInfoController_1 = require("../Controllers/PawnSensoryInfoController"
 TICK_INTERVAL_TIME = 1e3;
 let PawnSensoryComponent = class PawnSensoryComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Uhn = 0;
         this.Ahn = void 0;
@@ -38,7 +34,6 @@ let PawnSensoryComponent = class PawnSensoryComponent extends EntityComponent_1.
     }
     OnInit()
     {
-
         return this.Uhn = 0;
         this.Phn = 0;
         this.Hte = this.Entity.GetComponent(1);
@@ -47,35 +42,30 @@ let PawnSensoryComponent = class PawnSensoryComponent extends EntityComponent_1.
     }
     AddSensoryInfo(t)
     {
-
         this.Hte || (this.Hte = this.Entity.GetComponent(1));
         t = this.Ahn.AddSensoryInfo(t);
         return this.xhn(), t
     }
     RemoveSensoryInfo(t)
     {
-
         this.Ahn.RemoveSensoryInfo(t);
         this.xhn()
     }
     xhn()
     {
-
         var t = this.Ahn.MaxSensoryRange;
         this.Uhn !== t && (this.Uhn = t)
     }
     OnTick(t)
     {
-
         this.Hte && this.Ahn && 0 !== this.Ahn.SensoryInfoType && (this.Ahn.Tick(t); this.Phn += t; this.Phn < TICK_INTERVAL_TIME || (this.Phn = 0; this.Ioe && (this.Wnr.Equals(this.Hte.ActorLocationProxy) || this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.Hte.ActorLocationProxy; this.Uhn, 511; this.Ioe); this.Ahn.HandleEntities(this.Ioe; this.Hte.ActorLocationProxy; this.Entity.Id))))
     }
     OnClear()
     {
-
         return this.Ioe.length = 0;
         this.Ahn?.Clear(), !0
     }
 };
-PawnSensoryComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(133)], PawnSensoryComponent);
+PawnSensoryComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(135)], PawnSensoryComponent);
 exports.PawnSensoryComponent = PawnSensoryComponent;
 //# sourceMappingURL=PawnSensoryComponent.js.map

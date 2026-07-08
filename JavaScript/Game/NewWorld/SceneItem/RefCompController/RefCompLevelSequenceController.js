@@ -3,18 +3,47 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.RefCompLevelSequenceController = void 0;
+exports.RefCompLevelSequenceController = exports.SplineConstrainedDragSequenceProgressController = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
 Stats_1 = require("../../../../Core/Common/Stats");
 Queue_1 = require("../../../../Core/Container/Queue");
 ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 IAction_1 = require("../../../../UniverseEditor/Interface/IAction");
 GlobalData_1 = require("../../../GlobalData");
 SimpleLevelSequenceActor_1 = require("../../../LevelGamePlay/StaticScene/SimpleLevelSequenceActor");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
 RefCompControllerBase_1 = require("./RefCompControllerBase");
 RefCompDefine_1 = require("./RefCompDefine");
+class SplineConstrainedDragSequenceProgressController
+{
+    constructor()
+    {
+        this.$vn = void 0;
+        this.Gzp = 0;
+        this.Ozp = 0;
+        this._$0 = !1;
+        this.OnSequenceLoaded = (e, t) =>
+        {
+            var o, i;
+            e?.IsValid() ? (this.$vn ? this.$vn.SetSequenceData(e) : this.$vn = new SimpleLevelSequenceActor_1.default(e); this.$vn.UpdateSettings(!0); this.$vn.SetOriginTransform(), (e = this.$vn.GetPlayer())?.IsValid() && (i = e.GetStartTime(); o = e.GetEndTime(); this.Ozp = (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator; i = (o.Time.FrameNumber.Value + o.Time.SubFrame) * o.Rate.Denominator / o.Rate.Numerator; this.Gzp = i - this.Ozp; this._$0 || (ModelManager_1.ModelManager.SplineConstrainedDragModel.AcquireForbidEvalDisable(); this._$0 = !0), e.Play(); e.SetPlayRate(0))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[SplineConstrainedDragSequenceProgressController] Sequence 加载失败", ["Path", t])
+        }
+    }
+    SetSequenceProgress(e)
+    {
+        var t;
+        !this.$vn || !(t = this.$vn.GetPlayer())?.IsValid() || this.Gzp <= 0 || (e = Math.max(0, Math.min(1, e)); e = this.Ozp + e * this.Gzp; e = new UE.MovieSceneSequencePlaybackParams(new UE.FrameTime, e, "", 1, 1); t.SetPlaybackPosition(e))
+    }
+    Destroy()
+    {
+        this.$vn && this.$vn.Clear();
+        this.$vn = void 0;
+        this._$0 && (ModelManager_1.ModelManager.SplineConstrainedDragModel.ReleaseForbidEvalDisable(); this._$0 = !1)
+    }
+}
+exports.SplineConstrainedDragSequenceProgressController = SplineConstrainedDragSequenceProgressController;
 class ResourceLoadCallbackHandle
 {
     constructor(e, t)
@@ -39,7 +68,7 @@ class RefCompLevelSequenceController extends RefCompControllerBase_1.RefCompCont
     }
     OnStart()
     {
-        this.aRl = this.Entity.GetComponent(177)
+        this.aRl = this.Entity.GetComponent(179)
     }
     OnEnd()
     {
@@ -63,48 +92,48 @@ this.PbDataId], ["ResourceId", e.ResourceSystemId], ["ResourcePath", e.Path]), R
         const o = this.NextSequenceJumpToEnd;
         let e = void 0;
         i = void 0;
-        s = void 0;
+        r = void 0;
         i = t.Intro ? 0 === t.Intro?.Type ? (e = t.Intro, new RefCompDefine_1.TransitStruct(0, e.Duration && 0 < e.Duration ? e.Duration : 0, 0, 0, !0)) : (e = t.Intro, new RefCompDefine_1.TransitStruct(1, e.Duration && 0 < e.Duration ? e.Duration : 0, e.FadeIn && 0 < e.FadeIn.Duration ? e.FadeIn.Duration : 1, e.FadeOut && 0 < e.FadeOut.Duration ? e.FadeOut.Duration : 1, !0, e.Mask)) : new RefCompDefine_1.TransitStruct(0, 0, 0, 0, !1);
-        s = t.Outro ? 0 === t.Outro?.Type ? (e = t.Outro, new RefCompDefine_1.TransitStruct(0, e.Duration && 0 < e.Duration ? e.Duration : 0, 0, 0, !0)) : (e = t.Outro, new RefCompDefine_1.TransitStruct(1, e.Duration && 0 < e.Duration ? e.Duration : 0, e.FadeIn && 0 < e.FadeIn.Duration ? e.FadeIn.Duration : 1, e.FadeOut && 0 < e.FadeOut.Duration ? e.FadeOut.Duration : 1, !0, e.Mask)) : new RefCompDefine_1.TransitStruct(0, 0, 0, 0, !1);
-        const n = new RefCompDefine_1.PlayRateStruct(Math.abs(t.Rate ?? 1), 0, t.RateEase?.Duration);
+        r = t.Outro ? 0 === t.Outro?.Type ? (e = t.Outro, new RefCompDefine_1.TransitStruct(0, e.Duration && 0 < e.Duration ? e.Duration : 0, 0, 0, !0)) : (e = t.Outro, new RefCompDefine_1.TransitStruct(1, e.Duration && 0 < e.Duration ? e.Duration : 0, e.FadeIn && 0 < e.FadeIn.Duration ? e.FadeIn.Duration : 1, e.FadeOut && 0 < e.FadeOut.Duration ? e.FadeOut.Duration : 1, !0, e.Mask)) : new RefCompDefine_1.TransitStruct(0, 0, 0, 0, !1);
+        const s = new RefCompDefine_1.PlayRateStruct(Math.abs(t.Rate ?? 1), 0, t.RateEase?.Duration);
         switch (t.RateEase?.Type)
         {
             case IAction_1.EEaseType.Transient:
-                n.EaseType = 0;
-                n.EaseDuration = 0;
+                s.EaseType = 0;
+                s.EaseDuration = 0;
                 break;
             case IAction_1.EEaseType.InOutCubic:
-                n.EaseType = 3;
-                n.EaseExponent = 3;
+                s.EaseType = 3;
+                s.EaseExponent = 3;
                 break;
             case IAction_1.EEaseType.OutQuart:
-                n.EaseType = 2;
-                n.EaseExponent = 4;
+                s.EaseType = 2;
+                s.EaseExponent = 4;
                 break;
             case IAction_1.EEaseType.OutSine:
-                n.EaseType = 5;
+                s.EaseType = 5;
                 break;
             default:
                 IAction_1.EEaseType.Linear;
-                n.EaseType = 0
+                s.EaseType = 0
         }
         this.G2_(t.LevelSequencePath, UE.LevelSequence; e =>
         {
             if (e?.IsValid())
             {
-                switch (this.SimpleSequenceActor ? this.SimpleSequenceActor.SetSequenceData(e) : this.SimpleSequenceActor = new SimpleLevelSequenceActor_1.default(e); this.SimpleSequenceActor.UpdateSettings(t.KeepUI); this.SimpleSequenceActor.SetCanPlayInLoading(!0 === t.IsPlayOnTeleport), t.IsEnableCenterOffset && this.SimpleSequenceActor.SetOriginTransform(), t.Mark && 0 < t.Mark.length ? (this.aRl?.OnSequencePlayToMark(t.Mark; this.SimpleSequenceActor.GetCurrentFrame(), o, t.LevelSequencePath); this.SimpleSequenceActor.AddOnPauseCallback(this.aRl?.OnSequencePaused)) : t.LoopRange?.LeftMark && this.SimpleSequenceActor.PlayToMark(t.LoopRange.LeftMark, i, s, n, o), RefCompLevelSequenceController.MJ.Start(), RefCompDefine_1.PrePhysicsSequenceConfig.Check(t.LevelSequencePath) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), t.PlayMode)
+                switch (this.SimpleSequenceActor ? this.SimpleSequenceActor.SetSequenceData(e) : this.SimpleSequenceActor = new SimpleLevelSequenceActor_1.default(e); this.SimpleSequenceActor.UpdateSettings(t.KeepUI); this.SimpleSequenceActor.SetCanPlayInLoading(!0 === t.IsPlayOnTeleport), t.IsEnableCenterOffset && this.SimpleSequenceActor.SetOriginTransform(), t.Mark && 0 < t.Mark.length ? (this.aRl?.OnSequencePlayToMark(t.Mark; this.SimpleSequenceActor.GetCurrentFrame(), o, t.LevelSequencePath); this.SimpleSequenceActor.AddOnPauseCallback(this.aRl?.OnSequencePaused)) : t.LoopRange?.LeftMark && this.SimpleSequenceActor.PlayToMark(t.LoopRange.LeftMark, i, r, s, o), RefCompLevelSequenceController.MJ.Start(), RefCompDefine_1.PrePhysicsSequenceConfig.Check(t.LevelSequencePath) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), t.PlayMode)
                 {
                     case "shortestPath":
-                        this.SimpleSequenceActor.PlayToMarkByCheckWay(t.Mark, i, s, n, o);
+                        this.SimpleSequenceActor.PlayToMarkByCheckWay(t.Mark, i, r, s, o);
                         break;
                     case "instant":
-                        this.SimpleSequenceActor.PlayToMark(t.Mark, i, s, n, !0);
+                        this.SimpleSequenceActor.PlayToMark(t.Mark, i, r, s, !0);
                         break;
                     case "loop":
-                        t.LoopRange ? this.SimpleSequenceActor.PlayLoopBetweenMarks(t.LoopRange, (t.Rate ?? 1) < 0, i, s, n, o) : this.SimpleSequenceActor.PlayLoop((t.Rate ?? 1) < 0, -1, i, s, n);
+                        t.LoopRange ? this.SimpleSequenceActor.PlayLoopBetweenMarks(t.LoopRange, (t.Rate ?? 1) < 0, i, r, s, o) : this.SimpleSequenceActor.PlayLoop((t.Rate ?? 1) < 0, -1, i, r, s);
                         break;
                     default:
-                        this.SimpleSequenceActor.PlayToMark(t.Mark, i, s, n, o)
+                        this.SimpleSequenceActor.PlayToMark(t.Mark, i, r, s, o)
                 }
                 RefCompDefine_1.PrePhysicsSequenceConfig.Check(t.LevelSequencePath) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"), RefCompLevelSequenceController.MJ.Stop()
             }
@@ -116,12 +145,12 @@ this.PbDataId], ["ResourceId", e.ResourceSystemId], ["ResourcePath", e.Path]), R
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：开始加载", ["PbDataId";
 this.PbDataId], ["Path", e]);
         this.O2_ || (this.O2_ = new Queue_1.Queue);
-        const s = new ResourceLoadCallbackHandle(e, o);
-        return this.O2_.Push(s);
-        s.ResourceSystemId = ResourceSystem_1.ResourceSystem.LoadAsync(e, t; e =>
+        const r = new ResourceLoadCallbackHandle(e, o);
+        return this.O2_.Push(r);
+        r.ResourceSystemId = ResourceSystem_1.ResourceSystem.LoadAsync(e, t; e =>
         {
-            this.F2_(s, e)
-        }, i), s.ResourceSystemId
+            this.F2_(r, e)
+        }, i), r.ResourceSystemId
     }
     F2_(e, t)
     {
@@ -152,6 +181,13 @@ this.PbDataId], ["Path", e.Path]);
     IsPlayToMarkFinished(e)
     {
         return !!this.SimpleSequenceActor && void 0 !== (e = this.SimpleSequenceActor.GetMarkValue(e)) && !this.IsPlaying() && this.SimpleSequenceActor.GetCurrentFrame() === e
+    }
+    CreateSequenceProgressController(e)
+    {
+        var t;
+        if (!StringUtils_1.StringUtils.IsBlank(e) && "None" !== e) return t = new SplineConstrainedDragSequenceProgressController;
+        this.G2_(e, UE.LevelSequence, t.OnSequenceLoaded), t;
+        Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[SplineConstrainedDragSequenceProgressController] Sequence 路径无效", ["Path", e])
     }
 }(exports.RefCompLevelSequenceController = RefCompLevelSequenceController).MJ = Stats_1.Stat.Create("RefCompLevelSequenceController");
 //# sourceMappingURL=RefCompLevelSequenceController.js.map

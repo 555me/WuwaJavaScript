@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryPickupBoxData = void 0;
@@ -12,10 +11,8 @@ HonamiStoryBackpackData_1 = require("./HonamiStoryBackpackData");
 PICKUP_EXTRA_ROW = 3;
 class HonamiStoryPickupBoxData extends HonamiStoryBackpackData_1.HonamiStoryBackpackData
 {
-
     ShaveCapacity()
     {
-
         let t = 0;
         for (const e of this.ItemList) t = Math.max(t, Math.floor(e.GetPosition() / this.Width) + e.GetGridHeight());
         var o = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(2).GetCapacity();
@@ -29,12 +26,10 @@ class HonamiStoryPickupBoxData extends HonamiStoryBackpackData_1.HonamiStoryBack
     }
     PushItemData(t)
     {
-
         t.SetBackpackWidth(this.Width);
         let o = HonamiStoryUtil_1.HonamiStoryUtil.FindFirstAvailablePosition(this.EmptyGridSet, t; this.Width);
         if (-1 === o.Position)
         {
-
             var a = t.GetGridHeight() + 1;
             i = this.GetCapacity();
             this.SetCapacity(i + a * this.GetWidthCount());

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemExchangeModel = exports.ExchangeSimulation = exports.ExchangeInfo = void 0;
@@ -12,10 +11,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 ItemExchangeDefine_1 = require("./ItemExchangeDefine");
 class ExchangeInfo
 {
-
     constructor()
     {
-
         this.ConsumeCount = 0;
         this.GainCount = 0
     }
@@ -23,10 +20,8 @@ class ExchangeInfo
 exports.ExchangeInfo = ExchangeInfo;
 class ExchangeSimulation
 {
-
     constructor()
     {
-
         this.ExChangeTime = 0;
         this.ExChangeCount = 0;
         this.ConsumeCount = 0
@@ -35,65 +30,53 @@ class ExchangeSimulation
 exports.ExchangeSimulation = ExchangeSimulation;
 class ItemExchangeModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Dgi = void 0
     }
     OnInit()
     {
-
         return this.Dgi = new Map, !0
     }
     OnClear()
     {
-
         return !(this.Dgi = void 0)
     }
     InitItemExchangeTimeInfo(e)
     {
-
         for (const t of e) this.Dgi.set(t.L8n, t)
     }
     GetExchangeInfo(e)
     {
-
         return this.Dgi.get(e) || Log_1.Log.CheckError() && Log_1.Log.Error("ItemExchange", 8, "前后端版本可能不一致, 当前兑换的道具并没有后端配置!", ["itemId", e]);
         this.Dgi.get(e)
     }
     GetExChangeTime(e)
     {
-
         return this.Dgi.get(e)?._9n ?? 0
     }
     AddExchangeTime(e, t)
     {
-
         e = this.Dgi.get(e);
         e && (e.u9n += t, e._9n += t)
     }
     CalculateConsume(i; e = 0; s = 0; h = !1)
     {
-
         let g = e;
         0 < s && (g = ItemExchangeDefine_1.MAX_COUNT);
         var c = ConfigManager_1.ConfigManager.ItemExchangeConfig.GetExChangeConfigList(i);
         if (c && !(c.length <= 0))
         {
-
             let t = 0;
             var x = c.length - 1;
             f = this.GetExChangeTime(i) + 1;
             let r = 0;
             for (let e = x; 0 <= e; e--)
             {
-
                 var u = c[e];
                 if (f >= u.Times)
                 {
-
                     t = e;
                     const i = u.Consume.keys().next()?.value;
                     r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i);
@@ -106,7 +89,6 @@ class ItemExchangeModel extends ModelBase_1.ModelBase
             o = 0;
             for (; t <= x;)
             {
-
                 var M = c[t];
                 m = t < x ? c[t + 1] : void 0;
                 let e = Math.ceil((g - n) / M.GainCount);
@@ -123,7 +105,6 @@ class ItemExchangeModel extends ModelBase_1.ModelBase
     }
     Rgi(e)
     {
-
         var e = this.GetExchangeInfo(e);
         t = 0 < e.yxs ? e.yxs - e.u9n : ItemExchangeDefine_1.MAX_COUNT;
         e = 0 < e.Exs ? e.Exs - e._9n : ItemExchangeDefine_1.MAX_COUNT;
@@ -131,16 +112,13 @@ class ItemExchangeModel extends ModelBase_1.ModelBase
     }
     GetCurExchangeInfo(e; t = 0)
     {
-
         var r = new ExchangeInfo;
         a = ConfigManager_1.ConfigManager.ItemExchangeConfig.GetExChangeConfigList(e);
         if (a)
         {
-
             var n = this.GetExChangeTime(e) + t + 1;
             for (const i of a)
             {
-
                 if (n < i.Times) break;
                 for (var [, o] of i.Consume) r.ConsumeCount = o;
                 r.GainCount = i.GainCount
@@ -150,13 +128,11 @@ class ItemExchangeModel extends ModelBase_1.ModelBase
     }
     CheckIsMaxExChangeTime(e; t = 0)
     {
-
         e = this.GetExchangeInfo(e);
         return 0 < e.yxs && e.u9n + t >= e.yxs || 0 < e.Exs && e._9n + t >= e.Exs
     }
     GetMaxExChangeTime(e)
     {
-
         var t = this.Rgi(e);
         return this.CalculateConsume(e, 0, t)?.ExChangeTime ?? 0
     }

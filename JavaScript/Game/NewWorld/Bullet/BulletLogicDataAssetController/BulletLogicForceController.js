@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletLogicForceController = void 0;
@@ -22,10 +21,8 @@ MIN_WEIGHT = 50;
 LENGTH_CONVERSION = 100;
 class BulletLogicForceController extends BulletLogicController_1.BulletLogicController
 {
-
     constructor(t, i)
     {
-
         super(t, i);
         this.g7o = !1;
         this.f7o = void 0;
@@ -35,7 +32,7 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
         this.E7o = Vector_1.Vector.Create();
         this.h7o = t;
         this.a7o = i.GetBulletInfo();
-        this.S7o = i.GetComponent(182);
+        this.S7o = i.GetComponent(184);
         this.y7o = new Map;
         this.I7o = new Map;
         this.NeedTick = !0;
@@ -46,71 +43,59 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
     }
     OnInit()
     {
-
         this.L7o()
     }
     L7o()
     {
-
         var t;
         this.g7o && (t = this.a7o.AttackerMoveComp?.IsStandardGravity ?? !0; this.f7o = t ? Vector_1.Vector.Create(this.h7o.TowardsBullet ? this.S7o.ActorUpProxy : Vector_1.Vector.UpVector) : Vector_1.Vector.Create(this.h7o.TowardsBullet ? this.S7o.ActorUpProxy : this.a7o.AttackerMoveComp.GravityUp); this.f7o.MultiplyEqual(this.h7o.ForceBase))
     }
     Update(t)
     {
-
         super.Update(t);
         this.D7o()
     }
     BulletLogicAction()
     {
-
         this.h7o.ConstantForce && this.D7o()
     }
     D7o()
     {
-
         var t, i;
         e = GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(this.LogicController.WorkHaveTag);
         if (this.g7o)
         {
-
             this.p7o || (t = this.v7o; this.v7o = this.M7o; this.M7o = t; this.v7o.clear());
-            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(220).HasAnyTag(e) || this.R7o(i)
+            for ([i] of this.a7o.CollisionInfo.CharacterEntityMap) !i || this.T7o && !i.GetComponent(222).HasAnyTag(e) || this.R7o(i)
         }
         else
             for (var [s] of this.a7o.CollisionInfo.CharacterEntityMap)
             {
-
-                var o = s.GetComponent(220);
+                var o = s.GetComponent(222);
                 !s || this.T7o && !o.HasAnyTag(e) || o.HasTag(1077681329) || this.U7o(s)
             }
     }
     U7o(t)
     {
-
         var i, e, s;
-        o = t.GetComponent(191);
-        !o?.Valid || o.CharacterWeight > this.h7o.LimitWeight || (s = t.GetComponent(1).ActorLocationProxy, (e = Vector_1.Vector.Dist(this.S7o.ActorLocationProxy, s)) > this.h7o.OuterRadius) || e < this.h7o.InnerRadius || this.h7o.OuterRadius <= 0 || (i = Math.max(MIN_WEIGHT, o.CharacterWeight) - WEIGHT_COEFFICIENT; e = Math.exp(-(e / this.h7o.OuterRadius * this.h7o.ForceDampingRatio * FORCE_DAMPING_RATIO)) * this.h7o.ForceBase * FORCE_RATIO / (i * i) * LENGTH_CONVERSION, (i = Vector_1.Vector.Create(this.S7o.ActorLocation)).SubtractionEqual(s); this.LogicController.ForceHorizontal && (i.Z = 0), i.Normalize(TOLERANCE), i.MultiplyEqual(e); s = this.y7o.get(t); s = o.SetAddMoveWorld(i.ToUeVector(), MOVE_TIME, void 0, s); this.y7o.set(t, s), 0 < this.KIa && (e = t.GetComponent(68)) && !e.IsImmuneTimeScaleEffect() && e.AddImmuneTimeScaleEffectTimer(this.KIa * CommonDefine_1.MILLIONSECOND_PER_SECOND))
+        o = t.GetComponent(193);
+        !o?.Valid || o.CharacterWeight > this.h7o.LimitWeight || (s = t.GetComponent(1).ActorLocationProxy, (e = Vector_1.Vector.Dist(this.S7o.ActorLocationProxy, s)) > this.h7o.OuterRadius) || e < this.h7o.InnerRadius || this.h7o.OuterRadius <= 0 || (i = Math.max(MIN_WEIGHT, o.CharacterWeight) - WEIGHT_COEFFICIENT; e = Math.exp(-(e / this.h7o.OuterRadius * this.h7o.ForceDampingRatio * FORCE_DAMPING_RATIO)) * this.h7o.ForceBase * FORCE_RATIO / (i * i) * LENGTH_CONVERSION, (i = Vector_1.Vector.Create(this.S7o.ActorLocation)).SubtractionEqual(s); this.LogicController.ForceHorizontal && (i.Z = 0), i.Normalize(TOLERANCE), i.MultiplyEqual(e); s = this.y7o.get(t); s = o.SetAddMoveWorld(i.ToUeVector(), MOVE_TIME, void 0, s); this.y7o.set(t, s), 0 < this.KIa && (e = t.GetComponent(69)) && !e.IsImmuneTimeScaleEffect() && e.AddImmuneTimeScaleEffectTimer(this.KIa * CommonDefine_1.MILLIONSECOND_PER_SECOND))
     }
     R7o(s)
     {
-
-        var o = s.GetComponent(188);
-        h = s.GetComponent(191);
+        var o = s.GetComponent(190);
+        h = s.GetComponent(193);
         if (o?.Valid && h?.Valid)
         {
-
             let i = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_GLIDE;
             if (this.p7o) o.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air && o.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Other || h.ActorComp?.Actor.KuroSetMovementMode(
             {
-
                 Mode: 3,
                 Context: "[BulletLogicForceController.TowardsConstantForce]"
             });
             i = void 0;
             else
             {
-
                 if (o.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide) return void this.v7o.add(s);
                 this.M7o.has(s) && h.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)
             }
@@ -123,7 +108,6 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
             if (this.h7o.HaveTopArea && l < this.h7o.TopAreaHeight) 0 < l && (r ? this.E7o.Set(0, 0, -h.CharacterMovement.Velocity.Z) : ((o = BulletPool_1.BulletPool.CreateVector()).FromUeVector(h.CharacterMovement.Velocity); l = -Vector_1.Vector.DotProduct(o; this.a7o.AttackerMoveComp.GravityUp), BulletPool_1.BulletPool.RecycleVector(o); this.a7o.AttackerMoveComp.GravityUp.Multiply(l; this.E7o)); e = h.SetAddMoveWorld(this.E7o.ToUeVector(), MOVE_TIME; this.h7o.ContinueTimeCurve ?? void 0, e); this.y7o.set(s, e));
             else
             {
-
                 let t = 0;
                 this.h7o.TowardsBullet ? (t = this.h7o.ContinueTime, r ? this.E7o.Set(0, 0, 230) : this.a7o.AttackerMoveComp.GravityUp.Multiply(230; this.E7o); o = this.h7o.IsResetOnLast ? BulletLogicForceController.A7o.get(this.h7o.Group) : this.I7o.get(s); o = h.SetAddMoveWorld(this.E7o.ToUeVector(), t, void 0, o, i); this.h7o.IsResetOnLast ? BulletLogicForceController.A7o.set(this.h7o.Group, o) : this.I7o.set(s, o)) : t = MOVE_TIME;
                 e = this.h7o.IsResetOnLast ? BulletLogicForceController.P7o.get(this.h7o.Group) : this.y7o.get(s);

@@ -2,7 +2,6 @@
 var CharacterCatapultComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, n)
 {
-
     var o;
     a = arguments.length;
     r = a < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterCatapultComponent = void 0;
@@ -30,10 +28,8 @@ MODEL_BUFFER_TIME_LENGTH = 200;
 SUPER_CATAPULT_SKILL_ID = 400107;
 let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterCatapultComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.Gce = void 0;
@@ -43,10 +39,8 @@ let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterC
         this.w$r = !1;
         this.B$r = t =>
         {
-
             t < MathUtils_1.MathUtils.SmallNumber || (this.x$r.GetOffset(this.P$r, t, CharacterCatapultComponent_1.Lz); this.P$r += t; this.Gce.MoveCharacter(CharacterCatapultComponent_1.Lz, t); this.LockRotator && this.Hte?.SetInputRotator(this.x$r.GetEndRotator()); this.P$r > this.x$r.TimeLength && (this.Hte?.Actor.KuroSetMovementMode(
             {
-
                 Mode: 3,
                 Context: "[CharacterCatapultComponent.OnCustomMoveCatapult]"
             }); this.x$r.GetSpeed(this.P$r, CharacterCatapultComponent_1.Lz); this.Gce.SetForceSpeed(CharacterCatapultComponent_1.Lz)))
@@ -54,47 +48,40 @@ let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterC
     }
     static get Dependencies()
     {
-
-        return [3, 191]
+        return [3, 193]
     }
     OnInitData()
     {
-
         return this.x$r = new BigJumpUnit_1.BigJumpUnit, !0
     }
     OnStart()
     {
-
         return this.Hte = this.Entity.GetComponent(3);
-        this.Gce = this.Entity.GetComponent(191), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveCatapult; this.B$r), !0
+        this.Gce = this.Entity.GetComponent(193), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveCatapult; this.B$r), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveCatapult; this.B$r), !0
     }
     SetConfig(t, e, i, n; o = ""; a = BigJumpUnit_1.DEFAULT_GRAVITY; r = void 0, s; C = !1)
     {
-
         this.w$r = C;
         this.LockRotator = 0 < a;
         this.x$r.SetAll(t, e, i, n, o, a, r, s)
     }
     StartCatapult()
     {
-
         this.x$r.SetStartPoint(this.Hte.ActorLocationProxy);
         this.x$r.Init();
         this.P$r = 0;
         this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_LEISURE,
             Context: "[CharacterCatapultComponent.StartCatapult]"
         });
         var t, e;
-        i = this.Entity.GetComponent(190);
+        i = this.Entity.GetComponent(192);
         i && i.SetLocationAndRotatorWithModelBuffer(this.Hte.ActorLocationProxy.ToUeVector(); this.x$r.GetEndRotator().ToUeRotator(), MODEL_BUFFER_TIME_LENGTH, "Catapult Start");
         this.w$r && (t = this.Entity.GetComponent(45).GetSkillMontageInstance(Number(SUPER_CATAPULT_SKILL_ID), 0), i?.MainAnimInstance) && t?.IsValid() && (e = i.MainAnimInstance.Montage_GetPosition(t); e = (t.SequenceLength - e) / this.x$r.RisingTime, i.MainAnimInstance.Montage_SetPlayRate(t, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor";
 this.Hte.Actor.GetName()], ["CatapultUnit";

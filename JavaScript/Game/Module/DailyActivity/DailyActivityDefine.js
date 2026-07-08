@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.REWARD_BACKGROUND_COLOR_FINISHED = exports.REWARD_BACKGROUND_COLOR_UNFINISHED = exports.DAILY_ACTIVITY_HELP = void 0;

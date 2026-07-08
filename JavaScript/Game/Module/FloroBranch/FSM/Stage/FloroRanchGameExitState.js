@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchGameExitState = void 0;
@@ -13,19 +12,15 @@ FloroRanchController_1 = require("../../FloroRanchController");
 FloroRanchStateBase_1 = require("../FloroRanchStateBase");
 class FloroRanchGameExitState extends FloroRanchStateBase_1.FloroRanchStateBase
 {
-
     OnEnter()
     {
-
         ModelManager_1.ModelManager.FloroRanchGamePlayModel.NeedReStart ? BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "FloroRanch Restart").then(() =>
         {
-
             this.$Oe()
         }) : this.$Oe()
     }
     $Oe()
     {
-
         const e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId;
         r = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
         o = [...ModelManager_1.ModelManager.FloroRanchGamePlayModel.Races];
@@ -34,10 +29,8 @@ class FloroRanchGameExitState extends FloroRanchStateBase_1.FloroRanchStateBase
         l = ModelManager_1.ModelManager.FloroRanchGamePlayModel.NeedSettle;
         UiManager_1.UiManager.CloseView("FloroRanchGamePlayView", () =>
         {
-
             FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.Exit(), n ? (ModelManager_1.ModelManager.FloroRanchGamePlayModel.GameEnd(), FloroRanchController_1.FloroRanchController.SendFloroRanchReStartRequest(e, r, o, a).then(() =>
             {
-
                 BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "FloroRanch Restart")
             })) : l ? FloroRanchController_1.FloroRanchController.SendFloroRanchSettleRequest(e, r, !0, () =>
             {}) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.GameEnd()

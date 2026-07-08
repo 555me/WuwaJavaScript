@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionChangeEntityPrefabPerformanceHelper = void 0;
@@ -10,13 +9,10 @@ FbChangeSelfEntityPrefabPerformance_1 = require("./FbChangeSelfEntityPrefabPerfo
 FbChangeTargetEntityPrefabPerformance_1 = require("./FbChangeTargetEntityPrefabPerformance");
 class UnionChangeEntityPrefabPerformanceHelper
 {
-
     static GetUnionChangeEntityPrefabPerformanceObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionChangeEntityPrefabPerformance.ChangeSelfEntityPrefabPerformance:
                 return new fb_action_1.ChangeSelfEntityPrefabPerformance;
             case fb_action_1.UnionChangeEntityPrefabPerformance.ChangeTargetEntityPrefabPerformance:
@@ -27,10 +23,8 @@ class UnionChangeEntityPrefabPerformanceHelper
     }
     static ReadUnionChangeEntityPrefabPerformance(e, r)
     {
-
         if (void 0 !== r) switch (e)
         {
-
             case fb_action_1.UnionChangeEntityPrefabPerformance.ChangeSelfEntityPrefabPerformance:
                 return FbChangeSelfEntityPrefabPerformance_1.FbChangeSelfEntityPrefabPerformance.Create(r);
             case fb_action_1.UnionChangeEntityPrefabPerformance.ChangeTargetEntityPrefabPerformance:

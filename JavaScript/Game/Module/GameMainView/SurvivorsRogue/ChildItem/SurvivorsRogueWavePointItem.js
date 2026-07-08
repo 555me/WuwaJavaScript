@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRogueWavePointItem = void 0;
@@ -11,10 +10,8 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 RESET_SEQUENCE_NAME = "MoveBack";
 class SurvivorsRogueWavePointItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NormalWaveRoot = void 0;
         this.NormalWaveFightingIcon = void 0;
@@ -27,12 +24,10 @@ class SurvivorsRogueWavePointItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UISprite]]
     }
     OnStart()
     {
-
         this.NormalWaveRoot = this.GetItem(0);
         this.NormalWaveFightingIcon = this.GetSprite(1);
         this.NormalWaveCompletedIcon = this.GetSprite(2);
@@ -44,7 +39,6 @@ class SurvivorsRogueWavePointItem extends UiPanelBase_1.UiPanelBase
     }
     SetState(e)
     {
-
         this.NormalWaveRoot.SetUIActive(0 === e);
         this.SpecialWaveRoot.SetUIActive(1 === e);
         this.EndlessCompletedIcon.SetUIActive(2 === e);
@@ -52,12 +46,10 @@ class SurvivorsRogueWavePointItem extends UiPanelBase_1.UiPanelBase
     }
     PlayBubbleSequence()
     {
-
         this.SequencePlayer.PlayOrReplaySequenceByName("Move")
     }
     PlayResetSequence()
     {
-
         this.SequencePlayer.PlayOrReplaySequenceByName(RESET_SEQUENCE_NAME)
     }
 }

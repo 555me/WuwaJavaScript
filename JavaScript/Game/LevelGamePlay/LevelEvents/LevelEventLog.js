@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventLog = void 0;
@@ -9,14 +8,11 @@ const Log_1 = require("../../../Core/Common/Log");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventLog extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, o)
     {
-
         var r = e;
         if (r) switch (r.Level)
         {
-
             case "Warn":
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, r.Content);
                 break;

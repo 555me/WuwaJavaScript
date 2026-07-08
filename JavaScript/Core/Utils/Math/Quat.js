@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Quat = void 0;
@@ -14,10 +13,8 @@ SLERP_CONST = .9999;
 SINGULARITY_THRESHOLD = .4999995;
 class Quat
 {
-
     constructor(t, i, h, s)
     {
-
         this.NJ = void 0;
         this.OJ = void 0;
         this.kJ = void 0;
@@ -25,108 +22,82 @@ class Quat
     }
     get X()
     {
-
         return this.Tuple[0]
     }
     set X(t)
     {
-
         this.Tuple[0] = t
     }
     get Y()
     {
-
         return this.Tuple[1]
     }
     set Y(t)
     {
-
         this.Tuple[1] = t
     }
     get Z()
     {
-
         return this.Tuple[2]
     }
     set Z(t)
     {
-
         this.Tuple[2] = t
     }
     get W()
     {
-
         return this.Tuple[3]
     }
     set W(t)
     {
-
         this.Tuple[3] = t
     }
     ToString()
     {
-
-        return `X=${
-
-this.Tuple[0]
-};
- Y=${
-
-this.Tuple[1]
-};
- Z=${
-
-this.Tuple[2]
-};
+        return `X=${this.Tuple[0]};
+ Y=${this.Tuple[1]};
+ Z=${this.Tuple[2]};
  W= ` + this.Tuple[3]
     }
     ToUeQuat()
     {
-
         var t = this.Tuple;
         return void 0 === this.NJ ? this.NJ = new UE.Quat(t[0], t[1], t[2], t[3]) : (this.NJ.X = t[0]; this.NJ.Y = t[1]; this.NJ.Z = t[2]; this.NJ.W = t[3]);
         this.NJ
     }
     FromUeQuat(t)
     {
-
         var i = this.Tuple;
         i[0] = t.X, i[1] = t.Y, i[2] = t.Z, i[3] = t.W
     }
     static Create(...t)
     {
-
         var i, h, s;
         a = new Quat;
         return 1 === t.length && t[0] ? a.FromUeQuat(t[0]) : void 0 !== t[0] && "number" != typeof t[0] || (i = t[0]; h = t[1]; s = t[2]; t = t[3]; a.Set(i || 0, h || 0, s || 0, t || 1)), a
     }
     DeepCopy(t)
     {
-
         this.Set(t.X, t.Y, t.Z, t.W)
     }
     Set(t, i, h, s)
     {
-
         var a = this.Tuple;
         a[0] = t, a[1] = i, a[2] = h, a[3] = s;
         this.NJ && this.ToUeQuat()
     }
     Multiply(t, i)
     {
-
         "number" == typeof t ? (i.X *= t, i.Y *= t, i.Z *= t, i.W *= t) : (Quat.VectorQuaternionMultiply(this, t, i), i.Inverse2(i))
     }
     get Vector4()
     {
-
         var t = this.Tuple;
         return void 0 === this.OJ ? this.OJ = [t[0], t[1], t[2], t[3]] : (this.OJ[0] = t[0]; this.OJ[1] = t[1]; this.OJ[2] = t[2]; this.OJ[3] = t[3]);
         this.OJ
     }
     static FJ(t, i, h, s)
     {
-
         var a = t.Tuple;
         e = i.Tuple;
         r = s.Tuple;
@@ -135,7 +106,6 @@ this.Tuple[2]
     }
     static VJ(t, i, h, s)
     {
-
         var a;
         t = t.Tuple;
         i = i.Tuple;
@@ -149,53 +119,44 @@ this.Tuple[2]
     }
     static Squad(t, i, h, s, a, e)
     {
-
         Quat.VJ(t, h, a, Quat.WJ), Quat.VJ(i, s, a, Quat.KJ), Quat.Slerp(Quat.WJ, Quat.KJ, 2 * a * (1 - a), e)
     }
     static FindBetween(t, i, h)
     {
-
         this.FindBetweenVectors(t, i, h)
     }
     static AngularDistance(t, i)
     {
-
         t = t.X * i.X + t.Y * i.Y + t.Z * i.Z + t.W * i.W;
         return 2 * Math.acos(Math.min(Math.abs(t), 1))
     }
     static FindBetweenVectors(t, i, h)
     {
-
         var s = Math.sqrt(t.SizeSquared() * i.SizeSquared());
         this.FJ(t, i, s, h)
     }
     static Slerp(t, i, h, s)
     {
-
         this.VJ(t, i, h, s), s.Normalize()
     }
     Normalize(t = MathCommon_1.MathCommon.SmallNumber)
     {
-
         return this.GetNormalized(this, t), !0
     }
     GetNormalized(t; i = MathCommon_1.MathCommon.SmallNumber)
     {
-
         var h = this.Tuple;
         h = h[0] * h[0] + h[1] * h[1] + h[2] * h[2] + h[3] * h[3];
         i <= h ? (i = t.Tuple; h = 1 / Math.sqrt(h), i[0] *= h, i[1] *= h, i[2] *= h, i[3] *= h) : t.Reset()
     }
     Reset()
     {
-
         var t = this.Tuple;
         t[0] = 0, t[1] = 0, t[2] = 0, t[3] = 1;
         this.NJ && this.ToUeQuat()
     }
     RotateVector(t, i)
     {
-
         var h = this.Tuple;
         t = t.Tuple;
         i = i.Tuple;
@@ -209,7 +170,6 @@ this.Tuple[2]
     }
     UnRotateVector(t, i)
     {
-
         var h = this.Tuple;
         s = [-h[0], -h[1], -h[2]];
         t = t.Tuple;
@@ -224,7 +184,6 @@ this.Tuple[2]
     }
     Rotator(t)
     {
-
         var i = this.Tuple;
         let h = void 0;
         var t = (h = t || (void 0 === this.kJ && (this.kJ = Rotator_1.Rotator.Create()); this.kJ)).Tuple;
@@ -235,63 +194,52 @@ this.Tuple[2]
     }
     Inverse(t)
     {
-
         var i = this.Tuple;
         t = t.Tuple;
         t[0] = -i[0], t[1] = -i[1], t[2] = -i[2], t[3] = i[3]
     }
     Inverse2(t)
     {
-
         var i = this.Tuple;
         t = t.Tuple;
         t[0] = -i[0], t[1] = -i[1], t[2] = -i[2], t[3] = -i[3]
     }
     IsNearZero(t = MathCommon_1.MathCommon.SmallNumber)
     {
-
         return Math.abs(this.X) < t && Math.abs(this.Y) < t && Math.abs(this.Z) < t && Math.abs(this.W) < t
     }
     GetAxisX(t)
     {
-
         return this.RotateVector(Vector_1.Vector.ForwardVectorProxy, t), t
     }
     GetAxisY(t)
     {
-
         return this.RotateVector(Vector_1.Vector.RightVectorProxy, t), t
     }
     GetAxisZ(t)
     {
-
         return this.RotateVector(Vector_1.Vector.UpVectorProxy, t), t
     }
     GetForwardVector(t)
     {
-
         return this.GetAxisX(t)
     }
     GetRightVector(t)
     {
-
         return this.GetAxisY(t)
     }
     GetUpVector(t)
     {
-
         return this.GetAxisZ(t)
     }
     Equals(t; i = MathCommon_1.MathCommon.KindaSmallNumber)
     {
-
         var h = this.Tuple;
         t = t.Tuple;
         return Math.abs(h[0] - t[0]) <= i && Math.abs(h[1] - t[1]) <= i && Math.abs(h[2] - t[2]) <= i && Math.abs(h[3] - t[3]) <= i
     }
     static ConstructorByAxisAngle(t, i, h)
     {
-
         var t = t.Tuple;
         h = h.Tuple;
         i = .5 * i;
@@ -301,7 +249,6 @@ this.Tuple[2]
     }
     static VectorQuaternionMultiply(t, i, h)
     {
-
         this.HJ.FromUeQuat(t);
         this.jJ.FromUeQuat(i);
         this.WJ.Reset();
@@ -324,7 +271,6 @@ this.Tuple[2]
     }
     static $J(t, i, h)
     {
-
         t = t.Tuple;
         i = i.Tuple;
         h = h.Tuple;
@@ -332,7 +278,6 @@ this.Tuple[2]
     }
     static JJ(t, i, h, s)
     {
-
         t = t.Tuple;
         i = i.Tuple;
         h = h.Tuple;
@@ -341,14 +286,12 @@ this.Tuple[2]
     }
     static XJ(t, i, h)
     {
-
         h = h.Tuple;
         t = t.Tuple[i];
         h[0] = t, h[1] = t, h[2] = t, h[3] = t
     }
     static YJ(t, i, h, s, a, e)
     {
-
         e = e.Tuple;
         e[0] = t.Tuple[i], e[1] = t.Tuple[h], e[2] = t.Tuple[s], e[3] = t.Tuple[a]
     }

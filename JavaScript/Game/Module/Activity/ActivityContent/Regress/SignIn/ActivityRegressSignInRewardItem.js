@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressSignInRewardItem = void 0;
@@ -14,10 +13,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 ActivityRegressHelper_1 = require("../Misc/ActivityRegressHelper");
 class ActivityRegressSignInRewardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sft = void 0;
         this.Xy = 0;
@@ -25,26 +22,22 @@ class ActivityRegressSignInRewardItem extends UiPanelBase_1.UiPanelBase
         this.u6e = void 0;
         this.G3e = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.ActivityRegressModel.CheckSignRewardState(this.hma, 1) ? this.u6e?.(this.Xy) : (e = ModelManager_1.ModelManager.ActivityRegressModel.GetSignRewardConfigByIndex(this.Xy), [e] = ModelManager_1.ModelManager.ActivityRegressModel.GetSignRewardPreviewReward(e), ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.G3e]]
     }
     RegisterItemClickCallBack(e)
     {
-
         this.u6e = e
     }
     OnStart()
     {
-
         this.sft = new SmallItemGrid_1.SmallItemGrid;
         this.sft.Initialize(this.GetItem(4).GetOwner());
         this.sft.BindOnCanExecuteChange(() => !1);
@@ -52,7 +45,6 @@ this.G3e]]
     }
     RefreshByData(e)
     {
-
         var i = (this.Xy = e) + 1;
         this.hma = i;
         this.GetText(5).SetText("0" + i);

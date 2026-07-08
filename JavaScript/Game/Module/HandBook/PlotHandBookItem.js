@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotHandBookItem = void 0;
@@ -14,21 +13,17 @@ HandBookDefine_1 = require("./HandBookDefine");
 PlotHandBookChildItem_1 = require("./PlotHandBookChildItem");
 class PlotHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(e = void 0)
     {
-
         super();
         this.VZt = void 0;
         this.Cei = [];
         this.gei = [];
         this.WZt = (e, t, i) =>
         {
-
             t = new PlotHandBookChildItem_1.PlotHandBookChildItem(t);
             return t.Refresh(e, !1, i),
             {
-
                 Key: i,
                 Value: t
             }
@@ -36,18 +31,15 @@ class PlotHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIGridLayout]]
     }
     Refresh(e, t, i)
     {
-
         var r = e.Id;
         r = ConfigManager_1.ConfigManager.HandBookConfig.GetPlotHandBookConfigByType(r);
         o = (this.Cei = r; this.GetText(0).ShowTextNew(e.TypeDescription); this.gei = []; this.Cei.length);
         for (let e = 0; e < o; e++)
         {
-
             var s = this.Cei[e];
             n = new HandBookDefine_1.HandBookCommonItemData;
             a = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(7, s.Id);
@@ -63,12 +55,10 @@ class PlotHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     GetChildItemList()
     {
-
         return this.VZt ? this.VZt.GetLayoutItemList() : []
     }
     OnBeforeDestroy()
     {
-
         this.Cei = [];
         this.gei = []
     }

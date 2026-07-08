@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var i;
     r = arguments.length;
     a = r < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiFormationRoleDataComponent = void 0;
@@ -20,10 +18,8 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiFormationRoleDataComponent = class UiFormationRoleDataComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Position = 0
     }

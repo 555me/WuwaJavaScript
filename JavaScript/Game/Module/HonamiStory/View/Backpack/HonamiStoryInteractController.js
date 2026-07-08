@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryInteractController = void 0;
@@ -17,10 +16,8 @@ HonamiStoryInteractOperateAgent_1 = require("./HonamiStoryInteractOperateAgent")
 HonamiStoryGridItemBase_1 = require("./Item/HonamiStoryGridItemBase");
 class HonamiStoryInteractController
 {
-
     constructor()
     {
-
         this.dCd = void 0;
         this.Ugo = void 0;
         this.ASf = void 0;
@@ -36,7 +33,6 @@ class HonamiStoryInteractController
     }
     async Init(t)
     {
-
         var i = [];
         this.dCd = t;
         this.Ugo = new HonamiStoryGridItemBase_1.HonamiStoryGridItemBase(!1);
@@ -51,33 +47,27 @@ class HonamiStoryInteractController
     }
     OnBeforeShow()
     {
-
         this.Ugo.GetRootItem().SetPivot(new UE.Vector2D(.5, .5));
         this.Ugo.GetOriginalItem().SetUIParent(this.dCd)
     }
     RegisterPanel(t)
     {
-
         this.PanelBaseList.push(t)
     }
     RegisterBackpackView(t)
     {
-
         this.BackpackView = t
     }
     RegisterPickUpView(t)
     {
-
         this.PickUpBackpackView = t
     }
     ClearPanel()
     {
-
         this.PanelBaseList = []
     }
     RefreshDragItem(t, i)
     {
-
         var e = t.OperateData;
         r = this.Ugo.GetData();
         s = r?.GetIsDragCross();
@@ -85,13 +75,11 @@ class HonamiStoryInteractController
     }
     SetDragItemPositionByItem(t)
     {
-
         t = t.GetRootItem().K2_GetComponentLocation();
         this.SetDragItemLocation(t)
     }
     SetDragItemLocation(t)
     {
-
         var i = this.Ugo.GetData();
         e = i.GetIsDragCross();
         r = HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView();
@@ -105,22 +93,18 @@ class HonamiStoryInteractController
     }
     GetDragTipsRoot()
     {
-
         return this.Ugo.GetItemGridItem().GetTipsRoot()
     }
     GetDragItemLocation()
     {
-
         return this.Ugo.GetRootItem().K2_GetComponentToWorld().GetLocation()
     }
     GetDragItemIncId()
     {
-
         return this.Ugo.GetIncId()
     }
     DragBegin(t, i)
     {
-
         this.Tgd.Clear();
         this.Tgd.BaseWidth = 0;
         this.Tgd.BaseHeight = 0;
@@ -130,7 +114,6 @@ class HonamiStoryInteractController
         for (const e of this.PanelBaseList)
             if (4 === e.GetBackpackType())
             {
-
                 e.OnDragBegin(void 0, i);
                 break
             } return this.BackpackView && this.BackpackView.OnDragBegin();
@@ -138,10 +121,8 @@ class HonamiStoryInteractController
     }
     OnDrag(i)
     {
-
         if (i)
         {
-
             var e = this.Ugo.IsUiActiveInHierarchy();
             this.Ugo.SetUiActive(!0), !e && HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() && this.Ugo.PlayMoveItemSeq();
             this.SetDragItemLocation(i.GetWorldPointInPlane());
@@ -149,16 +130,13 @@ class HonamiStoryInteractController
             for (const r of this.PanelBaseList)
                 if (r.CheckDragItemInViewport(i))
                 {
-
                     if (!HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView())
                     {
-
                         t = r;
                         break
                     }
                     if (3 !== r.GetBackpackType())
                     {
-
                         t = r;
                         break
                     }
@@ -168,14 +146,12 @@ class HonamiStoryInteractController
     }
     DragEnd(t, i)
     {
-
         this.Ugo.SetUiActive(!1);
         this.bgd(t, i);
         this.Tgd.TargetOperateBackpack && this.Tgd.TargetOperateBackpack.OnHoverEnd();
         for (const e of this.PanelBaseList)
             if (4 === e.GetBackpackType())
             {
-
                 e.OnDragEnd(void 0, i);
                 break
             } this.BackpackView && this.BackpackView.OnDragEnd();
@@ -183,23 +159,18 @@ class HonamiStoryInteractController
     }
     bgd(t, i)
     {
-
         if (t)
             if (this.Tgd.TargetOperateBackpack && this.Tgd.StartOperateBackpack)
             {
-
                 if (!i.GetIsUseCancel())
                 {
-
                     i = [];
                     if (4 === this.Tgd.TargetOperateBackpack.GetBackpackType())
                         if (this.Tgd.OperateData.IsLock()) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_TryDiscardLockItem");
                         else
                         {
-
                             if (!ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic().IsBackpackView())
                             {
-
                                 var e = this.Tgd.StartOperateBackpack.GetBackpackType();
                                 if (2 === e) return;
                                 e = 3 === e ? 4 : 2;
@@ -207,7 +178,6 @@ class HonamiStoryInteractController
                             }
                             else
                             {
-
                                 e = this.Tgd.TargetOperateBackpack.GetExchangeItemSet(t; this.Tgd.OperateData);
                                 if (!e) return;
                                 e = this.Tgd.StartOperateBackpack.GetUpdateInfoInSendBackpack(t; this.Tgd.OperateData, e);
@@ -218,22 +188,18 @@ class HonamiStoryInteractController
                         }
                     else
                     {
-
                         if (this.Tgd.TargetOperateBackpack === this.Tgd.StartOperateBackpack)
                         {
-
                             e = this.Tgd.TargetOperateBackpack.GetUpdateInfoInSameBackpack(t; this.Tgd.OperateData);
                             if (!e) return;
                             i.push(e)
                         }
                         else
                         {
-
                             e = this.Tgd.TargetOperateBackpack.GetExchangeItemSet(t; this.Tgd.OperateData);
                             if (!e) return;
                             if (0 === this.Tgd.StartOperateBackpack.GetBackpackType() && 0 < e.size)
                             {
-
                                 var r = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(1).GetCapacity();
                                 if (this.Tgd.OperateData.GetPosition() >= r) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_NoSpaceForQuickAll")
                             }
@@ -253,13 +219,11 @@ class HonamiStoryInteractController
     }
     kff(t)
     {
-
         var i = 2 === this.Tgd.StartOperateBackpack.GetBackpackType();
         e = 2 === this.Tgd.TargetOperateBackpack.GetBackpackType();
         if (i || e)
             if (e)
             {
-
                 if (this.Tgd.OperateData.IsLock()) return !1;
                 ModelManager_1.ModelManager.HonamiStoryModel.ShowDiscardTips(this.Tgd.OperateData)
             }
@@ -270,24 +234,20 @@ class HonamiStoryInteractController
     }
     OnHoverItem(t, i)
     {
-
         HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() || this.Xpt && i === this.Xpt.GetPanelForHover() || ((t ? this.ASf : this.DSf).GetOriginalItem().SetUIParent(i); this.ASf.SetUiActive(t); this.DSf.SetUiActive(!t))
     }
     OnUnHover()
     {
-
         HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() || (this.ASf.SetUiActive(!1); this.DSf.SetUiActive(!1))
     }
     OnClickedItem(t, i, e)
     {
-
         this.xSf = i;
         this.USf.SetUiActive(t);
         this.Xpt = e, t && e && this.USf.GetOriginalItem().SetUIParent(e.GetPanelForHover())
     }
     RefreshSelectedUiItem()
     {
-
         var t;
         this.Xpt && this.Xpt.IsUiActiveInHierarchy() && !(this.xSf <= 0) && (t = this.Xpt.GetData()) ? this.USf.SetUiActive(t.GetIncId() === this.xSf) : this.USf.SetUiActive(!1)
     }

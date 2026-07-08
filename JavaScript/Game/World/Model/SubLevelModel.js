@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SubLevelModel = void 0;
@@ -12,10 +11,8 @@ GlobalData_1 = require("../../GlobalData");
 SubLevel_1 = require("../Controller/SubLevelAssistant/SubLevel");
 class SubLevelModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SW_ = new Map;
         this.da = new Map;
@@ -25,7 +22,6 @@ class SubLevelModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-
         var e, t;
         l = new Array;
         for ([e] of this.SW_) l.push(e);
@@ -36,48 +32,39 @@ class SubLevelModel extends ModelBase_1.ModelBase
     }
     SetSubLevelSwitching(e)
     {
-
         this.yMm = !0;
         this.SMm = e
     }
     UnsetSubLevelSwitching()
     {
-
         this.yMm = !1;
         this.SMm = !1
     }
     IsInSubLevelSwitching()
     {
-
         return this.yMm
     }
     IsInSubLevelSwitchingAndBlockingInput()
     {
-
         return this.yMm && this.SMm
     }
     GetAllPreloadSubLevels()
     {
-
         return this.SW_
     }
     GetAllSubLevels()
     {
-
         return this.da
     }
     GetAllUnloadSubLevels()
     {
-
         return this.MW_
     }
     AddPreloadSubLevel(e)
     {
-
         if (this.SW_.has(e)) Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddPreloadSubLevel] 重复添加预加载的Level，因为存在于this.PreloadLevelMap中", ["Path", e]);
         else
         {
-
             var t;
             if (!this.da.has(e)) return t = new SubLevel_1.SubLevel(e, !1);
             this.SW_.set(e, t), t;
@@ -86,35 +73,29 @@ class SubLevelModel extends ModelBase_1.ModelBase
     }
     RemovePreloadSubLevel(e)
     {
-
         return this.SW_.delete(e)
     }
     GetPreloadSubLevel(e)
     {
-
         return this.SW_.get(e)
     }
     GetPreloadOrLoadedSubLevel(e)
     {
-
         var t = this.SW_.get(e);
         return t || this.da.get(e)
     }
     GetSubLevel(e)
     {
-
         return this.da.get(e)
     }
     AddSubLevel(e, t)
     {
-
         if (!this.da.has(e)) return t = new SubLevel_1.SubLevel(e, t);
         this.da.set(e, t), t;
         Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddSubLevel] 重复添加子关卡。", ["Path", e])
     }
     async RemoveSubLevel(e; t = !1)
     {
-
         let l = void 0;
         if (this.da.has(e) ? (l = this.da.get(e); this.da.delete(e)) : this.SW_.has(e) && (l = this.SW_.get(e); this.SW_.delete(e)), !l) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 3, "[GameModeModel.RemoveSubLevel]不存在子关卡，删除子关卡失败。", ["Path", e]), !1;
         if (3 === l.LoadState) return !1;
@@ -130,28 +111,23 @@ this.MW_.size], ["loadType", u], ["foreceRemove", t], ["isInUnloadLevel", i]), l
     }
     MovePreloadSubLevelToSubLevel(e)
     {
-
         var t = this.GetPreloadSubLevel(e);
         t && (this.RemovePreloadSubLevel(e); this.Rnc(t))
     }
     Rnc(e)
     {
-
         return this.da.has(e.Path) ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddSubLevelInstance] 重复添加子关卡。", ["Path", e.Path]), !1) : (this.da.set(e.Path, e), !0)
     }
     GetUnloadSubLevel(e)
     {
-
         return this.MW_.get(e)
     }
     AddUnloadSubLevel(e, t)
     {
-
         this.MW_.set(e, t)
     }
     RemoveUnloadSubLevel(e)
     {
-
         return this.MW_.delete(e)
     }
 }

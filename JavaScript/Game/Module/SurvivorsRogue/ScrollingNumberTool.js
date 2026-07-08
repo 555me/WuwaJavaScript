@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ScrollingNumberTool = void 0;
@@ -11,10 +10,8 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 LoadAsyncPromise_1 = require("../UiComponent/LoadAsyncPromise");
 class ScrollingNumberTool
 {
-
     constructor()
     {
-
         this.eQd = void 0;
         this.oHd = void 0;
         this.nHd = void 0;
@@ -26,10 +23,8 @@ class ScrollingNumberTool
         this.EYa = !1;
         this.Cl = t =>
         {
-
             if (this.EYa)
             {
-
                 this.H6 += t;
                 t = Math.min(this.H6 / this.r1t, 1);
                 let i = t;
@@ -41,12 +36,10 @@ class ScrollingNumberTool
     }
     async InitCurve(i = "UiCurve_ScrollingTime")
     {
-
         this.eQd = await this.SAo(i)
     }
     Init(i, t, s; e = 1e3)
     {
-
         this.xHe();
         this.nHd = s;
         this.FHt = i;
@@ -57,7 +50,6 @@ class ScrollingNumberTool
     }
     StartScrolling()
     {
-
         this.EYa = !0;
         this.H6 = 0;
         this.FHt = this.qte;
@@ -66,42 +58,35 @@ class ScrollingNumberTool
     }
     Clear()
     {
-
         this.eQd = void 0;
         this.nHd = void 0;
         this.xHe()
     }
     async SAo(i)
     {
-
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
         return new LoadAsyncPromise_1.LoadAsyncPromise(i, UE.CurveFloat).Promise
     }
     xHe()
     {
-
         this.oHd && TimerSystem_1.GameplayTimerSystem.Has(this.oHd) && TimerSystem_1.GameplayTimerSystem.Remove(this.oHd);
         this.oHd = void 0
     }
     aHd()
     {
-
         this.nHd?.(this.qte)
     }
     sHd(i)
     {
-
         return i * (2 - i)
     }
     SetTargetNumber(i, t)
     {
-
         this.zwr = i, void 0 !== t && (this.r1t = t);
         this.StartScrolling()
     }
     GetCurrentValue()
     {
-
         return this.qte
     }
 }

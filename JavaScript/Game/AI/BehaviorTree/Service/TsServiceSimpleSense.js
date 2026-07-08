@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,10 +10,8 @@ TsAiController_1 = require("../../Controller/TsAiController");
 NRARER_PLAYER_INT_ID = "NearerPlayerIntId";
 class TsServiceSimpleSense extends UE.BTService_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SenseRadius = void 0;
         this.IsEnter = !1;
@@ -25,7 +22,6 @@ class TsServiceSimpleSense extends UE.BTService_BlueprintBase
     }
     Constructor()
     {
-
         this.IsEnter = !1;
         this.IsInit = !1;
         this.MinRangeSquared = 0;
@@ -34,27 +30,21 @@ class TsServiceSimpleSense extends UE.BTService_BlueprintBase
     }
     ReceiveTickAI(r, e, t)
     {
-
         if (r instanceof TsAiController_1.default)
         {
-
             var i = Global_1.Global.BaseCharacter;
             if (i)
             {
-
                 r = r.AiController;
                 if (r)
                 {
-
                     r = r.CharActorComp;
                     if (r)
                     {
-
                         var r = r.Entity;
-                        s = r.GetComponent(134);
+                        s = r.GetComponent(136);
                         if (s)
                         {
-
                             this.IsInit || (this.IsInit = !0; o = this.SenseRadius.LowerBound.Value; l = this.SenseRadius.UpperBound.Value; this.MinRangeSquared = o * o; this.MaxRangeSquared = l * l; s.SetLogicRange(l));
                             var l;
                             o = s.PlayerDistSquared;

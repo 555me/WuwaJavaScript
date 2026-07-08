@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressTaskLayoutItemPanel = void 0;
@@ -14,10 +13,8 @@ ActivityControllerHolder_1 = require("../../../../ActivityControllerHolder");
 ActivityRegressHelper_1 = require("../../Misc/ActivityRegressHelper");
 class ActivityRegressTaskLayoutItemPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -27,32 +24,27 @@ class ActivityRegressTaskLayoutItemPanel extends UiPanelBase_1.UiPanelBase
         this.Cma = void 0;
         this.HIa = () =>
         {
-
             var e;
             1 === this.dma.RewardState ? ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestAllTaskScoreRewards() : (e = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressScoreRewardInfoList(this.dma.Config)[0].ItemInfo.Id, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
         };
         this.jIa = () =>
         {
-
             var e;
             1 === this.dma.RewardState ? ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestAllTaskScoreRewards() : (e = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressScoreRewardInfoList(this.dma.Config)[1].ItemInfo.Id, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
         };
         this.FKa = () =>
         {
-
             1 === this.dma.RewardState && ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestAllTaskScoreRewards()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIButtonComponent]];
         this.BtnBindInfo = [[9;
 this.FKa]]
     }
     OnStart()
     {
-
         this.mma = new SmallItemGrid_1.SmallItemGrid;
         this.mma.Initialize(this.GetItem(6).GetOwner());
         this.mma.BindOnCanExecuteChange(() => !1);
@@ -64,7 +56,6 @@ this.FKa]]
     }
     Refresh(e, t, i)
     {
-
         this.dma = e;
         this.GridIndex = i;
         var i = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressScoreRewardInfoList(e.Config);
@@ -82,7 +73,6 @@ this.FKa]]
     }
     Clear()
     {
-
         this.dma = void 0
     }
     OnSelected(e)
@@ -91,7 +81,6 @@ this.FKa]]
     {}
     GetKey(e, t)
     {
-
         return this.GridIndex
     }
 }

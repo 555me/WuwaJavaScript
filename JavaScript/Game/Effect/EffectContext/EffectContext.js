@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EffectContext = void 0;
 const UE = require("ue");
 class EffectContext
 {
-
     constructor(t = void 0; s = void 0; i = !1)
     {
-
         this.EntityId = void 0;
         this.SourceObject = void 0;
         this.DisablePostProcess = !1;
@@ -25,17 +22,14 @@ class EffectContext
     }
     get AnsSlotName()
     {
-
         return this.tK1
     }
     set AnsSlotName(t)
     {
-
         1 === this.CreateFromType && (this.tK1 = t)
     }
     ToKuroEffectContext(t)
     {
-
         t.EntityId = this.EntityId ?? 0;
         t.SourceObject = this.SourceObject;
         t.DisablePostProcess = this.DisablePostProcess;

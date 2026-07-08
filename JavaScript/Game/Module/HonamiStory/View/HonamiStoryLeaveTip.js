@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryLeaveTip = void 0;
@@ -12,10 +11,8 @@ HonamiStoryController_1 = require("../HonamiStoryController");
 HonamiStoryUtil_1 = require("../HonamiStoryUtil");
 class HonamiStoryLeaveTip extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dcm = !1;
         this.v_f = !1;
@@ -23,14 +20,12 @@ class HonamiStoryLeaveTip extends UiViewBase_1.UiViewBase
         this.rsa = void 0;
         this.Ldu = () =>
         {
-
             this.dcm = !1;
             this.CloseMe();
             this.rsa?.()
         };
         this.Htu = () =>
         {
-
             this.dcm = !0;
             this.CloseMe();
             this.osa?.()
@@ -38,7 +33,6 @@ class HonamiStoryLeaveTip extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIText]];
         this.BtnBindInfo = [[4;
 this.Ldu], [5;
@@ -48,7 +42,6 @@ this.Ldu]]
     }
     OnStart()
     {
-
         var i = this.OpenParam;
         i = (this.v_f = i.ShowSafeLeaveUpdate ?? !1; this.osa = i.ConfirmCallback; this.rsa = i.CancelCallback, HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryTopTower() ? 3 : i.LeaveType);
         let o = "";
@@ -59,7 +52,6 @@ this.Ldu]]
         s = "";
         switch (i)
         {
-
             case 0:
                 o = "HonamiStory_EvacuationWindow_1";
                 t = "HonamiStory_EvacuationWindow_4";
@@ -97,12 +89,10 @@ this.Ldu]]
     }
     async OnPlayingCloseSequenceAsync()
     {
-
         await this.PlaySequenceAsync(this.dcm ? "Close1" : "Close2", !0)
     }
     OnBeforeDestroy()
     {
-
         this.v_f && (HonamiStoryController_1.HonamiStoryController.ShowSafeLeaveUpdate(); this.v_f = !1)
     }
 }

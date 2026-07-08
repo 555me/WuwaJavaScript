@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineStateTag = void 0;
@@ -10,10 +9,8 @@ AiStateMachine_1 = require("../AiStateMachine");
 AiStateMachineState_1 = require("./AiStateMachineState");
 class AiStateMachineStateTag extends AiStateMachineState_1.AiStateMachineState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TagId = 0;
         this.TagName = "";
@@ -21,17 +18,14 @@ class AiStateMachineStateTag extends AiStateMachineState_1.AiStateMachineState
     }
     OnInit(t)
     {
-
         return this.TagId = t.BindTag.TagId, !0
     }
     OnActivate(t)
     {
-
         this.TagHandle || (this.TagHandle = this.Node.BuffComponent.AddTagWithReturnHandle([this.TagId]))
     }
     OnDeactivate(t)
     {
-
         let e = !1;
         if (t && t.BindStates && 0 < t.BindStates?.length)
             for (const i of t.BindStates) i instanceof AiStateMachineStateTag && i.TagId === this.TagId && (i.TagHandle = this.TagHandle; e = !0);
@@ -41,7 +35,6 @@ this.Node.Name]), e || this.Node.BuffComponent.RemoveBuffByHandle(this.TagHandle
     }
     ToString(t; e = 0)
     {
-
         (0, AiStateMachine_1.appendDepthSpace)(t, e)
     }
 }

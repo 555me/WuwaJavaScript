@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventExitOrbitalCamera = void 0;
@@ -11,18 +10,14 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventExitOrbitalCamera extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, t)
     {
-
-        e ? ControllerHolder_1.ControllerHolder.CameraController.OrbitalCamera.PlayerComponent.StopCameraOrbital() : this.FinishExecute(!1)
+        e ? ControllerHolder_1.ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent.StopCameraOrbital() : this.FinishExecute(!1)
     }
     OnUpdateGuarantee()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemGuaranteeAction; this.Type; this.BaseContext,
         {
-
             Name: "ExitOrbitalCamera"
         })
     }

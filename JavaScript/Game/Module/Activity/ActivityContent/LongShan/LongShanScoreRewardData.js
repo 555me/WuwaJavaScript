@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LongShanScoreRewardData = void 0;
 const ConfigManager_1 = require("../../../../Manager/ConfigManager");
 class LongShanScoreRewardData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Goal = 0;
         this.Achieved = !1;
@@ -21,10 +18,8 @@ class LongShanScoreRewardData
     }
     GetPreviewReward()
     {
-
         if (0 === this.cbe.length)
         {
-
             if (0 === this.DropId) return [];
             var t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.DropId);
             this.cbe = t
@@ -33,7 +28,6 @@ class LongShanScoreRewardData
     }
     GetState()
     {
-
         return this.Achieved ? 2 : !this.GetCurrentScore || this.GetCurrentScore() < this.Goal ? 1 : 0
     }
 }

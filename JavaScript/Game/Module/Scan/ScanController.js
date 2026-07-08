@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ScanController = void 0;
@@ -20,10 +19,8 @@ TsGameplayBlueprintFunctionLibrary_1 = require("../../NewWorld/Character/Common/
 scanCharacterTag = 184255089;
 class NearbyEntityInfo
 {
-
     constructor(t, r)
     {
-
         this.Entity = void 0;
         this.Distance = 0;
         this.Entity = t;
@@ -32,10 +29,8 @@ class NearbyEntityInfo
 }
 class ScanData
 {
-
     constructor(t, r)
     {
-
         this.Id = 0;
         this.MaxScanDistance = 0;
         this.ScanningEffectActor = void 0;
@@ -52,11 +47,9 @@ class ScanData
     }
     EndScan()
     {
-
         for (const r of this.NearbyCharacterEntities)
         {
-
-            var t = r.GetComponent(220);
+            var t = r.GetComponent(222);
             t && t.HasTag(scanCharacterTag) && t.RemoveTag(scanCharacterTag)
         }
         ControllerHolder_1.ControllerHolder.LevelGamePlayController.HandleClearAllScanEffect(), ActorSystem_1.ActorSystem.Put("ScanData.EndScan"; this.ScanningEffectActor);
@@ -67,17 +60,14 @@ class ScanData
     }
     FindNearbyEntities()
     {
-
         var t = [];
         if (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.MaxScanDistance, 511, t), 0 !== t.length)
         {
-
             this.HasTarget = !0;
             var r, e;
             a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity?.GetComponent(1);
             if (a)
             {
-
                 for (const i of t) i.Valid && i.Entity && (r = i.Entity; e = Vector_1.Vector.Distance(r.GetComponent(1).ActorLocationProxy, a.ActorLocationProxy); this.AHg.push(new NearbyEntityInfo(r, e)));
                 this.AHg.sort((t, r) => t.Distance - r.Distance);
                 for (const o of this.AHg) this.NearbyEntityQueue.Push(o)
@@ -87,12 +77,10 @@ class ScanData
     }
     IsScanComplete()
     {
-
         return this.CurScanRadius >= this.MaxScanDistance
     }
     UpdateScanRadius(t)
     {
-
         this.CurElapsedTime += t;
         t = UE.KismetMathLibrary.FInterpTo(0; this.MaxScanDistance; this.CurElapsedTime, 1 / this.ScanEndTime);
         if (t !== this.MaxScanDistance && (t < this.CurScanRadius + this.ScanRadiusSpace && this.CurScanRadius < this.MaxScanDistance)) return !1;
@@ -100,20 +88,16 @@ class ScanData
     }
     DHg(t)
     {
-
         return !!t && t.Distance <= this.CurScanRadius
     }
     UHg(t)
     {
-
-        t.GetComponent(3) && 0 !== t.GetComponent(0)?.GetEntityCamp() && (this.NearbyCharacterEntities.add(t); t = t.GetComponent(220)) && t.AddTag(scanCharacterTag)
+        t.GetComponent(3) && 0 !== t.GetComponent(0)?.GetEntityCamp() && (this.NearbyCharacterEntities.add(t); t = t.GetComponent(222)) && t.AddTag(scanCharacterTag)
     }
     ProcessNearbyEntities()
     {
-
         for (; 0 < this.NearbyEntityQueue.Size;)
         {
-
             var t = this.NearbyEntityQueue.Front;
             if (!this.DHg(t)) break;
             this.NearbyEntityQueue.Pop();
@@ -125,10 +109,8 @@ class ScanData
 ScanData._A = 0;
 class ScanController extends ControllerBase_1.ControllerBase
 {
-
     static StartScan()
     {
-
         this.S6.Start();
         var t;
         r = new ScanData(100 * (ConfigManager_1.ConfigManager.LevelGamePlayConfig?.ScanMaxDistance ?? 0), 100 * (ConfigManager_1.ConfigManager.LevelGamePlayConfig?.ScanShowInteractionEffectMaxDistance ?? 0));
@@ -137,12 +119,10 @@ class ScanController extends ControllerBase_1.ControllerBase
     }
     static BHg(t, r)
     {
-
         r = this.xHg.get(r);
         if (!r) return !1;
         if (r.UpdateScanRadius(t * TimeUtil_1.TimeUtil.Millisecond * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation))
         {
-
             if (r.IsScanComplete()) return (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && (TsGameplayBlueprintFunctionLibrary_1.default.SendScanSkillUseLogData(t.Id, r.HasTarget), r.EndScan()), !1;
             r.ProcessNearbyEntities()
         }
@@ -150,7 +130,6 @@ class ScanController extends ControllerBase_1.ControllerBase
     }
     static OnTick(t)
     {
-
         var r = [];
         this.gW.Start();
         for (const e of this.xHg.values()) this.BHg(t, e.Id) || r.push(e.Id);

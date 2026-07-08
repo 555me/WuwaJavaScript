@@ -205,11 +205,11 @@ this.DriverSeat === t], ["Reason", i]); this.Enter(e, t), o) : 0
         o = this.DriverSeat === t;
         s = new VehicleInfoDefines_1.VehiclePassengerInfo;
         n = (s.VehicleEntity = this.Entity; s.PassengerEntity = e; s.VehicleType = this.VehicleType; s.IsDriver = o; s.Seat = t; e.GetComponent(0));
-        h = e.GetComponent(245);
+        h = e.GetComponent(247);
         a = this.Entity.GetComponent(1);
         _ = this.CreatureData.GetPbDataId();
         h = (o && (r = n.GetPlayerId(), a?.SetAutonomous(r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "[BaseVehicleComp] 进入载具设置移动主控", ["v";
-r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()]), h?.VehicleEntity && h.VehicleEntity !== this.Entity && (a = h.VehicleEntity.GetComponent(249); r = h.VehicleEntity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[BaseVehicleComp] 进入载具时乘客已在其他载具上", ["Passenger";
+r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()]), h?.VehicleEntity && h.VehicleEntity !== this.Entity && (a = h.VehicleEntity.GetComponent(251); r = h.VehicleEntity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[BaseVehicleComp] 进入载具时乘客已在其他载具上", ["Passenger";
 n.GetPbDataId()], ["OldVehicle", r?.GetPbDataId()], ["NewVehicle", _]), a?.Leave(e, 1)); this.SeatInfoMap.get(t));
         if (h)
         {
@@ -227,7 +227,7 @@ e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId";
 e.GetComponent(0)?.GetPlayerId()], ["Seat", t], ["isDriver", o]);
         this.AddTrialAttributeModifier(s);
         this.EnterVehiclePerform(s), EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenEntered, s, i);
-        this.Entity.GetComponent(251)?.StartForceDisableAnimOptimization2(7)
+        this.Entity.GetComponent(253)?.StartForceDisableAnimOptimization2(7)
     }
     TryLeave(e; t = 0)
     {
@@ -259,7 +259,7 @@ this.CreatureData?.GetPbDataId()], ["V_CreatureId";
 this.CreatureData?.GetCreatureDataId()], ["P_PbDataId";
 e.GetComponent(0)?.GetPbDataId()], ["P_CreatureId";
 e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId";
-e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], ["ExitType", r.ExitType]); this.LeaveVehiclePerform(r); this.RemoveTrialAttributeModifier(r); r.IsLeaving = !0, EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i); this.PassengerInfoMap.delete(e.Id); this.SeatInfoMap.delete(r.Seat); e === this.Driver && (this.Driver = void 0); 0 === this.PassengerInfoMap.size) && this.Entity.GetComponent(251)?.CancelForceDisableAnimOptimization(7)
+e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], ["ExitType", r.ExitType], ["byChangeRole", i]); this.LeaveVehiclePerform(r); this.RemoveTrialAttributeModifier(r); r.IsLeaving = !0, EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i); this.PassengerInfoMap.delete(e.Id); this.SeatInfoMap.delete(r.Seat); e === this.Driver && (this.Driver = void 0); 0 === this.PassengerInfoMap.size) && this.Entity.GetComponent(253)?.CancelForceDisableAnimOptimization(7)
     }
     ResetVehicleConfig(e = !1)
     {
@@ -350,7 +350,7 @@ e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], [
         var r = e.GetComponent(0);
         return t < 0 || t >= this.MaxSeatCount ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 座位不合法", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.SeatInfoMap.has(t) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 目标座位已被占用", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
-this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(245)) || e.IsOnVehicle) || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
+this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(247)) || e.IsOnVehicle) || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["HasDriverComp", !!e], ["Seat", t]), !1) : (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 自动驾驶的载具不能乘坐驾驶位", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["Seat", t]), !1)
     }
@@ -363,10 +363,6 @@ this.CreatureData?.GetPbDataId()]), !1)
     EnterVehiclePerform(e)
     {}
     LeaveVehiclePerform(e)
-    {}
-    SetGravityDirectForVehicle(e)
-    {}
-    SetGravityDirectForVehicleWithoutRotate(e)
     {}
     IsDriver(e)
     {
@@ -391,7 +387,7 @@ this.CreatureData?.GetPbDataId()]), !1)
     CheckIsDriverAndHasAuthority(e)
     {
         var t;
-        return !(!this.TrialAttributeId || !e.IsDriver || !((t = e.PassengerEntity?.GetComponent(0)) && t.IsRole() && (t = e.PassengerEntity?.GetComponent(225)) && t.HasBuffAuthority()))
+        return !(!this.TrialAttributeId || !e.IsDriver || !((t = e.PassengerEntity?.GetComponent(0)) && t.IsRole() && (t = e.PassengerEntity?.GetComponent(227)) && t.HasBuffAuthority()))
     }
     AddTrialAttributeModifier(e)
     {
@@ -407,6 +403,6 @@ this.CreatureData?.GetPbDataId()]), !1)
     {}
 };
 BaseVehiclePerformComponent.PrePerformHandleGenerator = exports.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE;
-BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(249)], BaseVehiclePerformComponent);
+BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(251)], BaseVehiclePerformComponent);
 exports.BaseVehiclePerformComponent = BaseVehiclePerformComponent;
 //# sourceMappingURL=BaseVehiclePerformComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AdviceModel = void 0;
@@ -24,10 +23,8 @@ AdviceData_1 = require("./AdviceData");
 AdviceMotionActor_1 = require("./AdviceMotionActor");
 class AdviceModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentSentenceWordMap = new Map;
         this.CurrentPreSentenceWordMap = new Map;
@@ -66,54 +63,44 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     GetAdviceCreateActor()
     {
-
         return this.K9e || (this.K9e = new AdviceCreateActor_1.AdviceCreateActor; this.K9e.Init());
         this.K9e.RefreshPosition();
         this.K9e
     }
     OnAdviceCreateActorDestroy()
     {
-
         this.K9e = void 0
     }
     GetAdviceMotionActor(e)
     {
-
         e = this.W9e.get(e);
         return e || this.j9e.Pop() || new AdviceMotionActor_1.AdviceMotionActor
     }
     AddPlayingMotionEntity(e, t)
     {
-
         this.W9e.set(e, t)
     }
     RemovePlayingMotionEntity(e)
     {
-
         this.W9e.delete(e)
     }
     RecycleMotionActor(e)
     {
-
         this.j9e.Push(e)
     }
     RemoveMotionActor(e)
     {
-
         this.j9e.Delete(e)
     }
     PhraseAdviceData(e)
     {
-
         this.G9e.clear(), e.ZMs.forEach(e =>
         {
-
             e = MathUtils_1.MathUtils.LongToBigInt(e);
             this.G9e.add(e)
         });
         this.N9e.clear(), e.zMs.forEach(e =>
         {
-
             var t = new AdviceData_1.AdviceData;
             t.Phrase(e);
             this.N9e.set(t.GetAdviceBigId(), t)
@@ -122,7 +109,6 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     PhraseAdviceCreateData(e)
     {
-
         var t = new AdviceData_1.AdviceData;
         t.Phrase(e.YMs);
         this.N9e.set(t.GetAdviceBigId(), t);
@@ -130,34 +116,28 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     OnAdviceUpdateNotify(e)
     {
-
         this.G9e.clear(), e.ZMs.forEach(e =>
         {
-
             e = MathUtils_1.MathUtils.LongToBigInt(e);
             this.G9e.add(e)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAdviceVoteNotify)
     }
     ResetVoteIds()
     {
-
         this.G9e.clear(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAdviceVoteNotify)
     }
     OnRequestVote(e, t)
     {
-
         this.G9e.delete(e);
         t === Protocol_1.Aki.Protocol.Oks.Proto_Up && this.G9e.add(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAdviceVoteNotify)
     }
     OnAdviceVoteUpdate(e, t)
     {
-
         e = this.N9e.get(e);
         e && e.PhraseUpDownData(t.XMs)
     }
     OnModifyAdvice(e, t)
     {
-
         var i = MathUtils_1.MathUtils.LongToBigInt(e);
         i = this.N9e.get(i);
         i && i.PhraseData(t);
@@ -165,25 +145,21 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     OnDeleteAdvice(e)
     {
-
         e = MathUtils_1.MathUtils.LongToBigInt(e);
         this.N9e.delete(e);
         this.k9e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeleteAdviceSuccess)
     }
     GetAdviceArray()
     {
-
         return this.k9e && (this.O9e = Array.from(this.N9e.values()); this.k9e = !1);
         this.O9e
     }
     GetUpVoteIds()
     {
-
         return Array.from(this.G9e)
     }
     GetIfCanCreateAdvice(e)
     {
-
         var t, i;
         r = this.CurrentSentenceWordMap;
         n = this.CurrentConjunctionId;
@@ -191,14 +167,12 @@ class AdviceModel extends ModelBase_1.ModelBase
         for ([t, i] of r.entries())
             if ((0 !== e || 1 !== t) && 0 < i)
             {
-
                 var o = a.get(t);
                 if (!o || o <= 0) return !1
             } return !(1 === e && (!n || n <= 0))
     }
     SetCurrentEntityId(e)
     {
-
         this.F9e = e;
         this.V9e = void 0;
         var e = EntitySystem_1.EntitySystem.Get(e);
@@ -206,17 +180,14 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     GetCurrentEntityAdviceData()
     {
-
         return this.V9e
     }
     GetCurrentEntityId()
     {
-
         return this.F9e
     }
     ResetWordData()
     {
-
         this.CurrentWordMap.clear();
         this.CurrentSentenceWordMap.clear();
         this.CurrentConjunctionId = 0;
@@ -237,80 +208,66 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     SetAdviceShowSetting(e)
     {
-
         this.H9e = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.ADVICESETTING)
     }
     GetAdviceShowSetting()
     {
-
         return this.H9e
     }
     GetCreateAdvicePreConditionState()
     {
-
         var e;
-        return this.Q9e() ? ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsInInstance"), !1) : ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? !((e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220)).HasTag(1996802261) || !e.HasTag(248240472) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "行为状态.动作状态.站立Tag"), 1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfStandAndInValidActor"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsMyWorld"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfSystemOpen"), !1)
+        return this.Q9e() ? ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsInInstance"), !1) : ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? !((e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(222)).HasTag(1996802261) || !e.HasTag(248240472) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "行为状态.动作状态.站立Tag"), 1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfStandAndInValidActor"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsMyWorld"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfSystemOpen"), !1)
     }
     GetCreateConditionState()
     {
-
         return AdviceController_1.AdviceController.CheckBehindAdviceActor() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckBehindAdviceActor"), !1) : AdviceController_1.AdviceController.CheckInInValidArea() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckInInValidArea"), !1) : !this.CheckIfMaxAdvice()
     }
     CheckIfMaxAdvice()
     {
-
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("AdviceCreateLimit") ?? 0;
         return ModelManager_1.ModelManager.AdviceModel.GetAdviceArray().length >= e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "AdviceCreateLimit"), !0)
     }
     GetCreatePreConditionFailText()
     {
-
         var e;
-        return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? "CannotPutAdviceInInstanceDungeon" : this.Q9e() ? ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220)).HasTag(1996802261) ? "AdviceCannotOpenOnBattle" : e.HasTag(248240472) ? "CurrentStateCannotPutAdvice" : "AdviceJustCanPutWhenStand" : "CurrentStateCannotPutAdvice" : "CannotPutAdviceWhenInOtherWorld" : "FunctionDisable"
+        return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? "CannotPutAdviceInInstanceDungeon" : this.Q9e() ? ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(222)).HasTag(1996802261) ? "AdviceCannotOpenOnBattle" : e.HasTag(248240472) ? "CurrentStateCannotPutAdvice" : "AdviceJustCanPutWhenStand" : "CurrentStateCannotPutAdvice" : "CannotPutAdviceWhenInOtherWorld" : "FunctionDisable"
     }
     GetCreateConditionFailText()
     {
-
         var e;
         return AdviceController_1.AdviceController.CheckBehindAdviceActor() ? "AdviceTooClose" : AdviceController_1.AdviceController.CheckInInValidArea() ? "AdviceAreaCannotPut" : (e = CommonParamById_1.configCommonParamById.GetIntConfig("AdviceCreateLimit") ?? 0, ModelManager_1.ModelManager.AdviceModel.GetAdviceArray().length >= e ? "OverCreateAdviceMax" : "CurrentStateCannotPutAdvice")
     }
     Q9e()
     {
-
         return !(!ModelManager_1.ModelManager.FunctionModel.IsOpen(10048) || !ModelManager_1.ModelManager.FunctionModel.IsOpen(10050))
     }
     OnChangeSentence(e)
     {
-
         ModelManager_1.ModelManager.AdviceModel.CurrentWordMap.set(e, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectAdviceWord)
     }
     GetMotionSelectData()
     {
-
         const t = new Array;
         var e = ModelManager_1.ModelManager.AdviceModel.PreSelectRoleId;
         i = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId();
         i = new AdviceData_1.AdviceMotionSelectData(i);
         return t.push(i), 0 < e && ConfigManager_1.ConfigManager.MotionConfig.GetMotionConfigsByRoleId(e).forEach(e =>
         {
-
             e = new AdviceData_1.AdviceMotionSelectData(e.Id);
             t.push(e)
         }), t
     }
     GetAdviceSelectData(e)
     {
-
         var t = new Array;
         if (0 === e)
         {
-
             const i = new AdviceData_1.AdviceSelectItemData(0);
             t.push(i)
         }
         else
         {
-
             e = new AdviceData_1.AdviceSelectItemData(0);
             t.push(e);
             e = new AdviceData_1.AdviceSelectItemData(1), t.push(e);
@@ -324,7 +281,6 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     RandomSecondSentenceWord()
     {
-
         var e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSentenceConfigs();
         let t = Number(MathUtils_1.MathUtils.GetRandomRange(0, e.length - 1).toFixed());
         for (var i = ModelManager_1.ModelManager.AdviceModel.CurrentSentenceWordMap.get(0); t === i;) t = Number(MathUtils_1.MathUtils.GetRandomRange(0, e.length - 1).toFixed());
@@ -332,7 +288,6 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     GetFirstLineText()
     {
-
         var e = new Array;
         t = new AdviceData_1.AdviceContentData;
         t = (t.SetData(this.CurrentSentenceWordMap.get(0); this.CurrentWordMap.get(0), Protocol_1.Aki.Protocol.qks.Proto_Sentence), e.push(t), new AdviceData_1.AdviceData);
@@ -341,7 +296,6 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     GetSecondLineText()
     {
-
         var e = new Array;
         let t = new AdviceData_1.AdviceContentData;
         t.SetData(this.CurrentConjunctionId, 0, Protocol_1.Aki.Protocol.qks.Proto_Conjunction), e.push(t), (t = new AdviceData_1.AdviceContentData).SetData(this.CurrentSentenceWordMap.get(1); this.CurrentWordMap.get(1), Protocol_1.Aki.Protocol.qks.Proto_Sentence), e.push(t);
@@ -351,17 +305,14 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     GetCurrentShowText()
     {
-
         var t = new Array;
         if (0 === this.CurrentLineModel)
         {
-
             const e = new AdviceData_1.AdviceContentData;
             e.SetData(this.CurrentSentenceWordMap.get(0); this.CurrentWordMap.get(0), Protocol_1.Aki.Protocol.qks.Proto_Sentence), t.push(e)
         }
         else
         {
-
             let e = new AdviceData_1.AdviceContentData;
             e.SetData(this.CurrentSentenceWordMap.get(0); this.CurrentWordMap.get(0), Protocol_1.Aki.Protocol.qks.Proto_Sentence), t.push(e), (e = new AdviceData_1.AdviceContentData).SetData(this.CurrentConjunctionId, 0, Protocol_1.Aki.Protocol.qks.Proto_Conjunction), t.push(e), (e = new AdviceData_1.AdviceContentData).SetData(this.CurrentSentenceWordMap.get(1); this.CurrentWordMap.get(1), Protocol_1.Aki.Protocol.qks.Proto_Sentence), t.push(e)
         }
@@ -371,7 +322,6 @@ class AdviceModel extends ModelBase_1.ModelBase
     }
     GetCreateAdviceContent()
     {
-
         var e, t, i, r;
         n = new Array;
         a = ModelManager_1.ModelManager.AdviceModel;

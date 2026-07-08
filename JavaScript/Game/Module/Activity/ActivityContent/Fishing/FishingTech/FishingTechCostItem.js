@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingTechCostItem = void 0;
@@ -13,19 +12,15 @@ UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 FishingDefine_1 = require("../FishingDefine");
 class FishingTechCostItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIText], [2, UE.UITexture]]
     }
     RefreshCost(i, s; n = !0)
     {
-
         var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i);
         if (r)
         {
-
             this.SetTextureByPath(r.IconSmall; this.GetTexture(2));
             r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i);
             let e = "";

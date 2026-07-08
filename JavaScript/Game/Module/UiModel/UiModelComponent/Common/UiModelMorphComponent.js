@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, i)
 {
-
     var s;
     r = arguments.length;
     h = r < 3 ? o : null === i ? i = Object.getOwnPropertyDescriptor(o, t) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiModelMorphComponent = void 0;
@@ -26,10 +24,8 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiModelMorphComponent = class UiModelMorphComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MorphType = 0;
         this.IsEnableMorphInternal = !1;
@@ -40,13 +36,11 @@ let UiModelMorphComponent = class UiModelMorphComponent extends UiModelComponent
     }
     OnStart()
     {
-
         this.UiModelDataComponent = this.Owner.CheckGetComponent(0);
         this.UiModelActorComponent = this.Owner.CheckGetComponent(1)
     }
     OnEnd()
     {
-
         this.MorphType = 0;
         this.MorphDataMap = void 0;
         this.MorphIdMap = void 0;
@@ -56,12 +50,10 @@ let UiModelMorphComponent = class UiModelMorphComponent extends UiModelComponent
     }
     GetMorphType()
     {
-
         return this.MorphType
     }
     SetMorphType(e)
     {
-
         var o;
         return this.IsEnableMorphInternal ? this.MorphType === e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 78, "当前形态与目标形态相同", ["morphType", e], ["this.MorphType";
 this.MorphType]), !1) : (this.MorphType = e, !!this.MorphDataMap && ((o = this.MorphDataMap?.get(e)) ? (this.UiModelActorComponent?.ChangeMesh(o.MainSkeletalMesh, o.AnimClass, o.ChildSkeletalMesh, o.DecorationParamList), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 78, "[UiModelMorphComponent]初始化获取morphData有误", ["MorphType", e]), !1))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 78, "该角色不支持多形态", ["roleId";
@@ -69,28 +61,23 @@ this.UiModelDataComponent.ModelConfigId]), !1)
     }
     GetCurrentMorphData()
     {
-
         return this.MorphDataMap?.get(this.MorphType)
     }
     PreloadMorphId()
     {
-
         this.MorphIdMap = void 0;
         this.IsEnableMorphInternal = !1
     }
     PreloadMorphData()
     {
-
         if (this.PreloadMorphId(); this.MorphIdMap)
         {
-
             this.MorphDataMap && (this.MorphDataMap.clear(); this.MorphDataMap = void 0);
             var o, t;
             i = new Map;
             for ([o, t] of this.MorphIdMap.entries())
                 if (void 0 !== t.MainMeshPath && !StringUtils_1.StringUtils.IsEmpty(t.MainMeshPath) && void 0 !== t.AnimPath && !StringUtils_1.StringUtils.IsEmpty(t.AnimPath))
                 {
-
                     var s = t.MainMeshPath;
                     r = t.AnimPath;
                     h = t.ChildMeshPathList;
@@ -101,17 +88,14 @@ this.UiModelDataComponent.ModelConfigId]), !1)
                     let e = void 0;
                     if (h)
                     {
-
                         e = [];
                         for (const p of h)
                         {
-
                             var M = ResourceSystem_1.ResourceSystem.GetLoadedAsset(p, UE.SkeletalMesh);
                             M ? e.push(M) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 78, "[UiRoleMorphComponent]获取childMesh失败", ["ChildMeshPath", p])
                         }
                     }
                     r = {
-
                         MainSkeletalMesh: l,
                         AnimClass: s,
                         ChildSkeletalMesh: e,
@@ -129,7 +113,6 @@ this.UiModelDataComponent.ModelConfigId]), !1)
     {}
     ClearData()
     {
-
         this.MorphDataMap && this.MorphDataMap.clear();
         this.MorphIdMap && this.MorphIdMap.clear();
         this.MorphDataMap = void 0;
@@ -137,18 +120,15 @@ this.UiModelDataComponent.ModelConfigId]), !1)
     }
     GetModelMeshDecorationList(o)
     {
-
         var t = o.Num();
         i = [];
         if (0 < t)
             for (let e = 0; e < t; e++)
             {
-
                 var s = o.Get(e);
                 r = s.SkeletalMesh.ToAssetPathName();
                 h = ResourceSystem_1.ResourceSystem.GetLoadedAsset(r, UE.SkeletalMesh);
                 h ? (s = {
-
                     SocketName: s.SocketName,
                     Transform: s.Transform,
                     SkeletalMesh: h

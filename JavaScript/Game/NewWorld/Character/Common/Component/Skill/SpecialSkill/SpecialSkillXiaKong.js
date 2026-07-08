@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialSkillXiaKong = exports.SpecialSkillXiaKongSummoned = void 0;
@@ -41,26 +40,21 @@ INPUT_START_TIME = 3664;
 FORCE_TIME_SCALE_LOCK_KEY = "SpecialSkillXiaKong.SummonedSync";
 class SpecialSkillXiaKongSummoned
 {
-
     constructor()
     {
-
         this.EntityHandle = void 0;
         this.AnimComp = void 0;
         this.zpe = () =>
         {
-
             this.Destroy()
         }
     }
     Init(t)
     {
-
-        t?.Valid && void 0 !== t.Entity && (this.EntityHandle = t; this.AnimComp = t.Entity.GetComponent(190), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe))
+        t?.Valid && void 0 !== t.Entity && (this.EntityHandle = t; this.AnimComp = t.Entity.GetComponent(192), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe))
     }
     Destroy()
     {
-
         this.EntityHandle?.Entity && EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.zpe);
         this.EntityHandle = void 0;
         this.AnimComp = void 0
@@ -69,10 +63,8 @@ class SpecialSkillXiaKongSummoned
 exports.SpecialSkillXiaKongSummoned = SpecialSkillXiaKongSummoned;
 class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jh = void 0;
         this.E0 = 0;
@@ -107,17 +99,14 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
         this.dH1 = new Map;
         this.Jpe = (t, i) =>
         {
-
             var t = t.GetCreatureDataId();
             e = this.dH1.get(t);
             void 0 !== e && (this.dH1.delete(t); this.ok1[e] = i, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, i.Entity, EventDefine_1.EEventName.OnSkillSimulateMontage; this.hO1); this.dH1.size <= 0) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateEntity; this.Jpe)
         };
         this.nk1 = () =>
         {
-
             if (this.aO1)
             {
-
                 var t;
                 i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
                 if (i)
@@ -126,19 +115,15 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
         };
         this.BJe = (t, i, e) =>
         {
-
             if (i === ULTRA_SKILL_ID)
             {
-
                 if (this.l1c = !0; this._1c = Time_1.Time.Frame; this.h1c = this.TSo?.GetSkill(ULTRA_SKILL_ID); 0 === this.QC1.length)
                 {
-
                     var s = this.TSo?.GetSkillInfo(ULTRA_SKILL_ID)?.SpecialBuffInCode;
                     if (s?.Num())
                         for (let t = 0; t < s.Num();
                             ++t)
                         {
-
                             var h = s.Get(t);
                             h && this.QC1.push(Number(h))
                         }
@@ -148,51 +133,44 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
         };
         this.bJe = (t, i) =>
         {
-
             i === ULTRA_SKILL_ID && (this.l1c = !1; this.tRc())
         };
         this.hO1 = (t, i, e, s) =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "OnSkillSimulateMontage", ["entityId", t], ["skillId", i], ["startTimeSeconds", s]);
             for (const _ of this.ok1)
                 if (_?.Entity?.Id === t)
                 {
-
                     ControllerHolder_1.ControllerHolder.CreatureController.SetActorMovable(_.Entity, !0, "同步幻影技能动作");
                     break
                 } var h;
-            i !== LOOP_SKILL_ID || s < LOOP_END_TIME || (i = LOOP_END_TIME - LOOP_START_TIME; i = s - Math.floor((s - LOOP_START_TIME) / i) * i, (h = EntitySystem_1.EntitySystem.GetComponent(t, 190))?.Valid && h.MontageSetPosition(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "夏空模拟端蒙太奇开始时间超过总长度，重设开始时间", ["修正前", s], ["修正后", i]))
+            i !== LOOP_SKILL_ID || s < LOOP_END_TIME || (i = LOOP_END_TIME - LOOP_START_TIME; i = s - Math.floor((s - LOOP_START_TIME) / i) * i, (h = EntitySystem_1.EntitySystem.GetComponent(t, 192))?.Valid && h.MontageSetPosition(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "夏空模拟端蒙太奇开始时间超过总长度，重设开始时间", ["修正前", s], ["修正后", i]))
         };
         this.lF1 = (t, i) =>
         {
-
             t !== i && this._F1(t)
         };
         this.uF1 = (t, i) =>
         {
-
             t !== i && this._F1(t)
         };
         this.xie = (t, i) =>
         {
-
             t = t.Entity === this.Jh;
             this.zwc !== t && (this.zwc = t; this.l1c) && this.zwc && (this.h1c?.ActiveAbility?.SetIsInterrupt(!0); this.TSo?.EndSkill(ULTRA_SKILL_ID, "夏空大招从后台切回来"))
         }
     }
     OnStart()
     {
-
         this.Jh = this.SpecialSkillComponent.Entity;
         this.E0 = this.Jh.Id;
         var t = this.Jh.GetComponent(0);
         this.Wpo = t.GetCreatureDataId();
         this.TSo = this.Jh.GetComponent(45);
-        this.a1c = this.Jh.GetComponent(192);
-        this.Xte = this.Jh.GetComponent(208);
-        this.Wwc = this.Jh.GetComponent(185);
-        this.m1t = this.Jh.GetComponent(205);
+        this.a1c = this.Jh.GetComponent(194);
+        this.Xte = this.Jh.GetComponent(210);
+        this.Wwc = this.Jh.GetComponent(187);
+        this.m1t = this.Jh.GetComponent(207);
         this.bx1 = [void 0, void 0, void 0, void 0];
         this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId();
         this.aO1 && (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole; this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam; this.uF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie));
@@ -201,13 +179,10 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     sk1()
     {
-
         if (this.aO1)
         {
-
             for (let t = 1; t <= 3; t++)
             {
-
                 var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t);
                 i?.Valid ? (this.ok1.push(i); i = i.Entity.GetComponent(3).DisableActor("夏空幻影Start"); this.hF1.push(i)) : (CombatLog_1.CombatLog.Info("Skill"; this.Jh, "夏空Start获取幻影实体失败", ["pos", t]); this.ok1.push(void 0); this.hF1.push(0))
             }
@@ -216,11 +191,9 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnActivate()
     {
-
         if (this.aO1)
             for (let i = 0; i < this.ok1.length; i++)
             {
-
                 let t = this.ok1[i];
                 var e;
                 (t = t || PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, i + 1))?.Valid ? ((e = new SpecialSkillXiaKongSummoned).Init(t); this.wca.push(e), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !0, "夏空幻影初始化", !0), ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(t.Entity, !1, !1, !1, "夏空幻影Activate", !0); this.hF1[i] && t.Entity.GetComponent(3)?.EnableActor(this.hF1[i])) : CombatLog_1.CombatLog.Error("Skill"; this.Jh, "夏空Activate获取幻影实体失败", ["pos", i + 1])
@@ -228,15 +201,12 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     lO1()
     {
-
         if (!this.aO1)
         {
-
             EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillSimulateMontage; this.hO1);
             this.dH1.clear();
             for (let t = 0; t < 3; t++)
             {
-
                 var i = this.Jh.GetComponent(0).CustomServerEntityIds[t];
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntity(i);
                 e?.Valid ? (this.ok1.push(e), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e.Entity, EventDefine_1.EEventName.OnSkillSimulateMontage; this.hO1)) : (this.dH1.set(i, t); this.ok1.push(void 0))
@@ -246,28 +216,23 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnTick(t)
     {
-
         this.l1c && this._1c !== Time_1.Time.Frame && this.oRc(t * this.u1c());
         t = this.Rx1();
         t !== this.Tx1 && (this.Tx1?.Valid && this.Tx1.RemoveForceTimeScale(FORCE_TIME_SCALE_LOCK_KEY); this.Tx1 = t)
     }
     Rx1()
     {
-
         if (this.bx1)
         {
-
             var i = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(this.E0, "VisionId");
             if (i)
             {
-
                 let t = this.bx1[i];
                 if (!t)
                 {
-
                     var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, i);
                     if (!e?.Valid) return;
-                    (t = e.Entity?.GetComponent(192)) && (this.bx1[i] = t)
+                    (t = e.Entity?.GetComponent(194)) && (this.bx1[i] = t)
                 }
                 return t ? (t.AddForceTimeScale(this.a1c.CurrentTimeScale, FORCE_TIME_SCALE_LOCK_KEY), t) : void 0
             }
@@ -275,10 +240,8 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnEnd()
     {
-
         if (this.j3 && (TimerSystem_1.TimerSystem.Remove(this.j3); this.j3 = void 0); this.aO1)
         {
-
             this.l1c && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiSpecialSkillEnableChanged; this.Jh.Id, 1407, !1); this.l1c = !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeChangeRole; this.lF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam; this.uF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie);
             this.Jh && (EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd; this.bJe); this.Jh = void 0);
             for (const t of this.wca) t.Destroy();
@@ -286,7 +249,6 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
         }
         else
         {
-
             EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CreateEntity; this.Jpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateEntity; this.Jpe);
             for (const i of this.ok1) i?.Entity && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, i.Entity, EventDefine_1.EEventName.OnSkillSimulateMontage; this.hO1);
             EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
@@ -300,17 +262,14 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     _F1(t)
     {
-
-        this.l1c && t?.Entity === this.Jh && ((t = this.GetNextEndCircleAttrValue()) >= SUCC_MIN_ATTR_VALUE && t < SUCC_MAX_ATTR_VALUE && this.rRc(!0); this.Jh?.GetComponent(103)?.DisableRoleWithoutEffect())
+        this.l1c && t?.Entity === this.Jh && ((t = this.GetNextEndCircleAttrValue()) >= SUCC_MIN_ATTR_VALUE && t < SUCC_MAX_ATTR_VALUE && this.rRc(!0); this.Jh?.GetComponent(104)?.DisableRoleWithoutEffect())
     }
     u1c()
     {
-
         return this.Jh && this.a1c ? this.Jh.TimeDilation * this.a1c.CurrentTimeScale : 1
     }
     eRc()
     {
-
         this.Qwc = 0;
         this.Bwc = 0;
         this.Xwc.length = 0;
@@ -326,7 +285,6 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     oRc(t)
     {
-
         this.Zwc || (this.oUe += t; this.oUe > ULTRA_SKILL_TOTAL_TIME && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SpecialSkillXiaKong]已达到最大时间，后续不再生成新光圈"); this.Zwc = !0)), 0 < this.Ar1 && (this.Ar1 -= t);
         var i = this.Ywc * t;
         this.nRc(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1, i);
@@ -337,11 +295,9 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     tRc()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SpecialSkillXiaKong]夏空大招结束");
         for (let t = this.Bwc; t < this.Qwc; t++)
         {
-
             var i = this.Xwc[t];
             this.m1t?.RemoveBuff(i, 1, "夏空大招结束清理"; this.h1c.MNc)
         }
@@ -350,39 +306,32 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase
     }
     sRc()
     {
-
         var t, i;
         if (!(this.Bwc >= this.Qwc)) return t = this.GetNextEndCircleAttrValue();
         this.zwc ? (i = this.lRc()) <= 0 ? void(t >= MAX_ATRR_VALUE && this.rRc(!1)) : void(1 !== i && 2 !== i || t <= SUCC_MAX_ATTR_VALUE && t >= SUCC_MIN_ATTR_VALUE && (this.JCl = i; this.rRc(!0))) : void(t >= SUCC_BACKSTAGE_ATRR_VALUE && this.rRc(!0, !0))
     }
     hRc(t)
     {
-
         this.Zwc || (this.Jwc -= t * this.Ywc, 0 < this.Jwc) || this._Rc() && (this.Jwc = 1 === this.Qwc ? SECOND_CIRCLE_TIME * this.Ywc : CIRCLE_INTERVAL)
     }
     cRc(t)
     {
-
         return t % CIRCLE_NUM
     }
     uRc(t)
     {
-
         return 2 * t + CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1
     }
     dRc(t)
     {
-
         var i = this.QC1;
         return i[t] || (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[SpecialSkillXiaKong]不存在对应buff", ["index", t]), 0)
     }
     _Rc()
     {
-
         var t, i;
         return this.Qwc - this.Bwc >= CIRCLE_NUM ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SpecialSkillXiaKong]场上存在2个圈，不允许继续生成"), !1) : (i = this.cRc(this.Qwc); t = this.uRc(i); this.Wwc?.SetBaseValue(t, 0); t = this.dRc(i); this.Xwc.push(t); i = this.h1c.MNc; this.m1t?.AddBuff(Number(t),
         {
-
             InstigatorId: this.Wpo,
             Reason: "夏空大招逻辑添加",
             PreMessageId: i
@@ -391,7 +340,6 @@ this.Qwc], ["buffId", t]), !0)
     }
     mRc()
     {
-
         this.Bwc >= this.Qwc && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SpecialSkillXiaKong]没有圈可以销毁");
         var t = this.Xwc[this.Bwc];
         this.m1t?.RemoveBuff(t, 1, "夏空大招逻辑移除"; this.h1c.MNc);
@@ -400,60 +348,49 @@ this.Bwc], ["buffId", t])
     }
     GetNextEndCircleAttrValue(t = 0)
     {
-
         t = this.cRc(this.Bwc + t);
         t = this.uRc(t);
         return this.Wwc?.GetCurrentValue(t) ?? 0
     }
     rRc(t; i = !1)
     {
-
         this.mRc(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SpecialSkillXiaKong]判定结果", ["是否成功", t], ["类型";
 this.JCl], ["是否自动", i]);
         this.h1c?.ActiveAbility?.判定结果(t, i; this.JCl)
     }
     nRc(t, i)
     {
-
         this.Wwc && (i = this.Wwc.GetCurrentValue(t) + i; this.Wwc.SetBaseValue(t, i))
     }
     aRc()
     {
-
         this.hqa = 0
     }
     lRc()
     {
-
         return this.hqa
     }
     SetInputType(t)
     {
-
         !this.l1c || 0 < this.Ar1 || (4 === t ? (this.hqa = 0; this.h1c && 0 < this.Qwc && (this.h1c.ActiveAbility?.SetIsInterrupt(!0); this.TSo?.EndSkill(ULTRA_SKILL_ID, "夏空大招主动按键结束"); this.TSo?.BeginSkill(ULTRA_SECOND_SKILL_ID,
         {
-
             Reason: "夏空主动结束大招触发"
         }))) : this.hqa = t)
     }
     GetMinAttrValue()
     {
-
         return SUCC_MIN_ATTR_VALUE
     }
     GetNextGenCircleIndex()
     {
-
         return this.Qwc
     }
     GetNextEndCircleIndex()
     {
-
         return this.Bwc
     }
     GetIsUltraSkillState()
     {
-
         return this.l1c
     }
 }

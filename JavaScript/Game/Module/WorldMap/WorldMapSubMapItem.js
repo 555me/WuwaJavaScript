@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldMapSubMapItem = void 0;
@@ -15,21 +14,17 @@ GridProxyAbstract_1 = require("../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../Util/LguiUtil");
 class WorldMapSubMapItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MultiMapConfigId = 0;
         this.OnToggleStateChange = e =>
         {
-
             1 === e && (ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId = this.MultiMapConfigId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.MultiMapConfigId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChanged; this.GridIndex))
         }
     }
     Refresh(e, t, i)
     {
-
         this.MultiMapConfigId = e.Id;
         this.GridIndex = i;
         this.GetExtendToggle(3)?.SetToggleState(t ? 1 : 0, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.FloorName);
@@ -39,22 +34,18 @@ class WorldMapSubMapItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIExtendToggle]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(3)?.OnStateChange.Add(this.OnToggleStateChange)
     }
     OnSelected(e)
     {
-
         this.GetExtendToggle(3)?.SetToggleState(1, e)
     }
     OnDeselected(e)
     {
-
         this.GetExtendToggle(3)?.SetToggleState(0, e)
     }
 }

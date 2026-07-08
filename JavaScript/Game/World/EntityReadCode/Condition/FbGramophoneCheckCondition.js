@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbGramophoneCheckCondition = void 0;
 class FbGramophoneCheckCondition
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.wJh = !1;
         this.PJh = void 0;
@@ -19,21 +16,17 @@ class FbGramophoneCheckCondition
     }
     static Create(t)
     {
-
         if (t) return new FbGramophoneCheckCondition(t)
     }
     get CheckType()
     {
-
         return this.wJh || (this.wJh = !0; this.PJh = this.FbDataInternal.checkType());
         this.PJh
     }
     get PlayList()
     {
-
         if (!this.kbc)
         {
-
             this.kbc = !0;
             this.Obc = new Array;
             var i = this.FbDataInternal.playListLength();

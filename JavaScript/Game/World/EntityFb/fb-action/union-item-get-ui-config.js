@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionItemGetUiConfig = exports.unionToUnionItemGetUiConfig = exports.UnionItemGetUiConfig = void 0;
@@ -10,10 +9,8 @@ var UnionItemGetUiConfig;
 
 function unionToUnionItemGetUiConfig(e, t)
 {
-
     switch (UnionItemGetUiConfig[e])
     {
-
         case "NONE":
             return;
         case "ItemGetUiConfigSpecialQuest":
@@ -25,10 +22,8 @@ function unionToUnionItemGetUiConfig(e, t)
 
 function unionListToUnionItemGetUiConfig(e, t, i)
 {
-
     switch (UnionItemGetUiConfig[e])
     {
-
         case "NONE":
             return;
         case "ItemGetUiConfigSpecialQuest":
@@ -38,7 +33,6 @@ function unionListToUnionItemGetUiConfig(e, t, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ItemGetUiConfigSpecialQuest = 1] = "ItemGetUiConfigSpecialQuest"
 }(UnionItemGetUiConfig = exports.UnionItemGetUiConfig || (exports.UnionItemGetUiConfig = {}));

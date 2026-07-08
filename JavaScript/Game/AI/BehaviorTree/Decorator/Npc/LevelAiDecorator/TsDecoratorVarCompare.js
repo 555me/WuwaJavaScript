@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -13,10 +12,8 @@ ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 class TsDecoratorVarCompare extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CheckType = 0;
         this.SourceVarContext = void 0;
@@ -29,7 +26,6 @@ class TsDecoratorVarCompare extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsCheckType = 0;
         this.TsSourceVarContext = void 0;
@@ -38,12 +34,10 @@ class TsDecoratorVarCompare extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckType = this.CheckType; this.TsSourceVarContext = this.SourceVarContext; this.TsTargetVarContext = this.TargetVarContext)
     }
     PerformConditionCheckAI(e, r)
     {
-
         var t = e.AiController;
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1;
@@ -55,7 +49,6 @@ e.GetClass().GetName()]), !1;
         if (void 0 === s || void 0 === a) return !1;
         switch (this.TsCheckType)
         {
-
             case 0:
                 return s === a;
             case 1:
@@ -74,10 +67,8 @@ e.GetClass().GetName()]), !1;
     }
     GetVarValue(e)
     {
-
         switch (e.VarRefSource)
         {
-
             case "Constant":
                 return this.ParseConstantValue(e);
             case "Global":
@@ -90,10 +81,8 @@ e.GetClass().GetName()]), !1;
     }
     GetClientValue(e, r)
     {
-
         switch (r.Type)
         {
-
             case "Boolean":
                 return ControllerHolder_1.ControllerHolder.BlackboardController.GetBooleanValueByEntity(e.Id, r.Key);
             case "Float":
@@ -108,10 +97,8 @@ e.GetClass().GetName()]), !1;
     }
     ParseConstantValue(e)
     {
-
         switch (e.Type)
         {
-
             case "Boolean":
                 return e.BoolValue;
             case "Float":
@@ -126,17 +113,14 @@ e.GetClass().GetName()]), !1;
     }
     ParseSelfValue(e)
     {
-
         return e.IsClientVariable ? this.GetClientValue(this.Entity, e) : (e = this.Entity?.GetComponent(0)?.GetEntityVar(e.Key); this.ParseValue(e))
     }
     ParseOtherValue(e)
     {
-
         var r = e.Key;
         t = e.RefId;
         switch (e.VarRefType)
         {
-
             case "Entity":
                 var s = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t);
                 if (s) return e.IsClientVariable ? this.GetClientValue(s.Entity, e) : (s = s.Entity?.GetComponent(0); this.ParseValue(s?.GetEntityVar(r)));
@@ -153,10 +137,8 @@ e.GetClass().GetName()]), !1;
     }
     ParseValue(e)
     {
-
         if (e) switch ((0, IVar_1.getVarTypeByIndex)(e.iTs))
         {
-
             case "Boolean":
                 return e.rTs;
             case "Float":

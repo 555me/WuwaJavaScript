@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionDelayRemoveConfig = exports.unionToUnionDelayRemoveConfig = exports.UnionDelayRemoveConfig = void 0;
@@ -10,10 +9,8 @@ var UnionDelayRemoveConfig;
 
 function unionToUnionDelayRemoveConfig(e, n)
 {
-
     switch (UnionDelayRemoveConfig[e])
     {
-
         case "NONE":
             return;
         case "DelayRemoveAfterSkillFinish":
@@ -25,10 +22,8 @@ function unionToUnionDelayRemoveConfig(e, n)
 
 function unionListToUnionDelayRemoveConfig(e, n, o)
 {
-
     switch (UnionDelayRemoveConfig[e])
     {
-
         case "NONE":
             return;
         case "DelayRemoveAfterSkillFinish":
@@ -38,7 +33,6 @@ function unionListToUnionDelayRemoveConfig(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DelayRemoveAfterSkillFinish = 1] = "DelayRemoveAfterSkillFinish"
 }(UnionDelayRemoveConfig = exports.UnionDelayRemoveConfig || (exports.UnionDelayRemoveConfig = {}));

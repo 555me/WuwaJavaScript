@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DreamLinkRoleItem = exports.DreamLinkRoleSelectPanel = void 0;
@@ -14,35 +13,28 @@ RoleController_1 = require("../../RoleUi/RoleController");
 DreamLinkController_1 = require("../DreamLinkController");
 class DreamLinkRoleSelectPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RoleItemList = [];
         this.Lth = () =>
         {
-
             this.RoleItemList.forEach(e =>
             {
-
                 e.Refresh()
             })
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = DreamLinkController_1.DreamLinkController.GetCurrentActivityData();
         i = [];
         for (let e = 0; e < 3; e++)
         {
-
             var r = new DreamLinkRoleItem(t);
             r.Index = e;
             r.RefreshHandle = this.Lth;
@@ -52,17 +44,14 @@ class DreamLinkRoleSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshInstId(e)
     {
-
         for (const t of this.RoleItemList) t.RefreshInstId(e)
     }
 }
 exports.DreamLinkRoleSelectPanel = DreamLinkRoleSelectPanel;
 class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.ActivityBaseData = e;
         this.Index = 0;
@@ -70,21 +59,17 @@ class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
         this.RefreshHandle = void 0;
         this.Ath = () =>
         {
-
             var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstId);
             if (t)
             {
-
                 t = ConfigManager_1.ConfigManager.EditBattleTeamConfig?.GetFightFormationConfig(t.FightFormationId);
                 if (t)
                 {
-
                     var i;
                     r = [];
                     s = ConfigManager_1.ConfigManager.DreamLinkConfig?.GetRoleConfigList() ?? [];
                     for (const n of t.TrialRole)
                     {
-
                         var a = ConfigManager_1.ConfigManager.RoleConfig?.GetTrialRoleConfigByGroupId(n);
                         a = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(a.Id);
                         a && r.push(a)
@@ -94,17 +79,14 @@ class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
                     r.sort((e, t) => e.IsTrialRole() ? 1 : -1);
                     t = new TeamRoleSelectView_1.TeamRoleSelectViewData(5; this.RoleId, r; t =>
                     {
-
                         if (this.RoleId === t) this.ActivityBaseData.SetBossRoleId(this.InstId; this.Index, 0);
                         else
                         {
-
                             var i = this.RoleId;
                             r = this.ActivityBaseData.GetAllBossRoleId(this.InstId);
                             for (let e = 0; e < r.length; e++)
                                 if (r[e] === t)
                                 {
-
                                     this.ActivityBaseData.SetBossRoleId(this.InstId, e, i);
                                     break
                                 } this.ActivityBaseData.SetBossRoleId(this.InstId; this.Index, t)
@@ -122,39 +104,32 @@ class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
         };
         this.y5t = () =>
         {
-
             var t = this.ActivityBaseData.GetAllBossRoleId(this.InstId);
             for (let e = 0; e < t.length; e++)(ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t[e]))?.IsTrialRole() || ModelManager_1.ModelManager.RoleModel?.GetRoleInstanceById(t[e]) || (this.ActivityBaseData.SetBossRoleId(this.InstId, e, 0); this.RefreshHandle?.())
         };
         this.E4t = e =>
         {
-
             return !(ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole() || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
         };
         this.v4t = t =>
         {
-
             if (t !== this.RoleId)
             {
-
                 var e = ConfigManager_1.ConfigManager.DreamLinkConfig?.GetRoleConfigList() ?? [];
                 i = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t);
                 if (ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(t) && !i?.IsTrialRole()) return !1;
                 if (void 0 === e.find(e => e.Id === t && e.IsShowInTeamView) && !i?.IsTrialRole()) return !1;
                 for (let e = 0; e < 3; e++)
                 {
-
                     var r = this.ActivityBaseData.GetAllBossRoleId(this.InstId)[e];
                     s = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(r);
                     if (s && s.IsTrialRole())
                     {
-
                         s = ConfigManager_1.ConfigManager.RoleConfig?.GetTrialRoleConfig(r);
                         if (s && s.ParentId === t) return !1
                     }
                     if (i && i.IsTrialRole())
                     {
-
                         s = ConfigManager_1.ConfigManager.RoleConfig?.GetTrialRoleConfig(t);
                         if (s && r === s.ParentId) return !1
                     }
@@ -164,31 +139,26 @@ class DreamLinkRoleItem extends UiPanelBase_1.UiPanelBase
         };
         this.Q4t = e =>
         {
-
             if (e) return 0 === this.RoleId ? "JoinText" : this.RoleId === e ? "GoDownText" : "ChangeText"
         }
     }
     get RoleId()
     {
-
         return this.ActivityBaseData.GetBossRoleId(this.InstId; this.Index)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.Ath]]
     }
     RefreshInstId(e)
     {
-
         this.InstId = e;
         this.Refresh()
     }
     Refresh()
     {
-
         var e = this.RoleId;
         t = 0 === e;
         this.GetTexture(1).SetUIActive(!t);

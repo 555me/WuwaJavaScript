@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVar = exports.unionToUnionVar = exports.UnionVar = void 0;
@@ -11,10 +10,8 @@ var UnionVar;
 
 function unionToUnionVar(n, r)
 {
-
     switch (UnionVar[n])
     {
-
         case "NONE":
             return;
         case "FbVar_IntValue":
@@ -28,10 +25,8 @@ function unionToUnionVar(n, r)
 
 function unionListToUnionVar(n, r, e)
 {
-
     switch (UnionVar[n])
     {
-
         case "NONE":
             return;
         case "FbVar_IntValue":
@@ -43,7 +38,6 @@ function unionListToUnionVar(n, r, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.FbVar_IntValue = 1] = "FbVar_IntValue";
     n[n.FbVar_StringValue = 2] = "FbVar_StringValue"

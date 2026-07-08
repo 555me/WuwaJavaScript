@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerCoverItem = void 0;
@@ -16,10 +15,8 @@ ShipTowerDefine_1 = require("../ShipTowerDefine");
 ShipTowerCoverRoleItem_1 = require("./ShipTowerCoverRoleItem");
 class ShipTowerCoverItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0;
         this.Ts_ = !1;
@@ -31,7 +28,6 @@ class ShipTowerCoverItem extends UiPanelBase_1.UiPanelBase
         this.ConfirmCallback = void 0;
         this.Qho = () =>
         {
-
             this.ConfirmCallback?.(this.fGt; this.Ts_)
         };
         this.uyi = () => new ShipTowerCoverRoleItem_1.ShipTowerCoverRoleItem;
@@ -40,17 +36,14 @@ class ShipTowerCoverItem extends UiPanelBase_1.UiPanelBase
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UITexture], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.bs_ = new ButtonItem_1.ButtonItem(this.GetItem(6));
         this.bs_.SetFunction(this.Qho);
@@ -65,7 +58,6 @@ class ShipTowerCoverItem extends UiPanelBase_1.UiPanelBase
     }
     UpdateData(e; i = !1)
     {
-
         this.fGt = e;
         this.Ts_ = i;
         let t = void 0;
@@ -77,14 +69,12 @@ class ShipTowerCoverItem extends UiPanelBase_1.UiPanelBase
         this.As_.RefreshByData(s);
         this.xs_.Apply(
         {
-
             Data: r,
             Type: 4,
             ItemConfigId: r?.ItemId ?? 1
         });
         this.Rs_.Apply(
         {
-
             Data: o,
             Type: 4,
             ItemConfigId: o?.ItemId ?? 1

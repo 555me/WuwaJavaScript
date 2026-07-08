@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSplineMoveTarget = exports.unionToUnionSplineMoveTarget = exports.UnionSplineMoveTarget = void 0;
@@ -11,10 +10,8 @@ var UnionSplineMoveTarget;
 
 function unionToUnionSplineMoveTarget(e, t)
 {
-
     switch (UnionSplineMoveTarget[e])
     {
-
         case "NONE":
             return;
         case "EntitySplineMoveTarget":
@@ -28,10 +25,8 @@ function unionToUnionSplineMoveTarget(e, t)
 
 function unionListToUnionSplineMoveTarget(e, t, n)
 {
-
     switch (UnionSplineMoveTarget[e])
     {
-
         case "NONE":
             return;
         case "EntitySplineMoveTarget":
@@ -43,7 +38,6 @@ function unionListToUnionSplineMoveTarget(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.EntitySplineMoveTarget = 1] = "EntitySplineMoveTarget";
     e[e.PlayerSplineMoveTarget = 2] = "PlayerSplineMoveTarget"

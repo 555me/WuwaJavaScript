@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarSlot = void 0;
@@ -12,10 +11,8 @@ SpecialEnergyBarSlotItem_1 = require("./SpecialEnergyBarSlotItem");
 effectBasePercents = [1, 20 / 41, 13 / 41, 9 / 41, 7 / 41, 6 / 41];
 class SpecialEnergyBarSlot extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SlotNum = 0;
         this.SlotItemList = [];
@@ -26,7 +23,6 @@ class SpecialEnergyBarSlot extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     OnRegisterComponent()
     {
-
         this.SlotNum = this.Config.SlotNum;
         0 === this.SlotNum && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "槽型的能量条，分段数量不能为0", ["id";
 this.Config.Id]);
@@ -34,29 +30,24 @@ this.Config.Id]);
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         for (let t = 0; t < this.SlotNum; t++) e.push(this.InitSlotItem(this.GetItem(t)));
         e.push(this.InitKeyItem(this.GetItem(this.SlotNum))), await Promise.all(e)
     }
     async InitSlotItem(t)
     {
-
         var e = new SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem;
         await e.CreateThenShowByActorAsync(t.GetOwner());
         this.SlotItemList.push(e)
     }
     OnStart()
     {
-
         if (this.Config)
         {
-
             var e = 0 < this.ForceEffectBasePercent ? this.ForceEffectBasePercent : effectBasePercents[this.SlotNum - 1];
             for (const r of this.SlotItemList) r.SetEffectBasePercent(e);
             if (!this.OverrideColor && this.Config.EffectColor)
             {
-
                 var s = UE.Color.FromHex(this.Config.EffectColor);
                 i = new UE.LinearColor(s);
                 let t = s;
@@ -73,7 +64,6 @@ this.Config.Id]);
     }
     RefreshBarPercent(t = !1)
     {
-
         var e = this.PercentMachine.GetCurPercent();
         s = this.GetKeyEnable();
         for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(e * this.SlotNum - t, s);
@@ -81,44 +71,40 @@ this.Config.Id]);
     }
     OnBarPercentChanged()
     {
-
         this.RefreshBarPercent()
     }
     OnKeyEnableChanged()
     {
-
         this.RefreshBarPercent()
     }
     Tick(t)
     {
-
         super.Tick(t);
         for (const e of this.SlotItemList) e.Tick(t)
     }
     ReplaceFullEffect(t)
     {
-
         for (const e of this.SlotItemList) e.ReplaceFullEffect(t)
     }
     RevertFullEffect()
     {
-
         for (const t of this.SlotItemList) t.RevertFullEffect()
     }
     UpdateFullEffectOffsetBySlotWidth()
     {
-
         for (const t of this.SlotItemList) t.SetFullEffectOffsetX(t.GetRootItem().Width / 2)
     }
     SetCustomEffectBasePercent(t)
     {
-
         for (const e of this.SlotItemList) e.SetEffectBasePercent(t)
     }
     SetFullEffectVisible(t, e)
     {
-
         this.SlotItemList[t]?.SetFullEffectVisible(e)
+    }
+    SetUseEffectMode(t)
+    {
+        for (const e of this.SlotItemList) e.SetUseEffectMode(t)
     }
 }
 exports.SpecialEnergyBarSlot = SpecialEnergyBarSlot;

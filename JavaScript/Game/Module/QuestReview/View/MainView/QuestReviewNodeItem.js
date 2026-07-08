@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuestReviewNodeItem = void 0;
@@ -22,10 +21,8 @@ NODE_TRIGGER_ANIM_DELAY = 20;
 NODE_FUSION_ANIM_INTERVAL = 100;
 class QuestReviewNodeItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.s81 = void 0;
         this.a81 = void 0;
@@ -36,36 +33,30 @@ class QuestReviewNodeItem extends GridProxyAbstract_1.GridProxyAbstract
         this.pDe = void 0;
         this.osu = () =>
         {
-
             let t = "ActivateClose";
             this._81(this.pDe) ? t = "ActivateClose" : this.u81(this.pDe) ? t = "ActivateCloseC" : this.c81(this.pDe) ? t = "NotClose" : this.d81(this.pDe) && (t = "NotCloseB");
             this.Hea?.PlayLevelSequenceByName(t)
         };
         this.$xt = t =>
         {
-
             this.GetRootActor()?.IsValid() && ("Flame" === t && (this.s81?.SetUiActive(!1); this.s81?.SetToggleInteractive(!0), ControllerHolder_1.ControllerHolder.QuestReviewController.SetBurnFinish()), "Change" === t && (this.s81?.SetUiActive(!1); this.s81?.SetToggleInteractive(!0)), "Trigger" === t) && ControllerHolder_1.ControllerHolder.QuestReviewController.SetNewTabUnlockFinish()
         }
     }
     get j3()
     {
-
         return this.vAu
     }
     set j3(t)
     {
-
         this.vAu && TimerSystem_1.TimerSystem.Has(this.vAu) && TimerSystem_1.TimerSystem.Remove(this.vAu);
         this.vAu = t
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
         this.s81 = new QuestReviewNodeNormalItem(this.GetItem(5));
         this.a81 = new QuestReviewNodeDestroyItem;
@@ -84,17 +75,14 @@ class QuestReviewNodeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-
         this.Hea.BindSequenceCloseEvent(this.$xt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestReviewMainViewBeforeHide; this.osu)
     }
     OnBeforeDestroy()
     {
-
         this.j3 = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestReviewMainViewBeforeHide; this.osu)
     }
     Refresh(t)
     {
-
         this.pDe = t;
         this.s81.SetUiActive(this._81(t));
         this.a81.SetUiActive(this.u81(t));
@@ -103,42 +91,35 @@ class QuestReviewNodeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Blu(t)
     {
-
         var e, i;
         s = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(t.LineId);
         s?.SkipAnim || (this._81(t) ? ModelManager_1.ModelManager.QuestReviewModel.IsFirstEntry() ? (this.I_u(t), t.Data?.IsFirstTimeShow && (t.Data.IsFirstTimeShow = !1), s?.IsFirstTimeShow && (s.IsFirstTimeShow = !1)) : (s?.IsShow && s?.IsFirstTimeShow && (this.nsu(t), t.Data?.IsFirstTimeShow) && (t.Data.IsFirstTimeShow = !1), t.Data?.IsFirstTimeShow ? (this.nsu(t); t.Data.IsFirstTimeShow = !1) : this.Hea.PlayLevelSequenceByName("ActivateStart")) : this.u81(t) ? s?.IsDestroy && s?.IsFirstTimeDestroy ? (this.ssu(t), t.Data?.IsFirstTimeShow && (t.Data.IsFirstTimeShow = !1)) : this.Hea.PlayLevelSequenceByName("ActivateStartC") : this.c81(t) ? (e = t.LineId === QuestReviewDefine_1.NEW_QUEST_LINE; i = ModelManager_1.ModelManager.QuestReviewModel.HasQuestLineFused(), e && !i ? (this.h81?.SetUiActive(!1); this.j3 = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.h81?.SetUiActive(!0);
             this.Hea.PlayLevelSequenceByName("UnTrigger")
         }, NODE_TRIGGER_ANIM_DELAY)) : this.Hea.PlayLevelSequenceByName("NotStart")) : this.d81(t) && (s?.IsDestroy && s?.IsFirstTimeDestroy ? (this.asu(t), t.Data?.IsFirstTimeShow && (t.Data.IsFirstTimeShow = !1)) : this.Hea.PlayLevelSequenceByName("NotStartB")))
     }
     _81(t)
     {
-
         var e = ModelManager_1.ModelManager.QuestReviewModel.GetPredecessorNodeByNodeId(t.Data?.Id ?? 0);
         return !!t.Data && 0 !== t.Data.State && !t.IsDestroy && (t.Data.ShowOnceUnlock || !e || 3 === e?.State)
     }
     u81(t)
     {
-
         return !!t.Data && t.IsDestroy
     }
     c81(t)
     {
-
         var e = ModelManager_1.ModelManager.QuestReviewModel.GetPredecessorNodeByNodeId(t.Data?.Id ?? 0);
         return (!t.Data || 0 === t.Data.State || !t.Data.ShowOnceUnlock && !!e && e.State < 3) && !t.IsDestroy
     }
     d81(t)
     {
-
         var e = ModelManager_1.ModelManager.QuestReviewModel.GetPredecessorNodeByNodeId(t.Data?.Id ?? 0);
         return (!t.Data || 0 === t.Data.State || !t.Data.ShowOnceUnlock && !!e && e.State < 3) && t.IsDestroy
     }
     nsu(t)
     {
-
         this.s81?.SetUiActive(!1);
         this.h81?.SetUiActive(!0);
         this.h81?.Refresh(t);
@@ -146,28 +127,24 @@ class QuestReviewNodeItem extends GridProxyAbstract_1.GridProxyAbstract
         const e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(t.LineId);
         this.j3 = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.s81?.SetUiActive(!0);
             this.Hea?.PlayLevelSequenceByName(e.ShowSeqName)
         }, NODE_TRIGGER_ANIM_DELAY)
     }
     I_u(t)
     {
-
         this.s81?.SetUiActive(!1);
         this.h81?.SetUiActive(!0);
         this.h81?.Refresh(t);
         const e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(t.LineId);
         this.j3 = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.s81?.SetUiActive(!0);
             this.Hea?.PlayLevelSequenceByName(e.NodeFirstActivateSeqName)
         }, NODE_STATE_TRANS_ANIM_DELAY)
     }
     async ssu(t)
     {
-
         this.a81?.SetUiActive(!1);
         this.s81?.SetUiActive(!0);
         this.s81?.SetToggleInteractive(!1);
@@ -175,21 +152,18 @@ class QuestReviewNodeItem extends GridProxyAbstract_1.GridProxyAbstract
         const e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(t.LineId);
         e.IsFusionLine ? (this.Hea?.PlayLevelSequenceByName("Flame"); this.Hea?.StopCurrentSequence(), await ControllerHolder_1.ControllerHolder.QuestReviewController.BurnFinishPromise.Promise, await TimerSystem_1.TimerSystem.Wait(Math.max(NODE_FUSION_ANIM_INTERVAL * t.SlotIndex, TimerSystem_1.MIN_TIME)), await this.Hea?.PlaySequenceAsync(e.DestroySeqName, new CustomPromise_1.CustomPromise); 4 === e.DisplayOrder && ControllerHolder_1.ControllerHolder.QuestReviewController.SetFusionFinish()) : this.j3 = TimerSystem_1.TimerSystem.Next(() =>
         {
-
             this.a81?.SetUiActive(!0);
             this.Hea?.PlayLevelSequenceByName(e.DestroySeqName)
         })
     }
     async asu(t)
     {
-
         this.l81?.SetUiActive(!1);
         this.h81?.SetUiActive(!0);
         this.h81?.Refresh(t);
         const e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(t.LineId);
         e.IsFusionLine ? (await ControllerHolder_1.ControllerHolder.QuestReviewController.BurnFinishPromise.Promise, await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MIN_TIME), await TimerSystem_1.TimerSystem.Wait(Math.max(NODE_FUSION_ANIM_INTERVAL * t.SlotIndex, TimerSystem_1.MIN_TIME)); this.l81?.SetUiActive(!e.IsFusionLine); this.Hea?.PlayLevelSequenceByName("Unchange")) : this.j3 = TimerSystem_1.TimerSystem.Next(() =>
         {
-
             this.l81?.SetUiActive(!e.IsFusionLine);
             this.Hea?.PlayLevelSequenceByName("NotFlameA")
         })
@@ -198,10 +172,8 @@ class QuestReviewNodeItem extends GridProxyAbstract_1.GridProxyAbstract
 exports.QuestReviewNodeItem = QuestReviewNodeItem;
 class QuestReviewNodeItemBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SeqPlayer = void 0
     }
@@ -209,12 +181,10 @@ class QuestReviewNodeItemBase extends UiPanelBase_1.UiPanelBase
     {}
     SetSeqPlayer(t)
     {
-
         this.SeqPlayer = t
     }
     PlaySeqByName(t)
     {
-
         this.SeqPlayer?.PlayLevelSequenceByName(t)
     }
 }
@@ -223,16 +193,13 @@ BRANCHING_VERTICAL_LINE_HEIGHT = 320;
 LINE_ALPHA = .5;
 class QuestReviewNodeNormalItem extends QuestReviewNodeItemBase
 {
-
     constructor(t)
     {
-
         super();
         this.hsu = t;
         this.Pe = void 0;
         this.tW1 = () =>
         {
-
             ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestNodeDetail(this.Pe.Id);
             this.GetExtendToggle(13).SetToggleState(0);
             this.Pe.HasRedDot = !1;
@@ -240,30 +207,25 @@ class QuestReviewNodeNormalItem extends QuestReviewNodeItemBase
         };
         this.m2u = t =>
         {
-
             this.Pe?.Id === t && this.hsu.SetUIActive(!1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UIText], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UISprite], [11, UE.UISprite], [12, UE.UISprite], [13, UE.UIExtendToggle], [14, UE.UITexture]];
         this.BtnBindInfo = [[13;
 this.tW1]]
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOpenQuestReviewDetail; this.m2u)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOpenQuestReviewDetail; this.m2u)
     }
     Refresh(t)
     {
-
         this.Pe = t.Data;
         this.GetRootItem().SetAlpha(1);
         this.f81.SetAlpha(LINE_ALPHA);
@@ -278,27 +240,22 @@ this.tW1]]
     }
     SetToggleInteractive(t)
     {
-
         this.GetExtendToggle(13).SetSelfInteractive(t)
     }
     get m81()
     {
-
         return 0 === this.Pe.LineType ? this.GetSprite(2) : this.GetSprite(12)
     }
     get f81()
     {
-
         return 0 === this.Pe.LineType ? this.GetSprite(1) : this.GetSprite(10)
     }
     get rZ1()
     {
-
         return 0 === this.Pe.LineType ? this.GetSprite(6) : this.GetSprite(11)
     }
     iZ1(t)
     {
-
         this.m81.SetColor(UE.Color.FromHex(t.LineColorHex));
         this.f81.SetColor(UE.Color.FromHex(t.LineColorHex));
         this.rZ1.SetColor(UE.Color.FromHex(t.LineColorHex))
@@ -306,15 +263,12 @@ this.tW1]]
 }
 class QuestReviewNodeDestroyItem extends QuestReviewNodeItemBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite]]
     }
     Refresh(t)
     {
-
         this.GetRootItem().SetAlpha(1);
         this.GetSprite(0).SetAlpha(LINE_ALPHA);
         this.GetSprite(1).SetAlpha(LINE_ALPHA);
@@ -327,15 +281,12 @@ class QuestReviewNodeDestroyItem extends QuestReviewNodeItemBase
 const STAR_HORIZONTAL_LINE_STRETCH_RIGHT = -190;
 class QuestReviewNodeStarItem extends QuestReviewNodeItemBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite]]
     }
     Refresh(t)
     {
-
         this.GetRootItem().SetAlpha(1);
         this.GetSprite(0).SetAlpha(LINE_ALPHA);
         this.GetSprite(2).SetAlpha(LINE_ALPHA);
@@ -351,21 +302,17 @@ class QuestReviewNodeStarItem extends QuestReviewNodeItemBase
     }
     get f81()
     {
-
         return this.GetSprite(0)
     }
 }
 class QuestReviewNodeStarDestroyItem extends QuestReviewNodeItemBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIItem]]
     }
     Refresh(t)
     {
-
         this.GetRootItem().SetAlpha(1);
         this.GetSprite(0).SetAlpha(LINE_ALPHA);
         this.GetSprite(1).SetAlpha(LINE_ALPHA);

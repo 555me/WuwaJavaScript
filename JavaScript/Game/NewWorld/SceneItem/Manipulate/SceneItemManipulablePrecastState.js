@@ -1,63 +1,67 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemManipulablePrecastState = void 0;
 const Vector_1 = require("../../../../Core/Utils/Math/Vector");
+MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 Global_1 = require("../../../Global");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 SceneItemManipulableBaseState_1 = require("./SceneItemManipulableBaseState");
 class SceneItemManipulablePrecastState extends SceneItemManipulableBaseState_1.SceneItemManipulableBaseState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fgt = 0;
         this.Tsr = "";
         this.Lsr = void 0;
-        this.Dsr = Vector_1.Vector.Create()
+        this.Dsr = Vector_1.Vector.Create();
+        this.Bnv = void 0
     }
-    SetDirection(e)
+    SetDirection(t)
     {
-
-        this.fgt = e
+        this.fgt = t
     }
     OnEnter()
     {
-
-        this.Tsr = ConfigManager_1.ConfigManager.ManipulateConfig.ManipulatePrecastLines[this.fgt]
+        this.Timer = 0;
+        this.Tsr = ConfigManager_1.ConfigManager.ManipulateConfig.ManipulatePrecastLines[this.fgt];
+        this.Bnv = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocationProxy)
     }
-    OnTick(e)
+    OnTick(t)
     {
-
-        this.Timer += 1e3 * e;
-        var e = ConfigManager_1.ConfigManager.ManipulateConfig.GetPrecastLineValue(this.Tsr; this.Timer / ConfigManager_1.ConfigManager.ManipulateConfig.PrecastTime);
-        t = Vector_1.Vector.Create();
-        a = Vector_1.Vector.Create();
-        i = this.ari();
+        this.Timer += 1e3 * t;
+        var t = ConfigManager_1.ConfigManager.ManipulateConfig.GetPrecastLineValue(this.Tsr; this.Timer / ConfigManager_1.ConfigManager.ManipulateConfig.PrecastTime);
+        e = Vector_1.Vector.Create();
+        i = Vector_1.Vector.Create();
+        r = this.ari();
         return this.Rsr();
-        this.Lsr.Multiply(e.X, t);
-        this.Dsr.Multiply(e.Z, a), a.AdditionEqual(t), a.AdditionEqual(i);
-        this.SceneItem.ActorComp.SetActorLocation(a.ToUeVector()), !0
+        this.Lsr.Multiply(t.X, e);
+        this.Dsr.Multiply(t.Z, i), i.AdditionEqual(e), i.AdditionEqual(r);
+        this.SceneItem.ActorComp.SetActorLocation(i.ToUeVector()), !0
     }
     ari()
     {
-
-        var e = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorTransform;
-        t = this.SceneItem.UsingAssistantHoldOffset ? this.SceneItem.ConfigAssistantHoldOffset : this.SceneItem.ConfigHoldOffset;
-        e = e.TransformPositionNoScale(t);
-        return Vector_1.Vector.Create(e)
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorTransform;
+        e = this.SceneItem.UsingAssistantHoldOffset ? this.SceneItem.ConfigAssistantHoldOffset : this.SceneItem.ConfigHoldOffset;
+        t = t.TransformPositionNoScale(e);
+        e = Vector_1.Vector.Create(t);
+        if (this.Bnv)
+        {
+            var i, r;
+            t = MathUtils_1.MathUtils.Clamp(this.Timer / ConfigManager_1.ConfigManager.ManipulateConfig.PrecastTime, 0, 1);
+            if (t < 1) return r = Vector_1.Vector.Create(), e.Subtraction(this.Bnv, r);
+            i = Vector_1.Vector.Create(), r.Multiply(t, i), (r = Vector_1.Vector.Create(this.Bnv)).AdditionEqual(i), r
+        }
+        return e
     }
     Rsr()
     {
-
-        var e = Vector_1.Vector.Create();
-        t = (this.Lsr = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorForwardProxy, Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorUpProxy);
-        this.Lsr.CrossProduct(t, e), e.CrossProduct(this.Lsr; this.Dsr);
+        var t = Vector_1.Vector.Create();
+        e = (this.Lsr = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorForwardProxy, Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorUpProxy);
+        this.Lsr.CrossProduct(e, t), t.CrossProduct(this.Lsr; this.Dsr);
         this.Dsr.Normalize()
     }
 }

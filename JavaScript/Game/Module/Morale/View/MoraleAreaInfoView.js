@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleAreaInfoView = void 0;
@@ -19,10 +18,8 @@ MoraleFlagMonsterInfoPanel_1 = require("./MoraleFlagMonsterInfoPanel");
 MoraleSumLvInfoPanel_1 = require("./MoraleSumLvInfoPanel");
 class MoraleAreaInfoView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.PopupCaption = void 0;
@@ -36,37 +33,31 @@ class MoraleAreaInfoView extends UiViewBase_1.UiViewBase
         this.LastLightBgPath = "";
         this.V2i = () =>
         {
-
             this.CloseMe()
         };
         this.N$1 = t =>
         {
-
             this.SelectFlagId(t)
         };
         this.G$1 = t =>
         {
-
             this.SelectFlag(t);
             this.FlagMonsterInfoPanel.PlayEnter();
             this.Cau()
         };
         this.V$1 = () =>
         {
-
             var t = ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver() ? "Morale_title_39" : "Morale_title_21";
             this.SmallFlagDescPanel.SetActive(!0);
             this.SmallFlagDescPanel.UpdateDesc(t)
         };
         this.sDu = () =>
         {
-
             ModelManager_1.ModelManager.MoraleModel?.TrackAreaExploreBox(this.AreaData.Id)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UITexture], [11, UE.UITexture], [12, UE.UISprite], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIText], [17, UE.UIText], [18, UE.UIItem], [19, UE.UIButtonComponent]];
         this.BtnBindInfo = [[14;
 this.V$1], [19;
@@ -74,7 +65,6 @@ this.sDu]]
     }
     Es_()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["DataParam";
 this.OpenParam]);
         this.Model = ModelManager_1.ModelManager.MoraleModel;
@@ -84,7 +74,6 @@ this.OpenParam]);
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_(), await super.OnBeforeStartAsync();
         this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.PopupCaption.SetCloseCallBack(this.V2i);
@@ -96,30 +85,25 @@ this.OpenParam]);
     }
     async OnPlayingStartSequenceAsync()
     {
-
         await super.OnPlayingStartSequenceAsync();
         this.MapPanel.PlayStartSequence()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MoraleAreaChangeFlag; this.N$1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MoraleAreaChangeFlag; this.N$1)
     }
     OnBeforeShow()
     {
-
         this.UpdateData()
     }
     OnBeforeDestroy()
     {}
     UpdateData()
     {
-
         this.SumLvInfoPanel.UpdateData();
         this.MapPanel.UpdateData();
         this.SelectFlag(this.FlagData);
@@ -130,20 +114,17 @@ this.OpenParam]);
     }
     UpdateSmallFlagNumPercent()
     {
-
         var t;
         ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleIsShowSmallFlagProgress() ? (t = this.Model.IsMoraleGameOver(); this.GetItem(3)?.SetUIActive(!t), t || (t = this.AreaData.GetAreaFlagTotalNum(0); t = this.AreaData.GetAreaFlagActiveNum(0) + "/" + t; this.GetText(17)?.SetText(t))) : this.GetItem(3)?.SetUIActive(!1)
     }
     UpdateFlagBoxNumPercent()
     {
-
         var t = this.AreaData.GetAllFlagBoxTotalCount();
         t = this.AreaData.GetAllFlagBoxReceivedCount() + "/" + t;
         this.GetText(15)?.SetText(t)
     }
     UpdateExploreBoxNumPercent()
     {
-
         var t, i, e;
         s = this.GetButton(19)?.RootUIComp;
         a = this.GetItem(18);
@@ -151,7 +132,6 @@ this.OpenParam]);
     }
     SelectFlag(t)
     {
-
         this.FlagData = t;
         this.UpdateSelectFlagState();
         this.FlagMonsterInfoPanel.UpdateData(this.FlagData);
@@ -159,13 +139,11 @@ this.OpenParam]);
     }
     SelectFlagId(t)
     {
-
         this.FlagData = this.AreaData.GetFlag(t);
         this.SelectFlag(this.FlagData)
     }
     async UpdateMapData()
     {
-
         this.MapPanel && (this.MapPanel.Destroy(); this.MapPanel = void 0);
         var t = 5 + this.AreaData.Id - 1;
         this.GetItem(t)?.SetUIActive(!0);
@@ -174,7 +152,6 @@ this.OpenParam]);
     }
     async pau()
     {
-
         var t = this.GetTexture(10);
         i = this.GetSprite(12);
         e = this.AreaData.Config.DescGridBgAddX;
@@ -184,24 +161,20 @@ this.OpenParam]);
     }
     async Cau()
     {
-
         var t;
         i = this.FlagData.TypeConfig.DescLightPath;
         this.LastLightBgPath !== i && (this.LastLightBgPath = i; t = this.GetTexture(11), await this.SetTextureAsync(i, t))
     }
     UpdateSelectFlagState()
     {
-
         const i = this.FlagData;
         this.AreaData.GetUiFlagList().forEach(t =>
         {
-
             t.SetSelectState(t.Id === i.Id)
         })
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         return t && !(t.length <= 0) && "BossFlag" === t[0] ? this.MapPanel?.GetGuideUiItemAndUiItemForShowEx(t) : void 0
     }
 }

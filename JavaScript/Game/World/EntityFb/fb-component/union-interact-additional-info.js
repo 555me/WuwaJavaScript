@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionInteractAdditionalInfo = exports.unionToUnionInteractAdditionalInfo = exports.UnionInteractAdditionalInfo = void 0;
@@ -10,10 +9,8 @@ var UnionInteractAdditionalInfo;
 
 function unionToUnionInteractAdditionalInfo(n, i)
 {
-
     switch (UnionInteractAdditionalInfo[n])
     {
-
         case "NONE":
             return;
         case "FishingPointAdditionalInfo":
@@ -25,10 +22,8 @@ function unionToUnionInteractAdditionalInfo(n, i)
 
 function unionListToUnionInteractAdditionalInfo(n, i, o)
 {
-
     switch (UnionInteractAdditionalInfo[n])
     {
-
         case "NONE":
             return;
         case "FishingPointAdditionalInfo":
@@ -38,7 +33,6 @@ function unionListToUnionInteractAdditionalInfo(n, i, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.FishingPointAdditionalInfo = 1] = "FishingPointAdditionalInfo"
 }(UnionInteractAdditionalInfo = exports.UnionInteractAdditionalInfo || (exports.UnionInteractAdditionalInfo = {}));

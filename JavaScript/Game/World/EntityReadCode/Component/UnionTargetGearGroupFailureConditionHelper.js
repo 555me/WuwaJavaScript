@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTargetGearGroupFailureConditionHelper = void 0;
@@ -11,13 +10,10 @@ FbFailureConditionHitTargetEntity_1 = require("./FbFailureConditionHitTargetEnti
 FbFailureConditionSequentialState_1 = require("./FbFailureConditionSequentialState");
 class UnionTargetGearGroupFailureConditionHelper
 {
-
     static GetUnionTargetGearGroupFailureConditionObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionTargetGearGroupFailureCondition.FailureConditionArbitraryState:
                 return new fb_component_1.FailureConditionArbitraryState;
             case fb_component_1.UnionTargetGearGroupFailureCondition.FailureConditionHitTargetEntity:
@@ -30,10 +26,8 @@ class UnionTargetGearGroupFailureConditionHelper
     }
     static ReadUnionTargetGearGroupFailureCondition(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionTargetGearGroupFailureCondition.FailureConditionArbitraryState:
                 return FbFailureConditionArbitraryState_1.FbFailureConditionArbitraryState.Create(t);
             case fb_component_1.UnionTargetGearGroupFailureCondition.FailureConditionHitTargetEntity:

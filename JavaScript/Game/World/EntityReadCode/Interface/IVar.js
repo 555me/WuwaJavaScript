@@ -1,12 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EBlackBoardType = exports.getVarTypeByIndex = exports.getVarConfigIndex = exports.getVarDefaultValue = exports.varConfig = void 0;
 exports.varConfig = {
-
     Boolean: !1,
     Int: 0,
     String: "",
@@ -19,7 +17,6 @@ exports.varConfig = {
     Prefab: 1
 };
 const varIndexConfig = {
-
     Boolean: 0,
     Int: 1,
     String: 2,
@@ -33,13 +30,11 @@ const varIndexConfig = {
 
 function getVarDefaultValue(e)
 {
-
     return exports.varConfig[e]
 }
 
 function getVarConfigIndex(e)
 {
-
     return varIndexConfig[e]
 }
 exports.getVarDefaultValue = getVarDefaultValue;
@@ -48,10 +43,8 @@ let varTypeByIndex = void 0;
 
 function getVarTypeByIndex(e)
 {
-
     if (!varTypeByIndex)
     {
-
         varTypeByIndex = {};
         for (const t in varIndexConfig) varTypeByIndex[varIndexConfig[t]] = t
     }
@@ -61,7 +54,6 @@ var EBlackBoardType;
 exports.getVarTypeByIndex = getVarTypeByIndex,
     function (e)
     {
-
         e.Boolean = "Boolean";
         e.Int = "Int";
         e.String = "String";

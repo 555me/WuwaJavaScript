@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSetGlobalTimeScaleHelper = void 0;
@@ -10,13 +9,10 @@ FbCloseGlobalTimeScale_1 = require("./FbCloseGlobalTimeScale");
 FbOpenGlobalTimeScale_1 = require("./FbOpenGlobalTimeScale");
 class UnionSetGlobalTimeScaleHelper
 {
-
     static GetUnionSetGlobalTimeScaleObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionSetGlobalTimeScale.CloseGlobalTimeScale:
                 return new fb_action_1.CloseGlobalTimeScale;
             case fb_action_1.UnionSetGlobalTimeScale.OpenGlobalTimeScale:
@@ -27,10 +23,8 @@ class UnionSetGlobalTimeScaleHelper
     }
     static ReadUnionSetGlobalTimeScale(e, l)
     {
-
         if (void 0 !== l) switch (e)
         {
-
             case fb_action_1.UnionSetGlobalTimeScale.CloseGlobalTimeScale:
                 return FbCloseGlobalTimeScale_1.FbCloseGlobalTimeScale.Create(l);
             case fb_action_1.UnionSetGlobalTimeScale.OpenGlobalTimeScale:

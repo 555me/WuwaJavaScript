@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerRecordView = void 0;
@@ -17,10 +16,8 @@ ShipTowerAreaItem_1 = require("./ShipTowerAreaItem");
 ShipTowerRecordItem_1 = require("./ShipTowerRecordItem");
 class ShipTowerRecordView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.zJa = void 0;
         this.OpenParam = void 0;
@@ -31,13 +28,11 @@ class ShipTowerRecordView extends UiViewBase_1.UiViewBase
         this.Ns_ = void 0;
         this.UA_ = () =>
         {
-
             var e = new ShipTowerAreaItem_1.ShipTowerAreaItem;
             return e.ClickCallBack = this.DA_, e
         };
         this.DA_ = e =>
         {
-
             var i = (this.iJl = e).RecordList?.some(e => 0 < e.TeamList.length);
             t = e.RecordList?.some(e => 0 < e.BuffId);
             i = !(!i || !t);
@@ -52,25 +47,21 @@ this.iJl])
         };
         this.VSi = () =>
         {
-
             return new ShipTowerRecordItem_1.ShipTowerRecordItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UILoopScrollViewComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UITexture], [9, UE.UIVerticalLayout], [10, UE.UIItem]]
     }
     Es_()
     {
-
         this.uA_ = ModelManager_1.ModelManager.ShipTowerModel.RecordList;
         this.Ns_ = ModelManager_1.ModelManager.ShipTowerModel.GetEndlessStageData(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_(), await super.OnBeforeStartAsync(), await ModelManager_1.ModelManager.ShipTowerModel.RequestRecord();
         this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.zJa.SetCloseCallBack(this.CloseMe.bind(this));
@@ -82,19 +73,16 @@ this.OpenParam])
     }
     OnStart()
     {
-
         var e = this.Ns_?.TitleKey ?? "";
         this.GetText(5).ShowTextNew(e)
     }
     U$l(e)
     {
-
         this.GetItem(4)?.SetUIActive(!e);
         this.GetItem(3)?.SetUIActive(e)
     }
     kA_()
     {
-
         return 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventLeisureInteract = void 0;
@@ -22,10 +21,8 @@ hardCodeMotorSkillId = new Map([[10001033, 10001033], [10001034, 10001034]]);
 tmpRotator = Rotator_1.Rotator.Create();
 class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QYs = void 0;
         this.IXi = void 0;
@@ -33,10 +30,8 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteInGm(e, t, i)
     {
-
         switch (e.Option.Type)
         {
-
             case IAction_1.ELeisureInteract.SitDown:
             case IAction_1.ELeisureInteract.SitOnGround:
                 return void this.FinishExecute(!0)
@@ -45,20 +40,17 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t, i)
     {
-
         var o = e;
         if (o)
             if (Global_1.Global.BaseCharacter)
             {
-
                 var n = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
                 c = n.GetComponent(31);
-                const a = n.GetComponent(208);
-                var s = n.GetComponent(66);
-                const I = n.CheckGetComponent(245);
+                const a = n.GetComponent(210);
+                var s = n.GetComponent(67);
+                const I = n.CheckGetComponent(247);
                 switch (o.Option.Type)
                 {
-
                     case IAction_1.ELeisureInteract.CustomSkill:
                         c.PlayCustomCommonSkill(o.Option.SkillId);
                         this.FinishExecute(!0);
@@ -66,7 +58,6 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                     case IAction_1.ELeisureInteract.SitDown:
                     case IAction_1.ELeisureInteract.SitOnGround:
                     {
-
                         let e = !1;
                         o.Option.Type === IAction_1.ELeisureInteract.SitDown && o.Option?.OnlyAllowForwardStandUp && (e = !0);
                         var r = this.aic(t, o.SceneEntity);
@@ -82,11 +73,9 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                     case IAction_1.ELeisureInteract.Catapult:
                     case IAction_1.ELeisureInteract.SuperCatapult:
                     {
-
                         let e = 0;
                         switch (t.Type)
                         {
-
                             case 5:
                                 e = t.TriggerEntityId;
                                 break;
@@ -99,11 +88,10 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                     }
                     break;
                     case IAction_1.ELeisureInteract.MotorBounce:
-                        _ = I?.VehicleEntity?.GetComponent(281);
+                        _ = I?.VehicleEntity?.GetComponent(284);
                         if (!_) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "LevelEventLeisureInteract, 尝试执行时载具跳弹时", ["VehicleEntity", I?.VehicleEntity?.Id]), void this.FinishExecute(!1);
                         _.StartBounce(
                         {
-
                             SkillId: hardCodeMotorSkillId.get(o.Option.SkillType ?? 10001033),
                             Time: o.Option.Time,
                             Height: o.Option.Height,
@@ -113,13 +101,11 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                         break;
                     case IAction_1.ELeisureInteract.MotorCatapult:
                     {
-
-                        r = I?.VehicleEntity?.GetComponent(281);
+                        r = I?.VehicleEntity?.GetComponent(284);
                         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "LevelEventLeisureInteract, 尝试执行时载具大跳时，缺失Vehicle", ["VehicleEntity", I?.VehicleEntity?.Id]), void this.FinishExecute(!1);
                         let e = 0;
                         switch (t.Type)
                         {
-
                             case 5:
                                 e = t.TriggerEntityId;
                                 break;
@@ -149,11 +135,9 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                         r = n.GetComponent(45);
                         9 === this.BaseContext?.Type && a.TagContainer.UpdateExactTag(2, 283451623, -1), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(1015, 0, "LeisureInteract行为触发翱翔"), RouletteController_1.RouletteController.ExploreSkillSetRequest(1015), r.BeginSkillAsync(SKILL_ID_XA_CHARACTER_DIR,
                         {
-
                             Reason: "LeisureInteract行为触发翱翔"
                         }).then(() =>
                         {
-
                             9 === this.BaseContext?.Type && a.TagContainer.UpdateExactTag(2, 283451623, 1);
                             this.FinishExecute(!0)
                         });
@@ -162,38 +146,32 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                         _ = n.GetComponent(45);
                         9 === this.BaseContext?.Type && a.TagContainer.UpdateExactTag(2, 283451623, -1), RouletteController_1.RouletteController.ExploreSkillSetRequest(1015), s?.SwitchCurrentSoarType(1), _.BeginSkillAsync(SKILL_ID_XA_CHARACTER_DIR,
                         {
-
                             Reason: "LeisureInteract行为触发遨游"
                         }).then(() =>
                         {
-
                             9 === this.BaseContext?.Type && a.TagContainer.UpdateExactTag(2, 283451623, 1);
                             this.FinishExecute(!0)
                         });
                         break;
                     case IAction_1.ELeisureInteract.Glide:
-                        n.GetComponent(191).TrySetGlide();
+                        n.GetComponent(193).TrySetGlide();
                         this.FinishExecute(!0);
                         break;
                     case IAction_1.ELeisureInteract.HookLock:
-                        n.GetComponent(109)?.CanActivateFixHook() ? (r = a.HasTag(-1958756056) ? SKILL_ID_FIX_HOOK_2 : SKILL_ID_FIX_HOOK_1; n.GetComponent(45).BeginSkillAsync(r,
+                        n.GetComponent(111)?.CanActivateFixHook() ? (r = a.HasTag(-1958756056) ? SKILL_ID_FIX_HOOK_2 : SKILL_ID_FIX_HOOK_1; n.GetComponent(45).BeginSkillAsync(r,
                         {
-
                             Reason: "LeisureInteract行为触发定点钩锁"
                         }).then(() =>
                         {
-
                             this.FinishExecute(!0)
                         })) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, " LevelEventLeisureInteract, 没有可用定点钩锁"); this.FinishExecute(!1));
                         break;
                     case IAction_1.ELeisureInteract.KiteHook:
                         a.HasTag(-1526637662) ? n.GetComponent(45).BeginSkillAsync(SKILL_ID_XA_KITE,
                         {
-
                             Reason: "LeisureInteract行为触发风筝钩锁"
                         }).then(() =>
                         {
-
                             this.FinishExecute(!0)
                         }) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, " LevelEventLeisureInteract, 没有可用风筝钩索点"); this.FinishExecute(!1));
                         break;
@@ -207,11 +185,9 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                         _.SetActorRotation(tmpRotator.ToUeRotator(), "LeisureInteract行为触发失败姿势", !1), _.ClearInput();
                         n.GetComponent(45).BeginSkillAsync(hardCodePoseId.get(o.Option.Type),
                         {
-
                             Reason: "LeisureInteract行为触发失败姿势"
                         }).then(() =>
                         {
-
                             this.FinishExecute(!0)
                         });
                         break;
@@ -244,36 +220,32 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                         this.FinishExecute(!0);
                         break;
                     case IAction_1.ELeisureInteract.Swing:
-                        n.GetComponent(334)?.StartRoleSwing(o.Option.SwingDa, o.Option.EntityId);
+                        n.GetComponent(338)?.StartRoleSwing(o.Option.SwingDa, o.Option.EntityId);
                         this.FinishExecute(!0);
                         break;
                     case IAction_1.ELeisureInteract.SwingGetUp:
-                        n?.GetComponent(334)?.ExitLoopSwing();
+                        n?.GetComponent(338)?.ExitLoopSwing();
                         this.FinishExecute(!0);
                         break;
                     case IAction_1.ELeisureInteract.MotorEnterSlide:
                     {
-
-                        r = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o.Option.EntityId)?.Entity?.GetComponent(348);
+                        r = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o.Option.EntityId)?.Entity?.GetComponent(354);
                         if (!r)
                         {
-
                             Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, " LevelEventLeisureInteract, 没有可用滑轨");
                             this.FinishExecute(!1);
                             break
                         }
-                        const I = n.GetComponent(245);
+                        const I = n.GetComponent(247);
                         if (!(I && I.IsOnVehicle && I.IsDriver && I.IsVehicleType("Motorcycle")))
                         {
-
                             Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, " LevelEventLeisureInteract, 无法进入滑轨");
                             this.FinishExecute(!1);
                             break
                         }
-                        _ = I?.VehicleEntity?.GetComponent(347);
+                        _ = I?.VehicleEntity?.GetComponent(353);
                         if (!_)
                         {
-
                             Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, " LevelEventLeisureInteract, 无法进入滑轨，缺少摩托样条移动组件");
                             this.FinishExecute(!1);
                             break
@@ -283,6 +255,9 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
                         this.FinishExecute(!0);
                         break
                     }
+                    case IAction_1.ELeisureInteract.MotorSoar:
+                        _ = I?.VehicleEntity?.GetComponent(271);
+                        _ ? _.SetMotorSubState(5) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 6, " LevelEventLeisureInteract, 无法起飞，缺少摩托移动组件")
                 }
                 this.QYs = void 0;
                 this.IXi = void 0;
@@ -296,15 +271,12 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
     }
     OnTick(e)
     {
-
         Global_1.Global.BaseCharacter && this.QYs && this.IXi && this.ExecuteNew(this.QYs; this.IXi; this.KYs)
     }
     Kul(e)
     {
-
         switch (e)
         {
-
             case IAction_1.ELeisureInteract.SitDown:
                 return 1;
             case IAction_1.ELeisureInteract.SitOnGround:
@@ -314,7 +286,6 @@ class LevelEventLeisureInteract extends LevelGeneralBase_1.LevelEventBase
     }
     aic(e, t)
     {
-
         return t ? (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t))?.Entity : 1 === e.Type ? EntitySystem_1.EntitySystem.Get(e.EntityId) : void 0
     }
 }

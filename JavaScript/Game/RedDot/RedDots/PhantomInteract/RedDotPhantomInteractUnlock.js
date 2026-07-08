@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotPhantomInteractUnlock = void 0;
@@ -10,15 +9,12 @@ PhantomInteractModel_1 = require("../../../Module/Phantom/PhantomInteract/Phanto
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotPhantomInteractUnlock extends RedDotBase_1.RedDotBase
 {
-
     OnCheck(e)
     {
-
         return PhantomInteractModel_1.PhantomInteractModel.CheckPhantomInteractUnlockRedDot(e)
     }
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.PhantomInteractNewUnlock]
     }
 }

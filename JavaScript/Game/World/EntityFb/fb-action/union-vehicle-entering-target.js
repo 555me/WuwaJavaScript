@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVehicleEnteringTarget = exports.unionToUnionVehicleEnteringTarget = exports.UnionVehicleEnteringTarget = void 0;
@@ -11,10 +10,8 @@ var UnionVehicleEnteringTarget;
 
 function unionToUnionVehicleEnteringTarget(e, n)
 {
-
     switch (UnionVehicleEnteringTarget[e])
     {
-
         case "NONE":
             return;
         case "VehicleEnteringNpcTarget":
@@ -28,10 +25,8 @@ function unionToUnionVehicleEnteringTarget(e, n)
 
 function unionListToUnionVehicleEnteringTarget(e, n, t)
 {
-
     switch (UnionVehicleEnteringTarget[e])
     {
-
         case "NONE":
             return;
         case "VehicleEnteringNpcTarget":
@@ -43,7 +38,6 @@ function unionListToUnionVehicleEnteringTarget(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.VehicleEnteringNpcTarget = 1] = "VehicleEnteringNpcTarget";
     e[e.VehicleEnteringPlayerTarget = 2] = "VehicleEnteringPlayerTarget"

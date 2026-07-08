@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightPauseView = void 0;
@@ -19,10 +18,8 @@ HIGHEST_QUALITY = 5;
 LOWEST_QUALITY = 3;
 class MotorFightPauseView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemNumMap = new Map;
         this.lqe = void 0;
@@ -30,14 +27,12 @@ class MotorFightPauseView extends UiViewBase_1.UiViewBase
         this.R0m = void 0;
         this.UMc = (t, e) =>
         {
-
             if (t.Config.Type === e.Config.Type) return t.Config.Quality !== e.Config.Quality ? e.Config.Quality - t.Config.Quality : t.Id - e.Id;
             var i = this.ItemNumMap.get(t.Config.Type);
             r = this.ItemNumMap.get(e.Config.Type);
             if (i.size !== r.size) return r.size - i.size;
             for (let t = HIGHEST_QUALITY; t >= LOWEST_QUALITY; t--)
             {
-
                 var o = i.get(t) ?? 0;
                 s = r.get(t) ?? 0;
                 if (o !== s) return s - o
@@ -46,12 +41,10 @@ class MotorFightPauseView extends UiViewBase_1.UiViewBase
         };
         this.Bco = t =>
         {
-
             UiManager_1.UiManager.OpenView("MotorcycleArrowCollectionTipsView", t)
         };
         this.Bqe = () =>
         {
-
             var t = new MotorcycleArrowCollectionGridItem_1.CollectionGridItemPanel;
             return t.OnClickCallBack = this.Bco;
             t.NeedSelectedState = !1, t
@@ -59,43 +52,35 @@ class MotorFightPauseView extends UiViewBase_1.UiViewBase
         this.zLg = () => new MotorFightSummaryAttrItem_1.MotorFightSummaryAttrItem;
         this.ZLg = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.LeaveInstanceDungeon()
         };
         this.ewg = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestSettlement(!0);
             this.CloseMe()
         };
         this.cbf = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestSettlement(!1, () =>
             {
-
                 ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.ReChallengeMotorFightDungeon()
             })
         };
         this.xMo = () =>
         {
-
             this.CloseMe()
         };
         this.AYm = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightAttrDetailView")
         };
         this.AMo = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIScrollViewWithScrollbarComponent], [8, UE.UIVerticalLayout], [10, UE.UIButtonComponent]];
         this.BtnBindInfo = [[1;
 this.ZLg], [2;
@@ -106,7 +91,6 @@ this.AYm]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
         this.c4u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.Bqe);
@@ -115,7 +99,6 @@ this.AYm]]
         e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.ViewModeCollectionSelect.GetAllMotorFightItemData();
         for (const r of e)
         {
-
             var i = this.ItemNumMap.get(r.Config.Type) ?? new Map;
             i.set(r.Config.Quality, (i.get(r.Config.Type) ?? 0) + r.Num);
             this.ItemNumMap.set(r.Config.Type, i)

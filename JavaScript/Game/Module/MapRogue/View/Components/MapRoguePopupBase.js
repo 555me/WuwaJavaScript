@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRoguePopupBase = void 0;
@@ -18,10 +17,8 @@ MapRogueTitleItem_1 = require("./MapRogueTitleItem");
 LV_CHANGE_DELAY = 500;
 class MapRoguePopupBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LevelSequencePlayer = void 0;
         this.CaptionItem = void 0;
@@ -31,30 +28,25 @@ class MapRoguePopupBase extends UiPanelBase_1.UiPanelBase
         this.OnMaskClick = void 0;
         this.B6e = () =>
         {
-
             ControllerHolder_1.ControllerHolder.MapRogueController.OpenExploreEnd()
         };
         this.XTt = () =>
         {
-
             this.OnMaskClick?.()
         };
         this.JGn = () =>
         {
-
             ControllerHolder_1.ControllerHolder.MapRogueController.OpenMapHelpView()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[2, UE.UIItem], [0, UE.UIItem], [1, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.XTt]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
         this.CaptionItem.SetCloseCallBack(this.B6e);
@@ -68,11 +60,9 @@ this.XTt]]
     }
     OnBeforeShow()
     {
-
         var e = ModelManager_1.ModelManager.MapRogueModel.GameInfo;
         if (e)
         {
-
             this.MoodBar.SetLimit(e.MoodMin, e.MoodMax);
             this.MoodBar.SetCurrentValue(e.Mood);
             var i = e.TeamLvAnim;
@@ -80,19 +70,16 @@ this.XTt]]
             const t = e.TeamLv;
             i !== t && TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 this.PanelLv.SetLv(t, !0)
             }, LV_CHANGE_DELAY)
         }
     }
     SetMaskButtonVisible(e)
     {
-
         this.GetButton(3).RootUIComp.SetUIActive(e)
     }
     SetHelpCallBack(e)
     {
-
         this.CaptionItem?.SetHelpCallBack(e)
     }
 }

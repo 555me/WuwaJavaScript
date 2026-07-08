@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSpawnMonsterPreCondition = exports.unionToUnionSpawnMonsterPreCondition = exports.UnionSpawnMonsterPreCondition = void 0;
@@ -10,10 +9,8 @@ var UnionSpawnMonsterPreCondition;
 
 function unionToUnionSpawnMonsterPreCondition(n, e)
 {
-
     switch (UnionSpawnMonsterPreCondition[n])
     {
-
         case "NONE":
             return;
         case "SpawnMonsterPreDependOnPreceding":
@@ -25,10 +22,8 @@ function unionToUnionSpawnMonsterPreCondition(n, e)
 
 function unionListToUnionSpawnMonsterPreCondition(n, e, o)
 {
-
     switch (UnionSpawnMonsterPreCondition[n])
     {
-
         case "NONE":
             return;
         case "SpawnMonsterPreDependOnPreceding":
@@ -38,7 +33,6 @@ function unionListToUnionSpawnMonsterPreCondition(n, e, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.SpawnMonsterPreDependOnPreceding = 1] = "SpawnMonsterPreDependOnPreceding"
 }(UnionSpawnMonsterPreCondition = exports.UnionSpawnMonsterPreCondition || (exports.UnionSpawnMonsterPreCondition = {}));

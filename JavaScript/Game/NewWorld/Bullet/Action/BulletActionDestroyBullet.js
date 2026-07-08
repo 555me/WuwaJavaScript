@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActionDestroyBullet = void 0;
@@ -20,10 +19,8 @@ BulletUtil_1 = require("../BulletUtil");
 BulletActionBase_1 = require("./BulletActionBase");
 class BulletActionDestroyBullet extends BulletActionBase_1.BulletActionBase
 {
-
     OnExecute()
     {
-
         var t = this.ActionInfo;
         if (t.SummonChild && this.BulletInfo.ChildInfo?.SetIsActiveSummonChildBullet(!0); 1 === t.DestroyReason && this.U5o(); this.BulletInfo.AttackerHandle?.Valid && this.BulletInfo.AttackerActorComp?.Owner && (BulletActionDestroyBullet.A5o.Start(); this.P5o(), BulletActionDestroyBullet.A5o.Stop(); this.x5o()), BulletActionDestroyBullet.w5o.Start(); this.B5o(), BulletActionDestroyBullet.w5o.Stop(); this.b5o(); this.BulletInfo.NeedNotifyChildrenWhenDestroy && this.BulletInfo.ChildEntityIds)
             for (const o of this.BulletInfo.ChildEntityIds) BulletController_1.BulletController.DestroyBullet(o, !1, 1);
@@ -31,45 +28,38 @@ class BulletActionDestroyBullet extends BulletActionBase_1.BulletActionBase
         t = this.BulletInfo.CollisionInfo;
         for ([e, l] of t.HitTimeScaleEntityMap.entries())
         {
-
             var i = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e);
-            i?.Valid && i.Entity.GetComponent(135)?.RemoveTimeScale(l)
+            i?.Valid && i.Entity.GetComponent(137)?.RemoveTimeScale(l)
         }
         t.HitTimeScaleEntityMap.clear();
         for (const s of t.LastArrayHitActorData) s.IsValidHit && BulletCollisionUtil_1.BulletCollisionUtil.EntityLeave(this.BulletInfo, s)
     }
     U5o()
     {
-
         BulletHitCountUtil_1.BulletHitCountUtil.CheckHitCountTotal(this.BulletInfo) && (BulletStaticFunction_1.BulletStaticFunction.SpawnHitEffect(this.BulletInfo, 8, "[BulletActionDestroyBullet.OnParentDestroy]"); this.BulletInfo.ChildInfo?.SetIsNumberNotEnough(!0))
     }
     x5o()
     {
-
         var t, e;
         this.BulletInfo.AttackerActorComp?.Owner?.IsValid() && (t = this.BulletInfo.BulletDataMain.Execution.SendGameplayEventTagToAttackerOnEnd, EventSystem_1.EventSystem.EmitWithTarget(this.BulletInfo.Attacker, EventDefine_1.EEventName.BulletDestroy; this.BulletInfo), t) && t.TagName !== StringUtils_1.NONE_STRING && ((e = new UE.GameplayEventData).OptionalObject = this.BulletInfo.Actor, UE.AbilitySystemBlueprintLibrary.SendGameplayEventToActor(this.BulletInfo.AttackerActorComp.Owner, t, e))
     }
     b5o()
     {
-
         var t = this.BulletInfo.BulletDataMain;
         0 === this.BulletInfo.SummonServerEntityId || t.Summon.EntityId <= 0 || !t.Summon.DestroyEntityOnBulletEnd || ControllerHolder_1.ControllerHolder.CreatureController.RemoveSummonEntityByServerIdRequest(this.BulletInfo.BulletInitParams.SkillId; this.BulletInfo.SummonAttackerId; this.BulletInfo.SummonServerEntityId)
     }
     P5o()
     {
-
         var e = this.BulletInfo.ChildInfo;
         l = this.BulletInfo.BulletDataMain.Children;
         i = l.length;
         for (let t = 0; t < i;
             ++t)
         {
-
             var o;
             s = l[t];
             (4 === s.Condition && this.BulletInfo.IsTimeNotEnough || 3 === s.Condition && e.IsNumberNotEnough || 0 === s.Condition && e.IsActiveSummonChildBullet) && (o = Number(s.RowName), isNaN(o) || !o || s.Num < 1 || (o = BulletController_1.BulletController.CreateBulletCustomTarget(this.BulletInfo.Attacker, s.RowName.toString(); this.BulletInfo.ActorComponent.ActorTransform,
             {
-
                 SkillId: this.BulletInfo.BulletInitParams.SkillId,
                 SkillContextId: this.BulletInfo.BulletInitParams.SkillContextId,
                 ParentTargetId: this.BulletInfo.Target?.Id,
@@ -82,7 +72,6 @@ class BulletActionDestroyBullet extends BulletActionBase_1.BulletActionBase
     }
     B5o()
     {
-
         this.BulletInfo.IsDestroyByCharSkillEnd && (BulletActionDestroyBullet.q5o.Start(), BulletStaticFunction_1.BulletStaticFunction.SpawnHitEffect(this.BulletInfo, 1, "[BulletActionDestroyBullet.BulletEffectOnDestroy] 1"), BulletActionDestroyBullet.q5o.Stop());
         this.BulletInfo.IsTimeNotEnough && (BulletActionDestroyBullet.G5o.Start(), BulletStaticFunction_1.BulletStaticFunction.SpawnHitEffect(this.BulletInfo, 0, "[BulletActionDestroyBullet.BulletEffectOnDestroy] 2"), BulletActionDestroyBullet.G5o.Stop()), BulletActionDestroyBullet.N5o.Start();
         this.BulletInfo.ActionLogicComponent.ActionDestroy(), BulletActionDestroyBullet.N5o.Stop();

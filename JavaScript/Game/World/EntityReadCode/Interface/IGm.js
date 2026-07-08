@@ -1,12 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.gmCommandConfigs = exports.gmSubTypeConfig = exports.gmTypeConfig = void 0;
 exports.gmTypeConfig = {
-
     Quest: "任务",
     Dungeon: "副本",
     LevelPlay: "玩法",
@@ -15,7 +13,6 @@ exports.gmTypeConfig = {
     Other: "其它"
 };
 exports.gmSubTypeConfig = {
-
     Process: "进程",
     Attributes: "属性",
     System: "系统",
@@ -24,10 +21,8 @@ exports.gmSubTypeConfig = {
     Flow: "剧情"
 };
 exports.gmCommandConfigs = {
-
     SkipToLevelPlayNode:
     {
-
         CnName: "一键推进",
         GmType: "LevelPlay",
         GmSubType: "Process",
@@ -36,7 +31,6 @@ exports.gmCommandConfigs = {
     },
     FinishCurrentLevelPlayNode:
     {
-
         CnName: "完成当前节点",
         GmType: "LevelPlay",
         GmSubType: "Process",
@@ -45,7 +39,6 @@ exports.gmCommandConfigs = {
     },
     TeleportToCurLevelPlayTrackPosition:
     {
-
         CnName: "传送到追踪位置",
         GmType: "LevelPlay",
         GmSubType: "Process",
@@ -54,7 +47,6 @@ exports.gmCommandConfigs = {
     },
     GmSetLevelPlaySwitchForce:
     {
-
         CnName: "开关玩法",
         GmType: "LevelPlay",
         GmSubType: "System",
@@ -63,7 +55,6 @@ exports.gmCommandConfigs = {
     },
     GmSetLevelPlayUpdateForce:
     {
-
         CnName: "刷新玩法",
         GmType: "LevelPlay",
         GmSubType: "System",
@@ -72,7 +63,6 @@ exports.gmCommandConfigs = {
     },
     TeleportToLevelPlayCenter:
     {
-
         CnName: "传送到玩法中心",
         GmType: "LevelPlay",
         GmSubType: "System",
@@ -81,7 +71,6 @@ exports.gmCommandConfigs = {
     },
     SkipToQuestNode:
     {
-
         CnName: "一键推进",
         GmType: "Quest",
         GmSubType: "Process",
@@ -90,7 +79,6 @@ exports.gmCommandConfigs = {
     },
     FinishCurrentTrackQuestNode:
     {
-
         CnName: "完成当前节点",
         GmType: "Quest",
         GmSubType: "Process",
@@ -99,7 +87,6 @@ exports.gmCommandConfigs = {
     },
     TeleportToCurQuestTrackPosition:
     {
-
         CnName: "传送到追踪位置",
         GmType: "Quest",
         GmSubType: "Process",
@@ -108,7 +95,6 @@ exports.gmCommandConfigs = {
     },
     AcceptQuest:
     {
-
         CnName: "接任务",
         GmType: "Quest",
         GmSubType: "System",
@@ -117,7 +103,6 @@ exports.gmCommandConfigs = {
     },
     UnlockQuest:
     {
-
         CnName: "解锁任务",
         GmType: "Quest",
         GmSubType: "System",
@@ -126,7 +111,6 @@ exports.gmCommandConfigs = {
     },
     PlayFlowForGm:
     {
-
         CnName: "播剧情",
         GmType: "Quest",
         GmSubType: "Flow",
@@ -135,7 +119,6 @@ exports.gmCommandConfigs = {
     },
     SkipToInstanceDungeonNode:
     {
-
         CnName: "一键推进",
         GmType: "Dungeon",
         GmSubType: "Process",
@@ -144,7 +127,6 @@ exports.gmCommandConfigs = {
     },
     FinishCurTrackDungeonNode:
     {
-
         CnName: "完成当前节点",
         GmType: "Dungeon",
         GmSubType: "Process",
@@ -153,7 +135,6 @@ exports.gmCommandConfigs = {
     },
     TeleportToCurDungeonTrackPosition:
     {
-
         CnName: "传送到追踪位置",
         GmType: "Dungeon",
         GmSubType: "Process",
@@ -162,7 +143,6 @@ exports.gmCommandConfigs = {
     },
     ResetCurrentDungeon:
     {
-
         CnName: "重置副本",
         GmType: "Dungeon",
         GmSubType: "Process",
@@ -171,7 +151,6 @@ exports.gmCommandConfigs = {
     },
     ExitDungeon:
     {
-
         CnName: "退出副本",
         GmType: "Dungeon",
         GmSubType: "Process",
@@ -180,7 +159,6 @@ exports.gmCommandConfigs = {
     },
     GmRoguelikeStart:
     {
-
         CnName: "进入肉鸽副本",
         GmType: "Dungeon",
         GmSubType: "System",
@@ -189,7 +167,6 @@ exports.gmCommandConfigs = {
     },
     GmGotoRogueRoom:
     {
-
         CnName: "进入肉鸽房间",
         GmType: "Dungeon",
         GmSubType: "System",
@@ -198,7 +175,6 @@ exports.gmCommandConfigs = {
     },
     UnlockEntityForGm:
     {
-
         CnName: "解锁实体",
         GmType: "Entity",
         GmSubType: "Attributes",
@@ -207,7 +183,6 @@ exports.gmCommandConfigs = {
     },
     TeleportToEntity:
     {
-
         CnName: "传送到实体",
         GmType: "Entity",
         GmSubType: "System",
@@ -217,7 +192,6 @@ exports.gmCommandConfigs = {
     },
     GmTeleportToEntity:
     {
-
         CnName: "传送到实体",
         GmType: "Entity",
         GmSubType: "System",
@@ -226,7 +200,6 @@ exports.gmCommandConfigs = {
     },
     OpenDungeonEntrance:
     {
-
         CnName: "打开副本入口",
         GmType: "System",
         GmSubType: "System",
@@ -235,7 +208,6 @@ exports.gmCommandConfigs = {
     },
     ShowTipsView:
     {
-
         CnName: "屏蔽弹窗",
         GmType: "System",
         GmSubType: "System",
@@ -244,7 +216,6 @@ exports.gmCommandConfigs = {
     },
     ShieldGuide:
     {
-
         CnName: "屏蔽引导",
         GmType: "System",
         GmSubType: "System",
@@ -253,7 +224,6 @@ exports.gmCommandConfigs = {
     },
     OpenFunc:
     {
-
         CnName: "开启系统",
         GmType: "System",
         GmSubType: "System",
@@ -262,7 +232,6 @@ exports.gmCommandConfigs = {
     },
     SetTime:
     {
-
         CnName: "设置时间",
         GmType: "System",
         GmSubType: "System",
@@ -271,7 +240,6 @@ exports.gmCommandConfigs = {
     },
     UnlockAllExploreSkill:
     {
-
         CnName: "解锁所有探索技能",
         GmType: "System",
         GmSubType: "System",
@@ -280,7 +248,6 @@ exports.gmCommandConfigs = {
     },
     ActivateTeleport:
     {
-
         CnName: "解锁传送点",
         GmType: "System",
         GmSubType: "System",
@@ -289,7 +256,6 @@ exports.gmCommandConfigs = {
     },
     SetUnopenedAreaPullback:
     {
-
         CnName: "控制地图边界",
         GmType: "System",
         GmSubType: "System",
@@ -298,7 +264,6 @@ exports.gmCommandConfigs = {
     },
     TeleportToPos:
     {
-
         CnName: "传送到坐标点",
         GmType: "System",
         GmSubType: "System",
@@ -307,7 +272,6 @@ exports.gmCommandConfigs = {
     },
     TeleportToPosInWorld:
     {
-
         CnName: "传送到世界坐标点",
         GmType: "System",
         GmSubType: "System",
@@ -316,7 +280,6 @@ exports.gmCommandConfigs = {
     },
     UnfreezeInstanceLimit:
     {
-
         CnName: "解除编队限制",
         GmType: "System",
         GmSubType: "System",
@@ -325,7 +288,6 @@ exports.gmCommandConfigs = {
     },
     UpdateSceneRoles:
     {
-
         CnName: "推送场景编队",
         GmType: "System",
         GmSubType: "System",
@@ -334,7 +296,6 @@ exports.gmCommandConfigs = {
     },
     AddAllRole:
     {
-
         CnName: "添加所有角色",
         GmType: "System",
         GmSubType: "Ability",
@@ -343,7 +304,6 @@ exports.gmCommandConfigs = {
     },
     AddNewRole:
     {
-
         CnName: "添加角色",
         GmType: "System",
         GmSubType: "Ability",
@@ -352,7 +312,6 @@ exports.gmCommandConfigs = {
     },
     SetAllRoleToGraduate:
     {
-
         CnName: "角色毕业",
         GmType: "System",
         GmSubType: "Ability",
@@ -361,7 +320,6 @@ exports.gmCommandConfigs = {
     },
     AddAllItem:
     {
-
         CnName: "添加所有道具",
         GmType: "System",
         GmSubType: "Ability",
@@ -370,7 +328,6 @@ exports.gmCommandConfigs = {
     },
     AddItem:
     {
-
         CnName: "添加道具",
         GmType: "System",
         GmSubType: "Ability",
@@ -379,7 +336,6 @@ exports.gmCommandConfigs = {
     },
     AddAllPhantom:
     {
-
         CnName: "添加所有幻象",
         GmType: "System",
         GmSubType: "Ability",
@@ -388,7 +344,6 @@ exports.gmCommandConfigs = {
     },
     GetAllGraduatedPhantom:
     {
-
         CnName: "添加毕业幻象",
         GmType: "System",
         GmSubType: "Ability",
@@ -397,7 +352,6 @@ exports.gmCommandConfigs = {
     },
     GetAllGraduatedWeapon:
     {
-
         CnName: "添加毕业武器",
         GmType: "System",
         GmSubType: "Ability",
@@ -406,7 +360,6 @@ exports.gmCommandConfigs = {
     },
     SetEquippedWeaponToGraduate:
     {
-
         CnName: "装备武器毕业",
         GmType: "System",
         GmSubType: "Ability",
@@ -415,7 +368,6 @@ exports.gmCommandConfigs = {
     },
     EquipGraduatedWeaponToTeam:
     {
-
         CnName: "队伍换满级武器",
         GmType: "System",
         GmSubType: "Ability",
@@ -424,7 +376,6 @@ exports.gmCommandConfigs = {
     },
     ExecuteActionList:
     {
-
         CnName: "执行行为列表",
         GmType: "Other",
         GmSubType: "Action",
@@ -433,7 +384,6 @@ exports.gmCommandConfigs = {
     },
     OpenBackLoginView:
     {
-
         CnName: "返回登录界面",
         GmType: "System",
         GmSubType: "System",
@@ -443,7 +393,6 @@ exports.gmCommandConfigs = {
     },
     SavePlayerData:
     {
-
         CnName: "保存玩家数据",
         GmType: "System",
         GmSubType: "System",
@@ -453,7 +402,6 @@ exports.gmCommandConfigs = {
     },
     BrokenRockHotFix:
     {
-
         CnName: "热更破碎岩石玩法",
         GmType: "Other",
         GmSubType: "System",

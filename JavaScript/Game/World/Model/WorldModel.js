@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldModel = exports.WorldEnvironmentInfo = exports.MOBILE_CSM_DISTANCE_OUTCAVE = exports.MOBILE_CSM_DISTANCE_INCAVE = void 0;
@@ -24,10 +23,8 @@ exports.MOBILE_CSM_DISTANCE_INCAVE = 2e4;
 exports.MOBILE_CSM_DISTANCE_OUTCAVE = 8e3;
 class WorldEnvironmentInfo
 {
-
     constructor()
     {
-
         this.E9 = DEFAULT_ENVIRONMENTTYPE;
         this.NEr = "";
         this.OEr = "";
@@ -37,55 +34,44 @@ class WorldEnvironmentInfo
     }
     get DataLayerType()
     {
-
         return this.NEr
     }
     get SubDataLayerType()
     {
-
         return this.OEr
     }
     get jNn()
     {
-
         return this.UTl
     }
     set jNn(e)
     {
-
         this.UTl !== e && (this.UTl = e; this.RequestUpdateVoxelEnv())
     }
     RequestUpdateVoxelEnv()
     {
-
         var e;
         this.UTl === this.ServerCaveMode || Time_1.Time.Now - this.pk < VOXEL_ENV_REQUEST_INTERVAL || ((e = Protocol_1.Aki.Protocol.Rp_.create()).DTl = this.UTl, Net_1.Net.Call(15862, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25288) : this.ServerCaveMode = e.DTl)
         }); this.pk = Time_1.Time.Now)
     }
     IsEqual(e)
     {
-
         return this.E9 === e
     }
     IsEnCloseEnvironment()
     {
-
         return 0 === this.E9 || 1 === this.E9
     }
     get EnvType()
     {
-
         return this.E9
     }
     SetInfo(e)
     {
-
         switch (e.EnvType)
         {
-
             case 0:
                 this.NEr = "DataLayerRuntime_EncloseSpace";
                 this.OEr = "DataLayerRuntime_EncloseSpaceSub";
@@ -108,7 +94,6 @@ class WorldEnvironmentInfo
     }
     ResetInfo()
     {
-
         this.E9 = DEFAULT_ENVIRONMENTTYPE, cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(1);
         var e, t;
         r = GlobalData_1.GlobalData.World;
@@ -118,10 +103,8 @@ class WorldEnvironmentInfo
 exports.WorldEnvironmentInfo = WorldEnvironmentInfo;
 class WorldModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TickIntervalSchedulers = new Array;
         this.kEr = void 0;
@@ -139,34 +122,27 @@ class WorldModel extends ModelBase_1.ModelBase
     }
     get ControlPlayerLastLocation()
     {
-
         return ModelManager_1.ModelManager.WorldModel.kEr
     }
     set ControlPlayerLastLocation(e)
     {
-
         this.kEr = e
     }
     UpdateWorldState(e)
     {
-
         for (const r of Object.keys(e))
         {
-
             var t = e[r];
             this.VEr.set(r, t)
         }
     }
     GetWorldState(e)
     {
-
         if (e)
         {
-
             var t = this.VEr.get(e);
             if (t) switch ((0, IVar_1.getVarTypeByIndex)(t.iTs))
             {
-
                 case "Boolean":
                     return t.rTs;
                 case "Float":
@@ -182,83 +158,67 @@ class WorldModel extends ModelBase_1.ModelBase
     }
     GetWorldStateGeneric(e)
     {
-
         e = this.GetWorldState(e);
         if (void 0 !== e) return e
     }
     GetMapDone()
     {
-
         return this.FEr
     }
     SetMapDone(e)
     {
-
         this.FEr = e
     }
     static AddTsSimpleInteractItem(e)
     {
-
         let t = this.HEr.get(e.TypeId);
         t || (t = new Set; this.HEr.set(e.TypeId, t)), t.add(e)
     }
     static RemoveTsSimpleInteractItem(e)
     {
-
         var t = this.HEr.get(e.TypeId);
         t && t.delete(e)
     }
     static GetTsSimpleInteractItemById(e)
     {
-
         return this.HEr.get(e)
     }
     AddDestroyActor(e, t, r)
     {
-
         r?.IsValid() && this.DestroyActorQueue.Push([e, t, r])
     }
     PopDestroyActor()
     {
-
         if (0 !== this.DestroyActorQueue.Size) return this.DestroyActorQueue.Pop()
     }
     AddIgnore(e)
     {
-
         !e?.IsValid() || this.ActorsToIgnoreSet.has(e) || this.ActorsToIgnoreSet.add(e)
     }
     RemoveIgnore(e)
     {
-
         return !!e?.IsValid() && this.ActorsToIgnoreSet.delete(e)
     }
     ClearIgnore()
     {
-
         this.ActorsToIgnoreSet.clear()
     }
     HandleEnvironmentUpdate(e)
     {
-
         var t = this.Vd_;
         return this.Vd_ = e, !t || (this.Vd_.EnvType !== t.EnvType ? this.jd_ = 0 : this.jd_++; this.jd_ > ENVIRONMENT_TOLERANCE)
     }
     GetCachedVoxelInfo()
     {
-
         return this.Vd_
     }
     ApplyEnvironmentUpdate()
     {
-
         let e = 0;
         if (this.Vd_ && !this.CurEnvironmentInfo.IsEqual(this.Vd_.EnvType))
         {
-
             switch (this.CurEnvironmentInfo.EnvType)
             {
-
                 case DEFAULT_ENVIRONMENTTYPE:
                     2 === this.Vd_.EnvType && (e = 1), 0 !== this.Vd_.EnvType && 1 !== this.Vd_.EnvType || (e = 5);
                     break;

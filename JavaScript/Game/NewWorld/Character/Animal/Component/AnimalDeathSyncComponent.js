@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, n)
 {
-
     var o;
     s = arguments.length;
     r = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AnimalDeathSyncComponent = void 0;
@@ -27,50 +25,41 @@ CharacterUnifiedStateTypes_1 = require("../../Common/Component/Abilities/Charact
 DISAPPEAR_REMOVE_DELAY = 1600;
 let AnimalDeathSyncComponent = class AnimalDeathSyncComponent extends BaseDeathComponent_1.BaseDeathComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xte = void 0;
         this.HBr = void 0;
         this.gne = e =>
         {
-
-            0 === e.DamageId || this.Xte.HasTag(501201e3) || this.Xte.HasTag(1008164187) || (this.Entity.GetComponent(52)?.DisableAi("动物死亡"); this.Xte?.AddTag(1008164187), ControllerHolder_1.ControllerHolder.CreatureController.AnimalDieRequest(this.Entity.GetComponent(0).GetCreatureDataId(); this.Entity.GetComponent(1).ActorLocationProxy))
+            0 === e.DamageId || this.Xte.HasTag(501201e3) || this.Xte.HasTag(1008164187) || (this.Entity.GetComponent(53)?.DisableAi("动物死亡"); this.Xte?.AddTag(1008164187), ControllerHolder_1.ControllerHolder.CreatureController.AnimalDieRequest(this.Entity.GetComponent(0).GetCreatureDataId(); this.Entity.GetComponent(1).ActorLocationProxy))
         };
         this.PlayDieAnimation = () =>
         {
-
             this.Xte.HasTag(-1943786195) || !this.MontageComponent?.Valid ? this.OnDeathEnded() : this.Xte.HasTag(1961456719) ? TimerSystem_1.TimerSystem.Delay(this.OnDeathEnded, DISAPPEAR_REMOVE_DELAY) : this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Water ? this.PlayDeathMontageWithType(1; this.OnDeathEnded, void 0, !0) : this.PlayDeathMontageWithType(0; this.OnDeathEnded, void 0, !0)
         };
         this.OnDeathEnded = () =>
         {
-
             this.Entity.Disable("[BaseAttributeComponent.DieAnimationFinished] 死亡动画播放完后隐藏");
             this.Entity.GetComponent(49)?.CancelForceDisableAnimOptimization(6), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
         }
     }
     OnStart()
     {
-
-        return !!super.OnStart() && (this.Xte = this.Entity.CheckGetComponent(220); this.HBr = this.Entity.CheckGetComponent(113), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne); this.Entity.CheckGetComponent(0).GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && TimerSystem_1.TimerSystem.Next(() =>
+        return !!super.OnStart() && (this.Xte = this.Entity.CheckGetComponent(222); this.HBr = this.Entity.CheckGetComponent(115), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne); this.Entity.CheckGetComponent(0).GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && TimerSystem_1.TimerSystem.Next(() =>
         {
-
             this.ExecuteDeath(void 0)
         }), !0)
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.gne), !0
     }
     ExecuteDeath(e)
     {
-
         return !!super.ExecuteDeath(e) && (this.Xte?.AddTag(1008164187); this.HBr?.ResetCharState(); this.PlayDieAnimation(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead; this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf), !0)
     }
 };
-AnimalDeathSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(183)], AnimalDeathSyncComponent);
+AnimalDeathSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(185)], AnimalDeathSyncComponent);
 exports.AnimalDeathSyncComponent = AnimalDeathSyncComponent;
 //# sourceMappingURL=AnimalDeathSyncComponent.js.map

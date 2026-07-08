@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.applyLinkageRewardDayTextStyle = exports.applyLinkageRewardKeepMilestoneDayTextStyle = void 0;
@@ -10,18 +9,15 @@ LinkageRewardActivityDefine_1 = require("./LinkageRewardActivityDefine");
 
 function tryGetUiTextTransition(e)
 {
-
     e = e.GetOwner();
     if (e) return e.GetComponentByClass(UE.UITextTransition.StaticClass())
 }
 
 function setDayTextTransitionUniform(e, i)
 {
-
     var t = e.TransitionInfo;
     for (const a of ["NormalTransition", "HighlightedTransition", "PressedTransition", "DisabledTransition"])
     {
-
         var n = t[a];
         n.FontColor = i;
         n.bSetFontColor = !0
@@ -30,7 +26,6 @@ function setDayTextTransitionUniform(e, i)
 
 function setDayTextTransitionPending(e, i, t, n)
 {
-
     e = e.TransitionInfo;
     e.NormalTransition.FontColor = i;
     e.NormalTransition.bSetFontColor = !0;
@@ -44,10 +39,8 @@ function setDayTextTransitionPending(e, i, t, n)
 
 function applyLinkageRewardKeepMilestoneDayTextStyle(e, i)
 {
-
     if (e)
     {
-
         var t = LinkageRewardActivityDefine_1.linkageRewardDayTextColors;
         n = UE.Color.FromHex(t.PendingNormal);
         a = UE.Color.FromHex(t.PendingHover);
@@ -55,7 +48,6 @@ function applyLinkageRewardKeepMilestoneDayTextStyle(e, i)
         s = tryGetUiTextTransition(e);
         switch (i)
         {
-
             case 1:
                 e.useChangeColor = !0, s && setDayTextTransitionPending(s, n, a, n);
                 e.SetChangeColor(!0, n);
@@ -72,10 +64,8 @@ function applyLinkageRewardKeepMilestoneDayTextStyle(e, i)
 
 function applyLinkageRewardDayTextStyle(e, i)
 {
-
     if (e)
     {
-
         var t = LinkageRewardActivityDefine_1.linkageRewardDayTextColors;
         n = UE.Color.FromHex(t.PendingNormal);
         a = UE.Color.FromHex(t.PendingHover);
@@ -84,7 +74,6 @@ function applyLinkageRewardDayTextStyle(e, i)
         o = tryGetUiTextTransition(e);
         switch (i)
         {
-
             case 1:
                 e.useChangeColor = !0, o && setDayTextTransitionPending(o, n, a, n);
                 e.SetChangeColor(!0, n);

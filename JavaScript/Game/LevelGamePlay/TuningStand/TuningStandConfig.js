@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TuningStandConfig = void 0;
@@ -10,19 +9,15 @@ TuningNodeByAll_1 = require("../../../Core/Define/ConfigQuery/TuningNodeByAll");
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class TuningStandConfig extends ConfigBase_1.ConfigBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CacheMap = void 0
     }
     GetEvent(e)
     {
-
         if (!this.CacheMap)
         {
-
             this.CacheMap = new Map;
             for (const n of TuningNodeByAll_1.configTuningNodeByAll.GetConfigList()) this.CacheMap.set(n.Desc, n.AkEvent)
         }

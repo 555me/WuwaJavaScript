@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EffectModelMaterialControllerSpec = void 0;
@@ -15,10 +14,8 @@ SkeletalMeshEffectContext_1 = require("../EffectContext/SkeletalMeshEffectContex
 EffectSpec_1 = require("./EffectSpec");
 class EffectModelMaterialControllerSpec extends EffectSpec_1.EffectSpec
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RenderActor = void 0;
         this.RenderComp = void 0;
@@ -27,11 +24,9 @@ class EffectModelMaterialControllerSpec extends EffectSpec_1.EffectSpec
     }
     GetOrCreateRenderingComponent()
     {
-
         var e = this.Handle?.GetContext();
         if (e?.EntityId)
         {
-
             var t = EntitySystem_1.EntitySystem.Get(e.EntityId)?.GetComponent(3)?.Owner;
             if (t instanceof TsBaseCharacter_1.default) return t.CharRenderingComponent
         }
@@ -41,13 +36,11 @@ class EffectModelMaterialControllerSpec extends EffectSpec_1.EffectSpec
     }
     OnInit()
     {
-
         return this.EffectModel.MaterialControllerData || this.EffectModel.MaterialControllerGroupData || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "EffectModelMaterialController未配置材质控制器或材质控制器组", ["EffectModelData";
 this.EffectModel.GetName()]), !0
     }
     OnPlay()
     {
-
         this.MaterialControllerHandle = void 0;
         this.MaterialControllerGroupHandle = void 0;
         this.RenderComp = this.GetOrCreateRenderingComponent();
@@ -60,7 +53,6 @@ this.EffectModel.GetName()]);
     {}
     OnStop()
     {
-
         this.MaterialControllerHandle && (this.RenderComp?.RemoveMaterialControllerData(this.MaterialControllerHandle); this.MaterialControllerHandle = void 0);
         this.MaterialControllerGroupHandle && (this.RenderComp?.RemoveMaterialControllerData(this.MaterialControllerGroupHandle); this.MaterialControllerGroupHandle = void 0);
         this.RenderActor && (this.RenderComp.Destroy(); this.RenderActor.K2_DestroyActor(); this.RenderActor = void 0);

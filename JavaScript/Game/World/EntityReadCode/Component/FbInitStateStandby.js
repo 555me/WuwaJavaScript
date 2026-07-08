@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbInitStateStandby = void 0;
@@ -9,10 +8,8 @@ const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition");
 FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbInitStateStandby
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -25,21 +22,17 @@ class FbInitStateStandby
     }
     static Create(t)
     {
-
         if (t) return new FbInitStateStandby(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get StandbyTags()
     {
-
         if (!this.bvh)
         {
-
             this.bvh = !0;
             this.Lvh = new Array;
             var i = this.FbDataInternal.standbyTagsLength();
@@ -51,10 +44,8 @@ class FbInitStateStandby
     }
     get Conditions()
     {
-
         if (!this.ich)
         {
-
             this.ich = !0;
             this.rch = new Array;
             var i = this.FbDataInternal.conditionsLength();
@@ -62,7 +53,6 @@ class FbInitStateStandby
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.conditions(t, new fb_condition_1.ConditionGroup);
                     this.rch.push(FbConditionGroup_1.FbConditionGroup.Create(s))
                 }
@@ -71,7 +61,6 @@ class FbInitStateStandby
     }
     get Wander()
     {
-
         return this.YRh || (this.YRh = !0; this.zRh = this.FbDataInternal.wander());
         this.zRh
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRogueInputLayer = void 0;
@@ -10,18 +9,14 @@ InputLayer_1 = require("../../../Input/InputLayer");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class SurvivorsRogueInputLayer extends InputLayer_1.InputLayer
 {
-
     GetLayerType()
     {
-
         return 8
     }
     HandlePress(e, r)
     {
-
         switch (e)
         {
-
             case InputEnums_1.EInputAction.闪避:
             case InputEnums_1.EInputAction.走跑切换:
                 return;
@@ -33,17 +28,14 @@ class SurvivorsRogueInputLayer extends InputLayer_1.InputLayer
     }
     HandleRelease(e, r)
     {
-
         return SurvivorsRogueInputLayer.GetSwallowCommand()
     }
     HandleHold(e, r)
     {
-
         return SurvivorsRogueInputLayer.GetSwallowCommand()
     }
     mAd()
     {
-
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
         e && e.ExecSkillAction()
     }

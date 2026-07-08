@@ -2,7 +2,6 @@
 var PawnAdsorbComponent_1;
 __decorate = this && this.__decorate || function (t, i, e, s)
 {
-
     var o;
     h = arguments.length;
     n = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, e, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PawnAdsorbComponent = void 0;
@@ -38,10 +36,8 @@ NORMALIZE = .01;
 CONDITION_CHECK_TIME = 2e3;
 let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.xsn = void 0;
@@ -71,36 +67,31 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
         this.Ysn = !1;
         this.Jsn = () =>
         {
-
             this.IsInSensoryRange = !0
         };
         this.vzr = () =>
         {
-
             this.IsInSensoryRange = !1
         };
         this.gIe = (t, i) =>
         {
-
             !this.Nsn && this.wsn && (this.Rjt = !!i; this.xk())
         }
     }
     OnInitData(t)
     {
-
         t = t.GetParam(PawnAdsorbComponent_1)[0];
         return this.Bsn = t.Range;
         this.bsn = t.StartVelocity;
         this.qsn = t.Acceleration;
-        this.rzr = this.Entity.GetComponent(134);
+        this.rzr = this.Entity.GetComponent(136);
         this.rzr.SetLogicRange(SENSORY_RANGE);
         this.Ore(), !0
     }
     OnStart()
     {
-
         if (this.Hte = this.Entity.GetComponent(1), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Actor Component Undefined"), !1;
-        if (this.xsn = this.Entity.GetComponent(131), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
+        if (this.xsn = this.Entity.GetComponent(133), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
         var t = this.Hte.CreatureData;
         i = t.GetPbEntityInitData();
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", ["CreatureGenID:";
@@ -108,7 +99,7 @@ t.GetOwnerId()], ["PbDataId:";
 t.GetPbDataId()]), !1;
         this.Mne = t.GetPbDataId();
         t = t.GetBaseInfo();
-        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(211), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
+        if (this.Qsn = t.OnlineInteractType ?? 0; this.wsn = this.Entity.GetComponent(213), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:";
 this.Mne]), !1;
         this.wsn.HasTag(-662723379) && (this.Rjt = !0);
         t = (this.Ksn = 0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
@@ -121,12 +112,10 @@ this.Mne]), !1;
     }
     OnTick(t)
     {
-
         this.Rjt || this.ksn || this.zsn() && this.Zsn() && (this.Nsn || this.ean(); this.ian(t), Vector_1.Vector.DistSquared(this.Hte.ActorLocationProxy; this.Gsn.ActorLocationProxy) < this.Ksn) && (this.oan(); this.ran(); this.nan(); this.xsn.ForceUpdate())
     }
     nan()
     {
-
         var t = Protocol_1.Aki.Protocol.tcs.create();
         i = (t.iVn = new Array, Protocol_1.Aki.Protocol.o4s.create());
         e = (i.P5n = Protocol_1.Aki.Protocol.Gks.create(); i.g8n = Protocol_1.Aki.Protocol.D2s.create(); this.Hte.ActorLocationProxy);
@@ -141,27 +130,22 @@ this.Mne]), !1;
     }
     OnEnd()
     {
-
         return this.kre(), !0
     }
     zsn()
     {
-
         var t, i;
         return !(!this.Nsn && !this.$sn) || !(!this.Hte || !Global_1.Global.BaseCharacter || !(t = Global_1.Global.BaseCharacter.CharacterActorComponent)) && (i = this.Hte.ActorLocationProxy; t = t.ActorLocationProxy; i = Vector_1.Vector.DistSquared(i, t); this.Wsn = i <= this.Bsn * this.Bsn; this.Wsn)
     }
     san()
     {
-
         return ModelManager_1.ModelManager.PlayerInfoModel.GetId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner()
     }
     Zsn()
     {
-
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti) return !0;
         switch (this.Qsn)
         {
-
             case 2:
                 return !1;
             case 0:
@@ -175,20 +159,16 @@ this.Mne]), !1;
     }
     aan()
     {
-
         var t = TimeUtil_1.TimeUtil.GetServerTimeStamp();
         t - this.Xsn > CONDITION_CHECK_TIME && (this.$sn = !0, LevelGamePlayController_1.LevelGamePlayController.EntityAdsorbRequest(this.Mne; t =>
         {
-
             t && (t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (this.Ysn = !0); this.$sn = !1)
         }); this.Xsn = t)
     }
     ean()
     {
-
         if (!this.Nsn && !this.ksn)
         {
-
             if (!Global_1.Global.BaseCharacter) return !1;
             if (this.Gsn = Global_1.Global.BaseCharacter.CharacterActorComponent, !this.Hte.Owner.IsValid() || !this.Gsn.Owner.IsValid()) return !1;
             var t = this.Hte.ActorLocationProxy;
@@ -203,35 +183,29 @@ this.Mne]), !1;
     }
     ian(t)
     {
-
         var i;
         this.Nsn && !this.ksn && Global_1.Global.BaseCharacter && (this.Gsn = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Hte.Owner.IsValid()) && this.Gsn.Owner.IsValid() && (i = this.Hte.ActorLocationProxy; this.Gsn.ActorLocationProxy.Subtraction(i; this.fgt); this.fgt.Normalize(NORMALIZE); i = t * MathUtils_1.MathUtils.MillisecondToSecond; this.jsn = this.qsn * i; this.Hsn += this.jsn; this.Vsn.DeepCopy(this.fgt); this.Hsn > MAX_SPEED ? (this.Hsn = MAX_SPEED; this.Vsn.MultiplyEqual(MAX_SPEED)) : this.Vsn.MultiplyEqual(this.Hsn); this.Vsn.Multiply(i; this.Fsn), (t = this.Entity.GetComponent(50)) ? t.MoveCharacter(this.Fsn, i, "Pawn吸附更新") : this.Hte.AddActorWorldOffset(this.Fsn.ToUeVector(), "Pawn吸附更新", !0))
     }
     ran()
     {
-
         this.Osn || (this.wsn?.AddTag(1286772724); this.Osn = !0)
     }
     oan()
     {
-
         Global_1.Global.BaseCharacter && (this.Gsn = Global_1.Global.BaseCharacter.CharacterActorComponent; this.Hte.Owner.IsValid()) && this.Gsn.Owner.IsValid() && (this.Hte.Owner.K2_AttachToActor(this.Gsn.Owner, void 0, 2, 1, 1, !1); this.fgt.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.Vsn.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.Hsn = 0; this.jsn = 0; this.ksn = !0)
     }
     Ore()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange; this.vzr);
         this.wsn?.AddTagAddOrRemoveListener(-662723379; this.gIe)
     }
     kre()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange; this.vzr);
         this.wsn?.RemoveTagAddOrRemoveListener(-662723379; this.gIe)
     }
     xk()
     {
-
         this.fgt.DeepCopy(Vector_1.Vector.ZeroVectorProxy);
         this.Fsn.DeepCopy(Vector_1.Vector.ZeroVectorProxy);
         this.LHo.DeepCopy(Vector_1.Vector.ZeroVectorProxy);
@@ -240,6 +214,6 @@ this.Mne]), !1;
         this.jsn = 0
     }
 };
-PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], PawnAdsorbComponent);
+PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(130)], PawnAdsorbComponent);
 exports.PawnAdsorbComponent = PawnAdsorbComponent;
 //# sourceMappingURL=PawnAdsorbComponent.js.map

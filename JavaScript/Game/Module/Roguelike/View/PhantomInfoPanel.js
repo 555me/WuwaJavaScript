@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomInfoPanel = exports.PhantomEntryItem = exports.PhantomElementItem = void 0;
@@ -21,39 +20,32 @@ RogueSelectResult_1 = require("../Define/RogueSelectResult");
 ElementItem_1 = require("./ElementItem");
 class PhantomElementItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.kao = void 0;
         this.aho = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UISprite]]
     }
     async OnBeforeStartAsync()
     {
-
         this.aho = new ElementItem_1.ElementItem, await this.aho.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     Refresh(e, t, i)
     {
-
         this.Update(e)
     }
     Update(e)
     {
-
         this.kao = e;
         this.aho.Update(this.kao);
         this.RefreshPanel()
     }
     RefreshPanel(e = void 0)
     {
-
         var [e, t, i, s, r] = this.hho(e);
         this.GetSprite(2).SetUIActive(e);
         this.GetText(1).SetUIActive(!e);
@@ -63,7 +55,6 @@ class PhantomElementItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     hho(e = void 0)
     {
-
         var t = ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.ElementDict;
         i = this.kao.Count;
         s = t.get(this.kao.ElementId) ?? 0;
@@ -72,7 +63,6 @@ class PhantomElementItem extends GridProxyAbstract_1.GridProxyAbstract
         n = !1;
         return e && (r = (e.get(this.kao.ElementId) ?? 0) + (e.get(7) ?? 0); 9 === this.kao.ElementId && e.forEach(e =>
         {
-
             r += e
         }), 0 < r) && (n = !0), [s + r >= i, n, s, i, r]
     }
@@ -80,10 +70,8 @@ class PhantomElementItem extends GridProxyAbstract_1.GridProxyAbstract
 exports.PhantomElementItem = PhantomElementItem;
 class PhantomEntryItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lho = void 0;
         this._ho = void 0;
@@ -91,24 +79,20 @@ class PhantomEntryItem extends GridProxyAbstract_1.GridProxyAbstract
         this.uho = !1;
         this.jli = () =>
         {
-
             return new PhantomElementItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText]]
     }
     OnStart()
     {
-
         this._ho = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0); this.jli);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     Refresh(e, t, i)
     {
-
         this.lho = e;
         var s;
         e = this.lho.GetSortElementInfoArrayByCount();
@@ -118,7 +102,6 @@ class PhantomEntryItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     RefreshPreview(e = void 0)
     {
-
         let t = !0;
         for (const n of this._ho.GetLayoutItemList()) n.RefreshPanel(e) || (t = !1);
         var i;
@@ -129,73 +112,60 @@ class PhantomEntryItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     cho()
     {
-
         this.SPe.PlayLevelSequenceByName(RoguelikeDefine_1.COMPLETE)
     }
 }
 exports.PhantomEntryItem = PhantomEntryItem;
 class PhantomInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mho = void 0;
         this.dho = void 0;
         this.Cho = () =>
         {
-
             UiManager_1.UiManager.OpenView("RoguePhantomSelectResultView", new RogueSelectResult_1.RogueSelectResult(this.mho, void 0, void 0))
         };
         this.CreatePhantomEntryItem = () =>
         {
-
             return new PhantomEntryItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIVerticalLayout], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UITexture]];
         this.BtnBindInfo = [[5;
 this.Cho]]
     }
     OnStart()
     {
-
         this.dho = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3); this.CreatePhantomEntryItem)
     }
     Update(e)
     {
-
         this.mho = e
     }
     Refresh()
     {
-
         this.F7i();
         this.gho()
     }
     GetAttributeItem(e)
     {
-
         return this.dho?.GetItemByIndex(e)
     }
     F7i()
     {
-
         var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(this.mho.ConfigId);
         e && (this.GetText(2).ShowTextNew(e.PokemonName); this.SetTextureByPath(e.PokemonIcon; this.GetTexture(1)); e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueQualityConfigByQualityId(e.Quality)) && (this.SetTextureByPath(e.PhantomBgC; this.GetTexture(0)); this.SetTextureByPath(e.PhantomBgB; this.GetTexture(6)))
     }
     gho()
     {
-
         this.dho.RefreshByData(this.mho.AffixEntryList ?? [])
     }
     RefreshPhantomEntryItemRefreshPreview(e = void 0)
     {
-
         for (const t of this.dho.GetLayoutItemList()) t.RefreshPreview(e)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BcView = exports.Code12 = exports.Code54 = exports.Code64 = exports.Converter = void 0;
@@ -15,10 +14,8 @@ UiLayer_1 = require("../../../Ui/UiLayer");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class Converter
 {
-
     static Convert(e, t, r)
     {
-
         if (t === r) return e;
         if (r < 2 || 62 < r || t < 2 || 62 < t) return "";
         let o = this.mml(e, t);
@@ -29,7 +26,6 @@ class Converter
     }
     static mml(t, r)
     {
-
         let o = 0;
         for (let e = 0; e < t.length; e++) o += this.dml.indexOf(t[e]) * Math.pow(r, t.length - e - 1);
         return o
@@ -37,43 +33,34 @@ class Converter
 }(exports.Converter = Converter).dml = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 class CodeNBase
 {
-
     GetCodeTable()
     {
-
         return {}
     }
     SingleCodeLength()
     {
-
         return 0
     }
     SupportCharCount()
     {
-
         return Object.keys(this.GetCodeTable()).length
     }
 }
 class Code64 extends CodeNBase
 {
-
     GetCodeTable()
     {
-
         return Code64.CodeTable
     }
     SingleCodeLength()
     {
-
         return 8
     }
     SupportCharCount()
     {
-
         return 62
     }
 }(exports.Code64 = Code64).CodeTable = {
-
     "+": [1, 0, 0, 0, 0, 0, 0],
     "-": [1, 0, 0, 0, 0, 0, 1],
     0: [1, 0, 0, 0, 0, 1, 0],
@@ -141,24 +128,19 @@ class Code64 extends CodeNBase
 };
 class Code54 extends CodeNBase
 {
-
     GetCodeTable()
     {
-
         return Code54.CodeTable
     }
     SingleCodeLength()
     {
-
         return 5
     }
     SupportCharCount()
     {
-
         return 52
     }
 }(exports.Code54 = Code54).CodeTable = {
-
     "+": [1, 0, 0, 0],
     "-": [1, 0, 0, 1],
     0: [1, 0, 0, 2],
@@ -216,24 +198,19 @@ class Code54 extends CodeNBase
 };
 class Code12 extends CodeNBase
 {
-
     GetCodeTable()
     {
-
         return Code12.CodeTable
     }
     SingleCodeLength()
     {
-
         return 4
     }
     SupportCharCount()
     {
-
         return 10
     }
 }(exports.Code12 = Code12).CodeTable = {
-
     "+": [2, 0, 0, 0],
     "-": [2, 0, 0, 1],
     0: [2, 0, 1, 0],
@@ -253,25 +230,20 @@ ITEM_HEIGHT_1 = 5;
 ITEM_HEIGHT_2 = 7;
 class BcView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gdl = new Code54
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]];
         this.gdl = new Code12
     }
     OnStart()
     {
-
         if (!(cpp_1.KuroApplication.IsBuildShipping() && "Product" === cpp_1.KuroApplication.GetAppReleaseType() || "Marketing" === UE.KuroLauncherLibrary.GetAppInternalUseType()))
         {
-
             let e = ModelManager_1.ModelManager.LoginModel.GetLoginUid();
             var t = Number(e);
             t = (!Number.isNaN(t) && t.toString() === e || (e = "1", ModelManager_1.ModelManager.FunctionModel.PlayerId ? e = ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() : (t = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt)), UE.KuroStaticLibrary.GetLocalAdapterAddressesUint32(t), 0 < (t = (0, puerts_1.$unref)(t)).Num() && (e = t.Get(0).toString()))), e);
@@ -288,7 +260,6 @@ class BcView extends UiViewBase_1.UiViewBase
     }
     Ovi(t, r, e, o)
     {
-
         t?.SetAlpha(.4);
         var s, i;
         a = 0 === o ? UiLayer_1.UiLayer.UiRootItem.GetWidth() : UiLayer_1.UiLayer.UiRootItem.GetHeight();
@@ -306,7 +277,6 @@ class BcView extends UiViewBase_1.UiViewBase
         p.push(r);
         for (let e = 1; e < h; e++)
         {
-
             var d = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), t);
             p.push(d.GetComponentByClass(UE.UIItem.StaticClass()))
         }
@@ -315,7 +285,6 @@ class BcView extends UiViewBase_1.UiViewBase
         for (let r = 0; r < M; r++)
             for (let t = 0; t < _; t++)
             {
-
                 var U = p[t + r * _];
                 c = n[Math.floor(t / u)];
                 I = t % u;
@@ -326,7 +295,6 @@ class BcView extends UiViewBase_1.UiViewBase
                 let e = 0;
                 switch (c)
                 {
-
                     case 1:
                         e = ITEM_HEIGHT_1;
                         break;

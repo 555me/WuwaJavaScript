@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueShopTabView = void 0;
@@ -20,10 +19,8 @@ PayShopSwitchItem_1 = require("./TabItem/PayShopSwitchItem");
 TIMEGAP = 1e3;
 class RogueShopTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TabGroup = void 0;
         this.PayShopGoodsList = [];
@@ -33,27 +30,22 @@ class RogueShopTabView extends UiTabViewBase_1.UiTabViewBase
         this.TDe = void 0;
         this.t3i = (e, t, i) =>
         {
-
             this._3i === t && this.CurrentSelectTabId === i && this.LoopScrollView.RefreshAllGridProxies()
         };
         this.i3i = e =>
         {
-
             this.RefreshLoopScroll(this.CurrentSelectTabId)
         };
         this.InitItem = () =>
         {
-
             return new PayShopItem_1.PayShopItem
         };
         this.fqe = (e, t) =>
         {
-
             return new PayShopSwitchItem_1.PayShopSwitchItem
         };
         this.pqe = e =>
         {
-
             var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this._3i);
             this.CurrentSelectTabId = t[e];
             this.RefreshLoopScroll(this.CurrentSelectTabId)
@@ -62,22 +54,18 @@ class RogueShopTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [3, UE.UIItem], [2, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [8, UE.UIItem], [9, UE.UIText]]
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GoodsSoldOut; this.i3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.t3i)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GoodsSoldOut; this.i3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.t3i)
     }
     OnStart()
     {
-
         this.TabGroup = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2).GetRootComponent(); this.fqe; this.pqe; this.GetItem(3));
         var e = this.GetScrollItem();
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); e.GetOwner(); this.InitItem);
@@ -87,12 +75,10 @@ class RogueShopTabView extends UiTabViewBase_1.UiTabViewBase
     }
     GetScrollItem()
     {
-
         return this.GetItem(0)
     }
     RefreshLoopScroll(e)
     {
-
         this.PayShopGoodsList = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this._3i, e);
         this.LoopScrollView.ReloadProxyData(this.GetProxyData; this.PayShopGoodsList.length, !1);
         this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(0 < this.PayShopGoodsList.length);
@@ -100,12 +86,10 @@ class RogueShopTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnAfterShow()
     {
-
         this._3i = this.Params;
         let e = 0;
         if (this.ExtraParams)
         {
-
             const i = this.ExtraParams;
             var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this._3i);
             e = t.findIndex(e => e === i);
@@ -120,32 +104,26 @@ class RogueShopTabView extends UiTabViewBase_1.UiTabViewBase
     {}
     kot()
     {
-
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.o3i()
         }, TIMEGAP)
     }
     xHe()
     {
-
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     o3i()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DiscountShopTimerRefresh)
     }
     CHe(i)
     {
-
         const s = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this._3i);
         var e = s.length;
         this.TabGroup.ResetLastSelectTab();
         this.TabGroup.RefreshTabItemByLength(e, () =>
         {
-
             var e, t;
             for ([e, t] of this.TabGroup.GetTabItemMap()) t.UpdateView(this._3i, s[e]), t.BindRedDot("PayShopTab", s[e]);
             this.TabGroup.SelectToggleByIndex(i, !0)
@@ -153,17 +131,14 @@ class RogueShopTabView extends UiTabViewBase_1.UiTabViewBase
     }
     RefreshView(e)
     {
-
         "number" != typeof e && this.RefreshLoopScroll(this.CurrentSelectTabId)
     }
     OnBeforeHide()
     {
-
         this.xHe()
     }
     OnBeforeDestroy()
     {
-
         this.TabGroup.Destroy();
         this.LoopScrollView.ClearGridProxies()
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FunctionResDownLoadItem = void 0;
@@ -15,59 +14,48 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiManager_1 = require("../../../Ui/UiManager");
 class FunctionResDownLoadItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TDe = void 0;
         this.jF1 = () =>
         {
-
             UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
         };
         this.AF1 = () =>
         {
-
             this.Update()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIButtonComponent]];
         this.BtnBindInfo = [[1;
 this.jF1]]
     }
     OnStart()
     {
-
         this.LZs()
     }
     OnBeforeDestroy()
     {
-
         this.DZs();
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     LZs()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1)
     }
     DZs()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1)
     }
     Update()
     {
-
         this.Refresh()
     }
     Refresh()
     {
-
         var e = this.GetTexture(0);
         t = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadPercentage();
         e.SetFillAmount(t[0]);
@@ -75,18 +63,15 @@ this.jF1]]
     }
     StartShow()
     {
-
         this.Update();
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0);
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.Update()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     EndShow()
     {
-
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
 }

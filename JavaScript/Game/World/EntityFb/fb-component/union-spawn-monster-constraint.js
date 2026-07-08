@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSpawnMonsterConstraint = exports.unionToUnionSpawnMonsterConstraint = exports.UnionSpawnMonsterConstraint = void 0;
@@ -10,10 +9,8 @@ var UnionSpawnMonsterConstraint;
 
 function unionToUnionSpawnMonsterConstraint(n, t)
 {
-
     switch (UnionSpawnMonsterConstraint[n])
     {
-
         case "NONE":
             return;
         case "SpawnMonsterConstraintAnnularSector":
@@ -25,10 +22,8 @@ function unionToUnionSpawnMonsterConstraint(n, t)
 
 function unionListToUnionSpawnMonsterConstraint(n, t, o)
 {
-
     switch (UnionSpawnMonsterConstraint[n])
     {
-
         case "NONE":
             return;
         case "SpawnMonsterConstraintAnnularSector":
@@ -38,7 +33,6 @@ function unionListToUnionSpawnMonsterConstraint(n, t, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.SpawnMonsterConstraintAnnularSector = 1] = "SpawnMonsterConstraintAnnularSector"
 }(UnionSpawnMonsterConstraint = exports.UnionSpawnMonsterConstraint || (exports.UnionSpawnMonsterConstraint = {}));

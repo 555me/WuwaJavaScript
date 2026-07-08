@@ -1,73 +1,62 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonQteNoIconLongPressView = void 0;
 const UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
-Log_1 = require("../../../../Core/Common/Log");
-ControllerHolder_1 = require("../../../Manager/ControllerHolder");
-ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-InputDistributeController_1 = require("../../../Ui/InputDistribute/InputDistributeController");
-InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine");
 UiManager_1 = require("../../../Ui/UiManager");
 InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
+LguiUtil_1 = require("../../Util/LguiUtil");
 CommonQteLongPressContext_1 = require("../CommonQte/CommonQteLongPressContext");
 CommonQteViewBase_1 = require("./CommonQteViewBase");
 class CommonQteLongPressItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$Xu = void 0;
         this.Tyr = void 0;
         this.Qtt = void 0;
-        this.WXu = void 0
+        this.WXu = void 0;
+        this.eUl = !1
     }
     OnRegisterComponent()
     {
-
-        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UISprite]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([3, UE.UIItem])
+        this.eUl = Info_1.Info.IsInTouch();
+        this.eUl ? this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIText]] : this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var t;
-        !Info_1.Info.IsInTouch() && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(3)) && await this.Qtt?.CreateByActorAsync(t.GetOwner())
+        !this.eUl && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(3)) && await this.Qtt?.CreateByActorAsync(t.GetOwner())
     }
     OnStart()
     {
-
+        this.eUl;
         this.$Xu = this.GetButton(0);
         this.Tyr = this.GetTexture(1);
         this.GetSprite(2)?.SetUIActive(!1);
         this.Tyr?.SetFillAmount(0);
         this.$Xu?.OnPointDownCallBack.Bind(() =>
         {
-
             this.WXu?.OnPress()
         });
         this.$Xu?.OnPointUpCallBack.Bind(() =>
         {
-
             this.WXu?.OnRelease()
         });
         this.$Xu?.OnPointCancelCallBack.Bind(() =>
         {
-
             this.WXu?.OnRelease()
         });
         this.Qtt?.Hide()
     }
     OnBeforeDestroy()
     {
-
         this.$Xu?.OnPointDownCallBack.Unbind();
         this.$Xu?.OnPointUpCallBack.Unbind();
         this.$Xu?.OnPointCancelCallBack.Unbind();
@@ -75,79 +64,58 @@ class CommonQteLongPressItem extends UiPanelBase_1.UiPanelBase
     }
     SetQteView(t)
     {
-
         this.WXu = t || void 0
     }
     RefreshAction(t)
     {
-
-        Info_1.Info.IsInTouch() || this.Qtt?.RefreshByActionOrAxis(
+        this.eUl || this.Qtt?.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: t
         })
     }
     RefreshProgress(t)
     {
-
         this.Tyr?.SetFillAmount(t)
     }
     ShowKeyItem()
     {
-
         this.Qtt?.Show()
     }
     HideKeyItem()
     {
-
         this.Qtt?.Hide()
+    }
+    SetQteText(t)
+    {
+        var e;
+        t ? (e = this.GetText(this.eUl ? 4 : 5), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t), e?.SetUIActive(!0); this.GetItem(this.eUl ? 3 : 4)?.SetUIActive(!0)) : this.GetItem(this.eUl ? 3 : 4)?.SetUIActive(!1)
     }
 }
 class CommonQteNoIconLongPressView extends CommonQteViewBase_1.CommonQteViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QXu = void 0;
         this.SPe = void 0;
-        this.NQa = !1;
-        this.FQa = "";
-        this.iIl = -1;
-        this.fS1 = void 0;
         this.$xt = t =>
         {
-
             "StartHaste" === t ? this.IsQteEnd || (this.IsMobile || this.QXu?.ShowKeyItem(); this.IsQteStart = !0; this.IsQteInteractive = !0) : "Close" === t && UiManager_1.UiManager.CloseView("CommonQteNoIconLongPressView")
-        };
-        this.BOi = (t, i) =>
-        {
-
-            this.IsValidInput() ? this.bOi(i) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte输入无效")
-        };
-        this.jj_ = (t, i) =>
-        {
-
-            Info_1.Info.IsInGamepad() && ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.SwitchInteractData.IsSwitchInteractOpen && 2 === ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.SwitchInteractData.State && this.FQa === InputMappingsDefine_1.actionMappings.幻象1 && this.BOi(t, i)
         }
     }
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos = [[0, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.QXu = new CommonQteLongPressItem;
         var t = this.GetItem(0);
         t && (await this.QXu?.CreateByActorAsync(t.GetOwner()); this.QXu.SetQteView(this))
     }
     OnStart()
     {
-
         super.OnStart();
         this.QXu?.SetUiActive(!1);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(0));
@@ -155,93 +123,60 @@ class CommonQteNoIconLongPressView extends CommonQteViewBase_1.CommonQteViewBase
     }
     OnBeforeDestroy()
     {
-
-        super.OnBeforeDestroy(), !this.IsQteEnd && this.fS1?.IsActive() && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.fS1.HandleId);
-        this.jQa();
+        super.OnBeforeDestroy();
         this.SPe?.Clear();
-        this.fS1 = void 0;
-        this.iIl = -1;
-        this.FQa = "";
         this.QXu?.SetQteView(void 0)
     }
-    SetQteContext(t)
+    IsContextMatched(t)
     {
-
-        var i;
-        t instanceof CommonQteLongPressContext_1.CommonQteLongPressContext && (this.iIl = t.HandleId, (i = (this.fS1 = t).GetAction()) && (this.FQa = i; this.QXu?.RefreshAction(i)); this.IsQteInteractive = !1, (i = t.GetUiConfig()) && (this.IsQteInteractive = 0 === i.InteractiveTiming); this.Bfc(); this.SetQteActive(t))
+        return t instanceof CommonQteLongPressContext_1.CommonQteLongPressContext
     }
-    PlayQteStart()
+    OnRefreshActionUi(t)
     {
-
-        this.IsQteActive && !this.IsQteEnd && !this.IsQtePause && this.fS1 && (this.IsQtePlayStart = !0; this.QXu?.SetUiActive(!0); this.SPe?.PlayLevelSequenceByName("StartHaste"); this.HQa(), ControllerHolder_1.ControllerHolder.CommonQteController.SetExpiredTimer(this.fS1))
+        this.QXu?.RefreshAction(t)
     }
-    CommonQteEnd(t)
+    TryApplyQteUiConfig(t)
     {
-
-        this.iIl === t && this.HandleQteEnd()
+        t = t?.UIConfig.TextId ?? "";
+        this.QXu?.SetQteText(t)
     }
-    RefreshOnBattleUiVisibleChanged()
+    TryApplyQteIcon()
+    {}
+    OnPlayQteStart()
     {
-
-        var t;
-        this.fS1 && 0 === this.fS1.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20); this.SetActive(t))
-    }
-    HQa()
-    {
-
-        this.NQa || (this.NQa = !0; this.IsMobile) || (InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QTE绑定Action", ["Action";
-this.FQa]); this.FQa === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_))
-    }
-    jQa()
-    {
-
-        this.NQa && (this.NQa = !1; this.IsMobile || (InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QTE解绑Action", ["Action";
-this.FQa]); this.FQa === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)))
+        this.QXu?.SetUiActive(!0);
+        this.SPe?.PlayLevelSequenceByName("StartHaste")
     }
     OnPress()
     {
-
-        this.IsValidInput() ? this.bOi(0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte输入无效")
+        this.OnInputCallback(this.QteAction, 0)
     }
     OnRelease()
     {
-
-        this.IsValidInput() ? this.bOi(1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte输入无效")
+        this.OnInputCallback(this.QteAction, 1)
     }
-    bOi(t)
+    OnInputPress()
     {
-
-        this.fS1 && this.fS1.IsActive() && this.fS1.IsPending() && (0 === t ? this.fS1.Response() : this.fS1.ResponseEnd())
+        this.CommonQteContext?.IsResponsible() && this.CommonQteContext.Response()
     }
-    HandleQteEnd()
+    OnInputRelease()
     {
-
-        this.IsQteEnd || (this.IsQteEnd = !0; this.QXu?.HideKeyItem(); this.SPe?.StopCurrentSequence(); this.SPe?.PlayLevelSequenceByName("Close"); this.jQa())
+        this.CommonQteContext?.IsResponsible() && this.CommonQteContext.ResponseEnd()
     }
-    OnQtePause()
+    OnHandleQteEnd()
     {
-
-        this.jQa();
-        this.fS1 && ControllerHolder_1.ControllerHolder.CommonQteController.PauseQte(this.fS1.HandleId)
+        this.QXu?.HideKeyItem();
+        this.SPe?.StopCurrentSequence();
+        this.SPe?.PlayLevelSequenceByName("Close")
     }
-    OnQteResume()
+    OnTickQteView(t)
     {
-
-        this.IsQtePlayStart && this.HQa();
-        this.IsQtePlayStart || this.PlayQteStart();
-        this.fS1 && ControllerHolder_1.ControllerHolder.CommonQteController.ResumeQte(this.fS1.HandleId)
+        this.QXu?.RefreshProgress(this.CommonQteContext.GetProgress())
     }
-    OnTick(t)
+    RefreshUiOffset()
     {
-
-        !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.fS1 || this.fS1.IsInvalid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面Context已无效, 强制关闭界面", ["State";
-this.fS1?.State]); this.HandleQteEnd()) : (this.fS1.UpdateTime(t); this.QXu?.RefreshProgress(this.fS1.GetProgress()), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()))
-    }
-    Bfc()
-    {
-
         var t;
-        this.fS1 && (t = this.fS1.GetUiConfig()) && (t = t.UIConfig; this.QXu?.GetRootItem().SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign); this.QXu?.GetRootItem().SetAnchorOffset(t.AnchorOffset))
+        this.CommonQteContext && (t = this.CommonQteContext.GetUiConfig()) && (t = t.UIConfig; this.QXu?.GetRootItem().SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign); this.QXu?.GetRootItem().SetAnchorOffset(t.AnchorOffset))
     }
 }
 exports.CommonQteNoIconLongPressView = CommonQteNoIconLongPressView;

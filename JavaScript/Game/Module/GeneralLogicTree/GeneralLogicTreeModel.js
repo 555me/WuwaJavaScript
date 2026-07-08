@@ -103,6 +103,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
         let o = !this.IsWakeUp;
         switch (i.hps)
         {
+            case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
                 var s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.sEs);
                 s ? (n = s.IsHideInTaskList || 11 === s.Type; r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, s.DungeonId, s.QuestMarkId, s.OnlineType; s.GetUiPriority(), s.IsNewQuest, n); s.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);

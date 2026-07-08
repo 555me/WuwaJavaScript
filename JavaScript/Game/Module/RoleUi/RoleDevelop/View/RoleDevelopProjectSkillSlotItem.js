@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopProjectSkillSlotItem = void 0;
@@ -15,18 +14,14 @@ RoleSkillDefine_1 = require("../../RoleSkill/RoleSkillDefine");
 RoleDevelopUtil_1 = require("../RoleDevelopUtil");
 class RoleDevelopProjectSkillSlotItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.PWd = () =>
         {
-
             var e;
             this.Pe && (e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(this.Pe.SkillNodeId); e = {
-
                 RoleId: this.Pe.RoleId,
                 SkillNodeIndex: e?.NodeIndex ?? ConfigManager_1.ConfigManager.RoleDevConfig.GetDefaultSkillNodeIndex()
             }, UiManager_1.UiManager.OpenView("RoleSkillMergeView", e))
@@ -34,20 +29,17 @@ class RoleDevelopProjectSkillSlotItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISpriteTransition], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UITexture]];
         this.BtnBindInfo = [[3;
 this.PWd]]
     }
     Refresh(e)
     {
-
         this.Pe = e;
         this.Og()
     }
     Og()
     {
-
         var i = this.Pe;
         l = RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(i.RoleId);
         t = this.GetText(2);
@@ -59,24 +51,19 @@ this.PWd]]
         this.GetItem(4).SetUIActive(!1);
         else
         {
-
             var l = i.TargetLevel;
-            a = `Lv.${
-
-r
-}/` + l;
+            a = `Lv.${r}/` + l;
             l = (l <= r ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, "RoleProject_SkillLevel01", a) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, "RoleProject_SkillLevel02", a), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(i.SkillNodeId));
             let e = "";
             e = 0 < l.SkillId ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(l.SkillId).Icon : l.PropertyNodeIcon;
             this.SetSpriteTransitionByPath(e; this.GetUiSpriteTransition(0));
-            this.$Np(l.SkillId)
+            this.I9p(l.SkillId)
         }
         r = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i.RoleId);
         this.GetButton(3).SetSelfInteractive(r)
     }
-    $Np(e)
+    I9p(e)
     {
-
         var i = this.GetItem(4);
         l = this.GetTexture(5);
         e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e).SkillShowTagType ?? 0;

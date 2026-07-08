@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkillBehaviorBatchBulletTask = void 0;
@@ -24,10 +23,8 @@ BulletUtil_1 = require("../BulletUtil");
 BulletPool_1 = require("../Model/BulletPool");
 class BatchBulletPositionCircle
 {
-
     constructor()
     {
-
         this.AngleInterval = 0;
         this.Center = void 0;
         this.Clockwise = !0;
@@ -40,17 +37,14 @@ class BatchBulletPositionCircle
     }
     IsDestroyOnEnd()
     {
-
         return !1
     }
     IsSummonChildBullet()
     {
-
         return !1
     }
     GetDelay()
     {
-
         return 0
     }
     OnBreak()
@@ -61,13 +55,11 @@ class BatchBulletPositionCircle
     {}
     static Create(t, i)
     {
-
         var s = new BatchBulletPositionCircle;
         return s.FromUeConfig(t, i), s
     }
     FromUeConfig(t, i)
     {
-
         this.AngleInterval = t.GetBlackboard(i.AngleIntervalKey, 0);
         this.Center = t.GetBlackboard(i.CenterKey);
         this.Clockwise = i.Clockwise;
@@ -80,7 +72,6 @@ class BatchBulletPositionCircle
     }
     ToTransform(t)
     {
-
         var i = Transform_1.Transform.Create();
         s = (i.SetLocation(this.Center), Vector_1.Vector.Create());
         t = this.BeginAngle + t * this.AngleInterval * (this.Clockwise ? 1 : -1);
@@ -90,7 +81,6 @@ class BatchBulletPositionCircle
     }
     ToTargetLocation(t)
     {
-
         var i;
         if (t && this.DistToTarget) return i = Vector_1.Vector.Create();
         t.GetRotation().GetForwardVector(i), i.MultiplyEqual(this.DistToTarget);
@@ -99,10 +89,8 @@ class BatchBulletPositionCircle
 }
 class BatchBulletPositionDotMatrix
 {
-
     constructor()
     {
-
         this.Center = void 0;
         this.PositionOffset = void 0;
         this.PositionOffsetScale = 0;
@@ -118,28 +106,23 @@ class BatchBulletPositionDotMatrix
     {}
     GetDelay()
     {
-
         return 0
     }
     IsDestroyOnEnd()
     {
-
         return !1
     }
     IsSummonChildBullet()
     {
-
         return !1
     }
     static Create(t, i)
     {
-
         var s = new BatchBulletPositionDotMatrix;
         return s.FromUeConfig(t, i), s
     }
     FromUeConfig(t, i)
     {
-
         this.Center = t.GetBlackboard(i.CenterKey);
         this.PositionOffset = new Array;
         var s = i.PositionOffset;
@@ -152,7 +135,6 @@ class BatchBulletPositionDotMatrix
     }
     ToTransform(t)
     {
-
         var i, s;
         if (!(this.PositionOffset.length <= t)) return (i = Transform_1.Transform.Create()).SetLocation(this.Center);
         i.SetRotation(this.Rotator.Quaternion());
@@ -167,10 +149,8 @@ class BatchBulletPositionDotMatrix
 }
 class BatchBulletPositionSpline
 {
-
     constructor()
     {
-
         this.lcu = void 0;
         this.md = void 0;
         this.zie = void 0;
@@ -190,7 +170,6 @@ class BatchBulletPositionSpline
     }
     static Create(t, i, s)
     {
-
         var e = new BatchBulletPositionSpline;
         return e.fcu(t, i);
         e.ucu = s.GetInterval();
@@ -198,7 +177,6 @@ class BatchBulletPositionSpline
     }
     fcu(t, i)
     {
-
         this.lcu = i.SplineClass.ToAssetPathName();
         this.il = t.GetBlackboard(i.StartKey), StringUtils_1.StringUtils.IsBlank(i.EndKey) ? this.hwe = t.GetBlackboard(i.RotatorKey) : this.wXt = t.GetBlackboard(i.EndKey);
         this.r1t = t.GetBlackboard(i.DurationKey);
@@ -212,13 +190,10 @@ class BatchBulletPositionSpline
     }
     async Load()
     {
-
         return new Promise(e =>
         {
-
             ResourceSystem_1.ResourceSystem.LoadAsync(this.lcu, UE.Class; t =>
             {
-
                 var i = Transform_1.Transform.Create();
                 s = BulletPool_1.BulletPool.CreateVector();
                 this.wXt ? (this.wXt.Subtraction(this.il, s), MathUtils_1.MathUtils.LookRotationForwardFirst(s, Vector_1.Vector.UpVectorProxy; i.GetRotation())) : i.SetRotation(this.hwe.Quaternion());
@@ -232,17 +207,14 @@ class BatchBulletPositionSpline
     }
     OnBreak()
     {
-
         this.Y0d(this.K0d; this.X0d)
     }
     OnEnd()
     {
-
         this.Y0d(this.W0d; this.Q0d)
     }
     Y0d(t, i)
     {
-
         var s;
         e = StringUtils_1.StringUtils.IsBlank(t);
         r = StringUtils_1.StringUtils.IsBlank(i);
@@ -252,7 +224,6 @@ class BatchBulletPositionSpline
     }
     ToTransform(t)
     {
-
         t = this._cu + this.ucu * t;
         t = this.zie.D_GetTransformAtTime(t, 1, !0, !0);
         return Transform_1.Transform.Create(t)
@@ -261,26 +232,21 @@ class BatchBulletPositionSpline
     {}
     GetDelay()
     {
-
         return this._cu
     }
     IsDestroyOnEnd()
     {
-
         return this.mcu
     }
     IsSummonChildBullet()
     {
-
         return this.zDl
     }
 }
 class SkillBehaviorBatchBulletTask
 {
-
     constructor()
     {
-
         this.xe = void 0;
         this.ZZt = 0;
         this.Vso = 0;
@@ -297,17 +263,13 @@ class SkillBehaviorBatchBulletTask
         this.TDe = void 0;
         this.IO = (t = 0) =>
         {
-
             if (this.bQ_())
             {
-
                 var i = this.oZo(this.B7o);
                 if (i ? (this.TQ_.push(i); this.EQ_ && (ControllerHolder_1.ControllerHolder.BulletController.SetBulletSpeedRatio(i, 0), ControllerHolder_1.ControllerHolder.BulletController.SetBulletLiveRatio(i, 0))) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "批量生成子弹失败"); this.B7o++; this.EQ_ && this.B7o >= this.Vso)
                 {
-
                     for (let t = 0; t < this.Vso; t++)
                     {
-
                         var s = this.TQ_[t];
                         ControllerHolder_1.ControllerHolder.BulletController.SetBulletSpeedRatio(s, 1), ControllerHolder_1.ControllerHolder.BulletController.SetBulletLiveRatio(s, 1)
                     }
@@ -322,31 +284,26 @@ class SkillBehaviorBatchBulletTask
     }
     GetInterval()
     {
-
         return this.ZZt
     }
     GetSkillComponent()
     {
-
         return this.tRr
     }
     GetOwner()
     {
-
         return this.OQt
     }
     GetSkillId()
     {
-
         return this.wmo
     }
     static Create(t, i, s)
     {
-
         var i = ResourceSystem_1.ResourceSystem.Load(i.ToAssetPathName(), UE.DAC_BatchCreateBullet_C);
         e = i.Base;
         r = new SkillBehaviorBatchBulletTask;
-        s = (r.wmo = s; r.OQt = t.GetComponent(3)?.Actor, StringUtils_1.NONE_STRING !== e.ContinueWithTag.TagName && (r.Xte = t.GetComponent(220)); r.tRr = t.GetComponent(44); r.Hhc = e.StopOnSkillEnd; t.GetComponent(313));
+        s = (r.wmo = s; r.OQt = t.GetComponent(3)?.Actor, StringUtils_1.NONE_STRING !== e.ContinueWithTag.TagName && (r.Xte = t.GetComponent(222)); r.tRr = t.GetComponent(44); r.Hhc = e.StopOnSkillEnd; t.GetComponent(317));
         h = (r.IQ_ = e.ContinueWithTag.TagId; r.xe = new Array, e.Id.Num());
         for (let t = 0; t < h; t++) r.xe.push(e.Id.Get(t));
         return r.ZZt = e.Interval;
@@ -356,7 +313,6 @@ class SkillBehaviorBatchBulletTask
     }
     async StartAsync()
     {
-
         var t = new Array;
         i = (t.push(this.bjo.Load()); this.bjo.GetDelay() * MathUtils_1.MathUtils.SecondToMillisecond);
         0 < i && t.push(this.Delay(i)), await Promise.all(t);
@@ -364,34 +320,28 @@ class SkillBehaviorBatchBulletTask
     }
     async Delay(i)
     {
-
         return new Promise(t =>
         {
-
             TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 t()
             }, i)
         })
     }
     il()
     {
-
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "开始批量生成子弹"), 0 < this.bjo.GetDelay() && !this.bQ_()) this.bjo.OnBreak();
         else if (this.TQ_ = new Array, 0 < this.ZZt) this.IO();
         this.TDe = TimerSystem_1.TimerSystem.Loop(this.IO; this.ZZt * MathUtils_1.MathUtils.SecondToMillisecond; this.Vso - 1, 1, void 0, "[批量生成子弹]");
         else
             for (let t = 0; t < this.Vso && (!this.Xte || this.Xte.HasTag(this.IQ_)) && (0 === this.wmo || !this.Hhc || this.tRr.CurrentSkill && this.tRr.CurrentSkill.SkillId === this.wmo); t++)
             {
-
                 var i = this.oZo(t);
                 i && this.TQ_.push(i)
             }
     }
     oZo(t)
     {
-
         var i, s;
         e = this.xe[t % this.xe.length];
         t = this.bjo.ToTransform(t);
@@ -399,7 +349,6 @@ class SkillBehaviorBatchBulletTask
     }
     bQ_()
     {
-
         return !(this.Xte && !this.Xte.HasTag(this.IQ_) || this.Hhc && (!this.tRr.CurrentSkill || this.tRr.CurrentSkill.SkillId !== this.wmo))
     }
 }

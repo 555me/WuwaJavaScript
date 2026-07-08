@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryUtil = void 0;
@@ -17,10 +16,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 HonamiStoryDefine_1 = require("./HonamiStoryDefine");
 class HonamiStoryUtil
 {
-
     static CheckEventDataInItemViewport(e, o; r = !1)
     {
-
         var r = r ? HonamiStoryUtil.GetOffsetVector(e.GetWorldPointInPlane()) : e.GetWorldPointInPlane();
         e = o.GetUIWorldPosition();
         n = o.GetWidth();
@@ -31,73 +28,59 @@ class HonamiStoryUtil
     }
     static IsMobileView()
     {
-
         return Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad()
     }
     static GetOffsetVector(e)
     {
-
         var o = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDragOffset();
         return e.X += o[0], e.Z += o[1], e
     }
     static FindFirstAvailablePosition(e, o, r; n = new Set)
     {
-
         return this.FindAvailablePosition(e, o, r, !0, n)
     }
     static FindAvailablePosition(e, o, r, n; t = new Set)
     {
-
         for (const a of n ? Array.from(e).sort((e, o) => e - o) : Array.from(e))
             if (!t.has(a))
             {
-
                 if (this.CheckGridPositionValid(a; o.GetBaseGridWidth(!1), r))
                 {
-
                     var i = o.GetGridFillPositionByPosition(a, !1);
                     if (this.CheckEmptyGridContainPos(e, i, t)) return {
-
                         Position: a,
                         IsCross: !1
                     }
                 }
                 if (this.CheckGridPositionValid(a; o.GetBaseGridWidth(!0), r))
                 {
-
                     i = o.GetGridFillPositionByPosition(a, !0);
                     if (this.CheckEmptyGridContainPos(e, i, t)) return {
-
                         Position: a,
                         IsCross: !0
                     }
                 }
             } return {
-
             Position: -1,
             IsCross: !1
         }
     }
     static CheckGridPositionValid(e, o, r)
     {
-
         return !(r < e % r + o)
     }
     static CheckEmptyGridContainPos(e, o, r)
     {
-
         for (const n of o)
             if (!e.has(n) || r.has(n)) return !1;
         return !0
     }
     static RemoveEmptyGridPosition(e, o)
     {
-
         for (const r of o) e.delete(r)
     }
     static GetHonamiStoryItemSwapInfo(e, o)
     {
-
         var r = new Protocol_1.Aki.Protocol.G$d;
         return r.Xmd = e.GetIncId();
         r.h5n = 1, r.F$d = new Protocol_1.Aki.Protocol.B$d, r.F$d.l9_ = e.GetPosition(), r.F$d.Gmd = e.GetIsCross(), r.B$d = new Protocol_1.Aki.Protocol.B$d, r.B$d.l9_ = o, r.B$d.Gmd = e.GetIsDragCross();
@@ -105,7 +88,6 @@ class HonamiStoryUtil
     }
     static GetHonamiStoryItemAddInfo(e, o)
     {
-
         var r = new Protocol_1.Aki.Protocol.G$d;
         return r.Xmd = e.GetIncId();
         r.h5n = 0, r.B$d = new Protocol_1.Aki.Protocol.B$d, r.B$d.l9_ = o, r.B$d.Gmd = e.GetIsDragCross();
@@ -113,7 +95,6 @@ class HonamiStoryUtil
     }
     static GetHonamiStoryItemRemoveInfo(e)
     {
-
         var o = new Protocol_1.Aki.Protocol.G$d;
         return o.Xmd = e.GetIncId();
         o.h5n = 2, o.F$d = new Protocol_1.Aki.Protocol.B$d, o.F$d.l9_ = e.GetPosition(), o.F$d.Gmd = e.GetIsCross();
@@ -121,21 +102,18 @@ class HonamiStoryUtil
     }
     static GetHonamiStoryItemDataInRange(e)
     {
-
         var o = [];
         r = [];
         n = (ControllerHolder_1.ControllerHolder.WorldController.GetEntitiesInRange(e, 15, o, !0, !1), new Set);
         for (const i of o)
         {
-
-            var t = i.Entity.CheckGetComponent(212);
+            var t = i.Entity.CheckGetComponent(214);
             t && !t.GetClientCanInteraction() && ModelManager_1.ModelManager.HonamiStoryModel.PickedEntityId.has(i.Entity.Id) || (t = i.Entity.GetComponent(0), !n.has(t) && t && t.HonamiStoryItemInfo && (n.add(t), ModelManager_1.ModelManager.HonamiStoryModel.CheckItemPlayerAlreadyPick(t.HonamiStoryItemInfo.b9n) || (t = ModelManager_1.ModelManager.HonamiStoryModel.CreateHonamiStoryItemData(t.HonamiStoryItemInfo), r.push(t))))
         }
         return r
     }
     static CheckIsPluginBoxItem(e)
     {
-
         var o = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1);
         if (o)
             for (const r of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryPluginBoxItemList(o.Id))
@@ -144,10 +122,8 @@ class HonamiStoryUtil
     }
     static CheckActivityQuestFinished()
     {
-
         for (const o of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig())
         {
-
             var e = o.MainQuestId;
             if (!ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e)) return !1
         }
@@ -155,10 +131,8 @@ class HonamiStoryUtil
     }
     static CheckInActivityQuest()
     {
-
         for (const o of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig())
         {
-
             var e = o.MainQuestId;
             if (2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)) return !0
         }
@@ -166,16 +140,13 @@ class HonamiStoryUtil
     }
     static CheckInHonamiStoryDungeon()
     {
-
         return !!this.CheckInHonamiStoryMainDungeon() || this.CheckInHonamiStoryAreaDungeon()
     }
     static CheckInHonamiStoryAreaDungeon()
     {
-
         var e = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon;
         if (e && 39 === e.InstSubType)
         {
-
             var o = e.Id;
             for (const r of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig())
                 if (r.AreaInstId === o || r.TopTowerInstId === o) return !0
@@ -184,11 +155,9 @@ class HonamiStoryUtil
     }
     static CheckInHonamiStoryTopTower()
     {
-
         var e = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon;
         if (e && 39 === e.InstSubType)
         {
-
             var o = e.Id;
             for (const r of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig())
                 if (r.TopTowerInstId === o) return !0
@@ -197,13 +166,11 @@ class HonamiStoryUtil
     }
     static GetMainLineInstId()
     {
-
         var e, o;
         let r = 0;
         for (const n of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig())
             for ([e, o] of n.MainLineInstIdUnlock)
             {
-
                 if (!ModelManager_1.ModelManager.FunctionModel?.IsOpen(e)) break;
                 r = o
             }
@@ -211,11 +178,9 @@ class HonamiStoryUtil
     }
     static CheckInHonamiStoryMainDungeon()
     {
-
         var e = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon;
         if (e)
         {
-
             var o = e.Id;
             for (const r of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig())
                 if (r.MainLineInstId.includes(o)) return !0
@@ -224,12 +189,10 @@ class HonamiStoryUtil
     }
     static CheckEnterOrExitHonamiStoryDungeon(e)
     {
-
         var o = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig();
         r = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e);
         for (const n of o)
         {
-
             if (n.MainLineInstId.includes(e)) return !0;
             if (r && 39 === r.InstSubType) return !0
         }
@@ -237,16 +200,13 @@ class HonamiStoryUtil
     }
     static CheckHonamiQuestOpen()
     {
-
         return !!ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1) && this.CheckInHonamiStoryAreaDungeon()
     }
     static GetSteadyConsumeByCostGroup(e)
     {
-
         var o = HonamiSteadyConsumeByCostGroup_1.configHonamiSteadyConsumeByCostGroup.GetConfigList(e);
         if (o)
         {
-
             var r = ModelManager_1.ModelManager.HonamiStoryModel.DangerLevel;
             for (const n of o)
                 if (n.DangerLevel === r) return n.SteadyConsume;
@@ -257,20 +217,17 @@ class HonamiStoryUtil
     }
     static GetDropQualityInMainQuest()
     {
-
         let e = -1;
         for (const o of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig()) e = o.MainDropQuality;
         return e
     }
     static CheckInMainQuest()
     {
-
         var e = HonamiStoryDefine_1.HONAMI_MAIN_QUEST_ID;
         return 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)
     }
     static GetPriceNumFormat(e)
     {
-
         let o = "";
         r = "";
         n = 0;
@@ -278,7 +235,6 @@ class HonamiStoryUtil
     }
     static CheckRolePowerValid(e, o)
     {
-
         return 0 !== e && 0 !== o && (e === o || (e = ModelManager_1.ModelManager.RoleModel?.IsMainRole(e) ?? !1; o = ModelManager_1.ModelManager.RoleModel?.IsMainRole(o) ?? !1, e && o))
     }
 }

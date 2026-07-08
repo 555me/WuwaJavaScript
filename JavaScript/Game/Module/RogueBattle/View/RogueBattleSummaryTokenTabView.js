@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleSummaryTokenTabView = void 0;
@@ -13,22 +12,18 @@ RogueBattleTokenGrid_1 = require("../Component/RogueBattleTokenGrid");
 RogueBattleTokenItem_1 = require("../Component/RogueBattleTokenItem");
 class RogueBattleSummaryTokenTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mF1 = void 0;
         this.fF1 = void 0;
         this.Bqe = () =>
         {
-
             var e = new RogueBattleTokenGrid_1.RogueBattleTokenGrid;
             return e.SelectCallback = this.UIi, e
         };
         this.UIi = (e, t) =>
         {
-
             this.fF1?.Refresh(t, !1, 0);
             this.fF1?.SetUiActive(!0);
             this.mF1?.SelectGridProxy(e)
@@ -36,12 +31,10 @@ class RogueBattleSummaryTokenTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.mF1 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(2).GetOwner(); this.Bqe);
         this.fF1 = new RogueBattleTokenItem_1.RogueBattleTokenItem;
         var e = ModelManager_1.ModelManager.RogueBattleModel.GetTokenData();

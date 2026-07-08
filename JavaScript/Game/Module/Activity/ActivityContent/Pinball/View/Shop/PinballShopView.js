@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballShopView = void 0;
@@ -22,32 +21,26 @@ PinballShopRowItem_1 = require("./PinballShopRowItem");
 MAX_ITEMS_PER_ROW = 5;
 class PinballShopView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mMo = 0;
         this.PopupCaption = void 0;
         this.xqe = void 0;
-        this.B2p = (e, i) =>
+        this.S3p = (e, i) =>
         {
-
             e === this.mMo && this.k6m()
         };
         this.k6m = () =>
         {
-
             var e = new UiAsyncTask_1.UiAsyncTask("RefreshShop"; this.v1g);
             this.RunAsyncTask(e)
         };
         this.v1g = async () =>
         {
-
             var i = [];
             for (const r of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this.mMo))
             {
-
                 var e = new PinballShopItemProxy_1.PinballShopItemProxy;
                 e.UpdateFromPayShopGoods(r), i.push(e)
             }
@@ -57,18 +50,15 @@ class PinballShopView extends UiViewBase_1.UiViewBase
         };
         this._5e = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.mMo = ModelManager_1.ModelManager.PinballModel?.ActivityData?.ShopId ?? 0;
         var e = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopConfig(this.mMo);
         i = (this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.PopupCaption.SetCloseCallBack(this._5e); this.PopupCaption.SetHelpBtnActive(!1); this.GetScrollViewWithScrollbar(1));
@@ -81,19 +71,16 @@ this.PopupCaption.SetCurrencyItemList(e.Money), ControllerHolder_1.ControllerHol
     }
     OnBeforeShow()
     {
-
         this.PauseTimeDilation();
         this.KQm();
         this.k6m()
     }
     OnBeforeHide()
     {
-
         this.ResumeTimeDilation();
         this.XQm();
         for (const t of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this.mMo, 1, !1))
         {
-
             var e = t.GetGoodsId();
             0 < e && ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, e)
         }
@@ -103,33 +90,27 @@ this.PopupCaption.SetCurrencyItemList(e.Money), ControllerHolder_1.ControllerHol
     }
     OnAddEventListener()
     {
-
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.B2p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.S3p)
     }
     OnRemoveEventListener()
     {
-
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.B2p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.S3p)
     }
     PauseTimeDilation()
     {
-
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("PinballShopView")
     }
     ResumeTimeDilation()
     {
-
         UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("PinballShopView")
     }
     KQm()
     {
-
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(e.Entity, !1, !0, !0, "PinballShopView")
     }
     XQm()
     {
-
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(e.Entity, !0, !0, !0, "PinballShopView")
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemRewardModel = void 0;
@@ -13,10 +12,8 @@ ItemRewardRoleDevelopStateTagUtil_1 = require("./ItemRewardRoleDevelopStateTagUt
 RewardData_1 = require("./RewardData/RewardData");
 class ItemRewardModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.q0i = void 0;
         this.CurrentReasonId = void 0;
@@ -24,14 +21,11 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.q0i = void 0, !(this.CurrentReasonId = void 0)
     }
     RefreshRewardData(e, t)
     {
-
         e = {
-
             Type: 0,
             ViewName: e
         };
@@ -42,9 +36,7 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     RefreshExploreLevelRewardData(e, t, i, s)
     {
-
         e = {
-
             Type: 0,
             ViewName: e,
             CurrentExploreLevel: t,
@@ -57,9 +49,7 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     GetExploreLevelRewardData(e, t, i, s)
     {
-
         e = {
-
             Type: 0,
             ViewName: e,
             CurrentExploreLevel: t,
@@ -71,10 +61,8 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     RefreshCommonRewardDataFromConfig(e, t, i, s, r, a, o, n; h = !0)
     {
-
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCommonRewardViewDisplayConfig(e);
         if (e) return t = {
-
             Type: 1,
             ViewName: t,
             AudioId: e.AudioId,
@@ -95,10 +83,8 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     CreateCommonRewardDataFromConfig(e, t, i, s, r, a, o, n; h = !0)
     {
-
         var e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCommonRewardViewDisplayConfig(e);
         if (e) return t = {
-
             Type: 1,
             ViewName: t,
             AudioId: e.AudioId,
@@ -116,10 +102,8 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     RefreshCompositeRewardDataFromConfig(e; t = !0, i, s)
     {
-
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCompositeRewardViewDisplayConfig(e);
         if (e) return t = {
-
             Type: 2,
             ViewName: "CompositeRewardView",
             Id: e.Id,
@@ -140,10 +124,8 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     RefreshExploreRewardDataFromConfig(e; t = !0, i, s, r, a, o, n, h, l, d, I, p, w, m, C)
     {
-
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetExploreRewardDisplayConfig(e);
         if (e) return t = {
-
             Type: 3,
             ViewName: "ExploreRewardView",
             AudioId: e.AudioId,
@@ -170,10 +152,8 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     RefreshExploreRewardDataFromConfigNew(e)
     {
-
         var t = ConfigManager_1.ConfigManager.ItemRewardConfig.GetExploreRewardDisplayConfig(e.ConfigId);
         if (t) return t = {
-
             Type: 3,
             ViewName: "ExploreRewardView",
             AudioId: t.AudioId,
@@ -201,57 +181,47 @@ class ItemRewardModel extends ModelBase_1.ModelBase
     }
     SetItemList(e)
     {
-
         this.q0i || this.NewRewardData(), !e || e.length < 1 || (this.q0i.SetItemList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshRewardViewItemList, e))
     }
     AddItemList(e)
     {
-
         this.q0i || this.NewRewardData(), !e || e.length < 1 || (this.q0i.AddItemList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshRewardViewItemList, e))
     }
     SetProgressQueue(e)
     {
-
         this.q0i || this.NewRewardData();
         this.q0i.SetProgressQueue(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshRewardProgressBar)
     }
     SetExploreBarDataList(e)
     {
-
         this.q0i || this.NewRewardData();
         this.q0i.SetExploreBarDataList(e)
     }
     SetExploreRecordInfo(e)
     {
-
         this.q0i || this.NewRewardData();
         this.q0i.SetExploreRecordInfo(e)
     }
     SetExploreFriendDataList(e)
     {
-
         this.q0i || this.NewRewardData();
         this.q0i.SetExploreFriendDataList(e)
     }
     SetButtonList(e)
     {
-
         this.q0i || this.NewRewardData(), !e || e.length < 1 || (this.q0i.SetButtonInfoList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshRewardButton))
     }
     NewRewardData()
     {
-
         var e;
         return this.q0i || (e = new RewardData_1.RewardData; this.q0i = e)
     }
     ClearCurrentRewardData()
     {
-
         this.q0i = void 0
     }
     GetCurrentRewardData()
     {
-
         return this.q0i
     }
 }

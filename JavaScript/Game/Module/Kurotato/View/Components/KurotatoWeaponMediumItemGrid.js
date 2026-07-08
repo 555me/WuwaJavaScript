@@ -1,73 +1,92 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KurotatoWeaponMediumItemGrid = void 0;
 const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ActivityControllerHolder_1 = require("../../../Activity/ActivityControllerHolder");
 LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class KurotatoWeaponMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.GridIndex = 0;
+        this.IsShowItemCount = !0;
+        this.IsShowLock = !1;
+        this.IsShowNew = !1;
         this.q6e = void 0;
-        this.OnExtendToggleStateChanged = e =>
+        this.OnExtendToggleStateChanged = t =>
         {
-
-            this.q6e && this.q6e(e)
+            this.q6e && this.q6e(t)
         }
     }
-    OnRefresh(e, t, i)
+    OnStart()
     {
-
-        this.Data = e;
-        this.Refresh(e)
+        this.GetItemGridExtendToggle().bLockStateOnSelect = !0
     }
-    Refresh(e)
+    OnRefresh(t, e, i)
     {
-
-        0 === (this.Data = e).Type ? this.NdC(e) : this.sbi(e)
+        this.Data = t;
+        this.Refresh(t)
     }
-    NdC(e)
+    Refresh(t)
     {
-
-        var t = e.Id;
-        i = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(t);
-        i && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(i.Quality) && (t = {
-
+        0 === (this.Data = t).Type ? this.NdC(t) : this.sbi(t)
+    }
+    NdC(t)
+    {
+        var e;
+        i = t.Id;
+        r = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(i);
+        r && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(r.Quality) && (e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoWeaponData(i); i = {
             Type: 7,
-            Id: t,
-            Data: e,
-            QualityId: i.Quality,
-            BottomTextId: i.Name,
-            CardType: 0
-        }; this.Apply(t))
+            Id: i,
+            Data: t,
+            QualityId: r.Quality,
+            BottomTextId: r.Name,
+            CardType: 0,
+            IsNewVisible: this.IsShowNew && e.HasRedDot,
+            IsDisable: this.IsShowLock && !e.IsUnLock
+        }; this.Apply(i))
     }
-    sbi(e)
+    sbi(t)
     {
-
-        var t = e.Id;
-        i = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(t);
-        i && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(i.Quality) && (t = {
-
+        var e;
+        i = t.Id;
+        r = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(i);
+        r && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(r.Quality) && (e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoItemData(i); i = {
             Type: 7,
-            Id: t,
-            Data: e,
-            QualityId: i.Quality,
-            BottomText: e.Count.toString(),
-            CardType: 1
-        }; this.Apply(t))
+            Id: i,
+            Data: t,
+            QualityId: r.Quality,
+            BottomTextId: r.Name,
+            RightTopValue: this.IsShowItemCount ? "x" + t.Count.toString() : void 0,
+            CardType: 1,
+            IsNewVisible: this.IsShowNew && e.HasRedDot,
+            IsDisable: this.IsShowLock && !e.IsUnLock
+        }; this.Apply(i))
     }
-    BindCallback(e)
+    BindCallback(t)
     {
-
-        this.q6e = e
+        this.q6e = t
+    }
+    OnSelected(t)
+    {
+        this.SetSelected(!0, !0);
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
+        (0 === this.Data.Type ? e.GetKurotatoWeaponData(this.Data.Id) : e.GetKurotatoItemData(this.Data.Id)).ReadRedDot();
+        this.SetNewVisible(!1)
+    }
+    OnDeselected(t)
+    {
+        this.SetSelected(!1, !0)
+    }
+    GetKey(t, e)
+    {
+        return t.Id
     }
 }
 exports.KurotatoWeaponMediumItemGrid = KurotatoWeaponMediumItemGrid;

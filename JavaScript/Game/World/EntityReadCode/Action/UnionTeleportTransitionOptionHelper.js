@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTeleportTransitionOptionHelper = void 0;
@@ -15,13 +14,10 @@ FbTeleportTransitionWithFadeInScreen_1 = require("./FbTeleportTransitionWithFade
 FbTeleportTransitionWithMp4_1 = require("./FbTeleportTransitionWithMp4");
 class UnionTeleportTransitionOptionHelper
 {
-
     static GetUnionTeleportTransitionOptionObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionInDigitalScreen:
                 return new fb_action_1.TeleportTransitionInDigitalScreen;
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionInSeamlessType:
@@ -42,10 +38,8 @@ class UnionTeleportTransitionOptionHelper
     }
     static ReadUnionTeleportTransitionOption(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionInDigitalScreen:
                 return FbTeleportTransitionInDigitalScreen_1.FbTeleportTransitionInDigitalScreen.Create(t);
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionInSeamlessType:

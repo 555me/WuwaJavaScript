@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FollowShootAutoAimHandle = void 0;
@@ -31,10 +30,8 @@ HudUnitHandleBase_1 = require("./HudUnitHandleBase");
 PROFILE_KEY = "FollowShootAutoAimHandle_IsBlock";
 class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.noi = void 0;
         this.sDe = void 0;
@@ -47,15 +44,12 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.HFt = 0;
         this.zpe = (t, i) =>
         {
-
             this.sDe === i && this.m$e()
         };
         this.PFa = t =>
         {
-
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "FollowShootAutoAim", ["bVisible", t]), t)
             {
-
                 var i = ModelManager_1.ModelManager.BattleUiModel.FormationData?.GetFollowerEntityHandle();
                 i = (this.iKa(i), ModelManager_1.ModelManager.BattleUiModel.FormationData.GetFollowType());
                 if (i !== this.doh && this.noi && (this.DestroyHudUnit(this.noi); this.noi = void 0); this.doh = i, !this.noi) return void this.Soi()
@@ -65,68 +59,56 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     OnInitialize()
     {
-
         super.OnInitialize();
         var t = ModelManager_1.ModelManager.BattleUiModel.FormationData?.GetFollowerEntityHandle();
         this.iKa(t)
     }
     iKa(t)
     {
-
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.n$t = this.sDe.Entity?.GetComponent(1); this.BPl = this.sDe.Entity?.GetComponent(238); this.c$e(); this.HGa()) : (this.sDe = void 0; this.n$t = void 0; this.BPl = void 0))
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t; this.n$t = this.sDe.Entity?.GetComponent(1); this.BPl = this.sDe.Entity?.GetComponent(240); this.c$e(); this.HGa()) : (this.sDe = void 0; this.n$t = void 0; this.BPl = void 0))
     }
     HGa()
     {}
     OnDestroyed()
     {
-
         this.yoi()
     }
     OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetFollowShootAutoAimVisible; this.PFa)
     }
     OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetFollowShootAutoAimVisible; this.PFa)
     }
     c$e()
     {
-
         EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe)
     }
     m$e()
     {
-
         EventSystem_1.EventSystem.RemoveWithTargetUseKey(this; this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe)
     }
     OnTick(t)
     {
-
         FollowShootAutoAimHandle.Ult.Start();
         this.Pxl(t);
         this.doi(t), FollowShootAutoAimHandle.Ult.Stop()
     }
     Soi()
     {
-
         var t = ModelManager_1.ModelManager.BattleUiModel.FormationData.GetSightResId();
         switch (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "[FollowShootAutoAimHandle]创建AimUnit使用配置的ResId", ["", t]); this.doh)
         {
-
             case 3:
                 this.noi = this.NewHudUnitWithReturn(FollowShootAutoAimUnit_1.FollowShootAutoAimUnit, t || "UiView_SightB", !0, () =>
                 {
-
                     this.HGa()
                 });
                 break;
             case 4:
                 this.noi = this.NewHudUnitWithReturn(FollowShootVisionCarUnit_1.FollowShootVisionCarUnit, t || "UiView_VisionCarSight", !0, () =>
                 {
-
                     this.noi?.SetActive(!0);
                     this.HGa()
                 });
@@ -134,7 +116,6 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             case 6:
                 this.noi = this.NewHudUnitWithReturn(FollowShootOnlyAutoAimUnit_1.FollowShootOnlyAutoAimUnit, t || "UiView_VisionCarSight", !0, () =>
                 {
-
                     this.noi?.SetActive(!0);
                     this.HGa()
                 });
@@ -142,7 +123,6 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             case 7:
                 this.noi = this.NewHudUnitWithReturn(FollowShootAutoAimUnit_1.FollowShootAutoAimUnit, t || "UiView_SightB", !0, () =>
                 {
-
                     this.HGa();
                     this.noi instanceof FollowShootAutoAimUnit_1.FollowShootAutoAimUnit && this.noi.SetRingAimVisible(!1)
                 });
@@ -155,33 +135,26 @@ this.doh])
     }
     yoi()
     {
-
         this.noi && (this.DestroyHudUnit(this.noi); this.noi = void 0)
     }
     doi(t)
     {
-
         var i, o;
         this.noi?.GetVisible() && (t = !!(i = this.BPl?.LockOnTarget) && this.WRl(i, t); o = this.hym?.deref() !== i?.deref(), t && (this.hym = i); this.noi.SetTargetAimVisible(t, o))
     }
     Pxl(t)
     {
-
         var o = this.BPl?.FollowShooterConfig?.LockOnConfig;
         if (this.BPl?.GetEnable() && o && o.Enable && !(o.GapTime <= 0))
         {
-
             if (0 < o.ArrayAutoAimConfig.Num())
             {
-
                 let i = !1;
                 for (let t = 0; t < o.ArrayAutoAimConfig.Num(); t++)
                 {
-
                     var e = o.ArrayAutoAimConfig.Get(t);
                     if (FollowShooterDrone_1.FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(e; this.BPl.Entity.Id))
                     {
-
                         i = !0;
                         break
                     }
@@ -196,40 +169,33 @@ this.doh])
     }
     Coi(t, i, o)
     {
-
         if (this.hoi || (this.hoi = UE.NewObject(UE.TraceLineElement.StaticClass()); this.hoi.bIsSingle = !0; this.hoi.bIgnoreSelf = !0; this.hoi.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround)); this.hoi.WorldContextObject = t, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.hoi, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.hoi, o), TraceElementCommon_1.TraceElementCommon.LineTrace(this.hoi, PROFILE_KEY)) return this.hoi.HitResult
     }
     WRl(t, i)
     {
-
         var t = t.deref();
         return !(!t?.IsValid() || !(t = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(t)) || !HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t; this.jma) || (this.noi?.SetTargetItemOffset(this.jma.X; this.jma.Y), 0))
     }
     Yhc(i, o, e, s, r, n, l, h, t, a, _, u, m)
     {
-
         let v = Number.MIN_VALUE;
         U = void 0;
         var d = o.D_K2_GetActorLocation();
         if (void 0 !== m)
         {
-
             m = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(m);
             if (!m) return;
             let t = e;
             for (const k of m)
             {
-
                 var c = k.GetBulletInfo().BulletRowName;
                 if (i.CustomBulletTargetRowNameSet.Contains(c))
                 {
-
-                    c = k.CheckGetComponent(182);
+                    c = k.CheckGetComponent(184);
                     if (c)
                     {
-
                         const e = d.op_Subtraction(c.ActorLocation).Size();
-                        e < t && (t = e; U = k.CheckGetComponent(182)?.Owner)
+                        e < t && (t = e; U = k.CheckGetComponent(184)?.Owner)
                     }
                 }
             }
@@ -240,18 +206,16 @@ this.doh])
         for (const O of m)
             if (LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(O, t, a))
             {
-
                 let t = 0;
                 var f = O.Entity.GetComponent(0);
                 w = O.Entity.GetComponent(1).Owner;
                 switch (f?.GetEntityType())
                 {
-
                     case Protocol_1.Aki.Protocol.kks.Proto_Player:
                     case Protocol_1.Aki.Protocol.kks.Proto_Npc:
                         continue;
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
-                        if (void 0 === O.Entity.GetComponent(167) || 7 !== f.GetBaseInfo().Camp) continue;
+                        if (void 0 === O.Entity.GetComponent(169) || 7 !== f.GetBaseInfo().Camp) continue;
                         t = h;
                         break;
                     case Protocol_1.Aki.Protocol.kks.Proto_Animal:
@@ -262,20 +226,16 @@ this.doh])
                 }
                 if (this.Jhc(_, f?.GetBaseInfo()?.Category))
                 {
-
                     var C = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(w);
                     if (C)
                     {
-
                         var E = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(C; this.jma);
                         S = this.jma.Size();
                         if (E && !(r < S))
                         {
-
                             E = this.Coi(o, d, C);
                             if (E?.bBlockingHit)
                             {
-
                                 var E = E.Actors.Get(0);
                                 F = ModelManager_1.ModelManager.CreatureModel.GetEntityActorByChildActor(E);
                                 if (w !== E && w !== F) continue
@@ -287,17 +247,14 @@ this.doh])
                 }
             } if (u && 0 < u.length)
         {
-
             var p = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(Global_1.Global.BaseCharacter, UE.GamePartitionSubsystem.StaticClass())?.GetGamePartition(0);
             if (p?.IsValid())
                 for (const L of u)
                 {
-
                     var M = p.RangeQuery(d, e, L);
                     for (let t = 0; i = M.Num(); t < i;
                         ++t)
                     {
-
                         var g, y, H;
                         q = M.Get(t).Actor;
                         q?.IsValid() && !q.bHidden && (H = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(q)) && (y = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(H; this.jma); g = this.jma.Size(), !y || r < g || (y = d.op_Subtraction(H).Size(), (H = MathUtils_1.MathUtils.Clamp((1 - y / e) * s, 0, 1) + MathUtils_1.MathUtils.Clamp((1 - g / r) * n, 0, 1)) < v) || (v = H; U = q))
@@ -308,7 +265,6 @@ this.doh])
     }
     Jhc(t, i)
     {
-
         if (!t || 0 === t.length) return !0;
         if (void 0 !== i)
             for (const o of t)

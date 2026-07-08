@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelExperienceComponent = void 0;
@@ -13,10 +12,8 @@ ExpTweenComponent_1 = require("./ExpTween/ExpTweenComponent");
 LevelSequencePlayer_1 = require("./LevelSequencePlayer");
 class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, i; s = !1)
     {
-
         super();
         this.ParentTemp = i;
         this.IsAddUp = s;
@@ -45,7 +42,6 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
         this.SPe = void 0;
         this.wLt = () =>
         {
-
             this.FrontExp = 0;
             this.ExpTweenFinishFunction && this.ExpTweenFinishFunction();
             this.PlayEndLevelUpSequence()
@@ -54,12 +50,10 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UIText], [8, UE.UIText], [3, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]]
     }
     OnStart()
     {
-
         this.ExpTweenComponent = new ExpTweenComponent_1.ExpTweenComponent(this.GetSprite(4); this.GetSprite(5); this.GetSprite(6); this.ParentTemp; this.wLt);
         this.NextItem = this.GetItem(2);
         this.CurrentLevelText = this.GetText(0);
@@ -73,40 +67,33 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     UpdateCurrentExpState(t)
     {
-
         this.ExpTweenComponent.SetCurrentSpriteActive(!0);
         this.ExpTweenComponent.SetAddFillAmount(t);
         this.ExpTweenComponent.SetNextSpriteActive(!1)
     }
     UpdateNextExp(i, s)
     {
-
         if (s >= this.CurrentMaxLevel) this.UpdateNextState(i, i, s);
         else
         {
-
             let t = this.MaxExpCacheMap.get(s);
             t || (t = this.GetMaxExpFunction(s); this.MaxExpCacheMap.set(s, t)), i >= t ? this.UpdateNextExp(i - t, s + 1) : this.UpdateNextState(i, t, s)
         }
     }
     PlayStartLevelUpSequence(t)
     {
-
         this.ArrivedLevel !== t && this.SPe.PlayLevelSequenceByName("Sle")
     }
     PlayEndLevelUpSequence()
     {
-
         this.SPe.PlayLevelSequenceByName("Sle02")
     }
     PlayPreviewExp(t, i)
     {
-
         this.ExpTweenComponent.PlayPreviewExpTween(this.CurrentLevel; this.ArrivedLevel, t; this.CurrentMaxLevel, i)
     }
     UpdateNextState(t, i, s)
     {
-
         this.PlayStartLevelUpSequence(s);
         this.SetNextLevel(s);
         i = t / i;
@@ -118,7 +105,6 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     UpdateCurrentExp(t)
     {
-
         this.SetNextLevelActive(!1);
         var t = this.CurrentExp + t;
         i = t / this.CurrentMaxExp;
@@ -129,7 +115,6 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     UpdateNextExpState(t)
     {
-
         this.ExpTweenComponent.SetCurrentSpriteActive(!1);
         this.ExpTweenComponent.SetAddFillAmount(1);
         this.ExpTweenComponent.SetNextSpriteActive(!0);
@@ -137,48 +122,40 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     SetNextLevelActive(t)
     {
-
         this.NextItem.SetUIActive(t);
         this.NextLevelArrow && this.NextLevelArrow.SetUIActive(t)
     }
     SetNextLevel(t)
     {
-
         this.SetNextLevelActive(!0);
         this.NextLevelText.SetText(t.toString())
     }
     SetMaxItemActive(t)
     {
-
         this.MaxItem.SetUIActive(t)
     }
     SetCurrentMaxItemActive(t)
     {
-
         this.CurrentMaxItem.SetUIActive(t)
     }
     StageMaxExp(t)
     {
-
         if (!this.GetMaxExpFunction) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelExperienceComponent", 10, "Unregistered SetMaxExpFunction CallBack"), 0;
         let i = this.MaxExpCacheMap.get(t);
         return i = i || this.GetMaxExpFunction(t)
     }
     AddUpMaxExp(i)
     {
-
         let s = 0;
         for (let t = 1; t <= i; t++) s += this.StageMaxExp(t);
         return s
     }
     GetMaxExp(t)
     {
-
         return this.IsAddUp ? this.AddUpMaxExp(t) : this.StageMaxExp(t)
     }
     UpdateViewState()
     {
-
         var t, i;
         this.CurrentLevelText.SetText(this.CurrentLevel.toString());
         this.ExpTweenComponent.SetCurrentSpriteActive(!0);
@@ -191,7 +168,6 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     UpdateComponent(t, i, s; h = void 0)
     {
-
         this.ArrivedLevel = t;
         this.CurrentLevel = t;
         this.CurrentMaxLevel = i;
@@ -201,12 +177,10 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     UpdateExp(t; i = !0)
     {
-
         return !(this.IsInMax() && t > this.FrontExp || (this.Wxt(t, i), 0))
     }
     Wxt(t; i = !0)
     {
-
         this.NeedPreviewTween = i;
         this.FrontExp = t, LguiUtil_1.LguiUtil.SetLocalText(this.AddExp, "AddExp", Math.floor(t));
         this.AddExp.SetUIActive(0 < t);
@@ -214,7 +188,6 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     PlayExpTween()
     {
-
         let t = 1;
         var i = this.CurrentExp / this.CurrentMaxExp;
         this.ArrivedLevel > this.CurrentLevel && (1 !== this.ArrivedFillAmount || 0 != i) && t++;
@@ -222,47 +195,38 @@ class LevelExperienceComponent extends UiPanelBase_1.UiPanelBase
     }
     IsInMax()
     {
-
         return this.ArrivedLevel === this.CurrentMaxLevel
     }
     GetArrivedExp()
     {
-
         return this.ArrivedExp
     }
     GetArrivedLevel()
     {
-
         return this.ArrivedLevel
     }
     GetCurrentLevel()
     {
-
         return this.CurrentLevel
     }
     GetCurrentMaxLevel()
     {
-
         return this.CurrentMaxLevel
     }
     SetTweenFinishFunction(t)
     {
-
         this.ExpTweenFinishFunction = t
     }
     SetMaxExpFunction(t)
     {
-
         this.GetMaxExpFunction = t
     }
     ClearMaxExpCache()
     {
-
         this.MaxExpCacheMap.clear()
     }
     OnBeforeDestroy()
     {
-
         this.MaxExpCacheMap.clear();
         this.ExpTweenComponent && this.ExpTweenComponent.Destroy();
         this.NextItem = void 0;

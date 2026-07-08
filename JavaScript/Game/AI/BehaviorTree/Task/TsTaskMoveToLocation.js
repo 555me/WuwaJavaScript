@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -15,10 +14,8 @@ TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 CURRENT_PLAYER = "_currentPlayer";
 class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MoveState = 0;
         this.NavigationOn = !1;
@@ -42,7 +39,6 @@ class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsMoveState = 0;
@@ -58,12 +54,10 @@ class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsMoveState = this.MoveState; this.TsNavigationOn = this.NavigationOn; this.TsBlackboardLocation = this.BlackboardLocation; this.TsOpenDebugNode = this.OpenDebugNode; this.TsLimitTime = this.LimitTime; this.TsIsFly = this.IsFly)
     }
     ReceiveExecuteAI(t, i)
     {
-
         this.InitTsVariables();
         var s, e, o;
         h = t.AiController;
@@ -71,15 +65,12 @@ class TsTaskMoveToLocation extends TsTaskAbortImmediatelyBase_1.default
 this.TreeAsset.GetName()], ["BlackboardLocation";
 this.TsBlackboardLocation]); this.Finish(!1)) : (this.HandleMoveEnd || (this.HandleMoveEnd = t =>
         {
-
             1 === t ? this.Finish(!0) : this.Finish(!1)
         }); this.MoveComp = e.GetComponent(50); s = {
-
             Index: 0,
             Position: o,
             MoveState: this.TsMoveState
         }; e = h.ScaledRadius; o = {
-
             Points: [s],
             Navigation: this.TsNavigationOn,
             IsFly: this.TsIsFly,
@@ -93,12 +84,10 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
     }
     ReceiveTickAI(t, i, s)
     {
-
         t instanceof TsAiController_1.default ? -1 < this.TsLimitTime && this.EndTime < Time_1.Time.WorldTime && this.Finish(!0) : this.Finish(!1)
     }
     OnClear()
     {
-
         this.MoveComp && (this.MoveComp.StopMoveByHandleId(this.TsMoveHandleId, "TsTaskMoveToLocation.OnClear"); this.MoveComp = void 0);
         this.EndTime = 0
     }

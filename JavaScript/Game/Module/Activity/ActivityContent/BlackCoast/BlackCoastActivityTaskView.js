@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BlackCoastActivityTaskView = void 0;
@@ -23,10 +22,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 BlackCoastTaskItem_1 = require("./BlackCoastTaskItem");
 class BlackCoastActivityTaskView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.lqe = void 0;
@@ -40,30 +37,25 @@ class BlackCoastActivityTaskView extends UiViewBase_1.UiViewBase
         this.VOe = () => new BlackCoastTaskItem_1.BlackCoastTaskItem;
         this.zja = i =>
         {
-
             this.ActivityBaseData && this.ActivityBaseData.Id === i && (i = this.ActivityBaseData.GetStageById(this.Xja[this.Yja]); this.uXa(); this._Xa(i.GetTaskList(), !1))
         };
         this.KOe = () =>
         {
-
             this.Og(this.Yja - 1)
         };
         this.QOe = () =>
         {
-
             var i = this.Yja + 1;
             t = this.ActivityBaseData.GetStageById(this.Xja[i]);
             t.IsUnlock ? this.Og(i) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t.GetLockConditionText())
         };
         this.$Oe = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [4, UE.UIVerticalLayout], [5, UE.UIItem], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UITexture], [10, UE.UIText], [11, UE.UITexture]];
         this.BtnBindInfo = [[6;
 this.KOe], [7;
@@ -71,7 +63,6 @@ this.QOe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.$Oe);
         this.tPe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.HOe);
@@ -83,47 +74,39 @@ this.QOe]]
     }
     async pah()
     {
-
         const t = new CustomPromise_1.CustomPromise;
         this.X3i();
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("M_VideoTexture");
         this.hJ = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.MaterialInterface; i =>
         {
-
             this.GetTexture(9).SetCustomUIMaterial(i);
             t.SetResult()
         }, 102; this.MemoryTag), await t.Promise
     }
     OnBeforeShow()
     {
-
         ControllerHolder_1.ControllerHolder.ActivityController.CheckIsActivityClose(void 0; this.ActivityBaseData.Id)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zja)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zja)
     }
     OnBeforeDestroy()
     {
-
         this.wNo?.Clear();
         this.wNo = void 0;
         this.X3i()
     }
     X3i()
     {
-
         this.hJ !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.hJ); this.hJ = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     async SHe(i)
     {
-
         this.Yja = i;
         this.tPe.GetLayoutItemByIndex(this.Yja).UpdateShow(!0);
         var i = this.Xja[this.Yja];
@@ -139,7 +122,6 @@ this.QOe]]
     }
     async Og(i)
     {
-
         this.tPe.GetLayoutItemByIndex(this.Yja).UpdateShow(!1);
         this.Yja = i;
         this.tPe.GetLayoutItemByIndex(this.Yja).UpdateShow(!0);
@@ -157,19 +139,16 @@ this.QOe]]
     }
     uXa()
     {
-
         var i = this.ActivityBaseData.GetStageById(this.Xja[this.Yja]);
         t = ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetStageConfig(i.StageId);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "BlackCoastTheme_TaskCompleteProgress"; i.GetTaskProgress()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.TitleDetail)
     }
     _Xa(i, t)
     {
-
         this.OOe.RefreshByData(i, void 0, t)
     }
     WNe()
     {
-
         var i = this.ActivityBaseData.GetStageById(this.Xja[this.Yja]);
         this.wNo.PlayVideo(i.StageId.toString(); i.GetVideoSource(), !0)
     }

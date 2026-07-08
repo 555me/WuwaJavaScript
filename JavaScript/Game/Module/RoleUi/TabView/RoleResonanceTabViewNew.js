@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleResonanceTabViewNew = void 0;
@@ -17,16 +16,13 @@ UiManager_1 = require("../../../Ui/UiManager");
 RoleController_1 = require("../RoleController");
 class RoleResonanceTabViewNew extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.d1o = void 0;
         this.aCo = void 0;
         this.Vdo = e =>
         {
-
             this.aCo = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
             this.PlayMontageStart();
             this.FTt()
@@ -34,37 +30,30 @@ class RoleResonanceTabViewNew extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem]]
     }
     UnBindRedDot()
     {
-
         this.aCo.IsTrialRole() || RedDotController_1.RedDotController.UnBindRedDot("RoleResonanceTabHole")
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole; this.Vdo)
     }
     OnStart()
     {
-
         this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleResonanceTabViewNew"]) : (this.aCo = this.d1o.GetCurSelectRoleData(); this.PlayMontageStart())
     }
     PlayMontageStart()
     {
-
         RoleController_1.RoleController.PlayRoleMontage(7)
     }
     OnBeforeShow()
     {
-
         this.FTt()
     }
     FTt()
     {
-
         var e = this.aCo.GetRoleConfig();
         t = this.GetText(0);
         e = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceList(e.ResonantChainGroupId);
@@ -73,12 +62,10 @@ class RoleResonanceTabViewNew extends UiTabViewBase_1.UiTabViewBase
     }
     OnBeforeHide()
     {
-
         this.UnBindRedDot()
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole; this.Vdo)
     }
 }

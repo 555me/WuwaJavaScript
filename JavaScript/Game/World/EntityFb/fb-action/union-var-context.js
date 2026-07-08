@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVarContext = exports.unionToUnionVarContext = exports.UnionVarContext = void 0;
@@ -13,10 +12,8 @@ var UnionVarContext;
 
 function unionToUnionVarContext(t, e)
 {
-
     switch (UnionVarContext[t])
     {
-
         case "NONE":
             return;
         case "EntityTemplateContext":
@@ -34,10 +31,8 @@ function unionToUnionVarContext(t, e)
 
 function unionListToUnionVarContext(t, e, n)
 {
-
     switch (UnionVarContext[t])
     {
-
         case "NONE":
             return;
         case "EntityTemplateContext":
@@ -53,7 +48,6 @@ function unionListToUnionVarContext(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.EntityTemplateContext = 1] = "EntityTemplateContext";
     t[t.EntityVarContext = 2] = "EntityVarContext";

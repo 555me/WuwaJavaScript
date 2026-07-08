@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbPerformerAiMoveToEntity = void 0;
 class FbPerformerAiMoveToEntity
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -19,18 +16,15 @@ class FbPerformerAiMoveToEntity
     }
     static Create(t)
     {
-
         if (t) return new FbPerformerAiMoveToEntity(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get EntityId()
     {
-
         return this.a_h || (this.a_h = !0; this.I9o = this.FbDataInternal.entityId());
         this.I9o
     }

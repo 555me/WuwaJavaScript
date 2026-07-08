@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SilentAreaView = void 0;
@@ -28,10 +27,8 @@ SilentAreaItem_1 = require("./SilentAreaItem");
 SILENT_HELP = 18;
 class SilentAreaView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.H3e = void 0;
         this.X8e = void 0;
@@ -42,19 +39,16 @@ class SilentAreaView extends UiTabViewBase_1.UiTabViewBase
         this.k6e = void 0;
         this.YVe = (e, i, r) =>
         {
-
             var o = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return o.Initialize(i.GetOwner()), o.RefreshByConfigId(e.Id, e.Num, e);
             o.SetReceivedVisible(e.Received),
             {
-
                 Key: r,
                 Value: o
             }
         };
         this.z8e = (e, i) =>
         {
-
             this.J8e && this.J8e !== i && this.J8e.SetToggleState(0);
             this.J8e = i;
             ModelManager_1.ModelManager.AdventureGuideModel.CurrentSilentId = e;
@@ -65,19 +59,16 @@ class SilentAreaView extends UiTabViewBase_1.UiTabViewBase
             t = this.GetText(17);
             if (t.SetUIActive(i.IsLock); this.GetButton(0).RootUIComp.SetUIActive(!i.IsLock), i.IsLock)
             {
-
                 LguiUtil_1.LguiUtil.SetLocalText(r, AdventureGuideController_1.UNKNOWNTEXT);
                 var n = i.Conf.LockCon;
                 n && (n = ConditionGroupById_1.configConditionGroupById.GetConfig(n), LguiUtil_1.LguiUtil.SetLocalTextNew(t, n.HintText))
             }
             else
             {
-
                 LguiUtil_1.LguiUtil.SetLocalTextNew(r, o);
                 let e = 0;
                 for (const _ of i.Conf.LevelPlayList)
                 {
-
                     var l = ModelManager_1.ModelManager.AdventureGuideModel.GetLevelOfLevelPlay(_);
                     l > e && (e = l)
                 }
@@ -88,7 +79,6 @@ class SilentAreaView extends UiTabViewBase_1.UiTabViewBase
             d = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataTextById(AdventureGuideController_1.MIDLEVELTEXTID)); this.GetItem(5));
             switch (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataTextById(AdventureGuideController_1.LOWLEVELTEXTID)), i.Conf.DangerType)
             {
-
                 case 1:
                     a.SetUIActive(!0);
                     s.SetUIActive(!1);
@@ -117,12 +107,9 @@ class SilentAreaView extends UiTabViewBase_1.UiTabViewBase
         };
         this.Z8e = () =>
         {
-
             UiManager_1.UiManager.ResetToBattleView(() =>
             {
-
                 var e = {
-
                     MarkId: CommonParamById_1.configCommonParamById.GetIntConfig("BoPianExchangeMarkId"),
                     MarkType: 8,
                     OpenFogId: 0
@@ -132,14 +119,12 @@ class SilentAreaView extends UiTabViewBase_1.UiTabViewBase
         };
         this.t8e = () =>
         {
-
             var e;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("AdventureGuide", 5, "点击无音区探测按钮 SilentAreaView"), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.$8e), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, e.Conf.LevelPlayList; this.$8e))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UILoopScrollViewComponent], [11, UE.UIScrollViewWithScrollbarComponent], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIText], [15, UE.UIText], [16, UE.UIText], [17, UE.UIText], [18, UE.UIButtonComponent], [19, UE.UIItem], [20, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.t8e], [18;
@@ -147,20 +132,16 @@ this.Z8e]]
     }
     OnBeforeShow()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, SILENT_HELP)
     }
     async OnBeforeStartAsync()
     {
-
         this.X8e = new CommonCurrencyItem_1.CommonCurrencyItem, await this.X8e.CreateThenShowByActorAsync(this.GetItem(19).GetOwner())
     }
     OnStart()
     {
-
         this.O6e = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(10); this.GetItem(20).GetOwner(), () =>
         {
-
             var e = new SilentAreaItem_1.SilentAreaItem;
             return e.BindCallback(this.z8e), e
         });
@@ -178,21 +159,17 @@ this.Z8e]]
     }
     OnBeforeDestroy()
     {
-
         this.H3e && (this.H3e.ClearChildren(); this.H3e = void 0);
         this.O6e && (this.O6e.ClearGridProxies(); this.O6e = void 0);
         this.X8e && (this.X8e.Destroy(); this.X8e = void 0)
     }
     BuildRewardList(e)
     {
-
         var i = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropShowInfo(e);
         r = new Array;
         for (const t of i.keys())
         {
-
             var o = {
-
                 Id: t,
                 Num: i.get(t),
                 Received: !1
@@ -203,11 +180,9 @@ this.Z8e]]
     }
     JumpToTarget(e)
     {
-
         let i = 0;
         for (const r of this.k6e)
         {
-
             if (e === r.SilentAreaDetectionData.Conf.Id) return this.O6e.DeselectCurrentGridProxy();
             this.O6e.ScrollToGridIndex(i, !0), void this.O6e.SelectGridProxy(i);
             i++

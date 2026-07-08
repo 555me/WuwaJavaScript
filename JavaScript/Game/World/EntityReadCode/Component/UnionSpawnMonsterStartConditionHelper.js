@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSpawnMonsterStartConditionHelper = void 0;
@@ -10,13 +9,10 @@ FbImmediateStartCondition_1 = require("./FbImmediateStartCondition");
 FbTriggerRangeStartCondition_1 = require("./FbTriggerRangeStartCondition");
 class UnionSpawnMonsterStartConditionHelper
 {
-
     static GetUnionSpawnMonsterStartConditionObject(t)
     {
-
         switch (t)
         {
-
             case fb_component_1.UnionSpawnMonsterStartCondition.ImmediateStartCondition:
                 return new fb_component_1.ImmediateStartCondition;
             case fb_component_1.UnionSpawnMonsterStartCondition.TriggerRangeStartCondition:
@@ -27,10 +23,8 @@ class UnionSpawnMonsterStartConditionHelper
     }
     static ReadUnionSpawnMonsterStartCondition(t, n)
     {
-
         if (void 0 !== n) switch (t)
         {
-
             case fb_component_1.UnionSpawnMonsterStartCondition.ImmediateStartCondition:
                 return FbImmediateStartCondition_1.FbImmediateStartCondition.Create(n);
             case fb_component_1.UnionSpawnMonsterStartCondition.TriggerRangeStartCondition:

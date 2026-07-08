@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcSystemViewItem = void 0;
@@ -16,41 +15,34 @@ CommonPopViewBehaviourBase_1 = require("./CommonPopViewBehaviourBase");
 PopupCaptionItem_1 = require("./PopupCaptionItem");
 class NpcSystemViewItem extends CommonPopViewBehaviourBase_1.CommonPopViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.n6t = void 0;
         this.fcr = void 0;
         this.dtt = () =>
         {
-
             var t = this.fcr.HelpGroupId;
             HelpController_1.HelpController.OpenHelpById(t)
         };
         this.Vgt = () =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 36, "[CloseCookRootView]当点击关闭按钮时", ["viewName";
 this.ViewInfo.Name]), UiManager_1.UiManager.CloseView(this.ViewInfo.Name)
         }
     }
     GetAttachParent()
     {
-
         return this.GetItem(4)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.OnClickMaskButton]]
     }
     OnStart()
     {
-
         this.n6t = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(5));
         var t, i, e, s, o, r, h, l, n, a, u, g, p;
         S = this.ViewInfo.CommonPopBgKey;
@@ -59,101 +51,82 @@ this.OnClickMaskButton]]
     }
     OnBeforeDestroy()
     {
-
         this.fcr = void 0;
         this.n6t = void 0
     }
     SetTitleVisible(t)
     {
-
         this.GetText(0).SetUIActive(t)
     }
     SetTitleText(t)
     {
-
         var i = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalTextNew(i, t)
     }
     SetTitleTextureVisible(t)
     {
-
         this.GetTexture(2).SetUIActive(t)
     }
     SetTitleTexture(t)
     {
-
         const i = this.GetTexture(2);
         i.SetUIActive(!1);
         this.SetTextureByPath(t, i, void 0, () =>
         {
-
             i.SetUIActive(!0)
         })
     }
     SetTitleBackgroundTextureVisible(t)
     {
-
         this.GetTexture(1).SetUIActive(t)
     }
     SetTitleBackgroundTexture(t)
     {
-
         const i = this.GetTexture(1);
         i.SetUIActive(!1);
         this.SetTextureByPath(t, i, void 0, () =>
         {
-
             i.SetUIActive(!0)
         })
     }
     SetTitleSymbolVisible(t)
     {
-
         this.GetSprite(3).SetUIActive(t)
     }
     SetTitleSymbolColor(t)
     {
-
         this.GetSprite(3).SetColor(UE.Color.FromHex(t))
     }
     SetCaptionTitleText(t)
     {
-
         this.n6t.SetTitleLocalText(t)
     }
     SetCaptionTitleVisible(t)
     {
-
         this.n6t.SetTitleTextActive(t)
     }
     SetCurrencyItemVisible(t)
     {
-
         this.n6t.SetCurrencyItemVisible(t)
     }
     SetCaptionTitleSprite(t)
     {
-
         this.n6t.SetTitleIcon(t)
     }
     SetCaptionTitleIconVisible(t)
     {
-
         this.n6t.SetTitleIconVisible(t)
     }
     async SetCostItemList(t)
     {
-
         await this.n6t.SetCurrencyItemList(t)
     }
     SetHelpButtonVisible(t)
     {
-
         this.n6t.SetHelpBtnActive(t)
     }
     SetTexBgVisible(t)
     {
-
         this.GetItem(7).SetUIActive(t)
     }
 }

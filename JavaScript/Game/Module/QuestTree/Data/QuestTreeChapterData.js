@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuestTreeChapterData = void 0;
@@ -10,36 +9,30 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 QuestTreeNodeData_1 = require("./QuestTreeNodeData");
 class QuestTreeChapterData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Config = void 0;
         this.NodeMap = new Map
     }
     get IsUnlock()
     {
-
         return Array.from(this.NodeMap.values()).some(e => 1 < e.State)
     }
     get IsTracking()
     {
-
         for (const e of this.NodeMap.values())
             if (e.IsTracking) return !0;
         return !1
     }
     get HasAvailableQuest()
     {
-
         for (const e of this.NodeMap.values())
             if (2 === e.State) return !0;
         return !1
     }
     get Progress()
     {
-
         let e = 0;
         r = this.NodeMap.size;
         for (const t of this.NodeMap.values()) 4 === t.State && 3 !== t.Config.NodeType && e++, (3 === t.Config.NodeType || t.IsMoonChasingQuest() && 0 === t.State) && r--;
@@ -47,17 +40,14 @@ class QuestTreeChapterData
     }
     get Image()
     {
-
         return this.IsUnlock ? this.Config.Image : 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_QuestTree_Chapter_Nv_Small") : ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_QuestTree_Chapter_Nan_Small")
     }
     static Create(e)
     {
-
         var r = new QuestTreeChapterData;
         e = (r.Config = e; r.Id = e.Id, ConfigManager_1.ConfigManager.QuestTreeConfig.GetNodeListByChapterId(e.Id));
         for (const o of e)
         {
-
             var t = QuestTreeNodeData_1.QuestTreeNodeData.Create(o);
             r.NodeMap.set(t.Id, t)
         }
@@ -67,31 +57,26 @@ class QuestTreeChapterData
     }
     Clear()
     {
-
         for (const e of this.NodeMap.values()) e.Clear();
         this.NodeMap.clear()
     }
     GetAvailableNodeList()
     {
-
         var e = [];
         for (const r of this.NodeMap.values()) 2 === r.State && e.push(r);
         return e
     }
     GetMainNodeList()
     {
-
         var r = [];
         let t = void 0;
         for (const e of this.NodeMap.values())
             if (1 === e.Config.QuestType && 0 !== e.State && 0 === e.PreQuestNodes.length)
             {
-
                 t = e;
                 break
             } if (t)
         {
-
             r.push(t);
             let e = t.NextQuestNode;
             for (; e && 0 !== e.State;) r.push(e);
@@ -103,7 +88,6 @@ class QuestTreeChapterData
     }
     GetNoParentNodeGroupList()
     {
-
         var e;
         r = new Map;
         for (const o of this.NodeMap.values()) 1 === o.Config.QuestType || o.BelongedNode || 0 < o.PreQuestNodes.length || o.Config.SortOrder <= 0 || (e = o.Config.NextNode, r.has(e) || r.set(e, []), r.get(e).push(o));
@@ -114,7 +98,6 @@ class QuestTreeChapterData
     }
     GetDefaultLocatingNode()
     {
-
         for (const r of this.NodeMap.values())
             if (r.IsTracking) return r;
         var e = this.GetMainNodeList();
@@ -122,14 +105,12 @@ class QuestTreeChapterData
     }
     GetAcceptableNodeList()
     {
-
         var e = [];
         for (const r of this.NodeMap.values()) 2 === r.State && e.push(r);
         return e
     }
     GetCurTrackingNode()
     {
-
         for (const e of this.NodeMap.values())
             if (e.IsTracking) return e
     }

@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRogueOpTeleport = void 0;
 const MapRogueOp_1 = require("./MapRogueOp");
 class MapRogueOpTeleport extends MapRogueOp_1.MapRogueOp
 {
-
     constructor()
     {
-
         super(...arguments);
         this.StepSize = 1;
         this.ExecuteInMapView = !0;
@@ -19,24 +16,17 @@ class MapRogueOpTeleport extends MapRogueOp_1.MapRogueOp
     }
     ToString()
     {
-
-        return `[Teleport] IncId:${
-
-this.IncId
-} GridId:` + this.Data.r41?.UEc
+        return `[Teleport] IncId:${this.IncId} GridId:` + this.Data.r41?.UEc
     }
     OnStartExecute(e)
     {
-
         this.Execute(e)
     }
     OnExecute(e)
     {
-
         var t = this.Data.r41;
         t && e.TeleportFlow(t.UEc, t.jEc).then(() =>
         {
-
             this.Execute(e)
         })
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CameraDialogueController = void 0;
@@ -15,10 +14,8 @@ CameraControllerBase_1 = require("./CameraControllerBase");
 MIDDLE_OFFSET_ANGLE = 90;
 class CameraDialogueController extends CameraControllerBase_1.CameraControllerBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FadeInExp = 0;
         this.FadeInDuration = -0;
@@ -53,12 +50,10 @@ class CameraDialogueController extends CameraControllerBase_1.CameraControllerBa
     }
     Name()
     {
-
         return "DialogueController"
     }
     OnInit()
     {
-
         this.SetConfigMap(1, "FadeInExp");
         this.SetConfigMap(2, "FadeInDuration");
         this.SetConfigMap(3, "FadeOutInterpSpeed");
@@ -73,18 +68,16 @@ class CameraDialogueController extends CameraControllerBase_1.CameraControllerBa
         this.SetConfigMap(12, "DefaultArmLength");
         this.RegisterPairConfigKey(5, 6);
         this.RegisterPairConfigKey(8, 9);
-        this.State = 0
+        this.State = 0;
+        this.Camera.CameraModifyController.UnlockCameraModify(0)
     }
     UpdateInternal(i)
     {
-
         var s = this.Camera.CharacterController;
         if (s && this.M1e) switch (this.State)
         {
-
             case 1:
             {
-
                 this.v1e += i;
                 this.v1e > this.FadeInDuration && (this.v1e = this.FadeInDuration);
                 var h = this.v1e / this.FadeInDuration;
@@ -106,25 +99,23 @@ class CameraDialogueController extends CameraControllerBase_1.CameraControllerBa
                 this.Camera.SetArmLocation(this.S1e);
                 break;
             case 3:
-                this.y1e.IsNearlyZero() ? (this.y1e.Reset(); this.M1e = !1; this.State = 0) : (MathUtils_1.MathUtils.VectorInterpTo(this.y1e, Vector_1.Vector.ZeroVectorProxy, i; this.FadeOutInterpSpeed; this.y1e); this.Camera.PlayerLocation.Addition(this.y1e; this.I1e); this.Camera.SetArmLocation(this.I1e))
+                this.y1e.IsNearlyZero() ? (this.y1e.Reset(); this.M1e = !1; this.State = 0; this.Camera.CameraModifyController.UnlockCameraModify(0)) : (MathUtils_1.MathUtils.VectorInterpTo(this.y1e, Vector_1.Vector.ZeroVectorProxy, i; this.FadeOutInterpSpeed; this.y1e); this.Camera.PlayerLocation.Addition(this.y1e; this.I1e); this.Camera.SetArmLocation(this.I1e))
         }
-        else this.State = 0
+        else this.State = 0;
+        this.Camera.CameraModifyController.UnlockCameraModify(0)
     }
     EnterSequenceDialogue(t; i = !1; s = void 0; h = void 0)
     {
-
-        1 !== this.State && 2 !== this.State && (this.M1e = !0; this.T1e = !1; this.v1e = 0; this.PQ1 = s; this.xQ1 = h ?? 0, i || !t ? this.S1e.DeepCopy(this.Camera.CurrentCamera.ArmLocation) : (this.State = 1; this.E1e.DeepCopy(this.Camera.CurrentCamera.ArmLocation); this.L1e = this.Camera.CurrentCamera.ArmLength; s = t ?? this.E1e; this.D1e(s); this.R1e(s)))
+        1 !== this.State && 2 !== this.State && (this.M1e = !0; this.T1e = !1; this.v1e = 0; this.PQ1 = s; this.xQ1 = h ?? 0, i || !t ? this.S1e.DeepCopy(this.Camera.CurrentCamera.ArmLocation) : (this.State = 1; this.Camera.CameraModifyController.LockCameraModify(0, !0, !1); this.E1e.DeepCopy(this.Camera.CurrentCamera.ArmLocation); this.L1e = this.Camera.CurrentCamera.ArmLength; s = t ?? this.E1e; this.D1e(s); this.R1e(s)))
     }
     ExitSequenceDialogue()
     {
-
         this.Camera.CurrentCamera.ArmLocation.Subtraction(this.Camera.PlayerLocation; this.y1e);
         this.State = 3;
         this.T1e && this.Camera.CameraConfigController.DisableHookConfigByType(IAction_1.EAdjustPlayerCamera.Dialog)
     }
     D1e(t)
     {
-
         var i = Vector_1.Vector.Create(t);
         s = Vector_1.Vector.Create(this.Camera.PlayerLocation);
         i = (i.SubtractionEqual(s), i.Size());
@@ -133,7 +124,6 @@ class CameraDialogueController extends CameraControllerBase_1.CameraControllerBa
     }
     R1e(t; i = !0; s = !0)
     {
-
         var h;
         e = Rotator_1.Rotator.Create(this.Camera.CameraActor.K2_GetActorRotation());
         r = Vector_1.Vector.Create();
@@ -142,10 +132,10 @@ class CameraDialogueController extends CameraControllerBase_1.CameraControllerBa
     }
     AdjustDialogueParams(t, i, s, h)
     {
-
         this.T1e = !0;
         this.v1e = 0;
-        this.State = 1, t && (this.E1e.DeepCopy(this.Camera.CurrentCamera.ArmLocation); this.S1e.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0));
+        this.State = 1;
+        this.Camera.CameraModifyController.LockCameraModify(0, !0, !1), t && (this.E1e.DeepCopy(this.Camera.CurrentCamera.ArmLocation); this.S1e.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0));
         t = Rotator_1.Rotator.Create(this.Camera.CameraActor.K2_GetActorRotation());
         this.Camera.IsInNormalGravityMode() || GravityUtils_1.GravityUtils.GetRotatorInGravity(t; this.Camera.GravityInverseQuat, t), void 0 !== i && (this.ile = !0; this.ole = t.Pitch; this.rle = this.AdjustPitchMin), void 0 !== s && (this.sle = t.Yaw; this.ale = s, 180 < this.sle - this.ale ? this.ale += 360 : 180 < this.ale - this.sle && (this.ale -= 360)), void 0 !== h && (this.DefaultArmLength = h)
     }

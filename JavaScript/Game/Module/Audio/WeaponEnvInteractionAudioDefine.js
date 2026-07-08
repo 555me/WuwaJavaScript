@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.interactionItemInfos = exports.cyberGrassFoliageArray = exports.InteractionItemInfo = void 0;
 class InteractionItemInfo
 {
-
     constructor(e, a, _)
     {
-
         this.Foliages = void 0;
         this.StaticMeshes = void 0;
         this.AudioKey = void 0;

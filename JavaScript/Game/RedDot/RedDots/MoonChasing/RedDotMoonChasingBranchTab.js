@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotMoonChasingBranchTab = void 0;
@@ -11,20 +10,16 @@ ActivityMoonChasingController_1 = require("../../../Module/Activity/ActivityCont
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotMoonChasingBranchTab extends RedDotBase_1.RedDotBase
 {
-
     OnGetParentName()
     {
-
         return "MoonChasingAllQuest"
     }
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.MoonChasingRefreshQuestRedDot]
     }
     OnCheck()
     {
-
         return ActivityMoonChasingController_1.ActivityMoonChasingController.RefreshActivityRedDot(), ModelManager_1.ModelManager.MoonChasingModel.CheckBranchRedDot()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeeklyRogueExitPopView = void 0;
@@ -17,40 +16,32 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 WeeklyRogueController_1 = require("../WeeklyRogueController");
 class WeeklyRogueExitPopView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OYd = void 0;
         this.qYd = void 0;
         this.Vho = () =>
         {
-
             UiManager_1.UiManager.CloseView(this.Info.Name; e =>
             {
-
                 ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueWeekly)?.InstanceSettleRequest()
             })
         };
         this.Hho = () =>
         {
-
             WeeklyRogueController_1.WeeklyRogueController.Instance?.MarkAutoOpenDailyActivityWeekly(), UiManager_1.UiManager.CloseView(this.Info.Name; e =>
             {
-
                 ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
             })
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]]
     }
     OnStart()
     {
-
         this.OYd = new ButtonItem_1.ButtonItem(this.GetItem(1));
         this.qYd = new ButtonItem_1.ButtonItem(this.GetItem(2));
         this.OYd.SetFunction(this.Vho);

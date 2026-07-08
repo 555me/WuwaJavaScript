@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbTowardEntityConfig = void 0;
 class FbTowardEntityConfig
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.MYh = !1;
         this.EYh = void 0;
@@ -19,18 +16,15 @@ class FbTowardEntityConfig
     }
     static Create(t)
     {
-
         if (t) return new FbTowardEntityConfig(t)
     }
     get ReferenceActorKey()
     {
-
         return this.MYh || (this.MYh = !0; this.EYh = this.FbDataInternal.referenceActorKey());
         this.EYh
     }
     get TargetEntityId()
     {
-
         return this.Vvh || (this.Vvh = !0; this.jvh = this.FbDataInternal.targetEntityId());
         this.jvh
     }

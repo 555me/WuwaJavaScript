@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTogetherRoleItem = void 0;
@@ -12,10 +11,8 @@ GridProxyAbstract_1 = require("../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../Util/LguiUtil");
 class ShipTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dFe = 0;
         this.sft = void 0;
@@ -24,18 +21,15 @@ class ShipTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract
         this._n_ = !1;
         this.kqe = t =>
         {
-
             1 === t ? this.ZBl?.(this.H5e; this.dFe) : 0 === t && this.ZBl?.(void 0, 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         this.sft = new SmallItemGrid_1.SmallItemGrid;
         this.sft.Initialize(this.GetItem(4).GetOwner());
         this.H5e = this.GetExtendToggle(0);
@@ -43,11 +37,9 @@ class ShipTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t, i, s)
     {
-
         var e = t.RoleInstance;
         t = (this.dFe = e.GetRoleId(); this._n_ = t.IsInFormation; this._Oe(),
         {
-
             Data: t,
             SkinId: e.GetRoleSkinId(),
             Type: 2,
@@ -60,12 +52,10 @@ class ShipTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     BindOnClickToggleCallBack(t)
     {
-
         this.ZBl = t
     }
     _Oe()
     {
-
         this._n_ ? this.H5e?.SetToggleState(2) : this.dFe === ModelManager_1.ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId ? this.H5e?.SetToggleStateForce(1, !0) : this.H5e?.SetToggleState(0)
     }
 }

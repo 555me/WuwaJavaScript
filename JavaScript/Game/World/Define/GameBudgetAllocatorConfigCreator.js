@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameBudgetAllocatorConfigCreator = exports.EFFECT_IMPORTANCE_ENABLE_RANGE = exports.EFFECT_USE_BOUNDS_RANGE = exports.EFFECT_ENABLE_RANGE = void 0;
@@ -40,175 +39,140 @@ DYNAMIC_PHYSICS_INTERACTION_ACTOR_RANGE = 2500;
 STATIC_PHYSICS_INTERACTION_ACTOR_RANGE = 1500;
 class GameBudgetAllocatorConfigCreator
 {
-
     static get TsNormalEntityGroupConfig()
     {
-
         return this.Cvr
     }
     static get TsBossEntityGroupConfig()
     {
-
         return this.Twa
     }
     static get TsCharacterEntityGroupConfig()
     {
-
         return this.gvr
     }
     static get TsNormalNpcEntityGroupConfig()
     {
-
         return this.QPa
     }
     static get TsSimpleNpcEntityGroupConfig()
     {
-
         return this.KPa
     }
     static get TsFightEffectGroupConfig()
     {
-
         return this.fvr
     }
     static get TsEffectGroupConfig()
     {
-
         return this.pvr
     }
     static get TsEffectInportanceGroupConfig()
     {
-
         return this.AJs
     }
     static get TsAlwaysTickConfig()
     {
-
         return this.vvr
     }
     static get TsPlayerAlwaysTickConfig()
     {
-
         return this.Mvr
     }
     static get TsNormalEntityAlwaysTickConfig()
     {
-
         return this.dMd
     }
     static get TsNormalEntityAlwaysTickWithoutNotRenderedConfig()
     {
-
         return this.KrC
     }
     static get TsIdleExecConfig()
     {
-
         return this.Evr
     }
     static get TsAlwaysTick2Config()
     {
-
         return this.Svr
     }
     static get TsHUDTickConfig()
     {
-
         return this.yvr
     }
     static get TsCharacterRenderConfig()
     {
-
         return this.n3a
     }
     static get TsNpcRenderConfig()
     {
-
         return this.z9d
     }
     static get TsStabilizeLowEntityGroupConfig()
     {
-
         return this.Jia
     }
     static get TsBattleHeadStateViewConfig()
     {
-
         return this.pka
     }
     static get TsCharacterDtailConfig()
     {
-
         return this.DOn
     }
     static get TsAlwaysTickHotFixConfig()
     {
-
         return this.Zja
     }
     static get TsMoveSceneItemEntityConfig()
     {
-
         return this.q4u
     }
     static get TsCollisionPlantConfig()
     {
-
         return this.w01
     }
     static get TsBlueprintSingletonConfig()
     {
-
         return this.HCm
     }
     static get TsSceneBlueprintActorConfig()
     {
-
         return this.$Cm
     }
     static get TsFarBlueprintActorConfig()
     {
-
         return this.Dbm
     }
     static get TsSuperFarBlueprintActorConfig()
     {
-
         return this.WCm
     }
     static get TsDynamicPhysicsInteractionActorConfig()
     {
-
         return this.Ahm
     }
     static get TsStaticPhysicsInteractionActorConfig()
     {
-
         return this.Dhm
     }
     static get TsHighPriorityPhysicsInteractionActorConfig()
     {
-
         return this.Maf
     }
     static get TsSpecialBlueprintActorConfig()
     {
-
         return this.Bpg
     }
     static get TsSparseGridPhysicsInteractionActorConfig()
     {
-
         return this.kpg
     }
     static CreateCharacterEntityConfigOnly()
     {
-
         this.DOn = this.Tvr(new GameBudgetAllocatorConfigMobileCreator_1.GameBudgetAllocatorConfigMobileCreator, !1)
     }
     static CreateConfigs()
     {
-
         let t = void 0;
         t = new(Info_1.Info.IsPcPlatform() ? GameBudgetAllocatorConfigPcCreator_1.GameBudgetAllocatorConfigPcCreator : GameBudgetAllocatorConfigMobileCreator_1.GameBudgetAllocatorConfigMobileCreator);
         this.Ivr(t);
@@ -245,23 +209,19 @@ class GameBudgetAllocatorConfigCreator
     }
     static UpdateGroupConfigTickStrategy(t, e, i)
     {
-
         t.ueGroupConfig.DisableActorTickStrategy = e;
         t.ueGroupConfig.DisableActorTickDistance = i, cpp_1.FKuroGameBudgetAllocatorInterface.UpdateGroupConfig(t.ueGroupConfig)
     }
     static RestoreGroupConfigTickStrategy(t)
     {
-
         t.ueGroupConfig.DisableActorTickStrategy = t.DefaultDisableActorTickStrategy;
         t.ueGroupConfig.DisableActorTickDistance = t.DefaultDisableActorTickDistance, cpp_1.FKuroGameBudgetAllocatorInterface.UpdateGroupConfig(t.ueGroupConfig)
     }
     static wvr(t, e)
     {
-
         var i = (0, puerts_1.$ref)(t);
         for (const a in e)
         {
-
             var r = e[a];
             "Default" === a ? (r || Log_1.Log.CheckError() && Log_1.Log.Error("Game", 24, "Missing default config!", ["GroupName", t.GroupName.toString()]), cpp_1.FKuroGameBudgetAllocatorInterface.SetDefaultTickIntervalDetailConfig(i, r.MaxInterval, r.TickReductionStartSize, r.TickReductionIntervalSize), 0 < r.TickReductionStartScreenRatio && cpp_1.FKuroGameBudgetAllocatorInterface.SetDefaultTickIntervalDetailScreenRadiusConfig(i, r.TickReductionStartScreenRatio, r.TickReductionIntervalScreenRatio)) : r && (cpp_1.FKuroGameBudgetAllocatorInterface.SetTickIntervalDetailConfig(i, r.GlobalMode, r.ActorMode, r.MaxInterval, r.TickReductionStartSize, r.TickReductionIntervalSize), 0 < r.TickReductionStartScreenRatio) && cpp_1.FKuroGameBudgetAllocatorInterface.SetTickIntervalDetailScreenRadiusConfig(i, r.GlobalMode, r.ActorMode, r.TickReductionStartScreenRatio, r.TickReductionIntervalScreenRatio)
         }
@@ -269,7 +229,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Pvr(t)
     {
-
         var t = t.CreateIdleExecConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("IdleExecGroup"); e.SignificanceGroup = 0; e.TickPriority = IDLE_EXEC_PRIORITY; this.Evr = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -277,31 +236,26 @@ class GameBudgetAllocatorConfigCreator
     }
     static Lwa(t; e = !0)
     {
-
         t = t.CreateBossEntityConfig();
         return e && ((e = new UE.GameBudgetAllocatorGroupConfig).GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BossEntity"); e.SignificanceGroup = 3; e.TickPriority = Boss_PRIORITY; this.Twa = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e); this.wvr(e, t)), t
     }
     static Tvr(t; e = !0)
     {
-
         t = t.CreateCharacterEntityConfig();
         return e && ((e = new UE.GameBudgetAllocatorGroupConfig).GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("CharacterEntity"); e.SignificanceGroup = 2; e.TickPriority = ROLE_PRIORITY; this.gvr = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e); this.wvr(e, t)), t
     }
     static $Pa(t; e = !0)
     {
-
         t = t.CreateNormalNpcEntityConfig();
         return e && ((e = new UE.GameBudgetAllocatorGroupConfig).GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NormalNpcEntity"); e.SignificanceGroup = 2; e.TickPriority = NPC_PRIORITY; this.QPa = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e); this.wvr(e, t)), t
     }
     static XPa(t; e = !0)
     {
-
         t = t.CreateSimpleNpcEntityConfig();
         return e && ((e = new UE.GameBudgetAllocatorGroupConfig).GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("SimpleNpcEntity"); e.SignificanceGroup = 1; e.TickPriority = SIMPLE_NPC_PRIORITY; e.DisableActorTickStrategy = 1; e.DisableActorTickDistance = 3e3; this.KPa = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e); this.wvr(e, t)), t
     }
     static Ivr(t)
     {
-
         var t = t.CreateNormalEntityConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NormalEntity");
@@ -312,7 +266,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Lvr(t)
     {
-
         var t = t.CreateFightEffectConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("FightEffectGroup"); e.SignificanceGroup = 4; e.TickPriority = FIGHT_EFFECT_PRIPRITY; e.DisableActorTickStrategy = 1; e.DisableActorTickDistance = exports.EFFECT_ENABLE_RANGE; this.fvr = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -320,7 +273,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Dvr(t)
     {
-
         var t = t.CreateEffectConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("EffectGroup");
@@ -333,7 +285,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static DJs(t)
     {
-
         var t = t.CreateEffectImportanceConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("EffectImportanceGroup");
@@ -346,7 +297,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static zia(t)
     {
-
         var t = t.CreateStabilizeLowEntityConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("CustomStabilizeLow");
@@ -358,7 +308,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static eWa(t)
     {
-
         var t = t.CreateAlwaysTickHotfixConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("AlwaysTickHotFix");
@@ -370,7 +319,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static G4u(t)
     {
-
         var t = t.CreateMoveSceneItemEntityConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity");
@@ -381,7 +329,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Rvr(t)
     {
-
         var t = t.CreatePlayerAlwaysTickConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("PlayerAlwaysTickGroup"); e.SignificanceGroup = 4; e.TickPriority = PLAYER_ALWAYS_TICK_PRIORITY; this.Mvr = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -389,7 +336,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static eCd(t)
     {
-
         var t = t.CreateNormalEntityAlwaysTickConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NormalEntityAlwaysTickGroup");
@@ -401,7 +347,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static QrC(t)
     {
-
         var t = t.CreateNormalEntityAlwaysTickWithoutNotRenderedConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NormalEntityAlwaysTickWhitoutNotRenderedGroup");
@@ -413,7 +358,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Uvr(t)
     {
-
         var t = t.CreateAlwaysTickConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("AlwaysTickGroup"); e.SignificanceGroup = 4; e.TickPriority = ALWAYS_TICK_PRIORITY; this.vvr = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -421,7 +365,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Avr(t)
     {
-
         var t = t.CreateCameraAlwaysTickConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("CameraAlwaysTickGroup"); e.SignificanceGroup = 4; e.TickPriority = CAMERA_PRIORITY; this.Svr = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -429,7 +372,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static xvr(t)
     {
-
         var t = t.CreateHUDTickConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("HUDGroup"); e.SignificanceGroup = 2; e.TickPriority = HUD_PRIORITY; e.DisableActorTickStrategy = 1; e.DisableActorTickDistance = HUD_ENABLE_RANGE; this.yvr = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -437,7 +379,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static fka(t)
     {
-
         var t = t.CreateBattleHeadViewConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BattleHeadViewGroup"); e.SignificanceGroup = 2; e.TickPriority = BATTLE_HEAD_STATE_VIEW_PRIORITY; e.DisableActorTickStrategy = 1; e.DisableActorTickDistance = BATTLE_HEAD_STATE_VIEW_RANGE; this.pka = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -445,7 +386,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static CreateCharacterRenderConfig(t)
     {
-
         var t = t.CreateCharacterRenderConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("CharacterRenderGroup");
@@ -458,7 +398,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static CreateNpcRenderConfig(t)
     {
-
         var t = t.CreateNpcRenderConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NpcRenderGroup");
@@ -471,7 +410,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static A01(t)
     {
-
         var t = t.CreateCollisionPlantConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("CollisionPlant");
@@ -484,7 +422,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static QCm(t)
     {
-
         var t = t.CreateBlueprintSingletonConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         i = (e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.BlueprintSingleton"); e.SignificanceGroup = 2; e.TickPriority = OTHER_PRIORITY; e.DisableActorTickStrategy = 0; this.HCm = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), (0, puerts_1.$ref)(e));
@@ -492,7 +429,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static KCm(t)
     {
-
         var t = t.CreateSceneBlueprintActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SceneBlueprintActor");
@@ -505,7 +441,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Ubm(t)
     {
-
         var t = t.CreateFarBlueprintActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.FarBlueprintActor");
@@ -518,7 +453,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static XCm(t)
     {
-
         var t = t.CreateSuperFarBlueprintActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SuperFarBlueprintActor");
@@ -530,7 +464,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Uhm(t)
     {
-
         var t = t.CreateDynamicPhysicsInteractionActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.DynamicPhysicsInteractionActor");
@@ -543,7 +476,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static xhm(t)
     {
-
         var t = t.CreateStaticPhysicsInteractionActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.StaticPhysicsInteractionActor");
@@ -556,7 +488,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Eaf(t)
     {
-
         var t = t.CreateHighPriorityPhysicsInteractionActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.HighPriorityPhysicsInteractionActor");
@@ -569,7 +500,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static Xmg(t)
     {
-
         var t = t.CreateSpecialBlueprintActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SpecialBlueprintActor");
@@ -581,7 +511,6 @@ class GameBudgetAllocatorConfigCreator
     }
     static qpg(t)
     {
-
         var t = t.CreateDynamicPhysicsInteractionActorConfig();
         e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("BlueprintTick.SparseGridPhysicsInteractionActor");
@@ -593,14 +522,12 @@ class GameBudgetAllocatorConfigCreator
     }
     static GetEffectDynamicGroup(t)
     {
-
         let e = t;
         if (e >= exports.EFFECT_IMPORTANCE_ENABLE_RANGE) return this.TsEffectInportanceGroupConfig;
         UE.KuroStaticLibrary.IsLowMemoryDevice() && ControllerHolder_1.ControllerHolder.LowMemoryScalabilityController.IsSpecialLowMemoryMap() && 3e3 < e && (e -= .8 * (e - 3e3));
         var i, r, a, o, n, _, s, c, l, C, g;
         t = this.TsEffectDynamicGroupConfigMap.get(e);
         return t || (t = .1 * e; i = .2 * e; g = .05 * e; r = .1 * e; a = .02 * e; o = .1 * e; C = (e - t) / 179; n = (e - i) / 59; _ = (e - g) / 299; s = (e - r) / 299; c = (e - a) / 599; l = (e - o) / 299; t = {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 180, t, C),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, i, n),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 300, g, _),

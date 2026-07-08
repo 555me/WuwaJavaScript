@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleFavorContentItem = void 0;
@@ -12,10 +11,8 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class RoleFavorContentItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ContentData = void 0;
         this.H5e = void 0;
@@ -28,27 +25,22 @@ class RoleFavorContentItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnMontageCompleted = void 0;
         this.OnToggleClick = t =>
         {
-
             this.j5e && (this.e0t.RootUIComp.SetUIActive(t = 1 === t); this.j5e(t; this.ContentData, this))
         };
         this.OnButtonClick = () =>
         {
-
             this.Gke && this.Gke(this.ContentData, this)
         };
         this.EndPlay = () =>
         {
-
             this.M_o(1)
         };
         this.StartPlay = () =>
         {
-
             this.M_o(0)
         };
         this.BNe = () =>
         {
-
             let t = 0;
             var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.ContentData.RoleId);
             s = i.GetFavorData();
@@ -58,7 +50,6 @@ class RoleFavorContentItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIExtendToggle], [5, UE.UIItem], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4;
 this.OnToggleClick], [6;
@@ -66,14 +57,12 @@ this.OnButtonClick]]
     }
     OnStart()
     {
-
         this.H5e = this.GetExtendToggle(4);
         this.e0t = this.GetButton(6);
         this.e0t.RootUIComp.SetUIActive(!1)
     }
     Refresh(t, i, s)
     {
-
         this.ContentData = t;
         this.GridIndex = s;
         this.DisplayIndex = s;
@@ -81,10 +70,8 @@ this.OnButtonClick]]
     }
     RefreshContentItem()
     {
-
         switch (this.ContentData.FavorContentType)
         {
-
             case 3:
                 this.E_o();
                 this.H5e.bToggleOnSelect = !1;
@@ -103,17 +90,14 @@ this.OnButtonClick]]
     }
     BindToggleFunction(t)
     {
-
         this.j5e = t
     }
     BindButtonFunction(t)
     {
-
         this.Gke = t
     }
     T_o()
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "FavorBaseInfo");
         this.SetLockItemActive(!1);
         this.GetItem(5).SetUIActive(!1);
@@ -121,7 +105,6 @@ this.OnButtonClick]]
     }
     L_o()
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "FavorPowerFile");
         this.SetLockItemActive(!1);
         this.GetItem(5).SetUIActive(!1);
@@ -129,13 +112,11 @@ this.OnButtonClick]]
     }
     S_o()
     {
-
         var t = this.ContentData.FavorExperienceSubType;
         1 === t ? this.T_o() : 2 === t ? this.L_o() : this.D_o()
     }
     D_o()
     {
-
         var t = this.ContentData;
         this.R_o();
         this.GetText(3).SetText(t.Title);
@@ -143,7 +124,6 @@ this.OnButtonClick]]
     }
     E_o()
     {
-
         var t = this.ContentData;
         this.R_o();
         this.GetText(3).SetText(t.Title);
@@ -153,7 +133,6 @@ this.OnButtonClick]]
     }
     y_o()
     {
-
         var t = this.ContentData;
         this.R_o();
         this.GetText(3).SetText(t.Title), 0 !== this.p_o && this.M_o(1);
@@ -162,7 +141,6 @@ this.OnButtonClick]]
     }
     I_o()
     {
-
         var t = this.ContentData;
         i = (this.R_o(); this.GetText(3));
         i.SetText(t.Title), 2 !== this.p_o && LguiUtil_1.LguiUtil.SetLocalText(i, "Unknown");
@@ -170,25 +148,20 @@ this.OnButtonClick]]
     }
     U_o()
     {
-
         this.OnMontageCompleted || (this.OnMontageCompleted = (t, i) =>
         {
-
             i || this.EndPlay()
         })
     }
     A_o()
     {
-
         this.CloseAudioDelegate || (this.CloseAudioDelegate = (0, puerts_1.toManualReleaseDelegate)(() =>
         {
-
             this.EndPlay()
         }))
     }
     OnBeforeDestroy()
     {
-
         this.ContentData = void 0;
         this.H5e = void 0;
         this.e0t = void 0;
@@ -201,7 +174,6 @@ this.OnButtonClick]]
     }
     R_o()
     {
-
         var t;
         i = this.ContentData.FavorContentType;
         s = this.ContentData.ConfigId;
@@ -209,30 +181,25 @@ this.OnButtonClick]]
     }
     SetLockItemActive(t)
     {
-
         this.GetItem(0).SetUIActive(t);
         this.GetItem(1).SetUIActive(!1);
         this.GetItem(2).SetUIActive(!1)
     }
     M_o(t)
     {
-
         var i;
         !this.ContentData || 3 !== (i = this.ContentData.FavorContentType) && 0 !== i || 0 !== this.p_o && (this.f_o = t; this.GetItem(0).SetUIActive(!1); this.GetItem(1).SetUIActive(0 === t); this.GetItem(2).SetUIActive(1 === t))
     }
     GetCurVoiceState()
     {
-
         return this.f_o
     }
     SetToggleState(t)
     {
-
         this.H5e && this.H5e.SetToggleState(t)
     }
     SetButtonActive(t)
     {
-
         this.e0t && this.e0t.RootUIComp.SetUIActive(t)
     }
 }

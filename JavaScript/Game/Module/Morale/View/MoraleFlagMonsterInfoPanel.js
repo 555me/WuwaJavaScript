@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleFlagMonsterInfoPanel = void 0;
@@ -20,10 +19,8 @@ LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 class MoraleFlagMonsterInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FlagData = void 0;
         this.DescriptionComponent = void 0;
@@ -32,11 +29,9 @@ class MoraleFlagMonsterInfoPanel extends UiPanelBase_1.UiPanelBase
         this.Sequence = void 0;
         this.OnBtnTrack = () =>
         {
-
             var e = this.FlagData.Config.MarkId;
             e <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "跳转标记id小于等于0") : (ConfigManager_1.ConfigManager.MoraleConfig?.GetMoraleMarkIsAutoTrack() && !ModelManager_1.ModelManager.MapModel?.IsMarkTracking(e) && ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
             {
-
                 MarkType: 29,
                 MarkId: e,
                 Track: !0
@@ -44,16 +39,13 @@ class MoraleFlagMonsterInfoPanel extends UiPanelBase_1.UiPanelBase
         };
         this.OnBtnTeleport = () =>
         {
-
             ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(this.FlagData.Config.MarkId, () =>
             {
-
                 UiManager_1.UiManager.ResetToBattleView()
             })
         };
         this.emu = () =>
         {
-
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.ShowReceivedCallBack = this.tmu, e
         };
@@ -61,18 +53,15 @@ class MoraleFlagMonsterInfoPanel extends UiPanelBase_1.UiPanelBase
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner());
         this.Sequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIArtText], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [12, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.GetItem(6).SetUIActive(!0);
         var e = this.GetItem(4);
@@ -83,7 +72,6 @@ this.RewardListComponent.CreateThenShowByActorAsync(t.GetOwner())])
     }
     UpdateData(e)
     {
-
         this.FlagData = e;
         var e = this.GetTexture(12);
         t = this.FlagData.Config.MonsterIconPath;
@@ -105,11 +93,9 @@ this.RewardListComponent.CreateThenShowByActorAsync(t.GetOwner())])
     }
     UpdateLvDiffBg()
     {
-
         var e = this.FlagData.Config.MaxMonsterLv;
         switch (ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevelDiffType(e))
         {
-
             case 0:
                 this.SetLvDiffBg("T_EnemyMoraleLevelGrayBg");
                 break;
@@ -122,42 +108,35 @@ this.RewardListComponent.CreateThenShowByActorAsync(t.GetOwner())])
     }
     SetLvDiffBg(e)
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         t = this.GetTexture(0);
         this.SetTextureByPath(e, t)
     }
     UpdateRewardList()
     {
-
         var e = this.GetRewardItemList();
         e.length <= 0 ? this.RewardListComponent.SetActive(!1) : (this.RewardListComponent.SetActive(!0); this.RewardListComponent.SetTitleByTextId("Morale_title_18"); this.RewardListComponent.InitGridLayout(this.emu); this.RewardListComponent.RefreshItemLayout(e))
     }
     GetRewardItemList()
     {
-
         var e = this.FlagData.Config.BoxRewardId;
         if (e <= 0) return [];
         const i = [];
         return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)?.DropPreview.forEach((e, t) =>
         {
-
             i.push([
             {
-
                 ItemId: t,
                 IncId: 0
-}, e])
+            }, e])
         }), i
     }
     PlayEnter()
     {
-
         this.Sequence?.PlaySequencePurely("Start")
     }
     UpdateTrackOrTeleport()
     {
-
         var e = ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver();
         t = this.FlagData.IsGetBox;
         e = (this.BtnTrackOrTeleportComponent.SetActive(!(e && t)); this.FlagMarkIsCanTeleport());
@@ -166,7 +145,6 @@ this.RewardListComponent.CreateThenShowByActorAsync(t.GetOwner())])
     }
     FlagMarkIsCanTeleport()
     {
-
         var e = this.FlagData.Config.MarkId;
         return ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e)
     }

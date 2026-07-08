@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingCurrencyItem = void 0;
@@ -17,25 +16,20 @@ HelpController_1 = require("../../../../Help/HelpController");
 FishingDefine_1 = require("../FishingDefine");
 class FishingCurrencyItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cU_ = void 0;
         this.nqe = () =>
         {
-
             HelpController_1.HelpController.OpenHelpById(FishingDefine_1.SAILING_DURABILITY_HELP_ID)
         };
         this.NIc = () =>
         {
-
             this.RefreshItem()
         };
         this._k_ = () =>
         {
-
             this.RefreshItem();
             var e = ModelManager_1.ModelManager.FishingModel.GetShipData();
             e.AddAttributeListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life; this.NIc), e.AddAttributeListener(CharacterAttributeTypes_1.EAttributeId.l5n; this.NIc)
@@ -43,19 +37,16 @@ class FishingCurrencyItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UITextureTransitionComponent], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.nqe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.cU_ = new UiPanelBase_1.UiPanelBase, await this.cU_.CreateThenShowByResourceIdAsync("PnlNavigationMainCostTip"; this.RootItem)
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingShipDataRefresh; this._k_);
         this.GetTexture(0)?.SetUIActive(!1);
         this.GetButton(2)?.RootUIComp.SetUIActive(!1);
@@ -67,19 +58,16 @@ this.nqe]]
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingShipDataRefresh; this._k_);
         var e = ModelManager_1.ModelManager.FishingModel.GetShipData();
         e.RemoveAttributeListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life; this.NIc), e.RemoveAttributeListener(CharacterAttributeTypes_1.EAttributeId.l5n; this.NIc)
     }
     OnBeforeShow()
     {
-
         this.RefreshItem()
     }
     RefreshItem()
     {
-
         var e = ModelManager_1.ModelManager.FishingModel.GetShipData();
         t = e.GetCurrentHp();
         e = e.GetMaxHp();

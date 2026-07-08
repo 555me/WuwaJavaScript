@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BehaviorButton = void 0;
@@ -20,10 +19,8 @@ BattleSkillItemDynamicEffect_1 = require("./BattleSkillItemDynamicEffect");
 BattleUiNiagaraItem_1 = require("./BattleUiNiagaraItem");
 class BehaviorButton extends BattleChildView_1.BattleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tit = void 0;
         this.Mit = "";
@@ -40,25 +37,21 @@ class BehaviorButton extends BattleChildView_1.BattleChildView
         this.lKm = void 0;
         this.Ert = () =>
         {
-
             var t;
             0 !== this.qit && ((t = this.tit?.InputAction) && this.Srt(t, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton, !0; this.BehaviorType))
         };
         this.yrt = () =>
         {
-
             var t = this.tit?.InputAction;
             t && this.Srt(t, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton, !1; this.BehaviorType)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UISprite], [2, UE.UINiagara], [3, UE.UINiagara]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([4, UE.UIItem])
     }
     Initialize(t)
     {
-
         super.Initialize();
         this.Ore();
         this.BehaviorType = t.InputActionType;
@@ -69,13 +62,11 @@ class BehaviorButton extends BattleChildView_1.BattleChildView
     }
     async InitializeAsync()
     {
-
         var t;
         Info_1.Info.IsInTouch() || (t = this.GetItem(4); this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem(!0), await this.Qtt.CreateByActorAsync(t.GetOwner()))
     }
     OnBeforeDestroy()
     {
-
         this.tit = void 0;
         this.Qtt = void 0;
         this.vrt.Stop();
@@ -89,25 +80,21 @@ class BehaviorButton extends BattleChildView_1.BattleChildView
     }
     Ore()
     {
-
         var t = this.GetButton(0);
         t.OnPointDownCallBack.Bind(this.Ert), t.OnPointUpCallBack.Bind(this.yrt)
     }
     kre()
     {
-
         var t = this.GetButton(0);
         t.OnPointDownCallBack.Unbind(), t.OnPointUpCallBack.Unbind()
     }
     UpdateAlpha()
     {
-
         this.Git = this.RootItem.GetAlpha();
         this.Git > this.qit ? this.RootItem.SetAlpha(this.qit) : this.qit = this.Git
     }
     Refresh(t)
     {
-
         this.tit = t;
         this.RefreshVisible();
         this.RefreshEnable(!0);
@@ -117,37 +104,30 @@ class BehaviorButton extends BattleChildView_1.BattleChildView
     }
     RefreshAll()
     {
-
         this.tit && this.Refresh(this.tit)
     }
     Srt(t, i)
     {
-
         this.OnInputAction(), InputController_1.InputController.InputAction(t, i)
     }
     OnInputAction()
     {
-
         0 !== this.qit && this.vrt?.Play()
     }
     RefreshSkillIcon()
     {
-
         var t;
         this.tit && (t = this.tit.GetSkillTexturePath(); this.Irt(t))
     }
     Irt(t)
     {
-
         if (!StringUtils_1.StringUtils.IsEmpty(t) && this.Mit !== t)
         {
-
             this.frt && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.frt);
             const e = this.GetSprite(1);
             let i = !0;
             this.frt = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LGUISpriteData_BaseObject; t =>
             {
-
                 i = !1;
                 this.frt = void 0, e && t && (e.SetSprite(t, !1), e.bIsUIActive || e.SetUIActive(!0); this.prt) && this.prt.SetAllTransitionSprite(t)
             });
@@ -156,58 +136,48 @@ class BehaviorButton extends BattleChildView_1.BattleChildView
     }
     RefreshVisible()
     {
-
         var t;
         this.RootItem?.IsValid() && (t = this.IsVisible()) !== this.RootItem.bIsUIActive && (t ? (this.Show(); this.RefreshEnable(!0)) : this.Hide(); this.Fnm?.())
     }
     IsVisible()
     {
-
         return !(!this.tit || 102 === this.BehaviorType && !ModelManager_1.ModelManager.FunctionModel.IsOpen(10031)) && this.tit.IsVisible()
     }
     RefreshEnable(t)
     {}
     SetVisibleByExploreMode(t; i = !1)
     {
-
         let e = !1;
         t ? (this.qit = this.Git; e = !0) : this.qit = 0;
         this.RootItem && (this.RootItem.SetRaycastTarget(e), i ? (this.Mrt ? this.Mrt.Stop() : this.Mrt = this.RootActor.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), (t = this.Mrt.GetPlayTween()).from = this.RootItem.GetAlpha(); t.to = this.qit; this.Mrt.Play()) : (this.Mrt && this.Mrt.Stop(); this.RootItem.SetAlpha(this.qit)))
     }
     SetOnVisibleChangedCallback(t)
     {
-
         this.Fnm = t
     }
     RefreshDynamicEffect()
     {
-
         var t = this.GetDynamicEffectConfig();
         this.lKm?.RefreshDynamicEffect(t)
     }
     GetDynamicEffectConfig()
     {
-
         if (this.tit) return this.tit.GetDynamicEffectConfig()
     }
     GetKeyItem()
     {
-
         return this.Qtt
     }
     RefreshKey()
     {
-
         var t;
         2 === Info_1.Info.OperationType && (t = this.tit.GetActionName(); this.KeyActionName === t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[KeyItem]刷新技能按钮按键图标时，行为名称与上一次刷新一致，因此不刷新", ["actionName", t]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[KeyItem]刷新技能按钮按键图标", ["actionName", t]); this.Qtt && (this.Qtt.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: t
         }); this.Qtt.SetActive(!0)); this.KeyActionName = t))
     }
     GetActionName()
     {
-
         return this.KeyActionName
     }
 }

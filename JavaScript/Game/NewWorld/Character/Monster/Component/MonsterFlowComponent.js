@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var r;
     s = arguments.length;
     i = s < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MonsterFlowComponent = void 0;
@@ -21,31 +19,26 @@ CharacterFlowComponent_1 = require("../../Common/Component/Flow/CharacterFlowCom
 DynamicFlowController_1 = require("../../Common/Component/Flow/DynamicFlowController");
 let MonsterFlowComponent = class MonsterFlowComponent extends CharacterFlowComponent_1.CharacterFlowComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Stn = void 0;
         this.I5r = void 0
     }
     OnStart()
     {
-
-        return this.I5r = this.Entity.GetComponent(188);
-        this.Stn = this.Entity.GetComponent(134), super.OnStart(), !0
+        return this.I5r = this.Entity.GetComponent(190);
+        this.Stn = this.Entity.GetComponent(136), super.OnStart(), !0
     }
     InitFlowLogicRange(e, o, t)
     {
-
         return !!super.InitFlowLogicRange(e, o, t) && (this.Stn?.SetLogicRange(o ?? DynamicFlowController_1.DEFAULT_BUBBLE_LEAVE_RANGE), !0)
     }
     CheckCondition()
     {
-
         return !!super.CheckCondition() && !!this.Stn && (this.Stn.IsInLogicRange && !this.I5r.IsInFightState() || (this.ForceStopFlow(), !1))
     }
 };
-MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(195)], MonsterFlowComponent);
+MonsterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(197)], MonsterFlowComponent);
 exports.MonsterFlowComponent = MonsterFlowComponent;
 //# sourceMappingURL=MonsterFlowComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -18,10 +17,8 @@ PROFILE_KEY = "TsTaskNpcFindFleePosition_GetNoTargetDirectionList";
 CHECK_DEGREE_ADDITION = 15;
 class TsTaskNpcFindFleePosition extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SearchRange = 0;
         this.BlackboardKey = "";
@@ -33,7 +30,6 @@ class TsTaskNpcFindFleePosition extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.TempEnemyList = void 0;
         this.TraceElement = void 0;
@@ -43,15 +39,12 @@ class TsTaskNpcFindFleePosition extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsSearchRange = this.SearchRange; this.TsBlackboardKey = this.BlackboardKey)
     }
     ReceiveExecuteAI(t, e)
     {
-
         if (this.InitTsVariables(), t instanceof TsAiController_1.default)
         {
-
             this.TempEnemyList || (this.TempEnemyList = new Array);
             this.TempEnemyList.length = 0;
             t = t.AiController;
@@ -62,17 +55,14 @@ class TsTaskNpcFindFleePosition extends TsTaskAbortImmediatelyBase_1.default
             r = this.GetNoTargetDirectionList(s, o);
             if (0 < r.length)
             {
-
                 r = this.GetOptimalDirection(s, r).MultiplyEqual(t).AdditionEqual(s);
                 ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(i; this.TsBlackboardKey, r.X, r.Y, r.Z)
             }
             else
             {
-
                 r = this.TempEnemyList.length;
                 if (!(0 < r)) return void this.FinishExecute(!1);
                 {
-
                     r = Math.floor(MathUtils_1.MathUtils.GetRandomFloatNumber(0, r));
                     const o = this.TempEnemyList[r]?.GetComponent(1);
                     r = Vector_1.Vector.Create(s).SubtractionEqual(o.ActorLocationProxy);
@@ -86,29 +76,24 @@ class TsTaskNpcFindFleePosition extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTraceElement()
     {
-
         this.TraceElement || (this.TraceElement = UE.NewObject(UE.TraceLineElement.StaticClass()); this.TraceElement.bIsSingle = !0; this.TraceElement.bIgnoreSelf = !0; this.TraceElement.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible));
         this.TraceElement.WorldContextObject = this.GetWorld()
     }
     FindEnemies(t)
     {
-
         for (const i of t.AllEnemies)
         {
-
             var e = EntitySystem_1.EntitySystem.Get(i);
             e && this.TempEnemyList.push(e)
         }
     }
     GetNoTargetDirectionList(e, t)
     {
-
         var i = new Array;
         s = t.ActorForwardProxy;
         r = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.TraceElement, e), MathUtils_1.PI_DEG_DOUBLE / CHECK_DEGREE_ADDITION);
         for (let t = 0; t < r; t++)
         {
-
             var o = t * CHECK_DEGREE_ADDITION;
             h = Vector_1.Vector.Create();
             o = (s.RotateAngleAxis(o, Vector_1.Vector.UpVectorProxy, h), Vector_1.Vector.Create());
@@ -119,11 +104,9 @@ class TsTaskNpcFindFleePosition extends TsTaskAbortImmediatelyBase_1.default
     }
     GetOptimalDirection(i, s)
     {
-
         var r = this.TempEnemyList.length;
         if (0 === r)
         {
-
             const o = Math.floor(MathUtils_1.MathUtils.GetRandomFloatNumber(0, s.length));
             return s[o]
         }
@@ -131,13 +114,11 @@ class TsTaskNpcFindFleePosition extends TsTaskAbortImmediatelyBase_1.default
         h = 0;
         for (let t = 0; e = s.length; t < e; t++)
         {
-
             var l = Vector_1.Vector.Create(s[t]).MultiplyEqual(this.TsSearchRange);
             l.AdditionEqual(i);
             let e = 0;
             for (let t = 0; t < r; t++)
             {
-
                 var n = this.TempEnemyList[t]?.GetComponent(1);
                 n = Vector_1.Vector.Dist(n.ActorLocationProxy, l);
                 e < n && (e = n)

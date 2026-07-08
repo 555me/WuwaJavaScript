@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, i)
 {
-
     var o;
     r = arguments.length;
     s = r < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, n) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PawnSelfCenterComponent = void 0;
@@ -25,10 +23,8 @@ EventSystem_1 = require("../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../Manager/ModelManager");
 let PawnSelfCenterComponent = class PawnSelfCenterComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CreatureDataComp = void 0;
         this.TimeScaleComp = void 0;
@@ -38,7 +34,6 @@ let PawnSelfCenterComponent = class PawnSelfCenterComponent extends EntityCompon
         this.ForeverTimeScaleIdInSelfCenteredMode = 0;
         this.MEu = (e, t) =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 39, "OnSwitchSelfCenterTimeDilation", ["EntityId";
 this.Entity.Id], ["SelfCenterMode", e], ["TimeDilation", t]);
             this.TimeScaleComp?.SetTimeScaleTicking(!0, "[PawnSelfCenterComponent] OnSwitchSelfCenteredMode, 开启TimeScaleComponent的Tick");
@@ -47,29 +42,25 @@ this.Entity.Id], ["SelfCenterMode", e], ["TimeDilation", t]);
     }
     get ExtraTimeDilationInSelfCenteredMode()
     {
-
         return this.SeparatelyHandleSelfCenteredMode ? this.ExtraTimeDilationInSelfCenteredModeInternal : 1
     }
     OnInitData()
     {
-
         this.CreatureDataComp = this.Entity.GetComponent(0);
         var e = this.CreatureDataComp.GetPbEntityInitData()?.ComponentsData;
         return !!e && (e = (0, IComponent_1.getComponent)(e, "BaseInfoComponent"); this.SeparatelyHandleSelfCenteredMode = !!e?.TimeScaleConfig?.IgnoreGlobalTimeScale, !0)
     }
     OnStart()
     {
-
-        this.TimeScaleComp = this.Entity.GetComponent(135), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu);
+        this.TimeScaleComp = this.Entity.GetComponent(137), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu);
         var e = ModelManager_1.ModelManager.CharacterModel;
         return e?.EnabledSelfCentered && this.MEu(e.SelfCenteredMode, e.SelfCenteredTimeDilation), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu), !0
     }
 };
-PawnSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(319)], PawnSelfCenterComponent);
+PawnSelfCenterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(323)], PawnSelfCenterComponent);
 exports.PawnSelfCenterComponent = PawnSelfCenterComponent;
 //# sourceMappingURL=PawnSelfCenterComponent.js.map

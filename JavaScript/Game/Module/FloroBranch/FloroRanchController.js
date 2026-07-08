@@ -50,7 +50,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17779, FloroRanchController.bnu), Net_1.Net.Register(23967, FloroRanchController.MVu), Net_1.Net.Register(18581, FloroRanchController.kl0)
+        Net_1.Net.Register(17779, FloroRanchController.bnu), Net_1.Net.Register(23967, FloroRanchController.MVu), Net_1.Net.Register(18581, FloroRanchController.CK0)
     }
     OnUnRegisterNetEvent()
     {
@@ -154,7 +154,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
     }
     static SendFloroRanchEventChoiceRequest(e, o, t, r, l)
     {
-        var n = Protocol_1.Aki.Protocol.PNp.create();
+        var n = Protocol_1.Aki.Protocol.t9p.create();
         n.w6n = e;
         n.vru = o;
         n.w5n = t;
@@ -244,7 +244,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
     }
     static SendFloroRanchOutRequest(e, o)
     {
-        var t = Protocol_1.Aki.Protocol.yr0.create();
+        var t = Protocol_1.Aki.Protocol.cw0.create();
         t.w6n = e;
         t.vru = o, Net_1.Net.Call(25454, t; e =>
         {
@@ -333,7 +333,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
 };
 FloroRanchController.MVu = e =>
 {};
-FloroRanchController.kl0 = e =>
+FloroRanchController.CK0 = e =>
 {
     var o;
     ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsInGamePlay ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(537)).FunctionMap.set(1, () =>

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapTravelLockAreaData = exports.FinalTravelTaskData = exports.SoarChallengePlayData = exports.MapTravelAreaData = void 0;
 class MapTravelAreaData
 {
-
     constructor(t)
     {
-
         this.AreaId = t;
         this.TravelTaskIdSet = new Set;
         this.PhantomTaskIdSet = new Set;
@@ -20,10 +17,8 @@ class MapTravelAreaData
 exports.MapTravelAreaData = MapTravelAreaData;
 class SoarChallengePlayData
 {
-
     constructor()
     {
-
         this.TabIndex = 0;
         this.PlayId = 0;
         this.JumpId = 0;
@@ -37,44 +32,36 @@ class SoarChallengePlayData
     }
     get HasRedDot()
     {
-
         return this.CheckRedDot(this.RewardIds)
     }
     get IsFinished()
     {
-
         return this.CheckFinished(this.RewardIds)
     }
 }
 exports.SoarChallengePlayData = SoarChallengePlayData;
 class FinalTravelTaskData
 {
-
     constructor()
     {
-
         this.Target = 1;
         this.FinishedIdSet = new Set;
         this.IsReceived = !1
     }
     get Current()
     {
-
         return this.FinishedIdSet.size
     }
     CanReceive()
     {
-
         return !this.IsReceived && this.Current === this.Target
     }
 }
 exports.FinalTravelTaskData = FinalTravelTaskData;
 class MapTravelLockAreaData
 {
-
     constructor(t)
     {
-
         this.AreaId = t;
         this.ConditionGroupId = 0;
         this.JumpId = 0

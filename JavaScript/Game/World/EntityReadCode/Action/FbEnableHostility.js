@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbEnableHostility = void 0;
 class FbEnableHostility
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Dch = !1;
         this.bSo = !1;
@@ -19,21 +16,17 @@ class FbEnableHostility
     }
     static Create(t)
     {
-
         if (t) return new FbEnableHostility(t)
     }
     get IsEnable()
     {
-
         return this.Dch || (this.Dch = !0; this.bSo = this.FbDataInternal.isEnable());
         this.bSo
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var s = this.FbDataInternal.entityIdsLength();

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerInformationData = exports.TowerSwitchData = exports.TowerDetailMonster = exports.TowerDetailMonsterData = exports.TowerDetailBuff = exports.TowerDetailBuffData = void 0;
 class TowerDetailBuffData
 {
-
     constructor()
     {
-
         this.Buffs = void 0;
         this.Title = "";
         this.Priority = 0
@@ -19,10 +16,8 @@ class TowerDetailBuffData
 exports.TowerDetailBuffData = TowerDetailBuffData;
 class TowerDetailBuff
 {
-
     constructor()
     {
-
         this.Desc = "";
         this.Name = "";
         this.IconPath = ""
@@ -31,10 +26,8 @@ class TowerDetailBuff
 exports.TowerDetailBuff = TowerDetailBuff;
 class TowerDetailMonsterData
 {
-
     constructor()
     {
-
         this.Title = "";
         this.MonsterInfos = void 0;
         this.Priority = 0
@@ -43,10 +36,8 @@ class TowerDetailMonsterData
 exports.TowerDetailMonsterData = TowerDetailMonsterData;
 class TowerDetailMonster
 {
-
     constructor()
     {
-
         this.MonsterId = 0;
         this.ShowLevel = 0
     }
@@ -54,10 +45,8 @@ class TowerDetailMonster
 exports.TowerDetailMonster = TowerDetailMonster;
 class TowerSwitchData
 {
-
     constructor()
     {
-
         this.Name = "";
         this.Index = 0
     }
@@ -65,10 +54,8 @@ class TowerSwitchData
 exports.TowerSwitchData = TowerSwitchData;
 class TowerInformationData
 {
-
     constructor()
     {
-
         this.Type = 0;
         this.Title = "";
         this.Priority = 0;

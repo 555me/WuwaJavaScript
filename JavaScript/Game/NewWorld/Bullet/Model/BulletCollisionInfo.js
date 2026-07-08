@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletCollisionInfo = exports.bulletHitPriorityList = exports.BulletConditionResult = void 0;
@@ -13,10 +12,8 @@ BulletPool_1 = require("./BulletPool");
 BulletTraceElementPool_1 = require("./BulletTraceElementPool");
 class BulletConditionResult
 {
-
     constructor()
     {
-
         this.HasConstResult = !1;
         this.ConstResult = !1;
         this.KeepEnable = !1;
@@ -24,7 +21,6 @@ class BulletConditionResult
     }
     Clear()
     {
-
         this.HasConstResult = !1;
         this.ConstResult = !1;
         this.KeepEnable = !1;
@@ -41,10 +37,8 @@ PRIORITY_BULLET = 6e3;
 exports.bulletHitPriorityList = [void 0, PRIORITY_CHARACTER, PRIORITY_BULLET, PRIORITY_SCENEITEM, PRIORITY_OBSTACLE, PRIORITY_NPC, PRIORITY_ANIMAL];
 class BulletCollisionInfo
 {
-
     constructor()
     {
-
         this.ActorCollisionEnable = !1;
         this.CollisionComponent = void 0;
         this.RegionDetectComponent = void 0;
@@ -93,21 +87,17 @@ class BulletCollisionInfo
     }
     get CollisionTransform()
     {
-
         return this.CollisionComponent ? this.CollisionComponent.D_K2_GetComponentToWorld() : MathUtils_1.MathUtils.DefaultTransformDouble
     }
     AddHitActorData(t, i)
     {
-
         this.IsInProcessHit ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "处理子弹碰撞期间不允许修改碰撞数组") : this.MapHitActorData.has(t) || (this.MapHitActorData.set(t, i); this.ArrayHitActorData.push(i))
     }
     ClearHitActorData()
     {
-
         if (this.IsInProcessHit) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "处理子弹碰撞期间不允许修改碰撞数组");
         else
         {
-
             for (const t of this.ArrayHitActorData) BulletPool_1.BulletPool.RecycleBulletHitActorData(t);
             this.MapHitActorData.clear();
             this.ArrayHitActorData.length = 0;
@@ -116,11 +106,9 @@ class BulletCollisionInfo
     }
     ClearLastHitActorData()
     {
-
         if (this.IsInProcessHit) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "处理子弹碰撞期间不允许修改碰撞数组");
         else
         {
-
             for (const t of this.LastArrayHitActorData) BulletPool_1.BulletPool.RecycleBulletHitActorData(t);
             this.LastMapHitActorData.clear();
             this.LastArrayHitActorData.length = 0
@@ -128,20 +116,17 @@ class BulletCollisionInfo
     }
     UpdateLastHitActorData()
     {
-
         var t;
         this.IsInProcessHit ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "处理子弹碰撞期间不允许修改碰撞数组") : (t = this.LastArrayHitActorData; this.LastArrayHitActorData = this.ArrayHitActorData; this.ArrayHitActorData = t; t = this.LastMapHitActorData; this.LastMapHitActorData = this.MapHitActorData; this.MapHitActorData = t; this.ClearHitActorData())
     }
     GetFirstVictim(t)
     {
-
         let i = void 0;
         for (const s of i = this.IsInProcessHit ? this.ArrayHitActorData : this.LastArrayHitActorData)
             if (s.IsValidHit && t.includes(s.Type) && s?.EntityHandle?.Valid) return s.Entity
     }
     Clear()
     {
-
         this.IsInProcessHit && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "处理子弹碰撞期间不允许修改碰撞数组");
         for (const i of this.ArrayHitActorData) BulletPool_1.BulletPool.RecycleBulletHitActorData(i);
         for (const s of this.LastArrayHitActorData) BulletPool_1.BulletPool.RecycleBulletHitActorData(s);

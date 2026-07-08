@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GamePlayCueEffectNiagara = void 0;
@@ -12,10 +11,8 @@ GameplayCueEffect_1 = require("./GameplayCueEffect");
 PARAM_NAME = "VisualCount";
 class GamePlayCueEffectNiagara extends GameplayCueEffect_1.GameplayCueEffect
 {
-
     OnSetMagnitude(e)
     {
-
         var a = new EffectParameterNiagara_1.EffectParameterNiagara;
         a.UserParameterFloat = [[FNameUtil_1.FNameUtil.GetDynamicFName(PARAM_NAME);
 this.ToRange(e)]], EffectSystem_1.EffectSystem.SetEffectParameterNiagara(this.EffectViewHandle, a)

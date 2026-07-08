@@ -1,19 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.backTrace = exports.calculateHeuristic = exports.Grids = exports.Node = void 0;
 class Node
 {
-
     constructor(t)
     {
-
         this.Id = 0;
         this.Position = {
-
             X: 0,
             Y: 0
         };
@@ -38,34 +34,28 @@ class Node
     }
     nFc()
     {
-
         this.F = this.G + this.H
     }
     SetG(t)
     {
-
         this.G = t;
         this.nFc()
     }
     SetH(t)
     {
-
         this.H = t;
         this.nFc()
     }
     SetValueToZero()
     {
-
         this.F = this.G = this.H = 0
     }
 }
 exports.Node = Node;
 class Grids
 {
-
     constructor(i)
     {
-
         this.Width = 0;
         this.Height = 0;
         this.GridNodes = [];
@@ -75,19 +65,15 @@ class Grids
         let e = 0;
         for (let s = 0; s < this.Height; s++)
         {
-
             var r = [];
             for (let t = 0; t < this.Width; t++)
             {
-
                 var h = i.Matrix[e];
                 h = new Node(
                 {
-
                     GridId: e,
                     Position:
                     {
-
                         X: t,
                         Y: s
                     },
@@ -101,12 +87,10 @@ class Grids
     }
     GetNodeAt(t)
     {
-
         return this.GridNodes[t.Y][t.X]
     }
     GetNodeByIndex(t)
     {
-
         var s = this.Width;
         i = t % s;
         t = Math.floor(t / s);
@@ -114,44 +98,36 @@ class Grids
     }
     IsWalkableAt(t)
     {
-
         return this.GridNodes[t.Y][t.X].IsWalkable
     }
     sFc(t)
     {
-
         return 0 <= t.X && t.X < this.Width && 0 <= t.Y && t.Y < this.Height
     }
     GetSurroundingNodes(t)
     {
-
         var s = [];
         for (const i of [
             {
-
                 X: t.X,
                 Y: t.Y + 1
-},
+            },
             {
-
                 X: t.X + 1,
                 Y: t.Y
-},
+            },
             {
-
                 X: t.X,
                 Y: t.Y - 1
-},
+            },
             {
-
                 X: t.X - 1,
                 Y: t.Y
-}]) this.sFc(i) && this.IsWalkableAt(i) && s.push(this.GetNodeAt(i));
+            }]) this.sFc(i) && this.IsWalkableAt(i) && s.push(this.GetNodeAt(i));
         return s
     }
     ResetGrids()
     {
-
         for (const t of this.GridNodes)
             for (const s of t) s.IsOnClosedList = !1;
         s.IsOnOpenList = !1;
@@ -162,12 +138,10 @@ class Grids
 
 function calculateHeuristic(t, s, i)
 {
-
     var e = Math.abs(i.X - s.X);
     r = Math.abs(i.Y - s.Y);
     switch (t)
     {
-
         case 0:
             return e + r;
         case 1:
@@ -182,7 +156,6 @@ function calculateHeuristic(t, s, i)
 
 function backTrace(t, s, i)
 {
-
     var e = [];
     let r = i ? t : t.ParentNode;
     for (; r.ParentNode;) e.push(r.Id);

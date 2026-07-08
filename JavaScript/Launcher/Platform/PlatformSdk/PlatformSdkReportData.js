@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlatformReportClickCustomerService = exports.PlatformReportClickAnnouncement = exports.PlatformReportClickAccountCenter = exports.PlatformReportUploadPsnBillFail = exports.PlatformReportUploadPsnBillSuccess = exports.PlatformReportUploadPsnBill = exports.PlatformReportClosePsnCheckOut = exports.PlatformReportOpenPsnCheckOut = exports.PlatformReportGetEntitlementLabelListFail = exports.PlatformReportGetEntitlementLabelListSuccess = exports.PlatformReportGetEntitlementLabelList = exports.PlatformReportGetGoodsListFail = exports.PlatformReportGetGoodsListSuccess = exports.PlatformReportGetGoodsList = exports.PlatformReportSdkOffLine = exports.PlatformReportUpgradeRole = exports.PlatformReportLoginRole = exports.PlatformReportCreateRole = exports.PlatformReportSdkOfflineSucc = exports.PlatformReportLoginFail = exports.PlatformReportLoginSuccess = exports.PlatformReportClickLogin = exports.PlatformReportClickProtocol = exports.PlatformReportClickSendCode = exports.PlatformReportLoginWindow = exports.PlatformReportClickOldAccount = exports.PlatformReportCreateNewAccount = exports.PlatformReportSelectLogin = exports.PlatformReportLogin = exports.PlatformReportPsnAccessId = exports.PlatformReportGetPsnAuth = exports.PlatformReportGetGameLanguage = exports.PlatformReportSdkInitFail = exports.PlatformReportSdkInitSuccess = exports.PlatformReportSdkKeepAlive = exports.PlatformReportFirstGetDid = exports.PlatformReportGetDidSuccess = exports.PlatformReportGetDid = exports.PlatformReportAgreementClick = exports.PlatformReportAgreementShow = exports.PlatformReportTerminateGame = exports.PlatformReportLaunchGame = exports.PlatformSdkReportBaseData = void 0;
@@ -10,10 +9,8 @@ GLOBALSDKTYPEVALUE = 2;
 UE = require("ue");
 class PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         this.event_time_ms = 0;
         this.event_id = 0;
         this.event_name = "";
@@ -67,22 +64,18 @@ class PlatformSdkReportBaseData
     }
     GetReportEventName()
     {
-
         return this.event_name
     }
     GetCpReportEventName()
     {
-
         return "cp_" + this.event_name
     }
     GetReportData()
     {
-
         return JSON.stringify(this)
     }
     static InitSdkBaseValue(t, e, s, o, r, a, i, l, p, c, n, h, m)
     {
-
         this.msl = t;
         this.dsl = e;
         this.Csl = s;
@@ -99,27 +92,22 @@ class PlatformSdkReportBaseData
     }
     static SetCuid(t)
     {
-
         this.Lsl = t
     }
     static SetPuid(t)
     {
-
         this.g0l = t
     }
     static GetPuid()
     {
-
         return this.g0l
     }
     static ChangeLanguage(t)
     {
-
         this.csl = t
     }
     static InitSdkRoleValue(t, e, s, o)
     {
-
         this.fsl = t;
         this.vsl = e;
         this.Msl = s;
@@ -146,10 +134,8 @@ PlatformSdkReportBaseData.Hgl = "";
 PlatformSdkReportBaseData.g0l = 0;
 class PlatformReportLaunchGame extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60100;
         this.event_name = "game_launch"
@@ -158,10 +144,8 @@ class PlatformReportLaunchGame extends PlatformSdkReportBaseData
 exports.PlatformReportLaunchGame = PlatformReportLaunchGame;
 class PlatformReportTerminateGame extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60101;
         this.event_name = "game_terminate"
@@ -170,10 +154,8 @@ class PlatformReportTerminateGame extends PlatformSdkReportBaseData
 exports.PlatformReportTerminateGame = PlatformReportTerminateGame;
 class PlatformReportAgreementShow extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60102;
         this.event_name = "agreement_show"
@@ -182,10 +164,8 @@ class PlatformReportAgreementShow extends PlatformSdkReportBaseData
 exports.PlatformReportAgreementShow = PlatformReportAgreementShow;
 class PlatformReportAgreementClick extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60103;
         this.event_name = "agreement_agree"
@@ -194,10 +174,8 @@ class PlatformReportAgreementClick extends PlatformSdkReportBaseData
 exports.PlatformReportAgreementClick = PlatformReportAgreementClick;
 class PlatformReportGetDid extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60104;
         this.event_name = "get_did"
@@ -206,10 +184,8 @@ class PlatformReportGetDid extends PlatformSdkReportBaseData
 exports.PlatformReportGetDid = PlatformReportGetDid;
 class PlatformReportGetDidSuccess extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60105;
         this.event_name = "get_didsucc"
@@ -218,10 +194,8 @@ class PlatformReportGetDidSuccess extends PlatformSdkReportBaseData
 exports.PlatformReportGetDidSuccess = PlatformReportGetDidSuccess;
 class PlatformReportFirstGetDid extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60106;
         this.event_name = "first_did";
@@ -231,10 +205,8 @@ class PlatformReportFirstGetDid extends PlatformSdkReportBaseData
 exports.PlatformReportFirstGetDid = PlatformReportFirstGetDid;
 class PlatformReportSdkKeepAlive extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60108;
         this.event_name = "sdk_keepalive"
@@ -243,10 +215,8 @@ class PlatformReportSdkKeepAlive extends PlatformSdkReportBaseData
 exports.PlatformReportSdkKeepAlive = PlatformReportSdkKeepAlive;
 class PlatformReportSdkInitSuccess extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60109;
         this.event_name = "krsdk_init_succ"
@@ -255,10 +225,8 @@ class PlatformReportSdkInitSuccess extends PlatformSdkReportBaseData
 exports.PlatformReportSdkInitSuccess = PlatformReportSdkInitSuccess;
 class PlatformReportSdkInitFail extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60110;
         this.event_name = "krsdk_init_fail";
@@ -268,10 +236,8 @@ class PlatformReportSdkInitFail extends PlatformSdkReportBaseData
 exports.PlatformReportSdkInitFail = PlatformReportSdkInitFail;
 class PlatformReportGetGameLanguage extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60112;
         this.event_name = "get_gamelanguage"
@@ -280,10 +246,8 @@ class PlatformReportGetGameLanguage extends PlatformSdkReportBaseData
 exports.PlatformReportGetGameLanguage = PlatformReportGetGameLanguage;
 class PlatformReportGetPsnAuth extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60113;
         this.event_name = "get_psnauth"
@@ -292,10 +256,8 @@ class PlatformReportGetPsnAuth extends PlatformSdkReportBaseData
 exports.PlatformReportGetPsnAuth = PlatformReportGetPsnAuth;
 class PlatformReportPsnAccessId extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60114;
         this.event_name = "get_psnaccessid"
@@ -304,10 +266,8 @@ class PlatformReportPsnAccessId extends PlatformSdkReportBaseData
 exports.PlatformReportPsnAccessId = PlatformReportPsnAccessId;
 class PlatformReportLogin extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60115;
         this.event_name = "krsdk_login"
@@ -316,10 +276,8 @@ class PlatformReportLogin extends PlatformSdkReportBaseData
 exports.PlatformReportLogin = PlatformReportLogin;
 class PlatformReportSelectLogin extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60119;
         this.event_name = "select_login"
@@ -328,10 +286,8 @@ class PlatformReportSelectLogin extends PlatformSdkReportBaseData
 exports.PlatformReportSelectLogin = PlatformReportSelectLogin;
 class PlatformReportCreateNewAccount extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60120;
         this.event_name = "click_newaccount"
@@ -340,10 +296,8 @@ class PlatformReportCreateNewAccount extends PlatformSdkReportBaseData
 exports.PlatformReportCreateNewAccount = PlatformReportCreateNewAccount;
 class PlatformReportClickOldAccount extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60124;
         this.event_name = "click_oldaccount"
@@ -352,10 +306,8 @@ class PlatformReportClickOldAccount extends PlatformSdkReportBaseData
 exports.PlatformReportClickOldAccount = PlatformReportClickOldAccount;
 class PlatformReportLoginWindow extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60125;
         this.event_name = "login_window";
@@ -365,10 +317,8 @@ class PlatformReportLoginWindow extends PlatformSdkReportBaseData
 exports.PlatformReportLoginWindow = PlatformReportLoginWindow;
 class PlatformReportClickSendCode extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60126;
         this.event_name = "click_sendcode"
@@ -377,10 +327,8 @@ class PlatformReportClickSendCode extends PlatformSdkReportBaseData
 exports.PlatformReportClickSendCode = PlatformReportClickSendCode;
 class PlatformReportClickProtocol extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60127;
         this.event_name = "click_protocol"
@@ -389,10 +337,8 @@ class PlatformReportClickProtocol extends PlatformSdkReportBaseData
 exports.PlatformReportClickProtocol = PlatformReportClickProtocol;
 class PlatformReportClickLogin extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60131;
         this.event_name = "click_login"
@@ -401,10 +347,8 @@ class PlatformReportClickLogin extends PlatformSdkReportBaseData
 exports.PlatformReportClickLogin = PlatformReportClickLogin;
 class PlatformReportLoginSuccess extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60132;
         this.event_name = "login_succ";
@@ -413,7 +357,6 @@ class PlatformReportLoginSuccess extends PlatformSdkReportBaseData
     }
     static Create(t, e)
     {
-
         var s = new PlatformReportLoginSuccess;
         return s.account_type = t ? 23 : 22;
         s.isregister = e ? 1 : 0, s
@@ -422,10 +365,8 @@ class PlatformReportLoginSuccess extends PlatformSdkReportBaseData
 exports.PlatformReportLoginSuccess = PlatformReportLoginSuccess;
 class PlatformReportLoginFail extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60133;
         this.event_name = "login_fail";
@@ -435,7 +376,6 @@ class PlatformReportLoginFail extends PlatformSdkReportBaseData
     }
     static Create(t, e, s)
     {
-
         var o = new PlatformReportLoginFail;
         return o.account_type = t ? 23 : 22;
         o.code = e;
@@ -445,10 +385,8 @@ class PlatformReportLoginFail extends PlatformSdkReportBaseData
 exports.PlatformReportLoginFail = PlatformReportLoginFail;
 class PlatformReportSdkOfflineSucc extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60138;
         this.event_name = "game_offline_succ"
@@ -457,10 +395,8 @@ class PlatformReportSdkOfflineSucc extends PlatformSdkReportBaseData
 exports.PlatformReportSdkOfflineSucc = PlatformReportSdkOfflineSucc;
 class PlatformReportCreateRole extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60139;
         this.event_name = "create_role"
@@ -469,10 +405,8 @@ class PlatformReportCreateRole extends PlatformSdkReportBaseData
 exports.PlatformReportCreateRole = PlatformReportCreateRole;
 class PlatformReportLoginRole extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60140;
         this.event_name = "login_role";
@@ -482,10 +416,8 @@ class PlatformReportLoginRole extends PlatformSdkReportBaseData
 exports.PlatformReportLoginRole = PlatformReportLoginRole;
 class PlatformReportUpgradeRole extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60141;
         this.event_name = "upgrade_role"
@@ -494,10 +426,8 @@ class PlatformReportUpgradeRole extends PlatformSdkReportBaseData
 exports.PlatformReportUpgradeRole = PlatformReportUpgradeRole;
 class PlatformReportSdkOffLine extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60142;
         this.event_name = "sdkaccount_offline";
@@ -507,10 +437,8 @@ class PlatformReportSdkOffLine extends PlatformSdkReportBaseData
 exports.PlatformReportSdkOffLine = PlatformReportSdkOffLine;
 class PlatformReportGetGoodsList extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60150;
         this.event_name = "get_goodsidlist";
@@ -521,10 +449,8 @@ class PlatformReportGetGoodsList extends PlatformSdkReportBaseData
 exports.PlatformReportGetGoodsList = PlatformReportGetGoodsList;
 class PlatformReportGetGoodsListSuccess extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60151;
         this.event_name = "get_goodsidlist_succ";
@@ -535,10 +461,8 @@ class PlatformReportGetGoodsListSuccess extends PlatformSdkReportBaseData
 exports.PlatformReportGetGoodsListSuccess = PlatformReportGetGoodsListSuccess;
 class PlatformReportGetGoodsListFail extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60152;
         this.event_name = "get_goodsidlist_fail";
@@ -549,10 +473,8 @@ class PlatformReportGetGoodsListFail extends PlatformSdkReportBaseData
 exports.PlatformReportGetGoodsListFail = PlatformReportGetGoodsListFail;
 class PlatformReportGetEntitlementLabelList extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60153;
         this.event_name = "get_entitlementlabellist"
@@ -561,10 +483,8 @@ class PlatformReportGetEntitlementLabelList extends PlatformSdkReportBaseData
 exports.PlatformReportGetEntitlementLabelList = PlatformReportGetEntitlementLabelList;
 class PlatformReportGetEntitlementLabelListSuccess extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60154;
         this.event_name = "get_entitlementlabellist_succ";
@@ -575,10 +495,8 @@ class PlatformReportGetEntitlementLabelListSuccess extends PlatformSdkReportBase
 exports.PlatformReportGetEntitlementLabelListSuccess = PlatformReportGetEntitlementLabelListSuccess;
 class PlatformReportGetEntitlementLabelListFail extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60155;
         this.event_name = "get_entitlementlabellist_fail";
@@ -589,10 +507,8 @@ class PlatformReportGetEntitlementLabelListFail extends PlatformSdkReportBaseDat
 exports.PlatformReportGetEntitlementLabelListFail = PlatformReportGetEntitlementLabelListFail;
 class PlatformReportOpenPsnCheckOut extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60156;
         this.event_name = "open_psncheckout";
@@ -604,10 +520,8 @@ class PlatformReportOpenPsnCheckOut extends PlatformSdkReportBaseData
 exports.PlatformReportOpenPsnCheckOut = PlatformReportOpenPsnCheckOut;
 class PlatformReportClosePsnCheckOut extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60157;
         this.event_name = "close_psncheckout";
@@ -619,10 +533,8 @@ class PlatformReportClosePsnCheckOut extends PlatformSdkReportBaseData
 exports.PlatformReportClosePsnCheckOut = PlatformReportClosePsnCheckOut;
 class PlatformReportUploadPsnBill extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60160;
         this.event_name = "upload_psnbill";
@@ -632,10 +544,8 @@ class PlatformReportUploadPsnBill extends PlatformSdkReportBaseData
 exports.PlatformReportUploadPsnBill = PlatformReportUploadPsnBill;
 class PlatformReportUploadPsnBillSuccess extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60161;
         this.event_name = "upload_psnbill_succ";
@@ -646,10 +556,8 @@ class PlatformReportUploadPsnBillSuccess extends PlatformSdkReportBaseData
 exports.PlatformReportUploadPsnBillSuccess = PlatformReportUploadPsnBillSuccess;
 class PlatformReportUploadPsnBillFail extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60162;
         this.event_name = "upload_psnbill_fail";
@@ -662,10 +570,8 @@ class PlatformReportUploadPsnBillFail extends PlatformSdkReportBaseData
 exports.PlatformReportUploadPsnBillFail = PlatformReportUploadPsnBillFail;
 class PlatformReportClickAccountCenter extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60163;
         this.event_name = "click_accountcenter"
@@ -674,10 +580,8 @@ class PlatformReportClickAccountCenter extends PlatformSdkReportBaseData
 exports.PlatformReportClickAccountCenter = PlatformReportClickAccountCenter;
 class PlatformReportClickAnnouncement extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60164;
         this.event_name = "click_announcement"
@@ -686,10 +590,8 @@ class PlatformReportClickAnnouncement extends PlatformSdkReportBaseData
 exports.PlatformReportClickAnnouncement = PlatformReportClickAnnouncement;
 class PlatformReportClickCustomerService extends PlatformSdkReportBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = 60165;
         this.event_name = "click_customerservice"

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DamageViewData = void 0;
@@ -9,10 +8,8 @@ const UE = require("ue");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 class DamageViewData
 {
-
     constructor()
     {
-
         this.ConfigId = 0;
         this.DamageTextConfig = void 0;
         this.MinRandomOffsetX = 0;
@@ -28,7 +25,6 @@ class DamageViewData
     }
     Initialize(t)
     {
-
         this.ConfigId = t.Id;
         this.DamageTextConfig = t;
         this.CriticalNiagaraPath = t.CritNiagaraPath;
@@ -43,47 +39,38 @@ class DamageViewData
     }
     GetConfigId()
     {
-
         return this.ConfigId
     }
     GetRandomOffsetX()
     {
-
         return MathUtils_1.MathUtils.GetRandomFloatNumber(this.MinRandomOffsetX; this.MaxRandomOffsetX)
     }
     GetRandomOffsetY()
     {
-
         return MathUtils_1.MathUtils.GetRandomFloatNumber(this.MinRandomOffsetY; this.MaxRandomOffsetY)
     }
     GetTextColor()
     {
-
         return this.TextColor
     }
     GetCriticalTextColor()
     {
-
         return this.CriticalTextColor
     }
     GetStrokeColor()
     {
-
         return this.StrokeColor
     }
     GetCriticalStrokeColor()
     {
-
         return this.CriticalStrokeColor
     }
     GetCriticalNiagaraPath()
     {
-
         return this.CriticalNiagaraPath
     }
     GetSequencePath(t, i, s)
     {
-
         return s ? this.DamageTextConfig.DamageTextSequence : t ? i ? this.DamageTextConfig.OwnCriticalDamageSequence : this.DamageTextConfig.OwnDamageSequence : i ? this.DamageTextConfig.MonsterCriticalDamageSequence : this.DamageTextConfig.MonsterDamageSequence
     }
 }

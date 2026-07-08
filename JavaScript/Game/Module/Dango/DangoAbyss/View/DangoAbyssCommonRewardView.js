@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssCommonRewardView = exports.DangoAbyssRewardViewData = void 0;
@@ -17,20 +16,16 @@ LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
 DangoAbyssRewardItem_1 = require("./DangoAbyssRewardItem");
 class DangoAbyssRewardViewData
 {
-
     constructor()
     {
-
         this.Data = void 0
     }
 }
 exports.DangoAbyssRewardViewData = DangoAbyssRewardViewData;
 class DangoAbyssCommonRewardView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.hT = 1;
         this.$8i = void 0;
@@ -40,20 +35,16 @@ class DangoAbyssCommonRewardView extends UiViewBase_1.UiViewBase
         this.zc1 = [];
         this.AMo = () =>
         {
-
             this.CloseMe()
         };
         this.KXC = () =>
         {
-
             this.Z3e(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab; this.$8i.Data.Id)
         };
         this.Z3e = () =>
         {
-
             this.zc1.forEach(t =>
             {
-
                 t.RefreshRedDot()
             });
             var t = this.$8i.Data.GetTaskActivityRewardDataList(2; this.hT);
@@ -61,42 +52,35 @@ class DangoAbyssCommonRewardView extends UiViewBase_1.UiViewBase
         };
         this.l6c = t =>
         {
-
             this.hT = t;
             this.Z3e();
             this.AB_()
         };
         this.I2i = () =>
         {
-
             return new DangoAbyssRewardItem_1.DangoAbyssRewardItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UILoopScrollViewComponent], [4, UE.UIVerticalLayout], [5, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.AMo]]
     }
     GetLoopAudioEventSwitch()
     {
-
         return !ModelManager_1.ModelManager.DangoAbyssModel.CheckIfInSmallWorldInstance()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRewardStateUpdate; this.KXC)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRewardStateUpdate; this.KXC)
     }
     async OnBeforeStartAsync()
     {
-
         this.Xc1 = new TabItem;
         this.Yc1 = new TabItem, await this.Xc1.CreateByActorAsync(this.GetItem(1).GetOwner()), await this.Yc1.CreateByActorAsync(this.GetItem(2).GetOwner());
         this.zc1.push(this.Xc1);
@@ -104,7 +88,6 @@ this.AMo]]
     }
     OnStart()
     {
-
         this.$8i = this.OpenParam;
         var i = this.$8i.Data.GetRewardTypeTabList(2);
         0 < i.length && (this.hT = i[0]);
@@ -113,13 +96,11 @@ this.AMo]]
     }
     AB_()
     {
-
         var t = this.$8i.Data.GetRewardTypeTabList(2);
         const e = [];
         var i = t.length;
         t.forEach(t =>
         {
-
             var i = new TabData;
             i.TabId = t;
             i.CurrentSelectTabId = this.hT;
@@ -130,7 +111,6 @@ this.AMo]]
     }
     OnBeforeShow()
     {
-
         this.hT = 0 < this.$8i.Data.GetRewardTypeTabList(2).length ? this.$8i.Data.GetRewardTypeTabList(2)[0] : 1;
         this.Z3e();
         this.AB_()
@@ -139,10 +119,8 @@ this.AMo]]
 exports.DangoAbyssCommonRewardView = DangoAbyssCommonRewardView;
 class TabData
 {
-
     constructor()
     {
-
         this.ActivityData = void 0;
         this.CurrentSelectTabId = 0;
         this.TabId = 0;
@@ -151,28 +129,23 @@ class TabData
 }
 class TabItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$8i = void 0;
         this.kqe = () =>
         {
-
             this.$8i.ClickCallBack && this.$8i.ClickCallBack(this.$8i.TabId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIExtendToggle], [3, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.kqe]]
     }
     Refresh(t, i, e)
     {
-
         this.$8i = t;
         var s = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssRewardTabById(t.TabId);
         s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name); t.TabId === t.CurrentSelectTabId);
@@ -182,7 +155,6 @@ this.kqe]]
     }
     RefreshRedDot()
     {
-
         var t;
         this.$8i && (t = this.$8i.ActivityData.GetTaskActivityRewardDataList(2; this.$8i.TabId).some(t => 1 === t.RewardState); this.GetItem(3).SetUIActive(t))
     }

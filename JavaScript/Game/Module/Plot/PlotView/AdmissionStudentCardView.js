@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AdmissionStudentCardView = void 0;
@@ -21,39 +20,31 @@ MALE = "_M";
 UNKNOWN_BIRTHDAY = "StudentCard_Birthday_Unknow";
 class AdmissionStudentCardView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = new Array;
         i = (this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.Qyi.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         }), ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(VAR_TEXTURE));
         if (i)
         {
-
             i = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? i + MALE : i + FEMALE;
             i = CommonParamById_1.configCommonParamById.GetStringConfig(i);
             if (i)
             {
-
                 const o = new CustomPromise_1.CustomPromise;
                 e.push(o.Promise), ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Texture2D; e =>
                 {
-
                     e && this.GetTexture(2).SetTexture(e);
                     o.SetResult()
                 })

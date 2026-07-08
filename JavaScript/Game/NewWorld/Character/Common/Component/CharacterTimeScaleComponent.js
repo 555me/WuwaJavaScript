@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, r)
 {
-
     var o;
     s = arguments.length;
     n = s < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterTimeScaleComponent = void 0;
@@ -27,10 +25,8 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 PawnTimeScaleComponent_1 = require("../../../Pawn/Component/PawnTimeScaleComponent");
 let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends PawnTimeScaleComponent_1.PawnTimeScaleComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LastAkTimeScale = 1;
         this.LastAkCompTimeScale = 1;
@@ -40,15 +36,12 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
     }
     OnStart()
     {
-
         return !!super.OnStart() && (this.J81 = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckInSpecialInstanceDungeon(), !0)
     }
     IsTimescaleValid(e)
     {
-
         if (ModelManager_1.ModelManager.GameModeModel?.IsMulti) switch (e.SourceType)
         {
-
             case 3:
             case 4:
             case 6:
@@ -62,18 +55,15 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
     }
     OnTick(e)
     {
-
         let t = 1;
         i = 0;
         r = 1;
         for (; !this.TimeScaleList.Empty;)
         {
-
             var o = this.TimeScaleList.Top;
             if (!o) break;
             if (this.IsTimescaleValid(o))
             {
-
                 t = o.CalculateTimeScale();
                 i = o.SourceType;
                 r = o.EndTime - o.StartTime >= AudioDefine_1.ENTITY_TIMESCALE_ENABLE_THRESHOLD ? t : this.LastAkCompTimeScale;
@@ -88,7 +78,6 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
         n = (t *= n, r * this.Entity.TimeDilation * ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * n);
         n !== this.LastAkTimeScale && (s = this.ActorComp?.Owner) && (this.J81 || AudioSystem_1.AudioSystem.SetRtpcValue("entity_time_scale_combat", n,
         {
-
             Actor: s
         }), n < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", s) : n >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", s));
         this.LastAkTimeScale = n;
@@ -98,22 +87,19 @@ this.TimeScaleInternal], ["sourceType", i]); this.TimeScaleInternal = t, EventSy
     }
     SetMoveSyncTimeScale(e)
     {
-
         this.gKr = e
     }
     SetTimeScale(e, t, i, r, o, s; n = !1)
     {
-
-        var a = this.Entity.GetComponent(187)?.BuffEffectManager?.FilterFirstById(85);
+        var a = this.Entity.GetComponent(189)?.BuffEffectManager?.FilterFirstById(85);
         return a ? a.SetTimeScale(e, t, i, r, o, s, n) : super.SetTimeScale(e, t, i, r, o, s, n)
     }
     RemoveTimeScale(e)
     {
-
-        var t = this.Entity.GetComponent(187)?.BuffEffectManager?.FilterFirstById(85);
+        var t = this.Entity.GetComponent(189)?.BuffEffectManager?.FilterFirstById(85);
         t ? t.RemoveTimeScale(e) : super.RemoveTimeScale(e)
     }
 };
-CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(192)], CharacterTimeScaleComponent);
+CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(194)], CharacterTimeScaleComponent);
 exports.CharacterTimeScaleComponent = CharacterTimeScaleComponent;
 //# sourceMappingURL=CharacterTimeScaleComponent.js.map

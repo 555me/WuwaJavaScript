@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTeleportConfigHelper = void 0;
@@ -12,13 +11,10 @@ FbNearestEntity_1 = require("./FbNearestEntity");
 FbSafePos_1 = require("./FbSafePos");
 class UnionTeleportConfigHelper
 {
-
     static GetUnionTeleportConfigObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionTeleportConfig.FixedPos:
                 return new fb_action_1.FixedPos;
             case fb_action_1.UnionTeleportConfig.GravityFlipFixedPos:
@@ -33,10 +29,8 @@ class UnionTeleportConfigHelper
     }
     static ReadUnionTeleportConfig(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionTeleportConfig.FixedPos:
                 return FbFixedPos_1.FbFixedPos.Create(t);
             case fb_action_1.UnionTeleportConfig.GravityFlipFixedPos:

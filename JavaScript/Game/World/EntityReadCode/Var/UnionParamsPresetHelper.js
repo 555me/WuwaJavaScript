@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionParamsPresetHelper = void 0;
@@ -10,13 +9,10 @@ FbDecalParams_1 = require("./FbDecalParams");
 FbRushWarningEffectParams_1 = require("./FbRushWarningEffectParams");
 class UnionParamsPresetHelper
 {
-
     static GetUnionParamsPresetObject(e)
     {
-
         switch (e)
         {
-
             case fb_var_1.UnionParamsPreset.DecalParams:
                 return new fb_var_1.DecalParams;
             case fb_var_1.UnionParamsPreset.RushWarningEffectParams:
@@ -27,10 +23,8 @@ class UnionParamsPresetHelper
     }
     static ReadUnionParamsPreset(e, r)
     {
-
         if (void 0 !== r) switch (e)
         {
-
             case fb_var_1.UnionParamsPreset.DecalParams:
                 return FbDecalParams_1.FbDecalParams.Create(r);
             case fb_var_1.UnionParamsPreset.RushWarningEffectParams:

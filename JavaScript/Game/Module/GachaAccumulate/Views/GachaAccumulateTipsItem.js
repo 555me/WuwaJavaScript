@@ -1,127 +1,31 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
-exports.GachaAccumulateTipsItemContent = exports.GachaAccumulateTipsItem = void 0;
-const UE = require("ue");
-ConfigManager_1 = require("../../../Manager/ConfigManager");
-ModelManager_1 = require("../../../Manager/ModelManager");
+exports.GachaAccumulateTipsItem = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-UiSequencePlayer_1 = require("../../../Ui/Base/UiSequencePlayer");
-UiManager_1 = require("../../../Ui/UiManager");
-LguiUtil_1 = require("../../Util/LguiUtil");
+GachaAccumulateContentFactory_1 = require("./GachaAccumulateContentFactory");
 class GachaAccumulateTipsItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
-        this.hxp = 0;
-        this.dxp = new Map
+        this.Dqp = 0;
+        this.Gqp = new Map
     }
-    async RefreshView(t; i = !0)
+    async RefreshView(a; t = !0)
     {
-
-        var a, s;
-        if (0 !== this.hxp && this.dxp.get(this.hxp)?.SetActive(!1), ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulateConfig(t))
+        var s, i;
+        if (0 !== this.Dqp && this.Gqp.get(this.Dqp)?.SetActive(!1), ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulateConfig(a))
         {
-
-            this.hxp = t;
-            let e = this.dxp.get(t);
-            e || (a = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulateTipsPrefabPath(t); a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a), await (s = new GachaAccumulateTipsItemContent).CreateThenShowByPathAsync(a; this.RootItem); this.dxp.set(t, s); e = s), e.RefreshView(t, i);
+            this.Dqp = a;
+            let e = this.Gqp.get(a);
+            e || (s = ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulateTipsPrefabPath(a); s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s), await (i = GachaAccumulateContentFactory_1.GachaAccumulateContentFactory.CreateTipsContent(a)).CreateThenShowByPathAsync(s; this.RootItem); this.Gqp.set(a, i); e = i), e.RefreshView(a, t);
             e.SetActive(!0)
         }
     }
 }
 exports.GachaAccumulateTipsItem = GachaAccumulateTipsItem;
-class GachaAccumulateTipsItemContent extends UiPanelBase_1.UiPanelBase
-{
-
-    constructor()
-    {
-
-        super(...arguments);
-        this.rcr = void 0;
-        this.mxp = 0;
-        this.gxp = () =>
-        {
-
-            UiManager_1.UiManager.OpenView("GachaAccumulateBonusView"; this.mxp)
-        }
-    }
-    OnRegisterComponent()
-    {
-
-        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText]];
-        this.BtnBindInfo = [[0;
-this.gxp]]
-    }
-    OnStart()
-    {
-
-        this.rcr = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
-    }
-    RefreshView(e; t = !0)
-    {
-
-        this.mxp = e;
-        e = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e);
-        e && (this.It1(e); this.fxp(e); this.Cxp(e); this.pxp(e); this.Qbe(e); this.vxp(e); this.yxp(e), t) && this.bco()
-    }
-    bco()
-    {
-
-        this.rcr?.PlaySequencePurely("Start")
-    }
-    It1(e)
-    {
-
-        var t;
-        i = e.GetTipsShowReward();
-        i && (t = this.GetTexture(1); this.SetTextureByPath(i.GetConfig().Icon, t); t.SetChangeColor(e.GetIfTakeAllReward(), t.changeColor))
-    }
-    fxp(e)
-    {
-
-        var t;
-        e = e.GetTipsShowReward();
-        e && (t = this.GetText(2), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "GachaAccumulateTipsText", e.Count.toString()))
-    }
-    Cxp(e)
-    {
-
-        var t = this.GetItem(6);
-        e.GetIfTakeAllReward() ? t.SetUIActive(!0) : t.SetUIActive(!1)
-    }
-    yxp(e)
-    {
-
-        this.GetItem(5).SetUIActive(!e.GetIfTakeAllReward())
-    }
-    pxp(e)
-    {
-
-        var t;
-        e = e.GetUnTakeRewardNum();
-        this.GetItem(7).SetUIActive(0 < e), 0 < e && (t = this.GetText(8), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "GachaAccumulateTipsUnTakeNumText", e.toString()))
-    }
-    Qbe(e)
-    {
-
-        var t = this.GetText(3);
-        e = e.GetProgress();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "GachaAccumulateTipsProgressText", e[0].toString(), e[1].toString())
-    }
-    vxp(e)
-    {
-
-        var e = e.GetNextRewardNeedGachaNum();
-        t = this.GetText(4);
-        0 < e ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, "GachaAccumulateTipsProgressTipsText", e.toString()) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, "GachaAccumulateTipsProgressFinishText", e.toString())
-    }
-}
-exports.GachaAccumulateTipsItemContent = GachaAccumulateTipsItemContent;
 //# sourceMappingURL=GachaAccumulateTipsItem.js.map

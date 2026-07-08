@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionInteractOption = exports.unionToUnionInteractOption = exports.UnionInteractOption = void 0;
@@ -11,10 +10,8 @@ var UnionInteractOption;
 
 function unionToUnionInteractOption(t, n)
 {
-
     switch (UnionInteractOption[t])
     {
-
         case "NONE":
             return;
         case "InteractActions":
@@ -28,10 +25,8 @@ function unionToUnionInteractOption(t, n)
 
 function unionListToUnionInteractOption(t, n, e)
 {
-
     switch (UnionInteractOption[t])
     {
-
         case "NONE":
             return;
         case "InteractActions":
@@ -43,7 +38,6 @@ function unionListToUnionInteractOption(t, n, e)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.InteractActions = 1] = "InteractActions";
     t[t.InteractFlow = 2] = "InteractFlow"

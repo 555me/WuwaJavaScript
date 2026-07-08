@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RegionalTerminalGameplayItem = void 0;
@@ -15,10 +14,8 @@ LOCK_TEXT_ALPHA = .2;
 NORMAL_TEXT_ALPHA = 1;
 class RegionalTerminalGameplayItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.l4e = void 0;
@@ -28,21 +25,18 @@ class RegionalTerminalGameplayItem extends GridProxyAbstract_1.GridProxyAbstract
         this.IsToggleSelectOn = void 0;
         this.kqe = t =>
         {
-
             this.g_f(1 === t);
             this.OnClickToggleCallBack?.(1 === t; this.Pe)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggleTextureTransition], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     async RefreshAsync(t, i, e)
     {
-
         var s = (this.Pe = t).GetLockState();
         r = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(t.Id);
         h = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.TagName); this.GetTexture(2));
@@ -54,29 +48,24 @@ this.kqe]]
     }
     OnBeforeDestroy()
     {
-
         this.Ovt()
     }
     K8e()
     {
-
         var t = this.GetItem(7);
         this.EnableRedDot ? (this.Ovt(); this.l4e = this.Pe.GetRedDotName(); this.eBl = this.Pe.GetRedDotId(); this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, t, void 0; this.eBl) : t.SetUIActive(this.Pe.GetRedDotState())) : t.SetUIActive(!1)
     }
     Ovt()
     {
-
         var t;
         this.l4e && (t = this.GetItem(7), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t; this.eBl); this.eBl = 0; this.l4e = void 0)
     }
     SetPin(t)
     {
-
         this.GetItem(5)?.SetUIActive(t)
     }
     RefreshFunctional()
     {
-
         var t = this.Pe.GetLockState();
         i = this.GetTexture(2);
         i.SetChangeColor(t, i.changeColor);
@@ -86,30 +75,25 @@ this.kqe]]
     }
     g_f(t)
     {
-
         t = !t && this.Pe.GetLockState() ? LOCK_TEXT_ALPHA : NORMAL_TEXT_ALPHA;
         this.GetItem(8).SetAlpha(t)
     }
     EUt(t)
     {
-
         var i = t ? 1 : 0;
         this.GetExtendToggle(0)?.SetToggleState(i);
         this.g_f(t)
     }
     OnSelected(t)
     {
-
         this.EUt(!0)
     }
     OnDeselected(t)
     {
-
         this.EUt(!1)
     }
     GetKey(t, i)
     {
-
         return t.Id
     }
 }

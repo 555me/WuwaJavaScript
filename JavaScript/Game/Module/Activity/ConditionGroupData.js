@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ConditionGroupData = void 0;
 const UiPopViewData_1 = require("../../Ui/Define/UiPopViewData");
 class ConditionGroupData extends UiPopViewData_1.UiPopViewData
 {
-
     constructor(t, i, e; s = !1)
     {
-
         super();
         this.ConditionGroupId = t;
         this.DataList = i;
@@ -20,18 +17,15 @@ class ConditionGroupData extends UiPopViewData_1.UiPopViewData
         this.IsMultipleView = !1;
         this.u8a = (t, i) =>
         {
-
             var e = t.IsFinished ? 1 : 0;
             s = i.IsFinished ? 1 : 0;
             if (e != s) return e - s;
             var o = [];
             for (const r of [t.AccessType, i.AccessType])
             {
-
                 let t = 2;
                 switch (r)
                 {
-
                     case 7:
                         t = 0;
                         break;

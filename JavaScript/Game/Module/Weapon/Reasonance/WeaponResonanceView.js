@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponResonanceView = void 0;
@@ -27,10 +26,8 @@ WeaponController_1 = require("../WeaponController");
 SingleItemSelect_1 = require("./SingleItemSelect");
 class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.B1o = !1;
         this.p9t = void 0;
@@ -42,10 +39,8 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
         this.wHd = void 0;
         this.ZOo = (e, t) =>
         {
-
             var i;
             e === this.DOo && (this.N2i = UiSceneManager_1.UiSceneManager.GetWeaponObserver(); this.O2i = UiSceneManager_1.UiSceneManager.GetWeaponScabbardObserver(), WeaponController_1.WeaponController.PlayWeaponRenderingMaterial("WeaponResonanceUpMaterialController"; this.N2i; this.O2i); i = this.N2i.Model, UiModelUtil_1.UiModelUtil.PlayEffectAtRootComponent(i, "WeaponResonanceUpEffect"); this.RHd ? this.LHd() : this.zOo.ClearSelectData(); this.pmt(); i = {
-
                 WeaponIncId: e,
                 LastLevel: t
             }, UiManager_1.UiManager.OpenView("WeaponResonanceSuccessView", i))
@@ -53,22 +48,18 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
         this.LNt = () => ModelManager_1.ModelManager.WeaponModel.GetResonanceMaterialList(this.DOo);
         this.jOo = () =>
         {
-
             this.pmt()
         };
         this.eko = () =>
         {
-
             const i = this.PHd();
             if (i)
                 if (this.B1o)
                 {
-
                     var t = i.IncId;
                     if (t <= 0 && 0 === ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(i.ItemId)) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ResonanceItemNotEnough");
                     else
                     {
-
                         var n = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo);
                         let e = 21;
                         0 < t && (r = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(t); o = ModelManager_1.ModelManager.WeaponModel.IsWeaponHighLevel(r); r = ModelManager_1.ModelManager.WeaponModel.HasWeaponResonance(r), o && r ? e = 27 : r ? e = 25 : o && (e = 26));
@@ -80,10 +71,8 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
                         n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e);
                         n.SetTextArgs(o, t, r.toString()), n.FunctionMap.set(2, () =>
                         {
-
                             var e = [];
                             t = {
-
                                 w5n: i.IncId,
                                 m9n: 1,
                                 L8n: i.ItemId
@@ -98,12 +87,10 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIText]]
     }
     OnStart()
     {
-
         this.DOo = this.ExtraParams;
         1 === this.AHd().MaterialPlaceType && (this.RHd = !0);
         this.RHd ? (this.wHd = new MediumItemGrid_1.MediumItemGrid; this.wHd.Initialize(this.GetItem(5).GetOwner()); this.LHd()) : this.iko();
@@ -113,17 +100,14 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponResonanceSuccess; this.ZOo)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponResonanceSuccess; this.ZOo)
     }
     iko()
     {
-
         this.zOo = new SingleItemSelect_1.SingleItemSelect;
         this.zOo.Init(this.GetItem(5));
         this.zOo.SetUseWayId(28);
@@ -133,12 +117,10 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
     }
     oko()
     {
-
         this.SetItemIcon(this.GetTexture(7), ItemDefines_1.EItemId.Gold)
     }
     rko(e, t)
     {
-
         let i = 0;
         (this.RHd || this.zOo.GetCurrentSelectedData()) && (n = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo).GetWeaponConfig(); i = ModelManager_1.ModelManager.WeaponModel.GetResonanceNeedMoney(n.ResonId, e, t));
         var n = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold);
@@ -148,7 +130,6 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
     }
     pmt()
     {
-
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo);
         t = e.GetWeaponConfig();
         e = e.GetResonanceLevel();
@@ -157,53 +138,37 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
         let r = void 0;
         if (!i)
         {
-
             var i = this.tko();
             o = (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "WeaponResonanceLevelText", i); this.rko(e, i), ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(t, i));
             a = (r = [], CommonParamById_1.configCommonParamById.GetStringConfig("HighlightColor"));
             for (let t = 0; t < n.length; t++)
             {
-
                 var s = n[t];
                 h = o[t];
                 let e = void 0;
-                e = s === h ? s.toString() : StringUtils_1.StringUtils.Format("{
-
-                    0
-                } - > < color = #{
-
-                    1
-                } >
-                {
-
-                    2
-                } < /color>",s,a,h),r.push(e)
+                e = s === h ? s.toString() : StringUtils_1.StringUtils.Format("{0}-><color=#{1}>{2}</color>", s, a, h), r.push(e)
             }
         }
         r = r ?? n, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Desc, ...r)
     }
     OnBeforeShow()
     {
-
         ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(3);
-        this.izp();
+        this.p_0();
         this.Refresh()
     }
-    izp()
+    p_0()
     {
-
         var e;
         !this.RHd && this.zOo && (e = this.zOo.GetCurrentSelectedData()) && (0 < e.IncId ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e.IncId) || this.zOo.ClearSelectData() : ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(e.ItemId) <= 0 && this.zOo.ClearSelectData())
     }
     Refresh()
     {
-
         this.RefreshName();
         this.pmt()
     }
     RefreshName()
     {
-
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo);
         t = e.GetWeaponConfig();
         i = t.WeaponName;
@@ -215,7 +180,6 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
     }
     tko()
     {
-
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo);
         t = e.GetResonanceLevel();
         i = this.PHd();
@@ -223,11 +187,9 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
     }
     PHd()
     {
-
         var e;
         return this.RHd ?
         {
-
             ItemId: e = this.AHd().AlternativeConsume[0],
             IncId: 0,
             Count: ModelManager_1.ModelManager.InventoryModel?.GetCommonItemCount(e) ?? 0,
@@ -236,17 +198,14 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
     }
     AHd()
     {
-
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo);
         t = e.GetWeaponConfig();
         return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(t.ResonId; e.GetResonanceLevel())
     }
     LHd()
     {
-
         const e = this.PHd().ItemId;
         var t = {
-
             Type: 4,
             ItemConfigId: e
         };
@@ -257,7 +216,6 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase
         this.wHd.BindOnCanExecuteChange(() => !1);
         this.wHd.BindOnExtendToggleClicked(() =>
         {
-
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
         })
     }

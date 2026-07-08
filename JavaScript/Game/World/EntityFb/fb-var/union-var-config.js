@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVarConfig = exports.unionToUnionVarConfig = exports.UnionVarConfig = void 0;
@@ -18,10 +17,8 @@ var UnionVarConfig;
 
 function unionToUnionVarConfig(e, a)
 {
-
     switch (UnionVarConfig[e])
     {
-
         case "NONE":
             return;
         case "BooleanValue":
@@ -49,10 +46,8 @@ function unionToUnionVarConfig(e, a)
 
 function unionListToUnionVarConfig(e, a, u)
 {
-
     switch (UnionVarConfig[e])
     {
-
         case "NONE":
             return;
         case "BooleanValue":
@@ -78,7 +73,6 @@ function unionListToUnionVarConfig(e, a, u)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BooleanValue = 1] = "BooleanValue";
     e[e.IntValue = 2] = "IntValue";

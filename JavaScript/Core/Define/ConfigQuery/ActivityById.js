@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configActivityById = void 0;
@@ -20,47 +19,31 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configActivityById.Init");
 getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configActivityById.GetConfig");
 CONFIG_STAT_PREFIX = "configActivityById.GetConfig(";
 exports.configActivityById = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfig: (i; t = !0) =>
     {
-
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var o = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${
-
-i
-})`);
+        var o = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${i})`);
         n = (o?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (n)
         {
-
             if (t)
             {
-
-                var e = KEY_PREFIX + `#${
-
-i
-})`;
+                var e = KEY_PREFIX + `#${i})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(e);
                 if (C) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", i]))
             {
-
                 e = void 0;
                 if ([n, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", i]), n)
                 {
-
                     const C = Activity_1.Activity.getRootAsActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return t && (n = KEY_PREFIX + `#${
-
-i
-})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                    return t && (n = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

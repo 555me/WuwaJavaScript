@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BehaviorNodeBase = void 0;
@@ -12,10 +11,8 @@ LevelGeneralContextDefine_1 = require("../../../LevelGamePlay/LevelGeneralContex
 BehaviorTreeTagComponent_1 = require("../BaseBehaviorTree/BehaviorTreeTagComponent");
 class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer
 {
-
     constructor(e)
     {
-
         super();
         this.BtType = void 0;
         this.Context = void 0;
@@ -36,47 +33,38 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
     }
     get TrackTextRule()
     {
-
         return this.TrackTextRuleInner
     }
     get TreeIncId()
     {
-
         return this.InnerTreeIncId
     }
     get TreeConfigId()
     {
-
         return this.InnerTreeConfigId
     }
     get NodeId()
     {
-
         return this.InnerNodeId
     }
     get Status()
     {
-
         return this.InnerStatus
     }
     get IsProcessing()
     {
-
         return this.Status === Protocol_1.Aki.Protocol.BNs._5n || this.Status === Protocol_1.Aki.Protocol.BNs.Proto_Completing
     }
     get IsSuccess()
     {
-
         return this.Status === Protocol_1.Aki.Protocol.BNs.Proto_CompletedSuccess
     }
     get IsFailure()
     {
-
         return this.Status === Protocol_1.Aki.Protocol.BNs.Proto_CompletedFailed || this.Status === Protocol_1.Aki.Protocol.BNs.Proto_Destroy
     }
     Init(e, t, s, i, o)
     {
-
         this.Blackboard = e;
         this.InnerTreeIncId = e.TreeIncId;
         this.InnerTreeConfigId = e.TreeConfigId;
@@ -87,7 +75,6 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
     }
     Destroy()
     {
-
         this.OnDestroy();
         this.Context?.Release();
         this.Context = void 0;
@@ -97,14 +84,11 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
     }
     UpdateStatus(e, t)
     {
-
         var s = this.InnerStatus;
         if (this.InnerStatus = t, s !== this.InnerStatus)
         {
-
             switch (this.InnerStatus)
             {
-
                 case Protocol_1.Aki.Protocol.BNs._5n:
                     this.OnNodeActive();
                     break;
@@ -117,7 +101,6 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
             }
             switch (e)
             {
-
                 case 0:
                 case 1:
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.Context, s; this.InnerStatus, e), EventSystem_1.EventSystem.EmitWithTarget(this.Blackboard, EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.Context, s; this.InnerStatus, e)
@@ -126,29 +109,24 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
     }
     UpdateProgress(e)
     {
-
         e && this.OnUpdateProgress(e = e) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeNodeProgressChange; this.Context, e), EventSystem_1.EventSystem.EmitWithTarget(this.Blackboard, EventDefine_1.EEventName.OnLogicTreeNodeProgressChange; this.Context, e))
     }
     OnUpdateProgress(e)
     {
-
         return !1
     }
     GetProgress()
     {
-
         return ""
     }
     GetProgressMax()
     {
-
         return ""
     }
     GetCustomTrackText(e)
     {}
     OnCreate(e)
     {
-
         return !0
     }
     OnNodeActive()
@@ -157,7 +135,6 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
     {}
     OnDestroy()
     {
-
         this.IsProcessing && this.UpdateStatus(2, Protocol_1.Aki.Protocol.BNs.Proto_Destroy)
     }
 }

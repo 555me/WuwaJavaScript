@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UNSCANNED_ALPHA = exports.SCANNED_ALPHA = void 0;

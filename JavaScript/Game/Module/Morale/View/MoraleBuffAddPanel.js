@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleBuffAddPanel = void 0;
@@ -14,10 +13,8 @@ MoraleBuffAddAreaItem_1 = require("./MoraleBuffAddAreaItem");
 MoraleBuffAddItem_1 = require("./MoraleBuffAddItem");
 class MoraleBuffAddPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.ItemLayout = void 0;
@@ -25,7 +22,6 @@ class MoraleBuffAddPanel extends UiPanelBase_1.UiPanelBase
         this.CloseCallback = void 0;
         this.Qll = () =>
         {
-
             this.SetActive(!1);
             this.CloseCallback?.()
         };
@@ -34,19 +30,16 @@ class MoraleBuffAddPanel extends UiPanelBase_1.UiPanelBase
     }
     async Init(e)
     {
-
         await this.CreateByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UILayoutBase], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UILayoutBase], [7, UE.UIItem], [8, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.Qll]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(1);
         t = this.GetItem(2).GetOwner();
@@ -56,17 +49,14 @@ this.Qll]]
     }
     OnBeforeShow()
     {
-
         this.UpdateData()
     }
     OnBeforeDestroy()
     {
-
         this.GetActive() && this.CloseCallback?.()
     }
     UpdateData()
     {
-
         this.UpdateTitle();
         this.UpdateLvAddDesc();
         this.UpdateList();
@@ -74,25 +64,21 @@ this.Qll]]
     }
     UpdateTitle()
     {
-
         this.GetText(4)?.ShowTextNew("Morale_title_22");
         this.GetText(8)?.ShowTextNew("Morale_title_38")
     }
     UpdateList()
     {
-
         var e = ModelManager_1.ModelManager.MoraleModel.GetAllRoleAttrAddList();
         this.ItemLayout.RefreshByData(e)
     }
     UpdateAreaList()
     {
-
         var e = ModelManager_1.ModelManager.MoraleModel.AreaDataList;
         this.AreaBuffLayout.RefreshByData(e)
     }
     UpdateLvAddDesc()
     {
-
         var e = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevel();
         e = ConfigManager_1.ConfigManager.MoraleBattleConfig?.GetExpConfig(e);
         e && this.GetText(5).ShowTextNew(e.LvAddDesc)

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSkinTrialSubView = void 0;
@@ -28,10 +27,8 @@ ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA"
 RoleSkinTrialController_1 = require("./RoleSkinTrialController");
 class RoleSkinTrialSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.M7l = 0;
         this.tFe = void 0;
@@ -43,23 +40,19 @@ class RoleSkinTrialSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = void 0;
         this.oFe = i =>
         {
-
             i === this.ActivityBaseData.Id && this.jqe(this.M7l)
         };
         this.W2e = () =>
         {
-
             return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
         };
         this.nFe = () =>
         {
-
             var i = new RoleItem;
             return i.ToggleCallBack = this.pqe, i
         };
         this.pqe = i =>
         {
-
             this.M7l = i.Index;
             this.E7l(this.M7l);
             this.v4e();
@@ -67,19 +60,16 @@ class RoleSkinTrialSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.hFe = () =>
         {
-
             var i, t;
             RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : (i = this.$8i.GetSelectIdByIndex(this.M7l); t = this.$8i.GetInstanceIdById(i), RoleSkinTrialController_1.RoleSkinTrialController.EnterRoleTrialDungeonDirectly(t; this.$8i.Id, i))
         };
         this.aFe = () =>
         {
-
             var i = this.$8i.GetSelectIdByIndex(this.M7l);
             RoleSkinTrialController_1.RoleSkinTrialController.RequestRoleSkinTrailInstanceReward(this.$8i.Id, i)
         };
         this.zxl = () =>
         {
-
             var i = this.$8i.GetSelectIdByIndex(this.M7l);
             i = this.$8i.GetAccessIdById(i);
             SkipTaskManager_1.SkipTaskManager.RunByConfigId(i)
@@ -87,7 +77,6 @@ class RoleSkinTrialSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UITexture], [10, UE.UITexture], [11, UE.UITexture], [12, UE.UITexture], [13, UE.UITexture], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIText], [17, UE.SpineSkeletonAnimationComponent], [18, UE.UIItem], [19, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.aFe], [14;
@@ -95,7 +84,6 @@ this.zxl]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = this.GetItem(2);
         i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()); this.GetItem(3));
         i = (this.DNe = new ActivityDescriptionTypeB_1.ActivityDescriptionTypeB, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()); this.GetItem(4));
@@ -109,17 +97,14 @@ this.zxl]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.oFe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.oFe)
     }
     OnRefreshView()
     {
-
         this.$8i = this.ActivityBaseData;
         this.M7l = 0;
         this.E7l(this.M7l);
@@ -130,7 +115,6 @@ this.zxl]]
     }
     E7l(i)
     {
-
         this.jqe(i);
         this.b7l(i);
         this.Wbe(i);
@@ -140,7 +124,6 @@ this.zxl]]
     }
     I7l()
     {
-
         var i = this.ActivityBaseData.LocalConfig;
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
@@ -149,13 +132,11 @@ this.zxl]]
     }
     gxl()
     {
-
         var [i, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.ActivityBaseData);
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
     b7l(i)
     {
-
         i = this.$8i.GetSelectIdByIndex(i);
         let t = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(i).Introduction;
         StringUtils_1.StringUtils.IsEmpty(t) && (t = this.ActivityBaseData.LocalConfig.Desc);
@@ -164,12 +145,10 @@ this.zxl]]
     }
     OnTimer(i)
     {
-
         this.gxl()
     }
     jqe(i)
     {
-
         var i = this.$8i.GetSelectIdByIndex(i);
         t = this.$8i?.GetRewardDataById(i);
         i = (this.UNe.SetItemLayoutVisible(void 0 !== t && 0 < t.length); this.$8i.GetRewardStateById(i));
@@ -180,7 +159,6 @@ this.zxl]]
     }
     h$a(i)
     {
-
         i = this.$8i.GetSelectIdByIndex(i);
         i = this.$8i.GetRoleSkinTrialUiConfigById(i);
         this.GetTexture(9).SetColor(UE.Color.FromHex(i?.Color1 ?? ""));
@@ -191,12 +169,10 @@ this.zxl]]
     }
     v4e()
     {
-
         var t = this.$8i.GetRoleList();
         e = [];
         for (let i = 0; i < t.length; i++)
         {
-
             var s = t[i];
             r = new RoleItemData;
             r.RoleId = s;
@@ -208,7 +184,6 @@ this.zxl]]
     }
     Wbe(i)
     {
-
         i = this.$8i.GetSelectIdByIndex(i);
         i = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(i).PreviewSkinId;
         i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i);
@@ -216,7 +191,6 @@ this.zxl]]
     }
     async RAr(i)
     {
-
         var i = this.$8i.GetSelectIdByIndex(i);
         i = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(i).PreviewSkinId;
         i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i);
@@ -228,12 +202,10 @@ this.zxl]]
     }
     sFe()
     {
-
         "Switch" === this.iFe.GetCurrentSequence() ? this.iFe.ReplaySequenceByKey("Switch") : this.iFe.PlayLevelSequenceByName("Switch", !1)
     }
     L7l(i)
     {
-
         var t;
         i = this.$8i.GetSelectIdByIndex(i);
         i = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(i);
@@ -242,12 +214,10 @@ this.zxl]]
     }
     OnBeforeDestroy()
     {
-
         this.iFe?.Clear()
     }
     T7l()
     {
-
         var i = 1 < this.$8i.GetRoleList().length;
         this.GetHorizontalLayout(1).RootUIComp.SetUIActive(i);
         this.GetItem(18).SetUIActive(i)
@@ -256,10 +226,8 @@ this.zxl]]
 exports.RoleSkinTrialSubView = RoleSkinTrialSubView;
 class RoleItemData
 {
-
     constructor()
     {
-
         this.RoleId = 0;
         this.ActivityId = 0;
         this.Index = 0;
@@ -268,10 +236,8 @@ class RoleItemData
 }
 class RoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RoleId = 0;
         this.Pe = void 0;
@@ -280,37 +246,31 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract
         this.ToggleCallBack = void 0;
         this.oFe = i =>
         {
-
             i === this.Pe?.ActivityId && this.RefreshRedDot(this.Pe)
         };
         this.uFe = () => !this.CanToggleExecuteChange || this.CanToggleExecuteChange(this.RoleId);
         this.cFe = () =>
         {
-
             this.ToggleCallBack && this.ToggleCallBack(this.Pe)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UITexture]];
         this.BtnBindInfo = [[0;
 this.cFe]]
     }
     OnStart()
     {
-
         this.Toggle = this.GetExtendToggle(0);
         this.Toggle && (this.Toggle.CanExecuteChange.Unbind(); this.Toggle.CanExecuteChange.Bind(this.uFe)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.oFe)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.oFe)
     }
     Refresh(i)
     {
-
         this.RoleId = i.RoleId;
         this.Pe = i;
         this.lyl(this.RoleId);
@@ -320,18 +280,15 @@ this.cFe]]
     }
     Oqe(i)
     {
-
         this.GetExtendToggle(0).SetToggleState(i ? 1 : 0)
     }
     lyl(i)
     {
-
         i = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(i);
         i.RoleIcon && (this.SetTextureShowUntilLoaded(i.RoleIcon; this.GetTexture(3)); this.SetTextureShowUntilLoaded(i.RoleIcon; this.GetTexture(5)))
     }
     mFe(i)
     {
-
         var i = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(i);
         i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.TrialRoleId).GetRoleConfig().QualityId;
         t = this.GetSprite(1);
@@ -340,7 +297,6 @@ this.cFe]]
     }
     RefreshRedDot(i)
     {
-
         var t = i.ActivityId;
         t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t);
         i = t.GetSelectIdByIndex(i.Index);

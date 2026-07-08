@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionChangeEntityPrefabPerformance = exports.unionToUnionChangeEntityPrefabPerformance = exports.UnionChangeEntityPrefabPerformance = void 0;
@@ -11,10 +10,8 @@ var UnionChangeEntityPrefabPerformance;
 
 function unionToUnionChangeEntityPrefabPerformance(e, n)
 {
-
     switch (UnionChangeEntityPrefabPerformance[e])
     {
-
         case "NONE":
             return;
         case "ChangeSelfEntityPrefabPerformance":
@@ -28,10 +25,8 @@ function unionToUnionChangeEntityPrefabPerformance(e, n)
 
 function unionListToUnionChangeEntityPrefabPerformance(e, n, r)
 {
-
     switch (UnionChangeEntityPrefabPerformance[e])
     {
-
         case "NONE":
             return;
         case "ChangeSelfEntityPrefabPerformance":
@@ -43,7 +38,6 @@ function unionListToUnionChangeEntityPrefabPerformance(e, n, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ChangeSelfEntityPrefabPerformance = 1] = "ChangeSelfEntityPrefabPerformance";
     e[e.ChangeTargetEntityPrefabPerformance = 2] = "ChangeTargetEntityPrefabPerformance"

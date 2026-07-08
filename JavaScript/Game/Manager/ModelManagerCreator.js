@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ModelManagerCreator = void 0;
@@ -11,6 +10,7 @@ AiModel_1 = require("../AI/Common/AiModel");
 AiStateMachineModel_1 = require("../AI/StateMachine/AiStateMachineModel");
 TestModuleBridge_1 = require("../Bridge/TestModuleBridge");
 CameraModel_1 = require("../Camera/CameraModel");
+CapabilityModel_1 = require("../Capability/CapabilityModel");
 InputModel_1 = require("../Input/InputModel");
 KuroSdkModel_1 = require("../KuroSdk/KuroSdkModel");
 LevelFlowModel_1 = require("../LevelFlow/LevelFlowModel");
@@ -20,11 +20,13 @@ CipherModel_1 = require("../LevelGamePlay/Cipher/CipherModel");
 GameSplineModel_1 = require("../LevelGamePlay/Common/GameSplineModel");
 LevelPrefabConfigModel_1 = require("../LevelGamePlay/Common/LevelPrefabConfigModel");
 DigitalScreenModel_1 = require("../LevelGamePlay/DigitalScreen/DigitalScreenModel");
+DollGrabModel_1 = require("../LevelGamePlay/DollGrabMachine/DollGrabModel");
 FindSunSpiritModel_1 = require("../LevelGamePlay/FindSunSprite/FindSunSpiritModel");
 FishingQteModel_1 = require("../LevelGamePlay/FishingQte/FishingQteModel");
 GongduolaSummonModel_1 = require("../LevelGamePlay/GongduolaSummon/GongduolaSummonModel");
 GravityFlipModel_1 = require("../LevelGamePlay/GravityFlip/GravityFlipModel");
 ItemInspectModel_1 = require("../LevelGamePlay/ItemInspect/ItemInspectModel");
+LevelEffectModel_1 = require("../LevelGamePlay/LevelEffect/LevelEffectModel");
 LevelGamePlayModel_1 = require("../LevelGamePlay/LevelGamePlayModel");
 LevelGeneralModel_1 = require("../LevelGamePlay/LevelGeneralModel");
 LifePointModel_1 = require("../LevelGamePlay/LifePoint/LifePointModel");
@@ -33,12 +35,14 @@ ProjectorModel_1 = require("../LevelGamePlay/ProjectorPuzzle/ProjectorModel");
 ResetPlayerModel_1 = require("../LevelGamePlay/ResetPlayer/ResetPlayerModel");
 SeekTraceModel_1 = require("../LevelGamePlay/SeekTrace/SeekTraceModel");
 SignalDeviceModel_1 = require("../LevelGamePlay/SignalDeviceControl/SignalDeviceModel");
+SplineConstrainedDragModel_1 = require("../LevelGamePlay/SplineConstrainedDrag/SplineConstrainedDragModel");
 StaticSceneModel_1 = require("../LevelGamePlay/StaticScene/StaticSceneModel");
 SundialControlModel_1 = require("../LevelGamePlay/SundialControl/SundialControlModel");
 SunSpiritModel_1 = require("../LevelGamePlay/SunSpirit/SunSpiritModel");
 TimeTrackControlModel_1 = require("../LevelGamePlay/TimeTrackControl/TimeTrackControlModel");
 TuningStandModel_1 = require("../LevelGamePlay/TuningStand/TuningStandModel");
 TurntableControlModel_1 = require("../LevelGamePlay/TurntableControl/TurntableControlModel");
+WriteLetterModel_1 = require("../LevelGamePlay/WriteLetter/WriteLetterModel");
 FormationAttributeModel_1 = require("../Module/Abilities/FormationAttributeModel");
 FormationDataModel_1 = require("../Module/Abilities/FormationDataModel");
 AchievementModel_1 = require("../Module/Achievement/AchievementModel");
@@ -49,7 +53,9 @@ BossRushModel_1 = require("../Module/Activity/ActivityContent/BossRush/BossRushM
 ChessModel_1 = require("../Module/Activity/ActivityContent/ChessGameplay/ChessModel");
 CommonH5Model_1 = require("../Module/Activity/ActivityContent/CommonH5/CommonH5Model");
 ActivityDirectTrainModel_1 = require("../Module/Activity/ActivityContent/DirectTrain/ActivityDirectTrainModel");
+DirectTrainModel_1 = require("../Module/Activity/ActivityContent/DirectTrain/MainActivity/DirectTrainModel");
 DropCatchModel_1 = require("../Module/Activity/ActivityContent/DropCatch/DropCatchModel");
+FightPhotoModel_1 = require("../Module/Activity/ActivityContent/FightPhoto/FightPhotoModel");
 DockyardModel_1 = require("../Module/Activity/ActivityContent/Fishing/Dockyard/DockyardModel");
 FishingModel_1 = require("../Module/Activity/ActivityContent/Fishing/FishingModel");
 FishingQuestModel_1 = require("../Module/Activity/ActivityContent/Fishing/FishingQuest/FishingQuestModel");
@@ -66,6 +72,7 @@ MotorParkourMapModel_1 = require("../Module/Activity/ActivityContent/MotorParkou
 MowingRiskModel_1 = require("../Module/Activity/ActivityContent/MowingRisk/Model/MowingRiskModel");
 MowingTowerModel_1 = require("../Module/Activity/ActivityContent/MowingTower/MowingTowerModel");
 MultiMotorModel_1 = require("../Module/Activity/ActivityContent/MultiMotor/MultiMotorModel");
+NewbieMainModel_1 = require("../Module/Activity/ActivityContent/NewbieMain/NewbieMainModel");
 PinballModel_1 = require("../Module/Activity/ActivityContent/Pinball/PinballModel");
 ActivityPreWarmModel_1 = require("../Module/Activity/ActivityContent/PreWarm/ActivityPreWarmModel");
 ActivityRegressModel_1 = require("../Module/Activity/ActivityContent/Regress/ActivityRegressModel");
@@ -82,6 +89,7 @@ DrinksModel_1 = require("../Module/ActivityGamePlay/Drinks/DrinksModel");
 FurnitureModel_1 = require("../Module/ActivityGamePlay/Furniture/FurnitureModel");
 GuessJokerGamePlayModel_1 = require("../Module/ActivityGamePlay/GuessJokerCard/GuessJokerGamePlayModel");
 RhythmGameModel_1 = require("../Module/ActivityGamePlay/RhythmGame/RhythmGameModel");
+ActivityRecommendModel_1 = require("../Module/ActivityRecommend/ActivityRecommendModel");
 AdventureGuideModel_1 = require("../Module/AdventureGuide/AdventureGuideModel");
 AdviceModel_1 = require("../Module/Advice/AdviceModel");
 AiWeaponModel_1 = require("../Module/AiInteraction/AiWeapon/AiWeaponModel");
@@ -189,6 +197,7 @@ MechanismTimelineModel_1 = require("../Module/MechanismTimeline/MechanismTimelin
 MenuModel_1 = require("../Module/Menu/MenuModel");
 MingSuModel_1 = require("../Module/MingSu/MingSuModel");
 PreDownloadModel_1 = require("../Module/MobilePredownload/PreDownloadModel");
+MonsterGroupEcologyModel_1 = require("../Module/MonsterGroup/MonsterGroupEcologyModel");
 MonsterGroupPatrolModel_1 = require("../Module/MonsterGroup/MonsterGroupPatrolModel");
 MoraleModel_1 = require("../Module/Morale/MoraleModel");
 MotionModel_1 = require("../Module/Motion/MotionModel");
@@ -228,6 +237,7 @@ SequenceModel_1 = require("../Module/Plot/Sequence/SequenceModel");
 PowerModel_1 = require("../Module/Power/PowerModel");
 BattleQteModel_1 = require("../Module/Qte/BattleQte/BattleQteModel");
 CommonQteModel_1 = require("../Module/Qte/CommonQte/CommonQteModel");
+QuestMultiLineModel_1 = require("../Module/QuestMultiLine/QuestMultiLineModel");
 DailyTaskModel_1 = require("../Module/QuestNew/Model/DailyTaskModel");
 QuestModel_1 = require("../Module/QuestNew/Model/QuestModel");
 QuestResourceModel_1 = require("../Module/QuestResource/Model/QuestResourceModel");
@@ -237,6 +247,7 @@ QuickHackModel_1 = require("../Module/QuickHack/QuickHackModel");
 QtaModel_1 = require("../Module/QuickTimeAction/QtaModel");
 RacingBetsModel_1 = require("../Module/RacingBets/RacingBetsModel");
 RandomPlotModel_1 = require("../Module/RandomPlot/RandomPlotModel");
+RecallQuestModel_1 = require("../Module/RecallQuest/Model/RecallQuestModel");
 RechargeModel_1 = require("../Module/Recharge/RechargeModel");
 RecommendQualityModel_1 = require("../Module/RecommendQuality/RecommendQualityModel");
 ReConnectModel_1 = require("../Module/ReConnect/ReConnectModel");
@@ -257,6 +268,7 @@ SceneBattleInteractModel_1 = require("../Module/SceneBattleInteract/SceneBattleI
 SceneTeamModel_1 = require("../Module/SceneTeam/SceneTeamModel");
 ScoreModel_1 = require("../Module/Score/ScoreModel");
 SeamlessTravelModel_1 = require("../Module/SeamlessTravel/SeamlessTravelModel");
+SheriffModel_1 = require("../Module/Sheriff/SheriffModel");
 ShipTogetherModel_1 = require("../Module/Ship/ShipTogetherModel");
 ShipTowerModel_1 = require("../Module/ShipTower/ShipTowerModel");
 ShopModel_1 = require("../Module/Shop/ShopModel");
@@ -300,6 +312,8 @@ WeeklyRogueModel_1 = require("../Module/WeeklyRogue/WeeklyRogueModel");
 WorldLevelModel_1 = require("../Module/WorldLevel/WorldLevelModel");
 RegionalTerminalModel_1 = require("../Module/WorldMap/RegionalTerminal/RegionalTerminalModel");
 WorldMapModel_1 = require("../Module/WorldMap/WorldMapModel");
+WuWaGoModel_1 = require("../Module/WuwaGo/Model/WuWaGoModel");
+SeasonModel_1 = require("../Module/Season/SeasonModel");
 WuYinAreaModel_1 = require("../Module/WuYinArea/WuYinAreaModel");
 BulletModel_1 = require("../NewWorld/Bullet/Model/BulletModel");
 CharacterModel_1 = require("../NewWorld/Character/CharacterModel");
@@ -341,10 +355,8 @@ WorldModel_1 = require("../World/Model/WorldModel");
 ModelManager_1 = require("./ModelManager");
 class ModelManagerCreator
 {
-
     static Init()
     {
-
         return ModelManager_1.ModelManager.PlatformModel = new PlatformModel_1.PlatformModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.PlatformModel);
         ModelManager_1.ModelManager.RedDotModel = new RedDotModel_1.RedDotModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.RedDotModel);
         ModelManager_1.ModelManager.InputModel = new InputModel_1.InputModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.InputModel);
@@ -388,6 +400,7 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel = new InstanceDungeonEntranceModel_1.InstanceDungeonEntranceModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.InstanceDungeonEntranceModel);
         ModelManager_1.ModelManager.RoleModel = new RoleModel_1.RoleModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.RoleModel);
         ModelManager_1.ModelManager.QuestNewModel = new QuestModel_1.QuestNewModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.QuestNewModel);
+        ModelManager_1.ModelManager.RecallQuestModel = new RecallQuestModel_1.RecallQuestModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.RecallQuestModel);
         ModelManager_1.ModelManager.QuestResourceModel = new QuestResourceModel_1.QuestResourceModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.QuestResourceModel);
         ModelManager_1.ModelManager.ResourceManagerModel = new ResourceManagerModel_1.ResourceManagerModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ResourceManagerModel);
         ModelManager_1.ModelManager.ItemHintModel = new ItemHintModel_1.ItemHintModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ItemHintModel);
@@ -422,11 +435,13 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.MarqueeModel = new MarqueeModel_1.MarqueeModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MarqueeModel);
         ModelManager_1.ModelManager.ShootTargetModel = new ShootTargetModel_1.ShootTargetModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ShootTargetModel);
         ModelManager_1.ModelManager.SequenceModel = new SequenceModel_1.SequenceModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.SequenceModel);
+        ModelManager_1.ModelManager.SplineConstrainedDragModel = new SplineConstrainedDragModel_1.SplineConstrainedDragModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.SplineConstrainedDragModel);
         ModelManager_1.ModelManager.TriggerVolumeModel = new TriggerVolumeModel_1.TriggerVolumeModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.TriggerVolumeModel);
         ModelManager_1.ModelManager.SceneInteractionModel = new SceneInteractionModel_1.SceneInteractionModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.SceneInteractionModel);
         ModelManager_1.ModelManager.MenuModel = new MenuModel_1.MenuModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MenuModel);
         ModelManager_1.ModelManager.GenericPromptModel = new GenericPromptModel_1.GenericPromptModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.GenericPromptModel);
         ModelManager_1.ModelManager.InteractionModel = new InteractionModel_1.InteractionModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.InteractionModel);
+        ModelManager_1.ModelManager.LevelEffectModel = new LevelEffectModel_1.LevelEffectModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.LevelEffectModel);
         ModelManager_1.ModelManager.LevelGamePlayModel = new LevelGamePlayModel_1.LevelGamePlayModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.LevelGamePlayModel);
         ModelManager_1.ModelManager.TrackModel = new TrackModel_1.TrackModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.TrackModel);
         ModelManager_1.ModelManager.FormationAttributeModel = new FormationAttributeModel_1.FormationAttributeModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FormationAttributeModel);
@@ -551,6 +566,7 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.SolarSpeedModel = new SolarSpeedModel_1.SolarSpeedModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.SolarSpeedModel);
         ModelManager_1.ModelManager.AlertMarkModel = new AlertMarksModel_1.AlertMarkModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.AlertMarkModel);
         ModelManager_1.ModelManager.ActivityRegressModel = new ActivityRegressModel_1.ActivityRegressModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ActivityRegressModel);
+        ModelManager_1.ModelManager.ActivityRecommendModel = new ActivityRecommendModel_1.ActivityRecommendModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ActivityRecommendModel);
         ModelManager_1.ModelManager.ActivityScratchTicketModel = new ActivityScratchTicketModel_1.ActivityScratchTicketModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ActivityScratchTicketModel);
         ModelManager_1.ModelManager.RacingBetsModel = new RacingBetsModel_1.RacingBetsModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.RacingBetsModel);
         ModelManager_1.ModelManager.ConnectGamePlayModel = new ConnectGamePlayModel_1.ConnectGamePlayModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ConnectGamePlayModel);
@@ -563,6 +579,7 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.MowingTowerModel = new MowingTowerModel_1.MowingTowerModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MowingTowerModel);
         ModelManager_1.ModelManager.VehicleModel = new VehicleModel_1.VehicleModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.VehicleModel);
         ModelManager_1.ModelManager.MonsterGroupPatrolModel = new MonsterGroupPatrolModel_1.MonsterGroupPatrolModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MonsterGroupPatrolModel);
+        ModelManager_1.ModelManager.MonsterGroupEcologyModel = new MonsterGroupEcologyModel_1.MonsterGroupEcologyModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MonsterGroupEcologyModel);
         ModelManager_1.ModelManager.AlertAreaModel = new AlertAreaModel_1.AlertAreaModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.AlertAreaModel);
         ModelManager_1.ModelManager.BigStuffedDollModel = new BigStuffedDollModel_1.BigStuffedDollModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.BigStuffedDollModel);
         ModelManager_1.ModelManager.RoleSkinModel = new RoleSkinModel_1.RoleSkinModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.RoleSkinModel);
@@ -571,6 +588,8 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.FishingModel = new FishingModel_1.FishingModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FishingModel);
         ModelManager_1.ModelManager.DockyardModel = new DockyardModel_1.DockyardModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.DockyardModel);
         ModelManager_1.ModelManager.ActivityDirectTrainModel = new ActivityDirectTrainModel_1.ActivityDirectTrainModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ActivityDirectTrainModel);
+        ModelManager_1.ModelManager.DirectTrainModel = new DirectTrainModel_1.DirectTrainModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.DirectTrainModel);
+        ModelManager_1.ModelManager.NewbieMainModel = new NewbieMainModel_1.NewbieMainModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.NewbieMainModel);
         ModelManager_1.ModelManager.ShipTogetherModel = new ShipTogetherModel_1.ShipTogetherModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ShipTogetherModel);
         ModelManager_1.ModelManager.TreasureHuntModel = new TreasureHuntModel_1.TreasureHuntModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.TreasureHuntModel);
         ModelManager_1.ModelManager.FishingQteModel = new FishingQteModel_1.FishingQteModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FishingQteModel);
@@ -677,15 +696,21 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.RoleDevelopModel = new RoleDevelopModel_1.RoleDevelopModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.RoleDevelopModel);
         ModelManager_1.ModelManager.QuickHackModel = new QuickHackModel_1.QuickHackModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.QuickHackModel);
         ModelManager_1.ModelManager.MoonTogetherModel = new MoonTogetherModel_1.MoonTogetherModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MoonTogetherModel);
-        ModelManager_1.ModelManager.MultiMotorModel = new MultiMotorModel_1.MultiMotorModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MultiMotorModel), ModelManager_1.ModelManager.Init(), Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e =>
+        ModelManager_1.ModelManager.MultiMotorModel = new MultiMotorModel_1.MultiMotorModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.MultiMotorModel);
+        ModelManager_1.ModelManager.SheriffModel = new SheriffModel_1.SheriffModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.SheriffModel);
+        ModelManager_1.ModelManager.CapabilityModel = new CapabilityModel_1.CapabilityModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.CapabilityModel);
+        ModelManager_1.ModelManager.WuWaGoModel = new WuWaGoModel_1.WuWaGoModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.WuWaGoModel);
+        ModelManager_1.ModelManager.SeasonModel = new SeasonModel_1.SeasonModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.SeasonModel);
+        ModelManager_1.ModelManager.QuestMultiLineModel = new QuestMultiLineModel_1.QuestMultiLineModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.QuestMultiLineModel);
+        ModelManager_1.ModelManager.DollGrabModel = new DollGrabModel_1.DollGrabModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.DollGrabModel);
+        ModelManager_1.ModelManager.WriteLetterModel = new WriteLetterModel_1.WriteLetterModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.WriteLetterModel);
+        ModelManager_1.ModelManager.FightPhotoModel = new FightPhotoModel_1.FightPhotoModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FightPhotoModel), ModelManager_1.ModelManager.Init(), Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e =>
         {
-
             e && e.KuroDemoInteractModel && (ModelManager_1.ModelManager.KuroDemoInteractModel = new e.KuroDemoInteractModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.KuroDemoInteractModel), ModelManager_1.ModelManager.KuroDemoInteractModel.Init())
         }), !0
     }
     static Clear()
     {
-
         return ModelManager_1.ModelManager.Clear();
         ModelManager_1.ModelManager.CharacterModel = void 0;
         ModelManager_1.ModelManager.CreatureModel = void 0;
@@ -805,6 +830,7 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.NewFlagModel = void 0;
         ModelManager_1.ModelManager.WaitEntityTaskModel = void 0;
         ModelManager_1.ModelManager.QuestNewModel = void 0;
+        ModelManager_1.ModelManager.RecallQuestModel = void 0;
         ModelManager_1.ModelManager.QuestResourceModel = void 0;
         ModelManager_1.ModelManager.ResourceManagerModel = void 0;
         ModelManager_1.ModelManager.ComboTeachingModel = void 0;
@@ -848,11 +874,15 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.TowerDefenseModel = void 0;
         ModelManager_1.ModelManager.AlertMarkModel = void 0;
         ModelManager_1.ModelManager.ActivityRegressModel = void 0;
+        ModelManager_1.ModelManager.ActivityRecommendModel = void 0;
         ModelManager_1.ModelManager.ScreenEffectModel = void 0;
         ModelManager_1.ModelManager.WeaponSkinModel = void 0;
         ModelManager_1.ModelManager.MonsterGroupPatrolModel = void 0;
+        ModelManager_1.ModelManager.MonsterGroupEcologyModel = void 0;
         ModelManager_1.ModelManager.LevelPlayReportModel = void 0;
         ModelManager_1.ModelManager.ActivityDirectTrainModel = void 0;
+        ModelManager_1.ModelManager.DirectTrainModel = void 0;
+        ModelManager_1.ModelManager.NewbieMainModel = void 0;
         ModelManager_1.ModelManager.VisionRecommendModel = void 0;
         ModelManager_1.ModelManager.FishingQteModel = void 0;
         ModelManager_1.ModelManager.ShipTowerModel = void 0;
@@ -902,7 +932,13 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.DropCatchModel = void 0;
         ModelManager_1.ModelManager.RoleDevelopModel = void 0;
         ModelManager_1.ModelManager.QuickHackModel = void 0;
-        ModelManager_1.ModelManager.MoonTogetherModel = void 0, !(ModelManager_1.ModelManager.MultiMotorModel = void 0)
+        ModelManager_1.ModelManager.MoonTogetherModel = void 0;
+        ModelManager_1.ModelManager.MultiMotorModel = void 0;
+        ModelManager_1.ModelManager.SheriffModel = void 0;
+        ModelManager_1.ModelManager.CapabilityModel = void 0;
+        ModelManager_1.ModelManager.WuWaGoModel = void 0;
+        ModelManager_1.ModelManager.SeasonModel = void 0;
+        ModelManager_1.ModelManager.QuestMultiLineModel = void 0, !(ModelManager_1.ModelManager.WriteLetterModel = void 0)
     }
 }
 exports.ModelManagerCreator = ModelManagerCreator;

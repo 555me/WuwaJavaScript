@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonGuideController = void 0;
@@ -15,40 +14,32 @@ GuideController_1 = require("../Guide/GuideController");
 JoinTeamController_1 = require("../JoinTeam/JoinTeamController");
 class InstanceDungeonGuideController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return this.mSe(), !0
     }
     static OnClear()
     {
-
         return this.dSe(), !0
     }
     static mSe()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.nye)
     }
     static dSe()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.nye)
     }
     static StartReplayGuide()
     {
-
         ModelManager_1.ModelManager.GuideModel.ClearAllGroup(), InstanceDungeonGuideController.a1i()
     }
     static a1i()
     {
-
         var e = ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetCurrentInstanceDungeonGuideType();
         n = ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetCurrentInstanceDungeonGuideValue();
         switch (e)
         {
-
             case 0:
                 break;
             case 1:
@@ -66,13 +57,11 @@ class InstanceDungeonGuideController extends ControllerBase_1.ControllerBase
     }
     static GetHaveGuide()
     {
-
         return 0 !== ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetCurrentInstanceDungeonGuideType()
     }
 }
 exports.InstanceDungeonGuideController = InstanceDungeonGuideController, (_a = InstanceDungeonGuideController).nye = () =>
 {
-
     ModelManager_1.ModelManager.InstanceDungeonGuideModel.RefreshCurrentDungeonGuide(), ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetHaveGuide() && _a.StartReplayGuide()
 };
 //# sourceMappingURL=InstanceDungeonGuideController.js.map

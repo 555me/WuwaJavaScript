@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DeckBuilderCardInfoView = void 0;
@@ -18,10 +17,8 @@ DeckBuilderCardInfoTabItem_1 = require("./DeckBuilderCardInfoTabItem");
 DeckBuilderCardOutlookUnlockPanel_1 = require("./DeckBuilderCardOutlookUnlockPanel");
 class TabData
 {
-
     constructor()
     {
-
         this.TabIndex = 0;
         this.TabNameTextId = "";
         this.Panel = void 0;
@@ -31,10 +28,8 @@ class TabData
 }
 class DeckBuilderCardInfoView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.TabItemDataList = void 0;
@@ -48,7 +43,6 @@ class DeckBuilderCardInfoView extends UiViewBase_1.UiViewBase
         this.Hwn = () => new DeckBuilderCardInfoTabItem_1.DeckBuilderCardInfoTabItem;
         this.XA1 = t =>
         {
-
             this.Qou(t, !0)
         };
         this.YA1 = () =>
@@ -57,35 +51,29 @@ class DeckBuilderCardInfoView extends UiViewBase_1.UiViewBase
         {};
         this.JA1 = () =>
         {
-
             var t;
             this.Data && this.Data.CardList && void 0 !== this.Data.CurCardIndex && (t = 0 === this.Data.CurCardIndex ? this.Data.CardList.length - 1 : this.Data.CurCardIndex - 1; this.Data.CurCardIndex = t; this.RefreshView(); this.sFe())
         };
         this.ZA1 = () =>
         {
-
             var t;
             this.Data && this.Data.CardList && void 0 !== this.Data.CurCardIndex && (t = this.Data.CurCardIndex === this.Data.CardList.length - 1 ? 0 : this.Data.CurCardIndex + 1; this.Data.CurCardIndex = t; this.RefreshView(); this.sFe())
         };
         this.AMo = () =>
         {
-
             this.CloseMe()
         };
         this.PV1 = t =>
         {
-
             t === this.Data.CurCardId && this.RefreshView()
         };
         this.xiu = t =>
         {
-
             t === this.Data.CurCardId && this.RefreshView()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILayoutBase], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.JA1], [3;
@@ -93,7 +81,6 @@ this.ZA1]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = this.OpenParam;
         i = (this.Data = t; this.lqe = new PopupCaptionItem_1.PopupCaptionItem; this.lqe.SetCloseCallBack(this.AMo), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.CurCardId).ActivityId);
         i = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(i);
@@ -106,7 +93,6 @@ this.ZA1]]
         this.TabItemDataList = new Array(this.TabDataList.length);
         for (let t = 0; t < this.TabDataList.length; t++)
         {
-
             var s = this.TabDataList[t];
             h = (s.TabIndex = t, new DeckBuilderCardInfoTabItem_1.DeckBuilderCardInfoTabItemData);
             h.TabIndex = t;
@@ -122,37 +108,30 @@ this.ZA1]]
     }
     OnStart()
     {
-
         this.RefreshView();
         this.Qou(0, !1)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardUnlock; this.PV1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock; this.xiu)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardUnlock; this.PV1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock; this.xiu)
     }
     OnBeforeShow()
     {
-
         var t = this.Data.SelectedTabIndex;
         void 0 !== t && 0 <= t && this.TabDataList[t].SequencePlayer?.PlayShowSequence()
     }
     RefreshView()
     {
-
         if (this.Data)
         {
-
             let t = 0;
             this.Data.CardList && void 0 !== this.Data.CurCardIndex ? (e = this.Data.CardList[this.Data.CurCardIndex]; t = e.CardId; this.Data.CurCardId = t) : t = this.Data.CurCardId;
             var i;
             e = {
-
                 DeckInfo: this.Data.DeckInfo,
                 CardItemData: ModelManager_1.ModelManager.PhantomArenaModel.GetDetailViewCardData(t),
                 EntryIdList: ModelManager_1.ModelManager.PhantomArenaModel.GetDetailViewEntryData(t),
@@ -162,37 +141,31 @@ this.ZA1]]
             this.Data.DeckInfo && (i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t); e.CurrencyId = i.UnlockConsumeItems[0].ItemId; e.UnlockCost = i.UnlockConsumeItems[0].Count; e.CardLimit = i.CardGroupNum);
             this.Data.AddCardToDeck && (e.AddCardToDeck = () =>
             {
-
                 this.Data?.AddCardToDeck?.(t, 1)
             });
             this.Data.RemoveCardFromDeck && (e.RemoveCardFromDeck = () =>
             {
-
                 this.Data?.RemoveCardFromDeck?.(t, 1)
             });
             this.DetailPanelData = e;
             this.cs1?.Refresh(e);
             this.Data.NeedOutlookTab && (i = {
-
                 CardId: t
             }; this.OutlookUnlockPanelData = i; this.Piu?.Refresh(i))
         }
     }
     Qou(t, i)
     {
-
         var e = this.Data.SelectedTabIndex;
         e = (void 0 !== e && 0 <= e && this.TabDataList[e].Panel?.SetActive(!1); this.Data.SelectedTabIndex = t; this.B7t?.SelectGridProxy(t); this.TabDataList[t]);
         e.Panel.SetActive(!0), e.OnShow?.(), i && e.SequencePlayer?.PlayShowSequence()
     }
     sFe()
     {
-
         void 0 !== this.Data.SelectedTabIndex && this.TabDataList[this.Data.SelectedTabIndex].SequencePlayer?.PlaySwitchSequence()
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         return t && !(t.length <= 0) && "UnlockCard" === t[0] ? this.cs1?.GetGuideUiItemAndUiItemForShowEx(t) : void 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRoleTabDetail = void 0;
@@ -17,28 +16,23 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 DEFAULT_SHOW_ATTRIBUTE_NUM = 4;
 class SurvivorsRoleTabDetail extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.u9i = void 0;
         this.ko_ = 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.Yqd.bind(this)]]
     }
     OnStart()
     {
-
         this.u9i = new SurvivorsRoleVisionAttribute(this.GetItem(1));
         this.u9i.Init();
         var e = {
-
             UiText: this.GetText(3),
             ViewType: 0,
             ReportType: 10
@@ -47,7 +41,6 @@ this.Yqd.bind(this)]]
     }
     Refresh(e; i = !1; t = DEFAULT_SHOW_ATTRIBUTE_NUM)
     {
-
         var r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e);
         s = r.TrialRoleId;
         a = (this.ko_ = e, r.RecommendProperty);
@@ -64,12 +57,10 @@ this.Yqd.bind(this)]]
     }
     RefreshFourAttr(e; i = !1)
     {
-
         this.Refresh(e, i, DEFAULT_SHOW_ATTRIBUTE_NUM)
     }
     Yqd()
     {
-
         var e;
         0 !== this.ko_ && (e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(this.ko_), UiManager_1.UiManager.OpenView("SurvivorsAttributeDetailView", ModelManager_1.ModelManager.SurvivorsRogueModel.GetRoleDefaultAttributeList(this.ko_, e.PropertyList)))
     }
@@ -77,52 +68,42 @@ this.Yqd.bind(this)]]
 exports.SurvivorsRoleTabDetail = SurvivorsRoleTabDetail;
 class SurvivorsRoleVisionAttribute extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.AttributeScroller = void 0;
         this.wqe = void 0;
         this.PCo = () =>
         {
-
             return new SurvivorsAttributeItem
         };
         this.wqe = e
     }
     Init()
     {
-
         this.CreateThenShowByActor(this.wqe.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.AttributeScroller = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0); this.PCo; this.GetItem(1).GetOwner())
     }
     Refresh(e; i = !1)
     {
-
         this.AttributeScroller.RefreshByData(e, void 0, i)
     }
 }
 class SurvivorsAttributeItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UITexture], [5, UE.UISprite], [6, UE.UIItem]]
     }
     Refresh(e, i, t)
     {
-
         var r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetPropertyConfig(e.AttrId);
         this.SetTextByTextId(r.Name);
         this.SetIcon(r.Icon);
@@ -131,22 +112,18 @@ class SurvivorsAttributeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     SetIcon(e)
     {
-
         this.SetTextureByPath(e; this.GetTexture(4))
     }
     SetValue(e; i = !1)
     {
-
         this.GetText(1)?.SetText(i ? (100 * e).toString() + "%" : e.toString())
     }
     SetTextByTextId(e)
     {
-
         this.GetText(0)?.ShowTextNew(e)
     }
     SetBgVisible(e)
     {
-
         this.GetSprite(5)?.SetUIActive(e)
     }
 }

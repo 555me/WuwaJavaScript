@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SimpleInteractTmpValue = void 0;
@@ -18,10 +17,8 @@ class SimpleInteractTmpValue
 exports.SimpleInteractTmpValue = SimpleInteractTmpValue;
 class TsSimpleInteractBase extends UE.KuroEffectActor
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TypeId = 0;
         this.Text = void 0;
@@ -42,7 +39,6 @@ class TsSimpleInteractBase extends UE.KuroEffectActor
     }
     Constructor()
     {
-
         this.CheckDrawTime = -0;
         this.LastCheckDrawResult = !1;
         this.IsLegal = !1;
@@ -60,12 +56,10 @@ class TsSimpleInteractBase extends UE.KuroEffectActor
     }
     ReceiveBeginPlay()
     {
-
         this.OnBeginPlay()
     }
     OnBeginPlay()
     {
-
         WorldModel_1.WorldModel.AddTsSimpleInteractItem(this);
         this.SelfTransform = Transform_1.Transform.Create();
         this.SelfLocation = Vector_1.Vector.Create();
@@ -84,13 +78,11 @@ class TsSimpleInteractBase extends UE.KuroEffectActor
     }
     UpdateData()
     {
-
         this.SelfTransform.FromUeTransform(this.D_GetTransform());
         this.SelfLocation.DeepCopy(this.SelfTransform.GetLocation())
     }
     InitTraceInfo()
     {
-
         this.LineTrace = UE.NewObject(UE.TraceLineElement.StaticClass());
         this.LineTrace.bIsSingle = !0;
         this.LineTrace.bIgnoreSelf = !0;
@@ -98,34 +90,28 @@ class TsSimpleInteractBase extends UE.KuroEffectActor
     }
     ReceiveEndPlay()
     {
-
         WorldModel_1.WorldModel.RemoveTsSimpleInteractItem(this)
     }
     EditorInit()
     {
-
         super.EditorInit();
         this.bEditorTickBySelected = !1
     }
     EditorTick(t)
     {
-
         this.CheckDraw(t) && this.OnDraw()
     }
     GetBestTransform(t, i, s, e)
     {
-
         return this.OnGetBestTransform(t, i, s, e)
     }
     OnGetBestTransform(t, i, s, e)
     {
-
         return this.TmpResult.Success = !1;
         this.TmpResult
     }
     CheckDraw(t)
     {
-
         var i;
         return this.CheckDrawTime || (this.CheckDrawTime = 0);
         this.CheckDrawTime -= t;
@@ -134,12 +120,10 @@ class TsSimpleInteractBase extends UE.KuroEffectActor
     }
     CheckLegal()
     {
-
         return !1
     }
     Draw()
     {
-
         this.OnDraw()
     }
     OnDraw()

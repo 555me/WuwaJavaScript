@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarBuLing = void 0;
@@ -15,10 +14,8 @@ tagAll = -359492818;
 EFFECT_BASE_PERCENT = 17 / 41;
 class SpecialEnergyBarBuLing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yTm = !1;
         this.STm = !1;
@@ -28,31 +25,26 @@ class SpecialEnergyBarBuLing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         this.Rdt = void 0;
         this.ITm = (t, i) =>
         {
-
             this.yTm = i;
             this._Oe()
         };
         this.TTm = (t, i) =>
         {
-
             this.STm = i;
             this._Oe()
         };
         this.bTm = (t, i) =>
         {
-
             this.MTm = i;
             this._Oe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [3, UE.UIItem], [2, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem]]
     }
     OnInitData()
     {
-
         super.OnInitData();
         this.ListenForTagAddOrRemoveChanged(tagLeft; this.ITm);
         this.ListenForTagAddOrRemoveChanged(tagRight; this.TTm);
@@ -60,13 +52,11 @@ class SpecialEnergyBarBuLing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         t.push(this.InitBarItem()), await Promise.all(t)
     }
     async InitBarItem()
     {
-
         this.Rdt = new SpecialEnergyBarBuLingSlot_1.SpecialEnergyBarBuLingSlot;
         this.Rdt.InitData(this.RoleData; this.Config);
         this.Rdt.ForceEffectBasePercent = EFFECT_BASE_PERCENT;
@@ -74,7 +64,6 @@ class SpecialEnergyBarBuLing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     OnStart()
     {
-
         this.InitTweenAnim(7);
         this.InitTweenAnim(9);
         this.InitTweenAnim(8);
@@ -88,7 +77,6 @@ class SpecialEnergyBarBuLing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     _Oe(t = !1)
     {
-
         this.Rdt.SetState(this.yTm || this.MTm; this.STm || this.MTm);
         let i = 0;
         var s;
@@ -97,14 +85,12 @@ class SpecialEnergyBarBuLing extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     PlayTweenAnimOnly(t)
     {
-
         0 <= this.ETm && this.StopTweenAnim(this.ETm);
         this.ETm = t;
         this.PlayTweenAnim(t)
     }
     Tick(t)
     {
-
         super.Tick(t);
         this.Rdt?.Tick(t)
     }

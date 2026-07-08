@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HeadStateViewBase = void 0;
@@ -31,10 +30,8 @@ PERCENT_TOLERATION = .01;
 SCALE_TOLERATION = .004;
 class HeadStateViewNode
 {
-
     constructor()
     {
-
         this.OQt = void 0;
         this.Vge = !0;
         this.xC = !0;
@@ -48,7 +45,6 @@ class HeadStateViewNode
     }
     RegisterTick(t)
     {
-
         this.OQt = t;
         this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 66, "HeadStateViewNode RegisterTick: 重复注册Tick", ["HeadStateViewNode";
 this.constructor.name]); this.UnregisterTick());
@@ -57,12 +53,10 @@ this.constructor.name]); this.UnregisterTick());
     }
     UnregisterTick()
     {
-
         this.yW && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.UnregisterTick(this); this.yW = void 0)
     }
     CacheRefreshInfo(t, e, i)
     {
-
         this.cka = t;
         this.mka = e;
         this.dka = i;
@@ -70,26 +64,21 @@ this.constructor.name]); this.UnregisterTick());
     }
     ScheduledTick(t, e, i)
     {
-
         this.Cka && this.Vge && this.xC && (this.OQt.OnRefresh(this.cka; this.mka; this.dka); this.Cka = !1)
     }
     OnEnabledChange(t, e)
     {
-
         this.Vge = t
     }
     OnWasRecentlyRenderedOnScreenChange(t)
     {
-
         this.xC = t
     }
 }
 class HeadStateViewBase extends BattleVisibleChildView_1.BattleVisibleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScaleToleration = SCALE_TOLERATION;
         this.CurrentBarPercent = 1;
@@ -128,7 +117,6 @@ class HeadStateViewBase extends BattleVisibleChildView_1.BattleVisibleChildView
         this.b9c = void 0;
         this.p_t = () =>
         {
-
             this.J1t && (this.J1t(this.HeadStateData.GetEntity()); this.z1t = void 0)
         };
         this.OnFallDownVisibleChange = () =>
@@ -145,12 +133,10 @@ class HeadStateViewBase extends BattleVisibleChildView_1.BattleVisibleChildView
         {};
         this.Zrt = t =>
         {
-
             this.OnHardnessAttributeChanged()
         };
         this.ent = t =>
         {
-
             this.OnHardnessAttributeChanged()
         };
         this.OnHardnessChanged = (t, e, i) =>
@@ -161,18 +147,15 @@ class HeadStateViewBase extends BattleVisibleChildView_1.BattleVisibleChildView
         {};
         this.OnLifeChanged = (t, e, i) =>
         {
-
             this.OnHealthChanged()
         };
         this.OnCampChanged = () =>
         {
-
             this.RefreshOnCampChanged()
         }
     }
     CreateHeadStateView(t, e, i, s, h)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[HeadState] CreateHeadStateView", ["headStateType", e], ["ComponentId";
 this.ComponentId]);
         this.R9c(e, i, s, h);
@@ -182,7 +165,6 @@ this.ComponentId]);
     }
     async CreateHeadStateViewAsync(t, e, i, s, h)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[HeadState] CreateHeadStateViewAsync", ["headStateType", e], ["ComponentId";
 this.ComponentId]);
         this.R9c(e, i, s, h);
@@ -192,13 +174,11 @@ this.ComponentId]);
     }
     R9c(t, e, i, s)
     {
-
         var h = this.GetResourceId();
         StringUtils_1.StringUtils.IsEmpty(h) || (this.Q1t = t; this.DetailHeadStateRangeInternal = e; this.StateViewDisplayMaxDistance = i; this.StateViewDisplayMinDistance = s; this.Z1t.UpdateParams(t))
     }
     ShowHeadStateView(t)
     {
-
         void 0 !== this.HeadStateData && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "[HeadState]HeadStateView重复设置HeadStateData, 需先执行Recycle", ["旧EntityId";
 this.HeadStateData.GetEntityId()], ["新EntityId";
 t.GetEntityId()], ["ComponentId";
@@ -211,7 +191,6 @@ this.ComponentId]); this.HeadStateData = t; this.ChildViewData || this.InitChild
     }
     RecycleHeadStateView(t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[HeadState] RecycleHeadStateView", ["EntityId";
 this.HeadStateData?.GetEntityId()], ["ComponentId";
 this.ComponentId]);
@@ -225,7 +204,6 @@ this.ComponentId]); this.ResetBattleHeadState(); this.gka.UnregisterTick(); this
     }
     DestroyHeadStateView()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[HeadState] DestroyHeadStateView", ["EntityId";
 this.HeadStateData?.GetEntityId()], ["ComponentId";
 this.ComponentId]);
@@ -240,36 +218,30 @@ this.ComponentId]); this.ResetBattleHeadState(); this.gka.UnregisterTick(); this
     }
     async OnBeforeShowAsyncImplement()
     {
-
         var t = this.HeadStateData;
         t && t.IsNormalMonsterBar() && await this.LoadExtraItem((0, StateExtraFunction_1.getExtraItemParamsByCreatureData)(t.CreatureDataComponent))
     }
     OnBeforeShow()
     {
-
         !this.HeadStateData || this.IsActivated || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[HeadState] ActiveBeforeShow", ["EntityId";
 this.HeadStateData?.GetEntityId()], ["ComponentId";
 this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.RegisterTick(this); this.IsActivated = !0)
     }
     OnAfterHide()
     {
-
         this.HeadStateData || this.b9c && (this.b9c(this; this.HeadStateType); this.b9c = void 0)
     }
     GetResourceId()
     {
-
         return "UiItem_LittleMonsterState_Prefab"
     }
     DestroyOverride()
     {
-
         var t;
         return this.gka.UnregisterTick(), !(!this.c_t || !this.RootActor || (t = this.GetResourceId(), BattleUiControl_1.BattleUiControl.Pool.RecycleHeadStateView(t; this.RootActor), 0))
     }
     async LoadExtraItem(t)
     {
-
         if (!t) return this.RemoveExtraItem(), !1;
         var e = t.Type;
         let i = this.ExtraItem;
@@ -278,12 +250,10 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     RemoveExtraItem()
     {
-
         this.ExtraItem && (this.ExtraItem.GetRootItem().DetachFromParent(); this.ExtraItem.Destroy(); this.ExtraItem = void 0)
     }
     ActiveBattleHeadState(t)
     {
-
         HeadStateViewBase.t_t.Start();
         var e = this.GetHp();
         i = this.GetMaxHp();
@@ -296,27 +266,22 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     ActivateHideTimeDown(t; e = void 0)
     {
-
         this.E_t(), t ? (this.J1t = e; this.z1t = TimerSystem_1.TimerSystem.Delay(this.p_t, t)) : this.p_t()
     }
     E_t()
     {
-
         this.z1t && (TimerSystem_1.TimerSystem.Remove(this.z1t); this.z1t = void 0)
     }
     SetHeadStateScale(t)
     {
-
         Math.abs(this.X1t.Z - t) > this.ScaleToleration && (this.X1t.X = t; this.X1t.Y = t; this.X1t.Z = t; this.RootItem.SetUIRelativeScale3D(this.X1t.ToUeVectorOld(!0)))
     }
     OnRefresh(t, e, i)
     {
-
         this.IsActivated && (HeadStateViewBase.Ult.Start(); this.Distance = t; this.v_t(e); this.nmt(i), HeadStateViewBase.Ult.Stop())
     }
     v_t(t)
     {
-
         HeadStateViewBase.bO1.Start();
         this.SetHeadStateScale(t);
         this.S_t();
@@ -324,14 +289,12 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     RefreshHeadStateRotation()
     {
-
-        var t = CameraController_1.CameraController.CameraRotator;
+        var t = CameraController_1.CameraController.MainModel.CameraRotator;
         e = this.HeadStateData?.ActorComponent?.ActorGravityDirectProxy ?? Vector_1.Vector.DownVectorProxy;
         0 === e.SizeSquared2D() ? (e.Z <= 0 ? (this.Gue.Yaw = t.Yaw + 90; this.Gue.Roll = t.Pitch - 90) : (this.Gue.Yaw = t.Yaw - 90; this.Gue.Roll = 90 - t.Pitch); this.Gue.Pitch = 0) : MathUtils_1.MathUtils.ComposeRotator(HeadStateViewBase.iPc, t; this.Gue), Math.abs(this.Gue.Yaw - this.$1t.Yaw) <= UPDATE_TOLERATION && Math.abs(this.Gue.Roll - this.$1t.Roll) <= UPDATE_TOLERATION && Math.abs(this.Gue.Pitch - this.$1t.Pitch) <= UPDATE_TOLERATION || (this.$1t.FromUeRotator(this.Gue); this.RootItem.SetUIRelativeRotation(this.$1t.ToUeRotator()))
     }
     S_t()
     {
-
         this.yB_.FromUeVector(this.HeadStateData.GetWorldLocation());
         var t = this.yB_;
         this.NeedCorrectionOutside && this.CheckAndCorrectionOutside(t);
@@ -339,7 +302,6 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     CheckAndCorrectionOutside(t)
     {
-
         var e, i, s, h;
         a = t.ToUeVector();
         r = Global_1.Global.CharacterController;
@@ -347,7 +309,6 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     ResetBattleHeadState()
     {
-
         this.u_t.Start();
         this.UnBindCallback();
         this.StopBarLerpAnimation();
@@ -357,20 +318,17 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     nmt(t)
     {
-
         var e; -
         1 === this.K1t || (HeadStateViewBase.e_t.Start(), (e = this.Z1t.UpdatePercent(t)) < 0 ? this.StopBarLerpAnimation() : this.M_t(e), HeadStateViewBase.e_t.Stop(); this.j1t >= this.W1t) || (this.K1t = this.K1t + t)
     }
     M_t(t)
     {
-
         Math.abs(this.Bst - t) < PERCENT_TOLERATION || (t ? this.OnLerpBarBufferPercent(t) : this.OnLerpBarBufferPercent(this.CurrentBarPercent); this.Bst = t)
     }
     OnLerpBarBufferPercent(t)
     {}
     PlayBarAnimation(t)
     {
-
         var e = t;
         i = this.CurrentBarPercent;
         this.CurrentBarPercent = t, i <= e || (t = this.Z1t.IsOriginState(); this.Z1t.GetHit(e, i); this.j1t = e; this.W1t = i; this.K1t = 0, t && !this.Z1t.IsOriginState() && this.OnBeginBarAnimation(i))
@@ -379,7 +337,6 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     {}
     StopBarLerpAnimation()
     {
-
         this.j1t = 0;
         this.W1t = 0;
         this.K1t = -1;
@@ -387,12 +344,10 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     get HeadStateType()
     {
-
         return this.Q1t
     }
     BindCallback()
     {
-
         this.HeadStateData.BindOnShieldChanged(this.OnShieldChanged);
         this.HeadStateData.BindOnFallDownVisibleChange(this.OnFallDownVisibleChange);
         this.HeadStateData.BindOnHardnessHideChanged(this.OnHardnessHideChanged);
@@ -406,12 +361,10 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     }
     UnBindCallback()
     {
-
         this.HeadStateData?.UnBindAllCallback()
     }
     RefreshHardnessAttributeId()
     {
-
         this.HeadStateData.ContainsTagById(-1838149281) ? (this.HardnessAttributeId = EAttributeId.Proto_Rage; this.MaxHardnessAttributeId = EAttributeId.Proto_RageMax) : (this.HardnessAttributeId = EAttributeId.Proto_Hardness; this.MaxHardnessAttributeId = EAttributeId.Proto_HardnessMax);
         this.OnEliteStateChange()
     }
@@ -419,22 +372,18 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     {}
     AddOrRemoveBuff(t, e, i, s)
     {
-
         this.IsActivated && this.OnAddOrRemoveBuff(t, e, i, s)
     }
     RoleLevelChange(t, e, i)
     {
-
         this.IsActivated && this.OnRoleLevelChange(t, e, i)
     }
     ChangeTeam()
     {
-
         this.IsActivated && this.OnChangeTeam()
     }
     OnHardnessAttributeChanged()
     {
-
         this.RefreshHardnessAttributeId()
     }
     OnHealthChanged()
@@ -443,57 +392,46 @@ this.ComponentId]); this.ActiveBattleHeadState(this.HeadStateData); this.gka.Reg
     {}
     GetHpAndShieldPercent()
     {
-
         return this.HeadStateData.GetHpAndShieldPercent()
     }
     GetHpAndMaxHp()
     {
-
         return this.HeadStateData.GetHpAndMaxHp()
     }
     IsDetailVisible()
     {
-
         return !(this.Distance <= this.StateViewDisplayMinDistance) && (!!this.HeadStateData.HasFightTag || this.Distance <= this.DetailHeadStateRangeInternal)
     }
     IsLevelTextVisible()
     {
-
         return this.Distance >= this.StateViewDisplayMinDistance && this.Distance <= this.StateViewDisplayMaxDistance && !this.IsShowExtraItem()
     }
     IsBuffVisible()
     {
-
         return this.Distance >= this.StateViewDisplayMinDistance && this.Distance <= this.DetailHeadStateRangeInternal
     }
     IsShowExtraItem()
     {
-
         return void 0 !== this.ExtraItem
     }
     GetLevel()
     {
-
         return this.HeadStateData.GetLevel()
     }
     GetMaxHp()
     {
-
         return this.HeadStateData.GetMaxHp()
     }
     GetHp()
     {
-
         return this.HeadStateData.GetHp()
     }
     GetMonsterShield()
     {
-
         return this.HeadStateData.GetShield()
     }
     GetHpColor()
     {
-
         return this.HeadStateData.GetHpColor()
     }
 }(exports.HeadStateViewBase = HeadStateViewBase).iPc = Rotator_1.Rotator.Create(0, 90, -90);

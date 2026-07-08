@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PilotThrowTargetItem = void 0;
@@ -24,10 +23,8 @@ LineTraceColor = new UE.LinearColor(1, 0, 0, 1);
 TEXT_TARGET_NAME_KEY = "FlagChallenge_BossWarning";
 class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
 {
-
     constructor(t)
     {
-
         super(Vector_1.Vector.Create(t.Position.X ?? 0, t.Position.Y ?? 0, t.Position.Z ?? 0).ToUeVector());
         this.Config = t;
         this.lZm = void 0;
@@ -41,7 +38,6 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
         this.uZm = !1;
         this.yct = t =>
         {
-
             "Lock_Out_new" === t ? this.lZm?.SetUIActive(!1) : "Close" === t && this.CloseMeAsync()
         };
         this.IZd.Set(this.TargetPosition.X; this.TargetPosition.Y; this.TargetPosition.Z);
@@ -50,12 +46,10 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText]]
     }
     OnStart()
     {
-
         this.RootActorRotation.FromUeRotator(this.RootActor.K2_GetActorRotation());
         this.lZm = this.GetItem(3);
         this.lZm?.SetUIActive(!1);
@@ -76,7 +70,6 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
     }
     i3l()
     {
-
         PilotThrowTargetItem.uoe || PilotThrowTargetItem.k7r(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(PilotThrowTargetItem.uoe; this.TargetPosition);
         var t;
         e = this.TargetPosition.op_Addition(new UE.VectorDouble(0, 0, -6e3));
@@ -85,7 +78,6 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
     }
     static k7r()
     {
-
         this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass());
         this.uoe.WorldContextObject = GlobalData_1.GlobalData.World;
         this.uoe.bIsSingle = !1;
@@ -95,21 +87,18 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
     }
     Close()
     {
-
         this.$pt?.PlayLevelSequenceByName("Close");
         this.rvi && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "PilotThrowTargetItem", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PilotThrow", 31, "[PilotThrowTargetItem.Close] 关闭目标点", ["Id", ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint()])
     }
     OnTick(t)
     {
-
         this.UpdateRotation();
         var e = ModelManager_1.ModelManager.PilotThrowModel.IsInProjectileSplineLastPointRange(this.IZd);
         e !== this.uZm && (this.$pt?.StopPlayingSequence(), e ? (this.lZm?.SetUIActive(e); ModelManager_1.ModelManager.PilotThrowModel.CurrentInRangePoint = Vector_1.Vector.Create(this.TargetPosition.X; this.TargetPosition.Y; this.TargetPosition.Z)) : ModelManager_1.ModelManager.PilotThrowModel.CurrentInRangePoint = void 0; this.$pt?.PlayLevelSequenceByName(e ? "Lock_In_new" : "Lock_Out_new"); this.uZm = e; this.OnTargetInOutRange?.(e))
     }
     UpdateRotation()
     {
-
-        var t = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator;
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator;
         this.RootActorRotation.Yaw = t.Yaw + 90;
         this.RootActorRotation.Roll = t.Pitch - 90;
         this.RootActorRotation.Pitch = 0;
@@ -117,8 +106,7 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
     }
     UpdateScale()
     {
-
-        var t = Vector_1.Vector.Create(ControllerHolder_1.ControllerHolder.CameraController.CameraLocation);
+        var t = Vector_1.Vector.Create(ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation);
         t = Vector_1.Vector.Dist(t; this.IZd) / 100;
         t = ModelManager_1.ModelManager.PilotThrowModel.Setting.缩放曲线.GetFloatValue(t);
         this.RootItem?.SetRelativeScale3D(new UE.Vector(t, t, t))

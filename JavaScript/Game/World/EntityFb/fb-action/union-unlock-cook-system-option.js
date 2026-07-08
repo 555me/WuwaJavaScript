@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionUnlockCookSystemOption = exports.unionToUnionUnlockCookSystemOption = exports.UnionUnlockCookSystemOption = void 0;
@@ -10,10 +9,8 @@ var UnionUnlockCookSystemOption;
 
 function unionToUnionUnlockCookSystemOption(o, n)
 {
-
     switch (UnionUnlockCookSystemOption[o])
     {
-
         case "NONE":
             return;
         case "UnlockCookSystemCookBook":
@@ -25,10 +22,8 @@ function unionToUnionUnlockCookSystemOption(o, n)
 
 function unionListToUnionUnlockCookSystemOption(o, n, t)
 {
-
     switch (UnionUnlockCookSystemOption[o])
     {
-
         case "NONE":
             return;
         case "UnlockCookSystemCookBook":
@@ -38,7 +33,6 @@ function unionListToUnionUnlockCookSystemOption(o, n, t)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.UnlockCookSystemCookBook = 1] = "UnlockCookSystemCookBook"
 }(UnionUnlockCookSystemOption = exports.UnionUnlockCookSystemOption || (exports.UnionUnlockCookSystemOption = {}));

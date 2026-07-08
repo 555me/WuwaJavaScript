@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActionInitMove = void 0;
@@ -40,10 +39,8 @@ PROFILE_STICK_WATER = "BulletMoveStickWater";
 MAX_CLAMPED_DIST = 15e3;
 class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.z5o = !1;
@@ -53,24 +50,20 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
     }
     get iVo()
     {
-
         return this.z5o || (this.z5o = !0; this.Z5o = this.oVo(this.rVo; this.Pe.Move.SkeletonComponentName));
         this.Z5o
     }
     set rVo(t)
     {
-
         this.eVo !== t && (this.eVo = t; this.z5o = !1; this.Z5o = void 0)
     }
     get rVo()
     {
-
         return this.eVo || (this.eVo = this.BulletInfo.AttackerActorComp);
         this.eVo
     }
     Clear()
     {
-
         super.Clear();
         this.Pe = void 0;
         this.z5o = !1;
@@ -80,7 +73,6 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
     }
     OnExecute()
     {
-
         var t = this.BulletInfo.BulletInitParams;
         const e = this.BulletInfo.BulletDataMain;
         var l = (this.Pe = e).Move;
@@ -92,7 +84,6 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
         _ = (!_.StickGround && o.AimedCtrlDir && (t.FromRemote ? i.BeginSpeedRotator.FromUeRotator(t.InitialTransform.Rotator()) : this.lVo(i.BeginSpeedRotator); this.BulletInfo.SetActorRotation(i.BeginSpeedRotator.ToUeRotator())); this.BulletInfo.AttackerMoveComp?.IsStandardGravity ?? !0);
         if (_ ? this.p3c() : this._Vo(); this.uVo(), _ ? this.v3c() : this.cVo(); this.mVo(), 0 < l.TrackParams.length)
         {
-
             const e = l.TrackParams[0];
             i.MinFollowHeight = e.Y;
             i.SpeedFollowTarget = e.X, 0 < e.Z && (i.FollowTargetBottom = !1)
@@ -102,15 +93,12 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
     }
     oVo(t, e)
     {
-
         if (e !== StringUtils_1.NONE_STRING)
         {
-
             var l = t.Owner?.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
             o = l ? l.Num() : 0;
             for (let t = 0; t < o; t++)
             {
-
                 var i = l.Get(t);
                 if (i?.IsValid() && i.GetName() === e) return i
             }
@@ -119,18 +107,15 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
     }
     dVo(t)
     {
-
         var e, l;
         o = this.Pe.Move;
         0 === o.FollowType ? (l = this.BulletInfo; e = this.oVo(t?.Valid ? t : l.AttackerActorComp, o.SkeletonComponentName), o.IsLockScale && l.Actor.RootComponent.SetAbsolute(!1, !1, !0), l.ApplyCacheLocationAndRotation(), l.ActorComponent.SetAttachToComponent(e, o.BoneName, 1, 1, 1, !0), l.InitPosition.FromUeVector(l.ActorComponent.ActorLocationProxy)) : 3 === o.FollowType && (e = this.BulletInfo; l = this.oVo(t?.Valid ? t : e.AttackerActorComp, o.SkeletonComponentName), o.IsLockScale && e.Actor.RootComponent.SetAbsolute(!1, !1, !0), e.ApplyCacheLocationAndRotation(), e.ActorComponent.SetAttachToComponent(l, o.BoneName, 0, 0, 0, !0), e.Actor.D_K2_SetActorRelativeLocation(e.BornLocationOffset.ToUeVector(), !1, void 0, !1), e.Actor.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), e.InitPosition.FromUeVector(e.ActorComponent.ActorLocationProxy))
     }
     sVo()
     {
-
         var t = this.BulletInfo;
         switch (this.Pe.Base.BornPositionStandard)
         {
-
             case 0:
                 this.CVo(t.AttackerActorComp);
                 break;
@@ -165,40 +150,34 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     }
     CVo(t)
     {
-
         this.MVo(void 0);
         this.dVo(t)
     }
     gVo(t, e)
     {
-
         var l = BulletMoveInfo_1.BulletMoveInfo.TempTransform1;
         this.SVo(t, l, !1, e);
         this.MVo(l), t?.Owner?.IsA(UE.BaseCharacter.StaticClass()) && this.dVo(t)
     }
     fVo(t; e = !1)
     {
-
         var l = BulletMoveInfo_1.BulletMoveInfo.TempTransform1;
         t = t?.Entity?.GetComponent(1);
         t?.Owner?.IsA(UE.BaseCharacter.StaticClass()) ? (this.SVo(t, l, e); this.rVo = t, e ? this.j2a(l) : this.MVo(l); this.dVo(t)) : (this.SVo(t, l); this.MVo(l))
     }
     vVo(t)
     {
-
         var e, l, o, i;
         4 === this.Pe.Move.FollowType ? this.yVo(t) : (e = BulletMoveInfo_1.BulletMoveInfo.TempTransform1; o = t.BulletInitParams; i = this.Pe.Base; l = BulletPool_1.BulletPool.CreateVector(), e.FromUeTransform(o.InitialTransform), l.FromUeVector(e.GetLocation()), l.Equals(Vector_1.Vector.ZeroVectorProxy) ? this.MVo(e) : (t.BulletInitParams.FromRemote || (o = i.BornPositionRandom; i = BulletPool_1.BulletPool.CreateVector(!0), o.Equals(Vector_1.Vector.ZeroVectorProxy) || (i.X = this.HY(o.X); i.Y = this.HY(o.Y); i.Z = this.HY(o.Z)), t.BornLocationOffset.Equals(Vector_1.Vector.ZeroVectorProxy) || i.AdditionEqual(t.BornLocationOffset), i.Equals(Vector_1.Vector.ZeroVectorProxy) || e.TransformPosition(i, l), BulletPool_1.BulletPool.RecycleVector(i)); t.SetActorLocation(l), t.InitPosition.FromUeVector(l)), BulletPool_1.BulletPool.RecycleVector(l))
     }
     yVo(t)
     {
-
         var e;
         l = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t.ParentEntityId);
         l ? (l = l.GetBulletInfo(); t.ParentEffect = l.EffectInfo.Effect, (e = EffectSystem_1.EffectSystem.GetSureEffectActor(t.ParentEffect)) ? BulletUtil_1.BulletUtil.AttachParentEffectSkeleton(t, e, t.ParentEffect) && t.InitPosition.FromUeVector(t.ActorComponent.ActorLocationProxy) : (e = l.MoveInfo.LastFramePosition; t.SetActorLocation(e), t.InitPosition.FromUeVector(e), BulletController_1.BulletController.AddSimpleAction(t, 10))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 17, "子弹为跟随父子弹特效骨骼，但是找不到父子弹", ["EntityId", t.BulletEntityId], ["BulletRowName", t.BulletRowName], ["ParentEntityId", t.ParentEntityId]); this.MVo(void 0))
     }
     EVo()
     {
-
         var t = BulletUtil_1.BulletUtil.GetCurrentRole(this.BulletInfo);
         e = BulletMoveInfo_1.BulletMoveInfo.TempTransform1;
         e.FromUeTransform(t.ActorTransform);
@@ -208,7 +187,6 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     }
     j2a(t)
     {
-
         var e = this.BulletInfo;
         l = this.Pe.Base;
         o = BulletPool_1.BulletPool.CreateVector();
@@ -219,7 +197,6 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     }
     MVo(t)
     {
-
         var e = this.BulletInfo;
         l = e.MoveInfo;
         o = this.Pe.Base;
@@ -234,14 +211,12 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     }
     SVo(t, e; l = !1; o = !1)
     {
-
         var i = this.BulletInfo;
         _ = i.AttackerActorComp;
         t?.Valid ? (o ? e.FromUeTransform(t.ActorTransform) : (t = t.GetSocketTransform(i.SkillBoneName); e.SetRotation(t.GetRotation()); e.SetLocation(t.GetLocation()); e.SetScale3D(Vector_1.Vector.OneVectorProxy)), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(e.GetLocation()); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)) : (l && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "出生位置需要完全基于目标, 但是目标不存在", ["子弹ID", i.BulletRowName]), e.Reset(), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(_.ActorLocation); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)), l || o || e.SetRotation(_.ActorQuat)
     }
     IVo(t)
     {
-
         var e = this.BulletInfo;
         l = e.BulletDataMain.Base;
         this.tVo = !1;
@@ -255,7 +230,6 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     }
     lVo(t)
     {
-
         var e = this.BulletInfo;
         l = this.BulletInfo.BulletDataMain.Aimed;
         o = Global_1.Global.CharacterCameraManager;
@@ -268,7 +242,6 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
         let n = -1;
         if (s)
         {
-
             var u = l.HitResult;
             h = u.GetHitCount();
             B = BulletPool_1.BulletPool.CreateVector();
@@ -276,21 +249,17 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
             v = (c.FromUeVector(o.GetActorForwardVector()), u.ItemArray);
             for (let t = 0; t < h; t++)
             {
-
                 BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "BulletAimedToward", ["ActorLabel", GlobalData_1.GlobalData.IsPlayInEditor ? u.Actors.Get(t)?.ActorLabel : u.Actors.Get(t)?.GetName()]);
                 var m = UE.KuroCollisionLibrary.GetCollisionProfileName(u.Components.Get(t); v.Get(t));
                 if (!BulletConstant_1.BulletConstant.ProfileNameWater.op_Equality(m))
                     if (TraceElementCommon_1.TraceElementCommon.GetHitLocation(u, t, a), B.FromUeVector(a), B.SubtractionEqual(e.GetActorLocation()), B.Normalize(), 0 < Vector_1.Vector.DotProduct(c, B))
                     {
-
                         m = u.Actors?.Get(t);
                         if (m?.IsValid())
                         {
-
                             m = ActorUtils_1.ActorUtils.GetEntityByActor(m, !1)?.Entity?.GetComponent(1);
                             if (!m || BulletUtil_1.BulletUtil.AttackedCondition(e, m))
                             {
-
                                 n = t;
                                 break
                             }
@@ -307,7 +276,6 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     }
     aVo()
     {
-
         var t, e, l, o, i;
         _ = this.Pe.Aimed;
         a = this.Pe.Move;
@@ -316,13 +284,11 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
     }
     LVo(t, e)
     {
-
         var l, o;
         0 < e.X ? (o = BulletPool_1.BulletPool.CreateVector(); this.BulletInfo.BulletInitParams.FromRemote ? o.FromUeVector(this.BulletInfo.RandomInitSpeedOffset) : (l = UE.KismetMathLibrary.RandomUnitVectorInConeInDegrees(Vector_1.Vector.ForwardVector, e.X), o.FromUeVector(l); this.BulletInfo.RandomInitSpeedOffset.FromUeVector(o)), t.Quaternion().RotateVector(o, o), MathUtils_1.MathUtils.VectorToRotator(o, t), BulletPool_1.BulletPool.RecycleVector(o)) : (0 < e.Y || 0 < e.Z) && (l = BulletPool_1.BulletPool.CreateRotator(); this.BulletInfo?.BulletInitParams.FromRemote ? l.Set(this.BulletInfo.RandomInitSpeedOffset.Y; this.BulletInfo.RandomInitSpeedOffset.Z, 0) : (o = this.HY(e.Y); e = this.HY(e.Z); l.Set(o, e, 0); this.BulletInfo.RandomInitSpeedOffset.Set(0, o, e)), (o = BulletPool_1.BulletPool.CreateRotator()).FromUeRotator(t), MathUtils_1.MathUtils.ComposeRotator(l, o, t), BulletPool_1.BulletPool.RecycleRotator(l), BulletPool_1.BulletPool.RecycleRotator(o))
     }
     TVo(t)
     {
-
         let e = void 0;
         var l = this.BulletInfo;
         o = l.MoveInfo;
@@ -330,7 +296,6 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
         _ = i.InitVelocityDirParam;
         switch (i.InitVelocityDirStandard)
         {
-
             case 0:
                 if (FNameUtil_1.FNameUtil.IsEmpty(i.BoneName) || 0 === i.FollowType) return void t.FromUeRotator(l.AttackerActorComp.ActorRotationProxy);
                 o.SocketTransform.GetRotation().Rotator(t);
@@ -374,13 +339,11 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
     }
     uVo()
     {
-
         var e = this.BulletInfo;
         l = e.MoveInfo;
         o = e.BulletDataMain.Move;
         if (3 === o.Trajectory)
         {
-
             var i = o.TrackParams;
             _ = i.length;
             a = i[0];
@@ -390,7 +353,6 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
             const s = e.AttackerMoveComp?.IsStandardGravity ?? !0;
             if (0 === o.TrackTarget || 10 === o.TrackTarget)
             {
-
                 var o = BulletUtil_1.BulletUtil.GetCurrentRole(e);
                 if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "围绕中心旋转子弹获取不到当前玩家控制的角色", ["Id", e.BulletRowName], ["Attacker", e.AttackerActorComp.Owner?.GetName()]), BulletController_1.BulletController.DestroyBullet(e.BulletEntityId, !1), void BulletPool_1.BulletPool.RecycleVector(r);
                 l.RoundCenter.FromUeVector(e.InitPosition), i ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(a, i, l.RoundOnceAxis, r, o, s ? void 0 : e.AttackerMoveComp.GravityUp) : (t = o.ActorRotation.Yaw, r.FromUeVector(Vector_1.Vector.ForwardVectorProxy))
@@ -401,7 +363,6 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
             e.SetActorLocation(o);
             else
             {
-
                 const s = e.AttackerMoveComp?.IsStandardGravity ?? !0;
                 s ? (r.RotateAngleAxis(a.Y, Vector_1.Vector.UpVectorProxy, o); i = a.Z * MathCommon_1.MathCommon.DegToRad; o.Z = -Math.sin((t + a.Y) * MathCommon_1.MathCommon.DegToRad) * Math.tan(i), o.Normalize(), o.MultiplyEqual(a.X), o.AdditionEqual(l.RoundCenter); e.SetActorLocation(o), l.RoundOnceAxis.Set(0, Math.sin(i), Math.cos(i))) : (_ = e.AttackerMoveComp.GravityUp, r.RotateAngleAxis(a.Y, _, o), o.Normalize(), o.MultiplyEqual(a.X), o.AdditionEqual(l.RoundCenter); e.SetActorLocation(o); i = BulletPool_1.BulletPool.CreateVector(), Vector_1.Vector.CrossProduct(_, Vector_1.Vector.ForwardVectorProxy, i), Vector_1.Vector.Lerp(_, i, MathUtils_1.MathUtils.Clamp(a.Z, 0, 90) / 90, l.RoundOnceAxis), BulletPool_1.BulletPool.RecycleVector(i))
             }
@@ -410,24 +371,20 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
     }
     DVo(t)
     {
-
         var e = this.BulletInfo;
         l = e.MoveInfo;
         e.ClearCacheLocationAndRotation(), e.ActorComponent.SetActorTransform(t.ActorTransform), l.RoundCenter.FromUeVector(t.ActorTransform.TransformPosition(e.BornLocationOffset.ToUeVector())), l.RoundCenterLastLocation.FromUeVector(t.ActorLocation)
     }
     cVo()
     {
-
         var _ = this.Pe.Move;
         a = _.Trajectory;
         r = 4 === a;
         if (r || 5 === a)
         {
-
             a = _.TrackParams;
             if (a && !(a.length < 2))
             {
-
                 var s = this.BulletInfo;
                 n = s.MoveInfo;
                 let e = 0;
@@ -444,13 +401,11 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
                 v = s.AttackerMoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy;
                 if (c)
                 {
-
                     if (h?.Valid && (0, RegisterComponent_1.isComponentInstance)(h, 3))
                     {
-
                         B.FromUeVector(c);
                         let t = 0;
-                        0 !== e && (t = h.Actor.CapsuleComponent.CapsuleHalfHeight * e), l && (m = h.Entity?.GetComponent(191)) && (t -= m.GetHeightAboveGround());
+                        0 !== e && (t = h.Actor.CapsuleComponent.CapsuleHalfHeight * e), l && (m = h.Entity?.GetComponent(193)) && (t -= m.GetHeightAboveGround());
                         var m = s.Target?.GetComponent(50);
                         M = BulletPool_1.BulletPool.CreateVector();
                         M.FromUeVector(m?.GravityUp ?? Vector_1.Vector.UpVectorProxy), M.MultiplyEqual(t), B.AdditionEqual(M), BulletPool_1.BulletPool.RecycleVector(M)
@@ -459,7 +414,6 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
                     var P = BulletPool_1.BulletPool.CreateVector();
                     switch (_.DestOffsetForward)
                     {
-
                         case 0:
                             P.FromUeVector(s.AttackerActorComp.ActorForwardProxy);
                             break;
@@ -486,17 +440,14 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
     }
     v3c()
     {
-
         var a = this.Pe.Move;
         r = a.Trajectory;
         s = 4 === r;
         if (s || 5 === r)
         {
-
             r = a.TrackParams;
             if (r && !(r.length < 2))
             {
-
                 var n = this.BulletInfo;
                 u = n.MoveInfo;
                 let t = 0;
@@ -512,13 +463,11 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
                 v = BulletUtil_1.BulletUtil.GetTargetLocation(B, FNameUtil_1.FNameUtil.IsNothing(v) ? n.SkillBoneName : v, n);
                 if (v)
                 {
-
-                    B?.Valid && (0, RegisterComponent_1.isComponentInstance)(B, 3) ? (c.FromUeVector(v), 0 !== t && (c.Z += B.Actor.CapsuleComponent.CapsuleHalfHeight * t), e && (m = B.Entity?.GetComponent(191)) && (c.Z -= m.GetHeightAboveGround())) : c.FromUeVector(v);
+                    B?.Valid && (0, RegisterComponent_1.isComponentInstance)(B, 3) ? (c.FromUeVector(v), 0 !== t && (c.Z += B.Actor.CapsuleComponent.CapsuleHalfHeight * t), e && (m = B.Entity?.GetComponent(193)) && (c.Z -= m.GetHeightAboveGround())) : c.FromUeVector(v);
                     var m = BulletPool_1.BulletPool.CreateVector(!0);
                     const C = BulletPool_1.BulletPool.CreateVector();
                     switch (a.DestOffsetForward)
                     {
-
                         case 0:
                             C.FromUeVector(n.AttackerActorComp.ActorForwardProxy);
                             break;
@@ -546,7 +495,6 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
     }
     mVo()
     {
-
         var t = this.BulletInfo;
         e = t.MoveInfo;
         l = t.AttackerMoveComp;
@@ -560,12 +508,10 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
     }
     _Vo()
     {
-
         var o = this.BulletInfo;
         i = this.Pe.Base;
         if (i.StickGround)
         {
-
             var _ = BulletPool_1.BulletPool.CreateVector();
             e = BulletPool_1.BulletPool.CreateVector();
             a = (BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace || (BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace = BulletTraceElementPool_1.BulletTraceElementPool.NewTraceElementByTraceChannel(UE.TraceLineElement.StaticClass(), QueryTypeDefine_1.KuroTraceTypeQuery.IkGround)), Info_1.Info.IsBuildDevelopmentOrDebug && (a = (r = ModelManager_1.ModelManager.BulletModel.ShowBulletTrace(this.BulletInfo.Attacker.Id)) ? 2 : 0, BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace.SetDrawDebugTrace(a), r) && (TraceElementCommon_1.TraceElementCommon.SetTraceColor(BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace, ColorUtils_1.ColorUtils.LinearRed)), BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace);
@@ -587,18 +533,15 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
             var P = BulletPool_1.BulletPool.CreateVector();
             if (e)
             {
-
                 var U = d.GetHitCount();
                 if (0 < U)
                 {
-
                     TraceElementCommon_1.TraceElementCommon.GetHitLocation(d, 0, P);
                     l = Vector_1.Vector.DistSquared(P, n);
                     let e = 0;
                     t = !0;
                     for (let t = 1; t < U; t++)
                     {
-
                         TraceElementCommon_1.TraceElementCommon.GetHitLocation(d, t, P);
                         var C = Vector_1.Vector.DistSquared(P, n);
                         l > C && (l = C; e = t)
@@ -609,23 +552,19 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
             }
             if (i.StickWater)
             {
-
                 BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace || (BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace = BulletTraceElementPool_1.BulletTraceElementPool.NewTraceElementByTraceChannel(UE.TraceLineElement.StaticClass(), QueryTypeDefine_1.KuroTraceTypeQuery.Water));
                 a = BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace;
                 e = (a.SetStartLocation(s, B, c); a.SetEndLocation(v, m, M), TraceElementCommon_1.TraceElementCommon.LineTrace(a, PROFILE_STICK_WATER));
                 if (e)
                 {
-
                     const d = a.HitResult;
                     var f = d.GetHitCount();
                     if (0 < f)
                     {
-
                         let e = -1;
                         t = !0;
                         for (let t = 0; t < f; t++)
                         {
-
                             TraceElementCommon_1.TraceElementCommon.GetHitLocation(d, t, P);
                             var E = Vector_1.Vector.DistSquared(P, n);
                             l > E && (l = E; e = t)
@@ -638,12 +577,10 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
     }
     p3c()
     {
-
         var i = this.BulletInfo;
         _ = this.Pe.Base;
         if (_.StickGround)
         {
-
             var a = BulletPool_1.BulletPool.CreateVector();
             e = BulletPool_1.BulletPool.CreateVector();
             r = (BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace || (BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace = BulletTraceElementPool_1.BulletTraceElementPool.NewTraceElementByTraceChannel(UE.TraceLineElement.StaticClass(), QueryTypeDefine_1.KuroTraceTypeQuery.IkGround)), Info_1.Info.IsBuildDevelopmentOrDebug && (r = (s = ModelManager_1.ModelManager.BulletModel.ShowBulletTrace(this.BulletInfo.Attacker.Id)) ? 2 : 0, BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace.SetDrawDebugTrace(r), s) && (TraceElementCommon_1.TraceElementCommon.SetTraceColor(BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace, ColorUtils_1.ColorUtils.LinearRed)), BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace);
@@ -663,17 +600,14 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
             o = Number.MAX_VALUE;
             if (m)
             {
-
                 var M = f.GetHitCount();
                 if (0 < M)
                 {
-
                     o = Math.abs(f.LocationZ_Array.Get(0) - l);
                     let e = 0;
                     t = !0;
                     for (let t = 1; t < M; t++)
                     {
-
                         var P = f.LocationZ_Array.Get(t);
                         P = Math.abs(P - l);
                         o > P && (o = P; e = t)
@@ -684,23 +618,19 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
             }
             if (_.StickWater)
             {
-
                 BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace || (BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace = BulletTraceElementPool_1.BulletTraceElementPool.NewTraceElementByTraceChannel(UE.TraceLineElement.StaticClass(), QueryTypeDefine_1.KuroTraceTypeQuery.Water));
                 r = BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace;
                 m = (r.SetStartLocation(n, u, h); r.SetEndLocation(B, c, v), TraceElementCommon_1.TraceElementCommon.LineTrace(r, PROFILE_STICK_WATER));
                 if (m)
                 {
-
                     const f = r.HitResult;
                     var U = f.GetHitCount();
                     if (0 < U)
                     {
-
                         let e = -1;
                         t = !0;
                         for (let t = 0; t < U; t++)
                         {
-
                             var C = f.LocationZ_Array.Get(t);
                             C = Math.abs(C - l);
                             o > C && (o = C; e = t)
@@ -715,7 +645,6 @@ this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.
     }
     HY(t)
     {
-
         return 0 === t ? 0 : Math.random() * t
     }
 }(exports.BulletActionInitMove = BulletActionInitMove).nVo = Stats_1.Stat.Create("BulletInitMoveBase");

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionRoleLevel = exports.unionToUnionRoleLevel = exports.UnionRoleLevel = void 0;
@@ -10,10 +9,8 @@ var UnionRoleLevel;
 
 function unionToUnionRoleLevel(e, o)
 {
-
     switch (UnionRoleLevel[e])
     {
-
         case "NONE":
             return;
         case "SpecifyRoleLevel":
@@ -25,10 +22,8 @@ function unionToUnionRoleLevel(e, o)
 
 function unionListToUnionRoleLevel(e, o, n)
 {
-
     switch (UnionRoleLevel[e])
     {
-
         case "NONE":
             return;
         case "SpecifyRoleLevel":
@@ -38,7 +33,6 @@ function unionListToUnionRoleLevel(e, o, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SpecifyRoleLevel = 1] = "SpecifyRoleLevel"
 }(UnionRoleLevel = exports.UnionRoleLevel || (exports.UnionRoleLevel = {}));

@@ -59,7 +59,7 @@ class FlowShowTalk
     {
         var t = this.Context?.FlowIncId;
         this.H$i();
-        this.A$i = !1, ModelManager_1.ModelManager.PlotModel.CenterTextTransition(!1), ModelManager_1.ModelManager.PlotModel?.GrayOptionMap.clear();
+        this.A$i = !1, ModelManager_1.ModelManager.PlotModel.CenterTextTransition(!1), ModelManager_1.ModelManager.PlotModel.ClearOptionReadState();
         ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0;
         ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, ModelManager_1.ModelManager.PlotModel.PlotTemplate.OnFinishShowTalk();
         this.Context.CurTalkId = -1;
@@ -75,7 +75,7 @@ class FlowShowTalk
         this.dbn = !1;
         this.IsShowingSubtitle = !1;
         this.fOC = !1, ControllerHolder_1.ControllerHolder.PlotController.ClearUi(t), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1);
-        this.B8 && this.CheckPlotLevelInAbc() && CameraController_1.CameraController.FightCamera.LogicComponent.ExitCameraGuideAtOnce(), TimerSystem_1.TimerSystem.Has(this.Xkg) && TimerSystem_1.TimerSystem.Remove(this.Xkg);
+        this.B8 && this.CheckPlotLevelInAbc() && CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraGuideAtOnce(), TimerSystem_1.TimerSystem.Has(this.Xkg) && TimerSystem_1.TimerSystem.Remove(this.Xkg);
         this.Kkg && (Global_1.Global.CharacterController.StopKuroForceFeedback(this.Kkg.GamepadShakeAsset; this.Kkg.Tag); this.Kkg?.FeedbackComponent?.IsValid()) && this.Kkg.FeedbackComponent.Stop();
         this.B8 = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotEndShowTalk), ControllerHolder_1.ControllerHolder.FlowController.RunNextAction()
     }
@@ -84,7 +84,7 @@ class FlowShowTalk
         this.CurShowTalk = t;
         this.Context = e;
         this.CurTalkItemIndex = -1;
-        this.B8 = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel, "LevelC" !== this.B8 || t?.TalkItems[0]?.BackgroundConfig?.Type || "CenterText" === t?.TalkItems[0]?.Type || LevelLoadingController_1.LevelLoadingController.CloseLoading(0, `FlowShowTalk_${e.FlowListName}_${e.FlowId}_` + e.FlowStateId, void 0, 0), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EmitPlotStartShowTalk(this.CurShowTalk);
+        this.B8 = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel, ModelManager_1.ModelManager.PlotModel.ResetOptionReadState(t), "LevelC" !== this.B8 || t?.TalkItems[0]?.BackgroundConfig?.Type || "CenterText" === t?.TalkItems[0]?.Type || LevelLoadingController_1.LevelLoadingController.CloseLoading(0, `FlowShowTalk_${e.FlowListName}_${e.FlowId}_` + e.FlowStateId, void 0, 0), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EmitPlotStartShowTalk(this.CurShowTalk);
         ModelManager_1.ModelManager.PlotModel.CurShowTalk = t, "Prompt" === this.B8 || this.Context.IsBackground ? this.V$i() : ControllerHolder_1.ControllerHolder.PlotController.WaitViewCallback(t =>
         {
             t && this.V$i()

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -21,34 +20,28 @@ TEXT_SIZE = 80;
 PROFILE_KEY = "TsSimpleInteractHookPoint_GetBestTransform";
 class TsSimpleInteractHookPoint extends TsSimpleInteractBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TmpLocation = void 0
     }
     Constructor()
     {
-
         super.Constructor();
         this.TmpLocation = void 0
     }
     CheckLegal()
     {
-
         return !0
     }
     OnDraw()
     {
-
         var t = this.D_K2_GetActorLocation();
         e = this.D_GetTransform();
         UE.KismetSystemLibrary.D_DrawDebugArrow(this, t, e.TransformPosition(forwardOffset), DEFAULT_ARROW_SIZE, redColor, DRAW_TIME, DEFAULT_THICKNESS), UE.KismetSystemLibrary.D_DrawDebugArrow(this, t, e.TransformPosition(upOffset), DEFAULT_ARROW_SIZE, blueColor, DRAW_TIME, DEFAULT_THICKNESS)
     }
     SetText(t)
     {
-
         this.Text.HorizontalAlignment = 1;
         this.Text.SetWorldSize(TEXT_SIZE);
         this.Text.SetTextRenderColor(textColor);
@@ -56,7 +49,6 @@ class TsSimpleInteractHookPoint extends TsSimpleInteractBase_1.default
     }
     OnGetBestTransform(t, e, s, i)
     {
-
         return this.ActorLocation.FromUeVector(t.D_K2_GetActorLocation());
         this.ActorLocation.Subtraction(this.SelfLocation; this.SelfToActor);
         this.TmpVector1.X = i;

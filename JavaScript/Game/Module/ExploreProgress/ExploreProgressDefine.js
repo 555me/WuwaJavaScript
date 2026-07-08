@@ -1,13 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.exploratoryDegree2MarkType = exports.exploreType2Config = exports.exploreType2MarkType = exports.RECOMMEND_PLAY_DELAY_TIME = exports.AREA_ICON_UNLOCK_PERCENT = exports.AREA_ICON_UNLOCK_COUNT = exports.MAX_RECOMMEND_PLAY_POINT_SHOW_NUM = exports.NONE_STATE_ID = exports.AREA_LEVEL = exports.MAP_MARK_TYPE = exports.MAP_MARK_ID = exports.DEFAULT_COUNTRY_ID = exports.serverPlayState2Client = void 0;
 exports.serverPlayState2Client = {
-
-[0]: 0,
+    [0]: 0,
     1: 1,
     2: 1,
     3: 2,

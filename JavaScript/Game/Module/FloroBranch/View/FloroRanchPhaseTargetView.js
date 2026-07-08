@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchPhaseTargetView = void 0;
@@ -12,29 +11,24 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class FloroRanchPhaseTargetView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PNo = void 0;
         this.ofu = () =>
         {
-
             this.CloseMe();
             this.PNo && this.PNo()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.ofu]]
     }
     OnBeforeShow()
     {
-
         var e, i;
         t = this.OpenParam;
         a = t.StageStartData;

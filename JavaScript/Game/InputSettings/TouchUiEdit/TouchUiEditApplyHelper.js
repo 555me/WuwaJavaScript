@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TouchUiEditApplyHelper = void 0;
@@ -12,24 +11,19 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 CommonTouchUiEditDataFacade_1 = require("./Common/CommonTouchUiEditDataFacade");
 class TouchUiEditApplyHelper
 {
-
     static RvC(o, t, i, a)
     {
-
         var r = o.GetRootActor();
         if (r && r.IsValid())
         {
-
             var l = r.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass());
             if (l)
                 for (let e = -1; e < l.Components.Num(); e++)
                 {
-
                     var n;
                     c = i.GetStorageId(t, e);
                     if (0 !== c)
                     {
-
                         let o = void 0;
                         (o = -1 === e ? r : l.Components.Get(e)) && (n = o.GetComponentByClass(UE.UIItem.StaticClass())) && c && a(n, i, c, e)
                     }
@@ -39,11 +33,9 @@ class TouchUiEditApplyHelper
     }
     static ApplyCommonTouchUiEditData(o, e, a)
     {
-
         var t;
         Info_1.Info.IsInTouch() && (t = ControllerHolder_1.ControllerHolder.TouchUiEditController.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade)) && (t.SetGroup(o); this.RvC(e, a, t, (o, e, t, i) =>
         {
-
             this.bCd.has(t) || this.bCd.set(t, [o.GetAnchorOffsetX();
 o.GetAnchorOffsetY()]);
             e = e.GetData(a, i);
@@ -52,11 +44,9 @@ o.GetAnchorOffsetY()]);
     }
     static CacheTouchUiEditInitData(o, e, t)
     {
-
         var i;
         Info_1.Info.IsInTouch() && (i = ControllerHolder_1.ControllerHolder.TouchUiEditController.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade)) && (i.SetGroup(o); this.RvC(e, t, i, (o, e, t, i) =>
         {
-
             this.bCd.has(t) || this.bCd.set(t, [o.GetAnchorOffsetX();
 o.GetAnchorOffsetY()])
         }))

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionAlertValueChangeSpeedHelper = void 0;
@@ -10,13 +9,10 @@ FbAddOrSubAlertValueChangeSpeed_1 = require("./FbAddOrSubAlertValueChangeSpeed")
 FbCustomAlertValueChangeSpeed_1 = require("./FbCustomAlertValueChangeSpeed");
 class UnionAlertValueChangeSpeedHelper
 {
-
     static GetUnionAlertValueChangeSpeedObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionAlertValueChangeSpeed.AddOrSubAlertValueChangeSpeed:
                 return new fb_action_1.AddOrSubAlertValueChangeSpeed;
             case fb_action_1.UnionAlertValueChangeSpeed.CustomAlertValueChangeSpeed:
@@ -27,10 +23,8 @@ class UnionAlertValueChangeSpeedHelper
     }
     static ReadUnionAlertValueChangeSpeed(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionAlertValueChangeSpeed.AddOrSubAlertValueChangeSpeed:
                 return FbAddOrSubAlertValueChangeSpeed_1.FbAddOrSubAlertValueChangeSpeed.Create(t);
             case fb_action_1.UnionAlertValueChangeSpeed.CustomAlertValueChangeSpeed:

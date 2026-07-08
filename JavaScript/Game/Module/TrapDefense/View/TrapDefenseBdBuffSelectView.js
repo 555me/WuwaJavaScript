@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseBdBuffSelectView = void 0;
@@ -21,10 +20,8 @@ TrapDefenseBtnTagTips_1 = require("./TrapDefenseBtnTagTips");
 TrapDefenseGoldCostItem_1 = require("./TrapDefenseGoldCostItem");
 class TrapDefenseBdBuffSelectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PopupCaption = void 0;
         this.LayoutBd = void 0;
@@ -39,24 +36,20 @@ class TrapDefenseBdBuffSelectView extends UiViewBase_1.UiViewBase
         this.GoldCostItem = void 0;
         this.OnClickBtnBdSum = () =>
         {
-
             this.ViewModel.Model.OpenViewBdSum(!0, 0)
         };
         this.CreateItemBd = () =>
         {
-
             var t = new TrapDefenseBdBuffSelectBdItem_1.TrapDefenseBdBuffSelectBdItem;
             return t.ClickCallBack = this.OnClickBdItem, t
         };
         this.OnClickBdItem = t =>
         {
-
             this.ViewModel.Model.OpenViewBdSum(!0, 0, t.Id)
         };
         this.OnCanSelectBdBuff = () => !0;
         this.OnSelectBdBuff = t =>
         {
-
             this.ViewModel.SetSelectBuff(t);
             this.UpdateCost();
             this.UpdateBuffPanelSelectState();
@@ -66,40 +59,33 @@ class TrapDefenseBdBuffSelectView extends UiViewBase_1.UiViewBase
         };
         this.OnBtnClose = () =>
         {
-
             this.ViewModel.BdBuffDataList.length <= 0 && this.CloseMe()
         };
         this.OnBtnHelp = () =>
         {
-
             var t = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdBdBuffSelect();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t)
         };
         this.OnClickBtnSure = () =>
         {
-
             this.ViewModel.BdBuffDataList.length <= 0 ? this.CloseMe() : this.SureBuffSelect()
         };
         this.OnClickRefreshBuff = () =>
         {
-
             this.ViewModel.RequestUpdateBdBuffList().then(t =>
             {
-
                 t && (this.UpdateCostNum(); this.UpdateData(); this.PlaySequence("Start"))
             })
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILayoutBase], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.OnClickBtnBdSum]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.RefreshBuffCostId = this.ViewModel.GetRefreshBuffCostId();
         this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
@@ -116,13 +102,11 @@ this.CreateBdBuffPanel(5)]); this.GetItem(6));
     }
     async InitGoldCostItem()
     {
-
         this.GoldCostItem = new TrapDefenseGoldCostItem_1.TrapDefenseGoldCostItem, await this.GoldCostItem.Init(this.PopupCaption.GetCostContent());
         this.GoldCostItem.ShowWithoutText(this.RefreshBuffCostId)
     }
     async CreateBdBuffPanel(t)
     {
-
         var t = this.GetItem(t);
         e = new TrapDefenseBdSumBuffDescPanel_1.TrapDefenseBdSumBuffDescPanel;
         this.BdBuffPanelList.push(e), await e.Init(t);
@@ -131,7 +115,6 @@ this.CreateBdBuffPanel(5)]); this.GetItem(6));
     }
     OnStart()
     {
-
         this.BtnItem.SetActive(!0);
         this.BtnAndCostItem.SetActive(!0);
         var t = this.ViewModel.GetRefreshBuffCostIconPath(this.RefreshBuffCostId);
@@ -140,7 +123,6 @@ this.CreateBdBuffPanel(5)]); this.GetItem(6));
     }
     UpdateCostNum()
     {
-
         this.RefreshBuffCostNum = this.ViewModel.RefreshBuffCostNum;
         this.BtnAndCostItem.UpdateCostNum(this.RefreshBuffCostNum)
     }
@@ -150,25 +132,21 @@ this.CreateBdBuffPanel(5)]); this.GetItem(6));
     {}
     OnBeforeShow()
     {
-
         this.UpdateData()
     }
     OnBeforeDestroy()
     {}
     OnAfterDestroy()
     {
-
         this.ViewModel.OnViewClose()
     }
     UpdateData()
     {
-
         this.LayoutBd.RefreshByData(this.ViewModel.GetShowBdDataList(), void 0, !0);
         const i = this.ViewModel.BdBuffDataList;
         s = this.ViewModel.CurSelectBdBuffData;
         this.BdBuffPanelList.forEach((t, e) =>
         {
-
             e = i[e];
             t.SetActive(!!e), e && (t.UpdateDataSelectMode(e); t.SetSelect(e === s))
         });
@@ -178,7 +156,6 @@ this.CreateBdBuffPanel(5)]); this.GetItem(6));
     }
     UpdateCost()
     {
-
         this.RefreshBuffMaxTimes = this.ViewModel.MaxRefreshCount;
         var t = this.ViewModel.RemainRefreshCount;
         this.BtnAndCostItem.SetLocalTextNew("TrapDefense_BdBuffSelect_RefreshDesc", t; this.RefreshBuffMaxTimes);
@@ -188,44 +165,36 @@ this.CreateBdBuffPanel(5)]); this.GetItem(6));
     }
     CheckBdActiveNewQuality()
     {
-
         this.BtnTagTips.SetActive(!1)
     }
     UpdateSureBtnEnable()
     {
-
         var t = !!this.ViewModel.CurSelectBdBuffData || this.ViewModel.BdBuffDataList.length <= 0;
         this.BtnItem?.SetEnableClick(t)
     }
     UpdateBuffPanelSelectState()
     {
-
         const e = this.ViewModel.CurSelectBdBuffData;
         this.BdBuffPanelList.forEach(t =>
         {
-
             t.SetSelect(e === t.BdBuffData)
         })
     }
     async SureBuffSelect()
     {
-
         await this.ViewModel.RequestSureBuffSelect() && (await this.CheckPlayUpStageEffect(); this.CloseMe(); this.ViewModel.CurSelectBdBuffData?.IsStrengthenFinish() ? this.ViewModel.Model.OpenViewBdBuffStrengthen(this.ViewModel.CurSelectBdBuffData.Id, !1) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefenseBdBuffSelectAfterTips"))
     }
     async CheckPlayUpStageEffect()
     {
-
         UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0);
         const e = [];
         this.LayoutBd.GetLayoutItemList().forEach(t =>
         {
-
             e.push(t.CheckPlayUpStageEffect())
         }), await Promise.all(e), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1)
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         return !(t.length <= 0) && "BdList" === t[0] && !(t.length < 2) && (t = parseInt(t[1]), !(isNaN(t) || t < 0 || t >= this.LayoutBd.GetDatas().length)) && (t = this.LayoutBd.GetItemByIndex(t)) ? [t, t] : void 0
     }
 }

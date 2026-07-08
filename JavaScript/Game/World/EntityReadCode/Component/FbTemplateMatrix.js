@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbTemplateMatrix = void 0;
@@ -14,10 +13,8 @@ FbVector2_1 = require("../Var/FbVector2");
 FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbTemplateMatrix
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -34,27 +31,22 @@ class FbTemplateMatrix
     }
     static Create(t)
     {
-
         if (t) return new FbTemplateMatrix(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get MatrixSize()
     {
-
         return this.JPc || (this.JPc = !0; this.ZPc = FbVector2_1.FbVector2.Create(this.FbDataInternal.matrixSize()));
         this.ZPc
     }
     get TemplateMatrix()
     {
-
         if (!this.exc)
         {
-
             this.exc = !0;
             this.txc = new Array;
             var i = this.FbDataInternal.templateMatrixLength();
@@ -62,7 +54,6 @@ class FbTemplateMatrix
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.templateMatrix(t, new fb_component_1.TemplateMatrixRow);
                     this.txc.push(FbTemplateMatrixRow_1.FbTemplateMatrixRow.Create(e))
                 }
@@ -71,16 +62,13 @@ class FbTemplateMatrix
     }
     get EntityInterval()
     {
-
         return this.ixc || (this.ixc = !0; this.rxc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.entityInterval()));
         this.rxc
     }
     get GroupDestroyListenConfigs()
     {
-
         if (!this.oxc)
         {
-
             this.oxc = !0;
             this.nxc = new Array;
             var i = this.FbDataInternal.groupDestroyListenConfigsLength();
@@ -88,7 +76,6 @@ class FbTemplateMatrix
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.groupDestroyListenConfigs(t, new fb_component_1.GroupDestroyListenConfig);
                     this.nxc.push(FbGroupDestroyListenConfig_1.FbGroupDestroyListenConfig.Create(e))
                 }
@@ -97,10 +84,8 @@ class FbTemplateMatrix
     }
     get OnNonGroupEntityDestroy()
     {
-
         if (!this.sxc)
         {
-
             this.sxc = !0;
             this.axc = new Array;
             var i = this.FbDataInternal.onNonGroupEntityDestroyLength();
@@ -108,7 +93,6 @@ class FbTemplateMatrix
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.onNonGroupEntityDestroy(t, new fb_action_1.ActionInfo);
                     this.axc.push(FbActionInfo_1.FbActionInfo.Create(e))
                 }

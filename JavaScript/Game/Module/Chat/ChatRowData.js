@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChatRowData = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol");
 class ChatRowData
 {
-
     constructor(t, s, i, h, o, e, r, c, a, l)
     {
-
         this.UniqueId = 0;
         this.SenderPlayerId = 0;
         this.SenderPlayerIcon = void 0;

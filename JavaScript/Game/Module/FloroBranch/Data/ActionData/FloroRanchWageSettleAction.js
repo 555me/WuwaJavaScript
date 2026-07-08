@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchWageSettleAction = void 0;
@@ -12,22 +11,18 @@ FloroRanchDebugLogUtil_1 = require("../../FloroRanchDebugLogUtil");
 FloroRanchAsyncActionBase_1 = require("./FloroRanchAsyncActionBase");
 class FloroRanchWageSettleAction extends FloroRanchAsyncActionBase_1.FloroRanchAsyncActionBase
 {
-
     constructor(e)
     {
-
         super();
         this.i3u = void 0;
         this.i3u = e
     }
     async OnExecute()
     {
-
         for (const e of this.i3u.kNu) await this.r3u(e)
     }
     async r3u(e)
     {
-
         var o, t;
         a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(e.wSu);
         await a.GetUiItemComponent().PlayNormalAnim(), await this.WaitIfPause();

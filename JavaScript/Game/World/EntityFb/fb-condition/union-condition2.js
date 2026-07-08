@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCondition2 = exports.unionToUnionCondition2 = exports.UnionCondition2 = void 0;
@@ -90,10 +89,8 @@ var UnionCondition2;
 
 function unionToUnionCondition2(e, n)
 {
-
     switch (UnionCondition2[e])
     {
-
         case "NONE":
             return;
         case "CompareVarCondition":
@@ -265,10 +262,8 @@ function unionToUnionCondition2(e, n)
 
 function unionListToUnionCondition2(e, n, i)
 {
-
     switch (UnionCondition2[e])
     {
-
         case "NONE":
             return;
         case "CompareVarCondition":
@@ -438,7 +433,6 @@ function unionListToUnionCondition2(e, n, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CompareVarCondition = 1] = "CompareVarCondition";
     e[e.QuestStateEqualCondition = 2] = "QuestStateEqualCondition";

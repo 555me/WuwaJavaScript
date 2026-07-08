@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,15 +11,12 @@ WorldFunctionLibrary_1 = require("../../../World/Bridge/WorldFunctionLibrary");
 TsAiController_1 = require("../../Controller/TsAiController");
 class TsServiceNpcPerceptionDecision extends UE.BTService_BlueprintBase
 {
-
     Constructor()
     {}
     ReceiveTickAI(o, r, e)
     {
-
         if (o instanceof TsAiController_1.default)
         {
-
             o = o.AiController;
             const l = o.CharActorComp.Entity;
             var t = l.Id;
@@ -30,7 +26,6 @@ class TsServiceNpcPerceptionDecision extends UE.BTService_BlueprintBase
             if (i && 0 < i.size)
                 for (const n of i) switch (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(n))
                 {
-
                     case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                         r++;
                         break;
@@ -39,11 +34,9 @@ class TsServiceNpcPerceptionDecision extends UE.BTService_BlueprintBase
                 }
             for (const c of o.AiPerception.Allies)
             {
-
                 const l = EntitySystem_1.EntitySystem.Get(c);
                 if (l?.GetComponent(0)?.IsRole())
                 {
-
                     e = c;
                     break
                 }

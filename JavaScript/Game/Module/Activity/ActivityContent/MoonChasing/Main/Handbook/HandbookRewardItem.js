@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandbookRewardItem = void 0;
@@ -16,19 +15,15 @@ REWARD_BACKGROUND_COLOR_UNFINISHED = "00000033";
 REWARD_BACKGROUND_COLOR_FINISHED = "F3EAAB1E";
 class HandbookRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this._7s = void 0;
         this.Pe = void 0;
         this.zkt = () =>
         {
-
             switch (this._7s)
             {
-
                 case 0:
                     this.Zkt(!1);
                     break;
@@ -42,45 +37,38 @@ class HandbookRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIButtonComponent], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UINiagara], [7, UE.UINiagara], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.zkt]]
     }
     OnStart()
     {
-
         this.GetUiNiagara(6).SetAlpha(0);
         this.GetUiNiagara(6).SetUIActive(!0);
         this.GetUiNiagara(7).SetUIActive(!1)
     }
     Refresh(e, t, r)
     {
-
         var s;
         e = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookRewardDataById(e);
         e && (this.Pe = e; s = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookUnlockCount(); s = e.GetState(s); this.SetRewardGoalValue(s, e.Goal); this.RefreshRewardState(s, void 0 === this._7s))
     }
     SetRewardGoalValue(t, r)
     {
-
         var s = [this.GetText(0);
 this.GetText(10);
 this.GetText(9)];
         for (let e = 0; e < s.length; e++)
         {
-
             var i = e === t;
             s[e].SetUIActive(i), i && s[e].SetText(r.toString())
         }
     }
     RefreshRewardState(t, e)
     {
-
         var r = this.GetUiNiagara(7);
         if (r.SetUIActive(!1), r.Deactivate(), e || this._7s !== t)
         {
-
             var s = [this.GetSprite(2);
 this.GetSprite(4);
 this.GetSprite(3)];
@@ -95,18 +83,14 @@ this.GetSprite(3)];
     }
     e2t()
     {
-
         ControllerHolder_1.ControllerHolder.MoonChasingController.RequestAllAvailableHandbookReward()
     }
     Zkt(e)
     {
-
         var t = [];
         for (const i of this.Pe.GetPreviewReward())
         {
-
             var r = {
-
                 Id: i[0].ItemId,
                 Num: i[1],
                 Received: e
@@ -114,7 +98,6 @@ this.GetSprite(3)];
             t.push(r)
         }
         var s = {
-
             RewardLists: t,
             MountItem: this.GetButton(1).RootUIComp,
             PosBias: new UE.Vector(0, Y_BIAS, 0)

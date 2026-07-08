@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExtraEffectParameters = exports.RequirementPayload = exports.DEFAULT_WEAPON_TYPE_NOT_PASS = exports.RequireAndLimits = exports.EffectLimits = exports.periodExecutionIds = exports.initExecutionIds = void 0;
@@ -10,11 +9,10 @@ exports.initExecutionIds = new Set([24, 52]);
 exports.periodExecutionIds = new Set([28, 29, 102, 34, 26, 58, 4, 5, 30, 13, 101, 65, 67, 1102, 69, 104, 90, 106, 123]);
 class EffectLimits
 {
-
     constructor()
     {
-
         this.ExtraEffectCd = -0;
+        this.ExtraEffectCdForTarget = -0;
         this.ExtraEffectRemoveStackNum = 0;
         this.ExtraEffectProbability = -0
     }
@@ -22,10 +20,8 @@ class EffectLimits
 exports.EffectLimits = EffectLimits;
 class RequireAndLimits
 {
-
     constructor()
     {
-
         this.CheckType = 0;
         this.Requirements = [];
         this.Limits = new EffectLimits
@@ -35,10 +31,8 @@ exports.RequireAndLimits = RequireAndLimits;
 exports.DEFAULT_WEAPON_TYPE_NOT_PASS = -2;
 class RequirementPayload
 {
-
     constructor()
     {
-
         this.SkillId = -1;
         this.SkillGenre = -1;
         this.BattleFlags = [];
@@ -67,17 +61,14 @@ class RequirementPayload
     }
     PartialAssign(t)
     {
-
         return Object.assign(this, t)
     }
 }
 exports.RequirementPayload = RequirementPayload;
 class ExtraEffectParameters
 {
-
     constructor()
     {
-
         this.ExtraEffectId = 2;
         this.ExtraEffectParameters = void 0;
         this.ExtraEffectGrowParameters1 = void 0;
@@ -86,6 +77,7 @@ class ExtraEffectParameters
         this.ExtraEffectRequirementPara = void 0;
         this.ExtraEffectRequirementSetting = 0;
         this.ExtraEffectCd = void 0;
+        this.ExtraEffectCdForTarget = void 0;
         this.ExtraEffectRemoveStackNum = 0;
         this.ExtraEffectProbability = void 0;
         this.ExecutionEffect = void 0

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionMontageConfig = exports.unionToUnionMontageConfig = exports.UnionMontageConfig = void 0;
@@ -11,10 +10,8 @@ var UnionMontageConfig;
 
 function unionToUnionMontageConfig(e, n)
 {
-
     switch (UnionMontageConfig[e])
     {
-
         case "NONE":
             return;
         case "MontageAsset":
@@ -28,10 +25,8 @@ function unionToUnionMontageConfig(e, n)
 
 function unionListToUnionMontageConfig(e, n, t)
 {
-
     switch (UnionMontageConfig[e])
     {
-
         case "NONE":
             return;
         case "MontageAsset":
@@ -43,7 +38,6 @@ function unionListToUnionMontageConfig(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.MontageAsset = 1] = "MontageAsset";
     e[e.MontageRegistered = 2] = "MontageRegistered"

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchHandBookItem = void 0;
@@ -13,10 +12,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 FloroRanchHandBookSmallSlotItem_1 = require("./FloroRanchHandBookSmallSlotItem");
 class FloroRanchHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.uPu = void 0;
         this.ActivityDataType = 0;
@@ -25,24 +22,20 @@ class FloroRanchHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
         this.IsSelectedItem = void 0;
         this.cPu = () =>
         {
-
             var t = new FloroRanchHandBookSmallSlotItem_1.FloroRanchHandBookSmallSlotItem;
             return t.SetActivityDataType(this.ActivityDataType), t.BindClickCallback(this.OnClickCallback), t
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIGridLayout], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         this.uPu = new GenericLayout_1.GenericLayout(this.GetGridLayout(3); this.cPu, void 0, !0, !1)
     }
     async RefreshAsync(t, e, i)
     {
-
         this.GetItem(1).SetUIActive(0 !== t);
         const r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ActivityDataType);
         var o;
@@ -51,7 +44,6 @@ class FloroRanchHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     dPu()
     {
-
         var t = this.uPu.GetLayoutItemList()[0];
         !this.IsSelectedItem?.() && t && (this.OnClickCallback(t); this.uPu.SelectGridProxy(0))
     }

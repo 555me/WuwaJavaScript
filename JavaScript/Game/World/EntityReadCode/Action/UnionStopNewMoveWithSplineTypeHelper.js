@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionStopNewMoveWithSplineTypeHelper = void 0;
@@ -12,13 +11,10 @@ FbStopNewMoveWithSplineAtStartPoint_1 = require("./FbStopNewMoveWithSplineAtStar
 FbStopNewMoveWithSplineAtTargetPoint_1 = require("./FbStopNewMoveWithSplineAtTargetPoint");
 class UnionStopNewMoveWithSplineTypeHelper
 {
-
     static GetUnionStopNewMoveWithSplineTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionStopNewMoveWithSplineType.StopNewMoveWithSplineAtCurrentPos:
                 return new fb_action_1.StopNewMoveWithSplineAtCurrentPos;
             case fb_action_1.UnionStopNewMoveWithSplineType.StopNewMoveWithSplineAtEndPoint:
@@ -33,10 +29,8 @@ class UnionStopNewMoveWithSplineTypeHelper
     }
     static ReadUnionStopNewMoveWithSplineType(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionStopNewMoveWithSplineType.StopNewMoveWithSplineAtCurrentPos:
                 return FbStopNewMoveWithSplineAtCurrentPos_1.FbStopNewMoveWithSplineAtCurrentPos.Create(t);
             case fb_action_1.UnionStopNewMoveWithSplineType.StopNewMoveWithSplineAtEndPoint:

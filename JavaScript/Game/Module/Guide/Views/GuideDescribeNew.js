@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuideDescribeNew = void 0;
@@ -15,10 +14,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 LINKER = "+";
 class GuideDescribeNew
 {
-
     constructor(t)
     {
-
         this.Uzt = void 0;
         this.Azt = 1.6;
         this.Uwa = new InputKeyDisplayData_1.InputKeyDisplayData;
@@ -27,32 +24,25 @@ class GuideDescribeNew
     }
     SetUpText(t, ...e)
     {
-
         var i = this.Uzt;
         r = ConfigManager_1.ConfigManager.GuideConfig.GetGuideText(t);
         if (0 === e.length)
         {
-
             const g = r.split("\n").length - 1;
             i.SetHeight(i.Height + i.size * g), void LguiUtil_1.LguiUtil.SetLocalTextNew(i, t)
         }
         else
         {
-
             var n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t);
-            s = n.match(/\{ [0 - 9] + \
-            }
-            /g);
+            s = n.match(/\{[0-9]+\}/g);
             s = s ? s.length : 0;
             if (s !== e.length) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "按钮的数量与通配符的数量不一致！", ["出错的文本", n], ["通配符数量", s], ["按钮数量", e.length]), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t);
             else
             {
-
                 var u;
                 a = [];
                 for (const o of e)
                 {
-
                     let t = "";
                     e = 0;
                     t = 0 <= o.search("#") ? (u = o.split("#"); e = Number(u[0]), u[1]) : o;
@@ -70,14 +60,7 @@ class GuideDescribeNew
     }
     xwa(t, e)
     {
-
-        return StringUtils_1.StringUtils.IsEmpty(e) ? `(${
-
-t
-})` : `<texture=${
-
-e
-}/>`
+        return StringUtils_1.StringUtils.IsEmpty(e) ? `(${t})` : `<texture=${e}/>`
     }
 }
 exports.GuideDescribeNew = GuideDescribeNew;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.createClassifyData = exports.createContentHandler = exports.RoleFavorHintData = exports.RoleFavorLockItemData = void 0;
@@ -10,10 +9,8 @@ StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 RoleFavorClassifyDataBase_1 = require("./Data/RoleFavorClassifyDataBase");
 class RoleFavorLockItemData
 {
-
     constructor(e, t)
     {
-
         this.IsLock = !1;
         this.Desc = StringUtils_1.EMPTY_STRING;
         this.IsLock = e;
@@ -23,10 +20,8 @@ class RoleFavorLockItemData
 exports.RoleFavorLockItemData = RoleFavorLockItemData;
 class RoleFavorHintData
 {
-
     constructor(e, t)
     {
-
         this.RoleConfig = void 0;
         this.Exp = 0;
         this.RoleConfig = e;
@@ -36,9 +31,7 @@ class RoleFavorHintData
 
 function createContentHandler(e, t)
 {
-
     return {
-
         ShowItem: e,
         PlayContent: t
     }
@@ -46,10 +39,8 @@ function createContentHandler(e, t)
 
 function createClassifyData(e, t, a, s)
 {
-
     switch (t)
     {
-
         case 2:
             return new RoleFavorClassifyDataBase_1.RoleFavorActionClassifyData(e, a, s);
         case 1:

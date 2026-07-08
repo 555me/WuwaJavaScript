@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionPhotoTargetCaptureUiHelper = void 0;
@@ -12,13 +11,10 @@ FbPhotoTargetCaptureUiEntityZero_1 = require("./FbPhotoTargetCaptureUiEntityZero
 FbPhotoTargetCaptureUiRequiredPointsCenter_1 = require("./FbPhotoTargetCaptureUiRequiredPointsCenter");
 class UnionPhotoTargetCaptureUiHelper
 {
-
     static GetUnionPhotoTargetCaptureUiObject(e)
     {
-
         switch (e)
         {
-
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiCustomPoints:
                 return new fb_common_1.PhotoTargetCaptureUiCustomPoints;
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiEachRequiredPoints:
@@ -33,10 +29,8 @@ class UnionPhotoTargetCaptureUiHelper
     }
     static ReadUnionPhotoTargetCaptureUi(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiCustomPoints:
                 return FbPhotoTargetCaptureUiCustomPoints_1.FbPhotoTargetCaptureUiCustomPoints.Create(t);
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiEachRequiredPoints:

@@ -2,7 +2,6 @@
 var CharacterSplineClimbComponent_1;
 __decorate = this && this.__decorate || function (t, i, e, s)
 {
-
     var h;
     n = arguments.length;
     r = n < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, e, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterSplineClimbComponent = void 0;
@@ -38,15 +36,15 @@ ColorUtils_1 = require("../../../../../Utils/ColorUtils");
 GravityUtils_1 = require("../../../../../Utils/GravityUtils");
 CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes");
 CustomMovementDefine_1 = require("./CustomMovementDefine");
+DEFAULT_CLIMB_RADIUS = 35;
+SPEED_SMOOTH_TAU = .2;
+FALLBACK_SPEED = 500;
 class SplineClimbParams
 {
-
     constructor(i)
     {
-
         if (this.Tags = []; this.InterruptSkills = []; this.SampleLength = 200; this.SampleInterval = 50; this.TraceLength = 1500; this.TraceStartOffset = -200; this.ExtraWallRadius = 2.5; this.DebugDraw = !1, i)
         {
-
             this.Tags = GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(i.期间Tag);
             for (let t = 0; t < i.打断技能.Num(); t++) this.InterruptSkills.push(i.打断技能.Get(t));
             this.SampleLength = i.采样长度;
@@ -60,24 +58,19 @@ class SplineClimbParams
 }
 class SplineRuntime
 {
-
     constructor()
     {
-
         this.SourceSplineUe = void 0;
         this.SourceSpline = new SplineCurve_1.SplineCurve;
         this.WallSpline = new SplineCurve_1.SplineCurve;
         this.DistanceInSource = 0;
-        this.DistanceInWallSpline = 0;
-        this.InitialUpdate = !1
+        this.DistanceInWallSpline = 0
     }
 }
 let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class CharacterSplineClimbComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.oRe = void 0;
@@ -89,6 +82,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         this.x2d = Vector_1.Vector.Create();
         this.rRe = void 0;
         this.B2d = 0;
+        this.isv = 0;
         this.mWi = void 0;
         this.k2d = !1;
         this.kKd = 0;
@@ -105,119 +99,119 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         this.e7o = Quat_1.Quat.Create();
         this.q2d = t =>
         {
-
             this.SRa(t)
         };
         this.bpr = () =>
         {
-
             this.ExitSplineClimb("OnTeleportStart", !0, !1)
         };
         this.Jze = () =>
         {
-
             this.ExitSplineClimb("OnRoleDead", !0, !1)
         };
         this.ero = (t, i, e) =>
         {
-
             var s = this.OPt?.InterruptSkills.includes(i);
             t === this.Entity.Id && s ? this.ExitSplineClimb("使用技能" + i, !0, !1) : s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 82, "[CharacterSplineClimbComponent] 样条跑墙期间使用技能", ["SkillId", i])
         };
         this.xsa = (t, i) =>
         {
-
             this.mZd = !0
         }
     }
     get OPt()
     {
-
         return CharacterSplineClimbComponent_1.k2u || (CharacterSplineClimbComponent_1.k2u = CharacterSplineClimbComponent_1.wX1()), CharacterSplineClimbComponent_1.k2u
     }
     OnStart()
     {
-
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.RWr = this.Entity.CheckGetComponent(38);
-        this.oRe = this.Entity.CheckGetComponent(190);
-        this.Lie = this.Entity.CheckGetComponent(220);
-        this.Gce = this.Entity.CheckGetComponent(191);
+        this.oRe = this.Entity.CheckGetComponent(192);
+        this.Lie = this.Entity.CheckGetComponent(222);
+        this.Gce = this.Entity.CheckGetComponent(193);
+        this.RWr = this.Entity.GetComponent(38);
         this.rRe = this.oRe?.MainAnimInstance, !0
     }
     OnEnd()
     {
-
         return this.kre(), !0
     }
     OnTick()
     {
-
         this.mZd && (this.ExitSplineClimb("位置状态改变", !0, !1); this.mZd = !1)
     }
     EnterSplineClimb(t, i, e)
     {
-
         this.k2d && this.ExitSplineClimb("重复进入", !1);
         this.x2d.DeepCopy(i);
         this.G2d(t);
         this.F2d();
         this.B2d = 0;
+        this.isv = FALLBACK_SPEED;
         this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SPLINE_CLIMB,
             Context: "[CharacterSplineClimbComponent.EnterSplineClimb]"
         });
         for (const s of this.OPt.Tags) this.Lie?.AddTag(s);
         this.Ore();
-        i = this.Entity?.GetComponent(44);
-        i && i.StopAllSkills("开始样条跑墙"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "[CharacterSplineClimbComponent] 开始样条跑墙");
+        i = this.Entity?.GetComponent(44), i && i.StopAllSkills("开始样条跑墙"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "[CharacterSplineClimbComponent] 开始样条跑墙");
         this.D2d = e;
         this.k2d = !0, GlobalData_1.GlobalData.IsPlayInEditor && CharacterSplineClimbComponent_1.wX1();
         this.nz1() && this.Gce?.SetLockedRotation(!1);
         this.RWr && (this.kKd = this.RWr.Disable("样条跑墙开始"));
-        this.Due.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 82, "开始样条跑墙", ["SourceLength";
-this.U2d?.SourceSpline.GetSplineLength()], ["DistanceInSource";
-this.U2d?.DistanceInSource], ["SourceLengthUe";
-this.U2d?.SourceSplineUe?.GetSplineLength()], ["SplineLocation";
-this.U2d?.SourceSpline.SplineTransform.GetLocation()])
+        this.Due.DeepCopy(this.Hte.ActorLocationProxy);
+        t = this.U2d;
+        i = t.SourceSpline.GetSplineLength();
+        this.N2d(t.SourceSpline, t.WallSpline, t.DistanceInSource, i; this.x2d; this.Hte.ActorLocationProxy) ? (t.DistanceInSource = i; t.DistanceInWallSpline = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 82, "开始样条跑墙", ["SourceLength", i], ["DistanceInSource", t.DistanceInSource], ["SourceLengthUe", t.SourceSplineUe?.GetSplineLength()], ["WallSplineLength", t.WallSpline.GetSplineLength()], ["SplineLocation", t.SourceSpline.SplineTransform.GetLocation()], ["ActorLocation";
+this.Hte.ActorLocationProxy])) : this.ExitSplineClimb("无法投影")
     }
     ExitSplineClimb(t; i = !0; e = !0)
     {
-
         this.kre();
         this.RWr && (this.RWr.Enable(this.kKd, "样条跑墙结束"); this.kKd = 0);
-        var s;
-        h = this.Entity.GetComponent(188).PositionState;
-        e = !e || this.nz1();
-        n = i && e && (h === CharacterUnifiedStateTypes_1.ECharPositionState.Air || h === CharacterUnifiedStateTypes_1.ECharPositionState.Climb);
-        i = i && h === CharacterUnifiedStateTypes_1.ECharPositionState.Climb;
-        n && (0 < GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Hte.ActorVelocityProxy) && (this.cz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz); this.Gce.SetForceSpeed(this.cz)), (h = this.cz).DeepCopy(this.O2d), h.IsNearlyZero() || Math.abs(h.Y) > MathUtils_1.MathUtils.SmallNumber && (n = Vector_1.Vector.DotProduct(h; this.Gce.GravityUp); s = this.fz; this.Gce.GravityUp.Multiply(n, s), h.SubtractionEqual(s), MathUtils_1.MathUtils.LookRotationUpFirst(h; this.Gce.GravityUp; this.e7o), (n = this.Hte.ActorTransform).SetRotation(this.e7o.ToUeQuat()); this.RWr.SetCharacterTransformAndBuffer(n, 300))), i && (e ? this.Hte?.Actor.KuroSetMovementMode(
-        {
-
-            Mode: 3,
-            Context: "[CharacterSplineClimbComponent.ExitSplineClimb]"
-        }) : (this.Hte?.Actor.KuroSetMovementMode(
-        {
-
-            Mode: 6,
-            CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB,
-            Context: "[CharacterSplineClimbComponent.ExitSplineClimb]"
-        }); this.RWr?.KickWallExit()));
-        for (const r of this.OPt.Tags) this.Lie?.RemoveTag(r);
+        var s = this.Entity.GetComponent(190).PositionState;
+        e = !e || this.nz1() || !this.RWr;
+        i = (i && e && (s === CharacterUnifiedStateTypes_1.ECharPositionState.Air || s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) && this.sV0(), i && s === CharacterUnifiedStateTypes_1.ECharPositionState.Climb);
+        i && this.aV0(e || !this.RWr);
+        for (const h of this.OPt.Tags) this.Lie?.RemoveTag(h);
         this.k2d = !1;
         this.mZd = !1;
         this.nz1() && this.Gce?.SetLockedRotation(!0);
         this.D2d?.(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 82, "退出样条跑墙", ["reason", t], ["DistanceInSource";
 this.U2d?.DistanceInSource], ["WallSplineLength";
 this.U2d?.WallSpline?.GetSplineLength()], ["DistanceOnWall";
-this.U2d?.DistanceInWallSpline], ["bChangeState", i])
+this.U2d?.DistanceInWallSpline], ["bChangeState", i], ["bToFall", e], ["hasClimbComp", !!this.RWr])
+    }
+    aV0(t)
+    {
+        t ? this.Hte?.Actor.KuroSetMovementMode(
+        {
+            Mode: 3,
+            Context: "[CharacterSplineClimbComponent.OnExitClimb] Falling"
+        }) : (this.Hte?.Actor.KuroSetMovementMode(
+        {
+            Mode: 6,
+            CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB,
+            Context: "[CharacterSplineClimbComponent.ExitSplineClimb]"
+        }); this.RWr?.KickWallExit())
+    }
+    sV0()
+    {
+        0 < GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Hte.ActorVelocityProxy) && (this.cz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz); this.Gce.SetForceSpeed(this.cz));
+        var t = this.cz;
+        i = (t.DeepCopy(this.O2d); this.U2d?.WallSpline);
+        i = (i && (e = i.GetSplineLength(); i.GetDirectionAtDistanceAlongSpline(e - 1, 1, t)), Vector_1.Vector.DotProduct(t; this.Gce.GravityUp));
+        e = this.fz;
+        this.Gce.GravityUp.Multiply(i, e), t.SubtractionEqual(e), t.IsNearlyZero() || (MathUtils_1.MathUtils.LookRotationUpFirst(t; this.Gce.GravityUp; this.e7o), (i = this.Hte.ActorTransform).SetRotation(this.e7o.ToUeQuat()); this.RWr ? this.RWr.SetCharacterTransformAndBuffer(i, 300) : this.hV0(i, 300))
+    }
+    hV0(t, i; e = !0)
+    {
+        this.oRe?.Valid ? this.oRe.SetTransformWithModelBuffer(t, i, void 0, e) : this.Hte.SetActorTransform(t, "[SplineClimb] SetCharacterTransformWithBuffer", e)
     }
     G2d(t)
     {
-
         this.U2d = new SplineRuntime;
         this.U2d.SourceSplineUe = t;
         var i = this.U2d.SourceSpline;
@@ -226,117 +220,76 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i])
     }
     F2d()
     {
-
         var t = this.U2d.SourceSplineUe.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocation; this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), 800);
         t = this.U2d.SourceSplineUe.GetDistanceAlongSplineAtSplineInputKey(t);
         this.U2d.DistanceInSource = t
     }
     Ore()
     {
-
         this.bGm || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb; this.q2d), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa); this.bGm = !0)
     }
     kre()
     {
-
         this.bGm && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSplineClimb; this.q2d), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.xsa); this.bGm = !1)
     }
-    SRa(e)
+    SRa(t)
     {
-
-        var s = this.U2d;
-        if (this.k2d && s && s.SourceSpline)
-        {
-
-            let i = s.WallSpline.GetSplineLength();
-            var h = s.SourceSpline.GetSplineLength();
-            if (!s.InitialUpdate && s.DistanceInSource >= h && s.DistanceInWallSpline >= i - .1) this.ExitSplineClimb("样条结束");
-            else
-            {
-
-                if (s.InitialUpdate || s.DistanceInWallSpline >= i - .1)
-                {
-
-                    var n = s.DistanceInWallSpline - i;
-                    r = this.OPt.SampleLength;
-                    if (!this.N2d(s.SourceSpline, s.WallSpline, s.DistanceInSource, Math.min(h, s.DistanceInSource + r); this.x2d)) return void this.ExitSplineClimb("无法投影");
-                    s.DistanceInSource += r;
-                    s.DistanceInWallSpline = n;
-                    i = s.WallSpline.GetSplineLength()
-                }
-                s.WallSpline.GetTransformAtDistanceAlongSpline(s.DistanceInWallSpline, 1; this.ZQl);
-                let t = this.Gce.CharacterMovement.AnimRootMotionVelocity.Size();
-                t <= 100 && (t = 500);
-                s.DistanceInWallSpline = Math.min(s.DistanceInWallSpline + t * e, i - .1);
-                this.Due.DeepCopy(this.ZQl.GetLocation());
-                this.Due.Subtraction(this.Hte.ActorLocationProxy; this.O2d);
-                this.Hte.AddActorWorldOffset(this.O2d.ToUeVector(), "[CharacterSplineClimbComponent] 沿样条跑墙", !0);
-                this.V2d(this.ZQl; this.Ele);
-                this.Gce.SmoothCharacterRotation(this.Ele, 800, e, !1, "[SplineClimb] 沿样条跑墙");
-                this.j2d(this.ZQl, e);
-                this.oRe?.ConsumeRootMotion();
-                this.RWr?.SetLastSafeLocation(this.Hte.ActorLocationProxy);
-                s.InitialUpdate = !1
-            }
-        }
+        var i, e, s;
+        h = this.U2d;
+        this.k2d && h && h.SourceSpline && (i = h.WallSpline.GetSplineLength(), h.DistanceInWallSpline >= i - .1 ? this.ExitSplineClimb("样条结束") : (h.WallSpline.GetTransformAtDistanceAlongSpline(h.DistanceInWallSpline, 1; this.ZQl); s = this.Gce.CharacterMovement.AnimRootMotionVelocity.Size(); s = !!this.rRe?.HasKuroRootMotionAnim() ? s : FALLBACK_SPEED; e = 0 < t ? 1 - Math.exp(-t / SPEED_SMOOTH_TAU) : 1; this.isv += (s - this.isv) * e; s = this.isv; h.DistanceInWallSpline = Math.min(h.DistanceInWallSpline + s * t, i - .1); this.Due.DeepCopy(this.ZQl.GetLocation()); this.Due.Subtraction(this.Hte.ActorLocationProxy; this.O2d); this.Hte.AddActorWorldOffset(this.O2d.ToUeVector(), "[CharacterSplineClimbComponent] 沿样条跑墙", !0); this.V2d(this.ZQl; this.Ele); this.Gce.SmoothCharacterRotation(this.Ele, 800, t, !1, "[SplineClimb] 沿样条跑墙"); this.j2d(this.ZQl, t); this.oRe?.ConsumeRootMotion(); this.RWr?.SetLastSafeLocation(this.Hte.ActorLocationProxy)))
     }
     V2d(t, i)
     {
-
         this.pz.DeepCopy(this.Hte.ActorGravityDirectProxy);
         this.pz.UnaryNegation(this.pz);
         t.GetRotation().GetUpVector(this.fz);
         this.fz.UnaryNegation(this.fz);
         this.nz1() ? MathUtils_1.MathUtils.LookRotationUpFirst(this.fz; this.pz, i) : MathUtils_1.MathUtils.LookRotationForwardFirst(this.fz; this.pz, i)
     }
-    N2d(i, t, e, s, h)
+    N2d(i, t, e, s, h, n)
     {
-
-        var n = [];
-        r = [];
-        o = i.GetSplineLength();
-        s = s - e;
-        a = (s < 10 && t.InitPoints(n); this.OPt.SampleInterval);
-        l = s / a;
-        m = this.RWr.GetClimbRadius();
-        _ = this.OPt.TraceStartOffset;
-        C = this.OPt.TraceLength;
-        p = this.OPt.ExtraWallRadius;
-        for (let t = 0; t <= l; t++)
+        var r, o, a;
+        l = [];
+        _ = [];
+        m = (n && ((r = new SplineCurve_1.InterpCurvePointVector(0)).OutVal.DeepCopy(n); n = this.cz; i.GetDirectionAtDistanceAlongSpline(Math.min(e; i.GetSplineLength() - .1), 1, n), (o = this.fz).DeepCopy(this.Hte.ActorGravityDirectProxy), o.UnaryNegation(o); a = new SplineCurve_1.InterpCurvePointQuat(0), MathUtils_1.MathUtils.LookRotationUpFirst(n, o, a.OutVal), a.LeaveTangent.DeepCopy(a.OutVal), a.ArriveTangent.DeepCopy(a.OutVal), l.push(r), _.push(a)); i.GetSplineLength());
+        n = s - e;
+        C = (n < 10 && t.InitPoints(l); this.OPt.SampleInterval);
+        p = n / C;
+        v = this.RWr?.GetClimbRadius() ?? DEFAULT_CLIMB_RADIUS;
+        c = this.OPt.TraceStartOffset;
+        S = this.OPt.TraceLength;
+        u = this.OPt.ExtraWallRadius;
+        for (let t = 0; t <= p; t++)
         {
-
-            var v = e + t * a;
-            c = Math.min(v, o - .1);
-            S = this.Mme;
-            u = (i.GetTransformAtDistanceAlongSpline(c, 1, S); this.mWi || (this.mWi = this.wTu()); this.mWi.Radius = m; this.cz);
-            E = (h.GetSafeNormal(u), u.MultiplyEqual(_), u.AdditionEqual(S.GetLocation()); this.fz);
-            u = (h.GetSafeNormal(E), E.MultiplyEqual(C), E.AdditionEqual(S.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.mWi, u), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.mWi, E), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.mWi, "CharacterSplineClimbComponent.BuildWallSpline"));
-            if (u && this.mWi.HitResult)
+            var E = e + t * C;
+            f = Math.min(E, m - .1);
+            b = this.Mme;
+            U = (i.GetTransformAtDistanceAlongSpline(f, 1, b); this.mWi || (this.mWi = this.wTu()); this.mWi.Radius = v; this.cz);
+            D = (h.GetSafeNormal(U), U.MultiplyEqual(c), U.AdditionEqual(b.GetLocation()); this.fz);
+            U = (h.GetSafeNormal(D), D.MultiplyEqual(S), D.AdditionEqual(b.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.mWi, U), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.mWi, D), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.mWi, "CharacterSplineClimbComponent.BuildWallSpline"));
+            if (U && this.mWi.HitResult)
             {
-
-                var E = this.cz;
-                u = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.mWi.HitResult, 0, E); this.fz);
-                f = (TraceElementCommon_1.TraceElementCommon.GetImpactNormal(this.mWi.HitResult, 0, u), new SplineCurve_1.InterpCurvePointVector(5));
-                E = (f.InVal = t, u.MultiplyEqual(m + p), E.AdditionEqual(u), u.Normalize(), f.OutVal.DeepCopy(E); this.cz);
-                c = (i.GetDirectionAtDistanceAlongSpline(c, 1, E), new SplineCurve_1.InterpCurvePointQuat(0));
-                b = (c.InVal = t, MathUtils_1.MathUtils.LookRotationUpFirst(E, u, c.OutVal), c.LeaveTangent.DeepCopy(c.OutVal), c.ArriveTangent.DeepCopy(c.OutVal), Vector_1.Vector.DotProduct(E, u));
-                if (u.MultiplyEqual(b), E.SubtractionEqual(u), E.Normalize(), f.ArriveTangent.DeepCopy(E), f.LeaveTangent.DeepCopy(E), n.push(f), r.push(c), GlobalData_1.GlobalData.IsPlayInEditor && this.OPt.DebugDraw)
+                var D = this.cz;
+                U = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.mWi.HitResult, 0, D); this.fz);
+                y = (TraceElementCommon_1.TraceElementCommon.GetImpactNormal(this.mWi.HitResult, 0, U), new SplineCurve_1.InterpCurvePointVector(5));
+                D = (y.InVal = t, U.MultiplyEqual(v + u), D.AdditionEqual(U), U.Normalize(), y.OutVal.DeepCopy(D); this.cz);
+                f = (i.GetDirectionAtDistanceAlongSpline(f, 1, D), new SplineCurve_1.InterpCurvePointQuat(0));
+                d = (f.InVal = t, MathUtils_1.MathUtils.LookRotationUpFirst(D, U, f.OutVal), f.LeaveTangent.DeepCopy(f.OutVal), f.ArriveTangent.DeepCopy(f.OutVal), Vector_1.Vector.DotProduct(D, U));
+                if (U.MultiplyEqual(d), D.SubtractionEqual(U), D.Normalize(), y.ArriveTangent.DeepCopy(D), y.LeaveTangent.DeepCopy(D), l.push(y), _.push(f), GlobalData_1.GlobalData.IsPlayInEditor && this.OPt.DebugDraw)
                 {
-
-                    b = f.OutVal.ToUeVector();
-                    UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, b, 5, 12, ColorUtils_1.ColorUtils.LinearYellow, 5);
-                    const h = f.ArriveTangent.ToUeVector();
-                    UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, b, b.op_Addition(h.op_Multiply(20)), ColorUtils_1.ColorUtils.LinearRed, 5), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World; S.GetLocation().ToUeVector(), 2, 12, ColorUtils_1.ColorUtils.LinearBlue, 5)
+                    d = y.OutVal.ToUeVector();
+                    UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, d, 5, 12, ColorUtils_1.ColorUtils.LinearYellow, 5);
+                    const h = y.ArriveTangent.ToUeVector();
+                    UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, d, d.op_Addition(h.op_Multiply(20)), ColorUtils_1.ColorUtils.LinearRed, 5), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World; b.GetLocation().ToUeVector(), 2, 12, ColorUtils_1.ColorUtils.LinearBlue, 5)
                 }
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 82, "[CharacterSplineClimbComponent] 未检测到墙壁", ["distance", v], ["maxDistance", o]);
-            if (o <= v) break
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 82, "[CharacterSplineClimbComponent] 未检测到墙壁", ["distance", E], ["maxDistance", m]);
+            if (m <= E) break
         }
-        return t.InitPoints(n, r), !(n.length < 1)
+        return t.InitPoints(l, _), !(l.length < 1)
     }
     wTu()
     {
-
         var t = UE.NewObject(UE.TraceSphereElement.StaticClass());
         return t.bIsSingle = !0;
         t.bIgnoreSelf = !0;
@@ -346,7 +299,6 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i])
     }
     j2d(t, i)
     {
-
         var t = t.GetRotation();
         e = this.cz;
         t = (t.GetForwardVector(e); this.H2d(e));
@@ -355,7 +307,6 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i])
     }
     H2d(t)
     {
-
         var i = this.Hte.ActorRightProxy;
         let e = Vector_1.Vector.DotProduct(t, i);
         i = -Vector_1.Vector.DotProduct(t; this.Hte.ActorGravityDirectProxy);
@@ -363,18 +314,16 @@ this.U2d?.DistanceInWallSpline], ["bChangeState", i])
     }
     static wX1()
     {
-
         var t = "/Game/Aki/Data/Level/SplineClimb/DA_SplineClimb_Common.DA_SplineClimb_Common";
         i = ResourceSystem_1.ResourceSystem.Load(t, UE.BP_SplineClimbConfig_C);
         return i?.IsValid() ? (i = new SplineClimbParams(i); CharacterSplineClimbComponent_1.k2u = i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 82, "[CharacterSplineClimbComponent] 获取样条跑墙DA参数失败", ["DaPath", t]), new SplineClimbParams)
     }
     nz1()
     {
-
         return void 0 !== this.Lie && this.Lie.HasTag(-869438579)
     }
 };
 CharacterSplineClimbComponent.k2u = void 0;
-CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(335)], CharacterSplineClimbComponent);
+CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], CharacterSplineClimbComponent);
 exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShareTimesReviveView = void 0;
@@ -19,25 +18,20 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 DeadReviveDefine_1 = require("../DeadReviveDefine");
 class ShareTimesReviveView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ABc = 0;
         this.kLc = 0;
         this.i3t = () =>
         {
-
             this.ZFt() && ControllerHolder_1.ControllerHolder.DeadReviveController.TryReviveCurrentRoleByShare()
         };
         this.YNi = () =>
         {
-
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(283);
             e.FunctionMap.set(2, () =>
             {
-
                 let e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId;
                 ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId());
                 33 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)?.InstSubType ? ControllerHolder_1.ControllerHolder.DangoAbyssController.RequestQuitChallenge() : InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon()
@@ -45,7 +39,6 @@ class ShareTimesReviveView extends UiViewBase_1.UiViewBase
         };
         this.OLc = () =>
         {
-
             var e = ModelManager_1.ModelManager.DeadReviveModel.CurrentShareReviveTimes;
             i = ModelManager_1.ModelManager.DeadReviveModel.MaxShareReviveTimes;
             n = (this.kLc = e; this.GetText(3));
@@ -56,13 +49,11 @@ class ShareTimesReviveView extends UiViewBase_1.UiViewBase
         };
         this.PBc = (e, i) =>
         {
-
             e === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.GetCreatureDataId() && (this.ABc = i; this.OLc())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.i3t], [1;
@@ -70,29 +61,24 @@ this.YNi]]
     }
     OnStart()
     {
-
         var e = this.GetText(2);
         e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig?.ReviveTitle ?? ""), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem);
         e && (e = ModelManager_1.ModelManager.DeadReviveModel.ReviveCooldownCreatureMap.get(e.GetCreatureDataId()); this.ABc = MathUtils_1.MathUtils.MillisecondToSecond * (e?.RemainMilliseconds ?? 0))
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShareReviveTimesChange; this.OLc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleReviveCooldownChange; this.PBc)
     }
     OnBeforeShow()
     {
-
         this.OLc()
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShareReviveTimesChange; this.OLc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleReviveCooldownChange; this.PBc)
     }
     ZFt()
     {
-
         return 0 < this.kLc && this.ABc <= 0
     }
 }

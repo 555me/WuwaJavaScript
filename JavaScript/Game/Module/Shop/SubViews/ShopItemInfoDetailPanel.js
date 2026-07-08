@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShopItemInfoDetailPanel = void 0;
@@ -27,10 +26,8 @@ coinNotEnoughColor = UE.Color.FromHex("9D2437FF");
 SECONDS_PER_DAY = 86400;
 class ShopItemInfoDetailPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IMo = void 0;
         this.CommonTipsData = void 0;
@@ -43,47 +40,37 @@ class ShopItemInfoDetailPanel extends UiPanelBase_1.UiPanelBase
         this.n4i = 0;
         this.QGe = t =>
         {
-
             this.s4i = t
         };
         this.hPe = () => new AttributeItem_1.AttributeItem;
         this.Tct = (t, i) =>
         {
-
             "CloseEvent" === i ? this.SetActive(!1) : "SleEvent" === i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseItemInfo)
         };
         this.RMo = () =>
         {
-
             var t, i;
             ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.IMo.CurrencyId) < this.IMo.SingleBuyPrice * this.t6 ? (i = ConfigManager_1.ConfigManager.TextConfig.GetTextById("ShopResourceNotEnough"); t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.IMo.CurrencyId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemFail), t && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name); i = StringUtils_1.StringUtils.Format(i, t), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i))) : this.IMo.BuySuccessFunction(this.IMo.ItemId; this.s4i; this.IMo.CurrencyId; this.IMo.ParamData)
         };
         this.UMo = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.IMo.CurrencyId)
         }
     }
     get s4i()
     {
-
         return this.t6
     }
     set s4i(t)
     {
-
         this.t6 = Math.max(1, Math.min(t; this.n4i));
         var t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.IMo.CurrencyId) >= this.IMo.SingleBuyPrice * this.t6;
         i = this.GetText(6);
         t = (i.SetColor(t ? this.DMo : coinNotEnoughColor); i.SetText("" + this.IMo.SingleBuyPrice * this.t6), ModelManager_1.ModelManager.ShopModel.OpenItemInfo);
-        this.GetText(23).SetText(`<s>${
-
-t.GetOriginalPrice()*this.t6
-}</s>`), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(27), "Text_ItemSelectShopQuantityTip_text"; this.t6)
+        this.GetText(23).SetText(`<s>${t.GetOriginalPrice()*this.t6}</s>`), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(27), "Text_ItemSelectShopQuantityTip_text"; this.t6)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIButtonComponent], [9, UE.UIItem], [8, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIButtonComponent], [16, UE.UIText], [17, UE.UIItem], [18, UE.UIText], [19, UE.UIItem], [20, UE.UIVerticalLayout], [21, UE.UIScrollViewWithScrollbarComponent], [22, UE.UIItem], [23, UE.UIText], [24, UE.UIItem], [25, UE.UIText], [26, UE.UIItem], [27, UE.UIText], [28, UE.UIItem], [29, UE.UIItem]];
         this.BtnBindInfo = [[7;
 this.RMo], [15;
@@ -91,12 +78,10 @@ this.UMo]]
     }
     async OnBeforeStartAsync()
     {
-
         this.TMo = new TipsWeaponItem_1.TipsWeaponItem, await this.TMo.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())
     }
     OnStart()
     {
-
         this.RootActor.OnSequencePlayEvent.Bind(this.Tct);
         this.DMo = this.GetText(6).GetColor();
         this.AttributeVertical = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(20); this.hPe);
@@ -110,24 +95,20 @@ this.UMo]]
     }
     k1o()
     {
-
         this.AttributeVertical.RefreshByData(this.CommonTipsData.AttributeList)
     }
     OnBeforeDestroy()
     {
-
         this.RootActor.OnSequencePlayEvent.Unbind();
         this.TMo && (this.TMo.Destroy(); this.TMo = void 0)
     }
     UpdatePanel(t)
     {
-
         this.IMo = t || this.IMo;
         this.CommonTipsData = CommonTipsComponentsUtil_1.CommonTipsComponentUtil.GetTipsDataByItemId(t.ItemId);
         this.n4i = this.GetMaxCanBuyCount();
         this.s4i = 1;
         var i = {
-
             MaxNumber: this.n4i,
             ValueChangeFunction: this.QGe
         };
@@ -140,15 +121,11 @@ this.UMo]]
         s = s.replace(/<.*?>/g, "");
         h = this.CommonTipsData?.Type ?? h;
         h = (this.GetText(1).SetText(h); this.GetText(2).SetText(s); this.SetItemIcon(this.GetTexture(5), t.CurrencyId); 6e4 === e.ItemType || 60002 === e.ItemType || 60003 === e.ItemType);
-        h = (this.GetText(16).SetUIActive(!h), h || (s = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.ItemId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "Text_Have_Text", s)); this.GetText(23).SetText(`<s>${
-
-i.GetOriginalPrice()*this.s4i
-}</s>`); this.GetText(23).SetUIActive(-1 !== i.GetOriginalPrice()); this.GetItem(24).SetUIActive(0 !== i.EndTime), 0 !== i.EndTime && (e = i.EndTime - TimeUtil_1.TimeUtil.GetServerTime(), 0 < (h = Math.trunc(e / SECONDS_PER_DAY)) ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(25), "ShopItemLimitTime1", h) : 0 === h ? (s = Math.trunc(e / 3600); i = Math.trunc(e / 60) % 60, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(25), "ShopItemLimitTime2", s, i)) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(25), "ShopItemLimitTimeOut")); this.UpdateLockState(t); this.LMo.SetInteractable(!0), ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.ItemId));
+        h = (this.GetText(16).SetUIActive(!h), h || (s = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.ItemId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "Text_Have_Text", s)); this.GetText(23).SetText(`<s>${i.GetOriginalPrice()*this.s4i}</s>`); this.GetText(23).SetUIActive(-1 !== i.GetOriginalPrice()); this.GetItem(24).SetUIActive(0 !== i.EndTime), 0 !== i.EndTime && (e = i.EndTime - TimeUtil_1.TimeUtil.GetServerTime(), 0 < (h = Math.trunc(e / SECONDS_PER_DAY)) ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(25), "ShopItemLimitTime1", h) : 0 === h ? (s = Math.trunc(e / 3600); i = Math.trunc(e / 60) % 60, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(25), "ShopItemLimitTime2", s, i)) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(25), "ShopItemLimitTimeOut")); this.UpdateLockState(t); this.LMo.SetInteractable(!0), ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.ItemId));
         this.UpdateItemTips(h)
     }
     GetMaxCanBuyCount()
     {
-
         var t;
         i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.IMo.CurrencyId);
         i = Math.trunc(i / this.IMo.SingleBuyPrice);
@@ -156,7 +133,6 @@ i.GetOriginalPrice()*this.s4i
     }
     UpdateItemTips(t)
     {
-
         this.CloseUiItem();
         2 === t ? (this.SetWeaponTips(); this.k1o()) : this.GetItem(22).SetUIActive(!0);
         var i = this.GetText(18);
@@ -164,13 +140,11 @@ i.GetOriginalPrice()*this.s4i
     }
     CloseUiItem()
     {
-
         this.GetVerticalLayout(20).GetRootComponent().SetUIActive(!1);
         this.GetItem(17).SetUIActive(!1)
     }
     UpdateLockState(t)
     {
-
         var i = t.IsInteractive();
         this.GetItem(9).SetUIActive(i);
         this.GetItem(10).SetUIActive(i);
@@ -180,7 +154,6 @@ i.GetOriginalPrice()*this.s4i
     }
     SetWeaponTips()
     {
-
         this.GetItem(17).SetUIActive(!0);
         this.GetVerticalLayout(20).GetRootComponent().SetUIActive(!0);
         var t = this.CommonTipsData;
@@ -191,7 +164,6 @@ i.GetOriginalPrice()*this.s4i
     }
     GetParams()
     {
-
         return this.IMo?.ParamData
     }
 }

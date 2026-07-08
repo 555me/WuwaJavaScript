@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FurnitureGroupEntityItem = void 0;
@@ -14,17 +13,14 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 FurnitureSceneItemBase_1 = require("./FurnitureSceneItemBase");
 class FurnitureGroupEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneItemBase
 {
-
     constructor(e)
     {
-
         super(e);
         this.wag = [];
         this.SceneItemType = 2
     }
     async LoadAsyncImplement(e)
     {
-
         var r = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(this.FurnitureConfigId);
         if (!r) return !1;
         r = ModelManager_1.ModelManager.FurnitureModel.GetFurnitureEntityGroupData(r.EntityId);
@@ -32,7 +28,6 @@ class FurnitureGroupEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneIt
         var t = [];
         for (const s of r)
         {
-
             var n = s.EntityData;
             i = TemplateConfigByBlueprintType_1.configTemplateConfigByBlueprintType.GetConfig(n.BlueprintType);
             i = JSON.parse(i.ComponentsData);
@@ -49,17 +44,14 @@ class FurnitureGroupEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneIt
     }
     ShowImplement()
     {
-
         for (const e of this.wag) this.ShowLevelInstance(e)
     }
     HideImplement()
     {
-
         for (const e of this.wag) this.HideLevelInstance(e)
     }
     UnloadImplement()
     {
-
         for (const e of this.wag) this.UnloadLevelInstance(e);
         this.wag.length = 0
     }

@@ -2,13 +2,10 @@
 
 function createElementSortFunc(o)
 {
-
     return (t, e) =>
     {
-
         if (t.Element !== e.Element)
         {
-
             if (t.Element === o) return -1;
             if (e.Element === o) return 1
         }
@@ -17,7 +14,6 @@ function createElementSortFunc(o)
 }
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GYM_BG_MIDDLE_COLOR = exports.GYM_BG_LEFT_WHITE = exports.GYM_BG_LEFT_GRAY = exports.GYM_BG_LEFT_COLOR = exports.phantomArenaEntranceShopTabIconMap = exports.TEXT_RESULT_LEVEL_SKILL_DESC = exports.INSTANCE_FAIL = exports.INSTANCE_SUCCESS = exports.HELP_ID_LEVEL = exports.HELP_ID_COLLECT_NEW = exports.HELP_ID_COLLECT = exports.HELP_ID_SHOP = exports.HELP_ID_ENTRANCE = exports.COLLECT_ELEMENT_PHYSICAL_NAME = exports.COLLECT_BADGE_GROUP_TITLE = exports.ENTRANCE_MASTER_INFO_EXP_TEXT_ID = exports.ENTRANCE_NPC_LOCK_TEXT_ID = exports.ENTRANCE_GYM_LOCK_TEXT_ID = exports.BVB_SPEEDUP_TIPS = exports.ENTRANCE_SHOP_COUNT_ID = exports.ENTRANCE_LEVEL_COUNT_ID = exports.ENTRANCE_MAINSHOP_ID = exports.ENTRANCE_COLLECTION_TEXT_ID = exports.ENTRANCE_ROLE_TEXT_ID = exports.ENTRANCE_CARD_TEXT_ID = exports.ENTRANCE_SHOP_TEXT_ID = exports.ENTRANCE_TASK_TEXT_ID = exports.GYM_GYM_OFFSET_MIDDLE = exports.GYM_BG_OFFSET_MAX = exports.GYM_INERTIA_TWEEN_TIME = exports.REPEAT_GYM_MAX_DIFFICULTY = exports.positionGymLevel = exports.GYM_MAX_LEVEL = exports.ACTIVITY_SUBVIEW_TEXT_UNLOCK = exports.POINTS_NAME_TEXT = exports.addCardFailedResultToTipTextId = exports.cardSlotDefaultSortFunc = exports.cardSlotSortTypeToSortFunc = exports.cardTabTypeToElementConfigId = exports.cardTabTypeToFilterElementList = exports.CARD_CRIT_DAMAGE_TEXT_ID = exports.CARD_CRIT_RATE_TEXT_ID = exports.CARD_LIFE_TEXT_ID = exports.CARD_ATTACK_TEXT_ID = exports.CARD_COST_TEXT_ID = exports.CARD_SLOT_FRAME_GOLD_ICON_PATH = exports.CARD_SLOT_FRAME_NORMAL_ICON_PATH = exports.CARD_ALL_ELEMENT_TAB_COLOR = exports.CARD_ALL_ELEMENT_TAB_ICON_PATH = exports.CARD_COUNT_PER_PAGE = void 0;
@@ -33,8 +29,7 @@ exports.CARD_LIFE_TEXT_ID = "PhantomBattle_1003";
 exports.CARD_CRIT_RATE_TEXT_ID = "PhantomBattle_1004";
 exports.CARD_CRIT_DAMAGE_TEXT_ID = "PhantomBattle_1005";
 exports.cardTabTypeToFilterElementList = {
-
-[1]: [1, 0],
+    [1]: [1, 0],
     2: [2, 0],
     3: [3, 0],
     4: [4, 0],
@@ -42,8 +37,7 @@ exports.cardTabTypeToFilterElementList = {
     6: [6, 0]
 };
 exports.cardTabTypeToElementConfigId = {
-
-[1]: 1,
+    [1]: 1,
     2: 2,
     3: 3,
     4: 4,
@@ -51,8 +45,7 @@ exports.cardTabTypeToElementConfigId = {
     6: 6
 };
 exports.cardSlotSortTypeToSortFunc = {
-
-[1]: (t, e) => e.Cost - t.Cost,
+    [1]: (t, e) => e.Cost - t.Cost,
     2: createElementSortFunc(1),
     3: createElementSortFunc(2),
     4: createElementSortFunc(3),
@@ -63,8 +56,7 @@ exports.cardSlotSortTypeToSortFunc = {
 const cardSlotDefaultSortFunc = (t, e) => t.CardType !== e.CardType ? 3 === t.CardType ? -1 : 3 === e.CardType ? 1 : t.CardType - e.CardType : t.Cost !== e.Cost ? e.Cost - t.Cost : t.Element !== e.Element ? 0 === t.Element ? 1 : 0 === e.Element ? -1 : t.Element - e.Element : t.CardId - e.CardId;
 exports.cardSlotDefaultSortFunc = cardSlotDefaultSortFunc;
 exports.addCardFailedResultToTipTextId = {
-
-[1]: "PhantomBattle_1056",
+    [1]: "PhantomBattle_1056",
     2: "PhantomBattle_1073",
     6: "PhantomBattle_1074",
     3: "PhantomBattle_1141",
@@ -119,24 +111,20 @@ exports.DECK_ID_EMPTY_TEMP = -100;
 exports.SPECIAL_TASK_TABTYPE = 0;
 class PhantomArenaReportCardInfo
 {
-
     constructor(t)
     {
-
         this.Cost = t;
         this.CardIdList = []
     }
 }
 exports.PhantomArenaReportCardInfo = PhantomArenaReportCardInfo;
 exports.phantomBattleSettleReasonToTextId = {
-
-[0]: "PhantomBattle_1145",
+    [0]: "PhantomBattle_1145",
     1: "PhantomBattle_1146",
     2: "PhantomBattle_1147"
 };
 exports.difficultNumTextures = {
-
-[1]: "T_ComRomeText_01",
+    [1]: "T_ComRomeText_01",
     2: "T_ComRomeText_02",
     3: "T_ComRomeText_03",
     4: "T_ComRomeText_04",

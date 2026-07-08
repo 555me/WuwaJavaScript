@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GachaResultItemNew = void 0;
@@ -16,27 +15,22 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 WeaponTrialData_1 = require("../../Weapon/Data/WeaponTrialData");
 class GachaResultItemNew extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ETt = 0;
         this.PWt = 0;
         this.xWt = void 0;
         this.Ijt = () =>
         {
-
             var e;
             switch (ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(this.ETt))
             {
-
                 case 1:
                     RoleController_1.RoleController.OpenRoleMainView(1; this.PWt, [this.PWt]);
                     break;
                 case 2:
                     0 < this.PWt && ((e = new WeaponTrialData_1.WeaponTrialData).SetTrialId(this.PWt); e = {
-
                         WeaponDataList: [e],
                         SelectedIndex: 0
                     }, UiManager_1.UiManager.OpenView("WeaponPreviewView", e))
@@ -45,18 +39,15 @@ class GachaResultItemNew extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[9, UE.UIItem], [10, UE.UIItem], [0, UE.UISprite], [1, UE.UISprite], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [11, UE.UINiagara]];
         this.BtnBindInfo = [[2;
 this.Ijt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.xWt = new SmallItemGrid_1.SmallItemGrid, await this.xWt.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
         this.xWt.BindOnExtendToggleClicked(e =>
         {
-
             e = e.Data;
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
         });
@@ -64,7 +55,6 @@ this.Ijt]]
     }
     UpdateQuality(t)
     {
-
         for (let e = 0; e < t - 1; e++) LguiUtil_1.LguiUtil.CopyItem(this.GetItem(10); this.GetItem(9));
         var e = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t);
         i = e.GachaQualityTexture;
@@ -73,7 +63,6 @@ this.Ijt]]
         let a = void 0;
         switch (t)
         {
-
             case 4:
                 a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("NS_Fx_LGUI_GachaResultPurple");
                 break;
@@ -85,13 +74,11 @@ this.Ijt]]
     }
     Update(e)
     {
-
         var t = e.e9n.L8n;
         i = (this.ETt = t, ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t));
         a = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(t);
         r = (this.PWt = a.TrialId, e.h9n);
         s = (r && 0 < r?.length ? (this.GetItem(6).SetUIActive(!0); s = {
-
             Type: 4,
             Data: (r = r[0]).L8n,
             QualityId: 0,
@@ -106,12 +93,10 @@ this.Ijt]]
     }
     Refresh(e, t, i)
     {
-
         this.Update(e)
     }
     RefreshShare()
     {
-
         this.GetItem(5).SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1)
     }

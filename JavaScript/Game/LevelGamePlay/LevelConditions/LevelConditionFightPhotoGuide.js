@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckFightPhotoHasTarget = exports.LevelConditionCheckFightPhotoLevelFinished = void 0;
@@ -10,10 +9,8 @@ ActivityControllerHolder_1 = require("../../Module/Activity/ActivityControllerHo
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckFightPhotoLevelFinished extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, o)
     {
-
         var r = Number(e.LimitParams?.get("LevelId"));
         e = ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController?.GetActivityData();
         if (e)
@@ -26,10 +23,8 @@ class LevelConditionCheckFightPhotoLevelFinished extends LevelGeneralBase_1.Leve
 exports.LevelConditionCheckFightPhotoLevelFinished = LevelConditionCheckFightPhotoLevelFinished;
 class LevelConditionCheckFightPhotoHasTarget extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, o)
     {
-
         return !!ControllerHolder_1.ControllerHolder.PhotographController.CurrentBtNode
     }
 }

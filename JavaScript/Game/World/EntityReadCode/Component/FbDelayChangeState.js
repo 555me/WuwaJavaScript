@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbDelayChangeState = void 0;
 class FbDelayChangeState
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Fph = !1;
         this.Nph = 0;
@@ -19,18 +16,15 @@ class FbDelayChangeState
     }
     static Create(t)
     {
-
         if (t) return new FbDelayChangeState(t)
     }
     get Time()
     {
-
         return this.Fph || (this.Fph = !0; this.Nph = this.FbDataInternal.time());
         this.Nph
     }
     get NewState()
     {
-
         return this.JUh || (this.JUh = !0; this.ZUh = this.FbDataInternal.newState());
         this.ZUh
     }

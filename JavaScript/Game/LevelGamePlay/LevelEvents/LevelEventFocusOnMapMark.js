@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventFocusOnMapMark = void 0;
@@ -16,14 +15,11 @@ WorldMapController_1 = require("../../Module/WorldMap/WorldMapController");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventFocusOnMapMark extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, r, o)
     {
-
         var a = e;
         if (a) switch (a.MapMarkType.Type)
         {
-
             case IAction_1.EMapMarkType.Custom:
                 this.vu_(a.MapMarkType);
                 break;
@@ -38,11 +34,9 @@ class LevelEventFocusOnMapMark extends LevelGeneralBase_1.LevelEventBase
     }
     vu_(e)
     {
-
         var e = e.MarkId;
         r = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e);
         void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63, "[LevelEventFocusOnMapMark]HandleCustomMapFocus->找不到对应的标记配置", ["markId", e]) : (e = {
-
             MarkId: e,
             MarkType: r.ObjectType
         }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e));
@@ -50,16 +44,13 @@ class LevelEventFocusOnMapMark extends LevelGeneralBase_1.LevelEventBase
     }
     yu_(e)
     {
-
         const r = e.QuestId;
         var e = ModelManager_1.ModelManager.MapModel.GetMarkByQuestId(r);
         void 0 === e ? WorldMapController_1.WorldMapController.StartListenChildQuestNodeStatusChangedAndOpenWorldMap(r) : (e = {
-
             MarkId: e.MarkId,
             MarkType: e.MarkType
         }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e, () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapOpenedForQuestMapFocus, r)
         }));
         this.Finish()

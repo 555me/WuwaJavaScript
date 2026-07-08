@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventMoveJigsawItem = void 0;
@@ -11,47 +10,40 @@ SceneItemJigsawBaseComponent_1 = require("../../NewWorld/SceneItem/Jigsaw/SceneI
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventMoveJigsawItem extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0
     }
     ExecuteNew(e, t)
     {
-
         e ? (this.Lo = e.Config, (e = []).push(this.Lo.ItemEntityId), e.push(this.Lo.FoundationEntityId); this.CreateWaitEntityTask(e)) : this.FinishExecute(!1)
     }
     ExecuteWhenEntitiesReady()
     {
-
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.ItemEntityId);
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.FoundationEntityId);
-        s = e.Entity.GetComponent(217);
+        s = e.Entity.GetComponent(219);
         if (s)
             if (e && t)
             {
-
-                var n = e.Entity.GetComponent(151);
-                i = t.Entity.GetComponent(150);
+                var n = e.Entity.GetComponent(153);
+                i = t.Entity.GetComponent(152);
                 if (n && i)
                 {
-
                     var o = n.PutDownBase;
                     if (o)
                     {
-
-                        const a = o.Entity.GetComponent(174);
+                        const a = o.Entity.GetComponent(176);
                         r = a?.Config.Config.Type ?? IComponent_1.EItemFoundation.BuildingBlock;
                         o.PickUpItem(n, n.PutDownIndex, r)
                     }
                     o = new SceneItemJigsawBaseComponent_1.JigsawIndex(this.Lo.Destination.RowIndex; this.Lo.Destination.ColumnIndex);
-                    const a = t.Entity.GetComponent(174);
+                    const a = t.Entity.GetComponent(176);
                     r = a?.Config.Config.Type ?? IComponent_1.EItemFoundation.BuildingBlock;
                     i.PutDownItem(n, o, r);
                     t = i.GetBlockLocationByIndex(o);
-                    s = (s.SetActorLocation(t.ToUeVector(), "LevelEventMoveJigsawItem"), e.Entity.GetComponent(171));
+                    s = (s.SetActorLocation(t.ToUeVector(), "LevelEventMoveJigsawItem"), e.Entity.GetComponent(173));
                     s && s.CollectSampleAndSend(!0), i.RequestMoveItem(n, o), i.CheckFinish();
                     this.FinishExecute(!0)
                 }

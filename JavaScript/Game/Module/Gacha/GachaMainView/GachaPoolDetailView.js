@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GachaPoolDropItem = exports.GachaPoolDetailGrid = exports.GachaPoolDetailView = void 0;
@@ -14,10 +13,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 GachaController_1 = require("../GachaController");
 class GachaPoolDetailData
 {
-
     constructor()
     {
-
         this.TitleTextKey = "";
         this.TitleDescKey = "";
         this.ItemList = []
@@ -25,15 +22,12 @@ class GachaPoolDetailData
 }
 class GachaPoolDetailView extends UiViewBase_1.UiViewBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var i;
         t = this.OpenParam;
         a = await GachaController_1.GachaController.GachaPoolDetailRequestAsync(t.Id);
@@ -47,27 +41,22 @@ class GachaPoolDetailView extends UiViewBase_1.UiViewBase
 exports.GachaPoolDetailView = GachaPoolDetailView;
 class GachaPoolDetailGrid extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.GetText(0).SetText(this.Data.TitleDescKey);
         this.GetText(3).SetText(this.Data.TitleTextKey);
         var i = [];
         for (const e of this.Data.ItemList)
         {
-
             var t = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(2); this.GetItem(1));
             a = new GachaPoolDropItem;
             a.Data = e, i.push(a.CreateByActorAsync(t.GetOwner()));
@@ -79,21 +68,17 @@ class GachaPoolDetailGrid extends UiPanelBase_1.UiPanelBase
 exports.GachaPoolDetailGrid = GachaPoolDetailGrid;
 class GachaPoolDropItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     OnStart()
     {
-
         var i;
         t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Data.L8n);
         a = this.Data.Sb_ ? "GachaDropItemUp" : "GachaPoolDropItemNormal";

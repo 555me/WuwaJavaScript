@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerPlayerPlayCardTask = void 0;
@@ -21,20 +20,16 @@ GuessJokerUpCardsAction_1 = require("../Action/GuessJokerUpCardsAction");
 GuessJokerTaskBase_1 = require("./GuessJokerTaskBase");
 class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
 {
-
     constructor()
     {
-
         super();
         this.TaskType = 1
     }
     OnExecute()
     {
-
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         if (s)
         {
-
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetNpcEnterInteractiveStage(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【task】玩家出牌");
             var o = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetPlayerPlayCardIdList();
             const r = [];
@@ -42,42 +37,33 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
             for (const a of o) r.push(...a.CardIdList), e++;
             if (0 === e)
             {
-
                 const n = ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber;
                 0 === n && !ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowInitialNoPairTip || GuessJokerController_1.GuessJokerController.OpenGuessJokerFloatTipsView("GuessJoker_Player_NoPlayCard"), void ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions([new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 3), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() =>
                 {
-
                     this.SetRequestFinished(!0), ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessPlayCard([], () =>
                     {
-
                         this.aGg()
                     })
                 })])
             }
             else
             {
-
                 s.SetPlayerPlayCardInteractiveCallback(r =>
                 {
-
                     this.CanSendRequest() ? (this.SetRequestFinished(!0), ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessPlayCard(r, () =>
                     {
-
                         0 === r.length && ControllerHolder_1.ControllerHolder.GuessJokerController.OpenGuessJokerFloatTipsView("GuessJoker_Player_GiveUpPlayCard"), ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateCardBelongPlayerType(r);
                         var e = 0 === ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetHandCardsByPlayer(0).length;
                         o = [];
                         o.push(new GuessJokerGroupAction_1.GuessJokerGroupAction([new GuessJokerMoveCardsAction_1.GuessJokerMoveCardsAction(r, 7), new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 3)])), e ? o.push(new GuessJokerCallbackWithCompleteAction_1.GuessJokerCallbackWithCompleteAction(e =>
                         {
-
                             s.ShowWinLoseReasonTip(0, "GuessJoker_PlayAllCardsTipText", !0, () =>
                             {
-
                                 e();
                                 this.FinishTask()
                             })
                         })) : (o.push(new GuessJokerRemoveMiddleCardsAction_1.GuessJokerRemoveMiddleCardsAction), o.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() =>
                         {
-
                             s.SetPositionPanelCardsDark(3, !1), ModelManager_1.ModelManager.GuessJokerGamePlayModel.UpdateNpcIdleState();
                             s.SetPlayerCardClickCallback(void 0);
                             this.aGg()
@@ -88,11 +74,9 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
                 o = [];
                 0 === n && (s.UpdateCurrentPlayer(0), o.push(new GuessJokerRoundStartTipAction_1.GuessJokerRoundStartTipAction(0))), o.push(new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 4), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() =>
                 {
-
                     s.SetPositionPanelCardsDark(4, !0, r)
                 }), new GuessJokerUpCardsAction_1.GuessJokerUpCardsAction(r, !0), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() =>
                 {
-
                     s.ShowPlayerButtons(e)
                 })), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(o)
             }
@@ -101,17 +85,14 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
     }
     aGg()
     {
-
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.HasPlayerNewCardInHand() ? ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions([new GuessJokerShuffleCardsAction_1.GuessJokerShuffleCardsAction(3), new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() =>
         {
-
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearPlayerDrawnCard();
             this.FinishTask()
         })]) : (ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearPlayerDrawnCard(); this.FinishTask())
     }
     OnComplete()
     {
-
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetNpcEnterInteractiveStage(!1)
     }
 }

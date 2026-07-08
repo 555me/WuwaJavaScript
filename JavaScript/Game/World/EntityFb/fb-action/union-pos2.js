@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPos2 = exports.unionToUnionPos2 = exports.UnionPos2 = void 0;
@@ -12,10 +11,8 @@ var UnionPos2;
 
 function unionToUnionPos2(s, o)
 {
-
     switch (UnionPos2[s])
     {
-
         case "NONE":
             return;
         case "AbsolutePos2":
@@ -31,10 +28,8 @@ function unionToUnionPos2(s, o)
 
 function unionListToUnionPos2(s, o, e)
 {
-
     switch (UnionPos2[s])
     {
-
         case "NONE":
             return;
         case "AbsolutePos2":
@@ -48,7 +43,6 @@ function unionListToUnionPos2(s, o, e)
     }
 }! function (s)
 {
-
     s[s.NONE = 0] = "NONE";
     s[s.AbsolutePos2 = 1] = "AbsolutePos2";
     s[s.EntityPos2 = 2] = "EntityPos2";

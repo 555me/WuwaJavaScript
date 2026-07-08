@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var r;
     s = arguments.length;
     i = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleMontageComponent = void 0;
@@ -20,24 +18,20 @@ const RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent")
 BaseMontageComponent_1 = require("../../Character/Common/Component/Abilities/BaseMontageComponent");
 let VehicleMontageComponent = class VehicleMontageComponent extends BaseMontageComponent_1.BaseMontageComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AnimationComponent = void 0
     }
     OnStart()
     {
-
-        return this.AnimationComponent = this.Entity.CheckGetComponent(251), !!super.OnStart()
+        return this.AnimationComponent = this.Entity.CheckGetComponent(253), !!super.OnStart()
     }
     GetMainAnimInstance()
     {
-
         return this.AnimationComponent.MainAnimInstance
     }
 };
-VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(310)], VehicleMontageComponent);
+VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(314)], VehicleMontageComponent);
 exports.VehicleMontageComponent = VehicleMontageComponent;
 //# sourceMappingURL=VehicleMontageComponent.js.map

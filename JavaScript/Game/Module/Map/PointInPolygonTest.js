@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PointInPolygonTest = void 0;
@@ -13,10 +12,8 @@ Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 class PointInPolygonTest
 {
-
     constructor()
     {
-
         this.$Ri = "/Game/Aki/Data/PathLine/Pathline_EdgeWall/BP_BasePathLine_Edgewall.BP_BasePathLine_Edgewall_C";
         this.IsSplineInit = !1;
         this.YRi = new BinSet;
@@ -25,11 +22,9 @@ class PointInPolygonTest
     }
     InitSpline()
     {
-
         var t = this.$Ri;
         this.IsSplineInit || ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; t =>
         {
-
             this.zwe(t);
             this.IsSplineInit = !0;
             this.Zwe(this.JRi, 30; this.YRi)
@@ -37,7 +32,6 @@ class PointInPolygonTest
     }
     zwe(t)
     {
-
         t = ActorSystem_1.ActorSystem.Get(t, MathUtils_1.MathUtils.DefaultTransformDouble);
         let e = void 0;
         t.IsA(UE.BP_BasePathLine_Edgewall_C.StaticClass()) && (r = (e = t).OriginalLocation; r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(r), t.D_K2_SetActorLocationAndRotation(r, Rotator_1.Rotator.ZeroRotator, !1, void 0, !1));
@@ -46,7 +40,6 @@ class PointInPolygonTest
         this.JRi.slice(0, r);
         for (let t = 0; e = r; t < e; t++)
         {
-
             var s = i.D_GetLocationAtSplinePoint(t, 1);
             this.JRi.push(new Vector2D_1.Vector2D(s.X, s.Y))
         }
@@ -54,14 +47,12 @@ class PointInPolygonTest
     }
     eBe(t, e, i, r, s)
     {
-
         let o = i;
         a = r;
         r < i && (o = r; a = i), s.Bins[t].MinX > o && (s.Bins[t].MinX = o), s.Bins[t].MaxX < a && (s.Bins[t].MaxX = a), s.Bins[t].EdgeSet[e].MinX = o, s.Bins[t].EdgeSet[e].MaxX = a
     }
     BinTest(t)
     {
-
         if (!this.IsSplineInit) return !0;
         this.zRi.Set(t.X, t.Y);
         var e = this.zRi;
@@ -78,12 +69,9 @@ class PointInPolygonTest
         c = !1;
         for (let t = 0; t < l; t++, n++)
         {
-
             if (e.X < h[n].MinX)
             {
-
                 do {
-
                     !h[n].FullCross && (s = h[n].Id, e.Y <= i[s].Y == e.Y <= i[(s + 1) % i.length].Y) || (c = !c), n += 1
                 } while (++t < l);
                 return c
@@ -94,7 +82,6 @@ class PointInPolygonTest
     }
     Zwe(e, t, o)
     {
-
         var i = new Array(t);
         o.BinNum = t;
         o.Bins = new Array(t);
@@ -102,7 +89,6 @@ class PointInPolygonTest
         o.MinY = o.MaxY = e[0].Y;
         for (let t = 1; t < e.length; t++)
         {
-
             var r = e[t];
             o.MinX > r.X ? o.MinX = r.X : o.MaxX < r.X && (o.MaxX = r.X), o.MinY > r.Y ? o.MinY = r.Y : o.MaxY < r.Y && (o.MaxY = r.Y)
         }
@@ -115,10 +101,8 @@ class PointInPolygonTest
         n = void 0;
         for (let t = 0; t < e.length; t++)
         {
-
             if (h = e[t], a.Y !== h.Y)
             {
-
                 n = a.Y < h.Y ? (l = h, a) : (l = a, h);
                 var s = Math.floor((n.Y - o.MinY) * o.InvDeltaY);
                 c = (l.Y - o.MinY) * o.InvDeltaY;
@@ -130,7 +114,6 @@ class PointInPolygonTest
         }
         for (let e = 0; e < t; e++)
         {
-
             o.Bins[e] = new Bin;
             var _ = new Array(i[e]);
             for (let t = 0; t < i[e]; t++) _[t] = new Edge;
@@ -140,10 +123,8 @@ class PointInPolygonTest
         let u = e.length - 1;
         for (let t = 0; t < e.length; t++)
         {
-
             if (h = e[t], a.Y !== h.Y)
             {
-
                 var v = ((n = a.Y < h.Y ? (l = h, a) : (l = a, h)).Y - o.MinY) * o.InvDeltaY;
                 d = Math.floor(v);
                 f = (l.Y - o.MinY) * o.InvDeltaY;
@@ -154,7 +135,6 @@ class PointInPolygonTest
                 s = !1;
                 for (let t = d; t < e; t++; i = r)
                 {
-
                     r = n.X + (t + 1 - v) * M;
                     var U = o.Bins[t].Count;
                     o.Bins[t].Count++, o.Bins[t].EdgeSet[U].Id = u, o.Bins[t].EdgeSet[U].FullCross = s;
@@ -176,10 +156,8 @@ class PointInPolygonTest
 exports.PointInPolygonTest = PointInPolygonTest;
 class Edge
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.FullCross = !1;
         this.MinX = 0;
@@ -188,10 +166,8 @@ class Edge
 }
 class Bin
 {
-
     constructor()
     {
-
         this.EdgeSet = void 0;
         this.MinX = 0;
         this.MaxX = 0;
@@ -200,10 +176,8 @@ class Bin
 }
 class BinSet
 {
-
     constructor()
     {
-
         this.BinNum = 0;
         this.MinX = 0;
         this.MaxX = 0;

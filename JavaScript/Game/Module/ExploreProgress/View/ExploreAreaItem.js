@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreAreaItem = void 0;
@@ -12,48 +11,40 @@ MapUtil_1 = require("../../Map/MapUtil");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ExploreAreaItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.q6e = void 0;
         this.LPt = void 0;
         this.OnExtendToggleStateChanged = i =>
         {
-
             this.q6e && this.q6e(this; this.Pe; 1 === i)
         };
         this.gke = () => !this.LPt || this.LPt()
     }
     Initialize(i)
     {
-
         this.CreateByActorAsync(i.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIExtendToggle]];
         this.BtnBindInfo = [[4;
 this.OnExtendToggleStateChanged]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(4).CanExecuteChange.Bind(this.gke)
     }
     OnBeforeDestroy()
     {
-
         this.q6e = void 0;
         this.LPt = void 0;
         this.GetExtendToggle(4).CanExecuteChange.Unbind()
     }
     Refresh(i)
     {
-
         var e = (this.Pe = i).AreaId;
         t = MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId() === e;
         s = ModelManager_1.ModelManager.ExploreProgressModel.SelectedAreaId;
@@ -65,17 +56,14 @@ this.OnExtendToggleStateChanged]]
     }
     BindCanExecuteChange(i)
     {
-
         this.LPt = i
     }
     SetSelected(i, e)
     {
-
         i ? this.GetExtendToggle(4).SetToggleState(1, e) : this.GetExtendToggle(4).SetToggleState(0, e)
     }
     BindOnSelected(i)
     {
-
         this.q6e = i
     }
 }

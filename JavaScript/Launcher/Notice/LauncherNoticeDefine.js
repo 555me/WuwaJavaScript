@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.USE_NOTICE_GRAY_BOX = exports.ENABLE_NOTICE_AUTO_OPEN = exports.NOTICE_AUTO_OPEN_DOWNLOAD_SIZE_THRESHOLD = exports.NOTICE_GRAY_BOX_NAME = exports.PRE_LOGIN_USER_ID = exports.PRE_LOGIN_ROLE_ID = exports.NOTICE_PRE_URL_GLOBAL = exports.NOTICE_PRE_URL_CN = exports.SERVER_ID_GLOBAL = exports.SERVER_ID_CN = void 0;

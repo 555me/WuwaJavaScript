@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerNormalModeBtn = void 0;
@@ -13,27 +12,22 @@ UiManager_1 = require("../../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 class WheelTowerNormalModeBtn extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Fr = () =>
         {
-
             ModelManager_1.ModelManager.WheelTowerModel.SetEndlessMode(!1), UiManager_1.UiManager.OpenView("WheelTowerModeDetailView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIText], [3, UE.UITexture]];
         this.BtnBindInfo = [[0;
 this.Fr]]
     }
     Refresh()
     {
-
         var e = ModelManager_1.ModelManager.WheelTowerModel;
         r = e.ActivityData.GetTotalScore(!1);
         r = e.GetTotalScoreLevel(r, !1);

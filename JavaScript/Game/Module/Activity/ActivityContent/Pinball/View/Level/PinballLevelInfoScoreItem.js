@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballLevelInfoScoreItem = void 0;
@@ -11,28 +10,23 @@ ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
 UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 class PinballLevelInfoScoreItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xkt = 0;
-        this.Mhp = () =>
+        this.Rlp = () =>
         {
-
             this.Xkt && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Xkt)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UISprite], [6, UE.UITexture]];
         this.BtnBindInfo = [[4;
-this.Mhp]]
+this.Rlp]]
     }
     Refresh(e)
     {
-
         var r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.ConfigDropId)[0];
         s = r[0].ItemId;
         r = r[1];

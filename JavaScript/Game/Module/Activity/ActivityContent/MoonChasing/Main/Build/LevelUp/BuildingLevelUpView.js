@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BuildingLevelUpView = void 0;
@@ -14,10 +13,8 @@ LguiUtil_1 = require("../../../../../../Util/LguiUtil");
 BuildingLevelUpViewController_1 = require("./BuildingLevelUpViewController");
 class BuildingLevelUpView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hwt = void 0;
         this.OIa = void 0;
@@ -26,14 +23,12 @@ class BuildingLevelUpView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISliderComponent], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UITexture], [8, UE.UITexture], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.aOn.CloseSelf]]
     }
     OnStart()
     {
-
         this.aOn.RegisterView(this);
         this.aOn.Start();
         this.Hwt = this.GetSlider(0);
@@ -42,12 +37,10 @@ this.aOn.CloseSelf]]
     }
     OnTick(i)
     {
-
         this.aOn.Tick(i)
     }
     InitUnlock(i)
     {
-
         var i = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(i);
         i = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(i.AssociateRole);
         t = (this.GetSlider(0)?.RootUIComp.SetUIActive(!0); this.GetItem(2)?.SetUIActive(!1); this.GetButton(6)?.RootUIComp.SetUIActive(!1); this.GetButton(5));
@@ -59,13 +52,11 @@ this.aOn.CloseSelf]]
     }
     ShowUnlock()
     {
-
         this.GetText(1)?.SetUIActive(!1);
         this.GetButton(5)?.RootUIComp.SetUIActive(!1)
     }
     FinishUnlock(i)
     {
-
         var t = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(i);
         i = (this.GetSlider(0)?.RootUIComp.SetUIActive(!1); this.GetItem(2)?.SetUIActive(!0); this.GetText(1)?.SetUIActive(!0); this.GetButton(6)?.RootUIComp.SetUIActive(!0), ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(i));
         i = (this.SetTextureByPath(i.BuildingTexture; this.GetTexture(7)); t.GetLevelUpIncreaseDesc());
@@ -76,7 +67,6 @@ this.aOn.CloseSelf]]
     }
     InitLevelUp(i)
     {
-
         this.GetSlider(0)?.RootUIComp.SetUIActive(!1);
         this.GetItem(2)?.SetUIActive(!1);
         this.GetButton(5)?.RootUIComp.SetUIActive(!1);
@@ -89,12 +79,10 @@ this.aOn.CloseSelf]]
     }
     ShowLevelUp()
     {
-
         this.GetText(1)?.SetUIActive(!1)
     }
     FinishLevelUp(i)
     {
-
         i = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(i);
         this.GetItem(2)?.SetUIActive(!0);
         this.GetText(1)?.SetUIActive(!0);
@@ -104,12 +92,10 @@ this.aOn.CloseSelf]]
     }
     SetFillAmount(i)
     {
-
         this.Hwt.SetValue(i)
     }
     PlayBuildingLoopSequence(i)
     {
-
         this.kIa !== i && ((this.kIa = i) ? this.OIa.PlaySequence("Loop") : this.OIa.StopPrevSequence(!1, !0))
     }
 }

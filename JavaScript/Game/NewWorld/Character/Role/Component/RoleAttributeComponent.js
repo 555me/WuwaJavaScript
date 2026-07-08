@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, r)
 {
-
     var n;
     i = arguments.length;
     a = i < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleAttributeComponent = void 0;
@@ -22,23 +20,20 @@ FormationDataController_1 = require("../../../../Module/Abilities/FormationDataC
 CharacterAttributeComponent_1 = require("../../Common/Component/Abilities/CharacterAttributeComponent");
 let RoleAttributeComponent = class RoleAttributeComponent extends CharacterAttributeComponent_1.CharacterAttributeComponent
 {
-
     * GetAllBoundsLocker(e)
     {
-
         for (const o of super.GetAllBoundsLocker(e)) yield o;
-        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(213);
+        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(215);
         if (t)
             for (const r of t.GetAllBoundsLocker(e)) yield r
     }* GetAllModifiers(e)
     {
-
         for (const o of super.GetAllModifiers(e)) yield o;
-        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(213);
+        var t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(215);
         if (t)
             for (const r of t.GetAllModifiers(e)) yield r
     }
 };
-RoleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], RoleAttributeComponent);
+RoleAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(205)], RoleAttributeComponent);
 exports.RoleAttributeComponent = RoleAttributeComponent;
 //# sourceMappingURL=RoleAttributeComponent.js.map

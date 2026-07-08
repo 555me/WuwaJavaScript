@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HeadIconEnergyBarFuLuoLuo = void 0;
@@ -14,10 +13,8 @@ burstTag = -968551115;
 NOTE_ITEM_PATH = "/Game/Aki/UI/UIResources/UiFight/Prefabs/EnergyBar/UiItem_BarFuLuoLuoAPoint.UiItem_BarFuLuoLuoAPoint";
 class HeadIconEnergyBarFuLuoLuo extends HeadIconEnergyBarBase_1.HeadIconEnergyBarBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Wdt = [];
         this.Aju = [];
@@ -27,23 +24,19 @@ class HeadIconEnergyBarFuLuoLuo extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
         this.zcd = !0;
         this.qju = (t, e) =>
         {
-
             this.Gju(e);
             this.ktl()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         for (let t = 0; t < SPECIAL_ENERGY_COUNT; t++)
         {
-
             var s = this.GetItem(0 + t);
             i = (this.Wdt.push(s), new HeadIconEnergyBarFuLuoLuoNoteItem);
             this.Aju.push(i), e.push(i.CreateThenShowByPathAsync(NOTE_ITEM_PATH, s))
@@ -56,7 +49,6 @@ class HeadIconEnergyBarFuLuoLuo extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
     {}
     OnBeforeShow()
     {
-
         super.OnBeforeShow();
         this.Gju(!!this.TagComponent?.HasTag(burstTag));
         this.fvt();
@@ -64,51 +56,42 @@ class HeadIconEnergyBarFuLuoLuo extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
     }
     AddEvents()
     {
-
         super.AddEvents();
         this.ListenForTagAddOrRemoveChanged(burstTag; this.qju)
     }
     RemoveEvents()
     {
-
         super.RemoveEvents();
         this.RemoveListenTagAddOrRemove(burstTag)
     }
     OnAttributeChanged()
     {
-
         this.fvt();
         this.ktl()
     }
     fvt()
     {
-
         var t = this.AttributeComponent.GetCurrentValue(this.AttributeId);
         t !== this.Ycd && (this.Ycd = t; this.zcd = !0)
     }
     Gju(t)
     {
-
         this.xju !== t && (this.xju = t; this.zcd = !0)
     }
     ktl()
     {
-
         this.zcd && (this.Vju(); this.zcd = !1)
     }
     Vju()
     {
-
         for (let t = this.ewu.length = 0; t < SPECIAL_ENERGY_COUNT; t++)
         {
-
             var e = 2 * (SPECIAL_ENERGY_COUNT - t - 1);
             e = (this.Ycd & 3 << e) >> e;
             (this.xju || 0 < e) && this.ewu.push(e)
         }
         for (let t = 0; t < this.Aju.length; t++)
         {
-
             var s = this.Aju[t];
             i = this.ewu[t] ?? 0;
             s.SetEnergyType(i)
@@ -118,10 +101,8 @@ class HeadIconEnergyBarFuLuoLuo extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
 exports.HeadIconEnergyBarFuLuoLuo = HeadIconEnergyBarFuLuoLuo;
 class HeadIconEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.x5e = [];
         this.TweenAnimPlayer = void 0;
@@ -130,12 +111,10 @@ class HeadIconEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         super.OnStart();
         this.x5e.push(this.GetItem(0));
         this.x5e.push(this.GetItem(1));
@@ -146,16 +125,13 @@ class HeadIconEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase
     }
     SetEnergyType(e)
     {
-
         if (e !== this.Wju)
         {
-
             var s = this.Wju;
             t = (this.Wju = e, (-1 === s || 0 === s) && 0 !== e);
             i = -1 !== s && 0 !== s && 0 === e;
             for (let t = 0; t < this.x5e.length; t++)
             {
-
                 var r = this.x5e[t];
                 i && s === t + 1 ? r.SetUIActive(!0) : r.SetUIActive(e === t + 1)
             }
@@ -164,23 +140,19 @@ class HeadIconEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase
     }
     InitTweenAnim(t)
     {
-
         this.TweenAnimPlayer || (this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer);
         this.TweenAnimPlayer.InitTweenAnim(t; this.GetItem(t))
     }
     PlayTweenAnim(t)
     {
-
         this.TweenAnimPlayer?.PlayTweenAnim(t)
     }
     StopTweenAnim(t)
     {
-
         this.TweenAnimPlayer?.StopTweenAnim(t)
     }
     ClearAllTweenAnim()
     {
-
         this.TweenAnimPlayer?.Clear()
     }
 }

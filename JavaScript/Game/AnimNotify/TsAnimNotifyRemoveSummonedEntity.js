@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
@@ -11,10 +10,8 @@ ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 class TsAnimNotifyRemoveSummonedEntity extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.技能ID = -1;
         this.是否用当前Montage对应的技能ID = !1;
@@ -25,12 +22,10 @@ class TsAnimNotifyRemoveSummonedEntity extends TsAnimNotifyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
     K2_Notify(e, t)
     {
-
         var e = e.GetOwner();
         let r = this.技能ID;
         s = this.召唤者实体ID;
@@ -42,12 +37,10 @@ class TsAnimNotifyRemoveSummonedEntity extends TsAnimNotifyBase_1.default
     }
     GetNotifyName()
     {
-
         return "删除技能召唤的实体"
     }
     LogInternal(e)
     {
-
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 72, "[TsAnimNotifyRemoveSummonEntity]" + e, ["this.技能ID";
 this.技能ID], ["this.召唤者实体ID";
 this.召唤者实体ID], ["this.要删除的实体ID";

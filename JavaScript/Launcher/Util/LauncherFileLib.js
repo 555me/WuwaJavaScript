@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LauncherFileLib = void 0;
@@ -12,10 +11,8 @@ LauncherLog_1 = require("./LauncherLog");
 LauncherStorageLib_1 = require("./LauncherStorageLib");
 class LauncherFileLib
 {
-
     static ClearOldPackageResDir(r = "")
     {
-
         var e, a;
         i = UE.KuroLauncherLibrary.GetAppVersion();
         o = UE.KuroLauncherLibrary.GameSavedDir() + "Resources/";
@@ -25,26 +22,22 @@ class LauncherFileLib
         var s = n.Num();
         for (let e = 0; e < s; e++)
         {
-
             var c = n.Get(e);
             c === i || "Video" === c || u && c === u || r && c === r || UE.KuroLauncherLibrary.DeleteDirectory(o + c)
         }
     }
     static ClearResDirs(r, a)
     {
-
         var i = UE.KuroStaticLibrary.GetDirectories(r);
         o = i.Num();
         for (let e = 0; e < o; e++)
         {
-
             var n = i.Get(e);
             a.has(n) || UE.KuroLauncherLibrary.DeleteDirectory(r + n)
         }
     }
     static RemoveDownloadFile(e)
     {
-
         e && UE.BlueprintPathsLibrary.FileExists(e) && UE.KuroLauncherLibrary.DeleteFile(e);
         var r = e + LauncherEnum_1.TEMP_DOWNLOAD_SUFFIX;
         e && UE.BlueprintPathsLibrary.FileExists(r) && UE.KuroLauncherLibrary.DeleteFile(r)

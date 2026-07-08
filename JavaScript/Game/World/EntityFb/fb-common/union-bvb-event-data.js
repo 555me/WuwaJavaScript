@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionBvbEventData = exports.unionToUnionBvbEventData = exports.UnionBvbEventData = void 0;
@@ -31,10 +30,8 @@ var UnionBvbEventData;
 
 function unionToUnionBvbEventData(a, t)
 {
-
     switch (UnionBvbEventData[a])
     {
-
         case "NONE":
             return;
         case "BvbAiBattleWinData":
@@ -88,10 +85,8 @@ function unionToUnionBvbEventData(a, t)
 
 function unionListToUnionBvbEventData(a, t, e)
 {
-
     switch (UnionBvbEventData[a])
     {
-
         case "NONE":
             return;
         case "BvbAiBattleWinData":
@@ -143,7 +138,6 @@ function unionListToUnionBvbEventData(a, t, e)
     }
 }! function (a)
 {
-
     a[a.NONE = 0] = "NONE";
     a[a.BvbAiBattleWinData = 1] = "BvbAiBattleWinData";
     a[a.BvbAiChangeData = 2] = "BvbAiChangeData";

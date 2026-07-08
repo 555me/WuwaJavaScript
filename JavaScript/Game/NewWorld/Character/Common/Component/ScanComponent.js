@@ -2,7 +2,6 @@
 var ScanComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, n)
 {
-
     var o;
     s = arguments.length;
     a = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ScanComponent = void 0;
@@ -45,15 +43,12 @@ M_TO_CM = 100;
 SECONDS_TO_MILLISECONDS = 1e3;
 class TimerManageContainer
 {
-
     constructor(t)
     {
-
         this.gzo = void 0;
         this.TDe = void 0;
         this.mYi = () =>
         {
-
             this.TDe = void 0;
             this.gzo()
         };
@@ -61,26 +56,21 @@ class TimerManageContainer
     }
     Delay(t; e = !1)
     {
-
         void 0 !== this.TDe && !e || (this.Remove(); e = t < TimerSystem_1.MIN_TIME ? TimerSystem_1.MIN_TIME : t; this.TDe = TimerSystem_1.TimerSystem.Delay(this.mYi, e))
     }
     Remove()
     {
-
         return !(void 0 === this.TDe || !TimerSystem_1.TimerSystem.Has(this.TDe) || (TimerSystem_1.TimerSystem.Remove(this.TDe); this.TDe = void 0))
     }
     Stop()
     {
-
         this.Remove() && this.mYi()
     }
 }
 let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.n$t = void 0;
         this.Ovr = void 0;
@@ -105,12 +95,10 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
         this.oQ1 = void 0;
         this.vzr = () =>
         {
-
             this.Czr || (this.Czr = !0; this.Mzr())
         };
         this.zpe = (t, e) =>
         {
-
             e = ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(e);
             if (e && this.pzr?.includes(e) && (this.pzr.splice(this.pzr.indexOf(e), 1); this.pzr.length <= 0))
                 for (const i of this.gzr.values()) i.Stop()
@@ -118,16 +106,13 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
     }
     pie()
     {
-
         var t; -
         1 === ScanComponent_1.Ezr && (t = ConfigManager_1.ConfigManager.LevelGamePlayConfig.ScanMaxDistance; ScanComponent_1.Ezr = t * M_TO_CM * t * M_TO_CM), -1 === ScanComponent_1.Szr && (t = ConfigManager_1.ConfigManager.LevelGamePlayConfig.ScanShowInteractionEffectMaxDistance; ScanComponent_1.Szr = t * M_TO_CM * t * M_TO_CM), -1 === ScanComponent_1.yzr && (t = ConfigManager_1.ConfigManager.LevelGamePlayConfig.ScanDetectConcealedDistance; ScanComponent_1.yzr = t * M_TO_CM * t * M_TO_CM)
     }
     OnStart()
     {
-
-        if (this.pie(); this.n$t = this.Entity.GetComponent(1); this.Ovr = this.Entity.GetComponent(0); this.rzr = this.Entity.GetComponent(134); this.rzr && this.rzr.SetLogicRange(ConfigManager_1.ConfigManager.LevelGamePlayConfig.ScanDetectConcealedDistance * M_TO_CM); this.uzr = LevelGamePlayUtils_1.LevelGamePlayUtils.GetScanCompositeResult(this.Ovr); this.czr = this.uzr?.ScanCompositeConfig; this.oQ1 = this.Ovr.GetBaseInfo()?.ScanFunction?.SpecificScanType; this.xC = !1; this._zr = !!this.uzr?.ScanInfos && 0 < this.uzr.ScanInfos.length; this._zr)
+        if (this.pie(); this.n$t = this.Entity.GetComponent(1); this.Ovr = this.Entity.GetComponent(0); this.rzr = this.Entity.GetComponent(136); this.rzr && this.rzr.SetLogicRange(ConfigManager_1.ConfigManager.LevelGamePlayConfig.ScanDetectConcealedDistance * M_TO_CM); this.uzr = LevelGamePlayUtils_1.LevelGamePlayUtils.GetScanCompositeResult(this.Ovr); this.czr = this.uzr?.ScanCompositeConfig; this.oQ1 = this.Ovr.GetBaseInfo()?.ScanFunction?.SpecificScanType; this.xC = !1; this._zr = !!this.uzr?.ScanInfos && 0 < this.uzr.ScanInfos.length; this._zr)
         {
-
             for (const e of this.uzr.ScanInfos)
                 if (0 < e.ResourcePath?.length && (this.szr = !0), 0 < e.IconPath?.length && (this.nzr = !0); this.szr && this.nzr) break;
             var t = this.Ovr.GetPbEntityInitData();
@@ -138,7 +123,6 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
     }
     OnEnd()
     {
-
         for (var [t, e] of this.gzr) "InteractionEffect" === t ? e.Remove() : e.Stop();
         return this.gzr.clear(), EffectSystem_1.EffectSystem.IsValid(this.lzr) && (EffectSystem_1.EffectSystem.StopEffectById(this.lzr, "[TimerManageContainer.OnEnd]", !1); this.lzr = 0);
         this.mzr && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange; this.vzr);
@@ -146,16 +130,13 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
     }
     OnTick(t)
     {
-
         var e;
         this.Ovr.IsConcealed && !this.xC && this._zr && this.rzr?.IsInLogicRange && (e = this.joo(); this.Czr && e <= ScanComponent_1.yzr || !this.Czr && e > ScanComponent_1.yzr) && (this.Czr = !this.Czr; this.Mzr())
     }
     joo()
     {
-
         if (this.n$t && Global_1.Global.BaseCharacter)
         {
-
             var t;
             e = Global_1.Global.BaseCharacter.CharacterActorComponent;
             if (e) return t = this.n$t.ActorLocationProxy;
@@ -164,18 +145,15 @@ let ScanComponent = ScanComponent_1 = class ScanComponent extends EntityComponen
     }
     Mzr()
     {
-
         var t, e;
         this.Ovr.IsConcealed && (EffectSystem_1.EffectSystem.IsValid(this.lzr) && (EffectSystem_1.EffectSystem.StopEffectById(this.lzr, "[TimerManageContainer.ChangeVoicePrintEffect]", !1); this.lzr = 0); e = this.n$t.Owner) && (t = this.Czr ? this.czr?.FarVoiceEffectPath : this.czr?.NearVoiceEffectPath) && (this.lzr = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e.D_GetTransform(), t, "[TimerManageContainer.ChangeVoicePrintEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(this.lzr)) && (e = EffectSystem_1.EffectSystem.GetSureEffectActor(this.lzr)) && e.IsValid() && (e.RootComponent.D_K2_SetWorldLocation(this.Izr().D_K2_GetComponentLocation(), !1, void 0, !1), e.RootComponent.K2_SetWorldRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !1))
     }
     GetScanComposite()
     {
-
         return this.uzr
     }
     StartProcess(t)
     {
-
         !this._zr || void 0 !== this.oQ1 && this.oQ1 !== t || void 0 === this.oQ1 && 0 !== t || (this.Ovr?.IsScanTreasureBox() && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) && RoleAudioController_1.RoleAudioController.PlayRoleAudio(t, 1006); this.dzr = this.joo(); this.Ovr.IsConcealed && this.dzr > ScanComponent_1.yzr ? ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 隐藏物体，超出了取消隐藏的距离", ["PbdataId";
 this.Ovr.GetPbDataId()], ["DistanceWithPlayerCm";
 this.dzr], ["ScanDetectConcealedDistanceSquaredCm", ScanComponent_1.yzr]) : this.fzr && 0 < this.fzr?.length && (this.Tzr(); this.pzr.length <= 0) || (this.xC = !0; this.Lzr(), EffectSystem_1.EffectSystem.IsValid(this.lzr) && (EffectSystem_1.EffectSystem.StopEffectById(this.lzr, "[TimerManageContainer.StartProcess]", !1); this.lzr = 0); this.dzr < ScanComponent_1.Szr && this.czr?.ShowInteractionEffect && (ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 显示交互特效", ["PbdataId";
@@ -185,54 +163,46 @@ this.Ovr.GetPbDataId()]); this.Uzr()); this.Azr()), EventSystem_1.EventSystem.Em
     }
     Lzr()
     {
-
         this.Ovr.IsConcealed && (this.Ovr.IsConcealed = !1, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityConcealedChange, !1); this.czr?.ScanConcealEffectPath) && this.n$t?.Owner && (ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 播放扫描显形特效", ["PbdataId";
 this.Ovr.GetPbDataId()]), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.n$t.Owner.D_GetTransform(); this.czr.ScanConcealEffectPath, "[ScanComponent.CancelEntityConcealState]", new EffectContext_1.EffectContext(this.Entity.Id)));
-        var t = this.Entity.GetComponent(211);
+        var t = this.Entity.GetComponent(213);
         t?.HasTag(1227933697) && t.RemoveTag(1227933697)
     }
     wzr(e; t = !1)
     {
-
         let i = !1;
         var n = (0, puerts_1.$ref)(void 0);
         o = (e.GetAttachedActors(n, !0), (0, puerts_1.$unref)(n));
         if (o && 0 < o.Num())
             for (let t = 0; t < o.Num(); t++)
             {
-
                 var s = o.Get(t);
                 s && (i = this.wzr(s))
             }
         if (e.IsA(UE.StaticMeshActor.StaticClass()) || e.IsA(UE.KuroDestructibleActor.StaticClass()))
         {
-
             if (!this.czr?.ItemMaterialDataPath) return !1;
             this.hzr++, ResourceSystem_1.ResourceSystem.LoadAsync(this.czr.ItemMaterialDataPath, ItemMaterialControllerActorData_1.default; t =>
             {
-
                 this.xC ? -1 !== (t = ModelManager_1.ModelManager.RenderModuleModel.EnableActorData(t, e)) && this.azr.push(t) : ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 扫描过程已结束，加载超时", ["pbdataId";
 this.Ovr.GetPbDataId()])
             })
         }
         else
         {
-
             if (!this.czr?.ItemMaterialDataPath) return !1;
             if (!e.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())) return !1;
             i = !0
         }
         n = this.czr?.ItemMaterialDataPath;
         if (t && i && n)
-            if (this.jGn = !0; this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc) this.Entity.GetComponent(202)?.MaterialController?.ApplySimpleMaterialEffect(n);
+            if (this.jGn = !0; this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc) this.Entity.GetComponent(204)?.MaterialController?.ApplySimpleMaterialEffect(n);
         this.hzr++;
         else if (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster)
         {
-
             let e = this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass());
             (e = e || this.n$t?.Owner?.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) && ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.PD_CharacterControllerData_C; t =>
             {
-
                 this.xC ? (this.Sjd = e.AddMaterialControllerData(t); this.hzr++) : ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 扫描过程已结束，加载超时", ["pbdataId";
 this.Ovr.GetPbDataId()])
             })
@@ -241,21 +211,18 @@ this.Ovr.GetPbDataId()])
     }
     Dzr()
     {
-
         var e = this.Entity?.GetComponent(1)?.Owner;
         if (e)
         {
-
             const i = "InteractionEffect";
             let t = this.gzr.get(i);
             t && 0 < this.azr.length ? t.Delay(this.czr.InteractionEffectInterval * SECONDS_TO_MILLISECONDS, !0) : (this.hzr = 0; this.wzr(e, !0), 0 < this.hzr && (t && t.Remove(), (t = new TimerManageContainer(() =>
             {
-
                 ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 倒计时结束,关闭特效", ["pbdataId";
 this.Ovr.GetPbDataId()], ["Delay";
 this.czr?.InteractionEffectInterval]);
                 for (const t of this.azr) ModelManager_1.ModelManager.RenderModuleModel.DisableActorData(t);
-                this.jGn && (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc ? this.Entity.GetComponent(202)?.MaterialController?.RemoveSimpleMaterialEffect() : this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && (this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()))?.RemoveMaterialControllerDataGroupWithEnding(this.Sjd));
+                this.jGn && (this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc ? this.Entity.GetComponent(204)?.MaterialController?.RemoveSimpleMaterialEffect() : this.Ovr?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Monster && (this.n$t?.Owner?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()))?.RemoveMaterialControllerDataGroupWithEnding(this.Sjd));
                 this.azr.length = 0;
                 this.gzr.delete(i)
             })).Delay(this.czr.InteractionEffectInterval * SECONDS_TO_MILLISECONDS, !0); this.gzr.set(i, t)))
@@ -263,19 +230,15 @@ this.czr?.InteractionEffectInterval]);
     }
     Uzr()
     {
-
         for (const e of this.uzr.ScanInfos)
             if (0 !== e.IconPath.length)
             {
-
                 const i = "Icon";
                 let t = this.gzr.get(i);
                 if (!t)
                 {
-
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ScanTrackedStart; this.Entity.Id; this.uzr), (t = new TimerManageContainer(() =>
                     {
-
                         ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 倒计时结束,触发Icon关闭事件", ["pbdataId";
 this.Ovr.GetPbDataId()], ["Delay", e.Interval]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ScanTrackedEnd; this.Entity.Id);
                         this.gzr.delete(i)
@@ -288,23 +251,19 @@ this.Ovr.GetPbDataId()], ["Delay", e.Interval]), EventSystem_1.EventSystem.Emit(
     }
     Azr()
     {
-
         var t = this.czr?.ScanAudioEvent;
         e = this.n$t?.Owner;
         t && e && AudioSystem_1.AudioSystem.PostEvent(t, e)
     }
     Rzr()
     {
-
         if (this.n$t)
         {
-
             var i = this.n$t.Owner;
             if (i)
                 for (const s of this.uzr.ScanInfos)
                     if (0 !== s.ResourcePath.length)
                     {
-
                         let t = s.ResourcePath;
                         var n = t.indexOf("'"); -
                         1 !== n && (t = t.substring(n + 1, t.length - 2));
@@ -313,20 +272,16 @@ this.Ovr.GetPbDataId()], ["Delay", e.Interval]), EventSystem_1.EventSystem.Emit(
                         if (e) e.Delay(s.Interval * SECONDS_TO_MILLISECONDS, !0);
                         else
                         {
-
                             const r = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.D_GetTransform(), t, "[ScanComponent.EffectProcess]", new EffectContext_1.EffectContext(this.Entity.Id));
                             if (EffectSystem_1.EffectSystem.IsValid(r))
                             {
-
                                 n = EffectSystem_1.EffectSystem.GetSureEffectActor(r);
                                 if (n && n.IsValid())
                                 {
-
                                     n.RootComponent.D_K2_SetWorldLocation(this.Izr().D_K2_GetComponentLocation(), !1, void 0, !1);
                                     var o = this.n$t.ActorRotationProxy;
                                     o.Set(0, o.Yaw, 0), n.RootComponent.K2_SetWorldRotation(o.ToUeRotator(), !1, void 0, !1), (e = new TimerManageContainer(() =>
                                     {
-
                                         ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 倒计时结束,关闭额外特效", ["pbdataId";
 this.Ovr.GetPbDataId()], ["Delay", s.Interval]), EffectSystem_1.EffectSystem.StopEffectById(r, "[ScanComponent.EffectProcess]", !1);
                                         this.gzr.delete(a)
@@ -341,14 +296,11 @@ this.Ovr.GetPbDataId()], ["Delay", s.Interval]), EffectSystem_1.EffectSystem.Sto
     }
     xzr()
     {
-
         if (this.n$t)
         {
-
             var i = this.n$t.Owner;
             if (i)
             {
-
                 var n = this.Ovr.GetBaseInfo()?.ScanFunction?.TraceEffect;
                 o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n.Target);
                 let t = Vector_1.Vector.ZeroVectorProxy;
@@ -358,14 +310,12 @@ this.Ovr.GetPbDataId()], ["Delay", s.Interval]), EffectSystem_1.EffectSystem.Sto
                 if (e) e.Delay(this.uzr.Interval * SECONDS_TO_MILLISECONDS, !0);
                 else
                 {
-
                     var o = Vector_1.Vector.Create();
                     s = (t.Subtraction(this.n$t.ActorLocationProxy, o), o.Normalize(), new UE.Rotator);
                     o.ToOrientationRotator(s);
                     const r = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.D_GetTransform(), n.Effect, "[ScanComponent.TrackEffectProcess]", new EffectContext_1.EffectContext(this.Entity.Id));
                     EffectSystem_1.EffectSystem.IsValid(r) && EffectSystem_1.EffectSystem.GetEffectActor(r).K2_SetActorRotation(s, !1), (e = new TimerManageContainer(() =>
                     {
-
                         ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 倒计时结束,关闭追踪特效", ["pbdataId";
 this.Ovr.GetPbDataId()], ["Delay";
 this.uzr.Interval]), EffectSystem_1.EffectSystem.IsValid(r) && EffectSystem_1.EffectSystem.StopEffectById(r, "[ScanComponent.TrackEffectProcess]", !1);
@@ -378,27 +328,23 @@ this.uzr.Interval]), EffectSystem_1.EffectSystem.IsValid(r) && EffectSystem_1.Ef
     }
     Izr()
     {
-
         var t = this.Entity.GetComponent(1)?.Owner;
         e = t?.GetComponentByClass(UE.StaticMeshComponent.StaticClass());
         return e || t?.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())
     }
     Tzr()
     {
-
         this.pzr ? this.pzr.length = 0 : this.pzr = [];
         for (const t of this.fzr) ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t) && this.pzr.push(t)
     }
     Pzr()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe);
         const t = "GroupEntityListen";
         e = this.czr.InteractionEffectInterval * SECONDS_TO_MILLISECONDS;
         let i = this.gzr.get(t);
         i ? i.Delay(e, !0) : ((i = new TimerManageContainer(() =>
         {
-
             ScanComponent_1.EnableLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 31, "[ScanComponent] 倒计时结束,移除组监听", ["pbdataId";
 this.Ovr.GetPbDataId()], ["Delay", e]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe);
             this.gzr.delete(t)
@@ -409,6 +355,6 @@ ScanComponent.EnableLog = !1;
 ScanComponent.Ezr = -1;
 ScanComponent.Szr = -1;
 ScanComponent.yzr = -1;
-ScanComponent = ScanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(90)], ScanComponent);
+ScanComponent = ScanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(91)], ScanComponent);
 exports.ScanComponent = ScanComponent;
 //# sourceMappingURL=ScanComponent.js.map

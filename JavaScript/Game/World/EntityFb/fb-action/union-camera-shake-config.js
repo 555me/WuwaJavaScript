@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCameraShakeConfig = exports.unionToUnionCameraShakeConfig = exports.UnionCameraShakeConfig = void 0;
@@ -11,10 +10,8 @@ var UnionCameraShakeConfig;
 
 function unionToUnionCameraShakeConfig(e, a)
 {
-
     switch (UnionCameraShakeConfig[e])
     {
-
         case "NONE":
             return;
         case "ConstantCameraShake":
@@ -28,10 +25,8 @@ function unionToUnionCameraShakeConfig(e, a)
 
 function unionListToUnionCameraShakeConfig(e, a, n)
 {
-
     switch (UnionCameraShakeConfig[e])
     {
-
         case "NONE":
             return;
         case "ConstantCameraShake":
@@ -43,7 +38,6 @@ function unionListToUnionCameraShakeConfig(e, a, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ConstantCameraShake = 1] = "ConstantCameraShake";
     e[e.LinearOverRangeCameraShake = 2] = "LinearOverRangeCameraShake"

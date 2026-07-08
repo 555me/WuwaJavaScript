@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSceneInteractionOperationHelper = void 0;
@@ -10,13 +9,10 @@ FbDisableSceneInteractionOperation_1 = require("./FbDisableSceneInteractionOpera
 FbEnableSceneInteractionOperation_1 = require("./FbEnableSceneInteractionOperation");
 class UnionSceneInteractionOperationHelper
 {
-
     static GetUnionSceneInteractionOperationObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionSceneInteractionOperation.DisableSceneInteractionOperation:
                 return new fb_action_1.DisableSceneInteractionOperation;
             case fb_action_1.UnionSceneInteractionOperation.EnableSceneInteractionOperation:
@@ -27,10 +23,8 @@ class UnionSceneInteractionOperationHelper
     }
     static ReadUnionSceneInteractionOperation(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_action_1.UnionSceneInteractionOperation.DisableSceneInteractionOperation:
                 return FbDisableSceneInteractionOperation_1.FbDisableSceneInteractionOperation.Create(n);
             case fb_action_1.UnionSceneInteractionOperation.EnableSceneInteractionOperation:

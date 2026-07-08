@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ResDownLoadView = void 0;
@@ -26,25 +25,20 @@ GenericLayout_1 = require("../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../Util/LguiUtil");
 class VideoResourceUpdateProxy
 {
-
     async ShowNotEnoughSpaceConfirmation(s)
     {
-
         return new Promise(e =>
         {
-
             var t = new LogReportDefine_1.DownloadVideoResNotEnoughSpaceLogData;
             i = (t.i_popup_type = 2; t.b_if_storage_alert = !0; t.i_required_space = Number(s) / LauncherTextLib_1.NUMBER_MB, VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
             i = (t.i_remaining_space = Number(i) / LauncherTextLib_1.NUMBER_MB, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), QuestController_1.QuestNewController.SetIsReportDownloadNotEnoughSpace(!0), new ConfirmBoxDefine_1.ConfirmBoxDataNew(321));
             t = () =>
             {
-
                 e(!1)
             };
             o = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(s);
             i.SetTextArgs(o), i.FunctionMap.set(2, () =>
             {
-
                 e(!0)
             }), i.FunctionMap.set(1, t), i.FunctionMap.set(0, t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(i)
         })
@@ -54,10 +48,8 @@ class VideoResourceUpdateProxy
 }
 class ResDownLoadView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Z31 = -1;
         this.VF1 = 0;
@@ -67,24 +59,20 @@ class ResDownLoadView extends UiViewBase_1.UiViewBase
         this.Qeu = void 0;
         this.AF1 = e =>
         {
-
             this.VF1 = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(this.Z31).GetDownLoadState();
             this.WF1()
         };
         this.wwe = () =>
         {
-
             2 === this.VF1 && (ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo = -1, VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(this.Z31).CancelDownload())
         };
         this.Pwe = () =>
         {
-
             var e;
             0 < ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo && this.Z31 !== ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DownLoadTips_WaitOtherDown") : 0 === this.VF1 ? (e = VideoResUpdate_1.VideoResUpdate.GetFreeSpace(), VideoResUpdate_1.VideoResUpdate.GetVideoResSize(this.Z31) <= 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HaveDownLoadResTips") : e < VideoResUpdate_1.VideoResUpdate.GetVideoResSize(this.Z31) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DownLoadTips_NotEnough") : (QuestController_1.QuestNewController.SetIsReportDownloadNotEnoughSpace(!1), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(this.Z31).Update(this.Z31; this.Qeu); ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo = this.Z31)) : 1 === this.VF1 ? (VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(this.Z31).Pause(), ModelManager_1.ModelManager.QuestResourceModel.CalcPrepareResource(); ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo = -1) : 2 === this.VF1 && (QuestController_1.QuestNewController.SetIsReportDownloadNotEnoughSpace(!1), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(this.Z31).Update(this.Z31; this.Qeu); ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo = this.Z31)
         };
         this.kqe = (e, t, i) =>
         {
-
             this.ebl?.SetToggleState(0);
             this.ebl = i;
             this.Z31 = t;
@@ -93,7 +81,6 @@ class ResDownLoadView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIButtonComponent], [10, UE.UIButtonComponent], [12, UE.UIText], [9, UE.UIText], [11, UE.UIText], [13, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.wwe], [10;
@@ -101,47 +88,39 @@ this.Pwe]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResDownLoadStateRefresh; this.AF1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResDownLoadStateRefresh; this.AF1)
     }
     OnStart()
     {
-
         this.ChildPopView?.PopItem?.SetMaskResponsibleState(!1);
         this.$F1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () =>
         {
-
             var e = new ResDownLoadViewTabItem;
             return e.OnClickExtendToggleCallBack = this.kqe, e
         });
         this.VF1 = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(this.Z31).GetDownLoadState(), void 0 === this.Qeu && (this.Qeu = new VideoResourceUpdateProxy);
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.WF1()
         }, TimeUtil_1.TimeUtil.InverseMillisecond);
         this.GetButton(8).RootUIComp.SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
-
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0);
         this.Qeu && (this.Qeu = void 0)
     }
     OnBeforeShow()
     {
-
         ModelManager_1.ModelManager.QuestResourceModel?.CalcPrepareResource();
         var e = [];
         e.push(3), e.push(4);
         this.$F1.RefreshByData(e, () =>
         {
-
             var e;
             (0 < ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo && (1 === (e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()) && 3 === ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo || 0 === e && 4 === ModelManager_1.ModelManager.ResDownLoadModel.CurrentDownLoadVideo) ? this.$F1.GetLayoutItemByIndex(1) : this.$F1.GetLayoutItemByIndex(0)).SelectToggle()
         });
@@ -149,10 +128,8 @@ this.Pwe]]
     }
     WF1()
     {
-
         switch (this.VF1)
         {
-
             case 0:
                 this.e41();
                 break;
@@ -178,15 +155,8 @@ this.Pwe]]
     }
     e41()
     {
-
         var e = VideoResUpdate_1.VideoResUpdate.GetFreeSpace();
-        e > VideoResUpdate_1.VideoResUpdate.GetVideoResSize(this.Z31) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "DownLoadText_LeftSpace", `<color=#36cd33>${
-
-HotFixManager_1.HotFixManager.ByteConverter(e)
-}</color>`) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "DownLoadText_LeftSpace", `<color=#c25757>${
-
-HotFixManager_1.HotFixManager.ByteConverter(e)
-}</color>`);
+        e > VideoResUpdate_1.VideoResUpdate.GetVideoResSize(this.Z31) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "DownLoadText_LeftSpace", `<color=#36cd33>${HotFixManager_1.HotFixManager.ByteConverter(e)}</color>`) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "DownLoadText_LeftSpace", `<color=#c25757>${HotFixManager_1.HotFixManager.ByteConverter(e)}</color>`);
         this.GetText(4).SetUIActive(!0);
         this.GetItem(5).SetUIActive(!1);
         this.GetButton(10).RootUIComp.SetUIActive(!0);
@@ -194,7 +164,6 @@ HotFixManager_1.HotFixManager.ByteConverter(e)
     }
     QF1(e)
     {
-
         e = DownLoadTabById_1.configDownLoadTabById.GetConfig(e);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.ContentTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Content);
         this.VF1 = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(this.Z31).GetDownLoadState();
@@ -203,17 +172,14 @@ HotFixManager_1.HotFixManager.ByteConverter(e)
     }
     OnBeforeHide()
     {
-
         1 === this.VF1 && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DownLoadTips_Downing")
     }
 }
 exports.ResDownLoadView = ResDownLoadView;
 class ResDownLoadViewTabItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.vua = 0;
         this.SIr = 0;
@@ -221,22 +187,18 @@ class ResDownLoadViewTabItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIText]]
     }
     OnStart()
     {
-
         const t = this.GetExtendToggle(0);
         t.OnStateChange.Add(e =>
         {
-
             1 === e && this.OnClickExtendToggleCallBack && this.OnClickExtendToggleCallBack(this.vua; this.SIr, t)
         })
     }
     Refresh(e)
     {
-
         this.vua = e;
         e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         3 === this.vua ? this.SIr = 1 === e ? 4 : 3 : this.SIr = 1 === e ? 3 : 4;
@@ -246,7 +208,6 @@ class ResDownLoadViewTabItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     SelectToggle()
     {
-
         this.GetExtendToggle(0).SetToggleState(1, !0)
     }
 }

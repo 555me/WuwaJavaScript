@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VulkanSetView = void 0;
@@ -20,10 +19,8 @@ vulkanFunctionId = GameSettingsDefine_1.EFunction.Vulkan;
 mobileRhiNameList = ["OpenGL", "Vulkan"];
 class VulkanSetView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NOe = -1;
         this.Q8u = -1;
@@ -33,43 +30,36 @@ class VulkanSetView extends UiViewBase_1.UiViewBase
         this.xqe = void 0;
         this.Y8u = () =>
         {
-
             var e = new SetItem;
             return e.CallbackClickItem = this.z8u, e
         };
         this.z8u = e =>
         {
-
             this.Q8u = e.Value;
             this.xqe.SelectGridProxy(e.Index);
             this.GetItem(4).SetUIActive(this.y3d())
         };
         this.rki = () =>
         {
-
             this.CloseMe()
         };
         this.p5t = () =>
         {
-
             this.Q8u < 0 || (GameSettingsManager_1.GameSettingsManager.HandleValueChange(vulkanFunctionId; this.Q8u, 1); this.CloseMe())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         t = (this.K8u = new ButtonItem_1.ButtonItem, e.push(this.K8u.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.K8u.SetFunction(this.rki); this.bs_ = new ButtonItem_1.ButtonItem, e.push(this.bs_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())); this.bs_.SetFunction(this.p5t); this.X8u = new TipsItem, e.push(this.X8u.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())); this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.Y8u); this.Fq());
         e.push(this.xqe.RefreshByDataAsync(t)), await Promise.all(e)
     }
     Fq()
     {
-
         var t = [];
         let e = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(vulkanFunctionId) ?? -1;
         var i = ConfigManager_1.ConfigManager.MenuBaseConfig.GetMenuConfigByFunctionId(vulkanFunctionId);
@@ -81,7 +71,6 @@ class VulkanSetView extends UiViewBase_1.UiViewBase
         this.Q8u = e;
         for (let e = 0; e < s.length; e++) t.push(
         {
-
             Index: e,
             Value: n[e],
             Name: 0 === n[e] ? "ToolsImageSetOpenGLES_Text" : "ToolsImageSetVulkan_Text"
@@ -90,13 +79,11 @@ class VulkanSetView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         this.GetItem(4).SetUIActive(this.y3d());
         this.xqe.SelectGridProxy(this.NOe)
     }
     y3d()
     {
-
         var e = mobileRhiNameList[this.Q8u];
         t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName();
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "当前选中的RHI是", ["chosen", e], ["using", t]), e !== t
@@ -105,55 +92,45 @@ class VulkanSetView extends UiViewBase_1.UiViewBase
 exports.VulkanSetView = VulkanSetView;
 class SetItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.CallbackClickItem = void 0;
         this.z8u = () =>
         {
-
             this.Pe && this.CallbackClickItem && this.CallbackClickItem(this.Pe)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.z8u]]
     }
     Refresh(e, t, i)
     {
-
         this.Pe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name);
         e = t ? 1 : 0;
         this.GetExtendToggle(0).SetToggleState(e)
     }
     OnSelected(e)
     {
-
         this.GetExtendToggle(0).SetToggleState(1)
     }
     OnDeselected(e)
     {
-
         this.GetExtendToggle(0).SetToggleState(0)
     }
 }
 class TipsItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent]]
     }
     OnBeforeShow()
     {
-
         this.GetSprite(0).SetUIActive(!1);
         this.SetButtonUiActive(2, !1)
     }

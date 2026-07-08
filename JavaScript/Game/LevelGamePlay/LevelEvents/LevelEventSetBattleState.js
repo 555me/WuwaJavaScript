@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventSetBattleState = void 0;
@@ -21,20 +20,16 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class NotifyData
 {
-
     constructor()
     {
-
         this.Entities = void 0;
         this.Target = void 0
     }
 }
 class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MRe = new Array;
         this.ERe = 0;
@@ -45,26 +40,21 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteInGm(t, e)
     {
-
         this.FinishExecute(!0)
     }
     ExecuteNew(t, e)
     {
-
         if (t) switch (this.aDe = t.StateOption; this.aDe.Type)
         {
-
             case IAction_1.ESetBattleStateType.SetBattleTag:
                 if (this.aDe.SetTags && 0 !== this.aDe.SetTags.length)
                 {
-
                     var i = [];
                     for (const s of this.aDe.SetTags)
                     {
-
                         i.push(s.EntityId);
                         var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s.EntityId);
-                        s.BeforeHide && o?.Entity?.GetComponent(220)?.AddTag(447365096)
+                        s.BeforeHide && o?.Entity?.GetComponent(222)?.AddTag(447365096)
                     }
                     this.CreateWaitEntityTask(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState CreateWaitEntityTask", ["EntityIds", i])
                 }
@@ -82,10 +72,8 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteWhenEntitiesReady()
     {
-
         switch (this.aDe.Type)
         {
-
             case IAction_1.ESetBattleStateType.SetBattleTag:
                 this.DRe();
                 break;
@@ -95,32 +83,26 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
     }
     DRe()
     {
-
         var t = this.aDe;
         this.ERe = t.SetTags.length;
         for (const i of t.SetTags)
         {
-
             const o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i.EntityId);
             if (o?.IsInit)
             {
-
                 const s = i.GameplayTag;
                 var e = i.DelayTime;
                 switch (i.SetType)
                 {
-
                     case IAction_1.ESetEntityTagType.Add:
                         e && 0 < e ? this.MRe.push(TimerSystem_1.GameplayTimerSystem.Delay(() =>
                         {
-
                             this.URe(i.EntityId, o, s)
                         }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) : this.URe(i.EntityId, o, s);
                         break;
                     case IAction_1.ESetEntityTagType.Remove:
                         e && 0 < e ? this.MRe.push(TimerSystem_1.GameplayTimerSystem.Delay(() =>
                         {
-
                             this.ARe(i.EntityId, o, s)
                         }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) : this.ARe(i.EntityId, o, s)
                 }
@@ -131,35 +113,30 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
     }
     URe(t, e, i)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState AddTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(220);
+        e = e.Entity.GetComponent(222);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState AddTagByName", ["EntityId", t], ["TagName", i]), e.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)); this.SRe += 1; this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     ARe(t, e, i)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState RemoveTag", ["EntityId", t], ["TagName", i]);
-        e = e.Entity.GetComponent(220);
+        e = e.Entity.GetComponent(222);
         e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 33, "LevelEventSetBattleState RemoveTagByName", ["EntityId", t], ["TagName", i]), e.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)); this.SRe += 1; this.SRe >= this.ERe && this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     TRe(t)
     {
-
         var e = [];
         i = [];
         for (const a of t.EntityIds)
         {
-
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
             if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "被通知Entity不合法", ["ID", a]), void this.FinishExecute(!1);
-            o = o.Entity.GetComponent(52);
+            o = o.Entity.GetComponent(53);
             if (!o?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "被通知Entity没有AIComponent", ["ID", a]), void this.FinishExecute(!1);
             e.push(o.AiController), i.push(a)
         }
         switch (this.yRe = new NotifyData; this.yRe.Entities = e, t.PerceptionBehaviorOption.Type)
         {
-
             case IAction_1.EBattleStatePerceptionBehavior.NotifyGatherToEntity:
                 var s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.PerceptionBehaviorOption.EntityId);
                 s?.Valid ? (s = s.Entity.GetComponent(1))?.Valid ? (this.yRe.Target = s, i.push(t.PerceptionBehaviorOption.EntityId); this.CreateWaitEntityTask(i)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "未能获取到该实体对应的有效Actor", ["entityId", t.PerceptionBehaviorOption.EntityId]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "中心实体不合法", ["ID", t.PerceptionBehaviorOption.EntityId]); this.FinishExecute(!1));
@@ -171,53 +148,54 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase
     }
     RRe(t)
     {
-
         for (const s of t.Entities)
             if (!s.CharActorComp.Entity.IsInit) return;
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("qianxing_notify_interval");
         const i = Global_1.Global.BaseCharacter.CharacterActorComponent;
         i?.Valid ? t.Entities.sort((t, e) =>
         {
-
             return Vector_1.Vector.DistSquared(i.ActorLocationProxy, t.CharActorComp.ActorLocationProxy) - Vector_1.Vector.DistSquared(i.ActorLocationProxy, e.CharActorComp.ActorLocationProxy)
         }) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[NotifyGatherToEntity] 获取不到BaseCharacter的CharacterActorComponent，无法通知怪物靠近");
         let o = 0;
-        this.IRe = TimerSystem_1.GameplayTimerSystem.Loop(() =>
+        1 === t.Entities.length ? this.IRe = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
+            t.Entities[o++].AiPerceptionEvents.ForceTriggerSceneItemDestroyEvent(t.Target.Owner)
+        }, e) : this.IRe = TimerSystem_1.GameplayTimerSystem.Loop(() =>
+        {
             t.Entities[o++].AiPerceptionEvents.ForceTriggerSceneItemDestroyEvent(t.Target.Owner)
         }, e, t.Entities.length)
     }
     LRe(t, e)
     {
-
-        if (1 === e.Type && ((e = EntitySystem_1.EntitySystem.Get(e.EntityId)) && e.GetComponent(52)?.AiController?.AiPatrol))
+        if (1 === e.Type)
         {
-
-            const i = e.GetComponent(1);
-            e = e.GetComponent(53);
-            if (e && -1 !== e.GetLastPointRawIndex())
-                if (t.StandbyTags?.length || t.StandbyConfigs?.length)
-                {
-
-                    const o = Protocol_1.Aki.Protocol.Mgs.create();
-                    o.F4n = MathUtils_1.MathUtils.NumberToLong(i.CreatureData.GetCreatureDataId());
-                    o.u5n = e.GetCurrentPatrolSplineId();
-                    o.c5n = e.GetLastPointRawIndex();
-                    o.m5n = 0, Net_1.Net.Call(17752, o; t =>
+            var i = EntitySystem_1.EntitySystem.Get(e.EntityId);
+            if (i && i.GetComponent(53)?.AiController?.AiPatrol)
+            {
+                const o = i.GetComponent(1);
+                e = i.GetComponent(54);
+                if (e && -1 !== e.GetLastPointRawIndex())
+                    if (t.StandbyTags?.length || t.StandbyConfigs?.length)
                     {
-
-                        t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "请求状态机切换生态表演失败", ["CreatureId", o.F4n], ["PbDataId", i.CreatureData.GetPbDataId()], ["SplineId", o.u5n], ["Index", o.c5n], ["Tag", o.m5n])
-                    })
-                }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 无对应待机表演配置，无法通知怪物切换表演状态");
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 获取不到巡逻组件，无法通知怪物切换表演状态")
+                        if (t.StandbyConfigs)
+                            for (const a of t.StandbyConfigs) a.EmotionId && i.GetComponent(349)?.PlayEmotionBubbleById(a.EmotionId, !0);
+                        const s = Protocol_1.Aki.Protocol.Mgs.create();
+                        s.F4n = MathUtils_1.MathUtils.NumberToLong(o.CreatureData.GetCreatureDataId());
+                        s.u5n = e.GetCurrentPatrolSplineId();
+                        s.c5n = e.GetLastPointRawIndex();
+                        s.m5n = 0, Net_1.Net.Call(17752, s; t =>
+                        {
+                            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "请求状态机切换生态表演失败", ["CreatureId", s.F4n], ["PbDataId", o.CreatureData.GetPbDataId()], ["SplineId", s.u5n], ["Index", s.c5n], ["Tag", s.m5n])
+                        })
+                    }
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 无对应待机表演配置，无法通知怪物切换表演状态");
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 获取不到巡逻组件，无法通知怪物切换表演状态")
+            }
         }
         this.FinishExecute(!0)
     }
     OnReset()
     {
-
         for (const t of this.MRe) TimerSystem_1.GameplayTimerSystem.Has(t) && TimerSystem_1.GameplayTimerSystem.Remove(t);
         void 0 !== this.IRe && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe);
         this.MRe.length = 0;

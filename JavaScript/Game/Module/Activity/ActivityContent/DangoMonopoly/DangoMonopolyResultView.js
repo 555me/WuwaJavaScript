@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoMonopolyResultView = void 0;
@@ -31,10 +30,8 @@ DangoMonopolyResultRoundItem_1 = require("./DangoMonopolyResultRoundItem");
 DangoMonopolyViewBase_1 = require("./DangoMonopolyViewBase");
 class DangoMonopolyResultView extends DangoMonopolyViewBase_1.DangoMonopolyViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.RoundScrollView = void 0;
@@ -71,23 +68,19 @@ class DangoMonopolyResultView extends DangoMonopolyViewBase_1.DangoMonopolyViewB
         this.IsMovingChange = !1;
         this.rO1 = () =>
         {
-
             this.ActivityData.UpdateBoardGridUiInfoShow(!1)
         };
         this.I5t = () =>
         {
-
             this.ActivityData.IsShowRoundWelcome(!1) ? this.CloseMe() : this.ActivityData.OpenViewDangoMonopolyTransition(async () => (this.CloseMe(); this.OpenParam?.ClosePromise?.Promise))
         };
         this.hnl = () =>
         {
-
             var t = new DangoMonopolyResultRoundItem_1.DangoMonopolyResultRoundItem;
             return t.ClickCallBack = this.UVc, t
         };
         this.UVc = t =>
         {
-
             this.LastBoardData = this.ShowBoardData;
             this.ShowBoardData = t;
             var i, s;
@@ -101,50 +94,42 @@ class DangoMonopolyResultView extends DangoMonopolyViewBase_1.DangoMonopolyViewB
         };
         this.rOe = () =>
         {
-
             var t = new RewardSmallItemGrid_1.RewardSmallItemGrid;
             return t.BindOnCanExecuteChange(() => !1), t.BindOnExtendToggleClicked(this.wYt), t
         };
         this.wYt = t =>
         {
-
             t = t.Data?.ConfigId ?? 0;
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIGridLayout], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIButtonComponent], [10, UE.UIItem], [11, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.I5t]]
     }
     Es_()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyEnterNextRound; this.rO1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyEnterNextRound; this.rO1)
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_(), await super.OnBeforeStartAsync();
         this.RoundScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.hnl, !0);
         this.RewardScrollView = new GenericLayout_1.GenericLayout(this.GetGridLayout(6); this.rOe; this.GetItem(7).GetOwner())
     }
     OnStart()
     {
-
         this.UpdateMoveParam();
         this.ActivityData.UpdateBoardGridUiInfoShow(!1);
         this.InitCurve();
@@ -152,31 +137,26 @@ this.OpenParam])
     }
     OnBeforeShow()
     {
-
         this.OpenParam?.ShowPromise?.IsPending() && this.OpenParam.ShowPromise.SetResult()
     }
     OnAfterShow()
     {}
     OnBeforeDestroy()
     {
-
         this.ActivityData.UpdateBoardGridUiInfoShow(!0);
         this.DestroyDangoActor();
         this.OpenParam?.ClosePromise?.SetResult()
     }
     ft1()
     {
-
         return this.ShowBoardData?.IsRunning() ? this.ShowBoardData?.IsLock() ? DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyBoardLock : DangoMonopolyDefine_1.dangoMonopolyTextKey.ResultTipsBoardRunning : DangoMonopolyDefine_1.dangoMonopolyTextKey.ResultTipsBoardUnOpen
     }
     UpdateData()
     {
-
         var t = this.OpenParam?.BoardId ?? 1;
         t = this.ActivityData.BoardMap.get(t);
         t = (this.ShowBoardData = t; this.RoundScrollView?.RefreshByData(this.ActivityData.BoardList ?? [], void 0, () =>
         {
-
             this.RoundScrollView?.DeselectCurrentGridProxy();
             var t = this.ShowBoardData?.Index ?? 0;
             this.RoundScrollView?.ScrollToGridIndex(t);
@@ -186,12 +166,10 @@ this.OpenParam])
     }
     async LoadDangoActorList()
     {
-
         this.MoveDangoPromise?.IsPending() ? (this.IsMovingChange = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "移动过程中变更,先记录,等结束后触发")) : (await this.MoveDangoActorList(); this.MoveDangoPromise?.SetResult(); this.LogMovingProcessState("MoveProcessEnd"))
     }
     async MoveDangoActorList()
     {
-
         return this.LastChangeId = this.ShowChangeId;
         this.ShowChangeId = this.ShowBoardData?.Id ?? 0;
         this.MoveDangoPromise = new CustomPromise_1.CustomPromise;
@@ -201,16 +179,13 @@ this.MoveInShowDangoList()]);
     }
     async GetShowDangoActorList()
     {
-
         await this.DangoActorPromise;
         this.LastDangoActorList = this.ShowDangoActorList;
         var t;
         i = this.ShowChangeId;
         return this.DangoActorListMap.has(i) ? this.ShowDangoActorList = this.DangoActorListMap.get(i) : (t = this.ShowDangoIdList.map(t =>
         {
-
             return {
-
                 UiModelUseWay: 14,
                 DangoId: t,
                 Odds: 0,
@@ -220,14 +195,12 @@ this.MoveInShowDangoList()]);
             }
         }); this.DangoActorPromise = UiSceneManager_1.UiSceneManager.LoadDangoActorList(t; t =>
         {
-
             t.SetActorHiddenInGame(!0)
         }); this.ShowDangoActorList = await this.DangoActorPromise; this.DangoActorListMap.set(i; this.ShowDangoActorList); this.UpdateDangoAttach());
         this.ShowDangoActorList
     }
     UpdateShowDangoIdList()
     {
-
         var t = this.ActivityData.GetDangoId();
         i = this.ShowBoardData?.GetDangoBuffShowList().map(t => t.DangoId).reverse() ?? [];
         i.push(t);
@@ -235,31 +208,25 @@ this.MoveInShowDangoList()]);
     }
     UpdateDangoFadeIn(t)
     {
-
         for (const i of t ?? this.ShowDangoActorList) UiModelUtil_1.UiModelUtil.DangoFadeOut(i)
     }
     UpdateDangoFadeOut(t)
     {
-
         for (const i of t ?? this.LastDangoActorList) UiModelUtil_1.UiModelUtil.DangoFadeIn(i)
     }
     async MoveOutLastDangoList()
     {
-
         this.LastChangeId && this.LastChangeId !== this.ShowChangeId && (this.ReturnStand(this.LastDangoActorList, "MoveOutStart"), await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME); this.MoveOutStart(), await this.MoveOutPromise?.Promise)
     }
     async MoveInShowDangoList()
     {
-
         this.ShowChangeId !== this.LastChangeId && (await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME); this.MoveInStart(), await this.MoveInPromise?.Promise)
     }
     UpdateDangoAttach()
     {
-
         this.TempVec.Set(0, 0, 0);
         for (let t = 1; t < this.ShowDangoActorList.length; t++)
         {
-
             var i;
             s = this.ShowDangoActorList[t];
             e = (this.ShowDangoActorList[t - 1].Model?.CheckGetComponent(1))?.MainMeshComponent;
@@ -270,11 +237,9 @@ this.MoveInShowDangoList()]);
     }
     async DestroyDangoActor()
     {
-
         await this.DangoActorPromise;
         this.DangoActorListMap.forEach(t =>
         {
-
             for (const i of t) UiSceneManager_1.UiSceneManager.DestroyDangoActor(i)
         });
         this.ShowDangoActorList = [];
@@ -283,36 +248,30 @@ this.MoveInShowDangoList()]);
     }
     UpdateMoveParam()
     {
-
         var t = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(this.ShowCase), 1);
         t && (t = t.D_GetTransform().GetLocation(); this.ShowVec.Set(t.X, t.Y, t.Z))
     }
     async InitCurve()
     {
-
         this.MoveInCurve = await this.LoadCurveFloat("MonopolyDangoInCurve");
         this.MoveOutCurve = await this.LoadCurveFloat("MonopolyDangoOutCurve")
     }
     async LoadCurveFloat(t)
     {
-
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         return new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat).Promise
     }
     GetTotalDistance(t)
     {
-
         var i;
         return t ? (i = t.FloatCurve.Keys.Num(), t.FloatCurve.Keys.Get(i - 1)?.Time ?? 0) : 0
     }
     GetTotalHeight(t)
     {
-
         return t ? t.FloatCurve.Keys.Get(1)?.Value ?? 0 : 0
     }
     TU1(t, i, s, e)
     {
-
         t = MathUtils_1.MathUtils.Clamp(Number(t), 0, 1);
         t = i ? 1 - t : t;
         t = this.GetTotalDistance(s) * t;
@@ -323,29 +282,24 @@ this.MoveInShowDangoList()]);
     }
     SetDangoMoveInProgress(t)
     {
-
         this.TU1(t, !0; this.MoveInCurve; this.ShowDangoActorList)
     }
     SetDangoMoveOutProgress(t)
     {
-
         this.TU1(t, !1; this.MoveOutCurve; this.LastDangoActorList)
     }
     OnBeforeShowImplementImplement()
     {
-
         UiManager_1.UiManager.AddTickView(this)
     }
     OnAfterHideImplementImplement()
     {
-
         UiManager_1.UiManager.RemoveTickView(this);
         this.MoveInEnd();
         this.MoveOutEnd()
     }
     Tick(t)
     {
-
         this.UpdateMoveInTick(t);
         this.UpdateMoveOutTick(t);
         this.UpdateMoveChangeCheckTick(t)
@@ -354,49 +308,40 @@ this.MoveInShowDangoList()]);
     {}
     MoveInStart()
     {
-
         return !this.IsMovingIn && (this.IsMovingIn = !0; this.MoveInDelta = 0; this.MoveInPromise = new CustomPromise_1.CustomPromise; this.SetActorListHidden(!1; this.ShowDangoActorList); this.PlayJumpAni(this.ShowDangoActorList; this.MoveInCurve), !0)
     }
     MoveOutStart()
     {
-
         return !this.IsMovingOut && (this.IsMovingOut = !0; this.MoveOutDelta = 0; this.MoveOutDelayDelta = 0; this.MoveOutPromise = new CustomPromise_1.CustomPromise; this.SetDangoMoveOutProgress(0); this.SetActorListHidden(!1; this.LastDangoActorList); this.PlayJumpAni(this.LastDangoActorList; this.MoveOutCurve), !0)
     }
     MoveInEnd()
     {
-
         return !!this.IsMovingIn && (this.ResetMoveInRecord(), !0)
     }
     MoveOutEnd()
     {
-
         return !!this.IsMovingOut && (this.ReturnStand(this.LastDangoActorList, "MoveOutEnd"); this.SetActorListHidden(!0; this.LastDangoActorList); this.ResetMoveOutRecord(), !0)
     }
     UpdateMoveInTick(t)
     {
-
         return !!this.IsMovingIn && (this.MoveInDelta >= this.MoveInTime ? this.MoveInEnd() : (this.MoveInDelta += t; t = this.MoveInDelta / this.MoveInTime; this.SetDangoMoveInProgress(t)), !0)
     }
     UpdateMoveOutTick(t)
     {
-
         return !!this.IsMovingOut && (this.UpdateMoveOutDelayTick(t) || (this.MoveOutDelta >= this.MoveOutTime ? this.MoveOutEnd() : (this.MoveOutDelta += t; t = this.MoveOutDelta / this.MoveOutTime; this.SetDangoMoveOutProgress(t))), !0)
     }
     UpdateMoveOutDelayTick(t)
     {
-
         return !!this.IsMovingOut && !(this.MoveOutDelayDelta >= this.MoveOutDelayTime || (this.MoveOutDelayDelta += t, 0))
     }
     ResetMoveInRecord()
     {
-
         this.IsMovingIn = !1;
         this.MoveInDelta = 0;
         this.MoveInPromise?.SetResult()
     }
     ResetMoveOutRecord()
     {
-
         this.IsMovingOut = !1;
         this.MoveOutDelta = 0;
         this.MoveOutDelayDelta = 0;
@@ -404,51 +349,41 @@ this.MoveInShowDangoList()]);
     }
     SetActorListHidden(i, t)
     {
-
         t.forEach(t =>
         {
-
             t.SetActorHiddenInGame(i)
         })
     }
     UpdateMoveChangeCheckTick(t)
     {
-
         return !!this.IsMoveChangeCheck && (this.MoveChangeCheckDelta >= this.MoveChangeCheckTime ? (this.IsMoveChangeCheck = !1; this.MoveChangeCheckDelta = 0; this.LoadDangoActorList()) : this.MoveChangeCheckDelta += t, !0)
     }
     PlayJumpAni(t, i)
     {
-
         var s = this.GetTotalDistance(i);
         i = this.GetTotalHeight(i);
         this.PlayJumpAniParam(t, s, i)
     }
     PlayJumpAniParam(t; i = 0; s = 0)
     {
-
         t.forEach(t =>
         {
-
             t.SetState(2, i, s)
         })
     }
     ReturnStand(t; i = 0)
     {
-
         t.forEach(t =>
         {
-
             t.GetStateMachine()?.GetDangoBp()?.ReturnStand()
         })
     }
     LogInfo()
     {
-
         this.LogMovingProcessState("Sum")
     }
     LogMovingProcessState(t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, t, ["IsMovingChange";
 this.IsMovingChange], ["MoveDangoPromise-IsPending", !!this.MoveDangoPromise?.IsPending()])
     }

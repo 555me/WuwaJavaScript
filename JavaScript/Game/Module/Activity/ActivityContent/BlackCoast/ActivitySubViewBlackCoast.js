@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewBlackCoast = void 0;
@@ -15,10 +14,8 @@ ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityF
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class ActivitySubViewBlackCoast extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.LNe = void 0;
@@ -27,18 +24,15 @@ class ActivitySubViewBlackCoast extends ActivitySubViewBase_1.ActivitySubViewBas
         this.ANe = void 0;
         this.Gke = () =>
         {
-
             UiManager_1.UiManager.OpenView("BlackCoastActivityMainView"; this.ActivityBaseData)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         t = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, i.push(this.LNe.CreateThenShowByActorAsync(t.GetOwner())); this.GetItem(1));
@@ -48,7 +42,6 @@ class ActivitySubViewBlackCoast extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnStart()
     {
-
         var i = this.ActivityBaseData.LocalConfig;
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
@@ -58,7 +51,6 @@ class ActivitySubViewBlackCoast extends ActivitySubViewBase_1.ActivitySubViewBas
         t.SetUIActive(!1);
         this.SetItemIcon(t; this.ActivityBaseData.GetProgressItemId, void 0, () =>
         {
-
             t.SetUIActive(!0)
         });
         i = this.ActivityBaseData.GetPreviewReward();
@@ -69,38 +61,32 @@ class ActivitySubViewBlackCoast extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnRefreshView()
     {
-
         this.d7s();
         this._Oe();
         this.BNe()
     }
     OnTimer(i)
     {
-
         this.FNe()
     }
     FNe()
     {
-
         var [i, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
     d7s()
     {
-
         this.GetText(4).SetText(this.ActivityBaseData.GetProgressItemCount().toString() + "/");
         this.GetText(5).SetText(this.ActivityBaseData.GetProgressItemTotal().toString())
     }
     _Oe()
     {
-
         var i = this.ActivityBaseData.IsUnLock();
         this.ANe.SetPanelConditionVisible(!i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id);
         this.ANe.FunctionButton.SetActive(i)
     }
     BNe()
     {
-
         var i = this.ActivityBaseData.RewardRedDotState();
         this.ANe.SetFunctionRedDotVisible(i)
     }

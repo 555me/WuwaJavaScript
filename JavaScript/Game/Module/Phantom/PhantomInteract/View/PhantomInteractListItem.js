@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomInteractListItem = void 0;
@@ -14,10 +13,8 @@ PhantomInteractListItemSkillTagPanel_1 = require("./PhantomInteractListItemSkill
 PhantomInteractListItemSlotIndexPanel_1 = require("./PhantomInteractListItemSlotIndexPanel");
 class PhantomInteractListItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MMf = void 0;
         this.fGt = void 0;
@@ -31,26 +28,22 @@ class PhantomInteractListItem extends UiPanelBase_1.UiPanelBase
         this.OnToggleStateChangeCb = void 0;
         this.Yai = t =>
         {
-
             t = 1 === t;
             this.OnToggleStateChangeCb && this.fGt && this.OnToggleStateChangeCb(this; this.fGt, t), t && this.OnClickCb && this.OnClickCb(this.fGt)
         }
     }
     get ItemIndex()
     {
-
         return this.fGt?.ItemIndex ?? -1
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.Yai]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         e = this.GetItem(2);
         e = (this.MMf = new PhantomInteractListItemSlotIndexPanel_1.PhantomInteractListItemSlotIndexPanel; this.MMf.CreateByResourceIdAsync("UiItem_ItemBSortNumA", e));
@@ -59,19 +52,15 @@ this.Yai]]
         i = this.GetExtendToggle(0);
         i?.OnHover.Add(() =>
         {
-
             this.OnHoverCb && this.fGt && this.OnHoverCb(this.fGt, !0)
         }), i?.OnUnHover.Add(() =>
         {
-
             this.OnHoverCb && this.fGt && this.OnHoverCb(this.fGt, !1)
         }), i?.OnPointDownCallBack.Bind(() =>
         {
-
             this.OnPointerDownCb && this.fGt && this.OnPointerDownCb(this.fGt)
         }), i?.OnPointUpCallBack.Bind(() =>
         {
-
             this.OnPointerUpCb && this.fGt && this.OnPointerUpCb(this.fGt)
         }), t.push(e), await Promise.all(t);
         this.JDf?.SetUiActive(!0);
@@ -79,20 +68,16 @@ this.Yai]]
     }
     OnStart()
     {
-
         super.OnStart()
     }
     DisableToggle()
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(2, !1)
     }
     async Refresh(e, i; s = !0)
     {
-
         if (e)
         {
-
             s && this.V1i !== e.MonsterId && 0 !== e.MonsterId && this.Hea?.PlayLevelSequenceByName("Cease");
             this.V1i = e.MonsterId;
             this.fGt = e;
@@ -106,12 +91,10 @@ this.Yai]]
     }
     SetSelected(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(t ? 1 : 0, !1)
     }
     OnBeforeDestroy()
     {
-
         this.Hea?.Clear();
         this.Hea = void 0
     }

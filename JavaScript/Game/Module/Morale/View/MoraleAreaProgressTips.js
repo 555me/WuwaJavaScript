@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleAreaProgressTips = void 0;
@@ -17,10 +16,8 @@ MoraleAreaProgressItem_1 = require("./MoraleAreaProgressItem");
 MoraleAreaProgressPointItem_1 = require("./MoraleAreaProgressPointItem");
 class MoraleAreaProgressTips extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.PercentLayout = void 0;
@@ -40,18 +37,15 @@ class MoraleAreaProgressTips extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILayoutBase], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UISliderComponent], [4, UE.UILayoutBase], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText]]
     }
     Es_()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_(), await super.OnBeforeStartAsync(), await this.InitCurve();
         var s = this.GetLayoutBase(0);
         t = this.GetItem(1)?.GetOwner();
@@ -61,17 +55,14 @@ this.OpenParam])
     }
     OnStart()
     {
-
         this.UpdateData()
     }
     OnAfterShow()
     {
-
         this.PlayAllProgress()
     }
     OnBeforeDestroy()
     {
-
         this.IsPlayingGridProgress = !1;
         this.IsPlayingNewProgress = !1;
         this.NewProgressPromise?.SetResult();
@@ -79,7 +70,6 @@ this.OpenParam])
     }
     UpdateData()
     {
-
         this.UpdateProgressDesc();
         var s = this.OpenParam?.InfoList ?? [];
         this.PercentLayout?.RefreshByData(s);
@@ -89,7 +79,6 @@ this.OpenParam])
     }
     UpdateProgressText(s)
     {
-
         var t = this.GetText(6);
         i = this.GetTotalValue();
         s = Math.floor(s) + "/" + i;
@@ -97,35 +86,29 @@ this.OpenParam])
     }
     GetTotalValue()
     {
-
         var s = this.OpenParam?.InfoList ?? [];
         return s[s.length - 1]?.TargetScore ?? 1
     }
     GetStartValue()
     {
-
         return this.OpenParam?.StartNum ?? 0
     }
     GetAddValue()
     {
-
         return this.OpenParam?.AddNum ?? 0
     }
     GetTargetValue()
     {
-
         return this.GetStartValue() + this.GetAddValue()
     }
     UpdateProgressDesc()
     {
-
         var s = this.GetAddValue();
         t = this.GetText(7);
         LguiUtil_1.LguiUtil.SetLocalTextNew(t; this.OpenParam?.SourceDescKey ?? "", s)
     }
     UpdateNewProgress(s)
     {
-
         var t = Math.max(0, Math.min(s, 1));
         i = this.GetSlider(3);
         e = this.GetStartValue();
@@ -138,26 +121,22 @@ this.OpenParam])
     }
     UpdateGridProgress(s)
     {
-
         var t = Math.max(0, Math.min(s, 1));
         i = this.GetStartValue();
         e = this.GetAddValue();
         const r = i + e * t;
         this.PercentLayout?.GetLayoutItemList().forEach(s =>
         {
-
             s.SetUiProgressByScore(r)
         });
         this.PointLayout?.GetLayoutItemList().forEach(s =>
         {
-
             s.SetUiProgressByScore(r)
         });
         this.UpdateProgressText(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "UpdateGridProgress", ["percent", s], ["limitPercent", t], ["start", i], ["add", e], ["value", r])
     }
     async InitCurve()
     {
-
         this.NewProgressCurve = await this.LoadCurveFloat("MoraleNewProgressCurve");
         this.GridProgressCurve = await this.LoadCurveFloat("MoraleGridProgressCurve");
         this.NewProgressTime = this.GetCurveTime(this.NewProgressCurve);
@@ -165,24 +144,20 @@ this.OpenParam])
     }
     GetCurveTime(s)
     {
-
         var t = s.FloatCurve.Keys.Num();
         return 1e3 * (s.FloatCurve.Keys.Get(t - 1).Time ?? 1)
     }
     GetCurveValue(s, t)
     {
-
         return s.GetFloatValue(t / 1e3)
     }
     async LoadCurveFloat(s)
     {
-
         s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s);
         return new LoadAsyncPromise_1.LoadAsyncPromise(s, UE.CurveFloat).Promise
     }
     async PlayNewProgress()
     {
-
         await this.NewProgressPromise?.Promise;
         this.IsPlayingNewProgress = !0;
         this.DeltaNewProgressTime = 0;
@@ -191,27 +166,22 @@ this.OpenParam])
     }
     async PlayGridProgress()
     {
-
         this.GridProgressTime <= 0 || (await this.GridProgressPromise?.Promise; this.IsPlayingGridProgress = !0; this.DeltaGridProgressTime = 0; this.GridProgressPromise = new CustomPromise_1.CustomPromise, await this.GridProgressPromise?.Promise; this.GridProgressPromise = void 0)
     }
     async PlayAllProgress()
     {
-
         await this.PlayNewProgress(), await this.PlayGridProgress();
         this.CloseMe()
     }
     OnTick(s)
     {
-
         this.TickNewProgress(s);
         this.TickGridProgress(s)
     }
     TickNewProgress(t)
     {
-
         if (this.IsPlayingNewProgress)
         {
-
             this.DeltaNewProgressTime += t;
             let s = this.DeltaNewProgressTime;
             this.DeltaNewProgressTime >= this.NewProgressTime && (s = this.NewProgressTime; this.IsPlayingNewProgress = !1; this.NewProgressPromise?.SetResult());
@@ -221,10 +191,8 @@ this.OpenParam])
     }
     TickGridProgress(t)
     {
-
         if (this.IsPlayingGridProgress)
         {
-
             this.DeltaGridProgressTime += t;
             let s = this.DeltaGridProgressTime;
             this.DeltaGridProgressTime >= this.GridProgressTime && (s = this.GridProgressTime; this.IsPlayingGridProgress = !1; this.GridProgressPromise?.SetResult());
@@ -234,7 +202,6 @@ this.OpenParam])
     }
     LogInfo()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "LogInfo", ["IsPlayingNewProgress";
 this.IsPlayingNewProgress], ["IsPlayingGridProgress";
 this.IsPlayingGridProgress], ["NewProgressTime";

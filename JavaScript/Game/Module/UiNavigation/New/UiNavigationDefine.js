@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CURSOR_ROTATION_TRANSITION_TIME = exports.MOBILE_TOUCHID_ADD_INGAMEPAD = exports.GAMEPAD_POINT_ID = exports.POP_TAG = exports.SCROLLBAR_INTERVAL = void 0;

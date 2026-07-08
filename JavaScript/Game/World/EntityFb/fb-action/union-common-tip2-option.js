@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCommonTip2Option = exports.unionToUnionCommonTip2Option = exports.UnionCommonTip2Option = void 0;
@@ -10,10 +9,8 @@ var UnionCommonTip2Option;
 
 function unionToUnionCommonTip2Option(o, n)
 {
-
     switch (UnionCommonTip2Option[o])
     {
-
         case "NONE":
             return;
         case "CommonTip2PrepareCountdown":
@@ -25,10 +22,8 @@ function unionToUnionCommonTip2Option(o, n)
 
 function unionListToUnionCommonTip2Option(o, n, t)
 {
-
     switch (UnionCommonTip2Option[o])
     {
-
         case "NONE":
             return;
         case "CommonTip2PrepareCountdown":
@@ -38,7 +33,6 @@ function unionListToUnionCommonTip2Option(o, n, t)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.CommonTip2PrepareCountdown = 1] = "CommonTip2PrepareCountdown"
 }(UnionCommonTip2Option = exports.UnionCommonTip2Option || (exports.UnionCommonTip2Option = {}));

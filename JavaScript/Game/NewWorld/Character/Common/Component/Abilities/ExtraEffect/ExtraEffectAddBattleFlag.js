@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AddBattleFlag = void 0;
@@ -10,10 +9,8 @@ CombatLog_1 = require("../../../../../../Utils/CombatLog");
 ExtraEffectBase_1 = require("./ExtraEffectBase");
 class AddBattleFlag extends ExtraEffectBase_1.BuffEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNc = 1;
         this.KXo = [];
@@ -24,10 +21,8 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect
     }
     InitParameters(e)
     {
-
         switch (this.LNc = Number(e.ExtraEffectParameters[0]); this.RNc = e.ExtraEffectParameters[2]; this.LNc)
         {
-
             case 2:
                 this.KXo = e.ExtraEffectParameters[1].split("#").map(e => Number(e));
                 break;
@@ -40,16 +35,13 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect
     }
     OnExecute(e)
     {
-
         if (!e || this.God) return this.RNc
     }
     GetDebugEffectString()
     {
-
         let e = "";
         switch (this.LNc)
         {
-
             case 1:
                 e = "所有技能";
                 break;
@@ -59,31 +51,24 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect
             case 3:
                 e = "技能类型 " + this.wNc
         }
-        return `添加战斗标记 ${
-
-this.RNc
-} 到 ` + e
+        return `添加战斗标记 ${this.RNc} 到 ` + e
     }
     CheckExecutable()
     {
-
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
     static Fod(e, t, s, a)
     {
-
-        var r = e.GetComponent(187);
+        var r = e.GetComponent(189);
         e = r?.BuffEffectManager;
         if (e)
             for (const i of e.FilterById(76))
                 if (i.Check(
                     {}, r) && !i.OZc?.has(t.SkillId))
                 {
-
                     let e = void 0;
                     switch (i.LNc)
                     {
-
                         case 1:
                             e = i.Execute(s);
                             break;
@@ -98,9 +83,7 @@ this.RNc
     }
     static ApplyEffects(e, t)
     {
-
         t.BattleContext = {
-
             BattleFlags: [],
             VisionId: 0
         };

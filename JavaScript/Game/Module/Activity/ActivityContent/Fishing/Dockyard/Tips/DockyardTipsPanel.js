@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DockyardTipsPanel = void 0;
@@ -18,10 +17,8 @@ FishingDefine_1 = require("../../FishingDefine");
 DockyardPanelUtil_1 = require("../DockyardPanelUtil");
 class DockyardTipsPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Id = 0;
         this.StarLayout = void 0;
@@ -31,12 +28,10 @@ class DockyardTipsPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [4, UE.UISprite], [5, UE.UILayoutBase], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UIText], [6, UE.UIItem], [10, UE.UIItem], [11, UE.UIText], [12, UE.UITexture], [13, UE.UIText]]
     }
     OnStart()
     {
-
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.StarLayout = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetLayoutBase(5));
         this.GetItem(1)?.SetUIActive(!1);
@@ -44,20 +39,16 @@ class DockyardTipsPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.$pt.Clear()
     }
     BGt(e, i)
     {
-
         this.GetLayoutBase(5).RootUIComp.SetUIActive(e), e && this.StarLayout.RebuildLayout(i)
     }
     YYl(e, i, t)
     {
-
         if (this.GetItem(7).SetUIActive(e), e)
         {
-
             this.GetText(9).SetText(i + "cm");
             i = this.GetTexture(8);
             t = DockyardPanelUtil_1.DockyardPanelUtil.GetTexturePathByCup(t);
@@ -67,14 +58,12 @@ class DockyardTipsPanel extends UiPanelBase_1.UiPanelBase
     }
     iFi(e)
     {
-
         var i = 0 < e;
         this.GetItem(10).SetUIActive(i), i && this.GetText(11).SetText(e.toString());
         this.SetItemIcon(this.GetTexture(12), FishingDefine_1.FISHING_CURRENCY_ITEMID)
     }
     Refresh(e)
     {
-
         this.Id = e.IncId;
         var i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(e.ItemId);
         t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTagConfig(i.Tech[0]);
@@ -86,18 +75,15 @@ class DockyardTipsPanel extends UiPanelBase_1.UiPanelBase
     }
     SetPanelVisible(e; i = !0)
     {
-
         this.LockState || (e ? this.yQ_(i) : this.SQ_(i))
     }
     yQ_(e = !0)
     {
-
         e && (this.$pt.StopCurrentSequenceByName("Hide", !1, !0); this.$pt.PlaySequencePurely("Show"));
         this.GetItem(0).SetUIActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingDockyardItemTipsShown, !0)
     }
     SQ_(e = !0)
     {
-
         e && (this.$pt.StopCurrentSequenceByName("Show", !1, !0); this.$pt.PlaySequencePurely("Hide"));
         this.GetItem(0).SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingDockyardItemTipsShown, !1)
     }

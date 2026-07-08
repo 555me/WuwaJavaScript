@@ -2,10 +2,8 @@
 
 function getCardPositionConfig(e)
 {
-
     e = exports.guessJokerCardPositionConfig[e];
     return {
-
         PositionRate: e.PositionRate ?? 0,
         Spacing: e.Spacing,
         UpOffset: e.UpOffset ?? 70,
@@ -16,24 +14,20 @@ function getCardPositionConfig(e)
 
 function calculateCardScaleByIndex(e, t)
 {
-
     var o, r;
     return t <= 1 ? exports.GUESS_JOKER_START_CARD_SIZE : (o = (t - 1) / 2, t % 2 == 0 ? (t = Math.floor(o); r = Math.ceil(o), e <= t ? exports.GUESS_JOKER_START_CARD_SIZE - (t - e) * exports.GUESS_JOKER_START_CARD_SCALE_RANGE : exports.GUESS_JOKER_START_CARD_SIZE - (e - r) * exports.GUESS_JOKER_START_CARD_SCALE_RANGE) : (t = Math.floor(o); r = Math.abs(e - t), exports.GUESS_JOKER_START_CARD_SIZE - r * exports.GUESS_JOKER_START_CARD_SCALE_RANGE))
 }
 
 function calculateCardRotation(e, t)
 {
-
     var o, r;
     return t <= 1 ? 0 : (o = (t - 1) / 2, t % 2 == 0 ? (t = Math.floor(o); r = Math.ceil(o), e <= t ? exports.GUESS_JOKER_START_CARD_ROTATION + (t - e) * exports.GUESS_JOKER_START_CARD_ROTATION_RANGE : -exports.GUESS_JOKER_START_CARD_ROTATION - (e - r) * exports.GUESS_JOKER_START_CARD_ROTATION_RANGE) : -(e - Math.floor(o)) * exports.GUESS_JOKER_START_CARD_ROTATION_RANGE)
 }
 
 function getPokerStateName(e)
 {
-
     var t = {
-
-[0]: "Idle",
+        [0]: "Idle",
         1: "BeChosenCardStrong",
         2: "BeChosenCardWeak",
         3: "BeDrawnCardHappy",
@@ -52,10 +46,8 @@ function getPokerStateName(e)
 
 function getPokerIdleStateName(e)
 {
-
     var t = {
-
-[0]: "Idle_Normal",
+        [0]: "Idle_Normal",
         1: "Idle_Disadvantage",
         2: "Idle_Advantage",
         3: "Idle_Unknown"
@@ -64,7 +56,6 @@ function getPokerIdleStateName(e)
 }
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.getPokerIdleStateName = exports.getPokerStateName = exports.GUESS_JOKER_CARD_WIDTH = exports.GUESS_JOKER_CARD_SKILL_EXECUTE_TIME = exports.GUESS_JOKER_CARD_SHOW_TIME = exports.GUESS_JOKER_CARD_AI_CARDS_COUNT_LIMIT_ADVANTAGE = exports.GUESS_JOKER_CARD_PLAYER_CARDS_COUNT_LIMIT_ADVANTAGE = exports.GUESS_JOKER_CARD_AI_CARDS_COUNT_LIMIT = exports.calculateCardRotation = exports.calculateCardScaleByIndex = exports.getCardPositionConfig = exports.GUESS_JOKER_START_CARD_ROTATION_RANGE = exports.GUESS_JOKER_START_CARD_ROTATION = exports.GUESS_JOKER_START_CARD_SCALE_RANGE = exports.GUESS_JOKER_START_CARD_SIZE = exports.guessJokerCardPositionConfig = exports.guessJokerCardStageTransitionMap = exports.GUESS_JOKER_SKILL_PROGRESS_THRESHOLD = exports.GUESS_JOKER_AI_BECHOOSE_CARD_EMOTION_COUNT = exports.GUESS_JOKER_CARD_DISABLE_ALPHA = exports.GUESS_JOKER_CARD_CHECK_ITEM_UP_OFFSET = exports.GUESS_JOKER_AI_CHECK_CARD_MIN_LENGTH = exports.GUESS_JOKER_AI_CHECK_CARD_MAX_LENGTH = exports.GUESS_JOKER_JINXI_LEVEL_ID = exports.GUESS_JOKER_PLAYER_SKILL_ID = exports.GUESS_JOKER_JINXI_SKILL_ID = exports.GUESS_JOKER_JIABEI_SKILL_ID = exports.GUESS_JOKER_LUHESI_SKILL_ID = void 0;
@@ -80,8 +71,7 @@ exports.GUESS_JOKER_CARD_DISABLE_ALPHA = .3;
 exports.GUESS_JOKER_AI_BECHOOSE_CARD_EMOTION_COUNT = 2;
 exports.GUESS_JOKER_SKILL_PROGRESS_THRESHOLD = .3;
 exports.guessJokerCardStageTransitionMap = {
-
-[0]: [1],
+    [0]: [1],
     1: [2, 6],
     2: [3, 6],
     3: [4, 6],
@@ -90,45 +80,38 @@ exports.guessJokerCardStageTransitionMap = {
     6: []
 };
 exports.guessJokerCardPositionConfig = {
-
-[7]:
+    [7]:
     {
-
         PositionRate: -18,
         Spacing: 4,
         Size: .8
     },
     6:
     {
-
         PositionRate: -37,
         Spacing: -50,
         Size: .75
     },
     3:
     {
-
         PositionRate: -50,
         Spacing: -50,
         Size: .75
     },
     4:
     {
-
         PositionRate: -50,
         Spacing: -50,
         Size: .75
     },
     1:
     {
-
         PositionRate: -42,
         Spacing: -50,
         Size: .75
     },
     2:
     {
-
         PositionRate: -12.5,
         Spacing: 4,
         Size: .42,
@@ -136,7 +119,6 @@ exports.guessJokerCardPositionConfig = {
     },
     5:
     {
-
         PositionRate: -16,
         Spacing: 8,
         Size: .71,
@@ -144,7 +126,6 @@ exports.guessJokerCardPositionConfig = {
     },
     0:
     {
-
         PositionRate: -12.5,
         Spacing: 4,
         Size: .42,

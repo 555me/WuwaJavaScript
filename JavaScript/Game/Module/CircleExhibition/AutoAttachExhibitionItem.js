@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AutoAttachExhibitionItem = exports.AutoAttachExhibitionItemAbstract = void 0;
@@ -9,10 +8,8 @@ const UE = require("ue");
 UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 class AutoAttachExhibitionItemAbstract extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.CurrentShowItemIndex = 0;
         this.AttachItem = void 0;
@@ -20,12 +17,10 @@ class AutoAttachExhibitionItemAbstract extends UiPanelBase_1.UiPanelBase
     }
     SetShowItemIndex(t)
     {
-
         this.CurrentShowItemIndex = t
     }
     GetShowItemIndex()
     {
-
         return this.CurrentShowItemIndex
     }
     OnChangeDirection(t)
@@ -42,12 +37,10 @@ class AutoAttachExhibitionItemAbstract extends UiPanelBase_1.UiPanelBase
     {}
     SetAttachItem(t)
     {
-
         this.AttachItem = t
     }
     GetAttachItem()
     {
-
         return this.AttachItem
     }
     Clear()
@@ -56,10 +49,8 @@ class AutoAttachExhibitionItemAbstract extends UiPanelBase_1.UiPanelBase
 exports.AutoAttachExhibitionItemAbstract = AutoAttachExhibitionItemAbstract;
 class AutoAttachExhibitionItem
 {
-
     constructor(t, e, i)
     {
-
         this.SelectState = !1;
         this.CurrentDirection = void 0;
         this.InitGap = 0;
@@ -77,18 +68,15 @@ class AutoAttachExhibitionItem
     }
     SetViewItem(t)
     {
-
         this.kvt = t;
         this.kvt.SetAttachItem(this)
     }
     SetActive(t)
     {
-
         this.Actor.SetUIActive(t)
     }
     Init(t)
     {
-
         this.ExhibitionView = t;
         this.CurrentDirection = t.Direction;
         this.DataLength = t.GetDataLength();
@@ -98,7 +86,6 @@ class AutoAttachExhibitionItem
     }
     ForceUnSelectItem()
     {
-
         this.SelectState = !1;
         this.OnUnSelect()
     }
@@ -106,12 +93,10 @@ class AutoAttachExhibitionItem
     {}
     OnControllerDragStart()
     {
-
         this.DragState = !0
     }
     MoveItem(t)
     {
-
         this.OnMoveItem(t);
         this.kvt.OnMoveItem(t)
     }
@@ -119,78 +104,63 @@ class AutoAttachExhibitionItem
     {}
     OnMoveFromRightToLeft()
     {
-
         this.kvt.OnChangeDirection(1)
     }
     OnMoveFromLeftToRight()
     {
-
         this.kvt.OnChangeDirection(-1)
     }
     OnMoveFromDownToUp()
     {
-
         this.kvt.OnChangeDirection(1)
     }
     OnMoveFromUpToDown()
     {
-
         this.kvt.OnChangeDirection(-1)
     }
     RefreshItem()
     {
-
         this.kvt.SetShowItemIndex(this.ShowItemIndex);
         this.kvt.RefreshItem(this.ShowItemIndex)
     }
     SetData(t)
     {
-
         this.kvt.SetData(t)
     }
     OnControllerDragEnd()
     {
-
         this.DragState = !1
     }
     GetItemPositionX()
     {
-
         return this.Actor.GetAnchorOffsetX()
     }
     GetItemPositionY()
     {
-
         return this.Actor.GetAnchorOffsetY()
     }
     GetSelectState()
     {
-
         return this.SelectState
     }
     Select()
     {
-
         this.SelectState || (this.SelectState = !0; this.ExhibitionView.SelectedIndex = this.ShowItemIndex; this.OnSelect())
     }
     OnSelect()
     {
-
         this.kvt.OnSelect()
     }
     UnSelect()
     {
-
         this.SelectState && (this.SelectState = !1; this.OnUnSelect())
     }
     OnUnSelect()
     {
-
         this.kvt.OnUnSelect()
     }
     Clear()
     {
-
         this.kvt.Clear()
     }
 }

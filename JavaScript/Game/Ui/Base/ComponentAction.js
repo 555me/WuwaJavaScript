@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ComponentAction = void 0;
@@ -12,7 +11,6 @@ Macro_1 = require("../../../Core/Preprocessor/Macro");
 var EComponentState, EActionCommandType;
 ! function (t)
 {
-
     t[t.Register = 0] = "Register";
     t[t.Creating = 1] = "Creating";
     t[t.Create = 2] = "Create";
@@ -28,7 +26,6 @@ var EComponentState, EActionCommandType;
 {}),
 function (t)
 {
-
     t[t.Default = 0] = "Default";
     t[t.Start = 1] = "Start";
     t[t.Show = 2] = "Show";
@@ -38,10 +35,8 @@ function (t)
 {});
 class ComponentAction
 {
-
     constructor()
     {
-
         this.ComponentId = 0;
         this.C_r = EComponentState.Register;
         this.WaitToDestroy = !1;
@@ -49,7 +44,6 @@ class ComponentAction
         this.BFg = new Set;
         this.g_r = new List_1.default(
         {
-
             ActionCommand: EActionCommandType.Default,
             Processed: !0
         });
@@ -57,101 +51,81 @@ class ComponentAction
     }
     get kFg()
     {
-
         return 0 < this.BFg.size
     }
     get IsRegister()
     {
-
         return this.C_r === EComponentState.Register
     }
     get IsCreating()
     {
-
         return this.C_r === EComponentState.Creating
     }
     get IsCreate()
     {
-
         return this.C_r === EComponentState.Create
     }
     get IsCreateOrCreating()
     {
-
         return this.IsCreating || this.IsCreate
     }
     get IsStarting()
     {
-
         return this.C_r === EComponentState.Starting
     }
     get IsStart()
     {
-
         return this.C_r === EComponentState.Start
     }
     get IsStartOrStarting()
     {
-
         return this.IsStarting || this.IsStart
     }
     get IsShowing()
     {
-
         return this.C_r === EComponentState.Showing
     }
     get IsShow()
     {
-
         return this.C_r === EComponentState.Show
     }
     get IsShowOrShowing()
     {
-
         return this.IsShowing || this.IsShow
     }
     get IsHiding()
     {
-
         return this.C_r === EComponentState.Hiding
     }
     get IsHide()
     {
-
         return this.C_r === EComponentState.Hide
     }
     get IsHideOrHiding()
     {
-
         return this.IsHiding || this.IsHide
     }
     get IsDestroying()
     {
-
         return this.C_r === EComponentState.Destroying
     }
     get IsDestroy()
     {
-
         return this.C_r === EComponentState.Destroy
     }
     get IsDestroyOrDestroying()
     {
-
         return this.IsDestroy || this.IsDestroying
     }
     get IsBusy()
     {
-
         return this.IsCreating || this.IsStarting || this.IsShowing || this.IsHiding || this.IsDestroying || this.kFg
     }
     get IsPendingDestroy()
     {
-
         let t = this.g_r.GetHeadNextNode();
         for (; t;)
         {
-
             if (t.Element.ActionCommand === EActionCommandType.Destroy && !t.Element.Processed) return !0;
             t = t.Next
         }
@@ -159,7 +133,6 @@ class ComponentAction
     }
     async CreateAsync()
     {
-
         if (this.IsCreateOrCreating) Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter CreateAsync failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]);
@@ -167,7 +140,6 @@ this.ComponentId]);
         this.BFg.delete(EComponentState.Create);
         else
         {
-
             if (!this.IsRegister) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter CreateAsync failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]), !1;
@@ -184,13 +156,11 @@ this.ComponentId])
     }
     async StartAsync()
     {
-
         var t;
         return this.IsBusy ? this.p_r(EActionCommandType.Start) : (t = await this.v_r(); this.M_r(), t)
     }
     async v_r()
     {
-
         if (this.IsStartOrStarting) Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter StartAsyncImplement failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]);
@@ -198,7 +168,6 @@ this.ComponentId]);
         this.BFg.delete(EComponentState.Start);
         else
         {
-
             if (!this.IsCreate) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter StartAsyncImplement failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]), !1;
@@ -213,18 +182,15 @@ this.ComponentId])
     }
     async ShowAsync()
     {
-
         var t;
         return this.IsBusy ? this.p_r(EActionCommandType.Show) : (t = await this.E_r(); this.M_r(), t)
     }
     async E_r()
     {
-
         if (this.IsShowOrShowing) this.BFg.add(EComponentState.Show), await Promise.resolve();
         this.BFg.delete(EComponentState.Show);
         else
         {
-
             if (!this.IsStartOrStarting && !this.IsHideOrHiding) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter ShowAsyncImplement failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]), !1;
@@ -240,18 +206,15 @@ this.ComponentId]);
     }
     async HideAsync()
     {
-
         var t;
         return this.IsBusy ? this.p_r(EActionCommandType.Hide) : (t = await this.S_r(); this.M_r(), t)
     }
     async S_r()
     {
-
         if (this.IsHideOrHiding) this.BFg.add(EComponentState.Hide), await Promise.resolve();
         this.BFg.delete(EComponentState.Hide);
         else
         {
-
             if (!this.IsStartOrStarting && !this.IsShowOrShowing) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter HideAsyncImplement failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]), !1;
@@ -266,7 +229,6 @@ this.ComponentId])
     }
     async DestroyAsync()
     {
-
         var t;
         return this.WaitToDestroy = !0;
         this.g_r.RemoveAllNodeWithoutHead();
@@ -274,17 +236,14 @@ this.ComponentId])
     }
     async CloseMeAsync()
     {
-
         return this.DestroyAsync()
     }
     async y_r()
     {
-
         if (this.IsDestroyOrDestroying) this.BFg.add(EComponentState.Destroy), await Promise.resolve();
         this.BFg.delete(EComponentState.Destroy);
         else try
         {
-
             this.IsShowOrShowing && await this.S_r();
             this.WaitToDestroy = !1, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter DestroyAsyncImplement Destroying", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
@@ -296,12 +255,10 @@ this.ComponentId])
         }
         catch (t)
         {
-
             t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 16, "Enter DestroyAsyncImplement Error", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 16, "Enter DestroyAsyncImplement Exception", ["error", t])
         }
         finally
         {
-
             ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter DestroyAsyncImplement Dead", ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]);
@@ -311,22 +268,18 @@ this.ComponentId]);
     }
     Show(t = void 0)
     {
-
         this.ShowAsync().then(t)
     }
     Hide(t = void 0)
     {
-
         this.HideAsync().then(t)
     }
     Destroy(t = void 0)
     {
-
         this.DestroyAsync().then(t)
     }
     async OnCreateAsyncImplement()
     {
-
         return Promise.resolve(!0)
     }
     async OnStartAsyncImplement()
@@ -341,15 +294,12 @@ this.ComponentId]);
     {}
     static I_r(t, e)
     {
-
         return t === e || t === EActionCommandType.Show && e === EActionCommandType.Hide || t === EActionCommandType.Hide && e === EActionCommandType.Show
     }
     T_r()
     {
-
         switch (this.C_r)
         {
-
             case EComponentState.Starting:
             case EComponentState.Start:
                 return EActionCommandType.Start;
@@ -368,35 +318,29 @@ this.ComponentId]);
     }
     AIc(t, e)
     {
-
         t !== e && e === EActionCommandType.Show && this.HandleCacheShowActionFailIfIsPair()
     }
     p_r(t)
     {
-
         var e, n;
         return !(!ComponentAction.SwitchCheckSameTypeLogic && this.T_r() === t || (n = (e = this.g_r.TailNode).Element.ActionCommand) === t || n === EActionCommandType.Destroy || (ComponentAction.I_r(n, t) ? (this.AIc(n, t); this.g_r.RemoveNode(e), 1) : ComponentAction.SwitchCheckSameTypeLogic && this.T_r() === t || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "[TryCacheAction] done", ["actionType", EActionCommandType[t]], ["tailActionType", EActionCommandType[this.g_r.TailNode.Element.ActionCommand]], ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]); this.g_r.AddTail(
         {
-
             ActionCommand: t,
             Processed: !1
         }), 0)))
     }
     async M_r()
     {
-
         let t = this.g_r.GetHeadNextNode();
         for (; void 0 !== t && !t.Element.Processed;)
         {
-
             var e = t.Element.ActionCommand;
             switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "[ExecuteCachedActions]", ["actionType", EActionCommandType[e]], ["ComponentState", EComponentState[this.C_r]], ["ComponentName";
 this.constructor.name], ["ComponentId";
 this.ComponentId]), e)
             {
-
                 case EActionCommandType.Start:
                     await this.v_r();
                     break;
@@ -425,28 +369,24 @@ this.ComponentId]), e)
     {}
     StartCompatible()
     {
-
         this.C_r = EComponentState.Starting;
         this.OnStartImplementCompatible();
         this.C_r = EComponentState.Start
     }
     ShowCompatible()
     {
-
         this.C_r = EComponentState.Showing;
         this.OnShowImplementCompatible();
         this.C_r = EComponentState.Show
     }
     HideCompatible()
     {
-
         this.C_r = EComponentState.Hiding;
         this.OnHideImplementCompatible();
         this.C_r = EComponentState.Hide
     }
     DestroyCompatible()
     {
-
         this.IsShowOrShowing && this.HideCompatible();
         this.C_r = EComponentState.Destroying;
         this.OnDestroyImplementCompatible();

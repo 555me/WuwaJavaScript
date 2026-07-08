@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonModel = void 0;
@@ -18,10 +17,8 @@ Info_1 = require("../../../Core/Common/Info");
 MATCHINGTEAMSIZE = 3;
 class InstanceDungeonModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NUe = 0;
         this.FUc = !1;
@@ -44,7 +41,6 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-
         return this.B1i?.SetTrack(!1);
         this.InstanceFinishSuccess = 0;
         this.InstanceRewardHaveTake = !1;
@@ -52,61 +48,50 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     GetInstanceId()
     {
-
         return this.NUe
     }
     SetInstanceId(t)
     {
-
         this.NUe = t
     }
     get InstanceContinue()
     {
-
         return this.FUc
     }
     set InstanceContinue(t)
     {
-
         this.FUc = t
     }
     SetMatchTeamInfo(t)
     {
-
         this.R1i = t
     }
     GetMatchTeamInfo()
     {
-
         return this.R1i
     }
     SetMatchTeamHost(t)
     {
-
         this.R1i.qVn = t
     }
     SetMatchTeamState(t)
     {
-
         this.R1i.P9n = t
     }
     GetMatchTeamName(t)
     {
-
         for (const e of this.R1i.TRs)
             if (e.W5n === t) return e.JMs;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 5, "获取匹配副本队伍队员信息失败", ["队员Id", t])
     }
     GetMatchTeamOnlineId(t)
     {
-
         for (const e of this.R1i.TRs)
             if (e.W5n === t) return Info_1.Info.IsPs5Platform() ? e.Qxa : e.oTC;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 5, "获取匹配副本队伍队员信息失败", ["队员Id", t])
     }
     GetMatchTeamRoleCfgId(t)
     {
-
         var e = [];
         for (const r of this.R1i.TRs)
             if (r.W5n === t)
@@ -115,22 +100,18 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     IsMatchTeamHost()
     {
-
         return ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.R1i?.qVn
     }
     IsTeamNotFull()
     {
-
         return this.G1i() < MATCHINGTEAMSIZE
     }
     GetNeedMatchSize()
     {
-
         return MATCHINGTEAMSIZE - this.G1i()
     }
     G1i()
     {
-
         var t = this.R1i.TRs;
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti) return t.length;
         var e = ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer();
@@ -141,7 +122,6 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     IsAllPlayerInMatchTeam()
     {
-
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti) return !0;
         var t = [];
         for (const r of this.R1i.TRs) t.push(r.W5n);
@@ -151,10 +131,8 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     InitMatchingTeamConfirmReadyState(t)
     {
-
         for (const e of t)
         {
-
             this.U1i.set(e.W5n, e.ybs);
             this.P1i.set(e.W5n, e.D9n);
             for (const r of this.A1i) r.GetPlayerId() === e.W5n && r.SetIsReady(e.D9n)
@@ -162,67 +140,55 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     SetMatchingPlayerConfirmState(t, e)
     {
-
         this.U1i.set(t, e)
     }
     GetMatchingPlayerConfirmStateByPlayerId(t)
     {
-
         return this.U1i.get(t)
     }
     GetMatchingTeamReady()
     {
-
         return this.R1i.P9n === Protocol_1.Aki.Protocol.B5s.Proto_ReadyConfirm
     }
     GetPlayerUiState(t)
     {
-
         for (const e of this.R1i.TRs)
             if (e.W5n === t) return e.w9n;
         return Protocol_1.Aki.Protocol.G5s.Proto_Wait
     }
     SetPlayerUiState(t, e)
     {
-
         for (const r of this.R1i.TRs) r.W5n === t && (r.w9n = e);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshPlayerUiState, t)
     }
     SetPrewarPlayerReadyState(t, e)
     {
-
         this.P1i.set(t, e);
         for (const r of this.A1i) r.GetPlayerId() === t && r.SetIsReady(e)
     }
     RemovePrewarPlayerReadyState(t)
     {
-
         this.P1i.delete(t)
     }
     ClearPrewarPlayerReadyState()
     {
-
         this.P1i.clear()
     }
     RemoveMatchingTeamConfirmState(t)
     {
-
         this.U1i.delete(t)
     }
     ClearMatchingTeamConfirmState()
     {
-
         this.U1i.clear()
     }
     GetPrewarPlayerReadyState(t)
     {
-
         t = this.P1i.get(t);
         return t || !1
     }
     Kzs(t, e)
     {
-
         t.SetLevel(e.Ebs);
         t.SetConfigId(e.Q6n);
         t.SetSkinId(e.eI_);
@@ -230,16 +196,13 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     SetPrewarFormationDataList()
     {
-
         this.ClearPrewarData();
         var t = this.GetMatchTeamInfo();
         if (t)
         {
-
             for (const r of t.TRs)
                 for (const a of r.J6n)
                 {
-
                     var e = new PrewarFormationData_1.PrewarFormationData;
                     e.SetPlayerId(r.W5n);
                     e.SetIsReady(this.GetPrewarPlayerReadyState(r.W5n));
@@ -253,11 +216,9 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     AddPrewarFormationDataByPlayerInfo(t; e = !0)
     {
-
         e && this.R1i.TRs.push(t);
         for (const a of t.J6n)
         {
-
             var r = new PrewarFormationData_1.PrewarFormationData;
             r.SetPlayerId(t.W5n);
             r.SetIsReady(this.GetPrewarPlayerReadyState(t.W5n));
@@ -270,7 +231,6 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     N1i()
     {
-
         var t = this.GetMatchTeamInfo().qVn;
         let e = 1;
         r = 1;
@@ -281,10 +241,8 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     SetMatchTeamInfoPlayerRole(t, e)
     {
-
         for (const n of this.R1i.TRs)
         {
-
             var r, a;
             n.W5n === t && (r = n.J6n.length; a = e.length; n.J6n = e; r === a && this.O1i(n), r < a && (this.k1i(t); this.AddPrewarFormationDataByPlayerInfo(n, !1)), a < r) && this.F1i(n)
         }
@@ -292,19 +250,16 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     GetPrewarFormationDataList()
     {
-
         return this.A1i
     }
     RemovePrewarFormationDataByPlayer(e)
     {
-
         let r = !1;
         for (let t = this.A1i.length - 1; 0 <= t;
             --t) this.A1i[t].GetPlayerId() === e && (r = !0; this.A1i.splice(t, 1); this.RemovePrewarPlayerReadyState(e); this.RemoveMatchingTeamConfirmState(e));
         for (let t = this.R1i.TRs.length - 1; 0 <= t;
             --t)
         {
-
             var a = this.R1i.TRs[t];
             a && a.W5n === e && (r = !0; this.R1i.TRs.splice(t, 1))
         }
@@ -312,12 +267,10 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     O1i(e)
     {
-
         var r = this.A1i.length;
         let a = 0;
         for (let t = 0; t < r; t++)
         {
-
             var n;
             o = this.A1i[t];
             e.W5n === o.GetPlayerId() && (n = e.J6n[a++]; this.Kzs(o, n))
@@ -325,22 +278,18 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     F1i(t)
     {
-
         var r = t.W5n;
         a = t.J6n;
         for (let e = this.A1i.length - 1; 0 <= e;
             --e)
         {
-
             var n = this.A1i[e];
             if (n.GetPlayerId() === r)
             {
-
                 let t = !1;
                 for (const o of a)
                     if (o.Q6n === n.GetConfigId())
                     {
-
                         t = !0;
                         break
                     } t || this.A1i.splice(e, 1)
@@ -350,30 +299,25 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     k1i(e)
     {
-
         for (let t = this.A1i.length - 1; 0 <= t;
             --t) this.A1i[t].GetPlayerId() === e && this.A1i.splice(t, 1)
     }
     IsInPrewarFormation(t)
     {
-
         for (const e of this.A1i)
             if (e.GetPlayerId() === t) return !0;
         return !1
     }
     ClearPrewarData()
     {
-
         this.A1i.length = 0
     }
     MatchingPlayerCount()
     {
-
         return this.U1i.size
     }
     get FormationAverageRoleLevel()
     {
-
         let t = 0;
         var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetAllRoleSlotData;
         if (!e) return 0;
@@ -383,11 +327,9 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     CheckPrewarFormationAverageLowLevel(t)
     {
-
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t).FightFormationId;
         if (e)
         {
-
             e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e);
             if (0 < e.AutoRole.length && 0 < e.TrialRole.length) return !1
         }
@@ -397,54 +339,45 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     GetInstanceBeInviteDataList()
     {
-
         return this.x1i
     }
     AddInstanceBeInviteData(t)
     {
-
         t && (this.x1i ? this.RemoveInstanceBeInviteData(t.GetPlayerId()) : this.x1i = new Array; this.x1i.push(t))
     }
     RemoveInstanceBeInviteData(e)
     {
-
         for (let t = 0; t < this.x1i.length; t++)
             if (this.x1i[t].GetPlayerId() === e) return this.x1i.splice(t, 1), !0;
         return !1
     }
     GetInvitePlayerCd(t)
     {
-
         t = this.w1i.get(t);
         return t || 0
     }
     SetInvitePlayerCd(t, e)
     {
-
         this.w1i.set(t, e)
     }
     CreateInstanceInfo(t)
     {
-
         return this.B1i = new InstanceDungeonInfo_1.InstanceDungeonInfo(t);
         this.B1i.InitConfig();
         this.B1i
     }
     ClearInstanceDungeonInfo()
     {
-
         var t;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 27, "尝试清除副本行为树");
         this.B1i && (t = this.B1i; this.B1i = void 0, t.Destroy())
     }
     GetInstanceDungeonInfo()
     {
-
         return this.B1i
     }
     ResetData()
     {
-
         this.ClearPrewarData();
         this.ClearPrewarPlayerReadyState();
         this.ClearMatchingTeamConfirmState();
@@ -452,40 +385,32 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     get LastEnterRoleList()
     {
-
         return this.b1i
     }
     set LastEnterRoleList(t)
     {
-
         this.b1i = t
     }
     SetInstanceDungeonName(t)
     {
-
         this.q1i = t
     }
     GetInstanceDungeonName()
     {
-
         return this.q1i
     }
     ConstructCurrentDungeonAreaName()
     {
-
         this.q1i = void 0, ModelManager_1.ModelManager.TowerModel.CheckInTower() && this.SetInstanceDungeonName(ModelManager_1.ModelManager.TowerModel.GetCurrentFloorName())
     }
     ClearInstanceEnterContentText()
     {
-
         this.InstanceEnterContentText = new Protocol_1.Aki.Protocol.$ah
     }
     ParseExitDungeonConfirmData(t)
     {
-
         t = t.ExitDungeonConfirmId;
         return {
-
             ParseRuleType: 0 < t.length ? t[0] : 0,
             UnfinishedBoxId: 1 < t.length ? t[1] : void 0,
             FinishBoxId: 2 < t.length ? t[2] : void 0,
@@ -495,7 +420,6 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     GetCurrentDungeonExitConfirmData()
     {
-
         var t = this.ParseExitDungeonConfirmData(ModelManager_1.ModelManager.GameModeModel.InstanceDungeon);
         e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id;
         r = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.InstSubType;
@@ -503,29 +427,24 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     }
     GetCurrentDungeonExitConfirmId()
     {
-
         var t = this.GetCurrentDungeonExitConfirmData();
         return ModelManager_1.ModelManager.InstanceDungeonModel.InstanceFinishSuccess ? t.FinishBoxId : t.UnfinishedBoxId
     }
     GetCurrentDungeonTelExitConfirmId()
     {
-
         var t = this.GetCurrentDungeonExitConfirmData();
         return ModelManager_1.ModelManager.InstanceDungeonModel.InstanceFinishSuccess ? t.FinishTelBoxId : t.UnfinishedTelBoxId
     }
     ClearInstanceIdsWithSaveData()
     {
-
         this.TR1.clear()
     }
     AddInstanceIdsWithSaveData(...t)
     {
-
         for (const e of t) this.TR1.add(e)
     }
     GetIfInstanceHasSaveData(t)
     {
-
         return this.TR1.has(t)
     }
 }

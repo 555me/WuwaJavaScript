@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VideoLauncher = void 0;
@@ -16,19 +15,15 @@ ModelManager_1 = require("../../Manager/ModelManager");
 UiManager_1 = require("../../Ui/UiManager");
 class VideoLauncher
 {
-
     static ShowVideoCg(e, i, o)
     {
-
         e ? VideoLauncher.ShowVideoCgAsync(e, i, o) : i()
     }
     static async ShowVideoCgAsync(e, i, o)
     {
-
         this.PNo = i;
         var a = ConfigManager_1.ConfigManager.VideoConfig.GetVideoData(e);
         a ? (this.pDe = {
-
             VideoDataConf: a,
             VideoCloseCb: this.Bto,
             BackgroundColor: o?.BackgroundFade,
@@ -42,21 +37,17 @@ class VideoLauncher
     }
     static CloseVideoCg(e)
     {
-
         this.PNo = void 0, UiManager_1.UiManager.CloseView("VideoView", e)
     }
     static SetupFrameEvent(e)
     {
-
         e ? (this.FrameEvents = [...e]; this.FrameEvents && 0 < this.FrameEvents.length && this.FrameEvents.sort((e, i) => i.Second - e.Second)) : this.FrameEvents = void 0
     }
     static OnCheckFrameEvent(e)
     {
-
         if (this.FrameEvents)
             for (; 0 < this.FrameEvents.length;)
             {
-
                 if (!(this.FrameEvents[this.FrameEvents.length - 1].Second <= e * CommonDefine_1.SECOND_PER_MILLIONSECOND)) break;
                 var i = this.FrameEvents.pop();
                 ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(i.EventActions, void 0, !0)
@@ -68,7 +59,6 @@ VideoLauncher.pDe = void 0;
 VideoLauncher.FrameEvents = void 0;
 VideoLauncher.Bto = () =>
 {
-
     var e;
     _a.PNo && (e = _a.PNo; _a.PNo = void 0, e())
 };

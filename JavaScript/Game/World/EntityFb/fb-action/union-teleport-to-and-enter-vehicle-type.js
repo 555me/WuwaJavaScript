@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTeleportToAndEnterVehicleType = exports.unionToUnionTeleportToAndEnterVehicleType = exports.UnionTeleportToAndEnterVehicleType = void 0;
@@ -10,10 +9,8 @@ var UnionTeleportToAndEnterVehicleType;
 
 function unionToUnionTeleportToAndEnterVehicleType(e, n)
 {
-
     switch (UnionTeleportToAndEnterVehicleType[e])
     {
-
         case "NONE":
             return;
         case "TeleportToAndEnterFishingBoat":
@@ -25,10 +22,8 @@ function unionToUnionTeleportToAndEnterVehicleType(e, n)
 
 function unionListToUnionTeleportToAndEnterVehicleType(e, n, t)
 {
-
     switch (UnionTeleportToAndEnterVehicleType[e])
     {
-
         case "NONE":
             return;
         case "TeleportToAndEnterFishingBoat":
@@ -38,7 +33,6 @@ function unionListToUnionTeleportToAndEnterVehicleType(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.TeleportToAndEnterFishingBoat = 1] = "TeleportToAndEnterFishingBoat"
 }(UnionTeleportToAndEnterVehicleType = exports.UnionTeleportToAndEnterVehicleType || (exports.UnionTeleportToAndEnterVehicleType = {}));

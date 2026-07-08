@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionBulletCreateConditionHelper = void 0;
@@ -13,13 +12,10 @@ FbOnOpenGravityCollisionCondition_1 = require("./FbOnOpenGravityCollisionConditi
 FbOnThrowTriggerTimeCondition_1 = require("./FbOnThrowTriggerTimeCondition");
 class UnionBulletCreateConditionHelper
 {
-
     static GetUnionBulletCreateConditionObject(n)
     {
-
         switch (n)
         {
-
             case fb_component_1.UnionBulletCreateCondition.OnCollisionCondition:
                 return new fb_component_1.OnCollisionCondition;
             case fb_component_1.UnionBulletCreateCondition.OnHitCondition:
@@ -36,10 +32,8 @@ class UnionBulletCreateConditionHelper
     }
     static ReadUnionBulletCreateCondition(n, o)
     {
-
         if (void 0 !== o) switch (n)
         {
-
             case fb_component_1.UnionBulletCreateCondition.OnCollisionCondition:
                 return FbOnCollisionCondition_1.FbOnCollisionCondition.Create(o);
             case fb_component_1.UnionBulletCreateCondition.OnHitCondition:

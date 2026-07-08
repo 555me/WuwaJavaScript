@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BossStateViewBase = void 0;
@@ -16,10 +15,8 @@ const ModelManager_1 = require("../../../../Manager/ModelManager");
 PERCENT_RATE = 100;
 class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xrt = void 0;
         this.$rt = void 0;
@@ -30,55 +27,46 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
         this.HasFallDownTag = !1;
         this.HasFightTag = !1;
         this.OnlyShowInBattleState = !1;
-        this.na0 = void 0;
+        this.QF0 = void 0;
         this.OnBossHeathChanged = (t, i, e) =>
         {};
         this.u$e = t =>
         {
-
             this.IsValid() && this.OnBossShieldChanged(t)
         };
         this.OnTimeScale = (t, i) =>
         {
-
             this.IsValid() && this.OnBossTimeScaleChange(t)
         };
         this.Yrt = (t, i) =>
         {
-
             this.OnBossHardnessActivated(i)
         };
         this.Jrt = (t, i) =>
         {
-
             this.HasHiddenTag = i;
             this.RefreshHidden()
         };
         this.zrt = (t, i) =>
         {
-
             this.HasFallDownTag = i;
             this.OnFallDownVisibleChanged(i)
         };
         this.Zrt = (t, i) =>
         {
-
             this.OnHardnessAttributeChanged()
         };
         this.ent = (t, i) =>
         {
-
             this.OnHardnessAttributeChanged()
         };
         this.aXe = (t, i) =>
         {
-
             this.HasFightTag = i;
             this.RefreshHidden()
         };
         this.tnt = (t, i, e) =>
         {
-
             this.OnBossHardnessChanged(i)
         };
         this.OnBossMaxHealthChanged = (t, i, e) =>
@@ -90,7 +78,6 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     Initialize(t)
     {
-
         super.Initialize(t);
         t = ConfigManager_1.ConfigManager.BattleUiConfig;
         this.Xrt = t.GetBufferAnimationSpeed();
@@ -100,18 +87,15 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     SetCheckValidCallback(t)
     {
-
-        this.na0 = t
+        this.QF0 = t
     }
     CheckEntityValid()
     {
-
         var t = this.GetEntity();
-        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.na0?.(this), !1)
+        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.QF0?.(this), !1)
     }
     OnActivate()
     {
-
         this.BossStateViewConfig = this.GetMonsterConfig();
         this.OnlyShowInBattleState = this.BossStateViewConfig?.OnlyShowInBattleState ?? !1;
         this.RefreshHiddenTagState();
@@ -120,20 +104,17 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     OnDeactivate()
     {
-
         this.BossStateViewConfig = void 0;
         this.Xrt = void 0;
         this.$rt = void 0
     }
     DestroyOverride()
     {
-
         return super.DestroyOverride(), BattleUiControl_1.BattleUiControl.Pool.RecycleHeadStateView(this.GetResourceId(); this.RootActor, !0);
         this.RootActor = void 0, !(this.RootItem = void 0)
     }
     AddEntityEvents(t)
     {
-
         EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharShieldChange; this.u$e), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeHitTimeScale; this.OnTimeScale);
         this.ListenForTagSignificantChanged(t, 242005298; this.OnVulnerabilityActivated);
         this.ListenForTagSignificantChanged(t, 1261361093; this.Yrt);
@@ -151,14 +132,12 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     RemoveEntityEvents(t)
     {
-
         super.RemoveEntityEvents(t), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharShieldChange; this.u$e), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharBeHitTimeScale; this.OnTimeScale)
     }
     UpdateStyle(t)
     {}
     Reset()
     {
-
         super.Reset()
     }
     Tick(t)
@@ -169,19 +148,16 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     {}
     OnLanguageChange()
     {
-
         this.IsValid() && this.OnBossLanguageChange()
     }
     OnHardnessAttributeChanged()
     {
-
         this.RefreshHardnessAttributeId();
         this.OnBossStateChange()
     }
     RefreshHardnessAttributeId()
     {
-
-        this.GetEntity().GetComponent(220).HasTag(-1838149281) ? (this.HardnessAttributeId = EAttributeId.Proto_Rage; this.MaxHardnessAttributeId = EAttributeId.Proto_RageMax) : (this.HardnessAttributeId = EAttributeId.Proto_Hardness; this.MaxHardnessAttributeId = EAttributeId.Proto_HardnessMax)
+        this.GetEntity().GetComponent(222).HasTag(-1838149281) ? (this.HardnessAttributeId = EAttributeId.Proto_Rage; this.MaxHardnessAttributeId = EAttributeId.Proto_RageMax) : (this.HardnessAttributeId = EAttributeId.Proto_Hardness; this.MaxHardnessAttributeId = EAttributeId.Proto_HardnessMax)
     }
     OnBossStateChange()
     {}
@@ -199,30 +175,25 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     {}
     RefreshHiddenTagState()
     {
-
-        var t = this.GetEntity()?.GetComponent(220);
+        var t = this.GetEntity()?.GetComponent(222);
         this.HasHiddenTag = t?.HasTag(-13489149);
         this.HasFallDownTag = t?.HasTag(1922078392);
         this.HasFightTag = t?.HasTag(1996802261) ?? !1
     }
     RefreshHidden()
     {
-
         !this.IsValid() || this.HasHiddenTag || this.OnlyShowInBattleState && !this.HasFightTag ? this.Hide() : this.Show()
     }
     GetBossStateViewState()
     {
-
         if (this.IsValid())
         {
-
             var t = this.GetEntity().GetComponent(0);
             if (t) return t.GetMonsterComponent()?.BossViewConfig?.BossStateViewType ?? 0
         }
     }
     GetHardnessStrength(t)
     {
-
         var i = t * PERCENT_RATE;
         for (const e of this.$rt)
             if (e[0] <= i) return e[1];
@@ -230,7 +201,6 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     GetHpAndShieldPercent()
     {
-
         if (!this.IsValid()) return [0, 0];
         var t = this.GetCurrentAttributeValueById(EAttributeId.Proto_Life);
         i = this.GetCurrentAttributeValueById(EAttributeId.l5n);
@@ -240,67 +210,54 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     GetAttributeComponent()
     {
-
-        return this.GetEntity().CheckGetComponent(185)
+        return this.GetEntity().CheckGetComponent(187)
     }
     GetCurrentAttributeValueById(t)
     {
-
         return this.GetAttributeComponent().GetCurrentValue(t)
     }
     GetBossShield()
     {
-
-        return this.IsValid() ? this.GetEntity().CheckGetComponent(82).ShieldTotal : 0
+        return this.IsValid() ? this.GetEntity().CheckGetComponent(83).ShieldTotal : 0
     }
     GetMonsterConfig()
     {
-
         if (this.IsValid())
         {
-
             var t = this.GetEntity().GetComponent(0);
             if (t) return t.GetMonsterComponent()?.BossViewConfig
         }
     }
     GetBaseInfo()
     {
-
         if (this.IsValid())
         {
-
             var t = this.GetEntity().GetComponent(0);
             if (t) return t.GetBaseInfo()
         }
     }
     GetCreatureDataComp()
     {
-
         if (this.IsValid()) return this.GetEntity().GetComponent(0)
     }
     GetAttributeInfo()
     {
-
         if (this.IsValid())
         {
-
             var t = this.GetEntity().GetComponent(0);
             if (t) return t.GetAttributeComponent()
         }
     }
     get BarBufferAnimLength()
     {
-
         return this.Xrt
     }
     GetResourceId()
     {
-
         return "UiItem_BossState_Prefab"
     }
     HideWithAnim()
     {
-
         this.Hide()
     }
 }

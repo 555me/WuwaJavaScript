@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ProtoGachaInfo = exports.ProtoGachaPoolInfo = void 0;
@@ -11,10 +10,8 @@ TimeUtil_1 = require("../../Common/TimeUtil");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 class ProtoGachaPoolInfo
 {
-
     constructor(t)
     {
-
         this.Id = 0;
         this.BeginTime = 0;
         this.EndTime = 0;
@@ -45,10 +42,8 @@ class ProtoGachaPoolInfo
 exports.ProtoGachaPoolInfo = ProtoGachaPoolInfo;
 class ProtoGachaInfo
 {
-
     constructor(t)
     {
-
         this.Id = 0;
         this.TodayTimes = 0;
         this.TotalTimes = 0;
@@ -64,62 +59,65 @@ class ProtoGachaInfo
         this.GroupId = 0;
         this.Sort = 0;
         this.GachaAccumulateId = 0;
+        this.GachaDiscountInfos = [];
+        this.OnlyViewDiscount = !1;
+        this.IsShowProgress = !1;
+        this.DiscountTagDetails = new Map;
         this.Id = t.s5n;
         this.TodayTimes = t._9n;
         this.TotalTimes = t.u9n;
         this.ItemId = t.L8n;
         this.GachaConsumes = t.WUs;
         this.UsePoolId = t.KUs;
-        this.GachaAccumulateId = t.dMp;
-        var i = t.QUs;
-        if (i)
-            for (const s of i) this.bKt.push(new ProtoGachaPoolInfo(s));
+        this.GachaAccumulateId = t.iIp;
+        this.GachaDiscountInfos = t.DN0 ?? [];
+        this.OnlyViewDiscount = !!t.xN0;
+        this.IsShowProgress = !!t.bQ0;
+        var i = t.PQ0 ??
+        {};
+        for (const o of Object.keys(i)) this.DiscountTagDetails.set(Number(o), i[o]);
+        var s = t.QUs;
+        if (s)
+            for (const h of s) this.bKt.push(new ProtoGachaPoolInfo(h));
         this.BeginTime = MathUtils_1.MathUtils.LongToNumber(t.cps);
         this.EndTime = MathUtils_1.MathUtils.LongToNumber(t.dps);
         this.DailyLimitTimes = t.XUs;
         this.TotalLimitTimes = t.YUs;
         this.ResourcesId = t.JUs;
-        i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaConfig(this.Id);
-        i && (this.Sort = i.Sort; this.GroupId = i.RuleGroupId)
+        s = ConfigManager_1.ConfigManager.GachaConfig.GetGachaConfig(this.Id);
+        s && (this.Sort = s.Sort; this.GroupId = s.RuleGroupId)
     }
     GetFirstValidPool()
     {
-
         var t = this.GetValidPoolList();
         if (t && 0 < t.length) return t[0]
     }
     GetPoolInfo(t)
     {
-
         let i = void 0;
         for (const s of this.bKt) s.Id === t && (i = s);
         return i
     }
     GetCurrentPoolInfo()
     {
-
         if (0 !== this.UsePoolId) return this.GetPoolInfo(this.UsePoolId);
         Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 34, "ProtoGachaInfo.GetCurrentPoolInfo UsePoolId is 0!")
     }
     GetPoolEndTimeByPoolId(t)
     {
-
         t = this.GetPoolInfo(t);
         return this.GetPoolEndTimeByPoolInfo(t)
     }
     GetPoolEndTimeByPoolInfo(t)
     {
-
         var i = this.EndTime;
         return !t || 0 === (t = t.EndTime) || 0 !== i && i < t ? i : t
     }
     GetValidPoolList()
     {
-
         var t = this.bKt;
         if (t)
         {
-
             var i = [];
             for (const s of t) this.IsPoolValid(s) && i.push(s);
             return i.sort((t, i) => t.Sort - i.Sort), i
@@ -127,7 +125,6 @@ class ProtoGachaInfo
     }
     IsPoolValid(t)
     {
-
         t = this.GetPoolEndTimeByPoolInfo(t);
         return 0 === t || t >= TimeUtil_1.TimeUtil.GetServerTime()
     }

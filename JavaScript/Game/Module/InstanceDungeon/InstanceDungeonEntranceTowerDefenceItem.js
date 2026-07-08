@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonEntranceTowerDefenceItem = void 0;
@@ -12,10 +11,8 @@ LguiUtil_1 = require("../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../Util/ScrollView/GenericScrollViewNew");
 class InstanceDungeonEntranceTowerDefenceItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Uth = void 0;
         this.Hzs = void 0;
@@ -23,12 +20,10 @@ class InstanceDungeonEntranceTowerDefenceItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Hzs = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.JGe);
         this.GetItem(3).SetUIActive(!1);
         this.GetItem(5).SetUIActive(!1);
@@ -37,13 +32,10 @@ class InstanceDungeonEntranceTowerDefenceItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshItem(e)
     {
-
         this.InAsyncLoading() ? this.Uth = {
-
             Data: e
         } : this.Hzs.RefreshByData(e, () =>
         {
-
             for (const e of this.Hzs.GetScrollItemList()) e.SetQuality();
             e.SetAllowClickBack(!1)
         })

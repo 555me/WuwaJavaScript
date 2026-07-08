@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionLevelSequenceTransitionHelper = void 0;
@@ -10,13 +9,10 @@ FbCameraTransition_1 = require("./FbCameraTransition");
 FbMaskTransition_1 = require("./FbMaskTransition");
 class UnionLevelSequenceTransitionHelper
 {
-
     static GetUnionLevelSequenceTransitionObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionLevelSequenceTransition.CameraTransition:
                 return new fb_action_1.CameraTransition;
             case fb_action_1.UnionLevelSequenceTransition.MaskTransition:
@@ -27,10 +23,8 @@ class UnionLevelSequenceTransitionHelper
     }
     static ReadUnionLevelSequenceTransition(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_action_1.UnionLevelSequenceTransition.CameraTransition:
                 return FbCameraTransition_1.FbCameraTransition.Create(n);
             case fb_action_1.UnionLevelSequenceTransition.MaskTransition:

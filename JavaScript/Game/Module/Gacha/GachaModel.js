@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.GachaModel = exports.GachaContentInfo = exports.GachaResult = void 0;
+exports.GachaModel = exports.EffectiveGachaButtonInfo = exports.GachaTagInfo = exports.GachaContentInfo = exports.GachaResult = void 0;
 const UE = require("ue");
 CustomPromise_1 = require("../../../Core/Common/CustomPromise");
 Log_1 = require("../../../Core/Common/Log");
@@ -45,6 +45,53 @@ class GachaContentInfo
     }
 }
 exports.GachaContentInfo = GachaContentInfo;
+class GachaTagInfo
+{
+    constructor(e, t, o)
+    {
+        this.Kind = e;
+        this.Text = t;
+        this.DiscountPct = o
+    }
+}
+exports.GachaTagInfo = GachaTagInfo;
+class EffectiveGachaButtonInfo
+{
+    constructor()
+    {
+        this.Times = 0;
+        this.Consume = 0;
+        this.IsDiscount = !1;
+        this.OriginConsume = void 0;
+        this.TagCustomText = void 0
+    }
+    GetCustomTag()
+    {
+        if (this.TagCustomText) return new GachaTagInfo(0; this.TagCustomText)
+    }
+    GetDiscountTag()
+    {
+        var e;
+        return 0 === this.Consume ? new GachaTagInfo(1) : this.IsDiscount && void 0 !== this.OriginConsume && 0 < this.OriginConsume ? (e = Math.floor(100 * (this.OriginConsume - this.Consume) / this.OriginConsume), new GachaTagInfo(2, void 0, e)) : void 0
+    }
+    static MakeDiscount(e, t, o, a)
+    {
+        var r = new EffectiveGachaButtonInfo;
+        return r.Times = e;
+        r.Consume = t;
+        r.IsDiscount = !0;
+        r.OriginConsume = o;
+        r.TagCustomText = a, r
+    }
+    static MakePlain(e, t, o)
+    {
+        var a = new EffectiveGachaButtonInfo;
+        return a.Times = e;
+        a.Consume = t;
+        a.TagCustomText = o, a
+    }
+}
+exports.EffectiveGachaButtonInfo = EffectiveGachaButtonInfo;
 class GachaModel extends ModelBase_1.ModelBase
 {
     constructor()
@@ -62,7 +109,7 @@ class GachaModel extends ModelBase_1.ModelBase
         this.RWt = [];
         this.UWt = new Map;
         this.AWt = [];
-        this.h_p = 0
+        this.dup = 0
     }
     static IsLimit(e)
     {
@@ -70,8 +117,8 @@ class GachaModel extends ModelBase_1.ModelBase
     }
     static IsValid(e)
     {
-        var o;
-        return !GachaModel.IsLimit(e) || (o = TimeUtil_1.TimeUtil.GetServerTime()) >= e.BeginTime && (o < e.EndTime || 0 === e.EndTime)
+        var t;
+        return !GachaModel.IsLimit(e) || (t = TimeUtil_1.TimeUtil.GetServerTime()) >= e.BeginTime && (t < e.EndTime || 0 === e.EndTime)
     }
     GetCachedGachaInfo()
     {
@@ -116,24 +163,58 @@ class GachaModel extends ModelBase_1.ModelBase
     set CurGachaResult(e)
     {
         this.SWt = e;
-        var o = new Map;
+        var t = new Map;
         for (const n of this.SWt)
         {
-            var r = n?.e9n?.L8n;
-            t = n?.e9n?.n9n;
-            o.set(r, (o.get(r) ?? 0) + t)
+            var o = n?.e9n?.L8n;
+            a = n?.e9n?.n9n;
+            t.set(o, (t.get(o) ?? 0) + a)
         }
         for (const s of this.SWt)
         {
-            var a = s?.e9n?.L8n;
-            i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(a);
-            i ? s.IsNew = GachaController_1.GachaController.IsNewRole(i.Id) : (i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GachaWeaponRecord) ?? []).includes(a) ? s.IsNew = !1 : (s.IsNew = !0, i.push(a), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GachaWeaponRecord, i))
+            var r = s?.e9n?.L8n;
+            i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(r);
+            i ? s.IsNew = GachaController_1.GachaController.IsNewRole(i.Id) : (i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GachaWeaponRecord) ?? []).includes(r) ? s.IsNew = !1 : (s.IsNew = !0, i.push(r), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GachaWeaponRecord, i))
         }
     }
     GetGachaInfoByResourceId(e)
     {
-        for (const o of this.MWt)
-            if (o.ResourcesId === e) return o
+        for (const t of this.MWt)
+            if (t.ResourcesId === e) return t
+    }
+    IsAllDiscountUsedUp(e)
+    {
+        if (0 !== e.GachaDiscountInfos.length)
+            for (const t of e.GachaDiscountInfos)
+                if (t.UN0 < t.PN0) return !1;
+        return !0
+    }
+    GetEffectiveGachaButtons(e)
+    {
+        var t = [];
+        o = this.IsAllDiscountUsedUp(e);
+        if (e.GachaConsumes)
+        {
+            for (const h of e.GachaConsumes)
+            {
+                const c = h.$Us;
+                var a = h.HUs;
+                r = e.GachaDiscountInfos.find(e => e.$Us === c);
+                i = void 0 !== r && r.UN0 < r.PN0;
+                n = e.DiscountTagDetails.get(c);
+                i ? t.push(EffectiveGachaButtonInfo.MakeDiscount(c, r.AN0, a, n)) : e.OnlyViewDiscount && !o || t.push(EffectiveGachaButtonInfo.MakePlain(c, a, void 0))
+            }
+            var s = t.some(e => e.IsDiscount);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[卡池折扣] 计算抽卡按钮", ["卡池Id", e.Id], ["按钮数", t.length], ["存在折扣", s])
+        }
+        return t
+    }
+    GetSelectPoolButtonTag(e)
+    {
+        var e = this.GetEffectiveGachaButtons(e);
+        t = e.find(e => e.Times === GachaDefine_1.GACHA_TEN);
+        e = e.find(e => e.Times === GachaDefine_1.GACHA_ONE);
+        return t?.GetCustomTag() ?? t?.GetDiscountTag() ?? e?.GetCustomTag() ?? e?.GetDiscountTag()
     }
     OnInit()
     {
@@ -151,8 +232,8 @@ class GachaModel extends ModelBase_1.ModelBase
     InitGachaInfoMap(e)
     {
         this.MWt = [];
-        for (const o of e) this.MWt.push(new ProtoGachaInfo_1.ProtoGachaInfo(o));
-        this.MWt.sort((e, o) => e.Sort - o.Sort)
+        for (const t of e) this.MWt.push(new ProtoGachaInfo_1.ProtoGachaInfo(t));
+        this.MWt.sort((e, t) => e.Sort - t.Sort)
     }
     CheckGachaValid(e)
     {
@@ -166,13 +247,13 @@ class GachaModel extends ModelBase_1.ModelBase
     GetValidGachaList()
     {
         var e;
-        o = [];
-        for (const r of ModelManager_1.ModelManager.GachaModel.GachaInfoArray) ModelManager_1.ModelManager.GachaModel.CheckGachaValid(r) && (e = 0 < (e = r.UsePoolId) ? r.GetPoolInfo(e) : r.GetFirstValidPool()) && o.push(new GachaDefine_1.GachaPoolData(r, e));
-        return o
+        t = [];
+        for (const o of ModelManager_1.ModelManager.GachaModel.GachaInfoArray) ModelManager_1.ModelManager.GachaModel.CheckGachaValid(o) && (e = 0 < (e = o.UsePoolId) ? o.GetPoolInfo(e) : o.GetFirstValidPool()) && t.push(new GachaDefine_1.GachaPoolData(o, e));
+        return t
     }
-    CheckCountIsEnough(e, o)
+    CheckCountIsEnough(e, t)
     {
-        return 0 < e.DailyLimitTimes && e.TodayTimes + o > e.DailyLimitTimes ? [!1, 69] : 0 < e.TotalLimitTimes && e.TotalTimes + o > e.TotalLimitTimes ? [!1, 129] : 0 <= this.EWt && o > this.EWt ? [!1, 130] : [!0, void 0]
+        return 0 < e.DailyLimitTimes && e.TodayTimes + t > e.DailyLimitTimes ? [!1, 69] : 0 < e.TotalLimitTimes && e.TotalTimes + t > e.TotalLimitTimes ? [!1, 129] : 0 <= this.EWt && t > this.EWt ? [!1, 130] : [!0, void 0]
     }
     IsTotalTimesZero(e)
     {
@@ -180,8 +261,8 @@ class GachaModel extends ModelBase_1.ModelBase
     }
     GetGachaInfo(e)
     {
-        for (const o of this.GachaInfoArray)
-            if (o.Id === e) return o
+        for (const t of this.GachaInfoArray)
+            if (t.Id === e) return t
     }
     RecordGachaInfo(e)
     {
@@ -193,14 +274,14 @@ class GachaModel extends ModelBase_1.ModelBase
         this.IWt = new Set;
         for (const e of this.yWt) this.IWt.add(e)
     }
-    UpdateCount(e, o, r)
+    UpdateCount(e, t, o)
     {
-        this.h_p = r;
-        this.EWt -= o;
-        for (const t of this.GachaInfoArray)
-            if (t.Id === e)
+        this.dup = o;
+        this.EWt -= t;
+        for (const a of this.GachaInfoArray)
+            if (a.Id === e)
             {
-                t.TodayTimes += o, t.TotalTimes += o;
+                a.TodayTimes += t, a.TotalTimes += t;
                 break
             }
     }
@@ -218,9 +299,9 @@ this.yWt]); this.GachaInfoArray)
     }
     async PreloadGachaSequence(e)
     {
-        var o = [];
-        for (const r of e) o.push(this.PreloadGachaSequenceOne(r));
-        await Promise.all(o)
+        var t = [];
+        for (const o of e) t.push(this.PreloadGachaSequenceOne(o));
+        await Promise.all(t)
     }
     GetLoadedSequence(e)
     {
@@ -228,42 +309,42 @@ this.yWt]); this.GachaInfoArray)
     }
     async PreloadGachaSequenceOne(e)
     {
-        const o = new CustomPromise_1.CustomPromise;
-        r = this.GetGachaSequencePath(e);
-        var t = ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.LevelSequence; e =>
+        const t = new CustomPromise_1.CustomPromise;
+        o = this.GetGachaSequencePath(e);
+        var a = ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.LevelSequence; e =>
         {
-            this.UWt.set(r, e), UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0, !0);
-            o.SetResult(!0)
+            this.UWt.set(o, e), UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0, !0);
+            t.SetResult(!0)
         }, 100, "Ui.GachaUi");
-        t = (this.RWt.push(t), await o.Promise, ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e));
-        const a = new CustomPromise_1.CustomPromise;
-        2 === t && (t = UiModelResourcesManager_1.UiModelResourcesManager.GetWeaponResourcesPath(e); e = UiModelResourcesManager_1.UiModelResourcesManager.LoadUiModelResources(t, () =>
+        a = (this.RWt.push(a), await t.Promise, ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e));
+        const r = new CustomPromise_1.CustomPromise;
+        2 === a && (a = UiModelResourcesManager_1.UiModelResourcesManager.GetWeaponResourcesPath(e); e = UiModelResourcesManager_1.UiModelResourcesManager.LoadUiModelResources(a, () =>
         {
-            a.SetResult(!0)
-        }); this.AWt.push(e), await a.Promise)
+            r.SetResult(!0)
+        }); this.AWt.push(e), await r.Promise)
     }
     GetGachaSequencePath(e)
     {
-        var o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
+        var t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
         if (2 === ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e))
         {
-            e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.h_p);
+            e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.dup);
             e = e ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e) : void 0;
-            e = void 0 === e || e.WeaponUseGachaAnim ? o.ShowSequence : WEAPON_DEFAULT_SEQID;
+            e = void 0 === e || e.WeaponUseGachaAnim ? t.ShowSequence : WEAPON_DEFAULT_SEQID;
             e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(e);
             if (e) return e.SequencePath
         }
-        return ConfigManager_1.ConfigManager.GachaConfig.GetGachaSequenceConfigById(o.ShowSequence).SequencePath
+        return ConfigManager_1.ConfigManager.GachaConfig.GetGachaSequenceConfigById(t.ShowSequence).SequencePath
     }
     GetGachaSequenceEndFrame(e)
     {
-        var o;
-        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e); o = void 0 === (o = (o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.h_p)) ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(o) : void 0) || o.WeaponUseGachaAnim ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(o).BeforeEndFrame)
+        var t;
+        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e); t = void 0 === (t = (t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.dup)) ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(t) : void 0) || t.WeaponUseGachaAnim ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(t).BeforeEndFrame)
     }
     ReleaseLoadGachaSequence()
     {
         for (const e of this.RWt) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e);
-        for (const o of this.AWt) UiModelResourcesManager_1.UiModelResourcesManager.CancelUiModelResourceLoad(o);
+        for (const t of this.AWt) UiModelResourcesManager_1.UiModelResourcesManager.CancelUiModelResourceLoad(t);
         this.UWt.forEach(e =>
         {
             UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !1, !0)
@@ -272,23 +353,23 @@ this.yWt]); this.GachaInfoArray)
     }
     IsRolePool(e)
     {
-        return 1 === e || 4 === e || 2 === e || 7 === e || 6 === e || 9 === e || 11 === e
+        return 1 === e || 4 === e || 2 === e || 7 === e || 6 === e || 9 === e || 11 === e || 13 === e
     }
     GetGachaQuality(e)
     {
-        let o = 0;
+        let t = 0;
         switch (ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e))
         {
             case 1:
-                o = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(e).QualityId;
+                t = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(e).QualityId;
                 break;
             case 2:
-                o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e).QualityId;
+                t = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e).QualityId;
                 break;
             default:
                 Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "抽卡获得物品的类型错误，必须是角色或武器", ["itemId", e])
         }
-        return o
+        return t
     }
     GetGachaRecordUrlPrefix()
     {

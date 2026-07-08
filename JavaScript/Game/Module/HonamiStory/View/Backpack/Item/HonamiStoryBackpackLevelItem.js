@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryBackpackLevelItem = void 0;
@@ -24,24 +23,19 @@ ADD_FRAME = 9;
 DOWN_FRAME = 6;
 class HonamiStoryLevelPowerItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UIItem]]
     }
     RefreshPowerVisible(e)
     {
-
         this.GetItem(4)?.SetUIActive(e)
     }
 }
 class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.H61 = e;
         this.d0m = !1;
@@ -56,21 +50,17 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
         this.g9m = void 0;
         this._em = () =>
         {
-
             if (!this.H61)
             {
-
                 var t = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().LifeSupportLevel;
                 if (t < ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().GetLifeSupportMaxLevel())
                 {
-
                     var i = t + 1;
                     t = t + 1;
                     r = i + 1;
                     s = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
                     if (s)
                     {
-
                         var o = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(s.OutCoinItemId);
                         a = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(i).ConsumeItems.get(s.OutCoinItemId);
                         i = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(i).SteadyValue;
@@ -83,7 +73,6 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
                         n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(391);
                         n.SetTextArgs(a.toString(), s.ToString(), t.toString(), i.toString(), r.toString()), n.FunctionMap.set(2, () =>
                         {
-
                             this.Xmm()
                         }), o < a && (n.SetTipsBgRed = !0; n.SetTableTextArgNew("Text_NotEnoughItem_Text"), n.InteractionMap.set(1, !1)), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)
                     }
@@ -92,16 +81,13 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
         };
         this.Xmm = () =>
         {
-
             HonamiStoryController_1.HonamiStoryController.RequestHonamiStoryLifeSupportUp().then(() =>
             {
-
                 this.RefreshLifeSupport()
             })
         };
         this.Ymm = () =>
         {
-
             this.CheckCanUpgrade();
             var e = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().LifeSupportLevel;
             t = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().GetLifeSupportMaxLevel();
@@ -109,7 +95,6 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
             r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(e + 1).SteadyValue;
             s = [];
             i = {
-
                 Name: "HonamiStory_Tech_TalentTreeTips",
                 ShowArrow: !0,
                 PreText: i.toString(),
@@ -117,10 +102,8 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
             };
             r = (s.push(i),
             {
-
                 LevelInfo:
                 {
-
                     PreUpgradeLv: e - 1,
                     UpgradeLv: e,
                     FormatStringId: "Text_LevelShow_Text",
@@ -133,7 +116,6 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
         };
         this.tvm = () =>
         {
-
             this.wY++;
             var e = this.Zpm ? ADD_FRAME : DOWN_FRAME;
             this.zpm = this.Zpm ? Math.ceil(this.Ypm + (this.Jpm - this.Ypm) * this.wY / e) : Math.floor(this.Ypm - (this.Ypm - this.Jpm) * this.wY / e);
@@ -144,24 +126,20 @@ class HonamiStoryBackpackLevelItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UINiagara], [8, UE.UISprite], [9, UE.UITexture], [11, UE.UIText]];
         this.BtnBindInfo = [[3;
 this._em]]
     }
     async OnBeforeStartAsync()
     {
-
         this.g9m = new HonamiStoryLevelPowerItem, await this.g9m.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow()
     {
-
         this.d0m = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1)?.GetPreGuideQuestFinishState() ?? !1;
         this.g9m?.RefreshPowerVisible(this.d0m);
         this.RefreshLifeSupport();
@@ -170,12 +148,10 @@ this._em]]
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHonamiStoryLifeSupportLevelUp; this.Ymm)
     }
     RefreshLifeSupport()
     {
-
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().GetLifeSupportMaxLevel();
         t = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().LifeSupportLevel;
         i = ModelManager_1.ModelManager.FunctionModel.IsOpen(10122);
@@ -190,18 +166,15 @@ this._em]]
     }
     RefreshPowerLevel(e, t, i, r)
     {
-
         this.d0m && (e ? (this.wY = 0; this.Zpm = t; this.Jpm = r; this.evm ? (this.evm.Valid() && TimerSystem_1.TimerSystem.Remove(this.evm); this.Ypm = this.zpm) : this.Ypm = i; this.evm = TimerSystem_1.TimerSystem.Next(this.tvm), t ? (this.SPe?.PlayOrReplaySequenceByName("Up"); this.SPe?.IsPlayingSequence("Down") && this.SPe?.StopSequenceByKey("Down")) : (this.SPe?.PlayOrReplaySequenceByName("Down"); this.SPe?.IsPlayingSequence("Up") && this.SPe?.StopSequenceByKey("Up"))) : 0 !== r ? this.GetText(0)?.SetText("" + r) : (e = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().PowerLevel; this.GetText(0)?.SetText("" + e)))
     }
     SetIsEnable(e)
     {
-
         this.RootItem?.SetAlpha(e ? 1 : .4);
         this.GetButton(3)?.SetSelfInteractive(e)
     }
     CheckCanUpgrade()
     {
-
         var e, t;
         i = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
         i && ModelManager_1.ModelManager.FunctionModel.IsOpen(10122) && (t = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().LifeSupportLevel; e = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().GetLifeSupportMaxLevel(); this.H61 || e <= t ? this.GetUiNiagara(7)?.SetUIActive(!1) : (e = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().GetCurLevelId(t), (t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(e).ConsumeItems.get(i.OutCoinItemId) <= ModelManager_1.ModelManager.HonamiStoryModel.GetCurrencyCount()) !== this.Xpm && ((this.Xpm = t) ? this.SPe?.PlayLevelSequenceByName("Tips_Circle") : this.GetUiNiagara(7)?.SetUIActive(!1))))

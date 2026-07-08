@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CiacconaGalChapterResultOrInitPanel = void 0;
@@ -20,16 +19,13 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 CiacconaGalDefine_1 = require("../CiacconaGalDefine");
 class CiacconaGalChapterSubEndingItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Sxc = void 0;
         this.FKa = () =>
         {
-
             var t;
             e = ModelManager_1.ModelManager.CiacconaGalModel.GetChapterDataBySubEndingId(this.Pe.Id);
             e && (t = ModelManager_1.ModelManager.CiacconaGalModel.ActivityData.Id, ControllerHolder_1.ControllerHolder.CiacconaGalController.RequestGetSubEndingReward(t, e.Id; this.Pe.Id))
@@ -37,18 +33,15 @@ class CiacconaGalChapterSubEndingItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UISprite]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Sxc = new ButtonSpriteItem_1.ButtonSpriteItem, await this.Sxc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.Sxc.SetFunction(this.FKa)
     }
     Refresh(t, e, i)
     {
-
         this.Pe = t;
         this.GetSprite(1).SetUIActive(this.Pe.IsFinished);
         this.GetSprite(5).SetUIActive(this.Pe.IsRewarded);
@@ -64,10 +57,8 @@ class CiacconaGalChapterSubEndingItem extends GridProxyAbstract_1.GridProxyAbstr
 }
 class CiacconaGalChapterResultOrInitPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, e)
     {
-
         super();
         this.vxc = t;
         this.Mke = e;
@@ -75,23 +66,19 @@ class CiacconaGalChapterResultOrInitPanel extends UiPanelBase_1.UiPanelBase
         this.Mxc = void 0;
         this.Exc = () =>
         {
-
             return new CiacconaGalChapterSubEndingItem
         };
         this.cVc = () =>
         {
-
             this.Ixc()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIVerticalLayout], [3, UE.UIItem], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Mxc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2); this.Exc);
         this.tkt();
         this.Ixc();
@@ -100,29 +87,23 @@ class CiacconaGalChapterResultOrInitPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate; this.cVc)
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate; this.cVc)
     }
     tkt()
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0); this.vxc.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.vxc.Desc)
     }
     Ixc()
     {
-
         if (this.GetVerticalLayout(2).SetActive(this.vxc.IsFinished); this.vxc.IsFinished)
         {
-
             var t = [];
             for (const i of this.vxc.SubEndingIds)
             {
-
                 var e = ModelManager_1.ModelManager.CiacconaGalModel.GetSubEndingDataById(i);
                 e && t.push(e)
             }
@@ -131,7 +112,6 @@ class CiacconaGalChapterResultOrInitPanel extends UiPanelBase_1.UiPanelBase
     }
     zao()
     {
-
         this.m8t = new ButtonAndTextItem_1.ButtonAndTextItem(this.GetItem(4));
         this.vxc.IsFinished ? this.m8t.RefreshTextNew(CiacconaGalDefine_1.TEXT_CIACCONA_BTN_CHAPTER_RESTART) : this.m8t.RefreshTextNew(CiacconaGalDefine_1.TEXT_CIACCONA_BTN_CHAPTER_INIT);
         this.m8t.BindCallback(this.Mke)

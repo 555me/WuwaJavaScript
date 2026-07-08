@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, r)
 {
-
     var s;
     o = arguments.length;
     n = o < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemMultiInteractionActorComponent = void 0;
@@ -36,10 +34,8 @@ MAX_GEN_TIME = 3;
 needForwardTagIds = [1408918695, -1278190765];
 class InteractionData
 {
-
     constructor(t, e)
     {
-
         this.States = void 0;
         this.Effects = void 0;
         this.States = t;
@@ -48,10 +44,8 @@ class InteractionData
 }
 let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionActorComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.Lie = void 0;
@@ -72,7 +66,6 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         this.gvn = new Queue_1.Queue;
         this.gIe = (t, e) =>
         {
-
             if (e)
                 for (var [i] of this.dvn) this.AddTagsByIndex(SceneItemJigsawBaseComponent_1.JigsawIndex.GenObjFromKey(i), t);
             else
@@ -80,12 +73,10 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         };
         this.fvn = () =>
         {
-
             let t = 0;
             if (this.lvn)
                 for (; t < MAX_GEN_TIME;)
                 {
-
                     if (this.lvn.length <= 0) return this.pvn(), void ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this);
                     var e = this.lvn.shift();
                     this.vvn(e; this.Ixe.MainActor), t++
@@ -95,16 +86,13 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
-        this.Lie = this.Entity.GetComponent(220), !0
+        return this.Hte = this.Entity.GetComponent(219);
+        this.Lie = this.Entity.GetComponent(222), !0
     }
     pvn()
     {
-
         for (this.hvn = !0; !this.gvn.Empty;)
         {
-
             var t = this.gvn.Pop();
             t.Func(t.Index, t.TagIds)
         }
@@ -113,15 +101,12 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         i = this.Ixe?.MainActor;
         if (i?.CollisionActors?.Num())
         {
-
             i = i.CollisionActors?.Get(0);
             if (i)
                 if (i.StaticMeshComponent?.StaticMesh)
                 {
-
                     for (var [, r] of this.dvn)
                     {
-
                         var s = this.Hte?.ActorTransform;
                         r = r.D_GetTransform().GetRelativeTransform(s);
                         s = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(r);
@@ -135,7 +120,6 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     OnEnd()
     {
-
         for (const i of needForwardTagIds) this.Lie.RemoveTagAddOrRemoveListener(i; this.gIe);
         for (var [, t] of this.dvn) MultiInteractionActorController_1.MultiInteractionActorController.AddWaitDestroyActor(t);
         var e;
@@ -144,12 +128,10 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     vvn(i, t)
     {
-
         var e = this.uvn(i);
         const r = UE.KuroStaticLibrary.SpawnActorFromAnother(t; this.Hte.Owner);
         if (r?.IsValid())
         {
-
             AttachToActorController_1.AttachToActorController.AttachToActor(r; this.Hte.Owner, 2, "SceneItemMultiInteractionActorComponent.GenerateActorInternal", void 0, 2, 2, 2, !1, !1);
             t = t.K2_GetActorRotation();
             r.D_K2_SetActorLocationAndRotation(e.ToUeVector(), t, !1, void 0, !0);
@@ -160,10 +142,8 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
             const s = i.GetKey();
             this.dvn.set(s, r), GlobalData_1.GlobalData.IsPlayInEditor && (r.ActorLabel = s), TimerSystem_1.TimerSystem.Next(() =>
             {
-
                 if (this.qnn(i); this._vn.has(s))
                 {
-
                     const e = this._vn.get(s);
                     this._vn.delete(s);
                     let t = this.Cvn.get(s);
@@ -179,11 +159,9 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     Ivn(t)
     {
-
         var e = this.nXr.场景交互物状态列表;
         for (const r of t)
         {
-
             var i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r);
             i = e.Get(i);
             if (void 0 !== i) return i
@@ -192,7 +170,6 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     Mvn(t)
     {
-
         var e = (0, puerts_1.$ref)(UE.NewArray(UE.Actor));
         i = (t.GetAttachedActors(e, !0), (0, puerts_1.$unref)(e));
         for (let t = 0; t < i.Num(); t++) this.Mvn(i.Get(t));
@@ -200,45 +177,37 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     Evn(e)
     {
-
         for (let t = 0; t < e.States.Num(); t++)
         {
-
             var i;
             r = e.States.GetKey(t);
             s = e.States.Get(r);
             for (let t = 0; t < s.Effects.Num(); t++)
             {
-
                 const e = s.Effects.Get(t);
                 this.cvn.has(e) && (i = this.cvn.get(e), s.Effects.Set(t, i))
             }
             for (let t = 0; t < s.Actors.Num(); t++)
             {
-
                 const e = s.Actors.Get(t);
                 this.cvn.has(e) && s.Actors.Set(t; this.cvn.get(e))
             }
             for (let t = 0; t < s.HideActors.Num(); t++)
             {
-
                 const e = s.HideActors.Get(t);
                 this.cvn.has(e) && s.HideActors.Set(t; this.cvn.get(e))
             }
             for (let t = 0; t < s.MaterialControllers.Num(); t++)
             {
-
                 var o = s.MaterialControllers.Get(t);
                 for (let t = 0; t < o.Actors.Num(); t++)
                 {
-
                     const e = o.Actors.Get(t);
                     this.cvn.has(e) && o.Actors.Set(t; this.cvn.get(e))
                 }
             }
             for (let t = 0; t < s.StateBasedEffect.Num(); t++)
             {
-
                 var n;
                 a = s.StateBasedEffect.Get(t);
                 const e = a.StateBasedEffect;
@@ -247,12 +216,10 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         }
         for (let t = 0; t < e.Effects.Num(); t++)
         {
-
             var h = e.Effects.GetKey(t);
             l = e.Effects.Get(h);
             for (let t = 0; t < l.Material.Actors.Num(); t++)
             {
-
                 const e = l.Material.Actors.Get(t);
                 this.cvn.has(e) && l.Material.Actors.Set(t; this.cvn.get(e))
             }
@@ -260,34 +227,28 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         }
         for (let t = 0; t < e.TagsAndCorrespondingEffects.Num(); t++)
         {
-
             var c = e.TagsAndCorrespondingEffects.GetKey(t);
             v = e.TagsAndCorrespondingEffects.Get(c);
             for (let t = 0; t < v.Actors.Num(); t++)
             {
-
                 const e = v.Actors.Get(t);
                 this.cvn.has(e) && v.Actors.Set(t; this.cvn.get(e))
             }
             for (let t = 0; t < v.Effects.Num(); t++)
             {
-
                 var f = v.Effects.Get(t);
                 this.cvn.has(f) && (f = this.cvn.get(f), v.Effects.Set(t, f))
             }
             for (let t = 0; t < v.HideActors.Num(); t++)
             {
-
                 var _ = v.HideActors.Get(t);
                 this.cvn.has(_) && v.HideActors.Set(t; this.cvn.get(_))
             }
             for (let t = 0; t < v.MaterialControllers.Num(); t++)
             {
-
                 var p = v.MaterialControllers.Get(t);
                 for (let t = 0; t < p.Actors.Num(); t++)
                 {
-
                     var u = p.Actors.Get(t);
                     this.cvn.has(u) && p.Actors.Set(t; this.cvn.get(u))
                 }
@@ -297,7 +258,6 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     Svn(t, e)
     {
-
         var i = (0, puerts_1.$ref)(UE.NewArray(UE.Actor));
         r = (t.GetAttachedActors(i, !0), (0, puerts_1.$unref)(i));
         for (let t = 0; t < r.Num(); t++) this.Svn(r.Get(t), e);
@@ -305,7 +265,6 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     InitGenerateInfo(t, e, i, r; s = void 0)
     {
-
         this.nXr = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(0, t);
         this.Jpc = s;
         this.lvn = e;
@@ -315,7 +274,6 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     InitLevelDynamic(t, e)
     {
-
         var i = GlobalData_1.GlobalData.World;
         let r = this.nXr.场景交互物.AssetPathName?.toString();
         r.includes(".") && (r = r.split(".")[0]);
@@ -326,19 +284,16 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         o = this.nXr.场景交互物状态列表.Get(o);
         s && i && (this.Ixe = new SceneInteractionLevel_1.SceneInteractionLevel; this.Ixe.Init(i, r, t, e, -1, o, () =>
         {
-
             this.Txe()
         }, !0))
     }
     Txe()
     {
-
         this.Ixe.AttachToActor(this.Hte.Owner), GlobalData_1.GlobalData.IsPlayInEditor && (this.Ixe.MainActor.ActorLabel = "Template:" + this.Ixe.LevelName);
         var i = this.Ixe.GetAllActorsInLevel();
         if (i)
             for (let t = 0; e = i.Num(); t < e; t++)
             {
-
                 var r = i.Get(t);
                 r instanceof UE.StaticMeshActor && (r.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE), r.StaticMeshComponent?.SetReceivesDecals(!1); r.SetActorHiddenInGame(!0); r.SetActorEnableCollision(!1))
             }
@@ -346,26 +301,21 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     OnEnable()
     {
-
         this.qyn && this.lvn && (ComponentForceTickController_1.ComponentForceTickController.RegisterTick(this; this.fvn); this.qyn = !1)
     }
     IsChildrenActor(t)
     {
-
         return this.mvn.has(t.Owner)
     }
     GetInteractionActorByIndex(t)
     {
-
         return this.dvn.get(t.GetKey())
     }
     AddTagsByIndex(i, r)
     {
-
         var s = this.dvn.get(i.GetKey());
         if (s?.IsValid() || !this.hvn)
         {
-
             var o = this.hvn ? this.Cvn : this._vn;
             let t = o.get(i.GetKey());
             e = (t || (t = [], o.set(i.GetKey(), t)), -1);
@@ -377,11 +327,9 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     RemoveTagsByIndex(i, r)
     {
-
         var s = this.dvn.get(i.GetKey());
         if (s?.IsValid() || !this.hvn)
         {
-
             var o = this.hvn ? this.Cvn : this._vn;
             let t = o.get(i.GetKey());
             e = (t || (t = [], o.set(i.GetKey(), t)), -1);
@@ -393,20 +341,17 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     HasTagByIndex(t, e)
     {
-
         t = (this.hvn ? this.Cvn : this._vn).get(t.GetKey());
         return !!t && -1 < t.indexOf(e)
     }
     yvn(t, e, i)
     {
-
         let r = this.rnn.get(t.GetKey());
         var s = this.dvn.get(t.GetKey());
         i ? (void 0 === r && (r = new Map; this.rnn.set(t.GetKey(), r)), r.has(e) || (i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e), void 0 !== (t = this.nXr.场景交互物特效列表.Get(i)) && (s.PlayIndependentEffect(t), r.set(e, t)))) : void 0 !== r && 0 !== r.size && r.has(e) && (i = r.get(e), r.delete(e), s.EndIndependentEffect(i), s.PlayIndependentEndEffect(i))
     }
     qnn(t)
     {
-
         var t = t.GetKey();
         e = this.dvn.get(t);
         let i = [];
@@ -417,14 +362,11 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     DynamicRemoveActorByIndex(t)
     {
-
         var e, i;
         this.hvn ? (e = t.GetKey(), void 0 !== (i = this.dvn.get(e)) && (this.dvn.delete(e), i.DestroySelf())) : this.gvn.Push(
         {
-
             Func: t =>
             {
-
                 this.DynamicRemoveActorByIndex(t)
             },
             Index: t,
@@ -433,10 +375,8 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     DynamicAddActorByIndex(e, i)
     {
-
         if (this.hvn)
         {
-
             var r = e.GetKey();
             let t = this.Cvn.get(r);
             t = (t = t || []).concat(i);
@@ -445,10 +385,8 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
         }
         else this.gvn.Push(
         {
-
             Func: (t, e) =>
             {
-
                 this.DynamicAddActorByIndex(t, e)
             },
             Index: e,
@@ -457,20 +395,17 @@ let SceneItemMultiInteractionActorComponent = class SceneItemMultiInteractionAct
     }
     GetIsInit()
     {
-
         return this.gU
     }
     GetIsFinish()
     {
-
         return this.hvn
     }
     SetIsFinish(t)
     {
-
         this.hvn = t
     }
 };
-SceneItemMultiInteractionActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(172)], SceneItemMultiInteractionActorComponent);
+SceneItemMultiInteractionActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(174)], SceneItemMultiInteractionActorComponent);
 exports.SceneItemMultiInteractionActorComponent = SceneItemMultiInteractionActorComponent;
 //# sourceMappingURL=SceneItemMultiInteractionActorComponent.js.map

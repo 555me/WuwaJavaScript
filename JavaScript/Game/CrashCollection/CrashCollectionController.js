@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CrashCollectionController = void 0;
@@ -23,65 +22,52 @@ ModelManager_1 = require("../Manager/ModelManager");
 FormationDataController_1 = require("../Module/Abilities/FormationDataController");
 class CrashCollectionController extends ControllerBase_1.ControllerBase
 {
-
     static BPa()
     {
-
         if (Stats_1.Stat.Enable) return FormationDataController_1.FormationDataController.GlobalIsInFight ? this.bPa : this.qPa
     }
     static GPa()
     {
-
         if (Stats_1.Stat.Enable) return GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsInFight ? this.OPa : this.kPa
     }
     static NPa()
     {
-
         if (Stats_1.Stat.Enable) return ModelManager_1.ModelManager.PlotModel?.IsInPlot ? this.FPa : this.VPa
     }
     static HPa()
     {
-
         if (Stats_1.Stat.Enable) return GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsInPlot ? this.jPa : this.WPa
     }
     static cDa(e)
     {
-
         if (Stats_1.Stat.Enable) return Stats_1.Stat.CreateNoFlameGraph("Level: " + e)
     }
     static ZFa()
     {
-
         if (Stats_1.Stat.Enable) return LoadModeManager_1.LoadModeManager.IsLoadModeInGameOrForceInGame() ? this.e3a : this.t3a
     }
     static OnInit()
     {
-
         return this.sCe(), cpp_1.FKuroCrashCollectionController.Initialize(GlobalData_1.GlobalData.World, new UE.FName("ActorLocation"), new UE.FName("ActorRotation"), new UE.FName("CameraLocation"), new UE.FName("CameraRotation"), new UE.FName("World")), super.OnInit()
     }
     static OnClear()
     {
-
         return this.aCe(), super.OnClear()
     }
     static sCe()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TodTimeChange; this.hCe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoginSuccess; this.gSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectSuccess; this.gSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddNewQuest; this.Xoo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetImageQualityWithValue; this.cCe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetRayTracingWithValue; this.q01), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetDLSSFGWithValue; this.G01)
     }
     static aCe()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TodTimeChange; this.hCe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginSuccess; this.gSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectSuccess; this.gSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddNewQuest; this.Xoo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQualityWithValue; this.cCe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetRayTracingWithValue; this.q01), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetDLSSFGWithValue; this.G01)
     }
     static OnTick(e)
     {
-
         this.lCe()
     }
     static lCe()
     {
-
         this.MJ.Start();
         var e = this.BPa();
         t = this.GPa();
@@ -93,7 +79,6 @@ class CrashCollectionController extends ControllerBase_1.ControllerBase
     }
     static SCe()
     {
-
         this.yCe.Start();
         var e = ModelManager_1.ModelManager.TimeOfDayModel;
         e && (e = e.GameTime.HourMinuteString, cpp_1.FCrashSightProxy.SetCustomDataByFName(this.ICe, e));
@@ -101,13 +86,11 @@ class CrashCollectionController extends ControllerBase_1.ControllerBase
     }
     static eEl()
     {
-
         this.DCe.Start(), cpp_1.FCrashSightProxy.SetCustomDataByFName(this.RCe; this.tEl.join(", "));
         this.DCe.Stop()
     }
     static xGn()
     {
-
         this.PGn.Start();
         var e = ModelManager_1.ModelManager.LoginModel.GetReconnectHost();
         t = ModelManager_1.ModelManager.LoginModel.GetReconnectPort();
@@ -116,7 +99,6 @@ class CrashCollectionController extends ControllerBase_1.ControllerBase
     }
     static RecordHttpInfo(e)
     {
-
         this.wGn.Start(), cpp_1.FCrashSightProxy.SetCustomDataByFName(this.bGn, e);
         this.wGn.Stop()
     }
@@ -146,12 +128,10 @@ CrashCollectionController.e3a = Stats_1.Stat.Create("LoadModel: InGame");
 CrashCollectionController.t3a = Stats_1.Stat.Create("LoadModel: InLoading");
 CrashCollectionController.hCe = () =>
 {
-
     _a.SCe()
 };
 CrashCollectionController.cCe = e =>
 {
-
     _a.TCe.Start();
     var t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel;
     t = (e !== t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "CrashSight GatherQualityLevel"), _a.cDa(t));
@@ -159,35 +139,29 @@ CrashCollectionController.cCe = e =>
 };
 CrashCollectionController.q01 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "CrashSight GatherRayTracing"), cpp_1.FCrashSightProxy.SetCustomData(_a.F01, e.toString())
 };
 CrashCollectionController.G01 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "CrashSight GatherDlssFg"), cpp_1.FCrashSightProxy.SetCustomData(_a.N01, e.toString())
 };
 CrashCollectionController.tEl = new Array;
 CrashCollectionController.Xoo = e =>
 {
-
     1 === e.Type && e.IsProgressing && !_a.tEl.includes(e.Id) && (_a.tEl.push(e.Id), _a.eEl())
 };
 CrashCollectionController.xie = (e, t) =>
 {
-
     var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3);
     r ? cpp_1.FKuroCrashCollectionController.UpdateMainCharacter(r.Actor) : cpp_1.FKuroCrashCollectionController.UpdateMainCharacter(void 0)
 };
 CrashCollectionController.DSe = (e, t) =>
 {
-
     var r = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
     r && 1 === r.Type && (t === Protocol_1.Aki.Protocol.hTs.nvs ? _a.tEl.includes(e) || (_a.tEl.push(e), _a.eEl()) : -1 < (r = _a.tEl.indexOf(e)) && (_a.tEl.splice(r, 1), _a.eEl()))
 };
 CrashCollectionController.gSe = () =>
 {
-
     _a.xGn()
 };
 //# sourceMappingURL=CrashCollectionController.js.map

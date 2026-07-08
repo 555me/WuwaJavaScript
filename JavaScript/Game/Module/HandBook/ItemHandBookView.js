@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemHandBookView = void 0;
@@ -21,32 +20,25 @@ HandBookController_1 = require("./HandBookController");
 HandBookDefine_1 = require("./HandBookDefine");
 class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Zei = [];
         this.BZt = [];
         this.Refresh = () =>
         {
-
             this.RefreshScrollView(this.GetFirstPageType())
         };
         this.OnHandBookRead = (e, t) =>
         {
-
             if (5 === e)
             {
-
                 var n = this.BZt.length;
                 for (let e = 0; e < n; e++)
                 {
-
                     var o = this.BZt[e];
                     if (o.GetData().Config.Id === t)
                     {
-
                         o.SetNewFlagVisible(!1);
                         break
                     }
@@ -55,19 +47,16 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.TabToggleCallBack = e =>
         {
-
             e = this.Zei[e].Id;
             this.RefreshScrollView(e)
         };
         this.InitHandBookCommonItem = () =>
         {
-
             var e = new HandBookCommonItem_1.HandBookCommonItem;
             return this.BZt.push(e), e.BindOnExtendToggleStateChanged(this.OnToggleClick), e
         };
         this.OnToggleClick = e =>
         {
-
             var t = e.Data;
             e = e.MediumItemGrid.GridIndex;
             e = (this.ScrollViewCommon.DeselectCurrentGridProxy(); this.ScrollViewCommon.SelectGridProxy(e); this.ScrollViewCommon.RefreshGridProxy(e), t.Config);
@@ -75,14 +64,12 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.TabItemProxyCreate = (e, t) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.aei = (e, t) => e.Id - t.Id
     }
     OnStart()
     {
-
         this.SetDefaultState();
         this.RefreshTabComponent();
         this.RefreshItemTitle();
@@ -92,23 +79,19 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead)
     }
     SetItemLockState(e)
     {
-
         this.SetLockState(e);
         this.GetTexture(25).SetUIActive(!e)
     }
     RefreshItemContent(e)
     {
-
         var t = e.Config;
         e = (e.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(5, t.Id), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t.Id));
         n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name);
@@ -122,39 +105,32 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     RefreshCollectText()
     {
-
         var e = HandBookController_1.HandBookController.GetCollectProgress(5);
         this.SetCollectText(e[0], e[1])
     }
     RefreshLockText()
     {
-
         var e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("ItemHandBookLock");
         this.SetLockText(e)
     }
     RefreshOwnText(e)
     {
-
         e = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(5, e);
         this.SetOwnText(e.Num)
     }
     GetFirstTypeId()
     {
-
         return ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookTypeConfigList()[0].Id
     }
     RefreshScrollView(e)
     {
-
         if (e)
         {
-
             var t = ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookConfigByType(e);
             n = [];
             o = t.length;
             for (let e = 0; e < o; e++)
             {
-
                 var i = t[e];
                 a = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(5, i.Id);
                 r = void 0 === a;
@@ -173,19 +149,16 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     GetFirstPageType()
     {
-
         if (0 !== this.Zei.length) return this.Zei[0].Id
     }
     RefreshTabComponent()
     {
-
         this.Zei = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookTypeConfigList());
         this.Zei.sort(this.aei);
         var t = this.Zei.length;
         n = [];
         for (let e = 0; e < t; e++)
         {
-
             var o = this.Zei[e];
             n.push(new CommonTabData_1.CommonTabData(o.Icon, void 0))
         }
@@ -194,25 +167,21 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     RefreshItemTitle()
     {
-
         var e = ConfigManager_1.ConfigManager.HandBookConfig.GetHandBookEntranceConfig(5);
         this.InitCommonTabTitle(e.TitleIcon, new CommonTabTitleData_1.CommonTabTitleData(e.Name))
     }
     RefreshTitleText(e)
     {
-
         e = ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookConfigById(e);
         e = ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookTypeConfig(e.Type);
         this.UpdateTitle(new CommonTabTitleData_1.CommonTabTitleData(e.Descrtption))
     }
     GetTabItemData(e)
     {
-
         var t = e.length;
         n = new Array;
         for (let e = 0; e < t; e++)
         {
-
             var o = new CommonTabItemBase_1.CommonTabItemData;
             o.Index = e;
             o.RedDotName = "ItemHandBook";
@@ -223,7 +192,6 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     OnBeforeDestroy()
     {
-
         this.Zei = [];
         this.BZt = []
     }

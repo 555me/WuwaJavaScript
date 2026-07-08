@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiTabViewBase = void 0;
@@ -13,10 +12,8 @@ UiPanelBase_1 = require("./UiPanelBase");
 UiViewSequence_1 = require("./UiViewSequence");
 class UiTabViewBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sKe = TickSystem_1.TickSystem.InvalidId;
         this.IsFirstShow = !0;
@@ -28,24 +25,20 @@ class UiTabViewBase extends UiPanelBase_1.UiPanelBase
         this._ur = void 0;
         this.uur = e =>
         {
-
             this.OnTickUiTabViewBase(e)
         }
     }
     SetTabViewName(e)
     {
-
         this._ur = e
     }
     OnBeforeShowImplement()
     {
-
         this.sKe === TickSystem_1.TickSystem.InvalidId && (this.sKe = TickSystem_1.TickSystem.Add(this.uur, "TabViewTick", 0, !0, void 0, !0).Id);
         this.AddEventListener()
     }
     OnAfterHideImplement()
     {
-
         this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe); this.sKe = TickSystem_1.TickSystem.InvalidId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseTabView; this._ur);
         this.RemoveEventListener()
     }
@@ -55,13 +48,11 @@ class UiTabViewBase extends UiPanelBase_1.UiPanelBase
     {}
     OnBeforeCreateImplement()
     {
-
         this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this);
         this.AddUiBehavior(this.UiViewSequence)
     }
     OnStartImplement()
     {
-
         this.cur();
         this.OnInitBehaviour();
         var i = this.OperationList.length;
@@ -71,49 +62,40 @@ class UiTabViewBase extends UiPanelBase_1.UiPanelBase
     }
     AddUiTabViewBehavior(e)
     {
-
         let i = this.lur.get(e);
         return i ? Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 10, "功能模块添加重复,查看是否重复添加") : (i = new e; this.lur.set(e, i)), i
     }
     GetTabBehavior(e)
     {
-
         e = this.lur.get(e);
         if (e) return e
     }
     OnAfterShowImplement()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenTabView; this._ur, this)
     }
     cur()
     {
-
         for (const e of this.lur.values()) e.Init()
     }
     mur()
     {
-
         for (const e of this.lur.values()) e.Begin()
     }
     dur()
     {
-
         for (const e of this.lur.values()) e.ShowFromView()
     }
     Cur()
     {
-
         for (const e of this.lur.values()) e.ShowFromToggle()
     }
     gur()
     {
-
         for (const e of this.lur.values()) e.Hide()
     }
     fur()
     {
-
         for (const e of this.lur.values()) e.Destroy()
     }
     OnInitBehaviour()
@@ -128,7 +110,6 @@ class UiTabViewBase extends UiPanelBase_1.UiPanelBase
     {}
     ShowUiTabViewFromToggle()
     {
-
         this.Show();
         this.OnShowUiTabViewFromToggle();
         this.Cur();
@@ -136,7 +117,6 @@ class UiTabViewBase extends UiPanelBase_1.UiPanelBase
     }
     ShowUiTabViewFromView()
     {
-
         this.Show();
         this.OnShowUiTabViewFromView();
         this.dur();
@@ -144,34 +124,28 @@ class UiTabViewBase extends UiPanelBase_1.UiPanelBase
     }
     HideUiTabView(e)
     {
-
         this.Hide();
         this.OnHideUiTabViewBase(e);
         this.gur()
     }
     OnBeforeDestroyImplement()
     {
-
         this.fur()
     }
     SetParams(e)
     {
-
         this.Params = e
     }
     SetExtraParams(e)
     {
-
         this.ExtraParams = e
     }
     GetViewName()
     {
-
         return this._ur
     }
     CancelAsyncLoad()
     {
-
         this.ClearUiPrefabLoadModule()
     }
 }

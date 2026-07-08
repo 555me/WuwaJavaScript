@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActorPool = void 0;
@@ -16,10 +15,8 @@ SIZE_POOL = 30;
 PRE_ADD_COUNT = 5;
 class BulletActorPool
 {
-
     static Get(t)
     {
-
         let e = void 0;
         if (this.jVo.has(t))
             for (var o = this.jVo.get(t); !e && 0 < o.length;)(e = o.pop())?.IsValid() || (e = void 0);
@@ -27,7 +24,6 @@ class BulletActorPool
     }
     static Recycle(t, e; o = !1)
     {
-
         t.SetActorHiddenInGame(!0);
         t.SetActorEnableCollision(!1), o && (t.K2_DetachFromActor(1, 1, 1), t.D_SetActorScale3D(Vector_1.Vector.OneVectorDouble)), BulletConstant_1.BulletConstant.OpenActorRecycleCheck && (t.D_GetActorScale3D().op_Equality(Vector_1.Vector.OneVectorDouble) || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "bullet actor scale invalid"); o = t.GetComponentByClass(UE.ShapeComponent.StaticClass())) && !o.RelativeScale3D.op_Equality(Vector_1.Vector.OneVector) && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "bullet collisionComp scale invalid");
         let l = this.jVo.get(e);
@@ -35,7 +31,6 @@ class BulletActorPool
     }
     static Preload()
     {
-
         this.WVo(0, UE.BoxComponent.StaticClass());
         this.WVo(1, UE.SphereComponent.StaticClass());
         this.WVo(3, UE.BoxComponent.StaticClass());
@@ -43,12 +38,10 @@ class BulletActorPool
     }
     static WVo(t, e)
     {
-
         let o = this.jVo.get(t);
         o || (o = []; this.jVo.set(t, o));
         for (let t = o.length; t < PRE_ADD_COUNT; t++)
         {
-
             var l;
             r = ActorSystem_1.ActorSystem.Get(UE.KuroEntityActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0);
             r.GetComponentByClass(UE.SceneComponent.StaticClass()) || r.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
@@ -59,7 +52,6 @@ class BulletActorPool
     }
     static Clear()
     {
-
         for (var [, t] of this.jVo)
             for (const e of t) ActorSystem_1.ActorSystem.Put("BulletActorPool.Clear", e);
         this.jVo.clear()

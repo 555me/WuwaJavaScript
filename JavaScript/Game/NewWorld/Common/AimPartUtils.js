@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AimPart = void 0;
@@ -12,10 +11,8 @@ Transform_1 = require("../../../Core/Utils/Math/Transform");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
 class AimPart
 {
-
     constructor(t)
     {
-
         this.OwnerBase = t;
         this.BoneName = FNameUtil_1.FNameUtil.NONE;
         this.BoneNameString = "";
@@ -31,7 +28,6 @@ class AimPart
     }
     Init(t)
     {
-
         this.OwnerCharacter = this.OwnerBase;
         this.BoneNameString = t.BoneName;
         this.Offset.DeepCopy(t.Offset);
@@ -45,8 +41,7 @@ class AimPart
     }
     InitSceneItem(t)
     {
-
-        this.SceneItemHit = this.OwnerBase.Entity.GetComponent(167);
+        this.SceneItemHit = this.OwnerBase.Entity.GetComponent(169);
         this.BoneNameString = t.BoneName ?? "";
         this.Offset.X = t.Offset.X ?? 0;
         this.Offset.Y = t.Offset.Y ?? 0;
@@ -60,28 +55,23 @@ class AimPart
     }
     GetRadius(t)
     {
-
         let i = t ? this.RadiusOutOnStart : this.RadiusOut;
         return Info_1.Info.IsInGamepad() ? i *= this.GamePadCorrect : Info_1.Info.IsInTouch() && (i *= this.MobileCorrect), i
     }
     GetAimPointLocation(t)
     {
-
         if (this.OwnerCharacter) AimPart.tga.FromUeTransform(this.OwnerCharacter.Actor.Mesh.D_GetSocketTransform(this.BoneName));
         else
         {
-
             if (!this.SceneItemHit) return !1;
             if (this.BoneNameString)
             {
-
                 let t = this.OwnerBase.GetActorInSceneInteraction(this.BoneNameString);
                 if (!t && !(t = this.OwnerBase.Owner)) return !1;
                 AimPart.tga.FromUeTransform(t.D_GetTransform())
             }
             else
             {
-
                 var i = this.OwnerBase.Owner;
                 if (!i) return !1;
                 AimPart.tga.FromUeTransform(i.D_GetTransform())

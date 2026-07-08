@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseBdSumBdProgressItem = void 0;
@@ -11,27 +10,22 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class TrapDefenseBdSumBdProgressItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.ClickCallBack = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [2, UE.UISprite], [1, UE.UIItem]]
     }
     Refresh(e)
     {
-
         var r = (this.ItemData = e).IsShowQualityArrow;
         s = this.GetSprite(0);
         if (s.SetUIActive(!1); this.GetItem(1)?.SetUIActive(e.IsActive), r)
         {
-
             const t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.QualityArrowRes);
             this.SetSpriteByPath(t, s, !1)
         }
@@ -42,7 +36,6 @@ this.ItemData])
     }
     SetQualityArrowShow(e)
     {
-
         this.ItemData.IsShowQualityArrow && this.GetSprite(0)?.SetUIActive(e)
     }
 }

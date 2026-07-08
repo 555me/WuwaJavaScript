@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShopItem = void 0;
@@ -18,38 +17,29 @@ soldOutColor = UE.Color.FromHex("FFFFFFFF");
 coinNotEnoughColor = UE.Color.FromHex("9D2437FF");
 class ShopItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.ItemInfo = void 0;
         this.ije = () =>
         {
-
             ModelManager_1.ModelManager.ShopModel.OpenItemInfo = this.ItemInfo, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenItemInfo)
         };
         this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIText], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.ije]]
     }
     UpdateItem(t)
     {
-
         var i;
-        t && (this.RootItem.SetAsLastHierarchy(); this.ItemInfo = t; this.SetItemIcon(this.GetTexture(2); this.ItemInfo.ItemId); this.SetItemQualityIcon(this.GetSprite(3); this.ItemInfo.ItemId); this.SetItemQualityIcon(this.GetSprite(4); this.ItemInfo.ItemId), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "ShowCount", t.StackSize); i = this.ItemInfo.ItemInfo, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Name); this.SetItemIcon(this.GetTexture(6); t.GetMoneyId()), t.IsAffordable() || this.GetText(7).SetColor(coinNotEnoughColor); this.GetText(7).SetText(t.GetDefaultPrice().toString()); this.GetText(8).SetText(`<s>${
-
-this.ItemInfo.GetOriginalPrice()
-}</s>`); this.GetText(8).SetUIActive(-1 !== this.ItemInfo.GetOriginalPrice()); this.UpdateLockState(); this.UpdateLimitTime())
+        t && (this.RootItem.SetAsLastHierarchy(); this.ItemInfo = t; this.SetItemIcon(this.GetTexture(2); this.ItemInfo.ItemId); this.SetItemQualityIcon(this.GetSprite(3); this.ItemInfo.ItemId); this.SetItemQualityIcon(this.GetSprite(4); this.ItemInfo.ItemId), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "ShowCount", t.StackSize); i = this.ItemInfo.ItemInfo, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Name); this.SetItemIcon(this.GetTexture(6); t.GetMoneyId()), t.IsAffordable() || this.GetText(7).SetColor(coinNotEnoughColor); this.GetText(7).SetText(t.GetDefaultPrice().toString()); this.GetText(8).SetText(`<s>${this.ItemInfo.GetOriginalPrice()}</s>`); this.GetText(8).SetUIActive(-1 !== this.ItemInfo.GetOriginalPrice()); this.UpdateLockState(); this.UpdateLimitTime())
     }
     UpdateLockState()
     {
-
         var t = this.ItemInfo.IsInteractive();
         this.GetItem(12).SetUIActive(!t);
         this.GetItem(11).SetAlpha(t ? 1 : .5);
@@ -59,14 +49,12 @@ this.ItemInfo.GetOriginalPrice()
     }
     UpdateLimitTime()
     {
-
         var t, i;
         0 !== this.ItemInfo.EndTime && (i = this.ItemInfo.EndTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(), 0 < (t = Math.trunc(i / SECONDS_PER_DAY)) ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "ShopItemLimitTime1", t) : 0 === t && (t = Math.trunc(i / 3600); i = Math.trunc(i / 60) % 60, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "ShopItemLimitTime2", t, i)));
         this.GetText(10).SetUIActive(this.ItemInfo.InSaleTime())
     }
     Tick()
     {
-
         this.UpdateLockState();
         this.UpdateLimitTime()
     }

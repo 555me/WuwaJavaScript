@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CurveUtils = void 0;
@@ -17,8 +16,7 @@ PowerCurve2_1 = require("./PowerCurve2");
 PowerCurve3_1 = require("./PowerCurve3");
 SquaredCurve_1 = require("./SquaredCurve");
 curveTypeMap = {
-
-[0]: LinearCurve_1.LinearCurve,
+    [0]: LinearCurve_1.LinearCurve,
     1: CubicCurve_1.CubicCurve,
     2: CubicCurveWithStartSlope_1.CubicCurveWithStartSlope,
     3: SquaredCurve_1.SquaredCurve,
@@ -27,20 +25,16 @@ curveTypeMap = {
 };
 class CurveUtils
 {
-
     static CreateCurve(e, ...r)
     {
-
         return 0 === e ? this.DefaultLinear : new curveTypeMap[e](...r)
     }
     static CreateCurveByStruct(e)
     {
-
         if (!e) return this.DefaultLinear;
         if (e instanceof UE.SFloatCurve) return e.FloatCurve ? new FloatCurve_1.FloatCurve(e.FloatCurve) : (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 57, "浮点曲线参数不合法"); this.DefaultLinear);
         switch (e.CurveType)
         {
-
             case 0:
                 return this.DefaultLinear;
             case 5:

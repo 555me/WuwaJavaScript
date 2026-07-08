@@ -27,7 +27,6 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 RedDotController_1 = require("../../RedDot/RedDotController");
 RenderModuleController_1 = require("../../Render/Manager/RenderModuleController");
-RenderUtil_1 = require("../../Render/Utils/RenderUtil");
 UiViewBase_1 = require("../../Ui/Base/UiViewBase");
 InputDistributeController_1 = require("../../Ui/InputDistribute/InputDistributeController");
 InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine");
@@ -89,8 +88,8 @@ class RoleRootView extends UiViewBase_1.UiViewBase
         this.hmo = new Queue_1.Queue;
         this.pjt = !1;
         this.RDn = !0;
-        this.VOp = void 0;
-        this.g9p = void 0;
+        this.B5p = void 0;
+        this.St0 = void 0;
         this.OnRoleSelect = () =>
         {
             var e;
@@ -144,7 +143,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase
             this.nn_(i);
             this.RefreshRoleBackgroundMusicSwitchItem();
             this.hTd();
-            this.f9p()
+            this.Mt0()
         };
         this.q8i = e =>
         {
@@ -245,22 +244,22 @@ class RoleRootView extends UiViewBase_1.UiViewBase
         {
             this.hTd()
         };
-        this.C9p = e =>
+        this.Et0 = e =>
         {
             ModelManager_1.ModelManager.RoleModel.IsShowSkillShowTag = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillShowTagToggleChanged, e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopSkillRecommendClick(this.d1o.GetCurSelectRoleData().GetDataId(), e)
         };
-        this.p9p = () =>
+        this.It0 = () =>
         {
-            this.GetItem(15).bIsUIActive ? this.v9p() : this.y9p()
+            this.GetItem(15).bIsUIActive ? this.Tt0() : this.Rt0()
         };
-        this.v9p = () =>
+        this.Tt0 = () =>
         {
             this.GetItem(15).SetUIActive(!1);
-            this.g9p && (this.g9p.ResetItemParent(); this.g9p.SetActive(!1))
+            this.St0 && (this.St0.ResetItemParent(); this.St0.SetActive(!1))
         };
         this.lqt = () =>
         {
-            Info_1.Info.IsInGamepad() && this.GetItem(15).bIsUIActive && this.v9p()
+            Info_1.Info.IsInGamepad() && this.GetItem(15).bIsUIActive && this.Tt0()
         }
     }
     get Rjt()
@@ -294,18 +293,18 @@ class RoleRootView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [6, UE.UIDraggableComponent], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [12, UE.UIItem], [13, UE.UIExtendToggle], [14, UE.UIButtonComponent], [15, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.RoleListClick], [13;
-this.C9p], [14;
-this.p9p]]
+this.Et0], [14;
+this.It0]]
     }
     async OnBeforeStartAsync()
     {
-        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, RenderUtil_1.RenderUtil.BeginPSOSyncMode(); this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(); this.d1o);
+        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem; this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(); this.d1o);
 this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner());
-this.zug()]); this.InitTabComponent(), await this.HOp(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
+this.zug()]); this.InitTabComponent(), await this.k5p(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
     }
-    async HOp()
+    async k5p()
     {
-        this.VOp = new RoleDevelopEntranceItem_1.RoleDevelopEntranceItem(this.d1o), await this.VOp.CreateByActorAsync(this.GetItem(10).GetOwner())
+        this.B5p = new RoleDevelopEntranceItem_1.RoleDevelopEntranceItem(this.d1o), await this.B5p.CreateByActorAsync(this.GetItem(10).GetOwner())
     }
     async zug()
     {
@@ -346,7 +345,7 @@ this.zug()]); this.InitTabComponent(), await this.HOp(); this.d1o.RoleViewState 
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectRoleTabOutside; this.OnSelectRoleTabOutside), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d);
         this.hTd();
-        this.f9p()
+        this.Mt0()
     }
     OnBeforeShow()
     {
@@ -458,7 +457,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
     }
     hTd()
     {
-        this.VOp.RefreshView()
+        this.B5p.RefreshView()
     }
     nn_(e)
     {
@@ -598,7 +597,7 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43,
     }
     GetRedDotName(e)
     {
-        return "RoleAttributeTabView" === e ? "RoleAttributeTab" : "RoleResonanceTabNewView" === e ? "RoleResonanceTab" : "RolePhantomTabView" === e ? "VisionTabRedDot" : "RoleWeaponTabView" === e ? "RoleWeaponTabBreakUp" : void 0
+        return "RoleAttributeTabView" === e ? "RoleAttributeTab" : "RoleResonanceTabNewView" === e ? "RoleResonanceTab" : "RolePhantomTabView" === e ? "VisionTabRedDot" : "RoleWeaponTabView" === e ? "RoleWeaponTabBreakUp" : "RoleFavorTabView" === e ? "RoleFavorTab" : void 0
     }
     BindRedDot(e)
     {
@@ -642,11 +641,11 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43,
     OnBeforeDestroy()
     {
         this.UnBindRedDot(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside; this.OnSelectRoleTabOutside), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d);
-        this.g9p?.Destroy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "角色界面关闭")
+        this.St0?.Destroy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "角色界面关闭")
     }
     UDn()
     {
-        this.RDn || (this.RDn = !0, EffectSystem_1.EffectSystem.IsValid(this.Nlo) && EffectSystem_1.EffectSystem.StopEffectById(this.Nlo, "[RoleRootView.HandleReleaseScene]", !1), UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo); this.dmo = void 0, UiSceneManager_1.UiSceneManager.ClearUiSequenceFrame(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(0), RenderUtil_1.RenderUtil.EndPSOSyncMode())
+        this.RDn || (this.RDn = !0, EffectSystem_1.EffectSystem.IsValid(this.Nlo) && EffectSystem_1.EffectSystem.StopEffectById(this.Nlo, "[RoleRootView.HandleReleaseScene]", !1), UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo); this.dmo = void 0, UiSceneManager_1.UiSceneManager.ClearUiSequenceFrame(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(0))
     }
     OnBeforeDestroyImplement()
     {
@@ -665,19 +664,19 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43,
             ModelManager_1.ModelManager.SortModel.ClearSortConfigData(3, 10, e.toString()), ModelManager_1.ModelManager.FilterModel.ClearFilterConfigData(3, 10, e.toString())
         })
     }
-    f9p()
+    Mt0()
     {
         var e = "RoleSkillTabView" === this.rmo;
         t = ModelManager_1.ModelManager.RoleModel;
         this.GetItem(12).SetUIActive(e), e && (e = t.IsShowSkillShowTag ? 1 : 0; this.GetExtendToggle(13).SetToggleState(e));
         this.GetItem(15).SetUIActive(!1)
     }
-    async y9p()
+    async Rt0()
     {
         this.GetItem(15).SetUIActive(!0);
-        this.g9p || (this.g9p = new DynamicMaskButton_1.DynamicMaskButton; this.g9p.SetButtonFunction(this.v9p), await this.g9p.Init());
-        this.g9p.SetAttachChildItem(this.GetButton(14).RootUIComp);
-        this.g9p.SetActive(!0)
+        this.St0 || (this.St0 = new DynamicMaskButton_1.DynamicMaskButton; this.St0.SetButtonFunction(this.Tt0), await this.St0.Init());
+        this.St0.SetAttachChildItem(this.GetButton(14).RootUIComp);
+        this.St0.SetActive(!0)
     }
 }
 exports.RoleRootView = RoleRootView;

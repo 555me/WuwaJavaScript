@@ -71,7 +71,7 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase
                 PrefectSkillLevel: e.BIg,
                 RoleHeadIcon: e.kIg,
                 RoleHeadIconSmall: e.qIg,
-                FormationRoleCard: e.pVp
+                FormationRoleCard: e.Ajp
             };
             this.yTg.set(e.s5n, o)
         })

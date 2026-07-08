@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PendingProcessController = exports.StepConditionIndexChangeProcess = exports.ShowQuestUpdateTipsProcess = exports.MissionItemViewRefreshProcess = exports.MissionItemViewEndTrackProcess = exports.MissionItemViewStartTrackProcess = exports.PendingProcess = void 0;
@@ -14,10 +13,8 @@ MissionPanelControllerBase_1 = require("./MissionPanelControllerBase");
 PendingProcessControllerRuleConfig_1 = require("./PendingProcessControllerRuleConfig");
 class PendingProcess
 {
-
     constructor(e, s)
     {
-
         this.ProcessType = e;
         this.IsSkipAnim = s;
         this.ProcessId = 0;
@@ -26,10 +23,8 @@ class PendingProcess
 }(exports.PendingProcess = PendingProcess).Id = 0;
 class MissionItemViewStartTrackProcess extends PendingProcess
 {
-
     constructor(e, s, t)
     {
-
         super(0, t);
         this.ShowData = e;
         this.Reason = s;
@@ -39,10 +34,8 @@ class MissionItemViewStartTrackProcess extends PendingProcess
 exports.MissionItemViewStartTrackProcess = MissionItemViewStartTrackProcess;
 class MissionItemViewEndTrackProcess extends PendingProcess
 {
-
     constructor(e, s, t)
     {
-
         super(1, t);
         this.Id = e;
         this.Reason = s;
@@ -52,10 +45,8 @@ class MissionItemViewEndTrackProcess extends PendingProcess
 exports.MissionItemViewEndTrackProcess = MissionItemViewEndTrackProcess;
 class MissionItemViewRefreshProcess extends PendingProcess
 {
-
     constructor(e, s)
     {
-
         super(2, s);
         this.ShowData = e;
         this.IsSkipAnim = s
@@ -64,10 +55,8 @@ class MissionItemViewRefreshProcess extends PendingProcess
 exports.MissionItemViewRefreshProcess = MissionItemViewRefreshProcess;
 class ShowQuestUpdateTipsProcess extends PendingProcess
 {
-
     constructor(e)
     {
-
         super(3, e.IsSkipAnim);
         this.Info = e
     }
@@ -75,10 +64,8 @@ class ShowQuestUpdateTipsProcess extends PendingProcess
 exports.ShowQuestUpdateTipsProcess = ShowQuestUpdateTipsProcess;
 class StepConditionIndexChangeProcess extends PendingProcess
 {
-
     constructor(e, s, t)
     {
-
         super(4, !1);
         this.ViewId = e;
         this.StepId = s;
@@ -88,10 +75,8 @@ class StepConditionIndexChangeProcess extends PendingProcess
 exports.StepConditionIndexChangeProcess = StepConditionIndexChangeProcess;
 class PendingProcessController extends MissionPanelControllerBase_1.MissionPanelControllerBase
 {
-
     constructor(e, s, t, i, n, r)
     {
-
         super();
         this.CheckDeleteSameTreeHandle = e;
         this.MissionItemViewStartTrackHandle = s;
@@ -106,23 +91,18 @@ class PendingProcessController extends MissionPanelControllerBase_1.MissionPanel
         this.aO_ = 0;
         this.Gd_ = e =>
         {
-
             e ? ModelManager_1.ModelManager.FishingQuestModel.StartShowTrackText(ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust, 5) : this.YU_(this.aO_, 5)
         };
         this.toc = e =>
         {
-
             this.YU_(this.aO_, 6), e && ModelManager_1.ModelManager.FishingQuestModel.StartShowTrackText(e, 6)
         };
         this.FishingEntrustStartShow = (e, s) =>
         {
-
             if (ModelManager_1.ModelManager.FishingModel.GetShipData().IsShipDriving())
             {
-
                 switch (s)
                 {
-
                     case 5:
                     case 6:
                         break;
@@ -136,11 +116,9 @@ class PendingProcessController extends MissionPanelControllerBase_1.MissionPanel
         };
         this.YU_ = (e, s) =>
         {
-
             let t = "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode();
             switch (s)
             {
-
                 case 5:
                     break;
                 case 6:
@@ -154,38 +132,31 @@ class PendingProcessController extends MissionPanelControllerBase_1.MissionPanel
         };
         this.BehaviorTreeStartShow = (e, s, t) =>
         {
-
             this.CheckDeleteSameTreeHandle() && this.$Ze(e.Id), ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e.Id)?.GetBlackBoard()?.ContainTag(17) && this.$Ze(e.Id);
             this.YZe(new MissionItemViewStartTrackProcess(e, s, t))
         };
         this.JZe = (e, s, t) =>
         {
-
             this.CheckDeleteSameTreeHandle() && this.$Ze(e), ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e)?.GetBlackBoard()?.ContainTag(17) && this.$Ze(e);
             this.YZe(new MissionItemViewEndTrackProcess(e, s, t))
         };
         this.zZe = (e, s) =>
         {
-
             this.YZe(new MissionItemViewRefreshProcess(e, s))
         };
         this.ZZe = e =>
         {
-
             this.YZe(new ShowQuestUpdateTipsProcess(e))
         };
         this.Kfc = (e, s, t) =>
         {
-
             this.KOn(new StepConditionIndexChangeProcess(e, s, t))
         };
         this.vH1 = s =>
         {
-
             if (s && 0 !== this.KZe.length)
                 for (let e = this.KZe.length - 1; 0 <= e; e--)
                 {
-
                     var t = this.KZe[e];
                     3 === t.ProcessType && s !== t.Info.QuestId && this.QZe !== t && this.KZe.splice(e, 1)
                 }
@@ -193,33 +164,27 @@ class PendingProcessController extends MissionPanelControllerBase_1.MissionPanel
     }
     OnDestroy()
     {
-
         this.QZe = void 0;
         this.KZe.length = 0;
         this.Qfc.Clear()
     }
     AddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText; this.BehaviorTreeStartShow), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingEntrustStartShowTrackText; this.FishingEntrustStartShow), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingEntrustEndShowTrackText; this.YU_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged; this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.JZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText; this.zZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.QuestUpdateInfoAdd; this.ZZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFishingSailing; this.toc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MissionPanelStepConditionIndexChange; this.Kfc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FocusQuestChange; this.vH1)
     }
     RemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText; this.BehaviorTreeStartShow), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingEntrustStartShowTrackText; this.FishingEntrustStartShow), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingEntrustEndShowTrackText; this.YU_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged; this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.JZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText; this.zZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.QuestUpdateInfoAdd; this.ZZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFishingSailing; this.toc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MissionPanelStepConditionIndexChange; this.Kfc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FocusQuestChange; this.vH1)
     }
     $Ze(t)
     {
-
         if (0 !== this.KZe.length)
             for (let s = 0; s < this.KZe.length; s++)
             {
-
                 var i = this.KZe[s];
                 let e = !1;
                 switch (i.ProcessType)
                 {
-
                     case 0:
                     case 2:
                         e = i.ShowData.Id === t;
@@ -236,27 +201,22 @@ class PendingProcessController extends MissionPanelControllerBase_1.MissionPanel
     }
     YZe(e)
     {
-
         for (const s of PendingProcessControllerRuleConfig_1.pendingProcessExCheckList)
             if (s.IsActive() && !s.PendingProgressExCheck(e)) return;
         this.KZe.push(e)
     }
     KOn(e)
     {
-
         this.QZe ? this.Qfc.Push(e) : this.KZe.unshift(e)
     }
     async ProcessCacheList()
     {
-
         if (0 !== this.KZe.length && !this.QZe)
         {
-
             this.QZe = this.KZe[0];
             let e = !1;
             switch (this.QZe.ProcessType)
             {
-
                 case 0:
                     e = await this.MissionItemViewStartTrackHandle(this.QZe);
                     break;
@@ -272,13 +232,13 @@ class PendingProcessController extends MissionPanelControllerBase_1.MissionPanel
                 case 4:
                     e = await this.StepConditionIndexChange(this.QZe)
             }
-            for (e && this.KZe[0].ProcessId === this.QZe.ProcessId && this.KZe.shift(); 3 === this.QZe.ProcessType && this.KOn(new MissionItemViewRefreshProcess(this.QZe.Info.MissionViewShowData; this.QZe.Info.IsSkipAnim)); !this.Qfc.Empty;) this.KZe.unshift(this.Qfc.Pop());
+            var s = this.KZe[0];
+            for (e && s && s.ProcessId === this.QZe.ProcessId && this.KZe.shift(); 3 === this.QZe.ProcessType && this.KOn(new MissionItemViewRefreshProcess(this.QZe.Info.MissionViewShowData; this.QZe.Info.IsSkipAnim)); !this.Qfc.Empty;) this.KZe.unshift(this.Qfc.Pop());
             this.QZe = void 0
         }
     }
     GetCurrentProcess()
     {
-
         return this.QZe
     }
 }

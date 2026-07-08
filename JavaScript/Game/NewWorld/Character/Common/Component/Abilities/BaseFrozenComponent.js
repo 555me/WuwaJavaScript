@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var o;
     n = arguments.length;
     h = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BaseFrozenComponent = void 0;
@@ -24,10 +22,8 @@ CombatLog_1 = require("../../../../../Utils/CombatLog");
 ETERNAL_DURATION = 1e7;
 let BaseFrozenComponent = class BaseFrozenComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorComponent = void 0;
         this.$br = void 0;
@@ -36,7 +32,6 @@ let BaseFrozenComponent = class BaseFrozenComponent extends EntityComponent_1.En
         this.Tbr = void 0;
         this.Lbr = (t, e) =>
         {
-
             e && this.ActorComponent?.Actor.StopAnimMontage()
         };
         this.Dbr = new Map;
@@ -47,39 +42,37 @@ let BaseFrozenComponent = class BaseFrozenComponent extends EntityComponent_1.En
     }
     OnStart()
     {
-
         return this.ActorComponent = this.Entity.GetComponent(2);
-        this.$br = this.Entity.GetComponent(68);
-        this.ybr = this.Entity.CheckGetComponent(135);
+        this.$br = this.Entity.GetComponent(69);
+        this.ybr = this.Entity.CheckGetComponent(137);
         this.Ubr(), !0
     }
     OnEnd()
     {
-
         return this.Ibr && (this.Ibr.EndTask(); this.Ibr = void 0);
         this.Tbr && (this.Tbr.EndTask(); this.Tbr = void 0), !0
     }
+    OnClear()
+    {
+        return this.FrozenLockSet.clear(), !0
+    }
     Ubr()
     {
-
-        var t = this.Entity.CheckGetComponent(220);
+        var t = this.Entity.CheckGetComponent(222);
         this.Ibr = t.ListenForTagAddOrRemove(2118071836; this.Lbr)
     }
     AddTimeScaleByBuff(t, e, i, s, o)
     {
-
         this.Dbr.has(t) || this.$br?.IsImmuneTimeScaleEffect() || (e = this.ybr.SetTimeScale(e, i, o, s ?? ETERNAL_DURATION, 6); this.Dbr.set(t, e))
     }
     RemoveTimeScaleByBuff(t)
     {
-
         var e = this.Dbr.get(t);
         e && this.ybr.RemoveTimeScale(e);
         this.Dbr.delete(t)
     }
     SetForeverTimeScale(t, e, i)
     {
-
         this.RemoveForeverTimeScale(t);
         let s = i + this.DBu;
         s < 0 && (CombatLog_1.CombatLog.Warn("Buff"; this.Entity, "buff额外效果83设置时间碰撞系数小于0,强制设置为0", ["BuffHandleId", t], ["timeDilation", i], ["BaseBuffForeverTimeScale";
@@ -89,39 +82,31 @@ this.DBu]); s = 0);
     }
     RemoveForeverTimeScale(t)
     {
-
         var e = this.mdu.get(t);
         e && (this.ybr.RemoveForeverTimeScale(e); this.mdu.delete(t))
     }
     SetBuffBaseForeverTimeScale(t)
     {
-
         this.DBu !== t && (this.DBu = t; this.BBu && (this.ybr.RemoveForeverTimeScale(this.BBu); this.BBu = 0), 0 < t) && (this.BBu = this.ybr.SetForeverTimeScale(6, t))
     }
     IsFrozen()
     {
-
         return !1
     }
     SetFrozen(t)
     {}
     RefreshFrozen()
     {
-
         var t = 0 < this.FrozenLockSet.size;
         this.SetFrozen(t), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange, t)
     }
     LockFrozen(t)
     {
-
-        this.FrozenLockSet.add(t);
-        this.RefreshFrozen()
+        this.FrozenLockSet.has(t) || (this.FrozenLockSet.add(t); this.RefreshFrozen())
     }
     UnlockFrozen(t)
     {
-
-        this.FrozenLockSet.delete(t);
-        this.RefreshFrozen()
+        this.FrozenLockSet.delete(t) && this.RefreshFrozen()
     }
 };
 BaseFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(18)], BaseFrozenComponent);

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, a)
 {
-
     var r;
     i = arguments.length;
     l = i < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, o) : a;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, a)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleLogicController = void 0;
@@ -30,30 +28,24 @@ CombatMessage_1 = require("../../Module/CombatMessage/CombatMessage");
 CombatLog_1 = require("../../Utils/CombatLog");
 class BattleLogicController extends ControllerBase_1.ControllerBase
 {
-
     static ExecuteEntityLivingStatus(o, t, e)
     {
-
         var a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o.Id);
         if (a)
         {
-
             var r = MathUtils_1.MathUtils.LongToBigInt(e?.$8n ?? 0);
             MathUtils_1.MathUtils.LongToBigInt(e?.X8n ?? 0);
             switch (t.JEs)
             {
-
                 case Protocol_1.Aki.Protocol.JEs.Proto_Dead:
                 {
-
                     this.l0r.Start();
                     this._0r(a);
                     this.l0r.Stop();
                     let e = !1;
                     t.aRs.forEach(t =>
                     {
-
-                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(193)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
+                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(); o.GetComponent(195)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"); this.u0r.Stop(); e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
                     }), e || (this.c0r.Start(); o.GetComponent(17)?.ExecuteDeath(r); this.c0r.Stop());
                     break
                 }
@@ -69,18 +61,15 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
     }
     static OnEntityLivingStatusNotify(t)
     {
-
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t.s5n));
         e?.Valid && e.Entity ? this.ExecuteEntityLivingStatus(e.Entity, t) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 19, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", ["CreatureDataId", t.s5n])
     }
     static d0r(t)
     {
-
-        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(206)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
+        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(208)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
     }
     static _0r(t)
     {
-
         t = t.Entity.GetComponent(1)?.Owner;
         GlobalData_1.GlobalData.BpEventManager.当有角色死亡时.Broadcast(t)
     }

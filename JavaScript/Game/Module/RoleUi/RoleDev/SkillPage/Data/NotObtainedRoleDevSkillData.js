@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NotObtainedRoleDevSkillData = void 0;
@@ -11,10 +10,8 @@ RoleDevUtils_1 = require("../../RoleDevUtils");
 RoleDevSkillViewItemDataBase_1 = require("./RoleDevSkillViewItemDataBase");
 class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSkillViewItemDataBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Y1d = [];
         this.$1d = [];
@@ -25,13 +22,11 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
     }
     InitByRoleType(e, t)
     {
-
         this.him = t;
         this.l9d(e)
     }
     l9d(t)
     {
-
         var e = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(t);
         r = e.NormalSkillLevel || [];
         i = e.PrefectSkillLevel || [];
@@ -39,7 +34,6 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
         if (l.length !== r.length || l.length !== i.length) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "LevelUpSkillNodeIndexList长度与NormalSkillLevel或PrefectSkillLevel长度不一致");
         else
         {
-
             var a = [];
             s = [];
             o = [];
@@ -48,7 +42,6 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
             v = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
             for (let e = 0; e < l.length; e++)
             {
-
                 var u = l[e];
                 u = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(v.SkillTreeGroupId, u).Id;
                 h.push(u), n.push(u), a.push(1), s.push(r[e]), o.push(i[e])
@@ -57,16 +50,13 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
             if (e)
                 for (const _ of e)
                 {
-
                     var g = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(v.SkillTreeGroupId, _).Id;
                     n.push(g), a.push(0), s.push(1), o.push(1)
                 }
             var I = [];
             for (let e = 0; e < h.length; e++)
             {
-
                 var d = {
-
                     RoleId: t,
                     SkillNodeId: h[e],
                     IconId: h[e],
@@ -89,97 +79,78 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
     }
     GetIsRoleOwned()
     {
-
         return !1
     }
     GetIsPerfectPlan()
     {
-
         return this.him?.GetRoleSkillPlanState(this.RoleId) ?? !1
     }
     GetIsNormalPlanFinished()
     {
-
         return !1
     }
     GetIsPerfectPlanFinished()
     {
-
         return !1
     }
     GetSkillSlots()
     {
-
         return this.Y1d
     }
     GetSkillGoalUpgradeLevel()
     {
-
         return this.$1d
     }
     GetNormalDetailItems()
     {
-
         return this.E1d
     }
     GetIsNormalAllMaterialEnough()
     {
-
         return RoleDevUtils_1.RoleDevUtils.CheckAllItemsUp(this.E1d)
     }
     GetIsUnlockedPerfect()
     {
-
         return 0 < this.Q1d.length
     }
     GetPerfectGoalUpgradeLevel()
     {
-
         return this.Q1d
     }
     GetPerfectDetailItems()
     {
-
         return this.X1d
     }
     GetIsPerfectMaterialEnough()
     {
-
         return RoleDevUtils_1.RoleDevUtils.CheckAllItemsUp(this.X1d)
     }
     GetIsBreakthroughLevelLow()
     {
-
         return !1
     }
     GetIsHideMaterialList()
     {
-
         return !1
     }
     GetIsForecast()
     {
-
         return !1
     }
     GetShouldForcePerfectPlan()
     {
-
         return !1
     }
     SwitchPlan()
     {
-
         var e = this.GetIsPerfectPlan();
         this.him?.SetRoleSkillPlanState(this.RoleId, !e);
         this.oyd()
     }
     oyd()
     {
-
         for (const r of this.Y1d)
         {
-
             var e = this.$1d[r.NodeIndex];
             t = this.Q1d[r.NodeIndex];
             r.NormalTargetLevel = e;
@@ -188,7 +159,6 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
     }
     z1d(e, t, r, i)
     {
-
         return RoleDevUtils_1.RoleDevUtils.CreateSkillDetailItemsData(e, t, r, i)
     }
 }

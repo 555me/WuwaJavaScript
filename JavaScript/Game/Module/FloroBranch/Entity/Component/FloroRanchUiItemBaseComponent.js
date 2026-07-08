@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchUiItemBaseComponent = void 0;
 const FloroRanchEntityComponentBase_1 = require("./FloroRanchEntityComponentBase");
 class FloroRanchUiItemBaseComponent extends FloroRanchEntityComponentBase_1.FloroRanchEntityComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xdd = !1
     }
@@ -27,12 +24,10 @@ class FloroRanchUiItemBaseComponent extends FloroRanchEntityComponentBase_1.Flor
     {}
     OnExit()
     {
-
         this.xdd = !0
     }
     CheckIsExit()
     {
-
         return this.xdd
     }
     async MoveToTarget(n)

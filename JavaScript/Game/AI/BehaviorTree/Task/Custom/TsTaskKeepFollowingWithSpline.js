@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../../Core/Common/Log");
@@ -11,10 +10,8 @@ KeepFollowingMoveLogic_1 = require("../../../../NewWorld/Character/Common/Compon
 TsTaskAbortImmediatelyBase_1 = require("../TsTaskAbortImmediatelyBase");
 class TsTaskKeepFollowingWithSpline extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DataAssetPath = void 0;
         this.SplinePbdataId = 0;
@@ -30,7 +27,6 @@ class TsTaskKeepFollowingWithSpline extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsDataAssetPath = "";
@@ -42,12 +38,10 @@ class TsTaskKeepFollowingWithSpline extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsDataAssetPath = this.DataAssetPath?.ToAssetPathName() ?? ""; this.TsSplinePbdataId = this.SplinePbdataId; this.TsEnterRange = this.EnterRange; this.TsExitRange = this.ExitRange)
     }
     ReceiveExecuteAI(t, e)
     {
-
         this.InitTsVariables();
         var i, s;
         o = t.AiController;
@@ -55,7 +49,6 @@ class TsTaskKeepFollowingWithSpline extends TsTaskAbortImmediatelyBase_1.default
     }
     OnClear()
     {
-
         this.HasStarted && (this.HasStarted = !1; this.MoveComp?.MoveController?.StopKeepHoldingHands())
     }
 }

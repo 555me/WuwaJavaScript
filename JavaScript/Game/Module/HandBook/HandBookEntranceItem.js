@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandBookEntranceItem = void 0;
@@ -14,18 +13,14 @@ LguiUtil_1 = require("../Util/LguiUtil");
 HandBookController_1 = require("./HandBookController");
 class HandBookEntranceItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Bei = void 0;
         this.Lxt = () =>
         {
-
             switch (this.Bei.Id)
             {
-
                 case 0:
                     UiManager_1.UiManager.OpenView("MonsterHandBookView");
                     break;
@@ -64,7 +59,6 @@ this.Bei.Id])
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.Lxt]]
@@ -73,7 +67,6 @@ this.Lxt]]
     {}
     Refresh(e, a, r)
     {
-
         this.Bei = e;
         this.GetText(0).ShowTextNew(this.Bei.Name);
         this.SetTextureByPath(e.Texture; this.GetTexture(1));
@@ -82,13 +75,11 @@ this.Lxt]]
     }
     RefreshRedDot()
     {
-
         var e, a;
         this.Bei && (e = ModelManager_1.ModelManager.HandBookModel.IsShowRedDot(this.Bei.Id); a = this.GetItem(4)) && a.SetUIActive(e)
     }
     RefreshCollectProgress()
     {
-
         var e = HandBookController_1.HandBookController.GetCollectProgress(this.Bei.Id);
         3 === this.Bei.Id ? this.GetText(5)?.SetText(e[0].toString()) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "CollectProgress", e[0], e[1])
     }

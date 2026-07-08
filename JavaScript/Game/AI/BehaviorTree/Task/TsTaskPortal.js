@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -13,10 +12,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskPortal extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Distance = 0;
         this.EffectDieTime = -0;
@@ -39,7 +36,6 @@ class TsTaskPortal extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.EffectId = 0;
         this.FollowPoint = void 0;
@@ -54,27 +50,23 @@ class TsTaskPortal extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsEffectDieTime = this.EffectDieTime; this.TsEffectBornTime = this.EffectBornTime; this.TsActiveModel = this.ActiveModel; this.TsWaitTime = this.WaitTime; this.TsStartMaterialControllerData = this.StartMaterialControllerData; this.TsEndMaterialControllerData = this.EndMaterialControllerData; this.TsFollowPointName = this.FollowPointName)
     }
     ReceiveExecuteAI(t, i)
     {
-
         this.InitTsVariables(), t.AiController ? this.TsActiveModel || this.FinishExecute(!1) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()])
     }
     ReceiveTickAI(i, t, s)
     {
-
         i = i.AiController;
         if (i)
         {
-
             var e = i.CharActorComp;
             this.FollowPoint = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(i.CharAiDesignComp.Entity.Id; this.TsFollowPointName);
             let t = Vector_1.Vector.ZeroVectorDouble;
             this.FollowPoint && (t = new UE.VectorDouble(this.FollowPoint.X; this.FollowPoint.Y; this.FollowPoint.Z));
-            this.TsActiveModel ? this.TsWaitTime <= Time_1.Time.WorldTime && (e.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.EffectId), e.Actor.CharRenderingComponent.AddMaterialControllerData(this.TsStartMaterialControllerData); this.TsActiveModel = !1; i = UE.KismetMathLibrary.D_ProjectPointOnToPlane(e.ActorLocation, t, new UE.VectorDouble(0, 0, 1)); i = UE.KismetMathLibrary.D_FindLookAtRotation(i, t); e.SetActorLocationAndRotation(t, i, "行为树节点.巡逻", !0); this.TsWaitTime = this.TsEffectBornTime + Time_1.Time.WorldTime) : this.TsWaitTime <= Time_1.Time.WorldTime && t && t !== Vector_1.Vector.ZeroVectorDouble && (this.TsActiveModel = !0; this.EffectId = e.Actor.CharRenderingComponent.AddMaterialControllerData(this.TsEndMaterialControllerData); this.TsWaitTime = this.TsEffectDieTime + Time_1.Time.WorldTime)
+            this.TsActiveModel ? this.TsWaitTime <= Time_1.Time.WorldTime && (e.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.EffectId), e.Actor.CharRenderingComponent.AddMaterialControllerData(this.TsStartMaterialControllerData); this.TsActiveModel = !1; i = UE.KismetMathLibrary.D_ProjectPointOnToPlane(e.ActorLocation, t, new UE.VectorDouble(0, 0, 1)); i = UE.KismetMathLibrary.D_FindLookAtRotation(i, t); e.SetActorLocationAndRotation(t, i, "行为树节点.传送", !0); this.TsWaitTime = this.TsEffectBornTime + Time_1.Time.WorldTime) : this.TsWaitTime <= Time_1.Time.WorldTime && t && t !== Vector_1.Vector.ZeroVectorDouble && (this.TsActiveModel = !0; this.EffectId = e.Actor.CharRenderingComponent.AddMaterialControllerData(this.TsEndMaterialControllerData); this.TsWaitTime = this.TsEffectDieTime + Time_1.Time.WorldTime)
         }
         else this.FinishExecute(!1)
     }

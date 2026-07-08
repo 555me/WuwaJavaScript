@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HotPatchKuroTdm = void 0;
@@ -14,22 +13,17 @@ GLOBALROUTORADDRESS = "https://sg.tdatamaster.com:8013/tdm/v1/route";
 ROUTORADDRESS = "https://hc.tdm.qq.com:8013/tdm/v2/route";
 class HotPatchKuroTdm
 {
-
     static IfCanUseTdm()
     {
-
         return !!UE.KuroStaticLibrary.IsModuleLoaded("KuroTDM")
     }
     static Init()
     {
-
         if (this.IfCanUseTdm())
         {
-
             var r = "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea");
             if (!r && UE.KuroLauncherLibrary.IsFirstIntoLauncher())
             {
-
                 Platform_1.Platform.IsIOSPlatform() && UE.TDMStaticLibrary.RegisterLifeCycle();
                 let e = "kuro";
                 HotPatchKuroSdk_1.HotPatchKuroSdk.CanUseSdk() && (e = UE.KuroSDKManager.GetPackageId());

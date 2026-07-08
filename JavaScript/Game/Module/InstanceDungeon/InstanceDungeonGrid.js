@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonGrid = void 0;
@@ -15,17 +14,14 @@ UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../Util/LguiUtil");
 class InstanceDungeonGrid extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, i)
     {
-
         super();
         this.NUe = 0;
         this.s1i = e =>
         {};
         this.kqe = e =>
         {
-
             1 === e && this.s1i(this.NUe)
         };
         this.NUe = e;
@@ -33,24 +29,20 @@ class InstanceDungeonGrid extends UiPanelBase_1.UiPanelBase
     }
     get ClickCallback()
     {
-
         return this.s1i
     }
     set ClickCallback(e)
     {
-
         this.s1i = e
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIExtendToggle], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.kqe]]
     }
     OnStart()
     {
-
         this.GetItem(4).SetUIActive(!1);
         var e = this.GetText(1);
         i = this.GetItem(10);
@@ -60,7 +52,6 @@ this.kqe]]
     {}
     ShowTitle(e)
     {
-
         this.GetItem(4).SetUIActive(!0);
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTitleConfig(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.CommonText);
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.NUe).EnterControlId;
@@ -73,22 +64,18 @@ this.kqe]]
     }
     SetSelected(e; i = !1)
     {
-
         i ? this.GetExtendToggle(2).SetToggleStateForce(e ? 1 : 0, !1, !0) : this.GetExtendToggle(2).SetToggleState(e ? 1 : 0, !1)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, e)
     }
     Refresh()
     {
-
         this.UpdateView(this.NUe)
     }
     UpdateView(e)
     {
-
         var i;
         e ? (this.GetText(0).ShowTextNew(ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).MapName); i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "InstanceDungeonRecommendLevel", i); this.GetItem(3).SetUIActive(!ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "副本格子视图刷新失败，instanceId非法")
     }

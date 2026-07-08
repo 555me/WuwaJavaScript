@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbControlPointEventConfig = void 0;
@@ -9,10 +8,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
 FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbControlPointEventConfig
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Afh = !1;
         this.V_i = 0;
@@ -27,21 +24,17 @@ class FbControlPointEventConfig
     }
     static Create(t)
     {
-
         if (t) return new FbControlPointEventConfig(t)
     }
     get Index()
     {
-
         return this.Afh || (this.Afh = !0; this.V_i = this.FbDataInternal.index());
         this.V_i
     }
     get LeftInEventActions()
     {
-
         if (!this.gHh)
         {
-
             this.gHh = !0;
             this.fHh = new Array;
             var i = this.FbDataInternal.leftInEventActionsLength();
@@ -49,7 +42,6 @@ class FbControlPointEventConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var n = this.FbDataInternal.leftInEventActions(t, new fb_action_1.ActionInfo);
                     this.fHh.push(FbActionInfo_1.FbActionInfo.Create(n))
                 }
@@ -58,10 +50,8 @@ class FbControlPointEventConfig
     }
     get LeftOutEventActions()
     {
-
         if (!this.pHh)
         {
-
             this.pHh = !0;
             this.vHh = new Array;
             var i = this.FbDataInternal.leftOutEventActionsLength();
@@ -69,7 +59,6 @@ class FbControlPointEventConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var n = this.FbDataInternal.leftOutEventActions(t, new fb_action_1.ActionInfo);
                     this.vHh.push(FbActionInfo_1.FbActionInfo.Create(n))
                 }
@@ -78,10 +67,8 @@ class FbControlPointEventConfig
     }
     get RightInEventActions()
     {
-
         if (!this.yHh)
         {
-
             this.yHh = !0;
             this.SHh = new Array;
             var i = this.FbDataInternal.rightInEventActionsLength();
@@ -89,7 +76,6 @@ class FbControlPointEventConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var n = this.FbDataInternal.rightInEventActions(t, new fb_action_1.ActionInfo);
                     this.SHh.push(FbActionInfo_1.FbActionInfo.Create(n))
                 }
@@ -98,10 +84,8 @@ class FbControlPointEventConfig
     }
     get RightOutEventActions()
     {
-
         if (!this.MHh)
         {
-
             this.MHh = !0;
             this.EHh = new Array;
             var i = this.FbDataInternal.rightOutEventActionsLength();
@@ -109,7 +93,6 @@ class FbControlPointEventConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var n = this.FbDataInternal.rightOutEventActions(t, new fb_action_1.ActionInfo);
                     this.EHh.push(FbActionInfo_1.FbActionInfo.Create(n))
                 }

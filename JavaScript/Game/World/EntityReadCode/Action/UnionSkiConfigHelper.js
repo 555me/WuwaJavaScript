@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSkiConfigHelper = void 0;
@@ -11,13 +10,10 @@ FbCloseSkiConfig_1 = require("./FbCloseSkiConfig");
 FbOpenSkiConfig_1 = require("./FbOpenSkiConfig");
 class UnionSkiConfigHelper
 {
-
     static GetUnionSkiConfigObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionSkiConfig.AccelerateSkiConfig:
                 return new fb_action_1.AccelerateSkiConfig;
             case fb_action_1.UnionSkiConfig.CloseSkiConfig:
@@ -30,10 +26,8 @@ class UnionSkiConfigHelper
     }
     static ReadUnionSkiConfig(e, i)
     {
-
         if (void 0 !== i) switch (e)
         {
-
             case fb_action_1.UnionSkiConfig.AccelerateSkiConfig:
                 return FbAccelerateSkiConfig_1.FbAccelerateSkiConfig.Create(i);
             case fb_action_1.UnionSkiConfig.CloseSkiConfig:

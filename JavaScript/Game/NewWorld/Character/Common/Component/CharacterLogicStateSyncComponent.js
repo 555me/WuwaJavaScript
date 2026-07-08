@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var o;
     h = arguments.length;
     r = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterLogicStateSyncComponent = void 0;
@@ -28,10 +26,8 @@ CombatMessageController_1 = require("../../../../Module/CombatMessage/CombatMess
 CombatLog_1 = require("../../../../Utils/CombatLog");
 let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.I5r = void 0;
@@ -43,25 +39,20 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
         this.ZiC = !1;
         this.OnSwitchControl = t =>
         {
-
             t && !this.Inited && (this.R9r(); this.Inited = !0)
         };
         this.erC = () =>
         {
-
             this.ZiC = !0
         };
         this.U9r = () =>
         {
-
             if (this.Hte.IsMoveAutonomousProxy)
             {
-
                 var t;
                 i = this.I5r;
                 if (i)
                 {
-
                     let e = !1;
                     this.L9r[0] = i.PositionState;
                     this.L9r[1] = i.MoveState;
@@ -71,7 +62,6 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
                         ++t)
                         if (this.L9r[t] !== this.D9r[t])
                         {
-
                             e = !0;
                             break
                         }(e || this.ZiC) && (this.ZiC = !1, (t = Protocol_1.Aki.Protocol.ue_.create()).rWn = Protocol_1.Aki.Protocol.Eys.create(); this.Xjt && (t.xx_ = MathUtils_1.MathUtils.NumberToLong(this.utc())); this.D9r[0] = t.rWn.LWn = i.PositionState; this.D9r[1] = t.rWn.DWn = i.MoveState; this.D9r[2] = t.rWn.AWn = i.DirectionState; this.D9r[3] = t.rWn.UWn = i.PositionSubState, CombatMessage_1.CombatNet.Send(27717; this.Entity, t))
@@ -81,15 +71,13 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
     }
     OnStart()
     {
-
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.I5r = this.Entity.CheckGetComponent(188);
+        this.I5r = this.Entity.CheckGetComponent(190);
         this.Xjt = this.Entity.GetComponent(0).IsRole(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl; this.OnSwitchControl);
         this.Xjt && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp; this.erC), !0
     }
     OnActivate()
     {
-
         CombatMessageController_1.CombatMessageController.RegisterAfterTick(this; this.U9r);
         var t = this.Entity.GetComponent(0);
         this.T9r = t.ComponentDataMap.get("Eys")?.Eys;
@@ -103,12 +91,10 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl; this.OnSwitchControl), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp; this.erC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp; this.erC), CombatMessageController_1.CombatMessageController.UnregisterAfterTick(this), !0
     }
     R9r()
     {
-
         var t = Protocol_1.Aki.Protocol.ce_.create();
         this.Xjt && (t.xx_ = MathUtils_1.MathUtils.NumberToLong(this.utc()));
         t.RWn = Protocol_1.Aki.Protocol.Eys.create();
@@ -119,7 +105,6 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
     }
     A9r(t)
     {
-
         this.P9r(0, t.LWn);
         this.P9r(1, t.DWn);
         this.P9r(2, t.AWn);
@@ -128,10 +113,8 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
     }
     P9r(t, e)
     {
-
         switch (t)
         {
-
             case 0:
                 this.I5r.SetPositionStateHandle(e);
                 break;
@@ -147,27 +130,23 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
     }
     static LogicStateInitNotify(t, e)
     {
-
-        (t?.GetComponent(71))?.A9r(e.RWn)
+        (t?.GetComponent(72))?.A9r(e.RWn)
     }
     utc()
     {
-
         var t = this.Hte?.CreatureData?.GetPlayerId() ?? 0;
         return ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(t)?.GetCurrentGroup()?.GetCurrentRole()?.CreatureDataId ?? 0
     }
     static SwitchLogicStateNotify(t, e)
     {
-
-        (t?.GetComponent(3))?.IsMoveAutonomousProxy || (t = t?.GetComponent(71)) && e.rWn && (this.TId(t, 0, e.rWn.LWn); this.TId(t, 1, e.rWn.DWn); this.TId(t, 2, e.rWn.AWn); this.TId(t, 3, e.rWn.UWn))
+        (t?.GetComponent(3))?.IsMoveAutonomousProxy || (t = t?.GetComponent(72)) && e.rWn && (this.TId(t, 0, e.rWn.LWn); this.TId(t, 1, e.rWn.DWn); this.TId(t, 2, e.rWn.AWn); this.TId(t, 3, e.rWn.UWn))
     }
     static TId(t, e, i)
     {
-
         0 !== i && t.P9r(e; 127 === i ? 0 : i)
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("qFn", !0)], CharacterLogicStateSyncComponent, "LogicStateInitNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("GFn", !0)], CharacterLogicStateSyncComponent, "SwitchLogicStateNotify", null);
-CharacterLogicStateSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(71)], CharacterLogicStateSyncComponent);
+CharacterLogicStateSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(72)], CharacterLogicStateSyncComponent);
 exports.CharacterLogicStateSyncComponent = CharacterLogicStateSyncComponent;
 //# sourceMappingURL=CharacterLogicStateSyncComponent.js.map

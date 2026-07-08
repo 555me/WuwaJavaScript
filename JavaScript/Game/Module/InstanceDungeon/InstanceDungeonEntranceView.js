@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonEntranceView = void 0;
@@ -45,10 +44,8 @@ BaseInstanceDungeonViewModel_1 = require("./InstanceDungeonViewModel/BaseInstanc
 MATCHING_ITEM_OFFSET = -98;
 class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NUe = 0;
         this.ili = 0;
@@ -74,23 +71,19 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         this.HLn = void 0;
         this.Ili = () =>
         {
-
             PowerController_1.PowerController.OpenPowerView()
         };
         this.kUc = () =>
         {
-
             HelpController_1.HelpController.OpenHelpById(InstanceDungeonDefine_1.DUNGEON_ARCHIVE_HELP_ID)
         };
         this.Lli = (e, t, n) =>
         {
-
             var i = new InstanceDetectItem_1.InstanceDetectItem;
             return i.OpenParam = this.HLn, i.BindClickInstanceCallback(this.Dli), i.BindClickSeriesCallback(this.Rli), i.BindCanExecuteChange(this.Lke), i.BindCanShowRedDot(this.c_l), i.BindIconRightPathGetter(InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.GetIconRightPathGetter), i
         };
         this.Rli = (e, t, n) =>
         {
-
             this.lli && this.lli !== t && this.lli.SetToggleState(0, !0);
             this.lli = t;
             this.ili = n ? e : -1;
@@ -101,24 +94,20 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Cai = () =>
         {
-
             var e = (this.dli - 1) / (this.HLn.InstanceByTitleMap.size + (this.sli.get(this.ili) ?? 0));
             this.GetUIDynScrollViewComponent(0).SetScrollProgress(e);
             this.Cli?.UnBindLateUpdate()
         };
         this.Dli = (e, t; n = void 0) =>
         {
-
             var i = new UiAsyncTask_1.UiAsyncTask("InstanceDungeonEntranceView.RefreshInstance", async () =>
             {
-
                 await this.G9_(e, t, n)
             });
             this.RunAsyncTask(i)
         };
         this.G9_ = async (e, t; n = void 0) =>
         {
-
             this.NUe = e, n && n.IsOnlyOneGrid && n.InstanceSeriesTitle && (this.ili = n.InstanceSeriesTitle), n && (this.uli && (this.uli.IsSelect = !1); this.uli = n; this.uli.IsSelect = !0; this.ili !== n.InstanceSeriesTitle) && (this.ili = n.InstanceSeriesTitle);
             ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = this.NUe;
             this.OUc(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId);
@@ -130,10 +119,8 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         this.Lke = e => this.NUe !== e;
         this.c_l = e =>
         {
-
             if (21 === this.Kli?.InstSubType)
             {
-
                 var t = this.HLn.InstanceByTitleMap.get(e);
                 if (t)
                     for (const n of t)
@@ -144,38 +131,31 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         };
         this.xli = () =>
         {
-
             UiManager_1.UiManager.IsViewOpen("PowerView") && UiManager_1.UiManager.CloseView("PowerView");
             this.UiViewSequence.CloseSequenceName = "Close01";
             this.CloseMe()
         };
         this.Bli = () =>
         {
-
             this.UiViewSequence.StopSequenceByKey("Popup");
             this.UiViewSequence.PlaySequencePurely("Popup", !1, !0)
         };
         this.Oli = e =>
         {
-
             var t = new UiAsyncTask_1.UiAsyncTask("InstanceDungeonEntranceView.RefreshInstance", async () =>
             {
-
                 await this.N9_(e)
             });
             this.RunAsyncTask(t)
         };
         this.N9_ = async e =>
         {
-
             "PowerView" === e ? this.Bli() : "ActivityRewardPopUpView" === e && await this.V9_()
         };
         this.$Ye = () =>
         {
-
             switch (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState())
             {
-
                 case 2:
                     this.Pth?.PlayAnimation("Finish"), UiManager_1.UiManager.OpenView("OnlineInstanceMatchTips");
                     break;
@@ -195,7 +175,6 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         };
         this.YYe = () =>
         {
-
             this.Fli(!0);
             this.Pth?.PlayAnimation("Start");
             this.Pth?.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState());
@@ -204,33 +183,27 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         };
         this.dtt = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(this.HLn.EntranceId).HelpButtonId;
             HelpController_1.HelpController.OpenHelpById(e)
         };
         this.wli = () =>
         {
-
             var e = this.NUe;
             if (e)
                 if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceCanChallenge(e))
                     if (RoleController_1.RoleController.IsInRoleTrial() && !ControllerHolder_1.ControllerHolder.InstanceDungeonController.CanTrialRoleEnterDungeon(this.HLn.EntranceId, e)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit");
                     else
                     {
-
                         if (ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(e) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip"); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsDungeonArchiveActivate(e))
                             if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.HasDungeonArchive(e)) return (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(281)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
                             {
-
                                 ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !0;
                                 this.UUc()
                             }), e.FunctionMap.set(1, () =>
                             {
-
                                 this.UUc()
                             }), e.FunctionMap.set(-1, () =>
                             {
-
                                 ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
                             }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e);
                         this.UUc()
@@ -240,53 +213,43 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
         };
         this.bli = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(this.NUe), ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize() <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.NUe, !1) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(326)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
             {
-
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.NUe, !0)
             }), e.FunctionMap.set(1, () =>
             {
-
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(this.NUe, !1)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 5, "非联机下无法进行组队挑战，请联系程序查BUG")
         };
         this.qli = () =>
         {
-
             var e;
             OnlineController_1.OnlineController.ShowTipsWhenOnlineDisabled() && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceCanChallenge(this.NUe) ? RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : ModelManager_1.ModelManager.FunctionModel.IsOpen(10021) ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(this.NUe) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !0; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1; this.Pth.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), !ModelManager_1.ModelManager.GameModeModel.IsMulti || (e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize()) <= 1 ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.NUe) : e < ModelManager_1.ModelManager.OnlineModel.TeamMaxSize ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(327)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
             {
-
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.NUe, !0)
             }), e.FunctionMap.set(1, () =>
             {
-
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchRequest(this.NUe)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CanNotMatching")) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("IsNotOpenOnline") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonLackChallengeTimes"))
         };
         this.RMt = e =>
         {
-
             ModelManager_1.ModelManager.InstanceDungeonModel.HidePowerLackConfirmBox = e
         }
     }
     get Kli()
     {
-
         return this.NUe ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.NUe) : void 0
     }
     OnRegisterComponent()
     {
-
         this.HLn = this.OpenParam || new BaseInstanceDungeonViewModel_1.BaseInstanceDungeonViewModel;
         this.HLn.RegisterView(this);
         this.ComponentRegisterInfos = [[0, ue_1.UIDynScrollViewComponent], [1, ue_1.UIItem], [3, ue_1.UITexture], [2, ue_1.UIItem], [4, ue_1.UIItem], [5, ue_1.UIItem], [6, ue_1.UIItem], [7, ue_1.UIItem], [8, ue_1.UIItem], [9, ue_1.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.HLn.EntranceId = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId;
         var e = [];
         this.wth = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(6)), await this.wth.CreateCaptionStateItem(this.kUc);
@@ -313,43 +276,35 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
     }
     OnStart()
     {
-
         this.GetTexture(3)?.SetUIActive(!1);
         this.sli = new Map;
         this.nyi()
     }
     OnTick(e)
     {
-
         this.Xai && this.HLn.TimerRefreshFunction(e)
     }
     OnBeforeShow()
     {
-
         this.SHe()
     }
     OnAfterShow()
     {
-
         this.Pth.BindOnClickBtnCancelMatching(() =>
         {
-
             InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.CancelMatchRequest()
         });
         this.Pth.BindOnAfterCloseAnimation(e =>
         {
-
             "Close" === e && this.Fli(!1)
         }), !this.HLn.InstanceIdList || this.HLn.InstanceIdList.length <= 0 ? this.GetItem(2).SetUIActive(!1) : 1 === ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState() && (this.Fli(!0); this.Pth?.PlayAnimation("Start"); this.Pth.StartTimer())
     }
     OnBeforeHide()
     {
-
         this.HLn.OnBeforeHide()
     }
     OnBeforeDestroy()
     {
-
         1 === ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState() && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("MatchingBackground"), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity();
         this.HLn.OnBeforeDestroy();
         this.Pth = void 0;
@@ -361,33 +316,31 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.Oli), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchingChange; this.$Ye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchingBegin; this.YYe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.Oli), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchingChange; this.$Ye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchingBegin; this.YYe)
     }
     nyi()
     {
-
-        var e = this.HLn.GetDefaultSelectData();
-        e && (this.ili = e.SeriesId; this.NUe = e.InstanceId)
+        var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId;
+        if (0 < e)
+            for (var [t, n] of this.HLn.InstanceByTitleMap)
+                if (n.includes(e)) return this.ili = t, void(this.NUe = e);
+        var i = this.HLn.GetDefaultSelectData();
+        i && (this.ili = i.SeriesId; this.NUe = i.InstanceId)
     }
     SHe()
     {
-
         var e = new UiAsyncTask_1.UiAsyncTask("InstanceDungeonEntranceView.RefreshInstance", async () =>
         {
-
             await this.j9_()
         });
         this.RunAsyncTask(e)
     }
     async j9_()
     {
-
         var e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(this.HLn.EntranceId);
         this.wth.SetTitleByTextIdAndArgNew(e.Name), e.TitleSprite ? (this.wth.SetTitleIconVisible(!0); this.wth.SetTitleIcon(e.TitleSprite)) : this.wth.SetTitleIconVisible(!1);
         this.wth.SetCloseCallBack(this.xli);
@@ -398,33 +351,27 @@ class InstanceDungeonEntranceView extends UiTickViewBase_1.UiTickViewBase
     }
     RefreshMowingInstance()
     {
-
         var e = new UiAsyncTask_1.UiAsyncTask("InstanceDungeonEntranceView.RefreshInstance", async () =>
         {
-
             await this.q9_()
         });
         this.RunAsyncTask(e)
     }
     async q9_()
     {
-
         var e = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();
         e && (e = e.GetActivityLevelCountdownText(this.NUe); this.xth.SetLockText(e), StringUtils_1.StringUtils.IsEmpty(e)) && (this.Xai = !1, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityMowing_Newlevel")), await this.F9_())
     }
     RefreshTowerDefenseInstance()
     {
-
         var e = new UiAsyncTask_1.UiAsyncTask("InstanceDungeonEntranceView.RefreshInstance", async () =>
         {
-
             await this.O9_()
         });
         this.RunAsyncTask(e)
     }
     async O9_()
     {
-
         TowerDefenceController_1.TowerDefenseController.CheckIsInstanceUnlock(this.NUe) && (this.Xai = !1, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityMowing_Newlevel")), await Promise.all([this.F9_();
 this.V9_()]); this.Qli());
         var e = TowerDefenceController_1.TowerDefenseController.BuildInstanceCountDownText(this.NUe) ?? "";
@@ -432,10 +379,8 @@ this.V9_()]); this.Qli());
     }
     RefreshSolarSpeedInstance(e; t = !1)
     {
-
         if (t || (this._lh -= e, !(0 < this._lh)))
         {
-
             if (this.Cli)
                 for (let e = 0; e < this.Cli.GetScrollItemCount(); e++)(this.Cli?.GetScrollItemFromIndex(e))?.UpdateSelf();
             this.Gth();
@@ -444,20 +389,17 @@ this.V9_()]); this.Qli());
     }
     OUc(e)
     {
-
         var t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsDungeonArchiveActivate(e);
         this.wth.SetCaptionStateActive(t);
         this.wth.SetCaptionChangeColor(!1), t && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.HasDungeonArchive(e) ? (this.wth.SetCaptionStateTip("instance_HaveRecord"); this.wth.SetCaptionChangeColor(!0)) : ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsDungeonSupportAndWithoutArchive(e) && this.wth.SetCaptionStateTip("instance_Record_leave"))
     }
     Qli()
     {
-
         var e = this.Uli();
         this.Cli.RefreshByData(e);
         this.GetItem(2).SetUIActive(!0);
         this.Cli.BindLateUpdate(() =>
         {
-
             var e = this.Cli.GetScrollItemCount();
             this.dli + 1 < e || (e = this.HLn.InstanceByTitleMap?.size ?? 0; this.dli >= e && (this.dli = e - 1); this.Cli.ScrollToItemIndex(this.dli));
             this.Cli.UnBindLateUpdate()
@@ -465,41 +407,33 @@ this.V9_()]); this.Qli());
     }
     async V9_()
     {
-
         await Promise.all([this.H9_();
 this.$9_();
 this.lX_()])
     }
     async $9_()
     {
-
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsSpecificInstanceDungeonBySubType(21);
         21 === this.Kli?.InstSubType && e ? (this.bth || (this.bth = new InstanceDungeonTowerDefensePanelItem_1.InstanceDungeonTowerDefensePanelItem, await this.bth.CreateThenShowByResourceIdAsync("UiItem_InstanceDungeon_TowerDefensePanel"; this.GetItem(8))); this.bth.SetActive(!0); this.bth.RefreshItem()) : this.bth?.SetActive(!1)
     }
     async lX_()
     {
-
         28 === this.Kli?.InstSubType ? (this.hX_ || (this.hX_ = new InstanceDungeonSolarSpeedPanelItem_1.InstanceDungeonSolarSpeedPanelItem, await this.hX_.CreateThenShowByResourceIdAsync("UiItem_InstanceDungeon_TowerDefensePanel"; this.GetItem(8))); this.hX_?.SetUiActive(!0); this.hX_?.RefreshItem()) : this.hX_?.SetUiActive(!1)
     }
     async H9_()
     {
-
         var e;
         22 === this.Kli?.InstSubType ? (e = {
-
             ScoreItemActive: e = !ModelManager_1.ModelManager.MowingRiskModel.GetRiskHarvestInstConfigByInstanceId(this.NUe).Accumulate,
             ScoreText: e ? ModelManager_1.ModelManager.MowingRiskModel.BuildInstanceTotalScore() : void 0,
             LeftBtnClickCallBack: function ()
             {
-
                 UiManager_1.UiManager.OpenView("MowingBuffView", 0)
             },
             RightBtnClickCallBack: function ()
             {
-
                 UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager.MowingRiskModel.BuildActivityRewardViewData(), (e, t) =>
                 {
-
                     e && UiManager_1.UiManager.IsViewOpen("InstanceDungeonEntranceView") && UiManager_1.UiManager.GetViewByName("InstanceDungeonEntranceView")?.AddChildViewById(t)
                 })
             }
@@ -507,13 +441,11 @@ this.lX_()])
     }
     BUc()
     {
-
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId;
         ControllerHolder_1.ControllerHolder.InstanceDungeonController.CheckAndShowDungeonArchiveExpireTips(e)
     }
     async F9_()
     {
-
         await Promise.all([this.W9_();
 this.Fth()]);
         this.Hth();
@@ -522,45 +454,37 @@ this.Fth()]);
     }
     async Fth()
     {
-
         var e = this.Kli;
         e && (await this.SetTextureAsync(e.BannerPath; this.GetTexture(3)); this.GetTexture(3)?.SetUIActive(!0))
     }
     async W9_()
     {
-
         await this.xth.RefreshItem(this.NUe)
     }
     Hth()
     {
-
         this.Bth.RefreshItem(this.NUe)
     }
     Gth()
     {
-
         this.xth.UpdateInstanceDungeonLockItemAndCostItem()
     }
     K9_()
     {
-
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstancePowerCost(this.NUe);
         !e || e <= 0 ? (this.NXs.SetActive(!1); this.fea.SetActive(!1)) : (this.NXs.SetActive(!0); this.fea.SetActive(!0))
     }
     Fli(e)
     {
-
         this.xth?.SetMatchingItemActive(e)
     }
     Vli()
     {
-
         this.Pth.SetMatchingTime(0);
         this.Pth.StartTimer()
     }
     Uli()
     {
-
         this.dli = 0;
         var e = [];
         let t = -1;
@@ -572,16 +496,13 @@ this.Fth()]);
         let o = !1;
         for ([s, r] of this.HLn.InstanceByTitleMap)
         {
-
             var h = s === this.ili;
             l = 1 === this.sli.get(s);
             this.HLn.SortInstanceArray(r);
             for (const c of r)
             {
-
                 if (t !== s && !a || t !== s && a && l)
                 {
-
                     var _ = new InstanceDungeonData_1.InstanceDetectionDynamicData;
                     if (_.InstanceSeriesTitle = s; _.InstanceGirdId = c; _.IsSelect = h; _.IsOnlyOneGrid = l; t = s, e.push(_), (o = this.ili === this.NUe && this.NUe === c ? !0 : o) || this.dli++, a && l) break
                 }!h || l || ((_ = new InstanceDungeonData_1.InstanceDetectionDynamicData).InstanceGirdId = c; _.IsSelect = c === (this.NUe ?? 0); _.IsShow = h, e.push(_); o = !!_.IsSelect || o) || this.dli++
@@ -591,7 +512,6 @@ this.Fth()]);
     }
     o1i()
     {
-
         let e = 0;
         t = 0;
         n = 0;
@@ -607,7 +527,6 @@ this.Fth()]);
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         var t = Number(e[0]) - 1;
         t = this.Cli.GetScrollItemFromIndex(t);
         if (t) return [t = t.GetExtendToggleForGuide().RootUIComp, t];
@@ -615,33 +534,27 @@ this.Fth()]);
     }
     UUc()
     {
-
         const e = this.NUe;
         t = (ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1, ModelManager_1.ModelManager.PowerModel.IsPowerWithConvertedEnough(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstancePowerCost(this.NUe)));
         var n, i;
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceLevelTooLow(this.NUe) ? ((n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(200)).FunctionMap.set(2, () =>
         {
-
             t || ModelManager_1.ModelManager.InstanceDungeonModel?.HidePowerLackConfirmBox ? (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow()) : this.Bsa()
         }), n.FunctionMap.set(1, () =>
         {
-
             this.Bli()
         }); i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetUnlockCondition(e); n.SetTextArgs(i[1].toString()), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)) : t || ModelManager_1.ModelManager.InstanceDungeonModel?.HidePowerLackConfirmBox ? (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow()) : this.Bsa()
     }
     Bsa()
     {
-
         const e = this.NUe;
         var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(35);
         t.FunctionMap.set(2, () =>
         {
-
             this.Bli();
             ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow()
         }), t.FunctionMap.set(1, () =>
         {
-
             this.Bli()
         });
         t.HasToggle = !0;
@@ -650,7 +563,6 @@ this.Fth()]);
     }
     GetRewardPanelItem()
     {
-
         return this.GetItem(8)
     }
 }

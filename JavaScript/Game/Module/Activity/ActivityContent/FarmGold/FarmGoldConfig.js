@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FarmGoldConfig = void 0;
@@ -16,55 +15,44 @@ FarmGoldScoreById_1 = require("../../../../../Core/Define/ConfigQuery/FarmGoldSc
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class FarmGoldConfig extends ConfigBase_1.ConfigBase
 {
-
     GetFarmGoldMarkByActivityId(r)
     {
-
         return FarmGoldMapMarkByActivityId_1.configFarmGoldMapMarkByActivityId.GetConfig(r)
     }
     GetAllFarmGoldActivity()
     {
-
         return FarmGoldActivityAll_1.configFarmGoldActivityAll.GetConfigList() ?? []
     }
     GetFarmGoldConfigByActivityIdAndInstId(r, e)
     {
-
         return FarmGoldActivityByActivityIdAndInstanceId_1.configFarmGoldActivityByActivityIdAndInstanceId.GetConfigList(r, e)[0]
     }
     GetScoreConfigById(r)
     {
-
         return FarmGoldScoreById_1.configFarmGoldScoreById.GetConfig(r)
     }
     GetScoreConfigByActivityId(r)
     {
-
         return FarmGoldScoreByActivityId_1.configFarmGoldScoreByActivityId.GetConfigList(r)
     }
     GetFarmGoldAllDifficult()
     {
-
         return FarmGoldDifficultyAll_1.configFarmGoldDifficultyAll.GetConfigList() ?? []
     }
     GetFarmGoldDifficultById(r)
     {
-
         return FarmGoldDifficultyById_1.configFarmGoldDifficultyById.GetConfig(r)
     }
     GetFarmGoldEntranceName()
     {
-
         return CommonParamById_1.configCommonParamById.GetStringConfig("FarmGoldEntranceName") ?? ""
     }
     GetFarmGoldEntranceSpritePath()
     {
-
         return CommonParamById_1.configCommonParamById.GetStringConfig("FarmGoldEntranceSpritePath") ?? ""
     }
     GetFarmGoldEntranceHelpId()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("FarmGoldEntranceHelpId") ?? 0
     }
 }

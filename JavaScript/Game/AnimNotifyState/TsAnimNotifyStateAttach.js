@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -18,10 +17,8 @@ MAX_ANIM_TIME = 9999;
 ATTACH_SOCKET_NAME = CharacterNameDefines_1.CharacterNameDefines.ROOT;
 class AttachParams
 {
-
     constructor()
     {
-
         this.AttachStartLocation = Vector_1.Vector.Create();
         this.AttachEndLocation = Vector_1.Vector.Create();
         this.AttachRotator = Rotator_1.Rotator.Create();
@@ -34,19 +31,16 @@ class AttachParams
     }
     Initialize(t, i, a)
     {
-
         this.ElpasedDuration = 0;
         this.TotalAnimDuration = a, AnimationUtils_1.AnimationUtils.GetRootLocationCurveValue(t.Entity; this.PreFrameAnimLocation), AnimationUtils_1.AnimationUtils.GetRootLocationCurveValueWithDelta(t.Entity, a; this.AnimEndLocation);
         this.UpdateAttachLocation(t, i)
     }
     UpdateAttachLocation(t, i)
     {
-
         i.Equals(this.AttachEndLocation, MathUtils_1.MathUtils.KindaSmallNumber) || (this.AttachStartLocation.DeepCopy(t.FloorLocation); this.AttachEndLocation.DeepCopy(i); this.AnimEndLocation.Subtraction(this.PreFrameAnimLocation; this.AnimDeltaLocation); this.i4a())
     }
     i4a()
     {
-
         var t = AttachParams.dHo;
         i = AttachParams.Tz;
         this.AttachEndLocation.Subtraction(this.AttachStartLocation, t);
@@ -55,7 +49,6 @@ class AttachParams
     }
     StepFrameLocationOffset(t, i)
     {
-
         this.ElpasedDuration += i;
         var i = AttachParams.dHo;
         a = AttachParams.Tz;
@@ -69,10 +62,8 @@ AttachParams.Tz = Vector_1.Vector.Create();
 AttachParams.fHo = Vector_1.Vector.Create();
 class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GameplayTag = void 0;
         this.AttachSocketName = void 0;
@@ -82,7 +73,6 @@ class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(t, i, a)
     {
-
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var e = t.CharacterActorComponent;
@@ -94,10 +84,10 @@ class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState
         if (!r?.Valid) return !1;
         var h = s.GetComponent(3);
         if (!h?.Valid) return !1;
-        if (!s.GetComponent(193)?.Valid) return !1;
-        var o = t.GetEntityNoBlueprint()?.GetComponent(193);
+        if (!s.GetComponent(195)?.Valid) return !1;
+        var o = t.GetEntityNoBlueprint()?.GetComponent(195);
         if (!o?.Valid) return !1;
-        s = s.GetComponent(76);
+        s = s.GetComponent(77);
         if (!s?.Valid) return !1;
         this.AttachSocketName = this.GetAttachSocketName();
         var c;
@@ -107,36 +97,30 @@ this.AttachSocketName]), !1)
     }
     K2_NotifyTick(t, i, a)
     {
-
         var e, s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !e.Entity.GetComponent(190)?.Valid || !(s = e.Entity.GetComponent(45))?.Valid || !s.SkillTarget?.Entity || !(s = s.SkillTarget.Entity).GetComponent(193)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttach.CacheMap.get(t)) || (t.UpdateAttachLocation(e; this.GetAttachTargetLocation(s)), e.AddActorWorldOffset(t.StepFrameLocationOffset(e, a).ToUeVector(), "TsAnimNotifyStateAttach", !1), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(e = t.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !e.Entity.GetComponent(192)?.Valid || !(s = e.Entity.GetComponent(45))?.Valid || !s.SkillTarget?.Entity || !(s = s.SkillTarget.Entity).GetComponent(195)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttach.CacheMap.get(t)) || (t.UpdateAttachLocation(e; this.GetAttachTargetLocation(s)), e.AddActorWorldOffset(t.StepFrameLocationOffset(e, a).ToUeVector(), "TsAnimNotifyStateAttach", !1), 0))
     }
     K2_NotifyEnd(t, i)
     {
-
         var a, e, s, r, h;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !(e = a.Entity.GetComponent(45))?.Valid || !e.SkillTarget?.Entity || !(e = e.SkillTarget.Entity).GetComponent(193)?.Valid || !(s = e.GetComponent(3))?.Valid || !(r = t.GetEntityNoBlueprint()?.GetComponent(193))?.Valid || !(h = TsAnimNotifyStateAttach.CacheMap.get(t)) || (i = a.Entity.GetComponent(225).CreateAnimNotifyContent(i.GetName(); this.exportIndex), h.UpdateAttachLocation(a; this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(h.StepFrameLocationOffset(a, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttach", !1), r.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), i, !0), TsAnimNotifyStateAttach.CacheMap?.delete(t), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !(e = a.Entity.GetComponent(45))?.Valid || !e.SkillTarget?.Entity || !(e = e.SkillTarget.Entity).GetComponent(195)?.Valid || !(s = e.GetComponent(3))?.Valid || !(r = t.GetEntityNoBlueprint()?.GetComponent(195))?.Valid || !(h = TsAnimNotifyStateAttach.CacheMap.get(t)) || (i = a.Entity.GetComponent(227).CreateAnimNotifyContent(i.GetName(); this.exportIndex), h.UpdateAttachLocation(a; this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(h.StepFrameLocationOffset(a, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttach", !1), r.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e), i, !0), TsAnimNotifyStateAttach.CacheMap?.delete(t), 0))
     }
     GetAttachSocketName()
     {
-
         return !this.AttachSocketName || StringUtils_1.StringUtils.IsNothing(this.AttachSocketName.toString()) ? ATTACH_SOCKET_NAME : this.AttachSocketName
     }
     GetAttachTargetLocation(t)
     {
-
         return TsAnimNotifyStateAttach.TmpVector1.FromUeVector(this.AttachSocketOffset), TsAnimNotifyStateAttach.TmpVector2.DeepCopy(t.GetSocketLocation(this.AttachSocketName)), TsAnimNotifyStateAttach.TmpVector2.AdditionEqual(TsAnimNotifyStateAttach.TmpVector1), TsAnimNotifyStateAttach.TmpVector2
     }
     GetNotifyName()
     {
-
         return "绑定到目标身上"
     }
     static Initialize()
     {
-
         TsAnimNotifyStateAttach.IsInit || (TsAnimNotifyStateAttach.CacheMap = new Map; TsAnimNotifyStateAttach.IsInit = !0)
     }
 }

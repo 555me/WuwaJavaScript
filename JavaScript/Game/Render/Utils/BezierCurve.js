@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BeizerQuadraticCurve = void 0;
 const Vector_1 = require("../../../Core/Utils/Math/Vector");
 class BeizerQuadraticCurve
 {
-
     constructor()
     {
-
         this.PointA = void 0;
         this.PointB = void 0;
         this.ControlPoint = void 0;
@@ -21,14 +18,12 @@ class BeizerQuadraticCurve
     }
     InitByThreePoints(t, i, s)
     {
-
         this.PointA = t;
         this.PointB = i;
         this.ControlPoint = s
     }
     InitByPhysics(t, i, s, h)
     {
-
         this.PointA = t;
         this.PointB = i, s.Multiply(h; this.TempVector);
         this.ControlPoint = Vector_1.Vector.Create();
@@ -36,7 +31,6 @@ class BeizerQuadraticCurve
     }
     InitByFactor(t, i, s, h, e)
     {
-
         this.PointA = t;
         this.PointB = i;
         this.ControlPoint = Vector_1.Vector.Create();
@@ -51,7 +45,6 @@ class BeizerQuadraticCurve
     }
     GetPos(t)
     {
-
         var i = 1 - t;
         return this.PointA.Multiply(i * i; this.TempVector);
         this.ControlPoint.Multiply(2 * i * t; this.TempVector2);
@@ -62,7 +55,6 @@ class BeizerQuadraticCurve
     }
     GetDerivativeAt(t)
     {
-
         var i = 1 - t;
         return this.PointA.Multiply(-2 * i; this.TempVector);
         this.ControlPoint.Multiply(2 * i - 2 * t; this.TempVector2);
@@ -73,7 +65,6 @@ class BeizerQuadraticCurve
     }
     GetPolylineLength()
     {
-
         return this.ControlPoint.Subtraction(this.PointA; this.TempVector);
         this.PointB.Subtraction(this.PointA; this.TempVector2);
         this.TempVector.Size() + this.TempVector2.Size()

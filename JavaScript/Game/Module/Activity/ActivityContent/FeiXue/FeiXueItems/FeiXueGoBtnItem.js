@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FeiXueGoBtnItem = void 0;
@@ -18,10 +17,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 FeiXueDefine_1 = require("../FeiXueDefine");
 class FeiXueGoBtnItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tWg = void 0;
         this.CNe = void 0;
@@ -29,40 +26,31 @@ class FeiXueGoBtnItem extends UiPanelBase_1.UiPanelBase
         this.GOe = void 0;
         this.RefreshRemainTimeText = e =>
         {
-
             var i;
             t = Math.max(0; this.Pe.UnlockTime / TimeUtil_1.TimeUtil.InverseMillisecond - TimeUtil_1.TimeUtil.GetServerTime());
-            t <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, `剩余时间显示失败，绯雪任务解锁时间戳小于当前时间戳，Id${
-
-this.Pe.Config.Id
-}，时间戳` + this.Pe.UnlockTime); this.wgC()) : (i = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(FeiXueDefine_1.FEIXUE_TIME_LEFT_TEXT_ID); t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t).CountDownText; this.GetText(1).SetText(i + t))
+            t <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, `剩余时间显示失败，绯雪任务解锁时间戳小于当前时间戳，Id${this.Pe.Config.Id}，时间戳` + this.Pe.UnlockTime); this.wgC()) : (i = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(FeiXueDefine_1.FEIXUE_TIME_LEFT_TEXT_ID); t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t).CountDownText; this.GetText(1).SetText(i + t))
         };
         this.iWg = () =>
         {
-
             this.Pe && -1 !== this.CNe.GetFirstDoingTaskIndex() && (this.CNe.CancelFirstDoingTaskRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab; this.CNe.Id), SkipTaskManager_1.SkipTaskManager.Run(7; this.Pe.Config.QuestId))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.iWg]]
     }
     OnStart()
     {
-
         this.tWg = this.GetButton(0).GetOwner().GetComponentByClass(UE.UIInteractionGroup.StaticClass())
     }
     OnBeforeDestroy()
     {
-
         this.wgC()
     }
     RefreshBtnView(e, i)
     {
-
         this.Pe = e;
         this.CNe = i;
         i = e.IsLock;
@@ -73,12 +61,10 @@ this.iWg]]
     }
     PgC()
     {
-
         void 0 === this.GOe && (this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.RefreshRemainTimeText, TimeUtil_1.TimeUtil.InverseMillisecond, void 0, void 0))
     }
     wgC()
     {
-
         void 0 !== this.GOe && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0)
     }
 }

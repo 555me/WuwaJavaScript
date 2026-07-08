@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: true
 });
 exports.AiPerceptionTask = void 0;
@@ -11,25 +10,20 @@ const AsyncAiPerception_1 = require("./AsyncObject/AsyncAiPerception");
 const TaskBase_1 = require("./TaskBase");
 class AiPerceptionTask extends TaskBase_1.TaskBase
 {
-
     static StartTask(message)
     {
-
         const perceptionHandle = message.AiPerceptionHandle;
         if (perceptionHandle <= 0)
         {
-
             return undefined;
         }
         if (!this._private_HasInitialized)
         {
-
             this._private_HasInitialized = true;
             JsModelManager_1.JsModelManager.HasInitialized = true;
         }
         if (!this._private_LineTrace)
         {
-
             this._private_LineTrace = UE.NewObject(UE.TraceLineElement.StaticClass());
             this._private_LineTrace.bIsSingle = true;
             this._private_LineTrace.bIgnoreSelf = true;

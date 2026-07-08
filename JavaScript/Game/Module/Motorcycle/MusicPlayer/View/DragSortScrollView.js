@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DragSortGridAbstract = exports.DragSortGridData = exports.DragSortScrollView = void 0;
@@ -18,10 +17,8 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class DragSortScrollView
 {
-
     constructor(t, i; s = void 0)
     {
-
         this.cNo = void 0;
         this.HDm = 0;
         this.Ugo = void 0;
@@ -42,7 +39,6 @@ class DragSortScrollView
         this.OnItemPointerUpCallback = void 0;
         this.pGo = () =>
         {
-
             for (let t = 0; i = this.yGo.length; t < i;
                 ++t) this.yGo[t].Destroy();
             this.yGo = [];
@@ -64,35 +60,29 @@ class DragSortScrollView
         };
         this.Ga_ = () =>
         {
-
             this.Ugo && (this.Ugo.RefreshDragPosition(); this.JDm());
             this.Xqe()
         };
         this.ZDm = t =>
         {
-
             t.DragData.IsTweenMoving || (this.Ugo = t; this.cGf = t.DragData.Index; t.GetRootItem().SetHierarchyIndex(this.SGo.length))
         };
         this.eUm = t =>
         {
-
             var i, s, h;
             t === this.Ugo && ((i = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0)).Y < this.WDm && (s = this.cNo.VerticalScrollbarComp).SetValue(s.Value - MathUtils_1.MathUtils.RangeClamp(i.Y; this.WDm, 0; this.QDm; this.KDm)); s = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World).Y, i.Y > s - this.WDm && (h = this.cNo.VerticalScrollbarComp).SetValue(h.Value + MathUtils_1.MathUtils.RangeClamp(s - i.Y; this.WDm, 0; this.QDm; this.KDm)), t.RefreshDragPosition(); this.JDm())
         };
         this.tUm = t =>
         {
-
             this.Ugo && (this.SetGridIndex(this.Ugo; this.Ugo.DragData.Index); this.Ugo = void 0)
         };
         this.B6f = t =>
         {
-
             t.DragData.IsTweenMoving || ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!0);
             this.OnItemPointerDownCallback?.(t)
         };
         this.k6f = t =>
         {
-
             this.OnItemPointerUpCallback?.(t), ControllerHolder_1.ControllerHolder.UiNavigationNewController.NotifyNavigationMousePositionDragState(!1)
         };
         this.cNo = t;
@@ -104,38 +94,31 @@ class DragSortScrollView
     }
     get ContentItem()
     {
-
         return this.cNo.ContentUIItem
     }
     get ScrollWidth()
     {
-
         return this.cNo.RootUIComp.Width ?? 0
     }
     get ScrollHeight()
     {
-
         return this.cNo.RootUIComp.Height ?? 0
     }
     CalcGridOffsetY(t)
     {
-
         return -t * (this.Dui + this.HDm) - .5 * this.Dui
     }
     SetGridIndex(t, i; s = !0)
     {
-
         t.DragData && (t.DragData.Index = i, (i = t.DragData).TargetOffsetY = this.CalcGridOffsetY(t.DragData.Index), s ? i.IsTweenMoving = !0 : (t.GetRootItem().SetAnchorOffsetY(i.TargetOffsetY); i.IsTweenMoving = !1))
     }
     async RefreshByDataAsync(i; t = 0)
     {
-
         this.iUm();
         this.YDm = [];
         this.ypt = i;
         for (let t = 0; t < i.length; t++)
         {
-
             const i = new DragSortGridData;
             i.Index = t;
             i.OriginDataIndex = t;
@@ -147,20 +130,16 @@ class DragSortScrollView
     }
     IsDragging()
     {
-
         return void 0 !== this.Ugo
     }
     CancelDrag()
     {
-
         if (this.Ugo)
         {
-
             let t = !0;
             var i = this.Ugo.DragData.Index;
             if (i > this.cGf)
             {
-
                 t = !0;
                 for (const h of this.YDm) h.Index >= this.cGf && h.Index < i && (h.Index += 1);
                 h.TargetOffsetY = this.CalcGridOffsetY(h.Index);
@@ -168,7 +147,6 @@ class DragSortScrollView
             }
             else
             {
-
                 if (!(i < this.cGf)) return this.Ugo.DragData.Index = this.cGf, void this.tUm(this.Ugo);
                 t = !1;
                 for (const r of this.YDm) r.Index <= this.cGf && r.Index > i && --r.Index;
@@ -180,7 +158,6 @@ class DragSortScrollView
             this.Xqe();
             for (const e of this.SGo)
             {
-
                 var s = e.DragData;
                 s.Index <= i && t && s.Index > this.cGf ? (e.GetRootItem().SetAnchorOffsetY(this.CalcGridOffsetY(s.Index - 1)); s.IsTweenMoving = !0) : s.Index >= i && !t && s.Index < this.cGf && (e.GetRootItem().SetAnchorOffsetY(this.CalcGridOffsetY(s.Index + 1)); s.IsTweenMoving = !0)
             }
@@ -188,7 +165,6 @@ class DragSortScrollView
     }
     Xqe()
     {
-
         var t = [];
         i = Math.max(0; this.ContentItem.GetAnchorOffsetY() / (this.Dui + this.HDm) - 1);
         s = Math.min((this.ContentItem.GetAnchorOffsetY() + this.ScrollHeight) / (this.Dui + this.HDm) + 1; this.ypt.length - 1);
@@ -198,15 +174,12 @@ class DragSortScrollView
     }
     JDm()
     {
-
         if (this.Ugo && this.Ugo.DragData)
         {
-
             var t = this.Ugo.GetRootItem();
             const s = this.Ugo.DragData.Index - 1;
             if (0 <= s)
             {
-
                 var i = this.SGo.find(t => t.DragData.Index === s);
                 if (i && t.GetAnchorOffsetY() > i.DragData.TargetOffsetY - .5 * this.Dui) return --this.Ugo.DragData.Index;
                 this.Ugo.DragData.TargetOffsetY = this.CalcGridOffsetY(this.Ugo.DragData.Index), void this.SetGridIndex(i, 1 + s)
@@ -217,7 +190,6 @@ class DragSortScrollView
     }
     PGo(t)
     {
-
         this.SGo.splice(this.SGo.indexOf(t), 1);
         this.XDm.delete(t.DragData);
         t.DragData.IsTweenMoving = !1;
@@ -225,12 +197,10 @@ class DragSortScrollView
     }
     iUm()
     {
-
         for (const t of Array.from(this.SGo)) this.PGo(t)
     }
     AGo(t)
     {
-
         var i = LguiUtil_1.LguiUtil.CopyItem(this.zDm; this.ContentItem);
         s = this.a4e();
         return s.OnDragBeginCallback = this.ZDm;
@@ -241,7 +211,6 @@ class DragSortScrollView
     }
     rUm(t)
     {
-
         let i = this.yGo.pop();
         return (i = i || this.AGo(t)).SetUiActive(!0);
         i.DragData = t;
@@ -251,12 +220,10 @@ class DragSortScrollView
     }
     Tick(t)
     {
-
         var i = this.SGo;
         if (i)
             for (const e of i)
             {
-
                 var s;
                 h = e.GetRootItem();
                 r = e.DragData;
@@ -265,22 +232,18 @@ class DragSortScrollView
     }
     GetSortedData()
     {
-
         return this.YDm.sort((t, i) => t.Index - i.Index).map(t => this.ypt[t.OriginDataIndex])
     }
     HasChanged()
     {
-
         return -1 !== this.YDm.findIndex(t => t.Index !== t.OriginDataIndex)
     }
 }
 exports.DragSortScrollView = DragSortScrollView;
 class DragSortGridData
 {
-
     constructor()
     {
-
         this.OriginDataIndex = 0;
         this.Index = 0;
         this.TargetOffsetY = 0;
@@ -291,10 +254,8 @@ class DragSortGridData
 exports.DragSortGridData = DragSortGridData;
 class DragSortGridAbstract extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OnDragCallback = void 0;
         this.OnDragBeginCallback = void 0;
@@ -304,45 +265,37 @@ class DragSortGridAbstract extends GridProxyAbstract_1.GridProxyAbstract
         this.DragData = void 0;
         this.Pgt = () =>
         {
-
             this.OnDragBeginCallback?.(this)
         };
         this.Kgo = () =>
         {
-
             this.OnDragEndCallback?.(this)
         };
         this.Agt = t =>
         {
-
             this.OnDragCallback?.(this)
         };
         this.Ngo = () =>
         {
-
             this.OnPointerDownCallback?.(this)
         };
         this.GFo = () =>
         {
-
             this.OnPointerUpCallback?.(this)
         };
         this.nh1 = () =>
         {
-
             this.OnPointerUpCallback?.(this)
         }
     }
     OnStart()
     {
-
         var t = this.GetDraggableComp();
         t.OnPointerDragCallBack.Bind(this.Agt), t.OnPointerBeginDragCallBack.Bind(this.Pgt), t.OnPointerEndDragCallBack.Bind(this.Kgo), t.OnPointerDownCallBack.Bind(this.Ngo), t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerCancelCallBack.Bind(this.nh1);
         this.OnStartImplement()
     }
     RefreshDragPosition()
     {
-
         var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0);
         t = Vector2D_1.Vector2D.Create(t.X, t.Y);
         t = (t.FromUeVector2D(UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(t.ToUeVector2D(!0))), t.Y);

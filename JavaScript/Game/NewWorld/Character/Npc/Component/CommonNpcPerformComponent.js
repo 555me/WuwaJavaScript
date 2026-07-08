@@ -2,7 +2,6 @@
 var CommonNpcPerformComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var h;
     r = arguments.length;
     o = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonNpcPerformComponent = exports.DITHER_RATE_PER_SECOND = void 0;
@@ -55,10 +53,8 @@ SIGHT_OPEN_DEGREE = 80;
 exports.DITHER_RATE_PER_SECOND = .33;
 let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPerformComponent extends NpcPerformComponent_1.NpcPerformComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Mne = 0;
         this.Lo = void 0;
@@ -100,12 +96,10 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         this.bTl = void 0;
         this.rin = (t, e, i) =>
         {
-
             this.IsInPlot || this.IsBeingAttacked || this.IsBeingImpacted || 1 !== this.StateMachine.CurrentState || Global_1.Global.BaseCharacter === e && (this.nin() && 1 !== this.ActorComp?.CreatureData.GetSubEntityType() ? this.Lo.NpcHitShow && this.ain() : this.Lo.IsShowStrike && this.hin())
         };
         this.Pz = (t, e) =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 29, "NPC切换状态", ["ConfigId";
 this.Mne], ["旧状态";
 CommonNpcPerformComponent_1.GetStateName(t)], ["新状态";
@@ -116,7 +110,6 @@ CommonNpcPerformComponent_1.GetStateName(e)])
         this.cin = !1;
         this.OnNpcInAiControl = () =>
         {
-
             2 === this._in ? Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 29, "关卡Ai控制中，与行为树不兼容", ["ConfigID";
 this.Entity.GetComponent(0).GetPbDataId()]) : this.IsInPlot && (this.uin = 1)
         };
@@ -124,14 +117,12 @@ this.Entity.GetComponent(0).GetPbDataId()]) : this.IsInPlot && (this.uin = 1)
 this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin || !(this.uin = 2);
         this.OnStartMoveWithSpline = (t, e, i) =>
         {
-
             this.ATl = !0;
             this.bTl = i;
             e = {
-
                 DebugMode: !1,
                 ReturnFalseWhenNavigationFailed: !1,
-                UseNearestPoint: !0,
+                StartMode: 1,
                 IsFollowStrictly: t.IsFollowStrictly,
                 StartPointIndex: t.StartPointIndex,
                 EndPointIndex: t.EndPointIndex,
@@ -139,7 +130,6 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
                 OnArrivePointHandle: void 0,
                 OnPatrolEndHandle: t =>
                 {
-
                     1 === t ? i && i(!0) : i && i(!1);
                     this.ATl = !1
                 }
@@ -151,31 +141,25 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
         };
         this.GTl = t =>
         {
-
             t !== this.xTl && (t ? (this.zLn?.PausePatrol(this.zun, "perform"); this.xTl = !0; this.wTl = !0; t = this.BTl?.NpcFollow?.PerformerWhenExit?.Actions, ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t, LevelGeneralContextDefine_1.EntityContext.Create(this.ActorComp.Entity.Id); t =>
             {
-
                 1 === t ? (this.wTl = !1; this.GTl(this.PTl)) : (this.ATl = !1; this.bTl && this.bTl(!1))
             })) : (this.wTl = !0; t = this.BTl?.NpcFollow?.PerformerWhenEnter?.Actions, ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t, LevelGeneralContextDefine_1.EntityContext.Create(this.ActorComp.Entity.Id); t =>
             {
-
                 1 === t ? (this.zLn?.ResumePatrol(this.zun, "perform"); this.xTl = !1; this.wTl = !1; this.GTl(this.PTl)) : (this.ATl = !1; this.bTl && this.bTl(!1))
             })))
         };
         this.OnChangeRole = (t, e) =>
         {
-
             this.xwm && (t = t.Entity?.GetComponent(3)) && this.SightTarget(t, 1)
         }
     }
     GetCurrentState()
     {
-
         return this.StateMachine?.CurrentState
     }
     OnInitData()
     {
-
         var t = this.Entity.GetComponent(0).GetPbEntityInitData();
         if (!t?.ComponentsData) return !(this.oin = !1);
         t = (0, IComponent_1.getComponent)(t.ComponentsData, "NpcPerformComponent");
@@ -184,13 +168,12 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
         this.IsBaseRoleNpc = t.SpecialNpcPerformConfig?.Type === IComponent_1.ESpecialNpcType.BaseRoleNpc;
         var e = this.Entity.GetComponent(0);
         return this.Mne = e.GetPbDataId();
-        this.Y8e = this.Entity.GetComponent(131);
-        this.Lie = this.Entity.GetComponent(211);
+        this.Y8e = this.Entity.GetComponent(133);
+        this.Lie = this.Entity.GetComponent(213);
         this.Lo = t, !0
     }
     OnStart()
     {
-
         var t;
         return super.OnStart();
         this.vir.DeepCopy(this.ActorComp.ActorForwardProxy);
@@ -199,11 +182,10 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
         this.SightController = new NpcSightController_1.NpcSightController(this.Entity);
         this.InterestEventController = new NpcInterestEventController_1.NpcInterestEventController(this.Entity);
         this.ExpressionController = new NpcFacialExpressionController_1.NpcFacialExpressionController(this.Entity.Id);
-        this.oin && (this.InitStateMachine(); this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike; t.CanLookAtPlayer = this.Lo.IsStare; this.KBr = t.CanLookAtPlayer; this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1; this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin); this.jBr = this.Entity.GetComponent(132); this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.Ore(); this.zLn = this.Entity.GetComponent(53); this.rzr = this.Entity.GetComponent(134)), !0
+        this.oin && (this.InitStateMachine(); this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike; t.CanLookAtPlayer = this.Lo.IsStare; this.KBr = t.CanLookAtPlayer; this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1; this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin); this.jBr = this.Entity.GetComponent(134); this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.Ore(); this.zLn = this.Entity.GetComponent(54); this.rzr = this.Entity.GetComponent(136)), !0
     }
     OnActivate()
     {
-
         super.OnActivate();
         this.HandleEntryPerform();
         this.PerformGroupController.Init();
@@ -214,7 +196,6 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
     }
     OnEnd()
     {
-
         return this.TurnActionController?.Dispose();
         this.ExpressionController?.Dispose(), super.OnEnd();
         this.wqf();
@@ -222,18 +203,15 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
     }
     OnClear()
     {
-
         return this.TurnActionController = void 0, !this.oin || (this.StateMachine?.Destroy(); this.pin(), super.OnClear())
     }
     InitStateMachine()
     {
-
         var t;
         this.Lo && (t = this.Entity.GetComponent(0); t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.GetCreatureDataId()); this.StateMachine = new StateMachine_1.StateMachine(t; this.Pz); this.StateMachine.AddState(0, NpcPerformBornState_1.NpcPerformBornState; this.Lo); this.StateMachine.AddState(1, NpcPerformIdleState_1.NpcPerformIdleState; this.Lo); this.StateMachine.AddState(2, NpcPerformInteractState_1.NpcPerformInteractState; this.Lo); this.StateMachine.AddState(3, NpcPerformUnderAttackState_1.NpcPerformUnderAttackState; this.Lo); this.StateMachine.AddState(4, NpcPerformImpactedState_1.NpcPerformImpactedState); this.StateMachine.AddState(5, NpcPerformSystemUiState_1.NpcPerformSystemUiState; this.Lo); this.StateMachine.AddState(6, NpcPerformAlertState_1.NpcPerformAlertState); this.StateMachine.AddState(7, NpcPerformMonsterNearbyState_1.NpcPerformMonsterNearbyState; this.Lo); this.StateMachine.AddState(8, NpcPerformRideVehicleState_1.NpcPerformRideVehicleState; this.Lo); this.StateMachine.AddState(9, NpcPerformDestroyState_1.NpcPerformDestroyState; this.Lo); this.BornState = this.StateMachine.GetState(0); this.IdleState = this.StateMachine.GetState(1); this.InteractState = this.StateMachine.GetState(2); this.UnderAttackState = this.StateMachine.GetState(3); this.MonsterNearbyState = this.StateMachine.GetState(7); this.SystemUiState = this.StateMachine.GetState(5); this.RideVehicleState = this.StateMachine.GetState(8); this.DestroyState = this.StateMachine.GetState(9))
     }
     pin()
     {
-
         this.BornState = void 0;
         this.StateMachine = void 0;
         this.IdleState = void 0;
@@ -246,63 +224,52 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
     }
     Ore()
     {
-
         this.$Br || (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree; this.OnNpcInAiControl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.StartMoveWithSpline; this.OnStartMoveWithSpline); this.$Br = !0)
     }
     kre()
     {
-
         this.$Br && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRunBehaviorTree; this.OnNpcInAiControl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.StartMoveWithSpline; this.OnStartMoveWithSpline); this.$Br = !1)
     }
     wqf()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)
     }
     Cin()
     {
-
         this.IdleState.NpcMoveComp = this.Entity.GetComponent(50);
         this.UnderAttackState.SetDefaultDirect(this.ActorComp.ActorForwardProxy)
     }
     OnMonsterNearby()
     {
-
         return 7 === this.StateMachine.CurrentState || !this.IsInPlot && 1 === this.StateMachine.CurrentState && this.IdleState.OnMonsterNearby()
     }
     gin()
     {
-
         if (this.Lo?.NpcMonsterClosePerform)
         {
-
             const e = new MonsterNearbySensory_1.MonsterNearbySensory;
             e.Init(this.Lo.NpcMonsterClosePerform.Range);
             e.OnEnterSensoryRange = t => this.OnMonsterNearby();
             e.OnExitSensoryRange = t => !(!e.CheckInRange() && 7 === this.StateMachine.CurrentState) || this.StateMachine.Switch(1);
-            this.Ztn = this.Entity.GetComponent(133).AddSensoryInfo(e)
+            this.Ztn = this.Entity.GetComponent(135).AddSensoryInfo(e)
         }
     }
     fin()
     {
-
-        0 <= this.Ztn && (this.Entity.GetComponent(133).RemoveSensoryInfo(this.Ztn); this.Ztn = -1)
+        0 <= this.Ztn && (this.Entity.GetComponent(135).RemoveSensoryInfo(this.Ztn); this.Ztn = -1)
     }
     OnPlayerAttack()
     {
-
         this.IsInPlot || 1 !== this.StateMachine.CurrentState || this.IdleState.OnPlayerAttack()
     }
     OnPlayerAttackBegin()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC进入受到攻击ABP动画状态 [OnPlayerAttackBegin]", ["ConfigId";
 this.Mne]);
         this.IsBeingAttacked = !1
     }
     OnPlayerAttackEnd()
     {
-
         this.vin(!1), 3 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 42, "NPC退出Attack状态失败 [OnPlayerAttackEnd]", ["ConfigId";
 this.Mne], ["CurrentState";
 this.StateMachine.CurrentState]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC退出受到攻击ABP动画状态 [OnPlayerAttackEnd]", ["ConfigId";
@@ -310,19 +277,16 @@ this.Mne]); this.StateMachine.Switch(1))
     }
     OnPlayerImpact()
     {
-
         this.IsInPlot || 1 !== this.StateMachine.CurrentState || this.IdleState.OnPlayerImpact()
     }
     OnPlayerImpactBegin()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC进入受到冲撞ABP动画状态 [OnPlayerImpactBegin]", ["ConfigId";
 this.Mne]);
         this.IsBeingImpacted = !1
     }
     OnPlayerImpactEnd()
     {
-
         this.vin(!1), 4 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 42, "NPC退出Impact状态失败 [OnPlayerImpactEnd]", ["ConfigId";
 this.Mne], ["CurrentState";
 this.StateMachine.CurrentState]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC退出受到冲撞ABP动画状态 [OnPlayerImpactEnd]", ["ConfigId";
@@ -330,69 +294,57 @@ this.Mne]); this.StateMachine.Switch(1))
     }
     OnEnterVehicle()
     {
-
         8 !== this.StateMachine.CurrentState && 1 === this.StateMachine.CurrentState && this.StateMachine.Switch(8)
     }
     OnLeaveVehicle()
     {
-
         !this.StateMachine?.Owner?.Entity || this.IsPendingDestroy || (8 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 50, "NPC退出RideVehicle状态失败 [OnLeaveVehicle]", ["ConfigId";
 this.Mne], ["CurrentState";
 this.StateMachine.CurrentState]) : this.StateMachine.Switch(1))
     }
     OnPlayerInteractStart(t, e, i; s = void 0)
     {
-
         return !(!this.TurnActionController || this.IsInPlot || (this.StateMachine ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformComp.OnPlayerInteractStart] 开始执行交互转身", ["PbDataID";
 this.ActorComp?.CreatureData.GetPbDataId()]); this.TurnActionController.NeedTurn = t; this.TurnActionController.WaitTurnEnd = e; this.TurnActionController.OnTurnToInteractTargetEndHandle = i, s ? this.TurnActionController.PlayerOffset.DeepCopy(s) : this.TurnActionController.PlayerOffset.DeepCopy(Vector_1.Vector.ZeroVectorProxy), (8 === this.StateMachine.CurrentState ? this.RideVehicleState : (1 !== this.StateMachine.CurrentState && this.StateMachine.Switch(1); this.IdleState)).OnPlayerInteractTurnActionStart(), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "没有勾选NpcPerformComp, 无法交互转身", ["PbDataId";
 this.Mne]), 1)))
     }
     OnPlayerInteractEnd()
     {
-
         var t;
         this.TurnActionController && !this.IsInPlot && (t = this.StateMachine?.CurrentState) && this.StateMachine.GetState(t).OnPlayerInteractTurnActionEnd()
     }
     OnTick(t)
     {
-
         this.AnimComp && (this.PerformGroupController?.Tick(t); this.InterestEventController?.Tick(t); this.oin) && (this.StateMachine.Update(t); this.Bwm(t))
     }
     Bwm(t)
     {
-
         this.KBr && (this.jBr.IsInSightRange && this.lbr() ? this.EnableLookAtPlayer(!0) : this.EnableLookAtPlayer(!1))
     }
     lbr()
     {
-
         var t;
         return !!Global_1.Global.BaseCharacter?.IsValid() && (t = Global_1.Global.BaseCharacter.CharacterActorComponent; this.QBr.FromUeVector(t.ActorLocationProxy); this.QBr.SubtractionEqual(this.ActorComp.ActorLocationProxy); this.QBr.Z = 0; this.QBr.Normalize(), MathUtils_1.MathUtils.GetAngleByVectorDot(this.QBr; this.ActorComp.ActorForwardProxy) <= SIGHT_OPEN_DEGREE)
     }
     SightTarget(t, e)
     {
-
         this.SightController ? this.SightController.ChangeSightTarget(t, e) : this.CachedStareTargetMap.set(e, t)
     }
     HandleCachedStareAction()
     {
-
         for (var [t, e] of this.CachedStareTargetMap) this.SightController.ChangeSightTarget(e, t);
         this.CachedStareTargetMap.clear()
     }
     get OpenLookAt()
     {
-
         return this.KBr
     }
     SetLookAtPlayerEnabled(t)
     {
-
         this.KBr === t || (this.KBr = t; this.SightController?.LockSightChange(5, !t), t) || this.EnableLookAtPlayer(!1)
     }
     SetUiOpenPerformance(t, e)
     {
-
         if (this.IsInPlot) Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 29, "开启系统UI失败，剧情中开启系统UI", ["ConfigID";
 this.Entity.GetComponent(0).GetPbDataId()], ["已开启系统UI", t], ["正在开启系统UI";
 this.SystemUiState.SystemUiViewName]);
@@ -401,24 +353,20 @@ this.Entity.GetComponent(0).GetPbDataId()], ["已开启系统UI", t], ["正在�
 this.SystemUiState.SystemUiViewName]);
         else
         {
-
             this.SystemUiState.SystemUiViewName = t;
             this.SystemUiState.BoardId = e;
             this.StateMachine.Switch(5);
             var i = this.Entity.GetComponent(0);
             if (i?.Valid)
             {
-
                 i = i.GetBaseInfo().ChildEntityIds;
                 if (i && !(i.length < 1))
                 {
-
                     var s = ModelManager_1.ModelManager.CreatureModel;
                     for (const r of i)
                     {
-
                         var h = s.GetEntityByPbDataId(r);
-                        h?.Valid && (h = h.Entity.GetComponent(202))?.Valid && h.SetUiOpenPerformance(t, e)
+                        h?.Valid && (h = h.Entity.GetComponent(204))?.Valid && h.SetUiOpenPerformance(t, e)
                     }
                 }
             }
@@ -426,7 +374,6 @@ this.SystemUiState.SystemUiViewName]);
     }
     ain()
     {
-
         this.IsBeingAttacked = !0;
         this.vin(!0);
         this.Y8e?.ForceUpdate();
@@ -434,24 +381,20 @@ this.SystemUiState.SystemUiViewName]);
     }
     hin()
     {
-
         var t = Global_1.Global.BaseCharacter.D_GetVelocity().Size2D();
         t < MIN_IMPACT_STRENGTH || (this.CollisionStrength = t; this.Ein(); this.IsBeingImpacted = !0; this.vin(!0); this.Y8e?.ForceUpdate(); this.OnPlayerImpact())
     }
     vin(t)
     {
-
         this.Lie && (t && !this.Lie.HasTag(-2044964178) && this.Lie.AddTag(-2044964178), !t) && this.Lie.HasTag(-2044964178) && this.Lie.RemoveTag(-2044964178)
     }
     nin()
     {
-
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(220);
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(222);
         return !!t && (t.HasTag(1408042260) || t.HasTag(64219164) || t.HasTag(1733479717))
     }
     Ein()
     {
-
         var t = Global_1.Global.BaseCharacter.D_GetVelocity();
         e = this.ActorComp.Actor.D_GetVelocity();
         t = t.op_Subtraction(e);
@@ -467,10 +410,8 @@ this.CollisionDirection])
     }
     static GetStateName(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return "出生";
             case 1:
@@ -496,80 +437,66 @@ this.CollisionDirection])
     }
     get HasBrain()
     {
-
         return 0 !== this._in || 0 !== this.uin
     }
     ResumeAi(t)
     {
-
-        2 === this._in ? this.Entity.GetComponent(80).Resume(t) : 1 === this._in && this.Entity.GetComponent(52).EnableAi(t);
+        2 === this._in ? this.Entity.GetComponent(81).Resume(t) : 1 === this._in && this.Entity.GetComponent(53).EnableAi(t);
         this.cin = !1
     }
     PauseAi(t)
     {
-
-        2 === this._in ? this.Entity.GetComponent(80).Pause(t) : 1 === this._in && this.Entity.GetComponent(52).DisableAi(t);
+        2 === this._in ? this.Entity.GetComponent(81).Pause(t) : 1 === this._in && this.Entity.GetComponent(53).DisableAi(t);
         this.cin = !0
     }
     InitAiControllerType()
     {
-
-        var t = this.Entity.GetComponent(52);
-        e = this.Entity.GetComponent(80);
+        var t = this.Entity.GetComponent(53);
+        e = this.Entity.GetComponent(81);
         t && e?.IsNeedPlan ? this._in = BehaviorTreeDefines_1.BehaviorTreeDefines.CanUseLevelAiBehaviorTree(this.Entity) ? 1 : 2 : t ? this._in = 1 : e && (this._in = 2)
     }
     OnNpcInPlot(t)
     {
-
         super.OnNpcInPlot(t), t ? this.PauseAi("OnNpcInPlot") : this.ResumeAi("OnNpcInPlot")
     }
     HandleEntryPerform()
     {
-
         this.HandleEntryMaterial();
         this.HandleEntryEffect()
     }
     HandleEntryMaterial()
     {
-
         var t;
         this.ActorComp?.Actor?.IsA(UE.BP_BaseNPC_C.StaticClass()) && (t = this.ActorComp.Owner)?.BornEffect && "" !== (t = t.BornEffect.AssetPathName.toString()) && "None" !== t && this.MaterialController.ApplyMaterialEffect(t)
     }
     HandleEntryEffect()
     {
-
         this.HandleCommonNpcEntryEffect()
     }
     HandleCommonNpcEntryEffect()
     {
-
         var t = this.Entity.GetComponent(0)?.GetPbEntityInitData();
         t && (t = (0, IComponent_1.getComponent)(t.ComponentsData, "EntityVisibleComponent")) && t.UseHolographicEffect && this.MaterialController.LoadAndSetHolographicEffect()
     }
     HandlePendingDestroy()
     {
-
         this.StateMachine ? (this.IsPendingDestroy = !0; this.StateMachine.Switch(9)) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
     }
     qTl(t)
     {
-
         this.rzr.CreatePerceptionEvent(t.NpcFollow.PerformerWhenEnter.Range; this.Entity?.GameBudgetManagedToken, () =>
         {
-
             this.ATl && (this.PTl = !1; this.wTl || this.GTl(this.PTl))
         }, () =>
         {
-
             this.ATl && (this.PTl = !0; this.wTl || this.GTl(this.PTl))
         }, void 0, void 0, t.NpcFollow.PerformerWhenExit.Range)
     }
     EnableLookAtPlayer(t)
     {
-
         this.xwm !== t && ((this.xwm = t) ? (this.SightTarget(Global_1.Global.BaseCharacter.CharacterActorComponent, 1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)) : (this.SightTarget(void 0, 1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)))
     }
 };
-CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], CommonNpcPerformComponent);
+CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(204)], CommonNpcPerformComponent);
 exports.CommonNpcPerformComponent = CommonNpcPerformComponent;
 //# sourceMappingURL=CommonNpcPerformComponent.js.map

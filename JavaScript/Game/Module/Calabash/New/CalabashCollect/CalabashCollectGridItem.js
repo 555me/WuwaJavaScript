@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CalabashCollectGridItem = void 0;
@@ -15,10 +14,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 CalabashCollectStarItem_1 = require("./CalabashCollectStarItem");
 class CalabashCollectGridItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.ppt = void 0;
@@ -30,17 +27,14 @@ class CalabashCollectGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIHorizontalLayout]];
         this.BtnBindInfo = [[0, () =>
         {
-
             this.OnToggleClick?.(this.GridIndex)
-}]]
+        }]]
     }
     async OnBeforeStartAsync()
     {
-
         this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex));
         this.ppt = new PhantomBattleFettersViewItem_1.VisionDetailMonsterItem, await this.ppt?.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.ppt.SetToggleInteractive(!1);
@@ -48,13 +42,11 @@ class CalabashCollectGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t, e, i)
     {
-
         var s = (this.Pe = t).DevelopRewardData.MonsterId;
         a = [];
         let r = 0;
         for (const n of ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardInfoData(s))
         {
-
             var h = n.IsUnlock;
             a.push(h), h && r++
         }
@@ -67,19 +59,16 @@ class CalabashCollectGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnSelected(t)
     {
-
         var e = this.Pe.DevelopRewardData.MonsterId;
         this.VIc && (ModelManager_1.ModelManager.CalabashModel?.RecordMonsterId(e); this.RefreshNewItem());
         this.GetExtendToggle(0).SetToggleState(1)
     }
     OnDeselected(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(0)
     }
     RefreshNewItem()
     {
-
         this.VIc = this.Pe.UnlockData && !ModelManager_1.ModelManager.CalabashModel.CheckMonsterIdInRecord(this.Pe.DevelopRewardData.MonsterId);
         this.GetItem(3).SetUIActive(this.VIc)
     }

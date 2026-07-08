@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDetailInformationBuffSubItem = void 0;
@@ -10,28 +9,23 @@ StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class TowerDetailInformationBuffSubItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.Pe = void 0;
         this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText]]
     }
     Update(t)
     {
-
         this.Pe = t;
         this.Og()
     }
     Og()
     {
-
         var t = this.Pe.Desc;
         t = (this.GetText(2).SetText(t); this.Pe.Name);
         t = (this.GetText(1).SetText(t); this.Pe.IconPath);

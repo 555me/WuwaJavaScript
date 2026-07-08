@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingLoadingView = void 0;
@@ -10,21 +9,16 @@ UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase");
 UiManager_1 = require("../../../../../Ui/UiManager");
 class FishingLoadingView extends UiViewBase_1.UiViewBase
 {
-
     OnStart()
     {
-
         const e = this.OpenParam;
         this.UiViewSequence?.AddSequenceFinishEvent("Start", () =>
         {
-
             e ? UiManager_1.UiManager.OpenView("FishingDockView", void 0, () =>
             {
-
                 this.CloseMe()
             }) : TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-
                 this.CloseMe()
             })
         })

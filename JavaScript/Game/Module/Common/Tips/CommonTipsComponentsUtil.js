@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomTipsData = exports.WeaponTipsData = exports.CommonTipsData = exports.CommonTipsBaseData = exports.CommonTipsComponentUtil = void 0;
@@ -13,51 +12,42 @@ CommonComponentDefine_1 = require("../CommonComponentDefine");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class CommonTipsComponentUtil
 {
-
     static GetWeaponTipsDataByUniqueId(e)
     {
-
         var a = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(e);
         if (a)
         {
-
             var t = a.GetConfig();
             if (2 === a.GetItemDataType()) return this.GetWeaponTipsData(t, e)
         }
     }
     static GetPhantomTipsDataByUniqueId(e)
     {
-
         var a = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(e);
         if (a)
         {
-
             var t = a.GetConfig();
             if (3 === a.GetItemDataType()) return this.GetPhantomTipsData(t, e)
         }
     }
     static GetTipsDataByItemId(e)
     {
-
         var a;
         t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e);
         return 2 === t ? (a = ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(e); this.GetWeaponTipsData(a, e)) : 3 === t ? (a = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfig(e); this.GetPhantomTipsData(a, e)) : void 0
     }
     static GetWeaponTipsDataByItemId(e)
     {
-
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(e);
         if (e) return this.GetWeaponTipsData(e)
     }
     static GetPhantomTipsDataByItemId(e)
     {
-
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfig(e);
         if (e) return this.GetPhantomTipsData(e)
     }
     static GetWeaponTipsData(e, a)
     {
-
         var t = new WeaponTipsData;
         n = a ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(a) : void 0;
         o = n ? n.GetWeaponConfig() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e.ItemId);
@@ -71,14 +61,12 @@ class CommonTipsComponentUtil
         C = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(C);
         M = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(o.FirstCurve, o.FirstPropId.Value, g, i);
         M = {
-
             Id: o.FirstPropId.Id,
             IsRatio: o.FirstPropId.IsRatio,
             CurValue: M
         };
         p = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(o.SecondCurve, o.SecondPropId.Value, g, i);
         p = {
-
             Id: o.SecondPropId.Id,
             IsRatio: o.SecondPropId.IsRatio,
             CurValue: p
@@ -97,7 +85,6 @@ class CommonTipsComponentUtil
     }
     static GetPhantomTipsData(e, a)
     {
-
         var t = new PhantomTipsData;
         n = ModelManager_1.ModelManager.PhantomBattleModel;
         o = a ? n.GetPhantomBattleData(a) : void 0;
@@ -115,7 +102,6 @@ class CommonTipsComponentUtil
         if (t.IsMain = ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsMain(a), i && 0 < i.length)
             for (const h of i)
             {
-
                 var C = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(h.Yws);
                 C = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(C.PropId);
                 M = !!C.IsPercent;
@@ -124,11 +110,9 @@ class CommonTipsComponentUtil
         s = o?.GetPhantomSubProp();
         if (t.IsSub = ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsSub(a), s && 0 < s.length)
         {
-
             t.IsUnlockSub = !0;
             for (const _ of s)
             {
-
                 var p = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(_.Yws).AddType === CommonComponentDefine_1.RATIO;
                 t.SubAttributeList.push(new CommonComponentDefine_1.TipsAttributeData(_.Yws, _.e5n, p))
             }
@@ -139,10 +123,8 @@ class CommonTipsComponentUtil
 exports.CommonTipsComponentUtil = CommonTipsComponentUtil;
 class CommonTipsBaseData
 {
-
     constructor()
     {
-
         this.IncId = 0;
         this.ConfigId = 0;
         this.Name = "";
@@ -159,10 +141,8 @@ class CommonTipsBaseData
 }
 class CommonTipsData extends(exports.CommonTipsBaseData = CommonTipsBaseData)
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentStar = 0;
         this.MaxStar = 0;
@@ -171,10 +151,8 @@ class CommonTipsData extends(exports.CommonTipsBaseData = CommonTipsBaseData)
 }
 class WeaponTipsData extends(exports.CommonTipsData = CommonTipsData)
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ResonanceLevel = 0
     }
@@ -182,10 +160,8 @@ class WeaponTipsData extends(exports.CommonTipsData = CommonTipsData)
 exports.WeaponTipsData = WeaponTipsData;
 class PhantomTipsData extends CommonTipsBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PhantomId = 0;
         this.Level = 0;

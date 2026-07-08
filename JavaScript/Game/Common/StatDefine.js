@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InitStatConsoleCommand = exports.battleStat = exports.BATTLESTAT_GROUP = exports.BATTLESTAT_ENABLED = void 0;
@@ -12,9 +11,7 @@ exports.BATTLESTAT_ENABLED = !0;
 exports.BATTLESTAT_GROUP = "STATGROUP_KuroBattle";
 exports.battleStat = function ()
 {
-
     var e = {
-
         BulletTick: ["Bullet Tick"],
         BulletAfterTick: ["Bullet AfterTick"],
         MonsterTick: ["Monster Tick"],
@@ -25,7 +22,6 @@ exports.battleStat = function ()
     t = {};
     for (const r in e)
     {
-
         var o = e[r];
         t[r] = Stats_1.Stat.CreateNoFlameGraph(o[0], "", exports.BATTLESTAT_GROUP)
     }
@@ -35,7 +31,6 @@ let orgExecuteConsoleCommand = void 0;
 
 function StatConsoleCommand(e, t, o)
 {
-
     var r = cpp_1.KuroTime.GetMicroseconds64();
     e = (orgExecuteConsoleCommand(e, t, o), cpp_1.KuroTime.GetMicroseconds64() - r);
     o = t.replace(/[ .]+/g, "_");
@@ -44,7 +39,6 @@ function StatConsoleCommand(e, t, o)
 
 function InitStatConsoleCommand()
 {
-
     orgExecuteConsoleCommand = UE.KismetSystemLibrary.ExecuteConsoleCommand;
     UE.KismetSystemLibrary.ExecuteConsoleCommand = StatConsoleCommand
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TraceElementModel = void 0;
@@ -14,10 +13,8 @@ TraceElementCommon_1 = require("../../../Core/Utils/TraceElementCommon");
 ColorUtils_1 = require("../../Utils/ColorUtils");
 class TraceElementModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.JJo = void 0;
         this.uoe = void 0;
@@ -31,10 +28,8 @@ class TraceElementModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         if (this._d1)
         {
-
             for (const e of this._d1.values()) e.Dispose();
             this._d1.clear();
             this._d1 = void 0
@@ -45,18 +40,15 @@ class TraceElementModel extends ModelBase_1.ModelBase
     }
     GetActorTrace()
     {
-
         return this.JJo || this.zJo();
         this.JJo
     }
     ClearActorTrace()
     {
-
         this.JJo && (this.JJo.WorldContextObject = void 0; this.JJo.ActorsToIgnore.Empty())
     }
     zJo()
     {
-
         var e = UE.NewObject(UE.TraceSphereElement.StaticClass());
         e.bIsSingle = !1;
         e.bIgnoreSelf = !0;
@@ -65,18 +57,15 @@ class TraceElementModel extends ModelBase_1.ModelBase
     }
     GetLineTrace()
     {
-
         return this.uoe || this.BEr();
         this.uoe
     }
     ClearLineTrace()
     {
-
         this.uoe && (this.uoe.WorldContextObject = void 0; this.uoe.ActorsToIgnore.Empty())
     }
     BEr()
     {
-
         var e = UE.NewObject(UE.TraceLineElement.StaticClass());
         e.bIsSingle = !0;
         e.bIgnoreSelf = !0;
@@ -85,18 +74,15 @@ class TraceElementModel extends ModelBase_1.ModelBase
     }
     GetBoxTrace()
     {
-
         return this.xEr || this.bEr();
         this.xEr
     }
     ClearBoxTrace()
     {
-
         this.xEr && (this.xEr.WorldContextObject = void 0; this.xEr.ActorsToIgnore.Empty())
     }
     bEr()
     {
-
         var e = UE.NewObject(UE.TraceBoxElement.StaticClass());
         e.bIsSingle = !0;
         e.bIgnoreSelf = !0;
@@ -105,18 +91,15 @@ class TraceElementModel extends ModelBase_1.ModelBase
     }
     GetCapsuleTrace()
     {
-
         return this.wEr || this.qEr();
         this.wEr
     }
     ClearCapsuleTrace()
     {
-
         this.wEr && (this.wEr.WorldContextObject = void 0; this.wEr.ActorsToIgnore.Empty())
     }
     qEr()
     {
-
         var e = UE.NewObject(UE.TraceCapsuleElement.StaticClass());
         e.bIsSingle = !0;
         e.bIgnoreSelf = !0;
@@ -125,7 +108,6 @@ class TraceElementModel extends ModelBase_1.ModelBase
     }
     cd1(e, t, r, i)
     {
-
         void 0 === this._d1 && (this._d1 = new Map);
         this._d1.has(e) || (o = UE.NewObject(e), TraceElementCommon_1.TraceElementCommon.SetTraceColor(o, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(o, ColorUtils_1.ColorUtils.LinearRed); this._d1.set(e, o));
         var o = this._d1.get(e);
@@ -137,13 +119,11 @@ class TraceElementModel extends ModelBase_1.ModelBase
     }
     GetTraceTypeElement(e, t, r; i = !0; o = !0)
     {
-
         e = this.cd1(e, r, i, o);
         return e.SetTraceTypeQuery(t), e
     }
     GetObjectTypeElement(e, t, r; i = !0; o = !0)
     {
-
         var e = this.cd1(e, r, i, o);
         s = UE.NewArray(UE.BuiltinByte);
         if (t instanceof Array)

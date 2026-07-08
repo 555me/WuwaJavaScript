@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueDungeonEntryView = exports.RogueDungeonInfoItem = exports.RogueDungeonEntryConfirm = void 0;
@@ -29,28 +28,23 @@ RogueDungeonDataItem_1 = require("./RogueDungeonDataItem");
 RogueOutButtonItem_1 = require("./RogueOutButtonItem");
 class RogueDungeonEntryConfirm extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DungeonId = 0;
         this.FunctionButton = void 0;
         this.PanelLock = void 0;
         this.xJa = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResEnterInstClicked), ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueRes).RequestEnterDungeon(this.DungeonId), ModelManager_1.ModelManager.ActivityPermanentRogueModel.SetCurrentSelectedInst(this.DungeonId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         t = this.GetItem(0);
         t = (this.PanelLock = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, e.push(this.PanelLock.CreateThenShowByActorAsync(t.GetOwner())); this.GetItem(1));
@@ -59,27 +53,22 @@ class RogueDungeonEntryConfirm extends UiPanelBase_1.UiPanelBase
     }
     SetLockTextByTextId(e, ...t)
     {
-
         this.PanelLock.SetTextByTextId(e, ...t)
     }
     SetLockSpriteVisible(e)
     {
-
         this.PanelLock.SetSpriteVisible(e)
     }
     SetPanelConditionVisible(e)
     {
-
         this.GetItem(0).SetUIActive(e)
     }
     SetLockConditionButtonVisible(e)
     {
-
         this.PanelLock.SetButtonVisible(e)
     }
     Refresh(e)
     {
-
         this.DungeonId = e;
         var t;
         i = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
@@ -92,10 +81,8 @@ class RogueDungeonEntryConfirm extends UiPanelBase_1.UiPanelBase
 exports.RogueDungeonEntryConfirm = RogueDungeonEntryConfirm;
 class RogueDungeonInfoItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DungeonId = 0;
         this.DNe = void 0;
@@ -103,21 +90,18 @@ class RogueDungeonInfoItem extends UiPanelBase_1.UiPanelBase
         this.m8t = void 0;
         this.Y_1 = () =>
         {
-
             var e = RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(this.DungeonId);
             UiManager_1.UiManager.OpenView("RogueResEndingView", e?.SeasonId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
 this.Y_1]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
         this.m8t = new RogueDungeonEntryConfirm, await this.m8t.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
@@ -125,17 +109,14 @@ this.Y_1]]
     }
     OnBeforeDestroy()
     {
-
         this.DNe = void 0;
         this.UNe = void 0
     }
     RefreshDungeonConfig(e)
     {
-
         var t = RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(e);
         if (this.DungeonId = e, t)
         {
-
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Title);
             var i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetInstDungeonEndingReachedCount(e);
             n = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetInstDungeonEndingTotalCount(e);
@@ -149,7 +130,6 @@ this.Y_1]]
             t = [...s, ...i];
             this.UNe.RefreshItemLayout(t, () =>
             {
-
                 for (const e of this.UNe.GetLayoutItemList()) e.SetFirstRewardVisible(e.GridIndex < s.length)
             });
             this.m8t.Refresh(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueViewInfoRefresh, e)
@@ -159,10 +139,8 @@ this.Y_1]]
 exports.RogueDungeonInfoItem = RogueDungeonInfoItem;
 class RogueDungeonEntryView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.I5c = void 0;
         this.lqe = void 0;
@@ -173,32 +151,26 @@ class RogueDungeonEntryView extends UiViewBase_1.UiViewBase
         this.KO1 = -1;
         this._5e = () =>
         {
-
             this.CloseMe()
         };
         this.Bco = e =>
         {
-
             this.ELo.IsVelocityMoveState() || void 0 === e.GetData() || (this.ELo.AttachToIndex(e.GetCurrentShowItemIndex(), !1), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(e.GetData())) || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RogueRes_DungeonLock")
         };
         this.w5c = () =>
         {
-
             UiManager_1.UiManager.OpenView("RogueResSkillView"; this.I5c.SeasonId)
         };
         this.A5c = () =>
         {
-
             this.P5c()
         };
         this.nq1 = () =>
         {
-
             for (const e of this.ELo.GetItems()) e.UnSelectWhenEnter()
         };
         this.ILo = (e, t, i) =>
         {
-
             var n = new RogueDungeonDataItem_1.RogueDungeonDataItem(e);
             return n.CreateByActorAsync(e);
             n.OnToggleClick = this.Bco;
@@ -208,7 +180,6 @@ class RogueDungeonEntryView extends UiViewBase_1.UiViewBase
         this.RHl = e => !this.ELo.MovingState() && e !== this.KO1;
         this.R5c = e =>
         {
-
             this.Q6a.RefreshDungeonConfig(e);
             var t = RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(e);
             t && (this.KO1 = e, "Switch" === this.$pt?.GetCurrentSequence() ? this.$pt?.ReplaySequenceByKey("Switch") : void 0 === this.$pt?.GetCurrentSequence() && this.$pt?.PlayLevelSequenceByName("Switch"); t = 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? t.CoverF : t.CoverM; this.SetTextureByPath(t; this.GetTexture(2)); t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(e); this.GetItem(7)?.SetUIActive(!t))
@@ -216,12 +187,10 @@ class RogueDungeonEntryView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         t = this.GetItem(0);
         t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(t.GetOwner())); this.lqe.SetHelpBtnActive(!1); this.lqe.SetCloseCallBack(this._5e); this.GetItem(1));
@@ -231,7 +200,6 @@ class RogueDungeonEntryView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.I5c = this.OpenParam;
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = this.GetItem(3);
@@ -243,18 +211,15 @@ class RogueDungeonEntryView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         this.P5c();
         this.K8e()
     }
     OnBeforeHide()
     {
-
         this.W8e()
     }
     OnBeforeDestroy()
     {
-
         this.lqe = void 0;
         this.I5c = void 0;
         this.ELo = void 0;
@@ -263,33 +228,27 @@ class RogueDungeonEntryView extends UiViewBase_1.UiViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResTalentLevelUp; this.A5c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResEnterInstClicked; this.nq1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResTalentLevelUp; this.A5c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResEnterInstClicked; this.nq1)
     }
     K8e()
     {
-
         this.As1?.BindRedDot("RogueResSkillTree"; this.I5c.SeasonId)
     }
     W8e()
     {
-
         this.As1?.UnBindRedDot()
     }
     P5c()
     {
-
         var e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillTreeLevel(this.I5c.SeasonId);
         this.As1?.SetNum("Lv." + e)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         return 0 !== e.length && (e = this.ELo?.GetItemByShowIndex(0)?.GetRootItem()) ? [e, e] : void 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightActivitySubView = void 0;
@@ -15,34 +14,28 @@ ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class MotorFightActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.CommonInfoPanel = void 0;
         this.s6e = void 0;
         this.tWt = () =>
         {
-
             var i;
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MotorFightMultiTips") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MotorFightMainView"; this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
         };
         this.g6e = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightRewardView"; this.ActivityBaseData)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.CommonInfoPanel.SetData(this.ActivityBaseData);
         var i = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())];
@@ -53,7 +46,6 @@ class MotorFightActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnRefreshView()
     {
-
         this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.RedPointShowState);
         this.CommonInfoPanel?.OnRefreshView();
         this.s6e?.SetRedDotVisible(this.ActivityBaseData.IsTaskHasRedDot());

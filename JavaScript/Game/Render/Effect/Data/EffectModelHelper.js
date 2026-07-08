@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EffectModelHelper = exports.EffectTemp = void 0;
@@ -11,7 +10,6 @@ Log_1 = require("../../../../Core/Common/Log");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 class EffectTemp
 {
-
     static Initialize()
     {}
     static StartStat()
@@ -30,20 +28,16 @@ EffectTemp.TsVector = Vector_1.Vector.Create(0, 0, 0);
 EffectTemp.Rotator = new UE.Rotator;
 class EffectModelHelper
 {
-
     static VectorToRotator(e, t)
     {
-
         t.Pitch = e.Y;
         t.Yaw = e.Z;
         t.Roll = e.X
     }
     static AddSceneComponent(t, r, o, c; f = !1, p)
     {
-
         if (t && r)
         {
-
             let e = void 0;
             return (e = c ? UE.KuroEffectLibrary.AddSceneComponentWithTransform(t, r, o, f, c) : UE.KuroEffectLibrary.AddSceneComponent(t, r, o, f)) || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "特效试图生成在不属于任何世界的actor上", ["Actor", t], ["ComponentClass", r], ["EffectDataPath", p ? p.GetName() : "unknown"]), e
         }

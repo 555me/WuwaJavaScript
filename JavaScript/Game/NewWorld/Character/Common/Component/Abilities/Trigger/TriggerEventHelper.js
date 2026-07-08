@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TriggerEventHelper = void 0;
@@ -9,14 +8,11 @@ const EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 class TriggerEventHelper
 {
-
     static AddWithTarget(e, n, s)
     {
-
         EventSystem_1.EventSystem.AddWithTarget(e, n, s);
         var t = (e, ...t) =>
         {
-
             e === n && s(...t)
         };
         i = (this.uoC.has(e) || this.uoC.set(e, new Map); this.uoC.get(e));
@@ -24,7 +20,6 @@ class TriggerEventHelper
     }
     static RemoveWithTarget(e, t, n)
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(e, t, n);
         var s = this.uoC.get(e);
         i = s?.get(t)?.get(n);
@@ -32,7 +27,6 @@ class TriggerEventHelper
     }
     static HasWithTarget(e, t, n)
     {
-
         return EventSystem_1.EventSystem.HasWithTarget(e, t, n)
     }
 }(exports.TriggerEventHelper = TriggerEventHelper).uoC = new WeakMap;

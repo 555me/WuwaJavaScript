@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DeadEyeModeModel = void 0;
@@ -10,10 +9,8 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 class DeadEyeModeModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MQf = 0;
         this.bcm = void 0;
@@ -42,52 +39,42 @@ class DeadEyeModeModel extends ModelBase_1.ModelBase
     }
     get Type()
     {
-
         return this.MQf
     }
     get CurDeadEyeModeStage()
     {
-
         return this.wcm
     }
     get IsInDeadEyeMode()
     {
-
         return 1 === this.CurDeadEyeModeStage || 2 === this.CurDeadEyeModeStage
     }
     get MaxEnergy()
     {
-
         return this.tig
     }
     get BulletConsumption()
     {
-
         return this.bcm.BulletConsumption
     }
     get TimeConsumption()
     {
-
         return this.bcm.TimeConsumption
     }
     get SubCameraTag()
     {
-
         return this.Lcm
     }
     get TimeScale()
     {
-
         return this.WYm
     }
     OnLeaveLevel()
     {
-
         return !(this.HighlightDataLockedAsset = void 0)
     }
     StartDeadEyeMode(t, e, i, s, h, r, o, n, d)
     {
-
         this.MQf = t;
         this.bcm = e;
         this.WYm = r;
@@ -107,12 +94,10 @@ class DeadEyeModeModel extends ModelBase_1.ModelBase
     }
     EnterNextStage()
     {
-
         this.wcm++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeadEyeModeStageChange)
     }
     EndDeadEyeMode()
     {
-
         this.wcm = 0;
         this.Rcm.length = 0;
         this.$Ym.length = 0;
@@ -120,37 +105,30 @@ class DeadEyeModeModel extends ModelBase_1.ModelBase
     }
     AddFocusEntity(t)
     {
-
         this.Rcm.push(t)
     }
     GetFocusEntities()
     {
-
         return this.Rcm
     }
     AddTargetLocation(t)
     {
-
         this.eYm.push(t)
     }
     GetTargetLocations()
     {
-
         return this.eYm
     }
     CheckEnergyEnoughLockTarget()
     {
-
         return this.CurrentEnergy >= this.BulletConsumption
     }
     RecordLockedTarget(t)
     {
-
         this.$Ym.push(t)
     }
     GetLockedEntities()
     {
-
         return this.$Ym
     }
 }

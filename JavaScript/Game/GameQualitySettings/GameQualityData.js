@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameQualityData = void 0;
 class GameQualityData
 {
-
     constructor()
     {
-
         this.KeyQualityLevel = void 0;
         this.KeyCustomFrameRate = void 0;
         this.KeyNewShadowQuality = void 0;

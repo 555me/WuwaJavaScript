@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.REVIVE_WAIT = exports.OTHER_PLAYER_REVIVE_COOLDOWN = exports.REVIVE_COOLDOWN = exports.SHARE_REVIVE_NO_TIMES = exports.SHARE_REVIVE_REMAIN_TIMES = void 0;

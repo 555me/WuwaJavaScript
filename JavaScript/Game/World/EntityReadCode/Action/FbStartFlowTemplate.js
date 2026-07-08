@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbStartFlowTemplate = void 0;
@@ -9,10 +8,8 @@ const FbFlowTemplateMode_1 = require("./FbFlowTemplateMode");
 FbPosA_1 = require("./FbPosA");
 class FbStartFlowTemplate
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.sfh = !1;
         this.afh = void 0;
@@ -25,27 +22,22 @@ class FbStartFlowTemplate
     }
     static Create(t)
     {
-
         if (t) return new FbStartFlowTemplate(t)
     }
     get TemplateMode()
     {
-
         return this.sfh || (this.sfh = !0; this.afh = FbFlowTemplateMode_1.FbFlowTemplateMode.Create(this.FbDataInternal.templateMode()));
         this.afh
     }
     get TargetPos()
     {
-
         return this.hfh || (this.hfh = !0; this.lfh = FbPosA_1.FbPosA.Create(this.FbDataInternal.targetPos()));
         this.lfh
     }
     get ActorIdArray()
     {
-
         if (!this.DMh)
         {
-
             this.DMh = !0;
             this.BMh = new Array;
             var s = this.FbDataInternal.actorIdArrayLength();
@@ -57,10 +49,8 @@ class FbStartFlowTemplate
     }
     get TalkerIds()
     {
-
         if (!this.qMh)
         {
-
             this.qMh = !0;
             this.kMh = new Array;
             var s = this.FbDataInternal.talkerIdsLength();

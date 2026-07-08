@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomBattleFettersObtainView = void 0;
@@ -18,32 +17,26 @@ PhantomUtil_1 = require("../../PhantomUtil");
 PhantomBattleItemView_1 = require("./PhantomBattleItemView");
 class PhantomBattleFettersObtainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.X6i = void 0;
         this.$6i = void 0;
         this.Y6i = (e, t, i) =>
         {
-
             t = new PhantomBattleItemView_1.PhantomFettersObtainItem(t);
             return t.Init(), t.Update(e), t.BindOnItemButtonClickedCallback(this.J6i),
             {
-
                 Key: i,
                 Value: t
             }
         };
         this.J6i = e =>
         {
-
             ControllerHolder_1.ControllerHolder.AdventureGuideController.JumpToTargetView("MonsterDetectView", ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(e)?.MonsterProbeId)
         };
         this.m2e = () =>
         {
-
             ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = this.X6i;
             this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionFilterMonster);
             var e = ModelManager_1.ModelManager.RoleModel.GetBattleTeamFirstRoleId();
@@ -52,27 +45,23 @@ class PhantomBattleFettersObtainView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIButtonComponent]];
         this.BtnBindInfo = [[1;
 this.m2e]]
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         this.$6i = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0); this.Y6i);
         this.ShowFettersObtainView(e)
     }
     ShowFettersObtainView(e)
     {
-
         this.SetActive(!0);
         this.X6i = e
     }
     OnBeforeDestroy()
     {
-
         this.$6i.ClearChildren()
     }
 }

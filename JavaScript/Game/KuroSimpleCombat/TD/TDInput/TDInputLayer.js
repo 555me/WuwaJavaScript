@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseInputLayer = void 0;
@@ -14,24 +13,19 @@ KscLog_1 = require("../../KscLog");
 TDPlayerController_1 = require("../TDPlayer/TDPlayerController");
 class TowerDefenseInputLayer extends InputLayer_1.InputLayer
 {
-
     constructor()
     {
-
         super(...arguments);
         this.qsd = !1
     }
     GetLayerType()
     {
-
         return 7
     }
     HandlePress(e, r)
     {
-
         switch (e)
         {
-
             case InputEnums_1.EInputAction.攻击:
                 return this.tWu(0, r);
                 TowerDefenseInputLayer.GetSwallowCommand();
@@ -49,10 +43,8 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
     }
     HandleRelease(e, r)
     {
-
         switch (e)
         {
-
             case InputEnums_1.EInputAction.攻击:
                 return this.tWu(1, r);
                 TowerDefenseInputLayer.GetSwallowCommand();
@@ -64,10 +56,8 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
     }
     HandleHold(e, r)
     {
-
         switch (e)
         {
-
             case InputEnums_1.EInputAction.攻击:
                 return this.tWu(2, r);
                 TowerDefenseInputLayer.GetSwallowCommand();
@@ -79,23 +69,19 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
     }
     tWu(e, r)
     {
-
         TDPlayerController_1.TowerDefensePlayerController.HandleTowerDefenseCommit(e, r)
     }
     cid()
     {
-
         this.qsd || TDPlayerController_1.TowerDefensePlayerController.HandleUseItem();
         this.qsd = !1
     }
     Gsd()
     {
-
         this.qsd = !1
     }
     Fsd()
     {
-
         Info_1.Info.IsInTouch() && (this.qsd = !0)
     }
 }

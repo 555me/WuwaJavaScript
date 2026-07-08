@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: true
 });
 exports.AsyncAiPerception = void 0;
@@ -17,10 +16,8 @@ const AsyncCommon_1 = require("../AsyncCommon");
 const PROFILE_KEY = 'AsyncAiPerception_IsActorInSense';
 class AsyncAiPerception
 {
-
     constructor()
     {
-
         this._private_PerceptionData = undefined;
         this._private_EntityData = undefined;
         this._private_EntityActor = undefined;
@@ -40,27 +37,22 @@ class AsyncAiPerception
     }
     OnTick(perceptionHandle, lineTrace)
     {
-
         this._private_PerceptionData = JsModelManager_1.JsModelManager.GetAiPerception(perceptionHandle);
         if (!this._private_PerceptionData)
         {
-
             return;
         }
         this._private_EntityData = this._private_PerceptionData.GetEntity();
         this._private_EntityActor = this._private_EntityData?.GetActor();
         if (!this._private_EntityData || !this._private_EntityActor?.IsValid())
         {
-
             return;
         }
         const isInGameThread = global.checkInGameThread();
         if (isInGameThread)
         {
-
             if (Log_1.Log.CheckInfo())
             {
-
                 Log_1.Log.Info("Test", 36, '[AsyncAiPerceptionTask::Tick] Execute in gameTherad. Error!!!!');
             }
         }
@@ -86,54 +78,43 @@ class AsyncAiPerception
     }
     _private_FindNewInSenseActor()
     {
-
         AsyncAiPerception._private_FindNewInSenseActorStat.Start();
         const selfLocation = this._private_EntityActor.D_K2_GetActorLocation();
         const tempActors = new Array();
         for (const [senseTargetType, activateAiSenseObjectSet] of this._private_ActivateAiSenseObjects)
         {
-
             if (activateAiSenseObjectSet)
             {
-
                 if (activateAiSenseObjectSet.size === 0)
                 {
-
                     continue;
                 }
                 let maxRadius = 0;
                 for (const aiSenseObject of activateAiSenseObjectSet)
                 {
-
                     maxRadius = Math.max(maxRadius, aiSenseObject.SenseDistanceRangeMin);
                 }
                 if (senseTargetType === 0)
                 {
-
                     AsyncCommon_1.AsyncCommon.GetEntitiesInRangeWithLocation(selfLocation, maxRadius, 496, tempActors);
                 }
                 else
                 {
-
                     AsyncCommon_1.AsyncCommon.GetEntitiesInRangeWithLocation(selfLocation, maxRadius, 15, tempActors);
                 }
                 for (const actor of tempActors)
                 {
-
                     const entityData = JsModelManager_1.JsModelManager.GetEntityByActor(actor);
                     if (!entityData)
                     {
-
                         continue;
                     }
                     if (this._private_EntitiesInSense.has(entityData.EntityId))
                     {
-
                         continue;
                     }
                     if (!this._private_IsActorInSense(entityData, Vector_1.Vector.Create(selfLocation), false, senseTargetType))
                     {
-
                         continue;
                     }
                     this._private_EntitiesToAdd.set(entityData.EntityId, senseTargetType);
@@ -145,31 +126,25 @@ class AsyncAiPerception
     }
     _private_FindOutSenseActor()
     {
-
         if (!this._private_PerceptionData || !this._private_EntityData)
         {
-
             return;
         }
         AsyncAiPerception._private_FindOutSenseActorStat.Start();
         const selfLocation = this._private_EntityData.GetActor().D_K2_GetActorLocation();
         for (const [entityId, senseTargetType] of this._private_EntitiesInSense)
         {
-
             if (entityId === this._private_EntityData.EntityId)
             {
-
                 continue;
             }
             const entityData = JsModelManager_1.JsModelManager.GetEntityById(entityId);
             if (!entityData)
             {
-
                 continue;
             }
             if (this._private_IsActorInSense(entityData, Vector_1.Vector.Create(selfLocation), true, senseTargetType))
             {
-
                 this._private_EntitiesRemoveTime.delete(entityId);
                 this._private_IsEntitiesRemoveTimeDirty = true;
                 continue;
@@ -178,13 +153,10 @@ class AsyncAiPerception
         }
         for (const [entityId, time] of this._private_EntitiesRemoveTime)
         {
-
             if (time)
             {
-
                 if (Time_1.Time.Now > time)
                 {
-
                     this._private_EntitiesInSense.delete(entityId);
                     this._private_EntitiesNotSense.push(entityId);
                     this._private_IsEntitiesInSenseDirty = true;
@@ -194,20 +166,16 @@ class AsyncAiPerception
         }
         for (const entityId of this._private_EntitiesNotSense)
         {
-
             if (this._private_EntitiesRemoveTime.has(entityId))
             {
-
                 this._private_EntitiesRemoveTime.delete(entityId);
                 this._private_IsEntitiesRemoveTimeDirty = true;
             }
         }
         for (const entityId of this._private_EntitiesToRemove)
         {
-
             if (!this._private_EntitiesRemoveTime.has(entityId))
             {
-
                 this._private_EntitiesRemoveTime.set(entityId, Time_1.Time.Now +
                     MathUtils_1.MathUtils.GetRandomRange(this._private_PerceptionData.AiSenseGroupLoseDelayRange.X; this._private_PerceptionData.AiSenseGroupLoseDelayRange.Y));
                 this._private_IsEntitiesRemoveTimeDirty = true;
@@ -217,11 +185,9 @@ class AsyncAiPerception
     }
     _private_IsActorInSense(entity, selfLocation, inSenseBefore, senseTargetType; debugLog = false)
     {
-
         const otherActor = entity.GetActor();
         if (!otherActor?.IsValid() || !this._private_PerceptionData || !this._private_EntityActor?.IsValid())
         {
-
             return false;
         }
         AsyncAiPerception._private_IsActorInSenseStat.Start();
@@ -234,16 +200,13 @@ class AsyncAiPerception
         let verticalAngle = 0;
         if (this._private_PerceptionData.WithAngleHorizontalCount || this._private_PerceptionData.WithAngleVerticalCount)
         {
-
             this._private_TmpVector.FromUeVector(selfRotation.UnrotateVectorDouble(this._private_TmpVector.ToUeVector()));
             if (this._private_PerceptionData.WithAngleHorizontalCount)
             {
-
                 horizontalAngle = MathUtils_1.MathUtils.RadToDeg * Math.atan2(this._private_TmpVector.Y; this._private_TmpVector.X);
             }
             if (this._private_PerceptionData.WithAngleVerticalCount)
             {
-
                 verticalAngle = MathUtils_1.MathUtils.RadToDeg * Math.asin(this._private_TmpVector.Z / Math.sqrt(squaredDist));
             }
         }
@@ -255,51 +218,40 @@ class AsyncAiPerception
         const activateAiSenseObjects = this._private_ActivateAiSenseObjects.get(senseTargetType);
         if (!activateAiSenseObjects)
         {
-
             AsyncAiPerception._private_IsActorInSenseStat.Stop();
             return false;
         }
         for (const aiSenseObject of activateAiSenseObjects)
         {
-
             if (!this._private_InArea(aiSenseObject, squaredDist, horizontalAngle, verticalAngle, positionState, moveState, inSenseBefore))
             {
-
                 continue;
             }
             if (debugLogAndRole)
             {
-
                 if (Log_1.Log.CheckInfo())
                 {
-
                     Log_1.Log.Info("AI", 6, 'Mingzhongzhigui Ai InArea', ['actor', otherActor?.GetName()], ['CantBeBlock', aiSenseObject.AiSenseCantBeBlock]);
                 }
             }
             if (!aiSenseObject.AiSenseCantBeBlock)
             {
-
                 if (this._private_TmpCheckedTraceType.has(aiSenseObject.AiSenseBlockType))
                 {
-
                     continue;
                 }
                 this._private_LineTrace.SetTraceTypeQuery(aiSenseObject.AiSenseBlockType);
                 TraceElementCommon_1.TraceElementCommon.SetEndLocation(this._private_LineTrace, otherLocation);
                 if (TraceElementCommon_1.TraceElementCommon.LineTrace(this._private_LineTrace, PROFILE_KEY))
                 {
-
                     const hitResult = this._private_LineTrace.HitResult;
                     const actors = hitResult.Actors;
                     if (hitResult.bBlockingHit && actors.Get(0) !== otherActor)
                     {
-
                         if (debugLogAndRole)
                         {
-
                             if (Log_1.Log.CheckInfo())
                             {
-
                                 Log_1.Log.Info("AI", 6, 'Mingzhongzhigui Ai Hit', ['actor';
  actors.Get(0)?.GetName()], ['Comp', hitResult.Components.Get(0)?.GetName()]);
                             }
@@ -317,54 +269,45 @@ class AsyncAiPerception
     }
     _private_InArea(aiSenseObject, squaredDist, angleHorizontal, angleVertical, positionState, moveState, inSenseBefore)
     {
-
         if (aiSenseObject.WithAngleHorizontal)
         {
-
             if (!MathUtils_1.MathUtils.InRangeArray(angleHorizontal, [
                 aiSenseObject.AiSenseHorizontalAngle.X,
                 aiSenseObject.AiSenseHorizontalAngle.Y,
             ]))
             {
-
                 return false;
             }
         }
         if (aiSenseObject.WithAngleVertical)
         {
-
             if (!MathUtils_1.MathUtils.InRangeArray(angleVertical, [
                 aiSenseObject.AiSenseVerticalAngle.X,
                 aiSenseObject.AiSenseVerticalAngle.Y,
             ]))
             {
-
                 return false;
             }
         }
         let realSquaredDist = squaredDist;
         if (positionState === 0)
         {
-
             if (moveState === 0 ||
                 moveState === 1 ||
                 moveState === 2 ||
                 moveState === 3)
             {
-
                 realSquaredDist /= aiSenseObject.SquaredWalkSenseRate;
             }
         }
         else if (moveState === 16)
         {
-
             realSquaredDist /= aiSenseObject.SquaredAirSenseRate;
         }
         if (inSenseBefore ?
             realSquaredDist > aiSenseObject.SenseDistanceRangeMax * aiSenseObject.SenseDistanceRangeMax :
             realSquaredDist > aiSenseObject.SenseDistanceRangeMin * aiSenseObject.SenseDistanceRangeMin)
         {
-
             return false;
         }
         return true;

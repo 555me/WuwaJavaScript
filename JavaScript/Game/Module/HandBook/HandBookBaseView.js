@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandBookBaseView = exports.initAttributeItem = exports.initContentItem = exports.initInfoItem = void 0;
@@ -23,18 +22,14 @@ HandBookInfoTextItem_1 = require("./HandBookInfoTextItem");
 HandBookPhantomItem_1 = require("./HandBookPhantomItem");
 initInfoItem = (t, i, e) =>
 {
-
     return {
-
         Key: e,
         Value: new HandBookInfoTextItem_1.HandBookInfoTextItem(t, i)
     }
 };
 initContentItem = (exports.initInfoItem = initInfoItem, (t, i, e) =>
 {
-
     return {
-
         Key: e,
         Value: new HandBookContentItem_1.HandBookContentItem(t, i)
     }
@@ -43,10 +38,8 @@ initAttributeItem = (exports.initContentItem = initContentItem, () => new Attrib
 exports.initAttributeItem = initAttributeItem;
 class HandBookBaseView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TabComponent = void 0;
         this.TabList = [];
@@ -73,31 +66,25 @@ class HandBookBaseView extends UiViewBase_1.UiViewBase
         {};
         this.pqe = t =>
         {
-
             this.OnToggleCallBack && this.OnToggleCallBack(t)
         };
         this.TabItemProxyCreate = (t, i) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.InitHandBookCommonItem = () =>
         {
-
             return new HandBookCommonItem_1.HandBookCommonItem
         };
         this.InitHandBookFetterItem = () =>
         {
-
             return new HandBookFetterItem_1.HandBookFetterItem
         };
         this.InitHandBookCommonTypeItem = (t, i, e) =>
         {
-
             var s = new HandBookCommonTypeItem_1.HandBookCommonTypeItem;
             return s.Initialize(),
             {
-
                 Key: e,
                 Value: s
             }
@@ -106,31 +93,26 @@ class HandBookBaseView extends UiViewBase_1.UiViewBase
         this.yei = t => this.HandBookCommonItemDataList[t];
         this.InitHandBookPhantom = (t, i, e) =>
         {
-
             var s = new HandBookPhantomItem_1.HandBookPhantomItem;
             return s.Initialize(t, i), s.BindToggleCallback(this.OnPhantomToggleClick),
             {
-
                 Key: e,
                 Value: s
             }
         };
         this.CloseClick = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UILoopScrollViewComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIScrollViewWithScrollbarComponent], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIText], [11, UE.UIText], [12, UE.UIVerticalLayout], [13, UE.UIItem], [14, UE.UIHorizontalLayout], [15, UE.UIItem], [16, UE.UIVerticalLayout], [17, UE.UIText], [18, UE.UIVerticalLayout], [19, UE.UIVerticalLayout], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIButtonComponent], [23, UE.UIText], [24, UE.UIText], [25, UE.UITexture], [26, UE.UIItem]];
         this.BtnBindInfo = [[22;
 this.CloseClick]]
     }
     SetDefaultState()
     {
-
         this.GetItem(0).SetUIActive(!1);
         this.GetItem(1).SetUIActive(!1);
         this.GetItem(2).SetUIActive(!1);
@@ -156,7 +138,6 @@ this.CloseClick]]
     }
     InitTabComponent(t)
     {
-
         this.GetItem(26).SetUIActive(!0);
         var i = this.GetItem(0);
         i = (this.GetItem(1).SetUIActive(!0); i.SetUIActive(!0); this.TabComponent || (this.TabComponent = new TabComponent_1.TabComponent(i; this.TabItemProxyCreate; this.pqe, void 0)); this.TabList = t; this.GetTabItemData(this.TabList));
@@ -165,7 +146,6 @@ this.CloseClick]]
     }
     InitCommonTabTitle(t, i)
     {
-
         var e = this.GetItem(2);
         e.SetUIActive(!0);
         this.CommonTabTitle = new CommonTabTitle_1.CommonTabTitle(e);
@@ -174,17 +154,14 @@ this.CloseClick]]
     }
     UpdateTitle(t)
     {
-
         this.CommonTabTitle && this.CommonTabTitle.UpdateTitle(t)
     }
     SetTabToggleCallBack(t)
     {
-
         this.OnToggleCallBack = t
     }
     InitScrollViewByCommonItem(t)
     {
-
         this.HandBookCommonItemDataList = t;
         var t = this.GetItem(6);
         i = t.GetOwner();
@@ -200,7 +177,6 @@ this.CloseClick]]
     }
     InitScrollViewByFetterItem(t)
     {
-
         this.PhantomFetterDataList = t;
         var t = this.GetItem(5);
         i = t.GetOwner();
@@ -215,7 +191,6 @@ this.CloseClick]]
     }
     InitScrollViewByCommonTypeItem(t)
     {
-
         this.HandBookCommonTypeItemDataList = t;
         t = this.GetScrollViewWithScrollbar(7);
         t.RootUIComp.SetUIActive(!0);
@@ -224,28 +199,24 @@ this.CloseClick]]
     }
     SetNameText(t)
     {
-
         var i = this.GetText(9);
         i.SetUIActive(!0);
         i.SetText(t)
     }
     SetTypeText(t)
     {
-
         var i = this.GetText(10);
         i.SetUIActive(!0);
         i.SetText(t)
     }
     SetDescribeText(t)
     {
-
         var i = this.GetText(11);
         i.SetUIActive(!0);
         i.SetText(t)
     }
     InitInfoItemLayout(t)
     {
-
         this.InfoTextList = t;
         t = this.GetVerticalLayout(12);
         t.RootUIComp.SetUIActive(!0);
@@ -254,7 +225,6 @@ this.CloseClick]]
     }
     InitStarItemLayout(t)
     {
-
         this.StarCount = t;
         t = this.GetHorizontalLayout(14);
         t.RootUIComp.SetUIActive(!0);
@@ -263,7 +233,6 @@ this.CloseClick]]
     }
     InitContentItemLayout(t)
     {
-
         this.ContentTextList = t;
         t = this.GetVerticalLayout(16);
         t.RootUIComp.SetUIActive(!0);
@@ -272,14 +241,12 @@ this.CloseClick]]
     }
     InitAttributeLayout(t)
     {
-
         this.GetVerticalLayout(19).RootUIComp.SetUIActive(!0);
         this.AttributeList = t;
         this.AttributeLayout.RefreshByData(this.AttributeList)
     }
     InitHandBookPhantomLayout(t)
     {
-
         var i = this.GetVerticalLayout(18);
         i.RootUIComp.SetUIActive(!0);
         this.PhantomDataList = t;
@@ -288,39 +255,32 @@ this.CloseClick]]
     }
     SetDateText(t)
     {
-
         var i = this.GetText(17);
         i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(i, "HandBookGet", t)
     }
     SetCollectText(t, i)
     {
-
         this.GetText(23).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(23), "RoleExp", t, i)
     }
     SetOwnText(t)
     {
-
         this.GetText(17).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(17), "HandBookItemHaveNum", t)
     }
     SetKillText(t)
     {
-
         this.GetText(17).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(17), "KillCount", t)
     }
     SetLockState(t)
     {
-
         this.GetItem(21).SetUIActive(t);
         this.GetItem(20).SetUIActive(!t)
     }
     SetLockText(t)
     {
-
         this.GetText(24).SetText(t)
     }
     SetItemTexture(t)
     {
-
         var i = this.GetTexture(25);
         i.SetUIActive(!0);
         this.SetTextureByPath(t, i)
@@ -331,7 +291,6 @@ this.CloseClick]]
     {}
     OnBeforeDestroy()
     {
-
         this.ScrollViewCommon && (this.ScrollViewCommon.ClearGridProxies(); this.ScrollViewCommon = void 0);
         this.ScrollViewFetter && (this.ScrollViewFetter.ClearGridProxies(); this.ScrollViewFetter = void 0);
         this.ScrollViewCommonType && (this.ScrollViewCommonType.ClearChildren(); this.ScrollViewCommonType = void 0);

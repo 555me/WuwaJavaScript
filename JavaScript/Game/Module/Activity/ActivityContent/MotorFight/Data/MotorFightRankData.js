@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightRankData = void 0;
@@ -15,10 +14,8 @@ HIGHEST_QUALITY = 5;
 LOWEST_QUALITY = 3;
 class MotorFightRankData
 {
-
     constructor(t)
     {
-
         this.IsMyRank = t;
         this.Name = "";
         this.HasData = !1;
@@ -32,14 +29,12 @@ class MotorFightRankData
         this.ItemList = [];
         this.UMc = (t, i) =>
         {
-
             if (t.Type === i.Type) return t.Quality !== i.Quality ? i.Quality - t.Quality : t.Id - i.Id;
             var e = this.ItemNumMap.get(t.Type);
             r = this.ItemNumMap.get(i.Type);
             if (e.size !== r.size) return r.size - e.size;
             for (let t = HIGHEST_QUALITY; t >= LOWEST_QUALITY; t--)
             {
-
                 var o = e.get(t) ?? 0;
                 a = r.get(t) ?? 0;
                 if (o !== a) return a - o
@@ -49,7 +44,6 @@ class MotorFightRankData
     }
     SetDataByConfig(t)
     {
-
         var i, e;
         r = this.FUu(t.RoleId);
         this.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Name);
@@ -61,7 +55,6 @@ class MotorFightRankData
         this.BuffGateNum = t.BuffGateNum;
         for ([i, e] of t.CollectionItem)
         {
-
             var o = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemConfig(i);
             a = new MotorFightItemData_1.MotorFightItemData(o, e);
             a = (this.ItemList.push(a); this.ItemNumMap.get(o.Type) ?? new Map);
@@ -73,10 +66,8 @@ class MotorFightRankData
     }
     SetDataByServerInfo(t)
     {
-
         if (t && 0 !== t.bgg.Yma)
         {
-
             this.Name = t.H8n;
             this.Score = t.bgg.Yma;
             this.KillNum = t.bgg.vDd;
@@ -85,7 +76,6 @@ class MotorFightRankData
             this.ItemList = [];
             for (const r of t.bgg.bMs)
             {
-
                 var i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemConfig(r.L8n);
                 e = new MotorFightItemData_1.MotorFightItemData(i, r.m9n);
                 e = (this.ItemList.push(e); this.ItemNumMap.get(i.Type) ?? new Map);
@@ -96,7 +86,6 @@ class MotorFightRankData
             t = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightRoleConfig(t.bgg.Q6n);
             if (t)
             {
-
                 const o = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t.TrialRole);
                 a = this.FUu(o.ParentId);
                 this.TexturePath = a.FormationRoleCard;
@@ -105,7 +94,6 @@ class MotorFightRankData
         }
         else
         {
-
             this.Name = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
             t = ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.GetMotorFightActivityData().GetMotorFightRoleList()[0].TrialRoleId;
             const o = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t);
@@ -115,7 +103,6 @@ class MotorFightRankData
     }
     FUu(t)
     {
-
         var i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
         if (i) return i;
         Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗排行榜角色数据异常", ["roleId", t])

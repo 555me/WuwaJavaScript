@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var h;
     r = arguments.length;
     a = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemDynamicAttachTargetComponent = exports.AttachParam = void 0;
@@ -34,10 +32,8 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 SceneItemActorComponent_1 = require("../../SceneItemActorComponent");
 class AttachParam
 {
-
     constructor()
     {
-
         this.PosAttachType = 0;
         this.PosAttachOffset = void 0;
         this.PosAbsolute = !1;
@@ -48,7 +44,6 @@ class AttachParam
     }
     From(t)
     {
-
         this.PosAttachType = t.PosAttachType;
         this.PosAbsolute = t.PosAbsolute;
         this.PosAttachOffset ? (this.PosAttachOffset.X = t.PosAttachOffset?.X ?? 0; this.PosAttachOffset.Y = t.PosAttachOffset?.Y ?? 0; this.PosAttachOffset.Z = t.PosAttachOffset?.Z ?? 0) : this.PosAttachOffset = Vector_1.Vector.Create(t.PosAttachOffset);
@@ -58,7 +53,6 @@ class AttachParam
     }
     Reset()
     {
-
         this.PosAttachType = 0;
         this.PosAbsolute = !1;
         this.PosAttachOffset && (this.PosAttachOffset.X = 0; this.PosAttachOffset.Y = 0; this.PosAttachOffset.Z = 0);
@@ -70,10 +64,8 @@ class AttachParam
 exports.AttachParam = AttachParam;
 let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIe = void 0;
         this.Hte = void 0;
@@ -87,14 +79,11 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         this.aln = void 0;
         this.hln = (t, e, i) =>
         {
-
             if (e?.Valid)
             {
-
                 e = e.Entity.GetComponent(0);
                 if (this.oln)
                 {
-
                     if (this.oln !== e?.GetPbDataId()) return
                 }
                 else if (this.Tln && this.Tln !== e?.GetCreatureDataId()) return;
@@ -103,14 +92,11 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         };
         this._ln = (t, e) =>
         {
-
             if (e?.Valid)
             {
-
                 e = e.Entity.GetComponent(0);
                 if (this.oln)
                 {
-
                     if (this.oln !== e?.GetPbDataId()) return
                 }
                 else if (this.Tln && this.Tln !== e?.GetCreatureDataId()) return;
@@ -119,12 +105,10 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         };
         this.cln = () =>
         {
-
             let t = void 0;
             if (this.oln) t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.oln);
             else
             {
-
                 if (!this.Tln) return;
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Tln)
             }
@@ -132,44 +116,36 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         };
         this.mln = t =>
         {
-
             var e = FNameUtil_1.FNameUtil.GetDynamicFName(this.nln);
             t && e && t.op_Equality(e) && (t = this.aln.GetActor(e); this.dln(t))
         };
         this.Cln = t =>
         {
-
             this.gln(t)
         }
     }
     static get Dependencies()
     {
-
-        return [217, 0]
+        return [219, 0]
     }
     OnInitData(t)
     {
-
         return this.EIe = this.Entity.GetComponent(0);
-        this.Hte = this.Entity.GetComponent(217), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[DynamicAttachComp] Invalid ActorComp", ["PbDataId:";
+        this.Hte = this.Entity.GetComponent(219), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[DynamicAttachComp] Invalid ActorComp", ["PbDataId:";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-
         this.Sln = !0, 0 !== this.yln && this.fln()
     }
     OnEnd()
     {
-
         return 0 !== this.yln && this.pln(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.hln) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.hln), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !(this.Sln = !1)
     }
     fln()
     {
-
         switch (this.yln)
         {
-
             case 1:
                 this.lln();
                 break;
@@ -179,10 +155,8 @@ this.EIe?.GetPbDataId()]), !1)
     }
     pln()
     {
-
         switch (this.yln)
         {
-
             case 1:
                 this.uln();
                 break;
@@ -192,18 +166,15 @@ this.EIe?.GetPbDataId()]), !1)
     }
     lln()
     {
-
         let t = void 0;
         if (this.oln) t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.oln);
         else
         {
-
             if (!this.Tln) return;
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Tln)
         }
         if (t?.IsInit) switch (t.Entity?.GetComponent(0)?.GetEntityType())
         {
-
             case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
                 this.Lln(t);
                 break;
@@ -217,13 +188,11 @@ this.EIe?.GetPbDataId()]), !1)
     }
     Lln(e)
     {
-
-        var i = e.Entity?.GetComponent(217);
+        var i = e.Entity?.GetComponent(219);
         if (i)
             if (this.rln && !i?.GetIsSceneInteractionLoadCompleted()) EventSystem_1.EventSystem.HasWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.cln) || EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.cln);
             else
             {
-
                 let t = void 0;
                 t = this.rln ? i.GetActorInSceneInteraction(this.rln) ?? i.Owner : i.Owner;
                 this.dln(t), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this._ln) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity; this._ln)
@@ -231,45 +200,38 @@ this.EIe?.GetPbDataId()]), !1)
     }
     Dln(t)
     {
-
         var e = (t.Entity?.GetComponent(3))?.Owner;
         this.dln(e), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this._ln) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this._ln)
     }
     uln()
     {
-
         let t = void 0;
         if (this.oln) t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.oln);
         else
         {
-
             if (!this.Tln) return;
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Tln)
         }
         t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this._ln) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity; this._ln), t?.Entity && EventSystem_1.EventSystem.HasWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.cln) && EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.cln);
-        var e = t?.Entity?.GetComponent(217);
+        var e = t?.Entity?.GetComponent(219);
         let i = void 0;
         i = this.rln && e?.GetIsSceneInteractionLoadCompleted() ? e?.GetActorInSceneInteraction(this.rln) : e?.Owner;
         this.gln(i)
     }
     vln()
     {
-
         var t;
         this.nln && (this.aln?.IsValid() || (this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()); this.aln?.IsValid())) && (this.aln.OnAddToSubsystem.Add(this.mln), (t = this.aln.GetActor(FNameUtil_1.FNameUtil.GetDynamicFName(this.nln)))?.IsValid()) && this.dln(t)
     }
     Mln()
     {
-
         var t;
         this.nln && (this.aln?.IsValid() && this.aln.OnAddToSubsystem.Remove(this.mln); t = this.aln?.GetActor(FNameUtil_1.FNameUtil.GetDynamicFName(this.nln)); this.gln(t))
     }
     dln(s)
     {
-
         if (this.Hte?.Owner?.RootComponent?.IsValid() && s?.RootComponent?.IsValid())
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[DynamicAttachComp] AttachToTargetActor: 开始", ["PbDataId";
 this.EIe?.GetPbDataId()], ["自身坐标", Vector_1.Vector.Create(this.Hte.Owner.D_K2_GetActorLocation())], ["自身旋转", Rotator_1.Rotator.Create(this.Hte.Owner.K2_GetActorRotation())], ["目标坐标", Vector_1.Vector.Create(s.D_K2_GetActorLocation())], ["目标旋转", Rotator_1.Rotator.Create(s.K2_GetActorRotation())], ["目标PathName", UE.KismetSystemLibrary.GetPathName(s)], ["AttachParam";
 this.Iln]);
@@ -277,20 +239,17 @@ this.Iln]);
             h = Rotator_1.Rotator.Create(Rotator_1.Rotator.ZeroRotatorProxy);
             if (0 !== this.Iln.PosAttachType && 0 !== this.Iln.RotAttachType || (r = this.Hte.Owner.RootComponent.D_GetRelativeTransform(); 0 === this.Iln.PosAttachType && e.FromUeVector(r.GetLocation()); 0 === this.Iln.RotAttachType && h.FromUeRotator(r.Rotator())), 1 !== this.Iln.PosAttachType && 1 !== this.Iln.RotAttachType || (r = this.Hte.Owner.D_GetTransform().GetRelativeTransform(s.D_GetTransform()); 1 === this.Iln.PosAttachType && e.FromUeVector(r.GetLocation()); 1 === this.Iln.RotAttachType && h.FromUeRotator(r.Rotator())); 3 === this.Iln.PosAttachType || 3 === this.Iln.RotAttachType)
             {
-
                 var r = this.EIe.GetPbEntityInitData()?.Transform;
                 r = r ? this.Eln(r) : this.EIe.D_GetTransform();
                 let i = void 0;
                 if (2 === this.yln)
                 {
-
                     var a = (0, puerts_1.$ref)(void 0);
                     this.aln.D_GetActorOriginalTransform(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(this.nln), a);
                     i = (0, puerts_1.$unref)(a)
                 }
                 else if (1 === this.yln)
                 {
-
                     let t = void 0;
                     this.oln ? t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.oln) : this.Tln && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Tln));
                     var a = t.Entity;
@@ -324,12 +283,10 @@ this.EIe?.GetPbDataId()], ["SelfActorValid", !!this.Hte?.Owner?.RootComponent?.I
     }
     gln(t)
     {
-
         this.Hte?.Owner?.IsValid() && (this.Hte.Owner.K2_DetachFromActor(1, 1, 1), t?.OnDestroyed.Remove(this.Cln))
     }
     Eln(t)
     {
-
         var e = new UE.TransformDouble;
         return e.SetLocation(new UE.VectorDouble(t.Pos.X ?? 0, t.Pos.Y ?? 0, t.Pos.Z ?? 0));
         e.SetRotation(UE.Rotator.MakeFromEuler(new UE.Vector(t.Rot?.X ?? 0, t.Rot?.Y ?? 0, t.Rot?.Z ?? 0)).Quaternion());
@@ -337,12 +294,10 @@ this.EIe?.GetPbDataId()], ["SelfActorValid", !!this.Hte?.Owner?.RootComponent?.I
     }
     IsRegTarget()
     {
-
         return 0 !== this.yln
     }
     RegEntityTarget(t, e, i, s)
     {
-
         return 0 !== this.yln || this.Entity.IsEnd || !t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RegEntityTarget] 注册Attach失败", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CurrentRegTargetType";
 this.yln], ["CurrentEntityIsEnd";
@@ -353,7 +308,6 @@ this.Entity.IsEnd], ["TargetPbDataId", t], ["Reason", s]); this.yln = 1; this.ol
     }
     RegEntityTargetByCreatureDataId(t, e, i, s)
     {
-
         return 0 !== this.yln || this.Entity.IsEnd || !t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RegEntityTarget] 注册Attach失败", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CurrentRegTargetType";
 this.yln], ["CurrentEntityIsEnd";
@@ -364,7 +318,6 @@ this.Entity.IsEnd], ["TargetCreatureDataId", t], ["Reason", s]); this.yln = 1; t
     }
     RegRefActorTarget(t, e, i)
     {
-
         return 0 === this.yln && !this.Entity.IsEnd && t && t.length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RegEntityTarget] 注册Attach成功", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CurrentRegTargetType";
 this.yln], ["CurrentEntityIsEnd";
@@ -375,7 +328,6 @@ this.Entity.IsEnd], ["TargetActorRef", t], ["Reason", i]), !1)
     }
     UnRegTarget(t)
     {
-
         return 0 === this.yln || this.Entity.IsEnd ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RegEntityTarget] 反注册Attach失败", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CurrentRegTargetType";
 this.yln], ["CurrentEntityIsEnd";
@@ -386,27 +338,24 @@ this.Entity.IsEnd], ["Reason", t]); this.pln(), EventSystem_1.EventSystem.Has(Ev
     }
     RequestAttachRefActor(t, e, i)
     {
-
         var s;
         this.Hte?.Owner?.IsValid() && ((s = Protocol_1.Aki.Protocol.fgs.create()).F4n = this.Hte.CreatureData.GetCreatureDataId(); s.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetActorPath; s.j6n = "_6n"; s._6n = t; s.o6n = Protocol_1.Aki.Protocol.Gks.create(); s.o6n.X = e.X; s.o6n.Y = e.Y; s.o6n.Z = e.Z; s.n6n = Protocol_1.Aki.Protocol.D2s.create(); s.n6n.Pitch = i.Pitch; s.n6n.Yaw = i.Yaw; s.n6n.Roll = i.Roll, Net_1.Net.Call(28932, s, () =>
         {}))
     }
     RequestAttachEntity(t, e, i, s)
     {
-
         var h;
         this.Hte?.Owner?.IsValid() && ((h = Protocol_1.Aki.Protocol.fgs.create()).F4n = this.Hte.CreatureData.GetCreatureDataId(); h.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetEntity; h.j6n = "h6n"; h.h6n = Protocol_1.Aki.Protocol.sFs.create(); h.h6n.a6n = t; h.h6n.l6n = e ?? ""; h.o6n = Protocol_1.Aki.Protocol.Gks.create(); h.o6n.X = i.X; h.o6n.Y = i.Y; h.o6n.Z = i.Z; h.n6n = Protocol_1.Aki.Protocol.D2s.create(); h.n6n.Pitch = s.Pitch; h.n6n.Yaw = s.Yaw; h.n6n.Roll = s.Roll, Net_1.Net.Call(28932, h, () =>
         {}))
     }
     RequestDetach()
     {
-
         var t = Protocol_1.Aki.Protocol.fgs.create();
         t.F4n = this.Hte.CreatureData.GetCreatureDataId();
         t.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetNone, Net_1.Net.Call(28932, t, () =>
         {})
     }
 };
-SceneItemDynamicAttachTargetComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(138)], SceneItemDynamicAttachTargetComponent);
+SceneItemDynamicAttachTargetComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(140)], SceneItemDynamicAttachTargetComponent);
 exports.SceneItemDynamicAttachTargetComponent = SceneItemDynamicAttachTargetComponent;
 //# sourceMappingURL=SceneItemDynamicAttachTargetComponent.js.map

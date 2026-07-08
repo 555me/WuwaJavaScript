@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DreamLinkRewardEnergyItem = void 0;
@@ -12,42 +11,35 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
 class DreamLinkRewardEnergyItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.RewardScrollView = void 0;
         this.q8u = void 0;
         this.W2e = () =>
         {
-
             return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
         };
         this.qOe = () =>
         {
-
             this.q8u?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIButtonComponent], [0, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.qOe]]
     }
     OnStart()
     {
-
         this.RewardScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.W2e);
         this.GetButton(0).RootUIComp.SetUIActive(!1);
         this.GetItem(4).SetUIActive(!1)
     }
     Refresh(e, i, t)
     {
-
         this.Data = e;
         var r, s;
         a = ConfigManager_1.ConfigManager.DreamLinkConfig.GetEnergyRewardConfig(e.Id);
@@ -55,18 +47,14 @@ this.qOe]]
     }
     SetBtnClickCallback(e)
     {
-
         this.q8u = e
     }
     jqe(e, i)
     {
-
         var t = [];
         for (const s of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e))
         {
-
             var r = {
-
                 Item: s,
                 HasClaimed: i
             };

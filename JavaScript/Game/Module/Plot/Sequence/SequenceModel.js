@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SequenceModel = void 0;
@@ -19,10 +18,8 @@ FlowSequence_1 = require("../Flow/FlowSequence");
 SequenceDefine_1 = require("./SequenceDefine");
 class SequenceModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.State = 0;
         this.IsPaused = !1;
@@ -100,9 +97,12 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.StartTransformBlendCallback = void 0;
         this.SkipUiWaiting = !1
     }
+    get DoNotHandlePlayerForControlEntityMode()
+    {
+        return this.IsControlEntity && !ModelManager_1.ModelManager.PlotModel.PlotConfig.HandlePlayerInControlEntityMode
+    }
     Reset()
     {
-
         this.IsPaused = void 0;
         this.Config = void 0;
         this.SequenceData = void 0;
@@ -159,100 +159,82 @@ class SequenceModel extends ModelBase_1.ModelBase
     }
     GetCurrentSequence()
     {
-
         return this.SubSeqIndex !== FlowSequence_1.INVALID_INDEX && this.SubSeqIndex < this.SubSeqLen ? this.SequenceData?.剧情资源.Get(this.SubSeqIndex) : void 0
     }
     GetCurrentKeyFramesInfo()
     {
-
         return this.SequenceData?.GeneratedData?.KeyFrames.IsValidIndex(this.SubSeqIndex) ? this.SequenceData.GeneratedData.KeyFrames.Get(this.SubSeqIndex) : void 0
     }
     IsFinish()
     {
-
         return this.SubSeqIndex === FlowSequence_1.FINISH_INDEX
     }
     WillFinish()
     {
-
         return this.NextIndex === FlowSequence_1.FINISH_INDEX
     }
     QueueLatentAction(i)
     {
-
         this.LatentActions.push(i)
     }
     RunLatentActions()
     {
-
         for (const i of this.LatentActions) i();
         this.LatentActions.length = 0
     }
     GetLastFadeEnd()
     {
-
         return 0 <= this.LastIndex && this.IsFadeEnd.length > this.LastIndex && this.IsFadeEnd[this.LastIndex]
     }
     GetLastTransform()
     {
-
         return 0 <= this.LastIndex && this.CurFinalPos.length > this.LastIndex ? this.CurFinalPos[this.LastIndex] : void 0
     }
     GetFrameEvents(i)
     {
-
         return this.FrameEvents.get(i)
     }
     GetType()
     {
-
         return this.Type || this.UseRuntimeData || (this.Type = this.SequenceData.类型);
         this.Type
     }
     HasSubtitle()
     {
-
         return 0 !== this.CurSubtitleStartFrames.length && 0 !== this.CurSubtitleEndFrames.length
     }
     get IsEnding()
     {
-
         return 5 === this.State
     }
     get IsPlaying()
     {
-
         return 0 !== this.State
     }
     get HasBindingEntity()
     {
-
         for (const i of (0, ObjectUtils_1.ueArrayToArray)(this.SequenceData.绑定角色标签))
             if (!i.op_Equality(SequenceDefine_1.HERO_TAG) && !i.toString().includes("Perform_NPC") && !FNameUtil_1.FNameUtil.IsEmpty(i)) return !0;
         return !1
     }
     get ShouldDelayToNextFrame()
     {
-
         var i = ControllerHolder_1.ControllerHolder.FlowController.GetFlowName();
         return !(i && FlowLaunchResCheckHardCodingList_1.FlowLaunchResCheckHardCodingList.TempDisableNextFrameDelay.has(i) || !this.HasBindingEntity)
     }
     AddFinalPos(i)
     {
-
         var t;
         i || this.CurFinalPos.push(i);
         this.RelativeTransform ? (t = Transform_1.Transform.Create(), i.ComposeTransforms(this.RelativeTransform, t); this.CurFinalPos.push(t)) : this.CurFinalPos.push(i)
     }
     GetPlayerBpClass()
     {
-
         var i = 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? this.SequenceData.GeneratedData?.MalePlayerBP : this.SequenceData.GeneratedData?.FemalePlayerBP;
         return i ? i.ToAssetPathName() : (ControllerHolder_1.ControllerHolder.FlowController.LogError("GeneratedDA不存在，联系演出刷DA"); 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? SequenceDefine_1.MALE_DEFAULT : SequenceDefine_1.FEMALE_DEFAULT)
     }
     GetCurrentPlayPosition()
     {
-
         if (3 !== this.State) return 0;
         let i = 0;
         var t = this.CurLevelSeqActor?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value;

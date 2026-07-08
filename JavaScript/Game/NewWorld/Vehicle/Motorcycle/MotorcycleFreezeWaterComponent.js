@@ -56,7 +56,7 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
     {
         super(...arguments);
         this.AuC = void 0;
-        this.Vip = void 0;
+        this.Hip = void 0;
         this.DuC = void 0;
         this.UuC = [];
         this.Hte = void 0;
@@ -75,7 +75,7 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
         this.Zii = [];
         this.auC = void 0;
         this.JlC = void 0;
-        this.F_0 = void 0;
+        this.o1v = void 0;
         this.huC = void 0;
         this.luC = void 0;
         this.XCC = void 0;
@@ -125,7 +125,7 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
         };
         this.ntg = e =>
         {
-            e.IsDriver && (e = e.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.CheckGetComponent(215)) && (this.auC = e.ListenForTagAddOrRemove(freezeRunningWaterTag; this._1C))
+            e.IsDriver && (e = e.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.CheckGetComponent(217)) && (this.auC = e.ListenForTagAddOrRemove(freezeRunningWaterTag; this._1C))
         };
         this._1C = (e, t) =>
         {
@@ -151,11 +151,11 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
     set l1C(e)
     {
         var t;
-        this.WlC !== e && (this.WlC = e; this.IW_()) && ((t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantMotorcycle))?.Valid && t.Entity?.Valid && t.Entity.GetComponent(238)?.SetEnable(e, 0), e ? (this.Lie?.HasTag(freezeWaterEffectTag) || this.Lie?.AddTag(freezeWaterEffectTag), ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), freezeRunningWaterTag) ? this.JlC?.TryEnter(0, "DetectedWater") : this.JlC?.TryEnter(1, "DetectedWater"); this.huC?.(e)) : (this.Lie?.RemoveTag(freezeWaterEffectTag); this.JlC?.TryExitAll("Not DetectedWater")))
+        this.WlC !== e && (this.WlC = e; this.IW_()) && ((t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantMotorcycle))?.Valid && t.Entity?.Valid && t.Entity.GetComponent(240)?.SetEnable(e, 0), e ? (this.Lie?.HasTag(freezeWaterEffectTag) || this.Lie?.AddTag(freezeWaterEffectTag), ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), freezeRunningWaterTag) ? this.JlC?.TryEnter(0, "DetectedWater") : this.JlC?.TryEnter(1, "DetectedWater"); this.huC?.(e)) : (this.Lie?.RemoveTag(freezeWaterEffectTag); this.JlC?.TryExitAll("Not DetectedWater")))
     }
     static get Dependencies()
     {
-        return [0, 250, 220, 268, 269]
+        return [0, 252, 222, 271, 272]
     }
     OnInitData()
     {
@@ -180,9 +180,9 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
     OnStart()
     {
         var e = this.Entity.CheckGetComponent(0);
-        e = (this.Hte = this.Entity.CheckGetComponent(266); this.Lie = this.Entity.CheckGetComponent(220); this.Gce = this.Entity.CheckGetComponent(268), e?.GetPlayerId() ?? 0);
+        e = (this.Hte = this.Entity.CheckGetComponent(269); this.Lie = this.Entity.CheckGetComponent(222); this.Gce = this.Entity.CheckGetComponent(271), e?.GetPlayerId() ?? 0);
         this.bHa = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        this.AuC = this.Entity.CheckGetComponent(269)?.TraceWaterCapability;
+        this.AuC = this.Entity.CheckGetComponent(272)?.TraceWaterCapability;
         this.KlC = new UE.HitResult;
         this.QlC = new Map([[0, void 0], [1, void 0]]);
         for (const i of this.YlC.keys())
@@ -257,11 +257,11 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
     }
     SetIsFunctionOpenOverride(e)
     {
-        this.F_0 = e
+        this.o1v = e
     }
     IW_()
     {
-        return void 0 !== this.F_0 ? this.F_0 : ModelManager_1.ModelManager.FunctionModel.IsOpen(10143)
+        return void 0 !== this.o1v ? this.o1v : ModelManager_1.ModelManager.FunctionModel.IsOpen(10143)
     }
     c1C(e)
     {
@@ -354,9 +354,9 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
             t = ResourceSystem_1.ResourceSystem.Load(e, UE.KuroTrailCollisionAsset);
             if (t?.IsValid())
             {
-                this.Vip = new FreezeWaterRenderCapability_1.FreezeWaterRenderCapability(this.Hte.Owner, t);
-                this.DuC = new MovementTrialCollisionCapability_1.MovementTrailCollisionCapability(this.Hte.Owner; this.Vip.Actor, t);
-                this.UuC.push(this.Vip; this.DuC);
+                this.Hip = new FreezeWaterRenderCapability_1.FreezeWaterRenderCapability(this.Hte.Owner, t);
+                this.DuC = new MovementTrialCollisionCapability_1.MovementTrailCollisionCapability(this.Hte.Owner; this.Hip.Actor, t);
+                this.UuC.push(this.Hip; this.DuC);
                 for (const i of this.UuC) i.Activate()
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 72, "MotorcycleFreezeWaterComponent: kuroTrailCollisionAsset is invalid", ["path", e])
@@ -384,6 +384,6 @@ MotorcycleFreezeWaterComponent.edg = async () =>
         e.SetResult()
     }), await e.Promise
 };
-MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(270)], MotorcycleFreezeWaterComponent);
+MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], MotorcycleFreezeWaterComponent);
 exports.MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent;
 //# sourceMappingURL=MotorcycleFreezeWaterComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (o, e, t, n)
 {
-
     var i;
     s = arguments.length;
     d = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (o, e, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiMotorLoadComponent = void 0;
@@ -20,34 +18,29 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelLoadComponent_1 = require("../Common/UiModelLoadComponent");
 let UiMotorLoadComponent = class UiMotorLoadComponent extends UiModelLoadComponent_1.UiModelLoadComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fSf = void 0
     }
     OnInit()
     {
-
         super.OnInit();
-        this.fSf = this.Owner.CheckGetComponent(35)
+        this.fSf = this.Owner.CheckGetComponent(36)
     }
     OnEnd()
     {
-
         super.OnEnd();
         this.fSf = void 0
     }
     LoadModelBySkinId(o, e, t, n, i)
     {
-
         this.fSf.SetSkinId(o);
         this.UiModelDataComponent.ModelConfigId = o;
         this.LoadFinishCallBack = t, n && i && this.fSf.SetRoleData(n, i);
         this.LoadModel(e, void 0, 1)
     }
 };
-UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(36)], UiMotorLoadComponent);
+UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(37)], UiMotorLoadComponent);
 exports.UiMotorLoadComponent = UiMotorLoadComponent;
 //# sourceMappingURL=UiMotorLoadComponent.js.map

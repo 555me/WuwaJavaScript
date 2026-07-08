@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OnlineTeamItem = void 0;
@@ -24,54 +23,44 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 OnlineController_1 = require("../OnlineController");
 class OnlineTeamItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dOi = void 0;
         this.COi = !1;
         this.gLt = void 0;
         this.gOi = () =>
         {
-
             FriendController_1.FriendController.RequestFriendApplyAddSend(this.dOi.PlayerId, Protocol_1.Aki.Protocol.D6s.Proto_RecentlyTeam);
             this.COi = !0
         };
         this.DSi = () =>
         {
-
             let e = void 0;
             (e = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? new ConfirmBoxDefine_1.ConfirmBoxDataNew(100) : new ConfirmBoxDefine_1.ConfirmBoxDataNew(78)).FunctionMap.set(2, () =>
             {
-
                 OnlineController_1.OnlineController.LeaveWorldTeamRequest(this.dOi.PlayerId)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
         this.fOi = () =>
         {
-
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(79);
             e.FunctionMap.set(2, () =>
             {
-
                 OnlineController_1.OnlineController.KickWorldTeamRequest(this.dOi.PlayerId)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
         this.PNi = () =>
         {
-
             ModelManager_1.ModelManager.OnlineModel.CachePlayerData = this.dOi, UiManager_1.UiManager.OpenView("OnlineProcessView")
         };
         this.oZe = (e, i) =>
         {
-
             this.dOi.PlayerId === e && this.pOi(i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UITexture], [7, UE.UIText], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIButtonComponent], [16, UE.UIButtonComponent], [17, UE.UISprite], [18, UE.UIItem], [19, UE.UISprite], [21, UE.UITexture], [20, UE.UIItem], [22, UE.UIButtonComponent], [23, UE.UITexture], [24, UE.UIText], [25, UE.UIItem], [26, UE.UIItem]];
         this.BtnBindInfo = [[14;
 this.gOi], [16;
@@ -81,36 +70,30 @@ this.DSi]]
     }
     async OnBeforeStartAsync()
     {
-
         this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt.CreateThenShowByActorAsync(this.GetItem(26).GetOwner())
     }
     OnStart()
     {
-
         this.GetItem(18).SetUIActive(!1);
         this.GetItem(13).SetUIActive(!0);
         this.AddEventListener()
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshPlayerPing; this.oZe)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshPlayerPing; this.oZe)
     }
     OnBeforeDestroy()
     {
-
         this.RemoveEventListener();
         this.gLt?.Destroy();
         this.gLt = void 0
     }
     Refresh(e, i, t)
     {
-
         this.GetButton(22).RootUIComp.SetRaycastTarget(e.PlayerId !== ModelManager_1.ModelManager.FunctionModel.PlayerId);
         let r = !1;
         n = !1;
@@ -140,18 +123,15 @@ this.DSi]]
     }
     sPa(e)
     {
-
         !ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() || void 0 !== e && "" !== e ? this.GetItem(25)?.SetUIActive(!1) : this.GetItem(25)?.SetUIActive(!0)
     }
     Nxa(e)
     {
-
         var i;
         ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (i = "" !== e && void 0 !== e; this.GetTexture(23)?.SetUIActive(i); this.GetText(24)?.SetUIActive(i), i && (i = e ?? ""; this.GetText(24)?.SetText(i)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"); this.SetTextureByPath(e; this.GetTexture(23)); i = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0); this.GetText(24)?.SetColor(UE.Color.FromHex(i))) : (this.GetTexture(23)?.SetUIActive(!1); this.GetText(24)?.SetUIActive(!1))
     }
     pOi(e)
     {
-
         var i;
         t = this.GetSprite(19);
         t.SetUIActive(!0);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionCharacterLookAtDataHelper = void 0;
@@ -13,13 +12,10 @@ FbCharacterLookAtPositionData_1 = require("./FbCharacterLookAtPositionData");
 FbCharacterLookAtUnlockData_1 = require("./FbCharacterLookAtUnlockData");
 class UnionCharacterLookAtDataHelper
 {
-
     static GetUnionCharacterLookAtDataObject(t)
     {
-
         switch (t)
         {
-
             case fb_action_1.UnionCharacterLookAtData.CharacterLookAtEmptyData:
                 return new fb_action_1.CharacterLookAtEmptyData;
             case fb_action_1.UnionCharacterLookAtData.CharacterLookAtEntityData:
@@ -36,10 +32,8 @@ class UnionCharacterLookAtDataHelper
     }
     static ReadUnionCharacterLookAtData(t, a)
     {
-
         if (void 0 !== a) switch (t)
         {
-
             case fb_action_1.UnionCharacterLookAtData.CharacterLookAtEmptyData:
                 return FbCharacterLookAtEmptyData_1.FbCharacterLookAtEmptyData.Create(a);
             case fb_action_1.UnionCharacterLookAtData.CharacterLookAtEntityData:

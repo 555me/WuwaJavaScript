@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionExploreSkillSearchTargetCfg = exports.unionToUnionExploreSkillSearchTargetCfg = exports.UnionExploreSkillSearchTargetCfg = void 0;
@@ -11,10 +10,8 @@ var UnionExploreSkillSearchTargetCfg;
 
 function unionToUnionExploreSkillSearchTargetCfg(e, n)
 {
-
     switch (UnionExploreSkillSearchTargetCfg[e])
     {
-
         case "NONE":
             return;
         case "AngleWeight":
@@ -28,10 +25,8 @@ function unionToUnionExploreSkillSearchTargetCfg(e, n)
 
 function unionListToUnionExploreSkillSearchTargetCfg(e, n, r)
 {
-
     switch (UnionExploreSkillSearchTargetCfg[e])
     {
-
         case "NONE":
             return;
         case "AngleWeight":
@@ -43,7 +38,6 @@ function unionListToUnionExploreSkillSearchTargetCfg(e, n, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AngleWeight = 1] = "AngleWeight";
     e[e.EnterScreenWeight = 2] = "EnterScreenWeight"

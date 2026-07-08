@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionFillConfig = exports.unionToUnionFillConfig = exports.UnionFillConfig = void 0;
@@ -11,10 +10,8 @@ var UnionFillConfig;
 
 function unionToUnionFillConfig(i, n)
 {
-
     switch (UnionFillConfig[i])
     {
-
         case "NONE":
             return;
         case "DirectionFill":
@@ -28,10 +25,8 @@ function unionToUnionFillConfig(i, n)
 
 function unionListToUnionFillConfig(i, n, e)
 {
-
     switch (UnionFillConfig[i])
     {
-
         case "NONE":
             return;
         case "DirectionFill":
@@ -43,7 +38,6 @@ function unionListToUnionFillConfig(i, n, e)
     }
 }! function (i)
 {
-
     i[i.NONE = 0] = "NONE";
     i[i.DirectionFill = 1] = "DirectionFill";
     i[i.FixedFill = 2] = "FixedFill"

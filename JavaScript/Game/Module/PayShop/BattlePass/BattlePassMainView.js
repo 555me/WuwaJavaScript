@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattlePassMainView = void 0;
@@ -32,10 +31,8 @@ WeaponDefine_1 = require("../../Weapon/WeaponDefine");
 BattlePassController_1 = require("./BattlePassController");
 class BattlePassMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TabViewComponent = void 0;
         this.TabComponent = void 0;
@@ -44,12 +41,10 @@ class BattlePassMainView extends UiViewBase_1.UiViewBase
         this.TDe = void 0;
         this.R6e = (e, t) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.pqe = e =>
         {
-
             var t = this.TabDataList[e];
             i = t.ChildViewName;
             a = this.TabComponent.GetTabItemByIndex(e);
@@ -58,35 +53,29 @@ class BattlePassMainView extends UiViewBase_1.UiViewBase
         };
         this.yqe = e =>
         {
-
             e = this.TabDataList[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         };
         this.Rvt = () =>
         {
-
             this.CloseMe()
         };
         this.Iki = () =>
         {
-
             let e = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Pop);
             (e = e || UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)).Info.Name === this.Info.Name && BattlePassController_1.BattlePassController.TryShowUpLevelView(!1)
         };
         this.xE1 = e =>
         {
-
             this.jj1(e)
         };
         this.Sya = e =>
         {
-
             var t;
             "BattlePassWeaponView" === this.TabViewComponent.GetCurrentTabViewName() && void 0 !== (t = this.TabViewComponent.GetCurrentTabView()) && t.OnClickFullLevelToggle(e)
         };
         this.RefreshLeftTime = () =>
         {
-
             var e = TimeUtil_1.TimeUtil.GetServerTime();
             e = this.Eki - e;
             e < 0 ? this.WaitToDestroy || BattlePassController_1.BattlePassController.ShowTimePassConfirm() : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_GachaRemainingTime_Text", e.CountDownText))
@@ -95,12 +84,10 @@ class BattlePassMainView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.TabDataList = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("BattlePassMainView");
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe);
         this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e; this.Rvt), await this.TabComponent.RefreshTabItemByLengthAsync(this.TabDataList.length), await this.TabComponent.CreatePopupToggleTab(this.Sya);
@@ -112,52 +99,43 @@ class BattlePassMainView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.TabComponent.SelectToggleByIndex(0, !0)
     }
     q8a()
     {
-
         var e, t;
         "BattlePassWeaponView" === this.TabViewComponent.GetCurrentTabViewName() && (e = this.TabViewComponent.GetCurrentTabView(); t = this.TabComponent.GetCaptionToggleState(), e.RefreshToggleState(t))
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattlePassLevelUpEvent; this.Iki), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattlePassSkip; this.xE1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattlePassLevelUpEvent; this.Iki), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattlePassSkip; this.xE1)
     }
     async jj1(e)
     {
-
         await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "BattlePassSkip"), await this.CloseMeAsync(), SkipTaskManager_1.SkipTaskManager.RunByConfigId(e), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "BattlePassSkip")
     }
     BindTabViewRed(t, e)
     {
-
         var i = this.TabDataList.findIndex(e => e.ChildViewName === t);
         this.TabComponent.GetTabItemByIndex(i).BindRedDot(e)
     }
     Tki(t)
     {
-
         var e = this.TabDataList.findIndex(e => e.ChildViewName === t);
         this.TabComponent.GetTabItemByIndex(e).UnBindRedDot()
     }
     OnBeforeShow()
     {
-
         this.TabViewComponent.SetCurrentTabViewState(!0);
         this.BindTabViewRed("BattlePassRewardView", "BattlePassReward");
         this.BindTabViewRed("BattlePassTaskView", "BattlePassTask")
     }
     OnAfterHide()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattlePassMainViewHide);
         this.TabViewComponent.SetCurrentTabViewState(!1);
         this.Tki("BattlePassRewardView");
@@ -165,7 +143,6 @@ class BattlePassMainView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         this.TDe?.Remove();
         this.TDe = void 0;
         this.TabComponent && (this.TabComponent.Destroy(); this.TabComponent = void 0);
@@ -175,7 +152,6 @@ class BattlePassMainView extends UiViewBase_1.UiViewBase
     }
     OnBeforeCreate()
     {
-
         var e = UiSceneManager_1.UiSceneManager.InitWeaponObserver(!0);
         t = ((e.Model?.CheckGetComponent(3))?.SetLoadingActive(!1), UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver());
         this.yki = new WeaponDefine_1.WeaponSkeletalObserverHandles(e, t)

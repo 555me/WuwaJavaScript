@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SeekTraceGridBackgroundView = void 0;
 const UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class SeekTraceGridBackgroundView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -19,7 +16,6 @@ class SeekTraceGridBackgroundView extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e, s, r)
     {
-
         e || this.GetRootItem().SetAlpha(0)
     }
     Clear()
@@ -30,7 +26,6 @@ class SeekTraceGridBackgroundView extends UiPanelBase_1.UiPanelBase
     {}
     GetKey(e, s)
     {
-
         return this.GridIndex
     }
 }

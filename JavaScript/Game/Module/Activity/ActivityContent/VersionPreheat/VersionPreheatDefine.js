@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HEROINE_ROLE_ID = exports.HERO_ROLE_ID = exports.UNLOCK_PLAY_DELAY = exports.VOTE_CLICK_DELAY = exports.BONUS_ITEM_INDEX = exports.BONUS_CONFIG_ID = void 0;

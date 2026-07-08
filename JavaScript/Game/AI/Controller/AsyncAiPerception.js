@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AsyncAiPerception = void 0;
@@ -25,10 +24,8 @@ MINUS_HALF = -180;
 MINUS_QUATER = -90;
 class AiSenseObject
 {
-
     constructor(t)
     {
-
         this.AiSense = t;
         this.AiSenseObjectData = new cpp_1.FAiSenseObject;
         this.AiSenseObjectData.AiSenseId = t.Id;
@@ -46,10 +43,8 @@ class AiSenseObject
 }
 class AsyncAiPerception
 {
-
     constructor(t, i, s)
     {
-
         this.Bte = t;
         this.AiSenseGroup = i;
         this.AiPerceptionData = void 0;
@@ -78,10 +73,8 @@ class AsyncAiPerception
         this.J6_ = -1;
         this.Z6_ = t =>
         {
-
             if (-1 !== this.J6_ && this.J6_ <= Time_1.Time.Frame && (this.J6_ = -1; this.mr_(t)); this.z6_ === Time_1.Time.Frame && this.dr_(t), 0 < this.Y6_.size)
             {
-
                 for (const i of this.Y6_) this.e5_(i[0], i[1]);
                 this.Y6_.clear()
             }
@@ -90,16 +83,13 @@ class AsyncAiPerception
         this.uoe = void 0;
         this.vi_ = () =>
         {
-
             if (this.AiPerceptionData && !(-1 !== this.J6_ && this.J6_ <= Time_1.Time.Frame))
             {
-
                 AsyncAiPerception.yi_.Start();
                 let i = this.Ci_.Num();
                 for (let t = i - 1; -
                     1 < t; t--)
                 {
-
                     var s;
                     e = this.Ci_.GetKey(t);
                     e === this.E0 || (s = EntitySystem_1.EntitySystem.Get(e))?.Valid && s.Active || (this.Ci_.Remove(e); this.yoe.Remove(e); this.Allies.delete(e) && this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, e, 1); this.Enemies.delete(e) && this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, e, 2); this.Neutrals.delete(e) && this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, e, 0); this.SceneItems.delete(e))
@@ -107,7 +97,6 @@ class AsyncAiPerception
                 i = this.pi_.Num();
                 for (let t = 0; t < i; t++)
                 {
-
                     var h = this.pi_.Get(t);
                     h = EntitySystem_1.EntitySystem.Get(h);
                     h?.Valid && this.Voe(h, !1)
@@ -116,7 +105,6 @@ class AsyncAiPerception
                 i = this.gi_.Num();
                 for (let t = 0; t < i; t++)
                 {
-
                     var r;
                     n = this.gi_.GetKey(t);
                     EntitySystem_1.EntitySystem.Get(n)?.Active && void 0 !== (r = this.gi_.Get(n)) && (this.Ci_.Set(n, r), (r = EntitySystem_1.EntitySystem.Get(n))?.Valid) && this.Voe(r, !0)
@@ -138,7 +126,6 @@ class AsyncAiPerception
         let e = -1;
         for (const r of s)
         {
-
             var h = new AiSenseObject(r);
             this.Loe.push(h), 0 < ++e || (h.AiSenseObjectData.WithAngleHorizontal && ++this.AiPerceptionData.WithAngleHorizontalCount, h.AiSenseObjectData.WithAngleVertical && ++this.AiPerceptionData.WithAngleVerticalCount, r.SenseDistanceRange.Max > this.MaxSenseRange && (this.MaxSenseRange = r.SenseDistanceRange.Max); this.AiPerceptionData.ActivateAiSenseObjects.Get(h.AiSense.SenseTarget)?.Add(h.AiSenseObjectData))
         }
@@ -148,264 +135,214 @@ this.Bte.CharActorComp?.Actor.GetName()], ["AiSenseGroup", i.Id]);
     }
     GetEnableAiSenseDebug()
     {
-
         let i = "感知配置激活情况: ";
         for (let t = 0; t < this.Loe.length;
             ++t)
         {
-
             var s = this.Loe[t];
             e = this.Loe[t].AiSense.Id;
             s = this.AiPerceptionData.ActivateAiSenseObjects.Get(s.AiSense.SenseTarget).Contains(s.AiSenseObjectData);
             i += e + ":" + s + ";
-            "
-        }
-        for (const r of this.Doe.values())
-        {
-
-            var t = r.AiSense.Id;
+            "}for(const r of this.Doe.values()){var t=r.AiSense.Id;
             h = this.AiPerceptionData.ActivateAiSenseObjects.Get(r.AiSense.SenseTarget).Contains(r.AiSenseObjectData);
             i += t + ":" + h + ";
-            "
-        }
-        return i
-    }
-    Foe(t, i)
-    {
-
-        this.Y6_.set(t, i)
-    }
-    e5_(t, i)
-    {
-
-        var s = this.AiPerceptionData.ActivateAiSenseObjects.Get(t.AiSense.SenseTarget);
-        s.Contains(t.AiSenseObjectData) !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "EnableAiSense", ["Actor";
+            "}return i}Foe(t,i){this.Y6_.set(t,i)}e5_(t,i){var s=this.AiPerceptionData.ActivateAiSenseObjects.Get(t.AiSense.SenseTarget);
+            s.Contains(t.AiSenseObjectData) !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "EnableAiSense", ["Actor";
 this.Bte.CharActorComp.Actor.GetName()], ["AiSenseObject", t.AiSense.Id], ["enable", i]), i ? (t.AiSenseObjectData.WithAngleHorizontal && ++this.AiPerceptionData.WithAngleHorizontalCount, t.AiSenseObjectData.WithAngleVertical && ++this.AiPerceptionData.WithAngleVerticalCount, s.Add(t.AiSenseObjectData)) : (t.AiSenseObjectData.WithAngleHorizontal && --this.AiPerceptionData.WithAngleHorizontalCount, t.AiSenseObjectData.WithAngleVertical && --this.AiPerceptionData.WithAngleVerticalCount, -1 < (i = s.FindIndex(t.AiSenseObjectData)) && s.RemoveAt(i)))
-    }
-    SetAiSenseEnable(t, i)
-    {
-
-        t < 0 || this.Loe.length <= t || this.Foe(this.Loe[t], i)
-    }
-    SetAiSenseEnableWithoutForbidAllSense(t)
-    {
-
-        if (!(this.Loe.length <= 0))
-            for (const i of this.Loe) this.Foe(i, t)
-    }
-    SetAllAiSenseEnable(t)
-    {
-
-        t || (this.z6_ = Time_1.Time.Frame);
-        this.Poe = !t, CombatLog_1.CombatLog.Info("Ai"; this.Bte.CharActorComp?.Entity, "禁用全部感知", ["forbid";
-this.Poe])
-    }
-    dr_(t)
-    {
-
-        if (this.AiPerceptionData && this.Poe)
+        }
+        SetAiSenseEnable(t, i)
         {
-
-            var i = this.Ci_.Num();
-            for (let t = 0; t < i; t++)
+            t < 0 || this.Loe.length <= t || this.Foe(this.Loe[t], i)
+        }
+        SetAiSenseEnableWithoutForbidAllSense(t)
+        {
+            if (!(this.Loe.length <= 0))
+                for (const i of this.Loe) this.Foe(i, t)
+        }
+        SetAllAiSenseEnable(t)
+        {
+            t || (this.z6_ = Time_1.Time.Frame);
+            this.Poe = !t, CombatLog_1.CombatLog.Info("Ai"; this.Bte.CharActorComp?.Entity, "禁用全部感知", ["forbid";
+this.Poe])
+        }
+        dr_(t)
+        {
+            if (this.AiPerceptionData && this.Poe)
             {
-
-                var s = this.Ci_.GetKey(t);
-                s !== this.E0 && (s = EntitySystem_1.EntitySystem.Get(s)) && this.Voe(s, !1)
+                var i = this.Ci_.Num();
+                for (let t = 0; t < i; t++)
+                {
+                    var s = this.Ci_.GetKey(t);
+                    s !== this.E0 && (s = EntitySystem_1.EntitySystem.Get(s)) && this.Voe(s, !1)
+                }
+                this.Allies.clear();
+                this.Enemies.clear();
+                this.Neutrals.clear();
+                this.AllEnemies.clear();
+                this.Ci_.Empty();
+                this.Ci_.Add(this.E0, 0)
+            }
+        }
+        AddOrRemoveAiSense(t, i)
+        {
+            i && !this.Doe.has(t) && (s = ConfigManager_1.ConfigManager.AiConfig.LoadAiSense(t.toString())) && this.Doe.set(t, new AiSenseObject(s));
+            var s = this.Doe.get(t);
+            s && this.Foe(s, i)
+        }
+        EnableAiSenseByType(t, i)
+        {
+            for (const e of this.Loe) e.AiSense.SenseType === t && this.Foe(e, i);
+            for (var [, s] of this.Doe) s.AiSense.SenseType === t && this.Foe(s, i)
+        }
+        Clear(t = !0; i = !1)
+        {
+            if (i)
+            {
+                for (const s of this.Allies) this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, s, 1);
+                for (const e of this.Enemies) this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, e, 2);
+                for (const h of this.Neutrals) this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, h, 0)
             }
             this.Allies.clear();
             this.Enemies.clear();
             this.Neutrals.clear();
+            this.SceneItems.clear();
             this.AllEnemies.clear();
-            this.Ci_.Empty();
-            this.Ci_.Add(this.E0, 0)
+            this.f6.length = 0;
+            this.J6_ = Time_1.Time.Frame, t && (this.Ioe.length = 0; this.AiPerceptionData && (JsModelManager_1.JsModelManager.RemoveAiPerception(this.AiPerceptionData.Handle); this.AiPerceptionData = void 0), 0 < this.X6_) && (TickProcessSystem_1.TickProcessSystem.UnregisterTickProcess(this.X6_); this.X6_ = 0)
         }
-    }
-    AddOrRemoveAiSense(t, i)
-    {
-
-        i && !this.Doe.has(t) && (s = ConfigManager_1.ConfigManager.AiConfig.LoadAiSense(t.toString())) && this.Doe.set(t, new AiSenseObject(s));
-        var s = this.Doe.get(t);
-        s && this.Foe(s, i)
-    }
-    EnableAiSenseByType(t, i)
-    {
-
-        for (const e of this.Loe) e.AiSense.SenseType === t && this.Foe(e, i);
-        for (var [, s] of this.Doe) s.AiSense.SenseType === t && this.Foe(s, i)
-    }
-    Clear(t = !0; i = !1)
-    {
-
-        if (i)
+        mr_(t)
         {
-
-            for (const s of this.Allies) this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, s, 1);
-            for (const e of this.Enemies) this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, e, 2);
-            for (const h of this.Neutrals) this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, h, 0)
+            this.AiPerceptionData && (this.Ci_.Empty(); this.Ci_.Add(this.E0, 0); this.gi_.Empty())
         }
-        this.Allies.clear();
-        this.Enemies.clear();
-        this.Neutrals.clear();
-        this.SceneItems.clear();
-        this.AllEnemies.clear();
-        this.f6.length = 0;
-        this.J6_ = Time_1.Time.Frame, t && (this.Ioe.length = 0; this.AiPerceptionData && (JsModelManager_1.JsModelManager.RemoveAiPerception(this.AiPerceptionData.Handle); this.AiPerceptionData = void 0), 0 < this.X6_) && (TickProcessSystem_1.TickProcessSystem.UnregisterTickProcess(this.X6_); this.X6_ = 0)
-    }
-    mr_(t)
-    {
-
-        this.AiPerceptionData && (this.Ci_.Empty(); this.Ci_.Add(this.E0, 0); this.gi_.Empty())
-    }
-    Tick()
-    {
-
-        Time_1.Time.Frame !== Time_1.Time.LastPauseTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame + 1 && this.Bte.CharActorComp?.Valid && (this.AiSenseGroup ? this.Poe || (this.d3r === Time_1.Time.Frame ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 36, "[AsyncAiPerception::Tick] Execute twice or more in one frame. Error!!!!") : (this.d3r = Time_1.Time.Frame; this.fi_())) : this.Koe())
-    }
-    fi_()
-    {
-
-        var t;
-        this.AiPerceptionData && (AiConfig_1.AiConfig.CppAsyncAiPerception ? (this.uoe || (this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()); this.uoe.WorldContextObject = this.Bte.CharActorComp.Actor; this.uoe.bIsSingle = !0; this.uoe.bIgnoreSelf = !0), cpp_1.FKuroAIPerceptionUtils.StartAsyncAiPerception(this.vi_; this.AiPerceptionData.Handle, Time_1.Time.Now; this.uoe)) : (t = {
-
-            AiPerceptionHandle: this.AiPerceptionData.Handle
-        }, global.startAsyncTask("Task/AiPerceptionTask", t; t =>
+        Tick()
         {
-
-            this.vi_()
-        }, !0)))
-    }
-    Voe(i, s)
-    {
-
-        AsyncAiPerception.boe.Start();
-        var e = i.Id;
-        i = i.GetComponent(3);
-        if (i?.Valid)
+            Time_1.Time.Frame !== Time_1.Time.LastPauseTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame + 1 && this.Bte.CharActorComp?.Valid && (this.AiSenseGroup ? this.Poe || (this.d3r === Time_1.Time.Frame ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 36, "[AsyncAiPerception::Tick] Execute twice or more in one frame. Error!!!!") : (this.d3r = Time_1.Time.Frame; this.fi_())) : this.Koe())
+        }
+        fi_()
         {
-
-            var h = CampUtils_1.CampUtils.GetCampRelationship(this.Noe, i.Actor.Camp);
-            let t = void 0;
-            switch (h)
+            var t;
+            this.AiPerceptionData && (AiConfig_1.AiConfig.CppAsyncAiPerception ? (this.uoe || (this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()); this.uoe.WorldContextObject = this.Bte.CharActorComp.Actor; this.uoe.bIsSingle = !0; this.uoe.bIgnoreSelf = !0), cpp_1.FKuroAIPerceptionUtils.StartAsyncAiPerception(this.vi_; this.AiPerceptionData.Handle, Time_1.Time.Now; this.uoe)) : (t = {
+                AiPerceptionHandle: this.AiPerceptionData.Handle
+            }, global.startAsyncTask("Task/AiPerceptionTask", t; t =>
             {
-
-                case 1:
-                    t = this.Allies;
-                    break;
-                case 2:
-                    t = this.Enemies;
-                    break;
-                default:
-                    t = this.Neutrals
-            }
-            s ? t.has(e) || (t.add(e); this.Bte.AiPerceptionEvents.CollectAiPerceptionEventByActorComp(!0, i, h), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAiSenseEntityEnter; this.E0, i.Entity)) : t.delete(e) && (this.Bte.AiPerceptionEvents.CollectAiPerceptionEventByActorComp(!1, i, h), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAiSenseEntityLeave; this.E0, i.Entity))
+                this.vi_()
+            }, !0)))
         }
-        else s ? this.SceneItems.has(e) || (this.SceneItems.add(e); this.Bte.AiPerceptionEvents.OnSenseSceneItem(i)) : this.SceneItems.delete(e);
-        AsyncAiPerception.boe.Stop()
-    }
-    Woe()
-    {
-
-        if (!(this.AiSenseGroup.ShareDis <= 0))
+        Voe(i, s)
         {
-
-            AsyncAiPerception.qoe.Start();
-            var t, i;
-            s = this.Bte.CharActorComp.ActorLocationProxy;
-            e = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(s; this.AiSenseGroup.ShareDis, 496; this.Ioe); this.voe.clear(); this.voe.add(this.E0); this.Bte.CharActorComp.Actor.Camp);
-            for (const r of this.Ioe) !r.Entity?.Active || this.voe.has(r.Entity.Id) || !(t = r.Entity.GetComponent(3))?.Valid || e !== t.Actor.Camp || Vector_1.Vector.DistSquared(s, t.ActorLocationProxy) > this.Ooe || (this.voe.add(r.Entity.Id); this.ShareAllyLink.has(r.Entity.Id)) || (t = r.Entity.GetComponent(52))?.Valid && t.AiController.AiPerception?.Moe.add(this.E0);
-            for (const n of this.ShareAllyLink) this.voe.has(n) || (i = EntitySystem_1.EntitySystem.Get(n))?.Valid && (i = i.GetComponent(52))?.Valid && i.AiController.AiPerception?.Moe.delete(this.E0);
-            var h = this.voe;
-            this.voe = this.ShareAllyLink;
-            this.ShareAllyLink = h, AsyncAiPerception.qoe.Stop()
-        }
-    }
-    Koe()
-    {
-
-        AsyncAiPerception.Goe.Start();
-        this.AllEnemies.clear();
-        for (const i of this.Enemies) this.AllEnemies.add(i);
-        this.Eoe.clear();
-        this.f6.length = 0;
-        this.Eoe.add(this.E0);
-        for (const s of this.Moe) this.f6.push(s);
-        this.Eoe.add(s);
-        for (; 0 < this.f6.length;)
-        {
-
-            var t = this.f6.pop();
-            t = EntitySystem_1.EntitySystem.Get(t);
-            if (t?.Valid)
+            AsyncAiPerception.boe.Start();
+            var e = i.Id;
+            i = i.GetComponent(3);
+            if (i?.Valid)
             {
-
-                t = t.GetComponent(52);
-                if (t?.Valid && t.AiController.AiPerception)
+                var h = CampUtils_1.CampUtils.GetCampRelationship(this.Noe, i.Actor.Camp);
+                let t = void 0;
+                switch (h)
                 {
-
-                    for (const e of t.AiController.AiPerception.Enemies) this.AllEnemies.add(e);
-                    for (const h of t.AiController.AiPerception.Moe) this.Eoe.has(h) || (this.Eoe.add(h); this.f6.push(h))
+                    case 1:
+                        t = this.Allies;
+                        break;
+                    case 2:
+                        t = this.Enemies;
+                        break;
+                    default:
+                        t = this.Neutrals
+                }
+                s ? t.has(e) || (t.add(e); this.Bte.AiPerceptionEvents.CollectAiPerceptionEventByActorComp(!0, i, h), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAiSenseEntityEnter; this.E0, i.Entity)) : t.delete(e) && (this.Bte.AiPerceptionEvents.CollectAiPerceptionEventByActorComp(!1, i, h), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAiSenseEntityLeave; this.E0, i.Entity))
+            }
+            else s ? this.SceneItems.has(e) || (this.SceneItems.add(e); this.Bte.AiPerceptionEvents.OnSenseSceneItem(i)) : this.SceneItems.delete(e);
+            AsyncAiPerception.boe.Stop()
+        }
+        Woe()
+        {
+            if (!(this.AiSenseGroup.ShareDis <= 0))
+            {
+                AsyncAiPerception.qoe.Start();
+                var t, i;
+                s = this.Bte.CharActorComp.ActorLocationProxy;
+                e = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(s; this.AiSenseGroup.ShareDis, 496; this.Ioe); this.voe.clear(); this.voe.add(this.E0); this.Bte.CharActorComp.Actor.Camp);
+                for (const r of this.Ioe) !r.Entity?.Active || this.voe.has(r.Entity.Id) || !(t = r.Entity.GetComponent(3))?.Valid || e !== t.Actor.Camp || Vector_1.Vector.DistSquared(s, t.ActorLocationProxy) > this.Ooe || (this.voe.add(r.Entity.Id); this.ShareAllyLink.has(r.Entity.Id)) || (t = r.Entity.GetComponent(53))?.Valid && t.AiController.AiPerception?.Moe.add(this.E0);
+                for (const n of this.ShareAllyLink) this.voe.has(n) || (i = EntitySystem_1.EntitySystem.Get(n))?.Valid && (i = i.GetComponent(53))?.Valid && i.AiController.AiPerception?.Moe.delete(this.E0);
+                var h = this.voe;
+                this.voe = this.ShareAllyLink;
+                this.ShareAllyLink = h, AsyncAiPerception.qoe.Stop()
+            }
+        }
+        Koe()
+        {
+            AsyncAiPerception.Goe.Start();
+            this.AllEnemies.clear();
+            for (const i of this.Enemies) this.AllEnemies.add(i);
+            this.Eoe.clear();
+            this.f6.length = 0;
+            this.Eoe.add(this.E0);
+            for (const s of this.Moe) this.f6.push(s);
+            this.Eoe.add(s);
+            for (; 0 < this.f6.length;)
+            {
+                var t = this.f6.pop();
+                t = EntitySystem_1.EntitySystem.Get(t);
+                if (t?.Valid)
+                {
+                    t = t.GetComponent(53);
+                    if (t?.Valid && t.AiController.AiPerception)
+                    {
+                        for (const e of t.AiController.AiPerception.Enemies) this.AllEnemies.add(e);
+                        for (const h of t.AiController.AiPerception.Moe) this.Eoe.has(h) || (this.Eoe.add(h); this.f6.push(h))
+                    }
                 }
             }
+            AsyncAiPerception.Goe.Stop()
         }
-        AsyncAiPerception.Goe.Stop()
-    }
-    OnEntityCampModified(i, s, t)
-    {
-
-        if (this.AiPerceptionData)
-            if (i.Id === this.Bte.CharAiDesignComp?.Entity.Id) this.Noe = this.Bte.CharActorComp.Actor.Camp;
-        this.Clear(!1, !0);
-        else
+        OnEntityCampModified(i, s, t)
         {
-
-            var e = cpp_1.FAiModel.GetEntitySenseType(this.AiPerceptionData, i.Id);
-            if (0 === e)
+            if (this.AiPerceptionData)
+                if (i.Id === this.Bte.CharAiDesignComp?.Entity.Id) this.Noe = this.Bte.CharActorComp.Actor.Camp;
+            this.Clear(!1, !0);
+            else
             {
-
-                e = CampUtils_1.CampUtils.GetCampRelationship(this.Noe, s);
-                s = CampUtils_1.CampUtils.GetCampRelationship(this.Noe, t);
-                if (e !== s)
+                var e = cpp_1.FAiModel.GetEntitySenseType(this.AiPerceptionData, i.Id);
+                if (0 === e)
                 {
-
-                    let t = !1;
-                    switch (e)
+                    e = CampUtils_1.CampUtils.GetCampRelationship(this.Noe, s);
+                    s = CampUtils_1.CampUtils.GetCampRelationship(this.Noe, t);
+                    if (e !== s)
                     {
-
-                        case 2:
-                            t = this.Enemies.delete(i.Id);
-                            this.AllEnemies.delete(i.Id);
-                            break;
-                        case 1:
-                            t = this.Allies.delete(i.Id);
-                            break;
-                        default:
-                            t = this.Neutrals.delete(i.Id)
-                    }
-                    if (t)
-                    {
-
-                        switch (this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, i.Id, e), s)
+                        let t = !1;
+                        switch (e)
                         {
-
                             case 2:
-                                this.Enemies.add(i.Id);
-                                this.AllEnemies.add(i.Id);
+                                t = this.Enemies.delete(i.Id);
+                                this.AllEnemies.delete(i.Id);
                                 break;
                             case 1:
-                                this.Allies.add(i.Id);
+                                t = this.Allies.delete(i.Id);
                                 break;
                             default:
-                                this.Neutrals.add(i.Id)
+                                t = this.Neutrals.delete(i.Id)
                         }
-                        this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!0, i.Id, s)
+                        if (t)
+                        {
+                            switch (this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!1, i.Id, e), s)
+                            {
+                                case 2:
+                                    this.Enemies.add(i.Id);
+                                    this.AllEnemies.add(i.Id);
+                                    break;
+                                case 1:
+                                    this.Allies.add(i.Id);
+                                    break;
+                                default:
+                                    this.Neutrals.add(i.Id)
+                            }
+                            this.Bte.AiPerceptionEvents.CollectAiPerceptionEventById(!0, i.Id, s)
+                        }
                     }
                 }
             }
         }
-    }
-}(exports.AsyncAiPerception = AsyncAiPerception).yi_ = Stats_1.Stat.Create("AsyncAiPerception.AfterAsyncTask");
-AsyncAiPerception.boe = Stats_1.Stat.Create("AsyncAiPerception.SenseActor");
-AsyncAiPerception.qoe = Stats_1.Stat.Create("AsyncAiPerception.FindShareAlly");
-AsyncAiPerception.Goe = Stats_1.Stat.Create("AsyncAiPerception.RefreshAllEnemies");
-//# sourceMappingURL=AsyncAiPerception.js.map
+    }(exports.AsyncAiPerception = AsyncAiPerception).yi_ = Stats_1.Stat.Create("AsyncAiPerception.AfterAsyncTask");
+    AsyncAiPerception.boe = Stats_1.Stat.Create("AsyncAiPerception.SenseActor");
+    AsyncAiPerception.qoe = Stats_1.Stat.Create("AsyncAiPerception.FindShareAlly");
+    AsyncAiPerception.Goe = Stats_1.Stat.Create("AsyncAiPerception.RefreshAllEnemies");
+    //# sourceMappingURL=AsyncAiPerception.js.map

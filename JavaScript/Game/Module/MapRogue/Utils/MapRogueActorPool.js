@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRogueActorPool = exports.PROCESSING_INTERVAL = void 0;
@@ -17,10 +16,8 @@ TICK_GARBAGE_MAXCOUNT = 10;
 exports.PROCESSING_INTERVAL = 100;
 class MapUiActorFactory
 {
-
     constructor(o, e)
     {
-
         this.Xdr = "";
         this.Ydr = void 0;
         this.K7 = [];
@@ -30,7 +27,6 @@ class MapUiActorFactory
     }
     Clear()
     {
-
         this.CancelLoad();
         for (const o of this.K7) o.Clear();
         this.K7.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 37, "[MapRogueActorPool] 清除Factory", ["Path";
@@ -38,24 +34,20 @@ this.Xdr])
     }
     CancelLoad()
     {
-
         for (const o of this.r91) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(o);
         this.r91.clear()
     }
     Release(o)
     {
-
         return !!o && !!o.IsValid && (o.UiItem?.SetUIActive(!1), o.UiItem?.SetUIParent(this.Ydr); this.K7.push(o), !0)
     }
     GarbageCollect(e)
     {
-
         if (this.K7.length <= ACTOR_MAX_CACHE_COUNT) return 0;
         let t = 0;
         for (let o = 0; o < e;
             ++o)
         {
-
             var r = this.K7.pop();
             if (!r) break;
             r.Clear(), t++
@@ -64,11 +56,9 @@ this.Xdr])
     }
     async Zdr()
     {
-
         const e = new CustomPromise_1.CustomPromise;
         var o = LguiResourceManager_1.LguiResourceManager.LoadPrefab(this.Xdr; this.Ydr; o =>
         {
-
             e.SetResult(o)
         });
         t = (o !== ResourceSystem_1.ResourceSystem.InvalidId && this.r91.add(o), await e.Promise);
@@ -76,7 +66,6 @@ this.Xdr])
     }
     async GetAsync(o, e)
     {
-
         var t = new UiActorPool_1.UiPoolActor(this.Xdr);
         r = (t.IsValid || (t.Actor = await this.Zdr()), t.UiItem);
         if (r) return e && r.SetUIParent(e), t;
@@ -85,26 +74,21 @@ this.Xdr])
 }
 class MapRogueActorPool
 {
-
     constructor()
     {
-
         this.tCr = new Map;
         this.iCr = void 0;
         this.o91 = 0
     }
     Init()
     {
-
         this.iCr = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool);
         this.iCr || Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 37, "[MapRogueActorPool] 初始缓存池有问题,挂载根节点为空")
     }
     Tick(o)
     {
-
         if (this.o91 += o, !(this.o91 < exports.PROCESSING_INTERVAL))
         {
-
             let o = this.o91 = 0;
             for (const e of this.tCr.values())
                 if ((o += e.GarbageCollect(TICK_GARBAGE_MAXCOUNT)) >= TICK_GARBAGE_MAXCOUNT) break
@@ -112,30 +96,25 @@ class MapRogueActorPool
     }
     Clear()
     {
-
         for (const o of this.tCr.values()) o.Clear();
         this.iCr = void 0;
         this.tCr.clear()
     }
     CancelLoad()
     {
-
         for (const o of this.tCr.values()) o.CancelLoad()
     }
     eCr(o)
     {
-
         let e = this.tCr.get(o);
         return e || (e = new MapUiActorFactory(o; this.iCr); this.tCr.set(o, e)), e
     }
     async GetAsync(o, e)
     {
-
         return this.eCr(o).GetAsync(o, e)
     }
     RecycleAsync(o, e)
     {
-
         this.eCr(e).Release(o)
     }
 }

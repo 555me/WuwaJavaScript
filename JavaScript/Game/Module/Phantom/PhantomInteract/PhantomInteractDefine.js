@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomInteractEditViewParam = exports.PhantomInteractInfoData = exports.PhantomInteractGridData = exports.PhantomInteractItemData = void 0;
@@ -9,22 +8,18 @@ const Log_1 = require("../../../../Core/Common/Log");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 class PhantomInteractItemData
 {
-
     constructor()
     {
-
         this.ItemIndex = 0;
         this.MonsterId = 0
     }
     LoadData(t, a)
     {
-
         this.ItemIndex = t;
         this.MonsterId = a
     }
     LoadEmpty(t)
     {
-
         this.ItemIndex = t;
         this.MonsterId = 0
     }
@@ -32,10 +27,8 @@ class PhantomInteractItemData
 exports.PhantomInteractItemData = PhantomInteractItemData;
 class PhantomInteractGridData
 {
-
     constructor()
     {
-
         this.MonsterId = 0;
         this.MonsterInfoId = 0;
         this.SkinIds = [];
@@ -53,7 +46,6 @@ class PhantomInteractGridData
     }
     LoadSkinId(t)
     {
-
         this.EquippedSkin = t;
         let a = this.MonsterId;
         i = !1;
@@ -66,7 +58,6 @@ class PhantomInteractGridData
     }
     LoadData(t)
     {
-
         var a = t.TIs;
         let i = a;
         0 < t.nvf && (i = t.nvf);
@@ -76,7 +67,6 @@ class PhantomInteractGridData
     }
     LoadLockData(t)
     {
-
         var a = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(t);
         i = a.MonsterInfoId;
         s = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(i);
@@ -85,7 +75,6 @@ class PhantomInteractGridData
     }
     static QDf(t)
     {
-
         t = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByParentMonsterId(t);
         return !(!t || t.length <= 0)
     }
@@ -93,10 +82,8 @@ class PhantomInteractGridData
 exports.PhantomInteractGridData = PhantomInteractGridData;
 class PhantomInteractInfoData
 {
-
     constructor()
     {
-
         this.EquippedMonsterIdMap = new Map;
         this.EquippedVisionData = [];
         this.GridItemDataList = [];
@@ -105,20 +92,17 @@ class PhantomInteractInfoData
     }
     LoadFromProto(t)
     {
-
         this.EquippedMonsterIdMap.clear();
         this.GridItemDataMap.clear();
         this.EquippedVisionData.length = 0;
         let a = void(this.GridItemDataList.length = 0);
         for (const r of a = !(a = t.hvf) || a.length <= 0 ? [0, 0, 0, 0, 0, 0, 0, 0] : a)
         {
-
             var i, s;
             r <= 0 ? ((i = new PhantomInteractItemData).LoadEmpty(this.EquippedVisionData.length); this.EquippedVisionData.push(i)) : (i = new PhantomInteractItemData; s = this.EquippedVisionData.length, i.LoadData(s, r); this.EquippedVisionData.push(i); this.EquippedMonsterIdMap.set(r, s))
         }
         for (const e of t.avf)
         {
-
             var h = new PhantomInteractGridData;
             o = e.TIs;
             n = this.EquippedMonsterIdMap.get(o) ?? -1;
@@ -130,7 +114,6 @@ class PhantomInteractInfoData
     }
     UpdateFromProto(t)
     {
-
         var a, i;
         t = t.lvf;
         !t || (a = t.TIs; i = this.GridItemDataMap.get(a)) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "新解锁声骸交互数据", ["MonsterId", a]), (i = new PhantomInteractGridData).LoadData(t); this.GridItemDataMap.set(a, i); this.GridItemDataList.push(i); this.GridItemDataList.sort(this.Gug))
@@ -139,10 +122,8 @@ class PhantomInteractInfoData
 exports.PhantomInteractInfoData = PhantomInteractInfoData;
 class PhantomInteractEditViewParam
 {
-
     constructor()
     {
-
         this.InfoData = new PhantomInteractInfoData;
         this.OpenSlotIndex = -1;
         this.FromSummonView = !1

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchDayEndTask = void 0;
@@ -9,15 +8,12 @@ const FloroRanchEntityActionSystem_1 = require("../../Entity/FloroRanchEntityAct
 FloroRanchDailyTaskBase_1 = require("./FloroRanchDailyTaskBase");
 class FloroRanchDayEndTask extends FloroRanchDailyTaskBase_1.FloroRanchDailyTaskBase
 {
-
     constructor()
     {
-
         super()
     }
     OnExecute()
     {
-
         FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.DayEnd();
         this.Complete()
     }

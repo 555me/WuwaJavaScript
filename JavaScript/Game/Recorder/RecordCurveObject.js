@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RecordFloatCurveObject = void 0;
 const UE = require("ue");
 class RecordFloatCurveObject
 {
-
     constructor(t, s, i, h)
     {
-
         this.Olh = t;
         this.x0 = s;
         this.ae = i;
@@ -25,13 +22,11 @@ class RecordFloatCurveObject
     }
     RecordTick(t, s)
     {
-
         this.Cce += t;
         this.psa !== s && (this.psa = s; this.BIi.Add(this.Cce); this.Glh.Add(s))
     }
     RecordStop(t, s, i)
     {
-
         s.RecordFloatCurve(this.Olh, i, new UE.FName(this.x0); this.BIi; this.Glh; this.ae, t)
     }
 }

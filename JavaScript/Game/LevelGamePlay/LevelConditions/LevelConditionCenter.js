@@ -9,6 +9,7 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 LevelConditionCheckPlayerRelativeAngle_1 = require("../LevelConditionCheckPlayerRelativeAngle");
 LevelConditionCheckPlayerRelativeDistance_1 = require("../LevelConditionCheckPlayerRelativeDistance");
 LevelGeneralDefine_1 = require("../LevelGeneralDefine");
+LevelConditionCheckIsInDragActorPlay_1 = require("./Capability/LevelConditionCheckIsInDragActorPlay");
 LevelCodeConditionCheckGroup_1 = require("./LevelCodeConditionCheckGroup");
 LevelCondictionCheckExploreLevel_1 = require("./LevelCondictionCheckExploreLevel");
 LevelConditionAccountSettingOpen_1 = require("./LevelConditionAccountSettingOpen");
@@ -41,6 +42,8 @@ LevelConditionCheckCurWorldLevelOp_1 = require("./LevelConditionCheckCurWorldLev
 LevelConditionCheckDirection_1 = require("./LevelConditionCheckDirection");
 LevelConditionCheckDis_1 = require("./LevelConditionCheckDis");
 LevelConditionCheckDockyardWareHouseHasItem_1 = require("./LevelConditionCheckDockyardWareHouseHasItem");
+LevelConditionCheckDollGrabMachineGameplay_1 = require("./LevelConditionCheckDollGrabMachineGameplay");
+LevelConditionCheckDollGrabShowcaseItemComboAchieved_1 = require("./LevelConditionCheckDollGrabShowcaseItemComboAchieved");
 LevelConditionCheckDrinksPreferenceLevel_1 = require("./LevelConditionCheckDrinksPreferenceLevel");
 LevelConditionCheckDropCatchGameplayId_1 = require("./LevelConditionCheckDropCatchGameplayId");
 LevelConditionCheckDungeon_1 = require("./LevelConditionCheckDungeon");
@@ -58,6 +61,7 @@ LevelConditionCheckEntityConfigId_1 = require("./LevelConditionCheckEntityConfig
 LevelConditionCheckEntityGravityDirection_1 = require("./LevelConditionCheckEntityGravityDirection");
 LevelConditionCheckEntityHasSceneItemAttributeTag_1 = require("./LevelConditionCheckEntityHasSceneItemAttributeTag");
 LevelConditionCheckEntityLocked_1 = require("./LevelConditionCheckEntityLocked");
+LevelConditionCheckEntityPerformanceType_1 = require("./LevelConditionCheckEntityPerformanceType");
 LevelConditionCheckEntityReward_1 = require("./LevelConditionCheckEntityReward");
 LevelConditionCheckEntitySelfDirection_1 = require("./LevelConditionCheckEntitySelfDirection");
 LevelConditionCheckEquippedPhantom_1 = require("./LevelConditionCheckEquippedPhantom");
@@ -94,10 +98,13 @@ LevelConditionCheckInstanceState_1 = require("./LevelConditionCheckInstanceState
 LevelConditionCheckInTodTimeSpan_1 = require("./LevelConditionCheckInTodTimeSpan");
 LevelConditionCheckIsCharacterHoldingHands_1 = require("./LevelConditionCheckIsCharacterHoldingHands");
 LevelConditionCheckIsHasRecommendActivity_1 = require("./LevelConditionCheckIsHasRecommendActivity");
+LevelConditionCheckIsInMotorcycleAutoPilot_1 = require("./LevelConditionCheckIsInMotorcycleAutoPilot");
 LevelConditionCheckIsMulti_1 = require("./LevelConditionCheckIsMulti");
 LevelConditionCheckIsShowProgressBarInMapExploreDetailView_1 = require("./LevelConditionCheckIsShowProgressBarInMapExploreDetailView");
 LevelConditionCheckIsUsingVehicle_1 = require("./LevelConditionCheckIsUsingVehicle");
 LevelConditionCheckItemWithOperator_1 = require("./LevelConditionCheckItemWithOperator");
+LevelConditionCheckKurotatoLevelFinished_1 = require("./LevelConditionCheckKurotatoLevelFinished");
+LevelConditionCheckKurotatoLevelWave_1 = require("./LevelConditionCheckKurotatoLevelWave");
 LevelConditionCheckLevel_1 = require("./LevelConditionCheckLevel");
 LevelConditionCheckLevelOp_1 = require("./LevelConditionCheckLevelOp");
 LevelConditionCheckLevelPlayRewardState_1 = require("./LevelConditionCheckLevelPlayRewardState");
@@ -131,6 +138,7 @@ LevelConditionCheckRogueCanUnlockSkill_1 = require("./LevelConditionCheckRogueCa
 LevelConditionCheckRogueTerm_1 = require("./LevelConditionCheckRogueTerm");
 LevelConditionCheckRoleLevel_1 = require("./LevelConditionCheckRoleLevel");
 LevelConditionCheckRoleOwned_1 = require("./LevelConditionCheckRoleOwned");
+LevelConditionCheckNewPlayerSupportV2_1 = require("./LevelConditionCheckNewPlayerSupportV2");
 LevelConditionCheckRoleSkillTargetLevel_1 = require("./LevelConditionCheckRoleSkillTargetLevel");
 LevelConditionCheckRoleTargetLevel_1 = require("./LevelConditionCheckRoleTargetLevel");
 LevelConditionCheckSceneItemDirection_1 = require("./LevelConditionCheckSceneItemDirection");
@@ -280,6 +288,7 @@ class LevelConditionCenter
         this.$Te(E_LGC.RoleLevel, LevelConditionRoleLevel_1.LevelConditionRoleLevel, [EventDefine_1.EEventName.RoleLevelUp]);
         this.$Te(E_LGC.CheckRoleLevel, LevelConditionCheckRoleLevel_1.LevelConditionCheckRoleLevel, [EventDefine_1.EEventName.RoleLevelUp]);
         this.$Te(E_LGC.CheckRoleOwned, LevelConditionCheckRoleOwned_1.LevelConditionCheckRoleOwned);
+        this.$Te(E_LGC.CheckNewPlayerSupportV2, LevelConditionCheckNewPlayerSupportV2_1.LevelConditionCheckNewPlayerSupportV2);
         this.$Te(E_LGC.RoleBreach, LevelConditionRoleBreach_1.LevelConditionRoleBreach);
         this.$Te(E_LGC.SelfGameplayTagCheck, LevelConditionSelfGameplayTagCheck_1.LevelConditionSelfGameplayTagCheck);
         this.$Te(E_LGC.CheckInTodTimeSpan, LevelConditionCheckInTodTimeSpan_1.LevelConditionCheckInTodTimeSpan);
@@ -506,6 +515,8 @@ class LevelConditionCenter
         this.$Te(E_LGC.CheckPinballLevelPass, LevelConditionCheckPinballPass_1.LevelConditionCheckPinballPass);
         this.$Te(E_LGC.CheckPinballWeaponCount, LevelConditionCheckPinballWeaponCount_1.LevelConditionCheckPinballWeaponCount);
         this.$Te(E_LGC.CheckPopIsTargetOrEmpty, LevelConditionCheckPopIsTargetOrEmpty_1.LevelConditionCheckPopIsTargetOrEmpty);
+        this.$Te(E_LGC.CheckKurotatoLevelWave, LevelConditionCheckKurotatoLevelWave_1.LevelConditionCheckKurotatoLevelWave);
+        this.$Te(E_LGC.CheckKurotatoLevelFinished, LevelConditionCheckKurotatoLevelFinished_1.LevelConditionCheckKurotatoLevelFinished);
         this.$Te("CheckChildQuestFinished", LevelConditionQuestStepState_1.LevelConditionQuestStepState);
         this.$Te("CompareQuestState", LevelConditionQuestState_1.LevelConditionQuestState);
         this.$Te("CompareEntityState", LevelConditionEntityState_1.LevelConditionEntityState);
@@ -561,20 +572,25 @@ class LevelConditionCenter
         this.$Te("CheckPlayerIsInDeadEyeProcess", LevelConditionCheckPlayerInDeadEyeProcess_1.LevelConditionCheckPlayerInDeadEyeProcess);
         this.$Te("CheckPlayerRelativeDistance", LevelConditionCheckPlayerRelativeDistance_1.LevelConditionCheckPlayerRelativeDistance);
         this.$Te("CheckDrinksPreferenceLevel", LevelConditionCheckDrinksPreferenceLevel_1.LevelConditionCheckDrinksPreferenceLevel);
+        this.$Te("CheckPlayerIsInMotorcycleCruise", LevelConditionCheckIsInMotorcycleAutoPilot_1.LevelConditionCheckIsInMotorcycleAutoPilot);
         this.$Te("CheckHasFollowShooter", LevelConditionCheckHasFollowShooter_1.LevelConditionCheckHasFollowShooter);
         this.$Te("CheckPlayerGender", LevelConditionCheckPlayerGender_1.LevelConditionCheckPlayerGender);
+        this.$Te("CheckDollGrabShowcaseItemComboAchieved", LevelConditionCheckDollGrabShowcaseItemComboAchieved_1.LevelConditionCheckDollGrabShowcaseItemComboAchieved);
         this.YTe(0, LevelConditionCheckCharacterTag_1.LevelConditionCheckCharacterTag);
         this.YTe(1, LevelConditionCheckEntityCommonTag_1.LevelConditionCheckEntityCommonTag);
         this.YTe(2, LevelConditionCheckFanIsNotRotating_1.LevelConditionCheckFanIsNotRotating);
         this.YTe(3, LevelCodeConditionCheckGroup_1.LevelCodeConditionCheckGroup);
         this.YTe(4, LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer);
         this.$Te("CheckClientEvent", LevelConditionCheckClientEvent_1.LevelConditionCheckClientEvent);
+        this.$Te("CheckIsInDragActorPlay", LevelConditionCheckIsInDragActorPlay_1.LevelConditionCheckIsInDragActorPlay);
         this.$Te("CheckSceneItemDirection", LevelConditionCheckSceneItemDirection_1.LevelConditionCheckSceneItemDirection);
         this.$Te("CompareEntityState", LevelConditionCompareEntityState_1.LevelConditionCompareEntityState);
         this.$Te("CompareEntitySelfState", LevelConditionCompareEntityState_1.LevelConditionCompareEntityState);
         this.$Te("CheckMusicBeatsEvent", LevelConditionCheckMusicBeatsEvent_1.LevelConditionCheckMusicBeatsEvent);
         this.$Te("CheckFollowShooterActive", LevelConditionCheckFollowShooterActive_1.LevelConditionCheckFollowShooterActive);
-        this.$Te("CheckEntitySelfDirection", LevelConditionCheckEntitySelfDirection_1.LevelConditionCheckEntitySelfDirection)
+        this.$Te("CheckEntitySelfDirection", LevelConditionCheckEntitySelfDirection_1.LevelConditionCheckEntitySelfDirection);
+        this.$Te("CheckEntityPrefabPerformanceType", LevelConditionCheckEntityPerformanceType_1.LevelConditionCheckEntityPerformanceType);
+        this.$Te("CheckIsInDollGrabGamePlay", LevelConditionCheckDollGrabMachineGameplay_1.LevelConditionCheckDollGrabMachineGameplay)
     }
     static $Te(e, i, n)
     {

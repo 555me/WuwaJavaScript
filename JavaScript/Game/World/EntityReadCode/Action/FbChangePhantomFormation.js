@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbChangePhantomFormation = void 0;
 class FbChangePhantomFormation
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.mbh = !1;
         this.Cbh = 0;
@@ -23,33 +20,27 @@ class FbChangePhantomFormation
     }
     static Create(t)
     {
-
         if (t) return new FbChangePhantomFormation(t)
     }
     get FormationId()
     {
-
         return this.mbh || (this.mbh = !0; this.Cbh = this.FbDataInternal.formationId());
         this.Cbh
     }
     get RetainRole()
     {
-
         return this.gbh || (this.gbh = !0; this.fbh = this.FbDataInternal.retainRole());
         this.fbh
     }
     get TeleportEntityId()
     {
-
         return this.$Th || (this.$Th = !0; this.XTh = this.FbDataInternal.teleportEntityId());
         this.XTh
     }
     get AppendBuffIds()
     {
-
         if (!this.pbh)
         {
-
             this.pbh = !0;
             this.vbh = new Array;
             var i = this.FbDataInternal.appendBuffIdsLength();

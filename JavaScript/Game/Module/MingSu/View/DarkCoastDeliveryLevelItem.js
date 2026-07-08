@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DarkCoastDeliveryLevelItem = void 0;
@@ -10,10 +9,8 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiViewSequence_1 = require("../../../Ui/Base/UiViewSequence");
 class DarkCoastDeliveryLevelItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.LevelData = void 0;
         this.UiLevelSequence = void 0;
@@ -21,21 +18,18 @@ class DarkCoastDeliveryLevelItem extends UiPanelBase_1.UiPanelBase
         this.UOt = !0;
         this.OnClickToggleCallback = () =>
         {
-
             this.yQa && this.yQa(this.LevelData, this)
         };
         this.LevelData = e
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIExtendToggle], [5, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.OnClickToggleCallback]]
     }
     OnBeforeCreateImplement()
     {
-
         this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this);
         this.AddUiBehavior(this.UiLevelSequence);
         this.GetExtendToggle(4).CanExecuteChange.Bind(() => 0 === this.GetExtendToggle(4).GetToggleState());
@@ -43,17 +37,14 @@ this.OnClickToggleCallback]]
     }
     OnStart()
     {
-
         this.RefreshUi()
     }
     OnBeforeShow()
     {
-
         this.UOt && (this.PlaySequence(!0); this.UOt = !1)
     }
     RefreshUi()
     {
-
         var e = this.LevelData.Config;
         i = this.LevelData.GetDarkCoastDeliveryGuardState();
         this.SetTextureShowUntilLoaded(e.Icon; this.GetTexture(0));
@@ -63,10 +54,8 @@ this.OnClickToggleCallback]]
     }
     PlaySequence(e)
     {
-
         switch (this.LevelData.GetDarkCoastDeliveryGuardState())
         {
-
             case 0:
                 this.UiLevelSequence.PlaySequence("Lock");
                 break;
@@ -83,20 +72,17 @@ this.OnClickToggleCallback]]
     }
     SetSelect(e)
     {
-
         e = e ? 1 : 0;
         this.GetExtendToggle(4).SetToggleStateForce(e)
     }
     JumpUnCheckedToCheckedAnim()
     {
-
         var e = this.GetExtendToggle(4);
         i = e.StateSwitchAnimations.Get(2);
         void 0 !== i && (i = i.Animation.LevelSequence; e.GetOwner().SequenceJumpToEnd(i))
     }
     SetClickToggleCallback(e)
     {
-
         this.yQa = e
     }
 }

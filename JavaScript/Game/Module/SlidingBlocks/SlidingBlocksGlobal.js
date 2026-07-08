@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SlidingBlocksGlobal = void 0;
@@ -12,26 +11,20 @@ ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem");
 SETTING_DA_PATH = "/Game/Aki/Data/Gameplay/Tetris/DA_TetrisSetting.DA_TetrisSetting";
 class SlidingBlocksGlobal
 {
-
     static get Setting()
     {
-
         if (SlidingBlocksGlobal.kKm) return SlidingBlocksGlobal.kKm;
         Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "SettingDataAsset is undefined")
     }
     static async LoadSettingData()
     {
-
         if (!this.kKm?.IsValid())
         {
-
             const l = new CustomPromise_1.CustomPromise;
             ResourceSystem_1.ResourceSystem.LoadTypeAsync("Bp_Tetris_C", () =>
             {
-
                 ResourceSystem_1.ResourceSystem.LoadAsync(SETTING_DA_PATH, UE.Bp_Tetris_C; i =>
                 {
-
                     l.SetResult(i)
                 })
             });
@@ -42,16 +35,13 @@ class SlidingBlocksGlobal
     }
     static ClearSettingData()
     {
-
         this.kKm = void 0
     }
     static GetMoveTrailEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeTetrominoMoveTrailEffect.ToAssetPathName();
                 break;
@@ -63,11 +53,9 @@ class SlidingBlocksGlobal
     }
     static GetLineClearEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeLineClearEffect.ToAssetPathName();
                 break;
@@ -79,11 +67,9 @@ class SlidingBlocksGlobal
     }
     static GetTetrominoLockEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeTetrominoLockEffect.ToAssetPathName();
                 break;
@@ -95,11 +81,9 @@ class SlidingBlocksGlobal
     }
     static GetTetrominoSpawnEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeTetrominoSpawnEffect.ToAssetPathName();
                 break;
@@ -111,11 +95,9 @@ class SlidingBlocksGlobal
     }
     static GetPlayerDeadEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.NormalModePlayerDeadEffect.ToAssetPathName();
                 break;
@@ -127,11 +109,9 @@ class SlidingBlocksGlobal
     }
     static GetPlayerOutlineEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModePlayerOutlineEffect.ToAssetPathName();
                 break;
@@ -143,11 +123,9 @@ class SlidingBlocksGlobal
     }
     static GetDeadFailEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeFailEffect.ToAssetPathName();
                 break;
@@ -159,11 +137,9 @@ class SlidingBlocksGlobal
     }
     static GetMinoDestroyEffectPath(i)
     {
-
         let l = void 0;
         if (SlidingBlocksGlobal.Setting) switch (i)
         {
-
             case "MainLine":
                 l = SlidingBlocksGlobal.Setting.MainLineModeMinoDestroyEffect.ToAssetPathName();
                 break;

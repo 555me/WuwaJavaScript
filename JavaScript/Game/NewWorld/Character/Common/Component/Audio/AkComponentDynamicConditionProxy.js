@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AkComponentDynamicConditionProxy = void 0;
@@ -10,10 +9,8 @@ FNameUtil_1 = require("../../../../../../Core/Utils/FNameUtil");
 BONE_HIDDEN_SWITCH = 4;
 class BoneHiddenSwitch
 {
-
     constructor()
     {
-
         this.BoneName = "";
         this.SwitchGroup = "";
         this.HiddenSwitch = "";
@@ -22,7 +19,6 @@ class BoneHiddenSwitch
     }
     Init(t, i)
     {
-
         var o = i.BoneHiddenSwitch;
         o.length !== BONE_HIDDEN_SWITCH && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[BoneHiddenSwitch] BoneHiddenSwitch配置无效", ["ConfigId:", i.Id]);
         this.BoneName = o[0];
@@ -34,7 +30,6 @@ class BoneHiddenSwitch
     }
     Do(t)
     {
-
         var i = t.Actor.Mesh.IsBoneHiddenByName(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName));
         o = i !== this.LastHidden;
         this.LastHidden = i, o && this.pYo(this.LastHidden, t)
@@ -46,26 +41,21 @@ class BoneHiddenSwitch
 }
 class AkComponentDynamicConditionProxy
 {
-
     constructor()
     {
-
         this.Qte = new Array
     }
     Init(t, i)
     {
-
         var o;
         this.Clear(), 0 < i.BoneHiddenSwitch.length && ((o = new BoneHiddenSwitch).Init(t, i); this.Qte.push(o))
     }
     Do(t)
     {
-
         for (const i of this.Qte) i.Do(t)
     }
     Clear()
     {
-
         for (const t of this.Qte) t.Clear();
         this.Qte.length = 0
     }

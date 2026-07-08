@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchTechDetailPanel = void 0;
@@ -15,10 +14,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 FloroRanchController_1 = require("../../FloroRanchController");
 class FloroRanchTechDetailPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.zFu = void 0;
@@ -26,10 +23,8 @@ class FloroRanchTechDetailPanel extends UiPanelBase_1.UiPanelBase
         {};
         this.YUu = () =>
         {
-
             ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().GetTechnologyCoinNum() < this.Data.Cost ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200003_Text") : FloroRanchController_1.FloroRanchController.RequestUnlockTechPoint(this.Data.Id; e =>
             {
-
                 this.Refresh(this.Data);
                 this.UnlockSuccessCallback?.(this.Data.Des)
             })
@@ -37,14 +32,11 @@ class FloroRanchTechDetailPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [2, UE.UIText], [4, UE.UIItem], [3, UE.UIText], [1, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UISprite]]
     }
     OnStart()
     {
-
         var e = {
-
             UiText: this.GetText(2),
             ViewType: 1,
             AttachDirection: 1,
@@ -58,12 +50,10 @@ class FloroRanchTechDetailPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(2))
     }
     Refresh(e)
     {
-
         this.Data = e;
         this.SetSpriteByPath(e.Icon; this.GetSprite(1), !1);
         var t = this.GetSprite(1);

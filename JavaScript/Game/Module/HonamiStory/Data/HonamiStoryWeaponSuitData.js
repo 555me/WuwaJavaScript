@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryWeaponSuitData = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
 class HonamiStoryWeaponSuitData
 {
-
     constructor(t)
     {
-
         this.Name = "";
         this.Desc = "";
         this.DescSimple = "";

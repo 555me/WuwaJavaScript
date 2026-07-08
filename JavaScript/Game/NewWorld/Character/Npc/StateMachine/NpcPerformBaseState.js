@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcPerformBaseState = void 0;
@@ -10,10 +9,8 @@ Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 StateBase_1 = require("../../../../../Core/Utils/StateMachine/StateBase");
 class NpcPerformBaseState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CreatureDataComp = void 0;
         this.ActorComp = void 0;
@@ -26,15 +23,13 @@ class NpcPerformBaseState extends StateBase_1.StateBase
     }
     get TurnActionController()
     {
-
         return this.PerformComp?.TurnActionController
     }
     OnCreate(t)
     {
-
         this.CreatureDataComp = this.Owner.Entity.GetComponent(0);
         this.ActorComp = this.Owner.Entity.GetComponent(2);
-        this.PerformComp = this.Owner.Entity.GetComponent(202);
+        this.PerformComp = this.Owner.Entity.GetComponent(204);
         this.ConfigId = this.CreatureDataComp.GetPbDataId();
         this.AnimComp = this.Owner.Entity.GetComponent(49)
     }
@@ -44,12 +39,10 @@ class NpcPerformBaseState extends StateBase_1.StateBase
     {}
     PlayMontage(t)
     {
-
         this.PerformComp.PlayPerformMontage(3, t)
     }
     StopMontage(t)
     {
-
         this.PerformComp.StopPerformMontage(3, t)
     }
 }

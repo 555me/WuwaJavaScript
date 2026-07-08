@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ConfirmBoxDataNew = exports.BUTTON_DELAYTIME = void 0;
@@ -13,10 +12,8 @@ LguiUtil_1 = require("../Util/LguiUtil");
 exports.BUTTON_DELAYTIME = 1e3;
 class ConfirmBoxDataNew extends UiPopViewData_1.UiPopViewData
 {
-
     constructor(t)
     {
-
         super();
         this.IsMultipleView = !1;
         this.ConfigId = -1;
@@ -50,67 +47,54 @@ class ConfirmBoxDataNew extends UiPopViewData_1.UiPopViewData
     }
     SetTitle(t)
     {
-
         this.Title = t
     }
     GetTitle()
     {
-
         return this.Title
     }
     SetBtnText(t, i)
     {
-
         this.BtnTextMap.set(t, i)
     }
     GetBtnText(t)
     {
-
         return this.BtnTextMap.has(t) ? this.BtnTextMap.get(t) : ""
     }
     SetTableTextArgNew(t, ...i)
     {
-
         this.TableTxtArgNew = new LguiUtil_1.TableTextArgNew(t, ...i)
     }
     SetTextArgs(...t)
     {
-
         this.TextArgs = t
     }
     SetCloseFunction(t)
     {
-
         this.dqt = t
     }
     GetCloseFunction()
     {
-
         return this.dqt
     }
     SetToggleFunction(t)
     {
-
         this.j5e = t
     }
     GetToggleFunction()
     {
-
         return this.j5e
     }
     SetAfterShowFunction(t)
     {
-
         this.Cqt = t
     }
     GetAfterShowFunction()
     {
-
         return this.Cqt
     }
     GetContentText()
     {
-
         var t = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(this.ConfigId);
         let i = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetContent(t.Content);
         return i = this.TextArgs ? StringUtils_1.StringUtils.Format(i, ...this.TextArgs) : i

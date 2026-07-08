@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchSubView = void 0;
@@ -19,45 +18,35 @@ ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGenera
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 class DropCatchSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CommonInfoPanel = void 0;
         this.cxl = void 0;
         this.Jk_ = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.GameModeModel?.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CoinCatch_MultiBan_Text") : (this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("DropCatchLevelSelectView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab; this.ActivityBaseData.Id))
         };
         this.mxl = () =>
         {
-
             var e;
             i = CommonParamById_1.configCommonParamById.GetIntConfig("DropCatchPreQuestId");
             ModelManager_1.ModelManager.QuestNewModel.GetQuest(i) || (e = CommonParamById_1.configCommonParamById.GetStringConfig("DropCatchPreQuestTips"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(e)), UiManager_1.UiManager.OpenView("QuestView", i)
         };
         this.Nqe = () =>
         {
-
             var e, i;
             t = this.ActivityBaseData;
-            void 0 !== t && (i = t?.GetFinishLevelCount(); e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayByActivityId(t.Id)?.length ?? 0; this.GetText(1)?.SetText(`<color=#81e869>${
-
-i
-}</color>/` + e); i = t?.GetCanReceive(); this.CommonInfoPanel?.GetFunctional()?.FunctionButton?.SetRedDotVisible(i))
+            void 0 !== t && (i = t?.GetFinishLevelCount(); e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayByActivityId(t.Id)?.length ?? 0; this.GetText(1)?.SetText(`<color=#81e869>${i}</color>/` + e); i = t?.GetCanReceive(); this.CommonInfoPanel?.GetFunctional()?.FunctionButton?.SetRedDotVisible(i))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.CommonInfoPanel.SetData(this.ActivityBaseData);
         var e = this.GetItem(0).GetOwner();
@@ -67,17 +56,14 @@ i
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DropCatchActivityRewardUpdate; this.Nqe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DropCatchActivityRewardUpdate; this.Nqe)
     }
     OnRefreshView()
     {
-
         this.CommonInfoPanel?.OnRefreshView();
         this.Nqe();
         this._Fe();
@@ -85,23 +71,19 @@ i
     }
     Cxl()
     {
-
         var e = this.PwC();
         this.cxl.SetUiActive(e), e && (e = CommonParamById_1.configCommonParamById.GetStringConfig("DropCatchPreQuestTips"); this.cxl.SetTipsTxtByTextId(e))
     }
     PwC()
     {
-
         var e = this.ActivityBaseData.IsUnLock();
         i = this.ActivityBaseData.CanPreOpen();
         return !e && i
     }
     _Fe()
     {
-
         var e = this.CommonInfoPanel.GetFunctional();
         i = {
-
             UnlockBtnTextId: "LongShanStage_Join01",
             UnlockBtnFunction: this.Jk_
         };

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponRootView = void 0;
@@ -26,10 +25,8 @@ UiSceneManager_1 = require("../UiComponent/UiSceneManager");
 WeaponController_1 = require("./WeaponController");
 class WeaponRootView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TabViewComponent = void 0;
         this.TabComponent = void 0;
@@ -42,7 +39,6 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
         this.R6e = e => new WeaponTabItem_1.WeaponTabItem;
         this.pqe = e =>
         {
-
             var t = this.TabDataList[e];
             i = t.ChildViewName;
             e = this.TabComponent.GetTabItemByIndex(e);
@@ -50,91 +46,75 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
         };
         this.yqe = e =>
         {
-
             e = this.TabDataList[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         };
         this.Ako = () =>
         {
-
             this.UpdateDynamicTabComponent()
         };
         this.l7i = e =>
         {
-
             "WeaponRootView" === e.ViewName && (UiLayer_1.UiLayer.SetShowMaskLayer("WeaponRootView", !1); this.N2i) && this.O2i && this.DS1 && (WeaponController_1.WeaponController.OnSelectedWeaponChange(ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo); this.N2i; this.O2i; this.nxl); this.DS1 = !1)
         };
         this.W7t = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     OnBeforeCreate()
     {
-
         var e = this.OpenParam;
         e ? (e.IsFromRoleRootView || ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2); this.DOo = e.WeaponIncId; this.nxl = e.WeaponSkinId; this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(); this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver()) : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "进入武器培养界面未传参")
     }
     async OnBeforeStartAsync()
     {
-
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe);
         this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e; this.W7t), await this.TabComponent.SetCurrencyItemList([ItemDefines_1.EItemId.Gold]);
         this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1))
     }
     OnHandleLoadScene()
     {
-
         this.N2i || (this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver());
         this.O2i || (this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver())
     }
     OnBeforeShow()
     {
-
         UiLayer_1.UiLayer.SetShowMaskLayer("WeaponRootView", !0);
         this.UpdateDynamicTabComponent(), UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() || (this.DS1 && (WeaponController_1.WeaponController.OnSelectedWeaponChange(ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo); this.N2i; this.O2i; this.nxl); this.DS1 = !1), UiLayer_1.UiLayer.SetShowMaskLayer("WeaponRootView", !1))
     }
     OnAfterShow()
     {
-
         ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponCanGoBreach; this.Ako), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle; this.l7i)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeaponCanGoBreach; this.Ako), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle; this.l7i)
     }
     OnBeforePlayCloseSequence()
     {
-
         this.Pko()
     }
     OnHandleReleaseScene()
     {
-
         this.Pko()
     }
     Pko()
     {
-
         this.N2i && (UiSceneManager_1.UiSceneManager.HideObserver(this.N2i, "ShowHideWeaponEffect"), UiSceneManager_1.UiSceneManager.DestroyWeaponObserver(this.N2i); this.N2i = void 0);
         this.O2i && (UiSceneManager_1.UiSceneManager.HideObserver(this.O2i, "ShowHideWeaponEffect"), UiSceneManager_1.UiSceneManager.DestroyWeaponScabbardObserver(this.O2i); this.O2i = void 0);
         this.DS1 = !0
     }
     OnBeforeDestroy()
     {
-
         this.Pko();
         this.Ovt();
         var e = this.OpenParam;
@@ -145,12 +125,10 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
     }
     UpdateDynamicTabComponent()
     {
-
         this.TabDataList = this.GetWeaponTabList();
         const t = this.TabComponent.GetSelectedIndex();
         this.TabComponent.RefreshTabItemByLength(this.TabDataList.length, () =>
         {
-
             var e = 0 < t ? t : 0;
             this.TabComponent.SelectToggleByIndex(e);
             this.K8e()
@@ -158,7 +136,6 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
     }
     GetWeaponTabList()
     {
-
         var e = [];
         t = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("WeaponRootView");
         i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo).CanGoBreach();
@@ -167,10 +144,8 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         if (1 === e.length)
         {
-
             if (!this.TabComponent) return;
             if (!this.TabComponent.GetTabComponent().GetLayout()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", ["configParams", e]));
             const t = Number(e[0]);
@@ -180,13 +155,11 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
     }
     K8e()
     {
-
         var e = this.TabDataList.findIndex(e => "WeaponResonanceView" === e.ChildViewName);
         0 <= e && (e = this.TabComponent.GetTabItemByIndex(e)) && e.BindRedDot("RedDotWeaponResonanceTab"; this.DOo)
     }
     Ovt()
     {
-
         var e = this.TabDataList.findIndex(e => "WeaponResonanceView" === e.ChildViewName);
         0 <= e && (e = this.TabComponent.GetTabItemByIndex(e)) && (e.UnBindRedDot(), RedDotController_1.RedDotController.UnBindRedDotAndClearData("RedDotWeaponResonanceTab"))
     }

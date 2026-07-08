@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCharacterLookAtData = exports.unionToUnionCharacterLookAtData = exports.UnionCharacterLookAtData = void 0;
@@ -14,10 +13,8 @@ var UnionCharacterLookAtData;
 
 function unionToUnionCharacterLookAtData(a, t)
 {
-
     switch (UnionCharacterLookAtData[a])
     {
-
         case "NONE":
             return;
         case "CharacterLookAtEmptyData":
@@ -37,10 +34,8 @@ function unionToUnionCharacterLookAtData(a, t)
 
 function unionListToUnionCharacterLookAtData(a, t, o)
 {
-
     switch (UnionCharacterLookAtData[a])
     {
-
         case "NONE":
             return;
         case "CharacterLookAtEmptyData":
@@ -58,7 +53,6 @@ function unionListToUnionCharacterLookAtData(a, t, o)
     }
 }! function (a)
 {
-
     a[a.NONE = 0] = "NONE";
     a[a.CharacterLookAtEmptyData = 1] = "CharacterLookAtEmptyData";
     a[a.CharacterLookAtEntityData = 2] = "CharacterLookAtEntityData";

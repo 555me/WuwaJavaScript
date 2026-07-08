@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRogueCardDataFactory = void 0;
@@ -10,13 +9,10 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 class SurvivorsRogueCardDataFactory
 {
-
     static CreateGeneralItem(e)
     {
-
         var r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsItem(e);
         if (r) return {
-
             Type: 0,
             Id: e,
             Index: 0,
@@ -28,18 +24,14 @@ class SurvivorsRogueCardDataFactory
     }
     static CreateGeneralCharacter(e)
     {
-
         var r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e);
         if (r)
         {
-
             r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r.TrialRoleId);
             if (r)
             {
-
                 var o = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRoleDefaultEvolve(e);
                 if (o) return {
-
                     Type: 2,
                     Id: e,
                     Index: 0,
@@ -55,14 +47,11 @@ class SurvivorsRogueCardDataFactory
     }
     static CreateGeneralWeapon(e)
     {
-
         var r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(e);
         if (r)
         {
-
             var o = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeaponDefaultEvolve(e);
             if (o) return {
-
                 Type: 1,
                 Id: e,
                 Index: 0,

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BigStuffedDollModel = void 0;
@@ -18,10 +17,8 @@ PublicUtil_1 = require("../../Common/PublicUtil");
 BigStuffedDefine_1 = require("./BigStuffedDefine");
 class BigStuffedDollModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.nfl = 0;
         this.BehaviorTreeConfigId = 0;
@@ -39,12 +36,10 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase
     }
     get Config()
     {
-
         return PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl : this.kSl
     }
     GameplayStart(e, t)
     {
-
         this.nfl = e;
         this.BehaviorTreeConfigId = t;
         this.SetGameStage(0);
@@ -56,25 +51,20 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase
     }
     InitialConfig()
     {
-
         if (PublicUtil_1.PublicUtil.UseDbConfig()) this.GSl = BrokenRockConfigById_1.configBrokenRockConfigById.GetConfig(this.nfl);
         else
         {
-
             var e = IGlobal_1.globalConfig.BrokenRockConfig;
             if (e)
             {
-
                 var e = (0, PublicUtil_1.getConfigPath)(e);
                 t = (0, puerts_1.$ref)("");
                 i = (ue_1.KuroStaticLibrary.LoadFileToString(t, e); e = (0, puerts_1.$unref)(t), JSON.parse(e));
                 if (i && (this.kSl = i.Config.find(e => e.Id === this.nfl); this.kSl))
                 {
-
                     this.OSl = new Map;
                     for (const r of this.kSl.Rings)
                     {
-
                         var s = i.Rings.find(e => e.Id === r);
                         s && (s.BonusRate = this.FSl(s.BonusRate); s.Speed = this.FSl(s.Speed); this.OSl.set(r, s))
                     }
@@ -85,12 +75,10 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase
     }
     FSl(e)
     {
-
         var e = e.replace("[", "").replace("]", "").split(",");
         t = new Map;
         for (const s of e)
         {
-
             var i = s.split(":");
             t.set(Number(i[0]), Number(i[1]))
         }
@@ -98,36 +86,29 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase
     }
     GetCurrentGameplayId()
     {
-
         return this.nfl
     }
     SetGameStage(e)
     {
-
         this.LastGameStage = this.afl;
         this.afl = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBigStuffedDollGameStageUpdate; this.afl)
     }
     GetGameStage()
     {
-
         return this.afl
     }
     EnterNextGameStage()
     {
-
         this.LastGameStage = this.afl, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBigStuffedDollGameStageUpdate, ++this.afl)
     }
     ArrowEnterNextValidArea()
     {
-
         var e = this.GameInfo.GetValidAreaNum();
         if (e)
         {
-
             var t = this.GameInfo.CurrentArrowStayTotalIndex;
             switch (this.CurrentArrowDirection)
             {
-
                 case 0:
                     this.GameInfo.CurrentArrowStayTotalIndex++;
                     break;
@@ -139,31 +120,25 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase
     }
     GetGlobalTime()
     {
-
         return PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl?.GlobalTime ?? 0 : this.kSl?.GlobalTime ?? 0
     }
     GetScoreDown()
     {
-
         return PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl?.ScoreDown ?? 0 : this.kSl?.ScoreDown ?? 0
     }
     GetRingConfig(e)
     {
-
         return PublicUtil_1.PublicUtil.UseDbConfig() ? BrokenRockRingById_1.configBrokenRockRingById.GetConfig(e) : this.OSl?.get(e)
     }
     GetArrowSpeed(e)
     {
-
         let t = 0;
         if (e)
         {
-
             var i, s;
             r = this.CurrentScore;
             for ([i, s] of e.Speed)
             {
-
                 if (!(r >= i)) break;
                 t = s
             }
@@ -172,10 +147,8 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase
     }
     ArrowDirectionReverse()
     {
-
         switch (this.CurrentArrowDirection)
         {
-
             case 0:
                 this.CurrentArrowDirection = 1;
                 break;

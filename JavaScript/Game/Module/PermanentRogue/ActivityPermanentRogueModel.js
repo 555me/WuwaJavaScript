@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityPermanentRogueModel = void 0;
@@ -32,10 +31,8 @@ ActivityPermanentRogueController_1 = require("./ActivityPermanentRogueController
 ALL_SEASON_ID = 0;
 class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SelectSkillId = 0;
         this.N6c = new Map;
@@ -47,31 +44,25 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return UiManager_1.UiManager.AddOpenViewCheckFunction("RogueTaskView", ActivityPermanentRogueModel.xSd, "ActivityPermanentRogueModel.CanOpenTaskView"), !0
     }
     OnClear()
     {
-
         return UiManager_1.UiManager.RemoveOpenViewCheckFunction("RogueTaskView", ActivityPermanentRogueModel.xSd), !0
     }
     GetActivityData()
     {
-
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(ActivityPermanentRogueController_1.ActivityPermanentRogueController.ActivityId)
     }
     GetNewSeasonId()
     {
-
         return this.GetActivityData().GetNewSeasonId()
     }
     InitCurrency(e)
     {
-
         this.N6c.clear();
         for (const o of Object.keys(e))
         {
-
             var t = Number(o);
             r = e[o];
             this.N6c.set(t, e[o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] 常驻肉鸽货币初始化", ["ItemId", t], ["ItemId", r])
@@ -81,10 +72,8 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     UpdateCurrency(e, t)
     {
-
         for (const i of Object.keys(e))
         {
-
             var r = Number(i);
             o = e[i];
             n = this.N6c.get(r);
@@ -94,36 +83,30 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetCurrency(e)
     {
-
         return this.N6c.get(e) ?? 0
     }
     GetSeasonHelpId(e)
     {
-
         e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
         if (e) return e.HelpId
     }
     GetMapNoteShowState()
     {
-
         var e = ActivityPermanentRogueController_1.ActivityPermanentRogueController.GetCurrentActivityData();
         return !(!e || !e.IsUnLock() || !e.GetPreGuideQuestFinishState() || (e = this.GetNewSeasonId(); e = this.GetLatestDungeon(e), ModelManager_1.ModelManager.ExchangeRewardModel?.IsFinishInstance(e)))
     }
     GetCurrentSelectedInst(e)
     {
-
         return (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResDungeonSelected) ?? void 0)?.get(e) ?? 0
     }
     SetCurrentSelectedInst(e)
     {
-
         var t;
         r = RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(e);
         r && ((t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResDungeonSelected) ?? new Map).set(r.SeasonId, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResDungeonSelected, t))
     }
     GetTokenCount(e)
     {
-
         var t = this.GetActivityData();
         r = [0, 0];
         o = t.GetAllIllustratedState();
@@ -134,7 +117,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetEventCount(e, t)
     {
-
         var r = this.GetActivityData();
         o = [0, 0];
         n = r.GetAllIllustratedState();
@@ -145,11 +127,9 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetTypeIllustratedCountInfo()
     {
-
         var e = new Map;
         for (const r of this.GetActivityData().GetAllIllustratedState())
         {
-
             var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(r[0]);
             t ? (t = t.Type, e.get(t) || e.set(t, [0, 0]), e.get(t)[1]++, e.get(t)[0] += r[1] === Protocol_1.Aki.Protocol.zps.Z6n ? 0 : 1) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 77, "未找到肉鸽图鉴配置", ["collectId", r[0]])
         }
@@ -157,41 +137,34 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetTokenTipsData(e)
     {
-
         var t;
         return this.X_1.get(e) ? this.X_1.get(e) : ((t = new Protocol_1.Aki.Protocol.MIc).lIc = new Protocol_1.Aki.Protocol.lIc; t.lIc.dws = !1; t.lIc.v9n = e; this.X_1.set(e, t), t)
     }
     CheckIllustratedRedDot()
     {
-
         return this.GetActivityData().IsIllustratedReward()
     }
     GetTokenIndexSet(e)
     {
-
         var t = this.GetActivityData();
         return e ? t.GetTokenIndexSet(e.Id) : t.GetTokenIndexSet(ALL_SEASON_ID)
     }
     GetNormalIndexSet(e)
     {
-
         var t = this.GetActivityData();
         return e ? t.GetNormalIndexSet(e.Id) : t.GetNormalIndexSet(ALL_SEASON_ID)
     }
     GetMapIndexSet(e)
     {
-
         var t = this.GetActivityData();
         return e ? t.GetMapIndexSet(e.Id) : t.GetMapIndexSet(ALL_SEASON_ID)
     }
     GetCollectItemState(e)
     {
-
         return this.GetActivityData().GetCollectItemState(e)
     }
     GetHaveTokenAward(e)
     {
-
         var t = this.GetActivityData();
         e = t.GetTokenIndexSet(e);
         r = t.GetAllIllustratedState();
@@ -201,7 +174,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetHaveNormalAward(e)
     {
-
         var t = this.GetActivityData();
         e = t.GetNormalIndexSet(e);
         r = t.GetAllIllustratedState();
@@ -211,7 +183,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetHaveMapAward(e)
     {
-
         var t = this.GetActivityData();
         e = t.GetMapIndexSet(e);
         r = t.GetAllIllustratedState();
@@ -221,27 +192,22 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetTaskIsEnd()
     {
-
         return MathUtils_1.MathUtils.LongToNumber(this.GetTaskEndTime()) < TimeUtil_1.TimeUtil.GetServerTime()
     }
     GetTaskEndTime()
     {
-
         return this.GetActivityData().TaskEndTime
     }
     GetTaskCount()
     {
-
         var e = [0, 0];
         t = this.GetActivityData();
         if (t.GetTaskThemeId())
         {
-
             var r = RogueResTaskThemeById_1.configRogueResTaskThemeById.GetConfig(t.GetTaskThemeId());
             if (r)
                 for (const n of r.TabNames)
                 {
-
                     var o = t.GetTaskListByType(n[0]);
                     e[1] += o.length;
                     for (const a of o) e[0] += t.GetTaskById(a).Status === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 0 : 1
@@ -251,14 +217,12 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetTaskProgressByType(e)
     {
-
         let t = 0;
         e = this.GetTaskListById(e);
         if (0 === e.length) return 0;
         var r = this.GetActivityData();
         for (const n of e)
         {
-
             var o = r.GetTaskById(n).Status;
             t += o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 0 : 1
         }
@@ -266,22 +230,18 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetTaskListById(e)
     {
-
         return this.GetActivityData().GetTaskListByType(e)
     }
     GetTaskById(e)
     {
-
         return this.GetActivityData().GetTaskById(e)
     }
     GetTaskDataListById(e)
     {
-
         var t = this.GetTaskListById(e);
         r = [];
         for (const e of t)
         {
-
             var o = this.GetTaskById(e);
             r.push(o)
         }
@@ -289,12 +249,10 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     CheckAllTaskRedDot()
     {
-
         return !this.GetTaskIsEnd() && (this.GetCacheTaskOpen() <= TimeUtil_1.TimeUtil.GetServerTime() || this.GetActivityData().IsTaskReward())
     }
     CheckTaskRedDot(e)
     {
-
         if (this.KJu(e)) return !0;
         for (const t of this.GetTaskListById(e))
             if (this.GetTaskById(t).Status === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0;
@@ -302,15 +260,12 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     KJu(e)
     {
-
         return 4 === e && this.GetActivityData()?.GetFirstCheckRedDotState(1)
     }
     kB1(e)
     {
-
         switch (e)
         {
-
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken:
                 return 2;
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish:
@@ -321,43 +276,36 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetTaskRoleList()
     {
-
         var e = this.GetActivityData().GetTaskThemeId();
         return RogueResTaskThemeById_1.configRogueResTaskThemeById.GetConfig(e)?.RoleImage ?? []
     }
     GetCacheTaskOpen()
     {
-
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResTaskOpen) ?? void 0;
         return e || -1
     }
     SetCacheTaskOpen()
     {
-
         var e = MathUtils_1.MathUtils.LongToNumber(this.GetTaskEndTime());
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResTaskOpen, e)
     }
     GetCacheDungeonNewest(e)
     {
-
         return (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResDungeonNewest) ?? void 0)?.get(e) ?? void 0
     }
     SetCacheDungeonNewest(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResDungeonNewest) ?? new Map;
         r = this.GetLatestDungeon(e);
         t.set(e, r), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResDungeonNewest, t)
     }
     CheckDungeonRedDot(e)
     {
-
         var t = this.GetCacheDungeonNewest(e);
         return !t || t !== this.GetLatestDungeon(e)
     }
     GetLatestDungeon(e)
     {
-
         let t = 0;
         for (const r of RogueResThemeById_1.configRogueResThemeById.GetConfig(e).Insts)
             if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(r) && (t = r, !ModelManager_1.ModelManager.ExchangeRewardModel?.IsFinishInstance(r))) return r;
@@ -365,23 +313,19 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetInstDungeonState(e)
     {
-
         var t = this.GetInstDungeonEndingReachedCount(e);
         r = this.Rs1.get(e)?.size ?? 0;
         return 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "副本未配置结局数据！", ["instId", e]), 0) : t === r ? 2 : ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(e) ? 1 : 0
     }
     GetInstDungeonEndingTotalCount(e)
     {
-
         return this.Rs1.get(e).size
     }
     GetInstDungeonEndingReachedCount(e)
     {
-
         if (!this.Rs1.get(e))
             for (const a of RogueResEndAll_1.configRogueResEndAll.GetConfigList())
             {
-
                 var t = a.InstId;
                 this.Rs1.get(t) || this.Rs1.set(t, new Set);
                 this.Rs1.get(t)?.add(a.Id)
@@ -395,14 +339,12 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetLatestDungeonIndex(e)
     {
-
         var t = RogueResThemeById_1.configRogueResThemeById.GetConfig(e)?.Insts;
         e = this.GetLatestDungeon(e);
         return t.indexOf(e)
     }
     GetSkillTreeLevel(e)
     {
-
         var t = this.GetActivityData().GetSeasonDataById(e).Mqs;
         let r = 0;
         for (const o of Object.keys(t)) r += 0 < t[o] ? t[o] : 0;
@@ -410,26 +352,22 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetSkillDict(e)
     {
-
         return this.GetActivityData().GetSeasonDataById(e).Mqs
     }
     GetSkillLevelById(e)
     {
-
         var t = this.GetActivityData();
         r = RogueResTalentTreeById_1.configRogueResTalentTreeById.GetConfig(e);
         return t.GetSeasonDataById(r.SeasonId).Mqs[e]
     }
     GetNextCanUnlockSkillId(e)
     {
-
         let t = 0;
         var r = this.GetActivityData().GetSeasonDataById(e).Mqs;
         e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
         o = this.GetCurrency(e.SkillItem);
         for (const a of Object.keys(r))
         {
-
             var n = r[a];
             if (0 === n)
                 if (t = Number(a), RogueResTalentTreeById_1.configRogueResTalentTreeById.GetConfig(Number(a)).Consule[0] <= o) return t;
@@ -439,32 +377,26 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetCacheSkillTreeOpen(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResSkillTreeOpen) ?? void 0;
         return !!t && t.has(e)
     }
     SetCacheSkillTreeOpen(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResSkillTreeOpen) ?? new Set;
         t.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResSkillTreeOpen, t)
     }
     CheckSkillTreeRedDot(e)
     {
-
         if (e)
         {
-
             if (!this.GetCacheSkillTreeOpen(e)) return !0;
             var t = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
             if (t)
             {
-
                 var r = this.GetCurrency(t.SkillItem);
                 o = this.GetActivityData().GetSeasonDataById(e).Mqs;
                 for (const a of Object.keys(o))
                 {
-
                     var n = o[a];
                     if (0 === n)
                         if (RogueResTalentTreeById_1.configRogueResTalentTreeById.GetConfig(Number(a)).Consule[n] <= r) return !0
@@ -475,24 +407,20 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     UpdateSkillTreeUnlockState(e)
     {
-
         this.GetActivityData().UpgradeSkill(e, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResTalentLevelUp, e)
     }
     GetShopCount(e)
     {
-
         var t = [this.GetTotalShopItem(e), 0];
         e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
         return t[1] = e?.PointItemMax ?? 0, t
     }
     HasShopGoodsSoldOut(e)
     {
-
         e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
         if (e)
             for (const r of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e.ShopId))
             {
-
                 var t = r.GetGoodsData();
                 if (t.HasBuyLimit() && 0 !== t.GetRemainingCount()) return !1
             }
@@ -500,7 +428,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     CheckShopRedDot(e)
     {
-
         if (!e) return !1;
         var t = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
         if (!t) return !1;
@@ -508,7 +435,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
         o = [];
         for (const a of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(t.ShopId))
         {
-
             var n = a.GetGoodsData();
             n.GetIfCanBuy() && o.push(n.Id), r.push(n.Id)
         }
@@ -516,13 +442,11 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     RefreshShopRedDot(e)
     {
-
         var t = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
         r = [];
         o = [];
         for (const a of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(t.ShopId))
         {
-
             var n = a.GetGoodsData();
             n.GetIfCanBuy() && o.push(n.Id), r.push(n.Id)
         }
@@ -532,53 +456,43 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     UpdateTotalShopItem(e, t)
     {
-
         this.GetActivityData().UpdateTotalShopItem(e, t)
     }
     GetTotalShopItem(e)
     {
-
         return this.GetActivityData().GetTotalShopItem(e)
     }
     GetCacheShopOpen(e, t)
     {
-
         var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResShopRefresh) ?? void 0;
         return !!r && (r.get(e) ?? "") === t
     }
     SetCacheShopOpen(e, t)
     {
-
         var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResShopRefresh) ?? new Map;
         r.set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResShopRefresh, r)
     }
     GetCacheShopNewGoods(e, t)
     {
-
         var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResShopNewGoods) ?? void 0;
         return !!r && (r.get(e) ?? "") === t
     }
     SetCacheShopNewGoods(e, t)
     {
-
         var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResShopNewGoods) ?? new Map;
         r.set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResShopNewGoods, r)
     }
     SetEndingAwardData(e)
     {
-
         this.GetActivityData().UpdateEndingAward(e)
     }
     GetEndingAwardViewData(e)
     {
-
         e = [...this.GetEndingAwardList(e)];
         const n = e =>
         {
-
             switch (e)
             {
-
                 case 2:
                     return 2;
                 case 1:
@@ -589,30 +503,25 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
         };
         return e.sort((e, t) =>
         {
-
             var r, o;
             return e.RewardState === t.RewardState ? (r = RogueResEndAwardById_1.configRogueResEndAwardById.GetConfig(e.Id); o = RogueResEndAwardById_1.configRogueResEndAwardById.GetConfig(t.Id), r.Index - o.Index) : n(e.RewardState) - n(t.RewardState)
         }),
         {
-
             DataPageList: [
             {
-
                 DataList: e,
                 TabName: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Rogue_End_S1_Task_Title"),
                 TabTips: " "
-}],
+            }],
             Source: "Collection"
         }
     }
     GetEndingAwardList(e)
     {
-
         return this.GetActivityData().GetEndingAwardList(e)
     }
     GetEndingAwardCount(e)
     {
-
         var e = this.GetEndingAwardList(e);
         t = [0, e?.length ?? 0];
         if (e)
@@ -621,7 +530,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     CheckEndingAwardRedDot(e)
     {
-
         e = this.GetEndingAwardList(e);
         if (e)
             for (const t of e)
@@ -630,7 +538,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetEndingCount(e)
     {
-
         var t = this.GetActivityData();
         r = [0, 0];
         o = this.GetEndingListBySeasonId(e);
@@ -640,48 +547,40 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     SetEndingMainSelectedIndex(e)
     {
-
         this.Ls1 = e
     }
     GetEndingMainSelectedIndex()
     {
-
         return this.Ls1
     }
     GetEndingListBySeasonId(e)
     {
-
         var t = [];
         for (const r of RogueResEndAll_1.configRogueResEndAll.GetConfigList()) r.SeasonId === e && t.push(r.Id);
         return t
     }
     GetEndingIsUnlock(e)
     {
-
         var t = RogueResEndById_1.configRogueResEndById.GetConfig(e).SeasonId;
         return this.GetActivityData().GetEndingReachedById(t, e)
     }
     GetCacheEndingOpen(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResEndingOpen) ?? void 0;
         return !!t && t.has(e)
     }
     SetCacheEndingOpen(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResEndingOpen) ?? new Set;
         t.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResEndingOpen, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResEndingRedDotUpdate)
     }
     GetTrailRole(e, t)
     {
-
         e = this.GetActivityData().GetSeasonDataById(e);
         return 0 === t ? e?.WBc ?? [] : e?.QBc ?? []
     }
     GetTrailRemainTime(e)
     {
-
         var e = this.GetActivityData().GetSeasonDataById(e);
         e = MathUtils_1.MathUtils.LongToNumber(e.dps);
         t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
@@ -689,19 +588,16 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     GetTrailEndTime(e)
     {
-
         e = this.GetActivityData().GetSeasonDataById(e);
         return MathUtils_1.MathUtils.LongToNumber(e.dps)
     }
     GetCacheTrailOpen(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResTrialOpen) ?? void 0;
         return t ? t.get(e) : -1
     }
     SetCacheTrailOpen(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResTrialOpen) ?? new Map;
         r = this.GetActivityData().GetSeasonDataById(e);
         r = MathUtils_1.MathUtils.LongToNumber(r.dps);
@@ -709,7 +605,6 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     }
     CheckTrialRedDot(e)
     {
-
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         return this.GetCacheTrailOpen(e) <= t
     }

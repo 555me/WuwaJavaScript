@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LuPaAimHandle = void 0;
@@ -13,10 +12,8 @@ HudUnitHandleBase_1 = require("./HudUnitHandleBase");
 BUFF_ID = 12076110101;
 class LuPaAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.roi = !1;
         this.noi = void 0;
@@ -28,72 +25,59 @@ class LuPaAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.m7c = void 0;
         this.xie = () =>
         {
-
             this.uoi()
         };
         this.f7c = (t, i) =>
         {
-
             this.m7c = t;
             this.wke()
         };
         this.xp1 = (t, i) =>
         {
-
             this.oXe = i;
             this.oXe ? this.foi() : this.Up1()
         }
     }
     OnInitialize()
     {
-
         super.OnInitialize();
         this.uoi()
     }
     OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpecialSkillLuPaSwitchLockTarget; this.f7c)
     }
     OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpecialSkillLuPaSwitchLockTarget; this.f7c)
     }
     Up1()
     {
-
         this.noi && this.noi.SetTargetVisible(this.oXe)
     }
     wke()
     {
-
         this.noi && (this.m7c?.Valid ? this.noi.SetLockState(!0) : this.noi.SetLockState(!1))
     }
     uoi()
     {
-
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
         1207 !== t?.CreatureRoleId ? this.poi() : (this.rqo = t.GameplayTagComponent.ListenForTagAddOrRemove(-307383857; this.xp1); this.oXe = t.GameplayTagComponent.HasTag(-307383857); this.m1t = t.BuffComponent; this.oXe && this.foi())
     }
     foi()
     {
-
         this.noi ? this.Up1() : this.roi || (this.roi = !0; this.NewHudUnit(LuPaAimUnit_1.LuPaAimUnit, "UiItem_AimLuPa").then(t =>
         {
-
             this.noi = t;
             this.Up1();
             this.wke()
         }).finally(() =>
         {
-
             this.roi = !1
         }))
     }
     poi()
     {
-
         this.rqo && (this.rqo.EndTask(); this.rqo = void 0);
         this.m1t = void 0;
         this.oXe = !1;
@@ -102,7 +86,6 @@ class LuPaAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     OnTick(t)
     {
-
         super.OnTick(t);
         this.oXe && this.noi && this.m1t && (this.bst && this.m1t?.GetBuffByHandle(this.p2a) || (this.bst = this.m1t?.GetBuffById(BUFF_ID); this.p2a = this.bst?.Handle ?? 0); this.bst) && 0 < this.bst.Duration && this.noi.SetProgress(this.bst.GetRemainDuration() / this.bst.Duration)
     }

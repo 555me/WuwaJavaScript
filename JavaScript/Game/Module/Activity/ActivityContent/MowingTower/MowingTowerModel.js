@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MowingTowerModel = exports.MowingTowerTeamInfo = exports.MowingTowerBuffInfo = exports.MowingTowerRoleInfo = void 0;
@@ -10,10 +9,8 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 class MowingTowerRoleInfo
 {
-
     constructor()
     {
-
         this.RoleId = 0;
         this.Slot = 0
     }
@@ -21,10 +18,8 @@ class MowingTowerRoleInfo
 exports.MowingTowerRoleInfo = MowingTowerRoleInfo;
 class MowingTowerBuffInfo
 {
-
     constructor()
     {
-
         this.BuffId = 0;
         this.Slot = 0;
         this.ChangeAble = !0
@@ -33,10 +28,8 @@ class MowingTowerBuffInfo
 exports.MowingTowerBuffInfo = MowingTowerBuffInfo;
 class MowingTowerTeamInfo
 {
-
     constructor()
     {
-
         this.ActivityId = 0;
         this.uyn = void 0;
         this.tyn = [];
@@ -48,37 +41,30 @@ class MowingTowerTeamInfo
     }
     GetCurrentSelectLevel()
     {
-
         return this.uyn
     }
     GetCurrentSelectBuff()
     {
-
         return this.tyn
     }
     GetPrepareSelectBuff()
     {
-
         return this.myn
     }
     GetCurrentTeamMembers()
     {
-
         return [this.YLl;
 this.zLl]
     }
     SetCurrentSelectLevel(e)
     {
-
         this.uyn = e
     }
     InitLevelBuff(e, t)
     {
-
         this.tyn = [];
         for (const r of e)
         {
-
             const e = new MowingTowerBuffInfo;
             e.BuffId = r.BuffId;
             e.Slot = r.Slot;
@@ -90,66 +76,54 @@ this.zLl]
     }
     GetIndexBuff(e)
     {
-
         if (!(e >= this.tyn.length)) return this.tyn[e]
     }
     GetOptionBuff()
     {
-
         var e = [];
         for (const t of this.cyn)(0 < t.BuffId || t.Slot < 0) && -1 === e.findIndex(e => e.BuffId === t.BuffId) && e.push(t);
         return e
     }
     InitPrepareSelectBuff()
     {
-
         this.myn = [];
         for (const e of this.tyn) this.myn.push(e)
     }
     SetIndexPrepareSelectBuff(e, t)
     {
-
         this.myn[e] = t
     }
     GetIndexPrepareSelectBuff(e)
     {
-
         return this.myn[e]
     }
     SetPrepareSelectBuff(e)
     {
-
         this.myn = [];
         for (const t of e) this.myn.push(t)
     }
     GetBuffMaxCount()
     {
-
         return this.tyn.length
     }
     SetIndexTeamMembers(e, t, r)
     {
-
         0 === e ? this.SetIndexFirstTeamMembers(t, r) : 1 === e && this.SetIndexLowTeamMembers(t, r)
     }
     SetIndexFirstTeamMembers(e, t)
     {
-
         this.YLl.length <= e ? this.YLl.push(t) : this.YLl[e] = t
     }
     SetIndexLowTeamMembers(e, t)
     {
-
         this.zLl.length <= e ? this.zLl.push(t) : this.zLl[e] = t
     }
     ReSortTeamMembers(e)
     {
-
         0 === e ? this.ReSortFirstTeamMembers() : 1 === e && this.ReSortLowTeamMembers()
     }
     ReSortFirstTeamMembers()
     {
-
         var t = [];
         for (const e of this.YLl) 0 < e && t.push(e);
         for (let e = t.length; e < this.YLl.length; e++) t.push(0);
@@ -157,7 +131,6 @@ this.zLl]
     }
     ReSortLowTeamMembers()
     {
-
         var t = [];
         for (const e of this.zLl) 0 < e && t.push(e);
         for (let e = t.length; e < this.zLl.length; e++) t.push(0);
@@ -165,23 +138,19 @@ this.zLl]
     }
     SetCurrentTeamMembers(e, t)
     {
-
         this.YLl = e;
         this.zLl = t
     }
     GetRecommendLevel()
     {
-
         return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.LevelInfo.GetConfig().InstIds[0], ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
     }
     GetIfLevelTooLow()
     {
-
         let e = 0;
         t = 0;
         for (const i of this.YLl)
         {
-
             var r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i);
             r = (r && (e += r.GetLevelData().GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i));
             r && (e += r.GetLevelData().GetLevel(), t++)
@@ -190,7 +159,6 @@ this.zLl]
         if (s < this.GetRecommendLevel() && 0 != s) return !0;
         for (const n of this.zLl)
         {
-
             var o = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(n);
             o = (o && (e += o.GetLevelData().GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(n));
             o && (e += o.GetLevelData().GetLevel(), t++)
@@ -200,7 +168,6 @@ this.zLl]
     }
     Clear()
     {
-
         this.tyn = [];
         this.YLl = [];
         this.zLl = []
@@ -209,10 +176,8 @@ this.zLl]
 exports.MowingTowerTeamInfo = MowingTowerTeamInfo;
 class MowingTowerModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentSelectLevelDetailData = void 0;
         this.CurrentTeamInfo = void 0;
@@ -224,7 +189,6 @@ class MowingTowerModel extends ModelBase_1.ModelBase
     }
     IsOpenMowingTowerFormation()
     {
-
         return -1 !== this.CurrentOptionArea
     }
 }

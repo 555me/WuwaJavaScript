@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeInfo = void 0;
@@ -12,10 +11,8 @@ RoleAttrListScrollData_1 = require("../../RoleUi/View/ViewData/RoleAttrListScrol
 RogueGainEntry_1 = require("./RogueGainEntry");
 class RoguelikeInfo
 {
-
     constructor(e)
     {
-
         this.RoleEntry = void 0;
         this.PhantomEntry = void 0;
         this.BuffEntryList = [];
@@ -29,7 +26,6 @@ class RoguelikeInfo
         for (const r of Object.keys(e.x2s ??
             {}))
         {
-
             var t = e.x2s[r] ?? 0;
             t && this.ElementDict.set(Number(r), t)
         }
@@ -38,10 +34,8 @@ class RoguelikeInfo
     }
     Update(t)
     {
-
         if (t.Tqs === Protocol_1.Aki.Protocol.Tqs.Proto_GainDataUpdate) switch (t.Lqs?.h5n)
         {
-
             case Protocol_1.Aki.Protocol.a8s.RUs:
                 this.RoleEntry = new RogueGainEntry_1.RogueGainEntry(t.Lqs);
                 break;
@@ -58,7 +52,6 @@ class RoguelikeInfo
         }
         else if (t.Tqs === Protocol_1.Aki.Protocol.Tqs.Proto_GainDataAdd) switch (t.Lqs?.h5n)
         {
-
             case Protocol_1.Aki.Protocol.a8s.hxs:
                 this.PhantomEntry = new RogueGainEntry_1.RogueGainEntry(t.Lqs);
                 break;
@@ -70,7 +63,6 @@ class RoguelikeInfo
         }
         else if (t.Tqs === Protocol_1.Aki.Protocol.Tqs.Proto_GainDataDelete) switch (t.Lqs?.h5n)
         {
-
             case Protocol_1.Aki.Protocol.a8s.hxs:
                 this.PhantomEntry = void 0;
                 break;
@@ -85,36 +77,30 @@ class RoguelikeInfo
         this.ElementDict = new Map;
         for (const i of Object.keys(t.x2s))
         {
-
             var r = t.x2s[i] ?? 0;
             r && this.ElementDict.set(Number(i), r)
         }
     }
     GetIsUnlock(e)
     {
-
         for (var [t, o] of e.ElementDict)
             if ((this.ElementDict.get(t) ?? 0) < o) return !1;
         return !0
     }
     GetAttributeValue(e)
     {
-
         var t;
         return 0 < this.AttributeDict.size ? this.AttributeDict.get(e) ?? 0 : !((t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems()).length <= 0) && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t[0].GetConfigId)) ? t.GetShowAttributeValueById(e) : 0
     }
     GetShowAttrList()
     {
-
         if (0 < this.AttributeDict.size)
         {
-
             var e;
             t = [];
             o = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexList();
             if (o)
             {
-
                 for (const r of o) r.IsShow && (e = this.AttributeDict.get(r.Id) ?? 0, t.push(new RoleAttrListScrollData_1.RoleAttrListScrollData(r.Id, e, 0, r.Priority, !1, 0)));
                 t.sort((e, t) => e.Priority - t.Priority)
             }

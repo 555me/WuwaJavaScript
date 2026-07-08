@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DigitalScreenModel = void 0;
@@ -11,10 +10,8 @@ MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 class DigitalScreenModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ExistTime = 0;
         this.BackgroundPicture = "";
@@ -34,7 +31,6 @@ class DigitalScreenModel extends ModelBase_1.ModelBase
     }
     InitDigitalScreen(i)
     {
-
         this.StartTimes = [];
         this.Lga = [];
         this.DelayTimes = [];
@@ -55,7 +51,6 @@ class DigitalScreenModel extends ModelBase_1.ModelBase
         this.Size = i.length;
         for (const s of i)
         {
-
             var t = DigitalScreenTextById_1.configDigitalScreenTextById.GetConfig(s);
             e = (this.StartTimes.push(t.ShowStartFrame); this.Lga.push(t.ShowEndFrame); t.ShowEndFrame - t.ShowStartFrame);
             e = (this.During += 0 <= e ? e : 1; this.DuringTimes.push(0 <= e ? e : 1), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.TextContentId));
@@ -69,7 +64,6 @@ class DigitalScreenModel extends ModelBase_1.ModelBase
     }
     GetDataConfig(i)
     {
-
         return DigitalScreenById_1.configDigitalScreenById.GetConfig(i)
     }
 }

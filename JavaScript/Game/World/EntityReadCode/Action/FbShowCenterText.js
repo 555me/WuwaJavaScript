@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbShowCenterText = void 0;
 const FbTextStyle_1 = require("./FbTextStyle");
 class FbShowCenterText
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.CCh = !1;
         this.gCh = 0;
@@ -32,54 +29,45 @@ class FbShowCenterText
     }
     static Create(t)
     {
-
         if (t) return new FbShowCenterText(t)
     }
     get TextId()
     {
-
         return this.CCh || (this.CCh = !0; this.gCh = this.FbDataInternal.textId());
         this.gCh
     }
     get TidCenterText()
     {
-
         return this.fCh || (this.fCh = !0; this.pCh = this.FbDataInternal.tidCenterText());
         this.pCh
     }
     get PlotLineKey()
     {
-
         return this.vCh || (this.vCh = !0; this.yCh = this.FbDataInternal.plotLineKey());
         this.yCh
     }
     get TotalTime()
     {
-
         return this.SCh || (this.SCh = !0; this.MCh = this.FbDataInternal.totalTime());
         this.MCh
     }
     get TextStyle()
     {
-
         return this.ECh || (this.ECh = !0; this.ICh = FbTextStyle_1.FbTextStyle.Create(this.FbDataInternal.textStyle()));
         this.ICh
     }
     get BgImageId()
     {
-
         return this.TCh || (this.TCh = !0; this.bCh = this.FbDataInternal.bgImageId());
         this.bCh
     }
     get IsMulLine()
     {
-
         return this.LCh || (this.LCh = !0; this.ACh = this.FbDataInternal.isMulLine());
         this.ACh
     }
     get IsManualNext()
     {
-
         return this.xCh || (this.xCh = !0; this.RCh = this.FbDataInternal.isManualNext());
         this.RCh
     }

@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleRailMoveUtils = void 0;
@@ -14,17 +13,14 @@ MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 MotorcycleRailMoveDefine_1 = require("./MotorcycleRailMoveDefine");
 class MotorcycleRailMoveUtils
 {
-
     static ExecCheckList(e, o; r = []; i = !1, a)
     {
-
         for (let t = 0; t < r.length; t++)
             if (!(0, r[t])(e, o)) return i && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveUtils] ExecCheckList not pass", ["Source", a], ["CheckerIndex", t]), !1;
         return i && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveUtils] ExecCheckList pass", ["Source", a]), !0
     }
     static CalcRailMoveTargetNotAdvanceBySpeed(t, e, o)
     {
-
         var r = t.RailSpline;
         if (!r) return !1;
         var i = t.IsForward;
@@ -39,7 +35,6 @@ class MotorcycleRailMoveUtils
     }
     static CalcRailMoveTargetAdvanceBySpeed(t, e, o, r)
     {
-
         var i = t.RailSpline;
         if (!i) return !1;
         var a = t.IsForward;
@@ -67,12 +62,10 @@ class MotorcycleRailMoveUtils
     }
     static GetDistanceFromTargetToRail(t, e)
     {
-
         return e(MathUtils_1.MathUtils.CommonTempVector) ? (e = t.D_FindInputKeyClosestToWorldLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector()); t = t.D_GetLocationAtSplineInputKey(e, 1), MathUtils_1.MathUtils.VectorDistance(t, MathUtils_1.MathUtils.CommonTempVector)) : -1
     }
     static GetRailRelativeSideOfTarget(t, e)
     {
-
         var o = this.dHo;
         r = this.Tz;
         i = this.j1g;
@@ -80,7 +73,6 @@ class MotorcycleRailMoveUtils
     }
     static UpdateRailMoveConfig(t, e, o)
     {
-
         var r = MotorcycleRailMoveDefine_1.DEFAULT_MOTOR_RAIL_MOVE_CONFIG_NAME;
         r = (t !== r && this.UpdateRailMoveConfig(r, e, o), o(t));
         r ? e.UpdateFromUeData(r) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveUtils] UpdateRailMoveConfig失败，找不到对应行的数据", ["targetRowName", t])
@@ -94,7 +86,6 @@ MotorcycleRailMoveUtils.vHo = Vector_1.Vector.Create();
 MotorcycleRailMoveUtils.j1g = Rotator_1.Rotator.Create();
 MotorcycleRailMoveUtils.RailMoveCheckerCheckRelativeLocation = (t, e) =>
 {
-
     if (!e) return !1;
     var o = t.RailMoveTarget;
     t = t.SourceLoc;
@@ -108,19 +99,16 @@ MotorcycleRailMoveUtils.RailMoveCheckerCheckRelativeLocation = (t, e) =>
 };
 MotorcycleRailMoveUtils.RailMoveCheckerCheckVehicleNotReverseMove = t =>
 {
-
     var e = _a.dHo;
     return t.SourceRot.Quaternion().GetForwardVector(e), !(t.SourceVel.DotProduct(e) < 0)
 };
 MotorcycleRailMoveUtils.RailMoveCheckerCheckAngleBetweenVehicleUpAndRailUp = (t, e) =>
 {
-
     var o, r;
     return !(!e || (o = _a.dHo; r = _a.dHo, t.RailMoveTarget.TargetSplineRot.Quaternion().GetUpVector(r), t.SourceRot.Quaternion().GetUpVector(o), MathUtils_1.MathUtils.GetAngleByVectorDot(r, o) > e.MaxAngleBetweenUpAndRailUp))
 };
 MotorcycleRailMoveUtils.RailMoveCheckerCheckAngleBetweenVehicleForwardAndRailTangent = (t, e) =>
 {
-
     if (!e) return !1;
     var o = _a.dHo;
     r = _a.Tz;
@@ -131,13 +119,11 @@ MotorcycleRailMoveUtils.RailMoveCheckerCheckAngleBetweenVehicleForwardAndRailTan
 };
 MotorcycleRailMoveUtils.RailMoveCheckerCheckAngleBetweenVehicleVelocityAndRailTangent = (t, e) =>
 {
-
     if (!e) return !1;
     var o = _a.dHo;
     if (t.RailMoveTarget.IsForward ? o.DeepCopy(t.RailMoveTarget.TargetSplineDir) : t.RailMoveTarget.TargetSplineDir.UnaryNegation(o), o.IsZero()) return !1;
     if (!t.SourceVel.IsNearlyZero())
     {
-
         o = MathUtils_1.MathUtils.GetAngleByVectorDot(o, t.SourceVel);
         if (Math.abs(o) > e.MaxAngleBetweenVelocityAndRailTangent) return !1
     }
@@ -145,7 +131,6 @@ MotorcycleRailMoveUtils.RailMoveCheckerCheckAngleBetweenVehicleVelocityAndRailTa
 };
 MotorcycleRailMoveUtils.RailMoveCheckerCheckRailLenLeft = (t, e) =>
 {
-
     var t = t.RailMoveTarget;
     o = t.IsForward;
     return !!t.TargetSpline && (o ? t.TargetSpline.GetSplineLength() - t.TargetSplineDist > (e?.MinRailLenLeftAfterEnterRail ?? 0) : t.TargetSplineDist > (e?.MinRailLenLeftAfterEnterRail ?? 0))

@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FurnitureSubSlotData = void 0;
 const FurnitureSlotDataBase_1 = require("./FurnitureSlotDataBase");
 class FurnitureSubSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RootFurnitureEntityId = 0;
         this.RootFurnitureConfigId = 0;
@@ -19,12 +16,10 @@ class FurnitureSubSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBase
     }
     GetSlotType()
     {
-
         return 1
     }
     DeepCopy(t)
     {
-
         super.DeepCopy(t);
         this.RootFurnitureEntityId = t.RootFurnitureEntityId;
         this.RootFurnitureConfigId = t.RootFurnitureConfigId;
@@ -32,12 +27,10 @@ class FurnitureSubSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBase
     }
     Compare(t)
     {
-
         return !!super.Compare(t) && this.RootFurnitureEntityId === t.RootFurnitureEntityId && this.RootFurnitureConfigId === t.RootFurnitureConfigId && this.SlotIndex === t.SlotIndex
     }
     SetSlotData(t, e, r, s, i)
     {
-
         this.RootFurnitureEntityId = t;
         this.RootFurnitureConfigId = e;
         this.SlotIndex = r;
@@ -46,27 +39,22 @@ class FurnitureSubSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBase
     }
     PlaceFurniture(t)
     {
-
         this.PlacedFurnitureConfigId = t
     }
     UnPlaceFurniture()
     {
-
         this.PlacedFurnitureConfigId = 0
     }
     GetRootFurnitureEntityId()
     {
-
         return this.RootFurnitureEntityId
     }
     GetRootFurnitureConfigId()
     {
-
         return this.RootFurnitureConfigId
     }
     GetSlotIndex()
     {
-
         return this.SlotIndex
     }
 }

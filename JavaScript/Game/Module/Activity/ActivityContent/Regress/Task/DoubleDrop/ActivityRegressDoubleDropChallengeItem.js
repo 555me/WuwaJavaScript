@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressDoubleDropChallengeItem = void 0;
@@ -16,16 +15,13 @@ LguiUtil_1 = require("../../../../../Util/LguiUtil");
 ActivityRegressHelper_1 = require("../../Misc/ActivityRegressHelper");
 class ActivityRegressDoubleDropChallengeItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.EntryType = e;
         this.p9t = void 0;
         this.tWt = () =>
         {
-
             var e = ModelManager_1.ModelManager.ActivityRegressModel.Grade;
             e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetDoubleDropConfig(e);
             1 === this.EntryType ? (ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024New(5, 0, 1), SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.WorldBossAccessPathId)) : 2 === this.EntryType && (ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024New(5, 0, 2), SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.WeekAccessPathId))
@@ -33,30 +29,25 @@ class ActivityRegressDoubleDropChallengeItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem]]
     }
     OnStart()
     {
-
         var e = this.GetItem(2);
         this.p9t = new ButtonItem_1.ButtonItem(e);
         this.p9t.SetFunction(this.tWt)
     }
     OnBeforeShow()
     {
-
         this.U_1()
     }
     U_1()
     {
-
         this.Hli();
         this.mp1()
     }
     Hli()
     {
-
         var e;
         i = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetDoubleDropConfig(ModelManager_1.ModelManager.ActivityRegressModel.Grade);
         t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsDoubleDropUnlock(this.EntryType);
@@ -70,7 +61,6 @@ class ActivityRegressDoubleDropChallengeItem extends UiPanelBase_1.UiPanelBase
     }
     mp1()
     {
-
         var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsDoubleDropUnlock(this.EntryType);
         i = ModelManager_1.ModelManager.ActivityRegressModel.GetDoubleDropRestTimes(this.EntryType);
         t = ModelManager_1.ModelManager.ActivityRegressModel.GetDoubleDropMaxTimes(this.EntryType);

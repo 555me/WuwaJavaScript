@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionIdentifyItem = void 0;
@@ -22,10 +21,8 @@ WHITECOLOR = "F9FFFFCC";
 GRAYCOLOR = "F9FFFF66";
 class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.THi = "";
         this.$8i = void 0;
@@ -35,47 +32,38 @@ class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract
         this.C0t = void 0;
         this.nqe = () =>
         {
-
             var e;
             UiManager_1.UiManager.IsViewShow("VisionIntensifyView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump) : this.oMt && ((e = new VisionIntensifyView_1.VisionIntensifyViewPassData).UniqueId = this.oMt.GetIncrId(), UiManager_1.UiManager.OpenView("VisionIntensifyView", e, () =>
             {
-
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickVisionIntensifyItemJump)
             }))
         }
     }
     Refresh(e, i, t)
     {
-
         e && this.Update(e, e.SourceView)
     }
     GetKey(e, i)
     {
-
         return this.GridIndex
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.nqe]]
     }
     OnStart()
     {
-
         this.bPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     async PlaySequenceAndUpdate(e, i)
     {
-
         this.DHi = new CustomPromise_1.CustomPromise, 0 < e ? TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.bPe?.PlaySequencePurely("Update")
         }, e) : this.bPe?.PlaySequencePurely("Update"), TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.DHi?.SetResult()
         }, e + i), await this.DHi.Promise;
         e = this.$8i;
@@ -83,7 +71,6 @@ this.nqe]]
     }
     Update(e, i)
     {
-
         var t = (this.C0t = e).Data;
         this.THi = i;
         this.oMt = e.CurrentVisionData;
@@ -91,26 +78,22 @@ this.nqe]]
     }
     PHi(e)
     {
-
         e = 1 === e.SlotState && this.zDu();
         this.GetButton(5).RootUIComp.SetRaycastTarget(e);
         this.GetItem(2).SetUIActive(e)
     }
     zDu()
     {
-
         var e = 1 === ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpIdentify();
         return "VisionLevelUpView" === this.THi && !e || "VisionEquipmentView" === this.THi
     }
     Rh(e)
     {
-
         let i = "";
         return 0 === e.SlotState ? i = GRAYCOLOR : 1 === e.SlotState ? i = this.wHi() ? GREENCOLOR : WHITECOLOR : 3 === e.SlotState ? i = NORMALCOLOR : 2 === e.SlotState ? i = WHITECOLOR : 5 !== e.SlotState && 4 !== e.SlotState || (i = GREENCOLOR), i
     }
     RHi(e)
     {
-
         e = UE.Color.FromHex(this.Rh(e));
         this.GetText(0).SetColor(e);
         this.GetText(1).SetColor(e);
@@ -118,7 +101,6 @@ this.nqe]]
     }
     xHi(e)
     {
-
         var e = UE.Color.FromHex(this.Rh(e));
         i = this.GetItem(7);
         t = i.GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass()).TransitionInfo;
@@ -133,14 +115,12 @@ this.nqe]]
     }
     UHi(e)
     {
-
         var i = 1 === ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpIdentify();
         t = "VisionLevelUpView" === this.THi && i;
         let s = void 0;
         r = void 0;
         switch (e.SlotState)
         {
-
             case 0:
                 s = t ? "TuneEchoesProject_Warning01" : "LevelUpAndIdentify";
                 r = e.GetUnlockLevel();
@@ -166,23 +146,19 @@ this.nqe]]
     }
     AHi(e)
     {
-
         var i = 3 === e.SlotState;
         this.GetText(1).SetUIActive(i), i && this.GetText(1).SetText(e.GetAttributeValueString())
     }
     Yo_(e)
     {
-
         this.GetItem(9).SetUIActive(e.NeedHighLight)
     }
     wHi()
     {
-
         return "VisionLevelUpView" === this.THi || "VisionEquipmentView" === this.THi
     }
     qwt(e)
     {
-
         this.GetItem(3).SetUIActive(1 === e.SlotState && this.wHi())
     }
 }

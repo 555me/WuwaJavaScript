@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineTaskBeHitMontage = void 0;
@@ -13,10 +12,8 @@ AiStateMachine_1 = require("../AiStateMachine");
 AiStateMachineTask_1 = require("./AiStateMachineTask");
 class AiStateMachineTaskBeHitMontage extends AiStateMachineTask_1.AiStateMachineTask
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ose = 0;
         this.rse = void 0;
@@ -27,29 +24,24 @@ class AiStateMachineTaskBeHitMontage extends AiStateMachineTask_1.AiStateMachine
         this.RemainedTrigger = -1;
         this.nse = t =>
         {
-
             this.Node.TaskFinished = !0
         }
     }
     get HasResource()
     {
-
         return !!this.rse
     }
     OnInit(t)
     {
-
         this.vtl = t.TaskBeHitMontage.DefaultMontageName;
         for (const i of t.TaskBeHitMontage.MontageMap) this.F$.set(i[0], i[1]);
         return this.ose = .001 * t.TaskBeHitMontage.BlendInTime, !0
     }
     D6r(t)
     {
-
         if (this.Node.UnifiedStateComponent.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air) this.Node.UnifiedStateComponent.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.KnockUp);
         else switch (t)
         {
-
             case 0:
             case 1:
             case 8:
@@ -76,7 +68,6 @@ class AiStateMachineTaskBeHitMontage extends AiStateMachineTask_1.AiStateMachine
     }
     OnEnter(t)
     {
-
         var i;
         !this.Node.TagComponent.HasTag(1008164187) && (i = this.Node.HitComponent.BeHitAnim; this.D6r(i); this.ise = this.F$.get(i); this.ise || (this.ise = this.vtl); this.ise || (i = this.Node.Entity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 14, "受击动画播放失败，MontageName为空", ["actorName";
 this.Node.ActorComponent?.Actor.GetName()], ["pbDataId";
@@ -87,7 +78,6 @@ this.vtl]); this.ise = this.vtl; this.rse = i.CreateTaskWithName(this.ise, void 
     }
     OnExit(t)
     {
-
         this.Node.MontageComponent.EndMontageTask(this.rse);
         this.rse = void 0;
         this.Node.TaskFinished = !1;
@@ -95,43 +85,35 @@ this.vtl]); this.ise = this.vtl; this.rse = i.CreateTaskWithName(this.ise, void 
     }
     OnTick()
     {
-
         this.Node.MontageComponent.GetMontageTimeRemaining(this.rse)
     }
     OnClear()
     {
-
         this.rse && this.Node.MontageComponent.EndMontageTask(this.rse);
         this.rse = void 0
     }
     GetTimeRemaining()
     {
-
         return this.Node.MontageComponent.GetMontageTimeRemaining(this.rse)
     }
     GetTimeElapsing()
     {
-
         return this.Node.MontageComponent.GetMontageTimeElapsing(this.rse)
     }
     GetTimeLength()
     {
-
         return this.Node.MontageComponent.GetMontageTimeLength(this.rse)
     }
     ToString(t; i = 0)
     {
-
         (0, AiStateMachine_1.appendDepthSpace)(t, i)
     }
     hbu(t)
     {
-
         return this.Node.MontageComponent.GetMontageTaskNameByHandle(t)
     }
     GetNameByCurrentHandle()
     {
-
         if (this.rse) return this.hbu(this.rse)
     }
 }

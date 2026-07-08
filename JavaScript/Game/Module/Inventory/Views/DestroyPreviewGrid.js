@@ -1,19 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DestroyPreviewGrid = void 0;
 const LoopScrollSmallItemGrid_1 = require("../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
 class DestroyPreviewGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
 {
-
     OnRefresh(e, t, o)
     {
-
         e = {
-
             Type: 4,
             Data: e,
             BottomText: e[1].toString(),
@@ -24,7 +20,6 @@ class DestroyPreviewGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGr
     }
     OnStart()
     {
-
         this.BindOnCanExecuteChange(() => !1)
     }
     OnSelected(e)

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseMobileSkillPanel = void 0;
@@ -14,10 +13,8 @@ actionNameList = [InputMappingsDefine_1.actionMappings.塔防射击, InputMappin
 BUILD_ICON_PATH = "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconT62.SP_IconT62";
 class TrapDefenseMobileSkillPanel extends TrapDefenseSkillPanelBase_1.TrapDefenseSkillPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsInBuild = !1;
         this.Type = 0;
@@ -25,12 +22,10 @@ class TrapDefenseMobileSkillPanel extends TrapDefenseSkillPanelBase_1.TrapDefens
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     async InitializeAsync()
     {
-
         this.uMd = new TrapDefenseRecyclePriceItem_1.TrapDefenseRecyclePriceItem;
         var e = this.GetItem(6);
         await Promise.all([this._Wc();
@@ -39,7 +34,6 @@ this.uMd.CreateByResourceIdAsync("UiItem_CoinItem", e)]);
     }
     OnChildStart()
     {
-
         var e = ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!1);
         i = ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstToLevelDataHasShop();
         this.uWc(2, e && i);
@@ -47,7 +41,6 @@ this.uMd.CreateByResourceIdAsync("UiItem_CoinItem", e)]);
     }
     async _Wc()
     {
-
         var e = new Map([[0;
 this.GetItem(0).GetOwner()], [1;
 this.GetItem(1).GetOwner()], [2;
@@ -60,26 +53,22 @@ this.GetItem(6).GetOwner()]]);
     }
     uWc(e, i)
     {
-
         var t = this.DataMap.get(e);
         t && t.SetVisible(i);
         this.BattleSkillItemList[e].RefreshVisible()
     }
     TQc(e, i)
     {
-
         var t = this.DataMap.get(e);
         t && t.SetEnable(i);
         this.BattleSkillItemList[e].RefreshEnable()
     }
     SetRecyclePrice(e)
     {
-
         this.uMd.UpdatePrice(e)
     }
     RefreshButtonByTipsType(e)
     {
-
         this.Type = e;
         e = 0 < (4 & this.Type);
         this.uWc(6, e);
@@ -87,7 +76,6 @@ this.GetItem(6).GetOwner()]]);
     }
     dEd()
     {
-
         var e = !this.IsInBuild;
         i = 0 < (1 & this.Type) && this.IsInBuild;
         t = 0 < (2 & this.Type) && this.IsInBuild;
@@ -98,7 +86,6 @@ this.GetItem(6).GetOwner()]]);
     }
     SetIsInBuild(e)
     {
-
         this.IsInBuild = e;
         this.$Md();
         this.lhd();
@@ -108,33 +95,28 @@ this.GetItem(6).GetOwner()]]);
     }
     $Md()
     {
-
         var e = this.DataMap.get(0);
         i = this.DataMap.get(5);
         e?.SetIsBuilding(this.IsInBuild), i?.SetIsBuilding(this.IsInBuild)
     }
     lhd()
     {
-
         var e = this.BattleSkillItemList[0];
         i = this.BattleSkillItemList[5];
         this.IsInBuild ? e?.SetSkillIcon(BUILD_ICON_PATH) : (e?.RefreshSkillIcon(), i?.RefreshSkillIcon())
     }
     LEd()
     {
-
         var e = this.BattleSkillItemList[0];
         i = this.BattleSkillItemList[5];
         e?.RefreshSkillName(), i?.RefreshSkillName()
     }
     GetActionNameList()
     {
-
         return actionNameList
     }
     RefreshMachineCdState()
     {
-
         var e = this.BattleSkillItemList[0];
         i = this.BattleSkillItemList[5];
         e && i && (this.IsInBuild ? (e.ResetSkillCoolDown(), i.ResetSkillCoolDown()) : (e.RefreshTrapDefenseSkillCoolDown(), i.RefreshTrapDefenseSkillCoolDown()))

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,10 +9,8 @@ CameraController_1 = require("../../Camera/CameraController");
 Global_1 = require("../../Global");
 class TsSceneUiTag extends UE.Actor
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SceneUiTag = "";
         this.CalculateCamera = !1;
@@ -27,20 +24,17 @@ class TsSceneUiTag extends UE.Actor
     {}
     CalculateSquaredDistance()
     {
-
-        const e = CameraController_1.CameraController.Model;
+        const e = CameraController_1.CameraController.MainModel;
         if (!e) return 0;
         let r = void 0;
         if (this.CalculateCamera)
         {
-
-            const e = CameraController_1.CameraController.Model;
+            const e = CameraController_1.CameraController.MainModel;
             if (!e) return 0;
             r = e.CameraTransform
         }
         else
         {
-
             var t = Global_1.Global.BaseCharacter;
             if (!t) return 0;
             r = t.D_GetTransform()
@@ -49,12 +43,10 @@ class TsSceneUiTag extends UE.Actor
     }
     CanTick()
     {
-
         return this.OnCanTick()
     }
     OnCanTick()
     {
-
         return !1
     }
 }

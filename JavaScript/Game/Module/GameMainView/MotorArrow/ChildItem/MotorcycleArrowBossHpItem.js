@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleArrowBossHpItem = void 0;
@@ -15,10 +14,8 @@ MotorcycleUtil_1 = require("../Utilities/MotorcycleUtil");
 SCROLL_DURATION = 500;
 class MotorcycleArrowBossHpItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.HpArtText = void 0;
         this.ShieldArtText = void 0;
@@ -30,12 +27,10 @@ class MotorcycleArrowBossHpItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIArtText], [2, UE.UIItem], [3, UE.UIArtText], [4, UE.UIItem], [5, UE.UIText]]
     }
     OnStart()
     {
-
         this.HpArtText = this.GetArtText(1);
         this.ShieldArtText = this.GetArtText(3);
         this.TimeText = this.GetText(5);
@@ -46,7 +41,6 @@ class MotorcycleArrowBossHpItem extends UiPanelBase_1.UiPanelBase
     }
     UpdateHeadStateInfo(e; t = !0)
     {
-
         var i;
         t ? (t = this.LGg.SetTarget(e.CurHp); i = this.wGg.SetTarget(e.Shield), t < 0 && this.PGg?.PlayOrReplaySequenceByName("Hit"), i < 0 && this.AGg?.PlayOrReplaySequenceByName("Hit")) : (this.LGg.Reset(e.CurHp); this.wGg.Reset(e.Shield); this.GetItem(2).SetUIActive(0 < e.Shield));
         this.HpArtText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(this.LGg.Current));
@@ -54,7 +48,6 @@ class MotorcycleArrowBossHpItem extends UiPanelBase_1.UiPanelBase
     }
     OnTick(e)
     {
-
         var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel;
         t = t.BossFightTime - Time_1.Time.WorldTime + t.BossFightStartTime;
         this.TimeText?.SetText(MotorcycleUtil_1.MotorcycleUtil.TimeFormat(t < 0 ? 0 : t));

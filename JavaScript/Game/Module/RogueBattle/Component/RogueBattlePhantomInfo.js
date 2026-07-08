@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattlePhantomInfo = void 0;
@@ -14,22 +13,18 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 RogueBattlePhantomInfoAffix_1 = require("./RogueBattlePhantomInfoAffix");
 class RogueBattlePhantomInfo extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AffixLayout = void 0;
         this.d5c = () => new RogueBattlePhantomInfoAffix_1.RogueBattlePhantomInfoAffix
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIVerticalLayout], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         this.AffixLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3); this.d5c);
         var e = ModelManager_1.ModelManager.RogueBattleModel.GetPhantomData();
         t = [];

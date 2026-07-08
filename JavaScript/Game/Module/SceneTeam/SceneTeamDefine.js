@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SEAMLESS_UPDATE_TEAM_TIMEOUT = exports.CHANGING_ROLE_TIMEOUT = exports.AUTO_ROLE_OFFSET_DISTANCE = exports.needFixLocationTagList = exports.innerGroupType = exports.needInheritTypeSet = exports.beHitTagList = exports.CHECK_ROLE_INTERVAL = exports.EFFECT_DELAY_QUIT = exports.EFFECT_DELAY = exports.GO_DOWN_MATERIAL = exports.GO_BATTLE_EFFECT = exports.GO_BATTLE_MATERIAL = exports.SPECIAL_CHANGE_HEIGHT_AIR = exports.SPECIAL_CHANGE_HEIGHT_LAND = exports.SPECIAL_CHANGE_ANGLE_AIR = exports.SPECIAL_CHANGE_ANGLE_LAND = exports.SPECIAL_CHANGE_DIS_AIR = exports.SPECIAL_CHANGE_DIS_LAND = exports.DATA_LAYER_CHANGE_RADIUS = exports.SCENE_TEAM_MAX_NUM = void 0;

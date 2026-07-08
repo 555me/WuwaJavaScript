@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DockyardInteractItemBlock = void 0;
@@ -11,10 +10,8 @@ UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 DockyardPanelUtil_1 = require("../DockyardPanelUtil");
 class DockyardInteractItemBlock extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, i, s, h)
     {
-
         super();
         this.ItemId = t;
         this.StartPos = i;
@@ -22,43 +19,36 @@ class DockyardInteractItemBlock extends UiPanelBase_1.UiPanelBase
         this.GridWidth = h;
         this.Sr_ = [];
         this.ValidStartPos = {
-
             RowIndex: -1,
             ColIndex: -1
         };
         this.R$l = void 0;
         this.ItemData = void 0;
         this.Mr_ = {
-
             RowIndex: -1,
             ColIndex: -1
         };
         this.GFo = t =>
         {
-
             this.ItemData && this.R$l?.DragClick(this.ItemData; this.StartPos)
         };
         this.Pgt = t =>
         {
-
             this.ItemData && this.R$l?.DragBegin(this.ItemData; this.StartPos)
         }
     }
     OnRegisterComponent()
     {
-
         this.R$l = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIDraggableComponent]]
     }
     uYl()
     {
-
         var t = this.GetDraggable(2);
         t.OnPointerCancelCallBack.Bind(this.GFo), t.OnPointerUpCallBack.Bind(this.GFo), t.OnPointerBeginDragCallBack.Bind(this.Pgt)
     }
     Er_()
     {
-
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(this.ItemId);
         h = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShapeConfig(t.Shap).FillState;
         this.Mr_.RowIndex = h.length;
@@ -73,11 +63,9 @@ class DockyardInteractItemBlock extends UiPanelBase_1.UiPanelBase
         this.ValidStartPos.RowIndex = e;
         for (let i = 0; i < a - e + 1; i++)
         {
-
             this.Sr_[i] = [];
             for (let t = 0; t < n - r + 1; t++)
             {
-
                 var s = h[i + e].ArrayInt[t + r];
                 this.Sr_[i].push(s)
             }
@@ -85,7 +73,6 @@ class DockyardInteractItemBlock extends UiPanelBase_1.UiPanelBase
     }
     async CYl()
     {
-
         var t = this.GetTexture(0);
         i = this.GetTexture(1);
         s = (this.Ir_(t); this.Ir_(i), ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(this.ItemId));
@@ -94,7 +81,6 @@ this.SetTextureAsync(s.Pic, i)])
     }
     Tr_()
     {
-
         var h;
         e = DockyardPanelUtil_1.DockyardPanelUtil.RotateOriginalPosData(this.Sr_; this.RotateType);
         for (let s = 0; t = e.length; s < t; s++)
@@ -102,14 +88,12 @@ this.SetTextureAsync(s.Pic, i)])
     }
     br_()
     {
-
         let h = [];
         this.ItemData && (h = DockyardPanelUtil_1.DockyardPanelUtil.RotateOriginalPosData(this.ItemData.ValidDoublyList; this.RotateType));
         var e = DockyardPanelUtil_1.DockyardPanelUtil.RotateOriginalPosData(this.Sr_; this.RotateType);
         for (let s = 0; t = e.length; s < t; s++)
             for (let t = 0; i = e[s].length; t < i; t++)
             {
-
                 var a;
                 r = this.R$l.GetInteractPosByPos(s + this.StartPos.RowIndex, t + this.StartPos.ColIndex);
                 r = this.R$l.GetInteractGridData(r);
@@ -118,7 +102,6 @@ this.SetTextureAsync(s.Pic, i)])
     }
     Ir_(t)
     {
-
         var i = this.Sr_[0].length * this.GridWidth;
         i = (t.SetWidth(i); this.Sr_.length * this.GridWidth);
         i = (t.SetHeight(i), DockyardPanelUtil_1.DockyardPanelUtil.CalculateOriginalPivot(this.Mr_.RowIndex; this.Mr_.ColIndex));
@@ -127,19 +110,16 @@ this.SetTextureAsync(s.Pic, i)])
     }
     Lr_()
     {
-
         var t = (this.ValidStartPos.ColIndex + this.StartPos.ColIndex) * this.GridWidth;
         i = (this.ValidStartPos.RowIndex + this.StartPos.RowIndex) * this.GridWidth;
         this.RootItem?.SetAnchorOffset(new UE.Vector2D(t, -i))
     }
     Z$l()
     {
-
         this.Ar_(!1)
     }
     async OnBeforeStartAsync()
     {
-
         this.uYl();
         this.Er_();
         this.Tr_();
@@ -148,20 +128,17 @@ this.SetTextureAsync(s.Pic, i)])
     }
     Ar_(t)
     {
-
         this.GetTexture(1)?.SetUIActive(t);
         this.GetTexture(0)?.SetUIActive(!t)
     }
     SetItemData(t)
     {
-
         this.ItemData = t;
         this.br_();
         this.Ar_(void 0 !== t)
     }
     CheckIsTarget(t, i, s, h)
     {
-
         return this.ItemId === t && i === this.StartPos.RowIndex && s === this.StartPos.ColIndex && h === this.RotateType
     }
 }

@@ -2,7 +2,6 @@
 var SceneItemProgressControlComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var r;
     h = arguments.length;
     a = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemProgressControlComponent = void 0;
@@ -41,10 +39,8 @@ RoleTriggerController_1 = require("../../../Character/Role/RoleTriggerController
 CHARGING_DEVICE_DISABLE_OFFSET = 2e3;
 class MatchTargetChargingOverlapActorInfo
 {
-
     constructor()
     {
-
         this.ArrayIndex = -1;
         this.EntityHandle = void 0;
         this.AllOverlapActors = [];
@@ -53,10 +49,8 @@ class MatchTargetChargingOverlapActorInfo
 }
 let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = class SceneItemProgressControlComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Rne = void 0;
         this.Lo = void 0;
@@ -68,10 +62,8 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         this.c1n = void 0;
         this.m1n = (t, e) =>
         {
-
             switch (t)
             {
-
                 case -1152559349:
                     this.d1n("[SceneItemProgressControlComponent.HandleUpdateState] 状态变为常态, 停止进度控制");
                     this.C1n();
@@ -86,7 +78,6 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
                     s = this.EIe.GetBaseInfo().HeadStateViewConfig;
                     "ChargingDevice" === i.Type && 10 === s?.HeadStateViewType ? TimerSystem_1.TimerSystem.Delay(() =>
                     {
-
                         this.d1n("[SceneItemProgressControlComponent.HandleUpdateState] 状态变为完成, 停止进度控制")
                     }, CHARGING_DEVICE_DISABLE_OFFSET) : this.d1n("[SceneItemProgressControlComponent.HandleUpdateState] 状态变为完成, 停止进度控制"), "MatchTargetChargingDevice" === i.Type && this.CoC()
             }
@@ -97,24 +88,19 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         this.M1n = 0;
         this.E1n = t =>
         {
-
             var e = this.Lo.Control;
             "CaptureStrategicPoint" !== e.Type && "CaptureStrategicPoint2" !== e.Type || this.p1n !== t && (this.p1n = t; this.S1n())
         };
         this.y1n = (t, e) =>
         {
-
             var i = this.Lo.Control;
             if (("CaptureStrategicPoint" === i.Type || "CaptureStrategicPoint2" === i.Type) && e?.Valid)
             {
-
                 var s = e.Entity.GetComponent(3);
                 if (!s?.IsRoleAndCtrlByMe)
                 {
-
                     if (t)
                     {
-
                         s = i.EnemyEntitiyMatch;
                         t = e.Entity.GetComponent(0).GetBaseInfo()?.Category;
                         if (!t) return;
@@ -128,22 +114,18 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         };
         this.zpe = (t, e) =>
         {
-
             this.v1n.has(e) && this.y1n(!1, e)
         };
         this.$br = void 0;
         this.Zln = t =>
         {
-
             if (this.D1n() && this.lcn(t) && 0 !== t.DamageId)
             {
-
                 this.u1n.CurrentValue;
                 var e;
                 i = this.Lo?.Control;
                 switch (i?.Type)
                 {
-
                     case "ChargingDevice":
                         (e = MathUtils_1.MathUtils.Clamp(this.u1n.CurrentValue + i.HitExtraValue, 0, i.MaxValue)) !== this.u1n.CurrentValue && (this.u1n.CurrentValue = e; this.H1t(); this.g1n());
                         break;
@@ -168,7 +150,6 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         this.mmu = !1;
         this.Nmn = (t, e) =>
         {
-
             var i;
             s = this.ftn(e);
             void 0 !== s && void 0 !== (i = s.Entity?.GetComponent(0)?.GetBaseInfo()) && (0, IUtil_1.isMatchCategory)(i.Category; this.poC.Match) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] OnActorOverlapCallback", ["PbDataId";
@@ -176,15 +157,12 @@ this.EIe?.GetPbDataId()], ["OverlapActor", e.ActorLabel], ["OverlapEntityId", s.
         };
         this.RoC = (t, e, i, s) =>
         {
-
             if (this.d$m?.has(s))
             {
-
                 this.mmu && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] OnAsyncTraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]);
                 i = this.d$m.get(s)[0];
                 if (i < this.voC.length)
                 {
-
                     t = e.HitResult;
                     i = this.voC[i];
                     for (const r of this.yoC.get(i).AllOverlapActors) e.ActorsToIgnore.Contains(r) && e.ActorsToIgnore.RemoveAt(e.ActorsToIgnore.FindIndex(r));
@@ -197,7 +175,6 @@ this.EIe?.GetPbDataId()], ["OverlapActor", e.ActorLabel], ["OverlapEntityId", s.
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemProgressControlComponent_1)[0];
         this.Lo = t;
         this.EIe = this.Entity.GetComponent(0);
@@ -207,7 +184,6 @@ this.EIe?.GetPbDataId()], ["OverlapActor", e.ActorLabel], ["OverlapEntityId", s.
         t = this.Lo.Control;
         switch (t.Type)
         {
-
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
                 this.p1n = !1;
@@ -225,19 +201,17 @@ this.EIe.GetPbDataId()]), !1
     }
     OnStart()
     {
-
-        if (this.mBe = this.Entity.CheckGetComponent(146); this.Lie = this.Entity.CheckGetComponent(211); this.Hte = this.Entity.CheckGetComponent(217), !this.mBe || !this.Lie || !this.Hte) return !1;
+        if (this.mBe = this.Entity.CheckGetComponent(148); this.Lie = this.Entity.CheckGetComponent(213); this.Hte = this.Entity.CheckGetComponent(219), !this.mBe || !this.Lie || !this.Hte) return !1;
         switch (this.Lo.Control.Type)
         {
-
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
-                if (this.vtn = this.Entity.CheckGetComponent(93), !this.vtn) return !1;
+                if (this.vtn = this.Entity.CheckGetComponent(94), !this.vtn) return !1;
                 EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1n), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.y1n), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.zpe);
                 break;
             case "ChargingDevice":
             case "TimedStrikeDevice":
-                this.$br = this.Entity.CheckGetComponent(167);
+                this.$br = this.Entity.CheckGetComponent(169);
                 this.$br && this.$br.RegisterComponent(this; this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln);
                 break;
             case "MatchTargetChargingDevice":
@@ -247,7 +221,6 @@ this.EIe.GetPbDataId()]), !1
     }
     OnActivate()
     {
-
         this.d1n("[SceneItemProgressControlComponent.OnActivate] 初始停止进度控制");
         this.I1n(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n) ? Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 31, "SceneItemProgressControlComponent.OnActivate: 重复添加事件", ["PbDataId";
 this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n);
@@ -255,10 +228,8 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     OnEnd()
     {
-
         switch (this.Lo.Control.Type)
         {
-
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
                 this.vtn && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.E1n), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.y1n); this.vtn = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe);
@@ -274,10 +245,8 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     OnTick(t)
     {
-
         switch (this.Lo.Control.Type)
         {
-
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
                 this.T1n(t);
@@ -294,23 +263,19 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     I1n()
     {
-
         this.mBe?.IsInState(2) ? this.f1n() : this.d1n("[SceneItemProgressControlComponent.HandleUpdateState] 状态未激活, 停止进度控制")
     }
     L1n()
     {
-
         var t = Protocol_1.Aki.Protocol.zls.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(21369, t; t =>
         {})
     }
     g1n()
     {
-
         var t = this.Lo.Control;
         switch (t.Type)
         {
-
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
             case "ChargingDevice":
@@ -321,26 +286,21 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     D1n()
     {
-
         return void 0 === this.Rne
     }
     f1n()
     {
-
         !this.D1n() && this.Enable(this.Rne, "SceneItemProgressControlComponent.EnableProgressControl") && (this.Rne = void 0; this.R1n(!0))
     }
     d1n(t)
     {
-
         this.D1n() && (this.Rne = this.Disable(t); this.R1n(!1))
     }
     R1n(t)
     {
-
         var e = this.Lo.Control;
         switch (e.Type)
         {
-
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
                 this.S1n();
@@ -353,41 +313,33 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     H1t()
     {
-
         this.c1n.forEach(t =>
         {
-
             t?.(this.u1n)
         })
     }
     AddProgressDataChangedCallback(t)
     {
-
         return !(!t || !this.c1n || (this.c1n.add(t), 0))
     }
     RemoveProgressDataChangedCallback(t)
     {
-
         return !(!t || !this.c1n) && this.c1n.delete(t)
     }
     GetProgressData()
     {
-
         return this.u1n
     }
     C1n()
     {
-
         var t = this.Lo.Control;
         switch (t.Type)
         {
-
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
             case "TimedStrikeDevice":
             case "MatchTargetChargingDevice":
                 this.u1n = {
-
                     ProgressCtrlType: t.Type,
                     CurrentValue: t.InitValue,
                     MaxValue: t.MaxValue
@@ -395,7 +347,6 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
                 break;
             case "ChargingDevice":
                 this.u1n = {
-
                     ProgressCtrlType: t.Type,
                     CurrentValue: t.InitValue,
                     MaxValue: t.MaxValue
@@ -405,10 +356,8 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     U1n(t; e = 0)
     {
-
         if (0 === e) switch (t)
         {
-
             case 3:
                 return 1803735224;
             case 1:
@@ -418,7 +367,6 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
         }
         else if (1 === e) switch (t)
         {
-
             case 1:
                 return -975252567;
             case 2:
@@ -431,11 +379,9 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     e4a(t)
     {
-
         var e = this.Lo.Control;
         if ("CaptureStrategicPoint" === e.Type) switch (t)
         {
-
             case 1:
             case 2:
                 return -e.DecreaseSpeed;
@@ -448,7 +394,6 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
         }
         else if ("CaptureStrategicPoint2" === e.Type) switch (t)
         {
-
             case 1:
                 return e.PlayerInMonsterInCaptureSpeed;
             case 2:
@@ -464,19 +409,15 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     S1n()
     {
-
         var i = this.Lo.Control;
         if ("CaptureStrategicPoint" === i.Type || "CaptureStrategicPoint2" === i.Type)
         {
-
             var s = this.M1n;
             let e = 0;
             if (s !== (e = this.D1n() ? 0 < this.v1n.size ? this.p1n ? 1 : 2 : this.p1n ? 3 : 4 : e))
             {
-
                 if (this.M1n = e, i.ProgressPerformanceAttribute)
                 {
-
                     var r = i.ProgressPerformanceAttribute;
                     h = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r);
                     this.Lie.HasTag(r) && void 0 === this.Hte?.GetActiveTagSequencePlaybackProgress(h) && this.Lie.RemoveTag(r);
@@ -496,29 +437,24 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     T1n(t)
     {
-
         var e;
         i = this.Lo.Control;
         "CaptureStrategicPoint" !== i.Type && "CaptureStrategicPoint2" !== i.Type || (e = this.e4a(this.M1n), (t = MathUtils_1.MathUtils.Clamp(this.u1n.CurrentValue + t / CommonDefine_1.MILLIONSECOND_PER_SECOND * e, Math.min(0, i.MaxValue), Math.max(0, i.MaxValue))) !== this.u1n.CurrentValue && (this.u1n.CurrentValue = t; this.H1t(); this.g1n()))
     }
     lcn(t)
     {
-
         return !ModelManager_1.ModelManager.GameModeModel.IsMulti || !!t.Attacker?.Valid && t.Attacker.GetComponent(3).IsAutonomousProxy
     }
     lQs(t)
     {
-
         var e;
         this.l_l ? this.l_l = !1 : "ChargingDevice" === (e = this.Lo?.Control)?.Type && (t = MathUtils_1.MathUtils.Clamp(this.u1n.CurrentValue + t / CommonDefine_1.MILLIONSECOND_PER_SECOND * e.IncreaseSpeed, 0, e.MaxValue)) !== this.u1n.CurrentValue && (this.u1n.CurrentValue = t; this.H1t(); this.g1n())
     }
     AMc(t)
     {
-
         var e = this.Lo?.Control;
         if ("TimedStrikeDevice" === e?.Type) switch (this.Qk1)
         {
-
             case 2:
                 this.LMc = Math.max(0; this.LMc - t), 0 < this.LMc || (this.u1n.CurrentValue === e.MaxValue ? this.Qk1 = 6 : this.Qk1 = 3);
                 break;
@@ -544,11 +480,9 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     RMc()
     {
-
         var t = this.Lo?.Control;
         if ("TimedStrikeDevice" === t?.Type)
         {
-
             var i = t.ZeroValuePerformanceAttribute;
             s = !!i && this.Lie.HasTag(i);
             r = t.ProgressPerformanceAttribute;
@@ -560,17 +494,14 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
             _ = t.AddValue;
             switch (this.Qk1)
             {
-
                 case 0:
                     s && this.Lie.RemoveTag(i);
                     break;
                 case 1:
                 {
-
                     let e = !1;
                     if (s && this.Lie.RemoveTag(i), r)
                     {
-
                         var g = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r);
                         v = (h ? void 0 === this.Hte?.GetActiveTagSequencePlaybackProgress(g) && (this.Lie.RemoveTag(r); this.Lie.AddTag(r); this.Hte?.PauseActiveTagSequence(g); this.Hte?.SetActiveTagSequencePlaybackProgress(g, 0)) : (this.Lie.AddTag(r); this.Hte?.PauseActiveTagSequence(g); this.Hte?.SetActiveTagSequencePlaybackProgress(g, 0)), MathUtils_1.MathUtils.Clamp((this.u1n.CurrentValue - _) / this.u1n.MaxValue, 0, 1));
                         l = MathUtils_1.MathUtils.Clamp(this.u1n.CurrentValue / this.u1n.MaxValue, 0, 1);
@@ -592,23 +523,19 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     boC()
     {
-
         this.poC = this.Lo?.Control;
         this.c$l = (0, puerts_1.toManualReleaseDelegate)(this.RoC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Nmn)
     }
     CoC()
     {
-
         (0, puerts_1.releaseManualReleaseDelegate)(this.RoC);
         this.c$l = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Nmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Nmn);
         this.d1n("[SceneItemProgressControlComponent.OnEndByMatchTargetChargingDevice] 状态变为完成, 停止进度控制")
     }
     WYr(t; e = [])
     {
-
         if (!this.mWi)
         {
-
             this.mWi = new UE.TraceLineElement;
             this.mWi.bIsSingle = !0;
             this.mWi.ActorsToIgnore.Empty();
@@ -628,27 +555,22 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     }
     EoC()
     {
-
         var t, e;
         0 !== this.voC.length && (this.u$m += 1; this.u$m %= this.voC.length; t = this.voC[this.u$m]; e = this.yoC.get(t); this.WYr(e.ActorLocation, e.AllOverlapActors); this.mmu && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] TickTrace", ["CurTraceIndex";
 this.u$m], ["TraceTargetActor", t]); this.mWi.SetDrawDebugTrace(2); this.mWi.DrawTime = 5); e = TraceElementCommon_1.TraceElementCommon.AsyncLineTrace(this.mWi, "SceneItemProgressControlComponent.AsyncTraceCheckObstacle"; this.c$l); this.d$m.set(e.Index, [this.u$m, e]))
     }
     ftn(t)
     {
-
         if (ModelManager_1.ModelManager.CreatureModel && t?.IsValid()) return UE.KismetMathLibrary.EqualEqual_ObjectObject(t, RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()) ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId) : ModelManager_1.ModelManager.CreatureModel.GetEntityByChildActor(t)
     }
     ToC(t, e)
     {
-
         t ? this.SoC.includes(e) || (this.SoC.push(e); 1 === this.SoC.length && this.vFn(0)) : this.SoC.includes(e) && (this.SoC.splice(this.SoC.indexOf(e), 1); 0 === this.SoC.length) && this.vFn(1)
     }
     vFn(e)
     {
-
         if (this.Q0n() && this.U0n !== e && this.poC && this.poC.ProgressPerformanceAttribute)
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] ChangeAnimState", ["PbDataId";
 this.EIe?.GetPbDataId()], ["FromAnimState";
 this.U0n], ["ToAnimState", e]);
@@ -668,14 +590,11 @@ this.U0n], ["ToAnimState", e]);
     }
     LoC(e = 0)
     {
-
         if (this.Q0n())
         {
-
             let t = 0;
             switch (this.U0n)
             {
-
                 case 0:
                     t = this.poC.IncreaseSpeed;
                     break;
@@ -689,10 +608,8 @@ this.U0n], ["ToAnimState", e]);
     }
     woC(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return this.poC.IncreaseSpeed;
             case 1:
@@ -703,25 +620,22 @@ this.U0n], ["ToAnimState", e]);
     }
     Q0n()
     {
-
         return !!this.Hte?.GetIsSceneInteractionLoadCompleted()
     }
     IoC()
     {
-
         0 < this.voC.length || 1 === this.U0n && 0 < this.u1n.CurrentValue && 0 !== this.poC?.DecreaseSpeed || 0 === this.U0n && this.u1n.CurrentValue < this.u1n.MaxValue && 0 !== this.poC?.IncreaseSpeed ? this.f1n() : this.d1n("[ProgressControlComp] 不可以启用Tick")
     }
     MoC(t, e, i)
     {
-
         var s = new MatchTargetChargingOverlapActorInfo;
-        i = (s.EntityHandle = e; s.ArrayIndex = i, e.Entity?.GetComponent(217));
+        i = (s.EntityHandle = e; s.ArrayIndex = i, e.Entity?.GetComponent(219));
         r = (s.ActorLocation.DeepCopy(i.ActorLocationProxy), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(i.GetSceneInteractionLevelHandleId()));
         if (r)
             for (let t = 0; t < r.Num(); t++) s.AllOverlapActors.push(r.Get(t));
         return s
     }
 };
-SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(142)], SceneItemProgressControlComponent);
+SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(144)], SceneItemProgressControlComponent);
 exports.SceneItemProgressControlComponent = SceneItemProgressControlComponent;
 //# sourceMappingURL=SceneItemProgressControlComponent.js.map

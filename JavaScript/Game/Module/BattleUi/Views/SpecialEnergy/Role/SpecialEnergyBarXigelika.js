@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarXigelika = exports.SpecialEnergyBarXigelikaSlot = void 0;
@@ -14,21 +13,17 @@ SpecialEnergyBarBase_1 = require("../SpecialEnergyBarBase");
 SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 class SpecialEnergyBarXigelikaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
 {
-
     constructor()
     {
-
         super(...arguments);
         this.iyC = new Array(4).fill(!0)
     }
     SwitchKeyItem(t)
     {
-
         t && (this.Config = t; this.KeyItem?.SetConfig(t); this.KeyItem?.SwitchToKeyInfoList(this.Config.KeyInfoList); this.ClearAllTagCountChangedCallback(); this.InitKeyEnableTag(); this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !1))
     }
     SetSegmentVisible(t, i)
     {
-
         0 <= t && t < this.iyC.length && this.iyC[t] !== i && (this.iyC[t] = i; this.SlotItemList[t].SetUiActive(i))
     }
 }
@@ -44,10 +39,8 @@ locUsedTagA = [146581603, 1138767107, -28863205, -1327297476];
 locUsedTagB = [237349685, 1007378404, 382975799, 227367423];
 class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$Hf = void 0;
         this.ryC = new Array(4).fill(!1);
@@ -60,32 +53,27 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         this.wZt = [];
         this.RRC = !1;
         this.LRC = void 0;
-        this.dhp = !1;
-        this.mhp = (t, i) =>
+        this.Clp = !1;
+        this.plp = (t, i) =>
         {
-
-            i || (this.dhp = !0)
+            i || (this.Clp = !0)
         };
         this.mNC = (t, i, s) =>
         {
-
             this.cyC();
             this.myC()
         };
         this.lyC = (t, i, s) =>
         {
-
             this._yC()
         };
         this.uyC = () =>
         {
-
             this.cyC();
             this.myC()
         };
         this.dyC = () =>
         {
-
             this.cyC();
             this.myC()
         };
@@ -94,7 +82,6 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     OnRegisterComponent()
     {
-
         var i = new Map([[9, UE.UISprite], [10, UE.UISprite], [11, UE.UISprite]]);
         this.ComponentRegisterInfos = [];
         for (let t = 0; t < 28;
@@ -102,7 +89,6 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     async OnBeforeStartAsync()
     {
-
         this.wZt.push(this.Config);
         this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(BTN_E_CONFIG));
         var t = [];
@@ -110,24 +96,20 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     async InitBarItem1()
     {
-
         this.$Hf = new SpecialEnergyBarXigelikaSlot;
         this.$Hf.InitData(this.RoleData; this.Config);
         this.$Hf.ForceHideBottomLine = !0, await this.$Hf.InitByActorAsync(this.GetItem(0).GetOwner())
     }
     yyC()
     {
-
         this.TagComponent.HasTag(-1351112970) ? this.$Hf?.SwitchKeyItem(this.wZt[1]) : this.$Hf?.SwitchKeyItem(this.wZt[0])
     }
     X0C(i, s)
     {
-
         for (let t = 0; t < s.length; t++) i[t] = this.TagComponent.HasTag(s[t])
     }
     OnStart()
     {
-
         for (let t = 1; t <= 8; t++) this.ayC.push(this.GetItem(t));
         for (let t = 12; t <= 24; t++) this.InitTweenAnim(t);
         this.X0C(this.ryC, locTagA);
@@ -142,23 +124,18 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     ARC()
     {
-
         this.LRC && TimerSystem_1.GameplayTimerSystem.Has(this.LRC) && TimerSystem_1.GameplayTimerSystem.Remove(this.LRC);
         this.LRC = void 0
     }
     K0C(t, e, h)
     {
-
         t.forEach((t, s) =>
         {
-
             this.ListenForTagAddOrRemoveChanged(t, (t, i) =>
             {
-
                 e[s] = i;
                 this.RRC || (this.RRC = !0; this.LRC = TimerSystem_1.GameplayTimerSystem.Next(() =>
                 {
-
                     this.RRC = !1;
                     this.ARC(), h()
                 }))
@@ -167,7 +144,6 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     AddEvents()
     {
-
         super.AddEvents();
         this.K0C(locTagA; this.ryC; this.uyC);
         this.K0C(locTagB; this.oyC; this.uyC);
@@ -178,15 +154,13 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         this.ListenForAttributeChanged(ENERGY_C_MAX_ATTR_ID; this.lyC);
         this.ListenForTagAddOrRemoveChanged(-1351112970, (t, i) =>
         {
-
             this.yyC(), i || this.TweenAnimPlayer?.PlayTweenAnim(23)
         });
-        this.ListenForTagAddOrRemoveChanged(541004825; this.mhp);
-        this.ListenForTagAddOrRemoveChanged(1840708227; this.mhp)
+        this.ListenForTagAddOrRemoveChanged(541004825; this.plp);
+        this.ListenForTagAddOrRemoveChanged(1840708227; this.plp)
     }
     _yC()
     {
-
         var t = this.SyC();
         i = t <= .5;
         s = i ? 2 * t : 2 * (t - .5);
@@ -195,21 +169,18 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     MyC()
     {
-
         var t = this.AttributeComponent?.GetCurrentValue(ENERGY_B_ATTR_ID) ?? 0;
         i = this.AttributeComponent?.GetCurrentValue(ENERGY_B_MAX_ATTR_ID) ?? 0;
         return i ? t / i : 0
     }
     SyC()
     {
-
         var t = this.AttributeComponent?.GetCurrentValue(ENERGY_C_ATTR_ID) ?? 0;
         i = this.AttributeComponent?.GetCurrentValue(ENERGY_C_MAX_ATTR_ID) ?? 0;
         return i ? t / i : 0
     }
     cyC()
     {
-
         var s = this.ryC;
         e = this.oyC;
         h = this.nyC;
@@ -219,21 +190,19 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         let o = !1;
         for (let i = 0; i < 4; i++)
         {
-
             var n, l, T;
             c = this.MDC[i];
             let t = s[i] ? 0 : e[i] ? 1 : -1;
-            (i <= 1 && a || 1 < i && _) && (t += 2), h[i] ? t = 4 : r[i] && (t = 5), 0 <= t ? (this.ayC[2 * i].SetUIActive(t % 2 == 0); this.ayC[2 * i + 1].SetUIActive(t % 2 == 1), c < 0 && 0 <= t && t < 2 && this.TweenAnimPlayer?.PlayTweenAnim(13 + i); T = c !== t && (0 === i && !a || 2 === i && !_); n = c !== t && c < 2 && (0 === i && a || 2 === i && _); l = c !== t && i % 2 == 0; c = c !== t && i % 2 == 1; T = T || n || c || o || this.dhp; o = l, T && 2 <= t && t <= 3 && this.TweenAnimPlayer?.PlayTweenAnim(17 + i)) : (this.ayC[2 * i].SetUIActive(!1); this.ayC[2 * i + 1].SetUIActive(!1));
+            (i <= 1 && a || 1 < i && _) && (t += 2), h[i] ? t = 4 : r[i] && (t = 5), 0 <= t ? (this.ayC[2 * i].SetUIActive(t % 2 == 0); this.ayC[2 * i + 1].SetUIActive(t % 2 == 1), c < 0 && 0 <= t && t < 2 && this.TweenAnimPlayer?.PlayTweenAnim(13 + i); T = c !== t && (0 === i && !a || 2 === i && !_); n = c !== t && c < 2 && (0 === i && a || 2 === i && _); l = c !== t && i % 2 == 0; c = c !== t && i % 2 == 1; T = T || n || c || o || this.Clp; o = l, T && 2 <= t && t <= 3 && this.TweenAnimPlayer?.PlayTweenAnim(17 + i)) : (this.ayC[2 * i].SetUIActive(!1); this.ayC[2 * i + 1].SetUIActive(!1));
             this.MDC[i] = t
         }
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "西格莉卡能量条 图标", ["state";
 this.MDC], ["2fx";
-this.dhp], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]);
-        this.dhp = !1
+this.Clp], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]);
+        this.Clp = !1
     }
     myC()
     {
-
         var i = this.nyC;
         s = this.syC;
         let e = 0;
@@ -251,18 +220,15 @@ this.dhp], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]);
     }
     ClearAllTweenAnim()
     {
-
         this.TweenAnimPlayer?.Clear(!0), super.ClearAllTweenAnim()
     }
     Tick(t)
     {
-
         super.Tick(t);
         this.$Hf?.Tick(t)
     }
     OnBeforeDestroy()
     {
-
         this.ayC.length = 0;
         this.ARC(), super.OnBeforeDestroy()
     }

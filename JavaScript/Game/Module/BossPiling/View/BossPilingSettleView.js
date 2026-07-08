@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BossPilingSettleView = void 0;
@@ -26,10 +25,8 @@ FAIL_OUTLINE_COLOR = "B33100FF";
 FAIL_TEXT_COLOR = "F08086FF";
 class BossPilingSettleView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ButtonMap = new Map;
         this.LevelPanel = void 0;
@@ -40,7 +37,6 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
         this.Z0i = void 0;
         this.nG_ = (e, i) =>
         {
-
             var t = ConfigManager_1.ConfigManager.RoleConfig?.GetBaseRoleId(e);
             for (const s of i)
                 if (0 !== s)
@@ -49,17 +45,14 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
         };
         this.TXu = () =>
         {
-
             this.IsSuccess ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.SingleInstReChallengeRequest() : UiManager_1.UiManager.OpenView("BossPilingMainView")
         };
         this.bXu = () =>
         {
-
             if (this.IsSuccess) UiManager_1.UiManager.OpenView("BossPilingMainView");
             else if (1 === this.Z0i.GetToggleState()) UiManager_1.UiManager.OpenView("MultiTeamRoleSelectView"; this.RB_());
             else
             {
-
                 let e = 0;
                 for (const i of this.CurTeam) 0 !== i && e++;
                 0 === e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_NoRole_Text") : ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.RequestChallenge(this.LevelId; this.CurTeam; this.CurTag, !1)
@@ -68,36 +61,30 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UITexture], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [20, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await this.YsC(), await this.ZFe();
         this.IsSuccess || await this.sfi()
     }
     OnBeforeShow()
     {
-
         this.mGe();
         this.CurTeam = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CurTeamRole;
         this.CurTag = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CurTeamTag
     }
     async sfi()
     {
-
         var e = this.GetItem(6);
         this.Z0i = new RewardExploreToggle_1.RewardExploreToggle, await this.Z0i.CreateThenShowByResourceIdAsync("UiItem_SettlementToggle", e);
         this.Z0i.Refresh(
         {
-
             DescriptionTextId: "BossPilingActivity_Dungeon12"
         })
     }
     async ZFe()
     {
-
         this.GetItem(5)?.SetUIActive(!1);
         var e = this.i3e(0; this.TXu);
         i = this.i3e(1; this.bXu);
@@ -111,7 +98,6 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
     }
     async i3e(e, i)
     {
-
         var t = this.GetItem(5);
         s = this.GetItem(4);
         t = LguiUtil_1.LguiUtil.DuplicateActor(t.GetOwner(), s);
@@ -121,14 +107,12 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
     }
     async YsC()
     {
-
         var e = this.OpenParam;
         this.IsSuccess = e.BkC;
         this.LevelId = e.V2g, e.BkC && (this.LevelPanel = new BossPilingSettlePanel(e); e = this.GetItem(20), await this.LevelPanel.CreateThenShowByResourceIdAsync("UiItem_BossPilingResultContent", e))
     }
     mGe()
     {
-
         var e = this.GetText(1);
         i = e.GetOwner().GetComponentByClass(UE.UIEffectOutline.StaticClass());
         t = this.IsSuccess ? SUCCESS_OUTLINE_COLOR : FAIL_OUTLINE_COLOR;
@@ -146,7 +130,6 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
     }
     RB_()
     {
-
         var e;
         i = ModelManager_1.ModelManager.RoleModel.GetRoleList();
         t = [];
@@ -160,7 +143,6 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
         var n = [];
         for (const g of o.TrialRole)
         {
-
             var l = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(g);
             ModelManager_1.ModelManager.RoleModel.IsMainRole(l.ParentId) && !r.includes(l.ParentId) || (l = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(l.Id)) && n.push(MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(l, !1, !1))
         }
@@ -168,17 +150,14 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
         s = new Array;
         a = (0 < n.length && (a = MultiTeamRoleSelectView_1.MultiTeamRoleData.Phrase("BossRushTrailRole", n), s.push(a)), s.push(i), MultiTeamRoleSelectView_1.MultiTeamRoleSelectData.Phrase(5, 3; this.CurTeam, void 0; e =>
         {
-
             let i = 0;
             for (const t of e) 0 !== t && i++;
             return 0 === i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_NoRole_Text"), 0 < i
         }, (i, t) =>
         {
-
             let s = 0;
             for (let e = 0; e < i.length; e++)
             {
-
                 var o = i[e];
                 this.CurTeam[e] = o;
                 this.CurTag[e] = t[e], 0 !== o && s++
@@ -192,53 +171,43 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase
 exports.BossPilingSettleView = BossPilingSettleView;
 class BossPilingSettleButton extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RFe = void 0;
         this.UFe = () =>
         {
-
             this.RFe?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.UFe]]
     }
     OnBeforeShow()
     {
-
         this.GetText(0).SetText("");
         this.GetText(2).SetText("")
     }
     async InitializeAsync(e, i)
     {
-
         this.RFe = i, await this.CreateByActorAsync(e)
     }
     SetFloatText(e, ...i)
     {
-
         this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e, i)
     }
     SetBtnTextNew(e, ...i)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e, i)
     }
 }
 class BossPilingSettlePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.LevelInfo = e;
         this.Layout = void 0;
@@ -246,26 +215,21 @@ class BossPilingSettlePanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIVerticalLayout], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3); this.Bqe)
     }
     OnBeforeShow()
     {
-
         var e = this.LevelInfo.V2g;
         i = (this.GetItem(2)?.SetUIActive(this.LevelInfo.Arp); this.GetText(0)?.ShowTextNew("BossPilingActivity_Dungeon14"); this.GetText(1)?.SetText("" + this.LevelInfo.PkC), []);
         t = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(e);
         for (let e = 0; e < t.Achievement.length; e++)
         {
-
             var s = t.Achievement[e];
             s = {
-
                 BossHp: s,
                 Quality: e + 1,
                 IsAchieve: this.LevelInfo.PkC >= s
@@ -277,15 +241,12 @@ class BossPilingSettlePanel extends UiPanelBase_1.UiPanelBase
 }
 class BossPilingSettleScoreTabItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIItem]]
     }
     Refresh(e, i, t)
     {
-
         this.GetItem(2)?.SetUIActive(e.IsAchieve);
         var s = BossPilingDefine_1.BossPilingScoreTexMap.get(e.Quality);
         s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityCollectionData = void 0;
@@ -18,10 +17,8 @@ ActivityData_1 = require("../../ActivityData");
 ActivityCollectionController_1 = require("./ActivityCollectionController");
 class ActivityCollectionData extends ActivityData_1.ActivityBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TaskIdToQuestIdMap = new Map;
         this.QuestStateMap = new Map;
@@ -29,7 +26,6 @@ class ActivityCollectionData extends ActivityData_1.ActivityBaseData
         this.ENe = -1;
         this.SNe = (t, e) =>
         {
-
             var i = this.QuestStateMap.get(t.Id);
             r = this.QuestStateMap.get(e.Id), [, , i] = this.yNe(i.QuestState, i.ClaimedReward), [, , r] = this.yNe(r.QuestState, r.ClaimedReward);
             return i === r ? t.Id - e.Id : i - r
@@ -37,14 +33,12 @@ class ActivityCollectionData extends ActivityData_1.ActivityBaseData
     }
     PhraseEx(t)
     {
-
         this.RefreshRewardData();
         this.GetTotalProgress();
         t = t.Hps?.vps;
         if (t)
             for (const o of t)
             {
-
                 var e;
                 i = this.MNe.get(o.gps);
                 r = this.TaskIdToQuestIdMap.get(o.gps);
@@ -55,19 +49,16 @@ class ActivityCollectionData extends ActivityData_1.ActivityBaseData
     }
     GetExDataRedPointShowState()
     {
-
         return this.IsHasRewardRedPoint() || this.IsHasNewQuestRedDot()
     }
     IsHasRewardRedPoint()
     {
-
         for (const t of this.QuestStateMap.entries())
             if (3 === t[1].QuestState && !t[1].ClaimedReward) return !0;
         return !1
     }
     IsHasNewQuestRedDot()
     {
-
         for (var [t, e] of this.QuestStateMap.entries())
             if (3 !== e.QuestState && 0 !== e.QuestState)
                 if (ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t, 0, 0)) return !0;
@@ -75,69 +66,56 @@ class ActivityCollectionData extends ActivityData_1.ActivityBaseData
     }
     NeedSelfControlFirstRedPoint()
     {
-
         return !1
     }
     GetAllRewardQuestDataList()
     {
-
         return this.RefreshRewardData(),
         {
-
             DataPageList: [
             {
-
                 DataList: Array.from(this.MNe.values()).sort(this.SNe)
-}],
+            }],
             Source: "Collection"
         }
     }
     GetProgressState()
     {
-
         var [t, e] = this.GetCurrentProgress();
         return t === this.GetTotalProgress() ? 2 : e ? 0 : 1
     }
     GetCurrentProgress()
     {
-
         let i = 0;
         r = !0;
         return this.QuestStateMap.forEach((t, e) =>
         {
-
             2 <= t.QuestState && (r = !1);
             3 === t.QuestState && i++
         }), [i, r]
     }
     GetCurrentProgressQuestId()
     {
-
         for (const t of this.QuestStateMap.entries())
             if (t[1].QuestState <= 2) return t[0];
         return 0
     }
     GetTotalProgress()
     {
-
         var t;
         return -1 === this.ENe && (t = ConfigManager_1.ConfigManager.ActivityCollectionConfig.GetAllActivityCollectionConfig(); this.ENe = t.length);
         this.ENe
     }
     RefreshRewardData()
     {
-
         let t = 0;
         for (const s of ConfigManager_1.ConfigManager.ActivityCollectionConfig.GetAllActivityCollectionConfig())
         {
-
             var e, i, r, a;
             o = this.MNe.get(s.Id);
             o ? (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(s.PlayTask); i = this.QuestStateMap.get(s.PlayTask), [i, r] = this.yNe(i.QuestState, i.ClaimedReward); o.NameText = e?.TidName ? PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidName) : ""; o.RewardState = i; o.RewardButtonText = r; this.MNe.set(s.Id, o)) : (e = this.INe(s.Reward); i = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(s.PlayTask); r = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(s.PlayTask), [o, a] = this.yNe(r, !1); a = {
-
                 QuestState: r,
                 ClaimedReward: !(o = {
-
                     NameText: i?.TidName ? PublicUtil_1.PublicUtil.GetConfigTextByKey(i.TidName) : "",
                     RewardState: o,
                     RewardList: e,
@@ -145,7 +123,6 @@ class ActivityCollectionData extends ActivityData_1.ActivityBaseData
                     Id: s.PlayTask,
                     ClickFunction: () =>
                     {
-
                         ActivityCollectionController_1.ActivityCollectionController.RequestCollectionQuestReward(s.Id)
                     }
                 }),
@@ -155,20 +132,17 @@ class ActivityCollectionData extends ActivityData_1.ActivityBaseData
     }
     TNe(t, e)
     {
-
         t = new Date(t * TimeUtil_1.TimeUtil.InverseMillisecond), t.setHours(TimeUtil_1.TimeUtil.CrossDayHour);
         t = t.getTime() * TimeUtil_1.TimeUtil.Millisecond;
         return t + e * TimeUtil_1.TimeUtil.OneDaySeconds
     }
     yNe(t, e)
     {
-
         let i = 0;
         r = "";
         a = 0;
         switch (t)
         {
-
             case 0:
             case 1:
                 i = 0;
@@ -189,19 +163,16 @@ class ActivityCollectionData extends ActivityData_1.ActivityBaseData
     }
     INe(t)
     {
-
         var t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t)?.DropPreview;
         e = [];
         if (t)
             for (var [i, r] of t)
             {
-
                 i = [
                 {
-
                     IncId: 0,
                     ItemId: i
-}, r];
+                }, r];
                 e.push(i)
             }
         return e

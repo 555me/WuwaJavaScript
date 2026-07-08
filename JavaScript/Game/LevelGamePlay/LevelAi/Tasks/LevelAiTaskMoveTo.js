@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiTaskMoveTo = void 0;
 const LevelAiTask_1 = require("../LevelAiTask");
 class LevelAiTaskMoveTo extends LevelAiTask_1.LevelAiTask
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Target = void 0;
         this.MoveState = 2;
@@ -20,18 +17,15 @@ class LevelAiTaskMoveTo extends LevelAiTask_1.LevelAiTask
     }
     ExecuteTask()
     {
-
         var e;
         return this.Gce = this.CreatureDataComponent.Entity.GetComponent(50);
         this.Gce ? (e = {
-
             Index: 0,
             Position: this.Target,
             MoveSpeed: this.MoveSpeed,
             MoveState: this.MoveState
         }; this.Gce.MoveAlongPath(
         {
-
             Points: [e],
             Navigation: !0,
             IsFly: !1,
@@ -39,7 +33,6 @@ class LevelAiTaskMoveTo extends LevelAiTask_1.LevelAiTask
             Loop: !1,
             Callback: e =>
             {
-
                 this.wTe(e)
             },
             ReturnFalseWhenNavigationFailed: !1
@@ -47,15 +40,12 @@ class LevelAiTaskMoveTo extends LevelAiTask_1.LevelAiTask
     }
     AbortTask()
     {
-
         return this.Gce.StopMoveNew("LevelAiTaskMoveTo.AbortTask"), 2
     }
     wTe(e)
     {
-
         switch (this.Gce.StopMoveNew("LevelAiTaskMoveTo.TaskFinishCallBack"), e)
         {
-
             case 1:
                 this.FinishLatentTask(0);
                 break;

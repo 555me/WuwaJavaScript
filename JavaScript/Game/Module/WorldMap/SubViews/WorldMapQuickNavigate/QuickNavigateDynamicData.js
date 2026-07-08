@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuickNavigateDynamicData = void 0;
 class QuickNavigateDynamicData
 {
-
     constructor()
     {
-
         this.ItemType = 0;
         this.CountryId = 0;
         this.StateId = 0;

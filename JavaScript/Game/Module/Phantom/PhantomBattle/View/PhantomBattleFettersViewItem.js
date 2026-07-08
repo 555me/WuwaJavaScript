@@ -41,7 +41,7 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
         this.dFe = 0;
         this.o8i = 0;
         this.r8i = !1;
-        this.D_0 = !1;
+        this.Thv = !1;
         this.OnFastFilter = void 0;
         this.n8i = () =>
         {
@@ -135,7 +135,7 @@ this.Mo_])
     OnBeforeShow()
     {
         var e;
-        this.D_0 = this.OpenParam, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.D_0 && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle().Model?.CheckGetComponent(0); this.r8i = e?.GetVisible() ?? !1, e?.SetVisible(!1));
+        this.Thv = this.OpenParam, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.Thv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle().Model?.CheckGetComponent(0); this.r8i = e?.GetVisible() ?? !1, e?.SetVisible(!1));
         this.h8i()
     }
     h8i()
@@ -218,7 +218,7 @@ this.Mo_])
     OnBeforeDestroy()
     {
         var e;
-        ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.D_0 && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()?.Model) && UiModelUtil_1.UiModelUtil.SetVisible(e; this.r8i);
+        ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.Thv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()?.Model) && UiModelUtil_1.UiModelUtil.SetVisible(e; this.r8i);
         this.e8i && (this.e8i.ClearGridProxies(); this.e8i = void 0)
     }
 }

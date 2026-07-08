@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhonographConfig = void 0;
@@ -12,25 +11,20 @@ PhonographMusicById_1 = require("../../../Core/Define/ConfigQuery/PhonographMusi
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class PhonographConfig extends ConfigBase_1.ConfigBase
 {
-
     GetMusicList()
     {
-
         return PhonographMusicAll_1.configPhonographMusicAll.GetConfigList()
     }
     GetMusicById(e)
     {
-
         return PhonographMusicById_1.configPhonographMusicById.GetConfig(e)
     }
     GetMusicAlbumList()
     {
-
         return PhonographAlbumAll_1.configPhonographAlbumAll.GetConfigList()
     }
     GetMusicAlbumById(e)
     {
-
         return PhonographAlbumById_1.configPhonographAlbumById.GetConfig(e)
     }
 }

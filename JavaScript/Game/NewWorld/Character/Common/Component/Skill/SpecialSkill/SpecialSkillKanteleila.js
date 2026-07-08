@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialSkillKanteleila = void 0;
@@ -10,10 +9,8 @@ TimeUtil_1 = require("../../../../../../Common/TimeUtil");
 SpecialSkillBase_1 = require("./SpecialSkillBase");
 class SpecialSkillKanteleila extends SpecialSkillBase_1.SpecialSkillBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.zcc = !1;
         this.nun = 0;
@@ -28,13 +25,11 @@ class SpecialSkillKanteleila extends SpecialSkillBase_1.SpecialSkillBase
     }
     OnTick(t)
     {
-
         var i, s, h;
-        this.zcc && (t *= TimeUtil_1.TimeUtil.Millisecond; h = this.SpecialSkillComponent.Entity.GetComponent(3); i = this.SpecialSkillComponent.Entity.GetComponent(50); s = this.SpecialSkillComponent.Entity.GetComponent(69).GetMoveDirectionCache(), (h = this.e1c(h.InputDirectProxy, s, t)).IsNearlyZero() || i?.MoveCharacter(h, t, "SpecialSkillKanteleila"))
+        this.zcc && (t *= TimeUtil_1.TimeUtil.Millisecond; h = this.SpecialSkillComponent.Entity.GetComponent(3); i = this.SpecialSkillComponent.Entity.GetComponent(50); s = this.SpecialSkillComponent.Entity.GetComponent(70).GetMoveDirectionCache(), (h = this.e1c(h.InputDirectProxy, s, t)).IsNearlyZero() || i?.MoveCharacter(h, t, "SpecialSkillKanteleila"))
     }
     BeginAddMoveByInputDirect(t, i, s, h)
     {
-
         this.zcc = !0;
         this.lLo = 0;
         this.oUe = 0;
@@ -47,12 +42,10 @@ class SpecialSkillKanteleila extends SpecialSkillBase_1.SpecialSkillBase
     }
     EndAddMoveByInputDirect()
     {
-
         this.zcc = !1
     }
     e1c(t, i, s)
     {
-
         return this._$r.Equals(i) || (this.oUe = 0);
         this._$r.DeepCopy(i);
         this.oUe += s;

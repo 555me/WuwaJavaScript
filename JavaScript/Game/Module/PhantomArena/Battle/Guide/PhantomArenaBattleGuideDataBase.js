@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaBattleGuideDataBase = void 0;
 class PhantomArenaBattleGuideDataBase
 {
-
     constructor(t, e)
     {
-
         this.Type = t;
         this.Param = e;
         this.Data = void 0;
@@ -22,7 +19,6 @@ class PhantomArenaBattleGuideDataBase
     {}
     CheckCanFinishGuide()
     {
-
         return !0
     }
 }

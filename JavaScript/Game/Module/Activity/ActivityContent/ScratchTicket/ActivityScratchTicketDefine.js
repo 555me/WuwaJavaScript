@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HAMSTER_C_SEQUENCE_INTERVAL = exports.HAMSTER_B_SEQUENCE_INTERVAL = exports.TOUCH_BOUNDARY_INTERVAL = exports.REVEAL_DELAY_INTERVAL = exports.LAST_DELAY_INTERVAL = exports.FOREVER_DELAY_INTERVAL = exports.CELL_SHOW_WARNING_INTERVAL = exports.CELL_SHOW_REWRD_INTERVAL = exports.SHOW_SHAKE_INTERVAL = exports.FIRST_SHOW_REWARD_INTERVAL = exports.SCRATCH_TICKET_REWRAD_CONFIG_ID = exports.directionToSequenceMap = void 0;

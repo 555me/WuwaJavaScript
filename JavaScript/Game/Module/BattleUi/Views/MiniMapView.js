@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MiniMapView = void 0;
@@ -25,10 +24,8 @@ UPDATE_INTERVAL = 100;
 PLAYER_ROTATE_UPDATE_THRESHOLD = 10;
 class MiniMapView extends BattleVisibleChildView_1.BattleVisibleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RealMinimapScale = 0;
         this.Nut = void 0;
@@ -39,31 +36,26 @@ class MiniMapView extends BattleVisibleChildView_1.BattleVisibleChildView
         this.d3r = -1;
         this.Fut = () =>
         {
-
             WorldMapController_1.WorldMapController.OpenView(1, !0)
         };
         this.RefreshShow = () =>
         {
-
             var e, i, t;
-            this.Out && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && (t = t.Entity.GetComponent(3)) && (e = this.GetItem(1); i = this.GetSprite(2); t = -(t.ActorRotationProxy.Yaw + 90), Math.abs(this.hN_.Yaw - t) > PLAYER_ROTATE_UPDATE_THRESHOLD && (this.hN_.Yaw = t; e.SetUIRelativeRotation(this.hN_)); t = ModelManager_1.ModelManager.CameraModel.CameraRotator.Yaw; this.aN_.Yaw = this.lN_(-(t + 90)); i.SetUIRelativeRotation(this.aN_))
+            this.Out && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && (t = t.Entity.GetComponent(3)) && (e = this.GetItem(1); i = this.GetSprite(2); t = -(t.ActorRotationProxy.Yaw + 90), Math.abs(this.hN_.Yaw - t) > PLAYER_ROTATE_UPDATE_THRESHOLD && (this.hN_.Yaw = t; e.SetUIRelativeRotation(this.hN_)); t = ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator.Yaw; this.aN_.Yaw = this.lN_(-(t + 90)); i.SetUIRelativeRotation(this.aN_))
         };
         this.Vut = () =>
         {
-
             this.d3r !== Time_1.Time.Frame && (this.d3r = Time_1.Time.Frame, MiniMapView.Hut.Start(); this.jut(), MiniMapView.Hut.Stop())
         }
     }
     Initialize(e)
     {
-
         super.Initialize(e);
         this.InitChildType(4);
         this.Out = !1
     }
     async InitializeAsync()
     {
-
         var e = ModelManager_1.ModelManager.MapModel.CurrentMapConfigId;
         e = ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(e, !1);
         i = this.GetItem(0);
@@ -78,24 +70,20 @@ class MiniMapView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     Reset()
     {
-
         this.Nut.Destroy();
         this.IRe && (TimerSystem_1.GameplayTimerSystem.Remove(this.IRe); this.IRe = void 0), super.Reset()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.Fut]]
     }
     lN_(e)
     {
-
-        if (0 === ModelManager_1.ModelManager.CameraModel.CameraMode && ModelManager_1.ModelManager.CameraModel.FightCamera && ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent)
+        if (0 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode && ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera && ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent)
         {
-
-            var i = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CurrentCamera;
+            var i = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent.CurrentCamera;
             t = i.YawLimitMin;
             t = (i.YawLimitMax - t) % 360;
             if (MathUtils_1.MathUtils.IsNearlyZero(t) || MathUtils_1.MathUtils.IsNearlyEqual(t, 360)) return MathUtils_1.MathUtils.Clamp(MathUtils_1.MathUtils.WrapAngle(e), i.WorldYawMin, i.WorldYawMax)
@@ -104,33 +92,27 @@ this.Fut]]
     }
     jut()
     {
-
         var e, i, t;
         this.IsUiActiveInHierarchy() && (e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()) && (this.Nut.Tick(); i = Vector2D_1.Vector2D.Create(e.X, e.Y), (i = MapUtil_1.MapUtil.WorldPosition2UiPosition2D(i, i)).MultiplyEqual(this.RealMinimapScale).UnaryNegation(i); this.Nut.GetRootItem().SetAnchorOffset(i.ToUeVector2D(!0)); this.Nut.UpdateMinimapTiles(e); i = Vector2D_1.Vector2D.Create(this.Nut.GetRootItem().GetAnchorOffset()); t = this.RealMinimapScale; this.Nut.MiniMapUpdateMarkItems(i, t, e))
     }
     RefreshOnPlatformChanged()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ModelReady)
     }
     SetRoguelikeVisible(e)
     {
-
         this.SetVisible(1, e)
     }
     SetBattleLinkVisible(e)
     {
-
         this.SetVisible(2, e)
     }
     SetShipTowerVisible(e)
     {
-
         this.SetVisible(3, e)
     }
     RefreshMiniMap()
     {
-
         this.Nut?.ChangeMapAsync(ModelManager_1.ModelManager.MapModel.CurrentMapConfigId)
     }
 }(exports.MiniMapView = MiniMapView).Hut = Stats_1.Stat.Create("MiniMapView.UpdateMarkItems");

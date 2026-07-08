@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EditBattleRoleData = void 0;
@@ -10,10 +9,8 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 RoleDefine_1 = require("../RoleUi/RoleDefine");
 class EditBattleRoleData
 {
-
     constructor()
     {
-
         this.ConfigId = 0;
         this.SkinId = 0;
         this.OnlineIndex = void 0;
@@ -26,7 +23,6 @@ class EditBattleRoleData
     }
     Init(t, e, i, r, o, s, a, h)
     {
-
         this.PlayerId = t;
         this.ConfigId = e;
         this.SkinId = i;
@@ -38,10 +34,8 @@ class EditBattleRoleData
     }
     GetName()
     {
-
         if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId())
         {
-
             var t = this.ThirdPartyOnlineId;
             if (void 0 !== t && "" !== t) return t
         }
@@ -49,15 +43,12 @@ class EditBattleRoleData
     }
     SetReady(t)
     {
-
         this.IsReady = t
     }
     get GetTrialRoleConfig()
     {
-
         if (this.ConfigId > RoleDefine_1.ROBOT_DATA_MIN_ID)
         {
-
             let t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(this.ConfigId);
             return t = t || ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(this.ConfigId)
         }

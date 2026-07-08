@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, o)
 {
-
     var r;
     s = arguments.length;
     a = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PawnGamePlayComponent = void 0;
@@ -20,7 +18,6 @@ const EntityComponent_1 = require("../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent");
 let PawnGamePlayComponent = class PawnGamePlayComponent extends EntityComponent_1.EntityComponent
 {
-
     ScanResponse()
     {}
     WeightResponse()
@@ -28,6 +25,6 @@ let PawnGamePlayComponent = class PawnGamePlayComponent extends EntityComponent_
     GrabResponse()
     {}
 };
-PawnGamePlayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(129)], PawnGamePlayComponent);
+PawnGamePlayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(131)], PawnGamePlayComponent);
 exports.PawnGamePlayComponent = PawnGamePlayComponent;
 //# sourceMappingURL=PawnGamePlayComponent.js.map

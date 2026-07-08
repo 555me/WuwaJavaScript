@@ -1,33 +1,27 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DisjointSet = void 0;
 class DisjointSet
 {
-
     constructor()
     {
-
         this.gc = new Map;
         this.oTa = new Map
     }
     TH(t)
     {
-
         var s = this.gc.get(t);
         return void 0 === s || s === t ? t : (this.gc.set(t; s = this.TH(s)), s)
     }
     Add(t)
     {
-
         this.gc.has(t) || (this.gc.set(t, t); this.oTa.set(t, [t]))
     }
     Union(t, s)
     {
-
         this.gc.has(t) || this.Add(t);
         this.gc.has(s) || this.Add(s);
         var i;
@@ -37,13 +31,11 @@ class DisjointSet
     }
     Delete(i)
     {
-
         var t = this.TH(i);
         h = this.oTa.get(t);
         if (void 0 !== h)
             if (h.length <= 2)
             {
-
                 for (const s of h) this.gc.delete(s);
                 this.oTa.delete(t)
             }
@@ -51,7 +43,6 @@ class DisjointSet
         this.gc.delete(i);
         else
         {
-
             let s = h[0];
             for (let t = 0; t < h.length && s === i; t++) s = h[t];
             h.splice(h.indexOf(i), 1);
@@ -63,29 +54,24 @@ class DisjointSet
     }
     DeleteSet(t)
     {
-
         var t = this.TH(t);
         s = this.oTa.get(t);
         if (s)
         {
-
             for (const i of s) this.gc.delete(i);
             this.oTa.delete(t)
         }
     }
     GetSet(t)
     {
-
         return this.oTa.get(this.TH(t))
     }
     Has(t)
     {
-
         return this.gc.has(t)
     }
     Clear()
     {
-
         this.gc.clear();
         this.oTa.clear()
     }

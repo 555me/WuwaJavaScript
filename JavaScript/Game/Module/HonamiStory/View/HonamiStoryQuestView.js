@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryQuestView = void 0;
@@ -23,10 +22,8 @@ HonamiStoryUtil_1 = require("../HonamiStoryUtil");
 HonamiStoryQuestItem_1 = require("./Items/HonamiStoryQuestItem");
 class HonamiStoryQuestView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.zc_ = void 0;
@@ -38,39 +35,32 @@ class HonamiStoryQuestView extends UiViewBase_1.UiViewBase
         this.a1m = [];
         this.nu_ = t =>
         {
-
             this.s1m !== t && (this.s1m?.OnDeselected(); this.s1m = t; this.s1m.OnSelected(); this.Wjt(), "Switch" !== this.SPe?.GetCurrentSequence() ? this.SPe?.PlayLevelSequenceByName("Switch") : this.SPe?.ReplaySequenceByKey("Switch"))
         };
         this.ou_ = () =>
         {
-
             var t = new HonamiStoryQuestItem_1.HonamiStoryQuestItem;
             return t.BindOnClickTask(this.nu_), t
         };
         this.jWt = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.p5t = () =>
         {
-
             var t = this.s1m?.Data;
             t && (ModelManager_1.ModelManager.HonamiStoryModel.SetSubQuestTrack(t); this.CloseMe())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIText], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.lqe.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.lqe.SetHelpBtnActive(!1);
@@ -83,7 +73,6 @@ class HonamiStoryQuestView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         this.GetItem(11).SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
         this.GetItem(5).SetUIActive(!1);
@@ -91,14 +80,12 @@ class HonamiStoryQuestView extends UiViewBase_1.UiViewBase
     }
     async h1m()
     {
-
         var t = [];
         i = (HonamiStoryUtil_1.HonamiStoryUtil.CheckInActivityQuest() && t.push(1), ModelManager_1.ModelManager.FunctionModel?.IsOpen(10113));
         i && 0 < ModelManager_1.ModelManager.HonamiStoryModel.GetQuestDataListByQuestType(2).length && t.push(2), await this.zc_.RefreshByDataAsync(t)
     }
     l1m()
     {
-
         this.s1m && (this.s1m.OnDeselected(); this.s1m = void 0);
         for (const t of this.zc_.GetLayoutItemList())
             for (const i of t.GetTaskChildItemList()) this.a1m.push(i);
@@ -106,13 +93,11 @@ class HonamiStoryQuestView extends UiViewBase_1.UiViewBase
     }
     Wjt()
     {
-
         var t, i, e, s;
         this.s1m ? (t = this.s1m.Data) ? (i = t.IsInDungeon; this.bif(t); this.GetText(8).SetText(t.GetDesc()); 0 === (s = t.GetRewardId()) ? (this.H3e.SetActive(!1); this.GetText(14).SetUIActive(!1)) : (e = 0 < (s = this.I2e(s)).length; this.H3e.RefreshByData(s); this.H3e.SetActive(e); this.GetText(14).SetUIActive(e)); this.p9t.SetActive(!1), i && 2 === t.TaskType && (s = t.IsFinished(); this.GetItem(11).SetUIActive(s), s || (this.b8t(t); this.p9t.SetEnableClick(!0); this.p9t.SetActive(!0))), i || 1 !== t.TaskType || (this.p9t.SetLocalTextNew("HonamiStory_MainTask_Tracking"); this.p9t.SetEnableClick(!1); this.p9t.SetActive(!0)); this.qfm(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryQuestView 没有任务数据") : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryQuestView 没有当前选中任务item")
     }
     bif(t)
     {
-
         var i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.GetNameKey());
         e = this.GetText(3);
         let s = "";
@@ -120,34 +105,29 @@ class HonamiStoryQuestView extends UiViewBase_1.UiViewBase
     }
     b8t(t)
     {
-
         t.Id === ModelManager_1.ModelManager.HonamiStoryModel.CurTrackTaskData?.Id ? this.p9t.SetLocalTextNew("HonamiStory_Cancel_Track") : this.p9t.SetLocalTextNew("HonamiStory_Track")
     }
     async qfm(t)
     {
-
         var i = this.GetItem(5);
         t = t.GetTreeShowData();
         t ? (i.SetUIActive(!0); this.jno || (this.jno = new QuestViewStep_1.QuestViewStep(0, -1), await this.jno.CreateThenShowByActorAsync(i.GetOwner())), await this.jno.Update(t); this.jno.SetActive(!0)) : i.SetUIActive(!1)
     }
     I2e(t)
     {
-
         var i, e, s;
         r = [];
         t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(t);
         o = this.s1m?.Data;
         for ([i, e] of t) 2 === o?.TaskType ? (s = e * ModelManager_1.ModelManager.HonamiStoryModel.GetSubTaskBonusDataList(), r.push([
         {
-
             ItemId: i,
             IncId: 0
-}, s])) : r.push([
+        }, s])) : r.push([
         {
-
             ItemId: i,
             IncId: 0
-}, e]);
+        }, e]);
         return r
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotRoleChange = void 0;
@@ -11,10 +10,8 @@ ActivityDirectTrainHelper_1 = require("../../../../Module/Activity/ActivityConte
 RedDotBase_1 = require("../../../RedDotBase");
 class RedDotRoleChange extends RedDotBase_1.RedDotBase
 {
-
     OnCheck(e)
     {
-
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainMakeRoleChange) ?? !1;
         return ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen && !t
     }

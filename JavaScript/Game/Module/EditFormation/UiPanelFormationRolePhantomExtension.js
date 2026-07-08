@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiPanelFormationRolePhantomExtension = void 0;
@@ -12,10 +11,8 @@ TowerDefenceController_1 = require("../TowerDefence/TowerDefenceController");
 TowerDefenceDefine_1 = require("../TowerDefence/TowerDefenceDefine");
 class UiPanelFormationRolePhantomExtension extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.PlayerId = TowerDefenceDefine_1.DEFAULT_ID;
         this.RoleCfgId = TowerDefenceDefine_1.DEFAULT_ID;
@@ -26,21 +23,18 @@ class UiPanelFormationRolePhantomExtension extends UiPanelBase_1.UiPanelBase
         this.Pua = !1;
         this.eTt = () =>
         {
-
             TowerDefenceController_1.TowerDefenseController.TryOpenPhantomViewByPlayerIdAndRoleId(this.PlayerId; this.RoleCfgId)
         };
         this.mzt = e
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[19, UE.UIItem], [20, UE.UIButtonComponent], [21, UE.UIItem], [22, UE.UISprite], [23, UE.UISprite], [24, UE.UITexture]];
         this.BtnBindInfo = [[20;
 this.eTt]]
     }
     OnBeforeDestroy()
     {
-
         this.PlayerId = TowerDefenceDefine_1.DEFAULT_ID;
         this.RoleCfgId = TowerDefenceDefine_1.DEFAULT_ID;
         this.nsa?.StopCurrentSequence();
@@ -52,24 +46,20 @@ this.eTt]]
     }
     OnStart()
     {
-
         this.nsa = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(19));
         this.ssa = new LevelSequencePlayer_1.LevelSequencePlayer(this.mzt)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         var i = this.GetButton(20)?.GetRootComponent();
         if (void 0 !== i) return [i, i]
     }
     SetRedDotActive(e)
     {
-
         this.GetItem(21).SetUIActive(e)
     }
     SetIcon(e; i = !0)
     {
-
         var t = this.GetSprite(22);
         s = this.GetSprite(23);
         o = this.GetTexture(24);
@@ -78,7 +68,6 @@ this.eTt]]
     }
     SetRelativeUiActive(e)
     {
-
         this.GetItem(19).SetUIActive(e)
     }
 }

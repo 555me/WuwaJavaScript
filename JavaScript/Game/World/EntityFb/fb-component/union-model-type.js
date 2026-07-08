@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionModelType = exports.unionToUnionModelType = exports.UnionModelType = void 0;
@@ -13,10 +12,8 @@ var UnionModelType;
 
 function unionToUnionModelType(e, n)
 {
-
     switch (UnionModelType[e])
     {
-
         case "NONE":
             return;
         case "AnimalModel":
@@ -34,10 +31,8 @@ function unionToUnionModelType(e, n)
 
 function unionListToUnionModelType(e, n, o)
 {
-
     switch (UnionModelType[e])
     {
-
         case "NONE":
             return;
         case "AnimalModel":
@@ -53,7 +48,6 @@ function unionListToUnionModelType(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AnimalModel = 1] = "AnimalModel";
     e[e.LevelPrefab = 2] = "LevelPrefab";

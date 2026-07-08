@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonFlowTextLogic = void 0;
@@ -17,10 +16,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LguiUtil_1 = require("../Util/LguiUtil");
 class CommonFlowTextLogic
 {
-
     constructor()
     {
-
         this.pZ1 = void 0;
         this.vZ1 = void 0;
         this.yZ1 = void 0;
@@ -28,23 +25,19 @@ class CommonFlowTextLogic
         this._Ct = void 0;
         this.CZi = () =>
         {
-
             this._Ct = void 0;
             this.Pe.TextAnimFinishDelegate?.(this.vZ1; this.yZ1)
         }
     }
     SZ1()
     {
-
         this._Ct && (TimerSystem_1.TimerSystem.Remove(this._Ct); this._Ct = void 0)
     }
     MZ1(t)
     {
-
         if (PublicUtil_1.PublicUtil.UseDbConfig()) LguiUtil_1.LguiUtil.SetLocalTextNew(t; this.vZ1.TidTalk);
         else
         {
-
             let i = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.vZ1.TidTalk);
             StringUtils_1.StringUtils.IsEmpty(i) && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 10, "字幕为空", ["id";
 this.vZ1.TidTalk]); i = this.vZ1.TidTalk);
@@ -54,7 +47,6 @@ this.vZ1.TidTalk]); i = this.vZ1.TidTalk);
     }
     EZ1(i, t)
     {
-
         this.SZ1();
         this.Pe.TextAnimStartDelegate?.(this.vZ1; this.yZ1);
         var e = i.GetDisplayCharLength();
@@ -68,12 +60,10 @@ this.vZ1.TidTalk]); i = this.vZ1.TidTalk);
     }
     InitData(i)
     {
-
         this.Pe = i
     }
     PlayFlowText(i, t)
     {
-
         this.vZ1 = i;
         this.yZ1 = t;
         t = this.Pe.GetTextComp(i);
@@ -81,7 +71,6 @@ this.vZ1.TidTalk]); i = this.vZ1.TidTalk);
     }
     Clear()
     {
-
         this.pZ1?.Stop();
         this.SZ1();
         this.Pe.ClearDelegate?.();
@@ -90,7 +79,6 @@ this.vZ1.TidTalk]); i = this.vZ1.TidTalk);
     }
     MZi()
     {
-
         var i, t;
         e = this.vZ1.TalkAkEvent;
         e && (i = (0, AudioSystem_1.parseAudioEventPath)(e.AkEvent)) && (e.Type === IAction_1.EPostAkEvent.Global ? AudioSystem_1.AudioSystem.PostEvent(i) : e.Type === IAction_1.EPostAkEvent.Target && (e = e.EntityId, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", e]), (t = t.Entity.GetComponent(1)?.Owner)?.IsValid() ? AudioSystem_1.AudioSystem.PostEvent(i, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", e])))

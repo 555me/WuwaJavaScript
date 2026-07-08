@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSort = void 0;
@@ -11,28 +10,23 @@ RoleDefine_1 = require("../../../../../RoleUi/RoleDefine");
 CommonSort_1 = require("./CommonSort");
 class RoleSort extends CommonSort_1.CommonSort
 {
-
     constructor()
     {
-
         super(...arguments);
         this.oRt = (e, i, t) =>
         {
-
             e = e.GetLevelData();
             i = i.GetLevelData();
             return e.GetLevel() !== i.GetLevel() ? (i.GetLevel() - e.GetLevel()) * (t ? -1 : 1) : e.GetBreachLevel() !== i.GetBreachLevel() ? (i.GetBreachLevel() - e.GetBreachLevel()) * (t ? -1 : 1) : void 0
         };
         this.KDt = (e, i, t) =>
         {
-
             e = e.GetRoleConfig().QualityId;
             i = i.GetRoleConfig().QualityId;
             if (e !== i) return (i - e) * (t ? -1 : 1)
         };
         this.XRt = (e, i, t) =>
         {
-
             var r = e;
             s = i;
             let h = -1;
@@ -40,7 +34,6 @@ class RoleSort extends CommonSort_1.CommonSort
             var o = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
             for (let e = 0; e < o.length; e++)
             {
-
                 var a = o[e];
                 r.GetDataId() === a.GetConfigId && (h = e);
                 s.GetDataId() === a.GetConfigId && (n = e)
@@ -51,12 +44,10 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.$Rt = (e, i, t) =>
         {
-
             if (e.GetRoleConfig().Priority !== i.GetRoleConfig().Priority) return (i.GetRoleConfig().Priority - e.GetRoleConfig().Priority) * (t ? -1 : 1)
         };
         this.YRt = (e, i, t) =>
         {
-
             e = e.GetResonanceData();
             i = i.GetResonanceData();
             e = e.GetResonantChainGroupIndex();
@@ -65,7 +56,6 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.JRt = (e, i, t) =>
         {
-
             e = e.GetResonanceData();
             i = i.GetResonanceData();
             e = e.GetResonanceIncreaseLevel();
@@ -76,7 +66,6 @@ class RoleSort extends CommonSort_1.CommonSort
         {};
         this.ZRt = (e, i, t) =>
         {
-
             var e = e.GetFavorData();
             i = i.GetFavorData();
             r = e.GetFavorLevel();
@@ -85,14 +74,12 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.eUt = (e, i, t) =>
         {
-
             e = e.GetRoleCreateTime();
             i = i.GetRoleCreateTime();
             if (e !== i) return (i - e) * (t ? -1 : 1)
         };
         this.tUt = (e, i, t) =>
         {
-
             e = e.GetAttributeData();
             i = i.GetAttributeData();
             e = e.GetAttrValueById(RoleDefine_1.HP_ATTR_ID);
@@ -101,7 +88,6 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.iUt = (e, i, t) =>
         {
-
             e = e.GetAttributeData();
             i = i.GetAttributeData();
             e = e.GetAttrValueById(RoleDefine_1.ATTACK_ATTR_ID);
@@ -110,20 +96,17 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.bua = (e, i, t) =>
         {
-
             var r;
             s = ModelManager_1.ModelManager.RoguelikeModel.SelectRoleViewShowRoleList.includes(e.GetRoleId()) && 0 !== e.GetLevelData().GetLevel();
             return s !== (ModelManager_1.ModelManager.RoguelikeModel.SelectRoleViewShowRoleList.includes(i.GetRoleId()) && 0 !== i.GetLevelData().GetLevel()) || (s = ModelManager_1.ModelManager.RoguelikeModel.SelectRoleViewRecommendRoleList.includes(e.GetRoleId())) !== ModelManager_1.ModelManager.RoguelikeModel.SelectRoleViewRecommendRoleList.includes(i.GetRoleId()) ? s ? -1 : 1 : (s = e.GetLevelData().GetLevel()) !== (r = i.GetLevelData().GetLevel()) ? r < s ? -1 : 1 : (r = e.GetRoleConfig().QualityId) !== (s = i.GetRoleConfig().QualityId) ? s < r ? -1 : 1 : (s = e.GetRoleId(), (r = i.GetRoleId()) < s ? -1 : s < r ? 1 : 0)
         };
         this.GQ_ = (e, i, t) =>
         {
-
             e = ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(e.GetRoleId());
             if (e !== ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(i.GetRoleId())) return e ? -1 : 1
         };
         this.oUt = (e, i, t) =>
         {
-
             e = e.GetAttributeData();
             i = i.GetAttributeData();
             e = e.GetAttrValueById(RoleDefine_1.DEF_ATTR_ID);
@@ -132,7 +115,6 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.rUt = (e, i, t) =>
         {
-
             var r = ModelManager_1.ModelManager.RoleSelectModel;
             e = e.GetDataId();
             i = i.GetDataId();
@@ -142,17 +124,14 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.nUt = (e, i, t) =>
         {
-
             e = e.IsTrialRole();
             i = i.IsTrialRole();
             if (e !== i) return ((i ? 1 : 0) - (e ? 1 : 0)) * (t ? -1 : 1)
         };
         this.VQd = (e, i, t) =>
         {
-
             if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId)
             {
-
                 var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId);
                 r = [...r.RecommendRoleBottom, ...r.RecommendRole];
                 e = r.includes(e.GetRoleId()) ? 1 : 0;
@@ -162,14 +141,12 @@ class RoleSort extends CommonSort_1.CommonSort
         };
         this.sUt = (e, i, t) =>
         {
-
             var r = ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties;
             return (ModelManager_1.ModelManager.TowerModel.GetRoleRemainCost(e.GetRoleId(), r) - ModelManager_1.ModelManager.TowerModel.GetRoleRemainCost(i.GetRoleId(), r)) * (t ? -1 : 1)
         }
     }
     OnInitSortMap()
     {
-
         this.SortMap.set(1; this.oRt);
         this.SortMap.set(2; this.KDt);
         this.SortMap.set(3; this.XRt);

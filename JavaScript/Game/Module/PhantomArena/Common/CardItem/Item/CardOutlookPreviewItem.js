@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CardOutlookPreviewItem = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 CommonBaseCardItem_1 = require("./CommonBaseCardItem");
 class CardOutlookPreviewItem extends CommonBaseCardItem_1.CommonBaseCardItem
 {
-
     OnRegisterCardComponent()
     {
-
         this.ComponentsRegisterInfoByItem = [[0;
 this.GetRootItem()]];
         this.ComponentsRegisterInfoByResourceId = [[9, "UiItem_SoundRemnantItem512Spine";
@@ -22,12 +19,10 @@ this.GetSpineRootItem()]]
     }
     Refresh(e)
     {
-
         var o = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e);
         a = !ModelManager_1.ModelManager.PhantomArenaModel.CheckCardSpineConfigValid(e);
         r = o.InitAttack;
         r = {
-
             CardId: e,
             Cost: o.Cost,
             Attack: r.get(Protocol_1.Aki.Protocol.GC1.Proto_AttackAbility),
@@ -40,7 +35,6 @@ this.GetSpineRootItem()]]
         };
         o = (this.GetComponent(0)?.Refresh(r),
         {
-
             CardSpineData: ModelManager_1.ModelManager.PhantomArenaModel.CreateCardSpineData(e),
             ShowSpine: !a
         });

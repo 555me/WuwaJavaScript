@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchActivityView = void 0;
@@ -18,10 +17,8 @@ ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.CommonInfoPanel = void 0;
@@ -31,44 +28,36 @@ class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.TDe = void 0;
         this.tWt = () =>
         {
-
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetIsReadComic() ? UiManager_1.UiManager.OpenView("FloroRanchMainView"; this.ActivityBaseData) : UiManager_1.UiManager.OpenView("FloroRanchComicView")
         };
         this.efu = () =>
         {
-
             UiManager_1.UiManager.OpenView("FloroRanchLimitRewardView")
         };
         this.tfu = () =>
         {
-
             UiManager_1.UiManager.OpenView("FloroRanchPermanentRewardView")
         };
         this.mxl = () =>
         {
-
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237);
             i.FunctionMap.set(2, () =>
             {
-
                 var i = this.ActivityBaseData.GetRecommendQuestLinkId();
                 UiManager_1.UiManager.OpenView("QuestView", i)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
         };
         this.CUu = i =>
         {
-
             i && "star" === i.getAnimationName() && this.GetSpine(3)?.SetAnimation(0, "idle", !0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.SpineSkeletonAnimationComponent], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         e = (this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo; this.CommonInfoPanel.SetData(this.ActivityBaseData), i.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.GetItem(4));
         this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, i.push(this.cxl.CreateThenShowByActorAsync(e.GetOwner()));
@@ -85,17 +74,14 @@ class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnBeforeShow()
     {
-
         this.sSt();
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.sSt()
         }, 1e3)
     }
     OnRefreshView()
     {
-
         this._Fe();
         this.CommonInfoPanel?.SetFunctionRedDotVisible(this.ActivityBaseData.CheckRedDot());
         this.Zmu?.SetRedDotVisible(this.ActivityBaseData.IsPermanentTaskHasRedDot());
@@ -107,21 +93,14 @@ class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     sSt()
     {
-
         !this.ActivityBaseData.IsInLimitTime() && this.TDe && (this.GetItem(1)?.SetUIActive(this.ActivityBaseData.IsInLimitTime()), TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0);
-        var i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.GetLimitTimeActivityEndTime(), "{
-
-            0
-        }
-        ");
+        var i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.GetLimitTimeActivityEndTime(), "{0}");
         this.fs1?.SetText(i)
     }
     _Fe()
     {
-
         var i = this.CommonInfoPanel.GetFunctional();
         e = {
-
             UnlockBtnTextId: "LongShanStage_Join01",
             UnlockBtnFunction: this.tWt
         };
@@ -129,18 +108,15 @@ class FloroRanchActivityView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     Cxl()
     {
-
         var i = !this.ActivityBaseData.IsRecommendQuestFinished();
         this.cxl.SetUiActive(i), i && (i = this.ActivityBaseData.GetFloroRanchParamConfig().RecommendQuestLabel; this.cxl.SetTipsTxtByTextId(i))
     }
     OnBeforeHide()
     {
-
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     OnBeforeDestroy()
     {
-
         this.GetSpine(3)?.AnimationComplete.Remove(this.CUu)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotInfrShop = void 0;
@@ -10,20 +9,16 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotInfrShop extends RedDotBase_1.RedDotBase
 {
-
     OnGetParentName()
     {
-
         return "Infrastructure"
     }
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RefreshGoods, EventDefine_1.EEventName.InfrastructureShopRedDotUpdate, EventDefine_1.EEventName.InfrastructureFireDataUpdate]
     }
     OnCheck()
     {
-
         return ModelManager_1.ModelManager.InfrastructureModel.GetShopHasNewRedDot()
     }
 }

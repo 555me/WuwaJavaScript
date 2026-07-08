@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerTitleItem = void 0;
@@ -10,22 +9,18 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class TowerTitleItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t)
     {
-
         super();
         this.cRo = t;
         this.Awe = () =>
         {
-
             this.cRo && this.cRo()
         };
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.Awe]]
@@ -34,12 +29,10 @@ this.Awe]]
     {}
     RefreshText(e, ...t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...t)
     }
     OnBeforeDestroy()
     {
-
         this.cRo = void 0
     }
 }

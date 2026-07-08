@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionMonsterShowOnDeathConfig = exports.unionToUnionMonsterShowOnDeathConfig = exports.UnionMonsterShowOnDeathConfig = void 0;
@@ -10,10 +9,8 @@ var UnionMonsterShowOnDeathConfig;
 
 function unionToUnionMonsterShowOnDeathConfig(n, o)
 {
-
     switch (UnionMonsterShowOnDeathConfig[n])
     {
-
         case "NONE":
             return;
         case "MonsterShowOnDeathEffect":
@@ -25,10 +22,8 @@ function unionToUnionMonsterShowOnDeathConfig(n, o)
 
 function unionListToUnionMonsterShowOnDeathConfig(n, o, e)
 {
-
     switch (UnionMonsterShowOnDeathConfig[n])
     {
-
         case "NONE":
             return;
         case "MonsterShowOnDeathEffect":
@@ -38,7 +33,6 @@ function unionListToUnionMonsterShowOnDeathConfig(n, o, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.MonsterShowOnDeathEffect = 1] = "MonsterShowOnDeathEffect"
 }(UnionMonsterShowOnDeathConfig = exports.UnionMonsterShowOnDeathConfig || (exports.UnionMonsterShowOnDeathConfig = {}));

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, r, n)
 {
-
     var o;
     i = arguments.length;
     s = i < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, r) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, r, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InteractItemComponent = void 0;
@@ -23,10 +21,8 @@ WorldFunctionLibrary_1 = require("../../../World/Bridge/WorldFunctionLibrary");
 POSITION_TAG = new UE.FName("Position");
 let InteractItemComponent = class InteractItemComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cC = void 0;
         this.Yrn = void 0;
@@ -34,22 +30,19 @@ let InteractItemComponent = class InteractItemComponent extends EntityComponent_
     }
     OnStart()
     {
-
         var t;
         e = WorldFunctionLibrary_1.default.GetDynamicEntity(this.Entity.Id);
         return e && ((t = e.GetComponentsByTag(UE.ChildActorComponent.StaticClass(), POSITION_TAG)) && 0 < t.Num() && (this.cC = t.Get(0)); this.Yrn = e.GetComponentByClass(UE.ArrowComponent.StaticClass()); this.IsInit = !0), !0
     }
     GetInteractPosition()
     {
-
         if (this.cC) return this.cC.D_K2_GetComponentLocation()
     }
     GetInteractRotator()
     {
-
         if (this.Yrn) return this.Yrn.K2_GetComponentRotation()
     }
 };
-InteractItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(115)], InteractItemComponent);
+InteractItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(117)], InteractItemComponent);
 exports.InteractItemComponent = InteractItemComponent;
 //# sourceMappingURL=InteractItemComponent.js.map

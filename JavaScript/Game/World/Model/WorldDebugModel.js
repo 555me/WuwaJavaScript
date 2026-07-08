@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldDebugModel = exports.TOTAL_MAX_COUINT = exports.AOI_NPC_MONSTER_MAX_COUNT = exports.AOI_VISION_MAX_COUNT = exports.AOI_SUMMON_MAX_COUNT = exports.AOI_ROLE_MAX_COUNT = exports.AOI_WEAPON_MAX_COUNT = exports.FIGHTING_TOTAL_MAX_COUINT = exports.FIGHTING_AOI_NPC_MONSTER_MAX_COUNT = exports.FIGHTING_AOI_VISION_MAX_COUNT = exports.FIGHTING_AOI_SUMMON_MAX_COUNT = exports.FIGHTING_AOI_ROLE_MAX_COUNT = exports.FIGHTING_AOI_WEAPON_MAX_COUNT = void 0;
@@ -23,10 +22,8 @@ exports.AOI_NPC_MONSTER_MAX_COUNT = 50;
 exports.TOTAL_MAX_COUINT = 95;
 class WorldDebugModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GEr = !0;
         this.AoiTotalSet = new Set;
@@ -38,50 +35,40 @@ class WorldDebugModel extends ModelBase_1.ModelBase
     }
     set EnableDebug(t)
     {
-
         this.GEr = t
     }
     get EnableDebug()
     {
-
         return this.GEr
     }
     AddSummonEntity(t)
     {
-
         t && (this.AoiSummonSet.add(t); this.AoiTotalSet.add(t))
     }
     AddVisionEntity(t)
     {
-
         t && (this.AoiVisionSet.add(t); this.AoiTotalSet.add(t))
     }
     AddMonsterEntity(t)
     {
-
         t && (this.AoiMonsterSet.add(t); this.AoiTotalSet.add(t))
     }
     AddNpcEntity(t)
     {
-
         t && (this.AoiNpcSet.add(t); this.AoiTotalSet.add(t))
     }
     AddRoleEntity(t)
     {
-
         t && (this.AoiRoleSet.add(t); this.AoiTotalSet.add(t))
     }
     RemoveSummonEntity(t)
     {
-
         t && (this.AoiSummonSet.delete(t); this.AoiTotalSet.delete(t))
     }
     AddEntity(t, e)
     {
-
         if (e) switch (t)
         {
-
             case Protocol_1.Aki.Protocol.kks.Proto_Player:
                 this.AddRoleEntity(e);
                 break;
@@ -97,10 +84,8 @@ class WorldDebugModel extends ModelBase_1.ModelBase
     }
     RemoveEntity(t, e)
     {
-
         if (e) switch (t)
         {
-
             case Protocol_1.Aki.Protocol.kks.Proto_Player:
                 this.AoiRoleSet.delete(e);
                 this.AoiTotalSet.delete(e);
@@ -120,7 +105,6 @@ class WorldDebugModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-
         return UE.KuroStaticLibrary.IsEditor(GlobalData_1.GlobalData.World) && this.EnableDebug && (this.AoiTotalSet.clear(); this.AoiSummonSet.clear(); this.AoiVisionSet.clear(); this.AoiMonsterSet.clear(); this.AoiNpcSet.clear(); this.AoiRoleSet.clear()), !0
     }
 }

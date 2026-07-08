@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AttachActorEntry = exports.AttachActorItem = void 0;
@@ -10,10 +9,8 @@ GlobalData_1 = require("../../GlobalData");
 CustomMap_1 = require("./CustomMap");
 class AttachActorItem
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.EntityId = 0;
         this.Reason = void 0;
@@ -26,17 +23,14 @@ class AttachActorItem
 exports.AttachActorItem = AttachActorItem;
 class AttachActorEntry
 {
-
     constructor()
     {
-
         this.lbn = 0;
         this._bn = new Map;
         this.WXe = new CustomMap_1.CustomMap
     }
     AddAttachActorItem(t, s, r, e, i, h)
     {
-
         if (this._bn.has(r)) return !1;
         this._bn.set(r, ++this.lbn);
         var o = new AttachActorItem;
@@ -51,29 +45,24 @@ class AttachActorEntry
     }
     GetAttachActorItem(t)
     {
-
         t = this._bn.get(t);
         if (t) return this.WXe.Get(t)
     }
     GetAttachActorItems()
     {
-
         return this.WXe.GetItems()
     }
     Size()
     {
-
         return this._bn.size
     }
     RemoveAttachActorItem(t)
     {
-
         var s = this._bn.get(t);
         return !!s && this._bn.delete(t) && this.WXe.Remove(s)
     }
     Clear()
     {
-
         this.lbn = 0;
         this._bn.clear();
         this.WXe.Clear()

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuideCountDownItem = void 0;
@@ -11,10 +10,8 @@ Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class GuideCountDownItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.Lzt = 0;
         this.hwe = Rotator_1.Rotator.Create(0, 0, 0);
@@ -25,17 +22,14 @@ this.Lzt])
     }
     Init(t)
     {
-
         this.CreateThenShowByActorAsync(t.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite]]
     }
     OnStart()
     {
-
         this.Dzt = this.GetSprite(0);
         this.Rzt = this.GetSprite(1);
         this.Dzt.SetFillAmount(1);
@@ -45,7 +39,6 @@ this.Lzt])
     }
     OnDurationChange(t)
     {
-
         this.IsShowOrShowing && (t = t / this.Lzt; this.Dzt.SetFillAmount(t); this.hwe.Set(0, 360 * (t - 1), 0); this.Rzt.SetUIRelativeRotation(this.hwe.ToUeRotator()))
     }
 }

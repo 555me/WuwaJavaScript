@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionDungeonEventType = exports.unionToUnionDungeonEventType = exports.UnionDungeonEventType = void 0;
@@ -10,10 +9,8 @@ var UnionDungeonEventType;
 
 function unionToUnionDungeonEventType(e, n)
 {
-
     switch (UnionDungeonEventType[e])
     {
-
         case "NONE":
             return;
         case "RecordTimeStampType":
@@ -25,10 +22,8 @@ function unionToUnionDungeonEventType(e, n)
 
 function unionListToUnionDungeonEventType(e, n, t)
 {
-
     switch (UnionDungeonEventType[e])
     {
-
         case "NONE":
             return;
         case "RecordTimeStampType":
@@ -38,7 +33,6 @@ function unionListToUnionDungeonEventType(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.RecordTimeStampType = 1] = "RecordTimeStampType"
 }(UnionDungeonEventType = exports.UnionDungeonEventType || (exports.UnionDungeonEventType = {}));

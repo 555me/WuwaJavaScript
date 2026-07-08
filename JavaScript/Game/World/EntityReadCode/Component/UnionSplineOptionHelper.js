@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSplineOptionHelper = void 0;
@@ -17,13 +16,10 @@ FbPatrolSpline_1 = require("./FbPatrolSpline");
 FbTimePatrolSpline_1 = require("./FbTimePatrolSpline");
 class UnionSplineOptionHelper
 {
-
     static GetUnionSplineOptionObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionSplineOption.AirPassageSpline:
                 return new fb_component_1.AirPassageSpline;
             case fb_component_1.UnionSplineOption.ButterflySpline:
@@ -48,10 +44,8 @@ class UnionSplineOptionHelper
     }
     static ReadUnionSplineOption(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_component_1.UnionSplineOption.AirPassageSpline:
                 return FbAirPassageSpline_1.FbAirPassageSpline.Create(n);
             case fb_component_1.UnionSplineOption.ButterflySpline:

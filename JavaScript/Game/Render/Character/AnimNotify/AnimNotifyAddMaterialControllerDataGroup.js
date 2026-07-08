@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
 class AnimNotifyAddMaterialControllerDataGroup extends UE.KuroAnimNotify
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MaterialAssetData = void 0
     }
@@ -19,7 +16,6 @@ class AnimNotifyAddMaterialControllerDataGroup extends UE.KuroAnimNotify
     {}
     IsAllValid(t, e)
     {
-
         if (!UE.KismetSystemLibrary.IsValid(this.MaterialAssetData)) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1;
         if (!t || !UE.KismetSystemLibrary.IsValid(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1;
         if (!UE.KismetSystemLibrary.IsValid(t.GetOwner())) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1;
@@ -30,12 +26,10 @@ this.MaterialAssetData?.GetName()]), !1;
     }
     K2_Notify(r, t)
     {
-
         if (!this.IsAllValid(r, t)) return !1;
         t = r.GetOwner();
         if (t instanceof UE.TsBaseCharacter_C)
         {
-
             t.CharRenderingComponent.CheckInit() || t.CharRenderingComponent.Init(t.RenderType);
             const o = t.CharRenderingComponent.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r);
             return 0 <= o
@@ -47,7 +41,6 @@ this.MaterialAssetData?.GetName()]), !1;
     }
     GetNotifyName()
     {
-
         var r = this.MaterialAssetData.GetName();
         return r ? "材质控制器组:" + UE.BlueprintPathsLibrary.GetBaseFilename(r, !0) : "材质控制器组"
     }

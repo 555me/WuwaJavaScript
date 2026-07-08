@@ -2,7 +2,6 @@
 var SceneItemBuffConsumerComponent_1;
 __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var i;
     r = arguments.length;
     s = r < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemBuffConsumerComponent = void 0;
@@ -36,10 +34,8 @@ HIT_CONDITION_TAGID = -1968966883;
 MAX_BULLET_HIT_TIME = 5e3;
 let SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = class SceneItemBuffConsumerComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.wsn = void 0;
@@ -54,22 +50,18 @@ let SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = class Sc
         this.ndn = !1;
         this.Q1n = e =>
         {
-
             e && this.sdn() && (this.ndn = !0, SceneItemBuffController_1.SceneItemBuffController.BuffOperate(this.Entity.Id, Protocol_1.Aki.Protocol.eFs.Hru; this.adn))
         };
         this.adn = (e, t) =>
         {
-
             e === Protocol_1.Aki.Protocol.eFs.Hru && t ? this.hdn() : this.ndn = !1
         };
         this.Zln = e =>
         {
-
             e.ReBulletData.Base.HitConditionTagId === HIT_CONDITION_TAGID && (EntitySystem_1.EntitySystem.Get(e.BulletEntityId)?.Valid && BulletController_1.BulletController.DestroyBullet(e.BulletEntityId, !1); this.rdn && (TimerSystem_1.TimerSystem.Remove(this.rdn); this.rdn = void 0), EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln); this.ldn())
         };
         this._dn = () =>
         {
-
             EventSystem_1.EventSystem.HasWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln) && EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln);
             this.rdn = void 0;
             this.ldn()
@@ -77,7 +69,6 @@ let SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = class Sc
     }
     OnInitData(e)
     {
-
         e = e.GetParam(SceneItemBuffConsumerComponent_1)[0];
         this.eHr = e.BuffId, e.BulletId && (this.odn = e.BulletId.toString());
         e = this.Entity.GetComponent(0)?.ComponentDataMap.get("Xys");
@@ -85,9 +76,8 @@ let SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = class Sc
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
-        this.Hte ? (this.wsn = this.Entity.GetComponent(211); this.wsn ? (this.mBe = this.Entity.GetComponent(146); this.mBe ? (this.vtn = this.Entity.GetComponent(93); this.vtn ? (ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() || (this.Wpo = this.Hte.CreatureData.GetCreatureDataId(); this.wsn.AddTag(HIT_CONDITION_TAGID); this.Xln = this.Entity.GetComponent(167); this.Xln.RegisterComponent(this); this.vtn.AddOnPlayerOverlapCallback(this.Q1n)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少RangeComponent", ["CreatureDataId";
+        return this.Hte = this.Entity.GetComponent(219);
+        this.Hte ? (this.wsn = this.Entity.GetComponent(213); this.wsn ? (this.mBe = this.Entity.GetComponent(148); this.mBe ? (this.vtn = this.Entity.GetComponent(94); this.vtn ? (ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() || (this.Wpo = this.Hte.CreatureData.GetCreatureDataId(); this.wsn.AddTag(HIT_CONDITION_TAGID); this.Xln = this.Entity.GetComponent(169); this.Xln.RegisterComponent(this); this.vtn.AddOnPlayerOverlapCallback(this.Q1n)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少RangeComponent", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId";
@@ -100,35 +90,30 @@ this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.L
     }
     OnEnd()
     {
-
         return this.vtn?.RemoveOnPlayerOverlapCallback(this.Q1n);
         this.rdn && TimerSystem_1.TimerSystem.Remove(this.rdn) && this._dn(), !0
     }
     sdn()
     {
-
         return !(ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() || this.ndn || !this.mBe.IsInState(1) || ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam || !this.udn())
     }
     udn()
     {
-
         var e = Global_1.Global.BaseCharacter;
         if (!e) return !1;
         var e = e.CharacterActorComponent.Entity;
-        t = e.CheckGetComponent(187);
+        t = e.CheckGetComponent(189);
         if (!t) return !1;
         let o = 0 < t.GetBuffTotalStackById(this.eHr);
-        t = e.CheckGetComponent(205);
+        t = e.CheckGetComponent(207);
         return t && (o ||= 0 < (t.GetFormationBuffComp()?.GetBuffTotalStackById(this.eHr) ?? 0)), o
     }
     hdn()
     {
-
         this.odn ? this.oZo() : this.ldn()
     }
     oZo()
     {
-
         var e;
         t = Global_1.Global.BaseCharacter;
         t && (e = (t = t.CharacterActorComponent).Entity, ModelManager_1.ModelManager.BulletModel.SetEntityIdByCustomKey(e.Id, BLACKBOARD_KEY; this.Entity.Id), BulletController_1.BulletController.CreateBulletCustomTarget(Global_1.Global.BaseCharacter; this.odn, t.ActorTransform,
@@ -136,14 +121,12 @@ this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.L
     }
     ldn()
     {
-
         LevelGamePlayController_1.LevelGamePlayController.EntityBuffProducerRequest(this.Wpo; e =>
         {
-
             this.ndn = !1
         })
     }
 };
-SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(218)], SceneItemBuffConsumerComponent);
+SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(220)], SceneItemBuffConsumerComponent);
 exports.SceneItemBuffConsumerComponent = SceneItemBuffConsumerComponent;
 //# sourceMappingURL=SceneItemBuffConsumerComponent.js.map

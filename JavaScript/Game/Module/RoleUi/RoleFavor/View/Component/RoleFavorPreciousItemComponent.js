@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleFavorPreciousItemComponent = void 0;
@@ -12,10 +11,8 @@ GRAY_COLOR = "8F8F8FFF";
 NORMAL_COLOR = "FFFFFFFF";
 class RoleFavorPreciousItemComponent extends RoleFavorViewComponentBase_1.RoleFavorViewComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Muo = void 0;
         this.xbt = void 0;
@@ -25,12 +22,10 @@ class RoleFavorPreciousItemComponent extends RoleFavorViewComponentBase_1.RoleFa
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UINiagara], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
     }
     OnBeforeDestroy()
     {
-
         this.Muo = void 0;
         this.xbt = void 0;
         this.fuo = void 0;
@@ -39,17 +34,14 @@ class RoleFavorPreciousItemComponent extends RoleFavorViewComponentBase_1.RoleFa
     }
     OnSetData(t)
     {
-
         4 !== t.FavorContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "不支持的好感度类型", ["favorTabType", t.FavorContentType]) : this.Muo = t.ConfigData
     }
     OnRefreshView()
     {
-
         this.Muo && (this.xbt = this.GetTexture(0); this.fuo = this.GetItem(2); this.puo = this.GetItem(3); this.vuo = this.GetItem(4); this.SetTextureByPath(this.Muo.Pic; this.xbt))
     }
     SetLockState(t)
     {
-
         t ? this.xbt.SetColor(UE.Color.FromHex(GRAY_COLOR)) : this.xbt.SetColor(UE.Color.FromHex(NORMAL_COLOR));
         this.xbt.SetUIActive(!t);
         this.fuo.SetUIActive(!1);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NetworkDetectionPingMgr = void 0;
@@ -9,15 +8,12 @@ const puerts_1 = require("puerts");
 UE = require("ue");
 class NetworkDetectionPingMgr
 {
-
     static async BatchPing(e, r, s)
     {
-
         var i = [];
         for (let t = 0; t < s;
             ++t)
         {
-
             var a = await this.Zic(e, r);
             i.push(a)
         }
@@ -25,16 +21,12 @@ class NetworkDetectionPingMgr
     }
     static async Zic(r, a)
     {
-
         return new Promise((s, t) =>
         {
-
             const i = (t, e, r) =>
             {
-
                 s(
                 {
-
                     IpAddress: t,
                     Time: e,
                     ResponseState: r
@@ -46,9 +38,7 @@ class NetworkDetectionPingMgr
     }
     static erc(s)
     {
-
         var i = {
-
             Min: 0,
             Max: 0,
             Avg: 0,
@@ -56,7 +46,6 @@ class NetworkDetectionPingMgr
         };
         if (!(s.length <= 0))
         {
-
             let t = 0;
             e = 0;
             r = 0;

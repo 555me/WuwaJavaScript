@@ -2,13 +2,11 @@
 var ENetworkType, ETsCompileShaderBatchMode;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ETsCompileShaderBatchMode = exports.ENetworkType = void 0,
     function (e)
     {
-
         e[e.Unknown = 0] = "Unknown";
         e[e.None = 1] = "None";
         e[e.AirplaneMode = 2] = "AirplaneMode";
@@ -20,7 +18,6 @@ exports.ETsCompileShaderBatchMode = exports.ENetworkType = void 0,
     }(ENetworkType = exports.ENetworkType || (exports.ENetworkType = {})),
     function (e)
     {
-
         e[e.Background = 0] = "Background";
         e[e.Fast = 1] = "Fast";
         e[e.Precompile = 2] = "Precompile"

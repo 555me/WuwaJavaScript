@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BuffItem = void 0;
@@ -19,10 +18,8 @@ BUFF = "1";
 DEBUFF = "2";
 class BuffItem extends BuffItemBase_1.BuffItemBase
 {
-
     constructor(t)
     {
-
         super();
         this.Hnt = void 0;
         this.Ust = void 0;
@@ -50,12 +47,10 @@ class BuffItem extends BuffItemBase_1.BuffItemBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [3, UE.UIText], [2, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UISprite], [10, UE.UITexture], [12, UE.UISprite], [11, UE.UISprite], [13, UE.UIItem], [14, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Ust = this.GetTexture(1);
         this.gKl = this.GetTexture(10);
         this.Ast = this.GetText(3);
@@ -71,7 +66,6 @@ class BuffItem extends BuffItemBase_1.BuffItemBase
     }
     Activate(t, i; s = !1; h = 0)
     {
-
         GlobalData_1.GlobalData.IsPlayInEditor && this.RootActor?.SetActorLabel("buffItem_" + t.Id);
         this.bst = i;
         var e = t.Parameters.length;
@@ -85,7 +79,6 @@ class BuffItem extends BuffItemBase_1.BuffItemBase
     }
     ActivateExceedTip()
     {
-
         this.Ust.SetUIActive(!1);
         this.gKl.SetUIActive(!1);
         this.Ast.SetText("");
@@ -95,56 +88,45 @@ class BuffItem extends BuffItemBase_1.BuffItemBase
     }
     Ost(t, i, s)
     {
-
         var h;
         this.xst === t && this.fKl === i && this.v4u === s || (this.xst = t; this.fKl = i; this.v4u = s; h = 3 === i || 4 === i; this.Vgd = 2 === i || 4 === i; this.Ngd.SetUIActive(h); this.Ust.SetUIActive(!1); this.gKl.SetUIActive(!1); 1 === i ? (this.i0o.SetUIActive(!1); this.Pst.SetUIActive(!1); this.C4u.SetUIActive(!1); this.g4u.SetUIActive(!1); this.SetTextureByPath(t; this.gKl, void 0; t =>
         {
-
             t && this.gKl?.SetUIActive(!0)
         })) : (i = h; this.i0o.SetUIActive(!s && !i); this.Pst.SetUIActive(!s); this.C4u.SetUIActive(s && !i); this.g4u.SetUIActive(s); this.SetTextureByPath(t; this.Ust, void 0; t =>
         {
-
             t && this.Ust?.SetUIActive(!0)
         }); this.p4u = s ? this.g4u : this.Pst; this.Bst = -1))
     }
     SetNum(t)
     {
-
         t !== this.wst && (t > this.wst && 0 < this.wst && this.bnt(5), (this.wst = t) <= 1 ? this.Ast.SetText("") : this.Ast.SetText(t.toString()))
     }
     Fst(t)
     {
-
         t !== this.Bst && (this.Bst = t; this.p4u?.SetFillAmount(t); this.Hst(t <= FADE_ANIM_PERCENT))
     }
     Hst(t)
     {
-
         this.Nst !== t && ((this.Nst = t) ? this.bnt(7) : (this.Gnt(7); this.GetItem(0)?.SetAlpha(1)))
     }
     Vst(t)
     {
-
         t ? this.p4u?.SetColor(UE.Color.FromHex(t)) : (this.qst || (this.qst = UE.Color.FromHex("FFFFFF7F")); this.p4u?.SetColor(this.qst))
     }
     yga(t)
     {
-
         t !== this.Ega && ((this.Ega = t) ? this.Ust.SetColor(UE.Color.FromHex(t)) : this.Ust.SetColor(ColorUtils_1.ColorUtils.ColorWhile))
     }
     Tick(t)
     {
-
         this.bst && (0 < this.bst.Duration && !this.Vgd && this.Fst(this.bst.GetRemainDuration() / this.bst.Duration); this.SetNum(this.bst.StackCount))
     }
     TickHiding(t)
     {
-
         return this.Gst > Time_1.Time.Now || (this.Gnt(6); this.SetUiActive(!1), !1)
     }
     Deactivate()
     {
-
         this.Gnt(5);
         this.RootItem?.SetUIItemScale(Vector_1.Vector.OneVector);
         this.Gnt(6);
@@ -153,7 +135,6 @@ class BuffItem extends BuffItemBase_1.BuffItemBase
     }
     DeactivateWithCloseAnim()
     {
-
         this.Gnt(5);
         this.RootItem?.SetUIItemScale(Vector_1.Vector.OneVector);
         this.Hst(!1);
@@ -162,22 +143,18 @@ class BuffItem extends BuffItemBase_1.BuffItemBase
     }
     PlayAddBuffAnim()
     {
-
         this.bnt(13)
     }
     OnBeforeHide()
     {
-
         this.Hst(!1)
     }
     DestroyOverride()
     {
-
         return this.RootActor && (this.Ega && this.Ust && (this.Ust.SetColor(ColorUtils_1.ColorUtils.ColorWhile); this.Ega = void 0), BattleUiControl_1.BattleUiControl.Pool.RecycleBuffItem(this.RootActor)), !0
     }
     Est(t)
     {
-
         var i = [];
         s = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
         h = s.Num();
@@ -187,14 +164,12 @@ class BuffItem extends BuffItemBase_1.BuffItemBase
     }
     bnt(t)
     {
-
         t = this.Hnt?.get(t);
         if (t)
             for (const i of t) i.Play()
     }
     Gnt(t)
     {
-
         t = this.Hnt?.get(t);
         if (t)
             for (const i of t) i.Stop()

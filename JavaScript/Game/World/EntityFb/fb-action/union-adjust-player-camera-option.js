@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAdjustPlayerCameraOption = exports.unionToUnionAdjustPlayerCameraOption = exports.UnionAdjustPlayerCameraOption = void 0;
@@ -15,10 +14,8 @@ var UnionAdjustPlayerCameraOption;
 
 function unionToUnionAdjustPlayerCameraOption(a, e)
 {
-
     switch (UnionAdjustPlayerCameraOption[a])
     {
-
         case "NONE":
             return;
         case "AdjustAxisLockCamera":
@@ -40,10 +37,8 @@ function unionToUnionAdjustPlayerCameraOption(a, e)
 
 function unionListToUnionAdjustPlayerCameraOption(a, e, r)
 {
-
     switch (UnionAdjustPlayerCameraOption[a])
     {
-
         case "NONE":
             return;
         case "AdjustAxisLockCamera":
@@ -63,7 +58,6 @@ function unionListToUnionAdjustPlayerCameraOption(a, e, r)
     }
 }! function (a)
 {
-
     a[a.NONE = 0] = "NONE";
     a[a.AdjustAxisLockCamera = 1] = "AdjustAxisLockCamera";
     a[a.AdjustBasicCamera = 2] = "AdjustBasicCamera";

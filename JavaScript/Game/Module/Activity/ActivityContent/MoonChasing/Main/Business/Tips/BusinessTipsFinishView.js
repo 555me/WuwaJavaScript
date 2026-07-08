@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BusinessTipsFinishView = void 0;
@@ -26,10 +25,8 @@ MoonChasingPopularityUpData_1 = require("../Model/MoonChasingPopularityUpData");
 TWEEN_TIME = 1;
 class RewardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(i)
     {
-
         super();
         this.ItemId = i;
         this.psa = 0;
@@ -40,22 +37,18 @@ class RewardItem extends UiPanelBase_1.UiPanelBase
         this.$pt = void 0;
         this.Msa = i =>
         {
-
             this.GetText(1)?.SetText(i.toString())
         };
         this.oDa = () =>
         {
-
             this.KillExpTweener(), AudioSystem_1.AudioSystem.PostEvent("play_ui_figure_up_2");
             this.$pt.PlaySequenceAsync("Add", new CustomPromise_1.CustomPromise).finally(() =>
             {
-
                 this.IsDestroyOrDestroying || (this.ExpTweener = UE.LTweenBPLibrary.IntTo(GlobalData_1.GlobalData.World; this.CurrentValueDelegate; this.rDa; this.qte, TWEEN_TIME); this.ExpTweener.OnCompleteCallBack.Bind(this.Esa))
             })
         };
         this.Esa = () =>
         {
-
             this.KillExpTweener();
             this.GetText(3)?.SetUIActive(!0);
             this.GetText(2)?.SetUIActive(!1);
@@ -64,17 +57,14 @@ class RewardItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await this.SetItemIconAsync(this.GetTexture(0); this.ItemId)
     }
     OnStart()
     {
-
         this.GetText(1)?.SetUIActive(!0);
         this.GetText(2)?.SetUIActive(!1);
         this.GetText(3)?.SetUIActive(!1);
@@ -83,42 +73,35 @@ class RewardItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.KillExpTweener(), (0, puerts_1.releaseManualReleaseDelegate)(this.Msa);
         this.CurrentValueDelegate = void 0;
         this.$pt?.Clear()
     }
     KillExpTweener()
     {
-
         this.ExpTweener && (this.ExpTweener.Kill(); this.ExpTweener = void 0)
     }
     ysa()
     {
-
         this.GetText(1)?.SetText(this.psa.toString());
         this.GetText(3)?.SetText(this.qte.toString())
     }
     async ShowAddValue()
     {
-
         this.GetText(2)?.SetUIActive(!0);
         this.GetText(2)?.SetText("+" + this.rDa), await this.kCa()
     }
     async kCa()
     {
-
         await this.$pt.PlaySequenceAsync("Addition01", new CustomPromise_1.CustomPromise);
         this.IsDestroyOrDestroying || (this.qte === this.rDa ? (this.ExpTweener = UE.LTweenBPLibrary.IntTo(GlobalData_1.GlobalData.World; this.CurrentValueDelegate; this.psa; this.qte, TWEEN_TIME); this.ExpTweener.OnCompleteCallBack.Bind(this.Esa)) : (this.ExpTweener = UE.LTweenBPLibrary.IntTo(GlobalData_1.GlobalData.World; this.CurrentValueDelegate; this.psa; this.rDa, TWEEN_TIME); this.ExpTweener.OnCompleteCallBack.Bind(this.oDa)))
     }
     Tsa(i)
     {
-
         this.GetItem(4)?.SetUIActive(i), i && (i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData(); this.GetText(5)?.SetText(i.Ratio + "%"))
     }
     UpdateItem(i, e, t)
     {
-
         this.qte = i;
         this.rDa = e;
         this.ysa();
@@ -127,10 +110,8 @@ class RewardItem extends UiPanelBase_1.UiPanelBase
 }
 class BusinessTipsFinishView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CharacterListModule = void 0;
         this.FirstReward = void 0;
@@ -140,7 +121,6 @@ class BusinessTipsFinishView extends UiViewBase_1.UiViewBase
         this.dke = () => new CharacterItemWithLine_1.CharacterItemWithLine;
         this.Mke = () =>
         {
-
             var i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData();
             e = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue();
             t = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPlayerRoleId();
@@ -150,20 +130,17 @@ class BusinessTipsFinishView extends UiViewBase_1.UiViewBase
         };
         this.Bwa = (i, e) =>
         {
-
             "New01" === e && ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData().IsBest && AudioSystem_1.AudioSystem.PostEvent("play_ui_zhuiyuejie_positive")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem], [5, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.Mke]]
     }
     async U3e()
     {
-
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(7));
         var i = ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId();
         e = ConfigManager_1.ConfigManager.BusinessConfig.GetWishItemId();
@@ -171,13 +148,11 @@ this.Mke]]
     }
     Qpa()
     {
-
         var i;
         ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData().EvaluationLevel < BusinessDefine_1.SPECIAL_LEVEL && ((i = new UiViewData_1.UiViewData).StartSequenceName = "Start01"; this.UiViewSequence?.SetSequenceName(i))
     }
     async OnBeforeStartAsync()
     {
-
         this.RootActor?.OnSequencePlayEvent.Bind(this.Bwa);
         this.Qpa();
         this.GetButton(6)?.RootUIComp.SetUIActive(!1);
@@ -193,15 +168,12 @@ this.U3e()]), ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData
     }
     OnAfterPlayStartSequence()
     {
-
         AudioSystem_1.AudioSystem.PostEvent("play_ui_figure_up_end");
         this.FirstReward?.ShowAddValue();
         this.SecondReward?.ShowAddValue().finally(() =>
         {
-
             this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 this.TDe = void 0;
                 this.GetButton(6)?.RootUIComp.SetUIActive(!0);
                 this.UiViewSequence?.PlaySequencePurely("AtnStart")
@@ -210,13 +182,11 @@ this.U3e()]), ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData
     }
     OnBeforeDestroy()
     {
-
         this.RootActor?.OnSequencePlayEvent.Unbind();
         this.GAn()
     }
     GAn()
     {
-
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
 }

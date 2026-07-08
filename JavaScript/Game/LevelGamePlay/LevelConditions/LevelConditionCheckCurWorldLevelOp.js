@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckCurWorldLevelOp = void 0;
@@ -9,10 +8,8 @@ const ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckCurWorldLevelOp extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, r)
     {
-
         if (!e.LimitParams) return !1;
         var a = e.LimitParams.get("Level");
         if (!a) return !1;
@@ -21,7 +18,6 @@ class LevelConditionCheckCurWorldLevelOp extends LevelGeneralBase_1.LevelConditi
         if (!n) return !1;
         switch (e.LimitParams.get("Op"))
         {
-
             case "Eq":
                 return n === t;
             case "Ne":

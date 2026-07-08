@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Spring25InfoView = void 0;
@@ -25,10 +24,8 @@ ActivitySpring25Controller_1 = require("../Controller/ActivitySpring25Controller
 Spring25Define_1 = require("../Spring25Define");
 class Spring25InfoView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.AZs = void 0;
@@ -39,29 +36,24 @@ class Spring25InfoView extends UiViewBase_1.UiViewBase
         this.tkl = () => new ProgressItem;
         this.ikl = () =>
         {
-
             this.CloseMe()
         };
         this.rkl = () =>
         {
-
             ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleOpenSkinPreview()
         };
         this.okl = () =>
         {
-
             ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleRequestRewardSkin()
         };
         this.nkl = () =>
         {
-
             var e = ModelManager_1.ModelManager.Spring25Model.BuildInfoViewData();
             this.OpenParam = e;
             this.rFl(e.ContentList)
         };
         this.akl = () =>
         {
-
             var e = ModelManager_1.ModelManager.Spring25Model.BuildInfoViewData();
             this.OpenParam = e;
             this.oFl(e.BottomState)
@@ -69,7 +61,6 @@ class Spring25InfoView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIText], [5, UE.UIText], [6, UE.UIHorizontalLayout], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.rkl], [8;
@@ -77,7 +68,6 @@ this.okl]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.ikl);
         this.AZs = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.ekl);
@@ -87,22 +77,18 @@ this.okl]]
     }
     OnStart()
     {
-
         this.skl()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.Spring25DrawRewardDone; this.nkl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.Spring25SkinRewardDone; this.akl)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.Spring25DrawRewardDone; this.nkl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.Spring25SkinRewardDone; this.akl)
     }
     skl()
     {
-
         var e = this.OpenParam;
         this.lqe.SetTitleByTextIdAndArgNew(e.TitleTextId);
         this.GetText(4)?.SetText(e.CurrentNum), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), e.TotalNumTextId, e.TotalNumTextArg);
@@ -112,7 +98,6 @@ this.okl]]
     }
     oFl(e)
     {
-
         this.GetButton(8).RootUIComp.SetUIActive(1 === e || 2 === e);
         this.GetItem(10)?.SetUIActive(e <= 1);
         this.GetItem(11)?.SetUIActive(e <= 1);
@@ -121,13 +106,11 @@ this.okl]]
     }
     async rFl(e)
     {
-
         await this.AZs.RefreshByDataAsync(e);
         this.iFl.Play("Start")
     }
     async nFl(e)
     {
-
         await this.ZGl.RefreshByDataAsync(e), await TimerSystem_1.GameplayTimerSystem.Wait(Spring25Define_1.PROGRESS_BLINK_WAITING_TIME);
         for (var [t, i] of e.entries()) i.IsBlink && this.ZGl.GetLayoutItemByIndex(t)?.PlayBlinkAsync()
     }
@@ -135,10 +118,8 @@ this.okl]]
 exports.Spring25InfoView = Spring25InfoView;
 class ContentItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eZs = void 0;
         this.JPt = void 0;
@@ -146,19 +127,16 @@ class ContentItem extends GridProxyAbstract_1.GridProxyAbstract
         this.fva = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.p9a = () =>
         {
-
             var e = this.eZs?.TaskId;
             void 0 !== e && ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.RequestSpringSignDrawRewardRequest(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.GetItem(0)?.SetUIActive(!1);
         this.JPt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.fva);
         this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(1));
@@ -166,7 +144,6 @@ class ContentItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(e, t, i)
     {
-
         this.eZs = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.NameTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.SubtitleTextId, ...e.SubtitleTextArgs);
         this.JPt.RefreshByData(e.ItemList);
         var r = this.GetText(2);
@@ -177,33 +154,27 @@ class ContentItem extends GridProxyAbstract_1.GridProxyAbstract
 }
 class ProgressItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ujr = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.ujr = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem())
     }
     Refresh(e, t, i)
     {
-
         this.GetTexture(0)?.SetUIActive(!e.IsLight);
         this.GetTexture(1)?.SetUIActive(e.IsLight)
     }
     async PlayBlinkAsync()
     {
-
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Spring25FirstDoneTaskIndex; this.GridIndex), await this.ujr.LitePlayAsync("Add")
     }
 }

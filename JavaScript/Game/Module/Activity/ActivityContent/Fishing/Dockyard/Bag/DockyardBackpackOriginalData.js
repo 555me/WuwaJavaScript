@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DockyardBackpackOriginalData = void 0;
@@ -16,10 +15,8 @@ DockyardItemBlockOriginalData_1 = require("../Base/DockyardItemBlockOriginalData
 DockyardPanelUtil_1 = require("../DockyardPanelUtil");
 class DockyardBackpackOriginalData
 {
-
     constructor()
     {
-
         this.dgt = new Map;
         this.PosDataDoublyList = [];
         this.QuicklySellDataId = 0;
@@ -27,15 +24,12 @@ class DockyardBackpackOriginalData
     }
     Z5_()
     {
-
         if (ModelManager_1.ModelManager.DockyardModel.IsPrintLog)
         {
-
             var e = new StringBuilder_1.StringBuilder;
             for (const t of this.dgt.values()) e.Append(t.IncId), e.Append(":"), e.Append(t.ItemId), e.Append(",");
             for (const r of this.PosDataDoublyList)
             {
-
                 e.Append("\n");
                 for (const a of r) e.Append(a.toString().padStart(4, " ")), e.Append(",")
             }
@@ -44,24 +38,20 @@ class DockyardBackpackOriginalData
     }
     RefreshPosData()
     {
-
         this.PosDataDoublyList.length = 0;
         var e = ModelManager_1.ModelManager.DockyardModel.FishingCabinShape;
         r = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShapeConfig(e);
         for (let t = 0; t < FishingDefine_1.BACKPACK_ROW_COUNT; t++)
         {
-
             this.PosDataDoublyList[t] = [];
             for (let e = 0; e < FishingDefine_1.BACKPACK_COL_COUNT; e++)
             {
-
                 var a = r.FillState[t].ArrayInt;
                 e >= a.length || 0 === a[e] ? this.PosDataDoublyList[t].push(-1) : this.PosDataDoublyList[t].push(0)
             }
         }
         for (const f of this.dgt.values())
         {
-
             var i, o;
             n = DockyardPanelUtil_1.DockyardPanelUtil.RotateOriginalPosData(f.PosDoublyList, f.Rotate);
             s = n.length;
@@ -74,34 +64,28 @@ class DockyardBackpackOriginalData
     }
     SetQuicklySellData(e, t)
     {
-
         this.QuicklySellDataId = e;
         this.QuicklySellRatio = t
     }
     SetBackpackDataListFromServer(e)
     {
-
         this.dgt.clear();
         for (const r of e)
         {
-
             var t = new DockyardItemBlockOriginalData_1.DockyardItemBlockOriginalData(r);
             this.dgt.set(r.b9n, t)
         }
     }
     GetBackpackItemList()
     {
-
         return Array.from(this.dgt.values())
     }
     GetBackpackItemData(e)
     {
-
         return this.dgt.get(e)
     }
     get BackpackUseSize()
     {
-
         let e = 0;
         for (const t of this.PosDataDoublyList)
             for (const r of t) 0 < r && e++;
@@ -109,7 +93,6 @@ class DockyardBackpackOriginalData
     }
     get BackpackSize()
     {
-
         let e = 0;
         for (const t of this.PosDataDoublyList)
             for (const r of t) - 1 < r && e++;
@@ -117,14 +100,12 @@ class DockyardBackpackOriginalData
     }
     GetItemCountByItemId(e)
     {
-
         let t = 0;
         for (const r of this.dgt.values()) r.ItemId === e && t++;
         return t
     }
     GetItemListByItemId(e)
     {
-
         var t = [];
         for (const r of this.dgt.values()) r.ItemId === e && t.push(r);
         return t

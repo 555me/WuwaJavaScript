@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelRangeDebugDrawController = void 0;
@@ -33,28 +32,23 @@ DRAW_IMPACT_LENGTH = 50;
 RANGE_ENTITY_TEMPLATE_ID = 349e5;
 class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
 {
-
     static InitData()
     {
-
         var e;
         ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawDataMap || ((e = new Map).set(0; this.yFu(!0, 1, 0, 0)), e.set(1; this.yFu(!0, 0, 1, 0)), e.set(2; this.yFu(!0, 0, 0, 1)), e.set(3; this.yFu(!1, 1, 1, 0)), e.set(4; this.yFu(!0, 0, 1, 1)), e.set(5; this.yFu(!0, 1, 1, 1)); ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawDataMap = e; ModelManager_1.ModelManager.LevelRangeDebugDrawModel.QuestReferenceDataMap = new Map; ModelManager_1.ModelManager.LevelRangeDebugDrawModel.LevelPlayReferenceDataMap = new Map; ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawVolumeCache = new Queue_1.Queue, ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawMode = 2 : ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawMode = 1)
     }
     static yFu(e, a, r, t)
     {
-
         var _ = new LevelRangeDebugDrawModel_1.LevelRangeDrawData;
         return _.Enable = e;
         _.LinearColor = new UE.LinearColor(a, r, t, 1), _
     }
     static SetDrawMode(e)
     {
-
         ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawMode = e
     }
     static SetDrawData(e, a, r, t, _)
     {
-
         e = ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawDataMap?.get(e);
         e && (r = new UE.LinearColor(r, t, _, 1); e.Enable = a; e.LinearColor = r)
     }
@@ -62,11 +56,9 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     {}
     static EFu(e, a, r)
     {
-
         let t = ModelManager_1.ModelManager.LevelRangeDebugDrawModel.QuestReferenceDataMap?.get(e);
         if (!t)
         {
-
             var _ = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e);
             if (!_) return;
             _ = _.Reference;
@@ -76,18 +68,15 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
         for (const l of t.PbDataIds) r.add(l);
         for (const i of t.LevelPlayIds)
         {
-
             var o = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(i);
             o && !a.has(o) && (a.add(o); this.MFu(o.Id, a, r))
         }
     }
     static MFu(e, a, r)
     {
-
         let t = ModelManager_1.ModelManager.LevelRangeDebugDrawModel.LevelPlayReferenceDataMap?.get(e);
         if (!t)
         {
-
             var _ = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e);
             if (!_) return;
             _ = _.Reference;
@@ -97,18 +86,15 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
         for (const l of t.PbDataIds) r.add(l);
         for (const e of t.LevelPlayIds)
         {
-
             var o = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(e);
             o && !a.has(o) && (a.add(o); this.MFu(o.Id, a, r))
         }
     }
     static bFu(e)
     {
-
         var a = new LevelRangeDebugDrawModel_1.LevelRangeTreeReferenceData;
         for (const _ of e)
         {
-
             var r = _.split("_");
             t = r[0];
             r = r[2];
@@ -118,18 +104,15 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static IFu(e, a, r, t)
     {
-
         var _ = e.GetRangeType();
         if ("Volume" === _)
         {
-
             var o = e.GetRangeActor();
             o && t.set(o, a)
         }
         else if ("ActorRefVolume" === _)
         {
-
-            o = e.Entity.GetComponent(176)?.GetRefVolumes();
+            o = e.Entity.GetComponent(178)?.GetRefVolumes();
             if (o)
                 for (const l of o) t.set(l, a)
         }
@@ -137,15 +120,12 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static TFu(e, a)
     {
-
         var r = e.GetShapeConfig();
         if (e && r)
         {
-
             var t = r.Type;
             switch (t)
             {
-
                 case "Box":
                 case "Sphere":
                 case "HollowSphere":
@@ -174,12 +154,10 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static RFu(e, a)
     {
-
         e instanceof UE.BoxComponent ? UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, e.D_K2_GetComponentLocation(), new UE.VectorDouble(e.BoxExtent), a.LinearColor, e.K2_GetComponentRotation(), DRAW_DURATION) : e instanceof UE.SphereComponent && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.D_K2_GetComponentLocation(), e.SphereRadius, void 0, a.LinearColor, DRAW_DURATION)
     }
     static wFu(e, a, r, t, _)
     {
-
         var a = a / 2;
         o = e.D_K2_GetComponentLocation();
         e = e.D_GetUpVector().op_Multiply(a);
@@ -189,7 +167,6 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static LFu(e, a, r, t)
     {
-
         var _ = Math.sqrt(a * a + r * r);
         r = Math.atan(r / a);
         o = e.D_GetUpVector();
@@ -197,12 +174,10 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static SFu()
     {
-
         var a = ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawVolumeCache;
         if (a && !a.Empty)
             for (let e = 0; e < DRAW_VOLUME_MAX; e++)
             {
-
                 var r = a.Pop();
                 if (!r) break;
                 r.Actor?.IsValid() && r.DrawData && this.AFu(r.Actor, r.DrawData)
@@ -210,25 +185,20 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static AFu(e, a)
     {
-
         if (a.LinearColor && e instanceof UE.Brush)
         {
-
             e = e.GetComponentByClass(UE.BrushComponent.StaticClass());
             if (e?.IsValid() && e.K2_IsCollisionEnabled())
             {
-
                 var r = (0, puerts_1.$ref)(UE.NewArray(UE.Vector));
                 t = (e.GetBrushPolysVertices(r), (0, puerts_1.$unref)(r));
                 _ = t.Num();
                 if (!(_ <= 0))
                 {
-
                     var o = e.D_K2_GetComponentToWorld();
                     l = new UE.VectorDouble(0, 0, 0);
                     for (let e = 0; e < _; e++)
                     {
-
                         var i;
                         s = t.Get(e);
                         l.IsNearlyZero(.001) && l.Set(s.X, s.Y, s.Z), s.IsNearlyZero(.001) ? l.Set(0, 0, 0) : (i = t.Get((e + 1) % _), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, o.TransformPosition(UE.KismetMathLibrary.Conv_VectorToVectorDouble(s)), i.IsNearlyZero(.001) ? o.TransformPosition(l) : o.TransformPosition(UE.KismetMathLibrary.Conv_VectorToVectorDouble(i)), a.LinearColor, DRAW_DURATION))
@@ -239,11 +209,7 @@ class LevelRangeDebugDrawController extends ControllerBase_1.ControllerBase
     }
 }(exports.LevelRangeDebugDrawController = LevelRangeDebugDrawController).DebugDrawComponentHit = (e, a, r, t, _) =>
 {
-
     var o;
-    e && a && r && t && (a = _.ImpactPoint; r = _.ImpactNormal; o = t.GetSafeNormal(MathUtils_1.MathUtils.KindaSmallNumber); t = t.Size(), UE.KismetSystemLibrary.DrawDebugSphere(e, a, DRAW_SPHERE_RADIUS, DRAW_SEGMENTS, ColorUtils_1.ColorUtils.LinearYellow, DRAW_HIT_DURATION), UE.KismetSystemLibrary.DrawDebugArrow(e, a, a.op_Addition(r.op_Multiply(DRAW_IMPACT_LENGTH)), DRAW_ARROW_SIZE, ColorUtils_1.ColorUtils.LinearGreen, DRAW_HIT_DURATION, DRAW_THICKNESS), 0 < t && (UE.KismetSystemLibrary.DrawDebugArrow(e, a, a.op_Addition(o.op_Multiply(MathUtils_1.MathUtils.Clamp(t, DRAW_IMPULSE_LENGTH_MIN, DRAW_IMPULSE_LENGTH_MAX))), DRAW_ARROW_SIZE, ColorUtils_1.ColorUtils.LinearRed, DRAW_HIT_DURATION, DRAW_THICKNESS), UE.KismetSystemLibrary.DrawDebugString(e, a.op_Addition(new UE.Vector(0, 0, DRAW_IMPULSE_OFFSET)), `Impulse: ${
-
-t
-}f N`, void 0, ColorUtils_1.ColorUtils.LinearRed, DRAW_HIT_DURATION)), _.PhysMaterial?.IsValid() && UE.KismetSystemLibrary.DrawDebugString(e, a.op_Addition(new UE.Vector(0, 0, DRAW_PHYS_OFFSET)), "Material: " + _.PhysMaterial.GetName(), void 0, ColorUtils_1.ColorUtils.LinearWhite, DRAW_HIT_DURATION), .1 < _.PenetrationDepth) && UE.KismetSystemLibrary.DrawDebugLine(e, a, a.op_Subtraction(_.TraceEnd.op_Subtraction(_.TraceStart).GetSafeNormal(MathUtils_1.MathUtils.KindaSmallNumber).op_Multiply(_.PenetrationDepth)), ColorUtils_1.ColorUtils.LinearBlue, DRAW_HIT_DURATION, DRAW_THICKNESS)
+    e && a && r && t && (a = _.ImpactPoint; r = _.ImpactNormal; o = t.GetSafeNormal(MathUtils_1.MathUtils.KindaSmallNumber); t = t.Size(), UE.KismetSystemLibrary.DrawDebugSphere(e, a, DRAW_SPHERE_RADIUS, DRAW_SEGMENTS, ColorUtils_1.ColorUtils.LinearYellow, DRAW_HIT_DURATION), UE.KismetSystemLibrary.DrawDebugArrow(e, a, a.op_Addition(r.op_Multiply(DRAW_IMPACT_LENGTH)), DRAW_ARROW_SIZE, ColorUtils_1.ColorUtils.LinearGreen, DRAW_HIT_DURATION, DRAW_THICKNESS), 0 < t && (UE.KismetSystemLibrary.DrawDebugArrow(e, a, a.op_Addition(o.op_Multiply(MathUtils_1.MathUtils.Clamp(t, DRAW_IMPULSE_LENGTH_MIN, DRAW_IMPULSE_LENGTH_MAX))), DRAW_ARROW_SIZE, ColorUtils_1.ColorUtils.LinearRed, DRAW_HIT_DURATION, DRAW_THICKNESS), UE.KismetSystemLibrary.DrawDebugString(e, a.op_Addition(new UE.Vector(0, 0, DRAW_IMPULSE_OFFSET)), `Impulse: ${t}f N`, void 0, ColorUtils_1.ColorUtils.LinearRed, DRAW_HIT_DURATION)), _.PhysMaterial?.IsValid() && UE.KismetSystemLibrary.DrawDebugString(e, a.op_Addition(new UE.Vector(0, 0, DRAW_PHYS_OFFSET)), "Material: " + _.PhysMaterial.GetName(), void 0, ColorUtils_1.ColorUtils.LinearWhite, DRAW_HIT_DURATION), .1 < _.PenetrationDepth) && UE.KismetSystemLibrary.DrawDebugLine(e, a, a.op_Subtraction(_.TraceEnd.op_Subtraction(_.TraceStart).GetSafeNormal(MathUtils_1.MathUtils.KindaSmallNumber).op_Multiply(_.PenetrationDepth)), ColorUtils_1.ColorUtils.LinearBlue, DRAW_HIT_DURATION, DRAW_THICKNESS)
 };
 //# sourceMappingURL=LevelRangeDebugDrawController.js.map

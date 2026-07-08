@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneTeamItem = void 0;
 const ModelManager_1 = require("../../Manager/ModelManager");
 class SceneTeamItem
 {
-
     constructor()
     {
-
         this.jpo = !1;
         this.zZa = !1;
         this.Opo = 0;
@@ -23,7 +20,6 @@ class SceneTeamItem
     }
     static Create(t, e, r, s)
     {
-
         var i = new SceneTeamItem;
         return i.Opo = t;
         i.jpo = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
@@ -33,57 +29,46 @@ class SceneTeamItem
     }
     Reset()
     {
-
         this.Wpo = 0;
         this.Kpo = void 0
     }
     GetGroupType()
     {
-
         return this.Opo
     }
     GetPlayerId()
     {
-
         return this.j8
     }
     IsMyRole()
     {
-
         return this.jpo
     }
     IsAutoRole()
     {
-
         return this.zZa
     }
     IsControl()
     {
-
         var t;
         return this.jpo ? !(!(t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || !this.EntityHandle) && t.Id === this.EntityHandle.Id : this.Qpo
     }
     get GetConfigId()
     {
-
         return this.Mne
     }
     GetCreatureDataId()
     {
-
         return this.Wpo
     }
     UpdateEntityHandle()
     {
-
         this.Kpo = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Wpo)
     }
     get EntityHandle()
     {
-
         if (!this.Kpo || !this.Kpo.Valid)
         {
-
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Wpo);
             if (!t || !t.Valid) return;
             this.Kpo = t
@@ -92,25 +77,21 @@ class SceneTeamItem
     }
     IsDead()
     {
-
         var t = this.EntityHandle?.Entity;
         return !t || !(t = t.GetComponent(17)) || t.IsDead()
     }
     CanGoBattle()
     {
-
         var t;
         e = this.EntityHandle?.Entity;
-        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(220)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
+        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(222)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
     }
     CanControl(t = !1)
     {
-
         var e = this.EntityHandle?.Entity;
         if (!e) return !1;
         if (!t)
         {
-
             t = e.GetComponent(17);
             if (!t || t.IsDead()) return !1
         }
@@ -118,7 +99,6 @@ class SceneTeamItem
     }
     SetRemoteIsControl(t)
     {
-
         this.Qpo = t
     }
 }

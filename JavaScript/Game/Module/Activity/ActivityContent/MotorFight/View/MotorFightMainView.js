@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightMainView = void 0;
@@ -16,10 +15,8 @@ ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 MotorFightLevelListPanel_1 = require("./Item/MotorFightLevelListPanel");
 class MotorFightMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mcg = void 0;
         this.ScrollView = void 0;
@@ -31,38 +28,31 @@ class MotorFightMainView extends UiViewBase_1.UiViewBase
         this.aMg = () => new MotorFightLevelListPanel_1.MotorFightLevelListPanel;
         this.AMo = () =>
         {
-
             this.CloseMe()
         };
         this.QEu = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightHandBookView"; this.mcg)
         };
         this.Lcg = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightTalentTreeView"; this.mcg)
         };
         this.wcg = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightRankView"; this.mcg)
         };
         this.g6e = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightRewardView"; this.mcg)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [6, UE.UIItem], [5, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UIItem], [9, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.IsNeedShowMotorFightMainView = !1, await ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestLastSavedLevelData();
         this.mcg = this.OpenParam;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
@@ -72,7 +62,6 @@ class MotorFightMainView extends UiViewBase_1.UiViewBase
         await this.ScrollView.RefreshByDataAsync(t, !0);
         let i = t.findIndex(t =>
         {
-
             for (const i of t)
                 if (!i.IsFinished) return !0;
             return !1
@@ -80,7 +69,6 @@ class MotorFightMainView extends UiViewBase_1.UiViewBase
         i = -1 === i ? t.length - 1 : i;
         this.ScrollView.LateScrollTo(this.ScrollView.GetItemByIndex(i), () =>
         {
-
             var t = this.ScrollView?.GetScrollItemByIndex(i);
             t && (t = t.GetLevelNavigationItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0)
         });
@@ -95,7 +83,6 @@ class MotorFightMainView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         var t = this.mcg.GetLevelTreeList();
         this.ScrollView?.RefreshByData(t);
         this.iPu?.SetRedDotVisible(this.mcg.IsHandBookHasRedDot());
@@ -110,7 +97,6 @@ class MotorFightMainView extends UiViewBase_1.UiViewBase
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         return "sword_first" === t[0] && (t = (this.ScrollView?.GetGenericLayout()?.GetLayoutItemByIndex(0))?.GuideGetLevelItem(0)) ? [t, t] : void 0
     }
 }

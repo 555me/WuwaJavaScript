@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStateChangeSlot extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ComponentName = void 0;
         this.SwitchToSlotName = void 0;
@@ -21,19 +18,16 @@ class TsAnimNotifyStateChangeSlot extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(t, e, s)
     {
-
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(239))?.SetSubMeshAttach(this.ComponentName; this.SwitchToSlotName; this.SlotTransform), !0)
+        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(241))?.SetSubMeshAttach(this.ComponentName; this.SwitchToSlotName; this.SlotTransform), !0)
     }
     K2_NotifyEnd(t, e)
     {
-
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(239))?.ResetSubMeshAttach(this.ComponentName), !0)
+        return t instanceof TsBaseCharacter_1.default && ((t.GetEntityNoBlueprint()?.GetComponent(241))?.ResetSubMeshAttach(this.ComponentName), !0)
     }
     GetNotifyName()
     {
-
         return "切换组件到指定插槽"
     }
 }

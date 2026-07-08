@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionHideGroupConfigHelper = void 0;
@@ -11,13 +10,10 @@ FbHideWorldEntityAndLevelPlayGroup_1 = require("./FbHideWorldEntityAndLevelPlayG
 FbHideWorldMonsterAndMonsterTreasureGroup_1 = require("./FbHideWorldMonsterAndMonsterTreasureGroup");
 class UnionHideGroupConfigHelper
 {
-
     static GetUnionHideGroupConfigObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionHideGroupConfig.HideSpecifyEntityGroup:
                 return new fb_action_1.HideSpecifyEntityGroup;
             case fb_action_1.UnionHideGroupConfig.HideWorldEntityAndLevelPlayGroup:
@@ -30,10 +26,8 @@ class UnionHideGroupConfigHelper
     }
     static ReadUnionHideGroupConfig(e, r)
     {
-
         if (void 0 !== r) switch (e)
         {
-
             case fb_action_1.UnionHideGroupConfig.HideSpecifyEntityGroup:
                 return FbHideSpecifyEntityGroup_1.FbHideSpecifyEntityGroup.Create(r);
             case fb_action_1.UnionHideGroupConfig.HideWorldEntityAndLevelPlayGroup:

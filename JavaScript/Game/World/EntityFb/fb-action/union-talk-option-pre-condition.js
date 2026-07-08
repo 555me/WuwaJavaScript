@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTalkOptionPreCondition = exports.unionToUnionTalkOptionPreCondition = exports.UnionTalkOptionPreCondition = void 0;
@@ -11,10 +10,8 @@ var UnionTalkOptionPreCondition;
 
 function unionToUnionTalkOptionPreCondition(n, o)
 {
-
     switch (UnionTalkOptionPreCondition[n])
     {
-
         case "NONE":
             return;
         case "TalkOptionCondition":
@@ -28,10 +25,8 @@ function unionToUnionTalkOptionPreCondition(n, o)
 
 function unionListToUnionTalkOptionPreCondition(n, o, i)
 {
-
     switch (UnionTalkOptionPreCondition[n])
     {
-
         case "NONE":
             return;
         case "TalkOptionCondition":
@@ -43,7 +38,6 @@ function unionListToUnionTalkOptionPreCondition(n, o, i)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.TalkOptionCondition = 1] = "TalkOptionCondition";
     n[n.TalkOptionPreOption = 2] = "TalkOptionPreOption"

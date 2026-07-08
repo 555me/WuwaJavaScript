@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PanoramicPointView = void 0;
@@ -24,10 +23,8 @@ CENTER_Y = 62.5;
 center = Vector2D_1.Vector2D.Create(0, CENTER_Y);
 class PanoramicPointView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.r8m = void 0;
         this.Qtt = void 0;
@@ -46,12 +43,10 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([2, UE.UIItem])
     }
     OnStart()
     {
-
         var t = UiLayer_1.UiLayer.UiRootItem;
         this.y$e = Math.min(TrackDefine_1.MAX_A, ((t?.GetWidth() ?? 0) - TrackDefine_1.MARGIN_A) / 2);
         this.I$e = Math.min(TrackDefine_1.MAX_B, ((t?.GetHeight() ?? 0) - TrackDefine_1.MARGIN_B) / 2);
@@ -68,11 +63,9 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-
         var t;
         Info_1.Info.IsInTouch() || (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, (t = this.GetItem(2)) && await this.Qtt?.CreateByActorAsync(t.GetOwner()); this.Qtt?.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: "锁定目标"
         }); this.Qtt?.Show())
     }
@@ -80,30 +73,26 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
     {}
     DestroySelf(t)
     {
-
         this.Hea?.StopCurrentSequence(), t && t()
     }
     Update()
     {
-
         var t;
         e = Global_1.Global.CharacterController;
         i = this.zLe.ToUeVector();
         s = UE.GameplayStatics.D_ProjectWorldToScreen(e, i; this.ScreenPositionRef);
-        i = (s || ((i = (t = ModelManager_1.ModelManager.CameraModel.CameraTransform).InverseTransformPositionNoScale(i)).X = -i.X; t = t.TransformPositionNoScale(i), UE.GameplayStatics.D_ProjectWorldToScreen(e, t; this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
+        i = (s || ((i = (t = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(i)).X = -i.X; t = t.TransformPositionNoScale(i), UE.GameplayStatics.D_ProjectWorldToScreen(e, t; this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
         this.ScreenPosition.Set(i.X, i.Y);
         this.ICt.Equals(this.ScreenPosition, 1) || (this.ICt.DeepCopy(this.ScreenPosition); e = ModelManager_1.ModelManager.BattleUiModel; this.ScreenPosition.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset).MultiplyEqual(this.A$e); this.TCt = this.ClampToEllipse(this.ScreenPosition, s); t = this.ScreenPosition.AdditionEqual(center); this.RootItem.SetAnchorOffset(t.ToUeVector2D()); this.TCt ? (this.RootItem.bIsUIActive || this.RootItem.SetUIActive(!0); this.r8m.SetUIActive(!1)) : (ControllerHolder_1.ControllerHolder.PanoramicController.CheckDisablePanoramic() ? this.RootItem.bIsUIActive && this.RootItem.SetUIActive(!1) : this.RootItem.bIsUIActive || this.RootItem.SetUIActive(!0); this.cie.Reset(); this.cie.Yaw = Math.atan2(this.ScreenPosition.Y; this.ScreenPosition.X) * TrackDefine_1.RAD_2_DEG; this.r8m.SetUIRelativeRotation(this.cie.ToUeRotator()); this.r8m.SetUIActive(!0)))
     }
     SetTargetPos(t)
     {
-
         this.zLe.X = t?.X ?? 0;
         this.zLe.Y = t?.Y ?? 0;
         this.zLe.Z = t?.Z ?? 0
     }
     ClampToEllipse(t, e)
     {
-
         var i = t.X;
         s = t.Y;
         r = this.y$e;
@@ -112,18 +101,14 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
     }
     ChangePointType(t)
     {
-
         if (this.v9a === t) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]ChangePointType 相等的Type 不执行变化", ["type", t]), Info_1.Info.IsInTouch() || (1 === this.v9a ? this.Qtt?.GetActive() || this.Qtt?.SetUiActive(!0) : this.Qtt?.GetActive() && this.Qtt?.SetUiActive(!1));
         else
         {
-
             switch (t)
             {
-
                 case 0:
                     switch (this.v9a)
                     {
-
                         case 0:
                             break;
                         case 1:
@@ -138,7 +123,6 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
                 case 1:
                     switch (this.v9a)
                     {
-
                         case 0:
                             this.Hea?.StopCurrentSequence();
                             this.Hea?.PlayLevelSequenceByName("BtoA");
@@ -153,7 +137,6 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
                 case 2:
                     switch (this.v9a)
                     {
-
                         case 0:
                             this.Hea?.StopCurrentSequence();
                             this.Hea?.PlayLevelSequenceByName("BtoD");

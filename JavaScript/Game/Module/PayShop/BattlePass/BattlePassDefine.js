@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BATTLE_PASS_BUTTON_JUMP_TEXT_ID = exports.BATTLE_PASS_BUTTON_RECEIVE_TEXT_ID = void 0;

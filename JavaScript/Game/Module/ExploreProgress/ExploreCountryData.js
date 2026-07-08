@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreCountryData = void 0;
@@ -10,27 +9,25 @@ ExploreAreaData_1 = require("./ExploreAreaData");
 ExploreStateData_1 = require("./ExploreStateData");
 class ExploreCountryData
 {
-
     constructor()
     {
-
         this.CountryId = 0;
         this.Icon = "";
         this.TitleId = "";
+        this.SortIndex = 0;
         this.QVt = new Map;
         this.XVt = [];
         this.TOl = new Map
     }
     Initialize(t)
     {
-
         this.CountryId = t.Id;
         this.TitleId = t.Title;
-        this.Icon = t.Icon
+        this.Icon = t.Icon;
+        this.SortIndex = t.SortIndex
     }
     AddExploreAreaData(t)
     {
-
         var e = t.AreaId;
         a = new ExploreAreaData_1.ExploreAreaData;
         t = (a.Initialize(t); this.QVt.set(e, a); this.XVt.push(a), ConfigManager_1.ConfigManager.ExploreProgressConfig.GetExploreProgressConfigListByArea(e));
@@ -42,32 +39,26 @@ class ExploreCountryData
     }
     GetExploreAreaData(t)
     {
-
         return this.QVt.get(t)
     }
     GetExploreAreaDataMap()
     {
-
         return this.QVt
     }
     GetExploreAreaDataList()
     {
-
         return this.XVt
     }
     GetAreaSize()
     {
-
         return this.QVt.size
     }
     GetNameId()
     {
-
         return this.TitleId
     }
     GetCountryExploreProgress()
     {
-
         var t = 100 * this.XVt.length;
         let e = 0;
         for (const a of this.XVt) e += a.GetProgress();
@@ -75,31 +66,25 @@ class ExploreCountryData
     }
     GetStateDataList()
     {
-
         var t = Array.from(this.TOl.values());
         return t.length <= 1 || t.sort((t, e) => t.StateId - e.StateId), t
     }
     GetAreaDataListByStateId(t)
     {
-
         return this.GetStateDataByStateId(t)?.ExploreAreaDataList
     }
     GetStateDataByStateId(t)
     {
-
         return this.TOl.get(t)
     }
     HasCanTakeStageReward()
     {
-
         return this.XVt.some(t => t.HasCanTakeStageReward())
     }
     UpdateStateAreaDataListSort()
     {
-
         this.TOl.forEach(t =>
         {
-
             t.ExploreAreaDataList.sort((t, e) => t.GetSortIndex() !== e.GetSortIndex() ? t.GetSortIndex() - e.GetSortIndex() : t.AreaId - e.AreaId)
         })
     }

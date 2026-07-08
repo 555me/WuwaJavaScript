@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreCountryItem = void 0;
@@ -11,48 +10,40 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ExploreCountryItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.q6e = void 0;
         this.LPt = void 0;
         this.OnExtendToggleStateChanged = e =>
         {
-
             this.q6e && this.q6e(this; this.Pe, e)
         };
         this.gke = () => !this.LPt || this.LPt()
     }
     Initialize(e)
     {
-
         this.CreateByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite], [2, UE.UIItem], [3, UE.UIExtendToggle], [4, UE.UISprite]];
         this.BtnBindInfo = [[3;
 this.OnExtendToggleStateChanged]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(3).CanExecuteChange.Bind(this.gke)
     }
     OnBeforeDestroy()
     {
-
         this.q6e = void 0;
         this.LPt = void 0;
         this.GetExtendToggle(3).CanExecuteChange.Unbind()
     }
     Refresh(e)
     {
-
         this.Pe = e;
         var i = ModelManager_1.ModelManager.AreaModel.GetAreaCountryId() === e.CountryId;
         t = ModelManager_1.ModelManager.ExploreProgressModel.SelectedCountryId;
@@ -64,17 +55,14 @@ this.OnExtendToggleStateChanged]]
     }
     SetSelected(e)
     {
-
         e ? this.GetExtendToggle(3).SetToggleState(1, !1) : this.GetExtendToggle(3).SetToggleState(0, !1)
     }
     BindCanExecuteChange(e)
     {
-
         this.GetExtendToggle(3).CanExecuteChange.Bind(e)
     }
     BindOnSelected(e)
     {
-
         this.q6e = e
     }
 }

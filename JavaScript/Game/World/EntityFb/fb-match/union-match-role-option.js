@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionMatchRoleOption = exports.unionToUnionMatchRoleOption = exports.UnionMatchRoleOption = void 0;
@@ -11,10 +10,8 @@ var UnionMatchRoleOption;
 
 function unionToUnionMatchRoleOption(t, o)
 {
-
     switch (UnionMatchRoleOption[t])
     {
-
         case "NONE":
             return;
         case "MatchPhantomRole":
@@ -28,10 +25,8 @@ function unionToUnionMatchRoleOption(t, o)
 
 function unionListToUnionMatchRoleOption(t, o, e)
 {
-
     switch (UnionMatchRoleOption[t])
     {
-
         case "NONE":
             return;
         case "MatchPhantomRole":
@@ -43,7 +38,6 @@ function unionListToUnionMatchRoleOption(t, o, e)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.MatchPhantomRole = 1] = "MatchPhantomRole";
     t[t.MatchPlayerRole = 2] = "MatchPlayerRole"

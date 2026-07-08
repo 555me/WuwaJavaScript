@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryLoadingView = void 0;
@@ -14,31 +13,25 @@ AudioSystem_1 = require("../../../../Core/Audio/AudioSystem");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class HonamiStoryLoadingView extends LoadingViewBase_1.LoadingViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BGc = void 0;
         this.$jm = () =>
         {
-
             this.BGc && "" !== this.BGc.StartAudioEvent && AudioSystem_1.AudioSystem.PostEvent(this.BGc.StartAudioEvent)
         };
         this.Wjm = () =>
         {
-
             this.BGc && "" !== this.BGc.EndAudioEvent && AudioSystem_1.AudioSystem.PostEvent(this.BGc.EndAudioEvent)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]]
     }
     OnStart()
     {
-
         super.OnStart();
         var i;
         e = ModelManager_1.ModelManager.HonamiStoryModel.GetCurLoadingData();
@@ -48,20 +41,16 @@ class HonamiStoryLoadingView extends LoadingViewBase_1.LoadingViewBase
     {}
     UpdateProgressValue(i)
     {
-
         this.SetTextProgressValue(1, i)
     }
     upm()
     {
-
         if (this.BGc)
         {
-
             var i = this.BGc;
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Title), !StringUtils_1.StringUtils.IsBlank(i.Tips));
             switch (e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Tips); this.GetText(3).SetUIActive(e); this.GetItem(4).SetUIActive(!1); this.GetItem(5).SetUIActive(!1); this.GetItem(6).SetUIActive(!1); this.GetItem(7).SetUIActive(!1), i.PerformType)
             {
-
                 case 1:
                     this.GetItem(4).SetUIActive(!0);
                     break;
@@ -79,7 +68,6 @@ class HonamiStoryLoadingView extends LoadingViewBase_1.LoadingViewBase
     }
     OnLevelSequencePlayerBandStateChange(i)
     {
-
         this.PlaySequence("Start")
     }
 }

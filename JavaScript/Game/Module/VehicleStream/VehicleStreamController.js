@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleStreamController = void 0;
@@ -22,52 +21,42 @@ VehicleTeamMember_1 = require("./StateMachineContainer/VehicleTeamMember");
 VehicleStreamDefine_1 = require("./VehicleStreamDefine");
 class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWithAssistantBase
 {
-
     static OnRegisterNetEvent()
     {
-
         super.OnRegisterNetEvent(), Net_1.Net.Register(20251, VehicleStreamController.nxm)
     }
     static OnUnRegisterNetEvent()
     {
-
         Net_1.Net.UnRegister(20251), super.OnUnRegisterNetEvent()
     }
     static OnAddEvents()
     {
-
         super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TransportSystemInitDone, VehicleStreamController.kMf)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TransportSystemInitDone, VehicleStreamController.kMf), super.OnRemoveEvents()
     }
     static sxm(e, t)
     {
-
         var r = e.Entity.GetComponent(1);
-        o = e.Entity.GetComponent(349);
+        o = e.Entity.GetComponent(355);
         VehicleStreamController.RegisterVehicleAndLaunch(e.CreatureDataId, e.PbDataId, t.dAm, t.mAm, t.fom, t.gom, r.ActorLocationProxy, r.ActorRotationProxy; o.GetConfig().BasicConfig, "RoadNetworkEntityStartNavNotifyImp Enable")
     }
     static UnRegisterVehicleTeamMember(e)
     {
-
         return ModelManager_1.ModelManager.VehicleStreamModel.RemoveTeamMember(e)
     }
     static RegisterVehicleAndLaunch(e, t, r, o, a, i, n, l, c, m)
     {
-
         var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
-        return s?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = s.Entity.GetComponent(349))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, m), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", m]), !1)
+        return s?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = s.Entity.GetComponent(355))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, m), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", m]), !1)
     }
     static RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c)
     {
-
         var m = ModelManager_1.ModelManager.VehicleStreamModel;
         return m.TransportSystemInitDone ? VehicleStreamController.axm(e, t, r, o, a, i, n, l, c) : (m.AddWaitTransportInitVehicle(e,
         {
-
             VehiclePbDataId: t,
             StartRoadId: r,
             StartRoadIndex: o,
@@ -80,7 +69,6 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     }
     static axm(e, t, r, o, a, i, n, l, c)
     {
-
         var m = ModelManager_1.ModelManager.VehicleStreamModel;
         let s = m.GetVehicleTeam(0);
         s || (s = new VehicleTeam_1.VehicleTeam(0), m.AddVehicleTeam(0, s));
@@ -90,27 +78,22 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     }
     static LaunchVehicle(e, t)
     {
-
         e = ModelManager_1.ModelManager.VehicleStreamModel.GetVehicleTeamMember(e);
         return !!e && (e.Launch(t), !0)
     }
     static hxm(e, t)
     {
-
         var r = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(e);
         if (r)
         {
-
             var o = (0, IComponent_1.getComponent)(r.ComponentsData, "SplineComponent");
             if (o)
             {
-
                 var a, i;
                 o = o.Option;
                 if (o.Type !== IComponent_1.ESplineType.Way) Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:SplineComp配置类型不是Way", ["SplineId", e]);
                 else
                 {
-
                     if (!(o.Points.length <= t)) return a = ModelManager_1.ModelManager.VehicleStreamModel;
                     i = r.Transform.Pos, a.SplineLocation.Set(i.X ?? 0, i.Y ?? 0, i.Z ?? 0);
                     i = r.Transform.Rot, a.SplineRotation.Set(i?.Y ?? 0, i?.Z ?? 0, i?.X ?? 0), a.SplineRotation.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy, a.BasisForwardVector), a.BasisForwardVector.Normalize(), Vector_1.Vector.UpVectorProxy.CrossProduct(a.BasisForwardVector, a.BasisRightVector), a.BasisRightVector.Normalize(), a.BasisForwardVector.CrossProduct(a.BasisRightVector, a.BasisUpVector), a.BasisUpVector.Normalize();
@@ -125,7 +108,6 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     }
     static RequestNetworkEntityUpdateCurRoadPush(e, t, r)
     {
-
         var o = Protocol_1.Aki.Protocol.lPm.create();
         o.F4n = e;
         o.dPm = t;
@@ -133,7 +115,6 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     }
 }(exports.VehicleStreamController = VehicleStreamController).kMf = () =>
 {
-
     var e, t;
     r = ModelManager_1.ModelManager.VehicleStreamModel;
     r = (r.TransportSystemInitDone = !0; r.GetWaitTransportInitVehicles());
@@ -142,14 +123,11 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
 };
 VehicleStreamController.nxm = t =>
 {
-
     if (t)
     {
-
         const r = MathUtils_1.MathUtils.LongToNumber(t.F4n);
         WaitEntityTask_1.WaitEntityTask.Create("RoadNetworkEntityStartNavNotify", r; e =>
         {
-
             e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r))?.Valid ? VehicleStreamController.sxm(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]无法获取对应实体", ["creatureDataId", r], ["F4n", t.F4n]) : Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]实体等待出错", ["creatureDataId", r], ["F4n", t.F4n])
         }, VehicleStreamDefine_1.WAIT_ENTITY_TIMEOUT, !0, !0)
     }

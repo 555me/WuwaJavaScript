@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleLinkEnergyButton = void 0;
@@ -29,10 +28,8 @@ MAX_SMOOTH_TIME = 200;
 LINK_BURST_TRIGGER_INTERVAL = 1e3;
 class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SPe = void 0;
         this.$yi = void 0;
@@ -67,45 +64,37 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
         this.eL1 = 0;
         this.U8c = (t, i) =>
         {
-
             this.IsUiActiveInHierarchy() && 0 === i && this.B8c()
         };
         this.oTn = (t, i) =>
         {
-
             this.IsValidScore(t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "新版Link评分变化", ["scoreId", t], ["score", i]), i < this.IBn.LowerUpperLimits[0] ? this.SBn = void 0 : i >= this.TBn.LowerUpperLimits[1] ? this.SBn = this.TBn : this.SBn = this.IBn; this.SIn(i; this.SBn))
         };
         this.br1 = t =>
         {
-
             this.Lr1();
             this.RefreshLinkButton(t), ModelManager_1.ModelManager.BattleLinkModel?.IsNewLinkGmTest() && this.SetVisible(!0)
         };
         this.lqt = () =>
         {
-
             Info_1.Info.IsInKeyBoard() ? (this.x8c?.SetUiActive(!0); this.D8c?.SetUiActive(!1)) : Info_1.Info.IsInGamepad() ? (this.x8c?.SetUiActive(!1); this.D8c?.SetUiActive(!0)) : (this.x8c?.SetUiActive(!1); this.D8c?.SetUiActive(!1))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UINiagara], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UITexture], [7, UE.UINiagara]], Info_1.Info.IsInTouch() || (this.ComponentRegisterInfos.push([8, UE.UIItem]); this.ComponentRegisterInfos.push([9, UE.UIItem]))
     }
     async OnCreateAsync()
     {
-
         await this.YIn(SCORE_NIAGARA_PATH), await this.YIn(READY_NIAGARA_PATH)
     }
     async OnBeforeStartAsync()
     {
-
         var t;
         Info_1.Info.IsInTouch() || (t = this.GetItem(8); this.x8c = new CombineKeyItem_1.CombineKeyItem, await this.x8c.CreateByActorAsync(t.GetOwner()); this.x8c.SetUiActive(!1); t = this.GetItem(9); this.D8c = new CombineKeyItem_1.CombineKeyItem, await this.D8c.CreateByActorAsync(t.GetOwner()); this.D8c.SetUiActive(!1))
     }
     OnStart()
     {
-
         super.OnStart();
         this.$yi = this.GetButton(0);
         this.edt = this.GetItem(2);
@@ -120,7 +109,6 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
         this.$yi?.SetActive(!0);
         this.$yi?.OnPointDownCallBack.Bind(() =>
         {
-
             this.k8c()
         });
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
@@ -132,53 +120,43 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
     }
     OnBeforeDestroy()
     {
-
         this.SPe?.Clear();
         this.SPe = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleScoreChanged; this.oTn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNewLinkStatusChanged; this.br1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Link大招; this.U8c), Info_1.Info.IsInTouch() && this.$yi?.OnPointDownCallBack.Unbind(), super.OnBeforeDestroy()
     }
     async YIn(i)
     {
-
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem; t =>
         {
-
             i === SCORE_NIAGARA_PATH ? this.wIn = t : this.zE1 = t;
             s.SetResult()
         }, 103), s.Promise
     }
     k8c()
     {
-
         this.B8c()
     }
     B8c()
     {
-
         ControllerHolder_1.ControllerHolder.CameraController.IsSequenceCameraInCinematic() || (!Info_1.Info.IsBuildShipping && ModelManager_1.ModelManager.BattleLinkModel?.IsNewLinkGmTest() ? ControllerHolder_1.ControllerHolder.BattleLinkController.NewLinkBurstTest() : this.CheckAliveRoles() ? 3 !== ModelManager_1.ModelManager.BattleLinkModel.GetNewLinkStatus() || Date.now() - this.eL1 < LINK_BURST_TRIGGER_INTERVAL || (this.eL1 = Date.now(), ControllerHolder_1.ControllerHolder.BattleLinkController.RequestNewLinkBurst()) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Link_CannotCast_Tips"))
     }
     Lr1()
     {
-
         var t = ModelManager_1.ModelManager.BattleLinkModel?.GetLinkConfig();
         if (t)
         {
-
             if (t.Id !== this.Er1)
             {
-
                 this.Er1 = t.Id;
                 this.Tr1 = t.BattleScoreId;
                 var i = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreConfig(t.BattleScoreId);
                 if (i)
                 {
-
                     this.yBn = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(i.LevelGroupId);
                     this.rTn();
                     for (var [s, e] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap())
                         if (s === t.BattleScoreId)
                         {
-
                             this.oTn(s, e);
                             break
                         }
@@ -190,7 +168,6 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
     }
     SIn(t, i)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "新版Link评分按钮更新", ["score", t], ["level", i?.Level]);
         this.AAe = t;
         this.nel = !!i;
@@ -198,26 +175,21 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
     }
     Tick(t)
     {
-
         BattleLinkEnergyButton.Ult.Start();
         this.nel && this.hel !== this.lel && this.GetActive() && (this._el = Math.min(MAX_SMOOTH_TIME; this._el + t); t = this._el / MAX_SMOOTH_TIME; this.hel = this.ael * (1 - t) + this.lel * t, 0 < this.xte) && (t = this.hel / this.xte; this.oel?.SetNiagaraVarFloat("Dissolve", t); this.Nll.Yaw = -360 * t; this.edt?.SetUIRelativeRotation(this.Nll); this.edt?.SetUIActive(0 < t && t < 1)), BattleLinkEnergyButton.Ult.Stop()
     }
     uel(t)
     {
-
         0 < t ? (this.ael = this.hel; this.lel = t; this._el = 0) : (this.ael = this.hel; this.lel = 0; this._el = MAX_SMOOTH_TIME)
     }
     rTn()
     {
-
         if (this.IBn = void 0; this.TBn = void 0; this.yBn)
         {
-
             let t = MathUtils_1.MathUtils.Int32Max;
             i = 0;
             for (const e of this.yBn)
             {
-
                 var s = e.Level;
                 t > s && (t = s; this.IBn = e), i < s && (i = s; this.TBn = e)
             }
@@ -228,12 +200,10 @@ this.xte])
     }
     IsValidScore(t)
     {
-
         return t === this.Tr1 && !!ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(t, !0)
     }
     CheckAliveRoles()
     {
-
         var t = ModelManager_1.ModelManager.BattleLinkModel.GetLinkConfig();
         if (t && t.IsEnableOneRoleBurst) return !0;
         let i = 0;
@@ -242,11 +212,9 @@ this.xte])
     }
     RefreshLinkButton(t)
     {
-
         if (0 === t) this.SetVisible(!1);
         else if (this.SetVisible(!0); this.CheckAliveRoles()) switch (t)
         {
-
             case 1:
                 this.SetLinkButtonState(4);
                 break;
@@ -263,10 +231,8 @@ this.xte])
     }
     SetLinkButtonState(t)
     {
-
         switch (t)
         {
-
             case 0:
                 this.edt?.SetUIActive(!0);
                 this.oel?.SetUIActive(!0);
@@ -323,8 +289,8 @@ this.xte])
     {}
     GetResourceId()
     {
-
-        return ModelManager_1.ModelManager.BattleLinkModel?.CheckInNewBattleLink() ? "UiItem_RogueScoreE" : ModelManager_1.ModelManager.BattleLinkModel?.CheckInSpecialBattleLink() ? "UiItem_FightLinkBurst" : ""
+        var t = ModelManager_1.ModelManager.BattleLinkModel;
+        return t?.CheckInNewBattleLink() ? "UiItem_RogueScoreE" : t?.CheckInSpecialBattleLink() ? t.GetSpecialLinkEnergyButton() || "UiItem_FightLinkBurst" : ""
     }
 }(exports.BattleLinkEnergyButton = BattleLinkEnergyButton).Ult = Stats_1.Stat.Create("[BattleView]BattleLinkEnergyButtonTick");
 //# sourceMappingURL=BattleLinkEnergyButton.js.map

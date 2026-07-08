@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengeAreaStrongholdItem = void 0;
@@ -11,18 +10,15 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiSequencePlayer_1 = require("../../../Ui/Base/UiSequencePlayer");
 FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 rollTexColor = {
-
-[1]: "#CCFF00",
+    [1]: "#CCFF00",
     2: "#FF7200",
     3: "#FF0042",
     4: "#FF0042"
 };
 class FlagChallengeAreaStrongholdItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.Pe = void 0;
         this.NTt = void 0;
@@ -30,7 +26,6 @@ class FlagChallengeAreaStrongholdItem extends UiPanelBase_1.UiPanelBase
         this.aui = !1;
         this.kqe = e =>
         {
-
             this.SetSelected(!0);
             this.NTt?.(this.Pe.Id)
         };
@@ -39,14 +34,12 @@ class FlagChallengeAreaStrongholdItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UISprite], [9, UE.UITexture]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.$pt.PlaySequencePurely("Start");
         this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke);
@@ -65,18 +58,15 @@ this.kqe]]
     }
     OnBeforeDestroy()
     {
-
         this.$pt?.Clear();
         this.$pt = void 0
     }
     SetClickCallback(e)
     {
-
         this.NTt = e
     }
     SetSelected(e; t = !1)
     {
-
         var i = e ? 1 : 0;
         this.GetExtendToggle(0).SetToggleStateForce(i, t);
         this.GetItem(6).SetUIActive(e);
@@ -84,7 +74,6 @@ this.kqe]]
     }
     GetIsBoss()
     {
-
         return this.Pe.IsBossStronghold()
     }
 }

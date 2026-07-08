@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerRecordPopupView = void 0;
@@ -18,10 +17,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 WheelTowerScoreItem_1 = require("../Component/WheelTowerScoreItem");
 class WheelTowerRecordPopupView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.w0f = void 0;
         this.L0f = void 0;
@@ -30,20 +27,17 @@ class WheelTowerRecordPopupView extends UiViewBase_1.UiViewBase
         this.rsa = void 0;
         this.rki = () =>
         {
-
             this.rsa?.();
             this.CloseMe()
         };
         this.p5t = () =>
         {
-
             this.osa?.();
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIVerticalLayout], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[6;
 this.rki], [7;
@@ -51,7 +45,6 @@ this.p5t]]
     }
     async OnBeforeStartAsync()
     {
-
         this.w0f = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), () => new ScoreItem, void 0);
         var e = [];
         this.L0f = new TeamItem, e.push(this.L0f.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()));
@@ -59,7 +52,6 @@ this.p5t]]
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         t = (this.osa = e.OnClickConfirm; this.rsa = e.OnClickCancel, e.IsEndless ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal");
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WheelTowerRecordPopup_Title", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), e.Round.toString());
@@ -70,44 +62,37 @@ this.p5t]]
     }
     A0f(e)
     {
-
         e = [
         {
-
             Title: "WheelTowerRecordPopupScore",
             ScoreOld: e.BeforeData.RoundScore,
             ScoreNew: e.AfterData.RoundScore,
             NeedScoreIcon: !1
-},
+        },
         {
-
             Title: "WheelTowerRecordPopupTotalScore",
             ScoreOld: e.BeforeData.TotalScore,
             ScoreNew: e.AfterData.TotalScore,
             NeedScoreIcon: !0
-},
+        },
         {
-
             Title: "WheelTowerRecordPopupScoreRecord",
             ScoreOld: e.BeforeData.ScoreRecord,
             ScoreNew: e.AfterData.ScoreRecord,
             NeedScoreIcon: !0
-}];
+        }];
         this.w0f?.RefreshByData(e)
     }
 }
 exports.WheelTowerRecordPopupView = WheelTowerRecordPopupView;
 class ScoreItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem]]
     }
     Refresh(e, t, i)
     {
-
         var r;
         this.GetText(0)?.ShowTextNew(e.Title);
         this.GetText(1)?.SetText(e.ScoreOld.toString());
@@ -116,26 +101,21 @@ class ScoreItem extends GridProxyAbstract_1.GridProxyAbstract
 }
 class TeamItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tFe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIItem], [2, UE.UITexture]]
     }
     OnStart()
     {
-
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), () => new RoleGridItem, void 0)
     }
     Refresh(e, t)
     {
-
         this.tFe?.RefreshByData(e);
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(t);
         this.SetTextureShowUntilLoaded(e.Icon; this.GetTexture(2))
@@ -143,19 +123,15 @@ class TeamItem extends UiPanelBase_1.UiPanelBase
 }
 class RoleGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
 {
-
     OnStart()
     {
-
         this.BindOnCanExecuteChange(() => !1)
     }
     OnRefresh(e, t, i)
     {
-
         var e = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e);
         r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
         e = {
-
             Type: 2,
             Data: r,
             ItemConfigId: e,

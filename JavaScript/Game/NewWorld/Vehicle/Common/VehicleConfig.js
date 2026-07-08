@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleConfig = exports.PARAGLIDING_DELAY_MILISECONDS = exports.DEFAULT_BOUNCE_CURVE = exports.DEFAULT_BOUNCE_TIME = exports.DEFAULT_BOUNCE_HEIGHT = void 0;
@@ -12,10 +11,8 @@ exports.DEFAULT_BOUNCE_CURVE = "/Game/Aki/Data/Fight/Curves/CV_Bounce_Motion.CV_
 exports.PARAGLIDING_DELAY_MILISECONDS = 500;
 class VehicleConfig
 {
-
     constructor(t, s)
     {
-
         this.Asset = s;
         this.VehicleEntity = void 0;
         this.BornTagList = new Array;
@@ -36,14 +33,11 @@ class VehicleConfig
         t = this.VehicleEntity.GetComponent(0)?.GetPbEntityInitData();
         if (t?.ComponentsData)
         {
-
             t = (0, IComponent_1.getComponent)(t.ComponentsData, "VehicleComponent");
             if (t)
             {
-
                 if (s?.IsValid())
                 {
-
                     var e = s.载具出生Tag.GameplayTags;
                     i = e.Num();
                     for (let t = 0; t < i; t++) this.BornTagList.push(e.Get(t).TagId);
@@ -59,7 +53,6 @@ class VehicleConfig
                         ++t)
                         if (a.IsValidIndex(t))
                         {
-
                             var f = a.GetKey(t);
                             l = new Array;
                             v = (this.VehicleToDriverTagMap.set(f.TagId, l); a.Get(f).Value);
@@ -72,7 +65,6 @@ class VehicleConfig
                         ++t)
                         if (x.IsValidIndex(t))
                         {
-
                             var u = x.GetKey(t);
                             w = new Array;
                             y = (this.VehicleToDriverBuffMap.set(u.TagId, w); x.Get(u).Value);
@@ -85,7 +77,6 @@ class VehicleConfig
                         ++t)
                         if (_.IsValidIndex(t))
                         {
-
                             var m = _.GetKey(t);
                             V = new Array;
                             g = (this.DriverToVehicleTagMap.set(m.TagId, V); _.Get(m).Value);
@@ -107,13 +98,11 @@ class VehicleConfig
     }
     DeepCopy()
     {
-
         var t = new VehicleConfig(this.VehicleEntity, void 0);
         return this.DeepCopyInternal(t), t
     }
     DeepCopyInternal(t)
     {
-
         Object.assign(t, this);
         t.BornTagList = this.BornTagList.slice(0);
         t.VehicleEnterTags = this.VehicleEnterTags.slice(0);
@@ -121,18 +110,15 @@ class VehicleConfig
     }
     Init()
     {
-
         return !!this.VehicleEntity && (this.SetVehicleBornTags(this.VehicleEntity, !0), !0)
     }
     SetVehicleBornTags(t, s)
     {
-
         this.AddOrRemoveTags(t; this.BornTagList, s)
     }
     AddOrRemoveTags(t, s, e)
     {
-
-        var i = t.GetComponent(220);
+        var i = t.GetComponent(222);
         if (i)
             if (e)
                 for (const r of s) i.AddTag(r);

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, i)
 {
-
     var s;
     n = arguments.length;
     h = n < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiModelRotateComponent = void 0;
@@ -23,10 +21,8 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiModelRotateComponent = class UiModelRotateComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.n$t = void 0;
         this.nBr = 0;
@@ -37,32 +33,27 @@ let UiModelRotateComponent = class UiModelRotateComponent extends UiModelCompone
     }
     OnInit()
     {
-
         this.n$t = this.Owner.CheckGetComponent(1);
         this.hwe = Rotator_1.Rotator.Create()
     }
     SetRotateParam(t; e = 1; o = !0)
     {
-
         this.nBr = 0 !== t ? MathCommon_1.MathCommon.RoundAngle / t : 0;
         this.sBr = e;
         this.aBr = o
     }
     StartRotate()
     {
-
         this.Rxe = !0;
         this.NeedTick = !0
     }
     StopRotate()
     {
-
         this.Rxe = !1;
         this.NeedTick = !1
     }
     OnTick(t)
     {
-
         var e;
         !this.Rxe || this.nBr <= 0 || (e = this.aBr ? 1 : -1; t = this.nBr * t * CommonDefine_1.MILLIONSECOND_PER_SECOND * e; 0 === this.sBr ? this.hwe.Pitch = t : 1 === this.sBr ? this.hwe.Yaw = t : 2 === this.sBr && (this.hwe.Roll = t); this.n$t.Actor.K2_AddActorLocalRotation(this.hwe.ToUeRotator(), !1, void 0, !1))
     }

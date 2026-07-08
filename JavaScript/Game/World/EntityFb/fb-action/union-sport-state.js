@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSportState = exports.unionToUnionSportState = exports.UnionSportState = void 0;
@@ -11,10 +10,8 @@ var UnionSportState;
 
 function unionToUnionSportState(n, t)
 {
-
     switch (UnionSportState[n])
     {
-
         case "NONE":
             return;
         case "SkiConfig":
@@ -28,10 +25,8 @@ function unionToUnionSportState(n, t)
 
 function unionListToUnionSportState(n, t, o)
 {
-
     switch (UnionSportState[n])
     {
-
         case "NONE":
             return;
         case "SkiConfig":
@@ -43,7 +38,6 @@ function unionListToUnionSportState(n, t, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.SkiConfig = 1] = "SkiConfig";
     n[n.SlideConfig = 2] = "SlideConfig"

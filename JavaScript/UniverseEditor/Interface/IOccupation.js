@@ -1,12 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.occupationTypeCnMap = void 0;
 exports.occupationTypeCnMap = {
-
     Npc: "NPC",
     Area: "场地",
     SilentArea: "无音区",

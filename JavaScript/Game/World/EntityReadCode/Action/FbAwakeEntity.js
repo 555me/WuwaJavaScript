@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbAwakeEntity = void 0;
 const UnionAwakePosOptionHelper_1 = require("./UnionAwakePosOptionHelper");
 class FbAwakeEntity
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.dph = !1;
         this.Cqn = void 0;
@@ -22,28 +19,23 @@ class FbAwakeEntity
     }
     static Create(t)
     {
-
         if (t) return new FbAwakeEntity(t)
     }
     get Position()
     {
-
         var t, i;
         return !this.dph && (this.dph = !0; t = this.FbDataInternal.positionType(); i = UnionAwakePosOptionHelper_1.UnionAwakePosOptionHelper.GetUnionAwakePosOptionObject(t)) && (this.Cqn = UnionAwakePosOptionHelper_1.UnionAwakePosOptionHelper.ReadUnionAwakePosOption(t; this.FbDataInternal.position(i)));
         this.Cqn
     }
     get IsSnap()
     {
-
         return this.X11 || (this.X11 = !0; this.Y11 = this.FbDataInternal.isSnap());
         this.Y11
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var i = this.FbDataInternal.entityIdsLength();

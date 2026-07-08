@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleMapHelpView = void 0;
@@ -13,30 +12,24 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 RogueBattleEnvironmentBuffItem_1 = require("../Component/RogueBattleEnvironmentBuffItem");
 class RogueBattleMapHelpView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.iO1 = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIGridLayout], [1, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.iO1 = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), () => new RogueBattleEnvironmentBuffItem_1.RogueBattleEnvironmentBuffItemWithTexture);
         var t = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig();
         i = t.MainHelpImageDesc.length;
         r = [];
         for (let e = 0; e < i; e++)
         {
-
             var a = {
-
                 Icon: t.MainHelpImageFig[e],
                 TextId: t.MainHelpImageDesc[e],
                 Param: []

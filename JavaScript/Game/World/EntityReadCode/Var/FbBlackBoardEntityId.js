@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbBlackBoardEntityId = void 0;
 class FbBlackBoardEntityId
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -21,24 +18,20 @@ class FbBlackBoardEntityId
     }
     static Create(t)
     {
-
         if (t) return new FbBlackBoardEntityId(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get Key()
     {
-
         return this.ubh || (this.ubh = !0; this.dbh = this.FbDataInternal.key());
         this.dbh
     }
     get EntityId()
     {
-
         return this.a_h || (this.a_h = !0; this.I9o = this.FbDataInternal.entityId());
         this.I9o
     }

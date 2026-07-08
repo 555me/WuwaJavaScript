@@ -1,19 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameBudgetAllocatorConfigPcCreator = void 0;
 const GameBudgetAllocatorConfig_1 = require("../../../Core/GameBudgetAllocator/GameBudgetAllocatorConfig");
 class GameBudgetAllocatorConfigPcCreator
 {
-
     CreateNormalEntityConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 500, 100),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 500, 100),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 1e3, 500, 10),
@@ -27,9 +23,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateBossEntityConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 5e3, 500),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 5e3, 500),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 120, 1500, 300),
@@ -44,9 +38,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateCharacterEntityConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 3e3, 300),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 3e3, 300),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 120, 2e3, 200),
@@ -60,9 +52,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateNormalNpcEntityConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 1e3, 200),
             Normal_Render: void 0,
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 240, 1e3, 100),
@@ -76,9 +66,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateSimpleNpcEntityConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 1e3, 200),
             Normal_Render: void 0,
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 500, 30),
@@ -92,14 +80,11 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateFightEffectConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1)
     }
     CreateEffectConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 180, 500, 100),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 2e3, 300),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 300, 200, 50),
@@ -113,9 +98,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateEffectImportanceConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 100, 3e4, 3e3),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 100, 5e4, 5e3),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 300, 1e3, 100),
@@ -129,9 +112,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateStabilizeLowEntityConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 10, 1, 1),
             Normal_Render: void 0,
             Normal_NotRendered: void 0,
@@ -145,9 +126,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateAlwaysTickHotfixConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1),
             Normal_Render: void 0,
             Normal_NotRendered: void 0,
@@ -161,9 +140,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateMoveSceneItemEntityConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 3, 1e4, 5e3),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 3, 1e4, 5e3),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 500, 10),
@@ -177,14 +154,11 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreatePlayerAlwaysTickConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1)
     }
     CreateNormalEntityAlwaysTickConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1),
             Normal_Render: void 0,
             Normal_NotRendered: void 0,
@@ -198,9 +172,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateNormalEntityAlwaysTickWithoutNotRenderedConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1),
             Normal_Render: void 0,
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 1e3, 500, 10),
@@ -214,29 +186,23 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateAlwaysTickConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1)
     }
     CreateCameraAlwaysTickConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1)
     }
     CreateIdleExecConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 30, 1, 1)
     }
     CreateHUDTickConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 5, 3500, 500)
     }
     CreateCharacterRenderConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 5e3, 300),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 60, 5e3, 300),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 300, 1e3, 200),
@@ -250,9 +216,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateNpcRenderConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 30, 1500, 500),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 30, 1500, 500),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 300, 300, 100),
@@ -266,14 +230,11 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateBattleHeadViewConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 5, 3e3, 500)
     }
     CreateCollisionPlantConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 3, 300, 100),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 3, 300, 100),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 3, 1, 1),
@@ -287,14 +248,11 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateBlueprintSingletonConfig()
     {
-
         return new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1)
     }
     CreateSceneBlueprintActorConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 2e3, 400),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 2e3, 400),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 1e3, 200),
@@ -308,9 +266,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateFarBlueprintActorConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 8e3, 1e3, .2, .005),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 8e3, 1e3, .2, .005),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 120, 2e3, 200),
@@ -324,9 +280,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateSuperFarBlueprintActorConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 5e4, 3e4, .2, .008),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 20, 5e4, 3e4, .2, .008),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 5e3, 5e3),
@@ -340,9 +294,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateDynamicPhysicsInteractionActorConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 5, 1e3, 300),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 5, 1e3, 300),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 300, 50),
@@ -356,9 +308,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateStaticPhysicsInteractionActorConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 10, 500, 100),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 10, 500, 100),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 300, 25),
@@ -372,9 +322,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateHighPriorityPhysicsInteractionActorConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 10, 2e3, 300),
             Normal_Render: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 10, 2e3, 300),
             Normal_NotRendered: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 1, 60, 300, 25),
@@ -388,9 +336,7 @@ class GameBudgetAllocatorConfigPcCreator
     }
     CreateSpecialBlueprintActorConfig()
     {
-
         return {
-
             Default: new GameBudgetAllocatorConfig_1.TsGameBudgetAllocatorTickIntervalDetailConfig(0, 0, 1, 1, 1),
             Normal_Render: void 0,
             Normal_NotRendered: void 0,

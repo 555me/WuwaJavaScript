@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterInputLayer = void 0;
@@ -14,10 +13,8 @@ InputEnums_1 = require("../../../../../../Input/InputEnums");
 InputLayer_1 = require("../../../../../../Input/InputLayer");
 class CharacterInputLayer extends InputLayer_1.InputLayer
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Aia = void 0;
         this.xBu = void 0;
@@ -25,14 +22,12 @@ class CharacterInputLayer extends InputLayer_1.InputLayer
     }
     Init(s)
     {
-
         var s = s.Entity;
         const t = s.GetComponent(3).Actor;
-        this.R$g = s.GetComponent(69);
+        this.R$g = s.GetComponent(70);
         this.ResetBpInputComp();
         this.Aia ? this.L$g() : (s = t.InputComponentClass?.AssetPathName.toString() ?? "") ? ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Class; s =>
         {
-
             this.Aia = t.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.Aia.OwnerActor = t;
             this.xBu = this.Aia;
@@ -42,26 +37,21 @@ t.GetName()])
     }
     Clear()
     {
-
         this.Aia = void 0;
         this.xBu = void 0
     }
     GetLayerType()
     {
-
         return 1
     }
     HandlePress(t, e)
     {
-
         if (this.Aia)
         {
-
             CharacterInputLayer.b0l.Start();
             let s = void 0;
             switch (t)
             {
-
                 case InputEnums_1.EInputAction.跳跃:
                     s = this.Aia.跳跃按下(e);
                     break;
@@ -112,15 +102,12 @@ t.GetName()])
     }
     HandleRelease(t, e)
     {
-
         if (this.Aia)
         {
-
             CharacterInputLayer.q0l.Start();
             let s = void 0;
             switch (t)
             {
-
                 case InputEnums_1.EInputAction.跳跃:
                     s = this.Aia.跳跃抬起(e);
                     break;
@@ -168,10 +155,8 @@ t.GetName()])
     }
     HandleHold(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 return this.Aia.跳跃长按(t);
             case InputEnums_1.EInputAction.攀爬:
@@ -206,10 +191,8 @@ t.GetName()])
     }
     DispatchPressEvent(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃按下事件(t);
                 break;
@@ -258,10 +241,8 @@ t.GetName()])
     }
     DispatchReleaseEvent(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃抬起事件(t);
                 break;
@@ -310,49 +291,40 @@ t.GetName()])
     }
     HandlePressEx(s, t; e = 0)
     {
-
         if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (CharacterInputLayer.FVg.Start(); e = this.Aia.移动输入按下(t, e), CharacterInputLayer.FVg.Stop(), e) : this.HandlePress(s, t)
     }
     HandleReleaseEx(s, t; e = 0)
     {
-
         if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (CharacterInputLayer.NVg.Start(); e = this.Aia.移动输入抬起(t, e), CharacterInputLayer.NVg.Stop(), e) : this.HandleRelease(s, t)
     }
     HandleHoldEx(s, t; e = 0)
     {
-
         if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入长按(t, e) : this.HandleHold(s, t)
     }
     DispatchPressEventEx(s, t; e = 0)
     {
-
         this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入按下事件(t, e) : this.DispatchPressEvent(s, t))
     }
     DispatchReleaseEventEx(s, t; e = 0)
     {
-
         this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入抬起事件(t, e) : this.DispatchReleaseEvent(s, t))
     }
     GetBpInputComp()
     {
-
         return this.Aia
     }
     SetBpInputComp(s)
     {
-
         this.Aia = s;
         this.L$g()
     }
     ResetBpInputComp()
     {
-
         this.Aia = this.xBu;
         this.L$g()
     }
     L$g()
     {
-
         this.R$g?.OnBpInputCompChanged()
     }
 }(exports.CharacterInputLayer = CharacterInputLayer).b0l = Stats_1.Stat.Create("CharacterInputLayer.HandlePress");

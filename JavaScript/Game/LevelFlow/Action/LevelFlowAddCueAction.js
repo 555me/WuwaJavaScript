@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowAddCueAction = void 0;
@@ -11,10 +10,8 @@ FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Fol
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowAddCueAction extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EntityId = 0;
         this.IsFloater = !1;
@@ -22,26 +19,21 @@ class LevelFlowAddCueAction extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     Init(e, o; t = !1)
     {
-
         return this.EntityId = e;
         this.CueIdList = o;
         this.IsFloater = t, this
     }
     OnExecute()
     {
-
         let e = void 0;
         if (e = this.IsFloater ? FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()) : ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.EntityId))
         {
-
             var o = e.Entity;
             if (o)
             {
-
-                var t = o.GetComponent(241);
+                var t = o.GetComponent(243);
                 if (t)
                 {
-
                     for (const i of this.CueIdList) t.AddCue(i);
                     this.FinishExecute(!0)
                 }
@@ -59,7 +51,6 @@ this.EntityId]);
     }
     LogExecuteInfo()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["EntityId";

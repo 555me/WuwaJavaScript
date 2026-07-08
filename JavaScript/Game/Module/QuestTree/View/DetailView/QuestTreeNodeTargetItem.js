@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuestTreeNodeTargetItem = void 0;
@@ -11,16 +10,13 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class QuestTreeNodeTargetItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.PRr = void 0;
         this.jVd = () =>
         {
-
             this.Pe.OnGoto && !this.Pe.IsFinished && this.Pe.OnGoto();
             this.Pe.HelpId && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.Pe.HelpId);
             this.PRr && ControllerHolder_1.ControllerHolder.QuestTreeController.ReportJump(this.PRr, 0);
@@ -29,19 +25,16 @@ class QuestTreeNodeTargetItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.jVd]]
     }
     SetNode(t)
     {
-
         this.PRr = t
     }
     Refresh(t, e, i)
     {
-
         this.Pe = t;
         this.GetItem(1).SetUIActive(2 === t.Type);
         this.GetItem(3).SetUIActive(!!t.IsFinished);

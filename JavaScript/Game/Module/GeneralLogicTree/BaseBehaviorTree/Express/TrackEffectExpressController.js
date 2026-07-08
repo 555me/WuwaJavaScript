@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrackEffectExpressController = void 0;
@@ -20,22 +19,18 @@ PROFILE_KEY = "TrackedMark_CreateTrackEffect";
 OFFSET_Z = 1e3;
 class TrackEffectExpressController
 {
-
     constructor(t, e)
     {
-
         this.Yre = e;
         this.OQt = void 0;
         this.kQt = void 0;
         this.OnBattleViewActive = () =>
         {
-
             if (this.kQt)
                 for (var [, t] of this.kQt) t.OnBattleViewActive()
         };
         this.OnBattleViewHide = () =>
         {
-
             if (this.kQt)
                 for (var [, t] of this.kQt) t.OnBattleViewHide()
         };
@@ -44,10 +39,8 @@ class TrackEffectExpressController
     }
     Clear()
     {
-
         if (this.kQt)
         {
-
             for (var [, t] of this.kQt) t.Destroy();
             this.kQt.clear()
         }
@@ -55,48 +48,40 @@ class TrackEffectExpressController
     }
     EnableTrack(t)
     {
-
         if (this.kQt)
             for (var [, e] of this.kQt) t ? e.Start() : e.End()
     }
     UpdateOnChildQuestNodeStatusChange(t, e, i)
     {
-
         var s = t.TrackTarget;
         s && s.EffectOption && (e && this.gY1(t.NodeId, s.EffectOption; this.Yre.IsTracking), i) && this.CY1(t.NodeId)
     }
     gY1(t, e, i)
     {
-
         t = this.FQt(t, e);
         i && t.Start()
     }
     CY1(t)
     {
-
         this.GetNodeTrackMarkCreator(t)?.End();
         this.kQt.delete(t)
     }
     FQt(t, e)
     {
-
         var i = this.GetNodeTrackMarkCreator(t);
         return i || (i = new NodeTrackEffect(this.OQt, t, e); this.kQt.set(t, i), i)
     }
     GetNodeTrackMarkCreator(t)
     {
-
         return this.kQt.get(t)
     }
     OnBtApplyExpressionOccupation(t)
     {
-
         if (!t)
             for (var [, e] of this.kQt) e.OnExpressOccupied()
     }
     OnBtReleaseExpressionOccupation(t)
     {
-
         if (!t)
             for (var [, e] of this.kQt) e.OnExpressOccupationRelease()
     }
@@ -104,10 +89,8 @@ class TrackEffectExpressController
 exports.TrackEffectExpressController = TrackEffectExpressController;
 class NodeTrackEffect
 {
-
     constructor(t, e, i)
     {
-
         this.OQt = void 0;
         this.Jut = 0;
         this.VQt = 0;
@@ -121,7 +104,6 @@ class NodeTrackEffect
         this.pCt = !1;
         this.OnBattleViewActive = () =>
         {
-
             var t = this.OQt.GetTrackDistance(this.Jut);
             this.QQt = t < this.jQt;
             this.XQt(this.VQt, !this.QQt);
@@ -130,13 +112,11 @@ class NodeTrackEffect
         };
         this.OnBattleViewHide = () =>
         {
-
             this.xmt();
             this.j3 && !this.j3.IsPause() && this.j3.Pause()
         };
         this.$Qt = () =>
         {
-
             var t;
             this.pCt || (t = this.OQt.GetTrackDistance(this.Jut)) <= 0 ? this.xmt() : (!this.QQt && t < this.jQt && (this.QQt = !0; this.XQt(this.VQt, !1); this.XQt(this.HQt, !0)); this.QQt && t >= this.WQt && (this.QQt = !1; this.XQt(this.VQt, !0); this.XQt(this.HQt, !1)))
         }, NodeTrackEffect.uoe || NodeTrackEffect.Rmt();
@@ -148,13 +128,11 @@ class NodeTrackEffect
     }
     Destroy()
     {
-
         this.End();
         this.OQt = void 0
     }
     static Rmt()
     {
-
         var t = UE.NewObject(UE.TraceLineElement.StaticClass());
         t.WorldContextObject = GlobalData_1.GlobalData.World;
         t.bIsSingle = !0;
@@ -163,7 +141,6 @@ class NodeTrackEffect
     }
     Start()
     {
-
         this.QQt = void 0;
         this.KQt = 0;
         var t, e;
@@ -173,7 +150,6 @@ this.Jut]))
     }
     End()
     {
-
         TimerSystem_1.TimerSystem.Has(this.j3) && TimerSystem_1.TimerSystem.Remove(this.j3);
         this.j3 = void 0, EffectSystem_1.EffectSystem.IsValid(this.VQt) && EffectSystem_1.EffectSystem.StopEffectById(this.VQt, "[TrackEffectExpress.End]", !0);
         this.VQt = 0, EffectSystem_1.EffectSystem.IsValid(this.HQt) && EffectSystem_1.EffectSystem.StopEffectById(this.HQt, "[TrackEffectExpress.End]", !0);
@@ -181,20 +157,17 @@ this.Jut]))
     }
     Pmt(i, t, e)
     {
-
         var s = NodeTrackEffect.uoe;
         e = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, e); s.SetEndLocation(e.X, e.Y, e.Z + OFFSET_Z); this.Wse.FromUeVector(e), TraceElementCommon_1.TraceElementCommon.LineTrace(s, PROFILE_KEY));
         s = s.HitResult;
         e = (e && s.bBlockingHit && (this.Wse.Z = s.LocationZ_Array.Get(0)); this.Wse.Z -= 5, EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator; this.Wse.ToUeVector(), Vector_1.Vector.OneVectorDouble), t, "[TrackEffectExpress.CreateTrackEffect]", void 0, 3, void 0, (t, e) =>
         {
-
             5 === t && this.YQt(i, e ?? 0)
         }));
         return e
     }
     YQt(t, e)
     {
-
         EffectSystem_1.EffectSystem.RegisterCustomCheckOwnerFunc(e, () => void 0 !== this.OQt);
         var i = this.OQt.GetTrackDistance(this.Jut);
         i = (this.QQt = i < this.jQt, "LongLightBeam" === t ? !this.QQt : this.QQt);
@@ -204,23 +177,19 @@ this.Jut]))
     }
     xmt()
     {
-
         this.XQt(this.VQt, !1);
         this.XQt(this.HQt, !1)
     }
     XQt(t, e)
     {
-
         EffectSystem_1.EffectSystem.SetEffectHidden(t, !e)
     }
     OnExpressOccupied()
     {
-
         this.pCt = !0
     }
     OnExpressOccupationRelease()
     {
-
         this.pCt = !1
     }
 }

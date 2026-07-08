@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerBuffView = void 0;
@@ -19,10 +18,8 @@ ShipTowerDefine_1 = require("../ShipTowerDefine");
 ShipTowerBuffListItem_1 = require("./ShipTowerBuffListItem");
 class ShipTowerBuffView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.zJa = void 0;
@@ -34,17 +31,14 @@ class ShipTowerBuffView extends UiViewBase_1.UiViewBase
         this.SZ_ = void 0;
         this.MZ_ = () =>
         {
-
             this.SZ_?.IsFulfilled() || this.SZ_?.SetResult(!0)
         };
         this.OnClickBtnSelect = () =>
         {
-
             this.OpenParam?.OnUseBuff?.(this.ys_; this.OpenParam?.TeamData), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69; this.constructor.name)
         };
         this.Ss_ = () =>
         {
-
             var i = new ShipTowerBuffListItem_1.ShipTowerBuffListItem;
             return i.OnItemClickCallback = this.Ms_;
             i.GetStageIdCallback = this.BW_;
@@ -52,14 +46,12 @@ class ShipTowerBuffView extends UiViewBase_1.UiViewBase
         };
         this.EZ_ = () =>
         {
-
             this.vZ_++;
             this.vZ_ < this.yZ_ || this.MZ_()
         };
         this.BW_ = () => this.OpenParam?.TeamData?.StageId;
         this.Ms_ = i =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69; this.constructor.name, ["OnItemClickCallback", i]);
             this.ys_ = i;
             this.k8t();
@@ -73,26 +65,22 @@ class ShipTowerBuffView extends UiViewBase_1.UiViewBase
             const s = i.AddToGetState();
             this.xqe?.GetScrollItemList().forEach(i =>
             {
-
                 s && i.UpdateBuffInfo(), i.UpdateBuffSelected()
             })
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[3, UE.UIItem], [0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem], [2, UE.UIItem]]
     }
     Es_()
     {
-
         var i = this.OpenParam?.BuffId;
         i ? ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(i)?.SetSelected(!0) : ModelManager_1.ModelManager.ShipTowerModel.SelectDefaultBuff(this.OpenParam?.StageId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerBuffView", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_();
         this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(2));
         this.zJa.SetCloseCallBack(this.CloseMe.bind(this));
@@ -107,7 +95,6 @@ this.OpenParam])
     }
     OnBeforeDestroy()
     {
-
         this.MZ_();
         this.vxt?.Destroy();
         this.vxt = void 0;
@@ -115,32 +102,26 @@ this.OpenParam])
     }
     k8t()
     {
-
         var i;
         this.vxt.ClearButtonList();
         this.vxt.SetLockStateVisible();
         1 === this.OpenParam?.OperationType && (this.ys_?.IsUnlock ? (i = this.OpenParam?.TeamData?.StageId; this.ys_.IsCanUse(i) ? (i = {
-
             Function: this.OnClickBtnSelect,
             Text: ShipTowerDefine_1.shipTowerTextKey.EquipBuff,
             Index: 0
         }; this.vxt.RefreshButton([i])) : this.vxt.SetLockStateData(
         {
-
             TipsTextKey: ShipTowerDefine_1.shipTowerTextKey.ItemNotEnough
         })) : this.vxt.SetLockStateData(
         {
-
             TipsTextKey: ShipTowerDefine_1.shipTowerTextKey.ItemLock
         }))
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-
         var e = ModelManager_1.ModelManager.ShipTowerModel.GetBuffQualityList(!0);
         if (0 !== e.length && 3 === i.length)
         {
-
             var t = Number(i[1]);
             if (!(isNaN(t) || t < 0 || t >= e.length)) return (this.xqe?.GetScrollItemByIndex(t))?.GetGuideUiItemAndUiItemForShowEx(i)
         }

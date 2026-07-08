@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.mapComponentRegisterInfo = exports.MAP_VERSION = void 0;

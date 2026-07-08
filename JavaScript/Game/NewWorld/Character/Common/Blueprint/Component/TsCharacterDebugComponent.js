@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -14,10 +13,8 @@ ACTIVE_DISTANCE = 5e3;
 tmpVector = Vector_1.Vector.Create();
 class NavigationErrorData
 {
-
     constructor()
     {
-
         this.Start = void 0;
         this.End = void 0;
         this.Results = void 0
@@ -25,10 +22,8 @@ class NavigationErrorData
 }
 class TsCharacterDebugComponent extends UE.ActorComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BaseChar = void 0;
         this.MaxFixSpeed = 0;
@@ -53,7 +48,6 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     Constructor()
     {
-
         this.BaseChar = void 0;
         this.OriginWalkableAngle = 0;
         this.DebugRiseModeOn = !1;
@@ -63,20 +57,16 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     Destroy()
     {
-
         this.BaseChar = void 0
     }
     SetMovementDebug(t)
     {
-
         this.BaseChar.CharacterActorComponent.Entity.GetComponent(33).SetDebug(t)
     }
     ChangeEnterClimbTrace()
     {
-
         switch (this.EnterClimbTrace)
         {
-
             case 0:
                 this.EnterClimbTrace = 1;
                 break;
@@ -90,10 +80,8 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     ChangeVaultClimbTrace()
     {
-
         switch (this.VaultClimbTrace)
         {
-
             case 0:
                 this.VaultClimbTrace = 1;
                 break;
@@ -107,10 +95,8 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     ChangeUpArriveClimbTrace()
     {
-
         switch (this.UpArriveClimbTrace)
         {
-
             case 0:
                 this.UpArriveClimbTrace = 1;
                 break;
@@ -124,19 +110,16 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     ChangeClimbingTrace()
     {
-
         0 === this.ClimbingTrace ? this.ClimbingTrace = 1 : this.ClimbingTrace = 0;
         this.BaseChar.CharacterActorComponent.Entity.GetComponent(38).UpdateClimbDebug()
     }
     ChangeNoTop()
     {
-
         this.NoTop = !this.NoTop;
         this.BaseChar.CharacterActorComponent.Entity.GetComponent(38).UpdateClimbDebug()
     }
     ReceiveBeginPlay()
     {
-
         this.BaseChar = this.GetOwner();
         this.OriginWalkableAngle = this.BaseChar.CharacterMovement.K2_GetWalkableFloorAngle();
         this.DebugRiseModeOn = !1;
@@ -144,54 +127,44 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     ReceiveTick(t)
     {
-
         this.DebugRising(t)
     }
     ActivateDebugSpeed(t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[Debug功能] 快速移动", ["功能激活", t]), t ? (this.BaseChar.CharacterMovement.SetWalkableFloorAngle(90); 0 === this.MaxFixSpeed && (this.MaxFixSpeed = 5e3)) : (this.BaseChar.CharacterMovement.SetWalkableFloorAngle(this.OriginWalkableAngle), 0 !== this.MaxFixSpeed && (this.MaxFixSpeed = 0))
     }
     DebugRising(t)
     {
-
         this.DebugRiseModeOn && (tmpVector.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.BaseChar.CharacterActorComponent, tmpVector; this.TestRiseSpeed * t); this.BaseChar.CharacterActorComponent.AddActorWorldOffset(tmpVector.ToUeVector(), "DebugRising", !1); this.BaseChar.CharacterActorComponent.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy))
     }
     DebugDrawActivateArea()
     {
-
         var t = this.BaseChar.CharacterActorComponent.ActorLocation;
         i = new UE.VectorDouble(t);
         i.Z += JUMPED_TURN_SPEED_THREADHOLD, UE.KismetSystemLibrary.D_DrawDebugCylinder(this, t, i, ACTIVE_DISTANCE)
     }
     SetDebugRiseEnable(t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[Debug功能] 飞行", ["功能激活", t]);
         this.DebugRiseModeOn !== t && (this.DebugRiseModeOn = t; this.SetComponentTickEnabled(t))
     }
     SaveDebugPatrolPoint(t)
     {
-
         this.DebugPatrolPoints || (this.DebugPatrolPoints = new Array);
         this.DebugPatrolPoints.push(Vector_1.Vector.Create(t))
     }
     ClearDebugPatrolPoints()
     {
-
         this.DebugPatrolPoints && (this.DebugPatrolPoints.length = 0)
     }
     DrawDebugPatrolPoints()
     {
-
         if (this.DebugPatrolPoints && 0 !== this.DebugPatrolPoints.length)
         {
-
             var t = this.DebugPatrolPoints[0];
             i = (UE.KismetSystemLibrary.D_DrawDebugSphere(this, t.ToUeVector(), 18, 12, ColorUtils_1.ColorUtils.LinearCyan, 60); this.DebugPatrolPoints.length - 1);
             for (let t = 1; t < i; t++)
             {
-
                 var s = this.DebugPatrolPoints[t];
                 UE.KismetSystemLibrary.D_DrawDebugSphere(this, s.ToUeVector(), 6, 4, ColorUtils_1.ColorUtils.LinearGreen, 60)
             }
@@ -200,7 +173,6 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     SaveErrorNavigationPath(t, i, s)
     {
-
         this.DebugNavigationErrorPaths || (this.DebugNavigationErrorPaths = new Array);
         var h = new NavigationErrorData;
         h.Start = Vector_1.Vector.Create(t);
@@ -208,7 +180,6 @@ class TsCharacterDebugComponent extends UE.ActorComponent
         h.Results = new Array;
         for (let t = 0; i = s.length; t < i; t++)
         {
-
             var e = s[t];
             r = new UE.VectorDouble;
             r.Set(e.X, e.Y, e.Z), h.Results.push(r)
@@ -217,16 +188,13 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     DrawErrorNavigationPaths()
     {
-
         if (this.DebugNavigationErrorPaths)
             for (let t = 0; i = this.DebugNavigationErrorPaths.length; t < i; t++)
             {
-
                 var s = this.DebugNavigationErrorPaths[t];
                 UE.KismetSystemLibrary.D_DrawDebugSphere(this, s.Start.ToUeVector(), 18, 12, ColorUtils_1.ColorUtils.LinearCyan, 60);
                 for (let t = 0; i = s.Results.length; t < i; t++)
                 {
-
                     var h = s.Results[t];
                     UE.KismetSystemLibrary.D_DrawDebugSphere(this, h, 6, 4, ColorUtils_1.ColorUtils.LinearRed, 60)
                 }

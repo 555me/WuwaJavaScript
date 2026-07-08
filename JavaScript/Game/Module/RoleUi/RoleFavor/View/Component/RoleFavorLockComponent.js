@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleFavorLockComponent = void 0;
@@ -16,10 +15,8 @@ RoleFavorLockItem_1 = require("../../RoleFavorLockItem");
 RoleFavorViewComponentBase_1 = require("./RoleFavorViewComponentBase");
 class RoleFavorLockComponent extends RoleFavorViewComponentBase_1.RoleFavorViewComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Sui = void 0;
         this.huo = [];
@@ -27,63 +24,52 @@ class RoleFavorLockComponent extends RoleFavorViewComponentBase_1.RoleFavorViewC
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Sui = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0); this.x0d; this.GetItem(5).GetOwner())
     }
     OnBeforeDestroy()
     {
-
         this._uo();
         this.huo = []
     }
     OnSetData(e)
     {
-
         this.huo = []
     }
     OnRefreshView()
     {
-
         this.Ubt();
         this.uuo();
         this.cuo()
     }
     _uo()
     {
-
         this.Sui && (this.Sui.ClearChildren(); this.Sui = void 0)
     }
     cuo()
     {
-
         this.huo = this.muo();
         this.Sui?.RefreshByData(this.huo)
     }
     Ubt()
     {
-
         var e = this.duo();
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), e)
     }
     uuo()
     {
-
         var e = this.GetItem(4);
         t = this.GetItem(3);
         3 === this.ContentData.FavorContentType && 1 === this.ContentData.FavorActionParamType ? (e.SetUIActive(!0); t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "FavorUnlockNewIdleAction")) : (e.SetUIActive(!1); t.SetUIActive(!1))
     }
     duo()
     {
-
         let e = "";
         switch (this.ContentData.FavorContentType)
         {
-
             case 3:
                 e = "FavorUnlockActionCondition";
                 break;
@@ -101,26 +87,22 @@ class RoleFavorLockComponent extends RoleFavorViewComponentBase_1.RoleFavorViewC
     }
     muo()
     {
-
         var e = this.ContentData.ConfigId;
         t = this.ContentData.ConfigConGroupId;
         return this.Cuo(e, t)
     }
     Cuo(i, e)
     {
-
         var o = [];
         r = this.ContentData.RoleId;
         a = this.ContentData.FavorContentType;
         e = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(e);
         if (e)
         {
-
             var n = e.GroupId;
             s = n.length;
             for (let t = 0; t < s; t++)
             {
-
                 var l = n[t];
                 h = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(l);
                 let e = !1;

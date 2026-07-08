@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.iconSizeBySlotType = exports.EquipViewAttributeData = exports.ROLE_ATTRIBUTE_LENGTH = exports.RECOVERY_NEEDS_COUNT = exports.TEXT_RECOVERY_TIMES = exports.TEXT_RECOVERY_SELECT = exports.TEXT_PLUGIN_COUNT = exports.TEXT_DANGO_LEVEL = exports.TEXT_EQUIP_REPEAT = exports.TEXT_EQUIP_SAME = exports.TEXT_EQUIP_ERROR_DANGO = exports.textPluginType = exports.textSlotType = exports.DangoAbyssTagData = exports.CURRENCY_ITEM_KEY_ID = exports.CURRENCY_ITEM_TOKEN_ID = exports.CURRENCY_ITEM_EXP_ID = exports.SLOT_COUNT = exports.DangoListRoleData = exports.BADDANGOID = void 0;
 exports.BADDANGOID = 999;
 class DangoListRoleData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Data = void 0;
         this.OnClickCallBack = () =>
@@ -25,10 +22,8 @@ exports.CURRENCY_ITEM_TOKEN_ID = 80200002;
 exports.CURRENCY_ITEM_KEY_ID = 80200003;
 class DangoAbyssTagData
 {
-
     constructor()
     {
-
         this.TagId = 0;
         this.Value = 0
     }
@@ -47,10 +42,8 @@ exports.RECOVERY_NEEDS_COUNT = 1;
 exports.ROLE_ATTRIBUTE_LENGTH = 6;
 class EquipViewAttributeData
 {
-
     constructor()
     {
-
         this.IsValid = !1;
         this.Attribute = void 0;
         this.Tag = void 0;

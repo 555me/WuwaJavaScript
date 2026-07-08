@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiSetPanelItemData = void 0;
 class BattleUiSetPanelItemData
 {
-
     constructor(t, s)
     {
-
         this.HierarchyIndex = -1;
         this.EditorHierarchyIndex = -1;
         this.SourceHierarchyIndex = -1;
@@ -39,7 +36,6 @@ class BattleUiSetPanelItemData
     }
     ReInit()
     {
-
         this.EditSize = this.Size;
         this.EditAlpha = this.Alpha;
         this.EditOffsetX = this.OffsetX;
@@ -47,30 +43,15 @@ class BattleUiSetPanelItemData
     }
     IsEdited()
     {
-
         return this.EditSize !== this.Size || this.EditAlpha !== this.Alpha || this.EditOffsetY !== this.OffsetY || this.EditOffsetX !== this.OffsetX
     }
     IsInitialized()
     {
-
         return 0 !== this.Size || 0 !== this.Alpha || 0 !== this.OffsetX || 0 !== this.OffsetY
     }
     GetDebugString()
     {
-
-        return `按键名称：${
-
-this.he
-}，尺寸：${
-
-this.Size
-}，透明度：${
-
-this.Alpha
-}，位置：${
-
-this.OffsetX
-},` + this.OffsetY
+        return `按键名称：${this.he}，尺寸：${this.Size}，透明度：${this.Alpha}，位置：${this.OffsetX},` + this.OffsetY
     }
 }
 exports.BattleUiSetPanelItemData = BattleUiSetPanelItemData;

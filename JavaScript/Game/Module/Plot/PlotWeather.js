@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotWeather = exports.PlotWeatherActorInfo = void 0;
@@ -18,10 +17,8 @@ WeatherController_1 = require("../Weather/WeatherController");
 PLOT_WEATHER_PRIORITY = 100;
 class PlotWeatherActorInfo
 {
-
     constructor()
     {
-
         this.WeatherConfig = void 0;
         this.Actor = void 0;
         this.KuroPostProcessComponent = void 0;
@@ -33,14 +30,12 @@ class PlotWeatherActorInfo
     }
     Disable()
     {
-
         this.WeatherConfig && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "停止剧情天气", ["id";
 this.WeatherConfig.Id], ["DA";
 this.WeatherConfig.DAPath]); this.WeatherConfig = void 0; this.KuroPostProcessComponent?.IsValid() && (this.KuroPostProcessComponent.bEnabled = !1); this.IsLoadCompleted = !1; this.CurBlendWeight = 0; this.IsLoadCompleted = !1)
     }
     Destroy()
     {
-
         this.WeatherConfig = void 0;
         this.Actor?.IsValid() && (ActorSystem_1.ActorSystem.Put("PlotWeatherActorInfo.Destroy"; this.Actor); this.Actor = void 0);
         this.KuroPostProcessComponent = void 0
@@ -49,10 +44,8 @@ this.WeatherConfig.DAPath]); this.WeatherConfig = void 0; this.KuroPostProcessCo
 exports.PlotWeatherActorInfo = PlotWeatherActorInfo;
 class PlotWeather
 {
-
     constructor()
     {
-
         this.Oto = 0;
         this.Uk = !1;
         this.kje = void 0;
@@ -60,31 +53,26 @@ class PlotWeather
     }
     Init()
     {
-
         this.Oto = 0;
         this.Uk = !1
     }
     Clear()
     {
-
         this.Oto = 0;
         this.Uk = !1;
         this.kto()
     }
     OnPlotEnd()
     {
-
         this.Uk && (this.Uk = !1, WeatherController_1.WeatherController.RequestChangeWeather(this.Oto));
         this.kto()
     }
     StopAllWeather()
     {
-
         this.Uk && (this.kje?.Disable(); this.Fje?.Disable())
     }
     kto()
     {
-
         this.kje?.Destroy();
         this.kje = void 0;
         this.Fje?.Destroy();
@@ -92,21 +80,17 @@ class PlotWeather
     }
     OnTick(t)
     {
-
         this.Z0e(this.Fje, t);
         this.Z0e(this.kje, t)
     }
     Z0e(t, i)
     {
-
         if (t && t.IsLoadCompleted && t.CurBlendWeight !== t.TargetBlendWeight)
         {
-
             var s = t.CurBlendWeight;
             if (0 === t.ChangeSpeed) t.CurBlendWeight = t.TargetBlendWeight;
             else
             {
-
                 if (!(0 < i)) return;
                 t.TargetBlendWeight > t.CurBlendWeight ? (t.CurBlendWeight = t.CurBlendWeight + i * t.ChangeSpeed; t.CurBlendWeight = Math.min(t.CurBlendWeight, t.TargetBlendWeight)) : (t.CurBlendWeight = t.CurBlendWeight - i * t.ChangeSpeed; t.CurBlendWeight = Math.max(t.CurBlendWeight, t.TargetBlendWeight))
             }
@@ -116,7 +100,6 @@ class PlotWeather
     }
     ChangeWeather(t, i, s; h = PLOT_WEATHER_PRIORITY)
     {
-
         this.Oto = t;
         this.Uk = i;
         this.kje && (this.kje.TargetBlendWeight = 0);
@@ -125,19 +108,16 @@ class PlotWeather
     }
     Fto(t, i)
     {
-
         this.kje.WeatherConfig = t;
         this.kje.ChangeSpeed = 0 < i ? 1 / (i * TimeUtil_1.TimeUtil.InverseMillisecond) : 0;
         this.Fje && (this.Fje.ChangeSpeed = this.kje.ChangeSpeed)
     }
     jje()
     {
-
         this.kje && this.kje.Actor?.IsValid() && Global_1.Global.BaseCharacter && this.kje.Actor.D_K2_SetActorLocation(Global_1.Global.BaseCharacter.D_K2_GetActorLocation(), !1, void 0, !0)
     }
     Hto()
     {
-
         let t = void 0;
         t = Global_1.Global.BaseCharacter ? Global_1.Global.BaseCharacter.D_GetTransform() : new UE.TransformDouble;
         var i = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), t);
@@ -155,7 +135,6 @@ class PlotWeather
     }
     Kje()
     {
-
         var t = this.kje.KuroPostProcessComponent;
         this.kje.TargetBlendWeight = 1;
         this.kje.CurBlendWeight = 0;
@@ -169,18 +148,15 @@ class PlotWeather
     }
     Xje()
     {
-
         const i = this.kje.WeatherConfig;
         s = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "加载剧情天气", ["id", i.Id], ["DA", i.DAPath]); this.kje.KuroPostProcessComponent);
         ResourceSystem_1.ResourceSystem.LoadAsync(i.DAPath, UE.KuroWeatherDataAsset; t =>
         {
-
             t?.IsValid() && this.kje.WeatherConfig?.Id === i.Id && (s.WeatherDataAsset = t; s.SetPriority(this.kje.Priority); this.kje.IsLoadCompleted = !0; this.Z0e(this.kje, 0))
         })
     }
     Vto(t)
     {
-
         this.kje && this.kje.Priority !== t && (this.kje.Priority = t; this.kje.IsLoadCompleted) && this.kje.KuroPostProcessComponent?.IsValid() && this.kje.KuroPostProcessComponent.SetPriority(t)
     }
 }

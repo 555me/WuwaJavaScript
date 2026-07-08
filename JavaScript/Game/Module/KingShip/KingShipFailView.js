@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KingShipFailView = void 0;
@@ -10,28 +9,23 @@ PublicUtil_1 = require("../../Common/PublicUtil");
 UiViewBase_1 = require("../../Ui/Base/UiViewBase");
 class KingShipFailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jvt = () =>
         {
-
             this.OpenParam.OnCloseCallBack();
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIButtonComponent]];
         this.BtnBindInfo = [[2;
 this.Jvt]]
     }
     OnStart()
     {
-
         var i = this.OpenParam.CardId;
         e = PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardDesc");
         e = (this.GetText(1).SetText(e), PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardTitle"));

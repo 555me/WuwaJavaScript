@@ -105,7 +105,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t)
         {
-            var i = t.GetComponent(212);
+            var i = t.GetComponent(214);
             if (i) return i.GetInteractController()?.GetInteractPoint()
         }
     }
@@ -114,7 +114,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t)
         {
-            var i = t.GetComponent(212);
+            var i = t.GetComponent(214);
             if (i) return i.GetInteractController()?.GetCameraOffsetConfig()
         }
     }
@@ -145,7 +145,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
     GXi()
     {
         var t;
-        this.nx.IsBreakdown || this.TXi.length <= 0 ? this.jXi() : (t = this.TXi.pop()).Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "注释的行为 ", ["", t.Name]); this.GXi()) : (this.La0(t) && this.wa0(t); this.Aj_(t))
+        this.nx.IsBreakdown || this.TXi.length <= 0 ? this.jXi() : (t = this.TXi.pop()).Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "注释的行为 ", ["", t.Name]); this.GXi()) : (this.Z30(t) && this.e40(t); this.Aj_(t))
     }
     Aj_(t)
     {
@@ -153,11 +153,11 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         e = ControllerHolder_1.ControllerHolder.FlowController.GetFlowAction(t.Name);
         e ? (this.DXi = t; this.nx.CurActionId = t.ActionId; i = e.GetAction(), (this.RXi = i).Runner = this; i.Callback = this.qXi, i.Execute(t; this.nx, e.IsAutoFinish)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "无客户端实现的剧情行为 ", ["", t.Name]); this.GXi())
     }
-    La0(t)
+    Z30(t)
     {
         return !(!this.nx?.IsSegmentSkipping || "SetPlotMode" !== t.Name) && !0 === t.Params.NoSkip
     }
-    wa0(t)
+    e40(t)
     {
         this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id";
 this.nx.FormatId], ["ActionId", t.ActionId]); t = this.nx.IsFadeSkip; this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackground = !1; this.nx.IsSegmentSkipping = !1; this.nx.IsFadeSkip = !1, ControllerHolder_1.ControllerHolder.PlotController.HideUi(!1; this.nx.FlowIncId), t) && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME))
@@ -181,7 +181,7 @@ this.nx.FormatId], ["ActionId", t.ActionId]); t = this.nx.IsFadeSkip; this.wXi?.
         this.FlowSequence.Stop(!0);
         this.TXi.length = 0;
         this.DXi = void 0;
-        this.UXi = void 0, ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(this.nx?.FlowIncId);
+        this.UXi = void 0, ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(this.nx?.FlowIncId), ControllerHolder_1.ControllerHolder.PlotController.EnsureFormationMemoryMaskBeforePlotEnd();
         this.KXi(() =>
         {
             this.QXi();
@@ -404,7 +404,7 @@ this.nx.IsServerEnd]); this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackgrou
         this.nx && 0 !== (t = this.nx.ConsumeDeferredFinalizeFlags()) && (4 & t && CameraController_1.CameraController.ExitCameraMode(1), 2 & t && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(
         {
             BlendTime: 0
-        }); ModelManager_1.ModelManager.SequenceModel.EnablingUiBlend = !1), 8 & t && ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView(), 16 & t) && (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator()))
+        }); ModelManager_1.ModelManager.SequenceModel.EnablingUiBlend = !1), 8 & t && ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView(), 16 & t) && (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator()))
     }
 }
 exports.FlowActionRunner = FlowActionRunner;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotActivityRegressAdventure = void 0;
@@ -11,15 +10,12 @@ ActivityControllerHolder_1 = require("../../../../Module/Activity/ActivityContro
 RedDotBase_1 = require("../../../RedDotBase");
 class RedDotActivityRegressAdventure extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RecallActivityInfoUpdate]
     }
     OnCheck(e)
     {
-
         var t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.CheckAdventureRedDot();
         r = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.ActivityData;
         return r ? t || r.IsAdventureEntranceRedDot() : t

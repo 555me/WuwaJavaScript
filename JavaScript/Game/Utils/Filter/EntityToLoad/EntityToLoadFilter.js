@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EntityToLoadFilter = exports.LOADING_INTERVAL = exports.MAX_LOADING_ENTITY_COUNT = void 0;
@@ -12,10 +11,8 @@ exports.MAX_LOADING_ENTITY_COUNT = 4;
 exports.LOADING_INTERVAL = 0;
 class EntityToLoadFilter extends Filter_1.Filter
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MOc = exports.MAX_LOADING_ENTITY_COUNT;
         this.EOc = exports.LOADING_INTERVAL;
@@ -24,42 +21,34 @@ class EntityToLoadFilter extends Filter_1.Filter
     }
     get DebugName()
     {
-
         return "EntityToLoadFilter"
     }
     get MaxLoadingCount()
     {
-
         return this.MOc
     }
     set MaxLoadingCount(t)
     {
-
         this.MOc !== t && (this.MOc = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EntityToLoadParamUpdated, this))
     }
     get LoadingInterval()
     {
-
         return this.EOc
     }
     set LoadingInterval(t)
     {
-
         this.EOc !== t && (this.EOc = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EntityToLoadParamUpdated, this))
     }
     OnInit()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EntityToLoadFilterCreated, this)
     }
     OnCleanup()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EntityToLoadFilterDestroyed, this)
     }
     static Create()
     {
-
         var t = new EntityToLoadFilter;
         return t.Init(), t
     }

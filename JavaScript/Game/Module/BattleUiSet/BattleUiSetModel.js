@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiSetModel = void 0;
@@ -16,10 +15,8 @@ BattleUiSetPanelData_1 = require("./BattleUiSetPanelData");
 BattleUiSetPanelItemData_1 = require("./BattleUiSetPanelItemData");
 class BattleUiSetModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ugt = new Map;
         this.cgt = new Map;
@@ -33,15 +30,12 @@ class BattleUiSetModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         var t = ConfigManager_1.ConfigManager.BattleUiSetConfig;
         for (let e = BattleUiSetDefine_1.PANEL_MIN_INDEX; e < BattleUiSetDefine_1.PANEL_MAX_INDEX; e++)
         {
-
             var a = [];
             for (const i of t.GetMobileBattleUiSetConfigList(e))
             {
-
                 var o = i.Id;
                 r = new BattleUiSetPanelItemData_1.BattleUiSetPanelItemData(i.ItemIndex, i);
                 a.push(r);
@@ -58,33 +52,27 @@ class BattleUiSetModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.ugt.clear();
         this.cgt.clear(), !(this.SelectedPanelItemData = void 0)
     }
     GetPanelDataMap()
     {
-
         return this.ugt
     }
     GetPanelItemDataMap()
     {
-
         return this.cgt
     }
     GetPanelItemDataByConfigId(e)
     {
-
         return this.cgt.get(e)
     }
     SetPanelItemSelected(e)
     {
-
         e && e.CanEdit && (this.SelectedPanelItemData = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectedEditPanelItem; this.SelectedPanelItemData))
     }
     ResetSettings()
     {
-
         for (const e of this.GetPanelItemDataMap().values()) e.EditSize = e.SourceSize;
         e.EditAlpha = e.SourceAlpha;
         e.EditOffsetX = e.SourceOffsetX;
@@ -93,18 +81,15 @@ class BattleUiSetModel extends ModelBase_1.ModelBase
     }
     SaveSettings()
     {
-
         var e = [];
         for (const s of this.GetPanelItemDataMap().values())
         {
-
             var t = s.EditSize;
             a = s.EditAlpha;
             o = s.EditOffsetX;
             r = s.EditOffsetY;
             n = s.EditorHierarchyIndex;
             i = {
-
                 s5n: s.ConfigId,
                 M8n: t,
                 S8n: a,
@@ -123,29 +108,24 @@ class BattleUiSetModel extends ModelBase_1.ModelBase
     }
     ReInitSettings()
     {
-
         for (const e of this.GetPanelItemDataMap().values()) e.ReInit()
     }
     AddTouchFingerData(e)
     {
-
         var t = e.GetFingerIndex();
         this.mgt.set(t, e)
     }
     RemoveTouchFingerData(e)
     {
-
         e = e.GetFingerIndex();
         this.mgt.delete(e)
     }
     GetTouchFingerDataCount()
     {
-
         return this.mgt.size
     }
     GetTouchFingerData(e)
     {
-
         return this.mgt.get(e)
     }
 }

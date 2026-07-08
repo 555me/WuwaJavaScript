@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineCondition = void 0;
@@ -12,10 +11,8 @@ CombatLog_1 = require("../../../Utils/CombatLog");
 AiStateMachine_1 = require("../AiStateMachine");
 class AiStateMachineCondition
 {
-
     constructor(t, i, s)
     {
-
         this.Inited = !1;
         this.Node = void 0;
         this.Transition = void 0;
@@ -37,12 +34,10 @@ class AiStateMachineCondition
     }
     get Result()
     {
-
         return this.ResultSelf === !this.Reverse
     }
     Init(t)
     {
-
         return this.CheckForClient = !!this.ConditionData.IsClient;
         this.Inited = this.OnInit(this.ConditionData);
         this.ParentCondition = t;
@@ -50,12 +45,10 @@ class AiStateMachineCondition
     }
     OnInit(t)
     {
-
         return !0
     }
     Enter()
     {
-
         this.LastResult = void 0;
         this.OnEnter()
     }
@@ -63,7 +56,6 @@ class AiStateMachineCondition
     {}
     Exit()
     {
-
         this.LastResult = void 0;
         this.OnExit()
     }
@@ -71,19 +63,16 @@ class AiStateMachineCondition
     {}
     Tick()
     {
-
         this.OnTick();
         this.CanReqFsmConditionPass() && this.ReqFsmConditionPass();
         this.LastResult = this.Result
     }
     CanReqFsmConditionPass()
     {
-
         return !this.Node.RootNode.IsAnimStateMachine && this.CheckForClient && this.Result !== this.LastResult
     }
     ReqFsmConditionPass()
     {
-
         var t = Protocol_1.Aki.Protocol.Rpd.create();
         t.$4n = this.Node.RootNode.Uuid;
         t.J4n = this.Transition.From;
@@ -95,7 +84,6 @@ class AiStateMachineCondition
     {}
     Clear()
     {
-
         this.OnClear();
         this.Node = void 0;
         this.Transition = void 0;
@@ -106,40 +94,26 @@ class AiStateMachineCondition
     {}
     HandleServerDebugInfo(t)
     {
-
         this.ResultServer = t[this.Index]
     }
     OnSignaled()
     {}
     Signaled()
     {
-
         CharacterStateMachineNewComponent_1.CharacterStateMachineNewComponent.EventDrivenOn && this.CheckForClient && (CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "Signaled", ["condition";
 this.ConditionData.Name]); this.HasSignaled = !0; this.CanReqFsmConditionPass() && this.ReqFsmConditionPass(); this.LastResult = this.Result; this.ParentCondition ? this.ParentCondition.OnSignaled() : this.Result && this.Node?.TrySwitch(this.Transition.To))
     }
     RegisterEvents()
     {
-
         return CharacterStateMachineNewComponent_1.CharacterStateMachineNewComponent.EventDrivenOn
     }
     UnregisterEvents()
     {
-
         return CharacterStateMachineNewComponent_1.CharacterStateMachineNewComponent.EventDrivenOn
     }
     ToString(t; i = 0)
     {
-
-        (0, AiStateMachine_1.appendDepthSpace)(t, i), t.Append(`[${
-
-this.Result?"Y":"N"
-} `), t.Append(`${
-
-this.ResultServer?"Y":"N"
-} `), t.Append(`${
-
-this.CheckForClient?"C":"S"
-}] `);
+        (0, AiStateMachine_1.appendDepthSpace)(t, i), t.Append(`[${this.Result?"Y":"N"} `), t.Append(`${this.ResultServer?"Y":"N"} `), t.Append(`${this.CheckForClient?"C":"S"}] `);
         this.Reverse && t.Append("[取反] "), t.Append("" + this.ConditionData.Name)
     }
 }

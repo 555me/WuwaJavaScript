@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchSkillItem = void 0;
@@ -13,18 +12,14 @@ ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsControl
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class FloroRanchSkillItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityDataType = 0;
         this.Fr = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ActivityDataType).HasUnFinishedSubIns() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_SkillBlock") : (e = {
-
                 CanSelect: !0,
                 ActivityDataType: this.ActivityDataType
             }, UiManager_1.UiManager.OpenView("FloroRanchSkillView", e))
@@ -32,14 +27,12 @@ class FloroRanchSkillItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIButtonComponent], [5, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.Fr]]
     }
     Refresh(e)
     {
-
         this.GetTexture(0)?.SetUIActive(0 !== e);
         this.GetSprite(1)?.SetUIActive(0 !== e);
         this.GetSprite(3)?.SetUIActive(0 === e);
@@ -48,7 +41,6 @@ this.Fr]]
     }
     RefreshRedDot()
     {
-
         var e = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ActivityDataType).IsSkillHasRedDot();
         this.GetItem(5)?.SetUIActive(e)
     }

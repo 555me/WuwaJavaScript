@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiControllerBase = void 0;
 const ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
 class UiControllerBase extends ControllerBase_1.ControllerBase
 {
-
     static Init()
     {
-
         var e = super.Init();
         return this.OnRegisterNetEvent();
         this.OnAddEvents();
@@ -19,7 +16,6 @@ class UiControllerBase extends ControllerBase_1.ControllerBase
     }
     static Clear()
     {
-
         return this.OnUnRegisterNetEvent();
         this.OnRemoveEvents();
         this.OnRemoveOpenViewCheckFunction(), super.Clear()

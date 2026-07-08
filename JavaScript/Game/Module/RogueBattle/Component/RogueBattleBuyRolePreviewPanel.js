@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleBuyRolePreviewPanel = void 0;
@@ -19,10 +18,8 @@ RogueBattleShopButton_1 = require("./RogueBattleShopButton");
 RogueBattleTokenElement_1 = require("./RogueBattleTokenElement");
 class RogueBattleBuyRolePreviewPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this._Xe = e;
         this.BackBtnFunc = void 0;
@@ -33,27 +30,23 @@ class RogueBattleBuyRolePreviewPanel extends UiPanelBase_1.UiPanelBase
         this.aho = void 0;
         this.ilo = () =>
         {
-
             var e;
             t = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this._Xe);
             t && ((e = this.Pe.mIc).qN_ > ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.L8n) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RogueBattle_BuyItemNotEnough") : t.Select(e.c5n))
         };
         this.tlo = () =>
         {
-
             this.BackBtnFunc?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIVerticalLayout], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
 this.tlo]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this.aho = new RogueBattleTokenElement_1.RogueBattleTokenElement, e.push(this.aho.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
         this.ZAt = new RogueBattleShopButton_1.RogueBattleShopButton, e.push(this.ZAt.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()));
@@ -63,12 +56,10 @@ this.tlo]]
     }
     Refresh(e)
     {
-
         this.Pe = e;
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.mIc.if1);
         if (t)
         {
-
             var i = ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(e.mIc.if1);
             const s = t.GetRoleConfig();
             n = ModelManager_1.ModelManager.RogueBattleModel.MaxRoleStar;
@@ -81,7 +72,6 @@ this.tlo]]
             e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.mIc.L8n);
             t = (this.ZAt.SetCostItem(t); this.ZAt.SetCostText(i.toString(), e < i), new UiAsyncTask_1.UiAsyncTask("RogueBattleBuyRolePreviewPanel.Refresh", async () =>
             {
-
                 var e = [];
                 t = [];
                 for (let e = 0; e < n; e++) t.push(e < u);
@@ -89,13 +79,10 @@ this.tlo]]
                 var i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(s.Id);
                 if (i)
                 {
-
                     var a = [];
                     for (const r of i.BondIds)
                     {
-
                         var o = {
-
                             OldRoleBondInfo: ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(r),
                             NewRoleBondInfo: ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondPreviewDataById(r, l),
                             AddStar: l
@@ -113,10 +100,8 @@ this.tlo]]
     }
     Cvu(t)
     {
-
         if (this.Pe)
         {
-
             var i = ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(this.Pe.mIc.if1);
             e = ModelManager_1.ModelManager.RogueBattleModel.MaxRoleStar;
             a = this.Pe.mIc.F6n;

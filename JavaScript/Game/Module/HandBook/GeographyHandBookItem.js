@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GeographyHandBookItem = void 0;
@@ -13,10 +12,8 @@ GeographyHandBookChildItem_1 = require("./GeographyHandBookChildItem");
 HandBookDefine_1 = require("./HandBookDefine");
 class GeographyHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.VZt = void 0;
         this.Cei = [];
@@ -24,12 +21,10 @@ class GeographyHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
         this.fei = [];
         this.WZt = (e, t, i) =>
         {
-
             t = new GeographyHandBookChildItem_1.GeographyHandBookChildItem(t);
             return t.Refresh(e, !1, i);
             this.fei.push(t),
             {
-
                 Key: i,
                 Value: t
             }
@@ -37,17 +32,14 @@ class GeographyHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIGridLayout]]
     }
     OnStart()
     {
-
         this.VZt = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(1); this.WZt)
     }
     Refresh(e, t, i)
     {
-
         this.Cei = e.HandBookList;
         this.Cei.sort((e, t) => e.Id - t.Id);
         this.GetText(0).ShowTextNew(e.Type.TypeDescription);
@@ -55,7 +47,6 @@ class GeographyHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
         var r = this.Cei.length;
         for (let e = 0; e < r; e++)
         {
-
             var o = this.Cei[e];
             s = new HandBookDefine_1.HandBookCommonItemData;
             h = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(2, o.Id);
@@ -71,12 +62,10 @@ class GeographyHandBookItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     GetChildItemList()
     {
-
         return this.fei
     }
     OnBeforeDestroy()
     {
-
         this.VZt && (this.VZt.ClearChildren(); this.VZt = void 0);
         this.Cei = [];
         this.gei = [];

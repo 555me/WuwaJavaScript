@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TsEffectSystem = exports.MOBILE_EFFECT_BLACK_LIST = exports.EFFECT_LIFETIME_FLOAT_TO_INT = exports.EFFECT_REASON_LENGTH_LIMIT = void 0;
@@ -52,10 +51,8 @@ MIN_NIAGARA_SIMULATION_TICK_TIME = .033;
 exports.MOBILE_EFFECT_BLACK_LIST = new Set(["/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud01.DA_Fx_Sc2_FarCloud01", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud02.DA_Fx_Sc2_FarCloud02", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud03.DA_Fx_Sc2_FarCloud03", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud04.DA_Fx_Sc2_FarCloud04", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud05.DA_Fx_Sc2_FarCloud05", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud06.DA_Fx_Sc2_FarCloud06", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud07.DA_Fx_Sc2_FarCloud07", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Sc2_FarCloud/DA_Fx_Sc2_FarCloud08.DA_Fx_Sc2_FarCloud08", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Luoye_03.DA_Fx_Luoye_03", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Sc3_luoye06.DA_Fx_Sc3_luoye06", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_06/DA_Fx_Sc3_luoye06_01.DA_Fx_Sc3_luoye06_01", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Fog_001.DA_Fx_Fog_001", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Fog_001_01.DA_Fx_Fog_001_01", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Fog_001_02.DA_Fx_Fog_001_02", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Fog_001_03.DA_Fx_Fog_001_03", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Sc2_MiddleFog.DA_Fx_Sc2_MiddleFog", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Sc2_MiddleFog_01.DA_Fx_Sc2_MiddleFog_01", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Sc2_MiddleFog_02.DA_Fx_Sc2_MiddleFog_02", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Sc2_MiddleFog_03.DA_Fx_Sc2_MiddleFog_03", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Fog/DA_Fx_Sc2_MiddleFog_04.DA_Fx_Sc2_MiddleFog_04", "/Game/Aki/Effect/DataAsset/Niagara/Scene/Comnon/Smoke/DA_Fx_SC3_SmokFlow01.DA_Fx_SC3_SmokFlow01", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Luoye_01.DA_Fx_Luoye_01", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Luoye_01_bai.DA_Fx_Luoye_01_bai", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_01/DA_Fx_Luoye_01_01.DA_Fx_Luoye_01_01", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_01/DA_Fx_Luoye_01_02.DA_Fx_Luoye_01_02", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_01/DA_Fx_Luoye_01_03.DA_Fx_Luoye_01_03", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_01/DA_Fx_Luoye_01_bai_01.DA_Fx_Luoye_01_bai_01", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Luoye_02.DA_Fx_Luoye_02", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_02/DA_Fx_Luoye_02_1.DA_Fx_Luoye_02_1", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_02/DA_Fx_Luoye_02_2.DA_Fx_Luoye_02_2", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_02/DA_Fx_Luoye_02_3.DA_Fx_Luoye_02_3", "/Game/Aki/Scene/EffectDataAsset/DA_New/DA_Fx_Luoye/DA_Fx_Luoye_02/DA_Fx_Luoye_02_4.DA_Fx_Luoye_02_4", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Sc3_luoye05_zise.DA_Fx_Sc3_luoye05_zise", "/Game/Aki/Scene/EffectDataAsset/DA_Base/DA_Fx_Sc3_Chuiyan.DA_Fx_Sc3_Chuiyan", "/Game/Aki/Effect/DataAsset/Niagara/Scene/CXS/DA_Fx_SC2_CXS_BambooLeaf.DA_Fx_SC2_CXS_BambooLeaf", "/Game/Aki/Effect/DataAsset/Niagara/Scene/Cluster/Wind/DA_Fx_SC3_Cluster_WindSmoke.DA_Fx_SC3_Cluster_WindSmoke", "/Game/Aki/Effect/DataAsset/Niagara/Scene/CXS/DA_Fx_SC2_CXS_Steam.DA_Fx_SC2_CXS_Steam", "/Game/Aki/Effect/DataAsset/Niagara/Scene/Comnon/Leaf/DA_Fx_Sc2_Leaf01.DA_Fx_Sc2_Leaf01", "/Game/Aki/Effect/DataAsset/Niagara/Scene/Comnon/Leaf/DA_Fx_Sc2_Leaf01_1.DA_Fx_Sc2_Leaf01_1", "/Game/Aki/Effect/DataAsset/Niagara/Scene/Comnon/Leaf/DA_Fx_Sc2_Leaf02.DA_Fx_Sc2_Leaf02", "/Game/Aki/Effect/DataAsset/Niagara/Scene/Comnon/Leaf/DA_Fx_Sc2_Leaf03.DA_Fx_Sc2_Leaf03", "/Game/Aki/Effect/DataAsset/Niagara/Scene/Comnon/Leaf/DA_Fx_SC2_Leaf05_1.DA_Fx_SC2_Leaf05_1"]);
 class TsEffectSystem
 {
-
     constructor()
     {
-
         this.Sfe = !1;
         this.Ffe = 0;
         this.kfe = 0;
@@ -76,12 +73,10 @@ class TsEffectSystem
         this.nY = new Array;
         this.Lru = new Lru_1.Lru(EFFECT_LRU_CAPACITY; t =>
         {
-
             var e = new EffectHandle_1.EffectHandle;
             return EffectProfiler_1.EffectProfiler.NoticeCreatedFromLru(t, e), e
         }; t =>
         {
-
             this.Lpe.Start();
             this.zfe(t);
             this.Zfe(t), EffectProfiler_1.EffectProfiler.NoticeRemovedFromLru(t.Path, "Eliminated");
@@ -112,12 +107,10 @@ class TsEffectSystem
         this.iK1 = new ContinuousEffectController_1.ContinuousEffectController;
         this.Tfe = () =>
         {
-
             for (const t of this.Afe.GetItems()) t.OnGlobalTimeScaleChange()
         };
         this.mna = () =>
         {
-
             var t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.NIAGARAQUALITY);
             void 0 !== t && (Info_1.Info.IsPcPlatform() ? t < 1 ? this.dna() : this.Cna() : t < 2 ? this.dna() : this.Cna())
         };
@@ -130,7 +123,6 @@ class TsEffectSystem
     }
     Initialize()
     {
-
         return this.Mfe = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance), cpp_1.FEffectSystem.UpdateIsGameRunning(Info_1.Info.IsGameRunning());
         this.gah = !UE.KuroStaticLibrary.IsLowMemoryDevice();
         this.Efe();
@@ -141,7 +133,6 @@ class TsEffectSystem
     }
     Clear()
     {
-
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterGameSettingsAppliedOnOpenLoading; this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetNiagaraQuality; this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation; this.Tfe);
         this.ClearPool();
         this.Lfe = !1;
@@ -155,36 +146,29 @@ class TsEffectSystem
     }
     InitializeWithPreview(t)
     {
-
         Info_1.Info.IsGameRunning() || !t && this.Lfe || (cpp_1.FEffectSystem.UpdateIsGameRunning(!1); this.Lfe = !0; this.Rfe())
     }
     dna()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "Open Niagara Down Sampling"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.TickDeltaTime " + MIN_NIAGARA_SIMULATION_TICK_TIME), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.SpawnAlignment 0")
     }
     Cna()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "Close Niagara Down Sampling"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.TickDeltaTime -1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.SpawnAlignment 0")
     }
     Ufe(a, r, s, o; n = !0, t, _, f)
     {
-
         const h = a.Id;
         var e;
         a.IsRoot() && (this.Afe.Set(h, a), Info_1.Info.IsGameRunning() && UE.KuroStaticLibrary.IsImplementInterface(r.GetClass(), UE.BPI_EffectInterface_C.StaticClass()) && (e = r)?.IsValid() && e.SetHandle(h), r.IsA(UE.TsEffectActor_C.StaticClass()) ? r.SetEffectHandle(a.Id, a.Path; a.GetEffectType()) : r.IsA(UE.BP_EffectPreview_C.StaticClass()) && (r.EffectView = h)), t?.(h), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateEffectHandle, h);
         this.Pfe(a, (t, e) =>
         {
-
             let i = void 0;
             Stats_1.Stat.Enable && (i = StatSeconds_1.StatSecondsAccumulator.Create("[this.LoadEffectData] Path:" + s)).Start(), t ? (this.Mfe?.AddEntityAsset(a.HoldObjectId, e), r?.IsValid() ? r.GetWorld()?.IsValid() ? this.xfe(a, n, e, f).then(t =>
             {
-
                 switch (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 3, "特效框架:InitHandle回调", ["句柄Id", a.Id], ["父句柄Id";
 a.GetRoot()?.Id], ["Path", a.Path], ["Result", t], ["Reason", o]), t)
                 {
-
                     case 2:
                     case 1:
                         return this.wfe(_, 2, h);
@@ -209,7 +193,6 @@ a.GetRoot()?.Id], ["Path", a.Path], ["Result", t], ["Reason", o]);
     }
     bfe(t, e, i, a, r, s; o = !0, n, _, f; h = !0, c; E = 3)
     {
-
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "[this.SpawnEffectWithActor]worldContext参数无效", ["Path", i], ["Reason", a]);
         this.wfe(f, 0, 0), 0;
         if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "[this.SpawnEffectWithoutActor]Reason不能使用undefined", ["Path", i], ["Reason", a]);
@@ -230,7 +213,6 @@ a.GetRoot()?.Id], ["Path", a.Path], ["Result", t], ["Reason", o]);
     }
     Ofe(t)
     {
-
         let e = 0;
         i = 0;
         if (this.Effects.length < this.aY) e = this.Effects.length;
@@ -239,23 +221,19 @@ a.GetRoot()?.Id], ["Path", a.Path], ["Result", t], ["Reason", o]);
         i = 1;
         else
         {
-
             if (!(0 < this.nY.length))
             {
-
                 if (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "[特效句柄分配错误]无法分配特效句柄，超出设计最大数量", ["MaxIndex";
 this.aY], ["Effects.length";
 this.Effects.length], ["特效总数";
 this.kfe], ["句柄总数";
 this.Ffe]); this.Dfe)
                 {
-
                     this.Dfe = !1;
                     var a = new Map;
                     r = new Map;
                     for (let t = 0; t < this.Effects.length; t++)
                     {
-
                         var s;
                         o = this.Effects[t];
                         o ? o.IsRoot && (a.has(o.Path) ? (s = a.get(o.Path) + 1, a.set(o.Path, s)) : a.set(o.Path, 1), r.has(o.CreateReason) ? (s = r.get(o.CreateReason) + 1, r.set(o.CreateReason, s)) : r.set(o.CreateReason, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 36, "[特效句柄分配错误]句柄分配完，但容器中还有Undefined的位", ["Index", t])
@@ -284,23 +262,19 @@ this.Ffe]); this.Dfe)
     }
     Hfe(t, e, i)
     {
-
         return !(!EffectEnvironment_1.EffectEnvironment.OpenDistanceOptimize || 3 !== e && 0 !== e || i >= GameBudgetAllocatorConfigCreator_1.EFFECT_IMPORTANCE_ENABLE_RANGE || (e = GameBudgetInterfaceController_1.GameBudgetInterfaceController.CenterRole)?.IsValid() && t && UE.VectorDouble.Distance(t, e.D_K2_GetActorLocation()) < i)
     }
     wfe(t, e, i)
     {
-
         this.Wfe.Start(), t?.(e, i);
         this.Wfe.Stop()
     }
     Kfe(t)
     {
-
         t?.IsRoot() && (t = t.GetSureEffectActor())?.IsValid() && (t.IsA(UE.TsEffectActor_C.StaticClass()) || t.IsA(UE.BP_EffectPreview_C.StaticClass())) && t.K2_DestroyActor()
     }
     Bfe(t, e; i = !1)
     {
-
         if (this.Qfe.Start(); this.k8a.has(t.Id) && this.k8a.delete(t.Id), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "删除的handle参数为undefined", ["Reason", e]);
         this.Qfe.Stop(), !1;
         if (t.IsDestroy()) return this.Qfe.Stop(), !1;
@@ -311,7 +285,6 @@ this.Ffe]); this.Dfe)
         var a = t.Id;
         if (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 3, "特效框架:删除句柄", ["句柄Id", t.Id], ["IsRoot", t.IsRoot()], ["Path", t.Path], ["IsPlaying", t.IsPlaying()], ["IsStopping", t.IsStopping()], ["Reason", e]), t.IsRoot())
         {
-
             var r = t.GetSureEffectActor();
             if (r?.IsValid() && r.RootComponent?.bHiddenInGame && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 3, "特效的RootComponent.bHiddenInGame被设置为true，请先调用DestroyEffect", ["句柄Id", t.Id], ["IsRoot", t.IsRoot()], ["Path", t.Path], ["Reason", e]); this.Afe.Remove(t.Id); this.Xfe.Start(), t.Stop(e, !0); this.Xfe.Stop(), !i && !t.IsPendingInit && t.IsEffectActorValid && this.$fe(t)) return t.SetContext(void 0);
             t.SetTimeScale(1), t.ExecuteStopCallback();
@@ -330,22 +303,18 @@ this.Ffe]);
     }
     Yfe(t)
     {
-
         var e = t >>> this.Vfe;
         i = this.Effects[e];
         return !!i && i.Id === t && (this.nY.push(e); this.Effects[e] = void 0; this.Ffe--, i.IsRoot() && this.kfe--, !0)
     }
     epe(t, e, i; a = !0, r, s, o, n; _ = 3)
     {
-
         if (this.tpe.Start(), Info_1.Info.IsGameRunning())
         {
-
             var f = this.ipe(e, r);
             if (f)
                 if (f?.GetSureEffectActor()?.IsValid())
                 {
-
                     f.IsPendingStop = !1;
                     f.CreateReason = i;
                     f.SetContext(r);
@@ -371,7 +340,6 @@ this.Ffe]);
     }
     $fe(t)
     {
-
         if (!EffectEnvironment_1.EffectEnvironment.UsePool) return !1;
         if (!this.Ife) return !1;
         if (this.rpe.Start(), Info_1.Info.IsInEditorTick()) return this.rpe.Stop(), !1;
@@ -388,10 +356,8 @@ this.Ffe]);
         a = t.Id;
         e.OnEndPlay.Add((t, e) =>
         {
-
             switch (e)
             {
-
                 case 2:
                 case 4:
                     return
@@ -403,12 +369,10 @@ this.Ffe]);
     }
     zfe(t)
     {
-
         return this.spe.Start(), t.End() ? (this.spe.Stop(), !0) : (this.spe.Stop(); this.Qfe.Stop(), !1)
     }
     Zfe(t)
     {
-
         if (this.ape.Start(), !t.Clear()) return this.ape.Stop(), !1;
         t.Destroy();
         var e = t.GetSureEffectActor();
@@ -423,19 +387,15 @@ this.Ffe]);
     }
     Rfe()
     {
-
         this.Efe(!0)
     }
     Efe(t = !1)
     {
-
         if (t || !PublicUtil_1.PublicUtil.UseDbConfig())
         {
-
             t = (0, PublicUtil_1.getConfigPath)(EFFECT_SPEC_DATA_PATH);
             if (UE.BlueprintPathsLibrary.DirectoryExists(t)) try
             {
-
                 this.lpe.clear();
                 var e;
                 i = UE.KuroStaticLibrary.LoadFilesRecursive(t, "*.json", !0, !1);
@@ -446,7 +406,6 @@ this.Ffe]);
             }
             catch (t)
             {
-
                 t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("RenderEffect", 3, "读取EffectSpec.json异常", t, ["Name";
 this.constructor.name], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "读取EffectSpec.json异常", ["Name";
 this.constructor.name], ["error", t])
@@ -456,10 +415,8 @@ this.constructor.name], ["error", t])
     }
     EKa()
     {
-
         if (PublicUtil_1.PublicUtil.UseDbConfig() && this.gah)
         {
-
             this.IKa.clear();
             var t = EffectSpecDataGetAll_1.configEffectSpecDataGetAll.GetConfigList(!1);
             if (t)
@@ -468,14 +425,12 @@ this.constructor.name], ["error", t])
     }
     Tick(t)
     {
-
         this.gW.Start();
         var e = t * TimeUtil_1.TimeUtil.Millisecond;
         if (!GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen || Info_1.Info.IsInEditorTick())
             for (const i of this.Afe.GetItems()) i.Tick(e);
         if (this._pe -= t; this._pe < 0)
         {
-
             this._pe = CHECK_EFFECT_OWNER_INTERVAL;
             for (const a of this.Afe.GetItems()) a.IsLoop && !a.CheckOwner() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 36, "特效框架:Handle的Owner已经销毁，但Handle没有及时回收", ["句柄Id", a.Id], ["Path", a.Path], ["CreateReason", a.CreateReason]); this.upe.Push([a, "Owner of handle is invalid"]))
         }
@@ -484,10 +439,8 @@ this.constructor.name], ["error", t])
     }
     AfterTick(t)
     {
-
         for (this.fW.Start(); this.upe.Size;)
         {
-
             var e = this.upe.Pop();
             i = e[0];
             this.IsValid(i.Id) && this.StopEffect(i, e[1], !0)
@@ -496,29 +449,24 @@ this.constructor.name], ["error", t])
     }
     cpe(t)
     {
-
         var e = t >>> this.Vfe;
         e = this.Effects[e];
         if (e && e.Id === t) return e
     }
     mpe(t, i)
     {
-
         this.dpe?.Start();
         this.Cpe?.Start();
         this.Cpe?.Stop();
         let a = void 0;
         if (!!UE.KuroEffectLibrary.EqualWorld(t.GetWorld(), GlobalData_1.GlobalData.World) && Info_1.Info.IsGameRunning())
         {
-
             if (this.gpe?.Start(), !(a = ActorSystem_1.ActorSystem.Get(UE.TsEffectActor_C.StaticClass(), i))?.IsValid())
             {
-
                 let e = !1;
                 for (let t = 0; t < 3; t++)
                     if ((a = ActorSystem_1.ActorSystem.Get(UE.TsEffectActor_C.StaticClass(), i))?.IsValid())
                     {
-
                         e = !0;
                         break
                     } if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "[this.CreateEffectActor]从池中取出EffectActor失败"))
@@ -533,28 +481,23 @@ this.constructor.name], ["error", t])
     }
     fpe(t, e)
     {
-
         return (t = t && this.qfe(t, e)) ? t.EffectRegularType : 0
     }
     ppe(t)
     {
-
         if (t < 0 || 20 <= t) return GameBudgetAllocatorConfigCreator_1.EFFECT_ENABLE_RANGE;
         let e = this.vpe.get(t);
         return e || ((e = UE.KuroEffectLibrary.GetNiagaraEffectRegularTypeScalabilitySettingsMaxDistance(t)) <= 0 && (e = GameBudgetAllocatorConfigCreator_1.EFFECT_ENABLE_RANGE); this.vpe.set(t, e)), e
     }
     Gfe(e, i, a; r = void 0)
     {
-
         let s = void 0;
         if (Stats_1.Stat.Enable && (s = Stats_1.Stat.CreateNoFlameGraph("[this.CreateEffectSpec] Path:" + e)).Start(), e)
         {
-
             let t = r;
             if (t = t || this.qfe(e, a))
                 if (EffectDefine_1.effectSpecMap)
                 {
-
                     r = EffectDefine_1.effectSpecMap.get(t.SpecType);
                     if (r) return a = r(), s?.Stop(), a;
                     Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "MakeEffectSpec失败，该特EffectModel的类型需要在EffectDefine.ts中进行注册。", ["Path", e], ["Reason", i])
@@ -567,12 +510,10 @@ this.constructor.name], ["error", t])
     }
     L0(t)
     {
-
         return Info_1.Info.IsPlayInEditor && void 0 !== t && t.GetWorld() !== GlobalData_1.GlobalData.World
     }
     Nfe(t, e, i, a, r, s, o, n, _, f)
     {
-
         this.Mpe?.Start();
         let h = void 0;
         var c = this.L0(r);
@@ -593,34 +534,24 @@ this.constructor.name], ["error", t])
     }
     Pfe(t, e)
     {
-
         let i = void 0;
-        Stats_1.Stat.Enable && (i = StatSeconds_1.StatSecondsAccumulator.Create(`[this.LoadEffectData] Id:${
-
-t.Id
-}, Path:` + t.Path)).Start();
+        Stats_1.Stat.Enable && (i = StatSeconds_1.StatSecondsAccumulator.Create(`[this.LoadEffectData] Id:${t.Id}, Path:` + t.Path)).Start();
         const a = t.Path;
         a ? t.IsPreview || Info_1.Info.IsInEditorTick() ? (t = ResourceSystem_1.ResourceSystem.Load(a, UE.EffectModelBase), i?.Stop(), t?.IsValid() ? e(!0, t) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "加载EffectModelBase失败，因为asset无效", ["Path", a]), e(!1, void 0))) : ResourceSystem_1.ResourceSystem.LoadAsync(a, UE.EffectModelBase; t =>
         {
-
             i?.Stop(), t?.IsValid() ? e(!0, t) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "加载EffectModelBase失败，因为asset无效", ["Path", a]), e(!1, void 0))
         }) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "加载EffectModelBase失败，因为path无效", ["Path", a]), i?.Stop(), e(!1, void 0))
     }
     async xfe(t, e, i, a)
     {
-
         let r = void 0;
-        Stats_1.Stat.Enable && (r = StatSeconds_1.StatSecondsAccumulator.Create(`[this.InitHandle] Id:${
-
-t.Id
-}, Path:` + t.Path)).Start();
+        Stats_1.Stat.Enable && (r = StatSeconds_1.StatSecondsAccumulator.Create(`[this.InitHandle] Id:${t.Id}, Path:` + t.Path)).Start();
         var s = Info_1.Info.IsGameRunning() ? GlobalData_1.GlobalData.IsEs3 : 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(UE.EditorLevelLibrary.GetEditorWorld());
         if (i.DisableOnMobile && s) return r?.Stop(), 1;
         s = await t.Init(i);
         if (5 !== s) return 0 === s && Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "EffectHandle执行Init失败", ["句柄Id", t.Id], ["Path", t.Path]), r?.Stop(), s;
         if (t.IsRoot())
         {
-
             if (!t.Start()) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "EffectHandle执行Start失败", ["句柄Id", t.Id], ["Path", t.Path]), r?.Stop(), 0;
             if (t.IsPendingStop) return r?.Stop(), 3;
             if (this.ope(t)) return t.StopReason = "屏蔽特效", r?.Stop(), 3;
@@ -631,39 +562,32 @@ t.Id
     }
     ope(t)
     {
-
         var e;
         return !!EffectEnvironment_1.EffectEnvironment.DisableOtherEffect && !(!(e = t.GetContext()) || t.GetEffectData()?.IgnoreDisable || !(e.CreateFromType & EEffectCreateFromType_1.NEED_CHECK_DISABLE_MASK) || !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Valid || (e = t.Entity.GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId())
     }
     ClearPool()
     {
-
         this.Lru.Clear();
         this.yfe.ClearPool()
     }
     Epe(t, e)
     {
-
         return this.yfe.CheckGetCondition(e) ? this.yfe.CreateEffectHandleFromPool(t, e) : ((e = this.Lru.Create(t)) && (e.CreateSource = 1), e)
     }
     ipe(t, e)
     {
-
         return this.yfe.CheckGetCondition(e) ? this.yfe.GetEffectHandleFromPool(t, e) : this.Lru.Get(t)
     }
     npe(t)
     {
-
         return t.CreateFromPlayerEffectPool ? (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架:句柄回收到池中(PlayerEffectPool)", ["句柄Id", t.Id], ["IsRoot", t.IsRoot()], ["Path", t.Path]); this.yfe.PutEffectHandleToPool(t)) : 1 === t.CreateSource && (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 3, "特效框架:句柄回收到池中(LRU)", ["句柄Id", t.Id], ["IsRoot", t.IsRoot()], ["Path", t.Path]); this.Lru.Put(t.GetEffectSpec().GetProxyHandle()))
     }
     Jfe(t)
     {
-
         return !!t && (t.CreateFromPlayerEffectPool ? this.yfe.LruRemoveExternal(t) : 1 === t.CreateSource && this.Lru.RemoveExternal(t))
     }
     qfe(t; e = !1)
     {
-
         var i = UE.GASBPLibrary.FnvHash(t.toLowerCase());
         if (e || !PublicUtil_1.PublicUtil.UseDbConfig()) return 0 === this.lpe.size && Info_1.Info.IsPlayInEditor && this.Efe(!0);
         this.lpe.get(i);
@@ -672,12 +596,10 @@ t.Id
     }
     UpdateBodyEffect(t, e, i, a)
     {
-
         this.cpe(t)?.GetEffectSpec()?.UpdateBodyEffect(e, i, a)
     }
     InitHandleWhenEnable(t)
     {
-
         if (t.IsInitializing) return !1;
         const a = t.InitCache;
         if (!a) return this.Bfe(t, "InitHandleWhenEnable Failed", !0), !1;
@@ -686,7 +608,6 @@ t.Id
         var i = this.mpe(e, a.EffectActorHandle.Transform);
         return i?.IsValid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "EffectHandle.SetEffectActor", ["Id", t.Id]); t.SetEffectActor(i), t.RegisterActorDestroy(); t.IsInitializing = !0; this.Ufe(t, i, a.Path, a.Reason, a.AutoPlay, a.BeforeInitCallback, (t, e) =>
         {
-
             var i = this.cpe(e);
             i && (5 === t && (i.InitEffectActorAfterPendingInit(), i.PlayEffectAfterPendingInit()), i.ClearInitCache(); i.IsInitializing = !1), a.Callback && a.Callback(t, e);
             this.k8a.has(e) && (this.k8a.get(e)?.(t, e); this.k8a.delete(e))
@@ -694,7 +615,6 @@ t.Id
     }
     SpawnEffectWithActor(t, e, i, a, r; s = !0, o, n, _; f = !0, h; c = 3; E = void 0; l = !1)
     {
-
         let u = void 0;
         d = (Stats_1.Stat.Enable && (u = Stats_1.Stat.CreateNoFlameGraph("[this.SpawnEffectWithActor] Path:" + a)).Start(), void 0);
         if ((d = e ? this.ype : f ? this.Ipe : this.Tpe)?.Start(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "this.SpawnEffectWithActor的worldContext参数无效", ["Path", a], ["Reason", r]), d?.Stop(), u?.Stop(), 0;
@@ -725,36 +645,29 @@ this.Lru.HitRate * PERCENT], ["Reason", r]); this.Ufe(c, i, a, r, s, n, _, h), d
     }
     SpawnChildEffect(t, e, i, a, r; s = !0, o, n, _)
     {
-
         t = this.SpawnEffectWithActor(t, e, i, a, r, s, o, n, _, !0, void 0, 3, void 0);
         return this.cpe(t)
     }
     AddRemoveHandle(t, e)
     {
-
         this.upe.Push([t, e])
     }
     StopEffect(t, e, i, a)
     {
-
         return e ? e.length < exports.EFFECT_REASON_LENGTH_LIMIT ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "StopEffect的Reason字符串长度必须大于等于限制字符数量", ["Reason", e], ["限制的字符数量", exports.EFFECT_REASON_LENGTH_LIMIT]), !1) : (t.StopReason = e, t.IsPendingInit ? (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 3, "特效框架:停止特效(IsPendingInit)", ["句柄Id", t.Id], ["IsRoot", t.IsRoot()], ["Path", t.Path], ["Reason", e]); this.Bfe(t, "Stop When IsPendingInit", !0)) : a || t.IsDone() ? (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 3, "特效框架:停止特效", ["句柄Id", t.Id], ["IsRoot", t.IsRoot()], ["Path", t.Path], ["IsPlaying", t.IsPlaying()], ["Immediately", i], ["DestroyActor", a], ["Reason", e]), i || a || !t.IsPlaying() ? this.Bfe(t, e, a) : t.StopEffect(e, i)) : (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架:停止特效(IsPendingStop)", ["句柄Id", t.Id], ["IsRoot", t.IsRoot()], ["Path", t.Path], ["Reason", e]); t.IsPendingStop = !0, t.IsExternalActor || t.GetSureEffectActor()?.K2_DetachFromActor(1, 1, 1)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "StopEffect的Reason不能使用undefined", ["Reason", e]), !1)
     }
     GetEffectLruCount(t)
     {
-
         return this.Lru.GetCount(t)
     }
     CreateEffectLru(t)
     {
-
         return new Lru_1.Lru(t; t =>
         {
-
             var e = new EffectHandle_1.EffectHandle;
             return EffectProfiler_1.EffectProfiler.NoticeCreatedFromLru(t, e), e
         }; t =>
         {
-
             this.Lpe.Start();
             this.zfe(t);
             this.Zfe(t), EffectProfiler_1.EffectProfiler.NoticeRemovedFromLru(t.Path, "Eliminated");
@@ -763,40 +676,28 @@ this.Lru.HitRate * PERCENT], ["Reason", r]); this.Ufe(c, i, a, r, s, n, _, h), d
     }
     GetEffectLruCapacity()
     {
-
         return this.Lru.Capacity
     }
     SetEffectLruCapacity(t)
     {
-
         this.Lru.Capacity = t
     }
     GetEffectLruSize()
     {
-
         return this.Lru.Size
     }
     SpawnUnloopedEffect(t, e, i, a, r; s = 3, o, n, _; f = !1; h = !1)
     {
-
         if (i)
         {
-
             var c = this.L0(t);
             c = this.qfe(i, c);
-            if (c && c.LifeTime < 0) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "[this.SpawnEffect]当前情景不允许播放循环特效，请检查配置", ["path", i], ["createReason", a]), UE.KuroStaticLibrary.IsEditor(GlobalData_1.GlobalData.World) && (c = GlobalData_1.GlobalData.World.GetWorld()) && UE.KismetSystemLibrary.PrintString(c, `当前情景不允许播放循环特效 [Path, ${
-
-i
-}],[Reason, ${
-
-a
-}]`, !0, !1, new UE.LinearColor(1, 1, 0, 1), 10), 0
+            if (c && c.LifeTime < 0) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "[this.SpawnEffect]当前情景不允许播放循环特效，请检查配置", ["path", i], ["createReason", a]), UE.KuroStaticLibrary.IsEditor(GlobalData_1.GlobalData.World) && (c = GlobalData_1.GlobalData.World.GetWorld()) && UE.KismetSystemLibrary.PrintString(c, `当前情景不允许播放循环特效 [Path, ${i}],[Reason, ${a}]`, !0, !1, new UE.LinearColor(1, 1, 0, 1), 10), 0
         }
         return this.SpawnEffect(t, e, i, a, r, s, o, n, _, f, h)
     }
     SpawnEffect(t, e, i, a, r; s = 3, o, n, _; f = !1; h = !1)
     {
-
         r && this.iK1.OnBeforeSpawnEffect(r);
         var c = !f;
         let E = void 0;
@@ -830,16 +731,13 @@ this.Lru.HitRate * PERCENT], ["Reason", a]);
         d = this.ppe(this.fpe(i, d));
         if (h || !this.Hfe(l, s, d) || !Info_1.Info.IsGameRunning() || f || Info_1.Info.IsInEditorTick())
         {
-
             h = this.mpe(t, e);
             if (!h?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[this.SpawnEffect]创建actor失败", ["Reason", a]);
             this.Dpe.Stop(), E?.Stop(), 0;
             l = this.SpawnEffectWithActor(t, void 0, h, i, a, c, r, o, (t, e) =>
             {
-
                 switch (t)
                 {
-
                     case 0:
                     case 1:
                     case 2:
@@ -855,13 +753,10 @@ this.Lru.HitRate * PERCENT], ["Reason", a]);
         }
         else
         {
-
             f = this.bfe(t, void 0, i, a, e, d, c, r, o, (t, e) =>
             {
-
                 switch (t)
                 {
-
                     case 0:
                     case 1:
                     case 2:
@@ -881,159 +776,128 @@ this.Lru.HitRate * PERCENT], ["Reason", a])
     }
     DynamicRegisterSpawnCallback(t, e)
     {
-
         this.IsValid(t) && (this.IsPlaying(t) ? e(5, t) : this.k8a.set(t, e))
     }
     ForceCheckPendingInit(t)
     {
-
         t = this.cpe(t);
         t.IsPendingInit && t.IsRoot() && (this.Hfe(t.InitCache.Location; t.GetEffectType(), t.EffectEnableRange) || this.InitHandleWhenEnable(t))
     }
     SetEffectHidden(t, e; i = void 0; a = !1)
     {
-
         this.IsValid(t) && this.cpe(t).SetHidden(e, i, a)
     }
     StopEffectById(t, e, i, a)
     {
-
         return EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 3, "特效框架:停止特效开始", ["句柄Id", t], ["Reason", e], ["Valid";
 this.IsValid(t)]), !!this.IsValid(t) && (t = this.cpe(t), !this.iK1.OnStopEffect(t)) && this.StopEffect(t, e, i, a)
     }
     IsValid(t)
     {
-
         var e;
         return !!t && (e = t >>> this.Vfe, !!(e = this.Effects[e])) && e.Id === t && e.IsEffectValid()
     }
     AddFinishCallback(t, e)
     {
-
         this.IsValid(t) && e && this.cpe(t).AddFinishCallback(e)
     }
     RemoveFinishCallback(t, e)
     {
-
         this.IsValid(t) && e && this.cpe(t).RemoveFinishCallback(e)
     }
     GetEffectActor(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).GetEffectActor()
     }
     GetSureEffectActor(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).GetSureEffectActor()
     }
     GetNiagaraComponent(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).GetNiagaraComponent()
     }
     GetSureNiagaraComponent(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).GetSureNiagaraComponent()
     }
     CUc(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).GetNiagaraComponents()
     }
     ReplayEffect(t, e; i = void 0)
     {
-
         var a;
         this.IsValid(t) && ((t = this.cpe(t)).IsPendingStop = !1; a = t.GetSureEffectActor()) && (a.SetActorHiddenInGame(!1), i && a.D_K2_SetActorTransform(i, !1, void 0, !0), a.OnEndPlay.Clear(), t.RegisterActorDestroy(), t.Replay(), t.Play(e))
     }
     IsPlaying(t)
     {
-
         return !!this.IsValid(t) && !(t = this.cpe(t)).IsPendingInit && t.IsPlaying()
     }
     IsLoop(t)
     {
-
         t = this.qfe(t);
         return !!t && t.LifeTime < 0
     }
     SetHandleLifeCycle(t, e)
     {
-
         this.IsValid(t) && (t = this.cpe(t)).IsLoop && t.GetEffectSpec()?.SetLifeCycle(e)
     }
     SetTimeScale(t, e; i = !1)
     {
-
         this.IsValid(t) && this.cpe(t).SetTimeScale(e, !1, i)
     }
     FreezeHandle(t, e; i = !1)
     {
-
         this.IsValid(t) && this.cpe(t).FreezeEffect(e, i)
     }
     IsHandleFreeze(t)
     {
-
         return !!this.IsValid(t) && this.cpe(t).IsFreeze
     }
     HandleSeekToTime(t, e, i; a = !1)
     {
-
         return !(!this.IsValid(t) || (t = this.cpe(t), !a && !t.IsLoop)) && t.SeekTo(e, i)
     }
     HandleSeekToTimeWithProcess(t, e; i = !1; a = -1)
     {
-
         this.IsValid(t) && (t = this.cpe(t)).IsLoop && t.SeekToTimeWithProcess(e, a, i)
     }
     GetSeekToTargetTime(t)
     {
-
         return this.IsValid(t) && (t = this.cpe(t)).IsLoop ? t.GetSeekToTargetTime() : -1
     }
     SetEffectNotRecord(t; e = !0)
     {
-
         this.IsValid(t) && this.cpe(t).SetNotRecord(e)
     }
     GetPath(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).Path
     }
     SetEffectDataByNiagaraParam(t, e, i)
     {
-
         var a;
         this.IsValid(t) && ((a = this.cpe(t)?.GetEffectData()) instanceof EffectModelNiagara_1.default && (a.FloatParameters = e.FloatParameters; a.VectorParameters = e.VectorParameters; a.ColorParameters = e.ColorParameters); this.cpe(t)?.GetEffectSpec()?.SetThreeStageTime(e.StartTime, e.LoopTime, e.EndTime, i))
     }
     SetEffectParameterNiagara(t, e)
     {
-
         this.cpe(t)?.SetEffectParameterNiagara(e)
     }
     SetEffectDataFloatConstParam(t, e, i)
     {
-
         if (this.IsValid(t))
         {
-
             var a = this.cpe(t);
             r = a?.GetEffectData();
             if (r instanceof EffectModelGroup_1.default)
             {
-
                 var s = r.EffectData ? r.EffectData.Num() : 0;
                 for (let t = 0; t < s; t++)
                 {
-
                     var o = r.EffectData?.GetKey(t);
                     if (o?.IsValid() && o instanceof EffectModelNiagara_1.default)
                     {
-
                         o = o.FloatParameters.Get(e);
                         if (o) return o.Constant = i, void a.OnModifyEffectModel()
                     }
@@ -1044,37 +908,30 @@ this.IsValid(t)]), !!this.IsValid(t) && (t = this.cpe(t), !this.iK1.OnStopEffect
     }
     SetEffectExtraState(t, e)
     {
-
         this.cpe(t)?.SetEffectExtraState(e)
     }
     SetEffectIgnoreVisibilityOptimize(t, e)
     {
-
         t = this.cpe(t);
         t && (t.IgnoreVisibilityOptimize = e)
     }
     SetEffectStoppingTime(t, e)
     {
-
         t = this.cpe(t);
         t && (t.StoppingTime = e)
     }
     get GlobalStoppingPlayTime()
     {
-
         return this.qgl
     }
     get GlobalStoppingTime()
     {
-
         return this.Ggl
     }
     SetGlobalStoppingTime(t, e)
     {
-
         if (this.Ggl !== t)
         {
-
             this.Ggl = t;
             this.qgl = e;
             for (const i of this.Afe.GetItems()) i.OnGlobalStoppingTimeChange(t);
@@ -1083,37 +940,29 @@ this.IsValid(t)]), !!this.IsValid(t) && (t = this.cpe(t), !this.iK1.OnStopEffect
     }
     AttachToEffectSkeletalMesh(t, e, i, a)
     {
-
         this.IsValid(t) && (t = this.cpe(t))?.IsRoot() && t.AttachToEffectSkeletalMesh(e, i, a)
     }
     SetPublicToSequence(t, e)
     {
-
         this.IsValid(t) && (t = this.cpe(t))?.IsRoot() && t.SetPublicToSequence(e)
     }
     SetSimulateFromSequence(t, e)
     {
-
         this.IsValid(t) && (t = this.cpe(t))?.IsRoot() && t.SetSimulateFromSequence(e)
     }
     GetNiagaraModelFloatParameter(t, e)
     {
-
         if (this.IsValid(t))
         {
-
             var i = this.cpe(t).GetEffectData();
             if (i instanceof EffectModelGroup_1.default)
             {
-
                 var a = i.EffectData ? i.EffectData.Num() : 0;
                 for (let t = 0; t < a; t++)
                 {
-
                     var r = i.EffectData?.GetKey(t);
                     if (r?.IsValid() && r instanceof EffectModelNiagara_1.default)
                     {
-
                         r = r.FloatParameters.Get(new UE.FName(e));
                         if (!r?.bUseCurve) return r?.Constant
                     }
@@ -1121,7 +970,6 @@ this.IsValid(t)]), !!this.IsValid(t) && (t = this.cpe(t), !this.iK1.OnStopEffect
             }
             else if (i instanceof EffectModelNiagara_1.default)
             {
-
                 t = i.FloatParameters.Get(new UE.FName(e));
                 if (!t?.bUseCurve) return t?.Constant
             }
@@ -1129,52 +977,42 @@ this.IsValid(t)]), !!this.IsValid(t) && (t = this.cpe(t), !this.iK1.OnStopEffect
     }
     AttachSkeletalMesh(t, e)
     {
-
         this.IsValid(t) && (t = this.cpe(t))?.IsRoot() && t.AttachSkeletalMesh(e)
     }
     CollectMaterialFloatCurve(t, e, i)
     {
-
         this.IsValid(t) && (t = this.cpe(t))?.IsRoot() && t.CollectMaterialFloatCurve(e, i)
     }
     CollectMaterialVectorCurve(t, e, i)
     {
-
         this.IsValid(t) && (t = this.cpe(t))?.IsRoot() && t.CollectMaterialVectorCurve(e, i)
     }
     CollectMaterialLinearColorCurve(t, e, i)
     {
-
         this.IsValid(t) && (t = this.cpe(t))?.IsRoot() && t.CollectMaterialLinearColorCurve(e, i)
     }
     GetEffectModel(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).GetEffectData()
     }
     GetTotalPassTime(t)
     {
-
         return this.IsValid(t) && (t = this.cpe(t)?.GetEffectSpec()) ? t.GetTotalPassTime() : 0
     }
     GetPassTime(t)
     {
-
         return this.IsValid(t) && (t = this.cpe(t)?.GetEffectSpec()) ? t.PassTime : 0
     }
     GetHideOnBurstSkill(t)
     {
-
         return !!this.IsValid(t) && !!(t = this.cpe(t)?.GetEffectSpec()) && t.GetHideOnBurstSkill()
     }
     RegisterCustomCheckOwnerFunc(t, e)
     {
-
         this.IsValid(t) && (this.cpe(t).OnCustomCheckOwner = e)
     }
     SetEffectQualityLevel(t, e)
     {
-
         var i = e - UE.KuroEffectLibrary.GetNiagaraQualityLevel();
         e = this.CUc(t);
         if (e)
@@ -1184,68 +1022,55 @@ this.IsValid(t)]), !!this.IsValid(t) && (t = this.cpe(t), !this.iK1.OnStopEffect
     }
     TickHandleInEditor(t, e)
     {
-
         Info_1.Info.IsGameRunning() || this.IsValid(t) && ((t = this.cpe(t)).Tick(e), t.IsLoop) && !t.CheckOwner() && t.IsPreview && this.GetSureEffectActor(t.Id)?.IsA(UE.BP_EffectPreview_C.StaticClass()) && this.StopEffectById(t.Id, "TickInEditor CheckOwner Failed", !0)
     }
     GetLastPlayTime(t)
     {
-
         return this.IsValid(t) && (t = this.cpe(t)?.GetEffectSpec()) ? t.GetLastPlayTime() : 0
     }
     GetLastStopTime(t)
     {
-
         return this.IsValid(t) && (t = this.cpe(t)?.GetEffectSpec()) ? t.GetLastStopTime() : 0
     }
     RegisterSyncTimeScaleHandle(t, e)
     {
-
         return !!this.IsValid(t) && this.cpe(t)?.RegisterSyncTimeScaleHandle(e)
     }
     UnregisterSyncTimeScaleHandle(t, e)
     {
-
         return !!this.IsValid(t) && this.cpe(t)?.UnregisterSyncTimeScaleHandle(e)
     }
     ClearOwnerEffectHandle(t, e)
     {
-
         this.IsValid(t) && this.cpe(t)?.ClearOwnerEffectHandle(e)
     }
     DebugUpdate(t, e)
     {
-
         this.IsValid(t) && (this.cpe(t).DebugUpdate = e)
     }
     GetNiagaraParticleCount(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).GetNiagaraParticleCount()
     }
     BornFrameCount(t)
     {
-
         if (this.IsValid(t)) return this.cpe(t).BornFrameCount
     }
     GetEffectCount()
     {
-
         return this.kfe
     }
     GetActiveEffectCount()
     {
-
         let t = 0;
         for (const e of this.Effects) e && e.GetEffectSpec()?.IsVisible() && e.GetEffectSpec()?.IsEnable() && e.IsRoot() && e.IsPlaying() && t++;
         return t
     }
     DebugPrintAllErrorEffects()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "<<<<<<<<<<<<<<<<错误特效打印开始:>>>>>>>>>>>>>>>");
         this.Effects.forEach(t =>
         {
-
             var e;
             t && t.IsRoot() && 0 !== (e = t.GetDebugErrorCode()) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "\n【错误特效】:", ["ErrorCode", e], ["";
 this.Rpe(t)])
@@ -1253,18 +1078,15 @@ this.Rpe(t)])
     }
     DebugPrintCurrentImportanceEffects()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "<<<<<<<<<<<<<<<<重要特效打印开始:>>>>>>>>>>>>>>>");
         this.Effects.forEach(t =>
         {
-
             t && t.IsRoot() && t.IsImportanceEffect && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "\n【重要特效】:", ["";
 this.Rpe(t)])
         })
     }
     DebugPrintEffect()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "<<<<<<<<<<<<<<<<特效打印开始:>>>>>>>>>>>>>>>");
         var t = this.GetEffectCount();
         e = this.GetActiveEffectCount();
@@ -1279,7 +1101,6 @@ this.Rpe(t)])
         f = "\n";
         this.Effects.forEach(t =>
         {
-
             var e;
             t && t.IsRoot() && t.GetEffectSpec() && (e = t.GetEffectSpec()) && (e.IsVisible() ? e.IsEnable() ? t.IsPlaying() && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "\n【当前正在播放的特效】:", ["";
 this.Rpe(t)]) : _ += this.Rpe(t) : f += this.Rpe(t))
@@ -1287,58 +1108,26 @@ this.Rpe(t)]) : _ += this.Rpe(t) : f += this.Rpe(t))
     }
     Rpe(t)
     {
-
         var e = t.GetEffectSpec();
-        return `Path:${
-
-t.Path
-}
-Id:${
-
-t.Id
-} 存活帧数:${
-
-UE.KismetSystemLibrary.GetFrameCount()-t.BornFrameCount
-} IsVisible:${
-
-e?.IsVisible()
-} IsEnable: ${
-
-e?.IsEnable()
-} TimeScale: ${
-
-e?.GetTimeScale()
-} 
-CreateEntityId:${
-
-t.GetContext()?.EntityId
-} CreateFromType:${
-
-t.GetContext()?.CreateFromType.toString()
-} CreateReason:${
-
-t.CreateReason
-}
+        return `Path:${t.Path}
+Id:${t.Id} 存活帧数:${UE.KismetSystemLibrary.GetFrameCount()-t.BornFrameCount} IsVisible:${e?.IsVisible()} IsEnable: ${e?.IsEnable()} TimeScale: ${e?.GetTimeScale()} 
+CreateEntityId:${t.GetContext()?.EntityId} CreateFromType:${t.GetContext()?.CreateFromType.toString()} CreateReason:${t.CreateReason}
 `
     }
     GetPlayerEffectLruSize(t)
     {
-
         return this.yfe.GetPlayerEffectPoolSize(t)
     }
     SetEffectStartRecording(t, e, i, a)
     {
-
         for (const s of this.Effects)
         {
-
             var r;
             s && s.IsRoot() && s.IsDone() && s.GetEffectData()?.IsValid() && (s.GetNotRecord() || (r = s.GetSureEffectActor()) && (t.FromUeVector(r.D_K2_GetActorLocation()), Vector_1.Vector.DistSquared(t, e) > i || a(s.Id, r)))
         }
     }
     RefreshEffectSpecData(t)
     {
-
         for (const e of t.values()) this.lpe.set(e.Id, e)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -13,10 +12,8 @@ GlobalData_1 = require("../GlobalData");
 entityEffectMap = new Map;
 class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Info = void 0
     }
@@ -24,14 +21,13 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(e, i, f)
     {
-
         if (!this.Info) return !1;
         var r = e.GetOwner();
         s = r?.CharacterActorComponent;
         if (!s?.Valid) return !1;
         var a = s.Entity;
-        n = a.GetComponent(68);
-        c = a.GetComponent(225);
+        n = a.GetComponent(69);
+        c = a.GetComponent(227);
         if (!n?.Valid) return !1;
         c = c?.CreateAnimNotifyContent(i.GetName(); this.exportIndex);
         n.SetWindupAttackInfo(this.Info, c ?? 0n);
@@ -39,7 +35,6 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState
         i = this.Info.Effect;
         if (ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(i))
         {
-
             let t = void 0;
             (t = r instanceof TsBaseCharacter_1.default && r.CharacterActorComponent?.Entity ? new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(r.CharacterActorComponent?.Entity.Id) : new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0)).SkeletalMeshComp = e;
             t.SourceObject = r;
@@ -54,19 +49,17 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState
     }
     SetupEffectTransform(t, e)
     {
-
         t.K2_AttachToComponent(e; this.Info.SocketName, 0, 0, 0, !1);
         e = UE.KismetMathLibrary.Conv_TransformToTransformDouble(this.Info.RelativeTransform);
         t.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)
     }
     K2_NotifyEnd(t, e)
     {
-
         if (!this.Info) return !1;
         t = t.GetOwner()?.CharacterActorComponent;
         if (!t?.Valid) return !1;
         var t = t.Entity;
-        i = t.GetComponent(68);
+        i = t.GetComponent(69);
         if (!t.GetComponent(45)?.Valid || !i?.Valid) return !1;
         i.WindupAttackEnd();
         i = entityEffectMap.get(t.Id);
@@ -74,7 +67,6 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState
     }
     GetNotifyName()
     {
-
         return "前摇配置"
     }
 }

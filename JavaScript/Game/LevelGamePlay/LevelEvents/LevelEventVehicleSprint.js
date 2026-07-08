@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventVehicleSprint = void 0;
@@ -11,20 +10,16 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventVehicleSprint extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jh = void 0;
         this.OPt = void 0
     }
     ExecuteNew(e, t)
     {
-
         if (this.OPt = e; this.OPt) switch (this.OPt.TargetVehicle.Type)
         {
-
             case "Current":
                 this.Jh = this.guc();
                 this.vuc();
@@ -39,16 +34,13 @@ this.OPt.TargetVehicle.Type])
     }
     ExecuteWhenEntitiesReady()
     {
-
         this.puc(this.OPt.TargetVehicle);
         this.vuc()
     }
     puc(e)
     {
-
         switch (e.Type)
         {
-
             case "Current":
                 this.Jh = this.guc();
                 break;
@@ -61,19 +53,15 @@ this.OPt.TargetVehicle.Type])
     }
     guc()
     {
-
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245)?.VehicleEntity
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(247)?.VehicleEntity
     }
     vuc()
     {
-
         if (this.Jh)
         {
-
-            var e = this.Jh?.GetComponent(249);
+            var e = this.Jh?.GetComponent(251);
             if (e) switch (e.VehicleType)
             {
-
                 case "Gongduola":
                 case "FishingBoat":
                     e?.TryEnterSprint(!0)

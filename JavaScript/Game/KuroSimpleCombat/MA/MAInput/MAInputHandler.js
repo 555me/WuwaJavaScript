@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleArrowBlockHandler = exports.MotorcycleArrowInputHandler = void 0;
@@ -15,10 +14,8 @@ MOTORARROW_PRIORITY = 100;
 MOTORARROW_BLOCK_PRIORITY = 99;
 class MotorcycleArrowInputHandler
 {
-
     constructor()
     {
-
         this.InputGroup = void 0;
         this.AxisValues = new Map;
         this.H6r = new Array;
@@ -26,23 +23,19 @@ class MotorcycleArrowInputHandler
     }
     Init()
     {
-
         this.InputGroup = new InputFilter_1.InputFilter(InputFilterManager_1.InputFilterManager.CharacterActions, void 0, InputFilterManager_1.InputFilterManager.CharacterAxes, void 0)
     }
     GetPriority()
     {
-
         return MOTORARROW_PRIORITY
     }
     GetInputFilter()
     {
-
         return this.InputGroup || this.Init();
         this.InputGroup
     }
     HandlePressEvent(e, t)
     {
-
         ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(e) && this.H6r.push(new CharacterInputComponent_1.InputEvent(e, 1, t; this.pyg++))
     }
     HandleReleaseEvent(e, t)
@@ -51,28 +44,23 @@ class MotorcycleArrowInputHandler
     {}
     HandleInputAxis(e, t)
     {
-
         e === InputEnums_1.EInputAxis.MoveRight && this.AxisValues.set(e, t)
     }
     ClearInputAxis(e)
     {
-
         this.AxisValues.clear()
     }
     ClearSingleAxisInput(e, t)
     {
-
         this.AxisValues.has(e) && this.AxisValues.delete(e)
     }
     PreProcessInput(e, t)
     {}
     PostProcessInput(e, t)
     {
-
         var r = this.GetController();
         if (r)
         {
-
             var n = this.AxisValues.get(InputEnums_1.EInputAxis.MoveRight) ?? 0;
             r.MoveRight(n, e);
             for (const o of this.H6r) o.Action === InputEnums_1.EInputAction.跳跃 && r.ExecSkillAction();
@@ -81,7 +69,6 @@ class MotorcycleArrowInputHandler
     }
     GetController()
     {
-
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
         if (e) return e
     }
@@ -89,17 +76,14 @@ class MotorcycleArrowInputHandler
 exports.MotorcycleArrowInputHandler = MotorcycleArrowInputHandler;
 class MotorcycleArrowBlockHandler
 {
-
     Init()
     {}
     GetPriority()
     {
-
         return MOTORARROW_BLOCK_PRIORITY
     }
     GetInputFilter()
     {
-
         return new InputFilter_1.InputFilter(void 0, InputFilterManager_1.InputFilterManager.CharacterActions, void 0, InputFilterManager_1.InputFilterManager.CharacterAxes)
     }
     HandlePressEvent(e, t)

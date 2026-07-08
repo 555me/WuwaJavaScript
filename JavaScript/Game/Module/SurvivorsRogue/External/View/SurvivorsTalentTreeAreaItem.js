@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsTalentTreeAreaItem = void 0;
@@ -13,27 +12,22 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 SurvivorsTalentTreeSkillNodeItem_1 = require("./SurvivorsTalentTreeSkillNodeItem");
 class SurvivorsTalentTreeAreaItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NodeItemMap = void 0;
         this.OnAfterRefreshOneNode = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]]
     }
     OnStart()
     {
-
         this.NodeItemMap = new Map
     }
     Refresh(e, r, s)
     {
-
         var e = e.NodeIds;
         s = "SurvivorTreeNum_" + (s + 1);
         s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s);
@@ -41,7 +35,6 @@ class SurvivorsTalentTreeAreaItem extends GridProxyAbstract_1.GridProxyAbstract
         i = new Array;
         for (const o of e)
         {
-
             var a = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetTalentNodeById(o);
             a && (t.push(a.IndexId), i.push(a))
         }
@@ -50,22 +43,18 @@ class SurvivorsTalentTreeAreaItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     RefreshArea(e)
     {
-
         new UiAsyncTask_1.UiAsyncTask("RefreshArea", async () =>
         {
-
             await this.RefreshAreaItemAsync(e)
         }).Run()
     }
     async RefreshAreaItemAsync(e)
     {
-
         var r, s;
         t = [];
         i = [];
         for (const o of e)
         {
-
             var a = this.NodeItemMap.get(o);
             a || (a = new SurvivorsTalentTreeSkillNodeItem_1.SurvivorsTalentTreeSkillNodeItem; this.NodeItemMap.set(o, a), t.push(a.CreateThenShowByActorAsync(this.GetItem(o.IndexId).GetOwner())))
         }

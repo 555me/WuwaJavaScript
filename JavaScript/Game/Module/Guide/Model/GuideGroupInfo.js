@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuideGroupInfo = void 0;
@@ -22,10 +21,8 @@ GuideStepInfo_1 = require("./GuideStepInfo");
 stateDesc = ["Init", "Opening", "Executing", "Pending", "Finishing"];
 class InitState extends StateBase_1.StateBase
 {
-
     OnStart()
     {
-
         this.Owner.BreakExcludeStepIdSet = ConfigManager_1.ConfigManager.GuideConfig.GetBreakExcludeStepIdSetOfGroup(this.Owner.Id);
         this.Owner.StepInfoList.length = 0;
         for (const e of ConfigManager_1.ConfigManager.GuideConfig.GetOrderedStepIdsOfGroup(this.Owner.Id, Info_1.Info.InputControllerMainType)) this.Owner.StepInfoList.push(new GuideStepInfo_1.GuideStepInfo(e; this.Owner));
@@ -35,77 +32,62 @@ class InitState extends StateBase_1.StateBase
     }
     OnEnter()
     {
-
         this.Owner.CurrentStepIndex = -1;
         this.Owner.IsFake = !1
     }
 }
 class OpeningState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PJt = !1
     }
     OnEnter()
     {
-
         var e;
         this.PJt || (this.PJt = !0; this.Owner.FinishPromise && (this.Owner.FinishPromise.SetResult(); this.Owner.FinishPromise = void 0); this.Owner.FinishPromise = new CustomPromise_1.CustomPromise, (e = this.Owner.GetIfPreExecute()) && this.Owner.SwitchState(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideGroupOpening; this.Owner.Id, e))
     }
     OnExit()
     {
-
         this.PJt = !1
     }
 }
 class ExecutingState extends StateBase_1.StateBase
 {
-
     OnEnter()
     {
-
         this.Owner.PumpStep()
     }
 }
 class PendingState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xJt = void 0
     }
     jm()
     {
-
         void 0 !== this.xJt && (TimerSystem_1.GameplayTimerSystem.Remove(this.xJt); this.xJt = void 0)
     }
     OnEnter()
     {
-
         this.jm();
         this.xJt = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.Owner.CanEnterExecuting() && (this.jm(); this.Owner.StateMachine.Switch(2))
         }, 1e3)
     }
     OnExit()
     {
-
         this.jm()
     }
 }
 class FinishingState extends StateBase_1.StateBase
 {
-
     OnEnter()
     {
-
         var e = this.Owner.IsFake;
         GuideController_1.GuideController.FinishGuide(this.Owner.Id, e);
         this.Owner.FinishPromise && (this.Owner.FinishPromise.SetResult(); this.Owner.FinishPromise = void 0)
@@ -113,10 +95,8 @@ class FinishingState extends StateBase_1.StateBase
 }
 class GuideGroupInfo
 {
-
     constructor(e)
     {
-
         this.Id = 0;
         this.StateMachine = void 0;
         this.StepInfoList = [];
@@ -135,17 +115,14 @@ class GuideGroupInfo
     }
     get CurrentGuideStep()
     {
-
         if (!(this.CurrentStepIndex >= this.StepInfoList.length)) return this.StepInfoList[this.CurrentStepIndex]
     }
     GetIfPreExecute()
     {
-
         return 0 !== this.StepInfoList.length && 1 !== this.StepInfoList[0].Config.TimeScale
     }
     SwitchState(e)
     {
-
         let t = e;
         var i;
         1 === e && 0 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组正在执行中, 不再重复执行") : (2 !== e || this.CanEnterExecuting() || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组暂时无法执行, 挂起"); t = 3); 4 === e && (this.IsFake ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "引导组是通过GM调用的, 跳过服务端完成步骤") : (e = ModelManager_1.ModelManager.GuideModel.IsGroupFinished(this.Id); i = ModelManager_1.ModelManager.GuideModel.IsGroupCanRepeat(this.Id), e && !i && (Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组未配置为可重复完成但重复请求完成, 跳过服务端完成步骤", ["GroupId";
@@ -154,25 +131,21 @@ this.Id], ["当前状态", stateDesc[this.StateMachine.CurrentState]], ["切换�
     }
     PumpStep()
     {
-
         if (0 === this.StepInfoList.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组未配置当前平台的步骤, 执行失败, 中断当前引导组", ["组Id";
 this.Id]);
         this.Break();
         else
         {
-
             this.wJt();
             var e = this.CurrentStepIndex + 1;
             if (e >= this.StepInfoList.length) this.SwitchState(4);
             else
             {
-
                 this.CurrentStepIndex = e;
                 e = this.StepInfoList[e];
                 if (GuideConfig_1.GuideConfig.GmMuteTutorial && 3 === e.Config.ContentType) e.SwitchState(4);
                 else
                 {
-
                     if (e.Config.BreakCondition)
                         if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.Config.BreakCondition.toString(), void 0, !1)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 74, "引导步骤中断条件达成，中断当前引导", ["组Id";
 this.Id], ["步骤Id", e.Id], ["中断条件", e.Config.BreakCondition]), void e.SwitchState(3);
@@ -186,24 +159,20 @@ this.Id], ["步骤Id", e.Id], ["跳过条件", e.Config.SkipCondition]), void e.
     }
     wJt()
     {
-
         var e = this.CurrentStepIndex;
         0 <= e && e < this.StepInfoList.length && this.StepInfoList[e].SwitchState(5)
     }
     Reset()
     {
-
         this.wJt();
         this.CurrentStepIndex = -1;
         this.SwitchState(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideGroupRest; this.Id)
     }
     HasAnyFinishedStep(t)
     {
-
         for (let e = 0; e < this.CurrentStepIndex;
             ++e)
         {
-
             var i = this.StepInfoList[e].Id;
             if (t.has(i)) return !0
         }
@@ -211,7 +180,6 @@ this.Id], ["步骤Id", e.Id], ["跳过条件", e.Config.SkipCondition]), void e.
     }
     Break()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "引导组中断", ["组Id";
 this.Id]);
         0 === this.StateMachine.CurrentState ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "引导组已被外部终止, 中断时不做处理", ["组Id";
@@ -221,18 +189,15 @@ this.Id]); this.SwitchState(4))
     }
     CanEnterExecuting()
     {
-
         return !ModelManager_1.ModelManager.LoadingModel.IsLoading && !ModelManager_1.ModelManager.LoadingModel.IsLoadingView || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组不能打开, 因为loading还没完成", ["组Id";
 this.Id]), !1)
     }
     CheckIsGuideRunning()
     {
-
         return 0 !== this.StateMachine.CurrentState
     }
     CheckIsGuideRunningWithoutPending()
     {
-
         var e = this.StateMachine.CurrentState;
         t = this.CurrentGuideStep?.StateMachine?.CurrentState ?? 0;
         return 0 !== e && 3 !== e && 0 !== t && 2 !== t

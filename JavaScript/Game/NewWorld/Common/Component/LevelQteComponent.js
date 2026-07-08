@@ -2,7 +2,6 @@
 var LevelQteComponent_1;
 __decorate = this && this.__decorate || function (e, t, o, r)
 {
-
     var n;
     l = arguments.length;
     i = l < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, o, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelQteComponent = void 0;
@@ -26,24 +24,20 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 CommonQteController_1 = require("../../../Module/Qte/CommonQte/CommonQteController");
 let LevelQteComponent = LevelQteComponent_1 = class LevelQteComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIe = void 0;
         this.wxl = void 0;
         this.Bxl = void 0;
         this.$El = () =>
         {
-
             let e = this.Bxl = void 0;
             t = void 0;
             "SingleBtn" === this.wxl?.Type && (e = this.wxl.SuccessCallback.Actions; t = this.wxl.SuccessCallback.SendSelfEvent, e && LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(e; this.UUe()), t) && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.EIe.GetCreatureDataId(), t)
         };
         this.bxl = () =>
         {
-
             let e = this.Bxl = void 0;
             t = void 0;
             "SingleBtn" === this.wxl?.Type && (e = this.wxl.FailureCallback.Actions; t = this.wxl.FailureCallback.SendSelfEvent, e && LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(e; this.UUe()), t) && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.EIe.GetCreatureDataId(), t)
@@ -51,40 +45,34 @@ let LevelQteComponent = LevelQteComponent_1 = class LevelQteComponent extends En
     }
     OnInitData(e)
     {
-
         e = e.GetParam(LevelQteComponent_1)[0];
         return this.wxl = e.QteConfig;
         this.EIe = this.Entity.GetComponent(0), !0
     }
     OnEnd()
     {
-
         return this.Bxl?.IsActive() && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.Bxl.HandleId), !0
     }
     StartQte(e = !1)
     {
-
         if (this.Bxl?.IsActive() && e && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.Bxl.HandleId), "SingleBtn" === this.wxl?.Type)
             if (this.Bxl = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte(this.wxl.QteId; this.$El; this.bxl, 1); this.Bxl) return !0;
         return !1
     }
     StopQte()
     {
-
         this.Bxl?.IsActive() && CommonQteController_1.CommonQteController.StopQte(this.Bxl.HandleId)
     }
     IsQteActive()
     {
-
         return this.Bxl?.IsActive() ?? !1
     }
     UUe()
     {
-
         var e = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id);
         return e.ClientExecuteActions = !0, e
     }
 };
-LevelQteComponent = LevelQteComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(300)], LevelQteComponent);
+LevelQteComponent = LevelQteComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(304)], LevelQteComponent);
 exports.LevelQteComponent = LevelQteComponent;
 //# sourceMappingURL=LevelQteComponent.js.map

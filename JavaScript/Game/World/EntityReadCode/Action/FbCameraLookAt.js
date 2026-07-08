@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbCameraLookAt = void 0;
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbCameraLookAt
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.uch = !1;
         this.dch = void 0;
@@ -44,90 +41,75 @@ class FbCameraLookAt
     }
     static Create(t)
     {
-
         if (t) return new FbCameraLookAt(t)
     }
     get Pos()
     {
-
         return this.uch || (this.uch = !0; this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.pos()));
         this.dch
     }
     get PosEntityId()
     {
-
         return this.ISh || (this.ISh = !0; this.TSh = this.FbDataInternal.posEntityId());
         this.TSh
     }
     get FadeInTime()
     {
-
         return this.mch || (this.mch = !0; this.Cch = this.FbDataInternal.fadeInTime());
         this.Cch
     }
     get StayTime()
     {
-
         return this.gch || (this.gch = !0; this.fch = this.FbDataInternal.stayTime());
         this.fch
     }
     get FadeOutTime()
     {
-
         return this.pch || (this.pch = !0; this.vch = this.FbDataInternal.fadeOutTime());
         this.vch
     }
     get LockCamera()
     {
-
         return this.ych || (this.ych = !0; this.Sch = this.FbDataInternal.lockCamera());
         this.Sch
     }
     get CameraPos()
     {
-
         return this.Mch || (this.Mch = !0; this.Ech = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.cameraPos()));
         this.Ech
     }
     get CameraPosEntityId()
     {
-
         return this.Aw1 || (this.Aw1 = !0; this.Pw1 = this.FbDataInternal.cameraPosEntityId());
         this.Pw1
     }
     get DisableCameraMoveWithCameraPos()
     {
-
         return this.tR1 || (this.tR1 = !0; this.iR1 = this.FbDataInternal.disableCameraMoveWithCameraPos());
         this.iR1
     }
     get Fov()
     {
-
         return this.Ich || (this.Ich = !0; this.Tch = this.FbDataInternal.fov());
         this.Tch
     }
     get BanInput()
     {
-
         return this.bch || (this.bch = !0; this.Lch = this.FbDataInternal.banInput());
         this.Lch
     }
     get HideUi()
     {
-
         return this.Ach || (this.Ach = !0; this.xch = this.FbDataInternal.hideUi());
         this.xch
     }
     get CancelBuffer()
     {
-
         return this.Rch || (this.Rch = !0; this.wch = this.FbDataInternal.cancelBuffer());
         this.wch
     }
     get CancelBlendOut()
     {
-
         return this.Pch || (this.Pch = !0; this.Uch = this.FbDataInternal.cancelBlendOut());
         this.Uch
     }

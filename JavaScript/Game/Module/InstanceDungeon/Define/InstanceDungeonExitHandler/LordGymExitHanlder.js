@@ -1,47 +1,104 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymExitHandler = void 0;
-const ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+UiManager_1 = require("../../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
 LordGymDefine_1 = require("../../../LordGym/LordGymDefine");
 InstanceDungeonExitHandlerBase_1 = require("./InstanceDungeonExitHandlerBase");
 class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonExitHandlerBase
 {
-
     Checker()
     {
-
         return ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon()
     }
     HandleExit(e)
     {
-
-        var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(416);
+        var r = this.TZ0();
+        r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(r);
         r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(0, e?.CancelBack), r.FunctionMap.set(1, () =>
         {
-
-            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THRID_ENTRANCE_ID).then(e =>
-            {
-
-                e && ControllerHolder_1.ControllerHolder.LordGymController.ClearChallengeFailViewDelay()
-            })
+            this.DCv(), ControllerHolder_1.ControllerHolder.LordGymController.ClearChallengeFailViewDelay()
         }), r.FunctionMap.set(2, () =>
         {
-
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon().then(e =>
             {
-
                 e && ControllerHolder_1.ControllerHolder.LordGymController.ClearChallengeFailViewDelay()
             }).finally(() =>
             {
-
                 e?.CancelBack && e.CancelBack()
             })
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
+    }
+    DCv()
+    {
+        var e;
+        r = this.RZ0();
+        void 0 === r || !(r = this.xCv(r)) || (e = this.MK0()) <= 0 || (ControllerHolder_1.ControllerHolder.TowerController.ClearAllHatredInTower(); e = {
+            LordEntranceSetId: r.EntranceSetId,
+            LordEntranceId: e,
+            IsPlaySpecialSequence: !0,
+            DefaultLordId: ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId
+        }, UiManager_1.UiManager.OpenView(r.ViewName, e))
+    }
+    xCv(e)
+    {
+        switch (e)
+        {
+            case 1:
+                return {
+                    ViewName: "LordGymFirstDifficultySelectView", EntranceSetId: LordGymDefine_1.FIRST_VIES_PARAM
+                };
+            case 2:
+                return {
+                    ViewName: "LordGymSecondDifficultySelectView", EntranceSetId: LordGymDefine_1.SECOND_VIES_PARAM
+                };
+            case 3:
+                return {
+                    ViewName: "LordGymThirdDifficultySelectView", EntranceSetId: LordGymDefine_1.THIRD_VIES_PARAM
+                };
+            case 4:
+                return {
+                    ViewName: "LordGymThird5DifficultySelectView", EntranceSetId: LordGymDefine_1.THIRD5_VIES_PARAM
+                };
+            default:
+                return
+        }
+    }
+    MK0()
+    {
+        var e = ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId ?? 0;
+        if (0 < e)
+        {
+            e = ModelManager_1.ModelManager.LordGymModel.GetEntranceIdByLordId(e);
+            if (0 < e) return e
+        }
+        return ModelManager_1.ModelManager.LordGymModel?.EntranceEntityId ?? 0
+    }
+    TZ0()
+    {
+        switch (this.RZ0())
+        {
+            case 4:
+                return 535;
+            case 3:
+                return 416;
+            case 1:
+            case 2:
+                return 533;
+            default:
+                return 416
+        }
+    }
+    RZ0()
+    {
+        var e = ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId ?? 0;
+        return !(e <= 0) && (e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(e)) ? e.Version : void 0
     }
 }
 exports.LordGymExitHandler = LordGymExitHandler;

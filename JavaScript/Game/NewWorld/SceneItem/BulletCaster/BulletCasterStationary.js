@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, r, o)
 {
-
     var i;
     l = arguments.length;
     a = l < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, r) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, r, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletCasterStationary = void 0;
@@ -27,10 +25,8 @@ BulletCasterCommon_1 = require("./BulletCasterCommon");
 BulletCasterFactory_1 = require("./BulletCasterFactory");
 let BulletCasterStationary = class BulletCasterStationary extends BulletCasterCommon_1.BulletCasterCommon
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Aec = "radius"
     }
@@ -38,18 +34,15 @@ let BulletCasterStationary = class BulletCasterStationary extends BulletCasterCo
     {}
     SetEffectParam(e)
     {
-
         var t = new EffectParameterNiagara_1.EffectParameterNiagara;
         t.UserParameterFloat = [[FNameUtil_1.FNameUtil.GetDynamicFName(this.Aec);
 this.CasterConfig.WarningWidth]], EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, t)
     }
     StartImmediately()
     {
-
         const e = this.PlayWarningEffect();
         t = (EffectSystem_1.EffectSystem.IsValid(e) && this.WarningEffectHandles.add(e), TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, "[BulletCaster] WarnEnd", !1);
             this.WarningEffectHandles.delete(e);
             this.BulletWaitWarningTimers.delete(t);
@@ -60,7 +53,6 @@ this.CasterConfig.WarningWidth]], EffectSystem_1.EffectSystem.SetEffectParameter
     }
     Pec()
     {
-
         var e = this.OwnerEntity.GetComponent(1).ActorTransform;
         e = this.CasterRelTransform.ToUeTransform().op_Multiply(e);
         t = ControllerHolder_1.ControllerHolder.BulletController.GetSceneBulletOwner();
@@ -68,7 +60,6 @@ this.CasterConfig.WarningWidth]], EffectSystem_1.EffectSystem.SetEffectParameter
 this.OwnerEntity.Id], ["sceneBulletOwner", t], ["MovementType", IComponent_1.EBatchBulletMovementType.Stationary]), -1;
         t = ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(t.Entity; this.CasterConfig.BulletType.toString(), e,
         {
-
             InitTargetLocation: e.GetLocation()
         }; this.BulletContextId);
         if (!t?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "Bullet生成错误", ["OwnerEntityId";
@@ -78,7 +69,6 @@ this.BulletContextId], ["MovementType", IComponent_1.EBatchBulletMovementType.St
         ControllerHolder_1.ControllerHolder.BulletController.SetBulletSpeedRatio(r, 0);
         e = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.DestroyBulletTimers.delete(r), ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(r, !1)
         }; this.CasterConfig.FlyTime);
         return e && this.DestroyBulletTimers.set(r, e), r

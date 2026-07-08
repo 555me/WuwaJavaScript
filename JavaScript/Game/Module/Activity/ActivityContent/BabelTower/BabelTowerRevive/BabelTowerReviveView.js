@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BabelTowerReviveView = void 0;
@@ -17,10 +16,8 @@ BabelTowerBuffItem_1 = require("../BabelTowerBuffView/BabelTowerBuffItem");
 BabelTowerController_1 = require("../BabelTowerController");
 class BabelTowerReviveView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.v9t = void 0;
@@ -28,25 +25,21 @@ class BabelTowerReviveView extends UiViewBase_1.UiViewBase
         this.fDo = void 0;
         this.p1l = () =>
         {
-
             BabelTowerController_1.BabelTowerController.BabelTowerSettlementRequest();
             this.CloseMe()
         };
         this.xco = () =>
         {
-
             DeadReviveController_1.DeadReviveController.ReviveRequest(!1);
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIArtText], [3, UE.UIArtText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Pe = this.OpenParam;
         this.Pe ? (this.v9t = new ButtonItem_1.ButtonItem; this.p9t = new ButtonItem_1.ButtonItem; this.fDo = new BabelTowerBuffItem_1.BabelTowerBuffItem, await Promise.all([this.v9t.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
 this.p9t.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
@@ -54,7 +47,6 @@ this.fDo.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())]); this.v9t.SetF
     }
     Refresh()
     {
-
         var e = this.Pe;
         i = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(e.LevelId);
         e = e.StarNum;
@@ -66,7 +58,6 @@ this.fDo.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())]); this.v9t.SetF
         r = (e.SetText(r.toString()); e.SetChangeColor(!t, e.changeColor), i.ReviveBuffId);
         t = (this.fDo.Refresh(
         {
-
             Id: r,
             IsDeTerm: !1,
             CanClick: !1,

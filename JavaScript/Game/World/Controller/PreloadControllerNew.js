@@ -193,7 +193,7 @@ c.GetPbDataId()], ["预加载结果", e], ["调用代码位置", "PreloadControl
         t = (this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o, void 0, C), await o.Promise);
         if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()]), u.DoCallback(2), l?.Stop(), n.Stop(), 2;
         if (!e?.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        var c = e.Entity.GetComponent(235);
+        var c = e.Entity.GetComponent(237);
         m = (c && (c.InitPreload(u), await c.InitMorph()), new Array);
         switch (d?.Start(); i.GetEntityConfigType())
         {
@@ -335,22 +335,22 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
                 });
                 for (const c of u) StringUtils_1.StringUtils.IsEmpty(c) || (s = PlotAudioById_1.configPlotAudioById.GetConfig(c)) && s.GenLipSync && (s = PlotAudioModel_1.PlotAudioModel.GetAudioMouthAnimName(s), a.PlotAssetManager.AddPath(o, s))
             }
-            "LevelC" === i && this.is0(f, n, o)
+            "LevelC" === i && this.hG0(f, n, o)
         }
         else "PlaySequenceData" === d.Name ? (_ = d.Params.Path) && a.PlotAssetManager.AddPath(o, _) : "PlayMovie" === d.Name && (f = d.Params, (r = ConfigManager_1.ConfigManager.VideoConfig.GetVideoData(f.VideoName)) ? (a.PlotAssetManager.AddPath(o, r.CgFile); t.VideoPath = r.CgFile) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 26, "[预加载][Plot] 视频数据不存在", ["视频名称", f.VideoName]))
     }
-    static is0(e, o, t)
+    static hG0(e, o, t)
     {
         var r = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager;
         for (const i of e.TalkItems)
             if (i.ActorMontageArray)
                 for (const n of i.ActorMontageArray)
                 {
-                    var a = this.rs0(n, o);
+                    var a = this.lG0(n, o);
                     a && r.AddPath(t, a)
                 }
     }
-    static rs0(e, o)
+    static lG0(e, o)
     {
         if (void 0 !== e.MontageId)
         {
@@ -618,7 +618,7 @@ i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSe
     }
     static xpr(t, e, r; o = !1)
     {
-        t?.length ? o ? (o = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.Object))?.IsValid() ? r?.(!0, t, o) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[IosAudit][预加载] 预加载资源失败", ["Path", t]), r?.(!1, t, void 0), Info_1.Info.IsBuildShipping || ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(386)).SetTitle("[IosAudit]预加载资源失败"); o.TextArgs = ["" + t], ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o))) : ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Object, (e, o) =>
+        t?.length ? o ? (o = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.Object))?.IsValid() ? r?.(!0, t, o) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[IosAudit][预加载][PreloadController] 预加载资源失败", ["Path", t]), r?.(!1, t, void 0), Info_1.Info.IsBuildShipping || ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(386)).SetTitle("[IosAudit]预加载资源失败"); o.TextArgs = ["" + t], ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o))) : ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Object, (e, o) =>
         {
             e?.IsValid() ? r?.(!0, t, e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载资源失败", ["Path", o]), r?.(!1, t, void 0), Info_1.Info.IsBuildShipping || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(386)).SetTitle("预加载资源失败"); e.TextArgs = ["" + o], ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e)))
         }, e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] path路径为空"), r?.(!1, t, void 0))

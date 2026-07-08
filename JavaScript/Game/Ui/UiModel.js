@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiModel = void 0;
@@ -11,13 +10,10 @@ ConfigManager_1 = require("../Manager/ConfigManager");
 UiLayerType_1 = require("./Define/UiLayerType");
 class UiModel
 {
-
     static GetTopView(e)
     {
-
         switch (e)
         {
-
             case UiLayerType_1.ELayerType.Normal:
                 return UiModel.NormalStack.Peek();
             case UiLayerType_1.ELayerType.Pop:
@@ -38,41 +34,33 @@ class UiModel
     }
     static AddNpcIconViewUnit(e)
     {
-
         this.tgr.has(e) || this.tgr.add(e)
     }
     static RemoveNpcIconViewUnit(e)
     {
-
         this.tgr.has(e) && this.tgr.delete(e)
     }
     static SetNpcIconViewListShowState(i)
     {
-
         this.tgr.forEach(e =>
         {
-
             e.GetRootItem().SetUIActive(i)
         })
     }
     static GetFloatView(e)
     {
-
         var i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(e);
         if (i) return e = StringUtils_1.StringUtils.IsEmpty(i.Area) ? e : i.Area;
         this.ShowViewMap.get(e)
     }
     static PeekNormalView(i = 0)
     {
-
         if (!(UiModel.NormalStack.Size <= i))
         {
-
             var o = UiModel.NormalStack.Size - 1 - i;
             let e = 0;
             for (const t of UiModel.NormalStack)
             {
-
                 if (e === o) return t;
                 e++
             }
@@ -95,6 +83,6 @@ UiModel.IsInMainView = !1;
 UiModel.InNormalQueue = !1;
 UiModel.SeamlessStackWhileList = new Set(["BattleView"]);
 UiModel.MainViewName = "BattleView";
-UiModel.CanShowPlotViewWhiteList = new Set(["BattleView", "CommonGameMainView", "DangoAbyssWorldView", "PhantomArenaBattleDetailsView", "HonamiStoryTechnologyView", "LaHaiLuoCollectView", "LaHaiLuoCollectView", "DrinksSelectRoleView", "DrinksGameplayView", "DrinksShowView", "GuessJokerSelectRoleView", "TetrisGameView", "VillageInfrWorldBuildView"]);
+UiModel.CanShowPlotViewWhiteList = new Set(["BattleView", "CommonGameMainView", "DangoAbyssWorldView", "PhantomArenaBattleDetailsView", "HonamiStoryTechnologyView", "LaHaiLuoCollectView", "LaHaiLuoCollectView", "MengZhouCollectView", "DrinksSelectRoleView", "DrinksGameplayView", "DrinksShowView", "GuessJokerSelectRoleView", "TetrisGameView", "VillageInfrWorldBuildView"]);
 UiModel.NormalStackBottomWhiteSet = new Set(["LoginView", "LoginDebugView", "CreateCharacterView", "MobileSwitchInputView"]);
 //# sourceMappingURL=UiModel.js.map

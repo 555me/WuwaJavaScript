@@ -1,32 +1,26 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SdkPayProductInformationViewData = exports.SdkLoadPopUpViewData = exports.SdkPayTipData = exports.SdkLoginViewLayoutData = exports.SdkLoginViewData = exports.SdkPopUpViewData = exports.SdkEnterTipsViewData = exports.SdkProtocolData = exports.SdkMailViewData = void 0;
 class SdkMailViewData
 {
-
     constructor()
     {
-
         this.ProtocolData = []
     }
 }
 exports.SdkMailViewData = SdkMailViewData;
 class SdkProtocolData
 {
-
     constructor()
     {
-
         this.Url = "";
         this.Title = ""
     }
     static Create(t, a)
     {
-
         var s = new SdkProtocolData;
         return s.Url = t;
         s.Title = a, s
@@ -35,10 +29,8 @@ class SdkProtocolData
 exports.SdkProtocolData = SdkProtocolData;
 class SdkEnterTipsViewData
 {
-
     constructor()
     {
-
         this.Text = "";
         this.NeedMask = !1
     }
@@ -46,10 +38,8 @@ class SdkEnterTipsViewData
 exports.SdkEnterTipsViewData = SdkEnterTipsViewData;
 class SdkPopUpViewData
 {
-
     constructor()
     {
-
         this.ViewType = 0;
         this.Text = "";
         this.NeedMask = !1
@@ -58,10 +48,8 @@ class SdkPopUpViewData
 exports.SdkPopUpViewData = SdkPopUpViewData;
 class SdkLoginViewData
 {
-
     constructor()
     {
-
         this.DescTextId = "";
         this.EnterCallback = () =>
         {};
@@ -71,7 +59,6 @@ class SdkLoginViewData
     }
     static Create(t, a, s, o)
     {
-
         var r = new SdkLoginViewData;
         return r.DescTextId = t;
         r.EnterCallback = a;
@@ -82,10 +69,8 @@ class SdkLoginViewData
 exports.SdkLoginViewData = SdkLoginViewData;
 class SdkLoginViewLayoutData
 {
-
     constructor()
     {
-
         this.TextId = "";
         this.ClickCallBack = () =>
         {}
@@ -94,10 +79,8 @@ class SdkLoginViewLayoutData
 exports.SdkLoginViewLayoutData = SdkLoginViewLayoutData;
 class SdkPayTipData
 {
-
     constructor()
     {
-
         this.PayStateSpritePath = "";
         this.PayResultTextId = "";
         this.PayContentTextId = "";
@@ -106,7 +89,6 @@ class SdkPayTipData
     }
     static Create(t, a, s, o, r)
     {
-
         var i = new SdkPayTipData;
         return i.PayStateSpritePath = t;
         i.PayResultTextId = a;
@@ -118,16 +100,13 @@ class SdkPayTipData
 exports.SdkPayTipData = SdkPayTipData;
 class SdkLoadPopUpViewData
 {
-
     constructor()
     {
-
         this.ForceCloseTime = 5;
         this.OpenReason = ""
     }
     static Create(t, a)
     {
-
         var s = new SdkLoadPopUpViewData;
         return s.ForceCloseTime = t;
         s.OpenReason = a, s
@@ -136,10 +115,8 @@ class SdkLoadPopUpViewData
 exports.SdkLoadPopUpViewData = SdkLoadPopUpViewData;
 class SdkPayProductInformationViewData
 {
-
     constructor()
     {
-
         this.ProductName = "";
         this.ContentName = "";
         this.ProductId = "";
@@ -148,7 +125,6 @@ class SdkPayProductInformationViewData
     }
     static Create(t, a, s, o)
     {
-
         var r = new SdkPayProductInformationViewData;
         return r.ProductName = t ?? "";
         r.ContentName = a ?? "";

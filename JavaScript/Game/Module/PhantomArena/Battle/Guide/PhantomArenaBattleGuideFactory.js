@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaBattleGuideFactory = void 0;
@@ -18,10 +17,8 @@ PhantomArenaBattleGuideUseFieldCardSkill_1 = require("./PhantomArenaBattleGuideU
 PhantomArenaBattleGuideUseItemCardSkill_1 = require("./PhantomArenaBattleGuideUseItemCardSkill");
 class PhantomArenaBattleGuideFactory
 {
-
     static GetGuideData(e, a)
     {
-
         var t = this.M1u.get(e);
         if (t) return new t(e, a);
         throw Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "声骸竞技场定制引导类型不存在!代码未进行注册", ["type", e]), new Error("未注册的声骸竞技场定制类型: " + e)

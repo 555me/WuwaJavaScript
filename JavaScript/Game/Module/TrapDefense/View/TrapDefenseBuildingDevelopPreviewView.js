@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseBuildingDevelopPreviewView = void 0;
@@ -20,10 +19,8 @@ TrapDefenseBuildingDevelopDetailItem_1 = require("./Item/TrapDefenseBuildingDeve
 TrapDefenseBuildingDevelopPreviewItem_1 = require("./Item/TrapDefenseBuildingDevelopPreviewItem");
 class TrapDefenseBuildingDevelopPreviewView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CaptionItem = void 0;
         this.ScrollView = void 0;
@@ -35,10 +32,8 @@ class TrapDefenseBuildingDevelopPreviewView extends UiViewBase_1.UiViewBase
         this.SPe = void 0;
         this.TXu = () =>
         {
-
             if (this.CurData)
             {
-
                 this.SPe?.StopCurrentSequence();
                 this.SPe?.PlayLevelSequenceByName("SwitchL");
                 let e = this.ItemList.indexOf(this.CurData);
@@ -49,10 +44,8 @@ class TrapDefenseBuildingDevelopPreviewView extends UiViewBase_1.UiViewBase
         };
         this.bXu = () =>
         {
-
             if (this.CurData)
             {
-
                 this.SPe?.StopCurrentSequence();
                 this.SPe?.PlayLevelSequenceByName("SwitchR");
                 let e = this.ItemList.indexOf(this.CurData);
@@ -63,22 +56,18 @@ class TrapDefenseBuildingDevelopPreviewView extends UiViewBase_1.UiViewBase
         };
         this.J2i = () =>
         {
-
             this.CloseMe()
         };
         this.pXu = () =>
         {
-
             this.CurData && (this.CanLevelUp ? ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestTrapDefenseDevelopLevelUp(this.CurData.Id) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Develop_NoEnoughGold"))
         };
         this.azc = e =>
         {
-
             e === this.CurData && this.UpdateDetailPanel()
         };
         this.k0d = () =>
         {
-
             this.CanLevelUp = this.BtnUpgrade.RefreshButton(this.CurData)
         };
         this.RXu = () => new TrapDefenseBuildingDevelopPreviewItem_1.TrapDefenseDevelopPreviewLevelPointItem;
@@ -86,7 +75,6 @@ class TrapDefenseBuildingDevelopPreviewView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIArtText], [5, UE.UIHorizontalLayout], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIScrollViewWithScrollbarComponent], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIButtonComponent]];
         this.BtnBindInfo = [[10;
 this.TXu], [11;
@@ -94,7 +82,6 @@ this.bXu]]
     }
     async OnBeforeStartAsync()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = this.OpenParam;
         i = e.Data;
@@ -104,17 +91,14 @@ this.bXu]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrapDefenseOnDevelopUpdate; this.azc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrapDefenseOnBranchUpdate; this.k0d)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrapDefenseOnDevelopUpdate; this.azc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrapDefenseOnBranchUpdate; this.k0d)
     }
     OnStart()
     {
-
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(this.J2i);
         this.LevelLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.RXu);
@@ -122,12 +106,10 @@ this.bXu]]
     }
     OnBeforeShow()
     {
-
         this.UpdateDetailPanel()
     }
     OnBeforeDestroy()
     {
-
         this.CaptionItem = void 0;
         this.ScrollView = void 0;
         this.LevelLayout = void 0;
@@ -135,10 +117,8 @@ this.bXu]]
     }
     UpdateDetailPanel()
     {
-
         if (this.CurData)
         {
-
             var e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.GetDevelopTabByData(this.CurData);
             e && (e.TempSelectedData = this.CurData);
             this.GetItem(3)?.SetUIActive(this.CurData.GetIsUnlock()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2); this.CurData.GetName());
@@ -151,10 +131,8 @@ this.bXu]]
             h = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(this.CurData.Id);
             for (let e = 1; e <= i; e++)
             {
-
                 t.push(e <= n);
                 var r = {
-
                     MachineType: h.MachineType,
                     DataType: h.DataType,
                     Level: e,
@@ -162,7 +140,6 @@ this.bXu]]
                 };
                 r = ModelManager_1.ModelManager.TrapDefenseModel.ComposeMachineId(r);
                 r = {
-
                     Id: e === n ? this.CurData.Id : r,
                     IsCurLevel: e === n && this.CurData.GetIsUnlock()
                 };
@@ -171,7 +148,6 @@ this.bXu]]
             this.LevelLayout.RefreshByData(t, void 0, !0);
             this.ScrollView.RefreshByData(s, () =>
             {
-
                 var e = this.ScrollView.GetItemByIndex(n - 1);
                 this.ScrollView.ScrollTo(e)
             }, !0);
@@ -180,10 +156,8 @@ this.bXu]]
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         if (!(e.length <= 0) && "MachineUpgradePreview" === e[0])
         {
-
             if (e.length < 2) return;
             e = parseInt(e[1]);
             if (e < 0 || e >= (this.ScrollView?.GetGenericLayout()?.GetDatas().length ?? 0)) return;

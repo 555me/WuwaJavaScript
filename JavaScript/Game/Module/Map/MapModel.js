@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapModel = void 0;
@@ -27,10 +26,8 @@ MapUtil_1 = require("./MapUtil");
 MapLogger_1 = require("./Misc/MapLogger");
 class MapModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MDi = 0;
         this.EDi = void 0;
@@ -62,22 +59,21 @@ class MapModel extends ModelBase_1.ModelBase
         this.rQd = void 0;
         this.LastHighLevelAreaInner = void 0;
         this.hAg = void 0;
+        this.uI0 = void 0;
+        this.Q80 = void 0;
         this.yW1 = new Map;
         this.SW1 = new TrimLru_1.TrimLru(3)
     }
     get LastHighLevelArea()
     {
-
         return this.LastHighLevelAreaInner
     }
     set LastHighLevelArea(e)
     {
-
         this.LastHighLevelAreaInner = e
     }
     OnInit()
     {
-
         return this.EDi = new Map;
         this.LDi = new Map;
         this.Nhl = new Map;
@@ -97,18 +93,16 @@ class MapModel extends ModelBase_1.ModelBase
         this.of1 = new Map;
         this.rQd = new Map;
         this.hAg = new Map;
-        this.hAg.set(1, new Set);
-        this.hAg.set(2, new Set);
+        this.uI0 = new Map;
+        this.Q80 = new Map;
         this.InitTeleportMarkQueryCache(), !0
     }
     OnChangeMode()
     {
-
         return ModelManager_1.ModelManager.TrackModel.ClearTrackData(), ModelManager_1.ModelManager.MapModel.SetCurTrackMark(void 0), !0
     }
     OnClear()
     {
-
         return this.EDi.clear();
         this.LDi.clear();
         this.Nhl.clear();
@@ -123,7 +117,6 @@ class MapModel extends ModelBase_1.ModelBase
         this.Qcl.clear();
         this.of1.clear();
         this.rQd.clear();
-        this.hAg.clear();
         this.EDi = void 0;
         this.LDi = void 0;
         this.Nhl = void 0;
@@ -132,40 +125,35 @@ class MapModel extends ModelBase_1.ModelBase
         this.SSl = void 0;
         this.Kpc = void 0;
         this.CacheEnrichmentAreaWorldMapCircle = void 0;
-        this.CacheEnrichmentAreaEntityId = 0, !(this.hAg = void 0)
+        this.CacheEnrichmentAreaEntityId = 0;
+        this.hAg = void 0;
+        this.uI0 = void 0, !(this.Q80 = void 0)
     }
     GetUnlockedTeleportMap()
     {
-
         return this.LDi
     }
     GetDynamicMark(e)
     {
-
         return this.TDi?.get(e)
     }
     GetMark(e, t)
     {
-
         return this.EDi.get(e)?.get(t)
     }
     GetMarkByType(e)
     {
-
         return this.EDi.get(e)
     }
     GetMarkCountByType(e)
     {
-
         return this.EDi.get(e)?.size ?? 0
     }
     GetConfigMarkTrackTarget(e)
     {
-
         e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
         if (void 0 !== e)
         {
-
             if (e.EntityConfigId) return e.EntityConfigId;
             if (e.MarkVector) return Vector_1.Vector.Create(e.MarkVector)
         }
@@ -173,16 +161,13 @@ class MapModel extends ModelBase_1.ModelBase
     }
     GetMarkByQuestId(e)
     {
-
         var t = this.GetMarkByType(12);
         if (t)
             for (const a of t.values())
             {
-
                 var r = a;
                 if (r.NodeId)
                 {
-
                     var i = r.TreeId;
                     i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(i);
                     if (i && i.TreeConfigId === e) return r
@@ -192,59 +177,48 @@ class MapModel extends ModelBase_1.ModelBase
     }
     GetAllDynamicMarks()
     {
-
         return this.EDi
     }
     GetDynamicMarkInfoById(t)
     {
-
         let r = void 0;
         return this.EDi.forEach(e =>
         {
-
             e.has(t) && (r = e.get(t))
         }), r
     }
     SetCurTrackMark(e)
     {
-
         this.Kpc = e
     }
     IsEqualToCurTrack(e)
     {
-
         return e?.MarkId === this.Kpc?.MarkId && e?.MarkType === this.Kpc?.MarkType && e?.Track === this.Kpc?.Track
     }
     GetCurTrackMark()
     {
-
         return this.Kpc
     }
     CreateServerSaveMark(e)
     {
-
         this.xDi(e)
     }
     CreateDyMarkByEntity(t, e, r, i)
     {
-
         var a = this.EDi?.get(e);
         if (a)
         {
-
             a = Array.from(a.values()).find(e => e.TrackTarget === t);
             if (a) return a.MarkId
         }
         a = new MapDefine_1.DynamicMarkCreateInfo(
         {
-
             TrackTarget: t,
             MarkConfigId: r,
             MarkType: e,
             DestroyOnUnTrack: !0,
             MapAndDungeonInfo:
             {
-
                 MapConfigId: i
             },
             EntityConfigId: t
@@ -253,37 +227,30 @@ class MapModel extends ModelBase_1.ModelBase
     }
     CreateTempMapMark(e)
     {
-
         this.AddPendingTempMapMarkList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateTempMapMark, e)
     }
     GetPendingAddTempMapMarkList()
     {
-
         return this.SSl
     }
     ClearPendingAddTempMapMarkList()
     {
-
         this.SSl.clear()
     }
     AddPendingTempMapMarkList(e)
     {
-
         this.SSl.add(e)
     }
     CreateMapMark(e)
     {
-
         return e.MarkId = this.SpawnDynamicMarkId();
         this.xDi(e), e.MarkId
     }
     CacheMapFishingShipMark(e)
     {
-
         this.Qcc.length = 0;
         for (const t of e) this.Qcc.push(
         {
-
             InstanceId: t.r6n ?? 0,
             TemplateId: t.IIs ?? 0,
             PositionX: t.P5n?.X ?? 0,
@@ -294,15 +261,12 @@ class MapModel extends ModelBase_1.ModelBase
     }
     TryRecreateShipMark()
     {
-
         var e = ModelManager_1.ModelManager.MapModel.GetMarkCountByType(31);
         if (!(0 < e))
             for (const r of this.Qcc)
             {
-
                 var t = new MapDefine_1.FishingShipMarkCreateInfo(
                 {
-
                     TrackTarget: Vector_1.Vector.Create(r.PositionX, r.PositionY, r.PositionZ),
                     MarkConfigId: MapDefine_1.FISHING_SHIP_MARK_ID,
                     MarkType: 31,
@@ -310,7 +274,6 @@ class MapModel extends ModelBase_1.ModelBase
                     EntityConfigId: r.TemplateId,
                     MapAndDungeonInfo:
                     {
-
                         DungeonId: r.InstanceId
                     }
                 });
@@ -319,12 +282,10 @@ class MapModel extends ModelBase_1.ModelBase
     }
     SyncLocalShipLocationToCacheInfo()
     {
-
         var e = this.GetMarkByType(31);
         if (e)
             for (const [, i] of e)
             {
-
                 var t = this.Qcc.filter(e => e.TemplateId === i.EntityConfigId && e.InstanceId === i.InstanceDungeonId);
                 r = MapUtil_1.MapUtil.GetTrackPositionByTrackTargetConfig(i.TrackTarget, i.MapId);
                 if (0 < t?.length)
@@ -333,7 +294,6 @@ class MapModel extends ModelBase_1.ModelBase
                 a.PositionZ = r.Z;
                 else this.Qcc.push(
                 {
-
                     InstanceId: i.InstanceDungeonId ?? 0,
                     TemplateId: i.EntityConfigId ?? 0,
                     PositionX: r.X,
@@ -344,12 +304,10 @@ class MapModel extends ModelBase_1.ModelBase
     }
     wDi(e)
     {
-
         return !(12 === e.MarkType || 15 === e.MarkType || 17 === e.MarkType || 9 === e.MarkType)
     }
     ResetDynamicMarkData()
     {
-
         this.UDi.clear();
         this.PDi.clear();
         var e = this.EDi.get(12);
@@ -363,41 +321,33 @@ class MapModel extends ModelBase_1.ModelBase
     }
     Vlh(e, t)
     {
-
         t && (this.EDi?.set(e, t), t.forEach(e =>
         {
-
             this.TDi?.set(e.MarkId, e)
         }))
     }
     bCf(e)
     {
-
         for (var [t, r] of e) this.EDi?.set(t, r), r.forEach(e =>
         {
-
             this.TDi?.set(e.MarkId, e)
         })
     }
     TCf()
     {
-
         var e = new Map;
         t = this.EDi?.get(36);
         return t && e.set(36, t), (t = this.EDi?.get(37)) && e.set(37, t), (t = this.EDi?.get(38)) && e.set(38, t), e
     }
     xDi(r)
     {
-
         if (this.EDi)
         {
-
             MapLogger_1.MapLogger.Debug(63, "标记系统->CreateDynamicMark", ["DynamicMarkCreateInfo", r]);
             let e = this.EDi.get(r.MarkType);
             t = (e || (e = new Map; this.EDi.set(r.MarkType, e)), void 0);
             e.forEach(e =>
             {
-
                 this.wDi(r) && e.TrackTarget instanceof Vector_1.Vector && r.TrackTarget instanceof Vector_1.Vector && e.TrackTarget.Equality(r.TrackTarget) && (t = e);
                 e.MarkId === r.MarkId && (t = e)
             }), t && (MapLogger_1.MapLogger.Debug(63, "标记系统->existMarkInfo", ["DynamicMarkCreateInfo", r]); this.RemoveMapMark(t.MarkType, t.MarkId)), e.set(r.MarkId, r);
@@ -406,54 +356,44 @@ class MapModel extends ModelBase_1.ModelBase
     }
     SetTrackMark(e, t, r)
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMapMark, e, t, r), r || this.EDi && (r = this.EDi.get(e)) && r.get(t)?.DestroyOnUnTrack && this.RemoveMapMark(e, t)
     }
     IsMarkIdExist(e, t)
     {
-
         var r;
         return !!(this.EDi && e && t) && ((r = this.EDi.get(e)) ? r.has(t) : void 0 !== (r = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(t)) && r.ObjectType === e)
     }
     GetMarkTypeByMarkId(e)
     {
-
         var t = this.GetDynamicMark(e);
         return void 0 !== t ? t.MarkType : ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e)?.ObjectType
     }
     GetSoundBoxDetectMark()
     {
-
         var e = this.GetMarkByType(16);
         return e && 0 < e.size || (e = this.GetMarkByType(21)) && 0 < e.size ? [(e = e.values().next().value).MarkId, e.MarkType] : void 0
     }
     GetSoundBoxDetectMarkCalc()
     {
-
         var e = this.GetMarkByType(16);
         t = this.GetMarkByType(21);
         if (e?.size || t?.size)
         {
-
             const r = ModelManager_1.ModelManager.MapModel.CurrentWorldMapConfigId;
             n = [];
             if (e?.forEach(e =>
                 {
-
                     e.MapId === r && n.push(e)
                 }), t?.forEach(e =>
                 {
-
                     e.MapId === r && n.push(e)
                 }), 0 < n.length)
             {
-
                 let i = n[0];
                 a = Number.MAX_VALUE;
                 const o = ModelManager_1.ModelManager.WorldMapModel.GetPlayerPosition();
                 return n.forEach((e, t) =>
                 {
-
                     var r = Vector_1.Vector.Create(e.TrackTarget);
                     r = Vector_1.Vector.Dist(o, r);
                     r < a && (a = r; i = e)
@@ -464,39 +404,32 @@ class MapModel extends ModelBase_1.ModelBase
     }
     IsConfigMarkIdUnlock(e)
     {
-
         var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
         return !!t && !!ModelManager_1.ModelManager.MapModel.IsMarkIdExist(t.ObjectType, e) && (e = this.BDi(t); t = this.bDi(t), e) && t
     }
     BDi(e)
     {
-
         return 1 === e.FogShow || this.CheckFogUnlocked(e.FogHide)
     }
     bDi(e)
     {
-
         var t = e.ShowCondition;
         e = e.MarkId;
         return t < 0 ? this.GetMarkExtraShowState(e).ShowFlag !== Protocol_1.Aki.Protocol.U5s.Proto_Hide : 0 === t || this.IsMarkUnlockedByServer(e)
     }
     RemoveMapMark(e, t)
     {
-
         var r;
         this.EDi && void 0 !== e && void 0 !== t && (r = this.EDi.get(e)) && (this.RemoveTrackMarkId(t); r = r.delete(t); this.TDi?.delete(t), r) && (MapLogger_1.MapLogger.Debug(63, "标记系统->RemoveMapMark", ["markType", e], ["markId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveMapMark, e, t))
     }
     RemoveMapMarkByType(e)
     {
-
         var t = this.GetMarkByType(e);
         if (void 0 !== t && 0 < t.size)
         {
-
             var r = new Set;
             for (const a of t.values())
             {
-
                 var i = a.MarkId;
                 r.add(i)
             }
@@ -505,14 +438,11 @@ class MapModel extends ModelBase_1.ModelBase
     }
     RemoveMapMarksByConfigId(e, t)
     {
-
         if (this.EDi && void 0 !== e && void 0 !== t)
         {
-
             t = this.EDi.get(e);
             if (t)
             {
-
                 var r, i;
                 a = [];
                 for ([r, i] of t) i.MarkType === e && a.push(r);
@@ -522,37 +452,30 @@ class MapModel extends ModelBase_1.ModelBase
     }
     RemoveDynamicMapMark(e)
     {
-
         var t = this.TDi?.get(e);
         t ? this.RemoveMapMark(t?.MarkType, t?.MarkId) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到mark id:", ["markId", e])
     }
     UpdateCustomMarkInfo(e, t)
     {
-
         var r;
         this.EDi && ((r = this.EDi.get(9)) ? r.get(e).TrackTarget = t : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到markId"))
     }
     ReplaceCustomMarkIcon(e, t)
     {
-
         var r;
         this.EDi && (r = this.EDi.get(9)) && (r = r.get(e)) && (r.MarkConfigId = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MapReplaceMarkResponse, 9, e, t))
     }
     SpawnDynamicMarkId()
     {
-
         return --this.MDi
     }
     UnlockTeleports(e; t = !1)
     {
-
         if (t && this.LDi.clear(), !(e.length <= 0))
         {
-
             var r = new Array;
             for (const a of e)
             {
-
                 var i = TeleporterById_1.configTeleporterById.GetConfig(a);
                 i && r.push(i)
             }
@@ -562,46 +485,38 @@ class MapModel extends ModelBase_1.ModelBase
     }
     CheckTeleportUnlocked(e)
     {
-
         var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
         return t && 0 !== t.InstanceDungeonId ? this.IsInstanceTeleportUnlock(e) : this.LDi.get(e)
     }
     IsTeleportLocked(e)
     {
-
         return ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(e).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable || !ModelManager_1.ModelManager.MapModel.CheckTeleportUnlocked(e)
     }
     IsInstanceTeleportUnlock(e)
     {
-
         var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        return !(!t || 0 === t.InstanceDungeonId || !ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) || void 0 === (t = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e)) || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityConfigId)) || -3775711 !== e.Entity?.GetComponent(146)?.StateTagId)
+        return !(!t || 0 === t.InstanceDungeonId || !ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) || void 0 === (t = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e)) || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityConfigId)) || -3775711 !== e.Entity?.GetComponent(148)?.StateTagId)
     }
     GetAllUnlockedFogs()
     {
-
         return this.Nhl
     }
     GetFogIsUnlocked(e)
     {
-
         return this.Nhl.get(e) ?? !1
     }
     GetAllUnlockedAreas()
     {
-
         return this.DDi
     }
     AddUnlockedFogs(e)
     {
-
         this.Nhl.set(e, !0);
         this.Fhl(e);
         ModelManager_1.ModelManager.HonamiStoryModel.CurrentUnlockFogId = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MapOpenFogChange, e)
     }
     FullUpdateUnlockedFogs(e)
     {
-
         this.Nhl.clear();
         this.DDi.clear();
         for (const t of e) this.Nhl.set(t, !0);
@@ -610,59 +525,48 @@ class MapModel extends ModelBase_1.ModelBase
     }
     Fhl(e)
     {
-
         e = ConfigManager_1.ConfigManager.WorldMapConfig.GetMapFogConfig(e);
         e && this.DDi.set(e.AreaId, !0)
     }
     CheckAreasUnlocked(e; t = !0)
     {
-
         return !(0 !== e || !t) || (this.DDi.get(e) ?? !1)
     }
     CheckFogUnlocked(e, t)
     {
-
         return 0 === e || (t && !ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(t) ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.IsFogFullUnlock ?? !1 : this.Nhl.get(e) ?? !1)
     }
     IsMarkFogUnlock(e)
     {
-
         e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
         return void 0 !== e && (1 === e.FogShow || this.CheckFogUnlocked(e?.FogHide, e.RelativeDungeonId))
     }
     SetUnlockMultiMapIds(e)
     {
-
-        this.K4u = e
+        this.K4u = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMapUnlockChanged)
     }
     AddUnlockMultiMapIds(e)
     {
-
-        this.K4u = Array.from(new Set([...this.K4u, ...e]))
+        this.K4u = Array.from(new Set([...this.K4u, ...e])), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMapUnlockChanged)
     }
     SetUnlockMapBlockIds(e)
     {
-
         this.UnlockMapBlockIds = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MiniMapForceUpdate)
     }
     AddUnlockMapBlockIds(e)
     {
-
         this.UnlockMapBlockIds = Array.from(new Set([...this.UnlockMapBlockIds, ...e])), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MiniMapForceUpdate)
     }
     CheckUnlockMultiMapIds(e)
     {
-
         return this.K4u.includes(e)
     }
     CheckUnlockMapBlockIds(e, t, r)
     {
-
         let i = 0;
         var a = [];
         for (const o of this.UnlockMapBlockIds)
         {
-
             var n = ConfigManager_1.ConfigManager.MapConfig.GetUnlockMapTileConfigById(o);
             void 0 !== n && n.Block === e && n.GravityFlip === t && n.MapConfigId === r && a.push(n)
         }
@@ -670,34 +574,28 @@ class MapModel extends ModelBase_1.ModelBase
     }
     CheckIsInMultiMapWithAreaId(e)
     {
-
         let t = 0;
         for (const r of ConfigManager_1.ConfigManager.MapConfig?.GetAllSubMapConfig())
             if (r.Area.includes(e))
             {
-
                 t = r.Id;
                 break
             } return t
     }
     AddEntityIdToPendingList(e, t)
     {
-
         this.ADi.set(e, t)
     }
     RemoveEntityIdToPendingList(e)
     {
-
         this.ADi.delete(e)
     }
     GetEntityPendingList()
     {
-
         return this.ADi
     }
     IsInMapPolygon(e)
     {
-
         if (!this.CurrentInWorld) return !0;
         this.LastSafeLocation.IsNearlyZero() && this.LastSafeLocation.DeepCopy(e);
         var t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId;
@@ -707,20 +605,16 @@ class MapModel extends ModelBase_1.ModelBase
     }
     GetLastSafeLocation()
     {
-
         return this.LastSafeLocation
     }
     IsInUnopenedAreaPullback()
     {
-
         return !!ModelManager_1.ModelManager.GameModeModel.WorldDone && !ModelManager_1.ModelManager.GameModeModel.IsTeleport && !!ModelManager_1.ModelManager.MapModel.CurrentInWorld && UnopenedAreaController_1.UnopenedAreaController.CheckInPullback()
     }
     SetMarkExtraShowState(e, t, r)
     {
-
         return this.UDi.set(e,
         {
-
             Id: e,
             NeedFocus: t,
             ShowFlag: r
@@ -728,10 +622,8 @@ class MapModel extends ModelBase_1.ModelBase
     }
     GetMarkExtraShowState(e)
     {
-
         let t = this.UDi.get(e);
         void 0 === t && (t = {
-
             Id: e,
             NeedFocus: !1,
             ShowFlag: Protocol_1.Aki.Protocol.U5s.Proto_Hide
@@ -741,42 +633,35 @@ class MapModel extends ModelBase_1.ModelBase
     }
     UpdateCompleteMarks(e)
     {
-
         this.UvC.clear();
         for (const t of e) this.UvC.add(t)
     }
     SetCompleteMarkState(e)
     {
-
         for (const t of e) this.UvC.add(t)
     }
     IsCompleteMark(e)
     {
-
         return this.UvC.has(e)
     }
     IsMarkForbidGravityTeleport(e, t)
     {
-
         var r = this.GetMarkMapConfigId(e, t);
-        return 2 === this.GetMarkMapGravity(e, t) && ModelManager_1.ModelManager.WorldMapModel.IsGravityMap(r) && ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && this.MapMarkConfigIsCanTeleport(e, t)
+        return 2 === this.GetMarkMapGravity(e, t) && ModelManager_1.ModelManager.WorldMapModel.IsGravityMap(r) && ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && this.MapMarkConfigIsCanTeleport(e)
     }
-    MapMarkConfigIsCanTeleport(e, t)
+    MapMarkConfigIsCanTeleport(e)
     {
-
-        return 5 === t || 6 === t || void 0 !== (t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e)) && 1 === t.EnableQuickTransfer
+        e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
+        return 5 === e?.ObjectType || 6 === e?.ObjectType || void 0 !== e && 1 === e.EnableQuickTransfer
     }
     MapMarkIsCanTeleport(e)
     {
-
         return !!this.MapMarkConfigIsCanTeleport(e) && !this.IsTeleportLocked(e)
     }
     GetCurMapBorderConfig(t, r, i, a)
     {
-
         var e = this.GetCurMapBorderByFilterFunc(e =>
         {
-
             var t = e.InstanceDungeonId === r && e.GravityFlip === a;
             return 0 !== e.instanceDungeonIdMapType ? t && e.instanceDungeonIdMapType === i : t
         });
@@ -784,15 +669,12 @@ class MapModel extends ModelBase_1.ModelBase
     }
     GetCurMapBorderByFilterFunc(e)
     {
-
         let t = void 0;
         for (const i of ConfigManager_1.ConfigManager.MapConfig.GetMapBorderConfigList())
         {
-
             var r = i.ConditionId;
             if (e(i))
             {
-
                 let e = !1;
                 if (!(e = 0 === r || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(r.toString(), void 0, !1))) break;
                 t = i
@@ -802,28 +684,23 @@ class MapModel extends ModelBase_1.ModelBase
     }
     ForceSetMarkVisible(e, t, r)
     {
-
         let i = this.SDi.get(e);
         void 0 === i && (i = new Map; this.SDi.set(e, i)), i.set(t, r)
     }
     GetMarkForceVisible(e, t)
     {
-
         let r = !0;
         e = this.SDi.get(e);
         return r = e && e.has(t) ? e.get(t) ?? !1 : r
     }
     AddOccupationInfo(e)
     {
-
         var t = ConfigManager_1.ConfigManager.QuestNewConfig.GetNewOccupationConfig(e.qEs);
         if (t && t.OccupationData && !StringUtils_1.StringUtils.IsEmpty(t.OccupationData) && "Empty" !== t.OccupationData)
         {
-
             t = Json_1.Json.Parse(t.OccupationData);
             if (t)
             {
-
                 t = t.LevelPlayIds;
                 for (const r of t) this.yDi.set(r, MathUtils_1.MathUtils.LongToBigInt(e.w5n));
                 this.IDi.set(e.qEs, t)
@@ -832,10 +709,8 @@ class MapModel extends ModelBase_1.ModelBase
     }
     RemoveOccupationInfo(e)
     {
-
         if (this.IDi.has(e))
         {
-
             var t = this.IDi.get(e);
             this.IDi.delete(e);
             for (const r of t) this.yDi.delete(r)
@@ -843,33 +718,27 @@ class MapModel extends ModelBase_1.ModelBase
     }
     IsLevelPlayOccupied(e)
     {
-
         e = this.yDi.get(e);
         return {
-
             IsOccupied: !!e,
             QuestId: e
         }
     }
     IsMarkUnlockedByServer(e)
     {
-
         return this.PDi.get(e) ?? !1
     }
     SetMarkServerOpenState(e, t)
     {
-
         this.PDi.set(e, t)
     }
     GetMarkAreaText(e, t)
     {
-
         e = ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(e, t)?.AreaId ?? 0;
         return this.GetMarkAreaTextByAreaId(e)
     }
     GetMarkAreaTextByAreaId(e)
     {
-
         var t = ConfigManager_1.ConfigManager.AreaConfig.GetParentAreaId(e);
         e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e);
         r = e ? ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(e.Title) : "";
@@ -877,82 +746,65 @@ class MapModel extends ModelBase_1.ModelBase
         i = t ? ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(t.Title) : "";
         e = e ? ConfigManager_1.ConfigManager.InfluenceConfig.GetCountryTitle(e.CountryId) : "";
         a = t?.Level ?? 0;
-        return 0 === t?.Father || a <= 0 ? e + "-" + r : e + `-${
-
-i
-}-` + r
+        return 0 === t?.Father || a <= 0 ? e + "-" + r : e + `-${i}-` + r
     }
     UpdateBoxSlotInfo(e)
     {
-
         this.Wcl.set(e.T7n, e)
     }
     RemoveBoxSlotInfo(e)
     {
-
         for (var [, t] of this.Wcl)
             if (t.b7n === e)
             {
-
                 this.Wcl.delete(t.T7n);
                 break
             }
     }
     FullUpdateBoxSlotInfo(e)
     {
-
         this.Wcl.clear();
         for (const t of e) this.UpdateBoxSlotInfo(t)
     }
     GetBoxSlotInfoByMarkId(e)
     {
-
         for (var [, t] of this.Wcl)
             if (t.T7n === e) return t
     }
     UpdateTemporaryTeleportInfo(e)
     {
-
         this.Qcl.set(e.T7n, e);
         var t = this.GetDynamicMark(e.T7n);
         t && (t.TeleportId = MathUtils_1.MathUtils.LongToNumber(e.R7n), e.Suc) && (t.AreaId = e.Suc)
     }
     RemoveTemporaryTeleportInfo(e)
     {
-
         for (var [, t] of this.Qcl)
             if (t.T7n === e)
             {
-
                 this.Qcl.delete(t.T7n);
                 break
             }
     }
     FullUpdateTemporaryTeleportInfo(e)
     {
-
         this.Qcl.clear();
         for (const t of e) this.UpdateTemporaryTeleportInfo(t)
     }
     GetDungeonMapConfigId(e)
     {
-
         var t;
         return 0 === e || void 0 === (t = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(e)) ? e : t.MapConfigId
     }
     GetDungeonLocateWorldMapId(e)
     {
-
         if (0 !== e)
         {
-
             e = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(e);
             if (void 0 !== e)
             {
-
                 if (12 === e.InstSubType)
                 {
-
                     var t = this.GetDungeonEntranceConfig(e);
                     if (t) return t.MapConfigId
                 }
@@ -962,20 +814,16 @@ i
     }
     GetDungeonLocateWorldMapLocation(e)
     {
-
         var t;
         return 0 !== e && void 0 !== (e = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(e)) && 12 === e.InstSubType && void 0 !== (t = this.GetDungeonEntranceConfig(e)) ? (e = e.EntranceEntities[0].EntranceEntityId, ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(e, t.MapConfigId)) : void 0
     }
     GetDungeonExitLocation(e)
     {
-
         if (0 !== e)
         {
-
             e = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(e);
             if (void 0 !== e)
             {
-
                 var t = e.InstSubType;
                 if (12 === t) return t = e.ExitEntities[0], ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(t, e.MapConfigId)
             }
@@ -983,119 +831,98 @@ i
     }
     GetDungeonEntranceConfig(e)
     {
-
         var t, r;
         if (!(e.EntranceEntities.length < 1)) return t = e.EntranceEntities[0].DungeonId, void 0 === (r = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(t)) && MapLogger_1.MapLogger.ErrorOnce(e.Id, 63, "世界副本查找入口实体失败->入口副本配置为空", ["副本Id", e.Id], ["entranceDungeonId", t]), r;
         MapLogger_1.MapLogger.ErrorOnce(e.Id, 63, "世界副本查找入口实体失败->实体列表为空", ["副本Id", e.Id])
     }
     GetMarkMapConfigId(e, t)
     {
-
         t = this.GetMark(t, e);
         return void 0 === t ? ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e)?.MapId ?? MapDefine_1.BIG_WORLD_MAP_ID : t.MapId ?? MapDefine_1.BIG_WORLD_MAP_ID
     }
     GetMarkMapGravity(e, t)
     {
-
         t = this.GetMark(t, e);
         return void 0 === t ? ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e)?.GravityFlip ?? 1 : t.MapGravity ?? 1
     }
     get CurrentMapConfigId()
     {
-
         var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon;
         return 0 !== e.ViewMapId ? e.ViewMapId : e.MapConfigId
     }
     GetDungeonWorldMapConfigId(e)
     {
-
         var t = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(e);
         return void 0 !== t && 0 !== t.ViewMapId ? t.ViewMapId : this.GetDungeonLocateWorldMapId(e) ?? t.MapConfigId
     }
     get CurrentWorldMapConfigId()
     {
-
         var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon;
         return 0 !== e.ViewMapId ? e.ViewMapId : this.GetDungeonLocateWorldMapId(e.Id) ?? e.MapConfigId
     }
     get CurrentInWorld()
     {
-
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         return ConfigManager_1.ConfigManager.WorldMapConfig.IsDungeonInWorld(e)
     }
     get CurrentPlayerGravity()
     {
-
         return (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.MoveComp?.IsStandardGravity ? 1 : 2
     }
     get CurrentPlayerGravityDirection()
     {
-
         return (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.MoveComp?.GravityDirect
     }
     get IsPlayerInStandardGravity()
     {
-
         return 1 === this.CurrentPlayerGravity
     }
     GetInstanceIdByWorldMapId(e)
     {
-
         return e !== ModelManager_1.ModelManager.MapModel.CurrentWorldMapConfigId && ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(e) ? e : ModelManager_1.ModelManager.CreatureModel.GetInstanceId()
     }
     AddTrackMarkId(e)
     {
-
         this.Tj1.has(e) || this.Tj1.add(e)
     }
     RemoveTrackMarkId(e)
     {
-
         this.Tj1.delete(e)
     }
     ClearTrackMarkId()
     {
-
         this.Tj1.clear()
     }
     IsMarkTracking(e)
     {
-
         return this.Tj1.has(e) ?? !1
     }
     UpdateMarkHideInfo(e)
     {
-
         var t = this.GetMarkHideInfoKey(e.w7n, e.A5n);
         StringUtils_1.StringUtils.IsEmpty(e.vm1) ? this.of1.delete(t) : this.of1.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemUpdateMarkHideInfo)
     }
     ClearMarkHideInfo()
     {
-
         this.of1.clear()
     }
     GetMarkHideInfoKey(e, t)
     {
-
         return e + "_" + t
     }
     IsMarkHideByServer(e, t)
     {
-
         e = this.GetMarkHideInfoKey(e, t);
         return void 0 !== this.of1.get(e)
     }
     GetMarkHideReason(e, t)
     {
-
         e = this.GetMarkHideInfoKey(e, t);
         t = this.of1.get(e);
         if (void 0 !== t?.vm1) return this.ParseHideReason(t?.vm1)
     }
     ParseHideReason(e)
     {
-
         if ("d" === e.toLowerCase()) return ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Mark_Occupied_Not_Refresh_Text");
         var e = e.split("_");
         t = e[0].toLowerCase();
@@ -1103,33 +930,30 @@ i
         if ("q" === t) return r = ModelManager_1.ModelManager.QuestNewModel.GetQuestName(e), ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Mark_Quest_Occupied_Text", r);
         if ("l" === t)
         {
-
             var r = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e);
             if (void 0 !== r) return t = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(r.NameKey), ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Mark_Play_Occupied_Text", t)
         }
     }
     InitTeleportMarkQueryCache()
     {
-
         var e, t, r;
         for (const i of ConfigManager_1.ConfigManager.MapConfig.GetConfigMarkMap().values()) 15 !== i.ObjectType && 5 !== i.ObjectType && 6 !== i.ObjectType && 10 !== i.ObjectType && 19 !== i.ObjectType && 1 !== i.EnableQuickTransfer || (t = Vector_1.Vector.Create(), MapUtil_1.MapUtil.GetConfigPosition(i.EntityConfigId, t, i.RelativeDungeonId); e = {
-
             MarkId: i.MarkId,
             MarkType: i.ObjectType,
             MapId: i.MapId,
             InstanceDungeonId: i.RelativeDungeonId,
             Gravity: i.GravityFlip,
+            MultiMapId: i.MultiMapFloorId,
+            ConnectMultiMapIds: i.ConnetMultiMapFloorId,
             WorldPosition: t
         }; t = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(t), (r = this.yW1.get(t)) ? r.add(e) : (r = (new Set).add(e); this.yW1.set(t, r)))
     }
     QueryNearestTeleporter(a, e, t)
     {
-
         const n = this.GetMark(e, a)?.InstanceDungeonId ?? ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(a)?.RelativeDungeonId ?? 0;
         o = this.GetMark(e, a)?.MapGravity ?? ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(a)?.GravityFlip ?? 0;
         return this.MW1(a, e, t; e =>
         {
-
             if (a === e.MarkId) return !1;
             var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId);
             if (!(n === e.InstanceDungeonId)) return !1;
@@ -1138,7 +962,6 @@ i
             if (r || !i) return !1;
             if ((10 === e.MarkType || 19 === e.MarkType) && t)
             {
-
                 r = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(t.RelativeId);
                 if (!r || r.IsClose) return !1;
                 if (ModelManager_1.ModelManager.MapModel.IsLevelPlayOccupied(r.Id).IsOccupied) return !1
@@ -1148,12 +971,10 @@ i
     }
     EW1(e, t)
     {
-
         var r = this.GetMark(t, e);
         let i = 0;
         if (void 0 === r)
         {
-
             var a = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
             if (void 0 === a) return MapLogger_1.MapLogger.ErrorOnce(e, 63, "查询标记追踪目标->目标的标记配置和数据都为空", ["trackTargetMarkId", e], ["targetMarkType", t]), i;
             i = a.EntityConfigId ?? Vector_1.Vector.Create(a.MarkVector)
@@ -1163,102 +984,147 @@ i
     }
     MW1(e, t, i, a)
     {
-
         var n = this.EW1(e, t);
         if (0 !== n)
         {
-
             var o;
             s = this.GetMarkMapConfigId(e, t);
             const M = MapUtil_1.MapUtil.GetTrackPositionByTrackTargetConfig(n, s);
             let r = this.SW1.Get(e);
             if (void 0 === r)
             {
-
                 r = [];
                 n = CommonParamById_1.configCommonParamById.GetIntConfig("QuickTransferRange") * MapDefine_1.UNIT;
                 s = MapUtil_1.MapUtil.GetQueryNearestIndexSet(M, n);
                 const h = n * n;
-                for (const d of s) this.yW1.get(d)?.forEach(e =>
+                for (const l of s) this.yW1.get(l)?.forEach(e =>
                 {
-
                     var t = Vector_1.Vector.DistSquared(e.WorldPosition, M);
                     t <= h && r.push([e, t])
                 });
-                this.SW1.Put(e, r), r.sort((e, t) => e[1] - t[1])
+                this.SW1.Put(e, r);
+                n = ConfigManager_1.ConfigManager.MapConfig.GetConfigMarkMap().get(e);
+                const d = n ? MapModel.M70(n.MultiMapFloorId, n.ConnetMultiMapFloorId) : 0;
+                f = 0 !== d;
+                s = CommonParamById_1.configCommonParamById.GetIntConfig("SameLayerQuickTransferRange") * MapDefine_1.UNIT;
+                const g = s * s;
+                r.sort((e, t) =>
+                {
+                    if (f)
+                    {
+                        var r = e[1] <= g && MapModel.M70(e[0].MultiMapId, e[0].ConnectMultiMapIds) === d ? 0 : 1;
+                        i = t[1] <= g && MapModel.M70(t[0].MultiMapId, t[0].ConnectMultiMapIds) === d ? 0 : 1;
+                        if (r != i) return r - i
+                    }
+                    return e[1] - t[1]
+                })
             }
             for ([o] of r)
                 if (a?.(o) ?? !0) return Vector_1.Vector.DistSquared(i, M) <= Vector_1.Vector.DistSquared(o.WorldPosition, M) ?
                 {
-
                     TargetMarkId: e,
                     TargetMarkType: t,
                     FailedReason: 1
                 } :
                 {
-
                     TargetMarkId: e,
                     TargetMarkType: t,
                     Info: o
                 }
         }
         return {
-
             TargetMarkId: e,
             TargetMarkType: t,
             FailedReason: 0
         }
     }
+    static M70(e, t)
+    {
+        return 0 === e && 0 < t.length ? t[0] : e
+    }
     GetEntityIdToMarkType(e)
     {
-
         return this.rQd?.get(e)
     }
     AddEntityIdToMarkType(e, t)
     {
-
         this.rQd?.set(e, t)
     }
     RemoveEntityIdToMarkType(e)
     {
-
         this.rQd?.delete(e)
     }
     UpdateHonamiScanMarkInfo(e, t)
     {
-
         this.HonamiScanMarkInfo.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiScanMarkInfoUpdate, e)
     }
     GetHonamiScanMarkInfo(e)
     {
-
         return this.HonamiScanMarkInfo.get(e) ?? Protocol_1.Aki.Protocol.Tom.Proto_MarkDisable
     }
     ClearHonamiScanMarkInfo()
     {
-
         this.HonamiScanMarkInfo.clear()
     }
-    UpdateExtraUiMarkTypeVisible(e, t, r)
+    InitExtraUiMarkType(e)
     {
-
-        r ? this.hAg?.get(e)?.add(t) : this.hAg?.get(e)?.delete(t)
+        this.hAg?.set(e, new Set)
+    }
+    AddExtraUiMarkType(e, t)
+    {
+        this.hAg?.has(e) || this.InitExtraUiMarkType(e);
+        this.hAg?.get(e)?.add(t)
     }
     HasExtraUiMarkType(e)
     {
-
-        e = this.hAg?.get(e);
-        return !!e && 0 < e.size
+        return void 0 !== this.hAg?.get(e)
     }
-    IsExtraUiMarkTypeVisible(e, t)
+    IsExtraUiMarkType(e, t)
     {
-
         return this.hAg?.get(e)?.has(t) ?? !1
     }
     ClearExtraUiMarkType(e)
     {
-
-        this.hAg?.get(e)?.clear()
+        this.hAg?.delete(e)
+    }
+    InitExtraUiMarkId(e)
+    {
+        this.uI0?.set(e, new Set)
+    }
+    AddExtraUiMarkId(e, t)
+    {
+        this.uI0?.has(e) || this.InitExtraUiMarkId(e);
+        this.uI0?.get(e)?.add(t)
+    }
+    HasExtraUiMarkId(e)
+    {
+        return void 0 !== this.uI0?.get(e)
+    }
+    IsExtraUiMarkId(e, t)
+    {
+        return this.uI0?.get(e)?.has(t) ?? !1
+    }
+    ClearExtraUiMarkId(e)
+    {
+        this.uI0?.delete(e)
+    }
+    SetExtraUiTileRange(e, t)
+    {
+        this.Q80?.set(e, t)
+    }
+    ClearExtraUiTileRange(e)
+    {
+        this.Q80?.delete(e)
+    }
+    HasExtraUiTileRange(e)
+    {
+        return this.Q80?.has(e) ?? !1
+    }
+    IsInExtraUiTileRange(e, t)
+    {
+        var r;
+        e = this.Q80?.get(e);
+        return !e || (r = Math.ceil(t.X / MapDefine_1.DETAIL_TILE_REALSIZE); t = Math.ceil(t.Y / MapDefine_1.DETAIL_TILE_REALSIZE), r >= e.MinX && r <= e.MaxX && t >= e.MinY && t <= e.MaxY)
     }
 }
 exports.MapModel = MapModel;

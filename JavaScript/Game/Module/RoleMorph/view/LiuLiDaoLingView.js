@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LiuLiDaoLingView = void 0;
@@ -16,27 +15,21 @@ InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine
 LiuLiDaoLingSkillItem_1 = require("./LiuLiDaoLingSkillItem");
 class LiuLiDaoLingView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.det = [];
         this.f1c = i =>
         {
-
             for (let e = 0; e < this.det.length; e++) e !== i && this.det[e].Press(!1)
         };
         this.bMe = (e, i) =>
         {
-
             if (Info_1.Info.IsInGamepad())
             {
-
                 var t = 0 === i;
                 switch (e)
                 {
-
                     case InputMappingsDefine_1.actionMappings.Ui方向左:
                         this.det[0].Press(t);
                         break;
@@ -53,23 +46,19 @@ class LiuLiDaoLingView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Etl = (e, i) =>
         {
-
             2 === e && this.Zhc()
         };
         this.Fc_ = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChallengeAgain, InputMappingsDefine_1.actionMappings.重新挑战)
         };
         this.I5t = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChallengeAgain, InputMappingsDefine_1.actionMappings.玩法放弃)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[5;
 this.Fc_], [6;
@@ -77,13 +66,11 @@ this.I5t]]
     }
     async OnBeforeStartAsync()
     {
-
         await this.NewAllSkillItems();
         this.Cet()
     }
     async NewAllSkillItems()
     {
-
         Info_1.Info.IsInTouch() || this.GetItem(0).SetUIActive(!1);
         var e = [this.GetItem(1).GetOwner();
 this.GetItem(2).GetOwner();
@@ -93,14 +80,12 @@ this.GetItem(4).GetOwner()];
     }
     async fet(e, i)
     {
-
         var t = new LiuLiDaoLingSkillItem_1.LiuLiDaoLingSkillItem;
         return await t.CreateThenShowByActorAsync(e, i);
         this.det.push(t), t
     }
     Cet()
     {
-
         this.det[0].RefreshByMoveType(0, InputEnums_1.EInputAxis.MoveRight, -1; this.f1c);
         this.det[1].RefreshByMoveType(1, InputEnums_1.EInputAxis.MoveRight, 1; this.f1c);
         this.det[2].RefreshByMoveType(2, InputEnums_1.EInputAxis.MoveForward, 1; this.f1c);
@@ -108,28 +93,23 @@ this.GetItem(4).GetOwner()];
     }
     OnAddEventListener()
     {
-
         ControllerHolder_1.ControllerHolder.InputDistributeController.BindActions([InputMappingsDefine_1.actionMappings.Ui方向上, InputMappingsDefine_1.actionMappings.Ui方向下, InputMappingsDefine_1.actionMappings.Ui方向左, InputMappingsDefine_1.actionMappings.Ui方向右]; this.bMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
     }
     OnRemoveEventListener()
     {
-
         this.Zhc(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActions([InputMappingsDefine_1.actionMappings.Ui方向上, InputMappingsDefine_1.actionMappings.Ui方向下, InputMappingsDefine_1.actionMappings.Ui方向左, InputMappingsDefine_1.actionMappings.Ui方向右]; this.bMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
     }
     OnBeforeDestroy()
     {
-
         for (const e of this.det) e.Destroy();
         this.det.length = 0
     }
     Zhc()
     {
-
         for (const e of this.det) e.Press(!1)
     }
     OnTick(e)
     {
-
         for (const i of this.det) i.Tick(e)
     }
 }

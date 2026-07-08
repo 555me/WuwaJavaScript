@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ResourceDiffUpdater = exports.ResourceDiffUpdateUiEvent = exports.ResourceUpdateViewAgent = void 0;
@@ -11,10 +10,8 @@ UrlPrefixDownload_1 = require("../../../Download/UrlPrefixDownload");
 LauncherLog_1 = require("../../../Util/LauncherLog");
 class ResourceUpdateViewAgent
 {
-
     constructor()
     {
-
         this.ReceiveSize = BigInt(0);
         this.CurProgress = BigInt(0);
         this.TotalProgress = BigInt(0);
@@ -28,28 +25,23 @@ class ResourceUpdateViewAgent
     }
     get SavedSize()
     {
-
         return this.TotalSize + this.CurProgress - this.TotalProgress
     }
     async ShowNotEnoughSpaceConfirmation(t)
     {
-
         return this.HasShowNotEnoughSpace = !0;
         this.NotEnoughSpace = !0;
         this.Implement ? this.Implement.ShowNotEnoughSpaceConfirmation(t) : new Promise(t =>
         {
-
             t(!0)
         })
     }
     SetImplement(t)
     {
-
         this.Implement = t
     }
     UpdatePatchProgress(t, e, i, s)
     {
-
         this.ReceiveSize = t;
         this.CurProgress = e;
         this.TotalProgress = i;
@@ -60,65 +52,52 @@ class ResourceUpdateViewAgent
 exports.ResourceUpdateViewAgent = ResourceUpdateViewAgent;
 class ResourceDiffUpdateUiEvent
 {
-
     constructor()
     {
-
         this.Hgc = void 0
     }
     IsCompatible()
     {
-
         return !0
     }
     async ShowNotEnoughSpaceConfirmation(t)
     {
-
         return this.Hgc?.ShowNotEnoughSpaceConfirmation(t)
     }
     UpdatePatchProgress(t, e, i, s)
     {
-
         this.Hgc?.UpdatePatchProgress(t, e, i, s)
     }
     InitEvent(t)
     {
-
         this.Hgc = t
     }
     async WaitFrame(t)
     {
-
         await Promise.resolve()
     }
     async ShowInfo(t, e; i = 0)
     {
-
         await Promise.resolve()
     }
     async UpdateProgress(t, e, i)
     {
-
         await Promise.resolve()
     }
     async UpdatePatchDownProgress(t, e, i, s, a, r)
     {
-
         this.Hgc.FileName = i, await Promise.resolve()
     }
     async ShowDialog(t, e, i, s, a, r)
     {
-
         return Promise.resolve(!0)
     }
 }
 exports.ResourceDiffUpdateUiEvent = ResourceDiffUpdateUiEvent;
 class ResourceDiffUpdater
 {
-
     constructor(t, e, i)
     {
-
         this.Name = "";
         this.Priority = 0;
         this.UpdateStatus = 0;
@@ -133,12 +112,10 @@ class ResourceDiffUpdater
     }
     async Init()
     {
-
         this.CreateDiffUpdater(), await this.AnalysisManifests()
     }
     CreateDiffUpdater()
     {
-
         var t = new UrlPrefixDownload_1.UrlPrefixDownload;
         e = (this.ViewInfoInternal = new ResourceUpdateViewAgent, new ResourceDiffUpdateUiEvent);
         i = (e.InitEvent(this.ViewInfoInternal), new UpdateEvent_1.UpdateReportEvent(this.Name));
@@ -146,10 +123,8 @@ class ResourceDiffUpdater
     }
     async AnalysisManifests()
     {
-
         try
         {
-
             var t = await this.DiffUpdater.HasContentOnRemote();
             await this.DiffUpdater.DownloadManifests(t) ? await this.DiffUpdater.ResolveManifests() ? this.CalculateSizeInfo() : (LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater ResolveManifests failed", ["Updater";
 this.Name]); this.UpdateStatus = 5) : (LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater DownloadManifests failed", ["Updater";
@@ -157,17 +132,14 @@ this.Name]); this.UpdateStatus = 5)
         }
         catch (t)
         {
-
             t instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("analysis manifests exception.", t, ["Updater";
 this.Name]) : LauncherLog_1.LauncherLog.Error("analysis manifests exception.", ["error", t])
         }
     }
     CalculateSizeInfo()
     {
-
         if (1 !== this.UpdateStatus)
         {
-
             var [e, i, s, a] = this.DiffUpdater.CalcNeedSizeInfo();
             let t = BigInt(0);
             for (const r of this.ResPackageInfos) t += r.CalculateSavedSizeAndTotalSize()[1];
@@ -178,7 +150,6 @@ this.Name]) : LauncherLog_1.LauncherLog.Error("analysis manifests exception.", [
     }
     async UpdateResourceProcedure()
     {
-
         LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater UpdateResourceProcedure", ["Updater";
 this.Name]);
         this.UpdateStatus = 1;
@@ -186,7 +157,6 @@ this.Name]);
         var e = new Date;
         try
         {
-
             var i, s, a, [r, o, h] = await this.DiffUpdater.AnalyzeRequireFiles();
             r ? (t = await this.DiffUpdater.DownloadFiles(o, h)) ? ([i, s, a] = await this.DiffUpdater.ExecutePatch(), (t = await this.DiffUpdater.DownloadMissFiles(s, a, i)) ? (t = await this.DiffUpdater.MoveSameFiles()) ? (t = this.DiffUpdater.ProcessRecord()) ? this.DiffUpdater.MountFiles() : LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater ProcessRecord failed", ["Updater";
 this.Name]) : LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater MoveSameFiles failed", ["Updater";
@@ -197,14 +167,12 @@ this.Name]))
         }
         catch (t)
         {
-
             t instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("update resource exception.", t, ["Updater";
 this.Name]) : LauncherLog_1.LauncherLog.Error("update resource exception.", ["error", t]);
             this.UpdateStatus = 5
         }
         finally
         {
-
             1 === this.UpdateStatus && ([, , r, o] = this.DiffUpdater.CalcNeedSizeInfo(); r === o ? this.UpdateStatus = 4 : (this.ViewInfoInternal.NotEnoughSpace && (this.UpdateStatus = 6); this.UpdateStatus = 5));
             h = new Date;
             if (this.SpendTimeInternal += .001 * (h.getTime() - e.getTime()); this.InvokeDownloadFinishCallback(), !t) throw new Error("update resource failed. " + this.Name)
@@ -212,7 +180,6 @@ this.Name]) : LauncherLog_1.LauncherLog.Error("update resource exception.", ["er
     }
     Stop()
     {
-
         LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater Stop", ["Updater";
 this.Name]);
         this.UpdateStatus = 2;
@@ -220,37 +187,31 @@ this.Name]);
     }
     IsCompleteDownloaded()
     {
-
         for (const t of this.ResPackageInfos)
             if (!t.IsCompleteDownload()) return !1;
         return !0
     }
     get SpendTime()
     {
-
         return this.SpendTimeInternal
     }
     Clear()
     {
-
         this.UpdateStatus = 3;
         this.Stop();
         for (const t of this.ResPackageInfos) t.DeleteLocalFiles()
     }
     AddOnDownloadFinish(t)
     {
-
         this.OnDownloadFinish.push(t)
     }
     RemoveOnDownload(t)
     {
-
         t = this.OnDownloadFinish.indexOf(t); -
         1 !== t && this.OnDownloadFinish.splice(t, 1)
     }
     InvokeDownloadFinishCallback()
     {
-
         LauncherLog_1.LauncherLog.Info("ResourceDiffUpdater InvokeDownloadFinishCallback", ["Updater";
 this.Name], ["Status";
 this.UpdateStatus]);
@@ -258,7 +219,6 @@ this.UpdateStatus]);
     }
     get ViewInfo()
     {
-
         return this.ViewInfoInternal
     }
 }

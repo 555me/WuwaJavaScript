@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerRoundTipsView = void 0;
@@ -10,22 +9,18 @@ UiTickViewBase_1 = require("../../../../../Ui/Base/UiTickViewBase");
 SHOW_TIME_MS = 3e3;
 class WheelTowerRoundTipsView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mNe = 0;
         this.NJf = !1
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText]]
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         this.GetArtText(0)?.SetText(e.toString());
         this.GetItem(1)?.SetUIActive(!0);
@@ -35,7 +30,6 @@ class WheelTowerRoundTipsView extends UiTickViewBase_1.UiTickViewBase
     }
     OnTick(e)
     {
-
         this.NJf || (this.mNe -= e; this.mNe <= 0 && (this.NJf = !0; this.CloseMe()))
     }
 }

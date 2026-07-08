@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiDecoratorEntityState = void 0;
@@ -10,38 +9,32 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 LevelAiDecorator_1 = require("../LevelAiDecorator");
 class LevelAiDecoratorEntityState extends LevelAiDecorator_1.LevelAiDecorator
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gIe = () =>
         {
-
             var e = this.CheckCondition(1);
             this.NotifyEventBasedCondition(e)
         }
     }
     OnExecutionStart()
     {
-
         var e;
         t = this.Params;
-        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(211)?.AddTagAddOrRemoveListener(t; this.gIe))
+        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(213)?.AddTagAddOrRemoveListener(t; this.gIe))
     }
     OnExecutionFinish()
     {
-
         var e;
         t = this.Params;
-        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(211)?.RemoveTagAddOrRemoveListener(t; this.gIe))
+        t && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId))?.Valid && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), e.Entity.GetComponent(213)?.RemoveTagAddOrRemoveListener(t; this.gIe))
     }
     CheckCondition(e)
     {
-
         var t;
         a = this.Params;
-        return !!a && !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId))?.Valid && !!(t = t.Entity.GetComponent(211)) && (t = t.ContainsTagByName(a.State), "Eq" === a.Compare ? t : !t)
+        return !!a && !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId))?.Valid && !!(t = t.Entity.GetComponent(213)) && (t = t.ContainsTagByName(a.State), "Eq" === a.Compare ? t : !t)
     }
 }
 exports.LevelAiDecoratorEntityState = LevelAiDecoratorEntityState;

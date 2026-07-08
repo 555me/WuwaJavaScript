@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -11,10 +10,8 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
 class HideMeshParams
 {
-
     constructor(e)
     {
-
         this.MeshComp = e;
         this.Children = new Array;
         this.HideKey = 0
@@ -23,10 +20,8 @@ class HideMeshParams
 const actorAnsMap = new Map;
 class TsAnimNotifyStateHideMesh extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ChildMeshName = "";
         this.HideChildren = !0;
@@ -38,22 +33,18 @@ class TsAnimNotifyStateHideMesh extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(e, t, i)
     {
-
         var s = e.GetOwner();
         if (!s) return !1;
         let r = void 0;
         if (this.ChildMeshName)
         {
-
             var a = s.K2_GetComponentsByClass(UE.MeshComponent.StaticClass());
             for (let e = a.Num() - 1; 0 <= e;
                 --e)
             {
-
                 var o = a.Get(e);
                 if (o.GetName() === this.ChildMeshName)
                 {
-
                     r = o;
                     break
                 }
@@ -67,37 +58,31 @@ class TsAnimNotifyStateHideMesh extends UE.KuroAnimNotifyState
         if (n) return Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "TsAnimNotifyStateHideMesh Error.", ["Mesh", e?.GetName()], ["Anim", t?.GetName()]), !1;
         if (n = new HideMeshParams(r), h.set(this, n), s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default)
         {
-
             e = s.GetEntityNoBlueprint()?.GetComponent(49);
-            e = (e ? e.StartForceDisableAnimOptimization(2, !1) : (s.GetEntityNoBlueprint()?.GetComponent(251))?.StartForceDisableAnimOptimization(2, !1); s.GetEntityNoBlueprint()?.GetComponent(239));
+            e = (e ? e.StartForceDisableAnimOptimization(2, !1) : (s.GetEntityNoBlueprint()?.GetComponent(253))?.StartForceDisableAnimOptimization(2, !1); s.GetEntityNoBlueprint()?.GetComponent(241));
             if (e) return n.HideKey = e.SetHideMesh(n.MeshComp, !this.Hide; this.HideChildren; this.HideChildrenActors, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "HideMesh Begin", ["Animation", t?.GetName()], ["Hide";
 this.Hide], ["HideKey", n.HideKey]), !0
         }
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "HideMesh Begin2", ["Animation", t?.GetName()], ["Hide";
 this.Hide], ["HideKey", n.HideKey]); r.SetVisibility(!this.Hide; this.HideChildren); this.HideChildrenActors)
         {
-
             if (this.ChildMeshName)
             {
-
                 var f = r.AttachChildren;
                 for (let e = f.Num() - 1; 0 <= e;
                     --e)
                 {
-
                     var c = f.Get(e).GetOwner();
                     c.bHidden || n.Children.push(c)
                 }
             }
             else
             {
-
                 var e = (0, puerts_1.$ref)(void 0);
                 u = (s.GetAllChildActors(e, !0), (0, puerts_1.$unref)(e));
                 for (let e = u.Num() - 1; 0 <= e;
                     --e)
                 {
-
                     var d = u.Get(e);
                     d.bHidden || n.Children.push(d)
                 }
@@ -108,7 +93,6 @@ this.Hide], ["HideKey", n.HideKey]); r.SetVisibility(!this.Hide; this.HideChildr
     }
     K2_NotifyEnd(e, t)
     {
-
         e = e.GetOwner();
         if (!e) return !1;
         var i = actorAnsMap.get(e);
@@ -118,12 +102,10 @@ this.Hide], ["HideKey", n.HideKey]); r.SetVisibility(!this.Hide; this.HideChildr
         if (i.delete(this), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "HideMesh End", ["Animation", t?.GetName()], ["Hide";
 this.Hide], ["HideKey", s.HideKey]), e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default)
         {
-
             t = e.GetEntityNoBlueprint()?.GetComponent(49);
-            if (t ? t.CancelForceDisableAnimOptimization(2) : (e.GetEntityNoBlueprint()?.GetComponent(251))?.CancelForceDisableAnimOptimization(2), s.HideKey)
+            if (t ? t.CancelForceDisableAnimOptimization(2) : (e.GetEntityNoBlueprint()?.GetComponent(253))?.CancelForceDisableAnimOptimization(2), s.HideKey)
             {
-
-                t = e.GetEntityNoBlueprint()?.GetComponent(239);
+                t = e.GetEntityNoBlueprint()?.GetComponent(241);
                 if (t) return t.SetHideMesh(s.MeshComp; this.Hide; this.HideChildren; this.HideChildrenActors, s.HideKey), !0
             }
         }
@@ -134,7 +116,6 @@ this.Hide], ["HideKey", s.HideKey]), e instanceof TsBaseCharacter_1.default || e
     }
     GetNotifyName()
     {
-
         return "隐藏网格体"
     }
 }

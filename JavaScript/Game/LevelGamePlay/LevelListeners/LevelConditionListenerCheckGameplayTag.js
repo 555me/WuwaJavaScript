@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionListenerCheckGameplayTag = void 0;
@@ -12,49 +11,40 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelListenerBase_1 = require("./LevelListenerBase");
 class LevelConditionListenerCheckGameplayTag extends LevelListenerBase_1.LevelListenerBase
 {
-
     constructor()
     {
-
         super(...arguments);
-        this.Scp = void 0;
+        this.Ldp = void 0;
         this.xie = (e, t) =>
         {
-
-            t?.Valid && this.Mcp(t), e?.Valid && this.Ecp(e);
-            this.Icp(!0)
+            t?.Valid && this.bdp(t), e?.Valid && this.wdp(e);
+            this.Pdp(!0)
         };
         this.p71 = (e, t) =>
         {
-
-            this.Icp(!0)
+            this.Pdp(!0)
         }
     }
     OnListen(e, t, i)
     {
-
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Valid && (this.Ecp(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity); this.Icp(!1))
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Valid && (this.wdp(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity); this.Pdp(!1))
     }
-    Ecp(e)
+    wdp(e)
     {
-
-        e?.Valid && e.Entity.GetComponent(220)?.AddTagAddOrRemoveListener(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ListeningInfo.GameplayTag); this.p71)
+        e?.Valid && e.Entity.GetComponent(222)?.AddTagAddOrRemoveListener(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ListeningInfo.GameplayTag); this.p71)
     }
-    Mcp(e)
+    bdp(e)
     {
-
-        e?.Valid && e.Entity.GetComponent(220)?.RemoveTagAddOrRemoveListener(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ListeningInfo.GameplayTag); this.p71)
+        e?.Valid && e.Entity.GetComponent(222)?.RemoveTagAddOrRemoveListener(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ListeningInfo.GameplayTag); this.p71)
     }
-    Icp(e)
+    Pdp(e)
     {
-
         var t, i;
-        ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Valid && (i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220)) && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ListeningInfo.GameplayTag); i = i.HasTag(t); this.Scp !== i) && (this.Scp = i, e) && this.Callback?.()
+        ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Valid && (i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(222)) && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.ListeningInfo.GameplayTag); i = i.HasTag(t); this.Ldp !== i) && (this.Ldp = i, e) && this.Callback?.()
     }
     OnUnListen()
     {
-
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Valid && this.Mcp(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Valid && this.bdp(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)
     }
 }
 exports.LevelConditionListenerCheckGameplayTag = LevelConditionListenerCheckGameplayTag;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbStateRotationConfig = void 0;
@@ -10,10 +9,8 @@ FbKeyRotatorConfig_1 = require("./FbKeyRotatorConfig");
 FbRotationConfig_1 = require("./FbRotationConfig");
 class FbStateRotationConfig
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Bch = !1;
         this.Cbo = void 0;
@@ -30,33 +27,27 @@ class FbStateRotationConfig
     }
     static Create(t)
     {
-
         if (t) return new FbStateRotationConfig(t)
     }
     get State()
     {
-
         return this.Bch || (this.Bch = !0; this.Cbo = this.FbDataInternal.state());
         this.Cbo
     }
     get IsLoop()
     {
-
         return this.Dfh || (this.Dfh = !0; this.Bfh = this.FbDataInternal.isLoop());
         this.Bfh
     }
     get RotatePoint()
     {
-
         return this.aqh || (this.aqh = !0; this.hqh = this.FbDataInternal.rotatePoint());
         this.hqh
     }
     get RotationConfig()
     {
-
         if (!this.lqh)
         {
-
             this.lqh = !0;
             this._qh = new Array;
             var i = this.FbDataInternal.rotationConfigLength();
@@ -64,7 +55,6 @@ class FbStateRotationConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var o = this.FbDataInternal.rotationConfig(t, new fb_component_1.RotationConfig);
                     this._qh.push(FbRotationConfig_1.FbRotationConfig.Create(o))
                 }
@@ -73,10 +63,8 @@ class FbStateRotationConfig
     }
     get KeyRotatorConfig()
     {
-
         if (!this.cqh)
         {
-
             this.cqh = !0;
             this.uqh = new Array;
             var i = this.FbDataInternal.keyRotatorConfigLength();
@@ -84,7 +72,6 @@ class FbStateRotationConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var o = this.FbDataInternal.keyRotatorConfig(t, new fb_component_1.KeyRotatorConfig);
                     this.uqh.push(FbKeyRotatorConfig_1.FbKeyRotatorConfig.Create(o))
                 }
@@ -93,7 +80,6 @@ class FbStateRotationConfig
     }
     get KeepLastRotation()
     {
-
         return this.cQl || (this.cQl = !0; this.uQl = this.FbDataInternal.keepLastRotation());
         this.uQl
     }

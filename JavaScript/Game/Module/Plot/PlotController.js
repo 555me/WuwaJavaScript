@@ -30,6 +30,7 @@ InputDistributeDefine_1 = require("../../Ui/InputDistribute/InputDistributeDefin
 UiLayer_1 = require("../../Ui/UiLayer");
 UiManager_1 = require("../../Ui/UiManager");
 PlotFormation_1 = require("./PlotFormation");
+PlotFormationMemory_1 = require("./PlotFormationMemory");
 PlotSequenceInertiaKeeper_1 = require("./PlotSequenceInertiaKeeper");
 PlotSwitchSubLevel_1 = require("./PlotSwitchSubLevel");
 PlotAspectTransformView_1 = require("./PlotView/PlotAspectTransformView");
@@ -81,7 +82,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.Register(17754; this.T5p);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.Register(17754; this.W$p);
         this.PlotViewManager.RegisterEvent()
     }
     static OnRemoveEvents()
@@ -95,7 +96,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     }
     static TogglePlotStreamingSource(e)
     {
-        var t = ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera;
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera;
         t = (this.O01?.IsValid() || (this.O01 = ModelManager_1.ModelManager.GameModeModel?.CreateShapedStreamingSource(); this.O01 && this.O01.K2_AttachToActor(t, void 0, 2, 2, 2, !1)); this.O01?.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass()));
         e ? t?.EnableStreamingSource() : t?.DisableStreamingSource()
     }
@@ -130,13 +131,19 @@ class PlotController extends UiControllerBase_1.UiControllerBase
         ModelManager_1.ModelManager.PlotModel.PlotResult.FlowListName = e.FlowListName;
         ModelManager_1.ModelManager.PlotModel.PlotResult.FlowId = e.FlowId;
         ModelManager_1.ModelManager.PlotModel.PlotResult.StateId = e.StateId;
-        ModelManager_1.ModelManager.PlotModel.PlotResult.FlowIncId = e.FlowIncId, e.IsBackground || "LevelA" !== e.PlotLevel && "LevelB" !== e.PlotLevel || ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotNetworkStart, e)
+        ModelManager_1.ModelManager.PlotModel.PlotResult.FlowIncId = e.FlowIncId, e.IsBackground || "LevelA" !== e.PlotLevel && "LevelB" !== e.PlotLevel || ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotNetworkStart, e);
+        this.QAv.Enter(e)
+    }
+    static EnsureFormationMemoryMaskBeforePlotEnd()
+    {
+        this.QAv.EnsureMaskBeforePlotEnd()
     }
     static OnEndPlotNetwork()
     {
         PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Stop("PlotController.OnEndPlotNetwork"), PerfSightController_1.PerfSightController.IsEnable && (cpp_1.FKuroPerfSightHelper.EndExtTag("Plot"), cpp_1.FKuroPerfSightHelper.EndExtTag(this.qwa); this.qwa = "");
         ModelManager_1.ModelManager.PlotModel.KeepBgAudio = !1, ModelManager_1.ModelManager.PlotModel.ResetAudioState();
-        ModelManager_1.ModelManager.PlotModel.IsInPlot = !1, ModelManager_1.ModelManager.PlotModel.FinishMontage(), ControllerHolder_1.ControllerHolder.SequenceController.ManualFinish(), ModelManager_1.ModelManager.PlotModel.SetRender(!1), ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!1), ModelManager_1.ModelManager.PlotModel.FinishTemplate(), ModelManager_1.ModelManager.PlotModel.PlotWeather.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotTimeOfDay.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotCleanRange.Close(), ModelManager_1.ModelManager.PlotModel.PlotAvg.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.GrayOptionMap.clear();
+        ModelManager_1.ModelManager.PlotModel.IsInPlot = !1;
+        this.QAv.Restore(), ModelManager_1.ModelManager.PlotModel.FinishMontage(), ControllerHolder_1.ControllerHolder.SequenceController.ManualFinish(), ModelManager_1.ModelManager.PlotModel.SetRender(!1), ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!1), ModelManager_1.ModelManager.PlotModel.FinishTemplate(), ModelManager_1.ModelManager.PlotModel.PlotWeather.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotTimeOfDay.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotCleanRange.Close(), ModelManager_1.ModelManager.PlotModel.PlotAvg.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.ClearOptionReadState();
         ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1;
         ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed = !1;
         ModelManager_1.ModelManager.PlotModel.CurTalkItem = void 0;
@@ -200,7 +207,8 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     }
     static ShowTipsView(e, t, o)
     {
-        return !ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed && (ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed = !0; ModelManager_1.ModelManager.PlotModel.CurTalkItem = e; this.PlotViewManager.OpenTipsView(t, o), !0)
+        return ModelManager_1.ModelManager.PlotModel.CurTalkItem = e;
+        this.PlotViewManager.UpdateTipsSubtitle(e) || (ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed = !0; this.PlotViewManager.OpenTipsView(t, o)), !0
     }
     static ShowSystemOption(e, o)
     {
@@ -237,7 +245,7 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     {
         var e;
         t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id); e = t?.Entity?.GetComponent(187), (t = t?.Entity?.GetComponent(220)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon,
+        t && !this.TYi.has(t.Id) && (this.TYi.add(t.Id); e = t?.Entity?.GetComponent(189), (t = t?.Entity?.GetComponent(222)) && (t.HasTag(this.LYi) || t.AddTag(this.LYi), t.HasTag(this.DYi) || t.AddTag(this.DYi)), e?.AddBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "PlotController.ProtectCurrentRole"
@@ -254,8 +262,8 @@ class PlotController extends UiControllerBase_1.UiControllerBase
     }
     static RYi(e, t)
     {
-        var o = e?.GetComponent(187);
-        e = e?.GetComponent(220);
+        var o = e?.GetComponent(189);
+        e = e?.GetComponent(222);
         t && (e?.RemoveTag(this.LYi), e?.RemoveTag(this.DYi)), o?.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "PlotController.RemoveProtect")
     }
     static IsEnableInteract()
@@ -280,15 +288,15 @@ class PlotController extends UiControllerBase_1.UiControllerBase
         {
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
             if (!o) return this.EndInteraction(), !1;
-            var r = o.Entity.GetComponent(212);
+            var r = o.Entity.GetComponent(214);
             if (!r) return this.EndInteraction(), !1;
             if (!r.IsPawnInteractive()) return this.EndInteraction(), !1;
             ModelManager_1.ModelManager.PlotModel.CurrentInteractEntity = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "设置当前交互目标", ["EntityId", e]), EventSystem_1.EventSystem.EmitWithTarget(o.Entity, EventDefine_1.EEventName.OnInteractPlotStart);
-            const l = r.GetInteractController();
-            ModelManager_1.ModelManager.PlotModel.InteractController = l;
+            const a = r.GetInteractController();
+            ModelManager_1.ModelManager.PlotModel.InteractController = a;
             this.OpenPlotView("PlotView"; e =>
             {
-                t && e && ModelManager_1.ModelManager.PlotModel.IsInInteraction && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerPlotInteraction, l), e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotInteractViewOpen) : this.EndInteraction()
+                t && e && ModelManager_1.ModelManager.PlotModel.IsInInteraction && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerPlotInteraction, a), e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotInteractViewOpen) : this.EndInteraction()
             })
         }
         else this.EndInteraction(), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 17, "交互目标为空");
@@ -438,46 +446,57 @@ class PlotController extends UiControllerBase_1.UiControllerBase
             }
         })
     }
-    static RequestChangeRole()
+    static FindMainRoleTeamItem()
     {
-        let e = -1;
-        for (const o of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0))
+        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0))
         {
-            var t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o.GetConfigId);
-            if (t)
-                if (ModelManager_1.ModelManager.RoleModel.IsMainRole(t))
-                    if (void 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:性别信息丢失", ["id";
-o.GetCreatureDataId()]);
-                    else if (ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(t)?.Gender !== ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非对应性别主角", ["id";
-o.GetCreatureDataId()]);
+            var e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(t.GetConfigId);
+            if (e)
+                if (ModelManager_1.ModelManager.RoleModel.IsMainRole(e))
+                    if (void 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "FindMainRoleTeamItem:性别信息丢失", ["id";
+t.GetCreatureDataId()]);
+                    else if (ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(e)?.Gender !== ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "FindMainRoleTeamItem:非对应性别主角", ["id";
+t.GetCreatureDataId()]);
             else
             {
-                if (!o.IsDead())
+                if (!t.IsDead())
                 {
-                    t = ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(o.GetConfigId) ? ModelManager_1.ModelManager.RoleModel.GetRoleRobotData(o.GetConfigId) : ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o.GetConfigId);
-                    if (t)
+                    e = ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(t.GetConfigId) ? ModelManager_1.ModelManager.RoleModel.GetRoleRobotData(t.GetConfigId) : ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(t.GetConfigId);
+                    if (e)
                     {
-                        t = t.GetRoleSkinId();
-                        if (ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t).GetRoleSkinConfig().GroupId !== ModelManager_1.ModelManager.PlotModel.PlotConfig.PlayerSkinId)
+                        e = e.GetRoleSkinId();
+                        if (ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e).GetRoleSkinConfig().GroupId !== ModelManager_1.ModelManager.PlotModel.PlotConfig.PlayerSkinId)
                         {
-                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非主角皮肤", ["id";
-o.GetCreatureDataId()]);
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "FindMainRoleTeamItem:非主角皮肤", ["id";
+t.GetCreatureDataId()]);
                             continue
                         }
                     }
-                    e = o.GetCreatureDataId();
-                    break
+                    return t
                 }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角角色已死亡", ["id";
-o.GetCreatureDataId()])
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "FindMainRoleTeamItem:主角角色已死亡", ["id";
+t.GetCreatureDataId()])
             }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:非主角角色", ["id";
-o.GetCreatureDataId()])
-        } - 1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角ID不存在", ["id", e]) : ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(e,
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "FindMainRoleTeamItem:非主角角色", ["id";
+t.GetCreatureDataId()])
+        }
+    }
+    static FindMainRoleTeamItemForFormationMemory()
+    {
+        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0))
+        {
+            var e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(t.GetConfigId);
+            if (e && ModelManager_1.ModelManager.RoleModel.IsMainRole(e)) return t
+        }
+    }
+    static RequestChangeRole()
+    {
+        var e = this.FindMainRoleTeamItem();
+        e ? ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(e.GetCreatureDataId(),
         {
             GoBattleInvincible: !0,
             CanUseGoBattleSkill: !1
-        })
+        }) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "RequestChangeRole:主角ID不存在")
     }
     static RestoreChangeRole()
     {
@@ -491,7 +510,7 @@ o.GetCreatureDataId()])
     }
     static ManualAdaptAspectRatio(e)
     {
-        var t = ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera.GetCineCameraComponent();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera.GetCineCameraComponent();
         o = (0, puerts_1.$ref)(0);
         r = (0, puerts_1.$ref)(0);
         o = (Global_1.Global.CharacterController.GetViewportSize(o, r), (0, puerts_1.$unref)(o));
@@ -509,25 +528,26 @@ o.GetCreatureDataId()])
     }
     static ClearAnsPreloadGuaranteeCache()
     {
-        this.SIp = void 0;
-        this.MIp = void 0;
-        this.EIp = void 0;
-        this.pIp = void 0;
-        this.vIp = void 0
+        this.vRp = void 0;
+        this.yRp = void 0;
+        this.SRp = void 0;
+        this.fRp = void 0;
+        this.CRp = void 0
     }
     static RegisterOnMontageEnd(e, t, o, r)
     {
-        r && (this.pIp = r.GetCurrentActiveMontage(); this.vIp = r; this.yIp(), r.OnMontageEnded.Remove(this.RemovePreloadOnMontageEnd), r.OnMontageEnded.Add(this.RemovePreloadOnMontageEnd); this.SIp = e; this.MIp = t; this.EIp = o)
+        r && (this.fRp = r.GetCurrentActiveMontage(); this.CRp = r; this.pRp(), r.OnMontageEnded.Remove(this.RemovePreloadOnMontageEnd), r.OnMontageEnded.Add(this.RemovePreloadOnMontageEnd); this.vRp = e; this.yRp = t; this.SRp = o)
     }
-    static yIp()
+    static pRp()
     {
         var e;
-        ModelManager_1.ModelManager.PlotModel.AnsPreloadMark ? this.SIp && this.MIp && this.EIp && (ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(this.SIp; this.MIp; this.EIp); e = `${this.SIp},${this.MIp},` + this.EIp, ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.RemovePlotUiAsset(e), ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(); ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = !1; ModelManager_1.ModelManager.PlotModel.SeamlessLockState = !1; ModelManager_1.ModelManager.PlotModel.AnsPreloadMark = !1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 74, "TsAnimNotifyStatePreloadPlot ANS结束时演出未触发, 卸载预加载的资源", ["PlotName";
-this.SIp]); this.SIp = void 0; this.MIp = void 0; this.EIp = void 0) : (this.SIp = void 0; this.MIp = void 0; this.EIp = void 0)
+        ModelManager_1.ModelManager.PlotModel.AnsPreloadMark ? this.vRp && this.yRp && this.SRp && (ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(this.vRp; this.yRp; this.SRp); e = `${this.vRp},${this.yRp},` + this.SRp, ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.RemovePlotUiAsset(e), ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(); ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = !1; ModelManager_1.ModelManager.PlotModel.SeamlessLockState = !1; ModelManager_1.ModelManager.PlotModel.AnsPreloadMark = !1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 74, "TsAnimNotifyStatePreloadPlot ANS结束时演出未触发, 卸载预加载的资源", ["PlotName";
+this.vRp]); this.vRp = void 0; this.yRp = void 0; this.SRp = void 0) : (this.vRp = void 0; this.yRp = void 0; this.SRp = void 0)
     }
 }
 exports.PlotController = PlotController, (_a = PlotController).PlotViewManager = new PlotViewManager_1.PlotViewManager;
 PlotController.yYi = new PlotFormation_1.PlotFormation;
+PlotController.QAv = new PlotFormationMemory_1.PlotFormationMemory;
 PlotController.Vwu = new PlotSwitchSubLevel_1.PlotSwitchSubLevel;
 PlotController.LYi = 1659230325;
 PlotController.DYi = 426183687;
@@ -604,17 +624,16 @@ PlotController.BMc = e =>
     ModelManager_1.ModelManager.PlotModel.IsInPlot && 6 === ModelManager_1.ModelManager.PlotModel.CurContext?.Type && ModelManager_1.ModelManager.PlotModel.CurContext.TreeConfigId === e && ControllerHolder_1.ControllerHolder.FlowController.FinishFlow("任务树回退打断剧情")
 };
 PlotController.TestId = 0;
-PlotController.SIp = void 0;
-PlotController.MIp = void 0;
-PlotController.EIp = void 0;
-PlotController.pIp = void 0;
-PlotController.vIp = void 0;
+PlotController.vRp = void 0;
+PlotController.yRp = void 0;
+PlotController.SRp = void 0;
+PlotController.fRp = void 0;
+PlotController.CRp = void 0;
 PlotController.RemovePreloadOnMontageEnd = (e, t) =>
 {
-    e && e === _a.pIp && (_a.vIp?.OnMontageEnded.Remove(_a.RemovePreloadOnMontageEnd), _a.yIp())
-};
-PlotController.T5p = e =>
+    e && e === _a.fRp && (_a.CRp?.OnMontageEnded.Remove(_a.RemovePreloadOnMontageEnd), _a.pRp())
+}, PlotController.W$p = e =>
 {
-    ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(e.v5n, e.M5n, e.S5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 74, "收到服务器通知移除预加载的剧情", ["Plot", e.c5p])
+    ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(e.v5n, e.M5n, e.S5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 74, "收到服务器通知移除预加载的剧情", ["Plot", e.A$p])
 };
 //# sourceMappingURL=PlotController.js.map

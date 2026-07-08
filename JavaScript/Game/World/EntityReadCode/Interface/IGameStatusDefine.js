@@ -2,13 +2,11 @@
 var ECommonNodeState, EChildQuestNodeState;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EChildQuestNodeState = exports.ECommonNodeState = void 0,
     function (e)
     {
-
         e[e.Inactive = 0] = "Inactive";
         e[e.PreActivated = 1] = "PreActivated";
         e[e.Activated = 2] = "Activated";
@@ -19,7 +17,6 @@ exports.EChildQuestNodeState = exports.ECommonNodeState = void 0,
     }(ECommonNodeState = exports.ECommonNodeState || (exports.ECommonNodeState = {})),
     function (e)
     {
-
         e[e.Inactive = 0] = "Inactive";
         e[e.EnteringNode = 1] = "EnteringNode";
         e[e.StartingAction = 2] = "StartingAction";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UseBuffItemRoleData = void 0;
@@ -13,10 +12,8 @@ var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 const TEN_THOUSANDTH_RATIO = 1e4;
 class UseBuffItemRoleData
 {
-
     constructor(t, e, r, i, s, o, u, a)
     {
-
         this.X0t = 0;
         this.RoleName = t;
         this.Position = e;
@@ -29,32 +26,26 @@ class UseBuffItemRoleData
     }
     SetCurrentAttribute(t)
     {
-
         this.CurrentAttribute = t
     }
     SetUseItemCount(t)
     {
-
         this.X0t = t
     }
     AddUseItemCount()
     {
-
         ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.UseItemConfigId) <= this.X0t || this.X0t++
     }
     ReduceUseItemCount()
     {
-
         this.X0t <= 1 || this.X0t--
     }
     get UseItemCount()
     {
-
         return this.X0t
     }
     GetUseItemMaxCount()
     {
-
         var t = ModelManager_1.ModelManager.InventoryModel;
         e = t.GetItemCountByConfigId(this.UseItemConfigId);
         t = t.GetItemDataBaseByConfigId(this.UseItemConfigId)[0].GetUseCountLimit();
@@ -62,43 +53,35 @@ class UseBuffItemRoleData
     }
     IsMaxItemCount()
     {
-
         return this.X0t >= this.GetUseItemMaxCount()
     }
     IsMinItemCount()
     {
-
         return this.X0t <= 1
     }
     GetPreviewAttribute()
     {
-
         var t = this.GetAddAttribute();
         return Math.min(t + this.CurrentAttribute; this.MaxAttribute)
     }
     GetPreviewAttributeNoLimit()
     {
-
         return this.GetAddAttribute() + this.CurrentAttribute
     }
     GetAddAttribute()
     {
-
         var t = this.$0t(this.UseItemConfigId; this.Entity) * this.X0t;
         return Math.floor(t)
     }
     GetEntityId()
     {
-
         return this.Entity ? this.Entity.Id : -1
     }
     $0t(e, r)
     {
-
         e = ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffItemBuffConfig(e);
         if (e)
         {
-
             let t = 0;
             for (const i of e) t += this.Y0t(i, r);
             return t
@@ -106,7 +89,6 @@ class UseBuffItemRoleData
     }
     Y0t(t, e)
     {
-
         let r = 0;
         var i = ConfigManager_1.ConfigManager.BuffItemConfig;
         s = t.ExtraEffectParameters;
@@ -114,14 +96,12 @@ class UseBuffItemRoleData
         if (0 === o)
             for (const g of t.RoutineExpirationEffects)
             {
-
                 var u = i.GetBuffConfig(e.Id, g);
                 r += this.Y0t(u, e)
             }
         else if (4 === o)
             for (const I of s)
             {
-
                 var a, n;
                 h = BigInt(I);
                 f = i.GetDamageConfig(e.Id, Number(h));
@@ -129,9 +109,8 @@ class UseBuffItemRoleData
             }
         else if (101 === o)
         {
-
             if (s.length < 2) return r;
-            var o = e.GetComponent(185);
+            var o = e.GetComponent(187);
             _ = Number(s[0]) / TEN_THOUSANDTH_RATIO;
             o = o.GetCurrentValue(EAttributeId.l5n);
             r += _ * o + Number(s[1])
@@ -140,8 +119,7 @@ class UseBuffItemRoleData
     }
     J0t(t, e)
     {
-
-        return t.GetComponent(185).GetCurrentValue(e)
+        return t.GetComponent(187).GetCurrentValue(e)
     }
 }
 exports.UseBuffItemRoleData = UseBuffItemRoleData;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerTemplateSelectPanel = void 0;
@@ -14,10 +13,8 @@ GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollVi
 WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OnTemplateSelect = void 0;
         this.xqe = void 0;
@@ -25,24 +22,20 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase
         this.Syf = 0;
         this.xrf = () =>
         {
-
             var e = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem;
             return e.SetToggleClickCallback(this.N8e), e
         };
         this.N8e = e =>
         {
-
             this.OnTemplateSelect?.(e);
             this.OnlyRefreshScroll()
         };
         this.Hlo = (e, r) =>
         {
-
             var t = new Array;
             i = ModelManager_1.ModelManager.WheelTowerModel.TmpSelectedRoleMap;
             for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++)
             {
-
                 var l = i.get(e);
                 l && t.push(l)
             }
@@ -50,7 +43,6 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase
             a = [];
             for (const h of e)
             {
-
                 var n;
                 s = ModelManager_1.ModelManager.WheelTowerModel.GetTemplateRoleId(h.GetRoleId());
                 0 === s || t.includes(s) || (n = o.GetRoleEnergy(h.GetRoleId())) < 0 || (0 === n ? a : t).push(s)
@@ -62,35 +54,29 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.xrf);
         var e = this.GetItem(1);
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(e; this.Hlo)
     }
     Refresh()
     {
-
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleIdList().map(e => ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e));
         this.adi?.UpdateData(5, e)
     }
     GetFirstRoleId()
     {
-
         return this.Syf
     }
     OnlyRefreshScroll()
     {
-
         this.xqe.GetGenericLayout()?.RefreshWithoutDataSync()
     }
     RefreshRoleSkillBranch(r)
     {
-
         var e, t, i;
         r <= 0 || !(t = this.xqe?.GetGenericLayout()?.GetDatas()) || (e = t.findIndex(e => e.RoleId === r)) < 0 || (t = t[e]; i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(r); t.SkillBranchId = i; t.SkillBranchIndex = 0 < t.RoleId && 0 < i ? ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(r, i) : -1; this.xqe?.GetScrollItemByIndex(e)?.Refresh(t, !1, e))
     }

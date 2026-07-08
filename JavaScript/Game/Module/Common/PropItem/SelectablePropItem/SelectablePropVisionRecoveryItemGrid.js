@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SelectablePropVisionRecoveryItemGrid = void 0;
@@ -11,10 +10,8 @@ CalabashDefine_1 = require("../../../Calabash/CalabashDefine");
 SelectablePropMediumItemGrid_1 = require("./SelectablePropMediumItemGrid");
 class SelectablePropVisionRecoveryItemGrid extends SelectablePropMediumItemGrid_1.SelectablePropMediumItemGrid
 {
-
     RefreshUi(e)
     {
-
         this.SelectablePropData = e;
         var a;
         i = ModelManager_1.ModelManager.InventoryModel;
@@ -24,14 +21,12 @@ class SelectablePropVisionRecoveryItemGrid extends SelectablePropMediumItemGrid_
         s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
         let n = void 0;
         (n = 0 < r ? i.GetAttributeItemData(r) : i.GetCommonItemData(t)) && (i = this.SelectablePropData.SelectedCount; a = this.SelectablePropData.Count; e = {
-
             Type: 4,
             Data: e,
             ItemConfigId: t,
             StarLevel: s.QualityId,
             ReduceButtonInfo:
             {
-
                 IsVisible: 0 < i,
                 LongPressConfigId: 1
             }

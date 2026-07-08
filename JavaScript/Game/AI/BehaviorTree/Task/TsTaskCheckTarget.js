@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -15,10 +14,8 @@ ENEMY_MASK = 4;
 NEUTRAL_MASK = 8;
 class TsTaskCheckTarget extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CheckSight = !1;
         this.CheckDistance = 0;
@@ -41,7 +38,6 @@ class TsTaskCheckTarget extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsCheckSight = !1;
@@ -56,19 +52,16 @@ class TsTaskCheckTarget extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckSight = this.CheckSight; this.TsNeedCheckAutonomous = this.NeedCheckAutonomous; this.TsCheckCampRelevance = this.CheckCampRelevance; this.TsCheckCamp = this.CheckCamp)
     }
     static SwapAndClearTmpTargets()
     {
-
         var s = TsTaskCheckTarget.TmpTargets;
         TsTaskCheckTarget.TmpTargets = TsTaskCheckTarget.TmpTargets2;
         TsTaskCheckTarget.TmpTargets2 = s, TsTaskCheckTarget.TmpTargets.clear()
     }
     ReceiveExecuteAI(s, t)
     {
-
         this.InitTsVariables();
         this.DistanceRange || (this.DistanceRange = [-MathUtils_1.MathUtils.LargeNumber;
 this.CheckDistance]; this.AngleRange = [-this.CheckAngle;
@@ -77,20 +70,16 @@ this.CheckHeight])
     }
     ReceiveTickAI(s, t, e)
     {
-
         var i = s.AiController;
         if (i)
         {
-
             var r = i.CharActorComp;
             if (ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(r.Entity.Id, "TargetArray"), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(r.Entity.Id, "Target"), TsTaskCheckTarget.TmpTargets ? (TsTaskCheckTarget.TmpTargets.clear(), TsTaskCheckTarget.TmpTargets2.clear()) : (TsTaskCheckTarget.TmpTargets = new Set; TsTaskCheckTarget.TmpTargets2 = new Set); this.RelevanceAndCamp(i, r); 0 === TsTaskCheckTarget.TmpTargets.size) this.FinishExecute(!1);
             else if (this.Tags(); 0 === TsTaskCheckTarget.TmpTargets.size) this.FinishExecute(!1);
             else
             {
-
                 if (this.TsCheckSight)
                 {
-
                     TsTaskCheckTarget.SwapAndClearTmpTargets();
                     for (const h of TsTaskCheckTarget.TmpTargets2) MathUtils_1.MathUtils.LocationInRangeArray(r.FloorLocation, r.ActorRotationProxy, h.FloorLocation, r.ScaledRadius + h.ScaledRadius; this.DistanceRange; this.AngleRange; this.HeightRange) && TsTaskCheckTarget.TmpTargets.add(h)
                 }
@@ -105,10 +94,8 @@ s.GetClass().GetName()]);
     }
     RelevanceAndCamp(s, t)
     {
-
         if (0 < (this.TsCheckCampRelevance & SELF_MASK) && TsTaskCheckTarget.TmpTargets.add(t), 0 < (this.TsCheckCampRelevance & ALLY_MASK))
         {
-
             var e;
             i = s.CharAiDesignComp.Entity.Id;
             for (const h of s.AiPerception.Allies) h !== i && (e = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(h)) && TsTaskCheckTarget.TmpTargets.add(e)
@@ -116,36 +103,30 @@ s.GetClass().GetName()]);
         if (0 < (this.TsCheckCampRelevance & ENEMY_MASK))
             for (const T of s.AiPerception.AllEnemies)
             {
-
                 var r = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(T);
                 r && TsTaskCheckTarget.TmpTargets.add(r)
             }
         if (0 < (this.TsCheckCampRelevance & NEUTRAL_MASK))
             for (const o of s.AiPerception.Neutrals)
             {
-
                 var a = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(o);
                 a && TsTaskCheckTarget.TmpTargets.add(a)
             }
         if (13 !== this.TsCheckCamp)
         {
-
             TsTaskCheckTarget.SwapAndClearTmpTargets();
             for (const k of TsTaskCheckTarget.TmpTargets2) k.Actor.Camp === this.TsCheckCamp && TsTaskCheckTarget.TmpTargets.add(k)
         }
     }
     Tags()
     {
-
         if (!this.CheckTagsCopy)
         {
-
             this.NeedOneTag = !1;
             this.CheckTagsCopy = new Array;
             for (let s = this.CheckTags.Num() - 1; 0 <= s;
                 --s)
             {
-
                 var t = this.CheckTags.GetKey(s);
                 e = this.CheckTags.Get(t);
                 this.CheckTagsCopy.push([t, e]), e && (this.NeedOneTag = !0)
@@ -153,20 +134,16 @@ s.GetClass().GetName()]);
         }
         if (this.CheckTagsCopy.length)
         {
-
             TsTaskCheckTarget.SwapAndClearTmpTargets();
             for (const h of TsTaskCheckTarget.TmpTargets2)
             {
-
-                var i = h.Entity.GetComponent(220);
+                var i = h.Entity.GetComponent(222);
                 if (i?.Valid)
                 {
-
                     let s = !0;
                     for (var [r, a] of this.CheckTagsCopy)
                         if (i.HasTag(r?.TagId) !== a)
                         {
-
                             s = !1;
                             break
                         } s && TsTaskCheckTarget.TmpTargets.add(h)

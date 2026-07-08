@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NetworkDetectionView = void 0;
@@ -26,10 +25,8 @@ NetworkDetectionItem_1 = require("./NetworkDetectionItem");
 NetworkDetectionTips_1 = require("./NetworkDetectionTips");
 class NetworkDetectionView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AZs = void 0;
         this.Bic = [];
@@ -42,39 +39,32 @@ class NetworkDetectionView extends UiViewBase_1.UiViewBase
         this.Lgu = "";
         this.Nic = () =>
         {
-
             var e = new NetworkDetectionItem_1.NetworkDetectionItem;
             return this.Bic.push(e), e
         };
         this.Vic = () =>
         {
-
             1 === this.qic || 3 === this.qic ? this.Gic.ShowTip("NetworkDetection_Ing") : UiManager_1.UiManager.OpenView("NetworkDetectionSelectServerView")
         };
         this.jic = () =>
         {
-
             var e = ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData;
             void 0 === e ? this.GetText(1).SetText("") : this.GetText(1).SetText(e.name);
             this.l_i()
         };
         this.vbc = () =>
         {
-
             var e = ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData;
             void 0 !== e && (LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.SetDetectionConfig(e) ? this.jic() : (ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData = void 0; this.Gic.ShowTip("NetworkDetection_Error")))
         };
         this.Cwn = () =>
         {
-
             1 !== this.qic && 3 !== this.qic || !ModelManager_1.ModelManager.NetworkDetectionModel.NeedInterruptDetectionDoubleCheckTips() ? this.CloseMe() : (this.Gic.ShowTip("NetworkDetection_tips"), ModelManager_1.ModelManager.NetworkDetectionModel.ConfirmInterruptDetection())
         };
         this.fwn = () =>
         {
-
             switch (this.qic)
             {
-
                 case 0:
                     this.Hic();
                     break;
@@ -94,7 +84,6 @@ class NetworkDetectionView extends UiViewBase_1.UiViewBase
         };
         this.$ic = () =>
         {
-
             this.qic = 4, ControllerHolder_1.ControllerHolder.KuroSdkController.OpenCustomerService(1);
             this.Oic.Hide(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 63, "网络检测->上传日志完成，打开联系客服");
             this.CloseMe()
@@ -102,7 +91,6 @@ class NetworkDetectionView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIScrollViewComponent], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIVerticalLayout], [8, UE.UIText]];
         this.BtnBindInfo = [[2;
 this.Vic], [5;
@@ -110,7 +98,6 @@ this.Cwn]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Oic = new NetworkDetectionTips_1.NetworkDetectionTips, await this.Oic.CreateByResourceIdAsync("UiItem_ErrSubmit"; this.RootItem);
         this.Oic.SetTextureIconActive(!0);
         this.Gic = new NetworkDetectionTips_1.NetworkDetectionTips, await this.Gic.CreateByResourceIdAsync("UiItem_ErrSubmit"; this.RootItem);
@@ -118,10 +105,8 @@ this.Cwn]]
     }
     OnStart()
     {
-
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(() =>
         {
-
             this.Cwn()
         });
         this.ChildPopView?.PopItem.SetMaskResponsibleState(!1);
@@ -135,19 +120,16 @@ this.Cwn]]
     }
     OnBeforeShow()
     {
-
         this.qic = 0;
         this.Wic();
         this.jic(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConfirmNetworkDetectionItem; this.vbc)
     }
     OnAfterHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConfirmNetworkDetectionItem; this.vbc)
     }
     Wic()
     {
-
         var e = LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.IsGlobalPlayer();
         t = Info_1.Info.IsPlayInEditor;
         t = e || t;
@@ -156,12 +138,10 @@ this.Cwn]]
     }
     OnBeforeHide()
     {
-
         ModelManager_1.ModelManager.NetworkDetectionModel.ResetInterruptDetectionCheckTime()
     }
     OnBeforeDestroy()
     {
-
         this.Oic?.Destroy();
         this.Gic?.Destroy();
         this.E9i.Destroy();
@@ -170,13 +150,10 @@ this.Cwn]]
     }
     GetNetworkDetectionLayoutItemData()
     {
-
         var e = [];
         for (const i of LauncherNetworkDetectionModel_1.LauncherNetworkDetectionModel.GetDetectionDataList())
         {
-
             var t = {
-
                 EntryData: i,
                 Proceed: !1
             };
@@ -186,11 +163,9 @@ this.Cwn]]
     }
     l_i()
     {
-
         var e = ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData;
         switch (this.E9i.SetEnableClick(void 0 !== e && 1 !== this.qic); this.qic)
         {
-
             case 0:
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "NetworkDetection_Start_Tips");
                 this.E9i.SetLocalTextNew("NetworkDetection_Start");
@@ -213,27 +188,23 @@ this.Cwn]]
     }
     async Hic()
     {
-
         this.qic = 1;
         this.l_i(), LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.ReportDetectionLog(new HotPatchLogReport_1.LauncherNetworkDetectionBaseLog);
         var t = (new Date).getTime();
         for (const e of this.Bic)
         {
-
             if (!this.IsShowOrShowing) return;
             await e.Proceed()
         }
         var i = (new Date).getTime();
         if (this.IsShowOrShowing)
         {
-
             this.qic = 2;
             this.l_i();
             let e = -1;
             for (const n of this.AZs.GetDatas())
                 if (!1 === n.Result?.Success)
                 {
-
                     e = n.EntryData.Type;
                     break
                 } var r = new HotPatchLogReport_1.LauncherNetworkDetectionResultLog;

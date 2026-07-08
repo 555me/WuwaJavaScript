@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchTechnologyView = void 0;
@@ -18,10 +17,8 @@ FloroRanchTechGridPanel_1 = require("./Item/FloroRanchTechGridPanel");
 FloroRanchUnlockSuccessPanel_1 = require("./Item/FloroRanchUnlockSuccessPanel");
 class FloroRanchTechnologyView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.WUu = [];
@@ -33,14 +30,12 @@ class FloroRanchTechnologyView extends UiViewBase_1.UiViewBase
         this.ScrollView = void 0;
         this.C2u = e =>
         {
-
             this.UnlockSuccessPanel?.RefreshPanel(e);
             this.ScrollView?.RefreshByData(this.WUu);
             this.QUu()
         };
         this.KUu = e =>
         {
-
             this.CurSelectNode && this.CurSelectNode.SetToggleState(0);
             this.CurSelectNode = e;
             this.CurSelectNode.SetToggleState(1);
@@ -50,27 +45,23 @@ class FloroRanchTechnologyView extends UiViewBase_1.UiViewBase
         };
         this.pFe = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchDataRedDot);
             this.CloseMe()
         };
         this.XUu = () =>
         {
-
             var e = new FloroRanchTechGridPanel_1.FloroRanchTechGridPanel;
             return e.OnSelectTechNode = this.KUu, e
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.pFe]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this.TechDetailPanel = new FloroRanchTechDetailPanel_1.FloroRanchTechDetailPanel;
         this.TechDetailPanel.UnlockSuccessCallback = this.C2u, e.push(this.TechDetailPanel.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()));
@@ -86,14 +77,12 @@ this.pFe]]
     }
     QUu()
     {
-
         var e = this.CNe.GetTechnologyCoinNum();
         this.TechnologyCoinData.SetAmount(e);
         this.U1a?.SetCurrencyData(this.TechnologyCoinData)
     }
     TrySelectTechNode(e)
     {
-
         this.CurSelectNode || (this.CurSelectNode = e; this.KUu(e))
     }
 }

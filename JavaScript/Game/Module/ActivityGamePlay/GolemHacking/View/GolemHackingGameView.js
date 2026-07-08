@@ -38,7 +38,7 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
             {
                 this.Proxy.Reset();
                 this.Proxy.LogReport(2, !1);
-                this.c10();
+                this.Pz0();
                 this.Proxy.FailCount = 0;
                 this.Proxy.ResetCount = 0
             })), e.FunctionMap.set(2, () =>
@@ -48,7 +48,7 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
                 this.CloseMe()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
-        this.kup = () =>
+        this.Fcp = () =>
         {
             this.CloseCallback(!0);
             this.CloseMe()
@@ -61,7 +61,7 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
     async OnBeforeStartAsync()
     {
         var e = this.OpenParam;
-        i = (this.IsMainLevel = e.IsMainLevel; this.ConfigId = e.ConfigId; this.CloseCallback = e.CloseCb; this.Proxy = new GolemHackingGameProxy_1.GolemHackingGameProxy(e.ConfigId); this.Proxy.Init(); this.Proxy.OnGameplaySuccessCallback = this.kup; this.Caption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.Caption.SetCloseCallBack(this.J2i); this.Caption.SetHelpBtnActive(!0); this.Caption.SetHelpCallBack(() =>
+        i = (this.IsMainLevel = e.IsMainLevel; this.ConfigId = e.ConfigId; this.CloseCallback = e.CloseCb; this.Proxy = new GolemHackingGameProxy_1.GolemHackingGameProxy(e.ConfigId); this.Proxy.Init(); this.Proxy.OnGameplaySuccessCallback = this.Fcp; this.Caption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.Caption.SetCloseCallBack(this.J2i); this.Caption.SetHelpBtnActive(!0); this.Caption.SetHelpCallBack(() =>
         {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
         }), []);
@@ -82,11 +82,11 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
     {
         this.MatrixPanel.OnTick(e)
     }
-    c10()
+    Pz0()
     {
         var e, i, t, o;
         r = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController;
-        r.IsActivityOpen && (e = TimeUtil_1.TimeUtil.GetServerTime(); r.ActivityOpenTime = e; o = r.CacheLevelId; i = r.GetActivityData().GetLevelInfo(o), (t = new LogReportDefine_1.GolemHackingStartEvent).i_id = o; t.i_type = r.CacheHardMode ? 2 : 1; t.s_trace_id = e.toString(); o = i.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished; t.i_first_pass = o ? 0 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
+        r.IsActivityOpen && (e = TimeUtil_1.TimeUtil.GetServerTime(); r.ActivityOpenTime = e; o = r.CacheLevelId; i = r.GetActivityData().GetLevelInfo(o), (t = new LogReportDefine_1.GolemHackingStartEvent).i_id = o; t.i_type = r.CacheHardMode ? 2 : 1; t.s_trace_id = e.toString(); o = i.State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished; t.i_first_pass = o ? 0 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {

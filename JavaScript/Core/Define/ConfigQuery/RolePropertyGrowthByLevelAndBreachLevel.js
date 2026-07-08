@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configRolePropertyGrowthByLevelAndBreachLevel = void 0;
@@ -20,56 +19,31 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configRolePropertyGrowthByLeve
 getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configRolePropertyGrowthByLevelAndBreachLevel.GetConfig");
 CONFIG_STAT_PREFIX = "configRolePropertyGrowthByLevelAndBreachLevel.GetConfig(";
 exports.configRolePropertyGrowthByLevelAndBreachLevel = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfig: (o, e; t = !0) =>
     {
-
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${
-
-o
-}#${
-
-e
-})`);
+        var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o}#${e})`);
         r = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (r)
         {
-
             if (t)
             {
-
-                var i = KEY_PREFIX + `#${
-
-o
-}#${
-
-e
-})`;
+                var i = KEY_PREFIX + `#${o}#${e})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(i);
                 if (C) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             if (r = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Level", o], ["BreachLevel", e]))
             {
-
                 i = void 0;
                 if ([r, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Level", o], ["BreachLevel", e]), r)
                 {
-
                     const C = RolePropertyGrowth_1.RolePropertyGrowth.getRootAsRolePropertyGrowth(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return t && (r = KEY_PREFIX + `#${
-
-o
-}#${
-
-e
-})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                    return t && (r = KEY_PREFIX + `#${o}#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

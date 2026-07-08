@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikePopularEntriesPanel = void 0;
@@ -17,35 +16,29 @@ RoguelikePopularEntriesGroup_1 = require("./RoguelikePopularEntriesGroup");
 RoguelikePopularEntryTypeItem_1 = require("./RoguelikePopularEntryTypeItem");
 class RoguelikePopularEntriesPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.g2C = void 0;
         this.f2C = void 0;
         this.SPe = void 0;
         this.C2C = () =>
         {
-
             var e = new RoguelikePopularEntriesGroup_1.RoguelikePopularEntriesGroup;
             return e.IsLastGroup = this.p2C, e
         };
         this.v2C = () =>
         {
-
             return new RoguelikePopularEntryTypeItem_1.RoguelikePopularEntryTypeItem
         };
         this.p2C = e => e === ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel().EntriesDataGroupList.length - 1
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UITexture], [5, UE.UITexture], [6, UE.UISprite], [7, UE.UIText], [8, UE.UITexture], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIText], [14, UE.UINiagara], [15, UE.UIItem], [16, UE.UISprite]]
     }
     async OnBeforeStartAsync()
     {
-
         this.g2C = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.C2C, void 0, !0);
         this.f2C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0); this.v2C), await Promise.all([this.f2C.RefreshByDataAsync([1, 2, 3]);
 this.g2C.RefreshByDataAsync(ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel().EntriesDataGroupList)]);
@@ -54,18 +47,15 @@ this.g2C.RefreshByDataAsync(ModelManager_1.ModelManager.RoguelikeModel.GetEntran
     }
     Refresh(e)
     {
-
         e.CurrentSelectEntryData && this.RefreshSelectEntry(e, e.CurrentSelectEntryData)
     }
     ScrollToGroup(e)
     {
-
         e = this.g2C.GetItemByKey(e);
         e && this.g2C.LateScrollTo(e, void 0, !0)
     }
     RefreshSelectEntry(e, i; t = !1)
     {
-
         var r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueHotEntryTypeConfig(i.Type);
         s = UE.Color.FromHex(r.DescRingColor);
         s = (this.GetTexture(4)?.SetColor(s); this.SetTextureByPath(r.Icon; this.GetTexture(8)); this.GetText(9));

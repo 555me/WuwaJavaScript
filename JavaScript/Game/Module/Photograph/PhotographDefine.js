@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FightPhotoConditionData = exports.DEFAULT_SHARE_HEIGHT = exports.DEFAULT_SHARE_WIDTH = exports.ignoreTouchTag = exports.PHOTOGRAPH_CAMERA_BLEND_OUT = exports.FIRST_SHARE_DROP_ID = exports.DEFAULT_LOD_BIAS = exports.MAX_LOD_BIAS = exports.MIN_HIGH_RES_MULTIPLIER = exports.MAX_HIGH_RES_MULTIPLIER = exports.SCREEN_SHOT_TEXTURE_SCALE = exports.SPAWN_SOCKET_NAME = exports.MAX_TOUCH_MOVE_DIFFERENCE = exports.MIN_TOUCH_MOVE_DIFFERENCE = exports.DEFAULT_APERTURE = exports.DEFAULT_FOCAL_LENTGH = exports.DEFAULT_MANUAL_FOCUS_DISTANCE = exports.FILTER_DEFAULT_STRENGTH = exports.FILTER_MAX_STREGNTH = exports.FILTER_MIN_STRENGTH = exports.DEFAULT_FILTER_CONFIGID = exports.MAX_DISTANCE_VALUE = exports.MAX_FOV = exports.MIN_FOV = exports.DEFAULT_FOV = void 0;
@@ -32,13 +31,10 @@ exports.DEFAULT_SHARE_WIDTH = 1750;
 exports.DEFAULT_SHARE_HEIGHT = 986;
 class FightPhotoConditionData
 {
-
-    constructor(t, e; o = !1)
+    constructor(e, t)
     {
-
-        this.Text = t;
-        this.Condition = e;
-        this.IsNeedCheckRole = o
+        this.Text = e;
+        this.ConditionType = t
     }
 }
 exports.FightPhotoConditionData = FightPhotoConditionData;

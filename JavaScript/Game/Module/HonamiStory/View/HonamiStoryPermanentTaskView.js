@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryPermanentTaskView = void 0;
@@ -21,10 +20,8 @@ HonamiStoryPermanentTaskItem_1 = require("./HonamiStoryPermanentTaskItem");
 HonamiStoryProfitPanel_1 = require("./Items/HonamiStoryProfitPanel");
 class HonamiStoryPermanentTaskView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.lqe = void 0;
@@ -32,39 +29,32 @@ class HonamiStoryPermanentTaskView extends UiViewBase_1.UiViewBase
         this.dLm = void 0;
         this.VOe = () =>
         {
-
             var e = new HonamiStoryPermanentTaskItem_1.HonamiStoryPermanentTaskItem;
             return e.OnClickToGet = this.qim, e
         };
         this.qim = e =>
         {
-
             var i = this.CNe.GetPermanentTaskIdsByState(0);
             HonamiStoryController_1.HonamiStoryController.SendHonamiStoryPermanentTaskRewardRequest(i, () =>
             {
-
                 this.Oim()
             })
         };
         this.pcr = () =>
         {
-
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HonamiStoryDefine_1.HONAMI_HELP_MAIN)
         };
         this.Jvt = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CNe = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.VOe; this.GetItem(2).GetOwner());
@@ -83,16 +73,13 @@ this.Gim()]);
     }
     Oim()
     {
-
         new UiAsyncTask_1.UiAsyncTask("RefreshProgress", async () =>
         {
-
             await this.Gim()
         }).Run(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab; this.CNe.Id)
     }
     async Gim()
     {
-
         var e = this.CNe.GetPermanentTaskDataList();
         await this.T8e.RefreshByDataAsync(e, !0)
     }

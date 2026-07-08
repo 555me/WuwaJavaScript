@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AdvanceNoticeRootView = void 0;
@@ -21,10 +20,8 @@ AdvanceNoticeSwitchComponent_1 = require("./AdvanceNoticeSwitchComponent");
 AdvanceNoticeTabItem_1 = require("./AdvanceNoticeTabItem");
 class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ViewModel = void 0;
         this.TabComponent = void 0;
@@ -33,12 +30,10 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase
         this.HasTabScrollFirstLateUpdate = !1;
         this.R6e = (t, i) =>
         {
-
             return new AdvanceNoticeTabItem_1.AdvanceNoticeTabItem
         };
         this.pqe = t =>
         {
-
             var i = this.TabComponent.GetTabItemByIndex(t);
             e = this.ViewModel.TabList[t];
             e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(e);
@@ -50,7 +45,6 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase
         };
         this.yqe = t =>
         {
-
             var t = this.ViewModel.TabList[t];
             t = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(t);
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("AdvanceNoticeTitleIcon");
@@ -59,39 +53,32 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase
         };
         this.oPm = t =>
         {
-
             var i = this.TabViewComponent.GetTabViewByTabKey(this.ViewModel.CurrentTabView);
             i && i.OnSwitchSubTab(t)
         };
         this.TIc = () =>
         {
-
             this.CloseMe()
         };
         this.JA1 = () =>
         {
-
             this.AdvanceNoticeSwitchComponent.SelectPreviousThumb()
         };
         this.ZA1 = () =>
         {
-
             this.AdvanceNoticeSwitchComponent.SelectNextThumb()
         };
         this.Xqm = () =>
         {
-
             this.HasTabScrollFirstLateUpdate && this.gsi()
         };
         this.Yqm = () =>
         {
-
             this.HasTabScrollFirstLateUpdate || (this.gsi(); this.HasTabScrollFirstLateUpdate = !0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIScrollViewWithScrollbarComponent], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIText]];
         this.BtnBindInfo = [[6;
 this.JA1], [7;
@@ -99,7 +86,6 @@ this.ZA1]]
     }
     async OnBeforeStartAsync()
     {
-
         this.ViewModel = this.OpenParam;
         this.ViewModel.OnSwitchSubTabDelegate = this.oPm;
         this.InitTabComponent();
@@ -112,7 +98,6 @@ this.ZA1]]
     }
     OnBeforeShow()
     {
-
         this.zqm();
         this.HasTabScrollFirstLateUpdate = !1;
         let t = this.ViewModel.TabIndex;
@@ -121,7 +106,6 @@ this.ZA1]]
     }
     InitTabComponent()
     {
-
         var t = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe);
         this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), t; this.TIc);
         this.TabComponent.SetHelpButtonShowState(!1);
@@ -129,7 +113,6 @@ this.ZA1]]
     }
     async Cpm()
     {
-
         var t = this.ViewModel.TabList.length;
         t = this.TabComponent.CreateTabItemDataByLength(t);
         await this.TabComponent.RefreshTabItemAsync(t);
@@ -139,20 +122,17 @@ this.ZA1]]
     }
     gsi()
     {
-
         var t, i, e, o;
         s = this.ViewModel.TabList.length;
         this.TabComponent && !(s <= 0) && (t = this.TabComponent.GetScrollView(); e = this.TabComponent.GetTabItemByIndex(0)?.GetRootItem(); s = this.TabComponent.GetTabItemByIndex(s - 1)?.GetRootItem(), e) && s ? (i = (0, puerts_1.$ref)(3); o = (0, puerts_1.$ref)(3); t.GetOutOfBottomBoundsType(e, i, o, ActivityCommonDefine_1.REDDOT_TOLERANCE); e = (0, puerts_1.$ref)(3); o = (0, puerts_1.$ref)(3); t.GetOutOfBottomBoundsType(s, e, o, ActivityCommonDefine_1.REDDOT_TOLERANCE); this.GetItem(2).SetUIActive(1 === (0, puerts_1.$unref)(i)); this.GetItem(3).SetUIActive(2 === (0, puerts_1.$unref)(e))) : this.zqm()
     }
     zqm()
     {
-
         this.GetItem(2).SetUIActive(!1);
         this.GetItem(3).SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
-
         this.TabComponent && (this.TabComponent.Destroy(); this.TabComponent = void 0)
     }
 }

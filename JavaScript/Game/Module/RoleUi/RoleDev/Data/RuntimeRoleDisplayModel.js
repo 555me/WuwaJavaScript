@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RuntimeRoleDisplayModel = void 0;
@@ -12,27 +11,22 @@ RoleDevUtils_1 = require("../RoleDevUtils");
 RoleDevDisplayModelBase_1 = require("./RoleDevDisplayModelBase");
 class RuntimeRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ovd = void 0
     }
     InitByRoleData(e)
     {
-
         var a = e.GetDataId();
         i = void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(a,
         {
-
             ParamType: 0
         });
         l = RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(a);
         r = e.GetRoleConfig();
         this.InitBase(
         {
-
             Id: a,
             Name: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Name),
             SkinId: e.GetRoleSkinId(),
@@ -47,17 +41,14 @@ class RuntimeRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayModel
     }
     InitByRoleId(e)
     {
-
         var a = void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e,
         {
-
             ParamType: 0
         });
         i = RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(e);
         l = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         this.InitBase(
         {
-
             Id: e,
             Name: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(l.Name),
             SkinId: l.SkinId,
@@ -71,12 +62,10 @@ class RuntimeRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayModel
     }
     get SourceType()
     {
-
         return 0
     }
     get OriginRoleData()
     {
-
         return this.ovd
     }
 }

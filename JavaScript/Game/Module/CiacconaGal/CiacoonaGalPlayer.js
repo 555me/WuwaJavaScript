@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CiacconaGalPlayer = void 0;
@@ -17,10 +16,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 CiacconaGalUtils_1 = require("./CiacconaGalUtils");
 class BaseCiacconaGalPlayerState extends StateBase_1.StateBase
 {
-
     OnEnter(a)
     {
-
         this.Owner.ClearStatePendingToSwitchByState(this);
         this.Owner.NotifyStateChange(this.State)
     }
@@ -29,117 +26,93 @@ class BaseCiacconaGalPlayerState extends StateBase_1.StateBase
 }
 class CiacconaGalPlayerInitializingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a);
         this.Owner.AnimHandler?.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: Initializing")
     }
 }
 class CiacconaGalPlayerPausingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: Pausing")
     }
     OnClick()
     {
-
         var a = ModelManager_1.ModelManager.CiacconaGalModel.GetStepDataById(this.Owner.CurHandlingStepId);
         a && 1 === a.Type && this.Owner.TryContinue(a.NextStepId)
     }
 }
 class CiacconaGalPlayerPlayingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: Playing")
     }
     OnClick()
     {
-
         this.Owner.TrySwitchToState(3)
     }
 }
 class CiacconaGalPlayerSkippingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: Skipping");
         this.Owner.AnimHandler.Skip()
     }
     OnClick()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer在Skipping状态, 禁用点击")
     }
 }
 class CiacconaGalPlayerProtectingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: Protecting");
         a = CiacconaGalUtils_1.CiacconaGalUtils.GetAvgCoolDownTime() * TimeUtil_1.TimeUtil.InverseMillisecond;
         TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.Owner?.TrySwitchToState(1)
         }, a)
     }
     OnClick()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer在Protecting状态, 禁用点击")
     }
 }
 class CiacconaGalPlayerChoiceProtectingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: ChoiceProtecting");
         a = CiacconaGalUtils_1.CiacconaGalUtils.GetAvgChoiceProtectingTime() * TimeUtil_1.TimeUtil.InverseMillisecond;
         TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.Owner?.TrySwitchToState(4)
         }, a)
     }
     OnClick()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer在ChoiceProtecting状态, 禁用点击")
     }
 }
 class CiacconaGalPlayerChoosingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: Choosing");
         ModelManager_1.ModelManager.CiacconaGalModel.IsCurStepDataListDirty = !0
     }
     OnClick(a)
     {
-
         if (a)
         {
-
             var e = ModelManager_1.ModelManager.CiacconaGalModel.GetChoiceDataById(a);
             if (e)
             {
-
                 var t = ModelManager_1.ModelManager.CiacconaGalModel.GetStepDataById(this.Owner.CurHandlingStepId);
                 i = 0 === e.ToStepId ? t.NextStepId : e.ToStepId;
                 n = ModelManager_1.ModelManager.CiacconaGalModel.ActivityData.Id;
@@ -148,7 +121,6 @@ class CiacconaGalPlayerChoosingState extends BaseCiacconaGalPlayerState
                 c = e.RequiredInspiration;
                 switch (e.State)
                 {
-
                     case 0:
                         t.ChosenId = a;
                         this.Owner.TryContinue(i);
@@ -169,35 +141,28 @@ class CiacconaGalPlayerChoosingState extends BaseCiacconaGalPlayerState
 }
 class CiacconaGalPlayerBeforeSubEndingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: BeforeSubEnding");
         a = CiacconaGalUtils_1.CiacconaGalUtils.GetAvgSubEndingDelayTime() * TimeUtil_1.TimeUtil.InverseMillisecond;
         TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.Owner?.TrySwitchToState(5)
         }, a)
     }
 }
 class CiacconaGalPlayerSubEndingState extends BaseCiacconaGalPlayerState
 {
-
     OnEnter(a)
     {
-
         super.OnEnter(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer状态: SubEnding");
         ModelManager_1.ModelManager.CiacconaGalModel.IsCurStepDataListDirty = !0
     }
 }
 class CiacconaGalPlayer
 {
-
     constructor()
     {
-
         this.Lle = void 0;
         this.W2c = [];
         this.CurHandlingStepId = 0;
@@ -207,12 +172,10 @@ class CiacconaGalPlayer
         this.Qbc = new Map;
         this.OnAnimEnd = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer: TextAnim播放结束");
             var a = ModelManager_1.ModelManager.CiacconaGalModel.GetStepDataById(this.CurHandlingStepId);
             if (a) switch (this.Qbc.set(a.Id, !0), a.Type)
             {
-
                 case 2:
                     this.TrySwitchToState(8);
                     break;
@@ -226,88 +189,69 @@ class CiacconaGalPlayer
     }
     get StatePendingToSwitch()
     {
-
         return this.$bc
     }
     get AnimHandler()
     {
-
         return this.Wbc
     }
     static get Instance()
     {
-
         if (!(0 < CiacconaGalPlayer.Kbc)) return void 0 === CiacconaGalPlayer.cj && (CiacconaGalPlayer.cj = new CiacconaGalPlayer), CiacconaGalPlayer.Kbc += 1, CiacconaGalPlayer.cj;
         Log_1.Log.CheckError() && Log_1.Log.Error("CiacconaGal", 74, "CiacconaGalPlayer只能由CiacconaGalController持有")
     }
     AddOnStateChange(a)
     {
-
         this.W2c.push(a)
     }
     RemoveOnStateChange(a)
     {
-
         a = this.W2c.indexOf(a);
         0 <= a && this.W2c.splice(a, 1)
     }
     SetAnimHandler(a)
     {
-
         this.Wbc = a
     }
     HasPlayedStepAnim(a)
     {
-
         return this.Qbc.get(a) ?? !1
     }
     GetCurState()
     {
-
         return this.Lle.CurrentState
     }
     TrySwitchToState(a)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, "GalPlayer: 尝试切换状态到" + a);
         this.$bc = a
     }
     SwitchState()
     {
-
-        0 === this.$bc ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("CiacconaGal", 74, "GalPlayer: 无状态切换请求") : this.AnimHandler || 2 !== this.$bc ? this.Lle.Switch(this.$bc) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, `GalPlayer: 切换状态到${
-
-this.$bc
-}成功`) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CiacconaGal", 74, "GalPlayer: 未注册TextAnim组件, 禁止切换至播放态", ["目标状态: ";
+        0 === this.$bc ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("CiacconaGal", 74, "GalPlayer: 无状态切换请求") : this.AnimHandler || 2 !== this.$bc ? this.Lle.Switch(this.$bc) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("CiacconaGal", 74, `GalPlayer: 切换状态到${this.$bc}成功`) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CiacconaGal", 74, "GalPlayer: 未注册TextAnim组件, 禁止切换至播放态", ["目标状态: ";
 this.$bc])
     }
     ClearStatePendingToSwitchByState(a)
     {
-
         a && (this.$bc = 0)
     }
     TryContinue(a)
     {
-
         ModelManager_1.ModelManager.CiacconaGalModel.TryPushCurStepDataById(a) && (this.CurHandlingStepId = a, (a = ModelManager_1.ModelManager.CiacconaGalModel.GetStepDataById(a)).HasText ? this.TrySwitchToState(2) : 2 === a.Type ? this.TrySwitchToState(8) : 3 === a.Type ? this.TrySwitchToState(5) : this.TrySwitchToState(1))
     }
     OnClick(a)
     {
-
         this.Lle.GetState(this.Lle.CurrentState).OnClick(a)
     }
     NotifyStateChange(e)
     {
-
         this.W2c.forEach(a =>
         {
-
             a(e)
         })
     }
     Reset()
     {
-
         this.CurHandlingStepId = 0;
         this.CurHandlingChapterId = 0;
         this.$bc = 0;
@@ -316,7 +260,6 @@ this.$bc])
     }
     Release()
     {
-
         this.Reset();
         this.W2c.length = 0, --CiacconaGalPlayer.Kbc;
         CiacconaGalPlayer.cj = void 0

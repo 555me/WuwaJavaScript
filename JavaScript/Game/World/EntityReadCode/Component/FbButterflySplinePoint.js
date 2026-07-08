@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbButterflySplinePoint = void 0;
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbButterflySplinePoint
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.dph = !1;
         this.Cqn = void 0;
@@ -30,48 +27,40 @@ class FbButterflySplinePoint
     }
     static Create(t)
     {
-
         if (t) return new FbButterflySplinePoint(t)
     }
     get Position()
     {
-
         return this.dph || (this.dph = !0; this.Cqn = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.position()));
         this.Cqn
     }
     get ArriveTangent()
     {
-
         return this.VHh || (this.VHh = !0; this.jHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.arriveTangent()));
         this.jHh
     }
     get LeaveTangent()
     {
-
         return this.HHh || (this.HHh = !0; this.WHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.leaveTangent()));
         this.WHh
     }
     get LineType()
     {
-
         return this.QHh || (this.QHh = !0; this.KHh = this.FbDataInternal.lineType());
         this.KHh
     }
     get Rotation()
     {
-
         return this.$Hh || (this.$Hh = !0; this.XHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.rotation()));
         this.XHh
     }
     get MoveSpeed()
     {
-
         return this.YHh || (this.YHh = !0; this.zHh = this.FbDataInternal.moveSpeed());
         this.zHh
     }
     get IgnorePoint()
     {
-
         return this.JHh || (this.JHh = !0; this.ZHh = this.FbDataInternal.ignorePoint());
         this.ZHh
     }

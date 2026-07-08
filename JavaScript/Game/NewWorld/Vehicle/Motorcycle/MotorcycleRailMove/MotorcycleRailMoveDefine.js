@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RailMoveContext = exports.RailMoveTarget = exports.MOTOR_RAIL_MOVE_DEBUG_KEY = exports.DEFAULT_MOTOR_RAIL_MOVE_CONFIG_NAME = exports.DT_MOTOR_RAIL_MOVE_CONFIG_PATH = void 0;
@@ -12,10 +11,8 @@ exports.DEFAULT_MOTOR_RAIL_MOVE_CONFIG_NAME = "Default";
 exports.MOTOR_RAIL_MOVE_DEBUG_KEY = "MotorRailMove";
 class RailMoveTarget
 {
-
     constructor()
     {
-
         this.TargetLoc = Vector_1.Vector.Create();
         this.TargetRot = Rotator_1.Rotator.Create();
         this.TargetVel = Vector_1.Vector.Create();
@@ -30,10 +27,8 @@ class RailMoveTarget
 exports.RailMoveTarget = RailMoveTarget;
 class RailMoveContext
 {
-
     constructor()
     {
-
         this.SourceLoc = Vector_1.Vector.Create();
         this.SourceRot = Rotator_1.Rotator.Create();
         this.SourceVel = Vector_1.Vector.Create();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletLogicSpawnObstacles = void 0;
@@ -16,16 +15,13 @@ BulletPool_1 = require("../Model/BulletPool");
 BulletLogicController_1 = require("./BulletLogicController");
 class BulletLogicSpawnObstacles extends BulletLogicController_1.BulletLogicController
 {
-
     constructor(e, t)
     {
-
         super(e, t);
         this.OC = void 0
     }
     OnInit()
     {
-
         var e = this.LogicController;
         t = MathUtils_1.MathUtils.DefaultTransformDouble;
         t = (this.OC = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), t), GlobalData_1.GlobalData.IsPlayInEditor && this.OC.SetActorLabel("BulletCage", !0), e.Model);
@@ -36,7 +32,6 @@ class BulletLogicSpawnObstacles extends BulletLogicController_1.BulletLogicContr
     }
     OnBulletDestroy()
     {
-
         this.LogicController.NeedAttach && this.OC.K2_DetachFromActor(), ActorSystem_1.ActorSystem.Put("BulletLogicSpawnObstacles.OnBulletDestroy"; this.OC)
     }
 }

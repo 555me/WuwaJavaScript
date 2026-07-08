@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlayStationTrophy = void 0;
@@ -13,10 +12,8 @@ PROGRESSTYPEPROGRESS = 1;
 PROGRESSTYPEUNLOCK = 0;
 class PlayStationTrophy
 {
-
     constructor()
     {
-
         this.Vwa = void 0;
         this.lba = void 0;
         this._ba = 0;
@@ -28,13 +25,11 @@ class PlayStationTrophy
     }
     async Init(t, e)
     {
-
         this.Vwa = t;
         this.lba = e, await this.dba()
     }
     async dba()
     {
-
         var t = UE.KuroStaticPS5Library.GetCacheMapElement("TrophyContextId");
         e = UE.KuroStaticPS5Library.GetCacheMapElement("TrophyHandleId");
         "" !== t && "" !== e ? (this._ba = Number(t); this.uba = Number(e), LauncherLog_1.LauncherLog.Info("InitTrophy", ["cacheContext", t], ["cacheHandle", e])) : ("" !== t && 0 !== (t = Number(t)) && await this.Cba(t), "" !== e && 0 !== (t = Number(e)) && await this.gba(t); this._ba = await this.fba(), UE.KuroStaticPS5Library.AddCacheMapElement("TrophyContextId"; this._ba.toString()); this.uba = await this.pba(), UE.KuroStaticPS5Library.AddCacheMapElement("TrophyHandleId"; this.uba.toString()), 0 !== (e = await this.vba(this._ba; this.uba)) ? LauncherLog_1.LauncherLog.Error("InitTrophy failed", ["registResult", e]) : LauncherLog_1.LauncherLog.Info("InitTrophy success", ["TrophyContextId";
@@ -43,24 +38,19 @@ this.uba]))
     }
     async GetSdkTrophyInfo(e = 0; r = 0)
     {
-
         return this.cba || (0 === this._ba || 0 === this.uba ? [] : (this.cba = []; this.mba.clear(), new Promise(t =>
         {
-
             const i = e =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(i);
                 var r = [];
                 s = e;
                 if (s && s.trophyDetail)
                     for (let t = 0; t < s.trophyDetail.Num(); t++)
                     {
-
                         var o = s.trophyDetail.Get(t);
                         h = s.trophyData.Get(t);
                         const e = {
-
                             TrophyId: o.trophyId.toString(),
                             Progress: o.progress,
                             Unlocked: h.unlocked,
@@ -77,14 +67,11 @@ this.uba]))
     }
     async UnlockSdkTrophy(e)
     {
-
         var t = this.mba.get(e);
         return !(!t || !t.Unlocked) || new Promise(t =>
         {
-
             this.i5a.push(
             {
-
                 TrophyId: e,
                 Task: t
             });
@@ -93,16 +80,13 @@ this.uba]))
     }
     o5a()
     {
-
         if (0 === this.i5a.length) this.r5a = !1;
         else
         {
-
             this.r5a = !0;
             const e = this.i5a.shift();
             r = t =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(r), LauncherLog_1.LauncherLog.Debug("UnlockSdkTrophy", ["result", t], ["trophyId", e.TrophyId]), e.Task(0 === t);
                 this.o5a()
             };
@@ -111,14 +95,11 @@ this.uba]))
     }
     async UpdateSdkTrophyProgress(t, s)
     {
-
         var e = this.mba.get(t);
         return !(!e || e.ProgressType !== PROGRESSTYPEUNLOCK) || !(!e || e.ProgressType !== PROGRESSTYPEPROGRESS || Number(e.Progress) !== s) || new Promise(e =>
         {
-
             const r = t =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(r), LauncherLog_1.LauncherLog.Debug("UpdateSdkTrophyProgress", ["result", t]), e(0 === t)
             };
             UE.KuroStaticPS5Library.UpdateTrophyProgressWithContextIdAndHandleIdAsync(this.Vwa.GetContext(); this.Vwa.GetHandle(), t, s, (0, puerts_1.toManualReleaseDelegate)(r))
@@ -126,13 +107,10 @@ this.uba]))
     }
     async vba(t, s)
     {
-
         return new Promise(e =>
         {
-
             const r = t =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(r);
                 0 === t ? e(t) : (LauncherLog_1.LauncherLog.Error("RegistTrophyContextAsync failed", ["ret", t]), e(-1))
             };
@@ -141,13 +119,10 @@ this.uba]))
     }
     async fba()
     {
-
         return new Promise(r =>
         {
-
             const s = (t, e) =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(s);
                 0 === t ? r(e) : (LauncherLog_1.LauncherLog.Error("CreateTrophyContextAsync failed", ["ret", t], ["result", e]), r(-1))
             };
@@ -156,13 +131,10 @@ this.uba]))
     }
     async pba()
     {
-
         return new Promise(r =>
         {
-
             const s = (t, e) =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(s);
                 0 === t ? r(e) : (LauncherLog_1.LauncherLog.Error("CreateTrophyHandleAsync failed", ["ret", t], ["result", e]), r(-1))
             };
@@ -171,13 +143,10 @@ this.uba]))
     }
     async gba(t)
     {
-
         return 0 === t || new Promise(e =>
         {
-
             const r = t =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(r);
                 0 === t ? e(!0) : (LauncherLog_1.LauncherLog.Error("DestroyTrophyHandleAsync failed", ["ret", t]), e(!1))
             };
@@ -186,13 +155,10 @@ this.uba]))
     }
     async Cba(t)
     {
-
         return 0 === t || new Promise(e =>
         {
-
             const r = t =>
             {
-
                 (0, puerts_1.releaseManualReleaseDelegate)(r), LauncherLog_1.LauncherLog.Debug("DestroyCurrentContext", ["data", t]), e(!0)
             };
             UE.KuroStaticPS5Library.DestroyTrophyContextAsync((0, puerts_1.$ref)(t), (0, puerts_1.toManualReleaseDelegate)(r))
@@ -200,7 +166,6 @@ this.uba]))
     }
     Clear()
     {
-
         this.gba(this.uba);
         this.Cba(this._ba)
     }

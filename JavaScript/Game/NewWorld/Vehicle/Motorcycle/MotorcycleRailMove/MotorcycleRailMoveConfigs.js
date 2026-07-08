@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleRailMoveConfig = exports.RailMoveEventHandler = exports.EnterRailCondition = exports.LinearMoveConfig = exports.ParabolaMoveConfig = exports.AccelerateAlongRailConfig = exports.DirectlyEnterRailConfig = exports.JumpAlongRailConfig = exports.JumpOffRailConfig = exports.SwitchRailConfig = exports.JumpToRailConfig = exports.BasicRailMoveConfig = exports.CommonConfig = void 0;
 class CommonConfig
 {
-
     constructor()
     {
-
         this.ModifyVehicleTagsOnEnter = new Map;
         this.ModifyVehicleTagsOnExit = new Map;
         this.EnableBlockingCheck = !1;
@@ -18,18 +15,15 @@ class CommonConfig
     }
     UpdateFromUeData(i)
     {
-
         this.ModifyVehicleTagsOnEnter.clear();
         for (let t = 0; t < i.ModifyVehicleTagsOnEnter.Num(); t++)
         {
-
             var s, o;
             i.ModifyVehicleTagsOnEnter.IsValidIndex(t) && (s = i.ModifyVehicleTagsOnEnter.GetKey(t); o = i.ModifyVehicleTagsOnEnter.Get(s); this.ModifyVehicleTagsOnEnter.set(s.TagId, !!o))
         }
         this.ModifyVehicleTagsOnExit.clear();
         for (let t = 0; t < i.ModifyVehicleTagsOnExit.Num(); t++)
         {
-
             var h, e;
             i.ModifyVehicleTagsOnExit.IsValidIndex(t) && (h = i.ModifyVehicleTagsOnExit.GetKey(t); e = i.ModifyVehicleTagsOnExit.Get(h); this.ModifyVehicleTagsOnExit.set(h.TagId, !!e))
         }
@@ -38,7 +32,6 @@ class CommonConfig
     }
     DeepCopy(t)
     {
-
         this.ModifyVehicleTagsOnEnter.clear();
         for (var [i, s] of t.ModifyVehicleTagsOnEnter) this.ModifyVehicleTagsOnEnter.set(i, s);
         this.ModifyVehicleTagsOnExit.clear();
@@ -50,10 +43,8 @@ class CommonConfig
 exports.CommonConfig = CommonConfig;
 class BasicRailMoveConfig
 {
-
     constructor()
     {
-
         this.MaxDeltaTimeForMoveUpdate = .05;
         this.DefaultMoveSpeed = 1500;
         this.AllowUseSkillIds = new Set;
@@ -71,13 +62,11 @@ class BasicRailMoveConfig
     }
     UpdateFromUeData(i)
     {
-
         this.MaxDeltaTimeForMoveUpdate = i.MaxDeltaTimeForMoveUpdate;
         this.DefaultMoveSpeed = i.DefaultMoveSpeed;
         this.AllowUseSkillIds.clear();
         for (let t = 0; t < i.AllowUseSkillIds.Num(); t++)
         {
-
             var s;
             i.AllowUseSkillIds.IsValidIndex(t) && (s = i.AllowUseSkillIds.Get(t); this.AllowUseSkillIds.add(s))
         }
@@ -86,70 +75,60 @@ class BasicRailMoveConfig
         this.ClientEventHandlers.clear();
         for (let t = 0; t < i.ClientEventHandlers.Num(); t++)
         {
-
             var o, h, e;
             i.ClientEventHandlers.IsValidIndex(t) && (o = i.ClientEventHandlers.GetKey(t); h = i.ClientEventHandlers.Get(o)) && ((e = new RailMoveEventHandler).UpdateFromUeData(h); this.ClientEventHandlers.set(o.TagId, e))
         }
         this.ModifyVehicleTagsOnEnterRail.clear();
         for (let t = 0; t < i.ModifyVehicleTagsOnEnterRail.Num(); t++)
         {
-
             var a, r;
             i.ModifyVehicleTagsOnEnterRail.IsValidIndex(t) && (a = i.ModifyVehicleTagsOnEnterRail.GetKey(t); r = i.ModifyVehicleTagsOnEnterRail.Get(a); this.ModifyVehicleTagsOnEnterRail.set(a.TagId, !!r))
         }
         this.ModifyVehicleTagsOnLeaveRail.clear();
         for (let t = 0; t < i.ModifyVehicleTagsOnLeaveRail.Num(); t++)
         {
-
             var n, p;
             i.ModifyVehicleTagsOnLeaveRail.IsValidIndex(t) && (n = i.ModifyVehicleTagsOnLeaveRail.GetKey(t); p = i.ModifyVehicleTagsOnLeaveRail.Get(n); this.ModifyVehicleTagsOnLeaveRail.set(n.TagId, !!p))
         }
         this.ModifyVehicleBuffsOnEnterRail.clear();
         for (let t = 0; t < i.ModifyVehicleBuffsOnEnterRail.Num(); t++)
         {
-
             var f, l;
             i.ModifyVehicleBuffsOnEnterRail.IsValidIndex(t) && (f = i.ModifyVehicleBuffsOnEnterRail.GetKey(t); l = i.ModifyVehicleBuffsOnEnterRail.Get(f); this.ModifyVehicleBuffsOnEnterRail.set(Number(f), !!l))
         }
         this.ModifyVehicleBuffsOnLeaveRail.clear();
         for (let t = 0; t < i.ModifyVehicleBuffsOnLeaveRail.Num(); t++)
         {
-
             var C, c;
             i.ModifyVehicleBuffsOnLeaveRail.IsValidIndex(t) && (C = i.ModifyVehicleBuffsOnLeaveRail.GetKey(t); c = i.ModifyVehicleBuffsOnLeaveRail.Get(C); this.ModifyVehicleBuffsOnLeaveRail.set(Number(C), !!c))
         }
         this.ModifyDriverPlayerTagsOnEnterRail.clear();
         for (let t = 0; t < i.ModifyDriverPlayerTagsOnEnterRail.Num(); t++)
         {
-
             var v, g;
             i.ModifyDriverPlayerTagsOnEnterRail.IsValidIndex(t) && (v = i.ModifyDriverPlayerTagsOnEnterRail.GetKey(t); g = i.ModifyDriverPlayerTagsOnEnterRail.Get(v); this.ModifyDriverPlayerTagsOnEnterRail.set(v.TagId, !!g))
         }
         this.ModifyDriverPlayerTagsOnLeaveRail.clear();
         for (let t = 0; t < i.ModifyDriverPlayerTagsOnLeaveRail.Num(); t++)
         {
-
             var m, w;
             i.ModifyDriverPlayerTagsOnLeaveRail.IsValidIndex(t) && (m = i.ModifyDriverPlayerTagsOnLeaveRail.GetKey(t); w = i.ModifyDriverPlayerTagsOnLeaveRail.Get(m); this.ModifyDriverPlayerTagsOnLeaveRail.set(m.TagId, !!w))
         }
         this.ModifyDriverBuffsOnEnterRail.clear();
         for (let t = 0; t < i.ModifyDriverBuffsOnEnterRail.Num(); t++)
         {
-
             var M, R;
             i.ModifyDriverBuffsOnEnterRail.IsValidIndex(t) && (M = i.ModifyDriverBuffsOnEnterRail.GetKey(t); R = i.ModifyDriverBuffsOnEnterRail.Get(M); this.ModifyDriverBuffsOnEnterRail.set(Number(M), !!R))
         }
         this.ModifyDriverBuffsOnLeaveRail.clear();
         for (let t = 0; t < i.ModifyDriverBuffsOnLeaveRail.Num(); t++)
         {
-
             var u, D;
             i.ModifyDriverBuffsOnLeaveRail.IsValidIndex(t) && (u = i.ModifyDriverBuffsOnLeaveRail.GetKey(t); D = i.ModifyDriverBuffsOnLeaveRail.Get(u); this.ModifyDriverBuffsOnLeaveRail.set(Number(u), !!D))
         }
     }
     DeepCopy(t)
     {
-
         this.MaxDeltaTimeForMoveUpdate = t.MaxDeltaTimeForMoveUpdate;
         this.DefaultMoveSpeed = t.DefaultMoveSpeed;
         this.AllowUseSkillIds.clear();
@@ -159,7 +138,6 @@ class BasicRailMoveConfig
         this.ClientEventHandlers.clear();
         for (var [i, s] of t.ClientEventHandlers)
         {
-
             var o = new RailMoveEventHandler;
             o.DeepCopy(s);
             this.ClientEventHandlers.set(i, o)
@@ -185,10 +163,8 @@ class BasicRailMoveConfig
 exports.BasicRailMoveConfig = BasicRailMoveConfig;
 class JumpToRailConfig
 {
-
     constructor()
     {
-
         this.CommonConfig = new CommonConfig;
         this.SkillId = 100010012;
         this.EnterRailCondition = new EnterRailCondition;
@@ -196,7 +172,6 @@ class JumpToRailConfig
     }
     UpdateFromUeData(t)
     {
-
         this.CommonConfig.UpdateFromUeData(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.EnterRailCondition.UpdateFromUeData(t.EnterCondition);
@@ -204,7 +179,6 @@ class JumpToRailConfig
     }
     DeepCopy(t)
     {
-
         this.CommonConfig.DeepCopy(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.EnterRailCondition.DeepCopy(t.EnterRailCondition);
@@ -214,10 +188,8 @@ class JumpToRailConfig
 exports.JumpToRailConfig = JumpToRailConfig;
 class SwitchRailConfig
 {
-
     constructor()
     {
-
         this.CommonConfig = new CommonConfig;
         this.SkillId = 100010015;
         this.EnterRailCondition = new EnterRailCondition;
@@ -225,7 +197,6 @@ class SwitchRailConfig
     }
     UpdateFromUeData(t)
     {
-
         this.CommonConfig.UpdateFromUeData(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.EnterRailCondition.UpdateFromUeData(t.EnterCondition);
@@ -233,7 +204,6 @@ class SwitchRailConfig
     }
     DeepCopy(t)
     {
-
         this.CommonConfig.DeepCopy(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.EnterRailCondition.DeepCopy(t.EnterRailCondition);
@@ -243,10 +213,8 @@ class SwitchRailConfig
 exports.SwitchRailConfig = SwitchRailConfig;
 class JumpOffRailConfig
 {
-
     constructor()
     {
-
         this.CommonConfig = new CommonConfig;
         this.SkillId = 100010016;
         this.SideOffsetAbs = 300;
@@ -254,7 +222,6 @@ class JumpOffRailConfig
     }
     UpdateFromUeData(t)
     {
-
         this.CommonConfig.UpdateFromUeData(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.SideOffsetAbs = t.SideOffsetAbs;
@@ -262,7 +229,6 @@ class JumpOffRailConfig
     }
     DeepCopy(t)
     {
-
         this.CommonConfig.DeepCopy(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.SideOffsetAbs = t.SideOffsetAbs;
@@ -272,24 +238,20 @@ class JumpOffRailConfig
 exports.JumpOffRailConfig = JumpOffRailConfig;
 class JumpAlongRailConfig
 {
-
     constructor()
     {
-
         this.CommonConfig = new CommonConfig;
         this.SkillId = 100010016;
         this.ParabolaMoveConfig = new ParabolaMoveConfig
     }
     UpdateFromUeData(t)
     {
-
         this.CommonConfig.UpdateFromUeData(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.ParabolaMoveConfig.UpdateFromUeData(t.ParabolaMove)
     }
     DeepCopy(t)
     {
-
         this.CommonConfig.DeepCopy(t.CommonConfig);
         this.SkillId = t.SkillId;
         this.ParabolaMoveConfig.DeepCopy(t.ParabolaMoveConfig)
@@ -298,10 +260,8 @@ class JumpAlongRailConfig
 exports.JumpAlongRailConfig = JumpAlongRailConfig;
 class DirectlyEnterRailConfig
 {
-
     constructor()
     {
-
         this.CommonConfig = new CommonConfig;
         this.MaxAbsorbDist = 100;
         this.EnterRailCondition = new EnterRailCondition;
@@ -309,7 +269,6 @@ class DirectlyEnterRailConfig
     }
     UpdateFromUeData(t)
     {
-
         this.CommonConfig.UpdateFromUeData(t.CommonConfig);
         this.MaxAbsorbDist = t.MaxAbsorbDist;
         this.EnterRailCondition.UpdateFromUeData(t.EnterCondition);
@@ -317,7 +276,6 @@ class DirectlyEnterRailConfig
     }
     DeepCopy(t)
     {
-
         this.CommonConfig.DeepCopy(t.CommonConfig);
         this.MaxAbsorbDist = t.MaxAbsorbDist;
         this.EnterRailCondition.DeepCopy(t.EnterRailCondition);
@@ -327,22 +285,18 @@ class DirectlyEnterRailConfig
 exports.DirectlyEnterRailConfig = DirectlyEnterRailConfig;
 class AccelerateAlongRailConfig
 {
-
     constructor()
     {
-
         this.CommonConfig = new CommonConfig;
         this.LinearMoveConfig = new LinearMoveConfig
     }
     UpdateFromUeData(t)
     {
-
         this.CommonConfig.UpdateFromUeData(t.CommonConfig);
         this.LinearMoveConfig.UpdateFromUeData(t.LinearMove)
     }
     DeepCopy(t)
     {
-
         this.CommonConfig.DeepCopy(t.CommonConfig);
         this.LinearMoveConfig.DeepCopy(t.LinearMoveConfig)
     }
@@ -350,10 +304,8 @@ class AccelerateAlongRailConfig
 exports.AccelerateAlongRailConfig = AccelerateAlongRailConfig;
 class ParabolaMoveConfig
 {
-
     constructor()
     {
-
         this.GravityAccelerationAbs = 980;
         this.Duration = .5;
         this.MinSpeedAlongRail = 10;
@@ -361,7 +313,6 @@ class ParabolaMoveConfig
     }
     UpdateFromUeData(t)
     {
-
         this.GravityAccelerationAbs = t.GravityAccelerationAbs;
         this.Duration = t.Duration;
         this.MinSpeedAlongRail = t.MinSpeedAlongRail;
@@ -369,7 +320,6 @@ class ParabolaMoveConfig
     }
     DeepCopy(t)
     {
-
         this.GravityAccelerationAbs = t.GravityAccelerationAbs;
         this.Duration = t.Duration;
         this.MinSpeedAlongRail = t.MinSpeedAlongRail;
@@ -379,22 +329,18 @@ class ParabolaMoveConfig
 exports.ParabolaMoveConfig = ParabolaMoveConfig;
 class LinearMoveConfig
 {
-
     constructor()
     {
-
         this.MinSpeed = 10;
         this.MaxSpeed = 3500
     }
     UpdateFromUeData(t)
     {
-
         this.MinSpeed = t.MinSpeed;
         this.MaxSpeed = t.MaxSpeed
     }
     DeepCopy(t)
     {
-
         this.MinSpeed = t.MinSpeed;
         this.MaxSpeed = t.MaxSpeed
     }
@@ -402,10 +348,8 @@ class LinearMoveConfig
 exports.LinearMoveConfig = LinearMoveConfig;
 class EnterRailCondition
 {
-
     constructor()
     {
-
         this.MaxAngleBetweenForwardAndRailTangent = 90;
         this.MaxAngleBetweenUpAndRailUp = 90;
         this.MaxAngleBetweenVelocityAndRailTangent = 90;
@@ -414,7 +358,6 @@ class EnterRailCondition
     }
     UpdateFromUeData(t)
     {
-
         this.MaxAngleBetweenForwardAndRailTangent = t.MaxAngleBetweenForwardAndRailTangent;
         this.MaxAngleBetweenUpAndRailUp = t.MaxAngleBetweenUpAndRailUp;
         this.MaxAngleBetweenVelocityAndRailTangent = t.MaxAngleBetweenVelocityAndRailTangent;
@@ -423,7 +366,6 @@ class EnterRailCondition
     }
     DeepCopy(t)
     {
-
         this.MaxAngleBetweenForwardAndRailTangent = t.MaxAngleBetweenForwardAndRailTangent;
         this.MaxAngleBetweenUpAndRailUp = t.MaxAngleBetweenUpAndRailUp;
         this.MaxAngleBetweenVelocityAndRailTangent = t.MaxAngleBetweenVelocityAndRailTangent;
@@ -434,26 +376,21 @@ class EnterRailCondition
 exports.EnterRailCondition = EnterRailCondition;
 class RailMoveEventHandler
 {
-
     constructor()
     {
-
         this.ModifyCues = new Map
     }
     UpdateFromUeData(i)
     {
-
         this.ModifyCues.clear();
         for (let t = 0; t < i.ModifyCues.Num(); t++)
         {
-
             var s, o;
             i.ModifyCues.IsValidIndex(t) && (s = i.ModifyCues.GetKey(t); o = i.ModifyCues.Get(s); this.ModifyCues.set(s, !!o))
         }
     }
     DeepCopy(t)
     {
-
         this.ModifyCues.clear();
         for (var [i, s] of t.ModifyCues) this.ModifyCues.set(i, s)
     }
@@ -461,10 +398,8 @@ class RailMoveEventHandler
 exports.RailMoveEventHandler = RailMoveEventHandler;
 class MotorcycleRailMoveConfig
 {
-
     constructor()
     {
-
         this.BasicRailMoveConfig = new BasicRailMoveConfig;
         this.DirectlyEnterRailConfig = new DirectlyEnterRailConfig;
         this.AccelerateAlongRailConfig = new AccelerateAlongRailConfig;
@@ -475,12 +410,10 @@ class MotorcycleRailMoveConfig
     }
     UpdateFromUeData(t)
     {
-
         t.EnableBasicConfig && this.BasicRailMoveConfig.UpdateFromUeData(t.BasicConfig), t.EnableDirectlyEnterRailConfig && this.DirectlyEnterRailConfig.UpdateFromUeData(t.DirectlyEnterRailConfig), t.EnableAccelerateAlongRailConfig && this.AccelerateAlongRailConfig.UpdateFromUeData(t.AccelerateAlongRailConfig), t.EnableJumpToRailConfig && this.JumpToRailConfig.UpdateFromUeData(t.JumpToRailConfig), t.EnableSwitchRailConfig && this.SwitchRailConfig.UpdateFromUeData(t.SwitchRailConfig), t.EnableJumpOffRailConfig && this.JumpOffRailConfig.UpdateFromUeData(t.JumpOffRailConfig), t.EnableJumpAlongRailConfig && this.JumpAlongRailConfig.UpdateFromUeData(t.JumpAlongRailConfig)
     }
     DeepCopy(t)
     {
-
         this.BasicRailMoveConfig.DeepCopy(t.BasicRailMoveConfig);
         this.DirectlyEnterRailConfig.DeepCopy(t.DirectlyEnterRailConfig);
         this.AccelerateAlongRailConfig.DeepCopy(t.AccelerateAlongRailConfig);
@@ -491,7 +424,6 @@ class MotorcycleRailMoveConfig
     }
     ClearObject()
     {
-
         return !0
     }
 }

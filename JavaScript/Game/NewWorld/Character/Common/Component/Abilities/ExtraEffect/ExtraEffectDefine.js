@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.getBuffExecutionClass = exports.getBuffEffectClass = void 0;
@@ -37,10 +36,8 @@ ExtraExecutionEffect_1 = require("./ExtraExecutionEffect");
 
 function getBuffEffectClass(e)
 {
-
     switch (e)
     {
-
         case 1:
             return ExtraEffectSnapModifier_1.CommonSnapshotModify;
         case 18:
@@ -182,10 +179,8 @@ function getBuffEffectClass(e)
 
 function getBuffExecutionClass(e)
 {
-
     switch (e)
     {
-
         case 4:
             return ExtraExecutionEffect_1.DamageExecution;
         case 5:

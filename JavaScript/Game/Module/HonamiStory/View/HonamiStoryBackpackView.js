@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryBackpackView = void 0;
@@ -28,10 +27,8 @@ HonamiStoryItemTipsHotKey_1 = require("./Backpack/Item/HonamiStoryItemTipsHotKey
 HonamiStorySkillDescToggle_1 = require("./Backpack/Item/HonamiStorySkillDescToggle");
 class HonamiStoryBackpackView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Rgd = void 0;
         this.HXl = void 0;
@@ -48,58 +45,48 @@ class HonamiStoryBackpackView extends UiViewBase_1.UiViewBase
         this.p4m = void 0;
         this.lyt = () =>
         {
-
             this.CloseMe()
         };
         this.efm = (i, t) =>
         {
-
             this.tfm(i, t)
         };
         this.ifm = () =>
         {
-
             this.rfm()
         };
         this.A0m = (i, t) =>
         {
-
             this.D0m(i, t)
         };
         this.jbe = (i, t, e, a) =>
         {
-
             this.rfm();
             this.jt_(i, t, e, a)
         };
         this.D1c = () =>
         {
-
             this.C1m && this.C1m()
         };
         this.Etl = (i, t) =>
         {
-
             2 === i ? ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic().SwitchToKeyboardState() : 2 === t && ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic().SwitchToGamepadState(!1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.D1c]]
     }
     async OnBeforeStartAsync()
     {
-
         this.dhm.RegisterBackpackView(this);
         this.YTm = this.GetItem(1).GetHeight(), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogic(this.dhm);
         this.dhm.SetInteractController(this.fCd);
         var i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon();
         t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(4)); this.lqe.SetCloseCallBack(this.lyt); this.lqe.SetTitleByTextIdAndArgNew(i ? "HonamiStory_BackPack" : "HonamiStory_WareHouse"); this.lqe.SetHelpCallBack(() =>
         {
-
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HonamiStoryDefine_1.HONAMI_HELP_BACKPACK)
         }), ModelManager_1.ModelManager.HonamiStoryModel.ActivityId);
         t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryActivityConfig(t);
@@ -121,33 +108,27 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     OnStart()
     {
-
         this.rU1()
     }
     InitSequenceEvents()
     {
-
         this.UiViewSequence?.AddSequenceFinishEvent("Drag_Hide", () =>
         {
-
             this.lqe.SetCloseBtnActive(!1)
         });
         this.UiViewSequence?.AddSequenceFinishEvent("Drag_Show", () =>
         {
-
             this.lqe.SetCloseBtnActive(!0)
         })
     }
     OnBeforeDestroy()
     {
-
         var i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() ? 2 : 1;
         i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(i, !0);
         i && i.ClearNewInBackpack(), ModelManager_1.ModelManager.HonamiStoryModel.SetGamepadLogic(void 0), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogic(void 0)
     }
     async wgd()
     {
-
         var i = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerBackpackData();
         this.Rgd = new HonamiStoryEquipBackpackPanel_1.HonamiStoryEquipBackpackPanel;
         this.Rgd.ViewPanelHeight = this.YTm;
@@ -162,7 +143,6 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     async $Xl()
     {
-
         var i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() ? 2 : 1;
         t = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(i);
         1 == i && t.RefreshOverflowCapacity();
@@ -178,14 +158,12 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     async gCd()
     {
-
         this.mCd = new HonamiStoryDiscardBackpackPanel_1.HonamiStoryDiscardBackpackPanel;
         this.fCd.RegisterPanel(this.mCd);
         this.mCd.RegisterDragController(this.fCd), await this.mCd.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
     }
     async rU1()
     {
-
         this._U1 = new HonamiStoryItemTipsBase_1.HonamiStoryItemTipsBase;
         var i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() ? 0 : 1;
         this._U1.SetTipsState(i);
@@ -197,34 +175,28 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     OnBeforeShow()
     {
-
         this.fCd.OnBeforeShow();
         this.p4m?.RefreshState()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl)
     }
     jt_(i, t, e, a)
     {
-
         var s;
         i && i.GetData() && (this.fCd.OnClickedItem(!0; i.GetData().GetIncId(), i); s = i.GetData(); this._U1?.Refresh(s, a; s.GetPosition(), i.OnHideCallback, t, e))
     }
     ShowTipsHotKeyOnly(i)
     {
-
         ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic() && (this.Tkm?.GetRootItem().SetUIParent(this.GetItem(5)); this.Tkm?.SetAutoLocation(i.GetRootItem()); this.Tkm?.SetUiActive(!0))
     }
     HideAllTips()
     {
-
         this._U1?.SetTipsVisible(!1);
         this.Zmm.SetUiActive(!1);
         this.P0m.SetUiActive(!1);
@@ -232,7 +204,6 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     tfm(i, t)
     {
-
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState();
         a = 4 === e;
         e = 1 === e || 2 === e;
@@ -241,65 +212,53 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     rfm()
     {
-
         this.Zmm.SetUiActive(!1)
     }
     D0m(i, t)
     {
-
         this.Zmm.SetUiActive(!1);
         this.P0m.SetUiActive(!1), i && t.OperateData && 2 !== t.OperateData.GetItemType() && (i = i.GetData()) && (i = ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(i.GetIncId())) !== (t = ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(t.OperateData.GetIncId())) && (this.P0m.SetUiActive(!0), Info_1.Info.IsInGamepad() ? this.P0m.Refresh(i, t, () =>
         {
-
             this.P0m.GetRootItem().SetUIParent(this.fCd.GetDragTipsRoot());
             this.Tkm && this.P0m.AddHotKey(this.Tkm.GetRootItem())
         }) : this.P0m.Refresh(i, t, () =>
         {
-
             this.P0m.GetRootItem().SetUIParent(this.fCd.GetDragTipsRoot())
         }))
     }
     OnEnterGamepadMask()
     {
-
         this.UiViewSequence?.PlaySequence("Drag_Hide")
     }
     OnExitGamepadMask()
     {
-
         this.UiViewSequence?.PlaySequence("Drag_Show")
     }
     OnDragBegin()
     {
-
         this.UiViewSequence?.PlaySequence("Drag_Hide")
     }
     OnDragEnd()
     {
-
         this.UiViewSequence?.PlaySequence("Drag_Show");
         this.Tkm?.SetUiActive(!1)
     }
     SetSellMode(i)
     {
-
         this.lqe?.SetCloseBtnActive(!i);
         this.lqe?.SetHelpBtnActive(!i);
         this.lqe?.SetHomeBtnShowState(!i), i && this.rfm(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetLockUseDragState(i)
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-
         if (0 !== i.length)
         {
-
             var t = i[0];
             if ("RolePanel" === t || "Equips" === t || "AddBtn" === t || "UpdateBtn" === t || "Capybara" === t || "SuitDesc" === t) return this.Rgd?.GetGuideUiItemAndUiItemForShowEx(i);
             if ("BtnSell" === t || "ToggleSelect" === t || "BtnReset" === t || "Item" === t) return this.HXl?.GetGuideUiItemAndUiItemForShowEx(i);
             if ("SkillRoleText" === t) return this._U1?.GetGuideUiItemAndUiItemForShowEx(i);
             if ("Plugin" === t)
             {
-
                 t = this.Rgd?.GetGuideUiItemAndUiItemForShowEx(i);
                 if (t && 0 < t.length) return t;
                 t = this.HXl?.GetGuideUiItemAndUiItemForShowEx(i);

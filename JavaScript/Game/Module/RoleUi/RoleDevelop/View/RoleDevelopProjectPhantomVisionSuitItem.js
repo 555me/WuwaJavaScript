@@ -27,7 +27,7 @@ class RoleDevelopProjectPhantomVisionSuitItem extends GridProxyAbstract_1.GridPr
         this.p5t = () =>
         {
             var e, t;
-            this.Pe && (e = this.Pe.DungeonId; t = this.Pe.FetterGroupId, e ? this.BGp(e) : t && this.kGp(t; this.Pe.RoleId), void 0 !== this.Pe.LogRoleId) && void 0 !== this.Pe.LogMainPage && void 0 !== this.Pe.LogSubPage && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.LogRoleId; this.Pe.LogMainPage; this.Pe.LogSubPage)
+            this.Pe && (e = this.Pe.DungeonId; t = this.Pe.FetterGroupId, e ? this.wVp(e) : t && this.bVp(t; this.Pe.RoleId), void 0 !== this.Pe.LogRoleId) && void 0 !== this.Pe.LogMainPage && void 0 !== this.Pe.LogSubPage && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.LogRoleId; this.Pe.LogMainPage; this.Pe.LogSubPage)
         }
     }
     OnRegisterComponent()
@@ -40,48 +40,48 @@ class RoleDevelopProjectPhantomVisionSuitItem extends GridProxyAbstract_1.GridPr
         this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
         this.DLu.SetFunction(this.p5t)
     }
-    Refresh(e, t, i)
+    Refresh(e, t, o)
     {
         this.Pe = e;
         this.DLu.SetLocalTextNew(e.ButtonName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name);
-        1 === e.ItemType ? (this.GetSprite(4).SetUIActive(!1); this.GetTexture(5).SetUIActive(!0); this.SetTextureByPath(e.TypeIcon; this.GetTexture(5)); this.jNp(e.DungeonId); this.HNp(e.DungeonId)) : 0 === e.ItemType && (this.GetSprite(4).SetUIActive(!0); this.GetTexture(5).SetUIActive(!1); this.GetText(6)?.SetUIActive(!1); this.GetItem(7).SetUIActive(!1));
-        var o = [];
-        e.MonsterDataList && o.push(...e.MonsterDataList.map(e => (
+        1 === e.ItemType ? (this.GetSprite(4).SetUIActive(!1); this.GetTexture(5).SetUIActive(!0); this.SetTextureByPath(e.TypeIcon; this.GetTexture(5)); this.E9p(e.DungeonId); this.M9p(e.DungeonId)) : 0 === e.ItemType && (this.GetSprite(4).SetUIActive(!0); this.GetTexture(5).SetUIActive(!1); this.GetText(6)?.SetUIActive(!1); this.GetItem(7).SetUIActive(!1));
+        var i = [];
+        e.MonsterDataList && i.push(...e.MonsterDataList.map(e => (
         {
             MonsterData: e
-        }))), e.RewardDataList && o.push(...e.RewardDataList.map(e => (
+        }))), e.RewardDataList && i.push(...e.RewardDataList.map(e => (
         {
             RewardData: e
         })));
-        this.s4e.RefreshByData(o)
+        this.s4e.RefreshByData(i)
     }
-    BGp(e)
+    wVp(e)
     {
         var t;
-        ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (t = ModelManager_1.ModelManager.AdventureGuideModel?.GetSilentAreaDetectData(e)) && ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.Conf.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, t.Conf.LevelPlayList, e))
+        ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (t = ModelManager_1.ModelManager.AdventureGuideModel?.GetSilentAreaDetectData(e)) && !ModelManager_1.ModelManager.AdventureGuideModel.TryAdventureJumpBySilent(t) && (2 === (t.Conf.JumpType ?? 0) ? (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, t.Conf.LevelPlayList, e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TeleportMarkNotUnlock")) : ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.Conf.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, t.Conf.LevelPlayList, e)))
     }
-    kGp(e, t)
+    bVp(e, t)
     {
-        var i = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(t);
-        UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [e, t, i])
+        var o = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(t);
+        UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [e, t, o])
     }
-    HNp(e)
+    M9p(e)
     {
         e = (ModelManager_1.ModelManager.AdventureGuideModel?.GetSilentAreaDetectData(e))?.Conf?.Secondary;
         e = void 0 !== e && RoleDevelopUtil_1.RoleDevelopUtil.IsDungeonShowDouble(e);
         this.GetItem(7).SetUIActive(e)
     }
-    jNp(t)
+    E9p(t)
     {
-        var i = this.GetText(6);
+        var o = this.GetText(6);
         t = ModelManager_1.ModelManager.AdventureGuideModel?.GetSilentAreaDetectData(t);
-        if (!t || 63 !== t.Conf.Secondary && 64 !== t.Conf.Secondary) i?.SetUIActive(!1);
+        if (!t || 63 !== t.Conf.Secondary && 64 !== t.Conf.Secondary) o?.SetUIActive(!1);
         else
         {
-            var o = ModelManager_1.ModelManager.AdventureGuideModel;
-            r = o.GetIsDetectionPreOpenByRecord(t);
+            var i = ModelManager_1.ModelManager.AdventureGuideModel;
+            r = i.GetIsDetectionPreOpenByRecord(t);
             let e = [0, 0];
-            (e = r ? (r = o.GetPreOpenDetectionConf(t.Conf.Id, 1, t.Conf.PreOpenId); o.GetNightMarePreOpenTarget(r.InstanceID)) : o.GetNightMareTarget(t.Conf?.MapId, t.Conf?.LevelPlayList?.[0]))[1] < 0 ? i?.SetUIActive(!1) : (i?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "NightMareLeftTimes", e[0], e[1]))
+            (e = r ? (r = i.GetPreOpenDetectionConf(t.Conf.Id, 1, t.Conf.PreOpenId); i.GetNightMarePreOpenTarget(r.InstanceID)) : i.GetNightMareTarget(t.Conf?.MapId, t.Conf?.LevelPlayList?.[0]))[1] < 0 ? o?.SetUIActive(!1) : (o?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(o, "NightMareLeftTimes", e[0], e[1]))
         }
     }
 }

@@ -82,10 +82,9 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.S5u = new Map;
         this.P5u = new Map;
         this.aOd = void 0;
-        this.sl0 = void 0;
+        this.X80 = void 0;
         this.nEr = 0;
         this.IsSameMapTraveling = !1;
-        this.IsIn1608 = !1;
         this.LoadWorldProfiler = new LogProfiler_1.LogProfiler("加载世界");
         this.OpenLoadingProfiler = this.LoadWorldProfiler.CreateChild("打开Loading");
         this.OpenLevelProfiler = this.LoadWorldProfiler.CreateChild("加载主Level");
@@ -124,7 +123,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.Dbn = void 0;
         this.MEr = void 0;
         this.U$_ = void 0;
-        this.al0 = void 0;
+        this.Y80 = void 0;
         this.SEr = !1;
         this.A3u = GameMode_1.ELoadMapMode.ClientTravel;
         this.O5u = !1;
@@ -240,8 +239,7 @@ this.OMr?.size]), !1)
     }
     SetInstanceDungeon(e)
     {
-        this.XMr = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e);
-        this.IsIn1608 = 1608 === e
+        this.XMr = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e)
     }
     get MapId()
     {
@@ -449,11 +447,11 @@ this.OMr?.size]), !1)
     }
     get PlayFlowPb()
     {
-        return this.sl0
+        return this.X80
     }
     set PlayFlowPb(e)
     {
-        this.sl0 = e
+        this.X80 = e
     }
     CreateShapedStreamingSource(e = 100; t = 1)
     {
@@ -701,7 +699,7 @@ this.BornRotator], ["TargetGrids", t.join(", ")])
     }
     get PlayFlowEndPromise()
     {
-        return this.al0
+        return this.Y80
     }
     get RenderAssetDone()
     {
@@ -750,7 +748,7 @@ this.MapPath]); this.A3u = GameMode_1.ELoadMapMode.ClientTravel) : this.A3u = e
         this.MEr = new GameModePromise_1.GameModePromise;
         this.U$_ = new GameModePromise_1.GameModePromise;
         this.gEr = new GameModePromise_1.GameModePromise;
-        this.al0 = new GameModePromise_1.GameModePromise
+        this.Y80 = new GameModePromise_1.GameModePromise
     }
     ResetPromise()
     {
@@ -764,7 +762,7 @@ this.MapPath]); this.A3u = GameMode_1.ELoadMapMode.ClientTravel) : this.A3u = e
         this.MEr = void 0;
         this.U$_ = void 0;
         this.gEr = void 0;
-        this.al0 = void 0
+        this.Y80 = void 0
     }
     CreateChangeModePromise()
     {

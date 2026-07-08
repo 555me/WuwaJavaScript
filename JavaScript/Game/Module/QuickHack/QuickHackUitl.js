@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuickHackUtil = void 0;
@@ -15,15 +14,12 @@ QuickHackAbsoluteTimeStopManager_1 = require("./TimeScale/QuickHackAbsoluteTimeS
 QuickHackWorldTimeDilationManager_1 = require("./TimeScale/QuickHackWorldTimeDilationManager");
 class QuickHackUtil
 {
-
     static GetFailTextIdByCondition(e)
     {
-
         var a = QuickHackDefine_1.QUICK_HACK_CONDITION_FAIL_TEXT;
         if (!e) return a;
         switch (e)
         {
-
             case "CheckTargetTypeMatch":
                 return QuickHackDefine_1.QUICK_HACK_TARGET_NOT_MATCH_TEXT;
             case "CheckRamEnough":
@@ -41,10 +37,8 @@ class QuickHackUtil
     }
     static CreateRamManager(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return new QuickHackFixRamManager_1.QuickHackFixRamManager;
             case 1:
@@ -55,10 +49,8 @@ class QuickHackUtil
     }
     static CreateTargetSelector(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return new QuickHackMonsterOnScreenTargetSelector_1.QuickHackMonsterOnScreenTargetSelector;
             case 1:
@@ -71,10 +63,8 @@ class QuickHackUtil
     }
     static CreateTimeScaleManager(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return new QuickHackWorldTimeDilationManager_1.QuickHackWorldTimeDilationManager;
             case 1:

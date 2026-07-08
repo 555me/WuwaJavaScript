@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcPerformAlertState = void 0;
@@ -13,32 +12,26 @@ NpcPerformBaseState_1 = require("./NpcPerformBaseState");
 TURN_SPEED = 2e4;
 class NpcPerformAlertState extends NpcPerformBaseState_1.NpcPerformBaseState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Oer = () =>
         {
-
             this.StateMachine.Switch(1)
         }
     }
     CanChangeFrom(e)
     {
-
-        var t = this.Owner.Entity.GetComponent(202);
-        return void 0 !== this.Owner.Entity.GetComponent(52)?.AiController?.AiAlert?.AiAlertConfig && 1 === e && !t.IsInPlot
+        var t = this.Owner.Entity.GetComponent(204);
+        return void 0 !== this.Owner.Entity.GetComponent(53)?.AiController?.AiAlert?.AiAlertConfig && 1 === e && !t.IsInPlot
     }
     OnEnter(e)
     {
-
         var t, r;
         Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent; r = this.Owner.Entity.GetComponent(3), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(r, t.ActorLocationProxy, TURN_SPEED), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnStalkAlertLifted; this.Oer))
     }
     OnExit(e)
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnStalkAlertLifted; this.Oer)
     }
 }

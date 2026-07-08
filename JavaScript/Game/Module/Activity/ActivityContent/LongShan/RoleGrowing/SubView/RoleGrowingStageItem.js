@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleGrowingStageItem = void 0;
@@ -12,33 +11,27 @@ UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class RoleGrowingStageItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.StageId = e;
         this.OnClickStageDetail = void 0;
         this.qNn = () =>
         {
-
             this.OnClickStageDetail?.(this.StageId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     OnStart()
     {
-
         var e = this.GetExtendToggle(0);
         e.SetCanClickWhenDisable(!0), e.CanExecuteChange.Bind(() => !1), e.OnPointUpCallBack.Bind(this.qNn)
     }
     Refresh(e)
     {
-
         var i = e.GetStageInfoById(this.StageId);
         t = LongShanStageById_1.configLongShanStageById.GetConfig(this.StageId);
         i = void 0 === i;

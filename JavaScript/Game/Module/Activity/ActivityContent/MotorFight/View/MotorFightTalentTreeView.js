@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightTalentTreeView = void 0;
@@ -22,10 +21,8 @@ ActivityFunctionalTypeA_1 = require("../../UniversalComponents/Functional/Activi
 MotorFightTalentGridPanel_1 = require("./Item/MotorFightTalentGridPanel");
 class MotorFightTalentTreeView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.Dcg = void 0;
@@ -37,7 +34,6 @@ class MotorFightTalentTreeView extends UiViewBase_1.UiViewBase
         this.ScrollView = void 0;
         this.Ucg = i =>
         {
-
             this.CurSelectNode && this.CurSelectNode.SetToggleState(0);
             this.CurSelectNode = i;
             this.CurSelectNode.SetToggleState(1);
@@ -49,47 +45,39 @@ this.Dcg.Id])
         };
         this.xcg = () =>
         {
-
             var i = new MotorFightTalentGridPanel_1.MotorFightTalentGridPanel;
             return i.OnSelectTalentNode = this.Ucg, i
         };
         this.tWt = () =>
         {
-
             var i;
             this.CNe.GetTalentCoinNum() < this.CurSelectNode.Data.Cost ? (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.CNe.TalentTreeItemId); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ItemConsumption_Talent", i)) : ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestUnlockTalentNode(this.CurSelectNode.Data.Id, () =>
             {
-
                 this._$c();
                 this.ScrollView?.RefreshByData(this.ocg);
                 var i = {
-
                     Title: "MotorFightGame_TechTreeUnlock_01",
                     TextList: [
                     {
-
                         TextId: this.Dcg.Desc,
                         Params: this.Dcg.DescParams.map(String)
-}]
+                    }]
                 };
                 RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessEffectView(i)
             })
         };
         this.AMo = () =>
         {
-
             this.CNe.SelectedTalentNodeId = 0;
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText], [7, UE.UITexture], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CNe = this.OpenParam;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
@@ -104,7 +92,6 @@ this.Dcg.Id])
         const e = this.CNe.GetNextCanUnlockTalentId();
         i = this.ocg.findIndex(i =>
         {
-
             for (const t of i)
                 if (t.Id === e) return !0;
             return !1
@@ -115,7 +102,6 @@ this.Dcg.Id])
     }
     _$c()
     {
-
         this.SetSpriteByPath(this.Dcg.Icon; this.GetSprite(3), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10); this.Dcg.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); this.Dcg.Desc, ...this.Dcg.DescParams);
         var i = this.CNe.GetTalentCoinNum() >= this.Dcg.Cost;
         t = this.GetText(6);

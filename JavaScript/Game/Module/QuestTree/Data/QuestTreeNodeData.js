@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuestTreeNodeData = void 0;
@@ -17,10 +16,8 @@ SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 QuestTreeNodeUnlockConditionUtils_1 = require("../QuestTreeNodeUnlockConditionUtils");
 class QuestTreeNodeData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Config = void 0;
         this.ChapterId = 0;
@@ -32,23 +29,19 @@ class QuestTreeNodeData
     }
     get IsTracking()
     {
-
         return !this.IsDummy && ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(this.QuestId) && 3 === this.State
     }
     get Name()
     {
-
         return this.IsDummy ? "QuestTree_Hide" : this.Config.Name
     }
     get PreQuestNodes()
     {
-
         var e;
         t = [];
         for (const i of this.Config.PreNode) i && i !== this.Id && (e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.get(i)) && t.push(e);
         if (1 === this.Config.QuestType && 1 === t.length)
         {
-
             var r = t[0];
             if (r.IsMoonChasingQuest()) return r.PreQuestNodes
         }
@@ -56,20 +49,17 @@ class QuestTreeNodeData
     }
     get NextQuestNode()
     {
-
         var e = this.Config.NextNode;
         if (0 !== e) return e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.get(e);
         1 === this.Config.QuestType && e?.IsMoonChasingQuest() && 0 === e.State ? e.NextQuestNode : e
     }
     get State()
     {
-
         if (this.FinishCache) return 4;
         if (ControllerHolder_1.ControllerHolder.QuestTreeController.IsGmSetAllNodeFinish) return 4;
         if (this.IsDummy) return 1;
         if (0 !== this.QuestIdList.length && !this.PreQuestNodes.some(e => 4 !== e.State))
         {
-
             var e = ConfigManager_1.ConfigManager.QuestTreeConfig.GetMoonChasingQuestId();
             if (this.Config.QuestArray.includes(e)) return 2 <= ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) ? (this.FinishCache = !0, 4) : 0;
             if (this.QuestIdList.every(e => 0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e))) return 1;
@@ -78,7 +68,6 @@ class QuestTreeNodeData
             if (this.QuestIdList.some(e => 1 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e))) return 2;
             for (const r of this.QuestIdList)
             {
-
                 var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(r);
                 if (t && t.LockByFocusMode) return this.Config.AccessDesc ? 2 : 3
             }
@@ -87,49 +76,41 @@ class QuestTreeNodeData
     }
     get Type()
     {
-
         if (0 !== this.Config.QuestArray.length) return this.QuestConfig?.Type
     }
     get TypeIconPath()
     {
-
         var e;
         t = this.Config.QuestArray[0];
         return t && (e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(this.QuestConfig?.Type ?? 0)) ? (e = QuestUtil_1.QuestUtil.GetQuestMarkId(e.MainId, t) ?? 0, ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(e)) : ""
     }
     get StepText()
     {
-
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
         return e && (e = e.Tree?.GetBlackBoard()?.CreateShowData())?.MainStepInfo ? MissionViewStepTextUtil_1.MissionViewStepTextUtil.GetStepTextByConfig(e.Id, e.MainStepInfo) : ""
     }
     get Desc()
     {
-
         return 3 === this.State ? this.QuestConfig?.TidDesc ?? "" : 4 === this.State ? this.Config.Summary : ""
     }
     get RewardList()
     {
-
         var e = [];
         for (const t of this.RewardItemMap.values()) e.push(t);
         return e
     }
     get ImageSmall()
     {
-
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         return 4 === this.State ? !this.Config.ImageSmall || this.Config.ImageSmallFemale && 0 === e ? this.Config.ImageSmallFemale : this.Config.ImageSmall : 0 === e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_QuestTree_Chapter_Nv_Small") : ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_QuestTree_Chapter_Nan_Small")
     }
     get ImageLarge()
     {
-
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         return 4 === this.State ? !this.Config.ImageLarge || this.Config.ImageLargeFemale && 0 === e ? this.Config.ImageLargeFemale : this.Config.ImageLarge : 0 === e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_TaskTreeMainBgRoleNv") : ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_TaskTreeMainBgRoleNan")
     }
     static Create(e)
     {
-
         var t = new QuestTreeNodeData;
         t.Config = e;
         t.Id = e.Id;
@@ -139,7 +120,6 @@ class QuestTreeNodeData
         const r = t.QuestId;
         for (const s of ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfo(r) ?? ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfoFromQuestConfig(r) ?? [])
         {
-
             var i = s[0].ItemId;
             t.RewardItemMap.has(i) ? t.RewardItemMap.get(i)[1] += s[1] : t.RewardItemMap.set(i, [s[0], s[1]])
         }
@@ -147,7 +127,6 @@ class QuestTreeNodeData
     }
     static CreateDummyNode(e)
     {
-
         var t = new QuestTreeNodeData;
         return t.Id = 0;
         t.ChapterId = e.ChapterId;
@@ -156,14 +135,12 @@ class QuestTreeNodeData
     }
     Clear()
     {
-
         this.RewardItemMap.clear();
         this.QuestIdList.length = 0;
         this.PreQuestNodes.length = 0
     }
     GetAllDirectChildrenInUpArea()
     {
-
         if (1 !== this.Config.QuestType) return [];
         var e = [];
         for (const t of ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.values() ?? []) 1 !== t.Config.QuestType && t.Config.PreNode.includes(this.Id) && t.Config.SortOrder < 0 && e.push(t);
@@ -171,7 +148,6 @@ class QuestTreeNodeData
     }
     GetDirectChildrenGroupsInDownArea()
     {
-
         var e;
         s = new Map;
         if (1 !== this.Config.QuestType) return [];
@@ -183,7 +159,6 @@ class QuestTreeNodeData
         n = [];
         if (s.has(0))
         {
-
             var h = s.get(0);
             let t = 0;
             r = 0;
@@ -191,13 +166,11 @@ class QuestTreeNodeData
             for (const M of a)
                 if (0 !== M)
                 {
-
                     o.set(M, s.get(M));
                     let e = r;
                     var l = Math.floor((t + M) / 2);
                     for (o.has(l) || o.set(l, []); e < h.length;)
                     {
-
                         var g = h[e];
                         if (!(g.Config.Id < M / 2)) break;
                         o.get(l).push(g), e++, i++
@@ -206,7 +179,6 @@ class QuestTreeNodeData
                     t = M, n.push(l), n.push(M)
                 } for (let e = i; e < h.length; e++)
             {
-
                 var u = h[e];
                 o.has(t + 1) || o.set(t + 1, []), o.get(t + 1).push(u)
             }
@@ -220,7 +192,6 @@ class QuestTreeNodeData
     }
     GetDirectChildrenGroupsInUpArea()
     {
-
         var e;
         t = new Map;
         if (1 !== this.Config.QuestType) return [];
@@ -233,29 +204,24 @@ class QuestTreeNodeData
     }
     IsInPredecessorUnion()
     {
-
         return !!this.NextQuestNode && 1 < this.NextQuestNode.PreQuestNodes.length
     }
     IsFirstNodeOfPredecessorUnion()
     {
-
         var e;
         return !(!this.NextQuestNode || (e = this.NextQuestNode.PreQuestNodes).length <= 1 || e[0].Id !== this.Id)
     }
     IsLastNodeOfPredecessorUnion()
     {
-
         var e;
         return !(!this.NextQuestNode || (e = this.NextQuestNode.PreQuestNodes).length <= 1 || e[e.length - 1].Id !== this.Id)
     }
     IsLastNodeOfMainQuestChildren()
     {
-
         let e = [];
         var t = this.PreQuestNodes;
         if (t && 0 !== t.length)
         {
-
             for (const r of t)
                 if (1 !== r.Config.QuestType) return !1;
             if (0 < t.length) return !1;
@@ -264,7 +230,6 @@ class QuestTreeNodeData
         }
         else
         {
-
             t = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId);
             e = t.GetNoParentNodeGroupList()
         }
@@ -273,12 +238,10 @@ class QuestTreeNodeData
     }
     IsLastMainNodeOfChapter()
     {
-
         return 1 === this.Config.QuestType && !(!this.Config.IsChapterEnding && !this.IsDummy)
     }
     GetIncludeNodes(e = !0)
     {
-
         if (3 !== this.Config.NodeType) return [];
         var t;
         r = [];
@@ -287,19 +250,15 @@ class QuestTreeNodeData
     }
     GetIncludeNodesProgress()
     {
-
         var e;
         return 3 !== this.Config.NodeType ? [0, 0] : (e = this.GetIncludeNodes(!0), [this.GetIncludeNodes(!1).length, e.length])
     }
     GetTargetDataList()
     {
-
         var e = [];
         if (2 === this.State)
         {
-
             var t = {
-
                 Type: 2,
                 TextKey: this.Config.AccessDesc
             };
@@ -307,9 +266,7 @@ class QuestTreeNodeData
         }
         else if (3 === this.State)
         {
-
             t = {
-
                 Type: 2,
                 Text: this.StepText,
                 TextKey: "QuestTree_NoTrackInfo"
@@ -319,10 +276,8 @@ class QuestTreeNodeData
         else if (1 === this.State)
             for (const i of this.QuestConfig?.ProvideType?.Conditions ?? [])
             {
-
                 var r = QuestTreeNodeUnlockConditionUtils_1.QuestTreeNodeUnlockConditionFactory.Instance.Create(i; this.QuestId);
                 r = {
-
                     Type: 1,
                     TextKey: r.Text,
                     TextParam: r.TextParam,
@@ -336,29 +291,23 @@ class QuestTreeNodeData
     }
     SetBelongedNode(e)
     {
-
         this.BelongedNode || (this.BelongedNode = e)
     }
     get QuestConfig()
     {
-
         return ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(this.QuestId)
     }
     get QuestId()
     {
-
         let e = void 0;
         t = void 0;
         for (const i of this.Config.QuestArray)
         {
-
             var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i);
             if (!e)
             {
-
                 if (1 === r || 2 === r)
                 {
-
                     e = i;
                     continue
                 }
@@ -370,16 +319,12 @@ class QuestTreeNodeData
     }
     GetOnAcceptGoto()
     {
-
         if (2 === this.State)
         {
-
             const t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId)?.GetCanAcceptMapMarkId() ?? ControllerHolder_1.ControllerHolder.QuestTreeController.TryAddMapMarkForNode(this);
             return t ? () =>
             {
-
                 var e = {
-
                     MarkId: t,
                     MarkType: 12,
                     OpenFogId: 0
@@ -390,18 +335,15 @@ class QuestTreeNodeData
     }
     IsMoonChasingQuest()
     {
-
         var e = ConfigManager_1.ConfigManager.QuestTreeConfig.GetMoonChasingQuestId();
         return this.Config.QuestArray.includes(e)
     }
     HasNewTag()
     {
-
         return !this.IsDummy && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestTreeNodeNewTag) ?? new Set).has(this.Id)
     }
     RemoveNewTag()
     {
-
         var e;
         this.IsDummy || ((e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestTreeNodeNewTag) ?? new Set).add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestTreeNodeNewTag, e))
     }

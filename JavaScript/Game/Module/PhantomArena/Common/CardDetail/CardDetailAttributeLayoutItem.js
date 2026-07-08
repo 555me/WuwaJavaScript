@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CardDetailAttributeLayoutItem = void 0;
@@ -10,10 +9,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 CardDetailAttributeItem_1 = require("./CardDetailAttributeItem");
 class CardDetailAttributeLayoutItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t)
     {
-
         super();
         this.nvt = void 0;
         this.mA1 = () => new CardDetailAttributeItem_1.CardDetailAttributeItem;
@@ -21,12 +18,10 @@ class CardDetailAttributeLayoutItem extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e)
     {
-
         this.nvt.RefreshByData(e)
     }
     SetLayoutActive(e)
     {
-
         this.nvt.GetRootUiItem()?.SetUIActive(e)
     }
 }

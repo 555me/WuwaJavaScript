@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, e, s)
 {
-
     var h;
     r = arguments.length;
     o = r < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, e, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GongduolaPerformComponent = void 0;
@@ -50,10 +48,8 @@ DYNAMIC_GRAVITY_WATERMOVE_MONTAGE_PATH = "/Game/Aki/Character/NPC/AlienNPC/Level
 PROFILE_DETECT_WATER = "VehiclePerformComponent_SimpleWaterTrace";
 let GongduolaPerformComponent = class GongduolaPerformComponent extends VehiclePerformComponent_1.VehiclePerformComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.UeMovementMgr = void 0;
         this.ImpactTimerHandle = void 0;
@@ -87,23 +83,19 @@ let GongduolaPerformComponent = class GongduolaPerformComponent extends VehicleP
         this.CollisionDirection = 0;
         this.MKl = (t, i) =>
         {
-
             var e = this.CheckIfCanLeave();
             this.f3_(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleSkillEnableChanged, e, InputEnums_1.EInputAction.跳跃)
         };
         this.EKl = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleSkillEnableChanged; this.CheckIfCanSprint(), InputEnums_1.EInputAction.闪避)
         };
         this.r1_ = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleSkillEnableChanged; this.CheckIfCanRiderSharing(), InputEnums_1.EInputAction.技能1)
         };
         this.OnEnterHitCollision = (t, i, e, s, h) =>
         {
-
             this.CalculateImpactStrengthAndDirection(i, e, h);
             this.BeginCollisionPerform(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "载具发生碰撞", ["HitComp", t?.GetName()], ["OtherActor", i?.GetName()], ["OtherComp", e?.GetName()], ["ImpactNormal", h.ImpactNormal], ["CollisionStrength";
 this.CollisionStrength], ["CollisionDirection";
@@ -111,17 +103,14 @@ this.CollisionDirection])
         };
         this.EnterSprintTagListenTaskCallback = (t, i) =>
         {
-
             i ? this.StartSprint() : this.IsInSprintStartAction = !1
         };
         this.OnWaterfallMontageEnd = (t, i) =>
         {
-
             t !== this.GetWatefallMontage() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "攀瀑被外部打断，触发保底"); this.EndWaterfallMove())
         };
         this.OnRemoveEntity = (t, i) =>
         {
-
             EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity);
             this.EntityHandle = void 0;
             this.IsWaterfallMove && this.EndWaterfallMove();
@@ -129,58 +118,49 @@ this.CollisionDirection])
         };
         this.OnTeleport = () =>
         {
-
             this.ForceEndWaterfallMove()
         }
     }
     OnStart()
     {
-
-        return !!super.OnStart() && (this.UeMovementMgr = this.Entity.GetComponent(262), "AutoMoveGongduola" === this.VehicleType && (this.CanBeenManipulated = !1; this.UeMovementMgr?.Disable("城区贡多拉默认关闭移动组件")); this.EnterSprintTagListenTask = this.TagComp?.ListenForTagAddOrRemove(653152204; this.EnterSprintTagListenTaskCallback); this.InitWaterfallMoveMontage(); this.InitWaterTraceElement(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation; this.OnTeleport), !0)
+        return !!super.OnStart() && (this.UeMovementMgr = this.Entity.GetComponent(265), "AutoMoveGongduola" === this.VehicleType && (this.CanBeenManipulated = !1; this.UeMovementMgr?.Disable("城区贡多拉默认关闭移动组件")); this.EnterSprintTagListenTask = this.TagComp?.ListenForTagAddOrRemove(653152204; this.EnterSprintTagListenTaskCallback); this.InitWaterfallMoveMontage(); this.InitWaterTraceElement(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation; this.OnTeleport), !0)
     }
     OnActivate()
     {
-
         this.ActorComp.Actor.VehicleMovementComponent.SetMovementMode(2);
         this.FixBornLocation(void 0, "贡多拉出生位置修正");
         this.LastActorRotation.DeepCopy(this.ActorComp.ActorRotationProxy), super.OnActivate()
     }
     OnTick(t)
     {
-
         super.OnTick(t);
         this.UpdateSprintState(t);
         this.UpdateSprintCoolDown(t)
     }
     OnEnd()
     {
-
         return this.RemoveVehicleTagListeners();
         this.EnterSprintTagListenTask && this.EnterSprintTagListenTask.EndTask();
         this.EnterSprintTagListenTask = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation; this.OnTeleport), super.OnEnd()
     }
     InitVehicleConfig()
     {
-
         var t = this.LoadVehicleConfigAsset();
         return !!t?.IsValid() && (this.Config = new GongduolaConfig_1.GongduolaConfig(this.Entity, t); this.ConfigInternal = this.Config.DeepCopy(); this.Config.Init())
     }
     RefreshMoveConfigFromVehicleConfig()
     {
-
         var t;
         this.Config instanceof GongduolaConfig_1.GongduolaConfig && (t = this.ActorComp?.Actor.VehicleMovementComponent) && (this.IsSprint ? this.Config.SetSprintStateMoveConfig(t) : this.Config.SetBaseStateMoveConfig(t))
     }
     EnterConditionCheck(t, i; e = !0)
     {
-
         var s = t.GetComponent(0);
         return !(!super.EnterConditionCheck(t, i, e) || this.IsWaterfallMove && (e && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 攀瀑期间无法主动进入载具", ["P_PbDataId", s?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["Seat", i]), 1))
     }
     LeaveConditionCheck(t; i = !0)
     {
-
         var e = t.GetComponent(0);
         return !(!super.LeaveConditionCheck(t, i) || (this.TagComp?.HasTag(653152204) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 冲刺开始动作期间无法触发离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()]), 1) : this.IsWaterfallMove && (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 攀瀑期间无法主动离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId";
@@ -188,46 +168,38 @@ this.CreatureData?.GetPbDataId()]), 1)))
     }
     CheckIfCanLeave()
     {
-
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
         return !!t && this.LeaveConditionCheck(t, !1)
     }
     CheckIfCanSprint()
     {
-
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
         return !!t && !(!(t = this.PassengerInfoMap.get(t.Id)) || !t.IsDriver || this.TagComp?.HasTag(-1347413397) || this.SprintUsableCount <= 0 || this.IsForbidInputSprint)
     }
     CheckIfCanRiderSharing()
     {
-
         return !ModelManager_1.ModelManager.GameModeModel?.IsMulti && !this.TagComp?.HasTag(-778094350) && super.CheckIfCanRiderSharing()
     }
     AddVehicleTagListeners()
     {
-
         if (!this.VehicleTagListeners)
         {
-
             this.VehicleTagListeners = [];
             var t = [653152204, 401464757];
             i = this.TagComp?.HasAnyTag(t) ?? !1;
             this.f3_(!i);
             for (const r of t)
             {
-
                 var e = this.TagComp?.ListenForTagAddOrRemove(r; this.MKl);
                 e && this.VehicleTagListeners.push(e)
             }
             for (const o of [-1347413397])
             {
-
                 var s = this.TagComp?.ListenForTagAddOrRemove(o; this.EKl);
                 s && this.VehicleTagListeners.push(s)
             }
             for (const n of [-778094350])
             {
-
                 var h = this.TagComp?.ListenForTagAddOrRemove(n; this.r1_);
                 h && this.VehicleTagListeners.push(h)
             }
@@ -235,32 +207,26 @@ this.CreatureData?.GetPbDataId()]), 1)))
     }
     RemoveVehicleTagListeners()
     {
-
         if (this.VehicleTagListeners)
         {
-
             for (const t of this.VehicleTagListeners) t.EndTask();
             this.VehicleTagListeners = void 0
         }
     }
     f3_(t)
     {
-
         t ? this.TagComp?.AddTag(-1821703142) : this.TagComp?.RemoveTag(-1821703142)
     }
     InitVehicleMovementFeature(t)
     {
-
         this.CanBeenManipulated = !1, t.MoveSpline && this.MoveComp?.MoveAlongPath(
         {
-
             SplineId: t.MoveSpline,
             StartFromNearest: !0
         })
     }
     CalculateImpactStrengthAndDirection(t, i, e)
     {
-
         var s = this.TmpVector1;
         h = this.TmpVector2;
         s = (s.FromUeVector(e.ImpactNormal), h.Reset(), i && h.FromUeVector(i.GetComponentVelocity()), h.Subtraction(this.ActorComp.ActorVelocityProxy; this.CollisionVelocity); this.TmpVector1.FromUeVector(e.ImpactPoint); this.TmpVector2.FromUeVector(e.Location); this.TmpVector1.SubtractionEqual(this.TmpVector2); this.TmpVector1.GetSafeNormal2D(this.TmpVector2), Vector_1.Vector.DotProduct(this.TmpVector2; this.ActorComp.ActorForwardProxy));
@@ -274,13 +240,11 @@ this.CreatureData?.GetPbDataId()]), 1)))
     }
     BeginCollisionPerform(t = IMPACT_ANIM_TIME)
     {
-
         this.IsBeingImpacted = !0;
         this.MoveComp?.EnableUeMovementTick("载具受到碰撞");
         this.ImpactTimerHandle && TimerSystem_1.TimerSystem.Remove(this.ImpactTimerHandle);
         this.ImpactTimerHandle = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.IsBeingImpacted = !1;
             this.CollisionStrength = 0;
             this.CollisionDirection = 0;
@@ -289,13 +253,11 @@ this.CreatureData?.GetPbDataId()]), 1)))
     }
     TryEnterSprint(t = !1)
     {
-
         if (this.TagComp?.HasTag(-1347413397)) return !1;
         if (this.IsInSprintStartAction) return !1;
         if (this.ActorComp.InputDirectProxy.X < 0) return !1;
         if (!t)
         {
-
             if (this.SprintUsableCount <= 0) return !1;
             if (this.IsForbidInputSprint) return !1
         }
@@ -304,7 +266,6 @@ this.CreatureData?.GetPbDataId()]), 1)))
     }
     StartSprint()
     {
-
         this.IsSprint || this.TagComp?.AddTag(1646668090);
         var t = this.Config;
         t.SetSprintStateMoveConfig(this.ActorComp.Actor.VehicleMovementComponent);
@@ -325,7 +286,6 @@ this.SprintUsableCount])
     }
     EndSprint()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "载具冲刺结束", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["EclapseTime";
 this.SprintEclapseTime], ["Duration";
@@ -339,20 +299,16 @@ this.SprintUsableCount]);
     }
     UpdateSprintState(t)
     {
-
         var i;
         this.IsSprint && (this.SprintEclapseTime += t; this.SprintEclapseTime >= this.SprintDuration || (this.GetVehicleVelocity(this.TmpVector1), !this.IsInSprintStartAction && this.TmpVector1.SizeSquared2D() < this.SprintStopSpeedSquared) ? this.EndSprint() : (i = (t = this.Config).SprintDuration - this.SprintDuration + this.SprintEclapseTime; this.CanForceInput && i < t.SprintForceInputDuration && (!this.TagComp?.HasTag(110078660) && this.ActorComp.InputDirectProxy.X < 0 ? this.CanForceInput = !1 : (this.TmpVector1.Set(1; this.ActorComp.InputDirectProxy.Y, 0); this.ActorComp.SetInputDirect(this.TmpVector1)))))
     }
     UpdateSprintCoolDown(e)
     {
-
         var s = this.Config;
         if (this.SprintCd)
         {
-
             if (this.SprintCdArray.length)
             {
-
                 let t = 0;
                 i = e;
                 for (; t < this.SprintCdArray.length && 0 < i && (this.SprintCdArray[t] += i, !(this.SprintCdArray[t] < this.SprintCd));) i -= this.SprintCd - this.SprintCdArray[t], t++;
@@ -365,34 +321,28 @@ this.SprintUsableCount]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventNam
     }
     IsSprintSkillInCd()
     {
-
         var t = this.Config;
         return this.SprintUsableCount !== t.SprintMaxUsableCount
     }
     GetSprintSkillUsableCount()
     {
-
         return this.SprintUsableCount
     }
     GetSprintSkillRemainingCd()
     {
-
         return this.SprintCdArray.length ? [(this.SprintCd - this.SprintCdArray[0]) * TimeUtil_1.TimeUtil.Millisecond;
 this.SprintCd * TimeUtil_1.TimeUtil.Millisecond] : [0, 0]
     }
     SetEnableInputSprint(t)
     {
-
         this.IsForbidInputSprint === t && (this.IsForbidInputSprint = !t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleSkillEnableChanged; this.CheckIfCanSprint(), InputEnums_1.EInputAction.闪避))
     }
     TryEnterWaterfallMove(t)
     {
-
         return !(this.TagComp?.HasTag(1117748456) || this.IsWaterfallMove || (this.SetWaterfallConfig(t); this.GetWatefallMontage()?.IsValid() ? (this.StartWaterfallMove(t), 0) : (this.ResetWaterfallConfig(), 1)))
     }
     StartWaterfallMove(t)
     {
-
         this.IsWaterfallMove = !0;
         this.TagComp.AddTag(401464757);
         this.TagComp.AddTag(-1782915173);
@@ -407,11 +357,9 @@ this.IsWaterfallMoveDown], ["Direct", t.Direct])
     }
     OnWaterfallMoveBeginEnd()
     {
-
         var t;
-        this.IsWaterfallMove && (this.TagComp?.RemoveTag(-360496329); this.TagComp?.AddTag(-1801973972); t = this.IsWaterfallDynamicGravity ? this.WaterfallGravity : this.ActorComp?.ActorGravityDirectProxy; this.SetGravityDirectForVehicle(t), t.UnaryNegation(this.TmpVector1), MathUtils_1.MathUtils.LookRotationUpFirst(this.WaterfallDirect; this.TmpVector1; this.TmpRotator); this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "攀瀑三阶段设置旋转", !1); this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVector); this.AnimComp.ConsumeRootMotion(); this.AnimComp.PlayFromEnd(this.GetWatefallMontage()); this.AnimComp.StartForceDisableAnimOptimization(3, !1), TimerSystem_1.TimerSystem.Next(() =>
+        this.IsWaterfallMove && (this.TagComp?.RemoveTag(-360496329); this.TagComp?.AddTag(-1801973972); t = this.IsWaterfallDynamicGravity ? this.WaterfallGravity : this.ActorComp?.ActorGravityDirectProxy; this.Entity.GetComponent(255)?.SetGravityDirectForVehicle(0, t), t.UnaryNegation(this.TmpVector1), MathUtils_1.MathUtils.LookRotationUpFirst(this.WaterfallDirect; this.TmpVector1; this.TmpRotator); this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "攀瀑三阶段设置旋转", !1); this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVector); this.AnimComp.ConsumeRootMotion(); this.AnimComp.PlayFromEnd(this.GetWatefallMontage()); this.AnimComp.StartForceDisableAnimOptimization(3, !1), TimerSystem_1.TimerSystem.Next(() =>
         {
-
             this.WaterfallHideVehicleAndPassenger(!1, "贡多拉攀瀑出水")
         }), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "贡多拉攀瀑进入三阶段", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["SplineId";
@@ -421,7 +369,6 @@ this.WaterfallDirect])
     }
     EndWaterfallMove()
     {
-
         this.IsWaterfallMove && (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnWaterfallMoveEnd), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "贡多拉攀瀑结束", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId";
 this.WaterfallSplineId], ["IsMoveDown";
@@ -430,50 +377,41 @@ this.WaterfallDirect]); this.IsWaterfallMove = !1; this.IsWaterfallMoveDown = !1
     }
     ForceEndWaterfallMove()
     {
-
         this.IsWaterfallMove && (this.MoveComp?.SetForceSpeed(Vector_1.Vector.ZeroVector); this.AnimComp?.ConsumeRootMotion(); this.AnimComp?.RemoveOnMontageEnded(this.OnWaterfallMontageEnd); this.AnimComp?.MainAnimInstance?.Montage_Stop(.1; this.GetWatefallMontage()); this.MoveComp?.StopMove(); this.EndWaterfallMove())
     }
     WaterfallHideVehicleAndPassenger(t, i)
     {
-
         if (this.IsWaterfallHide !== t && (this.IsWaterfallHide = t, CreatureController_1.CreatureController.SetActorVisible(this.Entity, !t, !1, !0, i), !this.IsHidePassenger))
             for (const e of this.PassengerInfoMap.values()) e.PassengerEntity && CreatureController_1.CreatureController.SetActorVisible(e.PassengerEntity, !t, !t, !0, i)
     }
     CheckIsWaterfallMoveDown(t)
     {
-
         var i, e;
         t = new GameSplineComponent_1.GameSplineComponent(t);
         return !!t.Initialize() && (i = t.GetNumberOfSplinePoints(); e = t.GetWorldLocationAtSplinePoint(0); t.GetWorldLocationAtSplinePoint(i - 1).Subtraction(e; this.TmpVector1), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp; this.TmpVector1) < 0)
     }
     GetWatefallMontage()
     {
-
         return this.IsWaterfallDynamicGravity ? this.DynamicGravityWaterfallMontage : this.IsWaterfallMoveDown ? this.DownWaterfallMontage : this.UpWaterfallMontage
     }
     InitWaterfallMoveMontage()
     {
-
         ResourceSystem_1.ResourceSystem.LoadAsync(UP_WATERMOVE_MONTAGE_PATH, UE.AnimMontage; t =>
         {
-
             t?.IsValid() ? this.UpWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "加载向上攀瀑Montage失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Path", UP_WATERMOVE_MONTAGE_PATH])
         }), ResourceSystem_1.ResourceSystem.LoadAsync(DOWN_WATERMOVE_MONTAGE_PATH, UE.AnimMontage; t =>
         {
-
             t?.IsValid() ? this.DownWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "加载向下攀瀑Montage失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DOWN_WATERMOVE_MONTAGE_PATH])
         }), ResourceSystem_1.ResourceSystem.LoadAsync(DYNAMIC_GRAVITY_WATERMOVE_MONTAGE_PATH, UE.AnimMontage; t =>
         {
-
             t?.IsValid() ? this.DynamicGravityWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "加载异重力攀瀑Montage失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_MONTAGE_PATH])
         })
     }
     SetWaterfallConfig(t)
     {
-
         this.WaterfallSplineId = t.SplineId;
         this.WaterfallDirect.DeepCopy(t.Direct);
         this.WaterfallGravity.DeepCopy(t.ChangeGravity ?? Vector_1.Vector.ZeroVectorProxy);
@@ -482,7 +420,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_
     }
     ResetWaterfallConfig()
     {
-
         this.WaterfallSplineId = 0;
         this.WaterfallDirect.Reset();
         this.WaterfallGravity.Reset();
@@ -490,28 +427,23 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_
     }
     LeaveVehiclePerform(t)
     {
-
         super.LeaveVehiclePerform(t);
         this.IsWaterfallHide && t.PassengerEntity && CreatureController_1.CreatureController.SetActorVisible(t.PassengerEntity, !0, !0, !0, "攀瀑过程中离开载具")
     }
     HandlePendingDestroy()
     {
-
         this.IsPendingDestroy = !0;
         ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Character/NPC/AlienNPC/Level_B/SB1Gongduola3/BaseAnim/AM_Idle_End.AM_Idle_End", UE.AnimMontage; t =>
         {
-
             var i;
             t?.IsValid() ? (i = t.SequenceLength * MathUtils_1.MathUtils.SecondToMillisecond; this.AnimComp?.PlayOnce(t), TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
             }, i)) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
         })
     }
     InitWaterTraceElement()
     {
-
         this.WaterTrace = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.WaterTrace.WorldContextObject = this.ActorComp.Actor;
         this.WaterTrace.Radius = 1;
@@ -521,15 +453,12 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_
     }
     DetectWaterSurface(t, i, e)
     {
-
         if (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.WaterTrace, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.WaterTrace, i), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.WaterTrace, PROFILE_DETECT_WATER) && this.WaterTrace.HitResult.bBlockingHit)
         {
-
             var s = this.WaterTrace.HitResult.GetHitCount();
             for (let t = 0; t < s;
                 ++t)
             {
-
                 var h = this.WaterTrace.HitResult.PenetrationDepthArray.Get(t);
                 if (!(Math.abs(h) > MathCommon_1.MathCommon.KindaSmallNumber))
                     if (this.WaterTrace.HitResult.Actors.Get(t)?.IsValid()) return TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.WaterTrace.HitResult, t, e), !0
@@ -539,13 +468,11 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_
     }
     GetBuoyancyBalancePosition(t, i)
     {
-
         this.GetNormalizedBuoyancyBalanceOffset(this.TmpVector3);
         this.ActorComp.ActorQuatProxy.RotateVector(this.TmpVector3; this.TmpVector2), t.Addition(this.TmpVector2, i)
     }
     GetNormalizedBuoyancyBalanceOffset(t)
     {
-
         var i = this.ActorComp.Actor.VehicleMovementComponent.VehicleShapeBounds.BoxExtent.Z;
         t.Reset();
         t.Z = i - 2 * i * this.ActorComp.Actor.VehicleMovementComponent.BuoyancyBalanceRatio;
@@ -553,10 +480,8 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_
     }
     FixBornLocation(i = void 0; e = "FixBornLocation")
     {
-
         if (this.ActorComp)
         {
-
             var s = this.TmpVector1;
             h = (s.FromUeVector(this.ActorComp.Actor.VehicleMovementComponent.VehicleShapeBoundsOffset); this.TmpVector3);
             s = (this.ActorComp.ActorQuatProxy.RotateVector(s, h), h.AdditionEqual(i ?? this.ActorComp.ActorLocationProxy); this.ActorComp.Actor.VehicleMovementComponent.VehicleShapeBounds.BoxExtent.Z);
@@ -577,16 +502,14 @@ this.ActorComp.Actor.D_K2_GetActorLocation()], ["Context", e])
     }
     GetVehicleVelocity(t)
     {
-
         this.ActorComp && (this.CanBeenManipulated ? t.DeepCopy(this.ActorComp.ActorVelocityProxy) : t.DeepCopy(this.ActorComp.SimulatedVelocity))
     }
     GetDrivedVehicleSeatLocalRot(t, i)
     {
-
         t = this.ActorComp?.SkeletalMesh?.GetSocketRotation(VehicleInfoDefines_1.VehicleInfoDefines.GetSeatSocketName(t));
         return !!t && (this.MoveComp?.IsStandardGravity ? i.FromUeRotator(t) : (this.TmpRotator.FromUeRotator(t), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.ActorComp; this.TmpQuat1); this.TmpQuat1.Inverse(this.TmpQuat2), GravityUtils_1.GravityUtils.GetRotInInverseQuat(this.TmpRotator; this.TmpQuat2, i)), !0)
     }
 };
-GongduolaPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(263)], GongduolaPerformComponent);
+GongduolaPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(266)], GongduolaPerformComponent);
 exports.GongduolaPerformComponent = GongduolaPerformComponent;
 //# sourceMappingURL=GongduolaPerformComponent.js.map

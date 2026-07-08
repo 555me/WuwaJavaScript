@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonTimeAndCountItem = void 0;
@@ -14,20 +13,16 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class InstanceDungeonTimeAndCountItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, ue_1.UIItem], [1, ue_1.UIItem], [2, ue_1.UIText], [3, ue_1.UIText]]
     }
     RefreshItem(e)
     {
-
         var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).RewardId;
         i = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardConfig(i)?.SharedId;
         if (i)
         {
-
             var t = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareConfig(i);
             i = (this.GetItem(0).SetUIActive(!0); this.GetText(2).SetUIActive(!0), ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(i));
             t = t.MaxCount;
@@ -36,12 +31,10 @@ class InstanceDungeonTimeAndCountItem extends UiPanelBase_1.UiPanelBase
         }
         else
         {
-
             i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).EnterControlId;
             t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstanceData(i);
             if (t?.LimitChallengedTimes)
             {
-
                 this.GetItem(0).SetUIActive(!0);
                 this.GetText(2).SetUIActive(!0);
                 const a = 0 <= t.LeftChallengedTimes ? t.LeftChallengedTimes : 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InfoDisplayNoCircleAttachItem = void 0;
@@ -19,10 +18,8 @@ MIDDLE_RANGE = .5;
 RIGHT_RANGE = .6;
 class InfoDisplayNoCircleAttachItem extends AutoAttachItem_1.AutoAttachItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.rai = "";
         this.nai = new UE.Vector(ANIMAL_SCALE, ANIMAL_SCALE, ANIMAL_SCALE)
@@ -33,29 +30,24 @@ class InfoDisplayNoCircleAttachItem extends AutoAttachItem_1.AutoAttachItem
     {}
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture]];
         this.BtnBindInfo = [[0, () =>
         {
-
             this.jbe()
-}]]
+        }]]
     }
     OnRefreshItem(t)
     {
-
         this.rai = t;
         this.Aqe();
         this.GetRootItem().SetHierarchyIndex(0)
     }
     Aqe()
     {
-
         "" !== this.rai && this.SetTextureByPath(this.rai; this.GetTexture(1))
     }
     OnMoveItem()
     {
-
         var t;
         e = this.GetCurrentMovePercentage();
         i = this.RootItem.RelativeScale3D;
@@ -64,7 +56,6 @@ class InfoDisplayNoCircleAttachItem extends AutoAttachItem_1.AutoAttachItem
     }
     jbe()
     {
-
         var t = this.GetCurrentMovePercentage();
         t >= LEFT_RANGE && t <= RIGHT_RANGE ? (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this.rai), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView()) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClickDisplayItem, this)
     }

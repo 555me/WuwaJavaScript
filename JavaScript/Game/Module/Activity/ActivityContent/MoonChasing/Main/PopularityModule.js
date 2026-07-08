@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PopularityModule = void 0;
@@ -11,20 +10,16 @@ UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 class PopularityModule extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite]]
     }
     OnBeforeShow()
     {
-
         this.RefreshPopularity()
     }
     RefreshPopularity()
     {
-
         var e = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetCurrentPopularityConfig();
         i = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue();
         this.GetText(1)?.SetText("<color=#ffd52b>" + i + "</color>/" + e.PopularityValue);

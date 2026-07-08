@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiSkill = void 0;
@@ -12,10 +11,8 @@ TimeUtil_1 = require("../../Common/TimeUtil");
 ModelManager_1 = require("../../Manager/ModelManager");
 class AiSkill
 {
-
     constructor(t)
     {
-
         this.BaseSkill = void 0;
         this.SkillInfos = new Map;
         this.SkillPreconditionMap = new Map;
@@ -26,45 +23,37 @@ class AiSkill
     }
     ActivateSkillGroup(t, i)
     {
-
         0 <= t && t < this.BaseSkill.RandomSkills.length && (i ? this.ActiveSkillGroup.add(t) : this.ActiveSkillGroup.delete(t))
     }
     AddSkillCd(t, i)
     {
-
         this.Bte.AddCoolDownTime(t, i)
     }
     CanActivate(t)
     {
-
         return this.Bte.GetCoolDownReady(t)
     }
     SetSkillCdFromNow(t)
     {
-
         var i;
         t && (i = this.SkillInfos.get(t)) && this.Bte.AddCoolDownTime(t, MathUtils_1.MathUtils.GetRandomRange(i.SkillCdRange.Min, i.SkillCdRange.Max))
     }
     GetSkillWeight(t)
     {
-
         var i = this.Tre.get(t);
         return void 0 !== i ? i : (i = this.SkillInfos.get(t)) ? i.SkillWeight : 0
     }
     ChangeSkillWeight(t, i)
     {
-
         0 < i ? this.Tre.set(t, i) : this.Tre.delete(t)
     }
     InitTagMap()
     {
-
         this.PreconditionTagMap.clear();
         for (var [t, i] of this.SkillPreconditionMap) i.NeedTag && (i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i.NeedTag)) && this.PreconditionTagMap.set(t, i)
     }
     GetCdDebugString()
     {
-
         let t = "";
         var i, e;
         s = ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : Time_1.Time.WorldTime;

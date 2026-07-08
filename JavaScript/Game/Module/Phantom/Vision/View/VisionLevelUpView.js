@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionLevelUpView = void 0;
@@ -44,10 +43,8 @@ VisionMainAttributeComponent_1 = require("./VisionMainAttributeComponent");
 VisionNameText_1 = require("./VisionNameText");
 class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dji = void 0;
         this.Cji = void 0;
@@ -68,19 +65,16 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
         this.rBu = void 0;
         this.oLt = e =>
         {
-
             this.Mji = e;
             e = ConfigManager_1.ConfigManager.CommonConfig.GetItemQualityList()[this.Mji].Id;
             this.Cji.RefreshConditionText(ConfigManager_1.ConfigManager.CommonConfig.GetItemQualityById(e).ConsumeFilterText)
         };
         this.Eji = e =>
         {
-
             e && (UiLayer_1.UiLayer.SetShowMaskLayer("PhantomLevelUp", !1); this.Ndl = !1; e = this.Sji(); this.vji = e; this.dji.UpdateInitState(e))
         };
         this.yji = () =>
         {
-
             this.fji = [];
             this.Iji();
             this.Cji.UpdateComponent(ItemDefines_1.EItemId.Gold, 0; this.pji);
@@ -92,62 +86,51 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
         };
         this.I3a = e =>
         {
-
             e === this.qHi && this.Oqe()
         };
         this.f1l = () =>
         {
-
             this.v1l()
         };
         this.nBu = () =>
         {
-
             this.Aji()
         };
         this.sBu = () =>
         {
-
             this.hjc()
         };
         this.hjc = async () =>
         {
-
             this.aBu() && this.hBu() && await this.lBu() && this.Dji()
         };
         this.Dji = () =>
         {
-
             const e = new Array;
             t = new Map;
             i = (this.e_d(e, t); this.t_d(t); this.i_d(t), () =>
             {
-
                 this.r_d(e, t) || ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomLevelUpRequest(this.qHi, e; this.tBu)
             });
             let r = !1;
             for (const n of e)
                 if (0 < n.w5n && ModelManager_1.ModelManager.VisionEquipGroupModel.CheckVisionListIfInGroup([n.w5n]))
                 {
-
                     r = !0;
                     break
                 } var o;
             r ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(247)).FunctionMap.set(2, () =>
             {
-
                 i()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : i()
         };
         this.Uji = () =>
         {
-
             this.fji = [];
             this.Aji()
         };
         this.Pji = () =>
         {
-
             var t = ConfigManager_1.ConfigManager.CommonConfig.GetItemQualityList()[this.Mji].Id;
             i = ModelManager_1.ModelManager.PhantomBattleModel;
             r = i.GetVisionLevelUpMaterialUseType();
@@ -155,13 +138,10 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
             if (0 === t.length) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("RoleNoMaterial");
             else
             {
-
                 const s = new Array;
                 t.forEach(e =>
                 {
-
                     e = {
-
                         IncId: e.GetUniqueId(),
                         ItemId: e.GetConfigId(),
                         Count: e.GetCount(),
@@ -173,17 +153,14 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
                 let e = 0;
                 if (r)
                 {
-
                     var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionLevelStageList");
                     o = this.vji.GetCurrentLevel();
                     n = this.vji.GetCurrentMaxLevel();
                     for (const a of t)
                     {
-
                         if (a > n) break;
                         if (a > o)
                         {
-
                             e = this.vji.GetExpDistanceToLevel(a);
                             break
                         }
@@ -199,18 +176,15 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
         };
         this.wji = (t, i) =>
         {
-
             for (let e = this.fji.length - 1; 0 <= e; e--) this.fji[e].ItemId === i && this.fji[e].IncId === t && (this.fji[e].SelectedCount--; 0 === this.fji[e].SelectedCount) && this.fji.splice(e, 1);
             this.Aji()
         };
         this.Bji = () =>
         {
-
             this.bji(0, 0)
         };
         this.bji = (e, t) =>
         {
-
             var i = new CommonItemSelectView_1.CommonItemSelectViewOpenViewData;
             r = ModelManager_1.ModelManager.PhantomBattleModel.GetExpMaterialList(this.qHi);
             o = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
@@ -222,39 +196,33 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
         };
         this.qji = e =>
         {
-
             var t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(t.GetConfigId());
             return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomLevelExpByGroupIdAndLevel(t.PhantomItem.LevelUpGroupId, e + 1)
         };
         this.AMt = (e, t) =>
         {
-
             this.fji = e;
             this.vji = t;
             this.Aji()
         };
         this.xji = e =>
         {
-
             var t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(e.IncId);
             return t ? t.GetEatFullExp() : ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomExpItemById(e.ItemId).Exp
         };
         this.OnClickLockToggle = () =>
         {
-
             var e = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.qHi);
             void 0 !== e && ControllerHolder_1.ControllerHolder.InventoryController.ItemLockRequest(this.qHi, !e.GetIsLock())
         };
         this.OnClickDeprecateToggle = () =>
         {
-
             var e = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.qHi);
             void 0 !== e && ControllerHolder_1.ControllerHolder.InventoryController.ItemDeprecateRequest(this.qHi, !e.GetIsDeprecated())
         };
         this.wYt = e =>
         {
-
             this.ebt?.SetSelected(!1, !0);
             var t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi).GetCurrentIdentifyCostId();
             i = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByConfigId(t);
@@ -263,13 +231,11 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
         };
         this._Bu = () =>
         {
-
             let e = void 0;
             t = !1;
             i = !1;
             switch (this.iBu)
             {
-
                 case 0:
                     e = "PrefabTextItem_1704419995_Text";
                     break;
@@ -300,7 +266,6 @@ class VisionLevelUpView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIExtendToggle], [6, UE.UIExtendToggle], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.OnClickLockToggle], [6;
@@ -308,7 +273,6 @@ this.OnClickDeprecateToggle]]
     }
     async OnBeforeStartAsync()
     {
-
         this.BHi = new VisionIdentifyComponent_1.LevelUpIdentifyComponent(this.GetItem(3)), await this.BHi.Init(this.GetViewName());
         var e = new CommonMultipleConsumeComponent_1.CommonMultipleConsumeFunction;
         e.StrengthFunction = this.sBu;
@@ -323,7 +287,6 @@ this.OnClickDeprecateToggle]]
     }
     OnStart()
     {
-
         this.dji = new ExpComponent_1.ExpComponent(this.GetItem(0), !1);
         this.dji.Init();
         this.dji.SetLevelFormatText("VisionLevel");
@@ -334,7 +297,6 @@ this.OnClickDeprecateToggle]]
         this.Cji.BindSettingButtonRedDot("VisionLevelUpSetting");
         this.Cji.SetSettingButtonClickCallBack(() =>
         {
-
             var e = ModelManager_1.ModelManager.RedDotModel.GetRedDot("VisionLevelUpSetting");
             e && e.IsRedDotActive() && PhantomBattleController_1.PhantomBattleController.RecordVisionLevelUpSettingRedDot(), UiManager_1.UiManager.OpenView("VisionLevelUpSettingPopView")
         });
@@ -342,33 +304,28 @@ this.OnClickDeprecateToggle]]
         this.pji = new Array(t);
         for (let e = 0; e < t; e++) this.pji[e] = [
         {
-
             IncId: 0,
             ItemId: 0
-}, 0];
+        }, 0];
         this.p9i = new VisionNameText_1.VisionNameText(this.GetText(4))
     }
     Tji()
     {
-
         var e = ModelManager_1.ModelManager.PhantomBattleModel.GetCachePhantomLevelUpData();
         t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
         i = t.GetPhantomLevel();
         (e.Level !== i || e.SubProp.length < t.GetPhantomSubProp().length) && (i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionLevelUpDelay(), TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             var e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()?.Model;
             e = (e && UiModelUtil_1.UiModelUtil.SetRenderingMaterial(e, "VisionStepupController"), ModelManager_1.ModelManager.PhantomBattleModel.GetLevelUpSuccessData(this.qHi));
             e = (e.ClickFunction = () =>
             {
-
                 UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(5);
                 this.o_d()
             }, RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessAttributeView(e), new ItemHintViewNew_1.ItemHintViewNewData);
             e.CheckPriorNext = () => 0 < ModelManager_1.ModelManager.PhantomBattleModel.GetTempSaveItemList().length;
             e.ShiftPriorItem = () =>
             {
-
                 var e = ModelManager_1.ModelManager.PhantomBattleModel.ShiftTempSaveItemList();
                 t = new ItemHintDefines_1.ItemRewardInfo;
                 e = (t.ItemId = e[0].ItemId; t.ItemCount = e[1], ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e[0].ItemId));
@@ -379,17 +336,14 @@ this.OnClickDeprecateToggle]]
     }
     o_d()
     {
-
         UiManager_1.UiManager.IsViewOpen("ItemHintViewNew") && UiManager_1.UiManager.CloseView("ItemHintViewNew")
     }
     Gau()
     {
-
         0 < this.vji.GetCurrentAddExp() && (UiLayer_1.UiLayer.SetShowMaskLayer("PhantomLevelUp", !0); this.Ndl = !0; this.dji.PlayExpTween(this.vji))
     }
     Gji(e)
     {
-
         this.qHi = e;
         e = this.Sji();
         this.dji.UpdateInitState(e);
@@ -397,7 +351,6 @@ this.OnClickDeprecateToggle]]
     }
     Sji()
     {
-
         var e = new CommonIntensifyPropExpData_1.CommonIntensifyPropExpData;
         t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
         t = (e.CurrentExp = t.GetExp(); e.CurrentLevel = t.GetPhantomLevel(); e.CurrentMaxLevel = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetMaxLevel(this.qHi); e.MaxExpFunction = this.qji, SelectableExpData_1.SelectableExpData.PhraseData(e));
@@ -405,7 +358,6 @@ this.OnClickDeprecateToggle]]
     }
     OnBeforeShow()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomLevelUp; this.yji), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionLevelUpMaterialPutInModeChange; this.f1l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnVisionLevelUpIdentifyChange; this.nBu);
         this.NHi = !0;
         this.qHi = this.ExtraParams;
@@ -417,13 +369,11 @@ this.OnClickDeprecateToggle]]
     }
     P5e()
     {
-
         var e = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
         this.p9i.Update(e)
     }
     Rft()
     {
-
         var e = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
         t = e.GetLevelUpPreviewData(e.GetPhantomLevel() + this.gji);
         t = (this.bHi.Update(t); e.GetLevelSubPropPreviewData(e.GetPhantomLevel(); e.GetPhantomLevel() + this.gji));
@@ -432,65 +382,53 @@ this.OnClickDeprecateToggle]]
     }
     Oqe()
     {
-
         var e;
         t = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.qHi);
         void 0 !== t && (e = t.GetIsLock() ? 0 : 1; this.GetExtendToggle(5).SetToggleState(e, !1); e = t.GetIsDeprecated() ? 1 : 0; this.GetExtendToggle(6).SetToggleState(e, !1))
     }
     v1l()
     {
-
         var e = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpMaterialPutInMode();
         this.Cji?.UpdateAutoSelectTextByTextId(0 === e ? "Text_QuickInsertion_Text" : "Text_StageInsertion_Text")
     }
     cBu(e)
     {
-
         var t = 1 === ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpIdentify();
         e = e.GetQuality() > VisionDefine_1.CANNOTLEVELSUBQUALITY;
         return t && e
     }
     dSe()
     {
-
         this.NHi && (this.NHi = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomLevelUp; this.yji), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionLevelUpMaterialPutInModeChange; this.f1l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnVisionLevelUpIdentifyChange; this.nBu))
     }
     OnBeforeHide()
     {
-
         this.dSe()
     }
     aBu()
     {
-
         return 0 !== this.fji?.length || 0 !== this.iBu || (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionNotSelectItem"), !1)
     }
     hBu()
     {
-
         return !!this.Cji.GetEnoughMoney() || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WeaponNoEnoughMoneyText"), !1)
     }
     async lBu()
     {
-
         const e = new CustomPromise_1.CustomPromise;
         var t, i;
         return this.rBu ? 0 === this.fji.length && 332 === this.rBu ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("GenericPrompt_LevelUpMaterialShort_TipsText"); e.SetResult(!1)) : (t = []; i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(this.rBu), t.push(this.tBu.toString()); i.SetTextArgs(...t), i.FunctionMap.set(2, () =>
         {
-
             e.SetResult(!0)
         }), i.FunctionMap.set(1, () =>
         {
-
             e.SetResult(!1)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : e.SetResult(!0), e.Promise
     }
     e_d(i, r)
     {
-
         this.fji.forEach(e =>
         {
-
             var t = new Protocol_1.Aki.Protocol.Y5s;
             t = (t.m9n = e.SelectedCount; t.w5n = e.IncId; t.L8n = e.ItemId, i.push(t), ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(e.IncId));
             t && (e = t.GetIdentifyBackItem(); this.Rji(e, r))
@@ -498,26 +436,22 @@ this.OnClickDeprecateToggle]]
     }
     t_d(e)
     {
-
         var t, i, r;
         0 < this.tBu && (t = (r = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi)).GetCurrentIdentifyCostId(); i = e.get(t); r = r.GetCurrentIdentifyCostValue(); r = this.tBu * r, i && r < i ? e.set(t, i - r) : e.delete(t))
     }
     i_d(e)
     {
-
         var t = this.vji.GetOverExp();
         0 < t && (t = ModelManager_1.ModelManager.PhantomBattleModel.CalculateExpBackItem(t); this.Rji(t, e))
     }
     r_d(e, t)
     {
-
         if (ModelManager_1.ModelManager.PhantomBattleModel.LevelUpConfirmTipsNotShow) return !1;
         let i = !1;
         r = !1;
         o = !1;
         for (const _ of this.fji)
         {
-
             var n = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(_.IncId);
             n && (!i && ModelManager_1.ModelManager.PhantomBattleModel.IsVisionHighQuality(n) && (i = !0), !r && ModelManager_1.ModelManager.PhantomBattleModel.IsVisionHighLevel(n) && (r = !0), !o) && ModelManager_1.ModelManager.PhantomBattleModel.IsVisionHighRare(n) && (o = !0)
         }
@@ -527,21 +461,17 @@ this.OnClickDeprecateToggle]]
         let l = void 0;
         return a && h ? l = this.n_d(s, t) : a ? l = this.s_d(t) : h && (l = this.a_d(s)), !!l && (l.HasToggle = !0; l.ToggleText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_PhantomLevelUpTips_Text"); l.SetToggleFunction(e =>
         {
-
             ModelManager_1.ModelManager.PhantomBattleModel.LevelUpConfirmTipsNotShow = e
         }), l.FunctionMap.set(2, () =>
         {
-
             ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomLevelUpRequest(this.qHi, e; this.tBu)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(l), !0)
     }
     a_d(e)
     {
-
         let t = void 0;
         switch (e.length)
         {
-
             case 1:
                 t = 127;
                 break;
@@ -556,17 +486,14 @@ this.OnClickDeprecateToggle]]
     }
     s_d(e)
     {
-
         var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(24);
         return t.ItemIdMap = e, t
     }
     n_d(e, t)
     {
-
         let i = void 0;
         switch (e.length)
         {
-
             case 1:
                 i = 354;
                 break;
@@ -582,22 +509,18 @@ this.OnClickDeprecateToggle]]
     }
     Rji(e, r)
     {
-
         e.forEach((e, t) =>
         {
-
             let i = r.get(t);
             i = i || 0, i += e, r.set(t, i)
         })
     }
     Aji()
     {
-
         let t = 0;
         if (this.Iji(); this.fji)
             for (let e = 0; e < this.fji.length; e++)
             {
-
                 var i = this.fji[e];
                 r = this.pji[e];
                 r[0].IncId = i.IncId, r[0].ItemId = i.ItemId, r[1] = i.SelectedCount, t += this.xji(i) * i.SelectedCount
@@ -613,16 +536,13 @@ this.OnClickDeprecateToggle]]
     }
     Iji()
     {
-
         this.pji.forEach(e =>
         {
-
             e[0].IncId = 0, e[0].ItemId = 0, e[1] = 0
         })
     }
     OnBeforeDestroy()
     {
-
         this.dSe();
         this.bHi.Destroy();
         this.BHi.Destroy();
@@ -631,23 +551,19 @@ this.OnClickDeprecateToggle]]
     }
     oBu()
     {
-
         var e;
         t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
         t && (e = this.cBu(t); this.dBu(t, e); this.mBu(t, e))
     }
     mBu(r, o)
     {
-
         if (this.tBu = 0; this.rBu = void 0, o)
         {
-
             for (const h of r.GetLevelSubPropPreviewData(r.GetPhantomLevel(); r.GetPhantomLevel() + this.gji)) 2 !== h.SlotState && 1 !== h.SlotState || (this.tBu += 1);
             this.ebt || (this.ebt = new MediumItemGrid_1.MediumItemGrid; this.ebt.Initialize(this.GetItem(10).GetOwner()); this.ebt.BindOnExtendToggleStateChanged(this.wYt));
             const a = r.GetCurrentIdentifyCostId();
             var o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(a);
             o = {
-
                 Type: 4,
                 ItemConfigId: a,
                 StarLevel: o.QualityId
@@ -658,12 +574,10 @@ this.OnClickDeprecateToggle]]
             i = (0 < s.length && (e = s[0].GetCount()), 0);
             if (0 < this.tBu)
             {
-
                 i = n * this.tBu;
                 const l = new Map;
                 a = (this.fji.forEach(e =>
                 {
-
                     var e = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(e.IncId);
                     e && (e = e.GetIdentifyBackItem(); this.Rji(e, l))
                 }); r.GetCurrentIdentifyCostId());
@@ -673,7 +587,6 @@ this.OnClickDeprecateToggle]]
                 for (let e = this.tBu; 0 <= e; e--)
                     if (t >= e * n)
                     {
-
                         this.tBu = e;
                         break
                     }
@@ -689,18 +602,15 @@ this.OnClickDeprecateToggle]]
     }
     fBu()
     {
-
         return ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi).GetIdentifyCostItemValue()
     }
     dBu(e, t)
     {
-
         this.iBu = this.gBu(e, t);
         this._Bu()
     }
     gBu(e, t)
     {
-
         var i = e.GetPhantomLevel();
         r = i === ControllerHolder_1.ControllerHolder.PhantomBattleController.GetMaxLevel(this.qHi);
         let o = !1;
@@ -708,67 +618,55 @@ this.OnClickDeprecateToggle]]
         for (const l of n)
             if (1 === l.SlotState)
             {
-
                 o = !0;
                 break
             } let s = !0;
         for (const _ of n)
             if (3 !== _.SlotState)
             {
-
                 s = !1;
                 break
             } let a = !1;
         for (const m of e.GetLevelSubPropPreviewData(i, i + this.gji))
             if (2 === m.SlotState)
             {
-
                 a = !0;
                 break
             } n = 0 < this.fji.length;
         let h = 0;
         for (const C of [
             {
-
                 Condition: t && o && !n,
                 State: 1
-},
+            },
             {
-
                 Condition: t && o && n,
                 State: 2
-},
+            },
             {
-
                 Condition: t && !o && a,
                 State: 2
-},
+            },
             {
-
                 Condition: t && r && o,
                 State: 3
-},
+            },
             {
-
                 Condition: t && r && s,
                 State: 5
-},
+            },
             {
-
                 Condition: !t && r,
                 State: 4
-}]) C.Condition && (h = C.State);
+            }]) C.Condition && (h = C.State);
         return h
     }
     uBu(e, t, i)
     {
-
         var r = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.qHi);
         e = {
-
             LevelUp:
             {
-
                 CostRoot: !e,
                 StrengthEnable: !e,
                 MaxEnable: e,
@@ -780,7 +678,6 @@ this.OnClickDeprecateToggle]]
             },
             LevelUpIdentify:
             {
-
                 CostRoot: !t,
                 StrengthEnable: !t,
                 MaxEnable: e && t,

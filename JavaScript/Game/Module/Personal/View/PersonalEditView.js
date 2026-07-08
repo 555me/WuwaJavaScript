@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalEditView = void 0;
@@ -18,10 +17,8 @@ PersonalHeadPhotoComponent_1 = require("./PersonalHeadPhotoComponent");
 PersonalPlayerTitleComponent_1 = require("./PersonalPlayerTitleComponent");
 class PersonalEditView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tVi = 0;
         this.B7t = void 0;
@@ -32,19 +29,16 @@ class PersonalEditView extends UiViewBase_1.UiViewBase
         this.m8t = void 0;
         this.zac = () =>
         {
-
             var t = new PersonalEditTabItem_1.PersonalEditTabItem;
             return t.SetToggleCallBack(this.TabItemToggleClick), t
         };
         this.TabItemToggleClick = (t, i) =>
         {
-
             this.B7t.SelectGridProxy(t);
             this.ShowContent(i)
         };
         this.RefreshBtnConfirm = (t, i) =>
         {
-
             this.m8t.SetEnableClick(t);
             this.GetInteractionGroup(5).SetInteractable(t);
             let e = "";
@@ -53,18 +47,15 @@ class PersonalEditView extends UiViewBase_1.UiViewBase
         };
         this.m2e = () =>
         {
-
             UiManager_1.UiManager.IsViewOpen("PersonalOptionView") && UiManager_1.UiManager.CloseView("PersonalOptionView"), UiManager_1.UiManager.CloseView("PersonalEditView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIInteractionGroup]]
     }
     async OnBeforeStartAsync()
     {
-
         this.tVi = this.OpenParam;
         this.p5i = ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData();
         this.m8t = new ButtonItem_1.ButtonItem(this.GetButton(3).RootUIComp);
@@ -77,15 +68,12 @@ class PersonalEditView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.m2e)
     }
     async ShowContent(t)
     {
-
         switch (this.tVi = t; this.Z5i?.SetActive(!1); this.z5i?.SetActive(!1); this.Yac?.SetActive(!1), t)
         {
-
             case 0:
                 this.Z5i ? this.Z5i.SetActive(!0) : (this.Z5i = new PersonalHeadPhotoComponent_1.PersonalHeadPhotoComponent; this.Z5i.SetRefreshConfirmBtn(this.RefreshBtnConfirm), await this.Z5i.CreateThenShowByResourceIdAsync("UiItem_EditHead"; this.GetItem(4)));
                 this.m8t?.SetFunction(this.Z5i.OnClickConfirm);
@@ -102,11 +90,9 @@ class PersonalEditView extends UiViewBase_1.UiViewBase
     }
     UpdateCollectNum()
     {
-
         let t = 0;
         switch (this.tVi)
         {
-
             case 0:
                 t = ModelManager_1.ModelManager.PersonalModel.GetUnlockHeadNum();
                 break;
@@ -122,7 +108,6 @@ class PersonalEditView extends UiViewBase_1.UiViewBase
     {}
     OnBeforeDestroy()
     {
-
         this.Z5i?.Destroy();
         this.Z5i = void 0;
         this.z5i?.Destroy();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiEnvironmentKeyData = void 0;
@@ -10,26 +9,21 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 class BattleUiEnvironmentKeyData
 {
-
     constructor()
     {
-
         this.jQe = 0;
         this.WQe = []
     }
     GetCurEnvironmentalKey()
     {
-
         return this.jQe
     }
     GetCurKeyText()
     {
-
         return BattleUiEnvironmentKeyData.KQe[this.jQe]
     }
     Init()
     {
-
         this.jQe = 0;
         this.WQe.length = 0;
         this.WQe.push(!0);
@@ -37,7 +31,6 @@ class BattleUiEnvironmentKeyData
     }
     SetEnvironmentKeyVisible(t, e)
     {
-
         if (this.WQe[t] !== e)
             if (this.WQe[t] = e) this.jQe < t && (this.jQe = t; this.QQe());
             else if (!(this.jQe > t))
@@ -46,13 +39,11 @@ class BattleUiEnvironmentKeyData
     }
     QQe()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "环境特性快捷键类型改变", ["type";
 this.jQe]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnvironmentKeyChanged)
     }
     OnLeaveLevel()
     {
-
         this.jQe = 0;
         for (let e = 1; e < 10; e++) this.WQe[e] = !1
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TsPatchApi = exports.EKuroPatchResult = void 0;
@@ -11,7 +10,6 @@ LauncherSerialize_1 = require("../../Util/LauncherSerialize");
 var EKuroPatchResult;
 ! function (R)
 {
-
     R[R.HPATCH_SUCCESS = 0] = "HPATCH_SUCCESS";
     R[R.HPATCH_OPTIONS_ERROR = 1] = "HPATCH_OPTIONS_ERROR";
     R[R.HPATCH_OPENREAD_ERROR = 2] = "HPATCH_OPENREAD_ERROR";
@@ -55,29 +53,23 @@ var EKuroPatchResult;
 }(EKuroPatchResult = exports.EKuroPatchResult || (exports.EKuroPatchResult = {}));
 class TsPatchApi
 {
-
     constructor()
     {
-
         this.bgc = void 0;
         this.bgc = new UE.KuroBinPatch
     }
     async Patch(T, O, e, D)
     {
-
         return LauncherLog_1.LauncherLog.Info("will execute patch.", ["old", O], ["new", e], ["diff", T]), UE.BlueprintPathsLibrary.DirectoryExists(e) || UE.KuroLauncherLibrary.MakeDirectory(e), new Promise(A =>
         {
-
             const C = (R, E) =>
             {
-
                 this.bgc.ProgressDelegate.Remove(D);
                 this.bgc.CompleteDelegate.Remove(C);
                 var _ = new Set;
                 H = E ? E.Num() : 0;
                 for (let R = 0; R < H; R++)
                 {
-
                     var P = E.Get(R);
                     _.add(P)
                 }

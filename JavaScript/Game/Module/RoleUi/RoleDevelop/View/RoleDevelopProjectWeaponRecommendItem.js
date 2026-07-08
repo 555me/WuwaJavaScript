@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopProjectWeaponRecommendItem = exports.weaponRecommendLogSubPageList = void 0;
@@ -20,49 +19,41 @@ RoleDevelopProjectWeaponRecommendListItem_1 = require("./RoleDevelopProjectWeapo
 exports.weaponRecommendLogSubPageList = [7, 8, 9];
 class RoleDevelopProjectWeaponRecommendItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
-        this.$Gp = void 0;
+        this.GVp = void 0;
         this.A1d = void 0;
         this.D1d = void 0;
         this.s4e = void 0;
-        this.jGp = void 0;
+        this.qVp = void 0;
         this.oad = () =>
         {
-
-            this.jGp?.()
+            this.qVp?.()
         };
         this.y8i = () =>
         {
-
             var e;
             this.Pe && ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.GetId()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(this.Pe.GetId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
-        this.WGp = () =>
+        this.OVp = () =>
         {
-
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = t.GetIncId() ?? 0; t = t.GetItemId(), 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, t) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t))
         };
-        this.KGp = () =>
+        this.FVp = () =>
         {
-
             var e;
             this.Pe && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = e.GetIncId(), RoleDevelopUtil_1.RoleDevelopUtil.OpenWeaponReplaceView(this.Pe.GetId(), e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.GetId(), 2, 6))
         };
         this.Bqe = () =>
         {
-
             return new RoleDevelopProjectWeaponRecommendListItem_1.RoleDevelopProjectWeaponRecommendListItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIVerticalLayout], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.oad], [12;
@@ -70,46 +61,39 @@ this.y8i]]
     }
     async OnBeforeStartAsync()
     {
-
-        this.QGp();
+        this.NVp();
         this.dAn(), await this.Oa1()
     }
-    QGp()
+    NVp()
     {
-
-        this.$Gp = new SmallItemGrid_1.SmallItemGrid;
-        this.$Gp.Initialize(this.GetItem(3).GetOwner());
-        this.$Gp.BindOnExtendToggleClicked(this.WGp)
+        this.GVp = new SmallItemGrid_1.SmallItemGrid;
+        this.GVp.Initialize(this.GetItem(3).GetOwner());
+        this.GVp.BindOnExtendToggleClicked(this.OVp)
     }
     dAn()
     {
-
         this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.Bqe)
     }
     async Oa1()
     {
-
         this.A1d = new ButtonItem_1.ButtonItem, await this.A1d.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
         this.A1d.SetLocalTextNew("RoleProject_Button04");
-        this.A1d.SetFunction(this.KGp);
+        this.A1d.SetFunction(this.FVp);
         this.D1d = new ButtonItem_1.ButtonItem, await this.D1d.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
         this.D1d.SetLocalTextNew("RoleProject_Button04");
-        this.D1d.SetFunction(this.KGp)
+        this.D1d.SetFunction(this.FVp)
     }
     RefreshByData(e)
     {
-
         this.Pe = e;
         this.qfo();
-        this.zGp();
+        this.jVp();
         this.v4e()
     }
     qfo()
     {
-
         if (this.Pe)
         {
-
             let e = !1;
             var t;
             i = this.Pe.GetId();
@@ -117,38 +101,31 @@ this.y8i]]
             this.GetItem(11).SetUIActive(e)
         }
     }
-    zGp()
+    jVp()
     {
-
         var e, t;
         this.Pe && (t = this.Pe.GetDevelopRoleData(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); t.GetWeaponName()), ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.GetId()) ? (e = (t = t.GetWeaponInstance()).GetItemId(), ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(t) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Tips01") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Tips08"); t = {
-
             Type: 4,
             ItemConfigId: e,
             BottomTextId: "Text_LevelShow_Text",
             BottomTextParameter: [t.GetLevel()],
             Data: this.Pe
-        }; this.$Gp.Apply(t); this.GetItem(6).SetUIActive(!0); t = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e, !0); this.GetButton(12).RootUIComp.SetUIActive(0 < t.length)) : (e = this.Pe.GetProjectData().GetWeaponType(); t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(e); this.$Gp.SetIconByPath(t.WeaponTypeIcon); this.$Gp.SetBottomTextVisible(!1); this.$Gp.SetQuality(); this.GetText(5).SetUIActive(!1); this.GetItem(6).SetUIActive(!1); this.GetButton(12).RootUIComp.SetUIActive(!1)); this.A1d.SetUiActive(!0); this.D1d.SetUiActive(!1))
+        }; this.GVp.Apply(t); this.GetItem(6).SetUIActive(!0); t = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e, !0); this.GetButton(12).RootUIComp.SetUIActive(0 < t.length)) : (e = this.Pe.GetProjectData().GetWeaponType(); t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(e); this.GVp.SetIconByPath(t.WeaponTypeIcon); this.GVp.SetBottomTextVisible(!1); this.GVp.SetQuality(); this.GetText(5).SetUIActive(!1); this.GetItem(6).SetUIActive(!1); this.GetButton(12).RootUIComp.SetUIActive(!1)); this.A1d.SetUiActive(!0); this.D1d.SetUiActive(!1))
     }
     v4e()
     {
-
         if (this.Pe)
         {
-
             var t = this.Pe.GetId();
             i = ConfigManager_1.ConfigManager.RoleDevConfig?.GetWeaponRecommendListConfig(t);
             if (i)
             {
-
                 var o = [];
                 for (let e = 0; e < i.length; e++)
                 {
-
                     var s = i[e];
                     r = exports.weaponRecommendLogSubPageList[e];
                     s = {
-
                         DevelopRoleId: t,
                         RecommendWeaponId: s
                     };
@@ -162,8 +139,7 @@ this.y8i]]
     }
     SetClickSwitchCallback(e)
     {
-
-        this.jGp = e
+        this.qVp = e
     }
 }
 exports.RoleDevelopProjectWeaponRecommendItem = RoleDevelopProjectWeaponRecommendItem;

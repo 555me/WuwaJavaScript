@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbMovementPerformConfig = void 0;
@@ -10,10 +9,8 @@ FbSpeedEffectConfig_1 = require("./FbSpeedEffectConfig");
 FbVehicleMontagePlayConfig_1 = require("./FbVehicleMontagePlayConfig");
 class FbMovementPerformConfig
 {
-
     constructor(e)
     {
-
         this.FbDataInternal = e;
         this.a7l = !1;
         this.h7l = void 0;
@@ -22,15 +19,12 @@ class FbMovementPerformConfig
     }
     static Create(e)
     {
-
         if (e) return new FbMovementPerformConfig(e)
     }
     get VehicleMontagePlayConfigs()
     {
-
         if (!this.a7l)
         {
-
             this.a7l = !0;
             this.h7l = new Array;
             var t = this.FbDataInternal.vehicleMontagePlayConfigsLength();
@@ -38,7 +32,6 @@ class FbMovementPerformConfig
                 for (let e = 0; e < t;
                     ++e)
                 {
-
                     var i = this.FbDataInternal.vehicleMontagePlayConfigs(e, new fb_component_1.VehicleMontagePlayConfig);
                     this.h7l.push(FbVehicleMontagePlayConfig_1.FbVehicleMontagePlayConfig.Create(i))
                 }
@@ -47,10 +40,8 @@ class FbMovementPerformConfig
     }
     get PlayerSpeedEffectConfigs()
     {
-
         if (!this.Fq_)
         {
-
             this.Fq_ = !0;
             this.Nq_ = new Array;
             var t = this.FbDataInternal.playerSpeedEffectConfigsLength();
@@ -58,7 +49,6 @@ class FbMovementPerformConfig
                 for (let e = 0; e < t;
                     ++e)
                 {
-
                     var i = this.FbDataInternal.playerSpeedEffectConfigs(e, new fb_component_1.SpeedEffectConfig);
                     this.Nq_.push(FbSpeedEffectConfig_1.FbSpeedEffectConfig.Create(i))
                 }

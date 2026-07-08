@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRewardTaskItem = void 0;
@@ -14,10 +13,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class SurvivorsRewardTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sOn = void 0;
         this.OnGetBtnClick = () =>
@@ -26,14 +23,12 @@ class SurvivorsRewardTaskItem extends GridProxyAbstract_1.GridProxyAbstract
         this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.nIu = () =>
         {
-
             var i;
             this.sOn && (i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(this.sOn.Id)) && SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.JumpId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UISprite], [7, UE.UIItem], [8, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4;
 this.OnGetBtnClick], [8;
@@ -41,12 +36,10 @@ this.nIu]]
     }
     OnStart()
     {
-
         this.T8e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.rOe)
     }
     Refresh(i, t, r)
     {
-
         this.sOn = i;
         var e, s, a;
         o = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(i.Id);

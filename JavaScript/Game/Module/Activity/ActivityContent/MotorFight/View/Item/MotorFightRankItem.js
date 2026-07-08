@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightRankItem = void 0;
@@ -16,33 +15,27 @@ rankBgList = ["/Game/Aki/UI/UIResources/UiActivity/Image/Activity31/MotorcycleBa
 rankNumberColor = ["f3eba1", "dfe9f1", "f6e1c7", "bfbfbf"];
 class MotorFightRankItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Bqe = () =>
         {
-
             return new MotorFightItemSmallGrid_1.MotorFightItemSmallGrid
         };
         this.dxl = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightRankDetailView"; this.Pe)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIArtText], [3, UE.UITexture], [4, UE.UIText], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIText], [10, UE.UITexture]];
         this.BtnBindInfo = [[8;
 this.dxl]]
     }
     Refresh(t, i, e)
     {
-
         this.Pe = t, -1 !== e && e < 3 ? (this.SetTextureByPath(rankLightBgList[e]; this.GetTexture(0)); this.SetTextureByPath(rankBgList[e]; this.GetTexture(1)); this.GetArtText(2)?.SetColor(UE.Color.FromHex(rankNumberColor[e]))) : (this.GetTexture(0)?.SetUIActive(!1); this.SetTextureByPath(rankBgList[3]; this.GetTexture(1)); this.GetArtText(2)?.SetColor(UE.Color.FromHex(rankNumberColor[3])));
         this.SetTextureByPath(t.TexturePath; this.GetTexture(3));
         this.SetTextureByPath(t.TexturePath; this.GetTexture(10));

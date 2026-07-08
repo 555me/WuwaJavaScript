@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckFollowShooterActive = void 0;
@@ -10,16 +9,13 @@ FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Fol
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckFollowShooterActive extends LevelGeneralBase_1.LevelConditionBase
 {
-
     CheckNew(e, o, l)
     {
-
         if (!e) return !1;
         let r = !1;
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         if (11 === l?.Type)
         {
-
             if (!(i = l.GetContextByType(10))) return !e.Active;
             if (10 !== i?.Type) return !e.Active;
             var i = i.Params;

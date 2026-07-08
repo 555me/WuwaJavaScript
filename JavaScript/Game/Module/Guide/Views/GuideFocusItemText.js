@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FocusItemText = void 0;
@@ -16,10 +15,8 @@ GuideCountDownItem_1 = require("./GuideCountDownItem");
 GuideDescribeNew_1 = require("./GuideDescribeNew");
 class FocusItemText extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.Xzt = 0;
         this.$zt = !0;
@@ -28,7 +25,6 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
         this.OQt = void 0;
         this.Jzt = () =>
         {
-
             this.Xzt = 1
         };
         this.OQt = e;
@@ -36,12 +32,10 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIHorizontalLayout], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UITexture]]
     }
     OnStart()
     {
-
         var e = this.Yzt.TotalDuration;
         t = this.GetItem(8);
         0 < e ? (this.iqt = new GuideCountDownItem_1.GuideCountDownItem(e); this.iqt.Init(t); t.SetUIActive(!0)) : t.SetUIActive(!1);
@@ -49,7 +43,6 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
     }
     ShowText()
     {
-
         var e = this.GetText(7);
         e = (this.GetHorizontalLayout(3).OnRebuildLayoutDelegate.Bind(this.Jzt), new GuideDescribeNew_1.GuideDescribeNew(e));
         t = this.Yzt.GetFocusViewConf();
@@ -59,7 +52,6 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
         a = this.GetItem(5);
         if (i.SetUIActive(!1); s.SetUIActive(!1); r.SetUIActive(!1); a.SetUIActive(!1); t.ShowArrow) switch (t.ContentDirection)
         {
-
             case "D":
                 i.SetUIActive(!0);
                 break;
@@ -78,16 +70,13 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
     }
     OnTick(e)
     {
-
         this.zzt();
         this.Zzt()
     }
     zzt()
     {
-
         if (GuideController_1.GuideController.GmEnableFocusTextPosTick)
         {
-
             var t = this.OQt.RectItem;
             i = this.GetHorizontalLayout(3);
             s = this.Yzt.GetFocusViewConf();
@@ -98,7 +87,6 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
             o = s.TextOffset[1];
             switch (s.ContentDirection)
             {
-
                 case "U":
                     e = t.Height + a.Height, e *= .5;
                     a.SetAnchorOffsetY(e);
@@ -129,10 +117,8 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
     }
     Zzt()
     {
-
         if (!(!this.$zt || this.Xzt <= 0 || 0 < --this.Xzt))
         {
-
             var r = this.GetHorizontalLayout(3).RootUIComp;
             a = r.D_K2_GetComponentLocation();
             h = this.RootItem.D_K2_GetComponentLocation();
@@ -159,12 +145,10 @@ class FocusItemText extends UiPanelBase_1.UiPanelBase
     }
     OnDurationChange(e)
     {
-
         this.iqt && this.iqt.OnDurationChange(e)
     }
     OnBaseViewCloseWhenFinish()
     {
-
         this.iqt?.SetActive(!1);
         this.GetItem(9).SetUIActive(!0)
     }

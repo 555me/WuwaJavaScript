@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Calculation = exports.ENERGY_SHARE_RATE = void 0;
@@ -31,15 +30,12 @@ DAMAGE_FALLING_10000 = 1e4;
 
 function getAttrFromSnapshots(t, e, r)
 {
-
     return r < CharacterAttributeTypes_1.EAttributeId.Proto_Lv || r >= CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX ? 0 : (0 !== e ? t.TargetSnapshot : t.AttackerSnapshot).GetCurrentValue(r)
 }
 exports.ENERGY_SHARE_RATE = 3e3;
 const formulas = {
-
     1: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l, y, o, p, N)
     {
-
         var E = getAttrFromSnapshots.bind(this, t);
         h = E(h, n) * (b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + l;
         n = E(p, o) * (y * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + N + E(C, c) * h;
@@ -47,43 +43,36 @@ const formulas = {
     },
     2: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h)
     {
-
         C = getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
         return 1 === e ? -Math.min(t.TargetSnapshot.CurrentValues.Proto_Life - C, 0) : Math.max(t.TargetSnapshot.CurrentValues.Proto_Life - C, 0)
     },
     3: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h)
     {
-
         return getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h
     },
     4: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b)
     {
-
         t = getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
         return Math.min(t, _ * (b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND))
     },
     5: function (t, e, r, a, A, s, i, _, u, T, c, C)
     {
-
         return t.TargetSnapshot.CurrentValues.l5n * (c * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) / u + C
     },
     6: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l)
     {
-
         t = getAttrFromSnapshots.bind(this, t);
         C = t(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + t(b, h) * (l * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND);
         return Math.max(C, 0)
     },
     7: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l)
     {
-
         C = getAttrFromSnapshots.bind(this, t)(C, c) * (n * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) + h;
         c = t.TargetSnapshot.CurrentValues.Proto_Life - (t.TargetSnapshot.CurrentValues.l5n * b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + l);
         return Math.max(0, Math.min(C, c))
     },
     1001: function (t, e, r, a, A, s, i, _, u, T, c, C, n, h, b, l)
     {
-
         var r = r.Element;
         y = t.AttackerSnapshot;
         t = t.TargetSnapshot;
@@ -91,7 +80,6 @@ const formulas = {
         let p = 0;
         switch (r)
         {
-
             case 1:
                 p = AbnormalDamageConfigByLevel_1.configAbnormalDamageConfigByLevel.GetConfig(o)?.Abnormal1003 ?? 0;
                 break;
@@ -126,10 +114,8 @@ const formulas = {
 };
 class Calculation
 {
-
     static CalculateHurt(t, e, r, a, A, s, i, _, u; T = 0)
     {
-
         var c = t.AttackerSnapshot;
         C = t.TargetSnapshot;
         A = A * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
@@ -156,10 +142,8 @@ class Calculation
     }
     static GetElementResistant(t, e)
     {
-
         switch (e)
         {
-
             case 0:
                 return t.CurrentValues.Proto_DamageResistancePhys * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
             case 1:
@@ -181,10 +165,8 @@ class Calculation
     }
     static GetElementIgnoreResistance(t, e)
     {
-
         switch (e)
         {
-
             case 0:
                 return t.CurrentValues.Proto_IgnoreDamageResistancePhys * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
             case 1:
@@ -206,10 +188,8 @@ class Calculation
     }
     static GetElementDamageReduce(t, e)
     {
-
         switch (e)
         {
-
             case 0:
                 return t.CurrentValues.Proto_DamageReducePhys * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
             case 1:
@@ -231,10 +211,8 @@ class Calculation
     }
     static GetElementDamageBonus(t, e)
     {
-
         switch (e)
         {
-
             case 0:
                 return t.CurrentValues.Proto_DamageChangePhys * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
             case 1:
@@ -256,10 +234,8 @@ class Calculation
     }
     static GetAttackTypeDamageBonus(t, e)
     {
-
         switch (e)
         {
-
             case 0:
                 return t.CurrentValues.Proto_DamageChangeAuto * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
             case 1:
@@ -277,7 +253,6 @@ class Calculation
     }
     static yQo(t, e, r, a)
     {
-
         var r = getAttrFromSnapshots(t, 0, r);
         a = a * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         A = t.TargetSnapshot.CurrentValues.Proto_HealedChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
@@ -287,12 +262,10 @@ class Calculation
     }
     static ToughCalculation(t, e, r)
     {
-
         return r * (t.CurrentValues.Proto_ToughChange * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) * (e.CurrentValues.Proto_ToughReduce * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND) * (e.CurrentValues.Proto_SkillToughRatio * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)
     }
     static LandingDamageCalculationRole(t, e, r)
     {
-
         var a = CommonParamById_1.configCommonParamById.GetIntArrayConfig("landing_damage_args_role");
         A = t / a[0] - 1;
         A = 0 < A ? A : 0;
@@ -305,19 +278,16 @@ class Calculation
     }
     static LandingDamageCalculationMonster(t, e)
     {
-
         var r;
         a = CommonParamById_1.configCommonParamById.GetIntArrayConfig("landing_damage_args_monster");
         return t < a[0] ? 0 : (r = Math.floor(Math.pow(t, a[1] / DAMAGE_FALLING_10000) * (a[3] / DAMAGE_FALLING_10000) * e / a[2]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "怪物跌落伤害", ["height", t], ["landing_damage_args_monster", a], ["damage", r], ["lifeMax", e]), r)
     }
     static ReactionDamageRateCalculation(t, e, r, a, A, s, i)
     {
-
         s = 2 - REACTION_LIMIT_CONSTANT / (s * REACTION_EXTRACT_CONSTANT + REACTION_LOWER_BOUND_CONSTANT);
         let _ = 0;
         switch (a)
         {
-
             case 0:
                 _ = t.CurrentValues.Proto_DamageChangePhys;
                 break;
@@ -358,10 +328,8 @@ class Calculation
     }
     static CalculateElementMatchUpRate(t, e)
     {
-
         switch (t)
         {
-
             case 0:
                 return 1;
             case 1:
@@ -383,7 +351,6 @@ class Calculation
     }
     static CalculateFormula(t, e, r, a, A, s, i)
     {
-
         var _ = t.DamageData;
         u = t.SkillLevel;
         T = _.FormulaType;
@@ -391,13 +358,11 @@ class Calculation
         let C = 0;
         if (T)
         {
-
             if (!(T in formulas)) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "unexpected formula type", ["damageId", _.Id], ["formula type", T]), 0;
             C = formulas[T](e, c, t, u, r, a, A, t.Accumulation, s, i, AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam1, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam2, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam3, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam4, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam5, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam6, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam7, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam8, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam9, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam10, u, 0))
         }
         else
         {
-
             T = _.RelatedProperty;
             s = AbilityUtils_1.AbilityUtils.GetLevelValue(_.RateLv, u, 0);
             C = 0 === c ? this.CalculateHurt(e, t.Element, _.Type, T, s, r, a, A, i) : (r = AbilityUtils_1.AbilityUtils.GetLevelValue(_.CureBaseValue, u, 0); this.yQo(e, r, T, s))

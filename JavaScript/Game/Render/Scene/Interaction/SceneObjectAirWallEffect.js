@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneObjectAirWallEffect = void 0;
@@ -20,10 +19,8 @@ PROFILE_KEY = "SceneObjectAirWallEffect_Update";
 RADIUS = 1;
 class SceneObjectAirWallEffect
 {
-
     constructor()
     {
-
         this.ActorToAttach = void 0;
         this.IsReady = !1;
         this.IsEnabled = !1;
@@ -33,7 +30,6 @@ class SceneObjectAirWallEffect
     }
     koe()
     {
-
         var e = UE.NewObject(UE.TraceSphereElement.StaticClass());
         t = (e.WorldContextObject = GlobalData_1.GlobalData.World; e.bIsSingle = !1; e.bIgnoreSelf = !0; e.Radius = RADIUS, UE.NewArray(UE.BuiltinByte));
         t = (t.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), t.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet), (0, puerts_1.$ref)(t));
@@ -42,42 +38,34 @@ class SceneObjectAirWallEffect
     }
     GetActorLocation()
     {
-
         this.wKs.FromUeVector(this.ActorToAttach.D_K2_GetComponentLocation())
     }
     Start(e)
     {
-
         e && (this.ActorToAttach = e; this.IsReady = !0; this.koe())
     }
     AfterRegistered()
     {
-
         this.IsReady && (this.GetActorLocation(); this.BKs.DeepCopy(this.wKs); this.IsEnabled = !0)
     }
     BeforeUnregistered()
     {
-
         this.IsEnabled = !1
     }
     Update(e)
     {
-
         if (this.IsEnabled && this.ActorToAttach?.IsValid())
         {
-
             this.GetActorLocation();
             var t = this.bsr;
             r = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(t; this.BKs), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t; this.wKs), TraceElementCommon_1.TraceElementCommon.SphereTrace(t, PROFILE_KEY));
             const n = t.HitResult;
             if (r && n?.bBlockingHit)
             {
-
                 const n = t.HitResult;
                 var o = n.GetHitCount();
                 for (let e = 0; e < o; e++)
                 {
-
                     var i, l;
                     s = n.Actors.Get(e); -
                     1 !== s.Tags.FindIndex(RefCompAirWallController_1.AIR_WALL) && (i = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, e, i); l = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, e, l), EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.BulletHitAirWall, s, i, l))

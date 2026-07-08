@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressNewVersionMainQuestView = void 0;
@@ -18,10 +17,8 @@ ActivityRegressController_1 = require("../ActivityRegressController");
 ActivityRegressMainSubViewBase_1 = require("../Base/ActivityRegressMainSubViewBase");
 class ActivityRegressNewVersionMainQuestView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bOe = void 0;
         this.n$f = !1;
@@ -29,27 +26,22 @@ class ActivityRegressNewVersionMainQuestView extends ActivityRegressMainSubViewB
         this.a$f = 0;
         this.wqo = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.h$f = () =>
         {
-
             this.s$f && UiManager_1.UiManager.OpenView("QuestView"; this.s$f)
         };
         this.l$f = () =>
         {
-
             this.a$f && ActivityRegressController_1.ActivityRegressController.RegressStartJumpToActivity(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.a$f)
             })
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIText], [8, UE.UIItem], [9, UE.UITexture]];
         this.BtnBindInfo = [[5;
 this.h$f], [6;
@@ -57,7 +49,6 @@ this.l$f]]
     }
     OnStart()
     {
-
         super.OnStart();
         var e, i;
         t = ModelManager_1.ModelManager.ActivityRegressModel.GetLatestRegressBase();

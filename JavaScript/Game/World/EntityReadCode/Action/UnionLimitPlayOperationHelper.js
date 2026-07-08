@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionLimitPlayOperationHelper = void 0;
@@ -15,13 +14,10 @@ FbLimitPlayerMoveNew_1 = require("./FbLimitPlayerMoveNew");
 FbLimitPlayerUI_1 = require("./FbLimitPlayerUI");
 class UnionLimitPlayOperationHelper
 {
-
     static GetUnionLimitPlayOperationObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerAction:
                 return new fb_action_1.LimitPlayerAction;
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerBlockAll:
@@ -42,10 +38,8 @@ class UnionLimitPlayOperationHelper
     }
     static ReadUnionLimitPlayOperation(e, i)
     {
-
         if (void 0 !== i) switch (e)
         {
-
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerAction:
                 return FbLimitPlayerAction_1.FbLimitPlayerAction.Create(i);
             case fb_action_1.UnionLimitPlayOperation.LimitPlayerBlockAll:

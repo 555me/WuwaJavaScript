@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbEntityStateComponent = void 0;
@@ -12,10 +11,8 @@ FbStateConfig_1 = require("./FbStateConfig");
 FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbEntityStateComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -40,39 +37,32 @@ class FbEntityStateComponent
     }
     static Create(t)
     {
-
         if (t) return new FbEntityStateComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get State()
     {
-
         return this.Bch || (this.Bch = !0; this.Cbo = this.FbDataInternal.state());
         this.Cbo
     }
     get StateChangeCondition()
     {
-
         return this.DUh || (this.DUh = !0; this.BUh = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.stateChangeCondition()));
         this.BUh
     }
     get StateChangeBehaviors()
     {
-
         if (!this.qUh)
         {
-
             this.qUh = !0;
             this.kUh = new Array;
             var i = this.FbDataInternal.stateChangeBehaviorsLength();
@@ -80,7 +70,6 @@ class FbEntityStateComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.stateChangeBehaviors(t, new fb_component_1.StateChangeBehavior);
                     this.kUh.push(FbStateChangeBehavior_1.FbStateChangeBehavior.Create(s))
                 }
@@ -89,22 +78,18 @@ class FbEntityStateComponent
     }
     get InstantActionsOnStateChange()
     {
-
         return this.HG_ || (this.HG_ = !0; this.$G_ = this.FbDataInternal.instantActionsOnStateChange());
         this.$G_
     }
     get LockConfig()
     {
-
         return this.GUh || (this.GUh = !0; this.OUh = FbLockConfig_1.FbLockConfig.Create(this.FbDataInternal.lockConfig()));
         this.OUh
     }
     get StateConfigs()
     {
-
         if (!this.FUh)
         {
-
             this.FUh = !0;
             this.NUh = new Array;
             var i = this.FbDataInternal.stateConfigsLength();
@@ -112,7 +97,6 @@ class FbEntityStateComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.stateConfigs(t, new fb_component_1.StateConfig);
                     this.NUh.push(FbStateConfig_1.FbStateConfig.Create(s))
                 }
@@ -121,10 +105,8 @@ class FbEntityStateComponent
     }
     get CycleStates()
     {
-
         if (!this.VUh)
         {
-
             this.VUh = !0;
             this.jUh = new Array;
             var i = this.FbDataInternal.cycleStatesLength();
@@ -136,7 +118,6 @@ class FbEntityStateComponent
     }
     get PrefabPerformanceType()
     {
-
         return this.HUh || (this.HUh = !0; this.WUh = this.FbDataInternal.prefabPerformanceType());
         this.WUh
     }

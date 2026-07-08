@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterFlowLogic = void 0;
@@ -22,10 +21,8 @@ DEFAULT_WAIT_TIME = 3;
 DEFAULT_LOOP_TIME = 10;
 class CharacterFlowLogic
 {
-
     constructor(t, i)
     {
-
         this.HYo = 0;
         this.ActorComp = void 0;
         this.HeadInfoComp = void 0;
@@ -42,50 +39,42 @@ class CharacterFlowLogic
         this.WaitSecondsRemain = 0;
         this.IsWaitForDialogueUi = !1;
         this.ActorComp = t;
-        this.HeadInfoComp = t.Entity.GetComponent(89);
+        this.HeadInfoComp = t.Entity.GetComponent(90);
         this.TempFlowInfoList = new Array;
         this.HYo = this.ActorComp.CreatureData.GetPbDataId(), i && (this.EntityList = i.NpcIds; this.FlowInfoList = i.Flows)
     }
     get IsExecuteFlowEnd()
     {
-
         return this.IsExecuteFlowEndInternal
     }
     set IsExecuteFlowEnd(t)
     {
-
         this.IsExecuteFlowEndInternal !== t && (this.IsExecuteFlowEndInternal = t; this.HeadInfoComp?.UpdateDialogUseState(!t))
     }
     Tick(t)
     {
-
         !this.EnableUpdate || this.IsWaitForDialogueUi || (this.WaitSecondsRemain -= t; this.WaitSecondsRemain <= 0 && (this.IsExecuteFlowEnd ? this.IsPause ? this.EnableUpdate = !1 : this.StartFlow() : this.PlayTalk(this.CurrentTalkId + 1)))
     }
     IsShowDialogue()
     {
-
         return !this.IsExecuteFlowEnd && this.EnableUpdate && 0 < this.WaitSecondsRemain && !this.IsWaitForDialogueUi
     }
     get IsPlaying()
     {
-
         return !this.IsExecuteFlowEnd
     }
     StartFlow()
     {
-
         this.FindRandomFlow();
         this.PlayFlow()
     }
     StopFlow()
     {
-
         this.IsExecuteFlowEnd = !0;
         let e = void(this.WaitSecondsRemain = 0);
         if ((e = this.DynamicFlowData ? this.DynamicFlowData.EntityIds : this.EntityList) && 2 <= e.length)
             for (let t = 0; i = e.length; t < i; t++)
             {
-
                 var s = this.GetEntity(e[t]);
                 s && s.GetComponent(34).RemoveFlowActions()
             }
@@ -93,13 +82,10 @@ class CharacterFlowLogic
     }
     PlayFlow()
     {
-
         if (this.CurrentFlowInfo || this.DynamicFlowData)
         {
-
             if (this.IsFlowActorsReady())
             {
-
                 let t = void 0;
                 i = 0;
                 var e;
@@ -110,7 +96,6 @@ class CharacterFlowLogic
     }
     PlayTalk(i)
     {
-
         this.CurrentTalkId = i;
         var e = this.CurrentTalkItems;
         if (i >= e.length) this.HandleFlowEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 50, "[CharacterFlowLogic] 冒泡演出结束", ["PbDataId";
@@ -118,14 +103,12 @@ this.ActorComp.CreatureData.GetPbDataId()], ["WaitTime";
 this.WaitSecondsRemain]);
         else
         {
-
             var s = this.DynamicFlowData ? this.DynamicFlowData.Flow : this.CurrentFlowInfo?.Flow.FlowIndex;
             o = this.DynamicFlowData ? this.DynamicFlowData.EntityIds : this.EntityList;
             e = e[i];
             let t = this.ActorComp.Entity;
             if (o && 2 <= o?.length)
             {
-
                 var r = SimpleNpcFlowConditionChecker_1.SimpleNpcFlowConditionChecker.GetFlowActorIndex(e.WhoId);
                 if (-1 === r) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 50, "请配置演出目标", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["FlowName", s?.FlowListName], ["FlowId", s?.FlowId], ["StateId", s?.StateId], ["TalkId", i]), void this.PlayTalk(i + 1);
@@ -141,22 +124,18 @@ this.WaitSecondsRemain])) : this.PlayTalk(i + 1)
     }
     HandleTalkAction(t, i)
     {
-
         if (!t) return !1;
         let e = !1;
         var s = this.GetFlowText(i.TidTalk);
-        return s && (e = !0; this.WaitSecondsRemain = this.GetWaitSeconds(i); i = this.WaitSecondsRemain + .05; this.IsWaitForDialogueUi = !0; t.GetComponent(89).SetDialogueText(s, i).finally(() =>
+        return s && (e = !0; this.WaitSecondsRemain = this.GetWaitSeconds(i); i = this.WaitSecondsRemain + .05; this.IsWaitForDialogueUi = !0; t.GetComponent(90).SetDialogueText(s, i).finally(() =>
         {
-
             this.IsWaitForDialogueUi = !1
         })), e
     }
     HandleFlowEnd()
     {
-
         if (this.IsExecuteFlowEnd = !0; this.IsWaitForDialogueUi = !1; this.DynamicFlowData)
         {
-
             this.WaitSecondsRemain = this.DynamicFlowData.WaitTime || DEFAULT_LOOP_TIME;
             var i = new DynamicFlowController_1.DynamicFlowActorInfo;
             i = (i.PbDataId = this.ActorComp.CreatureData.GetPbDataId(); i.CreatureId = this.ActorComp.CreatureData.GetCreatureDataId(), DynamicFlowController_1.DynamicFlowController.GetDynamicFlowByMasterActorInfo(i).Callback);
@@ -164,7 +143,6 @@ this.WaitSecondsRemain])) : this.PlayTalk(i + 1)
         }
         else if (this.CurrentFlowInfo)
         {
-
             i = this.CurrentFlowInfo.Flow;
             let t = DEFAULT_LOOP_TIME;
             i.WaitTime && (t = i.WaitTime);
@@ -174,7 +152,6 @@ this.WaitSecondsRemain])) : this.PlayTalk(i + 1)
     }
     ResetFlowState()
     {
-
         this.CurrentTalkItems = void 0;
         this.CurrentTalkId = 0;
         this.CurrentFlowInfo = void 0;
@@ -182,10 +159,8 @@ this.WaitSecondsRemain])) : this.PlayTalk(i + 1)
     }
     FindRandomFlow()
     {
-
         if (!this.FindDynamicFlow())
         {
-
             this.TempFlowInfoList.length = 0;
             this.CurrentFlowInfo = void 0;
             for (const t of this.FlowInfoList) ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t.Condition; this.ActorComp.Owner, LevelGeneralContextDefine_1.EntityContext.Create(this.ActorComp.Entity.Id)) && this.TempFlowInfoList.push(t);
@@ -194,33 +169,27 @@ this.WaitSecondsRemain])) : this.PlayTalk(i + 1)
     }
     ResetWaitTime()
     {
-
         this.WaitSecondsRemain = 0
     }
     HasValidFlow()
     {
-
         return !!this.FlowInfoList.length
     }
     GetEntity(t)
     {
-
         return ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity
     }
     GetWaitSeconds(t; i = 0)
     {
-
         let e = t.WaitTime;
         return e && 0 !== e || (e = DEFAULT_WAIT_TIME), e += i
     }
     GetFlowText(t)
     {
-
         if (t && !StringUtils_1.StringUtils.IsEmpty(t)) return PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t)
     }
     hRi(t)
     {
-
         var i = new LogReportDefine_1.PlayFlowLogData;
         e = (i.i_bubble_type = this.DynamicFlowData ? 2 : 1; i.s_flow_file = t.FlowListName; i.i_flow_id = t.FlowId; i.i_flow_status_id = t.StateId ?? 0; i.i_config_id = this.HYo; i.i_area_id = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(); i.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy);
         i.f_pos_x = e.X;
@@ -230,25 +199,21 @@ this.HYo], ["FlowListName", t.FlowListName], ["FlowId", t.FlowId], ["StateId", t
     }
     HideDialogueText()
     {
-
         this.IsWaitForDialogueUi = !1;
         this.HeadInfoComp?.HideDialogueText()
     }
     HasDynamicFlow()
     {
-
         return void 0 !== this.DynamicFlowData
     }
     FindDynamicFlow()
     {
-
         var t = new DynamicFlowController_1.DynamicFlowActorInfo;
         t = (t.PbDataId = this.ActorComp.CreatureData.GetPbDataId(); t.CreatureId = this.ActorComp.CreatureData.GetCreatureDataId(), DynamicFlowController_1.DynamicFlowController.GetDynamicFlowByMasterActorInfo(t));
         return this.DynamicFlowData = t?.BubbleData, !!t
     }
     IsFlowActorsReady()
     {
-
         let t = void 0;
         if (!(t = this.DynamicFlowData ? this.DynamicFlowData.EntityIds : this.EntityList)?.length) return !!this.ActorComp?.Entity.IsInit;
         for (const i of t)

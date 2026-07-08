@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var s;
     r = arguments.length;
     n = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiRoleHuluLightSequenceComponent = void 0;
@@ -29,10 +27,8 @@ UiModelComponentBase_1 = require("../UiModelComponentBase");
 UiModelComponentInterface_1 = require("../UiModelComponentInterface");
 let UiRoleHuluLightSequenceComponent = class UiRoleHuluLightSequenceComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.n$t = void 0;
         this.SPe = void 0;
@@ -41,41 +37,34 @@ let UiRoleHuluLightSequenceComponent = class UiRoleHuluLightSequenceComponent ex
     }
     OnInit()
     {
-
         this.n$t = this.Owner.CheckGetComponent(1)
     }
     OnStart()
     {}
     fBr()
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("LevelSequence_HuluLight");
         this.hJ = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LevelSequence; e =>
         {
-
             var t;
             ObjectUtils_1.ObjectUtils.IsValid(e) && ((t = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !0; t.bPauseAtEnd = !0; this.b2t = ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0); this.b2t.PlaybackSettings = t; this.b2t.SetSequence(e); this.SPe = this.b2t.SequencePlayer; this.SPe) && this.PlayLightSequence()
         }, 100, "Ui.UiSceneModel")
     }
     PlayLightSequence()
     {
-
         var e, t;
         this.SPe ? (this.b2t.bOverrideInstanceData = !0; e = this.b2t.DefaultInstanceData; t = this.n$t.MainMeshComponent.D_GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.GLIDEING_SOCKETNAME); t = new UE.TransformDouble(t.GetLocation()); t = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(t); e.TransformOrigin = t; this.SPe.Play()) : this.hJ === ResourceSystem_1.ResourceSystem.InvalidId && this.fBr()
     }
     StopLightSequence()
     {
-
         this.SPe ? this.SPe.Stop() : this.hJ !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.hJ); this.hJ = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     OnEnd()
     {
-
         this.StopLightSequence();
         const e = this.b2t;
         TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
-
             ActorSystem_1.ActorSystem.Put("UiRoleHuluLightSequenceComponent.OnEnd", e)
         });
         this.SPe = void 0;
@@ -83,7 +72,6 @@ let UiRoleHuluLightSequenceComponent = class UiRoleHuluLightSequenceComponent ex
     }
     OnModelVisibleChange(e)
     {
-
         e || this.StopLightSequence()
     }
 };

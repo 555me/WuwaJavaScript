@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -34,10 +33,8 @@ MIN_EDITOR_MOVE_CHANGED = 900;
 LOGIC_TICK_INTERVAL = 100;
 class TsSimpleNpc extends UE.KuroEffectActor
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CapsuleCollision = void 0;
         this.Mesh = void 0;
@@ -75,7 +72,6 @@ class TsSimpleNpc extends UE.KuroEffectActor
     }
     Constructor()
     {
-
         this.TempDistanceSquared = -0;
         this.CurDither = -0;
         this.IsNotUnload = !1;
@@ -101,13 +97,11 @@ class TsSimpleNpc extends UE.KuroEffectActor
     }
     get DitherEffectController()
     {
-
         return this.DitherEffectControllerInternal || (this.DitherEffectControllerInternal = new CharacterDitherEffectController_1.CharacterDitherEffectController(this; this.CharRenderingComponent));
         this.DitherEffectControllerInternal
     }
     EditorInit()
     {
-
         super.EditorInit();
         this.bEditorTickBySelected = !0;
         this.CachedLocation = Vector_1.Vector.Create();
@@ -122,17 +116,14 @@ class TsSimpleNpc extends UE.KuroEffectActor
     }
     EditorTick(i)
     {
-
         if (this.TempLocation)
             if (this.TempLocation.FromUeVector(this.D_K2_GetActorLocation()), Vector_1.Vector.DistSquared(this.CachedLocation; this.TempLocation) > MIN_EDITOR_MOVE_CHANGED) this.CachedLocation.DeepCopy(this.TempLocation);
         this.IsDirty = !0;
         else
         {
-
             if (this.Mesh)
                 if (0 === this.Mesh.AnimationMode)
                 {
-
                     if (this.TempAnimAsset = void 0; this.Mesh.AnimScriptInstance !== this.TempAnimInstance) return this.TempAnimInstance = this.Mesh.AnimScriptInstance, void(this.IsDirty = !0)
                 }
             else if (1 === this.Mesh.AnimationMode && (this.TempAnimInstance = void 0; this.Mesh.AnimationData.AnimToPlay !== this.TempAnimAsset)) return this.TempAnimAsset = this.Mesh.AnimationData.AnimToPlay, void(this.IsDirty = !0);
@@ -142,12 +133,10 @@ class TsSimpleNpc extends UE.KuroEffectActor
     }
     ReceiveBeginPlay()
     {
-
         this.InitData()
     }
     InitData()
     {
-
         this.FindComponents();
         this.InitCollisionInfo();
         this.InitBaseInfo();
@@ -159,7 +148,6 @@ class TsSimpleNpc extends UE.KuroEffectActor
     }
     InitCollisionInfo()
     {
-
         this.CapsuleCollision.bCanCharacterStandOn = !1;
         this.CapsuleCollision.CanCharacterStepUpOn = 0;
         this.CapsuleCollision.SetCollisionObjectType(0);
@@ -167,7 +155,6 @@ class TsSimpleNpc extends UE.KuroEffectActor
     }
     InitBaseInfo()
     {
-
         this.FlowLogic = new SimpleNpcFlowLogic_1.SimpleNpcFlowLogic(this);
         this.StartLocation = this.D_K2_GetActorLocation();
         this.StartLocationProxy = Vector_1.Vector.Create(this.StartLocation);
@@ -180,19 +167,16 @@ this.InstanceId])
     }
     InitRenderInfo()
     {
-
         this.CharRenderingComponent.Init(3);
         this.SetPrimitiveEntityType(2);
         this.SetAnimUROParams()
     }
     InitDaInfo()
     {
-
         ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(this.DA) ? (this.IsNotUnload = !0; this.IsModelLoadedInternal = !1) : (this.IsModelLoadedInternal = !0, GlobalData_1.GlobalData.IsPlayInEditor || (this.CacheComponents(); this.CloseSkeletalMeshShadow()); this.CharRenderingComponent.UpdateNpcDitherComponent(), SimpleNpcController_1.SimpleNpcController.CheckNpcShowState(this, !0))
     }
     ReceiveEndPlay()
     {
-
         SimpleNpcController_1.SimpleNpcController.Remove(this), void 0 !== this.RegisterLoopTimerId && (TimerSystem_1.TimerSystem.Remove(this.RegisterLoopTimerId); this.RegisterLoopTimerId = void 0);
         this.FlowLogic && (this.FlowLogic.Dispose(); this.FlowLogic = void 0);
         this.DA = void 0;
@@ -202,38 +186,32 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     FindComponents()
     {
-
         this.CapsuleCollision && this.CapsuleCollision.IsValid() || (this.CapsuleCollision = this.GetComponentByClass(UE.CapsuleComponent.StaticClass()));
         this.Mesh && this.Mesh.IsValid() || (this.Mesh = this.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass()));
         this.CharRenderingComponent && this.CharRenderingComponent.IsValid() || (this.CharRenderingComponent = this.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()))
     }
     LoadModel()
     {
-
         this.FindComponents();
         this.IsNotUnload = !0;
         this.LoadModelByDA()
     }
     DebugSetNpcDitherValue(i)
     {
-
         this.SetDitherEffect(i, 1)
     }
     SetDefaultCollision()
     {
-
         var i;
         this.Mesh?.SkeletalMesh ? (i = this.Mesh.SkeletalMesh.GetBounds(); this.CapsuleCollision.CapsuleHalfHeight = i ? i.BoxExtent.GetMax() : DEFAULT_HALF_HEIGHT) : this.CapsuleCollision.CapsuleHalfHeight = DEFAULT_HALF_HEIGHT;
         this.CapsuleCollision.CapsuleRadius = DEFAULT_RADIUS
     }
     ResetMeshLocation()
     {
-
         this.Mesh.D_K2_SetRelativeTransform(new UE.TransformDouble(new UE.Rotator(0, DEFAULT_MESH_YAW, 0), new UE.VectorDouble(0, 0, -this.CapsuleCollision.CapsuleHalfHeight), Vector_1.Vector.OneVectorDouble), !1, void 0, !1)
     }
     FindFloor()
     {
-
         this.FindComponents();
         var i = this.CapsuleCollision.GetScaledCapsuleHalfHeight();
         t = this.CapsuleCollision.GetScaledCapsuleRadius();
@@ -246,11 +224,9 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     LoadModelByDA()
     {
-
         var i;
         return !(!this.CapsuleCollision || !this.Mesh || !ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(this.DA) || !(i = this.DA.AssetPathName?.toString()) || (ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.PD_NpcSetupData_C; i =>
         {
-
             this.IsNotUnload && this.HandleLoadedDaConfig(i);
             this.SetTickEnabled(this.IsInLogicRangeInternal);
             this.SetMainShadowEnabled(this.IsInLogicRangeInternal)
@@ -258,86 +234,69 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     HandleLoadedDaConfig(i; t = !1)
     {
-
         i ? this.CapsuleCollision && this.Mesh && (CombineMeshTool_1.CombineMeshTool.LoadDaConfig(this; this.CapsuleCollision.GetRelativeTransform(); this.Mesh, i), t || (this.CharRenderingComponent.UpdateNpcDitherComponent(), SimpleNpcController_1.SimpleNpcController.CheckNpcShowState(this, !0)), GlobalData_1.GlobalData.IsPlayInEditor || (this.CacheComponents(); this.CloseSkeletalMeshShadow()); this.NeedResetCollision = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[TsSimpleNpc.HandleLoadedDaConfig] DA资源类型错误")
     }
     StartFlowLogic()
     {
-
         this.FlowLogic && this.FlowLogic.StartFlowLogic()
     }
     SetDitherEffect(i; t = 3)
     {
-
         this.DitherEffectController.SetDitherEffect(i, t)
     }
     ShowDialog(i; t = -1)
     {
-
         this.FlowLogic && this.FlowLogic.AddHeadView().then(() =>
         {
-
             this.FlowLogic.ShowDialog(i, t)
         })
     }
     HideDialog()
     {
-
         this.FlowLogic && this.FlowLogic.HideDialog()
     }
     TryPlayMontage(i)
     {
-
         return !!this.FlowLogic && this.FlowLogic.TryPlayMontage(i)
     }
     StopMontage()
     {
-
         this.FlowLogic && this.FlowLogic.StopMontage()
     }
     FilterFlowWorldState()
     {
-
         this.FlowLogic?.FilterFlowWorldState()
     }
     get IsHiding()
     {
-
         return !this.IsNotUnload
     }
     get SelfLocation()
     {
-
         return this.StartLocation
     }
     get SelfLocationProxy()
     {
-
         return this.StartLocationProxy
     }
     get IsInLogicRange()
     {
-
         return this.IsInLogicRangeInternal
     }
     ChangeLogicRangeState(i)
     {
-
         this.IsInLogicRangeInternal !== i && (i ? (this.IsModelLoadedInternal || (SimpleNpcLoadController_1.SimpleNpcLoadController.AddSimpleNpc(this); this.IsModelLoadedInternal = !0); this.SetLogicTickRunning(!0)) : this.SetLogicTickRunning(!1));
         this.IsInLogicRangeInternal = i
     }
     SetLogicTickRunning(i)
     {
-
         i ? void 0 === this.RegisterLoopTimerId && (this.LastGameSeconds = Time_1.Time.WorldTimeSeconds; this.RegisterLoopTimerId = TimerSystem_1.TimerSystem.Forever(() =>
         {
-
             this.OnLogicTick()
         }, LOGIC_TICK_INTERVAL)) : void 0 !== this.RegisterLoopTimerId && (TimerSystem_1.TimerSystem.Has(this.RegisterLoopTimerId) && TimerSystem_1.TimerSystem.Remove(this.RegisterLoopTimerId); this.RegisterLoopTimerId = void 0; this.FlowLogic) && this.FlowLogic.ForceStopFlow()
     }
     OnLogicTick()
     {
-
         var i = Time_1.Time.WorldTimeSeconds;
         t = i - this.LastGameSeconds;
         this.LastGameSeconds = i;
@@ -345,20 +304,16 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     CacheComponents()
     {
-
         this.CachedComponents = this.K2_GetComponentsByClass(UE.ActorComponent.StaticClass())
     }
     SetTickEnabled(s)
     {
-
         if (s !== this.IsTickEnabled)
         {
-
             this.IsTickEnabled = s;
             var e = this.CachedComponents || this.K2_GetComponentsByClass(UE.ActorComponent.StaticClass());
             for (let i = 0; t = e.Num(); i < t; i++)
             {
-
                 var h = e.Get(i);
                 h && h.SetComponentTickEnabled(s)
             }
@@ -366,11 +321,9 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     CloseSkeletalMeshShadow()
     {
-
         if (this.CachedComponents)
             for (let i = 0; t = this.CachedComponents.Num(); i < t; i++)
             {
-
                 var s = this.CachedComponents.Get(i);
                 s && s instanceof UE.SkeletalMeshComponent && s.SetCastShadow(!1)
             }
@@ -378,7 +331,6 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     SetMainShadowEnabled(s)
     {
-
         if (s === this.IsShowShadow) Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 24, "SetShadowEnabled;
             value === this.IsShowShadow ",["
             Value ",s],["
@@ -386,7 +338,6 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
             this.IsShowShadow]);
     else
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 24, "SetShadowEnabled, value !== this.IsShowShadow", ["Value", s], ["IsShowShadow";
 this.IsShowShadow]);
         this.IsShowShadow = s;
@@ -394,7 +345,6 @@ this.IsShowShadow]);
         if (e)
             for (let i = 0; t = e.Num(); i < t; i++)
             {
-
                 var h = e.Get(i);
                 h && h instanceof UE.SkinnedMeshComponent && !(h instanceof UE.SkeletalMeshComponent) && (h.SetCastShadow(s), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Entity", 24, "SetShadowEnabled, SetCastShadow", ["Value", s])
             }
@@ -402,12 +352,10 @@ this.IsShowShadow]);
 }
 get IsLodShow()
 {
-
     return !(Info_1.Info.IsGameRunning() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel < this.LodLevel)
 }
 SetAnimUROParams()
 {
-
     var t = new UE.AnimUpdateRateParameters;
     s = (t.bShouldUseLodMap = !0; this.Mesh.LODInfo.Num());
     t.LODToFrameSkipMap.Empty();
@@ -418,7 +366,6 @@ SetAnimUROParams()
     h = this.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
     for (let i = 0; i < h.Num(); i++)
     {
-
         var o = h.Get(i);
         o.bEnableUpdateRateOptimizations = !0;
         o.SetAnimUpdateRateParameters(e);

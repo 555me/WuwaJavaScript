@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSpawnMonsterCompleteCondition = exports.unionToUnionSpawnMonsterCompleteCondition = exports.UnionSpawnMonsterCompleteCondition = void 0;
@@ -12,10 +11,8 @@ var UnionSpawnMonsterCompleteCondition;
 
 function unionToUnionSpawnMonsterCompleteCondition(n, o)
 {
-
     switch (UnionSpawnMonsterCompleteCondition[n])
     {
-
         case "NONE":
             return;
         case "AllKillCondition":
@@ -31,10 +28,8 @@ function unionToUnionSpawnMonsterCompleteCondition(n, o)
 
 function unionListToUnionSpawnMonsterCompleteCondition(n, o, i)
 {
-
     switch (UnionSpawnMonsterCompleteCondition[n])
     {
-
         case "NONE":
             return;
         case "AllKillCondition":
@@ -48,7 +43,6 @@ function unionListToUnionSpawnMonsterCompleteCondition(n, o, i)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.AllKillCondition = 1] = "AllKillCondition";
     n[n.DurationCondition = 2] = "DurationCondition";

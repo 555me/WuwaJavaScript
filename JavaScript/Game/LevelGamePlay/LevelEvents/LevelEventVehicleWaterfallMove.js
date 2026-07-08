@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventVehicleWaterfallMove = void 0;
@@ -16,17 +15,14 @@ GameSplineComponent_1 = require("../Common/GameSplineComponent");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventVehicleWaterfallMove extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OPt = void 0;
         this.nx = void 0;
         this.hic = void 0;
         this.lic = () =>
         {
-
             EventSystem_1.EventSystem.RemoveWithTarget(this.hic, EventDefine_1.EEventName.OnWaterfallMoveEnd; this.lic);
             this.FinishExecute(!0);
             this.hic = void 0
@@ -34,21 +30,18 @@ class LevelEventVehicleWaterfallMove extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t)
     {
-
         this.OPt = e;
         this.nx = t;
         this.OPt ? this.n0l(this.OPt; this.nx) : this.FinishExecute(!1)
     }
     n0l(e, t)
     {
-
         var i, s, o;
         r = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        l = r?.Entity.GetComponent(245);
-        n = l?.VehicleEntity?.GetComponent(263);
+        l = r?.Entity.GetComponent(247);
+        n = l?.VehicleEntity?.GetComponent(266);
         n ? (s = new GameSplineComponent_1.GameSplineComponent(e.SplineEntityId)).Initialize() ? (i = s.GetNumberOfSplinePoints()) < 2 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LevelEventExecVehicleAction] 攀瀑样条点数量不合法", ["SplineId", e.SplineEntityId], ["PointNum", i]); this.FinishExecute(!1)) : (o = s.GetWorldLocationAtSplinePoint(i - 1); s = s.GetWorldLocationAtSplinePoint(i - 2), o.Subtraction(s, MathUtils_1.MathUtils.CommonTempVector), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(r, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.Normalize() ? (o = this._ic(e.ChangeGravity?.GravityDirection), n.TryEnterWaterfallMove(
         {
-
             SplineId: e.SplineEntityId,
             Direct: Vector_1.Vector.Create(MathUtils_1.MathUtils.CommonTempVector),
             ChangeGravity: o
@@ -56,11 +49,9 @@ class LevelEventVehicleWaterfallMove extends LevelGeneralBase_1.LevelEventBase
     }
     _ic(e)
     {
-
         var t = Vector_1.Vector.Create();
         switch (e)
         {
-
             case "PositiveX":
                 t.Set(1, 0, 0);
                 break;

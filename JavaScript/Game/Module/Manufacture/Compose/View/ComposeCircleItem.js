@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ComposeCircleItem = void 0;
@@ -13,10 +12,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 tempVector = new UE.Vector;
 class ComposeCircleItem extends AutoAttachItem_1.AutoAttachItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ButtonFunction = void 0;
         this.CheckToggleCanClick = void 0;
@@ -24,7 +21,6 @@ class ComposeCircleItem extends AutoAttachItem_1.AutoAttachItem
         this.ItemCurve = void 0;
         this.Xpt = () =>
         {
-
             this.ButtonFunction?.(this.$8i; this.$8i.MainType, !0);
             this.GetExtendToggle(1)?.SetToggleStateForce(1, !1)
         };
@@ -32,19 +28,16 @@ class ComposeCircleItem extends AutoAttachItem_1.AutoAttachItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIExtendToggle], [2, UE.UISprite], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.Xpt]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(1)?.CanExecuteChange.Bind(this.UHl)
     }
     OnMoveItem()
     {
-
         var t = this.GetCurrentMovePercentage();
         t = this.ItemCurve.GetFloatValue(t);
         tempVector.X = t;
@@ -54,19 +47,16 @@ this.Xpt]]
     }
     OnRefreshItem(t)
     {
-
         var e, i;
         (this.$8i = t) && (e = 4 === t.MainType ? t.ConfigId : ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t.ConfigId)?.ItemId; i = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(e), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "ItemTipsHaveNum", i); i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e)) && (this.SetTextureByPath(i.Icon; this.GetTexture(3)); e = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.QualityId)) && (this.SetSpriteByPath(e.ComposeQualityBg; this.GetSprite(2), !1); i = ModelManager_1.ModelManager.ComposeModel.GetSameGroupItem(this.$8i); this.$8i?.ConfigId === i[0].ConfigId && this.GetSprite(0)?.SetUIActive(!1), t.IsUnlock || this.GetItem(4).SetUIActive(!0))
     }
     OnSelect()
     {
-
         this.ButtonFunction?.(this.$8i; this.$8i.MainType);
         this.GetExtendToggle(1)?.SetToggleStateForce(1, !1)
     }
     OnUnSelect()
     {
-
         this.GetExtendToggle(1)?.SetToggleStateForce(0, !1)
     }
 }

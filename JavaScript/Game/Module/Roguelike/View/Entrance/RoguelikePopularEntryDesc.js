@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikePopularEntryDesc = void 0;
@@ -20,10 +19,8 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OverviewId = 0;
         this.wZC = "";
@@ -37,41 +34,34 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
         this.EH1 = void 0;
         this.BZC = t =>
         {
-
             this.x_t(MathUtils_1.MathUtils.Clamp(t, 0, 1); this.ShowState)
         };
         this.Mmu = () =>
         {
-
             this.UZC && (this.kZC(); this.ShowState) && this.SPe?.PlayOrReplaySequenceByName("Start")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISizeControlByOther], [1, UE.UIText]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
         this.AZC = (0, puerts_1.toManualReleaseDelegate)(this.BZC)
     }
     OnBeforeDestroy()
     {
-
         this.yqC();
         this.qZC(), (0, puerts_1.releaseManualReleaseDelegate)(this.BZC)
     }
     x_t(t, e)
     {
-
         e = this.xZC * (e ? t : 1 - t);
         this.RootItem?.SetHeight(e)
     }
     O1a()
     {
-
         this.GetUiSizeControlByOther(0).SetEnable(!1);
         this.yqC();
         this.PZC = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.AZC, 0, 1; this.DZC);
@@ -80,7 +70,6 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
     }
     kZC()
     {
-
         this.UZC = !1;
         this.RootItem.SetAlpha(1);
         this.x_t(1; this.ShowState);
@@ -89,12 +78,10 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
     }
     yqC()
     {
-
         this.PZC && (this.PZC.Kill(); this.PZC = void 0)
     }
     Refresh(t, e, i)
     {
-
         this.OverviewId = t;
         t = ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel();
         this.ShowState = t.GetOverviewIdActiveState(this.OverviewId);
@@ -103,12 +90,10 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
     }
     Cl(e)
     {
-
         var i = ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel();
         s = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueHotEntryOverviewConfig(this.OverviewId);
         if (s)
         {
-
             let t = "";
             var r = s.Type;
             h = (1 === r ? t = s.Desc.at(0) ?? "" : 2 === r && (r = i.GetEntriesOverviewIdCount(this.OverviewId); t = s.Desc.at(Math.max(0, r - 1)) ?? ""), []);
@@ -116,7 +101,6 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
             o = s.ParamShowPercent;
             for (let t = 0; t < a.length; t++)
             {
-
                 var n = a[t] / 1e4;
                 _ = o.at(t) ?? !0;
                 h.push((_ ? 100 * n : n).toString())
@@ -126,10 +110,8 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
     }
     yri(t, e)
     {
-
         if (this.ShowState = t)
         {
-
             if (this.Cl(!1), !e) return this.SetUiActive(!0), void this.SPe?.PlayOrReplaySequenceByName("Start");
             this.RootItem.SetAlpha(0);
             this.SetUiActive(!0)
@@ -139,26 +121,21 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract
     }
     Usi(t)
     {
-
         t ? this.EH1 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.ShowState && this.Cl(!0)
         }; this.DZC * CommonDefine_1.MILLIONSECOND_PER_SECOND) : this.Cl(!0)
     }
     qZC()
     {
-
         TimerSystem_1.GameplayTimerSystem.Has(this.EH1) && (TimerSystem_1.GameplayTimerSystem.Remove(this.EH1); this.EH1 = void 0)
     }
     RefreshState(t, e)
     {
-
         t !== this.ShowState ? this.yri(t, e) : t && this.Usi(e)
     }
     Reset()
     {
-
         this.Mmu();
         this.qZC()
     }

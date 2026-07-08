@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpenSystemChangePhantomExhibitView = void 0;
@@ -9,18 +8,14 @@ const UiManager_1 = require("../../../Ui/UiManager");
 OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemChangePhantomExhibitView extends OpenSystemBase_1.OpenSystemBase
 {
-
     async ExecuteOpenView(e, t)
     {
-
         return !!t && (t = {
-
             TargetPhantomExhibitEntity: t.EntityId
         }, await UiManager_1.UiManager.OpenViewAsync("Spring26PhantomExhibitView", t), !0)
     }
     GetViewName(e)
     {
-
         return "Spring26PhantomExhibitView"
     }
 }

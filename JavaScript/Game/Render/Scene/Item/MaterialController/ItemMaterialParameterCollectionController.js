@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemMaterialParameterCollectionController = void 0;
@@ -11,13 +10,10 @@ FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
 GlobalData_1 = require("../../../../GlobalData");
 class ItemMaterialParameterCollectionController
 {
-
     static UpdateMaterialParameterCollection(e, a)
     {
-
         if (a.IsValid())
         {
-
             var t = e.Vector;
             for (let e = 0; e < t.Num(); e++) UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), a, FNameUtil_1.FNameUtil.GetDynamicFName(t.GetKey(e)); t.Get(t.GetKey(e)));
             var l = e.Scalar;

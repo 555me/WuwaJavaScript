@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PayShopRechargeView = void 0;
@@ -17,19 +16,15 @@ DiscountShopView_1 = require("./DiscountShopView");
 PayShopBigItem_1 = require("./TabItem/PayShopBigItem");
 class PayShopRechargeView extends DiscountShopView_1.DiscountShopView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.r3i = !1;
         this.InitItem = () =>
         {
-
             var e = new PayShopBigItem_1.PayShopBigItem;
             return e.SetOnClickRechargeCallback(e =>
             {
-
                 var r = new LogReportDefine_1.OnClickRechargeItemLogEvent;
                 r.i_id = e.PayItemId;
                 r.i_shop_id = 100, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)
@@ -40,11 +35,9 @@ class PayShopRechargeView extends DiscountShopView_1.DiscountShopView
         {};
         this.l3i = () =>
         {
-
             var e;
             this.r3i ? this.RefreshLoopScroll(this.CurrentSelectTabId) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(138)).FunctionMap.set(1, () =>
             {
-
                 this.RefreshLoopScroll(this.CurrentSelectTabId)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e));
             this.r3i = !1
@@ -52,22 +45,18 @@ class PayShopRechargeView extends DiscountShopView_1.DiscountShopView
     }
     GetScrollItem()
     {
-
         return this.GetItem(6)
     }
     AddEventListener()
     {
-
         super.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPayItemSuccess; this.USe)
     }
     RemoveEventListener()
     {
-
         super.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess; this.USe)
     }
     RefreshLoopScroll(e)
     {
-
         var r = ModelManager_1.ModelManager.PayItemModel.GetDataList().sort((e, r) => e.ItemCount - r.ItemCount);
         o = new Array;
         for (const t of r) t.GetIfCanShow() && o.push(t);
@@ -78,27 +67,22 @@ class PayShopRechargeView extends DiscountShopView_1.DiscountShopView
     }
     G3a(e)
     {
-
         return !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedConfirmSdkProductInfo() || 0 < e.length || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(213)).FunctionMap.set(1, () =>
         {
-
             UiManager_1.UiManager.CloseView("PayShopRootView")
         }); e.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e); this.O3a(), !1)
     }
     async O3a()
     {
-
         await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 0)
     }
     async OnBeforeShowAsyncImplement()
     {
-
         this.r3i = await ControllerHolder_1.ControllerHolder.PayItemController.SendPayItemInfoRequestAsync(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await Promise.all([ControllerHolder_1.ControllerHolder.PayItemController.QueryPayItemInfoAsync()]);
         this.l3i()
     }
     OnBeforeShow()
     {
-
         this.GetItem(4).SetUIActive(!1);
         this.TabGroup.SetActive(!1);
         var e = new LogReportDefine_1.OnClickPayShopTabLogEvent;
@@ -106,17 +90,14 @@ class PayShopRechargeView extends DiscountShopView_1.DiscountShopView
     }
     AfterShowUiTabViewFromToggle()
     {
-
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.ShowPlayStationStoreIcon(0)
     }
     AfterHideTabViewBase(e)
     {
-
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.HidePlayStationStoreIcon()
     }
     OnDiscountShopAfterShow()
     {
-
         this.GetText(5).SetUIActive(!0)
     }
 }

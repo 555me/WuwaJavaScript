@@ -2,7 +2,6 @@
 var SceneItemPickInteractComponent_1;
 __decorate = this && this.__decorate || function (t, e, n, o)
 {
-
     var c;
     i = arguments.length;
     r = i < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, n) : o;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemPickInteractComponent = void 0;
@@ -25,10 +23,8 @@ EffectSystem_1 = require("../../Effect/EffectSystem");
 GlobalData_1 = require("../../GlobalData");
 let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class SceneItemPickInteractComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DGa = void 0;
         this.xGa = new Array;
@@ -36,36 +32,29 @@ let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class Sc
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemPickInteractComponent_1)[0];
         return t && (this.PGa = t.PickInteractType.AvailablePosEffect), !0
     }
     OnStart()
     {
-
-        return this.DGa = this.Entity.GetComponent(151), !0
+        return this.DGa = this.Entity.GetComponent(153), !0
     }
     get Index()
     {
-
         return this.DGa?.PutDownIndex
     }
     get Item()
     {
-
         return this.DGa
     }
     OnSelect()
     {
-
         if (this.DGa)
         {
-
             var t = this.DGa.PutDownBase?.OnItemTicTacToeSelect(this);
             if (t && this.PGa)
                 for (const n of t)
                 {
-
                     var e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble; this.PGa, "PickInteractComponent.OnSelect", new EffectContext_1.EffectContext(this.Entity.Id));
                     EffectSystem_1.EffectSystem.IsValid(e) && (EffectSystem_1.EffectSystem.GetEffectActor(e)?.D_K2_SetActorLocation(n.ToUeVector(), !1, void 0, !0); this.xGa.push(e))
                 }
@@ -73,11 +62,10 @@ let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class Sc
     }
     OnSelectEnd()
     {
-
         for (const t of this.xGa) EffectSystem_1.EffectSystem.StopEffectById(t, "PickInteractComponent.OnSelectEnd", !1);
         this.xGa.length = 0
     }
 };
-SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], SceneItemPickInteractComponent);
+SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(291)], SceneItemPickInteractComponent);
 exports.SceneItemPickInteractComponent = SceneItemPickInteractComponent;
 //# sourceMappingURL=SceneItemPickInteractComponent.js.map

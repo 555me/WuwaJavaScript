@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpringManorRoleGridItem = void 0;
@@ -9,20 +8,16 @@ const ModelManager_1 = require("../../../../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class SpringManorRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dFe = 0
     }
     OnRefresh(e, t, o)
     {
-
         var r;
         i = e.GetDataId();
         i !== this.dFe && (this.dFe = i; r = e.IsTrialRole(); e = {
-
             Type: 2,
             Data: e,
             ItemConfigId: i,
@@ -34,12 +29,10 @@ class SpringManorRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
     }
     OnDeselected(e)
     {
-
         this.SetToggleState(!1, !1)
     }
     SetToggleState(e, t; o = !1)
     {
-
         this.GetItemGridExtendToggle()?.SetToggleStateForce(e ? 1 : 0, t, !1, o)
     }
 }

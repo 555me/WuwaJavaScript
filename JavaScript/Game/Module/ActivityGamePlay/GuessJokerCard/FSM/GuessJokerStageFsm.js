@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerStageFsm = void 0;
@@ -16,10 +15,8 @@ GuessJokerRoundPlayStage_1 = require("./Stages/GuessJokerRoundPlayStage");
 GuessJokerSettleStage_1 = require("./Stages/GuessJokerSettleStage");
 class GuessJokerStageFsm extends GuessJokerFsmBase_1.GuessJokerFsmBase
 {
-
     InitStateInstance()
     {
-
         this.CurrentStateType = 0;
         this.RegisterState(1, new GuessJokerGameStartStage_1.GuessJokerGameStartStage(this));
         this.RegisterState(2, new GuessJokerDealCardStage_1.GuessJokerDealCardStage(this));
@@ -30,7 +27,6 @@ class GuessJokerStageFsm extends GuessJokerFsmBase_1.GuessJokerFsmBase
     }
     CheckCanChangeState(e, s)
     {
-
         var t = GuessJokerDefine_1.guessJokerCardStageTransitionMap[e];
         return !(!t || !t.includes(s)) || (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerStageFsm 检查状态转换失败", ["curStateType", e], ["nextStateType", s]), !1)
     }

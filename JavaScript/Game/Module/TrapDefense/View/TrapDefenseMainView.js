@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseMainView = void 0;
@@ -17,10 +16,8 @@ TrapDefenseEntryBtnItem_1 = require("./Entry/TrapDefenseEntryBtnItem");
 TrapDefenseEntrySideBtnItem_1 = require("./Entry/TrapDefenseEntrySideBtnItem");
 class TrapDefenseMainView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0;
         this.f$c = void 0;
@@ -31,54 +28,44 @@ class TrapDefenseMainView extends UiTickViewBase_1.UiTickViewBase
         this.S$c = void 0;
         this.M$c = () =>
         {
-
             ModelManager_1.ModelManager.TrapDefenseModel.OpenViewKeySetting()
         };
         this.E$c = () =>
         {
-
             ModelManager_1.ModelManager.TrapDefenseModel.OpenViewLimitReward()
         };
         this.I$c = () =>
         {
-
             ModelManager_1.ModelManager.TrapDefenseModel.OpenViewFixedReward()
         };
         this.T$c = () =>
         {
-
             ModelManager_1.ModelManager.TrapDefenseModel.OpenViewTalentTree()
         };
         this.b$c = () =>
         {
-
             ControllerHolder_1.ControllerHolder.TrapDefenseController.OpenOrganDevelop(!1, this)
         };
         this.AOe = () =>
         {
-
             this.Og()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.M$c]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem;
         this.Qyi.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.Qyi.SetHelpCallBack(() =>
         {
-
             var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdFixedReward();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         });
@@ -101,23 +88,19 @@ this.M$c]]
     }
     OnBeforeShow()
     {
-
         ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask();
         this.Og()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrapDefenseLevelDataListUpdate; this.AOe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrapDefenseActivityDataUpdate; this.AOe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrapDefenseRewardUpdate; this.AOe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrapDefenseLevelDataListUpdate; this.AOe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrapDefenseActivityDataUpdate; this.AOe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrapDefenseRewardUpdate; this.AOe)
     }
     OnBeforeDestroy()
     {
-
         this.v$c?.UnBindRedDot();
         this.p$c?.UnBindRedDot();
         this.y$c?.UnBindRedDot();
@@ -125,14 +108,12 @@ this.M$c]]
     }
     OnTick(e)
     {
-
         this.g$c?.RefreshUnlockTimer();
         this.GetText(4)?.SetText(ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetLimitRewardRemainTimeStr());
         this.GetItem(9)?.SetUIActive(ModelManager_1.ModelManager.TrapDefenseModel.RewardData.IsOpenLimitReward())
     }
     Og()
     {
-
         var [e, t] = ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetLimitRewardTotalProgress(), [e, t] = (this.p$c.SetProgressText(e + "/" + t); this.p$c.SetUiActive(ModelManager_1.ModelManager.TrapDefenseModel.RewardData.IsOpenLimitReward()), ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetFixedRewardTotalProgress());
         this.v$c.SetProgressText(e + "/" + t);
         this.f$c.RefreshByMode();

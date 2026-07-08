@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkillTriggerGameplayTagHandle = void 0;
@@ -11,26 +10,21 @@ SkillBehaviorCondition_1 = require("../SkillBehavior/SkillBehaviorCondition");
 SkillTriggerBase_1 = require("./SkillTriggerBase");
 class SkillTriggerGameplayTag extends SkillTriggerBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TriggerData = void 0
     }
     Constructor()
     {
-
         super.Constructor()
     }
 }
 exports.default = SkillTriggerGameplayTag;
 class SkillTriggerGameplayTagHandle extends SkillTriggerBase_1.SkillTriggerBaseHandle
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cBe = void 0;
         this.pZo = void 0;
@@ -40,55 +34,45 @@ class SkillTriggerGameplayTagHandle extends SkillTriggerBase_1.SkillTriggerBaseH
         this.Cer = [];
         this.SVs = i =>
         {
-
             var t;
             i && ([i, t] = this.yzt(0, i.TagId), i) && this.cBe.BeginSkill(t,
             {
-
                 Reason: "技能触发器GameplayEvent"
             })
         };
         this.EVs = (i, t) =>
         {
-
             t && ([t, i] = this.yzt(1, i), t) && this.cBe.BeginSkill(i,
             {
-
                 Reason: "技能触发器OwnedTagAdded"
             })
         };
         this.yVs = (i, t) =>
         {
-
             var [i, s] = this.yzt(2, i);
             i && (t ? this.cBe.BeginSkill(s,
             {
-
                 Reason: "技能触发器OwnedTagPresent"
             }) : this.cBe.EndSkill(s, "技能触发器OwnedTagPresent"))
         }
     }
     Create()
     {
-
         this.cBe = this.Entity.CheckGetComponent(44);
         this.pZo = this.Entity.CheckGetComponent(19);
-        this.Xte = this.Entity.CheckGetComponent(220)
+        this.Xte = this.Entity.CheckGetComponent(222)
     }
     Destroy()
     {
-
         this.vVs && this.vVs.EndTask();
         for (const i of this.Cer) i.EndTask()
     }
     AddSkillTrigger(t, s, e)
     {
-
         if ("None" === t.TriggerData.TriggerTag.TagName) CombatLog_1.CombatLog.Error("Skill"; this.Entity, "注册技能触发器失败，触发标签为空", ["技能Id", s], ["技能名", e.SkillName.toString()], ["触发器";
 t.GetName()]);
         else
         {
-
             var a = t.TriggerData.TriggerSource;
             l = t.TriggerData.TriggerTag.TagId;
             let i = this.MVs.get(a);
@@ -96,10 +80,8 @@ t.GetName()]);
 t.GetName()]);
             else
             {
-
                 switch (i.set(l, [s, t]), a)
                 {
-
                     case 0:
                         this.vVs || (this.vVs = this.pZo.CreateGameplayEventTask(this.SVs));
                         break;
@@ -116,12 +98,10 @@ t.GetName()])
     }
     yzt(i, t)
     {
-
         var s;
         i = this.MVs.get(i);
         return (i = i && i.get(t)) ? ([i, s] = i, SkillBehaviorCondition_1.SkillBehaviorCondition.SatisfyGroup(s.TriggerConditionGroup, s.TriggerConditionFormula,
         {
-
             Entity: this.Entity,
             SkillComponent: this.cBe,
             Skill: this.cBe.GetSkill(i)

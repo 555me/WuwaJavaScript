@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineConditionAttributeRate = void 0;
@@ -11,10 +10,8 @@ var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 const ATTRIBUTE_RATE_COE = 1e-4;
 class AiStateMachineConditionAttributeRate extends AiStateMachineCondition_1.AiStateMachineCondition
 {
-
     constructor()
     {
-
         super(...arguments);
         this.nne = 0;
         this.sne = 0;
@@ -24,7 +21,6 @@ class AiStateMachineConditionAttributeRate extends AiStateMachineCondition_1.AiS
         this.hne = -0;
         this.aie = (t, i, s) =>
         {
-
             t === this.nne ? this.ane = i : t === this.sne && (this.hne = i);
             t = this.ane / this.hne;
             this.ResultSelf = t >= this.one && t <= this.rne;
@@ -33,7 +29,6 @@ class AiStateMachineConditionAttributeRate extends AiStateMachineCondition_1.AiS
     }
     OnInit(t)
     {
-
         this.nne = t.CondAttributeRate.AttributeId;
         this.sne = t.CondAttributeRate.Denominator;
         this.one = t.CondAttributeRate.Min * ATTRIBUTE_RATE_COE;
@@ -47,26 +42,12 @@ this.sne]; this.aie, "AiConditionEvent");
     }
     OnClear()
     {
-
         this.Node.AttributeComponent?.RemoveListeners([this.nne;
 this.sne]; this.aie)
     }
     ToString(t; i = 0)
     {
-
-        super.ToString(t, i), t.Append(`属性比例 [${
-
-EAttributeId[this.nne]
-}/${
-
-EAttributeId[this.sne]
-}, ${
-
-this.one
-}, ${
-
-this.rne
-}]
+        super.ToString(t, i), t.Append(`属性比例 [${EAttributeId[this.nne]}/${EAttributeId[this.sne]}, ${this.one}, ${this.rne}]
 `)
     }
 }

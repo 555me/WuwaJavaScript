@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionParamsPreset = exports.unionToUnionParamsPreset = exports.UnionParamsPreset = void 0;
@@ -11,10 +10,8 @@ var UnionParamsPreset;
 
 function unionToUnionParamsPreset(r, e)
 {
-
     switch (UnionParamsPreset[r])
     {
-
         case "NONE":
             return;
         case "DecalParams":
@@ -28,10 +25,8 @@ function unionToUnionParamsPreset(r, e)
 
 function unionListToUnionParamsPreset(r, e, a)
 {
-
     switch (UnionParamsPreset[r])
     {
-
         case "NONE":
             return;
         case "DecalParams":
@@ -43,7 +38,6 @@ function unionListToUnionParamsPreset(r, e, a)
     }
 }! function (r)
 {
-
     r[r.NONE = 0] = "NONE";
     r[r.DecalParams = 1] = "DecalParams";
     r[r.RushWarningEffectParams = 2] = "RushWarningEffectParams"

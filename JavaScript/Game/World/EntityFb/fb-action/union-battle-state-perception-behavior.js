@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionBattleStatePerceptionBehavior = exports.unionToUnionBattleStatePerceptionBehavior = exports.UnionBattleStatePerceptionBehavior = void 0;
@@ -11,10 +10,8 @@ var UnionBattleStatePerceptionBehavior;
 
 function unionToUnionBattleStatePerceptionBehavior(t, e)
 {
-
     switch (UnionBattleStatePerceptionBehavior[t])
     {
-
         case "NONE":
             return;
         case "PerceptionNotifyGatherToEntity":
@@ -28,10 +25,8 @@ function unionToUnionBattleStatePerceptionBehavior(t, e)
 
 function unionListToUnionBattleStatePerceptionBehavior(t, e, o)
 {
-
     switch (UnionBattleStatePerceptionBehavior[t])
     {
-
         case "NONE":
             return;
         case "PerceptionNotifyGatherToEntity":
@@ -43,7 +38,6 @@ function unionListToUnionBattleStatePerceptionBehavior(t, e, o)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.PerceptionNotifyGatherToEntity = 1] = "PerceptionNotifyGatherToEntity";
     t[t.PerceptionNotifyGatherToPlayer = 2] = "PerceptionNotifyGatherToPlayer"

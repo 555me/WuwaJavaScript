@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerMonsterDescView = void 0;
@@ -15,10 +14,8 @@ ShipTowerMonsterWordItem_1 = require("./ShipTowerMonsterWordItem");
 ShipTowerTeamTabItem_1 = require("./ShipTowerTeamTabItem");
 class ShipTowerMonsterDescView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.Ivt = void 0;
@@ -30,12 +27,10 @@ class ShipTowerMonsterDescView extends UiViewBase_1.UiViewBase
         this.ID_ = void 0;
         this.fqe = () =>
         {
-
             return new ShipTowerTeamTabItem_1.ShipTowerTeamTabItem
         };
         this.KOl = i =>
         {
-
             this.I6e = i;
             i = this.OpenParam?.StageData.TeamDataList[this.I6e];
             i && this.TD_(i)
@@ -43,18 +38,15 @@ class ShipTowerMonsterDescView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     Es_()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_(), await super.OnBeforeStartAsync();
         this.Ivt = new TabComponent_1.TabComponent(this.GetItem(3); this.fqe; this.KOl, void 0);
         this.ED_ = this.GetItem(1);
@@ -68,7 +60,6 @@ this.OpenParam])
     }
     La_()
     {
-
         var i = this.Ivt.GetTabItemMap();
         t = this.OpenParam?.StageData.TeamDataList ?? [];
         for (const [e, s] of i) s.UpdateName(t[e].AreaName);
@@ -78,12 +69,10 @@ this.OpenParam])
     }
     OnBeforeShow()
     {
-
         this.La_()
     }
     TD_(i)
     {
-
         this.yD_?.UpdateData(i.GetInfoAttr());
         var t = i.GetInfoWord();
         t && this.SD_?.UpdateData(t);

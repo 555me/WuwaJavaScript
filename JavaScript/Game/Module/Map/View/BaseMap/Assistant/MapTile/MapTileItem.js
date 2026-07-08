@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapTileItem = void 0;
@@ -16,10 +15,8 @@ HD_TEXTURE_NAME = new UE.FName("HDTexture");
 HD_SCALAR_NAME = new UE.FName("UseHDPicture");
 class MapTileItem
 {
-
     constructor(e)
     {
-
         this.Param = e;
         this.IsStreaming = !0;
         this.IsVisible = !1;
@@ -29,7 +26,6 @@ class MapTileItem
         this.MUe = ResourceSystem_1.ResourceSystem.InvalidId;
         this._Tf = e =>
         {
-
             this.MUe = ResourceSystem_1.ResourceSystem.InvalidId;
             this.Y__.LoadMapTileCallBack(e)
         };
@@ -40,7 +36,6 @@ class MapTileItem
     }
     OnLoad()
     {
-
         const t = this.Y__.AssetData;
         var e = this.Y__.MapType;
         const s = this.Y__.TileX;
@@ -50,7 +45,6 @@ class MapTileItem
         const h = this.Y__.MapId;
         t && !StringUtils_1.StringUtils.IsEmpty(t.MapTilePath) ? (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.MapTilePath, UE.Texture; this._Tf, 102, "Ui.MapUi"), Info_1.Info.IsPcOrGamepadPlatform() && !StringUtils_1.StringUtils.IsEmpty(t.HdMapTilePath) && 2 === e && (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.HdMapTilePath, UE.Texture; e =>
         {
-
             void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->loadHdCallback 高清切块贴图为空", ["MapId", h], ["TileX", s], ["TileY", i], ["assetData", t]);
             o.SetCustomMaterialScalarParameter(HD_SCALAR_NAME, 1);
             o.SetCustomMaterialTextureParameter(HD_TEXTURE_NAME, e)
@@ -58,7 +52,6 @@ class MapTileItem
     }
     OnUnload()
     {
-
         var e = this.Y__.MapTile;
         t = this.Y__.FogDefaultColor;
         e.SetTexture(void 0);
@@ -66,17 +59,14 @@ class MapTileItem
     }
     GetPreloadThreshold()
     {
-
         return this.X__
     }
     GetUiPosition()
     {
-
         return this.z__
     }
     ReleaseLoadHandle()
     {
-
         this.MUe !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MUe); this.MUe = ResourceSystem_1.ResourceSystem.InvalidId)
     }
 }

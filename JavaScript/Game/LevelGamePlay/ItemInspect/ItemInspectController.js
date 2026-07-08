@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemInspectController = void 0;
@@ -33,54 +32,44 @@ ITEM_ROTATION_TOLERANCE = .1;
 FOCUS_ROTATION_TOLERANCE = .1;
 class ItemInspectController extends ControllerBase_1.ControllerBase
 {
-
     static BindItemInspectActor(e)
     {
-
         e.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "绑定物品检视Actor", ["Actor";
 e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static TriggerRangeDebug()
     {
-
         ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug = !ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug
     }
     static OpenItemInspect(t, e, a)
     {
-
         var r = t.RangeCheckConfig;
         o = r.CenterOffset;
         n = Global_1.Global.CharacterCameraManager;
         M = Vector_1.Vector.Create(n.D_GetCameraLocation());
         o = (M.X += o.X ?? 0, M.Y += o.Y ?? 0, M.Z += o.Z ?? 0, ItemInspectRangeChecker_1.ItemInspectRangeChecker.Create(r.Type,
         {
-
             Height: r.Height,
             Radius: r.Radius
         }, M; n.GetCameraRotation()));
         r = (0, ItemInspectPointManagerCreator_1.createPointManager)(t.InteractPointsConfig);
         o && r ? ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor?.IsValid() ? ((M = UE.NewObject(UE.TraceLineElement.StaticClass())).WorldContextObject = GlobalData_1.GlobalData.World; M.bIsSingle = !0, M.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic); n = t.TextUiConfig, ModelManager_1.ModelManager.ItemInspectModel.InitData(n.Type, t.RotateSpeed, o, r, t.ItemInteractFinishEffect, M, a), (o = ModelManager_1.ModelManager.ItemInspectModel.GetViewName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视玩法开始"), ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence("ItemInspect"), e?.(o), UiManager_1.UiManager.OpenViewByPlot(o, n, () =>
         {
-
             ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor && ModelManager_1.ModelManager.ItemInspectModel.OpenViewReady()
         }); this.u0d(() =>
         {
-
             var e, a;
             r = ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor;
             r?.IsValid() && (e = r.D_K2_GetActorLocation(); a = 0; a = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(t.PrefabPath, 0, e, r.K2_GetActorRotation(), () =>
             {
-
                 this.EId(!0), ModelManager_1.ModelManager.ItemInspectModel.LoadPrefabReady(), TimerSystem_1.TimerSystem.Next(() =>
                 {
-
                     var e = ModelManager_1.ModelManager.ItemInspectModel.CurItemId;
                     e = (this.sQu(e), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(e));
                     e?.IsValid() && ModelManager_1.ModelManager.ItemInspectModel.TargetQuat.FromUeQuat(e.K2_GetActorQuaternion())
                 })
             }, !0, !1); ModelManager_1.ModelManager.ItemInspectModel.CurItemId = a ?? 0, (r = Transform_1.Transform.Create()).SetLocation(e), (a = ActorSystem_1.ActorSystem.Get(UE.StaticMeshActor.StaticClass(), r.ToUeTransform())).SetActorHiddenInGame(!0); ModelManager_1.ModelManager.ItemInspectModel.DarkStageActor = a, GlobalData_1.GlobalData.IsPlayInEditor && a.SetActorLabel("ItemInspectDarkStage"); this.i0d().finally(() =>
             {
-
                 var e = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageAlpha();
                 a = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageBlendTime();
                 this.r0d(0, e, a)
@@ -89,13 +78,11 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static FinishItemInspect(a)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视玩法结束");
         var e = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageAlpha();
         r = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageBlendTime();
         this.r0d(e, 0, r, () =>
         {
-
             var e = ModelManager_1.ModelManager.ItemInspectModel.CurItemId;
             SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(e, !1, !0, void 0, "FinishItemInspect"), SceneInteractionManager_1.SceneInteractionManager.Get().DestroySceneInteraction(e);
             this.EId(!1), ModelManager_1.ModelManager.ItemInspectModel.GetFinishCallback()?.(a), ModelManager_1.ModelManager.ItemInspectModel.ClearData(), ControllerHolder_1.ControllerHolder.SequenceController.ResumeSequence("ItemInspect")
@@ -103,7 +90,6 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static InterruptItemInspect()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视玩法中断");
         var e = ModelManager_1.ModelManager.ItemInspectModel.GetViewName();
         e = (e && UiManager_1.UiManager.IsViewOpen(e) && UiManager_1.UiManager.CloseView(e), ModelManager_1.ModelManager.ItemInspectModel.CurItemId);
@@ -112,18 +98,15 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static EId(a)
     {
-
         var e = ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor;
         if (e?.IsValid())
         {
-
             e.SetActorHiddenInGame(a);
             var r = (0, puerts_1.$ref)(void 0);
             t = (e.GetAttachedActorDescendants(r, !0), (0, puerts_1.$unref)(r));
             o = t.Num();
             for (let e = 0; e < o; e++)
             {
-
                 var n = t.Get(e);
                 n.IsValid() && n.SetActorHiddenInGame(a)
             }
@@ -131,41 +114,32 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static u0d(a)
     {
-
         ModelManager_1.ModelManager.ItemInspectModel.IsInitGlobalConfig() ? a() : ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_ItemInspectGlobalConfig_C", () =>
         {
-
             ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Data/Level/ItemInspect/DA_ItemInspectGlobalConfig.DA_ItemInspectGlobalConfig", UE.BP_ItemInspectGlobalConfig_C; e =>
             {
-
                 e?.IsValid() && (ModelManager_1.ModelManager.ItemInspectModel.InitGlobalConfig(e), a())
             })
         })
     }
     static async i0d()
     {
-
         var e = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageMeshPath();
         if ("" !== e)
         {
-
             const r = new CustomPromise_1.CustomPromise;
             if (ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.StaticMesh; e =>
                 {
-
                     var a;
                     e?.IsValid() && (a = ModelManager_1.ModelManager.ItemInspectModel.DarkStageActor)?.IsValid() ? (a.StaticMeshComponent.SetMobility(2), a.StaticMeshComponent.SetStaticMesh(e), a.StaticMeshComponent.SetEnableGravity(!1); r.SetResult(!0)) : r.SetResult(!1)
                 }), await r.Promise)
             {
-
                 e = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageMaterialPath();
                 if ("" !== e)
                 {
-
                     const t = new CustomPromise_1.CustomPromise;
                     ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInstance; e =>
                     {
-
                         var a, r;
                         e?.IsValid() && (a = ModelManager_1.ModelManager.ItemInspectModel.DarkStageActor)?.IsValid() && (e = a.StaticMeshComponent.CreateDynamicMaterialInstance(0, e))?.IsValid() && (ModelManager_1.ModelManager.ItemInspectModel.DarkStageMaterial = e; r = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageScreenDepth(); e.SetScalarParameterValue(new UE.FName("ScreenDepth"), r); e.SetScalarParameterValue(new UE.FName("Base_Alpha_Multiply"), 0); a.SetActorHiddenInGame(!1));
                         t.SetResult()
@@ -176,18 +150,15 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static r0d(o, n, M, _)
     {
-
         ModelManager_1.ModelManager.ItemInspectModel.DarkStageBlendTimer && (ModelManager_1.ModelManager.ItemInspectModel.DarkStageBlendTimer.Remove(); ModelManager_1.ModelManager.ItemInspectModel.DarkStageBlendTimer = void 0);
         const l = new UE.FName("Base_Alpha_Multiply");
         var e;
         if (M <= 0)(e = ModelManager_1.ModelManager.ItemInspectModel.DarkStageMaterial)?.IsValid() && e.SetScalarParameterValue(l, n), _?.();
         else
         {
-
             let t = 0;
             ModelManager_1.ModelManager.ItemInspectModel.DarkStageBlendTimer = TimerSystem_1.TimerSystem.Forever(e =>
             {
-
                 var a;
                 r = ModelManager_1.ModelManager.ItemInspectModel.DarkStageMaterial;
                 (!r?.IsValid() || (e = (t += e) / M; a = MathUtils_1.MathUtils.Lerp(o, n, MathUtils_1.MathUtils.Clamp(e, 0, 1)); r.SetScalarParameterValue(l, a), 1 <= e)) && (ModelManager_1.ModelManager.ItemInspectModel.DarkStageBlendTimer?.Remove(); ModelManager_1.ModelManager.ItemInspectModel.DarkStageBlendTimer = void 0, _?.())
@@ -196,14 +167,12 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static InteractPoint(e, a)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视，执行交互效果开始");
         this.hzu();
         this.ResetRotateInput();
         const r = ModelManager_1.ModelManager.ItemInspectModel.GetPointManager();
         var t = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视，执行交互效果结束"), r.CheckPoint(e), a()
         };
         o = r.GetPoint(e);
@@ -212,40 +181,33 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static ReceiveRotateInput(e; a = !1)
     {
-
         ModelManager_1.ModelManager.ItemInspectModel.InputDirect.DeepCopy(e), ModelManager_1.ModelManager.ItemInspectModel.InputDirect.MultiplyEqual(a ? ModelManager_1.ModelManager.ItemInspectModel.GetGamePadSensitivity() : ModelManager_1.ModelManager.ItemInspectModel.GetDragSensitivity())
     }
     static ResetRotateInput()
     {
-
         ModelManager_1.ModelManager.ItemInspectModel.InputDirect.Reset()
     }
     static ResetItemRotation(e)
     {
-
         ModelManager_1.ModelManager.ItemInspectModel.ResettingItem = !0;
         ModelManager_1.ModelManager.ItemInspectModel.OnResetItemRotationFinish = e
     }
     static PlayFinishEffect(e)
     {
-
         var a = ModelManager_1.ModelManager.ItemInspectModel.GetFinishEffect();
         a ? ModelManager_1.ModelManager.ItemInspectModel.GetEffectCenter().ExecuteEffects(a.EffectList, !1, a.ProtectTime ?? 0, e) : e?.()
     }
     static UpdateItemInspect(e)
     {
-
         var a;
         !ModelManager_1.ModelManager.ItemInspectModel.IsInspectReady() || (a = ModelManager_1.ModelManager.ItemInspectModel.CurItemId) <= 0 || (GlobalData_1.GlobalData.IsPlayInEditor && ModelManager_1.ModelManager.ItemInspectModel.OpenRangeDebug && this.RSd(), ModelManager_1.ModelManager.ItemInspectModel.FocusRotating ? (this.XEC(a, e); this.sQu(a)) : ModelManager_1.ModelManager.ItemInspectModel.ResettingItem ? (this.JWc(a, e); this.sQu(a)) : this.aQu(a, e) && this.sQu(a))
     }
     static RSd()
     {
-
         ModelManager_1.ModelManager.ItemInspectModel.GetRangeChecker()?.DebugDraw()
     }
     static aQu(e, r)
     {
-
         e = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(e);
         if (!e?.IsValid()) return !1;
         var r = r * MathUtils_1.MathUtils.MillisecondToSecond;
@@ -256,7 +218,6 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
         M = ModelManager_1.ModelManager.ItemInspectModel.TempQuat;
         if (!o.IsNearlyZero())
         {
-
             var _ = ModelManager_1.ModelManager.ItemInspectModel.TempVector;
             l = Global_1.Global.CharacterCameraManager;
             let e = r * o.X;
@@ -269,7 +230,6 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static JWc(e, a)
     {
-
         var r, t;
         e = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(e);
         o = ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor;
@@ -277,10 +237,8 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static ExecuteFocusRotation(e, a, r)
     {
-
         if (e)
         {
-
             const t = ModelManager_1.ModelManager.ItemInspectModel.TempRotator2;
             t.Set(e.Y ?? 0, e.Z ?? 0, e.X ?? 0), t.Quaternion(ModelManager_1.ModelManager.ItemInspectModel.FocusTargetQuat);
             ModelManager_1.ModelManager.ItemInspectModel.FocusRotationElapsedTime = 0;
@@ -288,7 +246,6 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
             ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeedCurve = void 0;
             ModelManager_1.ModelManager.ItemInspectModel.OnFocusRotationFinish = r, a ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，加载聚焦旋转速度曲线", ["曲线路径", a]), ResourceSystem_1.ResourceSystem.LoadAsync(a, UE.CurveFloat; e =>
             {
-
                 e?.IsValid() ? (ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeedCurve = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，速度曲线加载成功，开始聚焦旋转", ["目标角度", t.ToString()])) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，速度曲线加载失败，使用默认速度");
                 ModelManager_1.ModelManager.ItemInspectModel.FocusRotating = !0
             })) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，开始聚焦旋转（使用默认速度）", ["目标角度", t.ToString()]); ModelManager_1.ModelManager.ItemInspectModel.FocusRotating = !0)
@@ -297,11 +254,9 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static XEC(a, r)
     {
-
         a = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(a);
         if (a?.IsValid())
         {
-
             var t = ModelManager_1.ModelManager.ItemInspectModel.TempRotator;
             o = (t.FromUeRotator(a.K2_GetActorRotation()), ModelManager_1.ModelManager.ItemInspectModel.TempRotator2);
             if (ModelManager_1.ModelManager.ItemInspectModel.FocusTargetQuat.Rotator(o), t.Equals(o, FOCUS_ROTATION_TOLERANCE)) ModelManager_1.ModelManager.ItemInspectModel.FocusTargetQuat.Rotator(o), a.K2_SetActorRotation(o.ToUeRotator(), !1);
@@ -312,7 +267,6 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
             ModelManager_1.ModelManager.ItemInspectModel.OnFocusRotationFinish = void 0, n?.();
             else
             {
-
                 var n = r * MathUtils_1.MathUtils.MillisecondToSecond;
                 ModelManager_1.ModelManager.ItemInspectModel.FocusRotationElapsedTime += n;
                 let e = ModelManager_1.ModelManager.ItemInspectModel.FocusRotationSpeed;
@@ -326,11 +280,9 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static sQu(a)
     {
-
         var r = SceneInteractionManager_1.SceneInteractionManager.Get().GetPartCollisionActorsNum(a) ?? 0;
         if (!(r <= 0))
         {
-
             this.hzu();
             var t = ModelManager_1.ModelManager.ItemInspectModel.VisiblePoints;
             o = ModelManager_1.ModelManager.ItemInspectModel.VisiblePointsPool;
@@ -340,29 +292,23 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
             l = ModelManager_1.ModelManager.ItemInspectModel.GetLineElement();
             for (let e = 0; e < r; e++)
             {
-
                 var i = SceneInteractionManager_1.SceneInteractionManager.Get().GetPartCollisionActor(a, e);
                 if (i?.IsValid())
                 {
-
                     var g = SceneInteractionManager_1.SceneInteractionManager.Get().GetPartCollisionActorTag(a, i);
                     if (g)
                     {
-
                         var g = g.TagId;
                         s = n.GetPoint(g);
                         if (s?.IsActive)
                         {
-
                             i = i.D_K2_GetActorLocation();
                             if (M.IsPointInside(i))
                             {
-
                                 if (!s.CancelTrace && l)
                                     if (TraceElementCommon_1.TraceElementCommon.SetStartLocation(l, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(l, _), TraceElementCommon_1.TraceElementCommon.LineTrace(l, PROFILE_KEY) && l.HitResult?.bBlockingHit) continue;
                                 let e = o.pop();
                                 e ? (e.TagId = g, e.Location.FromUeVector(i); e.IsChecked = s.IsChecked) : e = {
-
                                     TagId: g,
                                     Location: Vector_1.Vector.Create(i),
                                     IsChecked: s.IsChecked
@@ -376,13 +322,11 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static hzu()
     {
-
         var a = ModelManager_1.ModelManager.ItemInspectModel.VisiblePoints;
         r = ModelManager_1.ModelManager.ItemInspectModel.VisiblePointsPool;
         t = a.length;
         for (let e = 0; e < t; e++)
         {
-
             var o = a.pop();
             o && r.push(o)
         }

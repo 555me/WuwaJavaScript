@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionSetPlayerPos = void 0;
@@ -13,18 +12,14 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 FlowActionServerAction_1 = require("./FlowActionServerAction");
 class FlowActionSetPlayerPos extends FlowActionServerAction_1.FlowActionServerAction
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ilt = e =>
         {
-
             e = LevelGeneralContextUtil_1.LevelGeneralContextUtil.CreateByServerContext(e?.GameCtx);
             !e || 15 !== e.Type || e.FlowActionId !== this.Context.CurActionId && e.FlowActionId !== this.Context.CurSubActionId || (ModelManager_1.ModelManager.PlotModel.SetTemplatePlayerTransform(
             {
-
                 X: Global_1.Global.BaseCharacter.CharacterActorComponent?.ActorLocationProxy.X,
                 Y: Global_1.Global.BaseCharacter.CharacterActorComponent?.ActorLocationProxy.Y,
                 Z: Global_1.Global.BaseCharacter.CharacterActorComponent?.ActorLocationProxy.Z,
@@ -36,17 +31,14 @@ class FlowActionSetPlayerPos extends FlowActionServerAction_1.FlowActionServerAc
     }
     OnExecute()
     {
-
         this.RequestServerAction(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt)
     }
     OnBackgroundExecute()
     {
-
         ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() ? this.FinishExecute(!0) : this.OnExecute()
     }
     OnInterruptExecute()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportComplete; this.Ilt) && this.Ilt()
     }
 }

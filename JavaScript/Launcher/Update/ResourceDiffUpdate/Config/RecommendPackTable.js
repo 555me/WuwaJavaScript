@@ -1,32 +1,26 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RecommendPackRow = exports.RecommendPackTable = void 0;
 const LauncherTable_1 = require("../../../Define/SimpleTabel/LauncherTable");
 class RecommendPackTable extends LauncherTable_1.TableReader
 {
-
     GetTableName()
     {
-
         return "RecommendPack"
     }
     GetDbFile()
     {
-
         return "db_download.db"
     }
     GetIdString()
     {
-
         return "Id"
     }
     Parse(e)
     {
-
         var a = new RecommendPackRow;
         r = e.readInt32(e.position()) + e.position();
         t = e.__offset(r, 4);
@@ -40,10 +34,8 @@ class RecommendPackTable extends LauncherTable_1.TableReader
 exports.RecommendPackTable = RecommendPackTable;
 class RecommendPackRow extends LauncherTable_1.TableBaseRow
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Id = 0;
         this.FinishQuest = [];
@@ -53,7 +45,6 @@ class RecommendPackRow extends LauncherTable_1.TableBaseRow
     }
     GetId()
     {
-
         return this.Id
     }
 }

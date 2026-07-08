@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TermExplanationView = void 0;
@@ -18,29 +17,24 @@ GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 TermExplanationDefine_1 = require("../TermExplanationDefine");
 class TermExplanationView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xqe = void 0;
         this.kQ_ = !1;
         this.jr1 = () => new ExplanationItem;
         this.pFe = () =>
         {
-
             this.kQ_ || (this.kQ_ = !0; this.CloseMe())
         };
         this.x41 = () =>
         {
-
             var e = this.GetScrollViewWithScrollbar(2);
             e.ContentUIItem.SetBubbleUpToParent(!1);
             e.SetRayCastTargetForScrollView(!1)
         };
         this.Eji = () =>
         {
-
             var e = this.OpenParam;
             e = e.HyperLinkList.indexOf(e.FocusedHyperLink);
             e = (this.xqe.SelectGridProxy(e); this.GetScrollViewWithScrollbar(2));
@@ -50,7 +44,6 @@ class TermExplanationView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIVerticalLayout], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.pFe], [6;
@@ -58,7 +51,6 @@ this.pFe]]
     }
     async OnBeforeStartAsync()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationViewBeforeStart; this.GetViewId());
         var e = this.GetScrollViewWithScrollbar(2);
         e = (this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(e; this.jr1); this.OpenParam);
@@ -66,12 +58,10 @@ this.pFe]]
     }
     OnBeforeShow()
     {
-
         this.x41()
     }
     OnAfterShow()
     {
-
         var e;
         t = this.OpenParam;
         i = this.GetScrollViewWithScrollbar(2);
@@ -79,62 +69,46 @@ this.pFe]]
     }
     OnBeforeDestroy()
     {
-
         var e = this.GetScrollViewWithScrollbar(2);
         e && e.Tweener?.OnCompleteCallBack.Unbind()
     }
     OnAfterDestroy()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationViewClosed)
     }
     GetTipItem()
     {
-
         return this.GetItem(7)
     }
 }
 exports.TermExplanationView = TermExplanationView;
 class ExplanationItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SPe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     OnSelected(e)
     {
-
         this.SPe.PlayLevelSequenceByName("SelectIn")
     }
     Refresh(e, t, i)
     {
-
         var r, s;
         e = Number(e);
-        e && !isNaN(e) && (r = TermConfigById_1.configTermConfigById.GetConfig(e)) && (r = 0 === r.Placeholder.length ? [] : r.Placeholder; s = `Term${
-
-e
-}_` + TermExplanationDefine_1.TERM_TEXT_ID_SUFFIX_TITLE; e = `Term${
-
-e
-}_` + TermExplanationDefine_1.TERM_TEXT_ID_SUFFIX_DESC, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s, ...r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...r), t ? this.SPe.PlayLevelSequenceByName("SelectIn") : this.SPe.PlayLevelSequenceByName("SelectOut"))
+        e && !isNaN(e) && (r = TermConfigById_1.configTermConfigById.GetConfig(e)) && (r = 0 === r.Placeholder.length ? [] : r.Placeholder; s = `Term${e}_` + TermExplanationDefine_1.TERM_TEXT_ID_SUFFIX_TITLE; e = `Term${e}_` + TermExplanationDefine_1.TERM_TEXT_ID_SUFFIX_DESC, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s, ...r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...r), t ? this.SPe.PlayLevelSequenceByName("SelectIn") : this.SPe.PlayLevelSequenceByName("SelectOut"))
     }
     Clear()
     {
-
         this.SPe.StopCurrentSequence();
         this.SPe.PlayLevelSequenceByName("SelectOut")
     }

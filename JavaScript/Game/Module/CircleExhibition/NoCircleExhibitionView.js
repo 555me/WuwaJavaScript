@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NoCircleExhibitionView = void 0;
@@ -12,15 +11,12 @@ AutoAttachExhibitionView_1 = require("./AutoAttachExhibitionView");
 FLOATDURABLENUM = .01;
 class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibitionView
 {
-
     CreateItems(t, i, e, s, h)
     {
-
         this.CurrentDirection = h || 0, super.CreateItems(t, i, e, s, h)
     }
     ReloadView(t, i)
     {
-
         var e;
         s = (this.DataLength = t) > this.ShowItemNum ? this.ShowItemNum + 1 : t;
         for (let t = 0; t < this.Items.length; t++) this.Items[t].SetActive(!1);
@@ -33,17 +29,14 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     MoveItems(t)
     {
-
         if (0 === t) this.Qyt();
         else
         {
-
             var i = this.ReCalculateOffset(t);
             if (0 === Math.abs(i) && this.VelocityMoveState) this.CurrentVelocity = 0;
             else if (this.Xyt(i))
                 for (let t = 0; t < this.Items.length; t++)
                 {
-
                     var e = this.Items[t];
                     s = (e.MoveItem(i), 0 <= e.ShowItemIndex && e.ShowItemIndex < this.DataLength);
                     e.SetActive(s);
@@ -53,11 +46,9 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     Qyt()
     {
-
         if (!this.CurrentSelectState)
             for (let t = 0; t < this.Items.length; t++)
             {
-
                 var i = this.Items[t];
                 e = 0 <= i.ShowItemIndex && i.ShowItemIndex < this.DataLength;
                 i.ShowItemIndex === this.CurrentShowItemIndex && !i.GetSelectState() && e && (i.Select(); this.CurrentSelectState = !0)
@@ -65,12 +56,10 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     ReCalculateOffset(t)
     {
-
         return this.VKe(t)
     }
     VKe(t)
     {
-
         let i = 0 < t ? 0 : this.DataLength - 1;
         0 !== this.CurrentDirection && (i = 0 < t ? this.DataLength - 1 : 0);
         var e = this.GetShowIndexItem(i);
@@ -79,7 +68,6 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
         h = (0 !== this.CurrentDirection && (s = e.GetItemPositionY()), (s = -FLOATDURABLENUM < s && s < FLOATDURABLENUM ? 0 : s) + t);
         if (0 !== this.CurrentDirection && (h = s - t), 0 < t)
         {
-
             if (h < 0) return t
         }
         else if (0 < h) return t;
@@ -87,7 +75,6 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     KKe(t, i)
     {
-
         let e = 0;
         s = 0;
         0 < t ? i < 0 && (s = 0 - i) : 0 < i && (s = 0 - i);
@@ -99,24 +86,20 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     QKe(t, i)
     {
-
         if (this.BoundDistance <= 0) return 0;
         let e = 1;
         return e = 1 < (e = 0 < t && 0 <= i || t < 0 && i <= 0 ? Math.abs(i) / this.BoundDistance : e) ? 1 : e, MathUtils_1.MathUtils.Lerp(1, 0, e)
     }
     FindAutoAttachItem()
     {
-
         return this.kKe()
     }
     kKe()
     {
-
         let e = void 0;
         s = 1e7;
         for (let i = 0; i < this.Items.length; i++)
         {
-
             let t = 0;
             t = 0 === this.CurrentDirection ? Math.abs(this.Items[i].GetItemPositionX()) : Math.abs(this.Items[i].GetItemPositionY());
             var h = 0 <= this.Items[i].ShowItemIndex && this.Items[i].ShowItemIndex < this.DataLength;
@@ -126,7 +109,6 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     AttachItem(t)
     {
-
         let i = 0;
         var e = this.FindNearestMiddleItem().ShowItemIndex;
         return i = 0 < t ? e + t < this.DataLength ? e + t : this.DataLength - 1 : 0 < e + t ? e + t : 0;
@@ -134,22 +116,18 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     Xyt(t)
     {
-
         return 0 === this.CurrentDirection ? this.$yt(t) : this.Yyt(t)
     }
     $yt(i)
     {
-
         let e = void 0;
         for (let t = 0; t < this.Items.length - 1; t++)
             if (0 === this.Items[t].ShowItemIndex)
             {
-
                 e = this.Items[t];
                 break
             } if (e && 0 < i)
         {
-
             var t = e.GetItemPositionX() + i;
             if ((this.ItemSizeX + this.Gap) * Math.ceil((this.ShowItemNum + 1) / 2) < t) return !1
         }
@@ -161,7 +139,6 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     }
     Yyt(t)
     {
-
         return !0
     }
 }

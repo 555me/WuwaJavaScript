@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, o)
 {
-
     var i;
     s = arguments.length;
     r = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiDangoCollisionComponent = void 0;
@@ -25,37 +23,30 @@ UiModelComponentBase_1 = require("../UiModelComponentBase");
 DANGO_COLLISION_SIZE = 35;
 let UiDangoCollisionComponent = class UiDangoCollisionComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.UiModelActorComponent = void 0;
         this.CollisionComponent = void 0;
         this.Fwr = () =>
         {
-
             this.SDc()
         }
     }
     OnInit()
     {
-
         this.UiModelActorComponent = this.Owner.CheckGetComponent(1)
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Fwr)
     }
     OnEnd()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Fwr)
     }
     SDc()
     {
-
         this.CollisionComponent = this.UiModelActorComponent.Actor.AddComponentByClass(ue_1.BoxComponent.StaticClass(), !0; this.UiModelActorComponent.Actor.GetTransform(), !1);
         this.CollisionComponent.SetTickableWhenPaused(!0);
         var e = DANGO_COLLISION_SIZE;
@@ -68,6 +59,6 @@ let UiDangoCollisionComponent = class UiDangoCollisionComponent extends UiModelC
         this.CollisionComponent.SetCollisionResponseToAllChannels(2), Info_1.Info.IsPlayInEditor && ue_1.LGUIBPLibrary.AddInstanceComponent(this.UiModelActorComponent.Actor; this.CollisionComponent)
     }
 };
-UiDangoCollisionComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(32)], UiDangoCollisionComponent);
+UiDangoCollisionComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(33)], UiDangoCollisionComponent);
 exports.UiDangoCollisionComponent = UiDangoCollisionComponent;
 //# sourceMappingURL=UiDangoCollisionComponent.js.map

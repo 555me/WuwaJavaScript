@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefensePlayerModel = void 0;
@@ -10,10 +9,8 @@ KscEnv_1 = require("../../KscEnv");
 KscLog_1 = require("../../KscLog");
 class TowerDefensePlayerModel
 {
-
     constructor()
     {
-
         this.TowerDefenseWorldDone = !1;
         this.HasInitKSCEntity = !1;
         this.PendingRoleHandle = void 0;
@@ -40,10 +37,8 @@ class TowerDefensePlayerModel
     }
     get PossessedFollowerKscEntity()
     {
-
         if (this.PossessedFollowerHandle?.Valid)
         {
-
             var s = this.PossessedFollowerHandle.KscEntity;
             if (s) return s;
             KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物类型异常", ["possessed follower", s])
@@ -53,11 +48,9 @@ this.PossessedPlayerHandle?.KscEntity])
     }
     get PossessedFollowerEntity()
     {
-
         var s = this.PossessedFollowerHandle?.CreatureDataId;
         if (s)
         {
-
             var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(s);
             if (i) return i.Entity
         }
@@ -65,18 +58,15 @@ this.PossessedPlayerHandle?.KscEntity])
     }
     get PossessedFollowerEnabled()
     {
-
         var s = this.PossessedFollowerEntity;
         return !!s && !s.HasDisableKey(2)
     }
     get PossessedFollowerActor()
     {
-
         return (this.PossessedFollowerEntity?.GetComponent(3))?.Actor
     }
     OnStop()
     {
-
         return this.PendingRoleHandle = void 0;
         this.PossessedPlayerHandle = void 0;
         this.PendingFollowerCreatureId = void 0;

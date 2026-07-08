@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerModeDetailView = void 0;
@@ -27,10 +26,8 @@ WheelTowerTitleItem_1 = require("../Component/WheelTowerTitleItem");
 NORMAL_MODE_TEAM_MAX_NUM = 3;
 class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.BossScrollView = void 0;
@@ -39,72 +36,59 @@ class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase
         this.BossHandBookButtonItem = void 0;
         this.gXg = (e, t) =>
         {
-
             this.BossScrollView?.SelectGridProxy(e)
         };
         this.CXg = e =>
         {
-
             this.PlayOrReplaySequence("Switch");
             this.rLn(e)
         };
         this.AMo = () =>
         {
-
             ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !UiManager_1.UiManager.IsViewHide("WheelTowerMainView") ? UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, "WheelTowerMainView") : this.CloseMe()
         };
         this.yjt = () =>
         {
-
             0 === ModelManager_1.ModelManager.WheelTowerModel.GetTotalScore() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelTower_NoRecord") : UiManager_1.UiManager.OpenView("WheelTowerRecordView")
         };
         this.pXg = () =>
         {
-
             UiManager_1.UiManager.OpenView("WheelTowerScoreLevelRuleView")
         };
         this.vXg = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.WheelTowerModel.HasChallengeAnyRound() && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(409)).FunctionMap.set(2, () =>
             {
-
                 var e = ModelManager_1.ModelManager.WheelTowerModel.GetCurrentLevelRecord();
                 ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestResetLevelRecord(e.gG_).then(() =>
                 {
-
                     this.uof()
                 })
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         };
         this.xMo = () =>
         {
-
             var e = ModelManager_1.ModelManager.WheelTowerModel;
             e.IsRoundChallenged(e.SelectedRound) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(458)).FunctionMap.set(2, () =>
             {
-
                 UiManager_1.UiManager.OpenView("WheelTowerPrepareView")
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : UiManager_1.UiManager.OpenView("WheelTowerPrepareView")
         };
         this.oof = () =>
         {
-
             var e = new WheelTowerSmallBossItem_1.WheelTowerSmallBossItem;
             return e.IsSmall = !0;
             e.SetClickCallback(this.gXg), e
         };
         this.Grf = () =>
         {
-
             var e = new WheelTowerNewTeamItem_1.WheelTowerNewTeamItem;
             return e.OnToggleCallback = this.CXg, e
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIText], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIScrollViewWithScrollbarComponent], [10, UE.UIButtonComponent], [11, UE.UIScrollViewWithScrollbarComponent], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIButtonComponent], [16, UE.UIItem], [17, UE.UITexture], [18, UE.UITexture], [19, UE.UITexture], [20, UE.UITexture], [21, UE.UITexture], [22, UE.UITexture], [23, UE.UIButtonComponent], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UISprite], [27, UE.UISprite], [28, UE.UITexture]];
         this.BtnBindInfo = [[10;
 this.yjt], [5;
@@ -113,7 +97,6 @@ this.vXg]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
         this.BossScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(9); this.oof);
@@ -128,13 +111,11 @@ this.vXg]]
     }
     OnBeforeShow()
     {
-
         this.BossHandBookButtonItem?.RefreshRedDot();
         this.uof(), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "WheelTowerModeDetailEndless")
     }
     yXg()
     {
-
         var e = [...ModelManager_1.ModelManager.WheelTowerModel.GetCurrentLevelRecord().Qif];
         if (ModelManager_1.ModelManager.WheelTowerModel.EndlessMode) e.push(void 0);
         else
@@ -143,7 +124,6 @@ this.vXg]]
     }
     uof()
     {
-
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetMaxChallengeRound();
         t = this.OpenParam;
         let i = e;
@@ -152,11 +132,9 @@ this.vXg]]
     }
     rLn(t; e = !0)
     {
-
         var i, r;
         !e && t === ModelManager_1.ModelManager.WheelTowerModel.SelectedRound || ((r = ModelManager_1.ModelManager.WheelTowerModel).UpdateSelectRound(t, e); e = this.yXg(); this.TeamScrollView?.SelectGridProxy(-1); this.TeamScrollView?.RefreshByData(e, () =>
         {
-
             this.TeamScrollView?.SelectGridProxy(t);
             var e = this.TeamScrollView.GetItemByIndex(t);
             this.TeamScrollView?.LateScrollTo(e)
@@ -164,7 +142,6 @@ this.vXg]]
     }
     qSC(e)
     {
-
         var t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(e);
         t = (this.SetTextureByPath(t.Icon; this.GetTexture(2)); this.GetTexture(17)?.SetColor(UE.Color.FromHex(t.GridColor)); this.GetTexture(18)?.SetColor(UE.Color.FromHex(t.CircleColor)); this.GetTexture(19)?.SetColor(UE.Color.FromHex(t.CircleColor)); this.GetTexture(20)?.SetColor(UE.Color.FromHex(t.BgColor)); this.GetTexture(21)?.SetColor(UE.Color.FromHex(t.BgLightColor)); 7 === e);
         this.GetTexture(21)?.SetUIActive(!t);
@@ -172,7 +149,6 @@ this.vXg]]
     }
     cof(e)
     {
-
         const t = ModelManager_1.ModelManager.WheelTowerModel.GetRoundBossInfo(e);
         var i, [r, o] = ModelManager_1.ModelManager.WheelTowerModel.GetBossProgress(e);
         ModelManager_1.ModelManager.WheelTowerModel.EndlessMode ? (i = ModelManager_1.ModelManager.WheelTowerModel.GetBossInfoByRound(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "WheelTower_Endless_CurProgress", i.UJ_, r, o)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "WheelTower_BossProgress_Normal", r, o);
@@ -180,11 +156,9 @@ this.vXg]]
         a = [];
         t.forEach((e, t) =>
         {
-
             t = s[t];
             a.push(
             {
-
                 BossInfo: e,
                 StartPercent: t.HpPercentage
             })
@@ -194,14 +168,12 @@ this.vXg]]
         this.BossScrollView?.SelectGridProxy(-1);
         this.BossScrollView?.RefreshByData(a, () =>
         {
-
             this.BossScrollView?.SelectGridProxy(n);
             this.BossHandBookButtonItem?.SetJumpInfo(t[n].WaveConfigId, ModelManager_1.ModelManager.WheelTowerModel.SelectedRound, ModelManager_1.ModelManager.WheelTowerModel.EndlessMode)
         })
     }
     ZGe(e)
     {
-
         var t = ModelManager_1.ModelManager.WheelTowerModel.HasChallengeAnyRound();
         t = (this.GetButton(15)?.RootUIComp.SetUIActive(t), ModelManager_1.ModelManager.WheelTowerModel.IsRoundChallenged(e));
         e = (this.wH1?.SetLocalTextNew(t ? "WheelTower_RoundSelect_Retry" : "WheelTower_RoundSelect_Start"), ModelManager_1.ModelManager.WheelTowerModel.IsTeamRoundCanChallenge(e));
@@ -210,10 +182,8 @@ this.vXg]]
     }
     _rm()
     {
-
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {
-
             ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         })
     }

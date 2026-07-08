@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, i)
 {
-
     var n;
     r = arguments.length;
     a = r < 3 ? o : null === i ? i = Object.getOwnPropertyDescriptor(o, t) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiRoleLoadComponent = void 0;
@@ -23,49 +21,40 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelLoadComponent_1 = require("../Common/UiModelLoadComponent");
 let UiRoleLoadComponent = class UiRoleLoadComponent extends UiModelLoadComponent_1.UiModelLoadComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pBr = void 0;
         this.h51 = void 0
     }
     OnInit()
     {
-
         super.OnInit();
         this.pBr = this.Owner.CheckGetComponent(13);
         this.h51 = this.Owner.GetComponent(17)
     }
     OnEnd()
     {
-
         super.OnEnd()
     }
     LoadModelByRoleDataId(e, o; t = !1, i)
     {
-
         e === this.pBr.RoleDataId && o === this.pBr?.RoleSkinId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "重复加载角色", ["RoleDataId", e], ["RoleSkinId", o]) : (this.pBr.SetRoleDataId(e, o); this.LoadFinishCallBack = i; this.LoadModel(t))
     }
     LoadModelByRoleConfigId(e, o; t = !1, i)
     {
-
         e === this.pBr.RoleConfigId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "重复加载角色", ["RoleConfigId", e]) : (this.pBr.SetRoleConfigId(e, o); this.LoadFinishCallBack = i; this.LoadModel(t))
     }
     GetAnimClassPath()
     {
-
         return (this.pBr.RoleSkinId <= 0 ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.pBr.RoleConfigId) : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.pBr.RoleSkinId).GetRoleSkinConfig()).UiScenePerformanceABP
     }
     GetAllMorphPathList()
     {
-
         return this.h51?.GetAllMorphPathList()
     }
     FinishLoad()
     {
-
         super.FinishLoad();
         this.h51?.PreloadMorphData()
     }

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, r, o)
 {
-
     var i;
     a = arguments.length;
     n = a < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, r) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, r, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SimpleNpcActorComponent = void 0;
@@ -37,14 +35,11 @@ BaseCharacterComponent_1 = require("../../Common/Component/BaseCharacterComponen
 INIT_LOCATION_KEY = "InitLocation";
 let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacterComponent_1.BaseCharacterComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.v9e = () =>
         {
-
             this.CreatureDataInternal.GetRemoveState() || Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "Entity还没销毁，Actor已经被销毁了，需检查造物点是否会使生成的实体掉出边界外", ["CreatureData";
 this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType";
 this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId";
@@ -53,17 +48,14 @@ this.CreatureDataInternal.GetPbDataId()])
     }
     HasMesh()
     {
-
         return !!this.SkeletalMesh?.SkeletalMesh
     }
     OnInitData()
     {
-
         return super.OnInitData(), !!this.InitCreatureData()
     }
     OnInit()
     {
-
         super.OnInit();
         this.EntityType = this.CreatureData.GetEntityType();
         this.SubEntityType = this.CreatureData.GetSubEntityType();
@@ -82,7 +74,6 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnStart()
     {
-
         super.OnStart();
         var t;
         e = this.Actor;
@@ -94,7 +85,6 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-
         super.OnActivate();
         this.SetActorVisible(!0, "[CharacterActorComponent.OnActivate] Visible");
         this.SetCollisionEnable(!0, "[CharacterActorComponent.OnActivate] Visible");
@@ -103,13 +93,11 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnTick(t)
     {
-
         super.OnTick(t);
         this.Actor.DitherEffectController?.Update(t)
     }
     OnEnd()
     {
-
         var t;
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnEndPlay; this.Entity), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).删除Debug的对象(this.Actor), t.RemoveDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor)));
         this.ActorInternal?.IsValid() && (this.ActorInternal.OnDestroyed.Remove(this.v9e); this.ActorInternal instanceof TsBaseCharacter_1.default) && (this.ActorInternal.DitherEffectController?.Clear(); this.ActorInternal.DitherEffectController = void 0; this.ActorInternal.CharacterActorComponent = void 0; this.ActorInternal.SimpleNpcActorComponent = void 0);
@@ -118,27 +106,22 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     OnEnable()
     {
-
         this.OnSetActorActive(!0);
         this.ResetAllCachedTime()
     }
     OnDisable(t)
     {
-
         this.OnSetActorActive(!1, t)
     }
     OnChangeTimeDilation(t)
     {
-
-        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     OnSetActorActive(e, t)
     {
-
         if (super.OnSetActorActive(e, t); this.Actor?.IsValid())
         {
-
             var t = this.Actor.GetComponentByClass(UE.NavigationInvokerComponent.StaticClass());
             t = (t && t.SetActive(e), (0, puerts_1.$ref)(void 0));
             r = (this.Actor.GetAttachedActors(t, !0), (0, puerts_1.$unref)(t));
@@ -150,16 +133,14 @@ this.CreatureData.GetPbDataId()]), !1)
     }
     CFr()
     {
-
         var t = this.CreatureDataInternal.GetModelConfig();
         t && t?.IsHiddenWithCamera && this.Actor.CharRenderingComponent.SetCapsuleDither(1)
     }
     _Fr(t)
     {
-
         BlackboardController_1.BlackboardController.SetVectorValueByEntity(this.Entity.Id, INIT_LOCATION_KEY, t.X, t.Y, t.Z)
     }
 };
-SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], SimpleNpcActorComponent);
+SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(211)], SimpleNpcActorComponent);
 exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
 //# sourceMappingURL=SimpleNpcActorComponent.js.map

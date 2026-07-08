@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueEndingCollectionItem = void 0;
@@ -17,44 +16,36 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class RogueEndingCollectionItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.OnItemClickCall = void 0;
         this.YP = () =>
         {
-
             this.OnItemClickCall && this.OnItemClickCall(this.Lo.ConfigId)
         };
         this.ww1 = () =>
         {
-
             this.Uar()
         }
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResEndingRedDotUpdate; this.ww1)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResEndingRedDotUpdate; this.ww1)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITextureTransitionComponent], [2, UE.UIArtText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.YP]]
     }
     Refresh(e)
     {
-
         this.Lo = e;
         var t = this.Lo.Index;
         t = 10 <= t ? t.toString() : "0" + t;
@@ -70,7 +61,6 @@ this.YP]]
     }
     Uar()
     {
-
         var e, t;
         this.Lo.IsSubView ? this.GetItem(5)?.SetUIActive(!1) : (e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCacheEndingOpen(this.Lo.ConfigId); t = this.Lo.IsUnlock; this.GetItem(5)?.SetUIActive(!e && t && 0 !== this.Lo.Rotation))
     }

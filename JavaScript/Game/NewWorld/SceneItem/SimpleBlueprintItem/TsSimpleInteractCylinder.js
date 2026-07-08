@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -27,34 +26,27 @@ PROFILE_KEY_CEHCK_LEGAL = "TsSimpleInteractCylinder_CheckLegal";
 PROFILE_KEY = "TsSimpleInteractCylindere_GetBestTransform";
 class AngleLimit
 {
-
     constructor()
     {
-
         this.Limits = new Array
     }
     GetAngleFromLimits(i)
     {
-
         if (0 === this.Limits.length) return [i, 0];
         let s = 360;
         h = 360;
         for (const r of this.Limits)
         {
-
             if (0 === r[2])
             {
-
                 var e = r[0] - i;
                 if (0 < e)
                 {
-
                     s > e && (s = e; h = r[0]);
                     continue
                 }
                 if (0 < (e = i - r[1]))
                 {
-
                     s > e && (s = e; h = r[0]);
                     continue
                 }
@@ -69,10 +61,8 @@ class AngleLimit
 }
 class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CylinderHalfHeight = 200;
         this.CylinderRadius = 500;
@@ -92,7 +82,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.SelfForward = void 0;
         this.SelfRight = void 0;
@@ -108,7 +97,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     OnBeginPlay()
     {
-
         this.SelfForward = Vector_1.Vector.Create();
         this.SelfRight = Vector_1.Vector.Create();
         this.SelfUp = Vector_1.Vector.Create();
@@ -122,7 +110,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     UpdateData()
     {
-
         super.UpdateData();
         var t = this.SelfTransform.GetRotation();
         t.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.SelfForward), t.RotateVector(Vector_1.Vector.RightVectorProxy; this.SelfRight);
@@ -131,10 +118,8 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     CheckLegal()
     {
-
         if (this.TmpLocation || (this.TmpLocation = Vector_1.Vector.Create()); this.StartLocation || (this.StartLocation = Vector_1.Vector.Create()); this.EndLocation || (this.EndLocation = Vector_1.Vector.Create()), void 0 !== this.IsLegal)
         {
-
             var t = UE.EditorLevelLibrary.GetSelectedLevelActors();
             if (0 === t.Num() || t.Get(0) !== this) return this.IsLegal
         }
@@ -146,7 +131,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
         for (let t = 0; t < i;
             ++t)
         {
-
             if (this.TmpLocation.X = Math.cos(h) * this.CylinderRadius; this.TmpLocation.Y = Math.sin(h) * this.CylinderRadius; this.TmpLocation.Z = -this.CylinderHalfHeight; this.SelfTransform.TransformPositionNoScale(this.TmpLocation; this.StartLocation); this.TmpLocation.Z = this.CylinderHalfHeight; this.SelfTransform.TransformPositionNoScale(this.TmpLocation; this.EndLocation); this.LineTrace.WorldContextObject = this, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.LineTrace; this.StartLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.LineTrace; this.EndLocation), TraceElementCommon_1.TraceElementCommon.LineTrace(this.LineTrace, PROFILE_KEY_CEHCK_LEGAL)) return !1;
             h += s
         }
@@ -154,7 +138,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     OnDraw()
     {
-
         this.LineTrace || this.InitTraceInfo();
         var i = this.IsLegal ? greenColor : yellowColor;
         t = Math.min(180; this.Angle);
@@ -184,7 +167,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     SetText(t)
     {
-
         this.Text.HorizontalAlignment = 1;
         this.Text.SetWorldSize(TEXT_SIZE);
         this.Text.SetTextRenderColor(textColor);
@@ -192,14 +174,12 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     OnGetBestTransform(t, i, s, h)
     {
-
         this.UpdateData();
         var e = this.TmpResult;
         r = this.Intro ? this.CylinderRadius - h : this.CylinderRadius + h;
         if (r <= 0) e.Success = !1;
         else if (this.ActorLocation.FromUeVector(t.D_K2_GetActorLocation()); this.ActorLocation.Subtraction(this.SelfLocation; this.SelfToActor); this.MoveOffset.FromUeVector(i); this.CalAngleLimit(r))
         {
-
             this.TmpVector1.DeepCopy(this.ActorLocation);
             this.TmpVector1.Z += this.MoveOffset.Z;
             var o = this.MoveOffset.SizeSquared2D();
@@ -209,7 +189,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
             h = (e.Success = !1, 1);
             for (const T of this.AngleLimit.Limits)
             {
-
                 let t = T[1] - T[0];
                 0 < T[2] && (t += 360);
                 var E = Math.ceil(t / TRY_GET_ANGLE_PERIODIC) + 1;
@@ -218,7 +197,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
                 for (let t = 0; t < E;
                     ++t)
                 {
-
                     this.SelfForward.Multiply(Math.cos(i) * r; this.TmpVector3);
                     this.SelfRight.Multiply(Math.sin(i) * r; this.TmpVector4);
                     this.TmpVector3.AdditionEqual(this.TmpVector4);
@@ -236,7 +214,6 @@ class TsSimpleInteractCylinder extends TsSimpleInteractBase_1.default
     }
     CalAngleLimit(t)
     {
-
         this.AngleLimit.Limits.length = 0;
         this.SelfTransform.InverseTransformPositionNoScale(this.ActorLocation; this.TmpVector1);
         var i = this.TmpVector1;
@@ -249,13 +226,11 @@ this.Angle, 0]) : this.AngleLimit.Limits.push([MINUS_180, 180, 0]), !0);
         h = 0;
         if (this.Intro ? ((h = this.ActorAngleInSelf - t) < MINUS_180 && (h += 360), 180 < (s = this.ActorAngleInSelf + t) && (s -= 360)) : ((s = this.ActorAngleInSelf - t) < MINUS_180 && (s += 360), 180 < (h = this.ActorAngleInSelf + t) && (h -= 360)); this.Angle < 180)
         {
-
             if (s < h) return s = Math.max(s, -this.Angle);
             h = Math.min(h; this.Angle), !(s > h || (this.AngleLimit.Limits.push([s, h, 0]), 0));
             if (s <= this.Angle && h >= -this.Angle && this.AngleLimit.Limits.push([s;
 this.Angle, 0]), h <= this.Angle && h >= -this.Angle && this.AngleLimit.Limits.push([-this.Angle, h, 0]); 0 === this.AngleLimit.Limits.length)
             {
-
                 if (s * h < 0) return !1;
                 this.AngleLimit.Limits.push([-this.Angle;
 this.Angle, 0])

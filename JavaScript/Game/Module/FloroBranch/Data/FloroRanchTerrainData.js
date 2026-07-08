@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchTerrainData = void 0;
@@ -9,10 +8,8 @@ const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLa
 FloroRanchTagData_1 = require("./FloroRanchTagData");
 class FloroRanchTerrainData
 {
-
     constructor(t)
     {
-
         this.Lo = void 0;
         this.TagData = new FloroRanchTagData_1.FloroRanchTagData;
         this.Lo = t;
@@ -20,17 +17,14 @@ class FloroRanchTerrainData
     }
     get Name()
     {
-
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Lo.Name)
     }
     get Desc()
     {
-
         return this.TagData.Desc
     }
     get Icon()
     {
-
         return this.Lo.Pic
     }
 }

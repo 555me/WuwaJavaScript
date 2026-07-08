@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var r;
     i = arguments.length;
     l = i < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingBoatInputComponent = void 0;
@@ -23,34 +21,28 @@ PhotographController_1 = require("../../../Module/Photograph/PhotographControlle
 GongduolaInputComponent_1 = require("../Gongduola/GongduolaInputComponent");
 let FishingBoatInputComponent = class FishingBoatInputComponent extends GongduolaInputComponent_1.GongduolaInputComponent
 {
-
     ExecuteSprint(e)
     {}
     ExecuteSkill(e)
     {
-
         this.WZo(e.IntValue)
     }
     WZo(e)
     {
-
         210012 === e ? PhotographController_1.PhotographController.PhotographFastScreenShot() : this.Entity.GetComponent(44).BeginSkill(e,
         {
-
             Reason: "FishingBoatInputComponent.ExecuteSkill"
         })
     }
     ExecuteSkillWithConfirmBox(e, o, t)
     {
-
         o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(o);
         0 < t && o.ItemIdMap.set(t, 1), o.FunctionMap.set(2, () =>
         {
-
             this.WZo(e)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
     }
 };
-FishingBoatInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(265)], FishingBoatInputComponent);
+FishingBoatInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(268)], FishingBoatInputComponent);
 exports.FishingBoatInputComponent = FishingBoatInputComponent;
 //# sourceMappingURL=FishingBoatInputComponent.js.map

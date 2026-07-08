@@ -2,13 +2,11 @@
 var EDownloadState;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EDownloadState = void 0,
     function (e)
     {
-
         e[e.None = 0] = "None";
         e[e.HttpError = 1] = "HttpError";
         e[e.FileRenameError = 2] = "FileRenameError";

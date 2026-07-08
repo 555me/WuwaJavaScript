@@ -1,10 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
-exports.PlatformSdkOpenHarmony = exports.AndroidSdkRePointSt = void 0;
+exports.PlatformSdkOpenHarmony = exports.OpenHarmonySdkParam = exports.AndroidSdkRePointSt = void 0;
 const cpp_1 = require("cpp");
 UE = require("ue");
 ue_1 = require("ue");
@@ -16,6 +15,7 @@ StringUtils_1 = require("../../../Core/Utils/StringUtils");
 BaseConfigController_1 = require("../../../Launcher/BaseConfig/BaseConfigController");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
+PublicUtil_1 = require("../../Common/PublicUtil");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 KuroSdkData_1 = require("../KuroSdkData");
@@ -25,53 +25,61 @@ WEBVIEWCD = 5e3;
 GETINFODELAY = 1e4;
 class AndroidSdkRePointSt extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.showRed = !1
     }
 }
 exports.AndroidSdkRePointSt = AndroidSdkRePointSt;
-class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
+class OpenHarmonySdkParam extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
-        this.wSe = new Map;
+        this.channelId = "";
+        this.channelName = "";
+        this.channelOp = "";
+        this.projectId = "";
+        this.did = "";
+        this.jyDid = "";
+        this.accessToken = "";
+        this.gameId = "";
+        this.appChannelId = "";
+        this.oaid = ""
+    }
+}
+exports.OpenHarmonySdkParam = OpenHarmonySdkParam;
+class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Nbv = void 0;
         this.AnnounceRedPointCallBack = e =>
         {
-
             e = Json_1.Json.Parse(e);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "公告红点", ["data", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(e.showRed), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
         };
         this.CustomerServiceResultCallBack = e =>
         {
-
             var r = e.split(",");
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["result", e]), 1 < r?.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r[1]]); this.CurrentCustomerShowState = 0 < Number(r[1])), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
         }
     }
     BindSpecialEvent()
     {
-
         ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Clear(), ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Add(this.AnnounceRedPointCallBack), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack)
     }
     OnInit()
     {
-
         ue_1.KuroSDKManager.GetBasicInfo().bIsValid = !1, TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo().DeviceId, cpp_1.FCrashSightProxy.SetCustomData("SdkDeviceId"; this.CurrentDid), cpp_1.FCrashSightProxy.SetCustomData("SdkOaid"; this.GetOaid()), cpp_1.FCrashSightProxy.SetCustomData("SdkJyId"; this.GetJyDid()), cpp_1.FCrashSightProxy.SetCustomData("SdkChannelId"; this.GetChannelId())
         }, GETINFODELAY)
     }
     SdkOpenUrlWnd(e, r, o, t; n = !0)
     {
-
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
         var i = new KuroSdkData_1.OpenWebViewParamAndroid;
@@ -80,81 +88,58 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     }
     OpenFeedback()
     {
-
         var e;
         r = BaseConfigController_1.BaseConfigController.GetFeedBackUrl();
         r ? (e = this.GetFeedBackOpenUrl(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? this.OpenWebView(r.title, e, !0, !1, !0, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER) : UE.KismetSystemLibrary.LaunchURL(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CDN没有反馈配置")
     }
     OpenWebView(e, r, o, t, n, i)
     {
-
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var a = new KuroSdkData_1.OpenWebViewParamAndroid;
-        a = (a.title = e; a.url = r; a.isLandscape = o; a.transparent = t; a.webAccelerated = n; a.identifier = i; a.showInDialog = !1, Json_1.Json.Stringify(a));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, i, a)
+        var s = new KuroSdkData_1.OpenWebViewParamAndroid;
+        s = (s.title = e; s.url = r; s.isLandscape = o; s.transparent = t; s.webAccelerated = n; s.identifier = i; s.showInDialog = !1, Json_1.Json.Stringify(s));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, i, s)
     }
-    BSe(e)
+    Vbv()
     {
-
-        if (0 === this.wSe.size)
-        {
-
-            var r = ue_1.KuroSDKManager.GetSdkParams("").split(",");
-            o = r.length;
-            for (let e = 0; e < o; e++)
-            {
-
-                var t = r[e].split("=");
-                2 === t.length && this.wSe.set(t[0], t[1])
-            }
-        }
-        e = this.wSe.get(e);
-        return e && !StringUtils_1.StringUtils.IsEmpty(e) ? e : ""
+        var e;
+        return this.Nbv || (e = ue_1.KuroSDKManager.GetSdkParams(""); this.Nbv = Json_1.Json.Parse(e); this.Nbv) || Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "GetSdkParamData parse failed", ["data", e]);
+        this.Nbv
     }
     GetChannelId()
     {
-
-        return this.BSe("channelId")
+        return this.Vbv()?.channelId ?? ""
     }
     GetGameId()
     {
-
-        return this.BSe("gameId")
+        return this.Vbv()?.gameId ?? ""
     }
     GetChannelName()
     {
-
-        return this.BSe("channelName")
+        return this.Vbv()?.channelName ?? ""
     }
     GetDid()
     {
-
-        return this.BSe("did")
+        return this.Vbv()?.did ?? ""
     }
     GetAppChannelId()
     {
-
-        return this.BSe("appChannelId")
+        return this.Vbv()?.appChannelId ?? ""
     }
     GetOaid()
     {
-
-        return this.BSe("oaid")
+        return this.Vbv()?.oaid ?? ""
     }
     GetJyDid()
     {
-
-        return this.BSe("jyDid")
+        return this.Vbv()?.jyDid ?? ""
     }
     GetAccessToken()
     {
-
-        return this.BSe("accessToken")
+        return this.Vbv()?.accessToken ?? ""
     }
     SetFont()
     {
-
         var e = new KuroSdkData_1.SetFontParamAndroid;
         r = (e.fontType = "1", ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset());
         r = (e.fontPath = r, Json_1.Json.Stringify(e));
@@ -162,27 +147,23 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     }
     OpenCustomerService(e)
     {
-
         var r = ModelManager_1.ModelManager.LoginModel;
         o = new KuroSdkData_1.OpenCustomerServiceParamAndroid;
-        e = (o.IsLogin = r.IsSdkLoggedIn() ? "1" : "0"; o.FromLogin = e.toString(); o.RoleId = this.GetCustomServerRoleId(); o.ServerId = r.GetServerId() ?? ""; o.IsLandscape = "0"; o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(o));
+        e = (o.IsLogin = r.IsSdkLoggedIn() ? "1" : "0"; o.FromLogin = e.toString(); o.RoleId = this.GetCustomServerRoleId(); o.ServerId = r.GetServerId() ?? ""; o.IsLandscape = "1"; o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(o));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AndroidCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
     }
     SdkPay(e)
     {
-
         var r;
         ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (r = this.bSe(); r = this.qSe(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OpenHarmonyPayment", ["json", r], ["paymentInfo", e]), ue_1.KuroSDKManager.KuroSDKEvent(8, r))
     }
     SdkCreateRole()
     {
-
         var e;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "上报创建新角色"), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (e = this.GetCreateRoleInfo(), ue_1.KuroSDKManager.KuroSDKEvent(3, e))
     }
     GetCreateRoleInfo()
     {
-
         var e = ModelManager_1.ModelManager.LoginModel;
         r = new KuroSdkData_1.RoleInfoSdk;
         return r.RoleId = this.GetRoleId();
@@ -204,7 +185,6 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     }
     bSe()
     {
-
         var e = ModelManager_1.ModelManager.FunctionModel;
         r = ModelManager_1.ModelManager.LoginModel;
         o = new KuroSdkData_1.AndroidSdkPayRole;
@@ -220,7 +200,6 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     }
     qSe(e, r)
     {
-
         var o = new KuroSdkData_1.PayInfoAndroid;
         o.cpOrderId = e.cpOrderId.toString();
         o.callbackUrl = e.callbackUrl.toString();
@@ -230,50 +209,35 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
         o.currency = e.currency.toString();
         o.extraParams = e.extraParams?.toString();
         let t = Json_1.Json.Stringify(o);
-        t = (t = t.replace("
-            }
-            ",", "))+StringUtils_1.StringUtils.Format('"
-            price ":{
-
-            0
-        }
-        ',e.price.toString())+"
+        t = (t = t.replace("}", ",")) + StringUtils_1.StringUtils.Format('"price":{0}', e.price.toString()) + "}";
+        o = Json_1.Json.Stringify(r);
+        e = StringUtils_1.StringUtils.Format('{"RoleInfo":{0},"OrderInfo":{1}}', o, t);
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", e]), e ?? ""
     }
-    ";
-    o = Json_1.Json.Stringify(r);
-    e = StringUtils_1.StringUtils.Format('{
-
-        "RoleInfo":
-        {
-
-            0
-        }, "OrderInfo":
-        {
-
-            1
-        }
+    Share(e, r)
+    {
+        e = Json_1.Json.Stringify(e);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
     }
-    ',o,t);
-    return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", e]), e ?? ""
-}
-Share(e, r)
-{
-
-    e = Json_1.Json.Stringify(e);
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
-}
-ShareTexture(e, r)
-{
-
-    e = Json_1.Json.Stringify(e);
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
-}
-OnShareResult(e, r, o)
-{
-
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OnShareResult", ["code", e], ["platform", r], ["msg", o]);
-    0 === e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !0) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !1)
-}
+    ShareTexture(e, r)
+    {
+        e = Json_1.Json.Stringify(e);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
+    }
+    OnShareResult(e, r, o)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OnShareResult", ["code", e], ["platform", r], ["msg", o]);
+        0 === e ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !0) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !1)
+    }
+    GetCustomServerExtendsInfo()
+    {
+        var e = new Array;
+        r = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData;
+        r = (r.key = "version"; r.label = "version"; r.value = BaseConfigController_1.BaseConfigController.GetP4Version(), e.push(r), new KuroSdkData_1.OpenCustomerServiceExtendsInfoData);
+        return r.key = "custom_info";
+        r.label = "custom_info";
+        r.value = PublicUtil_1.PublicUtil.GetExternalUrl("customer_info/", 3), e.push(r), JSON.stringify(e)
+    }
 }
 exports.PlatformSdkOpenHarmony = PlatformSdkOpenHarmony;
 //# sourceMappingURL=PlatformSdkOpenHarmony.js.map

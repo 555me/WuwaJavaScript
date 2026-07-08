@@ -1,43 +1,32 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRogueCommandAdditionRewardGot = void 0;
 const SurvivorsRogueCommandBaseObtain_1 = require("./SurvivorsRogueCommandBaseObtain");
 class SurvivorsRogueCommandAdditionRewardGot extends SurvivorsRogueCommandBaseObtain_1.SurvivorsRogueCommandBaseObtain
 {
-
     constructor()
     {
-
         super(...arguments);
         this.StepSize = 1
     }
     ToString()
     {
-
-        return `[AdditionRewardGot] Count: ${
-
-this.Uwd().zTd.length
-} `
+        return `[AdditionRewardGot] Count: ${this.Uwd().zTd.length} `
     }
     OnBindView()
     {
-
         if (this.ViewProxy)
         {
-
             let o = !1;
             var r = new Set;
             for (const i of this.Uwd().zTd)
             {
-
                 var t = i.VTd;
                 switch (t.R5n)
                 {
-
                     case "kTd":
                         o = !0;
                         break;
@@ -52,15 +41,12 @@ this.Uwd().zTd.length
     }
     Uwd()
     {
-
         return this.Data.RJd.XTd
     }
     GetViewInfo()
     {
-
         var o = this.Uwd();
         return {
-
             CaptionId: "SurvivorPropObtain_ScreenName",
             TitleId: "SurvivorsItemAcquireAdditionallyTitle",
             ButtonId: "SurvivorsTreasure_ConfirtButton",

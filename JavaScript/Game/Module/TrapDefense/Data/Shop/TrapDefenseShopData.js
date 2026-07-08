@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseShopData = void 0;
 const TrapDefenseShopItemData_1 = require("./TrapDefenseShopItemData");
 class TrapDefenseShopData
 {
-
     constructor()
     {
-
         this.ItemGoodsMap = new Map;
         this.BuffGoodsMap = new Map;
         this.ServerDataCache = void 0;
@@ -20,39 +17,32 @@ class TrapDefenseShopData
         this.RefreshCost = 0;
         this.SortGoods = (t, e) =>
         {
-
             var s, a;
             return t.Disable !== e.Disable ? t.Disable ? 1 : -1 : (s = (t.CurrentPrice || 1) / (t.OriginalPrice || 1)) != (a = (e.CurrentPrice || 1) / (e.OriginalPrice || 1)) ? s - a : t.QualityId !== e.QualityId ? e.QualityId - t.QualityId : t.Id - e.Id
         }
     }
     get ItemGoodsList()
     {
-
         return Array.from(this.ItemGoodsMap.values())
     }
     get BuffGoodsList()
     {
-
         return Array.from(this.BuffGoodsMap.values())
     }
     static Create()
     {
-
         var t = new TrapDefenseShopData;
         return t.AU(), t
     }
     UpdateByServerData(t)
     {
-
         this.ServerDataCache = t;
         this.TryUpdateData()
     }
     TryUpdateData()
     {
-
         if (this.ServerDataCache)
         {
-
             var t, e, s;
             a = this.ServerDataCache;
             i = (this.TotalRefreshCount = a.B7u; this.RemainingRefreshCount = a.U7u; this.RefreshCost = a.fm1, new Map);

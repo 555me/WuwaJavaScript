@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckDungeonTypes = void 0;
@@ -13,14 +12,11 @@ typeSet = new Set;
 subTypeSet = new Set;
 class LevelConditionCheckDungeonTypes extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, a)
     {
-
         typeSet.clear(), subTypeSet.clear();
         for (const t of paramList)
         {
-
             var r = e?.LimitParams?.get(t[0]);
             if (void 0 !== r) break;
             var p = e?.LimitParams?.get(t[1]);

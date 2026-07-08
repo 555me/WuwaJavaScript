@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NavigationRegisterCenter = void 0;
@@ -66,7 +65,6 @@ NavigationVisionTabViewReplaceButton_1 = require("./Selectable/Vision/Navigation
 NavigationVisionTabViewToggle_1 = require("./Selectable/Vision/NavigationVisionTabViewToggle");
 NavigationVisionToggle_1 = require("./Selectable/Vision/NavigationVisionToggle");
 selectableCtorMap = {
-
     Button: NavigationButton_1.NavigationButton,
     Toggle: NavigationToggle_1.NavigationToggle,
     Scrollbar: NavigationScrollbar_1.NavigationScrollbar,
@@ -115,7 +113,6 @@ selectableCtorMap = {
     NavigationChatTalkPartnerToggle: NavigationChatTalkPartnerToggle_1.NavigationChatTalkPartnerToggle
 };
 panelHandleCtorMap = {
-
     Default: BasePanelHandle_1.BasePanelHandle,
     VisionChooseMain: VisionChooseMainPanelHandle_1.VisionChooseMainPanelHandle,
     MainMenu: FunctionViewPanelHandle_1.FunctionViewPanelHandle,
@@ -131,29 +128,23 @@ panelHandleCtorMap = {
 };
 class NavigationRegisterCenter
 {
-
     static Init()
     {
-
         this.Hwo();
         this.jwo()
     }
     static Hwo()
     {
-
         for (const a in selectableCtorMap)
         {
-
             var e = a;
             NavigationSelectableCreator_1.NavigationSelectableCreator.RegisterNavigationBehavior(e, selectableCtorMap[e])
         }
     }
     static jwo()
     {
-
         for (const a in panelHandleCtorMap)
         {
-
             var e = a;
             NavigationPanelHandleCreator_1.NavigationPanelHandleCreator.RegisterSpecialPanelHandle(e, panelHandleCtorMap[e])
         }

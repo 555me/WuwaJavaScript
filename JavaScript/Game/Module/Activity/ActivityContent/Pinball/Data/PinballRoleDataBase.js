@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballRoleDataBase = void 0;
 const ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 class PinballRoleDataBase
 {
-
     constructor(t)
     {
-
         this.Id = 0;
         this.Level = 0;
         this.WeaponData = void 0;
@@ -20,49 +17,40 @@ class PinballRoleDataBase
     }
     GetId()
     {
-
         return this.Id
     }
     SetLevel(t)
     {
-
         this.Level = t;
         this.UpdateAttribute()
     }
     GetLevel()
     {
-
         return this.Level
     }
     SetWeaponData(t)
     {
-
         this.WeaponData = t;
         this.UpdateAttribute()
     }
     GetWeaponData()
     {
-
         return this.WeaponData
     }
     GetAttributes()
     {
-
         return this.Attributes
     }
     GetAttribute(t)
     {
-
         return this.Attributes.get(t) ?? 0
     }
     GetConfig()
     {
-
         return ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.Id)
     }
     UpdateAttribute()
     {
-
         this.Attributes.clear();
         var t = this.GetConfig().GradeUpGroup;
         t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleLevelConfigByGroupIdAndLevel(t; this.Level);
@@ -70,12 +58,10 @@ class PinballRoleDataBase
     }
     AddWeaponAttribute()
     {
-
         var t = this.GetWeaponData();
         if (t)
             for (const e of t.PropList)
             {
-
                 var i;
                 s = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponAttrConfigById(e);
                 s && (i = this.Attributes.get(s.ProperKey) ?? 0; this.Attributes.set(s.ProperKey, i + s.ProperVal))

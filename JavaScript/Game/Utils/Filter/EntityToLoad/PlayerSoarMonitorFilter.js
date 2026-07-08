@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlayerSoarMonitorFilter = void 0;
@@ -15,41 +14,33 @@ SOAR_LOADING_INTERVAL = 10;
 
 function playerSoarMonitorCriteria(e)
 {
-
     return e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity || e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_SceneEntity
 }
 class PlayerSoarMonitorFilter extends EntityToLoadFilter_1.EntityToLoadFilter
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ROc = e =>
         {
-
             this.MaxLoadingCount = e ? SOAR_MAX_LOADING_ENTITY_COUNT : EntityToLoadFilter_1.MAX_LOADING_ENTITY_COUNT;
             this.LoadingInterval = e ? SOAR_LOADING_INTERVAL : EntityToLoadFilter_1.LOADING_INTERVAL
         };
         this.qJl = e =>
         {
-
             this.Criteria = e ? playerSoarMonitorCriteria : Criteria_1.alwaysTrueCriteria
         }
     }
     get DebugName()
     {
-
         return "PlayerSoarMonitorFilter"
     }
     Init()
     {
-
         super.Init(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayerSoarChanged; this.ROc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SlowStreamingBySoar; this.qJl)
     }
     Cleanup()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayerSoarChanged; this.ROc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SlowStreamingBySoar; this.qJl), super.Cleanup()
     }
 }

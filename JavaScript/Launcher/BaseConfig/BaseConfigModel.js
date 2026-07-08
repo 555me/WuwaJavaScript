@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.parseClientEntryJson = exports.EntryJson = exports.BaseConfigModel = void 0;
@@ -16,10 +15,8 @@ BaseConfigModel.GrayBoxConfigMap = new Map;
 BaseConfigModel.BoxResultMap = new Map;
 class EntryJson
 {
-
     constructor(i, s)
     {
-
         this.CdnUrl = void 0;
         this.SpeedRatio = -0;
         this.PriceRatio = -0;
@@ -79,12 +76,10 @@ function parseGrayBox(i)
 
 function parseClientEntryJson(t, i)
 {
-
     let o = void 0;
     h = void 0;
     Object.entries(i).forEach(i =>
     {
-
         var s = i[0];
         i = i[1];
         "default" === s ? o = i : s === t && (h = i)

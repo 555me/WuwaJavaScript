@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineTaskRandomMontage = void 0;
@@ -15,10 +14,8 @@ AiStateMachine_1 = require("../AiStateMachine");
 AiStateMachineTask_1 = require("./AiStateMachineTask");
 class AiStateMachineTaskRandomMontage extends AiStateMachineTask_1.AiStateMachineTask
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MontageNames = void 0;
         this.Ine = !1;
@@ -32,18 +29,15 @@ class AiStateMachineTaskRandomMontage extends AiStateMachineTask_1.AiStateMachin
         this.RandomByClient = !1;
         this.Une = () =>
         {
-
             this.Dne = !1;
             this.Node.Activated && (this.Ine && this.Rne && (this.Node.ActorComponent.EnableActor(this.Rne); this.Rne = void 0); this.Node.MoveComponent.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy))
         };
         this.nse = t =>
         {
-
             this.Node.TaskFinished = !0
         };
         this.sbu = t =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("StateMachine", 84, "Random Montage Task OnMontageRemain", ["montage";
 this.GetNameByCurrentHandle()], ["remain time", t], ["remained trigger";
 this.RemainedTrigger]), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnMontageRemain, t)
@@ -51,12 +45,10 @@ this.RemainedTrigger]), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefi
     }
     get HasResource()
     {
-
         return !!this.rse
     }
     OnInit(t)
     {
-
         return this.MontageNames = Array.from(t.TaskRandomMontage.MontageNames);
         this.Ine = t.TaskRandomMontage.HideOnLoading;
         this.ose = .001 * t.TaskRandomMontage.BlendInTime;
@@ -64,11 +56,9 @@ this.RemainedTrigger]), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefi
     }
     OnEnter(t)
     {
-
         if (this.Node.TagComponent.HasTag(1008164187)) this.Node.TaskFinished = !0;
         else
         {
-
             this.Node.SkillComponent.StopGroup1Skill("AiStateMachineTaskRandomMontage.OnEnter");
             this.Node.TaskFinished = !1;
             this.Dne = !0;
@@ -79,16 +69,13 @@ this.MontageIndex]); this.MontageIndex = 0);
             var i = this.Node.MontageComponent;
             if (!this.rse)
             {
-
                 this.Ine && !this.Rne && (this.Rne = this.Node.ActorComponent.DisableActor("状态机加载动作"));
                 for (let t = 0; t < this.MontageNames.length; t++)
                 {
-
                     var e = (this.MontageIndex + t) % this.MontageNames.length;
                     e = this.MontageNames[e];
                     if (this.rse = i.CreateTaskWithName(e; this.Une; this.nse; this.ose); this.rse)
                     {
-
                         i.SetMontageTaskRemainCb(this.rse; this.sbu);
                         break
                     }
@@ -99,7 +86,6 @@ this.MontageIndex]); this.MontageIndex = 0);
     }
     OnExit(t)
     {
-
         this.Ine && this.Dne && this.Rne && (this.Node.ActorComponent.EnableActor(this.Rne); this.Rne = void 0);
         this.Node.MontageComponent.EndMontageTask(this.rse);
         this.rse = void 0;
@@ -108,43 +94,35 @@ this.MontageIndex]); this.MontageIndex = 0);
     }
     OnTick()
     {
-
         this.Node.MontageComponent.GetMontageTimeRemaining(this.rse)
     }
     OnClear()
     {
-
         this.rse && this.Node.MontageComponent.EndMontageTask(this.rse);
         this.rse = void 0
     }
     GetTimeRemaining()
     {
-
         return this.Node.MontageComponent.GetMontageTimeRemaining(this.rse)
     }
     GetTimeElapsing()
     {
-
         return this.Node.MontageComponent.GetMontageTimeElapsing(this.rse)
     }
     GetTimeLength()
     {
-
         return this.Node.MontageComponent.GetMontageTimeLength(this.rse)
     }
     ToString(t; i = 0)
     {
-
         (0, AiStateMachine_1.appendDepthSpace)(t, i)
     }
     hbu(t)
     {
-
         return this.Node.MontageComponent.GetMontageTaskNameByHandle(t)
     }
     GetNameByCurrentHandle()
     {
-
         if (this.rse) return this.hbu(this.rse)
     }
 }

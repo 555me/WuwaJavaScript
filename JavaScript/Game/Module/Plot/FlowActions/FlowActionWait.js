@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionWait = void 0;
@@ -10,27 +9,22 @@ TimeUtil_1 = require("../../../Common/TimeUtil");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionWait extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IRe = void 0
     }
     OnExecute()
     {
-
         var e = this.ActionInfo.Params;
         this.IRe = TimerSystem_1.GameplayTimerSystem.Delay(e =>
         {
-
             this.IRe = void 0;
             this.FinishExecute(!0)
         }, e.Time * TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     OnInterruptExecute()
     {
-
         TimerSystem_1.GameplayTimerSystem.Has(this.IRe) && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe);
         this.FinishExecute(!0)
     }

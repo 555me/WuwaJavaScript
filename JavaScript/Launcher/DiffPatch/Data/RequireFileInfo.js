@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DestFileInfo = exports.LocalFileInfo = exports.PakFilePair = exports.RequireFileInfo = exports.PatchParams = exports.MoveParams = exports.isChunk0or1 = void 0;
@@ -12,24 +11,20 @@ LauncherLog_1 = require("../../Util/LauncherLog");
 
 function extractChunkNumber(e)
 {
-
     e = [...e.matchAll(/pakchunk(\d+)/g)].map(e => e[1]);
     return e.length <= 0 ? "" : e[0]
 }
 
 function isChunk0or1(e)
 {
-
     e = extractChunkNumber(e);
     return "0" === e || "1" === e
 }
 exports.isChunk0or1 = isChunk0or1;
 class MoveParams
 {
-
     constructor(e, t)
     {
-
         this.OldFile = e;
         this.NewFile = t
     }
@@ -37,10 +32,8 @@ class MoveParams
 exports.MoveParams = MoveParams;
 class PatchParams
 {
-
     constructor(e, t, i, s, r, h, n)
     {
-
         this.DiffFile = e;
         this.OldDir = t;
         this.NewDir = i;
@@ -54,10 +47,8 @@ class PatchParams
 exports.PatchParams = PatchParams;
 class RequireFileInfo
 {
-
     constructor(e, t, i, s)
     {
-
         this.RemoteRoute = e;
         this.LocalPath = t;
         this.Size = i;
@@ -67,10 +58,8 @@ class RequireFileInfo
 exports.RequireFileInfo = RequireFileInfo;
 class PakFilePair
 {
-
     constructor()
     {
-
         this.Pak = void 0;
         this.Sig = void 0;
         this.Utoc = void 0;
@@ -81,10 +70,8 @@ class PakFilePair
 exports.PakFilePair = PakFilePair;
 class LocalFileInfo
 {
-
     constructor(e, t, i)
     {
-
         this.KeyName = e;
         this.FilePath = t;
         this.ExpectSize = i;
@@ -95,52 +82,42 @@ class LocalFileInfo
     }
     GetSelfSize()
     {
-
         return 0n <= this.k2C ? this.k2C : 0n
     }
     GetLocalSize()
     {
-
         return this.GetSelfSize()
     }
     IsCompleteFile()
     {
-
         return this.ExpectSize <= 0n || 0n < this.ExpectSize && this.k2C === this.ExpectSize
     }
     DeleteSelf()
     {
-
         UE.BlueprintPathsLibrary.FileExists(this.FilePath) && UE.KuroLauncherLibrary.DeleteFile(this.FilePath)
     }
     DeleteAll()
     {
-
         LauncherFileLib_1.LauncherFileLib.RemoveDownloadFile(this.FilePath);
         this.k2C = -1n
     }
     GetHash()
     {
-
         throw new Error("LocalFileInfo.GetHash is not implement. file:" + this.FilePath)
     }
     GetRequireInfo()
     {
-
         throw new Error("LocalFileInfo.GetRequireInfo is not implement. file:" + this.FilePath)
     }
 }
 class DestFileInfo extends(exports.LocalFileInfo = LocalFileInfo)
 {
-
     constructor(e, t, i, s, r)
     {
-
         if (super(e, t, i); this.RemoteRoute = s; this.ExpectHash = r; this.ExpectSize <= 0n) throw new Error("the new resource file size is unknown! file:" + this.KeyName)
     }
     q2C()
     {
-
         let e = UE.KuroLauncherLibrary.GetFileSize(this.FilePath);
         t = -1n;
         var i = this.FilePath + LauncherEnum_1.TEMP_DOWNLOAD_SUFFIX;
@@ -150,19 +127,16 @@ this.KeyName]), UE.KuroLauncherLibrary.DeleteFile(this.FilePath); e = -1n)) : (t
     }
     GetSelfSize()
     {
-
         var [e] = this.q2C();
         return 0n <= e ? e : 0n
     }
     GetLocalSize()
     {
-
         var [e, t] = this.q2C();
         return 0n <= e ? e : 0n <= t ? t : 0n
     }
     IsCompleteFile()
     {
-
         var [e] = this.q2C();
         e = this.ExpectSize === e;
         return LauncherLog_1.LauncherLog.Info("is complete file?", ["complete", e], ["file";
@@ -170,17 +144,14 @@ this.KeyName]), e
     }
     DeleteAll()
     {
-
         LauncherFileLib_1.LauncherFileLib.RemoveDownloadFile(this.FilePath)
     }
     GetHash()
     {
-
         return this.ExpectHash
     }
     GetRequireInfo()
     {
-
         return new RequireFileInfo(this.RemoteRoute; this.FilePath; this.ExpectSize; this.ExpectHash)
     }
 }

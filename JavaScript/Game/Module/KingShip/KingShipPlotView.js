@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KingShipPlotView = void 0;
@@ -16,48 +15,39 @@ PlotTextLogic_1 = require("../Plot/PlotView/PlotTextLogic");
 CLICK_AUDIO_EVENT = "play_ui_ia_com_confirm";
 class KingShipPlotView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GFu = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.GFu = new KingShipPlotItem, await this.GFu.CreateThenShowByResourceIdAsync("UiView_PlotD_Prefab"; this.GetItem(1))
     }
     OnStart()
     {
-
         var i = this.OpenParam;
         this.GFu?.RefreshPlot(i.FlowId);
         this.SetTextureByPath(i.Path; this.GetTexture(0))
     }
     OnBeforeDestroy()
     {
-
         this.OpenParam.OnCloseCallBack()
     }
     async OnPlayingCloseSequenceAsync()
     {
-
         await this.GFu.DestroyPortraitItem()
     }
 }
 exports.KingShipPlotView = KingShipPlotView;
 class KingShipPlotItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FFu = [];
         this.NFu = 0;
@@ -65,19 +55,16 @@ class KingShipPlotItem extends UiPanelBase_1.UiPanelBase
         this.geo = void 0;
         this.XTt = () =>
         {
-
             this.NFu++;
             this.ShowPlot(), AudioSystem_1.AudioSystem.PostEvent(CLICK_AUDIO_EVENT)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIScrollViewComponent], [9, UE.UIItem], [10, UE.UILayoutBase], [11, UE.UIItem], [12, UE.UISliderComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lLt = new DynamicMaskButton_1.DynamicMaskButton;
         this.lLt.SetButtonFunction(this.XTt), await this.lLt.Init();
         this.lLt.GetRootItem().SetAsFirstHierarchy();
@@ -90,7 +77,6 @@ class KingShipPlotItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshPlot(i)
     {
-
         this.FFu = [];
         this.NFu = 0;
         for (const t of ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(i[0], Number(i[1]), Number(i[2])))
@@ -100,19 +86,16 @@ class KingShipPlotItem extends UiPanelBase_1.UiPanelBase
     }
     ShowPlot()
     {
-
         var i = this.FFu.length;
         this.NFu >= i ? (this.lLt?.SetUiActive(!1), UiManager_1.UiManager.CloseView("KingShipPlotView")) : (i = this.FFu[this.NFu]; this.geo?.UpdatePlotSubtitle(i))
     }
     OnBeforeDestroy()
     {
-
         this.lLt?.Destroy();
         this.geo?.Clear()
     }
     async DestroyPortraitItem()
     {
-
         await this.geo.DestroyPortraitItem()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardExploreFriendItem = void 0;
@@ -12,15 +11,12 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class RewardExploreFriendItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eZs = void 0;
         this.sMt = () =>
         {
-
             var e = this.eZs.PlayerId;
             this.GetSprite(5).SetUIActive(!0);
             this.GetTexture(6).SetUIActive(!0);
@@ -29,30 +25,25 @@ class RewardExploreFriendItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.Jra = e =>
         {
-
             e === this.eZs.PlayerId && this.SetButtonUiActive(4, !1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UISprite], [6, UE.UITexture]];
         this.BtnBindInfo = [[4;
 this.sMt]]
     }
     OnAfterShow()
     {
-
         super.OnAfterShow(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ApplicationSent; this.Jra)
     }
     OnBeforeHide()
     {
-
         super.OnBeforeHide(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ApplicationSent; this.Jra)
     }
     Refresh(e, t, i)
     {
-
         var s = (this.eZs = e).IsMyFriend;
         this.GetSprite(5).SetUIActive(s);
         this.GetTexture(6).SetUIActive(s);

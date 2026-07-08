@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var s;
     r = arguments.length;
     n = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleHitComponent = void 0;
@@ -22,10 +20,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 BaseHitComponent_1 = require("../../Character/Common/Component/BaseHitComponent");
 let VehicleHitComponent = class VehicleHitComponent extends BaseHitComponent_1.BaseHitComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.Qr_ = void 0;
@@ -35,21 +31,18 @@ let VehicleHitComponent = class VehicleHitComponent extends BaseHitComponent_1.B
     }
     OnStart()
     {
-
-        this.Hte = this.Entity.GetComponent(250);
+        this.Hte = this.Entity.GetComponent(252);
         this.Qr_ = this.Entity.GetComponent(21);
-        this.ph_ = this.Entity.GetComponent(253);
-        this.vHr = this.Entity.GetComponent(135);
+        this.ph_ = this.Entity.GetComponent(256);
+        this.vHr = this.Entity.GetComponent(137);
         var t = this.Hte?.Actor.CharRenderingComponent;
         return t && (this.hXs = new BaseHitComponent_1.OnHitMaterialAction(t; this.vHr)), !0
     }
     OnHit(t, e)
     {
-
         var i = t.DamageId;
         i = (1 <= i && (o = e.ContextId; this.Qr_?.ExecuteBulletDamage(t.BulletEntityId,
         {
-
             DamageDataId: i,
             SkillLevel: t.SkillLevel,
             Attacker: t.Attacker,
@@ -68,20 +61,16 @@ let VehicleHitComponent = class VehicleHitComponent extends BaseHitComponent_1.B
     }
     ProcessOnHitMaterial(e)
     {
-
         if (ModelManager_1.ModelManager.BulletModel.OpenHitMaterial && this.hXs)
         {
-
             var i = e.ReBulletData.Render.OnHitMaterialEffect;
             if (!StringUtils_1.StringUtils.IsNothing(i))
             {
-
                 var o = e.Attacker;
                 e = e.BulletEntityId;
                 s = o.Id;
                 if (this.hXs.ComparePriority(e, s))
                 {
-
                     this.hXs.Stop(!0);
                     let t = void 0;
                     o = o?.GetComponent(1);
@@ -92,6 +81,6 @@ let VehicleHitComponent = class VehicleHitComponent extends BaseHitComponent_1.B
         }
     }
 };
-VehicleHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(307)], VehicleHitComponent);
+VehicleHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(311)], VehicleHitComponent);
 exports.VehicleHitComponent = VehicleHitComponent;
 //# sourceMappingURL=VehicleHitComponent.js.map

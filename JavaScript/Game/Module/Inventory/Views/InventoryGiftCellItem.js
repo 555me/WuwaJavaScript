@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InventoryGiftCellItem = void 0;
@@ -11,22 +10,17 @@ UiManager_1 = require("../../../Ui/UiManager");
 SmallItemGrid_1 = require("../../Common/SmallItemGrid/SmallItemGrid");
 class InventoryGiftCellItem extends SmallItemGrid_1.SmallItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Tgl = void 0
     }
     RefreshByConfigId(e)
     {
-
         if (this.Tgl = e; 1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemId))
         {
-
             var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.ItemId);
             const i = {
-
                 Data: void 0,
                 Type: 2,
                 ItemConfigId: e.ItemId,
@@ -38,9 +32,7 @@ class InventoryGiftCellItem extends SmallItemGrid_1.SmallItemGrid
         }
         else if (void 0 !== this.Tgl.PhantomItemData)
         {
-
             const i = {
-
                 Data: void 0,
                 Type: 3,
                 ItemConfigId: e.ItemId,
@@ -52,9 +44,7 @@ class InventoryGiftCellItem extends SmallItemGrid_1.SmallItemGrid
         }
         else
         {
-
             const i = {
-
                 Data: void 0,
                 Type: 4,
                 ItemConfigId: e.ItemId,
@@ -66,12 +56,10 @@ class InventoryGiftCellItem extends SmallItemGrid_1.SmallItemGrid
     }
     OnCanExecuteChange()
     {
-
         return !1
     }
     OnExtendToggleClicked()
     {
-
         var e = UiManager_1.UiManager.IsViewShow("InventoryView");
         this.Tgl.PhantomItemData ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByExtraParam(this.Tgl.IncId; this.Tgl.PhantomItemData.s5n; this.Tgl.PhantomItemData, e) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(this.Tgl.IncId; this.Tgl.ItemId, e)
     }

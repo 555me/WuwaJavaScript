@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreLevelPreviewItem = void 0;
@@ -14,19 +13,15 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 GenericScrollView_1 = require("../../Util/ScrollView/GenericScrollView");
 class ExploreLevelPreviewItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bOe = void 0;
         this.gVt = (e, r, i) =>
         {
-
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return t.Initialize(r.GetOwner()), t.RefreshByConfigId(e[0], e[1]),
             {
-
                 Key: i,
                 Value: t
             }
@@ -34,22 +29,18 @@ class ExploreLevelPreviewItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIScrollViewWithScrollbarComponent], [5, UE.UISprite], [6, UE.UIText]]
     }
     OnStart()
     {
-
         this.bOe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(4); this.gVt)
     }
     OnBeforeDestroy()
     {
-
         this.bOe = void 0
     }
     Refresh(e, r, i)
     {
-
         var t = e.GetDropItemNumMap();
         o = [];
         if (t)

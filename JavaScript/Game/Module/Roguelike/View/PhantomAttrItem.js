@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomAttrItem = void 0;
@@ -16,47 +15,39 @@ RoguelikeDefine_1 = require("../Define/RoguelikeDefine");
 ElementItem_1 = require("./ElementItem");
 class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AffixEntry = void 0;
-        this.Je0 = void 0;
+        this.Jf0 = void 0;
         this.Mli = void 0;
         this.rho = void 0;
         this.SPe = void 0;
         this.jli = () =>
         {
-
             return new ElementItem_1.ElementItem
         }
     }
     Update(e)
     {
-
         this.AffixEntry = e.AffixEntry;
-        this.Je0 = e.RoguelikeInfo;
+        this.Jf0 = e.RoguelikeInfo;
         this.PKt()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIHorizontalLayout]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     Refresh(e, t, i)
     {
-
         this.Update(e)
     }
     PKt()
     {
-
         this.nho();
         this.sho();
         this.v4e();
@@ -64,21 +55,18 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     nho()
     {
-
-        var e = this.Je0.GetIsUnlock(this.AffixEntry);
+        var e = this.Jf0.GetIsUnlock(this.AffixEntry);
         this.GetSprite(3).SetUIActive(e);
         this.GetSprite(4).SetUIActive(!e)
     }
     sho()
     {
-
         var e, t, i;
         r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueAffixConfig(this.AffixEntry.Id);
         r && (e = ModelManager_1.ModelManager.RoguelikeModel.GetDescModel(); t = this.GetText(0), (i = this.GetText(7)).SetColor(this.AffixEntry?.IsUnlock ? UE.Color.FromHex("BEFE58FF") : UE.Color.FromHex("ECE5D8FF")); t.SetColor(this.AffixEntry?.IsUnlock ? UE.Color.FromHex("BEFE58FF") : UE.Color.FromHex("ECE5D8FF")); 0 === e ? (t.ShowTextNew(r.AffixDescSimple); i.ShowTextNew(r.AffixDescSimple)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(t, r.AffixDesc, ...r.AffixDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(i, r.AffixDesc, ...r.AffixDescParam)))
     }
     v4e()
     {
-
         var e = this.GetText(0);
         e = e.GetTextRenderSize().X < e.Width;
         t = this.GetHorizontalLayout(1).GetRootComponent().GetParentAsUIItem();
@@ -91,14 +79,12 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Hxt()
     {
-
         var e = this.AffixEntry.GetSortElementInfoArrayByCount();
         this.Mli?.RefreshByData(e);
         this.rho?.RefreshByData(e)
     }
     PlayComplete()
     {
-
         this.SPe.PlayLevelSequenceByName(RoguelikeDefine_1.COMPLETE)
     }
 }

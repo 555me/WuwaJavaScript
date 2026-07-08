@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkipTaskQuest = void 0;
@@ -12,10 +11,8 @@ SkipTask_1 = require("./SkipTask");
 DEFAULT_PARAM = "0";
 class SkipTaskQuest extends SkipTask_1.SkipTask
 {
-
     OnRun(e, r)
     {
-
         var i;
         e = "string" == typeof e ? Number(e) : e;
         let s = !1;

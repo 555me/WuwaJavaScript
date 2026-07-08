@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventAddInputTag = void 0;
@@ -16,25 +15,20 @@ LevelEventLockInputState_1 = require("../LevelEventLockInputState");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventAddInputTag extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pLe = "Input Limited Action"
     }
     ExecuteNew(t, e)
     {
-
         if (t)
         {
-
             var n = t;
             let e = void 0;
             var o = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
             switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), n.Type.Type)
             {
-
                 case IAction_1.ELimitPlayOperation.AllowCamera:
                     e = "FightInputRoot.FightInput.AxisInput.CameraInput";
                     break;
@@ -47,7 +41,7 @@ class LevelEventAddInputTag extends LevelGeneralBase_1.LevelEventBase
                     break;
                 case IAction_1.ELimitPlayOperation.AllowMoveNew:
                     ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(n.Type.Forward, n.Type.Back, n.Type.Left, n.Type.Right);
-                    e = "FightInputRoot.FightInput.AxisInput.MoveInput", o?.Valid && (o.GetComponent(220)?.AddTag(477750727), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 29, "[LevelEventAddInputTag.ExecuteNew] AddTag 禁止冲刺");
+                    e = "FightInputRoot.FightInput.AxisInput.MoveInput", o?.Valid && (o.GetComponent(222)?.AddTag(477750727), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 29, "[LevelEventAddInputTag.ExecuteNew] AddTag 禁止冲刺");
                     break;
                 case IAction_1.ELimitPlayOperation.AllowUi:
                     e = "UiInputRoot";
@@ -66,10 +60,8 @@ class LevelEventAddInputTag extends LevelGeneralBase_1.LevelEventBase
     }
     OnUpdateGuarantee()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction; this.Type; this.BaseContext,
         {
-
             Name: "UnLimitPlayerOperation"
         })
     }

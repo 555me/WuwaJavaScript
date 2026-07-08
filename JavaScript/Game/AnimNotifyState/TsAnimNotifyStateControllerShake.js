@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -13,10 +12,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 CharacterUtils_1 = require("../NewWorld/Character/CharacterUtils");
 class TsAnimNotifyStateControllerShake extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Effect = void 0;
         this.Name = void 0;
@@ -27,19 +24,15 @@ class TsAnimNotifyStateControllerShake extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
         this.ActiveSet = new Set
     }
     K2_NotifyBegin(e, r)
     {
-
         if (Info_1.Info.IsInGamepad())
         {
-
             var t = e.GetOwner();
             if (t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent?.IsAutonomousProxy && Global_1.Global.CharacterController)
             {
-
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.GetEntityIdNoBlueprint());
                 if (!t?.Valid) return !1;
                 if (!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(t)) return !1;
@@ -52,12 +45,10 @@ class TsAnimNotifyStateControllerShake extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(e, r)
     {
-
         return this.ActiveSet.delete(e) && ControllerHolder_1.ControllerHolder.GamepadController.StopKuroForceFeedback(this.Effect; this.Name), !0
     }
     GetNotifyName()
     {
-
         return "手柄震动"
     }
 }

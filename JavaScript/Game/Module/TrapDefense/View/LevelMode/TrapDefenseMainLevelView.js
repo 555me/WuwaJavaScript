@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseMainLevelView = void 0;
@@ -19,10 +18,8 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 class TrapDefenseMainLevelView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ViewModel = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMainLevel;
         this.PopupCaption = void 0;
@@ -32,29 +29,24 @@ class TrapDefenseMainLevelView extends UiViewBase_1.UiViewBase
         this.PanelTargetInfo = void 0;
         this.OnClickBtnKeyboardSet = () =>
         {
-
             this.ViewModel.Model.OpenViewKeySetting()
         };
         this.OnClickBtnSave = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdLevelSaveProgress();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         };
         this.OnBtnHelp = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdMainLevel();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         };
         this.OnBtnClose = () =>
         {
-
             this.CloseMe()
         };
         this.OnSelectLevelItem = e =>
         {
-
             this.UpdateSaveState();
             this.PanelNameInfo.UpdateData(e);
             this.PanelMapInfo.UpdateData(e);
@@ -67,7 +59,6 @@ class TrapDefenseMainLevelView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UISprite], [8, UE.UIText], [9, UE.UITexture]];
         this.BtnBindInfo = [[1;
 this.OnClickBtnKeyboardSet], [6;
@@ -75,7 +66,6 @@ this.OnClickBtnSave]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.PopupCaption.SetCloseCallBack(this.OnBtnClose);
@@ -89,7 +79,6 @@ this.OnClickBtnSave]]
     }
     OnStart()
     {
-
         this.InitData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseMainLevelViewOpen, !0)
     }
     OnAddEventListener()
@@ -98,34 +87,28 @@ this.OnClickBtnSave]]
     {}
     OnBeforeShow()
     {
-
         this.UpdateData()
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseMainLevelViewOpen, !1)
     }
     OnBeforeHide()
     {
-
         this.ViewModel.Model.LevelModeData.SaveCacheReachOpenTimeLevels()
     }
     InitData()
     {
-
         this.ViewModel.JumpDifficulty && this.PanelLevelTab.InitSelectDifficulty(this.ViewModel.JumpDifficulty);
         this.ViewModel.JumpLevelData && this.PanelLevelTab.InitSelectLevel(this.ViewModel.JumpLevelData)
     }
     UpdateData()
     {
-
         this.PanelLevelTab.UpdateModeData();
         this.UpdateSaveState()
     }
     UpdateSaveState()
     {
-
         var e = this.PanelLevelTab.CurSelectLevel;
         t = !!e?.Config.IsCanSave;
         this.GetButton(6)?.RootUIComp.SetUIActive(t), t && (t = e.IsLeaved ? "TrapDefenseLevelExistSaveTitle" : "TrapDefenseLevelCanSaveTitle"; this.GetText(8)?.ShowTextNew(t))

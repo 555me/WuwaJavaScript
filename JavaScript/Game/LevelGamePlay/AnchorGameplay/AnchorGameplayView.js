@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AnchorGameplayView = void 0;
@@ -25,10 +24,8 @@ InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine");
 UiManager_1 = require("../../Ui/UiManager");
 class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.iJs = void 0;
         this.H_t = void 0;
@@ -38,7 +35,6 @@ class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase
         this.GHc = !1;
         this.LCa = Vector2D_1.Vector2D.Create();
         this.FHc = 0;
-        this.fS1 = void 0;
         this.SPe = void 0;
         this.U1e = 560;
         this.NHc = void 0;
@@ -50,7 +46,6 @@ class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase
         this.e0d = void 0;
         this.vKe = t =>
         {
-
             var e, i, s;
             this.IsQteEnd || this.IsQtePause || !this.NHc || !this.GHc ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerDrag", ["IsQteEnd";
 this.IsQteEnd], ["IsQtePause";
@@ -62,62 +57,51 @@ this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
         };
         this.pKe = t =>
         {
-
             t = t.pointerPosition;
             LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t; this.LCa), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerBeginDrag")
         };
         this.kxe = () =>
         {
-
             var t;
-            2 !== this.fS1?.State && (1 !== this.FHc ? (t = this.NHc.GetVectorValue(0); this.OHc.SetUIRelativeLocation(t); this.FHc = 0) : (this.SPe?.PlayLevelSequenceByName("Success"); this.fS1.QteSuccess()))
+            2 !== this.CommonQteContext?.State && (1 !== this.FHc ? (t = this.NHc.GetVectorValue(0); this.OHc.SetUIRelativeLocation(t); this.FHc = 0) : (this.SPe?.PlayLevelSequenceByName("Success"); this.CommonQteContext.QteSuccess()))
         };
         this.qOi = () =>
         {
-
             this.GHc = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView]OnPress called")
         };
         this.lG = () =>
         {
-
             this.GHc = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView]OnRelease called")
         };
         this.$xt = t =>
         {
-
             "Start01" === t ? this.IsQteEnd || (this.SPe?.PlayLevelSequenceByName("Tips"); this.IsQteStart = !0; this.IsQteInteractive = !0) : "Close01" !== t && "Success" !== t || UiManager_1.UiManager.CloseView("AnchorGameplayView")
         };
         this.lqt = () =>
         {
-
             this.kxe(), Info_1.Info.IsInGamepad() ? (this.HHc(); this.Sq1?.Show()) : (this.$Hc(); this.Sq1?.Hide())
         };
         this.WHc = (t, e) =>
         {
-
             this.IsQteEnd || this.IsQtePause || !this.NHc || (e <= 0 ? 0 !== this.FHc && this.kxe() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView]OnGamepadInput called", ["value", e]); this.FHc += e * this.jHc; this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1); e = this.NHc.GetVectorValue(this.FHc); this.OHc.SetUIRelativeLocation(e); 1 === this.FHc && this.kxe()))
         }
     }
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos = [[0, UE.UIDraggableComponent], [1, UE.UIButtonComponent], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t;
         !this.IsMobile && (this.Sq1 = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(2)) && await this.Sq1?.CreateByActorAsync(t.GetOwner())
     }
     OnAddEventListener()
     {
-
         this.lqt(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt)
     }
     uYl()
     {
-
         this.H_t = this.GetDraggable(0);
         this.H_t.OnPointerDragCallBack.Bind(this.vKe);
         this.H_t.OnPointerBeginDragCallBack.Bind(this.pKe);
@@ -126,7 +110,6 @@ this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
     }
     Vi()
     {
-
         this.U1e = CommonParamById_1.configCommonParamById.GetIntConfig("AnchorBtnMoveDistance");
         var t = CommonParamById_1.configCommonParamById.GetStringConfig("AnchorMovementCurve");
         this.NHc = ResourceSystem_1.ResourceSystem.Load(t, UE.CurveVector);
@@ -137,7 +120,6 @@ this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
     }
     OnStart()
     {
-
         super.OnStart();
         this.Vi();
         this.uYl();
@@ -152,78 +134,62 @@ this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
     }
     OnBeforeDestroy()
     {
-
-        super.OnBeforeDestroy(), !this.IsQteEnd && this.fS1?.IsActive() && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.fS1.HandleId);
+        super.OnBeforeDestroy();
         this.OnRemoveEventListener();
         this.SPe?.Clear()
     }
-    CommonQteEnd(t)
+    OnHandleQteEnd()
     {
-
-        this.fS1?.HandleId === t && this.HandleQteEnd()
-    }
-    HandleQteEnd()
-    {
-
-        this.IsQteEnd || (this.IsQteEnd = !0, 1 !== this.FHc && (this.SPe?.StopCurrentSequence(); this.Zgd = !0; this.e0d = () =>
+        1 !== this.FHc && (this.SPe?.StopCurrentSequence(); this.Zgd = !0; this.e0d = () =>
         {
-
             this.SPe?.PlayLevelSequenceByName("Success")
-        }))
+        })
     }
     SetQteContext(t)
     {
-
-        t instanceof CommonQteDragContext_1.CommonQteDragContext && (this.fS1 = t; this.Sq1?.RefreshByActionOrAxis(
+        t instanceof CommonQteDragContext_1.CommonQteDragContext && (this.QteHandle = t.HandleId; this.CommonQteContext = t; this.Sq1?.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: "UiLookUp"
-        }), Info_1.Info.IsInGamepad() ? this.Sq1?.Show() : this.Sq1?.Hide(); this.Bfc(); this.SetQteActive(t))
+        }), Info_1.Info.IsInGamepad() ? this.Sq1?.Show() : this.Sq1?.Hide(); this.RefreshUiOffset(); this.SetQteActive(t); this.PlayQteStart())
     }
     OnTick(t)
     {
-
-        this.Zgd ? this.t0d(t) : !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.fS1 || this.fS1.IsInvalid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "Qte界面Context已无效, 强制关闭界面", ["State";
-this.fS1?.State]); this.HandleQteEnd()) : (this.fS1.UpdateTime(t), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()))
+        this.Zgd ? this.t0d(t) : !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.CommonQteContext || this.CommonQteContext.IsInvalid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "Qte界面Context已无效, 强制关闭界面", ["State";
+this.CommonQteContext?.State]); this.HandleQteEnd()) : (this.CommonQteContext.UpdateTime(t), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.RefreshUiOffset()))
     }
     t0d(t)
     {
-
         this.FHc += t * this.Jgd;
         this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1);
         t = this.NHc.GetVectorValue(this.FHc);
         this.OHc.SetUIRelativeLocation(t);
         1 === this.FHc && (this.Zgd = !1; this.e0d) && this.e0d()
     }
-    PlayQteStart()
+    OnPlayQteStart()
     {
-
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "[AnchorGameplayView] PlayQteStart"), !this.IsQteActive || this.IsQteEnd || this.IsQtePause || !this.fS1 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "[AnchorGameplayView] PlayQteStart", ["IsQteActive";
-this.IsQteActive], ["IsQteEnd";
-this.IsQteEnd], ["IsQtePause";
-this.IsQtePause], ["CommonQteContext";
-this.fS1?.HandleId]) : (this.IsQtePlayStart = !0; this.iJs.SetUIActive(!0); this.SPe?.PlayLevelSequenceByName("Start01"), ControllerHolder_1.ControllerHolder.CommonQteController.SetExpiredTimer(this.fS1))
+        this.iJs.SetUIActive(!0);
+        this.SPe?.PlayLevelSequenceByName("Start01")
     }
     OnRemoveEventListener()
     {
-
         Info_1.Info.IsInGamepad() && this.$Hc()
     }
     HHc()
     {
-
         ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.WHc)
     }
     $Hc()
     {
-
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.WHc)
     }
-    Bfc()
+    RefreshUiOffset()
     {
-
         var t;
-        this.fS1 && (t = this.fS1.GetUiConfig()) && (t = t.UIConfig; this.RootItem.SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign); this.RootItem.SetAnchorOffset(t.AnchorOffset))
+        this.CommonQteContext && (t = this.CommonQteContext.GetUiConfig()) && (t = t.UIConfig; this.RootItem.SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign); this.RootItem.SetAnchorOffset(t.AnchorOffset))
+    }
+    IsUseBaseAction()
+    {
+        return !1
     }
 }
 exports.AnchorGameplayView = AnchorGameplayView;

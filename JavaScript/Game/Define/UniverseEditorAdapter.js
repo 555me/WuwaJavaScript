@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AdaptLevelRefList = exports.AdaptLevelsConfig = exports.AdaptEditorStartConfig = exports.AdaptEditorSaveConfig = exports.AdaptEditorConfig = void 0;

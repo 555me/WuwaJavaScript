@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbRandomNpcRule = void 0;
@@ -10,10 +9,8 @@ FbFixedDateTime_1 = require("./FbFixedDateTime");
 FbProbabilityRefreshGroup_1 = require("./FbProbabilityRefreshGroup");
 class FbRandomNpcRule
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -24,21 +21,17 @@ class FbRandomNpcRule
     }
     static Create(t)
     {
-
         if (t) return new FbRandomNpcRule(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get DateTimeList()
     {
-
         if (!this.aBh)
         {
-
             this.aBh = !0;
             this.hBh = new Array;
             var e = this.FbDataInternal.dateTimeListLength();
@@ -46,7 +39,6 @@ class FbRandomNpcRule
                 for (let t = 0; t < e;
                     ++t)
                 {
-
                     var i = this.FbDataInternal.dateTimeList(t, new fb_component_1.FixedDateTime);
                     this.hBh.push(FbFixedDateTime_1.FbFixedDateTime.Create(i))
                 }
@@ -55,7 +47,6 @@ class FbRandomNpcRule
     }
     get ProbabilityRefreshGroup()
     {
-
         return this.lBh || (this.lBh = !0; this._Bh = FbProbabilityRefreshGroup_1.FbProbabilityRefreshGroup.Create(this.FbDataInternal.probabilityRefreshGroup()));
         this._Bh
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiRegistry = void 0;
@@ -22,27 +21,22 @@ LevelAiTaskSetVar_1 = require("./Tasks/LevelAiTaskSetVar");
 LevelAiTaskTurnTo_1 = require("./Tasks/LevelAiTaskTurnTo");
 class LevelAiRegistry
 {
-
     constructor()
     {
-
         this.STe = new Map;
         this.yTe = new Map
     }
     static Instance()
     {
-
         return LevelAiRegistry.cj || (LevelAiRegistry.cj = new LevelAiRegistry, LevelAiRegistry.cj.RegisterLevelAi()), LevelAiRegistry.cj
     }
     RegisterLevelAi()
     {
-
         this.VZ();
         this.HZ()
     }
     VZ()
     {
-
         this.STe.set("Log", LevelAiTaskLog_1.LevelAiTaskLog);
         this.STe.set("SetVar", LevelAiTaskSetVar_1.LevelAiTaskSetVar);
         this.STe.set("PlayRegisteredMontage", LevelAiTaskPlayMontage_1.LevelAiTaskPlayMontage);
@@ -53,7 +47,6 @@ class LevelAiRegistry
     }
     HZ()
     {
-
         this.yTe.set("CompareVar", LevelAiDecoratorCompareVar_1.LevelAiDecoratorCompareVar);
         this.yTe.set("CompareQuestState", LevelAiDecoratorQuestState_1.LevelAiDecoratorQuestState);
         this.yTe.set("CompareEntityState", LevelAiDecoratorEntityState_1.LevelAiDecoratorEntityState);
@@ -65,12 +58,10 @@ class LevelAiRegistry
     }
     FindTaskCtor(e)
     {
-
         return this.STe.get(e)
     }
     FindDecoratorCtor(e)
     {
-
         return this.yTe.get(e)
     }
 }(exports.LevelAiRegistry = LevelAiRegistry).cj = void 0;

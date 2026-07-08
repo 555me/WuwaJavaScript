@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnlockViewCardItem = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 CommonBaseCardItem_1 = require("./CommonBaseCardItem");
 class UnlockViewCardItem extends CommonBaseCardItem_1.CommonBaseCardItem
 {
-
     OnRegisterCardComponent()
     {
-
         this.ComponentsRegisterInfoByItem = [[0;
 this.GetRootItem()]];
         this.ComponentsRegisterInfoByResourceId = [[9, "UiItem_SoundRemnantItem512Spine";
@@ -22,13 +19,11 @@ this.GetSpineRootItem()]]
     }
     Refresh(e)
     {
-
         var a = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e);
         o = a.InitAttack;
         r = ModelManager_1.ModelManager.PhantomArenaModel.CreateCardSpineData(e);
         t = ModelManager_1.ModelManager.PhantomArenaModel.GetCardFaceType(e);
         o = {
-
             CardId: e,
             Cost: a.Cost,
             Attack: o.get(Protocol_1.Aki.Protocol.GC1.Proto_AttackAbility),
@@ -41,7 +36,6 @@ this.GetSpineRootItem()]]
         };
         a = (this.GetComponent(0)?.Refresh(o),
         {
-
             CardSpineData: r,
             ShowSpine: 1 === t
         });

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -21,10 +20,8 @@ WuYinQuBattleStateIdleToFighting_1 = require("./States/WuYinQuBattleStateIdleToF
 WuYinQuBattleConfig_1 = require("./WuYinQuBattleConfig");
 class WuYinQuBattleActor extends UE.KuroWuYinQuActorBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.当前状态 = "无";
         this.是否已经初始化 = "未初始化";
@@ -59,7 +56,6 @@ class WuYinQuBattleActor extends UE.KuroWuYinQuActorBase
     }
     Constructor()
     {
-
         this.CurrentBattleState = 4;
         this.LastBattleState = 4;
         this.IsInit = !1;
@@ -73,12 +69,10 @@ class WuYinQuBattleActor extends UE.KuroWuYinQuActorBase
     }
     "手动初始化"()
     {
-
         RenderModuleController_1.RenderModuleController.AddWuYinQuBattleActor(this)
     }
     "显示Debug线框"()
     {
-
         RoleTriggerController_1.RoleTriggerController.DebugTestWorldDone();
         this.IdleOuterBox1.LineThickness = 20;
         this.IdleOuterBox1.ShapeColor = new UE.Color(0, 223, 83, 255);
@@ -95,32 +89,26 @@ class WuYinQuBattleActor extends UE.KuroWuYinQuActorBase
     }
     "切换到清空状态"()
     {
-
         RenderModuleController_1.RenderModuleController.SetBattleState(this.GetKey(), 4)
     }
     "切换到静止状态"()
     {
-
         RenderModuleController_1.RenderModuleController.SetBattleState(this.GetKey(), 0)
     }
     "切换到战斗阶段1"()
     {
-
         RenderModuleController_1.RenderModuleController.SetBattleState(this.GetKey(), 1)
     }
     "切换到战斗阶段2"()
     {
-
         RenderModuleController_1.RenderModuleController.SetBattleState(this.GetKey(), 2)
     }
     "切换到战斗阶段3"()
     {
-
         RenderModuleController_1.RenderModuleController.SetBattleState(this.GetKey(), 3)
     }
     ChangeState(t; i = !1)
     {
-
         this.IsInit ? this.CurrentBattleState !== t && (this.LastBattleState = this.CurrentBattleState; this.CurrentBattleState = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "BOSS战切换状态 from:", [" fromState:";
 this.LastBattleState], [" toState:";
 this.CurrentBattleState]); 0 === t ? (i ? this.StateMachine.Switch(0) : this.StateMachine.Switch(6), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "切换Fighting to Idle:", ["Key:";
@@ -132,12 +120,10 @@ this.Key])
     }
     ReceiveBeginPlay()
     {
-
         ModelManager_1.ModelManager.RenderModuleModel ? RenderModuleController_1.RenderModuleController.AddWuYinQuBattleActor(this) : RenderModuleController_1.RenderModuleController.AddWuYinQuBattleActorWaiting(this)
     }
     ReceiveEndPlay()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "Receive End Play Battle Actor:", ["Key:";
 this.Key]), RenderModuleController_1.RenderModuleController.RemoveWuYinQuBattleActor(this);
         this.IsInit = !1;
@@ -152,38 +138,31 @@ this.Key]), RenderModuleController_1.RenderModuleController.RemoveWuYinQuBattleA
     }
     GetKuroLevelSequenceActor()
     {
-
         if (UE.KismetSystemLibrary.IsValid(this.ReferenceKuroLevelSequence)) return this.ReferenceKuroLevelSequence
     }
     GetCurrentBattleState()
     {
-
         return this.CurrentBattleState
     }
     GetLastBattleState()
     {
-
         return this.LastBattleState
     }
     IsInitialize()
     {
-
         return this.IsInit
     }
     GetKey()
     {
-
         return this.StringKey || (this.StringKey = this.Key.toString());
         this.StringKey
     }
     Tick(t)
     {
-
         this.IsInit && (this.StateMachine.Update(t); this.IdleInnerPostProcessTrigger && this.IdleInnerPostProcessTrigger.Tick(t); this.IdleOuterPostProcessTrigger && this.IdleOuterPostProcessTrigger.Tick(t); this.FightingPhase1PostProcessTrigger && this.FightingPhase1PostProcessTrigger.Tick(t); this.FightingPhase2PostProcessTrigger && this.FightingPhase2PostProcessTrigger.Tick(t); this.FightingPhase3PostProcessTrigger) && this.FightingPhase3PostProcessTrigger.Tick(t)
     }
     Init()
     {
-
         return this.IsInit ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderBattle", 11, "已经初始化过了 handleId:", ["Key:";
 this.Key]), !1) : UE.KismetSystemLibrary.IsValid(this.WuYinQuFightingData) ? (this.CurrentBattleState = 0; this.LastBattleState = 0; this.StateMachine = new StateMachine_1.StateMachine(this); this.StateMachine.AddState(0, WuYinQuBattleStateIdle_1.default); this.StateMachine.AddState(1, WuYinQuBattleStateFighting1_1.default); this.StateMachine.AddState(2, WuYinQuBattleStateFighting2_1.default); this.StateMachine.AddState(3, WuYinQuBattleStateFighting3_1.default); this.StateMachine.AddState(4, WuYinQuBattleStateIdleToFighting_1.default); this.StateMachine.AddState(5, WuYinQuBattleStateFightingToFighting_1.default); this.StateMachine.AddState(6, WuYinQuBattleStateFightingToIdle_1.default); this.InitComponents(); this.StateMachine.Start(0); this.IsInit = !0; this.是否已经初始化 = "已经初始化", Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "初始化无音区状态成功:", ["Key:";
 this.GetKey()]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderBattle", 11, "无音区战斗数据无效 handleId:", ["Key:";
@@ -191,7 +170,6 @@ this.Key]), !1)
     }
     InitComponents()
     {
-
         var t, i;
         this.IdleInnerPostProcess.BlendWeight = 0;
         this.IdleOuterPostProcess.BlendWeight = 0;

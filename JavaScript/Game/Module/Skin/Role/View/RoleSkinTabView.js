@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSkinTabView = void 0;
@@ -31,10 +30,8 @@ RoleSkinObtainItem_1 = require("../Item/RoleSkinObtainItem");
 RoleSkinViewModel_1 = require("./RoleSkinViewModel");
 class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.kIl = void 0;
         this.ObtainLayout = void 0;
@@ -48,18 +45,15 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase
         this.SQl = !0;
         this.fTu = i =>
         {
-
             var e;
             0 === i ? (e = this.OIl[this.NIl]; this.Hqe(e); this.IFC(e)) : 1 === i && (e = this.OIl[this.NIl]; this.Hqe(e))
         };
         this.P4g = i =>
         {
-
             0 === i && this.IsShowOrShowing && this.oTl()
         };
         this.VIl = i =>
         {
-
             var e = new RoleSkinItem_1.RoleSkinItem;
             return e.CreateThenShowByActor(i);
             e.ButtonFunction = this.HIl, e
@@ -67,40 +61,33 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase
         this.qil = () => new RoleSkinObtainItem_1.RoleSkinObtainItem;
         this.D01 = () =>
         {
-
             this.rTl();
             this.oTl();
             this.L9m.EndCameraInput()
         };
         this.HIl = i =>
         {
-
             this.NIl !== i && (this.NIl = i; this.kIl.GetCurrentSelectIndex() !== i && this.kIl.AttachToIndex(i); i = this.OIl[this.NIl]; this.P9m(i), ControllerHolder_1.ControllerHolder.GuideController.TryFinishRunningGuides())
         };
         this.jIl = i =>
         {
-
             1 === i ? (this.UiViewSequence?.PlaySequence("UiIn"); this.L9m.SetCaptionItemActive(!0); this.GetButton(3).RootUIComp.SetUIActive(!this.SQl)) : (this.UiViewSequence?.PlaySequence("UiOut"); this.L9m.SetCaptionItemActive(!1); this.GetButton(3).RootUIComp.SetUIActive(!1)), ControllerHolder_1.ControllerHolder.GuideController.TryFinishRunningGuides()
         };
         this.WIl = () =>
         {
-
             var i = this.OIl[this.NIl];
             SkinController_1.SkinController.OpenSkinShowView(i.GetItemId())
         };
         this.QIl = () =>
         {
-
             this.fbl() && (this.NIl--; this.P9m(this.OIl[this.NIl]); this.kIl.AttachToIndex(this.NIl, !1))
         };
         this.KIl = () =>
         {
-
             this.fbl() && (this.NIl++; this.P9m(this.OIl[this.NIl]); this.kIl.AttachToIndex(this.NIl, !1))
         };
         this.$Il = i =>
         {
-
             var i = 1 === i;
             e = (this.yil.SetIsWearWeaponSkin(i); this.OIl[this.NIl]);
             t = e.GetRoleSkinConfig().SuitWeaponSkinId;
@@ -112,29 +99,24 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase
         this.gke = () => this.fbl();
         this.zIl = () =>
         {
-
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(231);
             ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(i)
         };
         this.JIl = () =>
         {
-
             var i;
             ControllerHolder_1.ControllerHolder.SkinController.CheckCanWearSkinAndShowTip() && (i = this.OIl[this.NIl], RoleController_1.RoleController.RoleSkinChangeRequest(this.L9m.RoleId, i.ItemId; this.yil.GetIsWearWeaponSkin(); this.ZIl))
         };
         this.ZIl = (i, e) =>
         {
-
             i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i);
             this.XIl(i, e);
             this.kIl.RefreshItems()
         };
         this.EFC = () =>
         {
-
             this.L9m.SetTabViewParam(
             {
-
                 SkinId: this.yil.GetSelectRoleSkinId()
             });
             this.L9m.SetSelectTabViewName("RoleOrnamentTabView")
@@ -143,7 +125,6 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIExtendToggle], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIText], [7, UE.UIText], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIExtendToggle], [11, UE.UIButtonComponent], [12, UE.UIVerticalLayout], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIItem], [16, UE.UINiagara], [17, UE.UIItem], [18, UE.UIButtonComponent], [19, UE.UIGridLayout], [20, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.jIl], [3;
@@ -157,7 +138,6 @@ this.EFC]]
     }
     async OnBeforeStartAsync()
     {
-
         this.L9m = this.ExtraParams;
         this.L9m.Bind(this.P4g);
         this.yil = new RoleSkinViewModel_1.RoleSkinViewModel;
@@ -176,7 +156,6 @@ this.EFC]]
     }
     async Ykl()
     {
-
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Ani_RoleSkin_Offset");
         i = new LoadAsyncPromise_1.LoadAsyncPromise(i, UE.CurveFloat);
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Ani_RoleSkin_Scale");
@@ -185,7 +164,6 @@ this.EFC]]
         t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat);
         await Promise.all([i.Promise, e.Promise, t.Promise]).then(i =>
         {
-
             RoleSkinItem_1.RoleSkinItem.OffsetCurve = i[0];
             RoleSkinItem_1.RoleSkinItem.ScaleCurve = i[1];
             RoleSkinItem_1.RoleSkinItem.AlphaCurve = i[2]
@@ -193,20 +171,17 @@ this.EFC]]
     }
     eTl()
     {
-
         this.OIl = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataList(this.L9m.RoleId);
         this.kIl.ReloadView(this.OIl.length; this.OIl)
     }
     P9m(i)
     {
-
         var e = i.IsWearWeaponSkin();
         this.yil.SetIsWearWeaponSkin(e);
         this.yil.SetSelectRoleSkinId(i.GetItemId())
     }
     Hqe(i)
     {
-
         var e = this.yil.GetIsWearWeaponSkin();
         t = i.GetRoleSkinConfig();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.TitleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.SubDecName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.BgDescription);
@@ -229,7 +204,6 @@ this.EFC]]
     }
     ubc(i, e)
     {
-
         e = e ? 1 : 0;
         this.GetExtendToggle(10).SetToggleStateForce(e);
         e = UiCameraAnimationManager_1.UiCameraAnimationManager.GetLastHandleData();
@@ -238,30 +212,25 @@ this.EFC]]
     }
     XIl(i, e)
     {
-
         var t = this.GetButton(14);
         t.RootUIComp.SetUIActive(!i.IsLocked());
         t.SetSelfInteractive(this.CanWearSkin(i, e))
     }
     i4_(i)
     {
-
         i.IsLocked() || (ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot; i.GetItemId()), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSkinRedDotRefresh; i.GetRoleId()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MainViewRoleButtonRefreshByRoleSkin))
     }
     CanWearSkin(i, e)
     {
-
         var t;
         return !(i.IsLocked() || i.IsWear() && ((t = i.GetRoleSkinConfig().SuitWeaponSkinId) <= 0 || (i = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(i.GetRoleId()) === t) && e || !i && !e))
     }
     iTl(i)
     {
-
         0 < i.GetRoleSkinConfig().SuitWeaponSkinId ? (i = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i.GetRoleSkinConfig().SuitWeaponSkinId); this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(i.Models)) : this.WQl()
     }
     WQl()
     {
-
         var i;
         e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(this.L9m.RoleId);
         t = this.L9m.TsUiSceneRoleActor;
@@ -269,12 +238,10 @@ this.EFC]]
     }
     YIl(i)
     {
-
         i ? RoleController_1.RoleController.PlayRoleMontage(6, !1) : RoleController_1.RoleController.PlayRoleMontage(3, !1)
     }
     OnBeforeShow()
     {
-
         var i = this.L9m.GetTabViewParam();
         i = (void 0 !== i?.SkinId && this.yil.SetSelectRoleSkinId(i.SkinId, !0); this.OIl.findIndex(i => i.ItemId === this.yil.GetSelectRoleSkinId()));
         i = (this.kIl.AttachToIndex(i, !0); this.NIl = i; this.OIl[this.NIl]);
@@ -284,79 +251,65 @@ this.EFC]]
     }
     tTl(i)
     {
-
         i = ModelManager_1.ModelManager.InventoryModel.GetGetWayDataList(i);
         this.ObtainLayout.RefreshByData(i)
     }
     OnBeforeHide()
     {
-
         this.rTl();
         this.L9m.EndCameraInput()
     }
     OnBeforeDestroy()
     {
-
         this.L9m.UnBind(this.P4g);
         this.yil.UnBind(this.fTu)
     }
     rTl()
     {
-
         this.WQl()
     }
     oTl()
     {
-
         var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.L9m.RoleId);
         void 0 !== i && void 0 !== this.L9m.TsUiSceneRoleActor && RoleController_1.RoleController.RefreshUiSceneRoleActor(this.L9m.TsUiSceneRoleActor; this.L9m.RoleId; i.GetRoleSkinId())
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkinRootViewDestroy; this.D01)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkinRootViewDestroy; this.D01)
     }
     fbl()
     {
-
         if (0 !== this.pbl && Time_1.Time.Now - this.pbl <= this.gbl) return !1;
         return this.pbl = Time_1.Time.Now, !0
     }
     D9m()
     {
-
         var i = this.yil.GetRoleTabCameraInputData(this.L9m.GetDragItem(); this.L9m.TsUiSceneRoleActor);
         this.L9m.StartCameraInput(i, !0)
     }
     IFC(r)
     {
-
         var i = ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllOrnaments(r.GetItemId(), !0);
         e = this.GetItem(17);
         if (0 === i.length) e.SetUIActive(!1);
         else
         {
-
             e.SetUIActive(!0);
             this.MFC || (this.MFC = new GenericLayout_1.GenericLayout(this.GetGridLayout(19); this.IXf; this.GetItem(20).GetOwner()));
             const n = [];
             for (const t of i) n.push([
             {
-
                 ItemId: t,
                 IncId: 0
-}, 0]);
+            }, 0]);
             this.MFC.RefreshByData(n, () =>
             {
-
                 for (let i = 0; i < n.length; i++)
                 {
-
                     var e, t;
                     s = this.MFC.GetLayoutItemByIndex(i);
                     s && (e = n[i][0].ItemId; t = ModelManager_1.ModelManager.RoleOrnamentModel.IsSkinWearingOrnament(e; r.GetItemId()); s.SetSelectVisible(t); s.SetLockBlackVisible(!ModelManager_1.ModelManager.RoleOrnamentModel.IsOwnOrnament(e)))

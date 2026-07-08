@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballSettleDialogView = void 0;
@@ -10,15 +9,12 @@ UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class PinballSettleDialogView extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     ShowTxt(e)
     {
-
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), e)
     }
 }

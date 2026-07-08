@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiShengGuYangCamera = void 0;
@@ -20,10 +19,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 MOVE_SPLINE_PB_DATA_ID = 118003752;
 class AiShengGuYangCamera
 {
-
     constructor()
     {
-
         this.Ic = void 0;
         this.qce = void 0;
         this.Lie = void 0;
@@ -70,21 +67,17 @@ class AiShengGuYangCamera
     }
     get Hh()
     {
-
         return this.Ic?.IsValid() ? this.Ic.CameraComponent : void 0
     }
-    OnInit(t)
+    OnInit(t, i)
     {
-
         this.Ic = t;
         this.Eme()
     }
     Update(t)
     {
-
         if (this.qce?.IsValid() || this.Eme(); this.qce?.IsValid() && this.Lie?.Valid && this.Gce?.Valid && this.Nce?.Valid && this.kce?.IsValid() && this.Oce?.IsValid() && this.Fce?.IsValid() && this.Vce?.IsValid() && this.Ic?.IsValid() && this.Hh?.IsValid())
         {
-
             this.Xce = !!this.Lie.HasTag(1100468875);
             this.Nce.GetMoveVector(this.jce);
             this.Kce.Set(1200, 1200, 0);
@@ -113,12 +106,10 @@ class AiShengGuYangCamera
             this.ome >= this.mme && (this.Qce++; this.mme = this.kce.GetDistanceAlongSplineAtSplinePoint(this.Qce));
             if (!this.Xce)
             {
-
                 var i = 1 === this.ame ? 100 : 200;
                 s = 3 === this.ame ? 300 : 400;
                 switch (this.nme < i ? this.ame = 1 : this.nme < s ? this.ame = 2 : this.ame = 3; this.hme)
                 {
-
                     case 0:
                         this.Yce <= 1e3 ? (this.hme = 1; this.Jce = .85 * this.$ce) : this.Yce < 1500 ? (this.hme = 2; this.Jce = this.$ce - 10) : (this.hme = 3; this.Jce = 1.1 * this.$ce);
                         break;
@@ -154,7 +145,6 @@ class AiShengGuYangCamera
     }
     OnDestroy()
     {
-
         this.Oce && (ActorSystem_1.ActorSystem.Put("AiShengGuYangCamera.OnDestroy1"; this.Oce); this.kce = void 0; this.Oce = void 0);
         this.Fce && (ActorSystem_1.ActorSystem.Put("AiShengGuYangCamera.OnDestroy2"; this.Fce); this.Vce = void 0; this.Fce = void 0);
         this.Ic = void 0;
@@ -165,20 +155,17 @@ class AiShengGuYangCamera
     }
     Eme()
     {
-
         var t;
         i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
         i?.Valid && (t = i.Entity?.GetComponent(3)?.Actor) instanceof TsBaseCharacter_1.default && ((this.qce = t).KuroSetMovementMode(
         {
-
             Mode: 5,
             CustomMode: 0,
             Context: "[AiShengGuYangCamera.OnInitInternal]"
-        }); this.Gce = i.Entity?.GetComponent(50); this.Gce?.Valid && (this.Gce.CanMoveFromInput = !1); this.Lie = i.Entity?.GetComponent(220); this.Lie?.Valid) && (this.Nce = i.Entity?.GetComponent(69); this.Nce?.Valid) && (this.Mme.Set(Vector_1.Vector.ZeroVectorProxy, Quat_1.Quat.Create(), Vector_1.Vector.OneVectorProxy); this.Fce?.IsValid() || (this.Fce = ActorSystem_1.ActorSystem.Get(UE.CommonEffectMoveSpline2_C.StaticClass(); this.Mme.ToUeTransform(), void 0); this.Vce = this.Fce.KuroMoveSpline); this.Oce?.IsValid() || (this.Oce = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(); this.Mme.ToUeTransform(), void 0)), !this.kce?.IsValid()) && this.Oce.IsValid() && (this.kce = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(MOVE_SPLINE_PB_DATA_ID; this.Oce))
+        }); this.Gce = i.Entity?.GetComponent(50); this.Gce?.Valid && (this.Gce.CanMoveFromInput = !1); this.Lie = i.Entity?.GetComponent(222); this.Lie?.Valid) && (this.Nce = i.Entity?.GetComponent(70); this.Nce?.Valid) && (this.Mme.Set(Vector_1.Vector.ZeroVectorProxy, Quat_1.Quat.Create(), Vector_1.Vector.OneVectorProxy); this.Fce?.IsValid() || (this.Fce = ActorSystem_1.ActorSystem.Get(UE.CommonEffectMoveSpline2_C.StaticClass(); this.Mme.ToUeTransform(), void 0); this.Vce = this.Fce.KuroMoveSpline); this.Oce?.IsValid() || (this.Oce = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(); this.Mme.ToUeTransform(), void 0)), !this.kce?.IsValid()) && this.Oce.IsValid() && (this.kce = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(MOVE_SPLINE_PB_DATA_ID; this.Oce))
     }
     Sme(t, i, s)
     {
-
         var s = UE.KismetMathLibrary.D_FindLookAtRotation(t.ToUeVector(), s.ToUeVector());
         s = Vector_1.Vector.Create(UE.KismetMathLibrary.GetRightVector(s));
         h = Vector_1.Vector.Create();

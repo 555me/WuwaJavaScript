@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueIllustratedTokenMediumItemGrid = void 0;
@@ -12,23 +11,19 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class RogueIllustratedTokenMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.F5c = void 0;
         this.ndi = void 0
     }
     OnRefresh(e, o, t)
     {
-
         this.F5c = e;
         var i = RogueResBuffPoolById_1.configRogueResBuffPoolById.GetConfig(e.GetConfigId());
         r = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e.GetCollectionIndex());
         r = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(r.IdKey);
         e = {
-
             Type: 4,
             Data: e,
             QualityId: i?.Quality,
@@ -44,22 +39,18 @@ class RogueIllustratedTokenMediumItemGrid extends LoopScrollMediumItemGrid_1.Loo
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
     BindOnItemButtonClickedCallback(e)
     {
-
         this.ndi = e
     }
     OnExtendToggleStateChanged(e)
     {
-
         this.ndi && this.ndi(this.F5c)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchHelpView = void 0;
@@ -13,22 +12,18 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class FloroRanchHelpView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eGe = void 0;
         this.GetExtraPopFrameType = e => 11
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIVerticalLayout], [2, UE.UIItem]]
     }
     OnStart()
     {
-
         this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new FloroRanchHelpItem);
         var e = this.OpenParam;
         e = ConfigManager_1.ConfigManager.HelpConfig.GetHelpContentInfoByGroupId(e);
@@ -38,15 +33,12 @@ class FloroRanchHelpView extends UiViewBase_1.UiViewBase
 exports.FloroRanchHelpView = FloroRanchHelpView;
 class FloroRanchHelpItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     Refresh(e, i, r)
     {
-
         var t = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.Content)
     }

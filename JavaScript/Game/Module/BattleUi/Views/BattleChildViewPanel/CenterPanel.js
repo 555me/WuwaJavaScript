@@ -50,7 +50,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.$vf = void 0;
         this.X9e = void 0;
         this.H7m = void 0;
-        this.t3p = void 0;
+        this.x9p = void 0;
         this.Ttg = () =>
         {
             this.klg()
@@ -84,7 +84,8 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         {
             var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
             this.X9e = t.EntityHandle;
-            this.jJe()
+            this.jJe();
+            this.$vf?.ChangeRole()
         };
         this.jef = void 0;
         this.$ef = void 0;
@@ -128,7 +129,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel
 this.KJe();
 this.QJe();
 this.$7m();
-this.i3p();
+this.B9p();
 this.XJe()]);
         this.GetItem(2).SetUIActive(!1), Info_1.Info.IsInTouch() && this.GetItem(4).SetUIActive(!1);
         this.klg();
@@ -141,7 +142,7 @@ this.XJe()]);
         this.MJe?.OnShowBattleChildViewPanel();
         this.H7m?.OnShowBattleChildViewPanel();
         this.$ef?.OnShowBattleChildViewPanel();
-        this.t3p?.OnShowBattleChildViewPanel()
+        this.x9p?.OnShowBattleChildViewPanel()
     }
     OnHideBattleChildViewPanel()
     {
@@ -199,8 +200,8 @@ this.XJe()]);
         this.MJe?.Update(t), CenterPanel.JJe.Stop(), CenterPanel.zJe.Start();
         this.EJe.Update(), CenterPanel.zJe.Stop(), CenterPanel.ZJe.Start();
         this.eze(), CenterPanel.ZJe.Stop(), CenterPanel.W7m.Start();
-        this.H7m?.Update(t), CenterPanel.W7m.Stop(), CenterPanel.r3p.Start();
-        this.t3p?.Update(), CenterPanel.r3p.Stop()
+        this.H7m?.Update(t), CenterPanel.W7m.Stop(), CenterPanel.k9p.Start();
+        this.x9p?.Update(), CenterPanel.k9p.Stop()
     }
     Olg(t)
     {
@@ -251,9 +252,9 @@ this.XJe()]);
         var t = this.GetItem(0);
         this.H7m = await this.NewStaticChildViewAsync(t.GetOwner(), AutoPilotTrackedMarksView_1.AutoPilotTrackedMarksView)
     }
-    async i3p()
+    async B9p()
     {
-        this.t3p = await this.NewStaticChildViewAsync(this.RootItem.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
+        this.x9p = await this.NewStaticChildViewAsync(this.RootItem.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
     }
     async XJe()
     {
@@ -324,5 +325,5 @@ CenterPanel.zJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick2"), CenterPan
 CenterPanel.ZJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick6");
 CenterPanel.YJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick9");
 CenterPanel.W7m = Stats_1.Stat.Create("[BattleView]CenterPanelTick7");
-CenterPanel.r3p = Stats_1.Stat.Create("[BattleView]CenterPanelTick8");
+CenterPanel.k9p = Stats_1.Stat.Create("[BattleView]CenterPanelTick8");
 //# sourceMappingURL=CenterPanel.js.map

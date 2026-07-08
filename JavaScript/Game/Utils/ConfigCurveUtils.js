@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ConfigCurveUtils = void 0;
@@ -9,18 +8,14 @@ const UE = require("ue");
 CurveUtils_1 = require("../../Core/Utils/Curve/CurveUtils");
 class ConfigCurveUtils
 {
-
     static CreateCurveByBaseCurve(e)
     {
-
         return CurveUtils_1.CurveUtils.CreateCurveByStruct(this.pgr(e))
     }
     static pgr(e)
     {
-
         switch (this.BaseCurve || (this.BaseCurve = new UE.SBaseCurve), e.Type)
         {
-
             case 1:
                 this.BaseCurve.CurveType = 1;
                 break;

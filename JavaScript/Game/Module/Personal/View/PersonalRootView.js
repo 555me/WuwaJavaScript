@@ -45,7 +45,7 @@ class PersonalRootView extends UiViewBase_1.UiViewBase
         this.L6e = 0;
         this.gLt = void 0;
         this.FQc = void 0;
-        this.Wr0 = () =>
+        this.BA0 = () =>
         {
             var e = this.p5i.IsOtherData ? this.p5i?.ThirdUserId : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId();
             e && ControllerHolder_1.ControllerHolder.KuroSdkController?.OpenProfileCard(e)
@@ -164,7 +164,7 @@ this.OnClickRenameButton], [16;
 this.OnClickShowViewToggle], [17;
 this.OnClickPersonalCardButton], [18;
 this.OnClickExchangePreviewRoleButton], [29;
-this.Wr0]]
+this.BA0]]
     }
     OnAddEventListener()
     {
@@ -199,14 +199,14 @@ this.Wr0]]
         this.MVi();
         this.RefreshCard();
         this.RefreshPlayerTitle();
-        this.Or0();
+        this.wA0();
         this.RefreshButtonState();
         this.BNe();
         this.GetExtendToggle(16).CanExecuteChange.Bind(this.OnCanShowToggleExecuteChange)
     }
     OnHandleLoadScene()
     {
-        this.gKt = CameraController_1.CameraController.Model.CurrentCameraActor;
+        this.gKt = CameraController_1.CameraController.MainModel.CurrentCameraActor;
         this.Qma = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("SceneCamera1"), 0);
         this.FQc.BindSceneSequenceCamera(this.Qma);
         this.Kma = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("personal"), 0);
@@ -266,7 +266,7 @@ this.Wr0]]
     {
         var e, t, i;
         s = this.GetText(7);
-        this.p5i.IsOtherData && !this.p5i.IsBirthdayDisplay || (e = this.p5i.Birthday; t = Math.floor(e / 100); i = e % 100; 0 === e) ? LguiUtil_1.LguiUtil.SetLocalText(s, "BirthDay", "--", "--") : LguiUtil_1.LguiUtil.SetLocalText(s, "BirthDay", t, i)
+        this.p5i.IsOtherData && !this.p5i.IsBirthdayDisplay || (t = this.p5i.Birthday; i = Math.floor(t / 100); e = t % 100; 0 === t) ? LguiUtil_1.LguiUtil.SetLocalText(s, "BirthDay", "--", "--") : (t = ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(i, 1); i = ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(e, 0), LguiUtil_1.LguiUtil.SetLocalText(s, "BirthDay", t, i))
     }
     vVi()
     {
@@ -296,7 +296,7 @@ this.Wr0]]
         var e = this.p5i.CurCardId;
         e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e)) && this.SetTextureByPath(e.FunctionViewCardPath; this.GetTexture(3))
     }
-    Or0()
+    wA0()
     {
         var e;
         ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (e = "" !== (this.p5i.IsOtherData ? this.p5i?.ThirdUserId : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId()); this.GetItem(21)?.SetUIActive(!0); this.GetTexture(27)?.SetUIActive(e); this.GetItem(28)?.SetUIActive(!e); this.GetItem(30)?.SetUIActive(e), e ? (e = this.p5i.IsOtherData ? this.p5i?.ThirdOnlineId ?? "" : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyOnlineId(); this.GetText(22)?.SetText(e); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("36"); this.SetTextureByPath(e; this.GetTexture(27)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0); this.GetText(22)?.SetColor(UE.Color.FromHex(e)); e = Info_1.Info.IsXboxPlatform(); this.GetButton(29)?.RootUIComp.SetUIActive(e)) : this.GetText(22)?.SetText("")) : (this.GetItem(30)?.SetUIActive(!1); this.GetItem(21)?.SetUIActive(!1); this.GetTexture(27)?.SetUIActive(!1); this.GetItem(28)?.SetUIActive(!1))

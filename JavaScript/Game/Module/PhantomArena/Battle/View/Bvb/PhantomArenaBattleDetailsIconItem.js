@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaBattleDetailsSkillItem = exports.PhantomArenaBattleDetailsRoleItem = exports.PhantomArenaBattleDetailsMonsterItem = void 0;
@@ -25,10 +24,8 @@ PhantomArenaHeadItem_1 = require("../Panel/PhantomArenaHeadItem");
 FACTOR_INTERVAL = 600;
 class PhantomArenaBattleDetailsMonsterItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Proxy = void 0;
         this.AttributeComp = void 0;
@@ -53,12 +50,10 @@ class PhantomArenaBattleDetailsMonsterItem extends GridProxyAbstract_1.GridProxy
         this.OnClickCb = void 0;
         this.eTt = () =>
         {
-
             this.OnClickCb && this.OnClickCb(this.EntityId)
         };
         this.OU1 = () =>
         {
-
             var t = this.AttributeComp?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life) ?? 0;
             i = this.AttributeComp?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n) ?? this.MaxLife;
             s = (0 !== i && (this.MaxLife = i), t / i);
@@ -70,46 +65,39 @@ class PhantomArenaBattleDetailsMonsterItem extends GridProxyAbstract_1.GridProxy
         };
         this.Fj1 = () =>
         {
-
             var t = this.AttributeComp?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4) ?? 0;
             this.IsOwn ? this.Proxy.SetOwnAllSettlePoint(this.EntityId, t) : this.Proxy.SetOpponentSettlePoint(this.EntityId, t)
         };
         this.Icu = t =>
         {
-
             var i = this.GetUiNiagara(8).D_K2_GetComponentLocation();
             t = Vector_1.Vector.Create(t, i.Y, i.Z).ToUeVector();
             this.GetUiNiagara(8).D_K2_SetWorldLocation(t, !1, void 0, !1)
         };
         this.Tcu = t =>
         {
-
             var i = this.GetUiNiagara(8).D_K2_GetComponentLocation();
             i = Vector_1.Vector.Create(i.X, i.Y, t).ToUeVector();
             this.GetUiNiagara(8).D_K2_SetWorldLocation(i, !1, void 0, !1)
         };
         this.vmu = () =>
         {
-
             this.TweenerX && (this.TweenerX = void 0);
             this.GetUiNiagara(8).SetUIActive(!1)
         };
         this.ymu = () =>
         {
-
             this.TweenerZ && (this.TweenerZ = void 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIText], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UINiagara], [9, UE.UIItem], [10, UE.UIText], [11, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.eTt]]
     }
     OnStart()
     {
-
         this.qU1();
         this.DelegateX = (0, puerts_1.toManualReleaseDelegate)(this.Icu);
         this.DelegateZ = (0, puerts_1.toManualReleaseDelegate)(this.Tcu);
@@ -120,33 +108,28 @@ this.eTt]]
     }
     OnBeforeDestroy()
     {
-
         this.GU1();
         this.TweenerX && (this.TweenerX = void 0);
         this.TweenerZ && (this.TweenerZ = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.Icu), (0, puerts_1.releaseManualReleaseDelegate)(this.Tcu)
     }
     FU1(t)
     {
-
         this.DamageCount = t;
         this.GetText(2).SetText(t.toString())
     }
     Kbe(t)
     {
-
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetCardDataByEntityId(t);
         t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(t.ConfigId);
         this.SetTextureByPath(t.BvbIcon; this.GetTexture(1))
     }
     qU1()
     {
-
         this.GetSprite(3).SetUIActive(this.IsOwn);
         this.GetSprite(4).SetUIActive(!this.IsOwn)
     }
     bcu(t, i)
     {
-
         var s = this.IsOwn ? "LightShowRight" : "LightShowLeft";
         if (this.HasTickInit) this.CurPlayingIndex = -1;
         this.BeforeBattleFactor.length = 0;
@@ -154,12 +137,10 @@ this.eTt]]
         this.SequencePlayer?.IsPlayingSequence(s) && this.SequencePlayer?.StopPlayingSequence(!1, !0);
         else
         {
-
             this.BeforeBattleFactor.length = 0;
             for (const e of i) ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(e).IsBeforeBattle && this.BeforeBattleFactor.push(e);
             this.BeforeBattleFactor.sort((t, i) =>
             {
-
                 t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(t);
                 return ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(i).Sort - t.Sort
             }), 0 < this.BeforeBattleFactor.length && (this.CurPlayingIndex = 0);
@@ -168,7 +149,6 @@ this.eTt]]
     }
     Rcu(t)
     {
-
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(t);
         i = t.IsBeforeBattle;
         t = t.Name;
@@ -178,38 +158,32 @@ this.eTt]]
     }
     Tick(t)
     {
-
         this.HasTickInit && (0 <= (t = this.HpMachine.UpdatePercent(t)) && this.GetSprite(11)?.SetFillAmount(t), ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Valid || 0 === this.OldLife || this.AnimPlayed || (this.AttributeComp?.RemoveListeners([CharacterAttributeTypes_1.EAttributeId.Proto_Life, CharacterAttributeTypes_1.EAttributeId.l5n]; this.OU1); this.AttributeComp?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4; this.Fj1); this.AttributeComp = void 0; this.OU1()); this.Smu())
     }
     Smu()
     {
-
         var t = this.Lcu();
         i = this.IsOwn ? "LightShowRight" : "LightShowLeft";
         t ? (0 !== this.BeforeBattleFactor.length && (this.BeforeBattleFactor.length = 0; this.CurPlayingIndex = -1); this.SequencePlayer?.IsPlayingSequence(i) ? this.SequencePlayer?.ReplaySequenceByKey(i) : this.SequencePlayer?.PlayLevelSequenceByName(i); this.Rcu(t)) : this.CurPlayingIndex < 0 || this.CurPlayingIndex >= this.BeforeBattleFactor.length || this.SequencePlayer?.IsPlayingSequence(i) || (this.Rcu(this.BeforeBattleFactor[this.CurPlayingIndex]); this.SequencePlayer?.PlayLevelSequenceByName(i); this.CurPlayingIndex++)
     }
     NU1()
     {
-
         this.AttributeComp && (this.AttributeComp?.AddListeners([CharacterAttributeTypes_1.EAttributeId.Proto_Life, CharacterAttributeTypes_1.EAttributeId.l5n]; this.OU1); this.AttributeComp?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4; this.Fj1))
     }
     GU1()
     {
-
         this.AttributeComp && (this.AttributeComp?.RemoveListeners([CharacterAttributeTypes_1.EAttributeId.Proto_Life, CharacterAttributeTypes_1.EAttributeId.l5n]; this.OU1); this.AttributeComp?.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4; this.Fj1))
     }
     RegisterProxy(t)
     {
-
         this.Proxy = t
     }
     Refresh(t)
     {
-
         this.EntityId = t;
         this.GU1();
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-        this.AttributeComp = i?.Entity?.GetComponent(185);
+        this.AttributeComp = i?.Entity?.GetComponent(187);
         this.NU1();
         const s = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetCardDataByEntityId(t);
         i = s.GetFightValueByAttr(Protocol_1.Aki.Protocol.GC1.Proto_CostAbility);
@@ -217,25 +191,20 @@ this.eTt]]
         this.Kbe(t);
         this.OU1(), TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.bcu(s.ConfigId, s.ExtraFactors)
         }, 600)
     }
     Lcu()
     {
-
         if (!(this.CurShowTime + FACTOR_INTERVAL > Time_1.Time.Now))
         {
-
-            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(220);
+            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EntityId)?.Entity?.GetComponent(222);
             if (t)
             {
-
                 var i = [];
                 for (const s of ModelManager_1.ModelManager.PhantomArenaBattleModel.GetPhantomTagMap()) !t.HasTag(s[0]) || this.HadPlayFactor.has(s[1]) || i.push(s[1]);
                 if (0 !== i.length) return i.sort((t, i) =>
                 {
-
                     t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(t);
                     return ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(i).Sort - t.Sort
                 });
@@ -246,13 +215,11 @@ this.eTt]]
     }
     GetDamage()
     {
-
         return this.LastLife = this.AttributeComp?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life) ?? 0;
         this.LastLife ? this.DamageCount : 0
     }
     ShowWinAnim()
     {
-
         var t = this.IsOwn ? "LightShowRight" : "LightShowLeft";
         return this.SequencePlayer?.IsPlayingSequence(t) && this.SequencePlayer?.StopCurrentSequence(!1, !0);
         this.LastLife = this.AttributeComp?.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life) ?? 0;
@@ -260,7 +227,6 @@ this.eTt]]
     }
     OnAccumulateEvent(t, i, s, e)
     {
-
         var h, r;
         this.LastLife && (this.GetUiNiagara(8).SetUIActive(!0); h = PhantomArenaDefine_1.ACCUMULATE_TWEEN_TIME; r = this.GetButton(0).RootUIComp.D_K2_GetComponentLocation(); this.TweenerX = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.DelegateX, r.X, t, h); this.TweenerZ = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.DelegateZ, r.Z, i, h); this.TweenerX && (this.TweenerX.OnCompleteCallBack.Bind(this.vmu); this.TweenerX.SetEase(28); this.TweenerX.SetCurveFloat(s)); this.TweenerZ) && (this.TweenerZ.OnCompleteCallBack.Bind(this.ymu); this.TweenerZ.SetEase(28); this.TweenerZ.SetCurveFloat(e))
     }
@@ -268,10 +234,8 @@ this.eTt]]
 exports.PhantomArenaBattleDetailsMonsterItem = PhantomArenaBattleDetailsMonsterItem;
 class PhantomArenaBattleDetailsRoleItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RoleHead = void 0;
         this.ViewProxy = void 0;
@@ -283,47 +247,39 @@ class PhantomArenaBattleDetailsRoleItem extends UiPanelBase_1.UiPanelBase
         this.LastShieldNum = 0;
         this.wcu = t =>
         {
-
             this.RoleHead?.RefreshDamageBar(t / this.MaxLife);
             t = Math.max(0, Math.floor(t));
             this.GetText(1).SetText(t + "/" + this.MaxLife)
         };
         this.Mmu = () =>
         {
-
             this.TweenerDamage && (this.TweenerDamage = void 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText]]
     }
     OnStart()
     {
-
         this.DelegateDamage = (0, puerts_1.toManualReleaseDelegate)(this.wcu)
     }
     OnBeforeDestroy()
     {
-
         this.TweenerDamage && (this.TweenerDamage = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.wcu)
     }
     async RZ1()
     {
-
         this.RoleHead = new PhantomArenaHeadItem_1.PhantomArenaHeadItem;
         this.RoleHead.IsOwn = this.IsOwn, await this.RoleHead.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.IsOwn ? this.ViewProxy.DialogManager.SetOwnDialogItem(this.RoleHead.DialogItem) : this.ViewProxy.DialogManager.SetOpponentDialogItem(this.RoleHead.DialogItem)
     }
     async OnBeforeStartAsync()
     {
-
         await Promise.all([this.RZ1()])
     }
     RefreshLifeNum(t, i)
     {
-
         this.MaxLife = i;
         this.CurLife = t;
         this.GetText(1).SetText(t + "/" + i);
@@ -331,12 +287,10 @@ class PhantomArenaBattleDetailsRoleItem extends UiPanelBase_1.UiPanelBase
     }
     SetHitNum(t)
     {
-
         this.GetText(3)?.SetText("-" + t)
     }
     RefreshLifeAfterDamage(t, i)
     {
-
         var i = Math.max(0; this.CurLife - i);
         s = (this.RoleHead.RefreshLifeBar(i / this.MaxLife), PhantomArenaDefine_1.DAMAGE_COUNT_TWEEN_TIME);
         this.TweenerDamage = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.DelegateDamage; this.CurLife, i, s);
@@ -344,44 +298,36 @@ class PhantomArenaBattleDetailsRoleItem extends UiPanelBase_1.UiPanelBase
     }
     SetBarActive(t)
     {
-
         this.RoleHead.SetBarActive(t)
     }
     RefreshHeadIcon(t)
     {
-
         this.RoleHead.RefreshRoleIcon(t)
     }
     RefreshShieldNum(t)
     {
-
         var i;
         t > this.LastShieldNum && 0 === this.LastShieldNum ? (this.GetText(5).SetText(t.toString()); this.GetItem(4).SetUIActive(!0)) : t >= this.LastShieldNum ? this.GetText(5).SetText(t.toString()) : 0 === t ? this.GetItem(4).SetUIActive(!1) : (i = t - this.LastShieldNum; this.GetText(5).SetText(t.toString()); this.GetText(6).SetText(i.toString()));
         this.LastShieldNum = t
     }
     RegisterViewProxy(t)
     {
-
         this.ViewProxy = t
     }
     OnAccumulateAfterEvent()
     {
-
         this.RoleHead?.PlayAccumulateDamage()
     }
     GetHeadLocation()
     {
-
         return this.GetItem(0).D_K2_GetComponentLocation()
     }
 }
 exports.PhantomArenaBattleDetailsRoleItem = PhantomArenaBattleDetailsRoleItem;
 class PhantomArenaBattleDetailsSkillItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TweenerX = void 0;
         this.TweenerZ = void 0;
@@ -391,38 +337,32 @@ class PhantomArenaBattleDetailsSkillItem extends UiPanelBase_1.UiPanelBase
         this.SequencePlayer = void 0;
         this.Icu = t =>
         {
-
             var i = this.GetUiNiagara(5).D_K2_GetComponentLocation();
             t = Vector_1.Vector.Create(t, i.Y, i.Z).ToUeVector();
             this.GetUiNiagara(5).D_K2_SetWorldLocation(t, !1, void 0, !1)
         };
         this.Tcu = t =>
         {
-
             var i = this.GetUiNiagara(5).D_K2_GetComponentLocation();
             i = Vector_1.Vector.Create(i.X, i.Y, t).ToUeVector();
             this.GetUiNiagara(5).D_K2_SetWorldLocation(i, !1, void 0, !1)
         };
         this.vmu = () =>
         {
-
             this.TweenerX && (this.TweenerX = void 0);
             this.GetUiNiagara(5).SetUIActive(!1)
         };
         this.ymu = () =>
         {
-
             this.TweenerZ && (this.TweenerZ = void 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UINiagara]]
     }
     OnStart()
     {
-
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.DelegateX = (0, puerts_1.toManualReleaseDelegate)(this.Icu);
         this.DelegateZ = (0, puerts_1.toManualReleaseDelegate)(this.Tcu);
@@ -430,34 +370,28 @@ class PhantomArenaBattleDetailsSkillItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.TweenerX && (this.TweenerX = void 0);
         this.TweenerZ && (this.TweenerZ = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.Icu), (0, puerts_1.releaseManualReleaseDelegate)(this.Tcu)
     }
     RefreshIcon(t)
     {
-
         this.SetTextureByPath(t; this.GetTexture(0))
     }
     RefreshSettlePointText(t)
     {
-
         this.SettlePoint = t;
         this.GetText(1).SetText(t.toString())
     }
     ShowWinAnim()
     {
-
         return this.SettlePoint ? (this.SequencePlayer?.PlayLevelSequenceByName("DamageAccumulate"); this.SettlePoint) : 0
     }
     GetDamage()
     {
-
         return this.SettlePoint
     }
     OnAccumulateEvent(t, i, s)
     {
-
         var e;
         this.SettlePoint && (this.GetUiNiagara(5).SetUIActive(!0); e = this.GetTexture(0).D_K2_GetComponentLocation(); this.TweenerX = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.DelegateX, e.X, t, PhantomArenaDefine_1.ACCUMULATE_TWEEN_TIME); this.TweenerZ = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.DelegateZ, e.Z, i, PhantomArenaDefine_1.ACCUMULATE_TWEEN_TIME); this.TweenerX && (this.TweenerX.SetEase(28); this.TweenerX.SetCurveFloat(s); this.TweenerX.OnCompleteCallBack.Bind(this.vmu)); this.TweenerZ) && (this.TweenerZ.SetEase(28); this.TweenerZ.SetCurveFloat(s); this.TweenerZ.OnCompleteCallBack.Bind(this.ymu))
     }

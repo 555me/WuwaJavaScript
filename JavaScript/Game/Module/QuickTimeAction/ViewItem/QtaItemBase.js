@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QtaItemBase = void 0;
@@ -18,10 +17,8 @@ BattleUiTweenAnimPlayer_1 = require("../../BattleUi/Views/BattleUiTweenAnimPlaye
 QtaLog_1 = require("../QtaLog");
 class QtaItemBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QtaHandle = 0;
         this.IsMobile = !1;
@@ -36,17 +33,14 @@ class QtaItemBase extends UiPanelBase_1.UiPanelBase
         this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer;
         this.VOC = e =>
         {
-
             this.QtaHandle === e && this.HandleQtaEnd()
         };
         this.mFl = () =>
         {
-
             this.RefreshOnBattleUiVisibleChanged()
         };
         this.esh = () =>
         {
-
             this.IsQtaEnd || (0 === Time_1.Time.TimeDilation ? this.PauseQta() : this.ResumeQta(!0))
         }
     }
@@ -56,43 +50,36 @@ class QtaItemBase extends UiPanelBase_1.UiPanelBase
     {}
     PlayQtaStart()
     {
-
         this.OnPlayQtaStart()
     }
     OnPlayQtaStart()
     {}
     OnRegisterComponent()
     {
-
         this.IsMobile = Info_1.Info.IsInTouch()
     }
     OnStart()
     {
-
         var e = UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.BattleFloat, 2);
         e && this.GetOriginalItem().SetUIParent(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DisableCustomInputData; this.RootActor.GetName()), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(21; this.mFl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation; this.esh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.QtaEnd; this.VOC)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableCacheCustomInputData; this.RootActor.GetName()), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(21; this.mFl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation; this.esh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.QtaEnd; this.VOC);
         this.ClearTickTimer()
     }
     OnAfterShow()
     {
-
         super.OnAfterShow();
         this.ResumeQta()
     }
     OnBeforeHide()
     {
-
         super.OnBeforeHide();
         this.PauseQta()
     }
     InitTweenAnim(e)
     {
-
         this.TweenAnimPlayer.InitTweenAnim(e; this.GetItem(e))
     }
     RefreshOnBattleUiVisibleChanged()
@@ -103,22 +90,18 @@ class QtaItemBase extends UiPanelBase_1.UiPanelBase
     {}
     Tick(e)
     {
-
         this.OnTick(e)
     }
     OnTick(e)
     {}
     PauseQta()
     {
-
         this.IsQtaPause || this.IsQtaEnd || (this.TickTimer?.Pause(); this.IsQtaPause = !0; this.IsQtaActive && this.OnQtaPause())
     }
     ResumeQta(e = !1)
     {
-
         this.IsQtaPause && !this.IsQtaEnd && (this.TickTimer?.Resume(); this.IsQtaPause = !1; this.IsQtaActive) && (e ? TimerSystem_1.TimerSystem.Next(() =>
         {
-
             this.GetOriginalItem()?.IsValid() && this.OnQtaResume()
         }) : this.OnQtaResume())
     }
@@ -128,23 +111,19 @@ class QtaItemBase extends UiPanelBase_1.UiPanelBase
     {}
     IsValidInput()
     {
-
         return !(!this.CanInteractive || this.IsQtaEnd || this.IsQtaPause)
     }
     SetQtaActive(e)
     {
-
         this.IsQtaActive = !0;
         this.ClearTickTimer();
         this.TickTimer = TimerSystem_1.TimerSystem.Forever(e =>
         {
-
             this.Tick(e)
         }; this.TickInterval), 0 !== e.Source || ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(21) && 0 !== Time_1.Time.TimeDilation || this.PauseQta()
     }
     ClearTickTimer()
     {
-
         this.TickTimer && (TimerSystem_1.TimerSystem.Remove(this.TickTimer); this.TickTimer = void 0)
     }
 }

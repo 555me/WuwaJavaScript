@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomDataBase = exports.VisionSubPropData = exports.VisionSubPropViewData = exports.VisionSlotData = exports.VisionFetterData = void 0;
@@ -18,10 +17,8 @@ AttrListScrollData_1 = require("../../../RoleUi/View/ViewData/AttrListScrollData
 VisionAttributeItemTwo_1 = require("../../Vision/View/VisionAttributeItemTwo");
 class VisionFetterData
 {
-
     constructor()
     {
-
         this.FetterGroupId = 0;
         this.FetterId = 0;
         this.NeedActiveNum = 0;
@@ -33,20 +30,16 @@ class VisionFetterData
 exports.VisionFetterData = VisionFetterData;
 class VisionSlotData
 {
-
     constructor()
     {
-
         this.SlotState = 0
     }
 }
 exports.VisionSlotData = VisionSlotData;
 class VisionSubPropViewData
 {
-
     constructor()
     {
-
         this.Data = void 0;
         this.SourceView = "";
         this.IfPreCache = !1;
@@ -57,10 +50,8 @@ class VisionSubPropViewData
 exports.VisionSubPropViewData = VisionSubPropViewData;
 class VisionSubPropData
 {
-
     constructor(t, e)
     {
-
         this.wVi = 0;
         this.Pe = void 0;
         this.SlotState = 0;
@@ -70,28 +61,23 @@ class VisionSubPropData
     }
     GetSubPropName()
     {
-
         return this.GetSubPropNameByPropId(this.PhantomSubProp.Yws)
     }
     GetSubPropNameByPropId(t)
     {
-
         t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(t).PropId;
         return ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t).Name
     }
     GetSlotIndex()
     {
-
         return this.wVi
     }
     GetAttributeValueString()
     {
-
         return this.GetAttributeValueStringByPropId(this.PhantomSubProp.Yws; this.PhantomSubProp.e5n)
     }
     GetAttributeValueStringByPropId(t, e)
     {
-
         var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(t);
         r = t.AddType === CommonComponentDefine_1.RATIO;
         e = AttributeModel_1.TipsDataTool.GetPropRatioValue(e, r);
@@ -99,7 +85,6 @@ class VisionSubPropData
     }
     GetUnlockLevel()
     {
-
         var t = this.Pe.GetQuality();
         t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSlotUnlockLevel(t);
         return t.length > this.wVi ? t[this.wVi] : 0
@@ -108,10 +93,8 @@ class VisionSubPropData
 exports.VisionSubPropData = VisionSubPropData;
 class PhantomDataBase
 {
-
     constructor()
     {
-
         this.PhantomMainProp = [];
         this.PhantomSubProp = [];
         this.UnAckSubProp = [];
@@ -128,73 +111,59 @@ class PhantomDataBase
     }
     SetPhantomLevel(t)
     {
-
         this.PhantomLevel = t
     }
     static GenerateLocalUniqueId(t, e)
     {
-
         return 10 * t * -1 - e
     }
     SetIncId(t)
     {
-
         this.BVi = t
     }
     GetPhantomLevel()
     {
-
         return this.PhantomLevel
     }
     GetVisionNoCultivated()
     {
-
         return 0 === this.GetPhantomLevel() && 0 === this.GetExp()
     }
     GetVisionIfCanRecovery(t)
     {
-
         return !(t && this.GetQuality() < CalabashDefine_1.VISION_GOLD_QUALITY) && this.GetVisionNoCultivated() && !this.GetIsLock()
     }
     GetVisionIfCanRefine(t)
     {
-
         return !(this.GetQuality() < CalabashDefine_1.VISION_REFINE_FILTER_QUALITY) && (0 === t ? this.GetVisionNoCultivated() : 1 === t && this.GetMaxSubPropCount() === this.PhantomSubProp.length)
     }
     IsMax()
     {
-
         return this.PhantomLevel >= ControllerHolder_1.ControllerHolder.PhantomBattleController.GetMaxLevel(this.BVi)
     }
     SetPhantomExp(t)
     {
-
         this.PhantomExp = t
     }
     CurrentPhantomInstance()
     {
-
         return this.GetPhantomInstanceWithSkinId()
     }
     GetCurrentSuspendSlotData()
     {
-
         return this.SuspendSlot
     }
     GetFetterGroupId()
     {
-
         return this.FetterGroupId
     }
     GetEatFullExp()
     {
-
         var t = CommonParamById_1.configCommonParamById.GetIntConfig("PhantomExpReturnRatio");
         return Math.floor(this.GetFullExp() * t / 1e3)
     }
     GetFullExp()
     {
-
         if (0 === this.GetPhantomLevel()) return this.PhantomExp;
         let e = 0;
         for (let t = 1; t <= this.GetPhantomLevel(); t++) e += ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomLevelExpByGroupIdAndLevel(this.d8a().PhantomItem.LevelUpGroupId, t);
@@ -202,12 +171,10 @@ class PhantomDataBase
     }
     GetExp()
     {
-
         return this.PhantomExp
     }
     UpdateData(t)
     {
-
         this.BVi = t.b9n ?? 0;
         this.FuncValue = t.Vws ?? 0;
         this.PhantomLevel = t.$ws ?? 0;
@@ -221,32 +188,26 @@ class PhantomDataBase
     }
     SetMainProp(t)
     {
-
         this.PhantomMainProp = t
     }
     SetSubProp(t)
     {
-
         this.PhantomSubProp = t
     }
     GetIncrId()
     {
-
         return this.BVi
     }
     OnFunctionValueChange(t)
     {
-
         this.FuncValue = t
     }
     GetSuspendAttributeData()
     {
-
         var t = this.SuspendSlot.Qws;
         const i = new Array;
         return t.forEach(t =>
         {
-
             var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(t.Yws);
             r = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t.Yws);
             n = e.AddType === CommonComponentDefine_1.RATIO;
@@ -256,7 +217,6 @@ class PhantomDataBase
     }
     GetSlotIndexAttributeData(t, e)
     {
-
         var r, n, i, a;
         if (this.GetSlotIndexDataEx(t)) return t = this.GetSlotIndexDataEx(t);
         r = new Array;
@@ -267,31 +227,25 @@ class PhantomDataBase
     }
     IsFunctionValue(t)
     {
-
         return 0 < (this.FuncValue & 1 << t)
     }
     GetIsLock()
     {
-
         return this.IsFunctionValue(0)
     }
     GetIsDeprecated()
     {
-
         return this.IsFunctionValue(1)
     }
     GetEquipRoleId()
     {
-
         return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomEquipOnRoleId(this.GetIncrId()) ?? 0
     }
     GetEquipRoleIndex()
     {
-
         var t = this.GetEquipRoleId();
         if (0 < t)
         {
-
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(t).GetIncrIdList();
             if (t.includes(this.GetIncrId())) return t.indexOf(this.GetIncrId())
         }
@@ -299,29 +253,24 @@ class PhantomDataBase
     }
     GetNameColor()
     {
-
         return ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(this.GetQuality()).DropColor
     }
     qVi(t, e)
     {
-
         var r, n;
         i = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIncrIdList();
         return -1 === t || (r = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIndexPhantomId(t)) === (n = this.GetIncrId()) ? i : (i = Array.from(ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIncrIdList()); 0 === r ? (this.GetEquipRoleId() === e && (i[this.GetEquipRoleIndex()] = 0), i[t] = n) : r !== n && (this.GetEquipRoleId() === e && (i[this.GetEquipRoleIndex()] = i[t]), i[t] = n), i)
     }
     static CalculateFetterByPhantomBattleData(e)
     {
-
         var r = e.length;
         n = new Map;
         i = new Map;
         for (let t = 0; t < r; t++)
         {
-
             var a = e[t];
             if (a)
             {
-
                 var o;
                 s = a.GetFetterGroupId();
                 let t = i.get(s);
@@ -332,12 +281,10 @@ class PhantomDataBase
     }
     IfEquipSameNameMonsterOnRole(t, e)
     {
-
         t = this.qVi(t, e);
         const r = new Array;
         t.forEach(t =>
         {
-
             t = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(t);
             t && r.push(t.GetMonsterId())
         });
@@ -346,16 +293,13 @@ class PhantomDataBase
     }
     IfEquipOverNeedOnRole(t)
     {
-
         return !(t.length <= 0) && (t = t.reduce((t, e) => e.NeedActiveNum > t.NeedActiveNum ? e : t, t[0])).ActiveFetterGroupNum > t.NeedActiveNum
     }
     GetPreviewShowFetterList(t, e)
     {
-
         const a = new Array;
         if (!(this.FetterGroupId <= 0))
         {
-
             var r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupFetterDataById(this.FetterGroupId);
             n = this.qVi(t, e);
             const h = ModelManager_1.ModelManager.PhantomBattleModel.GetRoleFetterData(e);
@@ -363,7 +307,6 @@ class PhantomDataBase
             o = new Array;
             for (let t = 0; t < i; t++)
             {
-
                 var s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n[t]);
                 s && o.push(s)
             }
@@ -371,14 +314,12 @@ class PhantomDataBase
             l = h.length;
             r.forEach((e, t) =>
             {
-
                 var r = new VisionFetterData;
                 n = (r.FetterGroupId = this.FetterGroupId; r.FetterId = e; r.NeedActiveNum = t; r.ActiveFetterGroupNum = u.get(this.FetterGroupId) ?? 0; r.ActiveState = u.get(this.FetterGroupId) >= t, u.get(this.FetterGroupId) >= t);
                 let i = !1;
                 for (let t = 0; t < l; t++)
                     if (h[t].FetterId === e && h[t].ActiveState !== n && n)
                     {
-
                         i = !0;
                         break
                     } i && (r.NewAdd = !0), a.push(r)
@@ -388,80 +329,66 @@ class PhantomDataBase
     }
     GetPreviewCurrentShowFetterList()
     {
-
         return new Array
     }
     GetShowFetterList(t, e)
     {
-
         const r = new Array;
         return -1 !== t && (this.GetAddFetterList(t, e).forEach(t =>
         {
-
             var e = new VisionAttributeItemTwo_1.VisionAttributeVariantTwoData;
             e.FetterId = t;
             e.State = 2, r.push(e)
         }); this.GetDelFetterList(t, e).forEach(t =>
         {
-
             var e = new VisionAttributeItemTwo_1.VisionAttributeVariantTwoData;
             e.FetterId = t;
             e.State = 1, r.push(e)
         }));
         this.GetCanActiveFetterList().forEach(t =>
         {
-
             var e;
             this.GVi(r, t) || ((e = new VisionAttributeItemTwo_1.VisionAttributeVariantTwoData).FetterId = t; e.State = 0, r.push(e))
         }), r
     }
     GVi(e, r)
     {
-
         for (let t = e.length - 1; 0 <= t; t--)
             if (e[t].FetterId === r) return !0;
         return !1
     }
     GetCanActiveFetterList()
     {
-
         return ModelManager_1.ModelManager.PhantomBattleModel.GetTargetCanActiveFettersList(this.GetIncrId())
     }
     GetDelFetterList(t, e)
     {
-
         return ModelManager_1.ModelManager.PhantomBattleModel.GetPreviewFettersDel(this, t, e)
     }
     GetAddFetterList(t, e)
     {
-
         return ModelManager_1.ModelManager.PhantomBattleModel.GetPreviewFetterAdd(this, t, e)
     }
     GetFetterGroupConfig()
     {
-
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.GetFetterGroupId())
     }
     GetIsFetterGroupSpecial()
     {
-
         return 1 === this.GetFetterGroupConfig().FetterType
     }
     GetCost()
     {
-
         var t = this.GetConfig().Rarity;
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(t).Cost
     }
     GetRareConfig()
     {
-
         var t = this.GetConfig().Rarity;
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(t)
     }
     GetNewSubPropSuccessData(e)
     {
-
         var e = e.length;
         r = this.PhantomSubProp.length;
         n = this.GetSubPropShowAttributeList(1);
@@ -470,13 +397,11 @@ class PhantomDataBase
         const a = new Array;
         return i.forEach(t =>
         {
-
             t = RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.ConvertsAttrListScrollDataToAttributeInfo(t);
             t.ShowArrow = !1;
             t.PreText = void 0, a.push(t)
         }),
         {
-
             Title: "IdentifySuccess",
             WiderScrollView: !1,
             AttributeInfo: a,
@@ -485,19 +410,16 @@ class PhantomDataBase
     }
     GetSlotIndexDataEx(t)
     {
-
         var e = this.PhantomSubProp;
         if (e.length > t) return e[t]
     }
     GetMaxSubPropCount()
     {
-
         var t = this.GetQuality();
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSlotUnlockLevel(t).length
     }
     GetSubPropIdentifyPreviewData(t, e)
     {
-
         var r = this.GetLevelSubPropData(t);
         let n = 0;
         var i = r.length;
@@ -506,7 +428,6 @@ class PhantomDataBase
     }
     GetLevelSubPropPreviewData(t, e)
     {
-
         var r = this.GetLevelSubPropData(t);
         n = this.GetLevelSubPropData(e);
         i = n.length;
@@ -515,7 +436,6 @@ class PhantomDataBase
     }
     GetEquipmentViewPreviewData()
     {
-
         var e = this.GetLevelSubPropData(this.GetPhantomLevel());
         r = e.length;
         n = new Array;
@@ -526,34 +446,28 @@ class PhantomDataBase
     }
     GetIdentifyCostItemId()
     {
-
         return ItemDefines_1.EItemId.Gold
     }
     GetIdentifyCostItemValue()
     {
-
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetQualityIdentifyCost(this.GetQuality())
     }
     GetCurrentIdentifyCost()
     {
-
         var t = this.GetQuality();
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomIdentifyCost(t)
     }
     GetCurrentSubPropLockCount()
     {
-
         var t = this.GetLevelSubPropData(this.GetPhantomLevel());
         let e = 0;
         return t.forEach(t =>
         {
-
             0 === t.SlotState && e++
         }), e
     }
     GetIfHaveEnoughIdentifyGold(t)
     {
-
         var t = this.GetIdentifyCostItemValue() * t;
         e = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByConfigId(this.GetIdentifyCostItemId());
         let r = 0;
@@ -561,7 +475,6 @@ class PhantomDataBase
     }
     GetIfHaveEnoughIdentifyConsumeItem(t)
     {
-
         var t = this.GetCurrentIdentifyCostValue() * t;
         e = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByConfigId(this.GetCurrentIdentifyCostId());
         let r = 0;
@@ -569,51 +482,42 @@ class PhantomDataBase
     }
     GetNextIdentifyLevel()
     {
-
         let t = 0;
         for (const e of this.GetLevelSubPropData(this.GetPhantomLevel()))
             if (0 === e.SlotState)
             {
-
                 t = e.GetUnlockLevel();
                 break
             } return t
     }
     GetCurrentIdentifyCostId()
     {
-
         var t = this.GetCurrentIdentifyCost();
         let r = 0;
         return t.forEach((t, e) =>
         {
-
             r = e
         }), r
     }
     GetCurrentIdentifyCostValue()
     {
-
         var t = this.GetCurrentIdentifyCost();
         let r = 0;
         return t.forEach((t, e) =>
         {
-
             r = t
         }), r
     }
     GetCurrentCanIdentifyCount()
     {
-
         var t = this.GetLevelSubPropData(this.GetPhantomLevel());
         let e = 0;
         n = (t.forEach(t =>
         {
-
             1 === t.SlotState && e++
         }), e);
         return this.GetCurrentIdentifyCost().forEach((t, e) =>
         {
-
             e = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByConfigId(e);
             let r = 0;
             (r = 0 < e.length ? Math.floor(e[0].GetCount() / t) : r) < n && (n = r)
@@ -621,7 +525,6 @@ class PhantomDataBase
     }
     GetLevelUnlockSubPropSlotCount(e)
     {
-
         var r = this.GetMaxSubPropCount();
         let n = 0;
         for (let t = 0; t < r; t++) e >= this.GetSubPropUnlockLevel(t) && n++;
@@ -629,12 +532,10 @@ class PhantomDataBase
     }
     GetLevelSubPropData(e)
     {
-
         var r = this.GetMaxSubPropCount();
         n = new Array;
         for (let t = 0; t < r; t++)
         {
-
             var i;
             a = new VisionSubPropData(t, this);
             e >= this.GetSubPropUnlockLevel(t) ? (i = this.GetSlotIndexDataEx(t)) ? (a.SlotState = 3; a.PhantomSubProp = i) : a.SlotState = 1 : a.SlotState = 0, n.push(a)
@@ -643,71 +544,59 @@ class PhantomDataBase
     }
     GetIfHaveLockSubProp()
     {
-
         let t = !1;
         for (const e of this.GetLevelSubPropData(this.GetPhantomLevel()))
             if (0 === e.SlotState)
             {
-
                 t = !0;
                 break
             } return t
     }
     GetIfHaveUnIdentifySubProp()
     {
-
         let t = !1;
         for (const e of this.GetLevelSubPropData(this.GetPhantomLevel()))
             if (1 === e.SlotState)
             {
-
                 t = !0;
                 break
             } return t
     }
     GetSubPropUnlockLevel(t)
     {
-
         var e = this.GetQuality();
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSlotUnlockLevel(e);
         return e.length >= t ? e[t] : 9999
     }
     GetMaxSlotCount()
     {
-
         const e = this.GetLevelLimit();
         var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("PhantomSlotUnlockLevel");
         let r = 0;
         return t.forEach(t =>
         {
-
             e >= t && r++
         }), r
     }
     GetSlotUnlockLevel(t)
     {
-
         var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("PhantomSlotUnlockLevel");
         return e.length >= t ? e[t] : 9999
     }
     GetSlotLockState(t)
     {
-
         return this.GetPhantomLevel() < this.GetSlotUnlockLevel(t)
     }
     GetIdentifyBackRadio()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("PhantomIdentifyReturnRatio") / 1e3
     }
     GetCurrentIdentifyNum()
     {
-
         return this.PhantomSubProp.length
     }
     GetIdentifyBackItem()
     {
-
         var t = this.GetCurrentIdentifyCostValue();
         e = this.GetCurrentIdentifyCostId();
         r = this.GetCurrentIdentifyNum();
@@ -717,13 +606,11 @@ class PhantomDataBase
     }
     GetLevelSlotData(e)
     {
-
         var r = this.GetMaxSlotCount();
         n = new Array;
         if (!(1 <= r && e < this.GetSlotUnlockLevel(0)))
             for (let t = 0; t < r; t++)
             {
-
                 var i = new VisionSlotData;
                 e >= this.GetSlotUnlockLevel(t) ? this.GetSlotIndexDataEx(t) ? i.SlotState = 3 : i.SlotState = 1 : i.SlotState = 0, n.push(i)
             }
@@ -731,12 +618,10 @@ class PhantomDataBase
     }
     GetCurrentSlotData()
     {
-
         return this.GetLevelSlotData(this.GetPhantomLevel())
     }
     GetPreviewSlotData(e)
     {
-
         var r;
         n = this.GetCurrentSlotData();
         i = this.GetLevelSlotData(e);
@@ -746,21 +631,17 @@ class PhantomDataBase
     }
     GetCurrentSkillId()
     {
-
         return this.GetPhantomInstanceWithSkinId().PhantomItem.SkillId
     }
     GetSkillDescExParam(t)
     {
-
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExBySkillIdAndQuality(t; this.GetQuality())
     }
     GetNormalSkillDesc()
     {
-
         var t = this.GetPhantomInstanceWithSkinId();
         t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(t.PhantomItem.SkillId);
         if (t) return {
-
             MainSkillText: t.DescriptionEx,
             MainSkillParameter: this.GetSkillDescExParam(t.Id),
             MainSkillIcon: t.BattleViewIcon
@@ -768,44 +649,36 @@ class PhantomDataBase
     }
     GetNormalSkillConfig()
     {
-
         var t = this.GetPhantomInstanceWithSkinId();
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(t.PhantomItem.SkillId)
     }
     GetNormalSkillId()
     {
-
         return this.GetPhantomInstanceWithSkinId().PhantomItem.SkillId
     }
     GetPersonalSkillId()
     {
-
         return 0
     }
     GetPhantomInstanceWithSkinId()
     {
-
         var t = this.SkinId;
         return t ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(t) : this.d8a()
     }
     d8a()
     {
-
         return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(this.GetConfigId())
     }
     GetLevelUpPreviewData(t)
     {
-
         const a = new Array;
         t = this.GetMainPropValueMapInTargetLevel(t);
         const o = new Map;
         return this.PhantomMainProp.forEach(t =>
         {
-
             o.set(t.Yws, t.e5n)
         }), t.forEach((t, e) =>
         {
-
             var r = o.has(e) ? o.get(e) : 0;
             e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(e);
             n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e.PropId);
@@ -817,21 +690,17 @@ class PhantomDataBase
     }
     GetPhantomMainProp()
     {
-
         return this.PhantomMainProp
     }
     GetPhantomFirstMainProp()
     {
-
         return this.PhantomMainProp[0]
     }
     GetMainPropValueMapInTargetLevel(t)
     {
-
         var e = new Map;
         for (const i of this.GetPhantomMainProp())
         {
-
             var r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(i.Yws);
             n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomGrowthValueByGrowthIdAndLevel(r.GrowthId, t);
             r = AttributeModel_1.TipsDataTool.GetAttributeValue(r.StandardProperty, n, !1);
@@ -841,80 +710,65 @@ class PhantomDataBase
     }
     GetPhantomSubProp()
     {
-
         return this.PhantomSubProp
     }
     GetUnAckSubProp()
     {
-
         return this.UnAckSubProp
     }
     GetLockSubPropIndices()
     {
-
         return this.LockSubPropIndices
     }
     SetConfigId(t)
     {
-
         this.ItemId = t
     }
     SetSkinId(t)
     {
-
         this.bVi = t
     }
     get SkinId()
     {
-
         return this.bVi
     }
     GetConfigId(t = !1)
     {
-
         var e = this.SkinId;
         return t && e ? e : this.ItemId
     }
     GetConfig()
     {
-
         return this.X8_ || (this.X8_ = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(this.ItemId));
         this.X8_
     }
     GetSkinConfig()
     {
-
         var t = this.SkinId;
         return t ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t) : this.GetConfig()
     }
     GetMonsterConfig()
     {
-
         return ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(this.GetMonsterId())
     }
     GetLevelLimit()
     {
-
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityByItemQuality(this.GetQuality()).LevelLimit
     }
     GetQuality()
     {
-
         return this.GetConfig()?.QualityId
     }
     GetMonsterId(t = !1)
     {
-
         return (t && this.SkinId ? this.GetSkinConfig() : this.GetConfig())?.MonsterId
     }
     GetMonsterName()
     {
-
         return (this.SkinId ? this.GetSkinConfig() : this.GetConfig())?.MonsterName
     }
     GetFirstMainPropAttribute(t; e = !1)
     {
-
         var r = this.PhantomMainProp[0].Yws;
         n = this.PhantomMainProp[0].e5n;
         r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(r);
@@ -924,19 +778,16 @@ class PhantomDataBase
     }
     GetMainPropShowAttributeList(e; r = !1)
     {
-
         var n = new Array;
         const i = new Map;
         this.PhantomMainProp.forEach(t =>
         {
-
             i.set(t.Yws, t.e5n)
         });
         var a = Array.from(i.keys());
         o = a.length;
         for (let t = 0; t < o; t++)
         {
-
             var s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(a[t]);
             h = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(s.PropId);
             u = AttributeModel_1.TipsDataTool.GetPropRatioValue(i.get(a[t]); s.AddType === CommonComponentDefine_1.RATIO);
@@ -946,11 +797,9 @@ class PhantomDataBase
     }
     GetSubPropShowAttributeList(i)
     {
-
         const a = new Array;
         return this.PhantomSubProp.forEach(t =>
         {
-
             var e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t.Yws);
             r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(t.Yws);
             n = r.AddType === CommonComponentDefine_1.RATIO;
@@ -960,13 +809,11 @@ class PhantomDataBase
     }
     CheckIfHaveSelectRecommendMainAttr()
     {
-
         var t = ModelManager_1.ModelManager.VisionRecommendModel.CurrentSelectMainAttrArray;
         if (0 === t.length) return !0;
         for (const r of t)
             for (const n of this.PhantomMainProp)
             {
-
                 var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(n.Yws);
                 if (e.AddType === r.AddType && e.PropId === r.AttrId) return !0
             }
@@ -974,18 +821,14 @@ class PhantomDataBase
     }
     CheckIfHaveSelectRecommendSubAttr()
     {
-
         for (const r of ModelManager_1.ModelManager.VisionRecommendModel.CurrentSelectSubAttrArray)
         {
-
             let t = !1;
             for (const n of this.PhantomSubProp)
             {
-
                 var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(n.Yws);
                 if (e.AddType === r.AddType && e.PropId === r.AttrId)
                 {
-
                     t = !0;
                     break
                 }
@@ -996,30 +839,25 @@ class PhantomDataBase
     }
     CheckIfHaveSelectMainPhantomType()
     {
-
         var t = ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom;
         return void 0 === t || this.FetterGroupId === t.FetterGroupId && this.GetMonsterId() === t.MonsterId
     }
     GetPropShowAttributeList(e)
     {
-
         var r = new Array;
         const n = new Map;
         i = (this.PhantomMainProp.forEach(t =>
         {
-
             n.set(t.Yws, t.e5n)
         }), new Map);
         this.PhantomSubProp.forEach(t =>
         {
-
             i.set(t.Yws, t.e5n), n.has(t.Yws) || n.set(t.Yws, 0)
         });
         var a = Array.from(n.keys());
         o = a.length;
         for (let t = 0; t < o; t++)
         {
-
             var s = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(a[t]);
             r.push(new AttrListScrollData_1.AttrListScrollData(a[t], n.get(a[t]), i.get(a[t]) ?? 0, s.Priority, !1, e))
         }
@@ -1027,7 +865,6 @@ class PhantomDataBase
     }
     static GetPropValue(t, e)
     {
-
         return t.Value
     }
 }

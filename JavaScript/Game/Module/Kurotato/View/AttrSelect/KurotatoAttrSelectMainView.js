@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KurotatoAttrSelectMainView = void 0;
@@ -12,114 +11,148 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../../Ui/Base/UiViewBase");
+UiManager_1 = require("../../../../Ui/UiManager");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
+LguiUtil_1 = require("../../../Util/LguiUtil");
 KurotatoAttrSelectCard_1 = require("./KurotatoAttrSelectCard");
 KurotatoCommonPopupPanel_1 = require("./KurotatoCommonPopupPanel");
 class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel;
         this.GcC = void 0;
         this.FcC = () =>
         {
-
             var e = ModelManager_1.ModelManager.KurotatoModel;
-            e.BattleData.GetCurrencyCount() < e.GetRefreshCost() || ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh()
+            e.BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh()
         };
         this.NcC = e =>
         {
-
             this.VcC(e)
-        };
-        this.mcC = e =>
-        {
-
-            4 !== e && this.CloseMe()
         };
         this.HcC = () =>
         {
-
             this.jcC();
-            this.$cC()
+            this.$cC();
+            this.e_0()
+        };
+        this.Ngv = (e, t, r) =>
+        {
+            if (t)
+            {
+                this.OcC.ShowAttrPreview(r);
+                for (const i of this.GcC?.GetLayoutItemList() ?? []) i.GetSelectionId() !== e && i.ClearAttrPreviewSelection()
+            }
+            else this.OcC.ClearAttrPreview()
         }
     }
     OnRegisterComponent()
     {
-
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIText], [7, UE.UIText]];
-        this.BtnBindInfo = [[5;
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UIText]];
+        this.BtnBindInfo = [[4;
 this.FcC]]
     }
     OnAddEventListener()
     {
-
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged; this.HcC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged; this.HcC)
     }
     OnRemoveEventListener()
     {
-
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged; this.HcC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged; this.HcC)
     }
     async OnBeforeStartAsync()
     {
-
         this.WcC(), await Promise.all([this.KcC()])
     }
     async KcC()
     {
-
         await this.OcC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        this.OcC.SetCloseBtnVisible(!1);
+        this.OcC.SetCloseCb(() =>
+        {
+            UiManager_1.UiManager.OpenView("KurotatoPauseView")
+        });
         this.OcC.SetHelpButtonCallBack(() =>
         {
-
             var e = ConfigManager_1.ConfigManager.KurotatoConfig.GetHelpIdAttrSelect();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         })
     }
     WcC()
     {
-
-        this.GcC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), () =>
+        this.GcC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () =>
         {
-
             var e = new KurotatoAttrSelectCard_1.KurotatoAttrSelectCard;
-            return e.SetFunctionCb(this.NcC), e
+            return e.SetFunctionCb(this.NcC);
+            e.SetAttrPreviewCb(this.Ngv), e
         })
     }
     OnStart()
     {
-
-        this.OcC.SetCostInfoVisible(!1);
         this.jcC();
-        this.$cC()
+        this.$cC();
+        this.e_0();
+        this.OcC.SetTitleLocalText("Kurotato_LevelUp_Title")
     }
     jcC()
     {
-
         var e = ModelManager_1.ModelManager.KurotatoModel;
-        this.GcC.RefreshByData(e.GetUpgradeRewardData().map(e => (
+        const i = ConfigManager_1.ConfigManager.KurotatoConfig;
+        var t = e.GetRoleId();
+        t = i.GetCharacterById(t);
+        const o = t?.RecommendedTags ?? [];
+        n = t?.ExcludedRecommendItemIds ?? [];
+        this.OcC.ClearAttrPreview();
+        for (const r of this.GcC?.GetLayoutItemList() ?? []) r.ClearAttrPreviewSelection();
+        this.GcC.RefreshByData(e.GetUpgradeRewardData().map(e =>
         {
-
-            ItemId: e.L8n,
-            SelectionId: e.IJg,
-            IsRecommend: !1,
-            SelectType: 1
-        })))
+            const t = i.GetItemConfigByItemId(e.L8n)?.Tags ?? [];
+            var r = n.includes(e.L8n);
+            return {
+                ItemId: e.L8n,
+                SelectionId: e.IJg,
+                IsRecommend: !r && o.some(e => t.includes(e)),
+                SelectType: 1
+            }
+        }), void 0, !0)
     }
     $cC()
     {
-
-        var e = ModelManager_1.ModelManager.KurotatoModel.GetRefreshCost();
-        this.GetText(6).SetText(e.toString())
+        var e = ModelManager_1.ModelManager.KurotatoModel;
+        t = e.GetRefreshCost();
+        r = this.GetText(5);
+        e = (r.SetText(t.toString()); this.GetText(6).SetUIActive(!1), e.BattleData.GetCurrencyCount() < t);
+        this.GetButton(4).SetSelfInteractive(!e);
+        r.SetChangeColor(e, r.changeColor)
+    }
+    e_0()
+    {
+        var e = ModelManager_1.ModelManager.KurotatoModel;
+        t = e.GetUpgradeRewardIndex();
+        e = e.GetUpgradeRewardCount();
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Kurotato_Levelchoose", t.toString(), e.toString())
+    }
+    GetGuideUiItemAndUiItemForShowEx(e)
+    {
+        if ("UpgradeRecommend" === e[0])
+        {
+            var t = Number(e[1]) - 1;
+            if (!(t < 0 || Number.isNaN(t))) return this.Juv(t)?.GetGuideUiItemAndUiItemForShowEx(e)
+        }
+    }
+    Juv(e)
+    {
+        let t = 0;
+        for (const r of this.GcC?.GetLayoutItemList() ?? [])
+            if (r.IsRecommend())
+            {
+                if (t === e) return r;
+                t++
+            }
     }
     async VcC(e)
     {
-
         await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardSelect(e)
     }
 }

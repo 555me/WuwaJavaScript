@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbGroupAiComponent = void 0;
 const UnionGroupAiOptionHelper_1 = require("./UnionGroupAiOptionHelper");
 class FbGroupAiComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -22,21 +19,17 @@ class FbGroupAiComponent
     }
     static Create(t)
     {
-
         if (t) return new FbGroupAiComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get Entities()
     {
-
         if (!this.Ayh)
         {
-
             this.Ayh = !0;
             this.xyh = new Array;
             var i = this.FbDataInternal.entitiesLength();
@@ -48,7 +41,6 @@ class FbGroupAiComponent
     }
     get Option()
     {
-
         var t, i;
         return !this.s_h && (this.s_h = !0; t = this.FbDataInternal.optionType(); i = UnionGroupAiOptionHelper_1.UnionGroupAiOptionHelper.GetUnionGroupAiOptionObject(t)) && (this.Hye = UnionGroupAiOptionHelper_1.UnionGroupAiOptionHelper.ReadUnionGroupAiOption(t; this.FbDataInternal.option(i)));
         this.Hye

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -9,10 +8,8 @@ Vector_1 = require("../../Core/Utils/Math/Vector");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStatePositionTarget extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.最大速度 = 500;
         this.速度变化曲线 = void 0;
@@ -25,13 +22,13 @@ class TsAnimNotifyStatePositionTarget extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
+        this.经过时间 = -0;
         this.速度 = void 0;
-        this.TmpVector = void 0
+        this.TmpVector = void 0;
+        this.终止逻辑 = !1
     }
     K2_NotifyBegin(t, i, s)
     {
-
         this.Init();
         var r;
         t = t.GetOwner();
@@ -39,7 +36,6 @@ class TsAnimNotifyStatePositionTarget extends UE.KuroAnimNotifyState
     }
     K2_NotifyTick(t, i, s)
     {
-
         if (this.终止逻辑) return !1;
         this.经过时间 += s;
         t = t.GetOwner();
@@ -52,7 +48,6 @@ class TsAnimNotifyStatePositionTarget extends UE.KuroAnimNotifyState
         if (!e?.IsValid()) return !1;
         if (0 < this.最小距离)
         {
-
             t = Vector_1.Vector.Create(t.D_K2_GetActorLocation());
             e = Vector_1.Vector.Create(e.D_K2_GetActorLocation());
             if (Vector_1.Vector.DistSquared(t, e) <= this.最小距离 * this.最小距离 && this.达成条件后终止逻辑) return this.终止逻辑 = !0
@@ -65,12 +60,10 @@ class TsAnimNotifyStatePositionTarget extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, i)
     {
-
         return !(this.经过时间 = 0)
     }
     Init()
     {
-
         this.经过时间 = 0;
         this.速度 = Vector_1.Vector.Create();
         this.TmpVector = Vector_1.Vector.Create();
@@ -78,7 +71,6 @@ class TsAnimNotifyStatePositionTarget extends UE.KuroAnimNotifyState
     }
     GetNotifyName()
     {
-
         return "位移到目标身前"
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandbookRewardPanel = void 0;
@@ -14,10 +13,8 @@ HandbookRewardItem_1 = require("./HandbookRewardItem");
 REWARD_WIDTH = 120;
 class HandbookRewardPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.H3e = void 0;
         this.t2t = void 0;
@@ -31,7 +28,6 @@ class HandbookRewardPanel extends UiPanelBase_1.UiPanelBase
         this.c2t = 0;
         this.d2t = () =>
         {
-
             var t = this.GetItem(1);
             i = this.GetSprite(2);
             i = (LguiUtil_1.LguiUtil.CopyItem(i, t).SetUIActive(!0); this.GetItem(5));
@@ -41,12 +37,10 @@ class HandbookRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UISprite]]
     }
     OnStart()
     {
-
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.d2t);
         var t = this.GetItem(0);
         this.l2t = t.GetWidth();
@@ -56,23 +50,19 @@ class HandbookRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-
         this.Refresh()
     }
     OnBeforeDestroy()
     {
-
         this.t2t = void 0
     }
     Refresh()
     {
-
         this.a2t = ModelManager_1.ModelManager.MoonChasingModel.HandbookRewardIdList;
         this.qte = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookUnlockCount();
         this.h2t = 0;
         for (const i of this.a2t)
         {
-
             var t = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookRewardDataById(i);
             t && (0 !== t.GetState(this.qte) && this.h2t++; this.BY = Math.max(t.Goal; this.BY))
         }
@@ -81,13 +71,11 @@ class HandbookRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshLayout()
     {
-
         this.a2t = ModelManager_1.ModelManager.MoonChasingModel.HandbookRewardIdList;
         this.H3e.RefreshByData(this.a2t)
     }
     C2t(t)
     {
-
         var i = Math.min(this.h2t; this.c2t - 1) * this._2t;
         t = this.u2t * this.c2t * Math.min(t, 1);
         i = this.l2t - i - t;

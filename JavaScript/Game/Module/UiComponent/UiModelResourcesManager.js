@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiModelResourcesManager = void 0;
@@ -14,15 +13,12 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 EffectUtil_1 = require("../../Utils/EffectUtil");
 class UiModelResourcesManager
 {
-
     static get cxo()
     {
-
         return UiModelResourcesManager.mxo++
     }
     static LoadUiModelResources(r, a)
     {
-
         if (!r || 0 === r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("UiModelResourcesManager", 10, "加载资源内容为空,检查一下传进来的数据"), a?.(1), 0;
         const s = [];
         M = [];
@@ -31,10 +27,8 @@ class UiModelResourcesManager
         LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "LoadUiModelResources"), UiModelResourcesManager.dxo.set(i, []);
         for (const o of r)
         {
-
             var e = ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.Object, (e, o) =>
             {
-
                 e && (s.push(o), t.set(o, e)), M.push(o);
                 M.length === r.length && (UiModelResourcesManager.dxo.delete(i), s.length !== M.length ? a?.(3) : a?.(2, t), LoadModeManager_1.LoadModeManager.IsReasonTargetNotDefault("LoadUiModelResources")) && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("LoadUiModelResources")
             }, 100, "Ui.UiSceneModel");
@@ -44,20 +38,16 @@ class UiModelResourcesManager
     }
     static LoadUiRoleAllResourceByRoleConfigId(e, o)
     {
-
         var r = [];
         return r.push(...UiModelResourcesManager.GetRoleResourcesPath(e)), r.push(EffectUtil_1.EffectUtil.GetEffectPath("ChangeRoleMaterialController")), UiModelResourcesManager.LoadUiModelResources(r, o)
     }
     static CancelUiModelResourceLoad(e)
     {
-
         if (e !== UiModelResourcesManager.InvalidValue)
         {
-
             var o = UiModelResourcesManager.dxo.get(e);
             if (o)
             {
-
                 for (const e of o) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e);
                 LoadModeManager_1.LoadModeManager.IsReasonTargetNotDefault("LoadUiModelResources") && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("LoadUiModelResources")
             }
@@ -65,7 +55,6 @@ class UiModelResourcesManager
     }
     static GetRoleResourcesPath(e)
     {
-
         var o = [];
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         r = ModelUtil_1.ModelUtil.GetModelConfig(e.UiMeshId);
@@ -76,21 +65,19 @@ class UiModelResourcesManager
     }
     static GetWeaponResourcesPath(e)
     {
-
         var o = [];
         for (const s of ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e).Models)
         {
-
             var r = ModelUtil_1.ModelUtil.GetModelConfig(s);
             a = r.网格体.ToAssetPathName();
             a = (a && o.push(a), r.动画蓝图.ToAssetPathName());
+            a = (a && o.push(a), r.DA?.AssetPathName?.toString());
             a && o.push(a)
         }
         return o
     }
     static GetHuluResourcesPath(e)
     {
-
         var o = [];
         e = ModelUtil_1.ModelUtil.GetModelConfig(e);
         r = e.网格体.ToAssetPathName();

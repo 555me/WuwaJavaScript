@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WuWuLogisticsInfoItem = void 0;
@@ -10,22 +9,17 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class WuWuLogisticsInfoItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIText]]
     }
     Refresh(e, r, t)
     {
-
         var i = this.GetText(2);
         if (e)
         {
-
             if (0 < e.CfgId)
             {
-
                 var s = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetDescById(e.CfgId);
                 if (!s) return;
                 i?.ShowTextNew(s.Desc);

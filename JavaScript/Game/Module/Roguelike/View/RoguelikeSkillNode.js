@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeSkillNode = void 0;
@@ -14,15 +13,12 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class RoguelikeSkillLine extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UISprite]]
     }
     Refresh(e, i, t)
     {
-
         e ? this.GetSprite(4).SetColor(UE.Color.FromHex("AA9B6AFF")) : this.GetSprite(4).SetColor(UE.Color.FromHex("43434380"));
         this.GetItem(0).SetUIActive(0 === i);
         this.GetItem(3).SetUIActive(1 === t && 1 === i);
@@ -31,10 +27,8 @@ class RoguelikeSkillLine extends UiPanelBase_1.UiPanelBase
 }
 class RoguelikeSkillNode extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, i, t)
     {
-
         super();
         this.Data = void 0;
         this.PreItem = void 0;
@@ -42,7 +36,6 @@ class RoguelikeSkillNode extends UiPanelBase_1.UiPanelBase
         this.GridPanelItem = void 0;
         this.OnToggleStateChange = e =>
         {
-
             1 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeSelectSkill, this)
         };
         this.Data = i;
@@ -51,18 +44,15 @@ class RoguelikeSkillNode extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [9, UE.UISprite], [10, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [11, UE.UIExtendToggle], [12, UE.UIItem]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(11).OnStateChange.Add(this.OnToggleStateChange);
         this.GetExtendToggle(11).bLockStateOnSelect = !0
     }
     Refresh(e)
     {
-
         this.Data = e || this.Data;
         e = this.RootItem.GetOwner().GetAttachParentActor().GetComponentByClass(UE.UIItem.StaticClass());
         const n = e.GetWidth();
@@ -73,27 +63,23 @@ class RoguelikeSkillNode extends UiPanelBase_1.UiPanelBase
         e = i === this.Data.Consule.length;
         for (let h = 0; h < this.Data.PostId.length; h++)
         {
-
             var t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(this.Data.PostId[h]);
             const l = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(t.Id);
             U = t.Row - this.Data.Row;
             t = this.GetOutPosItem(U);
             if (void 0 === this.LineComponentList[h]) LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguelikeSkillLine", t).then(e =>
             {
-
                 const i = new RoguelikeSkillLine;
                 var t = e.GetComponentByClass(UE.UIItem.StaticClass());
                 const s = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(this.Data.Id);
                 0 == U ? t.SetWidth(r) : t.SetWidth(Math.sqrt(n * n + o * o) - 2 * a), i.CreateThenShowByActorAsync(e).then(() =>
                 {
-
                     i.Refresh(0 < s && 0 < l, U; this.Data.Row)
                 });
                 this.LineComponentList[h] = i
             });
             else
             {
-
                 t = this.LineComponentList[h];
                 const i = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(this.Data.Id);
                 t.Refresh(0 < i && 0 < l, U; this.Data.Row)
@@ -106,12 +92,10 @@ class RoguelikeSkillNode extends UiPanelBase_1.UiPanelBase
     }
     GetOutPosItem(e)
     {
-
         return 0 < e ? this.GetItem(5) : e < 0 ? this.GetItem(3) : this.GetItem(4)
     }
     SetToggleState(e)
     {
-
         this.GetExtendToggle(11).SetToggleState(e, !1)
     }
 }

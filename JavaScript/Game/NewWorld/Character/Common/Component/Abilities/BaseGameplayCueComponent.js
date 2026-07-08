@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, a, r, t)
 {
-
     var u;
     l = arguments.length;
     C = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, a, r, t)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BaseGameplayCueComponent = void 0;
@@ -59,10 +57,8 @@ GameplayCueUIEffect_1 = require("./GameplayCueSFX/GameplayCueUIEffect");
 
 function getGameplayCueClass(e, a)
 {
-
     switch (e.CueType)
     {
-
         case 0:
             return e.bSoftFollow ? GameplayCueFollow_1.GameplayCueFollow : GameplayCueEffect_1.GameplayCueEffect;
         case 1:
@@ -74,6 +70,7 @@ function getGameplayCueClass(e, a)
         case 22:
         case 24:
         case 37:
+        case 38:
             return a ? void 0 : GameplayCueUIEffect_1.GameplayCueUIEffect;
         case 5:
             return GameplayCueUIEffect_1.GameplayCueUIEffect;
@@ -139,95 +136,84 @@ function getGameplayCueClass(e, a)
 }
 let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Sau = new Map;
         this.Eau = new Map
     }
     OnStart()
     {
-
         return !0
     }
     OnEnd()
     {
-
         for (const e of this.Sau.keys()) this.RemoveCueByHandle(e);
         return !0
     }
     OnTick(e)
     {
-
         var a = e * TimeUtil_1.TimeUtil.Millisecond;
         for (const r of this.GetAllCurrentCueRef()) r.Tick(a)
     }
+    OnAfterTick(e)
+    {
+        var a = e * TimeUtil_1.TimeUtil.Millisecond;
+        for (const r of this.GetAllCurrentCueRef()) r.AfterTick(a)
+    }
     AddCue(e; a = {})
     {
-
         var r;
         e = this.Iau(e, a);
         return e ? a.Instant ? GameplayCueController_1.INSTANT_CUE_HANDLE : (r = GameplayCueController_1.GameplayCueController.GenerateHandle(), e.Add(r, a.Buff?.Handle ?? 0); this.Sau.set(r, e), r) : GameplayCueController_1.INVALID_CUE_HANDLE
     }
     RemoveCue(e)
     {
-
         for (const a of this.Llu(e)) this.RemoveCueByHandle(a)
     }
     RemoveCueByHandle(e)
     {
-
         var a = this.Sau.get(e);
         a && (a.Remove(e); 0 === a.CueHandleIds.size && (a.Destroy(); this.Rau(a)); this.Sau.delete(e))
     }
-    AddCueEffectToSet(e, a)
+    AddCueEffectToSet(e, a, r)
     {}
     GetEntityHandle()
     {}* GetAllCurrentCueRef()
     {
-
         var e = new Set;
         for (const a of this.Sau.values()) e.has(a) || (e.add(a), yield a)
     }
     GetCueByHandle(e)
     {
-
         return this.Sau.get(e)
     }
     GetCueByCueId(e)
     {
-
         for (const a of this.Sau.values())
             if (a.CueConfig.Id === e) return a
     }
     ChangeBuffHandle(e, a)
     {
-
         e = this.Sau.get(e);
         e && e.ChangeBuffHandle(a.Handle)
     }
     xJs(e)
     {
-
         var a = Protocol_1.Aki.Protocol.he_.create();
         a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(16635; this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a)
     {
-
         e = e?.GetComponent(23);
         a = MathUtils_1.MathUtils.LongToNumber(a.TJs);
         e?.AddCue(a,
         {
-
             Instant: !0
         })
     }
     Llu(e)
     {
-
         var a, r;
         t = [];
         for ([a, r] of this.Sau.entries()) r.CueConfig.Id === e && t.push(a);
@@ -235,24 +221,19 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
     Iau(a; r = {})
     {
-
         var t = GameplayCueController_1.GameplayCueController.GetConfigById(a);
         if (t)
         {
-
             if (this.Lau(t))
             {
-
                 var u = r.Buff;
                 l = r.Instant ?? !1;
                 C = getGameplayCueClass(t, l);
                 if (C)
                 {
-
                     let e = this.GetCueByCueId(a);
                     return e && C.IsSingleInstance() || (e = C.Spawn(
                     {
-
                         CueConfig: t,
                         EntityHandle: this.GetEntityHandle(),
                         CueComp: this,
@@ -260,7 +241,8 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
                         Instant: l,
                         BeginCallback: r.BeginCallback,
                         EndCallback: r.EndCallback,
-                        Instigator: r.Instigator
+                        Instigator: r.Instigator,
+                        SocketNameOverride: r.SocketNameOverride
                     }); this.bau(t)), r.Sync && this.xJs(a), e
                 }
                 CombatLog_1.CombatLog.Error("Cue"; this.Entity, "不存在这种Cue特效类型", ["CueId", a], ["Cue类型", t.CueType])
@@ -270,20 +252,16 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
     Lau(e)
     {
-
         var a;
         return e.Group <= 0 || !(a = this.Eau.get(e.Group)) || !(a = this.GetCueByCueId(a)) || a.CueConfig.Priority <= e.Priority
     }
     bau(e)
     {
-
         if (!(e.Group <= 0))
         {
-
             var a = this.Eau.get(e.Group);
             if (a)
             {
-
                 if (a === e.Id) return;
                 var r = this.GetCueByCueId(a);
                 if (r && r.CueConfig.Priority > e.Priority) return;
@@ -294,11 +272,10 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     }
     Rau(e)
     {
-
         e && 0 < e.CueConfig.Group && this.Eau.delete(e.CueConfig.Group)
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null);
-BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], BaseGameplayCueComponent);
+BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(243)], BaseGameplayCueComponent);
 exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

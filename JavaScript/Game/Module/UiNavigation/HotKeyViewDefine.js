@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.logicModeLogString = exports.ID_SEGMENT = exports.HOME_TAG = exports.EXIT_TAG = exports.ANY_KEY = exports.SPECIAL_TEXT = void 0;
@@ -11,8 +10,7 @@ exports.EXIT_TAG = "tag1";
 exports.HOME_TAG = "tag_home";
 exports.ID_SEGMENT = 1e4;
 exports.logicModeLogString = {
-
-[0]: "None",
+    [0]: "None",
     1: "自身显隐状态",
     2: "监听组件控制显隐",
     4: "界面阻挡/切换",
@@ -21,6 +19,7 @@ exports.logicModeLogString = {
     32: "文本屏蔽",
     64: "表格配置操作类型屏蔽",
     128: "业务自定义屏蔽",
-    129: "None"
+    256: "呼出鼠标屏蔽",
+    257: "None"
 };
 //# sourceMappingURL=HotKeyViewDefine.js.map

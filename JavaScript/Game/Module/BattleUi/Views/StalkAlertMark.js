@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.StalkAlertMark = void 0;
@@ -33,10 +32,8 @@ center = Vector2D_1.Vector2D.Create(0, CENTER_Y);
 ADD_AUDIO_ID = "play_ui_fb_warn";
 class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem
 {
-
     constructor(t, i)
     {
-
         super();
         this.E$e = void 0;
         this.eCt = void 0;
@@ -61,19 +58,16 @@ class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem
         this.lCt = void 0;
         this.bYe = t =>
         {
-
             var i = 7.776280778151;
             return 367.327774667328 / (1 + Math.pow(t / 537.430940553175, 1.11393060779131)) + i
         }, GlobalData_1.GlobalData.World && (this.CreateThenShowByResourceIdAsync("UiItem_Alert", t); this.E$e = i; t = UiLayer_1.UiLayer.UiRootItem; this.y$e = Math.min(MAX_A, ((t?.GetWidth() ?? 0) - MARGIN_A) / 2); this.I$e = Math.min(MAX_B, ((t?.GetHeight() ?? 0) - MARGIN_B) / 2))
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIItem]]
     }
     OnStart()
     {
-
         this.eCt = this.GetSprite(0);
         this.tCt = this.GetSprite(1);
         this.iCt = this.GetItem(2);
@@ -82,12 +76,10 @@ class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem
     }
     Update()
     {
-
         GlobalData_1.GlobalData.World && this.RootItem && (this.qYe(); this.aCt || this.N$e(), super.Update())
     }
     qYe()
     {
-
         var t, i, e;
         s = UiLayer_1.UiLayer.UiRootItem;
         r = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
@@ -95,7 +87,6 @@ class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem
     }
     H$e(t, i)
     {
-
         var e = t.X;
         s = t.Y;
         r = this.y$e;
@@ -104,7 +95,6 @@ class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem
     }
     N$e()
     {
-
         var t = this.AiComponent?.AiController.AiAlert.AlertValue ?? 0;
         this.eCt.SetFillAmount(MathUtils_1.MathUtils.Clamp(t, 0, AiAlertClass_1.MAX_ALERT) / AiAlertClass_1.MAX_ALERT);
         0 === this.hCt && 0 < t && (void 0 === this.lCt && (this.lCt = ConfigManager_1.ConfigManager.AudioConfig?.GetAudioPath(ADD_AUDIO_ID)?.Path); this.lCt) && AudioController_1.AudioController.PostEvent(this.lCt, void 0);
@@ -112,35 +102,29 @@ class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem
     }
     SetAlertIcon(t)
     {
-
         ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LGUISpriteData_BaseObject; t =>
         {
-
             t && t.IsValid() && this && this.RootItem?.IsValid() && this.tCt?.IsValid() && this.tCt.SetSprite(t)
         })
     }
     StopUpdateAlertValue()
     {
-
         this.aCt = !0
     }
     ActivateAlertEffect()
     {
-
         this.SPe?.PlaySequencePurely("Show");
         this.qYe()
     }
     CheckShowUiCondition()
     {
-
         var t;
         return this.AiComponent ? ((t = this.E$e.WasRecentlyRenderedOnScreen() || this.AiComponent.AiController.AiAlert.CheckInAlertRange() || 0 < this.AiComponent.AiController.AiAlert.AlertValue) && !this.GetActive() && (this.SetActive(!0); this.SPe?.PlaySequencePurely("Start")), !t && this.GetActive() && this.SetActive(!1), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "警戒NPC不能正常获取AiComponent"), !1)
     }
     get AiComponent()
     {
-
         var t;
-        return this.bre || (t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e); this.bre = t.Entity.GetComponent(52));
+        return this.bre || (t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e); this.bre = t.Entity.GetComponent(53));
         this.bre
     }
 }

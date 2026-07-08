@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CalabashUpgradeSuccessView = void 0;
@@ -15,10 +14,8 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class CalabashUpgradeSuccessView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.WMt = !1;
         this.KMt = !1;
@@ -33,7 +30,6 @@ class CalabashUpgradeSuccessView extends UiViewBase_1.UiViewBase
         this.tEt = CommonParamById_1.configCommonParamById.GetIntConfig("ExpDisplayCloseTime");
         this.iEt = i =>
         {
-
             this.XMt += this.zMt * i;
             this.XMt >= this.YMt && (this.XMt = this.YMt; this.xHe(); this.WMt ? (this.GetItem(6).SetUIActive(!0); this.GetItem(5).SetUIActive(!1); this.UiViewSequence?.PlaySequence("LevelUp")) : this.CloseMe());
             this.oEt()
@@ -41,12 +37,10 @@ class CalabashUpgradeSuccessView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]]
     }
     OnStart()
     {
-
         var i;
         t = this.OpenParam;
         this.WMt = t.CurLevel > t.PreLevel;
@@ -58,19 +52,16 @@ class CalabashUpgradeSuccessView extends UiViewBase_1.UiViewBase
         this.KMt && (this.GetText(0).SetText(t.PreLevel.toString()); this.XMt = t.PreExp; this.$Mt = ModelManager_1.ModelManager.CalabashModel.GetMaxExpByLevel(t.PreLevel); this.JMt = ModelManager_1.ModelManager.CalabashModel.GetMaxExpByLevel(t.CurLevel); this.YMt = this.WMt ? t.CurExp + this.$Mt : t.CurExp; this.zMt = (this.YMt - this.XMt) / this.eEt; this.oEt());
         this.UiViewSequence.AddSequenceFinishEvent("LevelUp", () =>
         {
-
             this.xHe();
             this.CloseMe()
         })
     }
     get rEt()
     {
-
         return this.WMt && this.XMt >= this.$Mt
     }
     oEt()
     {
-
         var i = this.rEt ? this.XMt - this.$Mt : this.XMt;
         t = this.rEt ? this.JMt : this.$Mt;
         this.GetText(1).SetText(Math.round(i) + "/" + t);
@@ -79,15 +70,12 @@ class CalabashUpgradeSuccessView extends UiViewBase_1.UiViewBase
     }
     xHe()
     {
-
         this._Ct && (TimerSystem_1.GameplayTimerSystem.Remove(this._Ct); this._Ct = void 0)
     }
     OnAfterPlayStartSequence()
     {
-
         this.KMt ? this._Ct = TimerSystem_1.GameplayTimerSystem.Forever(this.iEt, TimerSystem_1.MIN_TIME) : this._Ct = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.xHe();
             this.CloseMe()
         }; this.tEt)

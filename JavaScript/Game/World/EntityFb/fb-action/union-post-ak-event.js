@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPostAkEvent = exports.unionToUnionPostAkEvent = exports.UnionPostAkEvent = void 0;
@@ -11,10 +10,8 @@ var UnionPostAkEvent;
 
 function unionToUnionPostAkEvent(t, e)
 {
-
     switch (UnionPostAkEvent[t])
     {
-
         case "NONE":
             return;
         case "PostAkEventGlobal":
@@ -28,10 +25,8 @@ function unionToUnionPostAkEvent(t, e)
 
 function unionListToUnionPostAkEvent(t, e, n)
 {
-
     switch (UnionPostAkEvent[t])
     {
-
         case "NONE":
             return;
         case "PostAkEventGlobal":
@@ -43,7 +38,6 @@ function unionListToUnionPostAkEvent(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.PostAkEventGlobal = 1] = "PostAkEventGlobal";
     t[t.PostAkEventTargeted = 2] = "PostAkEventTargeted"

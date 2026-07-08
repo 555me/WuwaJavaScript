@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LoginAgeTipView = exports.ELoginShowType = void 0;
@@ -14,7 +13,6 @@ UiManager_1 = require("../../../Ui/UiManager");
 var ELoginShowType;
 ! function (e)
 {
-
     e[e.AgeTip = 0] = "AgeTip";
     e[e.UserAgreement = 1] = "UserAgreement";
     e[e.PrivacyAgreement = 2] = "PrivacyAgreement";
@@ -23,30 +21,24 @@ var ELoginShowType;
 }(ELoginShowType = exports.ELoginShowType || (exports.ELoginShowType = {}));
 class LoginAgeTipView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BEi = () =>
         {
-
             UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1), UiManager_1.UiManager.CloseView("LoginAgeTipView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.BEi]]
     }
     OnStart()
     {
-
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(() =>
         {
-
             this.BEi()
         });
         var e = this.OpenParam;
@@ -55,10 +47,8 @@ this.BEi]]
     }
     bEi(e)
     {
-
         switch (e)
         {
-
             case ELoginShowType.AgeTip:
                 this.GetText(0).SetUIActive(!0);
                 this.GetText(0).SetText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("AgeTip"));
@@ -74,15 +64,12 @@ this.BEi]]
     }
     GEi(e)
     {
-
         let i = e;
         for (let e = 0; e < 3; e++)
         {
-
             var a = i.indexOf("\n", 6e3);
             if (-1 === a)
             {
-
                 i.length < 6e3 && (this.GetText(0 + e).SetUIActive(!0); this.GetText(0 + e).SetText(i));
                 break
             }
@@ -94,11 +81,9 @@ this.BEi]]
     }
     qEi(e)
     {
-
         let i = void 0;
         switch (e)
         {
-
             case ELoginShowType.AgeTip:
                 i = "AgeTipTitle";
                 break;

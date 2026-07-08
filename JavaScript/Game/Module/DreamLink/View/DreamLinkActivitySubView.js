@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DreamLinkActivitySubView = void 0;
@@ -14,10 +13,8 @@ DreamLinkScoreRewardItem_1 = require("./DreamLinkScoreRewardItem");
 DreamLinkLimitTimeRewardItem_1 = require("./SubView/DreamLinkLimitTimeRewardItem");
 class DreamLinkActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.GeneralActivityInfo = void 0;
@@ -25,18 +22,15 @@ class DreamLinkActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.qsi = void 0;
         this.eje = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this.GeneralActivityInfo = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.GeneralActivityInfo.SetData(this.ActivityBaseData);
@@ -46,13 +40,11 @@ class DreamLinkActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     async OnBeforeHideSelfAsync()
     {
-
         this.qsi.SetActive(!1);
         this.Atl.SetActive(!1)
     }
     OnRefreshView()
     {
-
         this.Rtl();
         this.ZGe();
         this.Atl.RefreshActive();
@@ -61,16 +53,14 @@ class DreamLinkActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     Rtl()
     {
-
         var e = 0 === this.ActivityBaseData.GetInstStage();
         this.GetItem(3).SetUIActive(e);
         this.GetItem(4).SetUIActive(!e)
     }
     ZGe()
     {
-
         var e, i;
-        this.ActivityBaseData.IsDreamLinkFunctionUnlock(0) ? (e = ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckActivityTeleportHaveSubPackage(this.ActivityBaseData.Id)) ? (this.GeneralActivityInfo.SetFunctionRedDotVisible(this.ActivityBaseData.RedPointShowState); this.GeneralActivityInfo?.SetBtnText("FragmentMemoryEnterText")) : ((i = this.GeneralActivityInfo.GetFunctional()).SetPerformanceSubPackageLock(this.ActivityBaseData.LocalConfig.AreaTips; this.ActivityBaseData.LocalConfig.AreaList); i.SetLockTextByTextId("SubPackageDownLoad_ActivityLock_Des"); i.SetPanelConditionVisible(!e), i.FunctionButton.SetUiActive(e), i.PanelActivate.SetUiActive(e)) : (this.GeneralActivityInfo.SetFunctionRedDotVisible(this.ActivityBaseData.GetQuestRedDotState()); this.GeneralActivityInfo?.SetBtnText("PrefabTextItem_2152138235_Text"))
+        this.ActivityBaseData.IsDreamLinkFunctionUnlock(0) ? (e = ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckActivityTeleportHaveSubPackage(this.ActivityBaseData.Id)) ? (this.GeneralActivityInfo.SetFunctionRedDotVisible(this.ActivityBaseData.RedPointShowState); this.GeneralActivityInfo?.SetBtnText("FragmentMemoryEnterText")) : ((i = this.GeneralActivityInfo.GetFunctional()).SetPerformanceSubPackageLock(this.ActivityBaseData.LocalConfig.AreaTips; this.ActivityBaseData.LocalConfig.DownLoadSubPackageList); i.SetLockTextByTextId("SubPackageDownLoad_ActivityLock_Des"); i.SetPanelConditionVisible(!e), i.FunctionButton.SetUiActive(e), i.PanelActivate.SetUiActive(e)) : (this.GeneralActivityInfo.SetFunctionRedDotVisible(this.ActivityBaseData.GetQuestRedDotState()); this.GeneralActivityInfo?.SetBtnText("PrefabTextItem_2152138235_Text"))
     }
 }
 exports.DreamLinkActivitySubView = DreamLinkActivitySubView;

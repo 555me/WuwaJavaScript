@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionRogueSelectRoom = exports.unionToUnionRogueSelectRoom = exports.UnionRogueSelectRoom = void 0;
@@ -10,10 +9,8 @@ var UnionRogueSelectRoom;
 
 function unionToUnionRogueSelectRoom(o, e)
 {
-
     switch (UnionRogueSelectRoom[o])
     {
-
         case "NONE":
             return;
         case "RogueRoleSelectRoom":
@@ -25,10 +22,8 @@ function unionToUnionRogueSelectRoom(o, e)
 
 function unionListToUnionRogueSelectRoom(o, e, t)
 {
-
     switch (UnionRogueSelectRoom[o])
     {
-
         case "NONE":
             return;
         case "RogueRoleSelectRoom":
@@ -38,7 +33,6 @@ function unionListToUnionRogueSelectRoom(o, e, t)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.RogueRoleSelectRoom = 1] = "RogueRoleSelectRoom"
 }(UnionRogueSelectRoom = exports.UnionRogueSelectRoom || (exports.UnionRogueSelectRoom = {}));

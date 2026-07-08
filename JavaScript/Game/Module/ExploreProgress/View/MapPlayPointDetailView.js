@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapPlayPointDetailView = void 0;
@@ -10,28 +9,23 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 MapExplorePlayProgressPanel_1 = require("./MapExplorePlayProgressPanel");
 class MapPlayPointDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tNl = void 0;
         this.DNl = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DNl = this.OpenParam;
         this.tNl = new MapExplorePlayProgressPanel_1.MapExplorePlayProgressPanel, await this.tNl.Init(this.GetItem(0))
     }
     OnBeforeShow()
     {
-
         var e = this.DNl.ExploreAreaItemData;
         s = (this.tNl.UpdateData(e.PlayProgressDataList), e.PlayPointTotalCount);
         i = e.PlayPointCompletedCount;

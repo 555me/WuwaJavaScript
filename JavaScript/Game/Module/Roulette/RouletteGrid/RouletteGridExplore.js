@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RouletteGridExplore = void 0;
@@ -15,10 +14,8 @@ RouletteGridBase_1 = require("./RouletteGridBase");
 RouletteGridForbiddenSettings_1 = require("./RouletteGridForbiddenSettings");
 class RouletteGridExplore extends RouletteGridBase_1.RouletteGridBase
 {
-
     async Init()
     {
-
         var e;
         this.IsIconTexture = !1;
         this.Data.ShowNum = !1;
@@ -26,18 +23,15 @@ class RouletteGridExplore extends RouletteGridBase_1.RouletteGridBase
     }
     OnSelect(e)
     {
-
         if (e && this.IsDataValid())
             if (0 === this.Data.State) RouletteGridForbiddenSettings_1.RouletteGridForbiddenSettings.TipsForbiddenState(this.Data.GridType; this.Data.Id);
             else if (5 === this.Data.State) RouletteGridForbiddenSettings_1.RouletteGridForbiddenSettings.TipsLockState(this.Data.GridType; this.Data.Id);
         else switch (this.Data.UseType)
         {
-
             case 0:
                 var t = this.Data.Id;
                 ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(t, 0, "RouletteGridExplore.OnSelect"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(t; e =>
                 {
-
                     e && AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_roulette_new_equip")
                 }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.Data.Id);
                 break;

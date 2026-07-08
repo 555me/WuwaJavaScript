@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengePrompt = void 0;
@@ -10,19 +9,15 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 GenericPromptFloatTipsBase_1 = require("../../../GenericPrompt/View/GenericPromptFloatTipsBase");
 class FlagChallengePrompt extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     OnStart()
     {
-
         super.OnStart();
 [2, 3, 4, 5, 6].forEach(e =>
         {
-
             this.GetItem(e).SetUIActive(!1)
         });
         var e = this.OpenParam;
@@ -30,12 +25,10 @@ class FlagChallengePrompt extends GenericPromptFloatTipsBase_1.GenericPromptFloa
     }
     udu(e)
     {
-
         let a = void 0;
         r = 0;
         switch (e)
         {
-
             case "MoraleArea1":
                 a = 2;
                 r = 1;

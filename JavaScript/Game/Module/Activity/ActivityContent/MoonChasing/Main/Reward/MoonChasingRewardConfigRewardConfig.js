@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoonChasingRewardConfig = void 0;
@@ -10,15 +9,12 @@ TrackMoonTargetTypeAll_1 = require("../../../../../../../Core/Define/ConfigQuery
 ConfigBase_1 = require("../../../../../../../Core/Framework/ConfigBase");
 class MoonChasingRewardConfig extends ConfigBase_1.ConfigBase
 {
-
     GetAllRewardTargetTypeList()
     {
-
         return TrackMoonTargetTypeAll_1.configTrackMoonTargetTypeAll.GetConfigList()
     }
     GetRewardTargetById(e)
     {
-
         return TrackMoonTargetById_1.configTrackMoonTargetById.GetConfig(e)
     }
 }

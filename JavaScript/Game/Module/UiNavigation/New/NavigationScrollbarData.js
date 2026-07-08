@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NavigationScrollbarData = void 0;
@@ -9,10 +8,8 @@ const Log_1 = require("../../../../Core/Common/Log");
 UiNavigationViewManager_1 = require("./UiNavigationViewManager");
 class NavigationScrollbarData
 {
-
     constructor()
     {
-
         this.Wwo = [];
         this.Kwo = void 0;
         this.Qwo = void 0;
@@ -20,15 +17,12 @@ class NavigationScrollbarData
     }
     $wo()
     {
-
         if (!this.Kwo?.IsListenerActive())
         {
-
             let i = void 0;
             for (const t of this.Wwo)
                 if (t.IsListenerActive())
                 {
-
                     i = t;
                     break
                 } this.Ywo(i)
@@ -36,7 +30,6 @@ class NavigationScrollbarData
     }
     Ywo(i)
     {
-
         this.Kwo && (this.Kwo.IsFocusScrollbar = !1), i && (i.IsFocusScrollbar = !0);
         this.Xwo = this.Kwo;
         this.Kwo = i;
@@ -44,17 +37,14 @@ class NavigationScrollbarData
     }
     AddScrollbar(r)
     {
-
         this.Wwo = [];
         for (let i = 0; t = r.length; i < t;
             ++i)
         {
-
             var s = r[i].ListenerList;
             for (let i = 0; t = s.length; i < t;
                 ++i)
             {
-
                 var e = s[i];
                 this.Wwo.push(e)
             }
@@ -64,18 +54,15 @@ class NavigationScrollbarData
     }
     DeleteScrollbar(i)
     {
-
         var r = i.ListenerList;
         if (r)
         {
-
             for (let i = 0; t = r.length; i < t;
                 ++i)
             {
-
                 var s = r[i];
                 e = this.Wwo.indexOf(s);
-                this.Wwo.splice(e, 1);
+                0 <= e && this.Wwo.splice(e, 1);
                 this.Kwo === s && this.Ywo(void 0)
             }
             this.$wo()
@@ -83,40 +70,32 @@ class NavigationScrollbarData
     }
     ResumeLastListener()
     {
-
         this.Xwo?.IsValid() && this.Xwo.IsListenerActive() ? this.Ywo(this.Xwo) : this.$wo()
     }
     GetCurrentListener()
     {
-
         return this.Kwo
     }
     GetCurrentScrollbar()
     {
-
         return this.Qwo
     }
     HasActiveScrollbarList()
     {
-
         return 1 < this.Wwo.filter(i => i.IsListenerActive()).length
     }
     FindNextScrollbar()
     {
-
         if (this.Kwo)
         {
-
             var t = this.Wwo.length;
             if (1 === t) return void this.Ywo(void 0);
             var r = this.Wwo.indexOf(this.Kwo);
             let i = r + 1 < t ? r + 1 : 0;
             for (; r !== i;)
             {
-
                 if (this.Wwo[i].IsListenerActive())
                 {
-
                     this.Ywo(this.Wwo[i]);
                     break
                 }
@@ -128,20 +107,16 @@ class NavigationScrollbarData
     }
     FindPrevScrollbar()
     {
-
         if (this.Kwo)
         {
-
             var t = this.Wwo.length;
             if (1 === t) return;
             var r = this.Wwo.indexOf(this.Kwo);
             let i = 0 <= r - 1 ? r - 1 : t - 1;
             for (; r !== i;)
             {
-
                 if (this.Wwo[i].IsListenerActive())
                 {
-
                     this.Ywo(this.Wwo[i]);
                     break
                 }
@@ -153,7 +128,6 @@ class NavigationScrollbarData
     }
     TryFindScrollbar()
     {
-
         this.$wo()
     }
 }

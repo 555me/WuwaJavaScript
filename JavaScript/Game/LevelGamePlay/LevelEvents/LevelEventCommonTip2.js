@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventCommonTip2 = void 0;
@@ -16,32 +15,25 @@ LevelGeneralBase_1 = require("../LevelGeneralBase");
 BLOCK_INPUTTAG = "BlockAllInputTag";
 class LevelEventCommonTip2 extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.WDe = void 0;
         this.Zkl = !1;
         this.Z4l = () =>
         {
-
             this.FinishExecute(!0)
         }
     }
     ExecuteNew(e, t)
     {
-
         if (e)
         {
-
             e = e.TipOption;
             if (e.Type === IAction_1.ECommonTip2Type.PrepareCountdown)
             {
-
                 switch (this.Zkl = e.IsBlockPlayer ?? !1; this.Zkl && (LevelEventLockInputState_1.LevelEventLockInputState.IsLockInput() ? (LevelEventLockInputState_1.LevelEventLockInputState.InputTagNames.push(BLOCK_INPUTTAG), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()) : (ModelManager_1.ModelManager.InputDistributeModel.SetInputDistributeTag(BLOCK_INPUTTAG), LevelEventLockInputState_1.LevelEventLockInputState.Lock([BLOCK_INPUTTAG]))), e.UiStyle)
                 {
-
                     case "Common":
                         this.WDe = "LevelGamePlayPrepareCountDown";
                         break;
@@ -53,7 +45,6 @@ class LevelEventCommonTip2 extends LevelGeneralBase_1.LevelEventBase
                         this.WDe = "LevelGamePlayPrepareCountDown"
                 }
                 e = {
-
                     CountDownNum: e.CountDownNum,
                     TidText: e.TidCountDownTxt,
                     UiStyle: e.UiStyle
@@ -65,7 +56,6 @@ class LevelEventCommonTip2 extends LevelGeneralBase_1.LevelEventBase
     }
     OnFinish()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd; this.Z4l);
         this.Zkl && (LevelEventLockInputState_1.LevelEventLockInputState.Unlock(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag());
         this.Zkl = !1

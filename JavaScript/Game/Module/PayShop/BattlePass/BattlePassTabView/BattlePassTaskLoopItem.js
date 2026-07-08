@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattlePassTaskLoopItem = exports.BattlePassTaskData = void 0;
@@ -17,10 +16,8 @@ BattlePassController_1 = require("../BattlePassController");
 BattlePassDefine_1 = require("../BattlePassDefine");
 class BattlePassTaskData
 {
-
     constructor()
     {
-
         this.RewardItemList = [];
         this.TaskId = 0;
         this.TaskState = 1;
@@ -34,10 +31,8 @@ class BattlePassTaskData
 exports.BattlePassTaskData = BattlePassTaskData;
 class BattlePassTaskLoopItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.U2i = void 0;
         this.Ciu = void 0;
@@ -46,19 +41,16 @@ class BattlePassTaskLoopItem extends GridProxyAbstract_1.GridProxyAbstract
         this.eZs = void 0;
         this.piu = () =>
         {
-
             var t = this.eZs?.SkipId;
             void 0 !== t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattlePassSkip, t)
         };
         this.$kt = () =>
         {
-
             BattlePassController_1.BattlePassController.TryRequestTaskList([this.BOe])
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite], [3, UE.UIText], [4, UE.UIButtonComponent], [6, UE.UIButtonComponent], [5, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.piu], [6;
@@ -66,18 +58,15 @@ this.$kt]]
     }
     OnStart()
     {
-
         this.U2i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.U2i.Initialize(this.GetItem(5).GetOwner())
     }
     Refresh(t, e, s)
     {
-
         this.nv1(t)
     }
     async nv1(t)
     {
-
         this.eZs = t;
         this.U2i.Refresh(t.RewardItemList[0]), void 0 === this.Ciu && (this.Ciu = new BattlePassTaskLoopItemButton, await this.Ciu.CreateByActorAsync(this.GetButton(4).GetOwner())), void 0 === this.Dsc && (this.Dsc = new BattlePassTaskLoopItemButton, await this.Dsc.CreateByActorAsync(this.GetButton(6).GetOwner()));
         this.Ciu.RefreshTextByTextId(BattlePassDefine_1.BATTLE_PASS_BUTTON_JUMP_TEXT_ID);
@@ -95,15 +84,12 @@ this.$kt]]
 exports.BattlePassTaskLoopItem = BattlePassTaskLoopItem;
 class BattlePassTaskLoopItemButton extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIItem]]
     }
     RefreshTextByTextId(t)
     {
-
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), t)
     }
 }

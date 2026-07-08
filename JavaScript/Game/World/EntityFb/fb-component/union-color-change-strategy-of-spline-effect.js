@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionColorChangeStrategyOfSplineEffect = exports.unionToUnionColorChangeStrategyOfSplineEffect = exports.UnionColorChangeStrategyOfSplineEffect = void 0;
@@ -10,10 +9,8 @@ var UnionColorChangeStrategyOfSplineEffect;
 
 function unionToUnionColorChangeStrategyOfSplineEffect(e, o)
 {
-
     switch (UnionColorChangeStrategyOfSplineEffect[e])
     {
-
         case "NONE":
             return;
         case "ColorChangeStrategyOfRGB":
@@ -25,10 +22,8 @@ function unionToUnionColorChangeStrategyOfSplineEffect(e, o)
 
 function unionListToUnionColorChangeStrategyOfSplineEffect(e, o, t)
 {
-
     switch (UnionColorChangeStrategyOfSplineEffect[e])
     {
-
         case "NONE":
             return;
         case "ColorChangeStrategyOfRGB":
@@ -38,7 +33,6 @@ function unionListToUnionColorChangeStrategyOfSplineEffect(e, o, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ColorChangeStrategyOfRGB = 1] = "ColorChangeStrategyOfRGB"
 }(UnionColorChangeStrategyOfSplineEffect = exports.UnionColorChangeStrategyOfSplineEffect || (exports.UnionColorChangeStrategyOfSplineEffect = {}));

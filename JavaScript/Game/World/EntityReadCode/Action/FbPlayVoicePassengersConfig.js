@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbPlayVoicePassengersConfig = void 0;
 class FbPlayVoicePassengersConfig
 {
-
     constructor(s)
     {
-
         this.FbDataInternal = s;
         this.goc = !1;
         this.Coc = void 0;
@@ -19,15 +16,12 @@ class FbPlayVoicePassengersConfig
     }
     static Create(s)
     {
-
         if (s) return new FbPlayVoicePassengersConfig(s)
     }
     get Passengers()
     {
-
         if (!this.goc)
         {
-
             this.goc = !0;
             this.Coc = new Array;
             var t = this.FbDataInternal.passengersLength();
@@ -39,7 +33,6 @@ class FbPlayVoicePassengersConfig
     }
     get MatchNone()
     {
-
         return this.poc || (this.poc = !0; this.voc = this.FbDataInternal.matchNone());
         this.voc
     }

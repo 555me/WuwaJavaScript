@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseTalentTreeData = void 0;
@@ -11,10 +10,8 @@ TrapDefenseTalentTreeNodeData_1 = require("./TrapDefenseTalentTreeNodeData");
 TrapDefenseTalentTreeRowData_1 = require("./TrapDefenseTalentTreeRowData");
 class TrapDefenseTalentTreeData
 {
-
     constructor()
     {
-
         this.LOe = 0;
         this.MaxRow = 0;
         this.RemainPoints = 0;
@@ -26,28 +23,23 @@ class TrapDefenseTalentTreeData
     }
     static Create(e)
     {
-
         var t = new TrapDefenseTalentTreeData;
         return t.LOe = e, t.AU(), t
     }
     SetRemainPoints(e)
     {
-
         this.RemainPoints = e
     }
     SetMaxPoints(e)
     {
-
         this.MaxPoints = e
     }
     AU()
     {
-
         this.RowDataList = [];
         const e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseTalentTreeConfigByActivityId(this.LOe);
         for (const r of e)
         {
-
             var t = TrapDefenseTalentTreeNodeData_1.TrapDefenseTalentTreeNodeData.Create(r);
             this.NodeRowMap.has(t.Row) || this.NodeRowMap.set(t.Row, []);
             this.NodeRowMap.get(t.Row).push(t);
@@ -61,12 +53,10 @@ class TrapDefenseTalentTreeData
     }
     GetNodeDataListByRow(e)
     {
-
         return this.NodeRowMap.get(e) ?? []
     }
     CanNodeUnlock(e)
     {
-
         if (e.IsUnlock) return !1;
         e = this.GetPreNodesByNodeData(e);
         if (0 !== e.length)
@@ -76,13 +66,11 @@ class TrapDefenseTalentTreeData
     }
     CanNodeAfford(e)
     {
-
         e = e.GetCostData();
         return 0 === e.length || e[0].Count >= e[0].Cost
     }
     HasAnyNodeCanUnlockAndAfford()
     {
-
         for (const e of this.NodeRowMap.values())
             for (const t of e)
                 if (this.CanNodeUnlock(t) && this.CanNodeAfford(t)) return !0;
@@ -90,11 +78,9 @@ class TrapDefenseTalentTreeData
     }
     GetPreNodesByNodeData(e)
     {
-
         var t = [];
         for (const s of e.Config.PreNode)
         {
-
             var r = this.NodeIdMap.get(s);
             r && t.push(r)
         }
@@ -102,7 +88,6 @@ class TrapDefenseTalentTreeData
     }
     GetDefaultSelectNode()
     {
-
         let t = void 0;
         r = void 0;
         var e = this.NodeRowMap.get(this.MaxRow);
@@ -114,7 +99,6 @@ class TrapDefenseTalentTreeData
     }
     GetDefaultSelectNodeByFuncType(t)
     {
-
         let r = void 0;
         s = void 0;
         i = void 0;
@@ -124,7 +108,6 @@ class TrapDefenseTalentTreeData
     }
     IsDotVisible(e, t)
     {
-
         for (const r of this.NodeRowMap.get(e) ?? [])
             if (r.Index === t) return !0;
         for (const s of this.NodeRowMap.get(e + 1) ?? [])
@@ -133,7 +116,6 @@ class TrapDefenseTalentTreeData
     }
     gT(t, r)
     {
-
         var s = [];
         for (let e = t.Row + 1; e < r.Row; e++) s.push([e, r.Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_MID_LINE_OFFSET]);
         s.push([t.Row, t.Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_BOTTOM_LINE_OFFSET]), s.push([r.Row, r.Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_TOP_LINE_OFFSET]);
@@ -143,22 +125,18 @@ class TrapDefenseTalentTreeData
     }
     ZHc(e, t)
     {
-
         return e.IsUnlock && t.IsUnlock ? 0 : 1
     }
     RefreshLineTypeMap()
     {
-
         this.LineTypeMap.forEach(e =>
         {
-
             e.clear()
         });
         for (const r of this.NodeRowMap.keys())
             for (const s of this.NodeRowMap.get(r) ?? [])
                 for (const i of this.GetPreNodesByNodeData(s))
                 {
-
                     var e = this.gT(i, s);
                     t = this.ZHc(i, s);
                     for (const n of e) this.LineTypeMap[n[0]] || (this.LineTypeMap[n[0]] = new Map);

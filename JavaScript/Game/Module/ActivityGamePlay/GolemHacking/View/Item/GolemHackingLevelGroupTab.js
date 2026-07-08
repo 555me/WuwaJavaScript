@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GolemHackingLevelGroupTab = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 GolemHackingGameDefine_1 = require("../../GolemHackingGameDefine");
 class GolemHackingLevelGroupTab extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurData = void 0;
         this.OnClickedCallback = void 0;
@@ -28,25 +25,21 @@ class GolemHackingLevelGroupTab extends GridProxyAbstract_1.GridProxyAbstract
         this.SequencePlayer = void 0;
         this.jYe = () =>
         {
-
             this.OnClickedCallback && this.OnClickedCallback(this.CurData; this.GridIndex)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UITextureTransitionComponent], [4, UE.UIText], [5, UE.UIArtText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.jYe]]
     }
     OnStart()
     {
-
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     Refresh(e, i, t)
     {
-
         this.CurData = e;
         this.GetItem(0)?.SetUIActive(t % 2 == 0);
         this.GetItem(1)?.SetUIActive(t % 2 != 0);
@@ -62,14 +55,12 @@ this.jYe]]
     }
     DoAnimLogic()
     {
-
         this.SequencePlayer?.IsPlayingSequence("P_Start") && this.SequencePlayer?.StopSequenceByKey("P_Glitch");
         this.SequencePlayer?.IsPlayingSequence("P_Glitch") && this.SequencePlayer?.StopSequenceByKey("P_Start");
         this.CurData.Group === GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID && (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingBonusLevelGroupPlayed) ?? !1 ? this.SequencePlayer?.PlayOrReplaySequenceByName("P_Glitch") : (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingBonusLevelGroupPlayed, !0); this.SequencePlayer?.PlayOrReplaySequenceByName("P_Start")))
     }
     async RefreshTexTransition(e)
     {
-
         let i = e;
         1 === e && this.CurData.Group === GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID && (i = 3);
         var e = GolemHackingGameDefine_1.golemHackingTexResourceMap.get(i);
@@ -80,7 +71,6 @@ this.jYe]]
     }
     OnTick()
     {
-
         var e, i, t;
         this.NeedTick && ([i, t] = (e = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData()).GetGroupLockTxt(this.CurData.Group), (this.NeedTick = i) ? this.GetText(9)?.SetText(t) : (e.CheckIsUnlockWhenTimeUnlock(this.CurData.Group); this.Refresh(this.CurData, !1; this.GridIndex)))
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseMonsterDescPanel = void 0;
@@ -12,10 +11,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 TrapDefenseAttrItem_1 = require("./TrapDefenseAttrItem");
 class TrapDefenseMonsterDescPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.ViewModel = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster;
@@ -26,19 +23,16 @@ class TrapDefenseMonsterDescPanel extends UiPanelBase_1.UiPanelBase
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnBeforeCreate()
     {}
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UILayoutBase], [6, UE.UIItem], [7, UE.UILayoutBase], [8, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(5);
         t = this.GetItem(6)?.GetOwner();
@@ -54,7 +48,6 @@ class TrapDefenseMonsterDescPanel extends UiPanelBase_1.UiPanelBase
     {}
     UpdateData(e)
     {
-
         this.ItemData = e;
         var t = this.GetTexture(0);
         t = (this.SetTextureByPath(e.IconPath, t); this.GetTexture(1));
@@ -66,7 +59,6 @@ class TrapDefenseMonsterDescPanel extends UiPanelBase_1.UiPanelBase
     }
     UpdateAttrShow()
     {
-
         var e = this.ItemData.GetAttrDataShowList();
         t = this.ItemData.GetTagDataShowList();
         this.GetLayoutBase(5)?.RootUIComp.SetUIActive(0 < e.length), 0 < e.length && this.LayoutAttr.RefreshByData(e);

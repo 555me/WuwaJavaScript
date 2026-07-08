@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RangeComponentMessageManager = void 0;
 const Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 class MessageRegisterCallBackInfo
 {
-
     constructor()
     {
-
         this.EnterCallbacks = [];
         this.LeaveCallback = [];
         this.InitCallback = [];
@@ -22,34 +19,27 @@ class MessageRegisterCallBackInfo
 }
 class RangeComponentMessageManager
 {
-
     constructor()
     {
-
         this.gul = new Map;
         this.gul.clear()
     }
     static get Instance()
     {
-
         return void 0 === this.cj && (this.cj = new RangeComponentMessageManager);
         this.cj
     }
     RegisterMessage(e, s, o, t)
     {
-
         if (this.gul.has(e))
         {
-
             var a = this.gul.get(e);
             if (void 0 !== a)
                 if (a.has(o))
                 {
-
                     var r = a.get(o);
                     switch (s)
                     {
-
                         case Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter:
                             r?.EnterCallbacks.push(t);
                             break;
@@ -62,11 +52,9 @@ class RangeComponentMessageManager
                 }
             else
             {
-
                 var c = new MessageRegisterCallBackInfo;
                 switch (s)
                 {
-
                     case Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter:
                         c?.EnterCallbacks.push(t);
                         break;
@@ -81,12 +69,10 @@ class RangeComponentMessageManager
         }
         else
         {
-
             var a = new Map;
             i = new MessageRegisterCallBackInfo;
             switch (s)
             {
-
                 case Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter:
                     i?.EnterCallbacks.push(t);
                     break;
@@ -102,18 +88,14 @@ class RangeComponentMessageManager
     }
     UnRegisterMessage(e, s, o, t)
     {
-
         if (this.gul.has(e))
         {
-
             e = this.gul.get(e);
             if (void 0 !== e && e.has(o))
             {
-
                 var a = e.get(o);
                 switch (s)
                 {
-
                     case Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter:
                         this.pul(a.EnterCallbacks, t);
                         break;
@@ -128,24 +110,19 @@ class RangeComponentMessageManager
     }
     pul(e, s)
     {
-
         s = e.indexOf(s); -
         1 !== s && e.splice(s, 1)
     }
     HasMessage(e, s, o, t)
     {
-
         if (this.gul.has(e))
         {
-
             e = this.gul.get(e);
             if (void 0 !== e && e.has(o))
             {
-
                 var a = e.get(o);
                 switch (s)
                 {
-
                     case Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter:
                         return a?.EnterCallbacks.includes(t) ?? !1;
                     case Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave:
@@ -159,36 +136,29 @@ class RangeComponentMessageManager
     }
     EmitMessage(e, s, o, t, a)
     {
-
         if (this.gul.has(e))
         {
-
             e = this.gul.get(e);
             if (void 0 !== e && e.has(o))
             {
-
                 var r = e.get(o);
                 switch (s)
                 {
-
                     case Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter:
                         r?.EnterCallbacks.forEach(e =>
                         {
-
                             e(s, o, t, a)
                         });
                         break;
                     case Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave:
                         r?.LeaveCallback.forEach(e =>
                         {
-
                             e(s, o, t, a)
                         });
                         break;
                     case Protocol_1.Aki.Protocol.i6n.Proto_RangeInit:
                         r?.InitCallback.forEach(e =>
                         {
-
                             e(s, o, t, a)
                         })
                 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DrinksFlavorBubblePanel = void 0;
@@ -14,10 +13,8 @@ MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
 class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Bubble1 = void 0;
         this.Bubble2 = void 0;
@@ -26,12 +23,10 @@ class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this.Bubble1 = new DrinksFlavorBubble;
         this.BubbleList.push(this.Bubble1), e.push(this.Bubble1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
@@ -40,32 +35,27 @@ class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase
     }
     OnAfterShow()
     {
-
         this.OriginPos.FromUeVector(this.RootItem.GetUIWorldPosition())
     }
     RefreshOnStart()
     {
-
         this.Bubble1.SetUiActive(!1);
         this.Bubble2.SetUiActive(!1)
     }
     Refresh()
     {
-
         var e, t;
         s = ModelManager_1.ModelManager.DrinksModel.GetCurStep();
         i = ModelManager_1.ModelManager.DrinksModel.GetCurrentPlayData();
         r = [0, 0, 0];
         if (2 === s)
         {
-
             if (!i.Batching) return;
             for (const o of i.Batching)
                 for ([e, t] of ConfigManager_1.ConfigManager.DrinksConfig.GetBatching(o).Flavor) r[e] += t
         }
         else
         {
-
             var a, h;
             s = 0 === s ? 0 : 1;
             for ([a, h] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(i.DrinkBase[s]).Flavor) r[a] = h
@@ -76,7 +66,6 @@ class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase
     }
     yXf(e, t, s)
     {
-
         var i = this.RootItem.GetUIWorldPosition();
         r = i.X + this.RootItem.GetWidth() / 2 * (e < 1 ? -1 : 1);
         a = i.Z + this.RootItem.GetHeight() / 2;
@@ -90,28 +79,23 @@ class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase
 exports.DrinksFlavorBubblePanel = DrinksFlavorBubblePanel;
 class DrinksFlavorBubble extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Location = Vector_1.Vector.Create(0, 0, 0);
         this.SequencePlayer = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText]]
     }
     OnStart()
     {
-
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.GetText(1)?.SetText("+0")
     }
     Refresh(e, t, s, i)
     {
-
         e = ConfigManager_1.ConfigManager.DrinksConfig.GetFlavorType(e);
         this.SetTextureByPath(e.Icon; this.GetTexture(0));
         this.GetText(1)?.SetText("+" + t);

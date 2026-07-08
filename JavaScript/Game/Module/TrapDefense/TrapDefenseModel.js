@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseModel = void 0;
@@ -38,10 +37,8 @@ TrapDefenseShopViewModel_1 = require("./ViewModel/TrapDefenseShopViewModel");
 TrapDefenseTalentTreeViewModel_1 = require("./ViewModel/TrapDefenseTalentTreeViewModel");
 class TrapDefenseModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LevelModeData = void 0;
         this.RougeModeData = void 0;
@@ -73,7 +70,6 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.vJc("TrapDefenseMainLevelView");
         this.vJc("TrapDefenseRougeLevelView"; this.Vod);
         this.vJc("TrapDefenseFixedRewardView");
@@ -85,38 +81,31 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.CheckCanOpenViewMap.forEach((e, t) =>
         {
-
             UiManager_1.UiManager.RemoveOpenViewCheckFunction(t, e)
         });
         this.BattleData.Clear(), !0
     }
     OnLeaveLevel()
     {
-
         return this.BattleData.Clear(), !0
     }
     vJc(e; t = this.qto)
     {
-
         UiManager_1.UiManager.AddOpenViewCheckFunction(e, t, e + ".CheckCanOpen");
         this.CheckCanOpenViewMap.set(e, t)
     }
     get NeedOpenActivityMainView()
     {
-
         var e = this.NeedOpenMainView;
         return this.NeedOpenMainView = !1, e
     }
     InitData(e)
     {
-
         e = e ?? this.GetActivityId();
         this.LevelModeData?.ActivityId !== e && (this.LevelModeData = TrapDefenseLevelModeData_1.TrapDefenseLevelModeData.Create(e); this.RougeModeData = TrapDefenseRougeModeData_1.TrapDefenseRougeModeData.Create(e); this.RewardData = TrapDefenseRewardData_1.TrapDefenseRewardData.Create(e); this.TalentTreeData = TrapDefenseTalentTreeData_1.TrapDefenseTalentTreeData.Create(e); this.LevelModeData.LevelDataList.length = 0; this.RougeModeData.LevelDataList.length = 0; this.LevelDataFromInstIdMap.clear(); this.LevelDataFromIdMap.clear(), ConfigManager_1.ConfigManager.TrapDefenseConfig.GetLevelListByActivityId(e).forEach(e =>
         {
-
             e = this.e8u(e);
             this.LevelDataFromInstIdMap.set(e.Config.InstId, e);
             this.LevelDataFromIdMap.set(e.Config.Id, e)
@@ -124,18 +113,14 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     UpdateActivityData(e)
     {
-
         e.mps.forEach(e =>
         {
-
             this.LevelDataFromIdMap.get(e.e8n)?.ProtoUpdateData(e)
         }), e.pHc.forEach(e =>
         {
-
             this.RougeModeData.BdDataMap.get(e)?.SetUnlock(!0)
         }), e.gbd.forEach(e =>
         {
-
             this.RougeModeData.BdBuffDataMap.get(e)?.SetUnlock(!0)
         });
         this.ViewModelBuildingDevelop.InitDevelopInfo(e);
@@ -144,7 +129,6 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
         this.RewardData.SetLimitTime(e.CPs, e.gPs);
         this.RewardData.SpecialRewardData?.UpdateByServerData(e.CHc[0]), e.gHc.forEach(e =>
         {
-
             this.TalentTreeData?.NodeIdMap.get(e)?.SetUnlock()
         });
         this.TalentTreeData?.SetRemainPoints(e.MKc);
@@ -156,10 +140,8 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     e8u(e)
     {
-
         switch (e.ModeType)
         {
-
             case 1:
                 return this.LevelModeData.AddLevelConfig(e);
             case 2:
@@ -171,12 +153,10 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     DecomposeMachineId(e)
     {
-
         var t = e % 100;
         i = Math.floor(e / 100) % 100;
         r = Math.floor(e / 1e4) % 100;
         return {
-
             MachineType: Math.floor(e / 1e6) % 100,
             DataType: r,
             Level: i,
@@ -185,28 +165,23 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     ComposeMachineId(e)
     {
-
         return 1e6 * e.MachineType + 1e4 * e.DataType + 100 * e.Level + e.Branch
     }
     GetActivityId()
     {
-
         return ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.Data?.Id ?? 0
     }
     GetCurInstToLevelData()
     {
-
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         return this.LevelDataFromInstIdMap.get(e)
     }
     GetNextLevelData(e)
     {
-
         if (e.Config.NextId) return this.LevelDataFromIdMap.get(e.Config.NextId)
     }
     GetCurrentBatchData()
     {
-
         var e;
         t = this.GetCurInstToLevelData();
         if (t) return e = this.BattleData.GetBatch();
@@ -214,41 +189,34 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     GetCurInstIsRogue()
     {
-
         var e = this.GetCurInstToLevelData();
         return !!e && 1 !== e.Config.ModeType
     }
     IsInMainline()
     {
-
         var e = this.GetCurInstToLevelData();
         return !!e && 1 === e.Config.ModeType
     }
     GetCurInstToLevelDataHasShop()
     {
-
         var e = this.GetCurInstToLevelData();
         return !!e && e.HasShop
     }
     BdBuffSelectProcessFinish()
     {
-
         this.ViewModeBdBuffSelect.ViewProcessFinish();
         this.CheckIsNeedOpenBdBuffSelectView()
     }
     CheckIsNeedOpenBdBuffSelectView()
     {
-
         this.ViewModeBdBuffSelect.ShowingViewProcess || this.ViewModeBdBuffSelect.BackupIdList.length <= 0 || this.OpenViewBdBuffSelect(this.ViewModeBdBuffSelect.BackupIdList.shift())
     }
     GetAllGetStarByLevel()
     {
-
         return this.LevelModeData.LevelDataList.reduce((e, t) => t.ReachTargetIndexList.length + e, 0) + this.RougeModeData.LevelDataList.reduce((e, t) => t.ReachTargetIndexList.length + e, 0)
     }
     OpenViewBdSum(e, t, i)
     {
-
         e = e ?? TowerDefenseEventController_1.TowerDefenseEventController.IsTowerDefenseEventInstance();
         this.ViewModelBdSum.SetIsInstance(e);
         this.ViewModelBdSum.SetJumpTabType(t);
@@ -256,7 +224,6 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     OpenViewBdQuality(e, t, i, r)
     {
-
         e = this.RougeModeData.BdDataMap.get(e) ?? this.RougeModeData.BdDataList[0];
         r = r ? this.RougeModeData.BdBuffDataMap.get(r) : void 0;
         this.ViewModelBdQuality.SetCurSelectBdData(e);
@@ -266,26 +233,22 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     OpenViewBdBuffSelect(e, t)
     {
-
         return !(e.length <= 0 || (this.ViewModeBdBuffSelect.SetBuffList(e, t); this.ViewModeBdBuffSelect.OnOpenView(), UiManager_1.UiManager.OpenView("TrapDefenseBdBuffSelectView"), 0))
     }
     OpenViewBdBuffNewGet(e; t = !0)
     {
-
         e = this.RougeModeData.BdBuffDataMap.get(e) ?? this.RougeModeData.BdBuffDataList[0];
         this.RougeModeData.SetLastGetBdBuffData(e);
         this.RougeModeData.SetIsCheckBdProgress(t), UiManager_1.UiManager.OpenView("TrapDefenseBdBuffGetView")
     }
     OpenViewBdBuffStrengthen(e; t = !0)
     {
-
         e = this.RougeModeData.BdBuffDataMap.get(e) ?? this.RougeModeData.BdBuffDataList[0];
         this.RougeModeData.SetLastGetBdBuffData(e);
         this.RougeModeData.SetIsCheckBdProgress(t), UiManager_1.UiManager.OpenView("TrapDefenseBdBuffStrengthenView")
     }
     OpenViewMonster(e, t, i)
     {
-
         e = e ? this.LevelDataFromInstIdMap.get(e) : this.GetCurInstToLevelData();
         i = i ?? TowerDefenseEventController_1.TowerDefenseEventController.IsTowerDefenseEventInstance();
         this.ViewModelMonster.SetSelectLevelData(e);
@@ -294,37 +257,30 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     OpenViewKeySetting()
     {
-
         var e;
         Info_1.Info.IsInTouch() ? ControllerHolder_1.ControllerHolder.TouchUiEditController.OpenCommonTouchUiEditView(1) : (e = {
-
             Type: 1,
             BgSourceId: "T_FightEditBg"
         }, UiManager_1.UiManager.OpenView("CommonKeySettingView", e))
     }
     OpenViewLimitReward()
     {
-
         UiManager_1.UiManager.OpenView("TrapDefenseRewardView")
     }
     OpenViewTalentTree(e)
     {
-
         UiManager_1.UiManager.OpenView("TrapDefenseTalentTreeView", e)
     }
     OpenMainEntryView()
     {
-
         UiManager_1.UiManager.OpenView("TrapDefenseMainView")
     }
     OpenViewFixedReward()
     {
-
         UiManager_1.UiManager.OpenView("TrapDefenseFixedRewardView")
     }
     OpenViewMainLevelMode(e, t, i)
     {
-
         i = i ?? ControllerHolder_1.ControllerHolder.TowerDefenseEventController.IsTowerDefenseEventInstance();
         this.ViewModelMainLevel.SetJumpLevelData(e);
         this.ViewModelMainLevel.SetJumpDifficulty(t);
@@ -332,45 +288,36 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     OpenViewRougeLevelMode(e, t)
     {
-
         t = t ?? ControllerHolder_1.ControllerHolder.TowerDefenseEventController.IsTowerDefenseEventInstance();
         this.ViewModelRougeLevel.SetJumpLevelData(e);
         this.ViewModelRougeLevel.SetIsInstance(t), UiManager_1.UiManager.OpenView("TrapDefenseRougeLevelView")
     }
     OpenViewShop()
     {
-
         UiManager_1.UiManager.OpenView("TrapDefenseShopView")
     }
     CheckNextLevelThreshold(e, t, i)
     {
-
         var r = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetNextLevelCostThreshold();
         return !(ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.RemainPoints < r || ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(377)).IsEscViewTriggerCallBack = !1, r.FunctionMap.set(1, () =>
         {
-
             t()
         }), r.FunctionMap.set(2, () =>
         {
-
             ControllerHolder_1.ControllerHolder.TrapDefenseController.OpenOrganDevelop(!1, i, void 0, e)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r), 0))
     }
     ProtoBdBuffAllUpdateNotify(e)
     {
-
         if (this.RougeModeData)
         {
-
             const i = new Map;
             e.x7u.forEach(e =>
             {
-
                 i.set(e.S9n, e)
             });
             this.RougeModeData.BdBuffDataList.forEach(e =>
             {
-
                 var t = i.get(e.Id);
                 e.SetActive(!!t);
                 e.SetLevel(t?.gG_ ?? 1)
@@ -380,112 +327,90 @@ class TrapDefenseModel extends ModelBase_1.ModelBase
     }
     ywd()
     {
-
         this.vwd && (this.ProtoBdBuffAllUpdateNotify(this.vwd); this.vwd = void 0)
     }
     ProtoBdBuffSelectUpdateNotify(e)
     {
-
         e = e.ob_;
         e && (e.D7u.length <= 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefenseBdBuffSelectEmptyListTips") : (this.ViewModeBdBuffSelect.SetRemainRefreshCount(e.U7u); this.ViewModeBdBuffSelect.SetMaxRefreshCount(e.B7u); this.ViewModeBdBuffSelect.SetRefreshBuffCostNum(e.fm1); this.ViewModeBdBuffSelect.ShowingViewProcess ? this.ViewModeBdBuffSelect.BackupIdList.push(e.D7u) : (this.ViewModeBdBuffSelect.OnOpenView(); this.OpenViewBdBuffSelect(e.D7u))))
     }
     ProtoBdBuffGetUpdateNotify(e)
     {
-
         var t = e.Hud;
         t && e.x9n !== Protocol_1.Aki.Protocol.$ud.Proto_RewardSelect && this.RougeModeData.CheckBdBuffGetUpdate(t.S9n, t.gG_)
     }
     ProtoBdBuffRefreshResponse(e)
     {
-
         e = e.A7u;
         e && 0 < e.D7u.length && (this.ViewModeBdBuffSelect.SetBuffList(e.D7u); this.ViewModeBdBuffSelect.SetRemainRefreshCount(e.U7u); this.ViewModeBdBuffSelect.SetMaxRefreshCount(e.B7u); this.ViewModeBdBuffSelect.SetRefreshBuffCostNum(e.fm1))
     }
     async RequestBdBuffSelect(e)
     {
-
         await ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestBdBuffSelect(e) && (e = this.RougeModeData.BdBuffDataMap.get(e)) && e.ActiveAddBuff()
     }
     ProtoChallengeUpdateNotify(e)
     {
-
         e.mPc.forEach(e =>
         {
-
             this.LevelDataFromIdMap.get(e.e8n)?.ProtoUpdateData(e)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseLevelDataListUpdate)
     }
     ProtoRewardUpdateNotify(e)
     {
-
         this.RewardData?.UpdateRewardsByServerData(e.nBs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseLimitReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseFixedReward), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot()
     }
     ProtoSpecialRewardUpdateNotify(e)
     {
-
         this.RewardData?.SpecialRewardData?.UpdateByServerData(e.CHc[0]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseLimitReward), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot()
     }
     ProtoTechUpdateNotify(e)
     {
-
         e.gHc.forEach(e =>
         {
-
             this.TalentTreeData?.NodeIdMap.get(e)?.SetUnlock()
         });
         this.TalentTreeData?.RefreshLineTypeMap(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseTalentTreeUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseTalentTree), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot()
     }
     ProtoBdUpdateNotify(e)
     {
-
         e.pHc.forEach(e =>
         {
-
             this.RougeModeData.BdDataMap.get(e)?.SetUnlock(!0)
         })
     }
     ProtoBdBuffUpdateNotify(e)
     {
-
         e.gbd.forEach(e =>
         {
-
             this.RougeModeData.BdBuffDataMap.get(e)?.SetUnlock(!0)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseBdBuffListUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseBdBuffNewUnlock), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot()
     }
     ProtoTechPointUpdateNotify(e)
     {
-
         this.TalentTreeData?.SetRemainPoints(e.MKc);
         this.TalentTreeData?.SetMaxPoints(e.SKc);
         this.ViewModelBuildingDevelop.SetRemainPoints(e.Bdd), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseTalentTreeUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseTalentTree), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot()
     }
     ProtoShopRefreshResponse(e)
     {
-
         e.Azc && (this.ShopData?.UpdateByServerData(e.Azc), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseShopRefresh))
     }
     ProtoShopInitNotify(e)
     {
-
         this.ShopData?.UpdateByServerData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseShopRefresh)
     }
     ProtoShopPurchaseResponse(e, t)
     {
-
         this.ShopData?.UpdateByServerData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseShopRefresh)
     }
     RequestStartChallenge(e)
     {
-
         var t;
         return e.IsLeaved ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(360)).IsEscViewTriggerCallBack = !1, t.FunctionMap.set(1, () =>
         {
-
             ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestChallenge(e, !1)
         }), t.FunctionMap.set(2, () =>
         {
-
             ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestChallenge(e, !0)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestChallenge(e, !1), !0
     }

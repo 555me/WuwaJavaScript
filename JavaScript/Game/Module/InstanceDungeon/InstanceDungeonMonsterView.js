@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonMonsterView = void 0;
@@ -14,39 +13,32 @@ LguiUtil_1 = require("../Util/LguiUtil");
 InstanceDungeonMonsterGrid_1 = require("./InstanceDungeonMonsterGrid");
 class InstanceDungeonMonsterView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yyn = 0;
         this.Mli = void 0;
         this.H1i = void 0;
         this.j1i = () =>
         {
-
             var e = new InstanceDungeonMonsterGrid_1.InstanceDungeonMonsterGrid;
             return e.CurrentInstanceId = this.yyn, e
         };
         this.jli = () =>
         {
-
             return new TowerElementItem_1.TowerElementItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, ue_1.UIText], [1, ue_1.UIGridLayout], [2, ue_1.UIItem], [3, ue_1.UIHorizontalLayout], [4, ue_1.UIText], [5, ue_1.UIText]]
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         e = (this.yyn = e.InstanceId, e.InfoType);
         switch (e)
         {
-
             case 0:
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PrefabTextItem_3355612697_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PrefabTextItem_2611535427_T");
                 break;
@@ -59,13 +51,11 @@ class InstanceDungeonMonsterView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.yyn);
         this.H1i.RefreshByData(e.MonsterPreview), 0 < e.RecommendElement?.length ? (this.GetItem(2)?.SetUIActive(!0); this.Mli.RefreshByData(e.RecommendElement)) : this.GetItem(2)?.SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
-
         this.H1i.ClearChildren()
     }
 }

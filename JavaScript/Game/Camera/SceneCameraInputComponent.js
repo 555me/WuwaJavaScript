@@ -1,18 +1,16 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, s, h)
 {
-
     var e;
     a = arguments.length;
     r = a < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, s, h);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(e = t[o]) && (r = (a < 3 ? e(r) : 3 < a ? e(i, s, r) : e(i, s)) || r);
+        for (var _ = t.length - 1; 0 <= _; _--)(e = t[_]) && (r = (a < 3 ? e(r) : 3 < a ? e(i, s, r) : e(i, s)) || r);
     return 3 < a && r && Object.defineProperty(i, s, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneCameraInputComponent = void 0;
@@ -24,7 +22,6 @@ Quat_1 = require("../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
-ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 SceneCameraDisplayComponent_1 = require("./SceneCameraDisplayComponent");
 DEFAULT_FPS = 60;
@@ -33,187 +30,177 @@ DEFAULT_DPI = 180;
 DEFAULT_GAMEPAD_INPUT_RATE = 1;
 let SceneCameraInputComponent = class SceneCameraInputComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
+        this.xL0 = void 0;
         this.ZPr = void 0;
-        this.Uep = !1;
-        this.Dep = 0;
-        this.xep = 0;
-        this.Bep = void 0;
+        this.bep = !1;
+        this.wep = 0;
+        this.Pep = 0;
+        this.Aep = void 0;
         this.qOn = 0;
         this.GOn = 0;
         this.fle = Rotator_1.Rotator.Create();
-        this.kep = new SceneCameraDisplayComponent_1.SceneFixInputData;
-        this.y0p = Rotator_1.Rotator.Create();
-        this.S0p = Rotator_1.Rotator.Create();
-        this.M0p = Quat_1.Quat.Create();
+        this.Uep = new SceneCameraDisplayComponent_1.SceneFixInputData;
+        this.lyp = Rotator_1.Rotator.Create();
+        this._yp = Rotator_1.Rotator.Create();
+        this.uyp = Quat_1.Quat.Create();
         this.lwm = Quat_1.Quat.Create();
-        this.E0p = Quat_1.Quat.Create();
-        this.I0p = Quat_1.Quat.Create();
-        this.T0p = Vector_1.Vector.Create();
-        this.R0p = Vector_1.Vector.Create();
-        this.L0p = Vector_1.Vector.Create();
+        this.cyp = Quat_1.Quat.Create();
+        this.dyp = Quat_1.Quat.Create();
+        this.myp = Vector_1.Vector.Create();
+        this.gyp = Vector_1.Vector.Create();
+        this.fyp = Vector_1.Vector.Create();
         this.y6l = Vector_1.Vector.Create();
-        this.okp = !1;
-        this.nkp = 0;
-        this.skp = 0;
-        this.akp = Quat_1.Quat.Create();
-        this.hkp = Quat_1.Quat.Create()
+        this.iFp = !1;
+        this.rFp = 0;
+        this.oFp = 0;
+        this.nFp = Quat_1.Quat.Create();
+        this.sFp = Quat_1.Quat.Create()
     }
-    qep()
+    get CameraModel()
     {
-
-        this.Dep = 0;
-        this.xep = 0;
-        this.Uep = !1
+        return this.xL0
     }
-    Gep()
+    Dep()
     {
-
-        return !(!this.ZPr || !this.ZPr.CurSceneSubCamera) && (this.Bep = this.ZPr.CurSceneSubCamera; this.fle.DeepCopy(this.Bep.StartRotation); this.Bep.FixInputData ? this.kep.DeepCopy(this.Bep.FixInputData) : this.kep.Reset(); this.Bep.CanAcceptInput)
+        this.wep = 0;
+        this.Pep = 0;
+        this.bep = !1
+    }
+    xep()
+    {
+        return !(!this.ZPr || !this.ZPr.CurSceneSubCamera) && (this.Aep = this.ZPr.CurSceneSubCamera; this.fle.DeepCopy(this.Aep.StartRotation); this.Aep.FixInputData ? this.Uep.DeepCopy(this.Aep.FixInputData) : this.Uep.Reset(); this.Aep.CanAcceptInput)
+    }
+    OnCreate(t)
+    {
+        return this.xL0 = t, !0
     }
     OnStart()
     {
-
         return this.ZPr = this.Entity.GetComponent(7);
         this.jF_();
         this.ZPr.Valid
     }
     OnEnd()
     {
-
-        return this.ZPr = void 0, !(this.Bep = void 0)
+        return this.ZPr = void 0, !(this.Aep = void 0)
     }
     OnTick(t)
     {
-
         var i;
-        this.okp ? this.lkp(t) : (this.Gep() && (t = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent) && (this.UpdateCameraRotationInput(t); i = this.Bep.Camera?.K2_GetActorRotation(); this.y0p.DeepCopy(i), t.IsInNormalGravityMode() ? this.Uep && (this.Oep(); this.Fep()) : (this.y6l.DeepCopy(t.GravityUp); this.y0p.Quaternion(this.M0p); this.Uep && (this.fle.Quaternion(this.lwm); this.Nep(); this.Vep(); this.Hep()); this.jep(); this.M0p.Rotator(this.y0p); this.Fep())); this.qep())
+        this.iFp ? this.aFp(t) : (this.xep() && (t = this.CameraModel?.FightCamera?.LogicComponent) && (this.UpdateCameraRotationInput(t); i = this.Aep.Camera?.K2_GetActorRotation(); this.lyp.DeepCopy(i), t.IsInNormalGravityMode() ? this.bep && (this.Bep(); this.kep()) : (this.y6l.DeepCopy(t.GravityUp); this.lyp.Quaternion(this.uyp); this.bep && (this.fle.Quaternion(this.lwm); this.qep(); this.Gep(); this.Oep()); this.Fep(); this.uyp.Rotator(this.lyp); this.kep())); this.Dep())
     }
     UpdateCameraRotationInput(s)
     {
-
         s = s.CharacterEntityHandle;
         if (s && s.IsInit)
         {
-
-            s = s.Entity?.GetComponent(69);
+            s = s.Entity?.GetComponent(70);
             if (s)
             {
-
                 let [t, i] = s.GetCameraInput();
                 var s = Math.abs(t) >= MathUtils_1.MathUtils.KindaSmallNumber;
                 h = Math.abs(i) >= MathUtils_1.MathUtils.KindaSmallNumber;
-                this.Uep = s || h;
+                this.bep = s || h;
                 this.Nlh() ? (t *= DEFAULT_GAMEPAD_INPUT_RATE, i *= DEFAULT_GAMEPAD_INPUT_RATE) : Info_1.Info.IsInKeyBoard() ? (t *= ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation, i *= ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation, t /= DEFAULT_FPS, i /= DEFAULT_FPS) : this.eut() && (t *= DEFAULT_DPI * this.qOn, i *= DEFAULT_DPI * this.GOn, t /= TOUCH_DEFAULT_PARAM, i /= TOUCH_DEFAULT_PARAM);
-                this.xep = t * this.kep.YawInputSpeed;
-                this.Dep = -i * this.kep.PitchInputSpeed
+                this.Pep = t * this.Uep.YawInputSpeed;
+                this.wep = -i * this.Uep.PitchInputSpeed
             }
-            else this.qep()
+            else this.Dep()
         }
-        else this.qep()
+        else this.Dep()
     }
     eut()
     {
-
         return Info_1.Info.IsInTouch() || Info_1.Info.IsInGamepad() && !!ModelManager_1.ModelManager.ControlScreenModel?.IsTouching
     }
     Nlh()
     {
-
         return Info_1.Info.IsInGamepad() && !ModelManager_1.ModelManager.ControlScreenModel?.IsTouching
     }
-    Oep()
+    Bep()
     {
-
-        var t = this.Dep;
-        i = this.xep;
-        this.y0p.Pitch = MathUtils_1.MathUtils.WrapAngle(this.y0p.Pitch + t);
-        this.y0p.Yaw = MathUtils_1.MathUtils.WrapAngle(this.y0p.Yaw + i);
-        this.b0p(this.kep; this.fle)
+        var t = this.wep;
+        i = this.Pep;
+        this.lyp.Pitch = MathUtils_1.MathUtils.WrapAngle(this.lyp.Pitch + t);
+        this.lyp.Yaw = MathUtils_1.MathUtils.WrapAngle(this.lyp.Yaw + i);
+        this.Cyp(this.Uep; this.fle)
     }
-    $ep(t, i, s, h)
+    Nep(t, i, s, h)
     {
-
         t = MathUtils_1.MathUtils.WrapAngle(t - i);
         t = MathUtils_1.MathUtils.Clamp(t, s, h);
         return MathUtils_1.MathUtils.WrapAngle(t + i)
     }
-    b0p(t, i)
+    Cyp(t, i)
     {
-
-        this.y0p.Pitch = this.$ep(this.y0p.Pitch, i.Pitch, t.PitchLimitMin, t.PitchLimitMax);
-        this.y0p.Yaw = this.$ep(this.y0p.Yaw, i.Yaw, t.YawLimitMin, t.YawLimitMax)
+        this.lyp.Pitch = this.Nep(this.lyp.Pitch, i.Pitch, t.PitchLimitMin, t.PitchLimitMax);
+        this.lyp.Yaw = this.Nep(this.lyp.Yaw, i.Yaw, t.YawLimitMin, t.YawLimitMax)
     }
-    Nep()
+    qep()
     {
-
-        var t = this.Dep;
-        i = this.xep;
-        Quat_1.Quat.ConstructorByAxisAngle(this.y6l, i * MathUtils_1.MathUtils.DegToRad; this.E0p);
-        this.E0p.Multiply(this.M0p; this.I0p);
-        this.M0p.DeepCopy(this.I0p);
-        this.S0p.Set(t, 0, 0);
-        this.S0p.Quaternion(this.E0p);
-        this.M0p.Multiply(this.E0p; this.I0p);
-        this.M0p.DeepCopy(this.I0p)
-    }
-    jep()
-    {
-
-        this.M0p.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.T0p), MathUtils_1.MathUtils.LookRotationForwardFirst(this.T0p; this.y6l; this.M0p)
-    }
-    Vep()
-    {
-
-        this.lwm.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.T0p);
-        var t = Math.asin(MathUtils_1.MathUtils.Clamp(this.T0p.DotProduct(this.y6l), -1, 1)) * MathUtils_1.MathUtils.RadToDeg;
-        i = (this.M0p.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.R0p), Math.asin(MathUtils_1.MathUtils.Clamp(this.R0p.DotProduct(this.y6l), -1, 1)) * MathUtils_1.MathUtils.RadToDeg);
-        i = MathUtils_1.MathUtils.WrapAngle(i - t);
-        t = MathUtils_1.MathUtils.Clamp(i; this.kep.PitchLimitMin; this.kep.PitchLimitMax);
-        Math.abs(t - i) > MathUtils_1.MathUtils.KindaSmallNumber && (this.S0p.Set(t - i, 0, 0); this.S0p.Quaternion(this.E0p); this.M0p.Multiply(this.E0p; this.I0p); this.M0p.DeepCopy(this.I0p))
-    }
-    Hep()
-    {
-
-        this.lwm.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.T0p);
-        var t = this.T0p.DotProduct(this.y6l);
-        t = (this.y6l.Multiply(t; this.L0p); this.T0p.SubtractionEqual(this.L0p); this.T0p.Normalize(); this.M0p.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.R0p); this.R0p.DotProduct(this.y6l));
-        t = (this.y6l.Multiply(t; this.L0p); this.R0p.SubtractionEqual(this.L0p); this.R0p.Normalize(), MathUtils_1.MathUtils.GetAngleByVectorDot(this.T0p; this.R0p));
-        i = (this.T0p.CrossProduct(this.R0p; this.L0p), 0 <= this.L0p.DotProduct(this.y6l) ? 1 : -1);
-        t = t * i;
-        i = MathUtils_1.MathUtils.Clamp(t; this.kep.YawLimitMin; this.kep.YawLimitMax);
-        Math.abs(i - t) > MathUtils_1.MathUtils.KindaSmallNumber && (i = i - t, Quat_1.Quat.ConstructorByAxisAngle(this.y6l, i * MathUtils_1.MathUtils.DegToRad; this.E0p); this.E0p.Multiply(this.M0p; this.I0p); this.M0p.DeepCopy(this.I0p))
+        var t = this.wep;
+        i = this.Pep;
+        Quat_1.Quat.ConstructorByAxisAngle(this.y6l, i * MathUtils_1.MathUtils.DegToRad; this.cyp);
+        this.cyp.Multiply(this.uyp; this.dyp);
+        this.uyp.DeepCopy(this.dyp);
+        this._yp.Set(t, 0, 0);
+        this._yp.Quaternion(this.cyp);
+        this.uyp.Multiply(this.cyp; this.dyp);
+        this.uyp.DeepCopy(this.dyp)
     }
     Fep()
     {
-
-        this.Bep.Camera.K2_SetActorRotation(this.y0p.ToUeRotator(), !1)
+        this.uyp.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.myp), MathUtils_1.MathUtils.LookRotationForwardFirst(this.myp; this.y6l; this.uyp)
+    }
+    Gep()
+    {
+        this.lwm.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.myp);
+        var t = Math.asin(MathUtils_1.MathUtils.Clamp(this.myp.DotProduct(this.y6l), -1, 1)) * MathUtils_1.MathUtils.RadToDeg;
+        i = (this.uyp.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.gyp), Math.asin(MathUtils_1.MathUtils.Clamp(this.gyp.DotProduct(this.y6l), -1, 1)) * MathUtils_1.MathUtils.RadToDeg);
+        i = MathUtils_1.MathUtils.WrapAngle(i - t);
+        t = MathUtils_1.MathUtils.Clamp(i; this.Uep.PitchLimitMin; this.Uep.PitchLimitMax);
+        Math.abs(t - i) > MathUtils_1.MathUtils.KindaSmallNumber && (this._yp.Set(t - i, 0, 0); this._yp.Quaternion(this.cyp); this.uyp.Multiply(this.cyp; this.dyp); this.uyp.DeepCopy(this.dyp))
+    }
+    Oep()
+    {
+        this.lwm.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.myp);
+        var t = this.myp.DotProduct(this.y6l);
+        t = (this.y6l.Multiply(t; this.fyp); this.myp.SubtractionEqual(this.fyp); this.myp.Normalize(); this.uyp.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.gyp); this.gyp.DotProduct(this.y6l));
+        t = (this.y6l.Multiply(t; this.fyp); this.gyp.SubtractionEqual(this.fyp); this.gyp.Normalize(), MathUtils_1.MathUtils.GetAngleByVectorDot(this.myp; this.gyp));
+        i = (this.myp.CrossProduct(this.gyp; this.fyp), 0 <= this.fyp.DotProduct(this.y6l) ? 1 : -1);
+        t = t * i;
+        i = MathUtils_1.MathUtils.Clamp(t; this.Uep.YawLimitMin; this.Uep.YawLimitMax);
+        Math.abs(i - t) > MathUtils_1.MathUtils.KindaSmallNumber && (i = i - t, Quat_1.Quat.ConstructorByAxisAngle(this.y6l, i * MathUtils_1.MathUtils.DegToRad; this.cyp); this.cyp.Multiply(this.uyp; this.dyp); this.uyp.DeepCopy(this.dyp))
+    }
+    kep()
+    {
+        this.Aep.Camera.K2_SetActorRotation(this.lyp.ToUeRotator(), !1)
     }
     jF_()
     {
-
         var t = ModelManager_1.ModelManager.CameraModel;
         this.qOn = t.MobileDensityYawScale;
         this.GOn = t.MobileDensityPitchScale
     }
     SetLookAtTarget(t, i)
     {
-
         var s = this.ZPr.CurSceneSubCamera.Camera;
-        s?.IsValid() && (this.T0p.DeepCopy(t); this.R0p.DeepCopy(s.D_K2_GetActorLocation()); this.T0p.SubtractionEqual(this.R0p), MathUtils_1.MathUtils.IsNearlyZero(this.T0p.SizeSquared()) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 104, "尝试让相机看向一个与相机位置重合的点，危险操作已被阻止") : (s = !(t = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent) || t.IsInNormalGravityMode(); this.y6l.DeepCopy(t && !s ? t.GravityUp : Vector_1.Vector.UpVectorProxy), MathUtils_1.MathUtils.LookRotationForwardFirst(this.T0p; this.y6l; this.M0p); t = this.ZPr.CurSceneSubCamera, s || (t.StartRotation.Quaternion(this.lwm), t.CanAcceptInput && t.FixInputData ? this.kep.DeepCopy(t.FixInputData) : this.kep.Reset(); this.Vep(); this.Hep(); this.jep()), i <= 0 ? (this.M0p.Rotator(this.y0p), s && t.CanAcceptInput && t.FixInputData && this.b0p(t.FixInputData, t.StartRotation), t.Camera.K2_SetActorRotation(this.y0p.ToUeRotator(), !1); this.okp = !1) : (s && t.CanAcceptInput && t.FixInputData ? (this.M0p.Rotator(this.y0p); this.b0p(t.FixInputData, t.StartRotation); this.y0p.Quaternion(this.hkp)) : this.hkp.DeepCopy(this.M0p); s = t.Camera.K2_GetActorRotation(); this.y0p.DeepCopy(s); this.y0p.Quaternion(this.akp); this.okp = !0; this.nkp = 0; this.skp = i)))
+        s?.IsValid() && (this.myp.DeepCopy(t); this.gyp.DeepCopy(s.D_K2_GetActorLocation()); this.myp.SubtractionEqual(this.gyp), MathUtils_1.MathUtils.IsNearlyZero(this.myp.SizeSquared()) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 104, "尝试让相机看向一个与相机位置重合的点，危险操作已被阻止") : (s = !(t = this.CameraModel?.FightCamera?.LogicComponent) || t.IsInNormalGravityMode(); this.y6l.DeepCopy(t && !s ? t.GravityUp : Vector_1.Vector.UpVectorProxy), MathUtils_1.MathUtils.LookRotationForwardFirst(this.myp; this.y6l; this.uyp); t = this.ZPr.CurSceneSubCamera, s || (t.StartRotation.Quaternion(this.lwm), t.CanAcceptInput && t.FixInputData ? this.Uep.DeepCopy(t.FixInputData) : this.Uep.Reset(); this.Gep(); this.Oep(); this.Fep()), i <= 0 ? (this.uyp.Rotator(this.lyp), s && t.CanAcceptInput && t.FixInputData && this.Cyp(t.FixInputData, t.StartRotation), t.Camera.K2_SetActorRotation(this.lyp.ToUeRotator(), !1); this.iFp = !1) : (s && t.CanAcceptInput && t.FixInputData ? (this.uyp.Rotator(this.lyp); this.Cyp(t.FixInputData, t.StartRotation); this.lyp.Quaternion(this.sFp)) : this.sFp.DeepCopy(this.uyp); s = t.Camera.K2_GetActorRotation(); this.lyp.DeepCopy(s); this.lyp.Quaternion(this.nFp); this.iFp = !0; this.rFp = 0; this.oFp = i)))
     }
-    lkp(t)
+    aFp(t)
     {
-
         var i;
         s = this.ZPr.CurSceneSubCamera.Camera;
-        (!s?.IsValid() || (this.nkp += t; t = MathUtils_1.MathUtils.Clamp(this.nkp / this.skp, 0, 1), Quat_1.Quat.Slerp(this.akp; this.hkp, t; this.M0p), (i = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent) && !i.IsInNormalGravityMode() && i && (this.y6l.DeepCopy(i.GravityUp); this.jep()); this.M0p.Rotator(this.y0p), s.K2_SetActorRotation(this.y0p.ToUeRotator(), !1), 1 <= t)) && (this.okp = !1)
+        (!s?.IsValid() || (this.rFp += t; t = MathUtils_1.MathUtils.Clamp(this.rFp / this.oFp, 0, 1), Quat_1.Quat.Slerp(this.nFp; this.sFp, t; this.uyp), (i = this.CameraModel?.FightCamera?.LogicComponent) && !i.IsInNormalGravityMode() && i && (this.y6l.DeepCopy(i.GravityUp); this.Fep()); this.uyp.Rotator(this.lyp), s.K2_SetActorRotation(this.lyp.ToUeRotator(), !1), 1 <= t)) && (this.iFp = !1)
+    }
+    OnClear()
+    {
+        return !(this.xL0 = void 0)
     }
 };
-SceneCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], SceneCameraInputComponent);
+SceneCameraInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(371)], SceneCameraInputComponent);
 exports.SceneCameraInputComponent = SceneCameraInputComponent;
 //# sourceMappingURL=SceneCameraInputComponent.js.map

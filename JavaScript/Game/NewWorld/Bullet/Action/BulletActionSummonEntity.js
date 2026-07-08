@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActionSummonEntity = void 0;
@@ -12,17 +11,14 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 BulletActionBase_1 = require("./BulletActionBase");
 class BulletActionSummonEntity extends BulletActionBase_1.BulletActionBase
 {
-
     OnExecute()
     {
-
         var e = this.BulletInfo.Attacker;
         o = this.BulletInfo.AttackerCreatureDataComp;
         let t = 0;
         var r = o.GetEntityType();
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti)
         {
-
             if (!(r !== Protocol_1.Aki.Protocol.kks.Proto_Player && r !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.BulletInfo.AttackerActorComp.IsAutonomousProxy)) return;
             r === Protocol_1.Aki.Protocol.kks.Proto_Monster && 0 === (t = o.GetSummonsVersion()) && (t = o.ComponentDataMap.get("Pys")?.Pys?.K7n ?? 1)
         }

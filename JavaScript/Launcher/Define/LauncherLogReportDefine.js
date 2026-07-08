@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HotPatchLog = void 0;
 class HotPatchLog
 {
-
     constructor()
     {
-
         this.event_id = "2";
         this.s_client_version = "";
         this.event_time = "";

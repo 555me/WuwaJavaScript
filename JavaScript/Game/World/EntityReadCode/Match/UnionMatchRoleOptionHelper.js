@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionMatchRoleOptionHelper = void 0;
@@ -10,13 +9,10 @@ FbMatchPhantomRole_1 = require("./FbMatchPhantomRole");
 FbMatchPlayerRole_1 = require("./FbMatchPlayerRole");
 class UnionMatchRoleOptionHelper
 {
-
     static GetUnionMatchRoleOptionObject(t)
     {
-
         switch (t)
         {
-
             case fb_match_1.UnionMatchRoleOption.MatchPhantomRole:
                 return new fb_match_1.MatchPhantomRole;
             case fb_match_1.UnionMatchRoleOption.MatchPlayerRole:
@@ -27,10 +23,8 @@ class UnionMatchRoleOptionHelper
     }
     static ReadUnionMatchRoleOption(t, e)
     {
-
         if (void 0 !== e) switch (t)
         {
-
             case fb_match_1.UnionMatchRoleOption.MatchPhantomRole:
                 return FbMatchPhantomRole_1.FbMatchPhantomRole.Create(e);
             case fb_match_1.UnionMatchRoleOption.MatchPlayerRole:

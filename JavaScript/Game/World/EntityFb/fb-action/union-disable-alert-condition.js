@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionDisableAlertCondition = exports.unionToUnionDisableAlertCondition = exports.UnionDisableAlertCondition = void 0;
@@ -11,10 +10,8 @@ var UnionDisableAlertCondition;
 
 function unionToUnionDisableAlertCondition(e, n)
 {
-
     switch (UnionDisableAlertCondition[e])
     {
-
         case "NONE":
             return;
         case "DisableAlertAreaDungeonCondition":
@@ -28,10 +25,8 @@ function unionToUnionDisableAlertCondition(e, n)
 
 function unionListToUnionDisableAlertCondition(e, n, i)
 {
-
     switch (UnionDisableAlertCondition[e])
     {
-
         case "NONE":
             return;
         case "DisableAlertAreaDungeonCondition":
@@ -43,7 +38,6 @@ function unionListToUnionDisableAlertCondition(e, n, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DisableAlertAreaDungeonCondition = 1] = "DisableAlertAreaDungeonCondition";
     e[e.DisableAlertAreaQuestCondition = 2] = "DisableAlertAreaQuestCondition"

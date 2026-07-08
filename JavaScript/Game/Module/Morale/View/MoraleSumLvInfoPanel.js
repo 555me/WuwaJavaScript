@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleSumLvInfoPanel = void 0;
@@ -13,34 +12,28 @@ MoraleLvInfoItem_1 = require("./MoraleLvInfoItem");
 MoraleUnbreakableLvInfoItem_1 = require("./MoraleUnbreakableLvInfoItem");
 class MoraleSumLvInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemMoraleLv = void 0;
         this.ItemUnbreakableLv = void 0;
         this.imu = () =>
         {
-
             UiManager_1.UiManager.OpenView("MoraleBuffView")
         }
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.imu]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetItem(0);
         a = this.GetItem(1);
@@ -51,13 +44,11 @@ this.imu]]
     {}
     UpdateData()
     {
-
         var e = ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver();
         this.SetActive(!e), e || (this.ItemMoraleLv.UpdateData(); this.ItemUnbreakableLv.UpdateData(); this.UpdateRedDot())
     }
     UpdateRedDot()
     {
-
         var e = ModelManager_1.ModelManager.MoraleModel.RedDotAreaBuff();
         this.GetItem(3)?.SetUIActive(e)
     }

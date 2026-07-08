@@ -2,13 +2,11 @@
 var ELoginStatus, ELoginSex, ECleanFailCountWay, ESdkLoginCode;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KuroConfigMonitorData = exports.LoginQueueConfig = exports.DEFAULTPORT = exports.ESdkLoginCode = exports.ECleanFailCountWay = exports.ELoginSex = exports.ELoginStatus = void 0,
     function (o)
     {
-
         o[o.Init = 0] = "Init";
         o[o.LoginViewOpen = 1] = "LoginViewOpen";
         o[o.SdkViewOpen = 2] = "SdkViewOpen";
@@ -32,20 +30,17 @@ exports.KuroConfigMonitorData = exports.LoginQueueConfig = exports.DEFAULTPORT =
     }(ELoginStatus = exports.ELoginStatus || (exports.ELoginStatus = {})),
     function (o)
     {
-
         o[o.Girl = 0] = "Girl";
         o[o.Boy = 1] = "Boy"
     }(ELoginSex = exports.ELoginSex || (exports.ELoginSex = {})),
     function (o)
     {
-
         o[o.LoginSuccess = 0] = "LoginSuccess";
         o[o.RefreshTime = 1] = "RefreshTime";
         o[o.TestLogin = 2] = "TestLogin"
     }(ECleanFailCountWay = exports.ECleanFailCountWay || (exports.ECleanFailCountWay = {})),
     function (o)
     {
-
         o[o.LoginFailed = 0] = "LoginFailed";
         o[o.LoginSuccess = 1] = "LoginSuccess";
         o[o.FirstLogin = 2] = "FirstLogin"
@@ -53,10 +48,8 @@ exports.KuroConfigMonitorData = exports.LoginQueueConfig = exports.DEFAULTPORT =
 exports.DEFAULTPORT = "5500";
 class LoginQueueConfig
 {
-
     constructor()
     {
-
         this.K9n = 0;
         this.Q9n = 0
     }
@@ -64,10 +57,8 @@ class LoginQueueConfig
 exports.LoginQueueConfig = LoginQueueConfig;
 class KuroConfigMonitorData
 {
-
     constructor()
     {
-
         this.ini = "";
         this.count = "";
         this.time = ""

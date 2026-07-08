@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionModelTypeHelper = void 0;
@@ -12,13 +11,10 @@ FbModelId_1 = require("./FbModelId");
 FbNpcModel_1 = require("./FbNpcModel");
 class UnionModelTypeHelper
 {
-
     static GetUnionModelTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionModelType.AnimalModel:
                 return new fb_component_1.AnimalModel;
             case fb_component_1.UnionModelType.LevelPrefab:
@@ -33,10 +29,8 @@ class UnionModelTypeHelper
     }
     static ReadUnionModelType(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_component_1.UnionModelType.AnimalModel:
                 return FbAnimalModel_1.FbAnimalModel.Create(n);
             case fb_component_1.UnionModelType.LevelPrefab:

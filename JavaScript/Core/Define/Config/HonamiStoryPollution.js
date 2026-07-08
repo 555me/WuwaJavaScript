@@ -1,93 +1,76 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryPollution = void 0;
 class HonamiStoryPollution
 {
-
     constructor()
     {
-
         this.J7 = null;
         this.z7 = 0
     }
     get Id()
     {
-
         return this.id()
     }
     get ActivityId()
     {
-
         return this.activityid()
     }
     get Group()
     {
-
         return this.group()
     }
     get Level()
     {
-
         return this.level()
     }
     get PersistSecond()
     {
-
         return this.persistsecond()
     }
     get MonsterEnhanceLevel()
     {
-
         return this.monsterenhancelevel()
     }
     __init(t, i)
     {
-
         return this.z7 = t;
         this.J7 = i, this
     }
     static getRootAsHonamiStoryPollution(t, i)
     {
-
         return (i || new HonamiStoryPollution).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
-
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     activityid()
     {
-
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     group()
     {
-
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     level()
     {
-
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     persistsecond()
     {
-
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     monsterenhancelevel()
     {
-
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

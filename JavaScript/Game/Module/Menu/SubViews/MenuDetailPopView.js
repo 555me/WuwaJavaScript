@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MenuDetailPopView = exports.MenuDetailPopItemData = void 0;
@@ -14,10 +13,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 MenuDetailPopViewItemPanel_1 = require("./MenuDetailPopViewItemPanel");
 class MenuDetailPopData
 {
-
     constructor()
     {
-
         this.Title = "";
         this.Description = "";
         this.IsMulti = !1;
@@ -26,10 +23,8 @@ class MenuDetailPopData
 }
 class MenuDetailPopItemData
 {
-
     constructor()
     {
-
         this.Title = "";
         this.ShowType = 0;
         this.ResourcePath = ""
@@ -38,10 +33,8 @@ class MenuDetailPopItemData
 exports.MenuDetailPopItemData = MenuDetailPopItemData;
 class MenuDetailPopView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0;
         this.Pe = void 0;
@@ -50,46 +43,37 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase
         this.x5e = [];
         this.tpi = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = this.OpenParam;
         i && (this.Pe = this.InC(i); this.Pe) && (this.Qyi = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.Qyi.SetCloseCallBack(this.tpi); this.Qyi.SetTitleTextActive(!1); this.Qyi.SetTitleIconVisible(!1); this.Qyi.SetHelpBtnActive(!1); this.EnC = new MenuDetailPopViewItemPanel_1.MenuDetailPopViewItemView(void 0; this.GetTexture(4), (i, t) =>
         {
-
             this.SetTextureByPath(i, t)
         }); this.pHC = new MenuDetailPopViewItemPanel_1.MenuDetailPopViewItemView(void 0; this.GetTexture(8), (i, t) =>
         {
-
             this.SetTextureByPath(i, t)
         }), await Promise.all([this.TnC(this.Pe)]))
     }
     OnStart()
     {
-
         this.bl(this.Pe)
     }
     async TnC(t)
     {
-
         var e = this.GetItem(1);
         s = [];
         a = this.GetItem(2);
         if (a)
         {
-
             for (let i = 0; i < t.ItemList.length; i++)
             {
-
                 var o = LguiUtil_1.LguiUtil.CopyItem(a, e)?.GetOwner();
                 r = new MenuDetailPopViewItemPanel_1.MenuDetailPopViewItemPanel;
                 o = r.CreateThenShowByActorAsync(o);
@@ -101,12 +85,10 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase
     }
     bl(t)
     {
-
         var i = t.IsMulti;
         e = 2 === t.ItemList[0]?.ShowType;
         if (this.GetItem(1).SetUIActive(i); this.GetItem(3).SetUIActive(!i && !e); this.GetItem(7).SetUIActive(!i && e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.Description), i)
         {
-
             for (let i = 0; i < t.ItemList.length; i++) this.x5e[i]?.RefreshByData(t.ItemList[i]);
             this.GetItem(1).SetUIActive(!0)
         }
@@ -115,14 +97,12 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase
     }
     InC(i)
     {
-
         var t;
         i = ConfigManager_1.ConfigManager.MenuBaseConfig?.GetMenuDetailPopConfigById(i);
         if (i) return (t = new MenuDetailPopData).Title = i.Title;
         t.Description = i.Description;
         t.ItemList = i.ItemList.map(i =>
         {
-
             var t = new MenuDetailPopItemData;
             i = ConfigManager_1.ConfigManager.MenuBaseConfig?.GetMenuDetailPopItemConfigById(i);
             return i && (t.Title = i.Title; t.ShowType = i.ShowType; t.ResourcePath = i.ResourcePath), t
@@ -131,7 +111,6 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         this.EnC?.Clear();
         this.EnC = void 0;
         this.pHC?.Clear();

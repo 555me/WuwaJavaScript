@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingDockReputationItem = void 0;
@@ -14,32 +13,26 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 FishingDefine_1 = require("../FishingDefine");
 class FishingDockReputationItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pcr = () =>
         {
-
             HelpController_1.HelpController.OpenHelpById(FishingDefine_1.SAILING_REPUTATION_HELP_ID)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.pcr]]
     }
     OnStart()
     {
-
         this.RefreshItem()
     }
     RefreshItem()
     {
-
         var e = ModelManager_1.ModelManager.FishingModel.FishingReputationItemId;
         let i = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(e);
         var e = ModelManager_1.ModelManager.FishingModel.GetFishingReputationLevelByItemCount(i);

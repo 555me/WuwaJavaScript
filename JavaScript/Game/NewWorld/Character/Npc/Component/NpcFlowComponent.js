@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, i)
 {
-
     var n;
     r = arguments.length;
     s = r < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcFlowComponent = void 0;
@@ -24,10 +22,8 @@ NpcFlowLogic_1 = require("../Logics/NpcFlowLogic");
 STOP_MONTAGE_BLEND_OUT_TIME = .3;
 let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.CharacterFlowComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Stn = void 0;
         this.yj_ = -1;
@@ -35,53 +31,43 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     }
     OnStart()
     {
-
-        return this.Stn = this.Entity.GetComponent(134), super.OnStart(), !0
+        return this.Stn = this.Entity.GetComponent(136), super.OnStart(), !0
     }
     InitFlowLogic(t)
     {
-
         t && (this.FlowLogic = new NpcFlowLogic_1.NpcFlowLogic(this.ActorComp, t); this.FlowRange.Init(this.ActorComp.ActorTransform); this.InitFlowLogicRange(this.FlowData?.EnterRange; this.FlowData?.LeaveRange; this.FlowData?.TriggerCylinderConfig); this.IsEnter = !1; this.IsInit = !0)
     }
     InitFlowLogicRange(t, e, o)
     {
-
         return !!super.InitFlowLogicRange(t, e, o) && (this.Stn?.SetLogicRange(e ?? DynamicFlowController_1.DEFAULT_BUBBLE_LEAVE_RANGE), !0)
     }
     CheckCondition()
     {
-
         return !!super.CheckCondition() && !!this.Stn && (this.Stn.IsInLogicRange && ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId !== this.Entity.Id || (this.ForceStopFlow(), !1))
     }
     TryPlayMontage(t)
     {
-
         this.KYs = -1;
         this.yj_ = -1;
-        var e = this.Entity.GetComponent(51);
+        var e = this.Entity.GetComponent(52);
         return e && t?.includes("/") && (this.KYs = e.PlayPerformMontage(3,
         {
-
             MontagePath: t,
             OnStartCallback: t =>
             {
-
                 this.yj_ = t
             },
             OnEndCallback: () =>
             {
-
                 this.yj_ = -1
             }
         })), !1
     }
     Vtn()
     {
-
         var t;
-        this.ActorComp && this.ActorComp.SkeletalMesh && (t = this.Entity.GetComponent(51)) && (t.EnableAction(this.KYs, !1), t.StopPerformMontage(3,
+        this.ActorComp && this.ActorComp.SkeletalMesh && (t = this.Entity.GetComponent(52)) && (t.EnableAction(this.KYs, !1), t.StopPerformMontage(3,
         {
-
             Method: 0,
             BlendOutTime: STOP_MONTAGE_BLEND_OUT_TIME,
             HandleId: this.yj_
@@ -89,17 +75,15 @@ let NpcFlowComponent = class NpcFlowComponent extends CharacterFlowComponent_1.C
     }
     RemoveFlowActions()
     {
-
         var t = this.FlowLogic;
         t?.HideDialogueText(), t?.ClearAudio();
         this.Vtn()
     }
     GetTimberId()
     {
-
         return this.FlowData?.TimberId
     }
 };
-NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], NpcFlowComponent);
+NpcFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], NpcFlowComponent);
 exports.NpcFlowComponent = NpcFlowComponent;
 //# sourceMappingURL=NpcFlowComponent.js.map

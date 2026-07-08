@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TimeTrackControlPoint = void 0;
@@ -13,10 +12,8 @@ SHOW = "Show";
 HIDE = "Hide";
 class TimeTrackControlPoint extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t, s)
     {
-
         super();
         this.Index = t;
         this.hwe = Rotator_1.Rotator.Create(0, s, 0);
@@ -25,12 +22,10 @@ class TimeTrackControlPoint extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     OnStart()
     {
-
         this.GetItem(2).SetUIActive(!0);
         this.GetItem(3).SetUIActive(!1);
         this.hwe && this.GetItem(0)?.SetUIRelativeRotation(this.hwe.ToUeRotator());
@@ -40,7 +35,6 @@ class TimeTrackControlPoint extends UiPanelBase_1.UiPanelBase
     {}
     OnBeforeDestroy()
     {
-
         this.hwe = void 0;
         this.SequencePlayer?.Clear();
         this.SequencePlayer = void 0;
@@ -52,12 +46,10 @@ class TimeTrackControlPoint extends UiPanelBase_1.UiPanelBase
     {}
     UpdateState(e)
     {
-
         e ? (this.GetItem(2).SetUIActive(!0); this.GetItem(3).SetUIActive(!1)) : (this.GetItem(2).SetUIActive(!1); this.GetItem(3).SetUIActive(!0))
     }
     ToggleSelected(e)
     {
-
         this.SequencePlayer && (this.SequencePlayer.StopCurrentSequence(!1, !0), e ? this.SequencePlayer.PlaySequencePurely(SHOW) : this.SequencePlayer.PlaySequencePurely(HIDE))
     }
 }

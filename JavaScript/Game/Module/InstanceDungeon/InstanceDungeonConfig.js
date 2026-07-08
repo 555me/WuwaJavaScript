@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonConfig = void 0;
@@ -24,92 +23,77 @@ UiManager_1 = require("../../Ui/UiManager");
 AdamSmasherController_1 = require("../Activity/ActivityContent/CyberPunk/AdamSmasher/AdamSmasherController");
 class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.thi = new Map;
         this._ec = new Map;
         this.cec = () =>
         {
-
-            return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1.ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen("ShipTowerDescView") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? !this.uec() : ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() ? !UiManager_1.UiManager.IsViewOpen("WheelTowerTeamSelectView") : !ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling() && !AdamSmasherController_1.AdamSmasherController.IsInAdamSmasherDungeon() || !this.uec()
+            return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1.ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen("ShipTowerDescView") : ModelManager_1.ModelManager.BabelTowerModel?.CheckInBattleBabelTower() ? !UiManager_1.UiManager.IsViewOpen("BabelTowerHardLevelInfoViewNew") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? !this.uec() : ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() ? !UiManager_1.UiManager.IsViewOpen("WheelTowerTeamSelectView") : !ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling() && !AdamSmasherController_1.AdamSmasherController.IsInAdamSmasherDungeon() || !this.uec()
         };
         this.mec = () => this.cec();
         this.uec = () => !(!UiManager_1.UiManager.IsViewOpen("TeamRoleSelectView") && (!UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("AdamSmasherFormationView")))
     }
     OnInit()
     {
-
         return this._ec.set("RoleRootView"; this.cec);
         this._ec.set("WeaponRootView"; this.mec), !0
     }
     ihi(e)
     {
-
         let n = this.thi.get(e);
         return n || (n = new Array, (n = Array.from(this.GetConfig(e).RecommendLevel)).sort((e, n) => e[0] - n[0]); this.thi.set(e, n)), n
     }
     GetConfig(e)
     {
-
         var n = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e);
         if (n) return n;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本配置错误", ["id", e])
     }
     GetCountConfig(e)
     {
-
         var n = InstanceEnterControlById_1.configInstanceEnterControlById.GetConfig(e);
         if (n) return n;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本配置错误", ["id", e])
     }
     GetTitleConfig(e)
     {
-
         var n = InstanceDungeonTitleById_1.configInstanceDungeonTitleById.GetConfig(e);
         if (n) return n;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本标题配置错误", ["id", e])
     }
     GetTrialRoleConfig(e)
     {
-
         var n = InstanceTrialRoleConfigById_1.configInstanceTrialRoleConfigById.GetConfig(e);
         if (n) return n;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 48, "获取副本试用角色配置错误", ["id", e])
     }
     GetGameplayModeConfig(e)
     {
-
         var n = InstanceGameplayModeById_1.configInstanceGameplayModeById.GetConfig(e);
         if (n) return n;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 48, "获取副本玩法模式配置错误", ["id", e])
     }
     GetLimitChallengeTimes(e)
     {
-
         return this.GetCountConfig(e)?.EnterCount ?? 0
     }
     CheckViewShield(e, n)
     {
-
         e = this.GetConfig(e);
         return !!e?.LimitViewName?.length && !!e.LimitViewName.some(e => e === n) && (!this._ec.has(n) || this._ec.get(n)())
     }
     GetUnlockCondition(e)
     {
-
         return this.GetConfig(e)?.EnterCondition ?? void 0
     }
     GetUnlockConditionGroupHintText(e)
     {
-
         return this.GetConfig(e).EnterConditionText ?? void 0
     }
     GetRecommendLevel(e, n)
     {
-
         e = this.ihi(e);
         if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "推荐等级区间配置错误"), 0;
         let r = 0;
@@ -118,58 +102,47 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
     }
     GetInstanceRewardId(e)
     {
-
         return this.GetConfig(e)?.RewardId
     }
     GetInstanceFirstRewardId(e)
     {
-
         return this.GetConfig(e)?.FirstRewardId
     }
     IsMiniMapShow(e)
     {
-
         return 0 !== (this.GetConfig(e)?.MiniMapId ?? 0)
     }
     GetGuide(e)
     {
-
         e = this.GetConfig(e);
         return [e?.GuideType ?? 0, e?.GuideValue ?? 0]
     }
     GetTowerDefenseInstanceByInstance(e)
     {
-
         return TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e)
     }
     GetTowerDefenseConfigByActivityId(e)
     {
-
         return TowerDefenseConfigById_1.configTowerDefenseConfigById.GetConfig(e)
     }
     GetTowerDefenseSettleById(e)
     {
-
         return TowerDefenseSettleById_1.configTowerDefenseSettleById.GetConfig(e)
     }
     GetTowerDefenseConfigById(e)
     {
-
         return TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(e)
     }
     GetTowerDefenseRankListSize()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("TowerDefenceRankListSize")
     }
     GetTowerDefensePhantomById(e)
     {
-
         return TowerDefencePhantomById_1.configTowerDefencePhantomById.GetConfig(e)
     }
     GetInstanceMapConfigId(e)
     {
-
         return this.GetConfig(e)?.MapConfigId
     }
 }

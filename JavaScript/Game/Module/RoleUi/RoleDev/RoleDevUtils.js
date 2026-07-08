@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevUtils = void 0;
@@ -17,41 +16,33 @@ RoleViewViewModel_1 = require("../View/ViewData/RoleViewViewModel");
 RoleDevDefine_1 = require("./RoleDevDefine");
 class RoleDevUtils
 {
-
     static GetRoleDevDataTypeByRoleId(e)
     {
-
         return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e) ? 0 : 0 === this.GetRoleTypeTagByRoleId(e) ? 2 : 1
     }
     static GetCultivateProject(e)
     {
-
         e = this.GetCultivateProjectId(e);
         if (void 0 !== e) return ConfigManager_1.ConfigManager.RoleDevConfig?.GetCultivateProjectConfig(e)
     }
     static GetCultivateProjectId(e)
     {
-
         var e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProjectConfig(e);
         r = this.GetCurrentProjectNum();
         if (void 0 !== r)
         {
-
             e = e.ProjectGroup;
             if (!(e.length <= r)) return e[r]
         }
     }
     static GetRoleGachaIds(e)
     {
-
         var r = [];
         if (this.IsHotRole(e))
         {
-
             e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProsListConfig(e);
             if (e)
             {
-
                 var t = e.GachaId;
                 t = (t && ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(t) && r.push(t), e.SpecialGachaId);
                 for (const a of t) ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(a.GachaId) && r.push(a.GachaId)
@@ -61,32 +52,26 @@ class RoleDevUtils
     }
     static GetRoleProspectType(e)
     {
-
         var r = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProsListConfig(e);
         return RoleDevUtils.IsProspectTimeValid(e) ? 0 : RoleDevUtils.IsGachaValid(r.GachaId) ? 2 : 3
     }
     static GetRoleRerunType(e)
     {
-
         var r = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProsListConfig(e);
         return RoleDevUtils.IsProspectTimeValid(e) ? 1 : RoleDevUtils.IsGachaValid(r.GachaId) ? 2 : 3
     }
     static IsHotRole(r)
     {
-
         var e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetAllRoleDevProsListConfig();
         return !!e && e.some(e => e.Id === r)
     }
     static GetRoleTypeTagByRoleId(r)
     {
-
         if ((ConfigManager_1.ConfigManager.RoleDevConfig?.GetAllRoleDevProsListConfig()).some(e => e.Id === r))
         {
-
             var e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProsListConfig(r);
             if (e)
             {
-
                 var t = RoleDevUtils.IsProspectTimeValid(e.Id);
                 a = RoleDevUtils.IsGachaValid(e.GachaId);
                 if (1 === e.TypeId) return t ? 0 : 3;
@@ -101,21 +86,17 @@ class RoleDevUtils
     }
     static IsGachaValid(e)
     {
-
         return ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(e)
     }
     static GetCurrentProjectNum()
     {
-
         var e = ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel;
         if (e)
         {
-
             var r = ConfigManager_1.ConfigManager.RoleDevConfig?.GetLevelLimitConfigList();
             if (r)
                 for (const a of r)
                 {
-
                     var t = a.PlayerLevel;
                     if (e >= t[0].Item1 && e <= t[0].Item2) return a.ProjectNum
                 }
@@ -124,22 +105,18 @@ class RoleDevUtils
     }
     static GroupMaterialsByType(e)
     {
-
         var r = new Map;
         for (const o of e) r.has(o.ItemId) ? r.get(o.ItemId).RequiredCount += o.RequiredCount : r.set(o.ItemId,
         {
-
             ...o
         });
         var t = [];
         for (const i of Array.from(r.values()))
         {
-
             var a = i.ItemId;
             const n = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(a)?.ItemType;
             n && ((a = t.find(e => e.Type === n)) ? a.Materials.push(i) : t.push(
             {
-
                 Type: n,
                 Materials: [i]
             }))
@@ -148,43 +125,36 @@ class RoleDevUtils
     }
     static GetFirstOpenDungeonIdByItemGroupId(e)
     {
-
         return 0 !== e && (e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e)) ? this.GetFirstOpenDungeonId(e.JumpGroup) : void 0
     }
     static GetFirstOpenDungeonId(e)
     {
-
         var r = ModelManager_1.ModelManager.AdventureGuideModel?.GetAllDetectSilentAreas();
         if (r)
             for (const a of e)
             {
-
                 var t = r.get(a);
                 if (t && !t.IsLock) return a
             }
     }
     static GetFirstUnlockedTeleportId(e)
     {
-
         for (const r of e)
             if (RoleDevUtils.CheckAccessPathUnlocked(r)) return r;
         return 0 < e.length ? e[e.length - 1] : void 0
     }
     static CheckAccessPathUnlocked(e)
     {
-
         var r = ConfigManager_1.ConfigManager.SkipInterfaceConfig?.GetAccessPathConfig(e);
         return r && 2 === r.SkipName ? RoleDevUtils.CheckDungeonAccessUnlocked(r) : ModelManager_1.ModelManager.MapModel?.CheckTeleportUnlocked(e) ?? !1
     }
     static CheckDungeonAccessUnlocked(e)
     {
-
         var r = parseInt(e.Val1);
         let t = !1;
         for (const a of ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(r).InstanceDungeonList)
             if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel?.CheckInstanceUnlock(a))
             {
-
                 t = !0;
                 break
             } r = parseInt(e.Val3);
@@ -197,18 +167,15 @@ class RoleDevUtils
     }
     static BuildDetailItemData(e, r, t)
     {
-
         var a = [];
         for (const l of r.map(e => e.Type).sort((e, r) => e - r))
         {
-
             var o = (ConfigManager_1.ConfigManager.RoleDevConfig?.GetTypeManageConfig(l))?.TypeDescribe ?? "";
             i = r.find(e => e.Type === l)?.Materials ?? [];
             i = this.Zzd(i);
             n = this.qBm(t, l);
             a.push(
             {
-
                 RoleId: e,
                 MainPage: t,
                 ButtonType: n,
@@ -221,11 +188,9 @@ class RoleDevUtils
     }
     static qBm(e, r)
     {
-
         let t = void 0;
         switch (e)
         {
-
             case 1:
                 t = RoleDevDefine_1.roleTabMaterialTypeToSubPageButtonMap[r];
                 break;
@@ -242,10 +207,8 @@ class RoleDevUtils
     }
     static Zzd(e)
     {
-
         return e.sort((e, r) =>
         {
-
             e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId);
             r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.ItemId);
             return (e?.QualityId ?? 0) - (r?.QualityId ?? 0)
@@ -253,12 +216,10 @@ class RoleDevUtils
     }
     static CheckAllItemsUp(e)
     {
-
         if (!e || 0 === e.length) return !1;
         for (const t of e)
             for (const a of t.ItemGroup)
             {
-
                 var r = a.RequiredCount;
                 if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(a.ItemId) < r) return !1
             }
@@ -266,34 +227,28 @@ class RoleDevUtils
     }
     static IsProspectTimeValid(e)
     {
-
         var r;
         t = ModelManager_1.ModelManager.RoleDevModel;
         return !(!t || !t.IsConfigDataInitialized || !(t = t.GetRoleDevPropsConfig(e)) || (e = TimeUtil_1.TimeUtil.GetServerTime(); r = t.ProspectBeginTime; t = t.ProspectEndTime; 0 === r) || 0 === t || e < r || 0 !== t && t < e)
     }
     static GetWeaponDefaultTabType(e, r)
     {
-
         return void 0 === ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e) || r ? 1 : 2
     }
     static CreateSkillDetailItemsData(e, r, t, a)
     {
-
         var o = [];
         e = (this.y9d(e, r, t, o); this.GroupMaterialsByType(o));
         return this.BuildDetailItemData(a, e, 4)
     }
     static y9d(t, e, a, o)
     {
-
         for (let r = 0; r < t.length; r++)
         {
-
             var i = e[r];
             n = a[r];
             for (let e = i + 1; e <= n; e++)
             {
-
                 var l = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(t[r], e);
                 if (l)
                     for (var [s, f] of l) this.g9d(s) || this.s9d(o, s, f)
@@ -302,28 +257,23 @@ class RoleDevUtils
     }
     static g9d(e)
     {
-
         return e === ItemDefines_1.EItemId.LevelExp || e === ItemDefines_1.EItemId.Gold
     }
     static s9d(e, r, t)
     {
-
         var a = e.find(e => e.ItemId === r);
         a ? a.RequiredCount += t : e.push(
         {
-
             ItemId: r,
             RequiredCount: t
         })
     }
     static GetDefaultSkillPlanByRoleId(e)
     {
-
         return 0 === this.GetRoleTypeTagByRoleId(e)
     }
     static OpenWeaponReplaceView(e, r)
     {
-
         e = new RoleViewViewModel_1.RoleViewViewModel(e, !1);
         e.WeaponIncId = r;
         e.NeedShowOnViewPlayingStartSequence = !0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionNearbyTracking = exports.unionToUnionNearbyTracking = exports.UnionNearbyTracking = void 0;
@@ -12,10 +11,8 @@ var UnionNearbyTracking;
 
 function unionToUnionNearbyTracking(n, r)
 {
-
     switch (UnionNearbyTracking[n])
     {
-
         case "NONE":
             return;
         case "AudioPointNearbyTracking":
@@ -31,10 +28,8 @@ function unionToUnionNearbyTracking(n, r)
 
 function unionListToUnionNearbyTracking(n, r, a)
 {
-
     switch (UnionNearbyTracking[n])
     {
-
         case "NONE":
             return;
         case "AudioPointNearbyTracking":
@@ -48,7 +43,6 @@ function unionListToUnionNearbyTracking(n, r, a)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.AudioPointNearbyTracking = 1] = "AudioPointNearbyTracking";
     n[n.CompassTracking = 2] = "CompassTracking";

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbCheckAiState = void 0;
 class FbCheckAiState
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -21,24 +18,20 @@ class FbCheckAiState
     }
     static Create(t)
     {
-
         if (t) return new FbCheckAiState(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get Compare()
     {
-
         return this._ch || (this._ch = !0; this.cch = this.FbDataInternal.compare());
         this.cch
     }
     get StateType()
     {
-
         return this.fzh || (this.fzh = !0; this.pzh = this.FbDataInternal.stateType());
         this.pzh
     }

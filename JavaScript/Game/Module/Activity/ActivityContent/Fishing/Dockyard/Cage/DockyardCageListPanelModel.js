@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DockyardCageListPanelModel = void 0;
@@ -12,17 +11,14 @@ FishingDefine_1 = require("../../FishingDefine");
 DockyardItemListPanelModel_1 = require("../List/DockyardItemListPanelModel");
 class DockyardCageListPanelModel extends DockyardItemListPanelModel_1.DockyardItemListPanelModel
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Mne = 0;
         this.$Xt = 0
     }
     OnInit()
     {
-
         this.ComponentData.TitleText = "Fishing_CageText3";
         this.ComponentData.HelpBtnId = FishingDefine_1.CAGE_LIST_HELPID;
         var e = ModelManager_1.ModelManager.FishingModel.GetCageDataByConfigId(this.Mne);
@@ -31,17 +27,14 @@ class DockyardCageListPanelModel extends DockyardItemListPanelModel_1.DockyardIt
     }
     Init(e)
     {
-
         this.Mne = e
     }
     GetShowItemList()
     {
-
         return ModelManager_1.ModelManager.FishingModel.GetCageDataList(this.Mne)
     }
     CheckOtherCanDragCondition(e)
     {
-
         var i;
         return !!this.CheckSelectedInList() || (i = this.ShowItemList.length < this.$Xt, e && !i && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_CageFull"), i)
     }

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiPatrolConfig = void 0;
 class AiPatrolConfig
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.CirclePatrol = !1;
         this.SplineEntityId = 0;
@@ -25,7 +22,6 @@ class AiPatrolConfig
     }
     Init(t)
     {
-
         this.Id = t.Id;
         this.CirclePatrol = t.CirclePatrol;
         this.IsNavigation = t.IsNavigation;

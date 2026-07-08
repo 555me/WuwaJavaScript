@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, i)
 {
-
     var s;
     n = arguments.length;
     r = n < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingBoatDeathComponent = void 0;
@@ -22,10 +20,8 @@ RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent");
 BaseDeathComponent_1 = require("../../Character/Common/Component/Abilities/BaseDeathComponent");
 let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeathComponent_1.BaseDeathComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.u1t = void 0;
         this.Xte = void 0;
@@ -35,31 +31,27 @@ let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeat
     }
     OnInit()
     {
-
         return this.u1t = this.Entity.CheckGetComponent(0);
-        this.Xte = this.Entity.GetComponent(220);
+        this.Xte = this.Entity.GetComponent(222);
         this.tRr = this.Entity.GetComponent(44);
-        this.m1t = this.Entity.GetComponent(187);
-        this.$te = this.Entity.GetComponent(185), !0
+        this.m1t = this.Entity.GetComponent(189);
+        this.$te = this.Entity.GetComponent(187), !0
     }
     OnStart()
     {
-
         return !!super.OnStart() && (this.u1t.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && this.ExecuteDeath(void 0), !0)
     }
     ExecuteDeath(t)
     {
-
         return !!super.ExecuteDeath(t) && (this.Xte?.AddTag(1008164187); this.tRr?.StopAllSkills("RoleDeathComponent.ExecuteDeath"); this.m1t?.RemoveAllDurationBuffs("实体死亡清理持续型buff"); this.$te?.ClearSpecialEnergy(); this.PlayDeathMontageWithType(0, void 0, t), !0)
     }
     ExecuteRevive()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 48, "执行捕鱼船复活");
         this.IsDeadInternal = !1;
         this.Xte?.RemoveTag(1008164187)
     }
 };
-FishingBoatDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(311)], FishingBoatDeathComponent);
+FishingBoatDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(315)], FishingBoatDeathComponent);
 exports.FishingBoatDeathComponent = FishingBoatDeathComponent;
 //# sourceMappingURL=FishingBoatDeathComponent.js.map

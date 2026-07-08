@@ -2,7 +2,6 @@
 var SceneItemNearbyTrackingComponent_1;
 __decorate = this && this.__decorate || function (e, t, i, n)
 {
-
     var s;
     r = arguments.length;
     o = r < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemNearbyTrackingComponent = void 0;
@@ -29,10 +27,8 @@ EventSystem_1 = require("../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 let SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = class SceneItemNearbyTrackingComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.Tvn = !1;
@@ -43,103 +39,83 @@ let SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = clas
         this.Rvn = void 0;
         this.w1n = e =>
         {
-
             this.Xte && this.Uvn(e)
         };
         this.Avn = () =>
         {
-
             this.Lo?.IsEnbaleWhileHoming && "Icon" === this.Lvn?.Type && this.Lvn.Duration && (this.EnableTracking = !0; this.Dvn && TimerSystem_1.TimerSystem.Has(this.Dvn) && (TimerSystem_1.TimerSystem.Remove(this.Dvn); this.Dvn = void 0); this.Dvn = TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 this.EnableTracking = !1
             }; this.Lvn.Duration * CommonDefine_1.MILLIONSECOND_PER_SECOND))
         }
     }
     get ShowRange()
     {
-
         return "AudioPoint" === this.Lvn?.Type ? this.Lvn.FarRadius : this.Lvn?.ShowRange
     }
     get HideRange()
     {
-
         return "AudioPoint" === this.Lvn?.Type ? this.Lvn.FarRadius : this.Lvn?.HideRange
     }
     get IconOffset()
     {
-
         return this.Rvn
     }
     get EnableTracking()
     {
-
         return this.Tvn
     }
     set EnableTracking(e)
     {
-
         this.Tvn = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnUpdateNearbyEnable, e), e || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveNearbyTrack; this.Entity)
     }
     get IconPath()
     {
-
         if ("Icon" === this.Lvn?.Type)
         {
-
             var e = this.Lvn.TexturePath;
             if (e) return this.wYi(e)
         }
         else if ("Compass" === this.Lvn?.Type)
         {
-
             e = this.Lvn.IconTrackingConfig?.TexturePath;
             if (e) return this.wYi(e)
         }
     }
     get TrackType()
     {
-
         return this.E9
     }
     get TrackConfigType()
     {
-
         return this.Lvn?.Type ?? "Icon"
     }
     get AudioPointNearRadius()
     {
-
         if ("AudioPoint" === this.Lvn?.Type) return this.Lvn.NearRadius
     }
     get AudioPointMiddleRadius()
     {
-
         if ("AudioPoint" === this.Lvn?.Type) return this.Lvn.MiddleRadius
     }
     get AudioPointFarRadius()
     {
-
         if ("AudioPoint" === this.Lvn?.Type) return this.Lvn.FarRadius
     }
     get CompassNearbyShowRange()
     {
-
         if ("Compass" === this.Lvn?.Type) return this.Lvn?.IconTrackingConfig?.ShowRange
     }
     get CompassNearbyHideRange()
     {
-
         if ("Compass" === this.Lvn?.Type) return this.Lvn?.IconTrackingConfig?.HideRange
     }
     get CompassDetectVehicleTypes()
     {
-
         if ("Compass" === this.Lvn?.Type) return this.Lvn?.VehicleTypes
     }
     OnInitData(e)
     {
-
         var e = e.GetParam(SceneItemNearbyTrackingComponent_1)[0];
         t = this.Entity.GetComponent(0);
         return this.Tvn = t.GetTrackingIsEnable(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[NearbyTracking OnCreate]", ["EntityId";
@@ -152,33 +128,28 @@ t.GetPbDataId()]), !1)
     }
     OnStart()
     {
-
-        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(211), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n));
+        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(213), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n));
         this.Lo?.IsEnbaleWhileHoming && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset; this.Avn), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemNearbyTrackingEnd; this.Entity), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.w1n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset; this.Avn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset; this.Avn);
         this.Dvn && TimerSystem_1.TimerSystem.Has(this.Dvn) && (TimerSystem_1.TimerSystem.Remove(this.Dvn); this.Dvn = void 0), "Compass" === this.Lvn?.Type && ControllerHolder_1.ControllerHolder.TreasureHuntController.RemoveCompassTrack(this.Entity.Id), !0
     }
     Pvn(e)
     {
-
         return "Icon" === e?.Type ? (this.Rvn = Vector_1.Vector.Create(0, 0, 0), e.UiOffset && this.Rvn.FromConfigVector(e.UiOffset), 0) : "AudioPoint" === e?.Type ? 1 : "Compass" === e?.Type ? (this.Rvn = Vector_1.Vector.Create(0, 0, 0), e.IconTrackingConfig?.UiOffset && this.Rvn.FromConfigVector(e.IconTrackingConfig.UiOffset), 0) : void 0
     }
     wYi(e)
     {
-
         e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("ENearbyTrackingTexture." + e);
         if (e) return e.Value
     }
     Uvn(e)
     {
-
         this.EnableTracking = !e
     }
 };
-SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(173)], SceneItemNearbyTrackingComponent);
+SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(175)], SceneItemNearbyTrackingComponent);
 exports.SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent;
 //# sourceMappingURL=SceneItemNearbyTrackingComponent.js.map

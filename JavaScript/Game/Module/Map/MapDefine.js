@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.mapLoadDirectlyConfigMarkSet = exports.addMarkFilterInTeamModeSet = exports.serverMarkIgnoreReadConfigSet = exports.Circle = exports.FishingPointMarkCreateInfo = exports.FishingShipMarkCreateInfo = exports.FISHING_SHIP_MARK_ID = exports.PlayerMarkCreateInfo = exports.QuestMarkCreateInfo = exports.DynamicMarkCreateInfo = exports.ConfigMarkCreateInfo = exports.MarkCreateInfo = exports.canDisableGameplayFinishMarkType = exports.hasSingleComponentMarkType = exports.HONAMI_MAP_ID = exports.WORLD_MAP_MAX_SCALE = exports.DEFAULT_MAP_BORDER_ID = exports.DETAIL_TILE_SPACE = exports.HHA_BIG_WORLD_MAP_ID = exports.BIG_WORLD_MAP_ID = exports.MARK_WORLD_TO_HASH_SCALE = exports.MARK_HASH_XY_PANDING = exports.MARK_SCOPE = exports.UNIT = exports.MINI_MAP_DEFAULT_SCALE = exports.MINI_MAP_UPDATE_GAP = exports.MINI_MAP_RADIUS = exports.DETAIL_TILE_REALSIZE = exports.worldToScreenScale = exports.world2UiUnit = exports.FLOAT_0_01 = void 0;
@@ -31,19 +30,15 @@ exports.hasSingleComponentMarkType = new Set([17, 12, 22]);
 exports.canDisableGameplayFinishMarkType = new Set([29]);
 class MarkCreateInfo
 {
-
     constructor(t)
     {
-
         this.CreateType = t
     }
 }
 class ConfigMarkCreateInfo extends(exports.MarkCreateInfo = MarkCreateInfo)
 {
-
     constructor(t, e)
     {
-
         super(0);
         this.MarkConfig = t, void(this.MarkId = 0) === e && (this.MarkId = t.MarkId)
     }
@@ -51,14 +46,11 @@ class ConfigMarkCreateInfo extends(exports.MarkCreateInfo = MarkCreateInfo)
 exports.ConfigMarkCreateInfo = ConfigMarkCreateInfo;
 class DynamicMarkCreateInfo extends MarkCreateInfo
 {
-
     constructor(t)
     {
-
         super(1);
         this.CreateParams = void 0;
         this.CreateParams = t, void 0 === this.CreateParams.MapAndDungeonInfo && (this.CreateParams.MapAndDungeonInfo = {
-
             MapConfigId: exports.BIG_WORLD_MAP_ID
         });
         let e = this.CreateParams.MapAndDungeonInfo?.MapConfigId;
@@ -69,101 +61,81 @@ class DynamicMarkCreateInfo extends MarkCreateInfo
     }
     get TrackTarget()
     {
-
         return this.CreateParams.TrackTarget
     }
     set TrackTarget(t)
     {
-
         this.CreateParams.TrackTarget = t
     }
     get MarkConfigId()
     {
-
         return this.CreateParams.MarkConfigId
     }
     set MarkConfigId(t)
     {
-
         this.CreateParams.MarkConfigId = t
     }
     get MarkType()
     {
-
         return this.CreateParams.MarkType
     }
     get MarkId()
     {
-
         return this.CreateParams.MarkId
     }
     set MarkId(t)
     {
-
         this.CreateParams.MarkId = t
     }
     get TrackSource()
     {
-
         return this.CreateParams.TrackSource
     }
     get DestroyOnUnTrack()
     {
-
         return this.CreateParams.DestroyOnUnTrack ?? !1
     }
     get TeleportId()
     {
-
         return this.CreateParams.TeleportId
     }
     set TeleportId(t)
     {
-
         this.CreateParams.TeleportId = t
     }
     get EntityConfigId()
     {
-
         return this.CreateParams.EntityConfigId
     }
     get AreaId()
     {
-
         return this.CreateParams.AreaId
     }
     set AreaId(t)
     {
-
         this.CreateParams.AreaId = t
     }
     get ServerMarkState()
     {
-
         return this.CreateParams.ServerMarkState ?? Protocol_1.Aki.Protocol.Tom.Proto_MarkNormal
     }
     set ServerMarkState(t)
     {
-
         this.CreateParams.ServerMarkState = t
     }
     get MapId()
     {
-
         return this.CreateParams.MapAndDungeonInfo.MapConfigId
     }
     get InstanceDungeonId()
     {
-
         return this.CreateParams.MapAndDungeonInfo.DungeonId
     }
     get MapGravity()
     {
-
         if (void 0 !== this.CreateParams.Gravity) return this.CreateParams.Gravity;
         if (void 0 !== this.EntityConfigId)
         {
-
             var t = ConfigManager_1.ConfigManager.WorldMapConfig.GetEntityGravityDirection(this.MapId; this.EntityConfigId);
             if (0 !== t) return t
         }
@@ -172,35 +144,28 @@ class DynamicMarkCreateInfo extends MarkCreateInfo
 }
 class QuestMarkCreateInfo extends(exports.DynamicMarkCreateInfo = DynamicMarkCreateInfo)
 {
-
     get TreeId()
     {
-
         return this.CreateParams.TreeId
     }
     get NodeId()
     {
-
         return this.CreateParams.NodeId
     }
     get IsBoundToParentQuest()
     {
-
         return this.CreateParams.IsBoundToParentQuest ?? !1
     }
     constructor(t)
     {
-
         void 0 !== t.MapAndDungeonInfo && (t.MapAndDungeonInfo.MapConfigId = t.MapAndDungeonInfo.DungeonId), super(t)
     }
 }
 exports.QuestMarkCreateInfo = QuestMarkCreateInfo;
 class PlayerMarkCreateInfo extends MarkCreateInfo
 {
-
     constructor(t, e, r, s; o = 1)
     {
-
         super(2);
         this.PlayerId = t;
         this.PlayerIndex = e;
@@ -213,35 +178,28 @@ exports.PlayerMarkCreateInfo = PlayerMarkCreateInfo;
 exports.FISHING_SHIP_MARK_ID = 8;
 class FishingShipMarkCreateInfo extends DynamicMarkCreateInfo
 {
-
     constructor(t)
     {
-
         super(t)
     }
 }
 exports.FishingShipMarkCreateInfo = FishingShipMarkCreateInfo;
 class FishingPointMarkCreateInfo extends DynamicMarkCreateInfo
 {
-
     get FishPointDetectSourceType()
     {
-
         return this.CreateParams.FishPointDetectSourceType
     }
     constructor(t)
     {
-
         super(t)
     }
 }
 exports.FishingPointMarkCreateInfo = FishingPointMarkCreateInfo;
 class Circle
 {
-
     constructor(t = 0; e = 0; r = 0)
     {
-
         this.X = t;
         this.Y = e;
         this.R = r

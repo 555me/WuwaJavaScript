@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventVehicleMoveWithPathLine = void 0;
@@ -14,10 +13,8 @@ LevelGeneralBase_1 = require("../LevelGeneralBase");
 CHECK_BASE_CHARACTER_INTERVAL = 500;
 class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jh = void 0;
         this.OPt = void 0;
@@ -25,10 +22,8 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
         this.Cea = new Array;
         this.gea = () =>
         {
-
             if (Global_1.Global.BaseCharacter?.IsValid())
             {
-
                 TimerSystem_1.GameplayTimerSystem.Remove(this.dea);
                 this.dea = void 0;
                 for (var [e, t] of this.Cea) this.ExecuteNew(e, t);
@@ -38,10 +33,8 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
     }
     ExecuteNew(e, t)
     {
-
         if (this.OPt = e; this.OPt) switch (this.OPt.TargetVehicle.Type)
         {
-
             case "Current":
                 Global_1.Global.BaseCharacter?.IsValid() ? (this.Jh = this.guc(); this.Jh || "ExitPathMoving" !== this.OPt.ControlType.Type ? this.Cuc() : this.FinishExecute(!0)) : (this.Cea.push([e, t]); this.dea || (this.dea = TimerSystem_1.GameplayTimerSystem.Forever(this.gea, CHECK_BASE_CHARACTER_INTERVAL)));
                 break;
@@ -61,16 +54,13 @@ this.OPt.TargetVehicle.Type]);
     }
     ExecuteWhenEntitiesReady()
     {
-
         this.puc(this.OPt.TargetVehicle);
         this.Cuc()
     }
     puc(e)
     {
-
         switch (e.Type)
         {
-
             case "Current":
                 this.Jh = this.guc();
                 break;
@@ -83,11 +73,9 @@ this.OPt.TargetVehicle.Type]);
     }
     guc()
     {
-
         if (Global_1.Global.BaseCharacter)
         {
-
-            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245)?.VehicleEntity;
+            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(247)?.VehicleEntity;
             if (e) return e;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 50, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
         }
@@ -95,11 +83,9 @@ this.OPt.TargetVehicle.Type]);
     }
     YdC(e)
     {
-
         if (5 !== e.Type) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，尝试从非触发器获取触发实体对象", ["Type", e.Type], ["SubType", e.SubType]);
         else
         {
-
             var t;
             if (e.OtherEntityId) return (t = EntitySystem_1.EntitySystem.Get(e.OtherEntityId)) || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，无法获取实体对象", ["EntityId", e.OtherEntityId]), t;
             Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，触发器实体ID不合法", ["EntityId", e.OtherEntityId])
@@ -107,21 +93,18 @@ this.OPt.TargetVehicle.Type]);
     }
     Cuc()
     {
-
         if (this.Jh)
         {
-
             switch (this.OPt.ControlType.Type)
             {
-
                 case "EnterPathMoving":
                     var e = this.OPt.SplineEntityId;
-                    t = this.Jh.GetComponent(121);
+                    t = this.Jh.GetComponent(123);
                     t?.SetExtraMoveParams(this.OPt.ControlType.ControlParams), t?.StartSplineMove(e; this.OPt.ControlType.Pattern);
                     break;
                 case "ExitPathMoving":
                     t = this.OPt.SplineEntityId;
-                    e = this.Jh.GetComponent(121);
+                    e = this.Jh.GetComponent(123);
                     e?.ResetExtraMoveParams(), e?.EndSplineMove(t);
                     break;
                 default:

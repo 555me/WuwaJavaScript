@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DamageModifier = void 0;
@@ -10,10 +9,8 @@ FormationDataController_1 = require("../../../../../../Module/Abilities/Formatio
 ExtraEffectSnapModifier_1 = require("./ExtraEffectSnapModifier");
 class DamageModifier extends ExtraEffectSnapModifier_1.ModifierCalculator
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Value = 0;
         this.ModifyTough = !1;
@@ -23,12 +20,10 @@ class DamageModifier extends ExtraEffectSnapModifier_1.ModifierCalculator
     }
     CheckAuthority()
     {
-
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
     InitParameters(t)
     {
-
         var e;
         t = t.ExtraEffectParameters;
         this.ModifyTough = !!t[3];
@@ -36,15 +31,12 @@ class DamageModifier extends ExtraEffectSnapModifier_1.ModifierCalculator
     }
     OnExecute(t, e)
     {
-
         return !this.ModifyTough || this.Thf >= this.bhf && 0 < this.bhf ? -1 : (t = this.CalculateValue(t), !this.UpperBound || t < e ? (this.Thf++, t) : e)
     }
     static Rhf(e, i, r)
     {
-
         if (e)
         {
-
             let t = void 0;
             for (const s of e.BuffEffectManager.FilterById(12)) s.Check(r, i) && (t = s);
             return t
@@ -52,16 +44,14 @@ class DamageModifier extends ExtraEffectSnapModifier_1.ModifierCalculator
     }
     static whf(t, e)
     {
-
         return t && t.Buff && (!e || !e.Buff || t.Buff.CreateTimestamp > e.Buff.CreateTimestamp) ? t : e
     }
     static ApplyEffects(t, e, i)
     {
-
         var r = e.Attacker.OwnerBuffComponent;
         s = e.Target.OwnerBuffComponent;
         s = this.Rhf(s, r, t);
-        a = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(214);
+        a = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(216);
         a = this.Rhf(a, r, t);
         r = this.whf(s, a);
         return r && 0 <= (t = r.Execute(e, i)) ? t : i

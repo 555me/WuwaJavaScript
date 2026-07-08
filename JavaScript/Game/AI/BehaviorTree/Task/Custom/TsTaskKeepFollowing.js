@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../../Core/Common/Log");
@@ -10,10 +9,8 @@ GlobalData_1 = require("../../../../GlobalData");
 TsTaskAbortImmediatelyBase_1 = require("./../TsTaskAbortImmediatelyBase");
 class TsTaskKeepFollowing extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DataAssetPath = void 0;
         this.IsInitTsVariables = !1;
@@ -23,7 +20,6 @@ class TsTaskKeepFollowing extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsDataAssetPath = "";
@@ -32,12 +28,10 @@ class TsTaskKeepFollowing extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsDataAssetPath = this.DataAssetPath?.ToAssetPathName() ?? "")
     }
     ReceiveExecuteAI(e, s)
     {
-
         this.InitTsVariables();
         var t, o;
         i = e.AiController;
@@ -45,7 +39,6 @@ class TsTaskKeepFollowing extends TsTaskAbortImmediatelyBase_1.default
     }
     OnClear()
     {
-
         this.HasStarted && (this.HasStarted = !1; this.MoveComp?.MoveController?.StopKeepHoldingHands())
     }
 }

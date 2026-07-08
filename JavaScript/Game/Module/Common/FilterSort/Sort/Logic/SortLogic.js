@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SortLogic = void 0;
@@ -31,13 +30,10 @@ WeaponSkinHandBookSort_1 = require("./Rule/WeaponSkinHandBookSort");
 WeaponSort_1 = require("./Rule/WeaponSort");
 class SortLogic
 {
-
     constructor()
     {
-
         this.VLt = {
-
-[1]: new RoleSort_1.RoleSort,
+            [1]: new RoleSort_1.RoleSort,
             2: new WeaponSort_1.WeaponSort,
             3: new ItemSort_1.ItemSort,
             4: new PhantomSort_1.PhantomSort,
@@ -65,7 +61,6 @@ class SortLogic
     }
     SortDataList(e, o, r, ...t)
     {
-
         var o = ConfigManager_1.ConfigManager.SortConfig.GetSortConfig(o);
         n = r.GetAllSelectRuleSet();
         r = r.GetIsAscending();
@@ -74,14 +69,11 @@ class SortLogic
     }
     SortDataByData(e, o, n, i, ...S)
     {
-
         const a = this.VLt[o];
         a.InitSortMap(), e.sort((e, o) =>
         {
-
             for (const t of n.values())
             {
-
                 var r = a.GetSortFunctionByRuleId(t)(e, o, i, ...S);
                 if (r) return r
             }

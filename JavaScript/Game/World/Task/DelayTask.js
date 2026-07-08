@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DelayTask = void 0;
@@ -11,10 +10,8 @@ TaskBase_1 = require("./TaskBase");
 DEFAULT_DELAY_TIME = 1e3;
 class DelayTask extends TaskBase_1.TaskBase
 {
-
     constructor(e, s, t; r = DEFAULT_DELAY_TIME, i)
     {
-
         super(e, t, i);
         this.kMt = new CustomPromise_1.CustomPromise;
         this.jEr = s;
@@ -22,10 +19,8 @@ class DelayTask extends TaskBase_1.TaskBase
     }
     async OnRun()
     {
-
         return !(this.jEr && this.jEr() || (TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.kMt.SetResult(!0)
         }; this.rbt), await this.kMt.Promise, 0))
     }

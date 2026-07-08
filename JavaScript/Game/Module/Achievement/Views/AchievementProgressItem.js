@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AchievementProgressItem = void 0;
@@ -10,21 +9,17 @@ TimeUtil_1 = require("../../../Common/TimeUtil");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class AchievementProgressItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText]]
     }
     RefreshGroupState(e)
     {
-
         this.GetItem(0).SetUIActive(!1);
         this.GetItem(1).SetUIActive(!1);
         this.GetText(2).SetUIActive(!1);
@@ -32,7 +27,6 @@ class AchievementProgressItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshState(e)
     {
-
         this.GetItem(0).SetUIActive(!1);
         this.GetItem(1).SetUIActive(!1);
         this.GetText(2).SetUIActive(!1);

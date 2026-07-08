@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionEffectAreaConfig = exports.unionToUnionEffectAreaConfig = exports.UnionEffectAreaConfig = void 0;
@@ -10,10 +9,8 @@ var UnionEffectAreaConfig;
 
 function unionToUnionEffectAreaConfig(e, n)
 {
-
     switch (UnionEffectAreaConfig[e])
     {
-
         case "NONE":
             return;
         case "BuffArea":
@@ -25,10 +22,8 @@ function unionToUnionEffectAreaConfig(e, n)
 
 function unionListToUnionEffectAreaConfig(e, n, f)
 {
-
     switch (UnionEffectAreaConfig[e])
     {
-
         case "NONE":
             return;
         case "BuffArea":
@@ -38,7 +33,6 @@ function unionListToUnionEffectAreaConfig(e, n, f)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BuffArea = 1] = "BuffArea"
 }(UnionEffectAreaConfig = exports.UnionEffectAreaConfig || (exports.UnionEffectAreaConfig = {}));

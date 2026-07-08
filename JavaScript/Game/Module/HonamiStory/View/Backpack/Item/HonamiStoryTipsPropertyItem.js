@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryTipsTextItem = exports.HonamiStoryTipsPropertyItem = void 0;
@@ -15,20 +14,16 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 HonamiStoryWeaponTagItem_1 = require("../../Items/HonamiStoryWeaponTagItem");
 class HonamiStoryTipsPropertyItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText]]
     }
     Refresh(t, e, i)
     {
-
         var r = t.PropId;
         r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryProp(r);
         if (r)
         {
-
             var a = ConfigManager_1.ConfigManager.PropertyIndexConfig?.GetPropertyIndexName(r.PropId);
             a = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), a), ConfigManager_1.ConfigManager.PropertyIndexConfig?.GetPropertyIndexIcon(r.PropId));
             a = (this.SetTextureByPath(a; this.GetTexture(1)), t.PropertyNumber ?? r.StandardProperty);
@@ -41,44 +36,35 @@ class HonamiStoryTipsPropertyItem extends GridProxyAbstract_1.GridProxyAbstract
 exports.HonamiStoryTipsPropertyItem = HonamiStoryTipsPropertyItem;
 class HonamiStoryTipsRoleItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UISprite]]
     }
     OnStart()
     {
-
         this.RootItem?.SetPivot(new UE.Vector2D(0, 0))
     }
     Refresh(e)
     {
-
         var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         this.SetRoleIcon(t.RoleHeadIconCircle; this.GetTexture(0), e)
     }
 }
 class HonamiStoryTipsTextItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.It_ = void 0;
         this.x3_ = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         var e = {
-
             UiText: this.GetText(1),
             ViewType: 0,
             ReportType: 11
@@ -87,13 +73,11 @@ class HonamiStoryTipsTextItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     async OnBeforeStartAsync()
     {
-
         this.It_ = new HonamiStoryWeaponTagItem_1.HonamiStoryWeaponTagItem, await this.It_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
         this.x3_ = new HonamiStoryTipsRoleItem, await this.x3_.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
     }
     Refresh(e, t, i)
     {
-
         var r = e.BuffId;
         a = e.RoleId;
         r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBuffTemp(r);

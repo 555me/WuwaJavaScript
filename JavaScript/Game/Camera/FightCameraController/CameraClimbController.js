@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CameraClimbController = void 0;
@@ -21,31 +20,25 @@ CameraControllerBase_1 = require("./CameraControllerBase");
 IS_DEBUG = !1;
 class DefaultState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gle = 0
     }
     OnEnter()
     {
-
         this.gle = 0
     }
     OnUpdate(t)
     {
-
         this.gle += t * this.Owner.ElapseTimeScale;
         this.gle > this.Owner.PrepTime && this.StateMachine.Switch(2)
     }
 }
 class CenterState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fle = Rotator_1.Rotator.Create();
         this.ple = Rotator_1.Rotator.Create();
@@ -54,53 +47,43 @@ class CenterState extends StateBase_1.StateBase
     }
     CanReEnter()
     {
-
         return !0
     }
     OnReEnter()
     {
-
         this.OnEnter()
     }
     OnEnter()
     {
-
         this.Owner.Camera.IsInNormalGravityMode() ? (this.fle.DeepCopy(this.Owner.Camera.CurrentCamera.ArmRotation); this.ple.DeepCopy(this.Owner.Camera.PlayerRotator)) : (CameraUtility_1.CameraUtility.GetRotatorInGravity(this.Owner.Camera.CurrentCamera.ArmRotation; this.fle); this.ple.DeepCopy(this.Owner.Camera.PlayerRotatorInGravity));
         this.gle = 0
     }
     OnUpdate(t)
     {
-
         var i;
         this.Owner.Camera.IsModifiedArmRotationPitch || this.Owner.Camera.IsModifiedArmRotationYaw ? this.StateMachine.Switch(0) : (i = t / this.Owner.FadeInCenterTime * this.Owner.AdditionalArmLength * this.Owner.ElapseTimeScale; this.Owner.Camera.DesiredCamera.ArmLength = this.Owner.Camera.CurrentCamera.ArmLength + i; this.Owner.Camera.IsModifiedArmLength = !0; this.gle += t; i = this.gle / this.Owner.FadeInCenterTime; i = MathUtils_1.MathUtils.BlendEaseIn(0, 1, i; this.Owner.CenterStateBlendInExp), Rotator_1.Rotator.Lerp(this.fle; this.ple, i; this.Gue); this.Owner.Camera.IsInNormalGravityMode() ? this.Owner.Camera.DesiredCamera.ArmRotation.DeepCopy(this.Gue) : CameraUtility_1.CameraUtility.SetRotatorInGravity(this.Owner.Camera.DesiredCamera.ArmRotation; this.Gue); this.Owner.Camera.IsModifiedArmRotationPitch = !0; this.Owner.Camera.IsModifiedArmRotationYaw = !0; this.gle > this.Owner.FadeInCenterTime && this.StateMachine.Switch(2))
     }
 }
 class ReadyState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gle = 0
     }
     OnEnter()
     {
-
         this.gle = 0
     }
     OnUpdate(t)
     {
-
         this.Owner.Camera.IsModifiedArmRotationPitch || this.Owner.Camera.IsModifiedArmRotationYaw ? this.StateMachine.Switch(0) : this.Owner.IsMoving ? (this.gle += t * this.Owner.ElapseTimeScale; this.gle > this.Owner.MoveDelayTime && this.StateMachine.Switch(3)) : this.gle = 0
     }
 }
 class AdjustState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.vle = !1;
         this.DRc = Vector_1.Vector.Create();
@@ -108,66 +91,54 @@ class AdjustState extends StateBase_1.StateBase
     }
     OnEnter()
     {
-
         this.vle = !1
     }
     OnUpdate(t)
     {
-
         var i, s, h;
         this.Owner.Camera.IsModifiedArmRotationPitch || this.Owner.Camera.IsModifiedArmRotationYaw ? this.StateMachine.Switch(0) : this.Owner.IsMoving ? (this.Owner.Camera.PlayerRotator.Vector(this.DRc); this.Owner.UpdateInterp(t; this.Owner.DefaultInterpSpeed; this.Owner.MoveDirection); this.Owner.Camera.DesiredCamera.ArmRotation.Vector(this.Dce); this.Owner.Camera.IsInNormalGravityMode() || (CameraUtility_1.CameraUtility.GetVectorInGravity(this.DRc; this.DRc), CameraUtility_1.CameraUtility.GetVectorInGravity(this.Dce; this.Dce)), !(i = Math.abs(Math.acos(Vector_1.Vector.DotProduct(this.DRc; this.Dce)) * MathUtils_1.MathUtils.RadToDeg) <= this.Owner.ApplicableAngleWithCharacter) && this.vle ? (s = Vector_1.Vector.Create(); this.DRc.CrossProduct(this.Dce, s); h = Vector_1.Vector.Create(), s.Normalize() ? this.DRc.RotateAngleAxis(this.Owner.ApplicableAngleWithCharacter, s, h) : h.DeepCopy(this.DRc), h.Rotation(this.Owner.Camera.DesiredCamera.ArmRotation); this.Owner.Camera.IsModifiedArmRotationPitch = !0; this.Owner.Camera.IsModifiedArmRotationYaw = !0; this.vle = !0) : this.vle = i, MathUtils_1.MathUtils.IsNearlyEqual(this.Owner.Camera.CurrentCamera.ArmLength; this.Owner.DefaultArmLength) || (s = this.Owner.DefaultArmLength - this.Owner.Camera.CurrentCamera.ArmLength; h = this.Owner.ArmLengthSpeed * t, Math.abs(h) > Math.abs(s) ? this.Owner.Camera.DesiredCamera.ArmLength = this.Owner.DefaultArmLength : this.Owner.Camera.DesiredCamera.ArmLength = this.Owner.Camera.CurrentCamera.ArmLength + (h = 0 < s ? h : -h); this.Owner.Camera.IsModifiedArmLength = !0)) : this.StateMachine.Switch(4)
     }
 }
 class FadeOutState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gle = 0
     }
     OnEnter()
     {
-
         this.gle = 0
     }
     OnUpdate(t)
     {
-
         var i;
         this.Owner.Camera.IsModifiedArmRotationPitch || this.Owner.Camera.IsModifiedArmRotationYaw ? this.StateMachine.Switch(0) : this.Owner.IsMoving ? this.StateMachine.Switch(3) : this.gle >= this.Owner.FadeOutDuration ? this.StateMachine.Switch(2) : (this.gle += t; i = MathUtils_1.MathUtils.RangeClamp(this.gle, 0; this.Owner.FadeOutDuration; this.Owner.DefaultInterpSpeed, 0); this.Owner.UpdateInterp(t, i; this.Owner.MoveDirection))
     }
 }
 class ReachThePeakState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Mle = Vector_1.Vector.Create();
         this.Ele = Rotator_1.Rotator.Create()
     }
     OnEnter()
     {
-
         this.Ele.DeepCopy(this.Owner.Camera.PlayerRotator);
         this.Ele.Pitch = this.Owner.ReachThePeakPitch;
         this.Ele.Vector(this.Mle)
     }
     OnUpdate(t)
     {
-
         this.Owner.Camera.IsModifiedArmRotationPitch || this.Owner.Camera.IsModifiedArmRotationYaw ? this.StateMachine.Switch(0) : this.Owner.UpdateInterp(t; this.Owner.ReachThePeakSpeed; this.Mle)
     }
 }
 class CameraClimbController extends CameraControllerBase_1.CameraControllerBase
 {
-
     constructor(t)
     {
-
         super(t);
         this.FadeOutDuration = -0;
         this.PrepTime = -0;
@@ -202,7 +173,6 @@ class CameraClimbController extends CameraControllerBase_1.CameraControllerBase
         this.Gue = Rotator_1.Rotator.Create();
         this.OnCharClimbStartExit = (t, i) =>
         {
-
             this.Camera.CharacterEntityHandle.Id === t && this.Tle(i) && (3 === this.Lle.CurrentState ? this.Lle.Switch(5) : 1 === this.Lle.CurrentState && this.Lle.Switch(0))
         };
         this.Lle = new StateMachine_1.StateMachine(this);
@@ -216,12 +186,10 @@ class CameraClimbController extends CameraControllerBase_1.CameraControllerBase
     }
     Name()
     {
-
         return "ClimbController"
     }
     OnInit()
     {
-
         this.SetConfigMap(1, "FadeOutDuration");
         this.SetConfigMap(2, "PrepTime");
         this.SetConfigMap(3, "MoveDelayTime");
@@ -245,7 +213,6 @@ class CameraClimbController extends CameraControllerBase_1.CameraControllerBase
     }
     OnEnable()
     {
-
         var t = this.Camera.CharacterEntityHandle.Entity.GetComponent(38).GetExitClimbType();
         this.Tle(t) ? this.Lle.Switch(0) : this.Lle.Switch(1);
         this.Camera.CameraAdjustController.Lock(this);
@@ -258,34 +225,29 @@ class CameraClimbController extends CameraControllerBase_1.CameraControllerBase
     }
     OnDisable()
     {
-
         this.Camera.CameraAdjustController.Unlock(this);
         this.Camera.CameraAutoController.Unlock(this);
         this.Camera.CameraSidestepController.Unlock(this), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharClimbStartExit; this.OnCharClimbStartExit) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharClimbStartExit; this.OnCharClimbStartExit)
     }
     UpdateCustomEnableCondition()
     {
-
         return this.Camera.ContainsTag(504239013)
     }
     UpdateInternal(t)
     {
-
         var i;
-        this.Camera.CharacterEntityHandle.Entity.GetComponent(69).GetMoveVector(this.Lz);
-        this.Dle(this.Lz) ? Time_1.Time.Now > this.yle ? (this.Sle.DeepCopy(this.Lz); this.Lz.Set(0; this.Sle.Y; this.Sle.X); this.Camera.Character.CharacterActorComponent.ActorQuatProxy.RotateVector(this.Lz; this.MoveDirection); this.IsMoving = !0; i = this.Camera.CharacterEntityHandle.Entity.GetComponent(191).Speed; this.ElapseTimeScale = i > this.ReferToMoveSpeed ? i / this.ReferToMoveSpeed : 1; this.yle = Time_1.Time.Now + this.LargeAngleTurnDelay * TimeUtil_1.TimeUtil.InverseMillisecond) : this.IsMoving && Time_1.Time.Now > this.Ile && (this.IsMoving = !1; this.yle = Time_1.Time.Now + this.StartInputDelay * TimeUtil_1.TimeUtil.InverseMillisecond) : this.IsMoving && (i = this.Camera.CharacterEntityHandle.Entity.GetComponent(191).Speed; this.ElapseTimeScale = i > this.ReferToMoveSpeed ? i / this.ReferToMoveSpeed : 1);
+        this.Camera.CharacterEntityHandle.Entity.GetComponent(70).GetMoveVector(this.Lz);
+        this.Dle(this.Lz) ? Time_1.Time.Now > this.yle ? (this.Sle.DeepCopy(this.Lz); this.Lz.Set(0; this.Sle.Y; this.Sle.X); this.Camera.Character.CharacterActorComponent.ActorQuatProxy.RotateVector(this.Lz; this.MoveDirection); this.IsMoving = !0; i = this.Camera.CharacterEntityHandle.Entity.GetComponent(193).Speed; this.ElapseTimeScale = i > this.ReferToMoveSpeed ? i / this.ReferToMoveSpeed : 1; this.yle = Time_1.Time.Now + this.LargeAngleTurnDelay * TimeUtil_1.TimeUtil.InverseMillisecond) : this.IsMoving && Time_1.Time.Now > this.Ile && (this.IsMoving = !1; this.yle = Time_1.Time.Now + this.StartInputDelay * TimeUtil_1.TimeUtil.InverseMillisecond) : this.IsMoving && (i = this.Camera.CharacterEntityHandle.Entity.GetComponent(193).Speed; this.ElapseTimeScale = i > this.ReferToMoveSpeed ? i / this.ReferToMoveSpeed : 1);
         this.Lle.Update(t)
     }
     Dle(t)
     {
-
         var i = t.X || t.Y;
         if (this.IsMoving)
             if (i)
             {
-
                 if (this.Ile = Time_1.Time.Now + this.StopInputDelay * TimeUtil_1.TimeUtil.InverseMillisecond; this.Sle.X * t.X + this.Sle.Y * t.Y > Math.cos(this.LargeAngleTurnThreshold * MathUtils_1.MathUtils.DegToRad)) return this.yle = Time_1.Time.Now + this.LargeAngleTurnDelay * TimeUtil_1.TimeUtil.InverseMillisecond;
-                t = this.Camera.CharacterEntityHandle.Entity.GetComponent(191).Speed;
+                t = this.Camera.CharacterEntityHandle.Entity.GetComponent(193).Speed;
                 this.ElapseTimeScale = t > this.ReferToMoveSpeed ? t / this.ReferToMoveSpeed : 1, !1
             }
         else this.yle = Time_1.Time.Now + this.LargeAngleTurnDelay * TimeUtil_1.TimeUtil.InverseMillisecond;
@@ -294,7 +256,6 @@ class CameraClimbController extends CameraControllerBase_1.CameraControllerBase
     }
     UpdateInterp(t, i, s)
     {
-
         var h = this.Camera.Character.CharacterActorComponent.ActorForwardProxy;
         h = (CameraUtility_1.CameraUtility.GetVectorInGravity(h; this.URc), CameraUtility_1.CameraUtility.GetVectorInGravity(s; this.BRc); this.Lz.DeepCopy(this.URc); this.Tz.DeepCopy(this.BRc), Math.abs(Math.acos(this.Lz.DotProduct(this.Tz)) * MathUtils_1.MathUtils.RadToDeg));
         s = (h > this.DesiredAngle ? (this.Lz.CrossProduct(this.Tz; this.Tz); this.Tz.CrossProduct(this.Lz; this.Tz); h = this.DesiredAngle * MathUtils_1.MathUtils.DegToRad; this.Lz.MultiplyEqual(Math.cos(h)); this.Tz.MultiplyEqual(Math.sin(h)); this.Lz.AdditionEqual(this.Tz)) : this.Lz.DeepCopy(this.BRc), IS_DEBUG && (h = Vector_1.Vector.Create(); this.Camera.Character.CharacterActorComponent.ActorForwardProxy.CrossProduct(s, h); e = Vector_1.Vector.Create(), s.RotateAngleAxis(-this.DesiredAngle, h, e), (s = Vector_1.Vector.Create(this.Camera.PlayerLocation)).AdditionEqual(h.Multiply(100, Vector_1.Vector.Create())), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(), s.ToUeVector(), new UE.LinearColor(1, 0, 0, 1), 0, 5), (h = Vector_1.Vector.Create(this.Camera.PlayerLocation)).AdditionEqual(e.Multiply(100, Vector_1.Vector.Create())), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(), h.ToUeVector(), new UE.LinearColor(0, 1, 0, 1), 0, 5)), (this.Camera.IsInNormalGravityMode() ? this.Camera.CurrentCamera.ArmRotation : (CameraUtility_1.CameraUtility.GetRotatorInGravity(this.Camera.CurrentCamera.ArmRotation; this.Gue); this.Gue)).Vector(this.Tz); this.Tz.X * this.URc.Y - this.Tz.Y * this.URc.X);
@@ -308,7 +269,6 @@ class CameraClimbController extends CameraControllerBase_1.CameraControllerBase
     }
     Tle(t)
     {
-
         return 2 === t || 7 === t || 8 === t || 9 === t
     }
 }

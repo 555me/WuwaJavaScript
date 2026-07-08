@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TuningStandNodeTween = void 0;
@@ -17,10 +16,8 @@ LoadAsyncPromise_1 = require("../../Module/UiComponent/LoadAsyncPromise");
 TuningStandDefine_1 = require("./TuningStandDefine");
 class TuningStandNodeTween
 {
-
     constructor(i, e)
     {
-
         this.NodeItem = i;
         this.CurveNameX = e;
         this.TweenerX = void 0;
@@ -32,26 +29,22 @@ class TuningStandNodeTween
         this.SequencePlayer = void 0;
         this.Icu = i =>
         {
-
             var e = this.NodeItem.D_K2_GetComponentLocation();
             i = Vector_1.Vector.Create(i, e.Y, e.Z).ToUeVector();
             this.NodeItem.D_K2_SetWorldLocation(i, !1, void 0, !1)
         };
         this.Dcu = i =>
         {
-
             var e = this.NodeItem.D_K2_GetComponentLocation();
             e = Vector_1.Vector.Create(e.X, e.Y, i).ToUeVector();
             this.NodeItem.D_K2_SetWorldLocation(e, !1, void 0, !1)
         };
         this.t5u = () =>
         {
-
             this.TweenerX && (this.TweenerX = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TuningStandSuccessShowEnd)
         };
         this.i5u = () =>
         {
-
             this.TweenerZ && (this.TweenerZ = void 0)
         };
         this.DelegateX = (0, puerts_1.toManualReleaseDelegate)(this.Icu);
@@ -60,7 +53,6 @@ class TuningStandNodeTween
     }
     async InitCurveDamage()
     {
-
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("TuningTrail03");
         i = new LoadAsyncPromise_1.LoadAsyncPromise(i, UE.CurveFloat);
         i = (this.CurveZ = await i.Promise, ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.CurveNameX));
@@ -69,7 +61,6 @@ class TuningStandNodeTween
     }
     PlayTween(i, e; t = !0)
     {
-
         this.TweenerX = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.DelegateX, i.X, e.X, TuningStandDefine_1.FX_FLYING_TIME);
         this.TweenerZ = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.DelegateZ, i.Z, e.Z, TuningStandDefine_1.FX_FLYING_TIME);
         this.NodeItem.SetUIActive(t);
@@ -80,7 +71,6 @@ class TuningStandNodeTween
     }
     Clear()
     {
-
         (0, puerts_1.releaseManualReleaseDelegate)(this.Icu), (0, puerts_1.releaseManualReleaseDelegate)(this.Dcu);
         this.CurveX = void 0;
         this.CurveZ = void 0;

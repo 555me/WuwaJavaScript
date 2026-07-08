@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KuroCollisionChannel = exports.KuroTraceTypeQuery = exports.KuroObjectTypeQuery = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -13,10 +12,8 @@ DataLayerTransitionTask_1 = require("./DataLayerTransitionTask");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 class TsDataLayerTransitionTrigger extends UE.Actor
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FunctionEnable = !0;
         this.TriggerState = !1;
@@ -41,30 +38,25 @@ class TsDataLayerTransitionTrigger extends UE.Actor
         this.ExecutingTransitionTasks = new Set;
         this.OnVolumeEndPlayHandle = (t, s) =>
         {
-
             this.Volume?.OnActorBeginOverlap.Remove(this.OnVolumeActorBeginOverlapHandle);
             this.Volume?.OnActorEndOverlap.Remove(this.OnVolumeActorEndOverlapHandle)
         };
         this.OnVolumeActorBeginOverlapHandle = (t, s) =>
         {
-
             s === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTriggerOrUndefined() && (this.TriggerState = !0; this.OnTriggerStateChanged())
         };
         this.OnVolumeActorEndOverlapHandle = (t, s) =>
         {
-
             s === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTriggerOrUndefined() && (this.TriggerState = !1; this.OnTriggerStateChanged())
         };
         this.OnTransitionTaskFinish = t =>
         {
-
             this.ExecutingTransitionTasks.delete(t);
             this.TryStartNextTask()
         }
     }
     Constructor()
     {
-
         this.MatPathForActivatingDataLayers = void 0;
         this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
         this.MatPathForDeactivatingDataLayers = void 0;
@@ -77,44 +69,36 @@ class TsDataLayerTransitionTrigger extends UE.Actor
         this.ExecutingTransitionTasks = new Set;
         this.OnVolumeEndPlayHandle = (t, s) =>
         {
-
             this.Volume?.OnActorBeginOverlap.Remove(this.OnVolumeActorBeginOverlapHandle);
             this.Volume?.OnActorEndOverlap.Remove(this.OnVolumeActorEndOverlapHandle)
         };
         this.OnVolumeActorBeginOverlapHandle = (t, s) =>
         {
-
             s === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTriggerOrUndefined() && (this.TriggerState = !0; this.OnTriggerStateChanged())
         };
         this.OnVolumeActorEndOverlapHandle = (t, s) =>
         {
-
             s === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTriggerOrUndefined() && (this.TriggerState = !1; this.OnTriggerStateChanged())
         };
         this.OnTransitionTaskFinish = t =>
         {
-
             this.ExecutingTransitionTasks.delete(t);
             this.TryStartNextTask()
         }
     }
     SetMatForActivatingDataLayers(t)
     {
-
         this.MatForActivatingDataLayers = t;
         this.MatPathForActivatingDataLayers = void 0;
         this.MatForActivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForActivatingDataLayersLoadingHandle); this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     SetMatForActivatingDataLayersByPath(t)
     {
-
         if (this.MatForActivatingDataLayers = void 0; this.MatPathForActivatingDataLayers = t; this.MatForActivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForActivatingDataLayersLoadingHandle); this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let s = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.KuroSceneMatModifyDataAsset; t =>
             {
-
                 s = !0;
                 this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetMatForActivatingDataLayers(t)
@@ -124,26 +108,21 @@ class TsDataLayerTransitionTrigger extends UE.Actor
     }
     WasMatForActivatingDataLayersSet()
     {
-
         return this.MatForActivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.MatPathForActivatingDataLayers?.length : !!this.MatForActivatingDataLayers?.IsValid()
     }
     SetMatForDeactivatingDataLayers(t)
     {
-
         this.MatForDeactivatingDataLayers = t;
         this.MatPathForDeactivatingDataLayers = void 0;
         this.MatForDeactivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForDeactivatingDataLayersLoadingHandle); this.MatForDeactivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     SetMatForDeactivatingDataLayersByPath(t)
     {
-
         if (this.MatForDeactivatingDataLayers = void 0; this.MatPathForDeactivatingDataLayers = t; this.MatForDeactivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForDeactivatingDataLayersLoadingHandle); this.MatForDeactivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let s = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.KuroSceneMatModifyDataAsset; t =>
             {
-
                 s = !0;
                 this.MatForDeactivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetMatForDeactivatingDataLayers(t)
@@ -153,12 +132,10 @@ class TsDataLayerTransitionTrigger extends UE.Actor
     }
     WasMatForDeactivatingDataLayersSet()
     {
-
         return this.MatForDeactivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.MatPathForDeactivatingDataLayers?.length : !!this.MatForDeactivatingDataLayers?.IsValid()
     }
     SetSeqForSourceIn(t, s)
     {
-
         this.SeqForSourceIn = t;
         this.SeqPathForSourceIn = void 0;
         this.SeqMarkBeforeModifyMatForSourceIn = s;
@@ -166,14 +143,11 @@ class TsDataLayerTransitionTrigger extends UE.Actor
     }
     SetSeqForSourceInByPath(t; e = "")
     {
-
         if (this.SeqForSourceIn = void 0; this.SeqPathForSourceIn = t; this.SeqMarkBeforeModifyMatForSourceIn = e; this.SeqForSourceInLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.SeqForSourceInLoadingHandle); this.SeqForSourceInLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let s = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LevelSequence; t =>
             {
-
                 s = !0;
                 this.SeqForSourceInLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetSeqForSourceIn(t, e)
@@ -183,12 +157,10 @@ class TsDataLayerTransitionTrigger extends UE.Actor
     }
     WasSeqForSourceInSet()
     {
-
         return this.SeqForSourceInLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.SeqPathForSourceIn?.length : !!this.SeqForSourceIn?.IsValid()
     }
     SetSeqForSourceOut(t, s)
     {
-
         this.SeqForSourceOut = t;
         this.SeqPathForSourceOut = void 0;
         this.SeqMarkBeforeModifyMatForSourceOut = s;
@@ -196,14 +168,11 @@ class TsDataLayerTransitionTrigger extends UE.Actor
     }
     SetSeqForSourceOutByPath(t; e = "")
     {
-
         if (this.SeqForSourceOut = void 0; this.SeqPathForSourceOut = t; this.SeqMarkBeforeModifyMatForSourceOut = e; this.SeqForSourceOutLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.SeqForSourceOutLoadingHandle); this.SeqForSourceOutLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let s = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LevelSequence; t =>
             {
-
                 s = !0;
                 this.SeqForSourceOutLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetSeqForSourceOut(t, e)
@@ -213,26 +182,21 @@ class TsDataLayerTransitionTrigger extends UE.Actor
     }
     WasSeqForSourceOutSet()
     {
-
         return this.SeqForSourceOutLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.SeqPathForSourceOut?.length : !!this.SeqForSourceOut?.IsValid()
     }
     ReceiveBeginPlay()
     {
-
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(this);
         1 !== t && 3 !== t || this.InitVolume()
     }
     InitVolume()
     {
-
         this.Volume && (this.Volume?.OnActorBeginOverlap.Add(this.OnVolumeActorBeginOverlapHandle); this.Volume?.OnActorEndOverlap.Add(this.OnVolumeActorEndOverlapHandle); this.Volume.OnEndPlay.Add(this.OnVolumeEndPlayHandle); this.Volume.IsOverlappingActor(ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTriggerOrUndefined())) && (this.TriggerState = !0; this.OnTriggerStateChanged())
     }
     OnTriggerStateChanged()
     {
-
         if (this.FunctionEnable)
         {
-
             var s, e;
             i = new Set;
             h = new Set;
@@ -252,10 +216,8 @@ this.TriggerState], ["DataLayersToActivate", t.ToActivateDataLayerLabels], ["Dat
     }
     TryStartNextTask()
     {
-
         if (!this.ExecutingTransitionTasks.size)
         {
-
             let t = void 0;
             for (; !this.TransitionTaskQueue.Empty && !t;) t = this.TransitionTaskQueue.Pop();
             t && (this.ExecutingTransitionTasks.add(t), t.StartTask())

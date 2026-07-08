@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TipsPinballItemData = exports.TipsFurnitureData = exports.TipsRoleSkinData = exports.TipsHonamiStoryData = exports.TipsAbyssDangoData = exports.TipsCardData = exports.TipsOverPowerData = exports.TipsCharacterData = exports.TipsVisionData = exports.TipsWeaponData = exports.TipsMaterialData = exports.ItemTipsData = void 0;
@@ -20,34 +19,31 @@ VisionDetailInfoComponent_1 = require("../../Phantom/Vision/View/VisionDetailInf
 SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 class ItemTipsData
 {
-
     constructor(t)
     {
-
         this.IsIconByType = !1;
         this.IsQualityByType = !1;
         this.ItemType = 0;
+        this.PreviewType = -1;
+        this.ShowPreview = !1;
         this.GetWayData = void 0;
         this.LimitTimeTxt = void 0;
         this.CanClickLockButton = t => !0;
         this.UpdateShowNumCallback = void 0;
         this.IsShowNumTextCallback = void 0;
         var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
-        s = (this.ConfigId = t.ItemId; this.IncId = t.ItemUid; this.CanSkip = t.CanSkip; this.Title = i.Name; this.QualityId = i.QualityId, []);
+        s = (this.ConfigId = t.ItemId; this.IncId = t.ItemUid; this.CanSkip = t.CanSkip; this.PreviewType = i.PreviewType; this.ShowPreview = i.ShowPreview; this.Title = i.Name; this.QualityId = i.QualityId, []);
         if (i.ItemAccess && 0 < i.ItemAccess?.length)
             for (const a of i.ItemAccess)
             {
-
                 var e = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(a);
                 e && ModelManager_1.ModelManager.SkipInterfaceModel.CheckAccessPathCondition(a) && (e = {
-
                     Id: a,
                     Type: e?.Type,
                     Text: e?.Description,
                     SortIndex: e?.SortIndex,
                     Function: () =>
                     {
-
                         this.CanSkip ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(a; this.ConfigId) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SkipTask_Prevent")
                     }
                 }, s.push(e))
@@ -56,27 +52,22 @@ class ItemTipsData
     }
     CanDeprecate()
     {
-
         var t;
         return !(this.IncId <= 0) && void 0 !== (t = ModelManager_1.ModelManager.InventoryModel?.GetAttributeItemData(this.IncId)) && t.CanDeprecate()
     }
     IsShowIconBig()
     {
-
         return this.OnIsShowIconBig()
     }
     OnIsShowIconBig()
     {
-
         return !1
     }
 }
 class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData)
 {
-
     constructor(t)
     {
-
         super(t);
         this.FunctionSpritePath = void 0;
         this.ItemConfigType = void 0;
@@ -90,7 +81,6 @@ class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData)
         if (this.Num = t; this.TxtEffect = i.AttributesDescription; this.TxtEffectArgs = i.AttributesDescriptionArgs; this.TxtDescription = i.BgDescription, 0 < i.ExpiredConvertItemMap.size)
             for (var [s, e] of i.ExpiredConvertItemMap)
             {
-
                 const i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(s);
                 this.ExTxtDescription = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("AutoConvertText_ItemDes"), e.toString(), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name));
                 break
@@ -101,11 +91,9 @@ class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData)
     }
     cxt(t)
     {
-
         var i = ModelManager_1.ModelManager.MediumItemGridModel;
         switch (t)
         {
-
             case 0:
                 break;
             case 1:
@@ -124,17 +112,14 @@ class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData)
     }
     OnIsShowIconBig()
     {
-
-        return 9 === this.ItemConfigType || 32 === this.ItemConfigType
+        return 9 === this.ItemConfigType || 32 === this.ItemConfigType || 33 === this.ItemConfigType
     }
 }
 exports.TipsMaterialData = TipsMaterialData;
 class TipsWeaponData extends ItemTipsData
 {
-
     constructor(t)
     {
-
         super(t);
         this.WeaponType = "";
         this.WeaponLevel = 0;
@@ -153,7 +138,6 @@ class TipsWeaponData extends ItemTipsData
         t = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.IncId);
         t = 0 !== this.IncId ? t.GetConfig() : ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(this.ConfigId);
         void 0 !== t && (t = (i = 0 !== this.IncId ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.IncId) : void 0) ? i.GetWeaponConfig() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(t.ItemId); n = i ? i.GetBreachLevel() : 0; o = i ? i.GetResonanceLevel() : 1; s = i ? i.GetBreachConfig() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(t.BreachId, n); a = t.BreachId; e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(t.ResonId, o); this.ItemType = 1; this.WeaponType = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponTypeName(t.WeaponType); r = i ? i.GetLevel() : 1; s = s.LevelLimit; this.WeaponLevel = r; this.WeaponLimitLevel = s; this.BreachLevel = n; s = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(a); this.BreachMaxLevel = s; this.WeaponStage = o; this.WeaponSkillName = e.Name; this.WeaponEffect = t.Desc; a = ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(t, o); this.WeaponEffectParam = a; this.WeaponDescription = t.AttributesDescription; s = []; e = t.FirstPropId.Id; o = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e); a = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(t.FirstCurve, t.FirstPropId.Value, r, n); e = {
-
             Id: e,
             IsMainAttribute: !0,
             Name: o.Name,
@@ -161,7 +145,6 @@ class TipsWeaponData extends ItemTipsData
             Value: a,
             IsRatio: t.FirstPropId.IsRatio
         }; a = t.SecondPropId.Id; o = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(a); r = ModelManager_1.ModelManager.WeaponModel.GetCurveValue(t.SecondCurve, t.SecondPropId.Value, r, n); n = {
-
             Id: a,
             IsMainAttribute: !0,
             Name: o.Name,
@@ -172,17 +155,14 @@ class TipsWeaponData extends ItemTipsData
     }
     OnIsShowIconBig()
     {
-
         return !0
     }
 }
 exports.TipsWeaponData = TipsWeaponData;
 class TipsVisionData extends ItemTipsData
 {
-
     constructor(i)
     {
-
         super(i);
         this.VisionId = 0;
         this.VisionType = "";
@@ -204,7 +184,6 @@ class TipsVisionData extends ItemTipsData
         e = this.IncId ? t.GetConfig() : s;
         if (void 0 !== e)
         {
-
             var a = ModelManager_1.ModelManager.PhantomBattleModel;
             let t = void 0;
             i = (t = i instanceof Protocol_1.Aki.Protocol.t5s ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleDataByPhantomItem(i) : this.IncId ? a.GetPhantomBattleData(this.IncId) : void 0) ? t.GetPhantomLevel() : 0;
@@ -216,17 +195,14 @@ class TipsVisionData extends ItemTipsData
             var e = ConfigManager_1.ConfigManager.PhantomBattleConfig;
             o = (s && !t && (s = s.SkillId; h = e.GetPhantomSkillBySkillId(s); this.MainSkillText = h.DescriptionEx; this.MainSkillParams = e.GetPhantomSkillDescExByPhantomSkillIdAndQuality(s, a), VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionSkillDescToDescData(h, i, !0, !0, a).forEach(t =>
             {
-
                 p.AddDescData(t)
             })), []);
             e = t?.GetMainPropShowAttributeList(1);
             if (void 0 !== e)
                 for (const l of e)
                 {
-
                     var r = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(l.Id);
                     r = {
-
                         Id: l.Id,
                         IsMainAttribute: !0,
                         Name: r.Name,
@@ -240,10 +216,8 @@ class TipsVisionData extends ItemTipsData
             if (void 0 !== s)
                 for (const g of s)
                 {
-
                     var n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(g.Id);
                     n = {
-
                         Id: g.Id,
                         IsMainAttribute: !1,
                         Name: n.Name,
@@ -258,11 +232,9 @@ class TipsVisionData extends ItemTipsData
             i = (h && (this.EquippedId = h; this.IsEquip = 0 !== this.EquippedId), (p.DataBase = t)?.GetPreviewShowFetterList(-1, 0));
             t && VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionSkillDescToDescData(t?.GetNormalSkillConfig(); t.GetPhantomLevel(), !0, !0, a).forEach(t =>
             {
-
                 p.AddDescData(t)
             }), i && VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionFetterDataToDetailDescData(i, !1).forEach(t =>
             {
-
                 p.AddDescData(t)
             });
             this.VisionDetailInfoComponentData = p
@@ -270,17 +242,14 @@ class TipsVisionData extends ItemTipsData
     }
     OnIsShowIconBig()
     {
-
         return !0
     }
 }
 exports.TipsVisionData = TipsVisionData;
 class TipsCharacterData extends ItemTipsData
 {
-
     constructor(t)
     {
-
         super(t);
         this.mxt = "";
         this.Qst = void 0;
@@ -298,38 +267,31 @@ class TipsCharacterData extends ItemTipsData
     }
     GetRoleName()
     {
-
         return this.mxt
     }
     GetElementConfig()
     {
-
         return this.Qst
     }
     GetHeadTexutePath()
     {
-
         return this.dxt
     }
     GetRoleIntroduction()
     {
-
         return this.Cxt
     }
 }
 exports.TipsCharacterData = TipsCharacterData;
 class TipsOverPowerData extends ItemTipsData
 {
-
     constructor(t)
     {
-
         super(t);
         this.ItemType = 4
     }
     ConvertToPayShopGoods()
     {
-
         var t = new PayShopGoodsData_1.PayShopGoodsData;
         i = (t.PhraseFromTempData(this.ConfigId, 0), new PayShopGoods_1.PayShopGoods(-1));
         return i.SetGoodsData(t), i
@@ -338,10 +300,8 @@ class TipsOverPowerData extends ItemTipsData
 exports.TipsOverPowerData = TipsOverPowerData;
 class TipsCardData extends ItemTipsData
 {
-
     constructor(t)
     {
-
         super(t);
         this.ItemType = 5
     }
@@ -349,10 +309,8 @@ class TipsCardData extends ItemTipsData
 exports.TipsCardData = TipsCardData;
 class TipsAbyssDangoData extends ItemTipsData
 {
-
     constructor(t)
     {
-
         super(t);
         this.DangoId = -1;
         this.SlotIndex = -1;
@@ -364,10 +322,8 @@ class TipsAbyssDangoData extends ItemTipsData
 exports.TipsAbyssDangoData = TipsAbyssDangoData;
 class TipsHonamiStoryData extends ItemTipsData
 {
-
     constructor(t)
     {
-
         super(t);
         this.ItemType = 7
     }
@@ -375,10 +331,8 @@ class TipsHonamiStoryData extends ItemTipsData
 exports.TipsHonamiStoryData = TipsHonamiStoryData;
 class TipsRoleSkinData extends TipsMaterialData
 {
-
     constructor(t)
     {
-
         super(t);
         this.ItemType = 9;
         t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.ItemId);
@@ -388,10 +342,8 @@ class TipsRoleSkinData extends TipsMaterialData
 exports.TipsRoleSkinData = TipsRoleSkinData;
 class TipsFurnitureData extends ItemTipsData
 {
-
     constructor(t)
     {
-
         super(t);
         this.ItemType = 8
     }
@@ -399,10 +351,8 @@ class TipsFurnitureData extends ItemTipsData
 exports.TipsFurnitureData = TipsFurnitureData;
 class TipsPinballItemData extends TipsMaterialData
 {
-
     constructor(t)
     {
-
         super(t);
         this.ItemType = 10
     }

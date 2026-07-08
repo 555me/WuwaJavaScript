@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionCommonTipOptionHelper = void 0;
@@ -26,13 +25,10 @@ FbSlashAndTowerTip_1 = require("./FbSlashAndTowerTip");
 FbWhiteCatWarning_1 = require("./FbWhiteCatWarning");
 class UnionCommonTipOptionHelper
 {
-
     static GetUnionCommonTipOptionObject(n)
     {
-
         switch (n)
         {
-
             case fb_action_1.UnionCommonTipOption.BadBuKingChallengeTip:
                 return new fb_action_1.BadBuKingChallengeTip;
             case fb_action_1.UnionCommonTipOption.BlackCatWarning:
@@ -75,10 +71,8 @@ class UnionCommonTipOptionHelper
     }
     static ReadUnionCommonTipOption(n, e)
     {
-
         if (void 0 !== e) switch (n)
         {
-
             case fb_action_1.UnionCommonTipOption.BadBuKingChallengeTip:
                 return FbBadBuKingChallengeTip_1.FbBadBuKingChallengeTip.Create(e);
             case fb_action_1.UnionCommonTipOption.BlackCatWarning:

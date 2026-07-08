@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionUnlockSystemOptionHelper = void 0;
@@ -13,13 +12,10 @@ FbUnLockDangoCollectSystemItem_1 = require("./FbUnLockDangoCollectSystemItem");
 FbUnlockPhotoMemoryCollectSystemItem_1 = require("./FbUnlockPhotoMemoryCollectSystemItem");
 class UnionUnlockSystemOptionHelper
 {
-
     static GetUnionUnlockSystemOptionObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionUnlockSystemOption.UnlockAchievementSystemItem:
                 return new fb_action_1.UnlockAchievementSystemItem;
             case fb_action_1.UnionUnlockSystemOption.UnlockAtlasSystemItem:
@@ -36,10 +32,8 @@ class UnionUnlockSystemOptionHelper
     }
     static ReadUnionUnlockSystemOption(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionUnlockSystemOption.UnlockAchievementSystemItem:
                 return FbUnlockAchievementSystemItem_1.FbUnlockAchievementSystemItem.Create(t);
             case fb_action_1.UnionUnlockSystemOption.UnlockAtlasSystemItem:

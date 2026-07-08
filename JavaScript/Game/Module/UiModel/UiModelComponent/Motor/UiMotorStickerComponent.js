@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var n;
     r = arguments.length;
     s = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiMotorStickerComponent = void 0;
@@ -23,10 +21,8 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiMotorStickerComponent = class UiMotorStickerComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jGg = new Map;
         this.$Gg = void 0;
@@ -34,34 +30,29 @@ let UiMotorStickerComponent = class UiMotorStickerComponent extends UiModelCompo
     }
     OnInit()
     {
-
         this.$Gg = this.Owner.CheckGetComponent(2);
         this.WGg = this.Owner.CheckGetComponent(5)
     }
     RemoveStickerMaterial(e)
     {
-
         var t = this.jGg.get(e);
         void 0 !== t && this.WGg && (this.WGg.RemoveRenderingMaterial(t); this.jGg.delete(e))
     }
     AddStickerMaterial(e)
     {
-
         var t;
         i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e);
         i && ((t = this.$Gg.GetLoadedResource(i.MaterialDA)) ? (this.RemoveStickerMaterial(i.PartId); t = this.WGg.AddRenderingMaterialByData(t); this.jGg.set(i.PartId, t)) : this.AddStickerMaterialAsync(e))
     }
     async AddStickerMaterialAsync(e)
     {
-
         const t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e);
         t && await new LoadAsyncPromise_1.LoadAsyncPromise(t.MaterialDA, UE.PD_CharacterControllerData_C, 102).Promise.then(e =>
         {
-
             e && (this.RemoveStickerMaterial(t.PartId); e = this.WGg.AddRenderingMaterialByData(e); this.jGg.set(t.PartId, e))
         })
     }
 };
-UiMotorStickerComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(39)], UiMotorStickerComponent);
+UiMotorStickerComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(40)], UiMotorStickerComponent);
 exports.UiMotorStickerComponent = UiMotorStickerComponent;
 //# sourceMappingURL=UiMotorStickerComponent.js.map

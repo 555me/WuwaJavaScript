@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CameraUtility = void 0;
@@ -31,72 +30,60 @@ RESET_FOCUS_TIME = .6;
 PITCH_LIMIT_VALUE = 89.9;
 class CameraUtility
 {
-
     static GetSocketLocation(t, a, e; r = void 0)
     {
-
         let i = void 0;
         s = void 0;
         if (t) i = t;
         s = r?.Valid ? r : ActorUtils_1.ActorUtils.GetEntityByActor(t);
         else
         {
-
             if (!r?.Valid) return void e.Reset();
             if (!(i = r.Entity.GetComponent(1)?.Owner)) return void e.Reset();
             s = r
         }
-        if (this.khe(s)) return (t = i).Mesh && a?.toString() ? void e.FromUeVector(t.Mesh.D_GetSocketLocation(a)) : void s.Entity.GetComponent(190).GetCameraPosition(e);
+        if (this.khe(s)) return (t = i).Mesh && a?.toString() ? void e.FromUeVector(t.Mesh.D_GetSocketLocation(a)) : void s.Entity.GetComponent(192).GetCameraPosition(e);
         s.Valid && e.DeepCopy(s.Entity.GetComponent(1).ActorLocationProxy)
     }
     static khe(t)
     {
-
         return !!t?.Valid && ((t = t.Entity.GetComponent(0).GetEntityType()) === Protocol_1.Aki.Protocol.kks.Proto_Monster || t === Protocol_1.Aki.Protocol.kks.Proto_Npc || t === Protocol_1.Aki.Protocol.kks.Proto_Player || t === Protocol_1.Aki.Protocol.kks.Proto_Vision)
     }
     static GetRootTransform(t)
     {
-
         return t?.Mesh ? t.Mesh.D_GetSocketTransform(this.Root) : new UE.TransformDouble
     }
     static TargetCanBeSelect(t)
     {
-
-        return !(!t.Valid || !t.Active || (t = t.Entity.GetComponent(220)) && (t.HasTag(1008164187) || t.HasTag(-1243968098)))
+        return !(!t.Valid || !t.Active || (t = t.Entity.GetComponent(222)) && (t.HasTag(1008164187) || t.HasTag(-1243968098)))
     }
     static GetCameraTargetEntityHandle()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         if (t.Valid)
         {
-
             t = t.CharacterEntityHandle;
             if (t?.Valid) return t
         }
     }
     static GetCameraLockOnTargetEntityHandle()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         if (t.Valid)
         {
-
             t = t.TargetEntity;
             if (t?.Valid) return t
         }
     }
     static GetCameraCharacterRotation(t)
     {
-
         t.Reset();
-        var a = ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent;
+        var a = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera?.LogicComponent;
         a?.Valid && a?.Character?.CharacterActorComponent && t.DeepCopy(a.Character.CharacterActorComponent.ActorRotationProxy)
     }
     static GetPlayerTargetAndCameraYawOffset()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent;
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera?.LogicComponent;
         if (!t?.Valid || !t?.TargetEntity?.Valid || !t?.Character?.CharacterActorComponent) return 0;
         this.GetSocketLocation(void 0, t.TargetSocketName; this.cz, t.TargetEntity);
         this.cz.SubtractionEqual(t.Character.CharacterActorComponent.ActorLocationProxy);
@@ -107,40 +94,33 @@ class CameraUtility
     }
     static GetPlayerAndCameraYawOffset()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent;
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera?.LogicComponent;
         if (!t?.Valid) return 0;
         this.cie.DeepCopy(Global_1.Global.CharacterCameraManager.GetCameraRotation());
         var a = CameraUtility.GetYawInGravity(this.cie);
-        e = MathUtils_1.MathUtils.WrapAngle(t.PlayerRotatorInGravity.Yaw - a);
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "获得玩家朝向和相机朝向Yaw差值", ["差值", e], ["玩家朝向", t.PlayerRotatorInGravity.Yaw], ["相机朝向", a]), e
+        return MathUtils_1.MathUtils.WrapAngle(t.PlayerRotatorInGravity.Yaw - a)
     }
     static GetCameraDefaultFocusRotator()
     {
-
         var t;
         a = CommonParamById_1.configCommonParamById.GetFloatConfig("InitialCameraPitch");
-        e = ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent;
-        return e?.Valid && e?.Character?.IsValid() && e?.Character?.CharacterActorComponent ? !(t = e.Character.CharacterActorComponent.Entity.GetComponent(220))?.Valid || t.HasTag(-648310348) ? (this.cie.Reset(); CameraUtility.SetPitchInGravity(this.cie, a; this.cie)) : e.IsInNormalGravityMode() ? (t = e.Character.CharacterActorComponent.ActorRotation.Euler(); this.cie.Pitch = a; this.cie.Yaw = t.Z; this.cie.Roll = t.X) : CameraUtility.SetPitchInGravity(e.Character.CharacterActorComponent.ActorRotationProxy, a; this.cie) : (this.cie.Pitch = a; this.cie.Yaw = 0; this.cie.Roll = 0);
+        e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera?.LogicComponent;
+        return e?.Valid && e?.Character?.IsValid() && e?.Character?.CharacterActorComponent ? !(t = e.Character.CharacterActorComponent.Entity.GetComponent(222))?.Valid || t.HasTag(-648310348) ? (this.cie.Reset(); CameraUtility.SetPitchInGravity(this.cie, a; this.cie)) : e.IsInNormalGravityMode() ? (t = e.Character.CharacterActorComponent.ActorRotation.Euler(); this.cie.Pitch = a; this.cie.Yaw = t.Z; this.cie.Roll = t.X) : CameraUtility.SetPitchInGravity(e.Character.CharacterActorComponent.ActorRotationProxy, a; this.cie) : (this.cie.Pitch = a; this.cie.Yaw = 0; this.cie.Roll = 0);
         this.cie
     }
     static GetCameraDefaultFocusUeRotator()
     {
-
         return this.GetCameraDefaultFocusRotator().ToUeRotator()
     }
     static CheckCameraShakeCondition(t)
     {
-
         return !!t?.Valid && this.CheckFormationControlState(t, !0, !0)
     }
     static CheckCameraSequenceCondition(t; a = 0)
     {
-
         if (!t) return !1;
         switch (a)
         {
-
             case 0:
                 var e = t.GetEntityNoBlueprint()?.GetComponent(0);
                 return e?.IsRole() ? !!e?.IsCharacterMonster() || Global_1.Global.BaseCharacter === t : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "SwitchSequenceCamera生效客户端类型`单客户端`只允许在角色身上调用"), !1);
@@ -158,24 +138,20 @@ class CameraUtility
     }
     static CheckApplyCameraModifyCondition(t, a; e = 0; r = void 0)
     {
-
         return !!t?.Valid && !!this.CheckFormationControlState(t, !1, !a.IsSwitchModifier) && !(!this.Vhe(t, e) || r && !this.Hhe(r))
     }
     static CheckFormationControlState(t; a = !1; e = !1)
     {
-
         if (!t?.Valid) return !1;
-        var r = t.Entity.GetComponent(238);
+        var r = t.Entity.GetComponent(240);
         if (r?.Valid) return r.IsAutonomousProxy;
         let i = void 0;
-        r = t.Entity.GetComponent(249);
+        r = t.Entity.GetComponent(251);
         if ((i = (r?.Valid && r.Driver?.Valid ? r.Driver : t.Entity).GetComponent(0))?.Valid)
         {
-
             r = i.IsVision() || i.IsMonster() ? ModelManager_1.ModelManager.CreatureModel.GetEntityId(i.GetSummonerId()) : i.Entity.Id;
             t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(r,
             {
-
                 ParamType: 1
             });
             if (t && (a && !t.IsMyRole() || e && !t.IsControl())) return !1
@@ -184,23 +160,20 @@ class CameraUtility
     }
     static Vhe(t, a)
     {
-
         if (!t?.Valid) return !1;
         var e = t.Entity.GetComponent(0);
         if (!e?.Valid) return !1;
         switch (a)
         {
-
             case 0:
             case 7:
                 return e.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel?.GetId() && (e.IsRole() || e.IsVision());
             case 9:
-                var r = t.Entity.GetComponent(249);
+                var r = t.Entity.GetComponent(251);
                 return r?.Valid && r.Driver?.Valid ? !!(r = r.Driver.GetComponent(0))?.Valid && r.GetPlayerId() === ModelManager_1.ModelManager.PlayerInfoModel?.GetId() && (r.IsRole() || r.IsVision()) : !1;
             case 11:
                 return e.IsConcomitantEntity ? (r = ModelManager_1.ModelManager.CreatureModel.GetEntityId(e.GetSummonerId()), !!(r = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(r,
                 {
-
                     ParamType: 1
                 })) && r.IsMyRole() && r.IsControl()) : !1;
             case 1:
@@ -209,6 +182,7 @@ class CameraUtility
             case 12:
                 return !0;
             case 3:
+            case 13:
                 return e.IsMonster() ? (r = t.Entity.GetComponent(3).Owner?.GetController()) instanceof TsAiController_1.default && !!(r = (r.AiController?.AiHateList?.GetCurrentTarget())?.Entity?.GetComponent(3))?.Valid && !!(r.Owner instanceof TsBaseCharacter_1.default && r.IsAutonomousProxy && r.Owner === Global_1.Global.BaseCharacter) : !1;
             case 4:
                 return e.IsMonster() ? !!(r = t.Entity.GetComponent(45))?.Valid && r.SkillTarget === ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0) : !1;
@@ -223,21 +197,17 @@ class CameraUtility
     }
     static Hhe(t = void 0)
     {
-
         return !t || this.jhe(t)
     }
     static jhe(a)
     {
-
         var e = a.Num();
         for (let t = 0; t < e;
             ++t)
         {
-
             var r = a.Get(t);
             switch (r.ConditionType)
             {
-
                 case 0:
                     if (this.Whe(r)) break;
                     return !1;
@@ -282,36 +252,31 @@ class CameraUtility
     }
     static Whe(t)
     {
-
-        var a = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(220);
+        var a = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(222);
         a = t.AnyTag ? a.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : a.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !a : a
     }
     static Khe(t)
     {
-
         let a = !1;
         var e = this.GetCameraLockOnTargetEntityHandle();
-        return e && (e = e.Entity.GetComponent(220); a = t.AnyTag ? e.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : e.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck))), t.Reverse ? !a : a
+        return e && (e = e.Entity.GetComponent(222); a = t.AnyTag ? e.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : e.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck))), t.Reverse ? !a : a
     }
     static Qhe(t)
     {
-
         let a = !1;
-        var e = ModelManager_1.ModelManager.CameraModel.FightCameraFinalDistance;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCameraFinalDistance;
         return e >= t.ArmLengthMin && e <= t.ArmLengthMax && (a = !0), t.Reverse ? !a : a
     }
     static Xhe(t)
     {
-
         let a = !1;
         var e, r;
         i = this.GetCameraLockOnTargetEntityHandle();
-        return i && (e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraLocation; r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraForward, i.Entity.GetComponent(3).ActorLocationProxy.Subtraction(e; this.cz), r.CrossProduct(this.cz; this.cz); this.cz.Z < 0) && (a = !0), t.Reverse ? !a : a
+        return i && (e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent.CameraLocation; r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent.CameraForward, i.Entity.GetComponent(3).ActorLocationProxy.Subtraction(e; this.cz), r.CrossProduct(this.cz; this.cz); this.cz.Z < 0) && (a = !0), t.Reverse ? !a : a
     }
     static $he(t)
     {
-
         let a = !1;
         var e;
         r = this.GetCameraLockOnTargetEntityHandle();
@@ -319,14 +284,12 @@ class CameraUtility
     }
     static Yhe(t)
     {
-
         let a = !1;
         var e;
         return this.GetCameraLockOnTargetEntityHandle() && (e = Math.abs(this.GetPlayerTargetAndCameraYawOffset())) >= t.LockTargetDeltaYawMin && e <= t.LockTargetDeltaYawMax && (a = !0), t.Reverse ? !a : a
     }
     static Jhe(t)
     {
-
         let a = !1;
         this.cie.DeepCopy(Global_1.Global.CharacterCameraManager.GetCameraRotation());
         var e = CameraUtility.GetPitchInGravity(this.cie);
@@ -334,7 +297,6 @@ class CameraUtility
     }
     static zhe(t)
     {
-
         let a = !1;
         var e, r;
         i = this.GetCameraLockOnTargetEntityHandle();
@@ -342,196 +304,165 @@ class CameraUtility
     }
     static Z5a(t)
     {
-
         let a = !1;
         var e, r;
         return 0 < t.CameraTraceRadius && (e = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy, (r = Global_1.Global.BaseCharacter.CharacterActorComponent.SkeletalMesh).DoesSocketExist(t.CameraTraceSocket) ? this.cz.DeepCopy(r.D_GetSocketLocation(t.CameraTraceSocket)) : this.cz.DeepCopy(r.D_GetSocketLocation(this.CameraPosition)); this.gme.DeepCopy(t.CameraTraceOffset), e.Quaternion().RotateVector(this.gme; this.gme); this.gme.AdditionEqual(this.cz); this.Fse || (this.Fse = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.Fse.bIsSingle = !0; this.Fse.bTraceComplex = !1; this.Fse.bIgnoreSelf = !0; this.Fse.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Camera); this.Fse.WorldContextObject = GlobalData_1.GlobalData.World); this.Fse.Radius = t.CameraTraceRadius, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this.gme), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.gme); a = !TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY)), t.Reverse ? !a : a
     }
     static r7_(t)
     {
-
         let a = !1;
         var e;
         r = this.GetCameraTargetEntityHandle();
         i = this.GetCameraLockOnTargetEntityHandle();
-        return r && i && (e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraLocation; r = r.Entity.GetComponent(3).ActorLocationProxy, i.Entity.GetComponent(3).ActorLocationProxy.Subtraction(r; this.cz), e.Subtraction(r; this.gme); this.gme.CrossProduct(this.cz; this.cz); CameraUtility.GetVectorInGravity(this.cz; this.cz), 0 < this.cz.Z) && (a = !0), t.Reverse ? !a : a
+        return r && i && (e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent.CameraLocation; r = r.Entity.GetComponent(3).ActorLocationProxy, i.Entity.GetComponent(3).ActorLocationProxy.Subtraction(r; this.cz), e.Subtraction(r; this.gme); this.gme.CrossProduct(this.cz; this.cz); CameraUtility.GetVectorInGravity(this.cz; this.cz), 0 < this.cz.Z) && (a = !0), t.Reverse ? !a : a
     }
     static o7_(t)
     {
-
         let a = !1;
         var e;
         r = this.GetCameraTargetEntityHandle();
         i = this.GetCameraLockOnTargetEntityHandle();
-        return r && i && (e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraLocation; r = r.Entity.GetComponent(3).ActorLocationProxy, i.Entity.GetComponent(3).ActorLocationProxy.Subtraction(r; this.cz), e.Subtraction(r; this.gme); this.gme.CrossProduct(this.cz; this.cz); CameraUtility.GetVectorInGravity(this.cz; this.cz); this.cz.Z < 0) && (a = !0), t.Reverse ? !a : a
+        return r && i && (e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent.CameraLocation; r = r.Entity.GetComponent(3).ActorLocationProxy, i.Entity.GetComponent(3).ActorLocationProxy.Subtraction(r; this.cz), e.Subtraction(r; this.gme); this.gme.CrossProduct(this.cz; this.cz); CameraUtility.GetVectorInGravity(this.cz; this.cz); this.cz.Z < 0) && (a = !0), t.Reverse ? !a : a
     }
     static Crp(t)
     {
-
         let a = !1;
         var e;
         return this.GetCameraTargetEntityHandle() && (e = this.GetPlayerAndCameraYawOffset()) >= t.CharacterDeltaYawMin && e <= t.CharacterDeltaYawMax && (a = !0), t.Reverse ? !a : a
     }
     static CharacterMovementBaseIsMoving()
     {
-
-        var t = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent?.Character?.BasedMovement?.MovementBase;
-        return !(!t || 2 !== t.Mobility || t.GetComponentVelocity().IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) && (!(t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByBaseItem(t.GetOwner())?.Entity.GetComponent(152)) || !t.IsMovingOrTeleporting()))
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.Character?.BasedMovement?.MovementBase;
+        return !(!t || 2 !== t.Mobility || t.GetComponentVelocity().IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) && (!(t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByBaseItem(t.GetOwner())?.Entity.GetComponent(154)) || !t.IsMovingOrTeleporting()))
     }
     static SetCameraRotationWithString(t)
     {
-
         var a = [];
         for (const e of t.matchAll(/[+-]?\d+(?<Decimal>\.\d*)?/g)) a.push(e[0]);
         a.length < 2 || CameraUtility.SetCameraRotationWithAxisString(a[0], a[1])
     }
     static SetCameraRotationWithAxisString(t, a)
     {
-
         t = MathCommon_1.MathCommon.Clamp(parseFloat(t || "0"), -PITCH_LIMIT_VALUE, PITCH_LIMIT_VALUE);
         a = MathUtils_1.MathUtils.WrapAngle(parseFloat(a || "0"));
-        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetRotation(new UE.Rotator(t, a, 0))
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(new UE.Rotator(t, a, 0))
     }
     static ResetFocus(t = RESET_FOCUS_TIME; a = void 0; e = !0; r = 0)
     {
-
-        var i = ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent;
+        var i = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera?.LogicComponent;
         i?.Valid && (i.ResetCameraInput(), i.PlayCameraEulerRotatorWithCurve(CameraUtility.GetCameraDefaultFocusRotator(), t, a, e, r))
     }
     static PrintRotationInNormalGravity(t, a)
     {
-
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         e.Valid && (t.Quaternion(this.e7o), e.GravityQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(this.cie), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, a, ["rotation", t], ["RotatorInNormalGravity";
 this.cie])
     }
     static PrintRotationInCameraGravity(t, a)
     {
-
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         e.Valid && (t.Quaternion(this.e7o), e.GravityInverseQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(this.cie), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, a, ["rotation", t], ["RotatorInCameraGravity";
 this.cie])
     }
     static GetRotatorInGravity(t, a)
     {
-
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !e.Valid || e.IsInNormalGravityMode() ? a.DeepCopy(t) : (t.Quaternion(this.e7o), e.GravityInverseQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(a)), a
     }
     static SetRotatorInGravity(t, a)
     {
-
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !e.Valid || e.IsInNormalGravityMode() ? t.DeepCopy(a) : (a.Quaternion(this.e7o), e.GravityQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(t)), t
     }
     static GetRotatorInNormal(t, a)
     {
-
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !e.Valid || e.IsInNormalGravityMode() ? a.DeepCopy(t) : (t.Quaternion(this.e7o), e.GravityQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(a)), a
     }
     static GetVectorInGravity(t, a)
     {
-
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !e.Valid || e.IsInNormalGravityMode() ? a.DeepCopy(t) : e.GravityInverseQuat.RotateVector(t, a), a
     }
     static GetVectorInNormal(t, a)
     {
-
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !e.Valid || e.IsInNormalGravityMode() ? a.DeepCopy(t) : e.GravityQuat.RotateVector(t, a), a
     }
     static GetPitchInGravity(t)
     {
-
-        var a = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var a = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return (!a.Valid || a.IsInNormalGravityMode() ? t : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, a.GravityInverseQuat; this.cie); this.cie)).Pitch
     }
     static SetPitchInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Pitch = MathCommon_1.MathCommon.Clamp(a, -PITCH_LIMIT_VALUE, PITCH_LIMIT_VALUE)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, r.GravityInverseQuat; this.cie); this.cie.Pitch = MathCommon_1.MathCommon.Clamp(a, -PITCH_LIMIT_VALUE, PITCH_LIMIT_VALUE), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.cie, r.GravityQuat, e)), e
     }
     static AddPitchInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Pitch = MathCommon_1.MathCommon.Clamp(e.Pitch + a, -PITCH_LIMIT_VALUE, PITCH_LIMIT_VALUE)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, r.GravityInverseQuat; this.cie); this.cie.Pitch = MathCommon_1.MathCommon.Clamp(this.cie.Pitch + a, -PITCH_LIMIT_VALUE, PITCH_LIMIT_VALUE), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.cie, r.GravityQuat, e)), e
     }
     static GetYawInGravity(t)
     {
-
-        var a = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var a = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return (!a.Valid || a.IsInNormalGravityMode() ? t : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, a.GravityInverseQuat; this.cie); this.cie)).Yaw
     }
     static SetYawInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Yaw = MathUtils_1.MathUtils.WrapAngle(a)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, r.GravityInverseQuat; this.cie); this.cie.Yaw = MathUtils_1.MathUtils.WrapAngle(a), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.cie, r.GravityQuat, e)), e
     }
     static AddYawInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Yaw = MathUtils_1.MathUtils.WrapAngle(e.Yaw + a)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, r.GravityInverseQuat; this.cie); this.cie.Yaw = MathUtils_1.MathUtils.WrapAngle(this.cie.Yaw + a), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.cie, r.GravityQuat, e)), e
     }
     static GetRollInGravity(t)
     {
-
-        var a = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var a = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return (!a.Valid || a.IsInNormalGravityMode() ? t : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, a.GravityInverseQuat; this.cie); this.cie)).Roll
     }
     static SetRollInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Roll = MathUtils_1.MathUtils.WrapAngle(a)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, r.GravityInverseQuat; this.cie); this.cie.Roll = MathUtils_1.MathUtils.WrapAngle(a), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.cie, r.GravityQuat, e)), e
     }
     static AddRollInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Roll = MathUtils_1.MathUtils.WrapAngle(e.Roll + a)) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(t, r.GravityInverseQuat; this.cie); this.cie.Roll = MathUtils_1.MathUtils.WrapAngle(this.cie.Roll + a), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.cie, r.GravityQuat, e)), e
     }
     static SetXnInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.X = a) : (GravityUtils_1.GravityUtils.GetVectorInGravity(t, r.GravityInverseQuat, e); e.X = a, GravityUtils_1.GravityUtils.GetVectorInNormal(e, r.GravityQuat, e)), e
     }
     static SetYnInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Y = a) : (GravityUtils_1.GravityUtils.GetVectorInGravity(t, r.GravityInverseQuat, e); e.Y = a, GravityUtils_1.GravityUtils.GetVectorInNormal(e, r.GravityQuat, e)), e
     }
     static SetZnInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t); e.Z = a) : (GravityUtils_1.GravityUtils.GetVectorInGravity(t, r.GravityInverseQuat, e); e.Z = a, GravityUtils_1.GravityUtils.GetVectorInNormal(e, r.GravityQuat, e)), e
     }
     static GetZnInGravity(t)
     {
-
-        var a = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var a = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return (!a.Valid || a.IsInNormalGravityMode() ? t : CameraUtility.GetVectorInGravity(t; this.cz)).Z
     }
     static AddZnInGravity(t, a, e)
     {
-
-        var r = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent;
+        var r = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
         return !r.Valid || r.IsInNormalGravityMode() ? (e.DeepCopy(t), e.Z += a) : (e.DeepCopy(t), GravityUtils_1.GravityUtils.AddZnInGravity(r.GravityDirect, e, a)), e
     }
     static GetCameraMode(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return CameraUtility.CameraModeLockOn;
             case 2:
@@ -550,7 +481,6 @@ this.cie])
     }
     static GetValidPitchAngle(t, a)
     {
-
         return !MathUtils_1.MathUtils.IsNearlyZero(t, MathCommon_1.MathCommon.KindaSmallNumber) && MathUtils_1.MathUtils.IsNearlyZero(Math.abs(t) % MathCommon_1.MathCommon.RightAngle, MathCommon_1.MathCommon.KindaSmallNumber) ? 0 < t ? PITCH_LIMIT_VALUE : -PITCH_LIMIT_VALUE : a ? Math.max(t, -PITCH_LIMIT_VALUE) : Math.min(t, PITCH_LIMIT_VALUE)
     }
 }(exports.CameraUtility = CameraUtility).CameraPosition = new UE.FName("CameraPosition");

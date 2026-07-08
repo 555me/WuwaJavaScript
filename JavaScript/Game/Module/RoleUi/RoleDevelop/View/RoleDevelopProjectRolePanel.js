@@ -45,7 +45,7 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
             i = this.Data.GetId();
             ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i) && (e = this.Data.GetDevelopRoleData().IsRoleNeedBreakUp(), (t = new RoleViewViewModel_1.RoleViewViewModel(i, !UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor())).FadeInCurveId = "RoleFadeInCurve"; t.FadeOutCurveId = "RoleFadeOutCurve"; t.NeedShowOnViewPlayingStartSequence = !0; t.NeedHideOnViewPlayingCloseSequence = !0; t.RoleStatePlayContextOnShow = void 0; t.RoleStatePlayContextOnHide = void 0, e ? ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("RoleBreachView", t) : ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("RoleLevelUpView", t), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(i, 1, 1, 3))
         };
-        this.qGp = () => !1;
+        this.PVp = () => !1;
         this.Bqe = () =>
         {
             return new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem
@@ -67,7 +67,7 @@ this.U1d]]
     {
         this.Wvd = new SmallItemGrid_1.SmallItemGrid;
         this.Wvd.Initialize(this.GetItem(0).GetOwner());
-        this.Wvd.BindOnCanExecuteChange(this.qGp);
+        this.Wvd.BindOnCanExecuteChange(this.PVp);
         this.Wvd.SetExtendToggleEnable(!1);
         this.Wvd.SetToggleInteractive(!1)
     }
@@ -86,14 +86,14 @@ this.U1d]]
     }
     OnCommonItemCountAnyChange(e)
     {
-        this.FGp();
+        this.DVp();
         this.s4e.RefreshWithoutDataSync()
     }
     OnRefreshView(e)
     {
-        RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(this.Data.GetId()) ? this.GGp() : this.OGp()
+        RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(this.Data.GetId()) ? this.UVp() : this.AVp()
     }
-    GGp()
+    UVp()
     {
         var e = this.Data.GetId();
         t = this.Data.GetDevelopRoleData();
@@ -107,7 +107,7 @@ this.U1d]]
         t = (this.GetButton(6).RootUIComp.SetUIActive(0 < o.length), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel"; i.GetRoleTargetLevel()); i.GetRoleDevelopProjectViewItems());
         this.s4e.RefreshByData(t)
     }
-    OGp()
+    AVp()
     {
         const i = this.Data.GetId();
         var e = this.Data.GetProjectData();
@@ -141,7 +141,7 @@ this.U1d]]
             this.Wvd.Apply(_);
             e = t <= o;
             o = n.GetRoleIsMaxLevel();
-            e && o ? (r.SetUIActive(!1); s.SetUIActive(!1); a.SetUIActive(!1); h.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_Tips06")) : (r.SetUIActive(!0); h.SetUIActive(!1), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_Tips04") : LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_TargetLevel", t); this.FGp())
+            e && o ? (r.SetUIActive(!1); s.SetUIActive(!1); a.SetUIActive(!1); h.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_Tips06")) : (r.SetUIActive(!0); h.SetUIActive(!1), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_Tips04") : LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_TargetLevel", t); this.DVp())
         }
         else
         {
@@ -171,18 +171,18 @@ this.U1d]]
             }
         }
     }
-    FGp()
+    DVp()
     {
         var e = this.Data.GetId();
         t = this.Data.GetDevelopRoleData();
         i = this.Data.GetProjectData();
         t = t.IsRoleNeedBreakUp();
-        if (t && 4 === ModelManager_1.ModelManager.RoleModel.GetRoleBreachState(e)) return void this.NGp(!1, "RoleProject_Button02");
+        if (t && 4 === ModelManager_1.ModelManager.RoleModel.GetRoleBreachState(e)) return void this.xVp(!1, "RoleProject_Button02");
         t = i.GetRoleDevelopNeedItems();
         e = RoleDevelopUtil_1.RoleDevelopUtil.CheckIsAllNeedItemsEnoughOrCanBeFilled(t);
-        this.NGp(e, "RoleProject_Button01")
+        this.xVp(e, "RoleProject_Button01")
     }
-    NGp(e, t)
+    xVp(e, t)
     {
         this.vpm.SetUiActive(!e);
         this.ypm.SetUiActive(e), (e ? this.ypm : this.vpm).SetLocalTextNew(t)

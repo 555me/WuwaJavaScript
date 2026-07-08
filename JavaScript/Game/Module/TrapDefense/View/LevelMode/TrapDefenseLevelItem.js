@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseLevelItem = void 0;
@@ -14,10 +13,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 TrapDefenseLevelStarItem_1 = require("./TrapDefenseLevelStarItem");
 class TrapDefenseLevelItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.OnSelectLevelCallBack = void 0;
@@ -25,20 +22,17 @@ class TrapDefenseLevelItem extends GridProxyAbstract_1.GridProxyAbstract
         this.CreateItemStar = () => new TrapDefenseLevelStarItem_1.TrapDefenseLevelStarItem;
         this.OnClickToggleSelf = () =>
         {
-
             this.ScrollViewDelegate?.GetSelectedGridIndex() === this.GridIndex ? this.GetExtendToggle(0)?.SetToggleStateForce(1) : (ModelManager_1.ModelManager.GuideModel.FinishFocusGuideGroupOnView("TrapDefenseMainLevelView"); this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex; this.DisplayIndex, !1))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggleTextureTransition], [2, UE.UIArtText], [3, UE.UIText], [4, UE.UILayoutBase], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.OnClickToggleSelf]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(4);
         t = this.GetItem(5)?.GetOwner();
@@ -46,7 +40,6 @@ this.OnClickToggleSelf]]
     }
     async RefreshAsync(e)
     {
-
         this.ItemData = e;
         this.GetArtText(2)?.SetText(e.Position.toString());
         this.GetText(3)?.ShowTextNew(e.Config.Name);
@@ -55,7 +48,6 @@ this.OnClickToggleSelf]]
         for (const s of e.GetStarStateList())
             if (!s)
             {
-
                 t = !1;
                 break
             } this.GetItem(7)?.SetUIActive(t);
@@ -63,7 +55,6 @@ this.OnClickToggleSelf]]
     }
     UpdateLevelBg()
     {
-
         var e = this.ItemData.IsEndless;
         t = this.GetUiExtendToggleTextureTransition(1);
         t.RootUIComp.SetUIActive(!e), e || this.SetExtendToggleTextureTransitionByPath(this.ItemData.Config.LevelNameImage, t);
@@ -71,13 +62,11 @@ this.OnClickToggleSelf]]
     }
     OnSelected(e)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(1);
         this.OnSelectLevelCallBack?.(this)
     }
     OnDeselected(e)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(0)
     }
 }

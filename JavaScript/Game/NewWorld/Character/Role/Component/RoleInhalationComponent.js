@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, e, o)
 {
-
     var r;
     n = arguments.length;
     s = n < 3 ? i : null === o ? o = Object.getOwnPropertyDescriptor(i, e) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, e, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleInhalationComponent = void 0;
@@ -25,10 +23,8 @@ GlobalData_1 = require("../../../../GlobalData");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 let RoleInhalationComponent = class RoleInhalationComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Rne = void 0;
         this.Hte = void 0;
@@ -43,34 +39,29 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
     }
     OnActivate()
     {
-
         this.Hte = this.Entity.GetComponent(3);
         this.Rne = this.Disable("RoleInhalationComponent 默认关闭Tick")
     }
     OnTick(t)
     {
-
         ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.Xel, 15; this.DKo);
         for (const r of this.DKo)
         {
-
             var i;
             e = r.Entity;
-            e?.Valid && this.zel(e, !1) && ((i = e.GetComponent(295)).StartInhalation(this.Entity); this.Yel.add(i); i = e.GetComponent(0)) && GlobalData_1.GlobalData.BpEventManager.开始吸取污染物.Broadcast(i.GetPbDataId())
+            e?.Valid && this.zel(e, !1) && ((i = e.GetComponent(299)).StartInhalation(this.Entity); this.Yel.add(i); i = e.GetComponent(0)) && GlobalData_1.GlobalData.BpEventManager.开始吸取污染物.Broadcast(i.GetPbDataId())
         }
         for (const n of this.Yel)
         {
-
             var o;
             n?.Valid && n.Entity?.Valid ? !this.zel(n.Entity, !0) && (n.StopInhalation(); this.Yel.delete(n); o = n.Entity.GetComponent(0)) && GlobalData_1.GlobalData.BpEventManager.停止吸取污染物.Broadcast(o.GetPbDataId()) : this.Yel.delete(n)
         }
     }
     zel(t, i)
     {
-
-        var e = t.GetComponent(295);
-        o = t.GetComponent(217);
-        r = t.GetComponent(211);
+        var e = t.GetComponent(299);
+        o = t.GetComponent(219);
+        r = t.GetComponent(213);
         if (void 0 === e || void 0 === o || void 0 === r) return !1;
         if (r.HasTag(-991879492)) return !1;
         if (this.Yel.has(e) && !i) return !1;
@@ -81,11 +72,10 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         if (e.IsHaling && !i) return !1;
         if (-1 !== this.Wgl && !this.$el)
         {
-
-            CameraController_1.CameraController.CameraRotator.Vector(this.r7r);
+            CameraController_1.CameraController.MainModel.CameraRotator.Vector(this.r7r);
             this.r7r.Normalize();
             t = Vector_1.Vector.Create(0, 0, 0);
-            i = (o.Subtraction(CameraController_1.CameraController.CameraLocation, t), t.Normalize(), MathUtils_1.MathUtils.DotProduct(t; this.r7r));
+            i = (o.Subtraction(CameraController_1.CameraController.MainModel.CameraLocation, t), t.Normalize(), MathUtils_1.MathUtils.DotProduct(t; this.r7r));
             if (i < Math.cos(this.Wgl * Math.PI / 180)) return !1
         }
         if (this.jgl && 0 < this.jgl.length)
@@ -95,16 +85,13 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
     }
     StartInhalation(t, i, e, o, r)
     {
-
         if (void 0 !== this.Rne && (this.Enable(this.Rne, "RoleInhalationComponent 开始吸取"); this.Rne = void 0; this.Kel = t; this.Xel = i; this.$el = e; this.Wgl = o; this.jgl = [], void 0 !== r))
             for (const n of r) this.jgl.push(n.TagId)
     }
     StopInhalation()
     {
-
         if (void 0 === this.Rne)
         {
-
             this.Wgl = -1;
             this.Rne = this.Disable("RoleInhalationComponent 停止吸取");
             for (const t of this.Yel) t.StopInhalation();
@@ -112,6 +99,6 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         }
     }
 };
-RoleInhalationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(297)], RoleInhalationComponent);
+RoleInhalationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(301)], RoleInhalationComponent);
 exports.RoleInhalationComponent = RoleInhalationComponent;
 //# sourceMappingURL=RoleInhalationComponent.js.map

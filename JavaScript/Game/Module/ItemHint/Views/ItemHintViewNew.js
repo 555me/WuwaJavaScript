@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemHintViewNew = exports.ItemHintViewNewData = void 0;
@@ -15,10 +14,8 @@ ItemPriorHintItem_1 = require("./ItemPriorHintItem");
 ListSliderControl_1 = require("./ListSliderControl");
 class ItemHintViewNewData extends UiViewData_1.UiViewData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TitleTextId = void 0;
         this.CheckNext = void 0;
@@ -40,29 +37,24 @@ class ItemHintViewNewData extends UiViewData_1.UiViewData
 exports.ItemHintViewNewData = ItemHintViewNewData;
 class ItemHintViewNew extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.e0i = void 0;
         this.t0i = void 0;
         this.Pe = void 0;
         this.Qld = () =>
         {
-
             var i = new ItemHintItem_1.ItemHintItem;
             return i.SetShiftData(this.jld), i
         };
         this.Kld = () =>
         {
-
             var i = new ItemPriorHintItem_1.ItemPriorHintItem;
             return i.SetShiftData(this.Xld), i
         };
         this.HDe = () =>
         {
-
             this.t0i && !this.t0i?.IsFinish || this.e0i && !this.e0i?.IsFinish || this.CloseMe()
         };
         this.r0i = () => this.Pe?.CheckNext?.() ?? !1;
@@ -72,28 +64,23 @@ class ItemHintViewNew extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIItem], [0, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]]
     }
     OnBeforeCreate()
     {
-
         super.OnBeforeCreate();
         this.Pe = this.OpenParam
     }
     OnBeforeDestroy()
     {
-
         this.e0i && (this.e0i.DestroyMe(); this.e0i = void 0);
         this.t0i && (this.t0i.DestroyMe(); this.t0i = void 0)
     }
     OnStart()
     {
-
         var i, t;
         this.r0i() || this.n0i() ? ((i = this.GetItem(2))?.SetUIActive(void 0 !== this.Pe?.TitleTextId), i?.IsUIActiveSelf() && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3); this.Pe.TitleTextId); i = this.GetItem(1); t = this.GetItem(0); i.SetUIActive(!1); t.SetUIActive(!1); this.r0i() && (this.e0i = new ListSliderControl_1.ListSliderControl(
         {
-
             CreateProxyFunction: this.Qld,
             ParentUi: i.GetParentAsUIItem(),
             CheckNext: this.r0i,
@@ -106,7 +93,6 @@ class ItemHintViewNew extends UiTickViewBase_1.UiTickViewBase
             FinishCallback: this.HDe
         }); this.e0i.DisEnableParentLayout()); this.n0i() && (this.t0i = new ListSliderControl_1.ListSliderControl(
         {
-
             CreateProxyFunction: this.Kld,
             ParentUi: t.GetParentAsUIItem(),
             CheckNext: this.n0i,
@@ -121,7 +107,6 @@ class ItemHintViewNew extends UiTickViewBase_1.UiTickViewBase
     }
     OnTick(i)
     {
-
         this.t0i && this.t0i.Tick(i);
         this.e0i && this.e0i.Tick(i)
     }

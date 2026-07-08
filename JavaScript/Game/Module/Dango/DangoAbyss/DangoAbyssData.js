@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssRankRoleData = exports.AbyssDangoOwnerData = exports.AbyssChallengePassRoleInfo = exports.AbyssChallengePassPlayerInfo = exports.AbyssChallengeInfo = exports.AbyssRankChallengeInfo = exports.AbyssFormationRoleSelectDetailInfo = exports.AbyssFormationRoleSelectInfo = exports.AbyssFormationInfo = exports.AbyssChallengeRoleHonor = exports.AbyssChallengeResultRoleInfo = exports.AbyssChallengeResultPlayerInfo = exports.AbyssChallengeResultData = exports.DangoAbyssInsSelectViewData = void 0;
@@ -14,10 +13,8 @@ OTHER_RANKBG = "T_AnniversaryCelebrationRankBgOther";
 MAX_COUNT = 3;
 class DangoAbyssInsSelectViewData
 {
-
     constructor()
     {
-
         this.AbyssDataList = [];
         this.ActivityData = void 0;
         this.FromSettlement = !1
@@ -26,10 +23,8 @@ class DangoAbyssInsSelectViewData
 exports.DangoAbyssInsSelectViewData = DangoAbyssInsSelectViewData;
 class AbyssChallengeResultData
 {
-
     constructor()
     {
-
         this.f$a = 0;
         this.Kvc = 0;
         this.Xvc = !1;
@@ -37,35 +32,28 @@ class AbyssChallengeResultData
     }
     GetPassTime()
     {
-
         return this.f$a
     }
     GetMinPassTime()
     {
-
         return this.Kvc
     }
     GetIfSuccess()
     {
-
         return this.Xvc
     }
     GetPlayerInfoList()
     {
-
         return this.Yvc
     }
     GetPlayerInfoByPlayerId(s)
     {
-
         return this.Yvc.find(t => t.GetPlayerId() === s)
     }
     Phrase(s)
     {
-
         if (s)
         {
-
             this.f$a = s.Qxs;
             this.Kvc = s.JM_;
             this.Xvc = s.KRs;
@@ -73,7 +61,6 @@ class AbyssChallengeResultData
             var e = s.TRs.length;
             for (let t = 0; t < e; t++)
             {
-
                 var i = new AbyssChallengeResultPlayerInfo;
                 i.Phrase(s.TRs[t]);
                 this.Yvc.push(i)
@@ -84,44 +71,36 @@ class AbyssChallengeResultData
 exports.AbyssChallengeResultData = AbyssChallengeResultData;
 class AbyssChallengeResultPlayerInfo
 {
-
     constructor()
     {
-
         this.j8 = 0;
         this.zvc = 0;
         this.TSn = []
     }
     GetPlayerId()
     {
-
         return this.j8
     }
     GetLikeCount()
     {
-
         return this.zvc
     }
     GetRoleInfo()
     {
-
         return this.TSn
     }
     SetLikeCount(t)
     {
-
         this.zvc = t
     }
     Phrase(s)
     {
-
         this.j8 = s.W5n;
         this.zvc = s.V0c;
         this.TSn = [];
         var e = s.dUs.length;
         for (let t = 0; t < e; t++)
         {
-
             var i = new AbyssChallengeResultRoleInfo;
             i.Phrase(s.dUs[t]);
             this.TSn.push(i)
@@ -131,10 +110,8 @@ class AbyssChallengeResultPlayerInfo
 exports.AbyssChallengeResultPlayerInfo = AbyssChallengeResultPlayerInfo;
 class AbyssChallengeResultRoleInfo
 {
-
     constructor()
     {
-
         this.Jvc = 0;
         this.Zvc = 0;
         this.eyc = 0;
@@ -143,32 +120,26 @@ class AbyssChallengeResultRoleInfo
     }
     GetRoleSkinId()
     {
-
         return this.Jvc
     }
     GetRoleLevel()
     {
-
         return this.Zvc
     }
     GetDangoId()
     {
-
         return this.eyc
     }
     GetMainHonor()
     {
-
         return this.tyc
     }
     GetSubHonor()
     {
-
         return this.iyc
     }
     Phrase(s)
     {
-
         this.Jvc = s.eI_;
         this.Zvc = s.Ebs;
         this.eyc = s.Q0c;
@@ -178,7 +149,6 @@ class AbyssChallengeResultRoleInfo
         var e = s.X0c.length;
         for (let t = 0; t < e; t++)
         {
-
             var i = new AbyssChallengeRoleHonor;
             i.Phrase(s.X0c[t]);
             this.iyc.push(i)
@@ -188,46 +158,37 @@ class AbyssChallengeResultRoleInfo
 exports.AbyssChallengeResultRoleInfo = AbyssChallengeResultRoleInfo;
 class AbyssChallengeRoleHonor
 {
-
     constructor()
     {
-
         this.E9 = 0;
         this.Xe = 0
     }
     GetType()
     {
-
         return this.E9
     }
     GetValue()
     {
-
         return this.Xe
     }
     Phrase(t)
     {
-
         t && (this.E9 = t.h5n; this.Xe = t.e5n)
     }
 }
 exports.AbyssChallengeRoleHonor = AbyssChallengeRoleHonor;
 class AbyssFormationInfo
 {
-
     constructor()
     {
-
         this.ryc = []
     }
     Phrase(s)
     {
-
         this.ryc = [];
         var e = s.TRs.length;
         for (let t = 0; t < e; t++)
         {
-
             var i = new AbyssFormationRoleSelectInfo;
             i.Phrase(s.TRs[t]);
             this.ryc.push(i)
@@ -237,32 +198,26 @@ class AbyssFormationInfo
 exports.AbyssFormationInfo = AbyssFormationInfo;
 class AbyssFormationRoleSelectInfo
 {
-
     constructor()
     {
-
         this.j8 = 0;
         this.oyc = []
     }
     GetPlayerId()
     {
-
         return this.j8
     }
     GetRoleSelectDetailInfoList()
     {
-
         return this.oyc
     }
     Phrase(s)
     {
-
         this.j8 = s.W5n;
         this.oyc = [];
         var e = s.dUs.length;
         for (let t = 0; t < e; t++)
         {
-
             var i = new AbyssFormationRoleSelectDetailInfo;
             i.Phrase(s.dUs[t]);
             this.oyc.push(i)
@@ -272,32 +227,26 @@ class AbyssFormationRoleSelectInfo
 exports.AbyssFormationRoleSelectInfo = AbyssFormationRoleSelectInfo;
 class AbyssFormationRoleSelectDetailInfo
 {
-
     constructor()
     {
-
         this.dFe = 0;
         this.eyc = 0;
         this.nyc = []
     }
     GetRoleId()
     {
-
         return this.dFe
     }
     GetDangoId()
     {
-
         return this.eyc
     }
     GetPluginItemList()
     {
-
         return this.nyc
     }
     Phrase(t)
     {
-
         this.dFe = t.Q6n;
         this.eyc = t.Q0c;
         this.nyc = t.ipc
@@ -306,10 +255,8 @@ class AbyssFormationRoleSelectDetailInfo
 exports.AbyssFormationRoleSelectDetailInfo = AbyssFormationRoleSelectDetailInfo;
 class AbyssRankChallengeInfo
 {
-
     constructor()
     {
-
         this.yt1 = new Map;
         this.Vnc = new Map;
         this.Hnc = new Map;
@@ -325,7 +272,6 @@ class AbyssRankChallengeInfo
     }
     SetIsOpenAnonymousName(t, s)
     {
-
         this.yt1.set(t, s);
         var e = this.Vnc.get(t);
         if (e)
@@ -336,15 +282,12 @@ class AbyssRankChallengeInfo
     }
     OnSelfRankInfoUpdate(s)
     {
-
         if (this.clc(this.Fnc); this.clc(this.Vnc), 0 !== s.mnc.length)
         {
-
             this.ayc = [];
             var e = s.mnc.length;
             for (let t = 0; t < e; t++)
             {
-
                 var i = new AbyssChallengeInfo;
                 i.Phrase(s.mnc[t]);
                 this.ayc.push(i);
@@ -352,7 +295,6 @@ class AbyssRankChallengeInfo
             }
             this.ayc.forEach(t =>
             {
-
                 var s = t.GetChallengeId();
                 t = t.GetShowName();
                 this.yt1.set(s, t)
@@ -361,21 +303,17 @@ class AbyssRankChallengeInfo
     }
     GetAnonymousNameMode(t)
     {
-
         return this.yt1.get(t) ?? !0
     }
     clc(t)
     {
-
         for (const e of t.values())
             for (const i of e)
                 if (i.IsSelf)
                 {
-
                     var s = e.indexOf(i);
                     if (0 <= s)
                     {
-
                         e.splice(s, 1);
                         break
                     }
@@ -383,14 +321,12 @@ class AbyssRankChallengeInfo
     }
     OnChallengeRankInfoUpdate(s)
     {
-
         this.Fnc.clear();
         this.Vnc.clear();
         this.syc = [];
         var e = s.dnc.length;
         for (let t = 0; t < e; t++)
         {
-
             var i = new AbyssChallengeInfo;
             i.Phrase(s.dnc[t]);
             this.syc.push(i), (i.GetIsSingle() ? this.Znc(i.GetChallengeId()) : this.esc(i.GetChallengeId())).push(i)
@@ -399,7 +335,6 @@ class AbyssRankChallengeInfo
         var r = s.mnc.length;
         for (let t = 0; t < r; t++)
         {
-
             var h = new AbyssChallengeInfo;
             h.Phrase(s.mnc[t]);
             this.ayc.push(h);
@@ -408,7 +343,6 @@ class AbyssRankChallengeInfo
     }
     RefreshAllPassDataRank(t)
     {
-
         this.Xnc(t; this.Znc(t); this.Nnc);
         this.Xnc(t; this.esc(t); this.jnc);
         this.Ync(t);
@@ -416,7 +350,6 @@ class AbyssRankChallengeInfo
     }
     Ync(t)
     {
-
         let s = this.Hnc.get(t);
         e = (s = s || this.llc(t); this.Wnc = s; this.Wnc.IsInRank = this.Nnc.includes(s); this.$nc.get(t));
         e = e || this._lc(t);
@@ -425,19 +358,16 @@ class AbyssRankChallengeInfo
     }
     llc(t)
     {
-
         var s = new AbyssChallengeInfo;
         return this.znc(s, t), s
     }
     _lc(t)
     {
-
         var s = new AbyssChallengeInfo;
         return this.Jnc(s, t), s
     }
     Xnc(t, s, e)
     {
-
         var i = this.alc;
         e.length = 0, s.sort(i);
         let r = 0;
@@ -445,7 +375,6 @@ class AbyssRankChallengeInfo
         a = 0;
         for (let t = 0; t < s.length; t++)
         {
-
             var n, o;
             l = s[t];
             (0 === t || (n = l.GetPassTime() !== h; o = l.GetProgress() !== a, n) || o) && (r++; h = l.GetPassTime(); a = l.GetProgress());
@@ -454,7 +383,6 @@ class AbyssRankChallengeInfo
     }
     RefreshSelfRankItemDataName(t)
     {
-
         var s;
         e = this.Fnc.get(t);
         if (e)
@@ -466,41 +394,34 @@ class AbyssRankChallengeInfo
     }
     GetRankDataListByOnlineType(t)
     {
-
         return t ? this.jnc : this.Nnc
     }
     GetSelfRankDataByTabType(t)
     {
-
         return t ? this.Qnc : this.Wnc
     }
     Znc(t)
     {
-
         let s = this.Fnc.get(t);
         return s || (s = []; this.Fnc.set(t, s)), s
     }
     znc(t, s)
     {
-
         t.IsSelf = !0;
         this.Hnc.set(s, t)
     }
     esc(t)
     {
-
         let s = this.Vnc.get(t);
         return s || (s = []; this.Vnc.set(t, s)), s
     }
     Jnc(t, s)
     {
-
         t.IsSelf = !0;
         this.$nc.set(s, t)
     }
     IsOwnSingleBestScore(t)
     {
-
         var s = this.Wnc.IsEmpty;
         e = this.Qnc.IsEmpty;
         return !(s !== e || !s) || (s !== e ? e : this.Wnc.GetPassTime() <= this.Qnc.GetPassTime())
@@ -509,10 +430,8 @@ class AbyssRankChallengeInfo
 exports.AbyssRankChallengeInfo = AbyssRankChallengeInfo;
 class AbyssChallengeInfo
 {
-
     constructor()
     {
-
         this.IsSelf = !1;
         this.IsSelfInData = !1;
         this.IsInRank = !0;
@@ -529,23 +448,18 @@ class AbyssChallengeInfo
     }
     RefreshPlayerName(t)
     {
-
         var s = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         this.vsc.has(s) && (t = t ? ModelManager_1.ModelManager.PlayerInfoModel.GetAccountName() : ""; this.vsc.set(s, t))
     }
     GetDangoAbyssRankRoleData()
     {
-
         if (0 === this.iUc.length)
             if (this.GetIsSingle())
             {
-
                 if (0 < this.Yvc.length)
                 {
-
                     for (const r of this.Yvc[0].GetPassRoleInfoList())
                     {
-
                         var t = new DangoAbyssRankRoleData;
                         t.RoleSkinId = r.GetRoleSkinId();
                         t.RoleLevel = r.GetRoleLevel();
@@ -557,7 +471,6 @@ class AbyssChallengeInfo
                     }
                     for (let t = this.iUc.length; t < MAX_COUNT; t++)
                     {
-
                         var s = new DangoAbyssRankRoleData;
                         this.iUc.push(s)
                     }
@@ -565,11 +478,9 @@ class AbyssChallengeInfo
             }
         else
         {
-
             for (let t = 0; s = this.Yvc.length; t < s; t++)
                 for (const h of this.Yvc[t].GetPassRoleInfoList())
                 {
-
                     var e = new DangoAbyssRankRoleData;
                     e.RoleSkinId = h.GetRoleSkinId();
                     e.RoleLevel = h.GetRoleLevel();
@@ -582,7 +493,6 @@ class AbyssChallengeInfo
                 }
             for (let t = this.iUc.length; t < MAX_COUNT; t++)
             {
-
                 var i = new DangoAbyssRankRoleData;
                 this.iUc.push(i)
             }
@@ -591,52 +501,42 @@ class AbyssChallengeInfo
     }
     get IsEmpty()
     {
-
         return 0 === this.Yvc.length
     }
     GetPlayerInfoList()
     {
-
         return this.Yvc
     }
     GetPassTime()
     {
-
         return this.f$a
     }
     GetProgress()
     {
-
         return this.NG1
     }
     GetChallengeId()
     {
-
         return this.hyc
     }
     GetIsSingle()
     {
-
         return this.lyc
     }
     GetShowName()
     {
-
         return this._yc
     }
     GetOwnerId()
     {
-
         return this.fye
     }
     SetNameMode(t)
     {
-
         this._yc = t
     }
     Phrase(s)
     {
-
         this.Yvc = [];
         this.iUc = [];
         var e = s.TRs.length;
@@ -644,7 +544,6 @@ class AbyssChallengeInfo
         this.vsc.clear();
         for (let t = 0; t < e; t++)
         {
-
             var r = new AbyssChallengePassPlayerInfo;
             r.Phrase(s.TRs[t]);
             this.Yvc.push(r);
@@ -660,66 +559,54 @@ class AbyssChallengeInfo
     }
     get RankBg()
     {
-
         return this.IsFirst ? FIRST_RANKBG : this.IsSecond ? SECOND_RANKBG : this.IsThird ? THIRD_RANKBG : OTHER_RANKBG
     }
     get IsFirst()
     {
-
         return 1 === this.Rank && this.IsInRank
     }
     get IsSecond()
     {
-
         return 2 === this.Rank && this.IsInRank
     }
     get IsThird()
     {
-
         return 3 === this.Rank && this.IsInRank
     }
     GetPlayerNameMap()
     {
-
         return this.vsc
     }
 }
 exports.AbyssChallengeInfo = AbyssChallengeInfo;
 class AbyssChallengePassPlayerInfo
 {
-
     constructor()
     {
-
         this.he = "";
         this.j8 = 0;
         this.cyc = []
     }
     GetName()
     {
-
         return this.he
     }
     GetPlayerId()
     {
-
         return this.j8
     }
     GetPassRoleInfoList()
     {
-
         return this.cyc
     }
     Phrase(s)
     {
-
         this.he = s.H8n;
         this.j8 = s.W5n;
         this.cyc = [];
         var e = s.dUs.length;
         for (let t = 0; t < e; t++)
         {
-
             var i = new AbyssChallengePassRoleInfo;
             i.Phrase(s.dUs[t]);
             this.cyc.push(i)
@@ -729,10 +616,8 @@ class AbyssChallengePassPlayerInfo
 exports.AbyssChallengePassPlayerInfo = AbyssChallengePassPlayerInfo;
 class AbyssChallengePassRoleInfo
 {
-
     constructor()
     {
-
         this.Jvc = 0;
         this.Zvc = 0;
         this.eyc = 0;
@@ -740,27 +625,22 @@ class AbyssChallengePassRoleInfo
     }
     GetRoleSkinId()
     {
-
         return this.Jvc
     }
     GetRoleLevel()
     {
-
         return this.Zvc
     }
     GetDangoId()
     {
-
         return this.eyc
     }
     GetEquipmentList()
     {
-
         return this.DR1
     }
     Phrase(t)
     {
-
         this.Jvc = t.eI_;
         this.Zvc = t.Ebs;
         this.eyc = t.Q0c;
@@ -770,10 +650,8 @@ class AbyssChallengePassRoleInfo
 exports.AbyssChallengePassRoleInfo = AbyssChallengePassRoleInfo;
 class AbyssDangoOwnerData
 {
-
     constructor()
     {
-
         this.PlayerId = 0;
         this.RoleCfgId = 0;
         this.DangoId = 0;
@@ -784,10 +662,8 @@ class AbyssDangoOwnerData
 exports.AbyssDangoOwnerData = AbyssDangoOwnerData;
 class DangoAbyssRankRoleData
 {
-
     constructor()
     {
-
         this.IsEmpty = !0;
         this.RoleSkinId = 0;
         this.RoleLevel = 0;
@@ -798,7 +674,6 @@ class DangoAbyssRankRoleData
     }
     GetEquipPluginMap()
     {
-
         var s = new Map;
         for (let t = 0; t < DangoAbyssDefine_1.SLOT_COUNT; t++) s.set(t, 0);
         for (let t = 0; t < this.DangoEquipIds.length; t++) s.set(t; this.DangoEquipIds[t]);

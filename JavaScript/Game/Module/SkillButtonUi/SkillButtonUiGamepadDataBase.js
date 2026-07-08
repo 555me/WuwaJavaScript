@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkillButtonUiGamepadDataBase = void 0;
 const GamepadSwitchInteractData_1 = require("./GamepadSwitchInteractData");
 class SkillButtonUiGamepadDataBase
 {
-
     constructor()
     {
-
         this.GamepadDataType = 0;
         this.ButtonKeyList = [];
         this.NoneIcon = "";
@@ -37,53 +34,44 @@ class SkillButtonUiGamepadDataBase
     {}
     GetAllActionNameList()
     {
-
         return []
     }
     GetAllAxisNameList()
     {
-
         return []
     }
     RefreshBaseConfigByUserSetting()
     {}
     RefreshSwitchInteractOpen(t = !1)
     {
-
         this.SwitchInteractData.RefreshSwitchInteractOpen(t)
     }
     RefreshButtonData()
     {
-
         return !1
     }
     GetButtonTypeByActionName(t)
     {
-
         return 0
     }
     GetButtonTypeByAxisName(t, e)
     {
-
         return 0
     }
     IsAim()
     {
-
         return !1
     }
     SetIsPressCombineButton(t)
     {}
     GetIsPressCombineButton()
     {
-
         return !1
     }
     RefreshSkillButtonData(t)
     {}
     RefreshAimState()
     {
-
         return !1
     }
     RefreshInteractBehaviorData()
@@ -102,7 +90,6 @@ class SkillButtonUiGamepadDataBase
     {}
     GetInputAxis(t)
     {
-
         return 0
     }
     ClearInputAxis()

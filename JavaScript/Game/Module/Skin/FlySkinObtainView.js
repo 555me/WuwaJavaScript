@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlySkinObtainView = exports.FlySkinObtainViewData = void 0;
@@ -16,10 +15,8 @@ GenericLayout_1 = require("../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../Util/LguiUtil");
 class FlySkinObtainViewData
 {
-
     constructor()
     {
-
         this.ObtainFlySkinData = void 0;
         this.OtherRewardData = void 0
     }
@@ -27,35 +24,28 @@ class FlySkinObtainViewData
 exports.FlySkinObtainViewData = FlySkinObtainViewData;
 class FlySkinObtainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.T31 = void 0;
         this.Hyl = void 0;
         this.s4e = void 0;
         this.W2e = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.Awe = () =>
         {
-
             this.CloseMe()
         };
         this.L3e = () =>
         {
-
             BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "OpenRoleSkinView");
             this.CloseMe(() =>
             {
-
                 var e = ModelManager_1.ModelManager.RoleModel.GetRoleSystemRoleList()[0];
                 ControllerHolder_1.ControllerHolder.SkinController.SkipToSkinView(e, "FlySkinTabView", !0, -1, () =>
                 {
-
                     BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "OpenRoleSkinView")
                 }; this.T31?.GetItemId())
             })
@@ -63,7 +53,6 @@ class FlySkinObtainView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.SpineSkeletonAnimationComponent], [2, UE.UIText], [3, UE.UIText], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UITexture], [9, UE.UITexture], [10, UE.UITexture], [11, UE.UIItem], [12, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.Awe], [6;
@@ -71,16 +60,13 @@ this.L3e]]
     }
     OnStart()
     {
-
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.W2e);
         var e = this.OpenParam;
         for (const s of e.ObtainFlySkinData)
         {
-
             var i = ModelManager_1.ModelManager.FlySkinModel.GetFlySkinData(s.ConfigId);
             if (1 === i?.GetFlySkinConfig().SkinType)
             {
-
                 this.T31 = i;
                 break
             }
@@ -88,13 +74,10 @@ this.L3e]]
         e = e.OtherRewardData;
         if (e)
         {
-
             this.Hyl = [];
             for (const o of e)
             {
-
                 var t = {
-
                     IncId: 0,
                     ItemId: o.ConfigId
                 };
@@ -108,13 +91,11 @@ e = 5 === r ? o.Count : e];
     }
     OnBeforeShow()
     {
-
         var e;
         this.T31 && (this.GetSpine(1).SetActive(!1); this.GetButton(7)?.RootUIComp.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2); this.T31.GetTitleName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3); this.T31.GetSubTitle()); this.SetTextureByPath(this.T31.GetTextureInSkinObtainView(); this.GetTexture(10)); e = this.T31.GetObtainFrameColor1(); this.GetTexture(8).SetColor(UE.Color.FromHex(e)); e = this.T31.GetObtainFrameColor2(); this.GetTexture(9).SetColor(UE.Color.FromHex(e)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "ObtainFlySkin"); this.v4e())
     }
     v4e()
     {
-
         var e;
         this.Hyl ? (e = this.Hyl; this.GetItem(11)?.SetUIActive(0 !== e.length); this.s4e?.RefreshByData(e)) : this.GetItem(11)?.SetUIActive(!1)
     }

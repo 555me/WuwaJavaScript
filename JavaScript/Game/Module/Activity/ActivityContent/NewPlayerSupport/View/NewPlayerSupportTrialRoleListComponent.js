@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NewPlayerSupportTrialRoleListComponent = void 0;
@@ -13,10 +12,8 @@ ActivityNewPlayerSupportDefine_1 = require("../ActivityNewPlayerSupportDefine");
 NewPlayerSupportTrialRoleListItem_1 = require("./NewPlayerSupportTrialRoleListItem");
 class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.qKs = [];
         this.LOf = void 0;
@@ -25,7 +22,6 @@ class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase
         this.yil = void 0;
         this.wOf = (e, t) =>
         {
-
             this.LOf && this.LOf.SetSelected(!1);
             e.SetSelected(!0);
             this.LOf = e;
@@ -36,22 +32,18 @@ class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.yil.GetTrialRoleList() ?? [];
         let t = 0;
         var i = [];
         for (const o of [0, 1, 2, 3, 4, 5, 6, 7, 8])
         {
-
             var s = this.GetItem(o);
             if (s)
             {
-
                 var r = e[t];
                 if (!r) break;
                 i.push(this.uyi(s, r)), t++
@@ -61,7 +53,6 @@ class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase
     }
     async uyi(e, t)
     {
-
         t = new NewPlayerSupportTrialRoleListItem_1.NewPlayerSupportTrialRoleListItem(t);
         t.SetSelectCallback(this.wOf);
         t.SetCanSelectCallback(this.nCg);
@@ -69,7 +60,6 @@ class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase
     }
     RefreshDefaultSelected(e = void 0)
     {
-
         var t = this.yil.CurUseTrialRoleGroupData();
         const i = e ?? t?.TrialRoleGroupId;
         e = this.yil.GetTrialRoleList() ?? [];
@@ -78,12 +68,10 @@ class NewPlayerSupportTrialRoleListComponent extends UiPanelBase_1.UiPanelBase
     }
     SetSelectRoleItemCallback(e)
     {
-
         this._Nf = e
     }
     SetCanSelectRoleItemCallback(e)
     {
-
         this.oCg = e
     }
 }

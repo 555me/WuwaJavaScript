@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LogUploadView = void 0;
@@ -25,10 +24,8 @@ ButtonItem_1 = require("../../Common/Button/ButtonItem");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class LogUploadView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cBi = !1;
         this.mBi = 0;
@@ -42,26 +39,21 @@ class LogUploadView extends UiViewBase_1.UiViewBase
         this.vBi = 1;
         this.RefreshRedDot = () =>
         {
-
             var t = ControllerHolder_1.ControllerHolder.KuroSdkController.GetCustomerServiceRedPointState();
             this.fBi?.SetRedDotVisible(t)
         };
         this.MBi = t =>
         {
-
             this.cBi = 1 === t
         };
         this.EBi = () =>
         {
-
             2 === this.vBi && LogController_1.LogController.RequestOutputDebugInfo(), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenCustomerService(this.vBi)
         };
         this.Mke = () =>
         {
-
             switch (this.SBi)
             {
-
                 case 0:
                     if (!this.cBi) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("LogUploadConfirmTip");
                     if (!this.yBi()) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("LogUploadLimited");
@@ -81,36 +73,30 @@ class LogUploadView extends UiViewBase_1.UiViewBase
         };
         this.m2e = () =>
         {
-
             1 === this.SBi && !this.TBi() || this.CloseMe()
         };
         this.UploadEventCallBack = (t, e) =>
         {
-
             var i;
             1 === this.SBi && (this.pBi = t; 5 === this.pBi || 4 === this.pBi ? this.LBi() : this.dBi === e || 1 !== this.pBi && 2 !== this.pBi || (t = Math.round(e * MathCommon_1.MathCommon.ProgressTotalValue).toString() + "%"; i = 1 === this.pBi ? "Text_LogCompressing_Text" : "Text_LogUploading_Text", LguiUtil_1.LguiUtil.SetLocalTextNew(this.CBi, i, t); this.gBi.SetFillAmount(e); this.dBi = e))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UIExtendToggle]];
         this.BtnBindInfo = [[6;
 this.MBi]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkCustomerRedPointRefresh; this.RefreshRedDot)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkCustomerRedPointRefresh; this.RefreshRedDot)
     }
     OnStart()
     {
-
         this.OpenParam && (this.vBi = this.OpenParam);
         this.CBi = this.GetText(0);
         this.gBi = this.GetSprite(2);
@@ -124,13 +110,11 @@ this.MBi]]
         this.SBi = 0;
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(() =>
         {
-
             this.m2e()
         })
     }
     OnBeforeDestroy()
     {
-
         this.DBi();
         this.CBi = void 0;
         this.gBi = void 0;
@@ -138,25 +122,21 @@ this.MBi]]
     }
     RBi(t)
     {
-
         t && ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowCustomerService() ? this.fBi.SetActive(!0) : this.fBi.SetActive(!1)
     }
     DBi()
     {
-
         UE.KuroTencentCOSLibrary.ClearAllProgressCallback();
         this.UploadDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.UploadEventCallBack); this.UploadDelegate = void 0)
     }
     set SBi(t)
     {
-
         this.mBi = t;
         var e = this.GetExtendToggle(6);
         i = this.GetItem(1);
         o = this.GetSprite(5);
         switch (this.mBi)
         {
-
             case 0:
                 this.RBi(!0);
                 this.ZAt.SetShowText("Text_LogUpload_Text");
@@ -194,12 +174,10 @@ this.MBi]]
     }
     get SBi()
     {
-
         return this.mBi
     }
     yBi()
     {
-
         var t = CommonParamById_1.configCommonParamById.GetIntConfig("LogUploadTimeInterval");
         e = TimeUtil_1.TimeUtil.GetServerTime();
         let i = void 0;
@@ -207,7 +185,6 @@ this.MBi]]
     }
     IBi()
     {
-
         this.dBi = 0;
         this.gBi.SetFillAmount(0);
         this.DBi();
@@ -216,12 +193,10 @@ this.MBi]]
     }
     TBi()
     {
-
         return 1 === this.pBi ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("LogUploadCompressingTip"), !1) : !!UE.KuroTencentCOSLibrary.IsSending() && (UE.KuroTencentCOSLibrary.InterruptSending(), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("LogUploadCancelTip"), !0)
     }
     LBi()
     {
-
         this.DBi();
         var t = 5 === this.pBi;
         e = (this.SBi = t ? 2 : 3, TimeUtil_1.TimeUtil.GetServerTime());

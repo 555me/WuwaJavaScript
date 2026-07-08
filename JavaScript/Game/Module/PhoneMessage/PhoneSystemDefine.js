@@ -1,10 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
-exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.DEFAULT_CHAT_BG_ID = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = exports.ALPHA_ENABLE = exports.ALPHA_DISABLE = void 0;
+exports.GROUP_CHAT_FILTER_ID = exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.DEFAULT_CHAT_BG_ID = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = exports.ALPHA_ENABLE = exports.ALPHA_DISABLE = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 exports.ALPHA_DISABLE = 1;
@@ -13,16 +12,15 @@ exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = .25;
 exports.DEFAULT_CHAT_BG_ID = 80820001;
 class PhoneMsgChatData
 {
-
     constructor(t)
     {
-
         this.ChatContentType = 2;
         this.ContentType = 0;
         this.SpeakerIcon = 0;
         this.SpeakerHeadIconPath = "";
         this.SpeakerName = "";
         this.ChatDialogId = 0;
+        this.TalkItem = void 0;
         this.ContentStr = "";
         this.ContentNum = 0;
         this.IsSendError = !1;
@@ -31,30 +29,33 @@ class PhoneMsgChatData
         this.BirthdayCardItemId = 0;
         this.DropId = 0;
         this.IsGroupChat = !1;
-        this.TalkItem = void 0;
+        this.VoiceEventHash = 0;
+        this.VoiceDuration = 0;
+        this.PushCondition = void 0;
+        this.IsAutoPlay = !1;
         this.ScrollWaitTime = 0;
         this.ScrollWaitTimeType = 0;
         this.ShortMessageId = 0;
-        this.ChatParnetId = 0;
+        this.ChatPartnerId = 0;
         this.UnLockTime = 0;
         this.ChatContentType = t
     }
+    get IsVoicePlayed()
+    {
+        return 10 === this.ContentType && 0 !== this.VoiceEventHash && ModelManager_1.ModelManager.PhoneMsgModel.TryGetVoiceRedDot(this.VoiceEventHash)
+    }
     SetScrollWaitTime(t)
     {
-
         if (0 < t) this.ScrollWaitTimeType = 1;
         this.ScrollWaitTime = t;
         else
         {
-
             if (0 < this.ContentStr.length)
             {
-
                 var s = this.ContentStr.length;
-                for (const a of ModelManager_1.ModelManager.PhoneMsgModel.MsgInputTimeList)
+                for (const i of ModelManager_1.ModelManager.PhoneMsgModel.MsgInputTimeList)
                 {
-
-                    var e = a.GetDelayTime(s);
+                    var e = i.GetDelayTime(s);
                     if (0 <= e) return this.ScrollWaitTimeType = 2, void(this.ScrollWaitTime = e)
                 }
             }
@@ -66,10 +67,8 @@ class PhoneMsgChatData
 exports.PhoneMsgChatData = PhoneMsgChatData;
 class PhoneMsgShortMsgData
 {
-
     constructor(t)
     {
-
         this.ShortMsgId = 0;
         this.IsRead = !1;
         this.IsReceived = !1;
@@ -82,10 +81,8 @@ class PhoneMsgShortMsgData
 exports.PhoneMsgShortMsgData = PhoneMsgShortMsgData;
 class ChatPartnerTabItemData
 {
-
     constructor(t)
     {
-
         this.ChatPartnerId = 0;
         this.ChatPartnerId = t
     }
@@ -93,10 +90,8 @@ class ChatPartnerTabItemData
 exports.ChatPartnerTabItemData = ChatPartnerTabItemData;
 class ChatTalkTabItemData
 {
-
     constructor(t)
     {
-
         this.ShortMsgData = void 0;
         this.Title = "";
         this.IsFinish = !1;
@@ -106,7 +101,6 @@ class ChatTalkTabItemData
         var s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(t.ShortMsgId);
         switch (s.FinallPopType)
         {
-
             case 4:
                 this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgTaskIconSel");
                 this.UnFinishIconNormal = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgTaskIconNml");
@@ -131,10 +125,8 @@ class ChatTalkTabItemData
 exports.ChatTalkTabItemData = ChatTalkTabItemData;
 class ShortMessageDisplayData
 {
-
     constructor(t)
     {
-
         this.ShortMsgId = 0;
         this.ChatDialogId = 0;
         this.ChatBgId = 0;
@@ -149,32 +141,26 @@ class ShortMessageDisplayData
     }
     IsLastOption()
     {
-
         var t = this.ChatDataList[this.ChatDataList.length - 1];
         return !!t && (8 === t.ContentType || 9 === t.ContentType)
     }
     IsLastFocusableItem()
     {
-
         var t;
         return !!this.IsLastOption() || !!(t = this.ChatDataList[this.ChatDataList.length - 1]) && (4 === t.ContentType ? 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t.QuestId) : 5 === t.ContentType || 6 === t.ContentType)
     }
     IsFinished()
     {
-
         return this.IsAllChatRead() && !this.IsLastOption()
     }
     IsAllChatRead()
     {
-
         return this.ReadIndex >= this.ChatDataList.length - 1
     }
     InitTalkItemData(t)
     {
-
         (this.ShowTalkConfig = t).TalkItems.forEach((t, s) =>
         {
-
             this.IdToIndexMap.set(t.Id, s)
         })
     }
@@ -182,10 +168,8 @@ class ShortMessageDisplayData
 exports.ShortMessageDisplayData = ShortMessageDisplayData;
 class PhoneMsgDialogItemData
 {
-
     constructor()
     {
-
         this.DialogId = 0;
         this.IsSelected = !1;
         this.IsUsing = !1;
@@ -193,22 +177,18 @@ class PhoneMsgDialogItemData
     }
     GetConfig()
     {
-
         return ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(this.DialogId)
     }
     IsHasRedDot()
     {
-
         return ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowHasRedDotById(this.DialogId)
     }
 }
 exports.PhoneMsgDialogItemData = PhoneMsgDialogItemData;
 class PhoneMsgBgItemData
 {
-
     constructor()
     {
-
         this.BgId = 0;
         this.IsSelected = !1;
         this.IsUsing = !1;
@@ -216,22 +196,18 @@ class PhoneMsgBgItemData
     }
     GetConfig()
     {
-
         return ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.BgId)
     }
     IsHasRedDot()
     {
-
         return ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowHasRedDotById(this.BgId)
     }
 }
 exports.PhoneMsgBgItemData = PhoneMsgBgItemData;
 class PhoneMsgInputTimeData
 {
-
     constructor(t)
     {
-
         this.DelayTime = 0;
         this.MinChatNum = 0;
         this.MaxChatNum = 0;
@@ -241,9 +217,9 @@ class PhoneMsgInputTimeData
     }
     GetDelayTime(t)
     {
-
         return this.MinChatNum <= t && (0 === this.MaxChatNum || t < this.MaxChatNum) ? this.DelayTime : -1
     }
 }
 exports.PhoneMsgInputTimeData = PhoneMsgInputTimeData;
+exports.GROUP_CHAT_FILTER_ID = 1003;
 //# sourceMappingURL=PhoneSystemDefine.js.map

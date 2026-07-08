@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVehicleFeature = exports.unionToUnionVehicleFeature = exports.UnionVehicleFeature = void 0;
@@ -12,10 +11,8 @@ var UnionVehicleFeature;
 
 function unionToUnionVehicleFeature(e, t)
 {
-
     switch (UnionVehicleFeature[e])
     {
-
         case "NONE":
             return;
         case "AudioVehicleFeature":
@@ -31,10 +28,8 @@ function unionToUnionVehicleFeature(e, t)
 
 function unionListToUnionVehicleFeature(e, t, r)
 {
-
     switch (UnionVehicleFeature[e])
     {
-
         case "NONE":
             return;
         case "AudioVehicleFeature":
@@ -48,7 +43,6 @@ function unionListToUnionVehicleFeature(e, t, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AudioVehicleFeature = 1] = "AudioVehicleFeature";
     e[e.BattleVehicleFeature = 2] = "BattleVehicleFeature";

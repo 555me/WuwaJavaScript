@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleDiyEditStickerDecoItem = void 0;
@@ -12,32 +11,26 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleDiyEditStickerDecoItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.OnClickToggleBack = void 0;
         this.jbe = () =>
         {
-
             this.Pe && this.OnClickToggleBack?.(this.Pe.ItemId; this.GetExtendToggle(0); this.GetItem(7))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.jbe]]
     }
     Refresh(e, t, i)
     {
-
         if (e)
         {
-
             this.Pe = e;
             var r = this.GetSprite(1);
             o = this.GetItem(2);
@@ -51,7 +44,6 @@ this.jbe]]
             c = M === e.ItemId;
             if (h.SetUIActive(c), e.ItemId <= 0)
             {
-
                 M = e.IsSticker ? CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerIcon") : CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyDecorationIcon");
                 o.SetUIActive(!0);
                 this.SetTextureByPath(M, s);
@@ -59,7 +51,6 @@ this.jbe]]
             }
             else
             {
-
                 h = e.IsSticker ? ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.ItemId) : ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e.ItemId);
                 if (!h) return;
                 r.SetUIActive(!0);
@@ -75,7 +66,6 @@ this.jbe]]
     }
     OnSelected()
     {
-
         this.jbe()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSceneItemAiPatrolType = exports.unionToUnionSceneItemAiPatrolType = exports.UnionSceneItemAiPatrolType = void 0;
@@ -10,10 +9,8 @@ var UnionSceneItemAiPatrolType;
 
 function unionToUnionSceneItemAiPatrolType(e, t)
 {
-
     switch (UnionSceneItemAiPatrolType[e])
     {
-
         case "NONE":
             return;
         case "SceneItemAiPatrolByGameTime":
@@ -25,10 +22,8 @@ function unionToUnionSceneItemAiPatrolType(e, t)
 
 function unionListToUnionSceneItemAiPatrolType(e, t, n)
 {
-
     switch (UnionSceneItemAiPatrolType[e])
     {
-
         case "NONE":
             return;
         case "SceneItemAiPatrolByGameTime":
@@ -38,7 +33,6 @@ function unionListToUnionSceneItemAiPatrolType(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SceneItemAiPatrolByGameTime = 1] = "SceneItemAiPatrolByGameTime"
 }(UnionSceneItemAiPatrolType = exports.UnionSceneItemAiPatrolType || (exports.UnionSceneItemAiPatrolType = {}));

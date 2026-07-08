@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuestPanel = void 0;
@@ -12,6 +11,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 GeneralLogicTreeController_1 = require("../../../GeneralLogicTree/GeneralLogicTreeController");
 MapController_1 = require("../../../Map/Controller/MapController");
 QuestController_1 = require("../../../QuestNew/Controller/QuestController");
+FastReturnUtil_1 = require("../../../QuestNew/FastReturnUtil");
 RewardItemBar_1 = require("../RewardItemBar");
 TipsListView_1 = require("../TipsListView");
 WorldMapSecondaryUiLayoutA_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutA");
@@ -19,10 +19,8 @@ WorldMapSecondaryUiLayoutHelper_1 = require("../WorldMapSecondaryUiLayout/WorldM
 QUEST_CONDIGION_KEY = "questCondition";
 class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sOe = void 0;
         this.Wno = void 0;
@@ -34,24 +32,20 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
         this.tFo = void 0;
         this.OnTrackBtnClick = () =>
         {
-
             this.CheckAndShowCrossMapTips(this.u2o);
             var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.u2o?.InstanceDungeonId ?? 0);
             if (0 !== this.Z2o)
             {
-
                 let e = this.FRe;
                 t = t?.RelatedQuestId ?? 0;
                 0 !== t && (e = t), QuestController_1.QuestNewController.RequestTrackQuest(e, !this.Fno, 1, 0, () =>
                 {
-
                     this.Zno();
                     this.Close()
                 })
             }
             else MapController_1.MapController.RequestTrackMapMark(
             {
-
                 MarkType: 12,
                 MarkId: this.u2o.MarkId,
                 Track: !this.Fno
@@ -62,19 +56,16 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
     }
     GetResourceId()
     {
-
         return "UiView_Task_Prefab"
     }
     async OnBeforeStartAsync()
     {
-
         this.eFo = new RewardItemBar_1.RewardItemBar;
         this.eFo.SkipDestroyActor = !0, await Promise.all([super.OnBeforeStartAsync();
 this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     OnStart()
     {
-
         this.Wno = [];
         this.sOe = [];
         this.tFo = new TipsListView_1.TipsListView;
@@ -82,7 +73,6 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     OnBeforeDestroy()
     {
-
         for (const e of this.sOe) this.AddChild(e);
         this.sOe.length = 0;
         this.eFo.Destroy();
@@ -90,14 +80,12 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         super.SetupWorldMapSecondaryUiLayout();
         this.GetItem(2).SetUIActive(!1);
         this.GetItem(14).SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e)
     {
-
         this.FRe = e.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? e.TreeConfigId : 0;
         this.Z2o = e.NodeId;
         this.u2o = e;
@@ -109,18 +97,15 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     OnCloseWorldMapSecondaryUi()
     {
-
         this.tFo?.Clear()
     }
     GetGuideFocusUiItem()
     {
-
         var e = this.GetButton(29)?.GetRootComponent();
         if (void 0 !== e) return e
     }
     iFo()
     {
-
         var e = ModelManager_1.ModelManager.QuestNewModel;
         t = e.GetQuest(this.FRe);
         i = e.GetQuestName(this.FRe);
@@ -132,13 +117,11 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     oFo(e, t)
     {
-
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         e && (e = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(e.TreeId, t), (t = this.tFo.AddItemByKey(QUEST_CONDIGION_KEY)).SetHelpButtonVisible(!1); t.SetLeftText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("TowerProcess") ?? ""); t.SetRightText(e))
     }
     rso()
     {
-
         this.Wno.length = 0;
         var e = ModelManager_1.ModelManager.QuestNewModel;
         e = e.GetDisplayRewardCommonInfo(this.FRe) ?? e.GetDisplayRewardCommonInfoFromQuestConfig(this.FRe);
@@ -146,7 +129,6 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     Zno()
     {
-
         0 !== this.Z2o ? (e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.u2o?.InstanceDungeonId ?? 0))?.RelatedQuestId ?? 0; this.Fno = 0 !== e ? ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e) : ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(this.FRe)) : (e = this.u2o.MarkId; t = ModelManager_1.ModelManager.MapModel.GetCurTrackMark(); this.Fno = !!t && t.MarkId === e);
         var e;
         t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(this.Fno ? "InstanceDungeonEntranceCancelTrack" : "InstanceDungeonEntranceTrack");
@@ -155,8 +137,22 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
     }
     OnRefreshPanel()
     {
-
         this.Zno()
+    }
+    HandleQuickGoto()
+    {
+        if (0 !== this.FRe)
+        {
+            var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.FRe)?.Tree;
+            t = FastReturnUtil_1.FastReturnUtil.Resolve(e);
+            if (e && t) return void FastReturnUtil_1.FastReturnUtil.Trigger(e, t, !0)
+        }
+        super.HandleQuickGoto()
+    }
+    IsFastReturnAvailable()
+    {
+        var e;
+        return 0 !== this.FRe && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.FRe)?.Tree, void 0 !== FastReturnUtil_1.FastReturnUtil.Resolve(e))
     }
 }
 exports.QuestPanel = QuestPanel;

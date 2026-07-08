@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsBulletScreenItem = void 0;
@@ -11,10 +10,8 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 DangoManager_1 = require("../../../Dango/DangoLogic/DangoManager");
 class RacingBetsBulletScreenItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$01 = void 0;
         this.W01 = !1;
@@ -22,12 +19,10 @@ class RacingBetsBulletScreenItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UITexture], [3, UE.UISizeControlByOther], [4, UE.UIItem]]
     }
     RefreshUi(e, t)
     {
-
         this.$01 = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsBulletScreen(e);
         this.W01 = t;
         var i;
@@ -39,7 +34,6 @@ class RacingBetsBulletScreenItem extends UiPanelBase_1.UiPanelBase
     }
     GetBulletScreenItemWidth()
     {
-
         let e = 0;
         var t;
         return e = 1 === this.$01.Type ? this.GetTexture(2).GetWidth() + 200 : 2 === this.$01.Type ? this.GetText(1).GetTextRenderSize().X + this.GetTexture(0).GetWidth() : this.GetText(1).GetTextRenderSize().X;
@@ -47,7 +41,6 @@ class RacingBetsBulletScreenItem extends UiPanelBase_1.UiPanelBase
     }
     GetBulletScreenItemHeight()
     {
-
         let e = this.GetTexture(0).GetHeight();
         var t;
         return 1 === this.$01.Type && (e = this.GetTexture(2).GetHeight());
@@ -55,7 +48,6 @@ class RacingBetsBulletScreenItem extends UiPanelBase_1.UiPanelBase
     }
     MoveLeft(e)
     {
-
         var t = this.GetRootItem();
         t.SetAnchorOffsetX(t.GetAnchorOffsetX() - e)
     }

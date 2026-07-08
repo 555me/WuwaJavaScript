@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapExploreToolModel = void 0;
@@ -14,10 +13,8 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 class MapExploreToolModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BAi = new Map;
         this.bAi = new Map;
@@ -28,10 +25,8 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
         this.OAi = new Map;
         this.kAi = e =>
         {
-
             switch (e.MarkType)
             {
-
                 case 15:
                     var o = ModelManager_1.ModelManager.MapModel?.GetMarkCountByType(e.MarkType) ?? 0;
                     this.SetToolPlaceNum(1010, o, !0);
@@ -49,10 +44,8 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
         };
         this.FAi = (e, o) =>
         {
-
             switch (e)
             {
-
                 case 15:
                     var t = ModelManager_1.ModelManager.MapModel?.GetMarkCountByType(e) ?? 0;
                     this.SetToolPlaceNum(1010, t, !1);
@@ -71,7 +64,6 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.BAi.set(210015, 1010);
         this.BAi.set(210016, 1011);
         this.BAi.set(210017, 1012);
@@ -90,7 +82,6 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.BAi.clear();
         this.bAi.clear();
         this.tml.clear();
@@ -100,36 +91,29 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-
         return !(this.NAi = !1)
     }
     OnChangeMode()
     {
-
         return !0
     }
     GetPhantomSkillIdBySkillId(e)
     {
-
         return this.BAi.get(e)
     }
     GetRespTipsId(e, o)
     {
-
         return this.bAi.get(e.PhantomSkillId)?.get(o.Content.Cvs)
     }
     GetNotEnoughTipsId(e)
     {
-
         return this.tml.get(e.PhantomSkillId)
     }
     GetConfirmBoxId(e, o)
     {
-
         var t = void 0 === o;
         switch (e.PhantomSkillId)
         {
-
             case 1010:
                 return t ? this.IsToolReachPlaceLimit(e.PhantomSkillId) ? 142 : 141 : void 0;
             case 1011:
@@ -140,11 +124,9 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
     }
     ShowCostConfirmBox(e, o)
     {
-
         var t = void 0 === o;
         switch (e.PhantomSkillId)
         {
-
             case 1010:
                 if (t) return !0;
                 break;
@@ -158,32 +140,26 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
     }
     IsRespMeanSuccess(e, o)
     {
-
         return this.qAi.get(e.PhantomSkillId)?.has(o.Content.Cvs) ?? !1
     }
     IsRespMeanCheckPass(e, o)
     {
-
         return this.GAi.get(e.PhantomSkillId)?.has(o.Content.Cvs) ?? !1
     }
     SetCharExploreSkillBusy(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 设置CharExploreSkillBusy", ["OldVal";
 this.NAi], ["NewVal", e]);
         this.NAi = e
     }
     GetCharExploreSkillBusy()
     {
-
         return this.NAi ?? !1
     }
     GetToolPlaceLimit(e)
     {
-
         switch (e)
         {
-
             case 1010:
                 return ConfigManager_1.ConfigManager.RouletteConfig?.GetTempTeleporterPlaceLimit();
             case 1012:
@@ -194,23 +170,19 @@ this.NAi], ["NewVal", e]);
     }
     IsToolHasPlaceLimit(e)
     {
-
         return void 0 !== this.GetToolPlaceLimit(e)
     }
     IsToolReachPlaceLimit(e)
     {
-
         var o = this.GetToolPlaceLimit(e);
         return void 0 !== o && !!((e = this.GetToolPlaceNum(e)) && o <= e)
     }
     GetToolPlaceNum(e)
     {
-
         return this.OAi.get(e)
     }
     SetToolPlaceNum(e, o, t)
     {
-
         o !== this.OAi.get(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 设置ToolPlaceNum", ["PhantomSkillId", e], ["PlaceNum", o]); this.OAi.set(e, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMapExploreToolPlaceNumUpdated, e, o))
     }
 }

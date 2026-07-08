@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoonSignInSubView = void 0;
@@ -19,10 +18,8 @@ ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA"
 MoonSignInController_1 = require("./MoonSignInController");
 class MoonSignInSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNe = void 0;
         this.DNe = void 0;
@@ -30,27 +27,23 @@ class MoonSignInSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.ANe = void 0;
         this.DFe = () =>
         {
-
             var i;
             this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MoonSignInMainView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
         };
         this.YDo = () =>
         {
-
             var i;
             this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MoonSignInRewardView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UIItem], [7, UE.SpineSkeletonAnimationComponent], [8, UE.SpineSkeletonAnimationComponent], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.YDo]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));
         e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA; this.GetItem(2));
@@ -64,25 +57,21 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())]);
     }
     OnStart()
     {
-
         var i = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         this.GetItem(9).SetUIActive(i);
         this.GetItem(10).SetUIActive(!i), (i ? this.GetSpine(7) : this.GetSpine(8)).SetAnimation(0, "Idle", !0)
     }
     OnTimer(i)
     {
-
         this.FNe()
     }
     OnRefreshView()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, [this.ActivityBaseData.UseItemId]);
         this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this._Oe(); this.wrd(); this.Lrd())
     }
     Pqe()
     {
-
         var i = this.ActivityBaseData.LocalConfig;
         t = i.DescTheme;
         i = i.Desc;
@@ -92,39 +81,33 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())]);
     }
     mGe()
     {
-
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
         this.FNe()
     }
     FNe()
     {
-
         var [i, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
     jqe()
     {
-
         var i = this.ActivityBaseData.GetPreviewReward();
         this.UNe.RefreshItemLayout(i)
     }
     _Oe()
     {
-
         var i = this.ActivityBaseData.IsUnLock();
         this.ANe.SetPanelConditionVisible(!i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id);
         this.ANe.FunctionButton.SetUiActive(i)
     }
     wrd()
     {
-
         var i = MoonSignInController_1.MoonSignInController.GetData();
         i && this.GetText(5).SetText(i.GetMoonPhaseProgress())
     }
     Lrd()
     {
-
         var i = MoonSignInController_1.MoonSignInController.GetData();
         i && (this.GetItem(6).SetUIActive(i.GetCanGetMoonGrandReward()); this.ANe.SetFunctionRedDotVisible(i.GetAnyRedDot()))
     }

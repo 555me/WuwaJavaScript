@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,19 +9,19 @@ Vector_1 = require("../../Core/Utils/Math/Vector");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStateInteractionRotateToLocation extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RotateSpeed = -0;
         this.Rotator = -0
     }
     Constructor()
-    {}
+    {
+        this.RotateSpeed = -0;
+        this.Rotator = -0
+    }
     K2_NotifyBegin(t, e, r)
     {
-
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var t = t.CharacterActorComponent?.Entity;
@@ -39,13 +38,11 @@ class TsAnimNotifyStateInteractionRotateToLocation extends UE.KuroAnimNotifyStat
     }
     K2_NotifyTick(t, e, r)
     {
-
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity?.GetComponent(191)) && (t.SmoothCharacterRotationByValue(0; this.Rotator, 0; this.RotateSpeed, r, "TsAnimNotifyStateInteractionRotateToLocation"), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity?.GetComponent(193)) && (t.SmoothCharacterRotationByValue(0; this.Rotator, 0; this.RotateSpeed, r, "TsAnimNotifyStateInteractionRotateToLocation"), !0)
     }
     GetNotifyName()
     {
-
         return "设置交互动作旋转和位置"
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiFloatTipsData = exports.BattleUiFloatTip = void 0;
@@ -12,10 +11,8 @@ UiManager_1 = require("../../Ui/UiManager");
 MIN_VALID_TIME = .1;
 class BattleUiFloatTip
 {
-
     constructor()
     {
-
         this.Type = 0;
         this.TextKey = void 0;
         this.EndTime = 0;
@@ -25,10 +22,8 @@ class BattleUiFloatTip
 exports.BattleUiFloatTip = BattleUiFloatTip;
 class BattleUiFloatTipsData
 {
-
     constructor()
     {
-
         this.nXe = new Array;
         this.CurTip = void 0
     }
@@ -36,7 +31,6 @@ class BattleUiFloatTipsData
     {}
     OnLeaveLevel()
     {
-
         this.CurTip = void 0;
         this.nXe.length = 0
     }
@@ -44,17 +38,14 @@ class BattleUiFloatTipsData
     {}
     GetNextFloatTip()
     {
-
         for (; 0 < this.nXe.length;)
         {
-
             var t = this.nXe.pop();
             if (!this.CheckIsExpired(t)) return t
         }
     }
     PlayNormalFloatTip(t, e)
     {
-
         var i = new BattleUiFloatTip;
         i.Type = 0;
         i.TextKey = t;
@@ -63,7 +54,6 @@ class BattleUiFloatTipsData
     }
     PlayCountdownFloatTip(t, e, i)
     {
-
         var a = new BattleUiFloatTip;
         a.Type = 1;
         a.TextKey = t;
@@ -73,13 +63,11 @@ class BattleUiFloatTipsData
     }
     AddNewFloatTip(t)
     {
-
         this.CurTip && this.nXe.push(this.CurTip);
         this.CurTip = t, UiManager_1.UiManager.IsViewOpen("BattleFloatTipsView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiFloatTipUpdate) : UiManager_1.UiManager.OpenView("BattleFloatTipsView")
     }
     CheckIsExpired(t)
     {
-
         return t.EndTime - Time_1.Time.WorldTimeSeconds < MIN_VALID_TIME
     }
 }

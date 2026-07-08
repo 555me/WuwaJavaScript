@@ -52,7 +52,7 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase
         this.jWi = void 0;
         this.WWi = !0;
         this.x4_ = !1;
-        this.Q_0 = !1;
+        this.f_v = !1;
         this.KWi = "";
         this.QWi = void 0;
         this.XWi = void 0;
@@ -189,6 +189,10 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
                 });
                 this.GetText(this.WWi ? 25 : 26).SetText(String(t))
             }
+        };
+        this.FQe = (e, t) =>
+        {
+            this.CloseMe()
         }
     }
     OnRegisterComponent()
@@ -205,7 +209,7 @@ this.nKi]]
     {
         this.GetItem(7)?.SetUIActive(!1);
         var e = this.OpenParam;
-        t = (this.WWi = void 0 === e.HandBookPhotoData; this.x4_ = e.PrepareFullScreenShot; this.Q_0 = !0 === e.CaptureFullScene, []);
+        t = (this.WWi = void 0 === e.HandBookPhotoData; this.x4_ = e.PrepareFullScreenShot; this.f_v = !0 === e.CaptureFullScene, []);
         t = (this.QWi = new PhotoSaveMarkItem_1.PhotoSaveMarkItem, e.LogoConfigName && (this.QWi.LogoConfigName = e.LogoConfigName), e.LogoLeft ? (this.GetItem(21).SetUIActive(!1), e.DateText && (this.QWi.DateText = e.DateText), t.push(this.QWi.CreateThenShowByResourceIdAsync("UiItem_PlayerInfoLeft"; this.GetTexture(0)))) : e.DateText ? (this.GetItem(21).SetUIActive(!1); this.QWi.DateText = e.DateText, t.push(this.QWi.CreateThenShowByResourceIdAsync("UiItem_PhotoSharePlayerInfoNew"; this.GetTexture(0)))) : t.push(this.QWi.CreateThenShowByActorAsync(this.GetItem(this.WWi ? 21 : 22).GetOwner())), e.GachaData && t.push(this._Ki(e.GachaData)), e.FragmentMemory && t.push(this.iBn(e.FragmentMemory)), e.RoleSkinData && t.push(this.Cyl(e.RoleSkinData)), e.VersionPreheat && (await this.SetTextureAsync(e.VersionPreheat.PhotoPath; this.GetTexture(0)), t.push(this.lul(e.VersionPreheat))), e.Spring25Data && t.push(this.n5l(e.Spring25Data)), await Promise.all(t), e.ExternalTexture);
         t = (t && t.IsValid() ? (this.GetTexture(37).SetUIActive(!0); this.GetTexture(37).SetTexture(t)) : this.GetTexture(37).SetUIActive(!1); this.p5_ = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, !0); this.p5_ ? 1 : 0);
         i = this.WWi ? 34 : 35;
@@ -338,15 +342,15 @@ this.nKi]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraFinished; this.sKi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.lKi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraFinished; this.sKi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.lKi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.FQe)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraFinished; this.sKi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.lKi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraFinished; this.sKi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.lKi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.FQe)
     }
     OnAfterShow()
     {
-        !this.Q_0 && this.x4_ ? (this.D4_(!0); this.v5_(!0), TimerSystem_1.GameplayTimerSystem.Next(() =>
+        !this.f_v && this.x4_ ? (this.D4_(!0); this.v5_(!0), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
             this.B4_(!0, () =>
             {
@@ -402,8 +406,8 @@ this.nKi]]
         this.KWi = this.fKi(r);
         const o = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi;
         s = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
-        a = this.K_0(s);
-        if (this.Q_0 && e)
+        a = this.C_v(s);
+        if (this.f_v && e)
         {
             this.GetRootItem()?.SetUIActive(!1), UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0; this.p5_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
             const n = () =>
@@ -412,7 +416,7 @@ this.nKi]]
             };
             void TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-                this.X_0(o, 0, 0, s.X, s.Y, e, s, a, !0, (e, t, i) =>
+                this.p_v(o, 0, 0, s.X, s.Y, e, s, a, !0, (e, t, i) =>
                 {
                     n(), h(e, t, i)
                 }, t, i) || (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 71, "延迟场景截图：PrepareTakeScreenshot 返回 undefined"), n(); this.GetRootItem()?.SetUIActive(!0), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this))
@@ -421,15 +425,15 @@ this.nKi]]
         else
         {
             r = this.gKi();
-            this.X_0(o, r[0], r[1], r[2], r[3], e, s, a, !1, h, t, i)
+            this.p_v(o, r[0], r[1], r[2], r[3], e, s, a, !1, h, t, i)
         }
     }
-    X_0(e, t, i, h, r, o, s, a, n, _, l, g)
+    p_v(e, t, i, h, r, o, s, a, n, _, l, g)
     {
         e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(e, t, i, h, r, o, s.X, s.Y, a);
         return !!e && (e.OnTakeScreenshotCapturedDelegate.Add(_), l && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(l), g && e.OnTakeScreenshotCompressedDelegate.Add(g), n ? e.TakeScreenshotHighRes(a) : e.TakeScreenshot(), !0)
     }
-    K_0(e)
+    C_v(e)
     {
         var t = (LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).get(8);
         t = void 0 !== t ? PhotoDropDownById_1.configPhotoDropDownById.GetConfig(t) : void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -12,10 +11,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskWriteEntityId extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BlackboardKeyTarget = "";
         this.BlackboardKeyWriteTo = "";
@@ -25,7 +22,6 @@ class TsTaskWriteEntityId extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsBlackboardKeyTarget = "";
@@ -33,21 +29,17 @@ class TsTaskWriteEntityId extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsBlackboardKeyTarget = this.BlackboardKeyTarget; this.TsBlackboardKeyWriteTo = this.BlackboardKeyWriteTo)
     }
     ReceiveTickAI(e, t, r)
     {
-
         var s = e.AiController;
         if (s)
             if (this.InitTsVariables(); this.TsBlackboardKeyTarget)
             {
-
                 let e = 0;
                 if (this.TsBlackboardKeyTarget)
                 {
-
                     if (!(e = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(s.CharAiDesignComp.Entity.Id; this.TsBlackboardKeyTarget))) return void this.FinishExecute(!1);
                     if (!(ModelManager_1.ModelManager.CreatureModel.GetEntityById(e)?.Entity?.GetComponent(1)?.Owner instanceof TsBaseCharacter_1.default)) return void this.FinishExecute(!1)
                 }

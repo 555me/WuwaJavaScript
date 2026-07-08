@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionResetEntityConfig = exports.unionToUnionResetEntityConfig = exports.UnionResetEntityConfig = void 0;
@@ -11,10 +10,8 @@ var UnionResetEntityConfig;
 
 function unionToUnionResetEntityConfig(t, e)
 {
-
     switch (UnionResetEntityConfig[t])
     {
-
         case "NONE":
             return;
         case "JigsawItemEntity":
@@ -28,10 +25,8 @@ function unionToUnionResetEntityConfig(t, e)
 
 function unionListToUnionResetEntityConfig(t, e, n)
 {
-
     switch (UnionResetEntityConfig[t])
     {
-
         case "NONE":
             return;
         case "JigsawItemEntity":
@@ -43,7 +38,6 @@ function unionListToUnionResetEntityConfig(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.JigsawItemEntity = 1] = "JigsawItemEntity";
     t[t.ResetTeleControlEntity = 2] = "ResetTeleControlEntity"

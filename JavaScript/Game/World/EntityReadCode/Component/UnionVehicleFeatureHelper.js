@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionVehicleFeatureHelper = void 0;
@@ -11,13 +10,10 @@ FbBattleVehicleFeature_1 = require("./FbBattleVehicleFeature");
 FbMovementVehicleFeature_1 = require("./FbMovementVehicleFeature");
 class UnionVehicleFeatureHelper
 {
-
     static GetUnionVehicleFeatureObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionVehicleFeature.AudioVehicleFeature:
                 return new fb_component_1.AudioVehicleFeature;
             case fb_component_1.UnionVehicleFeature.BattleVehicleFeature:
@@ -30,10 +26,8 @@ class UnionVehicleFeatureHelper
     }
     static ReadUnionVehicleFeature(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionVehicleFeature.AudioVehicleFeature:
                 return FbAudioVehicleFeature_1.FbAudioVehicleFeature.Create(t);
             case fb_component_1.UnionVehicleFeature.BattleVehicleFeature:

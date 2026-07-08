@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InfoDisplayNoCircleItem = void 0;
@@ -17,10 +16,8 @@ MIDDLE_RANGE = .5;
 RIGHT_RANGE = .6;
 class InfoDisplayNoCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionItemAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.rai = "";
@@ -28,33 +25,27 @@ class InfoDisplayNoCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhib
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture]];
         this.BtnBindInfo = [[0, () =>
         {
-
             this.jbe()
-}]]
+        }]]
     }
     RefreshItem()
     {
-
         this.rai = this.Pe[this.GetShowItemIndex()];
         this.rai && (this.Aqe(); this.GetRootItem().SetHierarchyIndex(0))
     }
     SetData(t)
     {
-
         this.Pe = t
     }
     Aqe()
     {
-
         "" !== this.rai && this.SetTextureByPath(this.rai; this.GetTexture(1))
     }
     OnMoveItem(t)
     {
-
         var i;
         e = this.GetRootItem();
         s = this.GetAttachItem().ExhibitionView.GetWidth();
@@ -65,7 +56,6 @@ class InfoDisplayNoCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhib
     }
     jbe()
     {
-
         var t = this.GetAttachItem().ExhibitionView.ItemActor.GetWidth();
         t = (this.GetRootItem().GetAnchorOffsetX() + t / 2) / t;
         t >= LEFT_RANGE && t <= RIGHT_RANGE && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this.rai), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())

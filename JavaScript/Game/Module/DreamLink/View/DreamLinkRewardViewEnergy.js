@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DreamLinkRewardViewEnergy = void 0;
@@ -16,79 +15,65 @@ DreamLinkController_1 = require("../DreamLinkController");
 DreamLinkRewardEnergyItem_1 = require("./SubView/DreamLinkRewardEnergyItem");
 class DreamLinkRewardViewEnergy extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.boh = void 0;
         this.Otl = void 0;
         this.qoh = void 0;
         this.VOe = () =>
         {
-
             var e = new DreamLinkRewardEnergyItem_1.DreamLinkRewardEnergyItem;
             return e.SetBtnClickCallback(() =>
             {
-
                 var e = this.boh.GetEnergyRewardDataList();
                 DreamLinkController_1.DreamLinkController.MultiEnergyRewardRequest(e.filter(e => 0 === e.Status).map(e => e.Id))
             }), e
         };
         this.gcl = () =>
         {
-
             this.v4e(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab; this.boh.Id)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem], [2, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this.Otl = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
         this.Otl.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.qoh = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.VOe), await Promise.all(e)
     }
     OnStart()
     {
-
         this.boh = DreamLinkController_1.DreamLinkController.GetCurrentActivityData()
     }
     OnBeforeShow()
     {
-
         this.v4e();
         this.ktl()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DreamLinkRewardRefresh; this.gcl)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DreamLinkRewardRefresh; this.gcl)
     }
     async v4e()
     {
-
         var i = this.boh.GetEnergyRewardDataList();
         await this.qoh.RefreshByDataAsync(i, !0);
         let t = 0;
         for (let e = 0; e < i.length; e++)
             if (2 !== i[e].Status)
             {
-
                 t = e;
                 break
             } var e = Math.min(t + 2, i.length - 1);
@@ -97,7 +82,6 @@ class DreamLinkRewardViewEnergy extends UiViewBase_1.UiViewBase
     }
     ktl()
     {
-
         var e = this.boh.MaxEnergy;
         i = this.boh.GetEnergyItemCount();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "DreamLink_Reward_Ins_Progress", i, e)

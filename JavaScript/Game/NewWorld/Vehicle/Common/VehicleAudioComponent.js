@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, i)
 {
-
     var o;
     s = arguments.length;
     r = s < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, n) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleAudioComponent = void 0;
@@ -22,10 +20,8 @@ EventSystem_1 = require("../../../Common/Event/EventSystem");
 BaseAudioComponent_1 = require("../../Character/Common/Component/BaseAudioComponent");
 let VehicleAudioComponent = class VehicleAudioComponent extends BaseAudioComponent_1.BaseAudioComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorComp = void 0;
         this.OnVehicleBeenEntered = e =>
@@ -35,18 +31,15 @@ let VehicleAudioComponent = class VehicleAudioComponent extends BaseAudioCompone
     }
     OnInit()
     {
-
         return super.OnInit();
-        this.ActorComp = this.Entity.CheckGetComponent(250), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), !0
+        this.ActorComp = this.Entity.CheckGetComponent(252), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), !0
     }
     OnEnd()
     {
-
         return super.OnEnd(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), !0
     }
     OnStart()
     {
-
         return super.OnStart(), !(!this.ActorComp?.Valid || !this.ActorComp.Owner || (this.b2l(), 0))
     }
     b2l()
@@ -54,6 +47,6 @@ let VehicleAudioComponent = class VehicleAudioComponent extends BaseAudioCompone
     UpdateVehicleMoveSound(e, t)
     {}
 };
-VehicleAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(258)], VehicleAudioComponent);
+VehicleAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(261)], VehicleAudioComponent);
 exports.VehicleAudioComponent = VehicleAudioComponent;
 //# sourceMappingURL=VehicleAudioComponent.js.map

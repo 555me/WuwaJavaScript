@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -15,10 +14,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 CURRENT_PLAYER = "_currentPlayer";
 class TsDecoratorActorsLocation extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.KeyActorA = "";
         this.KeyActorB = "";
@@ -34,7 +31,6 @@ class TsDecoratorActorsLocation extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsKeyActorA = "";
         this.TsKeyActorB = "";
@@ -44,12 +40,10 @@ class TsDecoratorActorsLocation extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsKeyActorA = this.KeyActorA; this.TsKeyActorB = this.KeyActorB; this.TsDistanceRange = new MathUtils_1.FastUeFloatRange(this.DistanceRange); this.TsAngleRange = new MathUtils_1.FastUeFloatRange(this.AngleRange); this.TsHeightRange = new MathUtils_1.FastUeFloatRange(this.HeightRange))
     }
     PerformConditionCheckAI(t, e)
     {
-
         var i = t.AiController;
         if (!i) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]), !1;
@@ -59,7 +53,6 @@ t.GetClass().GetName()]), !1;
         let s = r;
         if (this.TsKeyActorA)
         {
-
             r = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(o; this.TsKeyActorA);
             if (!r) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 6, "不存在BlackboardKey", ["Key";
 this.TsKeyActorA], ["AI";
@@ -71,14 +64,12 @@ t.GetName()]), !1;
         let l = i.AiHateList.GetCurrentTarget()?.Entity?.GetComponent(2);
         if (this.TsKeyActorB === CURRENT_PLAYER)
         {
-
             r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(2);
             if (!r) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 6, "不存在玩家"), !1;
             l = r
         }
         else if (this.TsKeyActorB)
         {
-
             h = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(o; this.TsKeyActorB);
             if (!h) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 6, "不存在BlackboardKey", ["Key";
 this.TsKeyActorB], ["AI";

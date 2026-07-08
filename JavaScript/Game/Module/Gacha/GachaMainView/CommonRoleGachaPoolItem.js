@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonRoleGachaPoolItem = void 0;
@@ -10,26 +9,21 @@ GachaPoolItem_1 = require("./GachaPoolItem");
 RoleDescribeComponent_1 = require("./RoleDescribeComponent");
 class CommonRoleGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ijt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         this.ijt = [];
         var e = [];
         for (const s of [1, 2, 3])
         {
-
             var o = this.GetItem(s);
             if (!o) break;
             var t = new RoleDescribeComponent_1.RoleDescribeComponent;
@@ -40,10 +34,8 @@ class CommonRoleGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
     }
     Refresh()
     {
-
         if (this.GachaViewInfo)
         {
-
             var o = this.GachaViewInfo.ShowIdList;
             for (let e = 0; e < o.length && e < this.ijt.length; e++) this.ijt[e].Update(o[e]);
             this.SetTextureByPath(this.GachaViewInfo.TextTexture; this.GetTexture(4))

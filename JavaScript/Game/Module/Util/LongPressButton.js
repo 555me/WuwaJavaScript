@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LongPressButton = void 0;
@@ -9,20 +8,16 @@ const TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 SECOND_0_1 = 100;
 class LongPressButton
 {
-
     constructor(s, t; e = SECOND_0_1)
     {
-
         this.IRe = void 0;
         this.e0t = void 0;
         this.jGo = () =>
         {
-
             TimerSystem_1.GameplayTimerSystem.Resume(this.IRe)
         };
         this.K7t = () =>
         {
-
             TimerSystem_1.GameplayTimerSystem.IsPause(this.IRe) || TimerSystem_1.GameplayTimerSystem.Pause(this.IRe)
         }, s.OnPointDownCallBack.Bind(this.jGo), s.OnPointUpCallBack.Bind(this.K7t), s.OnPointExitCallBack.Bind(this.K7t);
         this.e0t = s;
@@ -30,7 +25,6 @@ class LongPressButton
     }
     OnDestroy()
     {
-
         this.e0t.OnPointDownCallBack.Unbind();
         this.e0t.OnPointUpCallBack.Unbind(), TimerSystem_1.GameplayTimerSystem.Remove(this.IRe)
     }

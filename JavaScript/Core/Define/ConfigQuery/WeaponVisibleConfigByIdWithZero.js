@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configWeaponVisibleConfigByIdWithZero = void 0;
@@ -21,65 +20,31 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configWeaponVisibleConfigByIdW
 getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configWeaponVisibleConfigByIdWithZero.GetConfig");
 CONFIG_STAT_PREFIX = "configWeaponVisibleConfigByIdWithZero.GetConfig(";
 exports.configWeaponVisibleConfigByIdWithZero = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfig: (o, i, n; e = !0) =>
     {
-
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${
-
-o
-}#${
-
-i
-}#${
-
-n
-})`);
+        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o}#${i}#${n})`);
         C = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (C)
         {
-
             if (e)
             {
-
-                var f = KEY_PREFIX + `#${
-
-o
-}#${
-
-i
-}#${
-
-n
-})`;
+                var f = KEY_PREFIX + `#${o}#${i}#${n})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(f);
                 if (g) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
             }
             if (C = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, i, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 3, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o], ["Id", i], ["Id", n]))
             {
-
                 f = void 0;
                 if ([C, f] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o], ["Id", i], ["Id", n]), C)
                 {
-
                     const g = WeaponVisibleConfig_1.WeaponVisibleConfig.getRootAsWeaponVisibleConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(f.buffer)));
-                    return e && (C = KEY_PREFIX + `#${
-
-o
-}#${
-
-i
-}#${
-
-n
-})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                    return e && (C = KEY_PREFIX + `#${o}#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

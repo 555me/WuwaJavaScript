@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InputKey = void 0;
@@ -11,10 +10,8 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 InputKeyUtils_1 = require("../InputKeyUtils");
 class InputKey
 {
-
     constructor(t)
     {
-
         this.HEe = "";
         this.IsKeyboardKey = !1;
         this.IsModifierKey = !1;
@@ -44,32 +41,26 @@ class InputKey
     }
     GetKeyName()
     {
-
         return this.HEe
     }
     ToUeKey()
     {
-
         return this.jEe
     }
     GetConfig()
     {
-
         return this.IsKeyboardKey || this.IsMouseButton ? ConfigManager_1.ConfigManager.InputSettingsConfig.GetPcKeyConfig(this.HEe) : this.IsGamepadKey ? ConfigManager_1.ConfigManager.InputSettingsConfig.GetGamepadKeyConfig(this.HEe) : void 0
     }
     GetKeyIconPath()
     {
-
         return this.IsKeyboardKey || this.IsMouseButton ? InputKeyUtils_1.InputKeyUtils.GetPcKeyIconPathByCurrentPlatform(this.HEe) ?? "" : this.IsGamepadKey ? InputKeyUtils_1.InputKeyUtils.GetGamepadKeyIconPath(this.HEe) : ""
     }
     IsInputKeyDown()
     {
-
         return Global_1.Global.CharacterController.IsInputKeyDown(this.ToUeKey())
     }
     GetInputAnalogKeyState()
     {
-
         return Global_1.Global.CharacterController.GetInputAnalogKeyState(this.ToUeKey())
     }
 }

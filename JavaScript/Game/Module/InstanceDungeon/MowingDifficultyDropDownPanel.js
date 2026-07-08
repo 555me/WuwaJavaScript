@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MowingDifficultyDropDownPanel = exports.DropDownTitle = exports.DropDownItem = void 0;
@@ -19,37 +18,30 @@ TitleItemBase_1 = require("../Common/DropDown/Item/TitleItemBase");
 LguiUtil_1 = require("../Util/LguiUtil");
 class DropDownItem extends DropDownItemBase_1.DropDownItemBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText]]
     }
     OnShowDropDownItemBase(t)
     {
-
         var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Desc) ?? "";
         t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MowingPointMultiply") ?? "", (t.Magnification / 100).toString());
         this.GetText(1).SetText(e + "•" + t)
     }
     GetDropDownToggle()
     {
-
         return this.GetExtendToggle(0)
     }
 }
 exports.DropDownItem = DropDownItem;
 class DropDownTitle extends TitleItemBase_1.TitleItemBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     ShowTemp(t, e)
     {
-
         var i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Desc);
         t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MowingPointMultiply") ?? "", (t.Magnification / 100).toString());
         this.GetText(0).SetText(i + "•" + t)
@@ -58,10 +50,8 @@ class DropDownTitle extends TitleItemBase_1.TitleItemBase
 exports.DropDownTitle = DropDownTitle;
 class MowingDifficultyDropDownPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.u_i = [];
         this.c_i = void 0;
@@ -72,7 +62,6 @@ class MowingDifficultyDropDownPanel extends UiPanelBase_1.UiPanelBase
         this.g_i = t => t;
         this.f_i = (t, e) =>
         {
-
             var i;
             o = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();
             o ? this.m_i ? (i = TakeWeedsDifficultyById_1.configTakeWeedsDifficultyById.GetConfig(e.Id).RecommendedLevel.toString(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "RecommendLevel", i), ActivityMowingController_1.ActivityMowingController.RequestSetDifficultyAll(o.Id, e.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动副本数据") : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动数据")
@@ -80,29 +69,24 @@ class MowingDifficultyDropDownPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]];
         this.BtnBindInfo = []
     }
     async OnBeforeStartAsync()
     {
-
         await this.p_i()
     }
     async p_i()
     {
-
         this.c_i = new CommonDropDown_1.CommonDropDown(this.GetItem(2); this.d_i; this.C_i);
         this.c_i.SetOnSelectCall(this.f_i), await this.c_i.Init()
     }
     OnStart()
     {
-
         this.GetItem(1).SetUIActive(!1)
     }
     v_i()
     {
-
         var t = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(this.NUe);
         if (!t || 0 === t.DifficultyOptions.length) return this.u_i;
         var e = [];
@@ -111,7 +95,6 @@ class MowingDifficultyDropDownPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshByInstanceId(t)
     {
-
         this.NUe = t;
         this.m_i = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(this.NUe);
         t = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();

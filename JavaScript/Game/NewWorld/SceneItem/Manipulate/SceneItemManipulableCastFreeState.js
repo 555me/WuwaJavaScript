@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemManipulableCastFreeState = void 0;
@@ -12,21 +11,17 @@ LevelGamePlayController_1 = require("../../../LevelGamePlay/LevelGamePlayControl
 SceneItemManipulableCastState_1 = require("./SceneItemManipulableCastState");
 class SceneItemManipulableCastFreeState extends SceneItemManipulableCastState_1.SceneItemManipulableCastState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Fnr = new UE.Vector
     }
     SetForward(e)
     {
-
         this.Fnr = e
     }
     OnEnter()
     {
-
         super.OnEnter();
         let e = 1;
         t = 0;
@@ -41,17 +36,14 @@ class SceneItemManipulableCastFreeState extends SceneItemManipulableCastState_1.
     }
     OnTick(e)
     {
-
         return this.UpdateRotationAccordingToVelocity(), !0
     }
     OnChangeMoveController(e)
     {
-
         e ? this.SceneItem && (e = this.SceneItem.ActorComp) && (e.PhysicsMode = 3) : this.OnExit()
     }
     IsNoLockCasting()
     {
-
         return !0
     }
 }

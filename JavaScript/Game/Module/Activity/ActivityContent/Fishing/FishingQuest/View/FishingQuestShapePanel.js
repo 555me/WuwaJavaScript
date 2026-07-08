@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingQuestShapePanel = void 0;
@@ -13,10 +12,8 @@ FishingDefine_1 = require("../../FishingDefine");
 FishingQuestShapePanelItem_1 = require("./FishingQuestShapePanelItem");
 class FishingQuestShapePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Kc_ = 0;
         this.$c_ = 0;
@@ -26,12 +23,10 @@ class FishingQuestShapePanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         var e = this.GetItem(1);
         this.Kc_ = e.Width;
         this.$c_ = e.Height;
@@ -41,7 +36,6 @@ class FishingQuestShapePanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshPanel(e; i = !0)
     {
-
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(e);
         s = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShapeConfig(t.Shap).FillState;
         let h = -1;
@@ -66,19 +60,16 @@ class FishingQuestShapePanel extends UiPanelBase_1.UiPanelBase
     }
     $A_(e)
     {
-
         e ? this.GetTexture(2).SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 1) : this.GetTexture(2).SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 0)
     }
     eO_(s, h, a)
     {
-
         let r = 0;
         for (let t = 0; e = s.length; t < e; t++)
             for (let e = 0; i = s[t].ArrayInt.length; e < i; e++) 1 === s[t].ArrayInt[e] && this.tO_(r++, t - h, e - a)
     }
     tO_(e, i, t)
     {
-
         let s = void 0;
         t = this.zq_ + t * this.Kc_;
         i = this.Jq_ - i * this.$c_;

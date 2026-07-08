@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Time_1 = require("../../../../Core/Common/Time");
@@ -11,10 +10,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskWait extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TimeMillisecond = 0;
         this.BlackboardKeyTime = "";
@@ -27,7 +24,6 @@ class TsTaskWait extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsTimeMillisecond = 0;
@@ -37,12 +33,10 @@ class TsTaskWait extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsTimeMillisecond = this.TimeMillisecond; this.TsBlackboardKeyTime = this.BlackboardKeyTime; this.TsRandomTime = this.RandomTime)
     }
     ReceiveExecuteAI(t, s)
     {
-
         this.InitTsVariables();
         let e = this.TsTimeMillisecond;
         var t = t.AiController;
@@ -51,12 +45,10 @@ class TsTaskWait extends TsTaskAbortImmediatelyBase_1.default
     }
     ReceiveTickAI(t, s, e)
     {
-
         this.EndTime < Time_1.Time.Now && this.Finish(!0)
     }
     OnClear()
     {
-
         this.EndTime = 0
     }
 }

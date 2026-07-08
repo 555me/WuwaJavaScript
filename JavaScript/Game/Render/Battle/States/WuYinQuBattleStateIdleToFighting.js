@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -14,10 +13,8 @@ WuYinQuBattleNameDefines_1 = require("../WuYinQuBattleNameDefines");
 WuYinQuBattleStateBase_1 = require("./WuYinQuBattleStateBase");
 class WuYinQuBattleStateIdleToFighting extends WuYinQuBattleStateBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.j3 = -0;
         this.Jar = void 0;
@@ -25,13 +22,11 @@ class WuYinQuBattleStateIdleToFighting extends WuYinQuBattleStateBase_1.default
     }
     OnEnter(e)
     {
-
         const t = this.Owner.GetKuroLevelSequenceActor();
         var i;
         t && UE.KismetSystemLibrary.IsValid(t) && UE.KismetSystemLibrary.IsValid(t.SequencePlayer) ? (this.Jar = t?.GetSequence(), UE.KismetSystemLibrary.IsValid(this.Jar) ? (t.SetSequence(this.Jar); this.Zar()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 38, "进入Idle2Fighting的过度状态时没有Sequence资源，开始资源加载。", ["WuYinQuBattleActor";
 this.Owner?.GetName()]); i = t.LevelSequence.AssetPathName.toString(); this.zar = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LevelSequence; e =>
         {
-
             this.zar = ResourceSystem_1.ResourceSystem.InvalidId, UE.KismetSystemLibrary.IsValid(e) ? (this.Jar = e; t.SetSequence(this.Jar); this.Zar()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderBattle", 38, "进入Idle2Fighting的过度状态时没有Sequence资源，资源加载失败。", ["WuYinQuBattleActor";
 this.Owner?.GetName()])
         }))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderBattle", 38, "进入Idle2Fighting的过度状态时没有SequencePlayer", ["WuYinQuBattleActor";
@@ -39,7 +34,6 @@ this.Owner?.GetName()])
     }
     Zar()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "进入Idle2Fighting的过度状态");
         this.Owner.当前状态 = "静止状态到战斗阶段1";
         var e = this.Owner.WuYinQuFightingData;
@@ -49,13 +43,11 @@ this.Owner?.GetName()])
     }
     OnUpdate(e)
     {
-
         var t, i, s;
         this.j3 > this.Owner.WuYinQuFightingData.IdleToFightingTransitionTime ? this.StateMachine.Switch(1) : (this.j3 += e / 1e3; e = MathUtils_1.MathUtils.Clamp(this.j3 / this.Owner.WuYinQuFightingData.IdleToFightingTransitionTime, 0, 1); t = MathUtils_1.MathUtils.Clamp(this.Owner.WuYinQuFightingData.IdleToFightingCurve.GetFloatValue(e), 0, 1); e = this.Owner.WuYinQuFightingData.LandscapeShowingRadiusCurve.GetFloatValue(e), (i = this.Owner.WuYinQuFightingData.GlobalMPC) && (s = this.Owner.D_K2_GetActorLocation(), UE.KismetMaterialLibrary.SetVectorParameterValue(this.Owner.GetWorld(), i, WuYinQuBattleNameDefines_1.WuYinQuBattleNameDefines.GlobalLandscapeCenterAndIntensity, new UE.LinearColor(s.X, s.Y, s.Z, 1)), UE.KismetMaterialLibrary.SetVectorParameterValue(this.Owner.GetWorld(), i, WuYinQuBattleNameDefines_1.WuYinQuBattleNameDefines.GlobalLandscapeRadiusAndHardness, new UE.LinearColor(e, WuYinQuBattleConfig_1.default.LandscapeHardness, 0, 0))), i && UE.KismetMaterialLibrary.SetScalarParameterValue(this.Owner.GetWorld(), i, WuYinQuBattleNameDefines_1.WuYinQuBattleNameDefines.GlobalBlackStoneErosion, t))
     }
     OnExit(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "退出Idle2Fighting的过度状态");
         this.Jar = void 0;
         this.zar !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.zar); this.zar = ResourceSystem_1.ResourceSystem.InvalidId, Log_1.Log.CheckError()) && Log_1.Log.Error("RenderBattle", 38, "退出Idle2Fighting的过度状态时还在加载资源，取消资源加载")

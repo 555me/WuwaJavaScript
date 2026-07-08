@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSlashHook = void 0;
@@ -10,10 +9,8 @@ FbActionInfo_1 = require("../Action/FbActionInfo");
 FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbSlashHook
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -36,21 +33,17 @@ class FbSlashHook
     }
     static Create(t)
     {
-
         if (t) return new FbSlashHook(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get HookActions()
     {
-
         if (!this.BGh)
         {
-
             this.BGh = !0;
             this.qGh = new Array;
             var i = this.FbDataInternal.hookActionsLength();
@@ -58,7 +51,6 @@ class FbSlashHook
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.hookActions(t, new fb_action_1.ActionInfo);
                     this.qGh.push(FbActionInfo_1.FbActionInfo.Create(s))
                 }
@@ -67,10 +59,8 @@ class FbSlashHook
     }
     get ExitHookActions()
     {
-
         if (!this.kGh)
         {
-
             this.kGh = !0;
             this.GGh = new Array;
             var i = this.FbDataInternal.exitHookActionsLength();
@@ -78,7 +68,6 @@ class FbSlashHook
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.exitHookActions(t, new fb_action_1.ActionInfo);
                     this.GGh.push(FbActionInfo_1.FbActionInfo.Create(s))
                 }
@@ -87,10 +76,8 @@ class FbSlashHook
     }
     get FinishActions()
     {
-
         if (!this.OGh)
         {
-
             this.OGh = !0;
             this.FGh = new Array;
             var i = this.FbDataInternal.finishActionsLength();
@@ -98,7 +85,6 @@ class FbSlashHook
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.finishActions(t, new fb_action_1.ActionInfo);
                     this.FGh.push(FbActionInfo_1.FbActionInfo.Create(s))
                 }
@@ -107,31 +93,26 @@ class FbSlashHook
     }
     get SlashAngleType()
     {
-
         return this.JOc || (this.JOc = !0; this.ZOc = this.FbDataInternal.slashAngleType());
         this.ZOc
     }
     get DefaultSlashDir()
     {
-
         return this.eqc || (this.eqc = !0; this.tqc = this.FbDataInternal.defaultSlashDir());
         this.tqc
     }
     get CharacterLookAt()
     {
-
         return this.qPc || (this.qPc = !0; this.GPc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.characterLookAt()));
         this.GPc
     }
     get CharacterLookAtPointId()
     {
-
         return this.Dx1 || (this.Dx1 = !0; this.Ux1 = this.FbDataInternal.characterLookAtPointId());
         this.Ux1
     }
     get IsAdjustCameraConfig()
     {
-
         return this.Rv1 || (this.Rv1 = !0; this.Lv1 = this.FbDataInternal.isAdjustCameraConfig());
         this.Lv1
     }

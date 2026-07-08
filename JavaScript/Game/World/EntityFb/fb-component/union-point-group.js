@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPointGroup = exports.unionToUnionPointGroup = exports.UnionPointGroup = void 0;
@@ -10,10 +9,8 @@ var UnionPointGroup;
 
 function unionToUnionPointGroup(o, n)
 {
-
     switch (UnionPointGroup[o])
     {
-
         case "NONE":
             return;
         case "PointGroupByLayer":
@@ -25,10 +22,8 @@ function unionToUnionPointGroup(o, n)
 
 function unionListToUnionPointGroup(o, n, r)
 {
-
     switch (UnionPointGroup[o])
     {
-
         case "NONE":
             return;
         case "PointGroupByLayer":
@@ -38,7 +33,6 @@ function unionListToUnionPointGroup(o, n, r)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.PointGroupByLayer = 1] = "PointGroupByLayer"
 }(UnionPointGroup = exports.UnionPointGroup || (exports.UnionPointGroup = {}));

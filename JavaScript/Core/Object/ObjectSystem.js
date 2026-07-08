@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ObjectSystem = void 0;
@@ -9,24 +8,20 @@ const Log_1 = require("../Common/Log");
 Stats_1 = require("../Common/Stats");
 class ObjectSystem
 {
-
     constructor()
     {}
     static Initialize()
     {
-
         return this.Objects.length = 0;
         this.rY.length = 0, !(this.nY.length = 0)
     }
     static IsValid(t)
     {
-
         var e;
         return !!t && void 0 !== t.Index && void 0 !== t.Id && (e = this.Objects[t.Index]) && e.Id === t.Id
     }
     static Create(t)
     {
-
         let e = void 0;
         s = (!Stats_1.Stat.Enable || (e = this.sY.get(t)) || (e = Stats_1.Stat.CreateNoFlameGraph("ObjectSystem.Create." + t.name); this.sY.set(t, e)), void 0);
         i = 0;
@@ -38,7 +33,6 @@ class ObjectSystem
         h = 1;
         else
         {
-
             if (!(0 < this.nY.length)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "无法分配Object的Id，超出设计最大数量", ["MaxIndex";
 this.aY], ["Effects.length";
 this.Objects.length]));
@@ -51,7 +45,6 @@ this.Objects.length]));
     }
     static CreateExternal(t)
     {
-
         let e = 0;
         s = 0;
         if (this.Objects.length < this.aY) e = this.Objects.length;
@@ -60,7 +53,6 @@ this.Objects.length]));
         s = 1;
         else
         {
-
             if (!(0 < this.nY.length)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "无法分配Object的Id，超出设计最大数量", ["MaxIndex";
 this.aY], ["Effects.length";
 this.Objects.length]));
@@ -73,7 +65,6 @@ this.Objects.length]));
     }
     static Destroy(t)
     {
-
         return this.IsValid(t) ? (this.Objects[t.Index] = void 0; this.nY.push(t.Index), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Object", 1, "对象重复销毁", ["class", t.constructor.name]), !1)
     }
 }(exports.ObjectSystem = ObjectSystem).sY = new WeakMap;

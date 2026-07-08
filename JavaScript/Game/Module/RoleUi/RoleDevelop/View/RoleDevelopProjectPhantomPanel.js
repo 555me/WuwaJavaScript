@@ -20,11 +20,11 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
     constructor()
     {
         super(...arguments);
-        this.RGp = [];
+        this.vVp = [];
         this.wvd = void 0;
-        this.LGp = 0;
-        this.nu0 = 0;
-        this.wGp = void 0;
+        this.yVp = 0;
+        this.Acv = 0;
+        this.SVp = void 0;
         this.M7e = () =>
         {
             var e;
@@ -32,7 +32,7 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
                 RoleId: this.Data.GetId(),
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.eRm,
-                GetSelectedFetterGroupIdCallBack: this.bGp
+                GetSelectedFetterGroupIdCallBack: this.MVp
             }, UiManager_1.UiManager.OpenView("VisionRecommendView", e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Data.GetId(), 3, 17))
         };
         this.tad = () =>
@@ -40,13 +40,13 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
             var e, t;
             this.Data && (e = this.Data.GetId(); ModelManager_1.ModelManager.PhantomBattleModel.CurrentEquipmentSelectIndex = 0; t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipByIndex(e, 0); ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectUniqueId = t, PhantomUtil_1.PhantomUtil.OpenVisionEquipmentView(e, 0), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(e, 3, 16))
         };
-        this.PGp = () => new RoleDevelopProjectPhantomSuitItem_1.RoleDevelopProjectPhantomSuitItem;
+        this.EVp = () => new RoleDevelopProjectPhantomSuitItem_1.RoleDevelopProjectPhantomSuitItem;
         this.eRm = (e, t) =>
         {
-            this.LGp = t;
-            this.UGp(!0)
+            this.yVp = t;
+            this.IVp(!0)
         };
-        this.bGp = e => this.LGp
+        this.MVp = e => this.yVp
     }
     OnRegisterComponent()
     {
@@ -56,16 +56,16 @@ this.M7e]]
     }
     async OnBeforeStartAsync()
     {
-        this.dAn(), await this.AGp(), await this.Oa1()
+        this.dAn(), await this.TVp(), await this.Oa1()
     }
-    async AGp()
+    async TVp()
     {
         var t = [];
         for (let e = 3; e <= 7; e++)
         {
             var o = new RoleDevelopProjectPhantomItem_1.RoleDevelopProjectPhantomItem;
             t.push(o.CreateThenShowByActorAsync(this.GetItem(e).GetOwner()));
-            this.RGp.push(o)
+            this.vVp.push(o)
         }
         await Promise.all(t)
     }
@@ -77,22 +77,22 @@ this.M7e]]
     }
     dAn()
     {
-        this.wGp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.PGp)
+        this.SVp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.EVp)
     }
     OnRefreshView(e)
     {
         var t, o;
-        RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Data.GetId()) ? this.RootItem.SetUIActive(!1) : (this.RootItem.SetUIActive(!0); t = this.Data.GetDevelopRoleData(); o = this.Data.GetId(); this.nu0 !== o && (this.LGp = t.GetRecommendFetterGroupId(); this.nu0 = o); o = this.GetItem(0); this.UGp(e), t.CanDevelopPhantom() ? (o.SetUIActive(!0); this.GetItem(2).SetUIActive(!1); this.had()) : o.SetUIActive(!1))
+        RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Data.GetId()) ? this.RootItem.SetUIActive(!1) : (this.RootItem.SetUIActive(!0); t = this.Data.GetDevelopRoleData(); o = this.Data.GetId(); this.Acv !== o && (this.yVp = t.GetRecommendFetterGroupId(); this.Acv = o); o = this.GetItem(0); this.IVp(e), t.CanDevelopPhantom() ? (o.SetUIActive(!0); this.GetItem(2).SetUIActive(!1); this.had()) : o.SetUIActive(!1))
     }
-    UGp(e)
+    IVp(e)
     {
-        !e && 0 < this.wGp.GetDisplayGridNum() ? this.wGp.RefreshWithoutDataSync() : (e = this.Data.GetDevelopRoleData().GetRecommendPhantomSuits(this.LGp); this.wGp.RefreshByData(e))
+        !e && 0 < this.SVp.GetDisplayGridNum() ? this.SVp.RefreshWithoutDataSync() : (e = this.Data.GetDevelopRoleData().GetRecommendPhantomSuits(this.yVp); this.SVp.RefreshByData(e))
     }
     had()
     {
         var t = this.Data;
         o = t.GetDevelopRoleData().GetPhantomIdList();
-        for (let e = 0; e < this.RGp.length; e++) this.RGp[e].Refresh(t, o[e] ?? 0, e)
+        for (let e = 0; e < this.vVp.length; e++) this.vVp[e].Refresh(t, o[e] ?? 0, e)
     }
 }
 exports.RoleDevelopProjectPhantomPanel = RoleDevelopProjectPhantomPanel;

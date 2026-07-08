@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EavesdropMark = void 0;
@@ -32,10 +31,8 @@ endTag = -56767509;
 headName = new ue_1.FName("Bip001Head");
 class EavesdropMark extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, i)
     {
-
         super();
         this.E$e = void 0;
         this.A2n = void 0;
@@ -52,25 +49,20 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
         this.$Ha = -1;
         this.b2n = (t, i) =>
         {
-
             i && 0 !== this.B2n && this.PlayChangeToNormalSeq()
         };
         this.q2n = (t, i) =>
         {
-
             i && 0 === this.B2n && this.PlayTakingSeq()
         };
         this.G2n = (t, i) =>
         {
-
             i && 3 !== this.B2n && this.PlayEndSeq()
         };
         this.JTt = t =>
         {
-
             if (t === NORMAL_END || t === TAKING_END) switch (t === NORMAL_END ? this.JZ?.SetUIActive(!1) : t === TAKING_END && this.x2n?.SetUIActive(!1); this.w2n)
             {
-
                 case 1:
                     this.x2n?.SetUIActive(!0);
                     this.O2n();
@@ -90,23 +82,19 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
         };
         this.gYe = () =>
         {
-
             this.SetActive(!0)
         };
         this.fYe = () =>
         {
-
             this.SetActive(!1)
-        }, GlobalData_1.GlobalData.World && (this.E$e = t; this.A2n = i; t = EntitySystem_1.EntitySystem.Get(i)) && (this.U2n = t.GetComponent(220); this.U2n.AddTagAddOrRemoveListener(normalTag; this.b2n); this.U2n.AddTagAddOrRemoveListener(startTakingTag; this.q2n); this.U2n.AddTagAddOrRemoveListener(endTag; this.G2n))
+        }, GlobalData_1.GlobalData.World && (this.E$e = t; this.A2n = i; t = EntitySystem_1.EntitySystem.Get(i)) && (this.U2n = t.GetComponent(222); this.U2n.AddTagAddOrRemoveListener(normalTag; this.b2n); this.U2n.AddTagAddOrRemoveListener(startTakingTag; this.q2n); this.U2n.AddTagAddOrRemoveListener(endTag; this.G2n))
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem]]
     }
     OnStart()
     {
-
         this.JZ = this.GetItem(0);
         this.R2n = this.GetText(1);
         this.x2n = this.GetItem(2);
@@ -126,15 +114,13 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
     }
     Update()
     {
-
         var t = this.F2n();
         this.T_e();
         this.Swr(), void 0 !== t && SneakController_1.SneakController.IsSneaking && (this.$Ha < t && this.GetActive() ? this.SetActive(!1) : this.$Ha >= t && !this.GetActive() && this.SetActive(!0))
     }
     T_e()
     {
-
-        var t = CameraController_1.CameraController.CameraRotator;
+        var t = CameraController_1.CameraController.MainModel.CameraRotator;
         i = t.Yaw + 90;
         t = t.Pitch - 90;
         e = Rotator_1.Rotator.Create(this.RootItem.RelativeRotation);
@@ -142,7 +128,6 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
     }
     F2n()
     {
-
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
         i = this.E$e?.D_K2_GetActorLocation();
         if (t && i) return i = Vector_1.Vector.Create(i).SubtractionEqual(Vector_1.Vector.Create(t));
@@ -151,62 +136,52 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase
     }
     Swr()
     {
-
         var t = this.yen.D_GetSocketLocation(headName);
         t = (t.Z += HEAD_OFFSET, UE.KismetMathLibrary.Conv_VectorDoubleToVector(t));
         this.RootItem.SetUIRelativeLocation(t)
     }
     PlayFoundSeq()
     {
-
         2 !== this.B2n && (0 === this.B2n ? (this.SPe?.PlaySequencePurely(NORMAL_END); this.w2n = 2) : 1 === this.B2n && (this.SPe?.PlaySequencePurely(TAKING_END); this.w2n = 2))
     }
     N2n()
     {
-
         this.SPe?.PlaySequencePurely(FOUND);
         this.B2n = 2;
         this.w2n = 3
     }
     k2n()
     {
-
         this.SPe?.PlaySequencePurely(NORMAL_START);
         this.B2n = 0;
         this.w2n = 3
     }
     PlayEndSeq()
     {
-
         3 !== this.B2n && (1 === this.B2n ? this.SPe?.PlaySequencePurely(TAKING_END) : 0 === this.B2n && this.SPe?.PlaySequencePurely(NORMAL_END); this.B2n = 3)
     }
     PlayTakingSeq()
     {
-
         1 !== this.B2n && 0 === this.B2n && (this.SPe?.PlaySequencePurely(NORMAL_END); this.w2n = 1)
     }
     PlayChangeToNormalSeq()
     {
-
         0 !== this.B2n && 1 === this.B2n && (this.SPe?.PlaySequencePurely(TAKING_END); this.w2n = 0)
     }
     O2n()
     {
-
         this.SPe?.PlaySequencePurely(TAKING_START);
         this.B2n = 1;
         this.w2n = 3
     }
     Initialize(t, i)
     {
-
         this.CreateThenShowByResourceIdAsync("UiItem_Eavesdrop", t);
         this.$Ha = i;
         this.SetActive(SneakController_1.SneakController.IsSneaking), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SneakStart; this.gYe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SneakEnd; this.fYe)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SneakStart; this.gYe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SneakEnd; this.fYe)
     }
     OnEnd()

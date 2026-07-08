@@ -2,7 +2,6 @@
 var CharacterMorphComponent_1;
 __decorate = this && this.__decorate || function (t, e, r, i)
 {
-
     var o;
     a = arguments.length;
     h = a < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, r) : i;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, r, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterMorphComponent = void 0;
@@ -51,10 +49,8 @@ CAPSULE_MAX_RADIUS = "MaxRadius";
 IS_ENABLE_OPTIMIZE = !0;
 let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.m6_ = 0;
         this.CW_ = void 0;
@@ -84,49 +80,41 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
         this.EGC = void 0;
         this.QIu = (t, e) =>
         {
-
             e ? this.SetMorphType(1) : this.SetMorphType(0)
         }
     }
     OnInitData()
     {
-
         return !0
     }
     OnStart()
     {
-
         return this.EIe = this.Entity.GetComponent(0);
-        this.C6_ = this.Entity.GetComponent(235);
+        this.C6_ = this.Entity.GetComponent(237);
         this.Hte = this.Entity.GetComponent(3);
-        this.Gce = this.Entity.GetComponent(191);
-        this.Lie = this.Entity.GetComponent(220);
-        this.nnf = this.Entity.GetComponent(190);
+        this.Gce = this.Entity.GetComponent(193);
+        this.Lie = this.Entity.GetComponent(222);
+        this.nnf = this.Entity.GetComponent(192);
         this.aBg = this.Entity.GetComponent(41);
         this.p6_();
         this.qQ_ && (this.Lie && (this.HIu = this.Lie.ListenForTagAddOrRemove(-1867735064; this.QIu)); this.Hte?.IsRoleAndCtrlByMe && this.ZFu(); this.cz = Vector_1.Vector.Create()), !0
     }
     OnEnd()
     {
-
         var t;
         return this.qQ_ && (0 !== this.m6_ && (t = this.GetMorphCameraConfig()) && CameraController_1.CameraController.UnloadCharacterCameraConfig(t); this.HIu?.EndTask(); this.HIu = void 0; this.f6_ = void 0; this.g6_ = void 0; this.gRc = void 0; this.CRc = void 0; this.pRc = void 0; this.vRc = void 0; this.Aia = void 0; this.JFu = !1; this.cz = void 0; this.qQ_ = !1), !0
     }
     p6_()
     {
-
         if (this.dZ_(); this.g6_)
         {
-
             var t, e, r, i, o;
             a = this.C6_?.GetFightInfo()?.MorphModelInfoMap;
             h = new Map;
             for ([t, e] of this.g6_.entries()) 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[CharacterMorphComponent]初始化获取ModelId有误", ["ModelId", e], ["MorphType", t]), h.set(t,
             {
-
                 ModelId: 0
             })) : (r = ModelUtil_1.ModelUtil.GetModelConfig(e); i = a?.Get(t); o = {
-
                 ModelId: e,
                 SkeletalMesh: ResourceSystem_1.ResourceSystem.GetLoadedAsset(r.网格体.ToAssetPathName(), UE.SkeletalMesh),
                 AnimClass: ResourceSystem_1.ResourceSystem.GetLoadedAsset(r.动画蓝图.ToAssetPathName(), UE.Class),
@@ -139,19 +127,15 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     dZ_()
     {
-
         if (!this.g6_)
         {
-
             var e = this.C6_?.GetFightInfo()?.MorphModelInfoMap;
             if (e && 0 < e.Num())
             {
-
                 var t;
                 r = new Map;
                 for (let t = 0; t < e.Num(); t++)
                 {
-
                     var i;
                     o = e.GetKey(t);
                     0 === o ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterMorphComponent]不需要配置默认形态") : (i = e.Get(o)) && (0 !== i.ModelId ? r.set(o, i.ModelId) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[CharacterMorphComponent]多形态配置的模型Id为0", ["MorphType", o]))
@@ -162,20 +146,16 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     mZ_(t, r)
     {
-
         if (r)
         {
-
             var i = t.ComponentFloatParams;
             for (let t = 0; t < r.Num(); t++)
             {
-
                 var o = r.GetKey(t);
                 a = r.Get(o);
                 let e = o.split(".");
                 if (!(void 0 === a || e.length < 2))
                 {
-
                     var o = (e = 2 < e.length && "可变胶囊体碰撞" === e[1] ? CharacterMorphComponent_1.IGC(e) : e)[0];
                     h = e[1];
                     let t = i.get(o);
@@ -186,20 +166,16 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     fZ_(t, e)
     {
-
         if (e)
         {
-
             var r = t.ComponentVectorParams;
             for (let t = 0; t < e.Num(); t++)
             {
-
                 var i = e.GetKey(t);
                 o = e.Get(i);
                 i = i.split(".");
                 if (!(void 0 === o || i.length < 2))
                 {
-
                     var a = i[0];
                     i = i[1];
                     let t = r.get(a);
@@ -212,20 +188,16 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     static IGC(t)
     {
-
         return [t[0] + "#" + t[1], t.slice(2).join("#")]
     }
     static TGC(e, t)
     {
-
         t = t.GetOwner();
         if (t)
         {
-
             var r = t.K2_GetComponentsByClass(UE.KuroAdjustableCapsuleComponent.StaticClass());
             for (let t = 0; t < r.Num(); t++)
             {
-
                 var i = r.Get(t);
                 o = i.GetName();
                 if (i && o === e) return i
@@ -234,17 +206,14 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     GetMorphType()
     {
-
         return this.m6_
     }
     GetMorphData(t = void 0)
     {
-
         return void 0 !== t ? this.f6_?.get(t) : this.CW_
     }
     GetMorphCameraConfig(t = void 0)
     {
-
         t = t ?? this.m6_;
         t = this.GetMorphData(t)?.DtCameraConfig?.ToAssetPathName() ?? "";
         let e = void 0;
@@ -252,37 +221,30 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     GetMorphBpInputComp()
     {
-
         return this.Aia
     }
     v6_(t)
     {
-
         return t < 2
     }
     IsEnableMorph()
     {
-
         return this.qQ_
     }
     IsMorphing()
     {
-
         return 0 !== this.m6_
     }
     HasComponentFloatParam(t, e, r)
     {
-
         t = this.GetMorphData(t);
         return !!t && void 0 !== t.ComponentFloatParams?.get(e)?.get(r)
     }
     SetComponentFloatParam(e, r, i, o)
     {
-
         e = this.GetMorphData(e);
         if (e)
         {
-
             e = e.ComponentFloatParams;
             let t = e?.get(r);
             void 0 === t && (t = new Map, e?.set(r, t)), t.set(i, o)
@@ -290,17 +252,14 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     HasComponentVectorParam(t, e, r)
     {
-
         t = this.GetMorphData(t);
         return !!t && void 0 !== t.ComponentVectorParams?.get(e)?.get(r)
     }
     SetComponentVectorParam(e, r, i, o)
     {
-
         e = this.GetMorphData(e);
         if (e)
         {
-
             e = e.ComponentVectorParams;
             let t = e?.get(r);
             void 0 === t && (t = new Map, e?.set(r, t)), t.set(i, o)
@@ -308,17 +267,14 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     SetAssetElement(t, e)
     {
-
         void 0 === this.gRc && (this.gRc = new Map);
         this.gRc.set(t, e)
     }
     AddMontage(r, i, o)
     {
-
         var a = this.vRc?.get(o);
         if (a)
         {
-
             void 0 === this.CRc && (this.CRc = new Map);
             let t = this.CRc.get(a);
             e = (t || (t = new Map; this.CRc.set(a, t)), t.set(r, i), void 0 === this.pRc && (this.pRc = new Map); this.pRc.get(a));
@@ -327,19 +283,16 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     AddMorphMontagePath(t, e)
     {
-
         void 0 === this.vRc && (this.vRc = new Map);
         this.vRc.set(t, e)
     }
     SetMontageSubPathMorphType(t, e)
     {
-
         this.xYm || (this.xYm = new Map);
         this.xYm.set(t, e)
     }
     GetMontagePathMorphType(t)
     {
-
         if (this.xYm)
             for (var [e, r] of this.xYm.entries())
                 if (t.includes(e)) return r;
@@ -347,31 +300,25 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     GetMontageByName(t)
     {
-
         return this.CRc?.get(this.m6_)?.get(t)
     }
     GetMontagePathByName(t)
     {
-
         return this.pRc?.get(this.m6_)?.get(t)
     }
     GetCenterActorLocationOffset()
     {
-
         if (this.IsMorphing() && this.WIu) return this.WIu.ToUeVector()
     }
     SetMorphType(t)
     {
-
         var e, r;
         t !== this.m6_ && (this.v6_(t) ? (e = this.f6_?.get(t)) ? e.SkeletalMesh && e.AnimClass ? (CharacterMorphComponent_1.KIu.Start(); this.XIu(), CombatLog_1.CombatLog.Info("Skill"; this.Entity, "设置形态成功, 开始切换", ["MorphType", t]); r = this.m6_; this.m6_ = t; this.CW_ = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged; this.Entity, t, r), CharacterMorphComponent_1.G5g.Start(); this.Hte?.ChangeMeshAnim(e.SkeletalMesh, e.AnimClass); this.EIe?.SetModelConfig(e.ModelId); this.Hte?.UpdateModelResPath(), CharacterMorphComponent_1.G5g.Stop(), CharacterMorphComponent_1.F5g.Start(); this.pW_(); this.YIu(), CharacterMorphComponent_1.F5g.Stop(), CharacterMorphComponent_1.N5g.Start(); this.vW_(); this.OQ_(); this.gZ_(); this.RGC(), CharacterMorphComponent_1.N5g.Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this.Entity, t, r), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this.Entity, t, r), CharacterMorphComponent_1.KIu.Stop()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "[CharacterMorphComponent]设置形态失败, 对应形态数据有误", ["MorphType", t], ["SkeletalMesh", e.SkeletalMesh], ["AnimClass", e.AnimClass]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "[CharacterMorphComponent]设置形态失败, 无对应形态数据", ["MorphType", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "[CharacterMorphComponent]设置了无效的形态类型", ["MorphType", t]))
     }
     pW_()
     {
-
         if (this.Gce)
         {
-
             let t = void 0;
             var e;
             (t = 0 === this.m6_ ? this.Hte?.Actor.DtBaseMovementSetting : this.CW_?.DtBaseMovementSetting?.Get()) && (e = DataTableUtil_1.DataTableUtil.GetDataTableRow(t, CharacterNameDefines_1.CharacterNameDefines.NORMAL.toString())) && this.Gce.SetMovementData(e, !0)
@@ -379,32 +326,26 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     YIu()
     {
-
         var t, e, r, i;
         o = this.Gce;
         o && (i = (r = this.CW_?.ComponentFloatParams?.get(MOVE_COMPONENT))?.get(MOVE_MAX_STEP_HEIGHT); t = r?.get(MOVE_WALKABLE_FLOOR_ANGLE); e = r?.get(MOVE_MAINTAIN_HORIZONTAL_GROUND_VELOCITY); r = r?.get(MOVE_DEFAULT_WATER_MOVEMENT_MODE), 0 !== this.m6_ ? (void 0 !== i && o.SetStepHeight(i), void 0 !== t && o.SetWalkableFloorAngle(t)) : (o.ResetStepHeight(), o.ResetWalkableFloorAngle()); i = o.CharacterMovement) && (void 0 !== e && (i.bMaintainHorizontalGroundVelocity = Boolean(e)), void 0 !== r) && (i.DefaultWaterMovementMode = r)
     }
     gZ_()
     {
-
         var t;
         this.Hte?.Actor.Mesh && (t = (this.CW_?.ComponentVectorParams?.get(MESH_COMPONENT))?.get(MESH_LOCATION)) && this.nnf?.SetOriginLocation(t)
     }
     LGC(t)
     {
-
         if (t)
         {
-
             var e, r;
             i = new Map;
             for ([e, r] of t.entries())
             {
-
                 var o = e.split("#");
                 if (!(o.length < 2))
                 {
-
                     var a = o[0];
                     o = o[1];
                     let t = i.get(a);
@@ -416,22 +357,18 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     RGC()
     {
-
         var t = this.Hte?.Actor.Mesh;
         if (t)
             if (0 === this.m6_)
             {
-
                 var e = this.EGC;
                 if (e && 0 < e.size)
                     for (var [r, i] of e)
                     {
-
                         var o = CharacterMorphComponent_1.TGC(r, t);
                         if (o)
                             for (var [a, h] of i) switch (a)
                             {
-
                                 case CAPSULE_ADD_RADIUS:
                                     o.AddRadius = h;
                                     break;
@@ -445,18 +382,15 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
             }
         else
         {
-
             e = this.CW_?.ComponentFloatParams?.get(MESH_ADJUSTABLE_CAPSULE);
             e = this.LGC(e);
             if (e)
                 for (var [s, _] of e)
                 {
-
                     var n = CharacterMorphComponent_1.TGC(s, t);
                     if (n)
                         for (var [C, p] of _) switch (C)
                         {
-
                             case CAPSULE_ADD_RADIUS:
                                 n.AddRadius = p;
                                 break;
@@ -471,11 +405,9 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     vW_()
     {
-
         var e = this.Hte;
         if (e)
         {
-
             let t = 0;
             var r, i, o, a;
             h = e.IsRoleAndCtrlByMe;
@@ -484,44 +416,35 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     OQ_()
     {
-
         var t, e;
         this.Hte?.IsRoleAndCtrlByMe && (t = this.Hte?.Actor.DtCameraConfig) && (e = this.GetMorphCameraConfig()) && (0 === this.m6_ ? (CameraController_1.CameraController.UnloadCharacterCameraConfig(e), CameraController_1.CameraController.LoadCharacterCameraConfig(t)) : (CameraController_1.CameraController.UnloadCharacterCameraConfig(t), CameraController_1.CameraController.LoadCharacterCameraConfig(e)))
     }
     XIu()
     {
-
         if (0 === this.m6_ && !this.$Iu)
         {
-
             this.$Iu = !0;
             var t = this.Gce?.CharacterMovement;
             e = (t && (this.HasComponentFloatParam(1, MOVE_COMPONENT, MOVE_MAINTAIN_HORIZONTAL_GROUND_VELOCITY) && this.SetComponentFloatParam(0, MOVE_COMPONENT, MOVE_MAINTAIN_HORIZONTAL_GROUND_VELOCITY, Number(t.bMaintainHorizontalGroundVelocity)); this.HasComponentFloatParam(1, MOVE_COMPONENT, MOVE_DEFAULT_WATER_MOVEMENT_MODE)) && this.SetComponentFloatParam(0, MOVE_COMPONENT, MOVE_DEFAULT_WATER_MOVEMENT_MODE, Number(t.DefaultWaterMovementMode)); this.Hte?.Actor.Mesh);
             if (e)
             {
-
                 this.HasComponentVectorParam(1, MESH_COMPONENT, MESH_LOCATION) && ((t = Vector_1.Vector.Create()).FromUeVector(e.RelativeLocation); this.SetComponentVectorParam(0, MESH_COMPONENT, MESH_LOCATION, t));
                 t = this.GetMorphData(1)?.ComponentFloatParams?.get(MESH_ADJUSTABLE_CAPSULE);
                 if (t && 0 !== t.size)
                 {
-
                     t = this.LGC(t);
                     if (t && 0 !== t.size)
                     {
-
                         this.EGC = new Map;
                         for (var [r, i] of t)
                         {
-
                             var o = CharacterMorphComponent_1.TGC(r, e);
                             if (o)
                             {
-
                                 var a;
                                 h = new Map;
                                 for ([a] of i) switch (a)
                                 {
-
                                     case CAPSULE_ADD_RADIUS:
                                         h.set(CAPSULE_ADD_RADIUS, o.AddRadius);
                                         break;
@@ -541,13 +464,11 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
     }
     ZFu()
     {
-
         var t;
         this.Aia || this.JFu || (t = this.GetMorphData(1)?.InputComponentClass?.AssetPathName.toString()) && (this.JFu = !0, ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; t =>
         {
-
             var e = this.Hte?.Actor;
-            e && ((t = e.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1)).OwnerActor = e; this.Aia = t; 1 === this.m6_) && this.Entity.GetComponent(69) && ControllerHolder_1.ControllerHolder.InputController.GetInputLayer(this.Entity.Id, 1)?.SetBpInputComp(t);
+            e && ((t = e.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1)).OwnerActor = e; this.Aia = t; 1 === this.m6_) && this.Entity.GetComponent(70) && ControllerHolder_1.ControllerHolder.InputController.GetInputLayer(this.Entity.Id, 1)?.SetBpInputComp(t);
             this.JFu = !1
         }))
     }
@@ -556,6 +477,6 @@ CharacterMorphComponent.KIu = Stats_1.Stat.Create("[CharacterMorphComponent]SetM
 CharacterMorphComponent.G5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateModel");
 CharacterMorphComponent.F5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateMovement");
 CharacterMorphComponent.N5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateComponents");
-CharacterMorphComponent = CharacterMorphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(314)], CharacterMorphComponent);
+CharacterMorphComponent = CharacterMorphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], CharacterMorphComponent);
 exports.CharacterMorphComponent = CharacterMorphComponent;
 //# sourceMappingURL=CharacterMorphComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryShopView = void 0;
@@ -23,10 +22,8 @@ HonamiStoryShopScrollItem_1 = require("./Items/HonamiStoryShopScrollItem");
 HonamiStoryShopGriditem_1 = require("./Items/HonamiStoryShopGriditem");
 class HonamiStoryShopView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.PopupCaption = void 0;
@@ -34,42 +31,35 @@ class HonamiStoryShopView extends UiViewBase_1.UiViewBase
         this.kom = new Map;
         this.k6m = () =>
         {
-
             var e = this.CNe.ShopId;
             this.c6c.Refresh(e)
         };
         this.Hh_ = () =>
         {
-
             this.qom(10)
         };
         this._5e = () =>
         {
-
             ModelManager_1.ModelManager.PayShopModel.ReadShopItemCheckFlag(this.CNe.ShopId);
             this.CloseMe()
         };
         this.ZVd = () =>
         {
-
             HonamiStoryController_1.HonamiStoryController.OpenHonamiStoryBag()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [5, UE.UIButtonComponent], [3, UE.UILoopScrollViewComponent], [4, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.ZVd]]
     }
     GetLoopAudioEventSwitch()
     {
-
         return !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon()
     }
     async OnBeforeStartAsync()
     {
-
         this.CNe || (this.CNe = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData());
         this.kom = new Map;
         this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
@@ -81,7 +71,6 @@ this.ZVd]]
     }
     OnBeforeShow()
     {
-
         var e;
         i = this.CNe.ShopId;
         0 < i && (e = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopConfig(i); this.PopupCaption.SetCurrencyItemList(e.Money), ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopUpdate(i, !1));
@@ -90,60 +79,49 @@ this.ZVd]]
     }
     OnBeforeHide()
     {
-
         this.XQm()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy; this.Hh_)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy; this.Hh_)
     }
     qom(i)
     {
-
         var t = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(i);
         if (t)
         {
-
             let e = this.kom.get(i);
             e = e || 0, Math.abs(Time_1.Time.ServerTimeStamp - e) < t.Interval * CommonDefine_1.THOUSAND || (this.kom.set(i, Time_1.Time.ServerTimeStamp); this.Xh_(t); this.Yh_(t); this.XZi(t))
         }
     }
     Xh_(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Desc)
     }
     Yh_(e)
     {
-
         var i;
         t = e.EntityId;
-        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(201); t = t?.Entity?.GetComponent(49), i?.PlayPerformMontage(2,
+        t <= 0 || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(t), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) && (i = t?.Entity?.GetComponent(203); t = t?.Entity?.GetComponent(49), i?.PlayPerformMontage(2,
         {
-
             MontagePath: t?.GetMontageResPathByName(e.MontagePath)
         })))
     }
     XZi(e)
     {
-
         "" !== e.AudioEvent && AudioSystem_1.AudioSystem.PostEvent(e.AudioEvent)
     }
     KQm()
     {
-
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(e.Entity, !1, !0, !0, "HonamiStoryShopView")
     }
     XQm()
     {
-
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && ControllerHolder_1.ControllerHolder.CreatureController.SetActorVisible(e.Entity, !0, !0, !0, "HonamiStoryShopView")
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MasterLevelItem = void 0;
@@ -11,10 +10,8 @@ AutoAttachItem_1 = require("../../../AutoAttach/AutoAttachItem");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class MasterLevelItem extends AutoAttachItem_1.AutoAttachItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.ActivityId = 0;
@@ -22,25 +19,21 @@ class MasterLevelItem extends AutoAttachItem_1.AutoAttachItem
         this.SPe = void 0;
         this.Ynu = () =>
         {
-
             this.CallbackOnSelect && this.Pe && this.CallbackOnSelect(this.Pe.Level, this)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIButtonComponent], [6, UE.UITexture], [7, UE.UITexture], [8, UE.UITexture], [9, UE.UIText], [10, UE.UIText], [11, UE.UIText], [12, UE.UITexture], [13, UE.UITexture], [14, UE.UIItem], [15, UE.UITexture], [16, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.Ynu]]
     }
     OnRefreshItem(e)
     {
-
         e && (this.Pe = e; this.SPe || (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)); this.bl(e))
     }
     bl(e)
     {
-
         var t = e.Level;
         s = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelMax(this.ActivityId);
         i = (this.GetText(10).SetText(t.toString()); this.GetText(11).SetText(t.toString()), ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevel(this.ActivityId));
@@ -55,14 +48,12 @@ this.Ynu]]
     }
     OnSelect()
     {
-
         this.Ynu()
     }
     OnUnSelect()
     {}
     OnMoveItem()
     {
-
         var e = this.GetCurrentMovePercentage();
         t = MasterLevelItem.ScaleCurve.GetFloatValue(e);
         t = (this.GetItem(0).SetUIItemScale(new UE.Vector(t, t, 1)); this.GetItem(16)?.SetUIItemScale(new UE.Vector(1 / t, 1 / t, 1)), MasterLevelItem.AlphaCurve.GetFloatValue(e));

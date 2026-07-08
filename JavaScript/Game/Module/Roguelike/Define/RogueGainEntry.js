@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueGainEntry = void 0;
@@ -9,10 +8,8 @@ const AffixEntry_1 = require("./AffixEntry");
 RoguelikeDefine_1 = require("./RoguelikeDefine");
 class RogueGainEntry
 {
-
     constructor(t; i = void 0)
     {
-
         this.RoguelikeGainDataType = void 0;
         this.ConfigId = 0;
         this.IncId = 0;
@@ -45,18 +42,15 @@ class RogueGainEntry
         for (const h of Object.keys(t.x2s ??
             {}))
         {
-
             var s = t.x2s[h] ?? 0;
             s && this.ElementDict.set(Number(h), s)
         }
         if (t.q2s)
         {
-
             this.AffixEntryList = new Array;
             for (const e of t.q2s) this.AffixEntryList.push(new AffixEntry_1.AffixEntry(e));
             if (t.G2s)
             {
-
                 for (const o of Object.keys(t.G2s.b2s ??
                     {})) this.ShopItemCoinId = Number(o);
                 this.OriginalPrice = t.G2s.b2s[o];
@@ -67,7 +61,6 @@ class RogueGainEntry
     }
     GetSortElementInfoArrayByCount(t = !1)
     {
-
         var i, s;
         h = new Array;
         for ([i, s] of this.ElementDict) t && 9 === i || h.push(new RoguelikeDefine_1.ElementInfo(i, s));
@@ -75,7 +68,6 @@ class RogueGainEntry
     }
     IsDiscounted()
     {
-
         return this.CurrentPrice !== this.OriginalPrice
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DockyardViewModelBase = void 0;
@@ -13,27 +12,22 @@ ScrollingTipsController_1 = require("../../../../../ScrollingTips/ScrollingTipsC
 DockyardPanelUtil_1 = require("../DockyardPanelUtil");
 class DockyardViewModelBase
 {
-
     constructor()
     {
-
         this.Yzt = void 0;
         this.IsInTrawlState = !1;
         this.CloseClick = () =>
         {
-
             this.BackpackPanelModel?.IsInSelectState ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_SelectingQuit") : this.Yzt?.CloseMe()
         };
         this.CheckCurrencyItemClick = () => !this.BackpackPanelModel?.IsInSelectState || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_SelectingQuit"), !1)
     }
     get RequestCabinType()
     {
-
         return this.IsInTrawlState ? Protocol_1.Aki.Protocol.IXl.Proto_NetCabin : Protocol_1.Aki.Protocol.IXl.Proto_ShipCabin
     }
     RegisterView(t)
     {
-
         this.Yzt = t;
         this.BackpackPanelModel.RegisterViewModel(this);
         this.ListPanelModel.RegisterBackpackPanelModel(this.BackpackPanelModel)
@@ -42,39 +36,32 @@ class DockyardViewModelBase
     {}
     IsTrawlInteractive()
     {
-
         return this.IsInTrawlState
     }
     SetInSelectState(t)
     {
-
         t || (this.Yzt?.HideTipsPanel(); this.ListPanelModel.Panel?.SetDragTipsActive(!1))
     }
     TrawlClick(t)
     {
-
         this.IsInTrawlState = t;
         this.Yzt?.SetTrawlState(t)
     }
     ItemBlockClick(t)
     {
-
         this.Yzt?.ShowTipsPanel(t)
     }
     DeleteClick()
     {
-
         var t = this.TXl();
         e = this.BackpackPanelModel.Panel.GetItemBlockDataListExcludeSelected();
         t = {
-
             Type: this.RequestCabinType,
             LeftDataList: t,
             RightDataList: e,
             RemoveIncId: this.BackpackPanelModel.InSelectedBlockId,
             Callback: t =>
             {
-
                 t && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(); this.BackpackPanelModel.Panel.DestroySelectItemBlock())
             }
         };
@@ -82,23 +69,18 @@ class DockyardViewModelBase
     }
     RotateClick()
     {
-
         this.BackpackPanelModel.IsOutOfRange || this.BackpackPanelModel.Panel.RotateClick()
     }
     ConfirmClick()
     {
-
         this.BackpackPanelModel.CanConfirm() ? this.BackpackPanelModel.IsOverlap() ? this.BackpackPanelModel.Panel.HandleOverlapConfirm() : this.TrySetSelectedItemBlockToBackpack() : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Fishing_CantPutDown")
     }
     HandleDragResult()
     {
-
         if (this.BackpackPanelModel?.IsDragFail)
         {
-
             if (this.IsInTrawlState)
             {
-
                 if (this.BackpackPanelModel.Panel.IsWareHouseDragToBackpack()) return void this.BackpackPanelModel.Panel.SetItemBlockToWareHouse();
                 if (this.ListPanelModel.CanDragToListPanel(!1)) return void this.bXl();
                 this.ListPanelModel.RefreshDragTips(!1, !0)
@@ -109,44 +91,36 @@ class DockyardViewModelBase
     }
     BackpackTick(t)
     {
-
         this.BackpackPanelModel.Tick();
         this.ListPanelModel.RefreshDragTips(this.BackpackPanelModel.IsInDragState, !this.BackpackPanelModel.IsDragFail)
     }
     NotifyItemBlockToWareHouse(t)
     {
-
         this.ListPanelModel.SetItemBlockToWareHouse(t)
     }
     GetQuicklySellPanelParentItem()
     {
-
         return this.Yzt.GetQuicklySellPanelParentItem?.()
     }
     NotifyQuicklySellActive(t)
     {
-
         this.Yzt.NotifyQuicklySellActive?.(t)
     }
     async TrySetSelectedItemBlockToWareHouse()
     {
-
         return !!this.ListPanelModel.CanDragToListPanel(!0) && this.bXl()
     }
     async TrySetSelectedItemBlockToBackpack()
     {
-
         const e = new CustomPromise_1.CustomPromise;
         var t = this.GetLeftPanelItemBlockDataList();
         i = this.BackpackPanelModel.Panel.GetItemBlockDataList();
         t = {
-
             Type: this.RequestCabinType,
             LeftDataList: t,
             RightDataList: i,
             Callback: t =>
             {
-
                 t && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(); this.BackpackPanelModel.Panel.HandleFinishConfirm());
                 e.SetResult(t)
             }
@@ -155,7 +129,6 @@ class DockyardViewModelBase
     }
     GetLeftPanelItemBlockDataList()
     {
-
         var t = [];
         if (this.IsInTrawlState)
             for (const e of this.ListPanelModel.ShowItemList) e.IncId !== this.ListPanelModel.InSelectedBlockId && t.push(e.GetServerData());
@@ -163,7 +136,6 @@ class DockyardViewModelBase
     }
     TXl()
     {
-
         var t = [];
         if (this.IsInTrawlState)
             for (const e of this.ListPanelModel.ShowItemList) e.IncId !== this.ListPanelModel.InSelectedBlockId && e.IncId !== this.BackpackPanelModel.InSelectedBlockId && t.push(e.GetServerData());
@@ -171,7 +143,6 @@ class DockyardViewModelBase
     }
     async bXl()
     {
-
         if (this.ListPanelModel.HasItemBlockInWareHouse(this.BackpackPanelModel.InSelectedBlockId)) return this.ListPanelModel.ResetSelectedBlock();
         this.ListPanelModel.Panel.RefreshListItemStateByIncId(this.BackpackPanelModel.InSelectedBlockId);
         this.BackpackPanelModel.Panel.DestroySelectItemBlock(), !0;
@@ -182,13 +153,11 @@ class DockyardViewModelBase
         s = DockyardPanelUtil_1.DockyardPanelUtil.CreateFishingItemInfo(s.Data, s.Rotate, s.LeftTopPosInPanel);
         s = (t.push(s),
         {
-
             Type: this.RequestCabinType,
             LeftDataList: t,
             RightDataList: i,
             Callback: t =>
             {
-
                 t ? this.BackpackPanelModel.Panel.SetItemBlockToWareHouse() : this.BackpackPanelModel.Panel.HandleDragFail();
                 e.SetResult(t)
             }
@@ -197,7 +166,6 @@ class DockyardViewModelBase
     }
     GetItemBlockData(t)
     {
-
         var e = ModelManager_1.ModelManager.DockyardModel.GetItemBlockData(t);
         return e || ModelManager_1.ModelManager.DockyardModel.GetDataByTrawl(t)
     }

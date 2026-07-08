@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EHideGroupObjectType = exports.EEffectConfigType = exports.EExploratoryBelongType = exports.decompressEntityData = exports.EDevelopmentStatus = exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = exports.editorBpTypes = exports.getRewardTypeConfig = exports.entityDescriptionConfig = exports.monsterEntityTypes = exports.isValidEntityType = exports.entityTypeConfig = exports.entityTypesAki = exports.entityTypesUe5 = exports.componentsByEntityAki = exports.componentsByEntityUe5 = exports.entityDetails = exports.entityDetailsAki = exports.entityDetailsUe5 = void 0;
 const IComponent_1 = require("./IComponent");
 IUtil_1 = require("./IUtil");
 monsterComponents = (exports.entityDetailsUe5 = {
-
     Player:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -22,7 +19,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     AiNpc:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -33,7 +29,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     CharacterEntity:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -44,7 +39,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Entity:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -55,7 +49,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Lamp:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -66,7 +59,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Npc:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 10,
         Status: "可使用",
@@ -78,7 +70,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     RefreshSingle:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -89,7 +80,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     RefreshEntity:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -100,7 +90,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Rotator:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -111,7 +100,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     SphereActor:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -122,7 +110,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     SphereFactory:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -133,7 +120,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Spring:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -144,7 +130,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     SpringBoard:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -155,7 +140,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     StateEntity:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -166,7 +150,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Switcher:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -177,7 +160,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Trample:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -189,7 +171,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     TriggerUe5:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -200,7 +181,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Trigger:
     {
-
         Category: "触发器类",
         Owner: 7,
         Status: "可使用",
@@ -214,7 +194,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     Underground:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -225,7 +204,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     UndergroundComponent:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -236,7 +214,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     RefreshComponent:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -247,7 +224,6 @@ monsterComponents = (exports.entityDetailsUe5 = {
     },
     EntityPackage:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -260,14 +236,11 @@ monsterComponents = (exports.entityDetailsUe5 = {
 
 function isValidEntityType(t)
 {
-
     return void 0 !== exports.entityTypeConfig[t]
 }
 exports.entityDetailsAki = {
-
     Position:
     {
-
         Category: "ClientOnly",
         Owner: 2,
         Status: "可使用",
@@ -279,7 +252,6 @@ exports.entityDetailsAki = {
     },
     Range:
     {
-
         Category: "ClientOnly",
         Owner: 2,
         Status: "可使用",
@@ -291,7 +263,6 @@ exports.entityDetailsAki = {
     },
     SummonGongduolaPoint:
     {
-
         Category: "ClientOnly",
         Owner: 3,
         Status: "可使用",
@@ -302,7 +273,6 @@ exports.entityDetailsAki = {
     },
     SummonGondolaSpline:
     {
-
         Category: "ClientOnly",
         Owner: 11,
         Status: "可使用",
@@ -313,7 +283,6 @@ exports.entityDetailsAki = {
     },
     Item:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -324,7 +293,6 @@ exports.entityDetailsAki = {
     },
     Drop:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -336,7 +304,6 @@ exports.entityDetailsAki = {
     },
     VisionItem:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -348,7 +315,6 @@ exports.entityDetailsAki = {
     },
     AdviseItem:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -359,7 +325,6 @@ exports.entityDetailsAki = {
     },
     Weapon:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -371,7 +336,6 @@ exports.entityDetailsAki = {
     },
     Gear:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -382,7 +346,6 @@ exports.entityDetailsAki = {
     },
     FollowTrack:
     {
-
         Category: "机关玩法类 ",
         Owner: 10,
         Status: "可使用",
@@ -394,7 +357,6 @@ exports.entityDetailsAki = {
     },
     FollowTrackFoundation:
     {
-
         Category: "机关玩法类 ",
         Owner: 10,
         Status: "可使用",
@@ -406,7 +368,6 @@ exports.entityDetailsAki = {
     },
     Animal:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 2,
         Status: "可使用",
@@ -418,7 +379,6 @@ exports.entityDetailsAki = {
     },
     Animal2:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 10,
         Status: "可使用",
@@ -430,7 +390,6 @@ exports.entityDetailsAki = {
     },
     CombatAnimal:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 2,
         Status: "可使用",
@@ -442,7 +401,6 @@ exports.entityDetailsAki = {
     },
     CombatAnimal2:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 10,
         Status: "可使用",
@@ -454,7 +412,6 @@ exports.entityDetailsAki = {
     },
     CollectAnimal:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 11,
         Status: "可使用",
@@ -466,7 +423,6 @@ exports.entityDetailsAki = {
     },
     Npc:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 10,
         Status: "可使用",
@@ -478,7 +434,6 @@ exports.entityDetailsAki = {
     },
     Npc2:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 3,
         Status: "可使用",
@@ -490,7 +445,6 @@ exports.entityDetailsAki = {
     },
     SimpleNPc:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 10,
         Status: "可使用",
@@ -504,7 +458,6 @@ exports.entityDetailsAki = {
     },
     RewardNpc:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 14,
         Status: "开发中",
@@ -516,7 +469,6 @@ exports.entityDetailsAki = {
     },
     TuanziNpc:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 6,
         Status: "开发中",
@@ -528,7 +480,6 @@ exports.entityDetailsAki = {
     },
     PasserbyNpc:
     {
-
         Category: "机关玩法类",
         Owner: 0,
         Status: "可使用",
@@ -539,7 +490,6 @@ exports.entityDetailsAki = {
     },
     Monster:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 2,
         Status: "可使用",
@@ -551,7 +501,6 @@ exports.entityDetailsAki = {
     },
     MonsterWithInhalation:
     {
-
         Category: "带吸入能力怪物",
         Owner: 2,
         Status: "开法中",
@@ -562,7 +511,6 @@ exports.entityDetailsAki = {
     },
     GroupAi:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 12,
         Status: "开发中",
@@ -573,7 +521,6 @@ exports.entityDetailsAki = {
     },
     FollowShooter:
     {
-
         Category: "辅助机类",
         Owner: 3,
         Status: "开发中",
@@ -584,7 +531,6 @@ exports.entityDetailsAki = {
     },
     FollowShooter2:
     {
-
         Category: "辅助机类",
         Owner: 3,
         Status: "开发中",
@@ -595,7 +541,6 @@ exports.entityDetailsAki = {
     },
     HackingTypeFollowShooter:
     {
-
         Category: "辅助机类",
         Owner: 11,
         Status: "开发中",
@@ -606,7 +551,6 @@ exports.entityDetailsAki = {
     },
     NpcMonster:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 2,
         Status: "可使用",
@@ -618,7 +562,6 @@ exports.entityDetailsAki = {
     },
     Vision:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -629,7 +572,6 @@ exports.entityDetailsAki = {
     },
     RefreshGroup:
     {
-
         Category: "组功能类",
         Owner: 2,
         Status: "可使用",
@@ -642,7 +584,6 @@ exports.entityDetailsAki = {
     },
     EntityBatchRefresh:
     {
-
         Category: "组功能类",
         Owner: 4,
         Status: "开发中",
@@ -654,7 +595,6 @@ exports.entityDetailsAki = {
     },
     SimpleInteract:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -666,7 +606,6 @@ exports.entityDetailsAki = {
     },
     Collect:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -681,7 +620,6 @@ exports.entityDetailsAki = {
     },
     Collect2:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -696,7 +634,6 @@ exports.entityDetailsAki = {
     },
     Collect3:
     {
-
         Category: "场景交互物类",
         Owner: 12,
         Status: "可使用",
@@ -711,7 +648,6 @@ exports.entityDetailsAki = {
     },
     TreasureBox:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -727,7 +663,6 @@ exports.entityDetailsAki = {
     },
     VisionTreasureBox:
     {
-
         Category: "幻象宝箱专用",
         Owner: 3,
         Status: "可使用",
@@ -738,7 +673,6 @@ exports.entityDetailsAki = {
     },
     Trigger:
     {
-
         Category: "触发器类",
         Owner: 7,
         Status: "可使用",
@@ -752,7 +686,6 @@ exports.entityDetailsAki = {
     },
     ClientTrigger:
     {
-
         Category: "触发器类",
         Owner: 3,
         Status: "开发中",
@@ -763,7 +696,6 @@ exports.entityDetailsAki = {
     },
     LevelQteTrigger:
     {
-
         Category: "触发器类",
         Owner: 3,
         Status: "开发中",
@@ -774,7 +706,6 @@ exports.entityDetailsAki = {
     },
     VisibleTrigger:
     {
-
         Category: "触发器类",
         Owner: 10,
         Status: "可使用",
@@ -786,7 +717,6 @@ exports.entityDetailsAki = {
     },
     HookLockPoint:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -800,7 +730,6 @@ exports.entityDetailsAki = {
     },
     KiteHook:
     {
-
         Category: "场景交互物类",
         Owner: 11,
         Status: "开发中",
@@ -811,7 +740,6 @@ exports.entityDetailsAki = {
     },
     SuiGuangHook:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -825,7 +753,6 @@ exports.entityDetailsAki = {
     },
     HookWithRange:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -836,7 +763,6 @@ exports.entityDetailsAki = {
     },
     ItemFoundation:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -850,7 +776,6 @@ exports.entityDetailsAki = {
     },
     StatueFoundation:
     {
-
         Category: "机关玩法类",
         Owner: 2,
         Status: "开发中",
@@ -862,7 +787,6 @@ exports.entityDetailsAki = {
     },
     InteractFoundationWithSceneItemAttribute:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -873,7 +797,6 @@ exports.entityDetailsAki = {
     },
     AdsorptionFoundation:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -887,7 +810,6 @@ exports.entityDetailsAki = {
     },
     InteractFoundation:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -898,7 +820,6 @@ exports.entityDetailsAki = {
     },
     MatchGear:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -909,7 +830,6 @@ exports.entityDetailsAki = {
     },
     MatchGroup:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -920,7 +840,6 @@ exports.entityDetailsAki = {
     },
     InteractGearGroup:
     {
-
         Category: "机关玩法类",
         Owner: 0,
         Status: "可使用",
@@ -931,7 +850,6 @@ exports.entityDetailsAki = {
     },
     TeleControl:
     {
-
         Category: "触发器类",
         Owner: 3,
         Status: "可使用",
@@ -944,7 +862,6 @@ exports.entityDetailsAki = {
     },
     TeleControl2:
     {
-
         Category: "触发器类",
         Owner: 11,
         Status: "可使用",
@@ -955,7 +872,6 @@ exports.entityDetailsAki = {
     },
     TeleControl3:
     {
-
         Category: "控物类",
         Owner: 3,
         Status: "可使用",
@@ -966,7 +882,6 @@ exports.entityDetailsAki = {
     },
     TeleControl4:
     {
-
         Category: "触发器类",
         Owner: 3,
         Status: "可使用",
@@ -979,7 +894,6 @@ exports.entityDetailsAki = {
     },
     TeleControlGroup:
     {
-
         Category: "组功能类",
         Owner: 2,
         Status: "可使用",
@@ -992,7 +906,6 @@ exports.entityDetailsAki = {
     },
     DestructibleControl:
     {
-
         Category: "场景交互物类",
         Owner: 3,
         Status: "可使用",
@@ -1004,7 +917,6 @@ exports.entityDetailsAki = {
     },
     DestructibleTrigger:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1015,7 +927,6 @@ exports.entityDetailsAki = {
     },
     DestructibleSceneBullet:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1026,7 +937,6 @@ exports.entityDetailsAki = {
     },
     DestructibleExploreInteractor:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "开发中",
@@ -1038,7 +948,6 @@ exports.entityDetailsAki = {
     },
     RollingFireball:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1049,7 +958,6 @@ exports.entityDetailsAki = {
     },
     WaterSpout:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1060,7 +968,6 @@ exports.entityDetailsAki = {
     },
     Destructible:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -1076,7 +983,6 @@ exports.entityDetailsAki = {
     },
     DestructibleWithSceneItemAttribute:
     {
-
         Category: "场景交互物类",
         Owner: 11,
         Status: "可使用",
@@ -1087,7 +993,6 @@ exports.entityDetailsAki = {
     },
     LevelPlay:
     {
-
         Category: "其他类型",
         Owner: 3,
         Status: "可使用",
@@ -1100,7 +1005,6 @@ exports.entityDetailsAki = {
     },
     LevelPlayReward:
     {
-
         Category: "场景交互物类",
         Owner: 3,
         Status: "可使用",
@@ -1112,7 +1016,6 @@ exports.entityDetailsAki = {
     },
     Teleporter:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -1128,7 +1031,6 @@ exports.entityDetailsAki = {
     },
     DungeonEntry:
     {
-
         Category: "场景交互物类",
         Owner: 7,
         Status: "可使用",
@@ -1140,7 +1042,6 @@ exports.entityDetailsAki = {
     },
     Resurrection:
     {
-
         Category: "触发器类",
         Owner: 2,
         Status: "可使用",
@@ -1156,7 +1057,6 @@ exports.entityDetailsAki = {
     },
     Trample:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -1168,7 +1068,6 @@ exports.entityDetailsAki = {
     },
     Trample2:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1180,7 +1079,6 @@ exports.entityDetailsAki = {
     },
     Trample3:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1192,7 +1090,6 @@ exports.entityDetailsAki = {
     },
     TrampleWithSceneItemAttribute:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1203,7 +1100,6 @@ exports.entityDetailsAki = {
     },
     InteractGear:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -1218,7 +1114,6 @@ exports.entityDetailsAki = {
     },
     Lift:
     {
-
         Category: "机关玩法类",
         Owner: 2,
         Status: "可使用",
@@ -1232,7 +1127,6 @@ exports.entityDetailsAki = {
     },
     SpawnMonster:
     {
-
         Category: "组功能类",
         Owner: 7,
         Status: "可使用",
@@ -1244,7 +1138,6 @@ exports.entityDetailsAki = {
     },
     TargetGear:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1258,7 +1151,6 @@ exports.entityDetailsAki = {
     },
     TargetGearWithLevelPrefabPerform:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1269,7 +1161,6 @@ exports.entityDetailsAki = {
     },
     TargetGearPro:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1284,7 +1175,6 @@ exports.entityDetailsAki = {
     },
     RangeTriggerTargetGear:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1299,7 +1189,6 @@ exports.entityDetailsAki = {
     },
     TargetGearGroup:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1312,7 +1201,6 @@ exports.entityDetailsAki = {
     },
     TargetGearGroup2:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1325,7 +1213,6 @@ exports.entityDetailsAki = {
     },
     BondageTrap:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -1337,7 +1224,6 @@ exports.entityDetailsAki = {
     },
     BurstCrystalFoundation:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1349,7 +1235,6 @@ exports.entityDetailsAki = {
     },
     BurstCrystalFoundation2:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1360,7 +1245,6 @@ exports.entityDetailsAki = {
     },
     GuardTarget:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1371,7 +1255,6 @@ exports.entityDetailsAki = {
     },
     ChallengeInteract:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1383,7 +1266,6 @@ exports.entityDetailsAki = {
     },
     SceneItemStateHint:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1395,7 +1277,6 @@ exports.entityDetailsAki = {
     },
     EntityPackage:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1406,7 +1287,6 @@ exports.entityDetailsAki = {
     },
     SkyboxTrigger:
     {
-
         Category: "触发器类",
         Owner: 6,
         Status: "可使用",
@@ -1418,7 +1298,6 @@ exports.entityDetailsAki = {
     },
     SceneAura:
     {
-
         Category: "其他类型",
         Owner: 7,
         Status: "可使用",
@@ -1430,7 +1309,6 @@ exports.entityDetailsAki = {
     },
     CookTool:
     {
-
         Category: "场景交互物类",
         Owner: 3,
         Status: "可使用",
@@ -1443,7 +1321,6 @@ exports.entityDetailsAki = {
     },
     BuffProducer:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1455,7 +1332,6 @@ exports.entityDetailsAki = {
     },
     BuffConsumer:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1467,7 +1343,6 @@ exports.entityDetailsAki = {
     },
     StateTrigger:
     {
-
         Category: "触发器类",
         Owner: 3,
         Status: "可使用",
@@ -1479,7 +1354,6 @@ exports.entityDetailsAki = {
     },
     GuideLineCreator:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1490,7 +1364,6 @@ exports.entityDetailsAki = {
     },
     StateSceneItem:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1502,7 +1375,6 @@ exports.entityDetailsAki = {
     },
     SoundBox:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "可使用",
@@ -1514,7 +1386,6 @@ exports.entityDetailsAki = {
     },
     HookSoundBox:
     {
-
         Category: "场景交互物类",
         Owner: 12,
         Status: "开发中",
@@ -1526,7 +1397,6 @@ exports.entityDetailsAki = {
     },
     AnnunciatorCenter:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -1538,7 +1408,6 @@ exports.entityDetailsAki = {
     },
     LifePointCenter:
     {
-
         Category: "机关玩法类",
         Owner: 12,
         Status: "开发中",
@@ -1549,7 +1418,6 @@ exports.entityDetailsAki = {
     },
     Chair:
     {
-
         Category: "场景交互物类",
         Owner: 10,
         Status: "可使用",
@@ -1561,7 +1429,6 @@ exports.entityDetailsAki = {
     },
     Chair2:
     {
-
         Category: "场景交互物类",
         Owner: 10,
         Status: "可使用",
@@ -1573,7 +1440,6 @@ exports.entityDetailsAki = {
     },
     Rotator:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1584,7 +1450,6 @@ exports.entityDetailsAki = {
     },
     RangeTriggerRotator:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1595,7 +1460,6 @@ exports.entityDetailsAki = {
     },
     AnnunciatorWire:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -1607,7 +1471,6 @@ exports.entityDetailsAki = {
     },
     EntityList:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1618,7 +1481,6 @@ exports.entityDetailsAki = {
     },
     Audio:
     {
-
         Category: "其他类型",
         Owner: 2,
         Status: "可使用",
@@ -1630,7 +1492,6 @@ exports.entityDetailsAki = {
     },
     AudioBox:
     {
-
         Category: "其他类型",
         Owner: 2,
         Status: "可使用",
@@ -1642,7 +1503,6 @@ exports.entityDetailsAki = {
     },
     Gramophone:
     {
-
         Category: "其他类型",
         Owner: 11,
         Status: "开发中",
@@ -1653,7 +1513,6 @@ exports.entityDetailsAki = {
     },
     Disc:
     {
-
         Category: "场景交互物",
         Owner: 11,
         Status: "开发中",
@@ -1664,7 +1523,6 @@ exports.entityDetailsAki = {
     },
     AreaOccupation:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1675,7 +1533,6 @@ exports.entityDetailsAki = {
     },
     TimelineTrackController:
     {
-
         Category: "机关玩法类",
         Owner: 7,
         Status: "可使用",
@@ -1687,7 +1544,6 @@ exports.entityDetailsAki = {
     },
     Spline:
     {
-
         Category: "ClientOnly",
         Owner: 5,
         Status: "可使用",
@@ -1699,7 +1555,6 @@ exports.entityDetailsAki = {
     },
     MoveableTrigger:
     {
-
         Category: "触发器类",
         Owner: 10,
         Status: "可使用",
@@ -1711,7 +1566,6 @@ exports.entityDetailsAki = {
     },
     CustomAoiEditor:
     {
-
         Category: "其他类型",
         Owner: 4,
         Status: "可使用",
@@ -1723,7 +1577,6 @@ exports.entityDetailsAki = {
     },
     CombinedVisibleGroup:
     {
-
         Category: "",
         Owner: 0,
         Status: "",
@@ -1734,7 +1587,6 @@ exports.entityDetailsAki = {
     },
     SceneBullet:
     {
-
         Category: "机关玩法类",
         Owner: 2,
         Status: "可使用",
@@ -1746,7 +1598,6 @@ exports.entityDetailsAki = {
     },
     SceneBulletWithMovement:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1757,7 +1608,6 @@ exports.entityDetailsAki = {
     },
     SceneBulletCanHit:
     {
-
         Category: "机关玩法类",
         Owner: 12,
         Status: "可使用",
@@ -1768,7 +1618,6 @@ exports.entityDetailsAki = {
     },
     TurntableController:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1780,7 +1629,6 @@ exports.entityDetailsAki = {
     },
     InteractiveConditionListener:
     {
-
         Category: "场景交互物类",
         Owner: 7,
         Status: "可使用",
@@ -1792,7 +1640,6 @@ exports.entityDetailsAki = {
     },
     TriggerConditionListener:
     {
-
         Category: "场景交互物类",
         Owner: 7,
         Status: "可使用",
@@ -1804,7 +1651,6 @@ exports.entityDetailsAki = {
     },
     ReboundPlateGear:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -1817,7 +1663,6 @@ exports.entityDetailsAki = {
     },
     JigsawItem:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1829,7 +1674,6 @@ exports.entityDetailsAki = {
     },
     JigsawFoundation:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1841,7 +1685,6 @@ exports.entityDetailsAki = {
     },
     LevitateMagnet:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1853,7 +1696,6 @@ exports.entityDetailsAki = {
     },
     SoundTransmitter:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1865,7 +1707,6 @@ exports.entityDetailsAki = {
     },
     PhotoTarget:
     {
-
         Category: "其他类型",
         Owner: 6,
         Status: "可使用",
@@ -1878,7 +1719,6 @@ exports.entityDetailsAki = {
     },
     AiAlertNotifier:
     {
-
         Category: "触发器类",
         Owner: 4,
         Status: "可使用",
@@ -1890,7 +1730,6 @@ exports.entityDetailsAki = {
     },
     MonsterGachaItem:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1902,7 +1741,6 @@ exports.entityDetailsAki = {
     },
     MonsterGachaBase:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1914,7 +1752,6 @@ exports.entityDetailsAki = {
     },
     ProgressBarController:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "可使用",
@@ -1926,7 +1763,6 @@ exports.entityDetailsAki = {
     },
     ProgressBarControllerWithAttribute:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -1938,7 +1774,6 @@ exports.entityDetailsAki = {
     },
     ConveyorBelt:
     {
-
         Category: "机关玩法类",
         Owner: 2,
         Status: "可使用",
@@ -1950,7 +1785,6 @@ exports.entityDetailsAki = {
     },
     TemporaryTeleporter:
     {
-
         Category: "其他类型",
         Owner: 9,
         Status: "可使用",
@@ -1962,7 +1796,6 @@ exports.entityDetailsAki = {
     },
     ExploreSkillInteractor:
     {
-
         Category: "场景交互物类",
         Owner: 7,
         Status: "开发中",
@@ -1974,7 +1807,6 @@ exports.entityDetailsAki = {
     },
     PullingObject:
     {
-
         Category: "场景交互物类",
         Owner: 2,
         Status: "开发中",
@@ -1986,7 +1818,6 @@ exports.entityDetailsAki = {
     },
     SpawnPasserbyNpc:
     {
-
         Category: "机关玩法类",
         Owner: 0,
         Status: "可使用",
@@ -1997,7 +1828,6 @@ exports.entityDetailsAki = {
     },
     LightDeliver:
     {
-
         Category: "机关玩法类",
         Owner: 7,
         Status: "开发中",
@@ -2008,7 +1838,6 @@ exports.entityDetailsAki = {
     },
     BeamCaster:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2019,7 +1848,6 @@ exports.entityDetailsAki = {
     },
     BeamCastBullet:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2030,7 +1858,6 @@ exports.entityDetailsAki = {
     },
     BeamReceiver:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2041,7 +1868,6 @@ exports.entityDetailsAki = {
     },
     BeamDeliver:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2052,7 +1878,6 @@ exports.entityDetailsAki = {
     },
     BeamCrystal:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2063,7 +1888,6 @@ exports.entityDetailsAki = {
     },
     TimeStop:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "开发中",
@@ -2074,7 +1898,6 @@ exports.entityDetailsAki = {
     },
     Portal:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "开发中",
@@ -2085,7 +1908,6 @@ exports.entityDetailsAki = {
     },
     DynamicPortalCreater:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "开发中",
@@ -2096,7 +1918,6 @@ exports.entityDetailsAki = {
     },
     NoRenderPortal:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "开发中",
@@ -2107,7 +1928,6 @@ exports.entityDetailsAki = {
     },
     EffectArea:
     {
-
         Category: "机关玩法类",
         Owner: 2,
         Status: "可使用",
@@ -2118,7 +1938,6 @@ exports.entityDetailsAki = {
     },
     ActorRefVolumeTrigger:
     {
-
         Category: "机关玩法类",
         Owner: 2,
         Status: "可使用",
@@ -2129,7 +1948,6 @@ exports.entityDetailsAki = {
     },
     PhysicsSwing:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "开发中",
@@ -2140,7 +1958,6 @@ exports.entityDetailsAki = {
     },
     VarManager:
     {
-
         Category: "其他类型",
         Owner: 7,
         Status: "可使用",
@@ -2151,7 +1968,6 @@ exports.entityDetailsAki = {
     },
     ControlConnector:
     {
-
         Category: "可被控连线机关",
         Owner: 3,
         Status: "开发中",
@@ -2162,7 +1978,6 @@ exports.entityDetailsAki = {
     },
     EntityBundle:
     {
-
         Category: "实体包",
         Owner: 12,
         Status: "开发中",
@@ -2173,7 +1988,6 @@ exports.entityDetailsAki = {
     },
     Chessboard:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2184,7 +1998,6 @@ exports.entityDetailsAki = {
     },
     Chessman:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2195,7 +2008,6 @@ exports.entityDetailsAki = {
     },
     AiGearController:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2206,7 +2018,6 @@ exports.entityDetailsAki = {
     },
     AiMovementGear:
     {
-
         Category: "机关玩法类",
         Owner: 3,
         Status: "开发中",
@@ -2217,7 +2028,6 @@ exports.entityDetailsAki = {
     },
     LocationSafety:
     {
-
         Category: "其他类型",
         Owner: 3,
         Status: "开发中",
@@ -2228,7 +2038,6 @@ exports.entityDetailsAki = {
     },
     BatchBulletCaster:
     {
-
         Category: "机关玩法类",
         Owner: 12,
         Status: "开发中",
@@ -2239,7 +2048,6 @@ exports.entityDetailsAki = {
     },
     Vehicle:
     {
-
         Category: "载具类",
         Owner: 11,
         Status: "开发中",
@@ -2250,7 +2058,6 @@ exports.entityDetailsAki = {
     },
     Vehicle2:
     {
-
         Category: "载具类",
         Owner: 11,
         Status: "开发中",
@@ -2261,7 +2068,6 @@ exports.entityDetailsAki = {
     },
     VehicleNpc:
     {
-
         Category: "怪物&生物&NPC类",
         Owner: 11,
         Status: "可使用",
@@ -2272,7 +2078,6 @@ exports.entityDetailsAki = {
     },
     VehicleSceneItem:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "开发中",
@@ -2283,7 +2088,6 @@ exports.entityDetailsAki = {
     },
     FishingBoat:
     {
-
         Category: "载具类",
         Owner: 4,
         Status: "开发中",
@@ -2294,7 +2098,6 @@ exports.entityDetailsAki = {
     },
     EnrichmentArea:
     {
-
         Category: "富集区",
         Owner: 2,
         Status: "可使用",
@@ -2305,7 +2108,6 @@ exports.entityDetailsAki = {
     },
     AirPassage:
     {
-
         Category: "机关玩法类",
         Owner: 12,
         Status: "开发中",
@@ -2316,7 +2118,6 @@ exports.entityDetailsAki = {
     },
     TimedStrikeDevice:
     {
-
         Category: "限时连击装置",
         Owner: 12,
         Status: "开发中",
@@ -2327,7 +2128,6 @@ exports.entityDetailsAki = {
     },
     Monitor:
     {
-
         Category: "机关玩法类",
         Owner: 11,
         Status: "可使用",
@@ -2338,7 +2138,6 @@ exports.entityDetailsAki = {
     },
     WaterCollection:
     {
-
         Category: "场景交互类",
         Owner: 11,
         Status: "可使用",
@@ -2349,7 +2148,6 @@ exports.entityDetailsAki = {
     },
     InhaledItem:
     {
-
         Category: "可吸入物体",
         Owner: 2,
         Status: "开发中",
@@ -2360,7 +2158,6 @@ exports.entityDetailsAki = {
     },
     VacuumCleaner:
     {
-
         Category: "吸尘器",
         Owner: 2,
         Status: "开发中",
@@ -2371,7 +2168,6 @@ exports.entityDetailsAki = {
     },
     AiSceneItem:
     {
-
         Category: "场景交互物类",
         Owner: 11,
         Status: "开发中",
@@ -2382,7 +2178,6 @@ exports.entityDetailsAki = {
     },
     GravityFlip:
     {
-
         Category: "场景交互物类",
         Owner: 3,
         Status: "开发中",
@@ -2393,7 +2188,6 @@ exports.entityDetailsAki = {
     },
     CollectAnimalPart:
     {
-
         Category: "场景交互物类",
         Owner: 11,
         Status: "可使用",
@@ -2404,7 +2198,6 @@ exports.entityDetailsAki = {
     },
     RenderSpecifiedRange:
     {
-
         Category: "场景交互物类",
         Owner: 3,
         Status: "可使用",
@@ -2415,7 +2208,6 @@ exports.entityDetailsAki = {
     },
     RenderSpecifiedRange2:
     {
-
         Category: "机关玩法类",
         Owner: 12,
         Status: "可使用",
@@ -2426,7 +2218,6 @@ exports.entityDetailsAki = {
     },
     WalkingPatternController:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "可使用",
@@ -2437,7 +2228,6 @@ exports.entityDetailsAki = {
     },
     HorseBettingTuanzi:
     {
-
         Category: "机关玩法类",
         Owner: 10,
         Status: "开发中",
@@ -2448,7 +2238,6 @@ exports.entityDetailsAki = {
     },
     WindSource:
     {
-
         Category: "机关玩法类",
         Owner: 12,
         Status: "开发中",
@@ -2459,7 +2248,6 @@ exports.entityDetailsAki = {
     },
     TemplateEntitySpawner:
     {
-
         Category: "模板实体生成器",
         Owner: 4,
         Status: "开发中",
@@ -2470,7 +2258,6 @@ exports.entityDetailsAki = {
     },
     SlideRail:
     {
-
         Category: "跑酷滑轨",
         Owner: 4,
         Status: "开发中",
@@ -2481,7 +2268,6 @@ exports.entityDetailsAki = {
     },
     CurveControlDestructible:
     {
-
         Category: "可被曲线控制的可破坏物",
         Owner: 4,
         Status: "开发中",
@@ -2492,7 +2278,6 @@ exports.entityDetailsAki = {
     }
 };
 exports.entityDetails = {
-
     ...exports.entityDetailsUe5,
     ...exports.entityDetailsAki
 };
@@ -2505,7 +2290,6 @@ exports.isValidEntityType = isValidEntityType;
 exports.monsterEntityTypes = new Set(["Monster", "NpcMonster", "MonsterWithInhalation"]);
 exports.entityDescriptionConfig = Object.fromEntries(Object.entries(exports.entityDetails).map(([t, e]) => [t,
 {
-
     Category: e.Category,
     Owner: e.Owner,
     Status: e.Status,
@@ -2515,17 +2299,14 @@ const collectRewardEntityTypes = ["Collect", "Animal", "Animal2", "CombatAnimal"
 
 function getRewardTypeConfig(t)
 {
-
     return collectRewardEntityTypes.includes(t) ? IComponent_1.rewardTypeCollectConfig : IComponent_1.rewardTypeCommonConfig
 }
 var EDevelopmentStatus, EExploratoryBelongType, EEffectConfigType, EHideGroupObjectType;
 
 function decompressEntityData(t, e)
 {
-
     return void 0 === e ? t :
     {
-
         ObjType: t.ObjType,
         EdPlannedBranch: t.EdPlannedBranch,
         BlueprintType: t.BlueprintType,
@@ -2551,7 +2332,6 @@ exports.editorBpTypes = new Set(["UseCase001", "UseCase002"]);
 exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = "EntityBundle_MainEntity",
     function (t)
     {
-
         t[t.Developing = 0] = "Developing";
         t[t.Released = 1] = "Released";
         t[t.Discarded = 2] = "Discarded"
@@ -2559,18 +2339,15 @@ exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = "EntityBundle_MainEntity",
 exports.decompressEntityData = decompressEntityData,
     function (t)
     {
-
         t[t.Entity = 0] = "Entity";
         t[t.LevelPlay = 1] = "LevelPlay"
     }(EExploratoryBelongType = exports.EExploratoryBelongType || (exports.EExploratoryBelongType = {})),
     function (t)
     {
-
         t[t.Death = 0] = "Death"
     }(EEffectConfigType = exports.EEffectConfigType || (exports.EEffectConfigType = {})),
     function (t)
     {
-
         t.Entity = "Entity";
         t.LevelPlay = "LevelPlay"
     }(EHideGroupObjectType = exports.EHideGroupObjectType || (exports.EHideGroupObjectType = {}));

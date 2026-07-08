@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreProgressConfig = void 0;
@@ -16,45 +15,36 @@ StateByStateId_1 = require("../../../Core/Define/ConfigQuery/StateByStateId");
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class ExploreProgressConfig extends ConfigBase_1.ConfigBase
 {
-
     GetExploreProgressConfigById(e)
     {
-
         return ExploreProgressById_1.configExploreProgressById.GetConfig(e)
     }
     GetExploreProgressConfigListByArea(e)
     {
-
         return ExploreProgressByArea_1.configExploreProgressByArea.GetConfigList(e)
     }
     GetAllExploreProgressConfig()
     {
-
         return ExploreProgressAll_1.configExploreProgressAll.GetConfigList()
     }
     GetAreaMissionConfigByAreaId(e)
     {
-
         return AreaTaskExploreByAreaId_1.configAreaTaskExploreByAreaId.GetConfigList(e)
     }
     GetStateConfigByStateId(e)
     {
-
         return StateByStateId_1.configStateByStateId.GetConfig(e)
     }
     GetAreaStageAwardConfigByAreaId(e)
     {
-
         return ExploreProgressRewardByArea_1.configExploreProgressRewardByArea.GetConfigList(e)
     }
     GetAreaStageRewardConfigList()
     {
-
         return ExploreProgressRewardAll_1.configExploreProgressRewardAll.GetConfigList()
     }
     GetExploreTypeByType(e)
     {
-
         return ExploreTypeByType_1.configExploreTypeByType.GetConfig(e)
     }
 }

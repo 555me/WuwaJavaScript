@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SingleItemSelect = void 0;
@@ -16,10 +15,8 @@ PhantomItemData_1 = require("../../Inventory/ItemData/PhantomItemData");
 WeaponItemData_1 = require("../../Inventory/ItemData/WeaponItemData");
 class SingleItemSelect
 {
-
     constructor()
     {
-
         this.HOo = void 0;
         this.ebt = void 0;
         this.LNt = void 0;
@@ -31,7 +28,6 @@ class SingleItemSelect
         this.XOo = !1;
         this.OpenItemSelectView = () =>
         {
-
             var t = [];
             this.HOo && t.push(this.HOo);
             this.WOo.ItemDataBaseList = this.LNt();
@@ -42,7 +38,6 @@ class SingleItemSelect
         };
         this.$Oo = (t, e) =>
         {
-
             0 < t?.length ? this.HOo = t[0] : this.HOo = void 0;
             this.YOo()
         };
@@ -50,12 +45,10 @@ class SingleItemSelect
     }
     Init(t; e = 0)
     {
-
         this.ebt = new MediumItemGrid_1.MediumItemGrid;
         this.ebt.Initialize(t.GetOwner());
         this.ebt.Apply(
         {
-
             Type: 1
         });
         this.QOo = e;
@@ -71,33 +64,27 @@ class SingleItemSelect
     }
     SetUseWayId(t)
     {
-
         this.Z6i = t
     }
     SetInitSortToggleState(t)
     {
-
         this.XOo = t
     }
     YOo()
     {
-
         if (void 0 === this.HOo) this.ebt.SetSelected(!1);
         this.ebt.Apply(
         {
-
             Type: 1
         });
         else
         {
-
             var e = this.HOo.IncId;
             i = this.HOo.ItemId;
             s = ModelManager_1.ModelManager.InventoryModel;
             let t = s.GetAttributeItemData(e);
             var a, h;
             s = {
-
                 Type: 4,
                 ItemConfigId: i,
                 StarLevel: (t = t || s.GetCommonItemData(i)).GetQuality()
@@ -110,23 +97,19 @@ class SingleItemSelect
     }
     ClearSelectData()
     {
-
         this.HOo = void 0;
         this.YOo()
     }
     SetItemSelectChangeCallBack(t)
     {
-
         this.jOo = t
     }
     SetGetItemListFunction(t)
     {
-
         this.LNt = t
     }
     GetCurrentSelectedData()
     {
-
         return this.HOo
     }
 }

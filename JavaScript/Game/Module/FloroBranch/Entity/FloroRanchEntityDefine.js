@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.getFloroRanchEntityComponentDefine = void 0;
@@ -21,8 +20,7 @@ FloroRanchEntityCreateData_1 = require("./FloroRanchEntityCreateData");
 let floroRanchEntityComponentDefine = void 0;
 const getFloroRanchEntityComponentDefine = o => (floroRanchEntityComponentDefine = floroRanchEntityComponentDefine ||
 {
-
-[1]: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(1, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchCardDataComponent_1.FloroRanchCardDataComponent, FloroRanchMoveComponent_1.FloroRanchMoveComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiCardComponent_1.FloroRanchUiCardComponent]),
+    [1]: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(1, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchCardDataComponent_1.FloroRanchCardDataComponent, FloroRanchMoveComponent_1.FloroRanchMoveComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiCardComponent_1.FloroRanchUiCardComponent]),
     0: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(0, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchTerrainDataComponent_1.FloroRanchTerrainDataComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiTerrainComponent_1.FloroRanchUiTerrainComponent]),
     2: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(2, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchToyDataComponent_1.FloroRanchToyDataComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiToyComponent_1.FloroRanchUiToyComponent]),
     3: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(3, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchEmptyUiComponent_1.FloroRanchEmptyUiComponent]),

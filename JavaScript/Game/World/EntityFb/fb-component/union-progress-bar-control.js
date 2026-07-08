@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionProgressBarControl = exports.unionToUnionProgressBarControl = exports.UnionProgressBarControl = void 0;
@@ -13,10 +12,8 @@ var UnionProgressBarControl;
 
 function unionToUnionProgressBarControl(e, r)
 {
-
     switch (UnionProgressBarControl[e])
     {
-
         case "NONE":
             return;
         case "CaptureStrategicPoint":
@@ -34,10 +31,8 @@ function unionToUnionProgressBarControl(e, r)
 
 function unionListToUnionProgressBarControl(e, r, t)
 {
-
     switch (UnionProgressBarControl[e])
     {
-
         case "NONE":
             return;
         case "CaptureStrategicPoint":
@@ -53,7 +48,6 @@ function unionListToUnionProgressBarControl(e, r, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CaptureStrategicPoint = 1] = "CaptureStrategicPoint";
     e[e.CaptureStrategicPoint2 = 2] = "CaptureStrategicPoint2";

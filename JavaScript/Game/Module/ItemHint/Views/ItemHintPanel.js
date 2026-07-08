@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemHintPanel = void 0;
@@ -12,16 +11,13 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 ListSliderControl_1 = require("./ListSliderControl");
 class ItemHintPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(i)
     {
-
         super();
         this.Pe = void 0;
         this.e0i = void 0;
         this.Vld = () =>
         {
-
             var i = this.Pe.CreateProxyFunction();
             return i.SetShiftData(this.jld), i
         };
@@ -31,21 +27,17 @@ class ItemHintPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem]]
     }
     OnBeforeDestroy()
     {
-
         this.e0i && (this.e0i.DestroyMe(); this.e0i = void 0)
     }
     OnStart()
     {
-
         var i;
         this.r0i() ? ((i = this.GetItem(0))?.SetUIActive(void 0 !== this.Pe?.TitleTextId), i?.IsUIActiveSelf() && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.Pe.TitleTextId); this.e0i = new ListSliderControl_1.ListSliderControl(
         {
-
             CreateProxyFunction: this.Vld,
             ParentUi: this.GetItem(2),
             CheckNext: this.r0i,
@@ -62,7 +54,6 @@ class ItemHintPanel extends UiPanelBase_1.UiPanelBase
     }
     OnTick(i)
     {
-
         this.e0i && this.e0i.Tick(i)
     }
 }

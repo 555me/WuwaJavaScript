@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ComponentReadHelper = exports.requireModule = void 0;
@@ -12,13 +11,10 @@ requireModule = e => require(e);
 exports.requireModule = requireModule;
 class ComponentReadHelper
 {
-
     static ReadComponents(e)
     {
-
         if (e)
         {
-
             var o = fb_component_1.ComponentData.getRootAsComponentData(e);
             t = {};
             n = t;
@@ -26,7 +22,6 @@ class ComponentReadHelper
             for (let e = 0; e < p;
                 ++e)
             {
-
                 var r = o.components(e);
                 a = r.name();
                 r.isNull() ? n[a] = null : (r = ComponentReadHelper.ReadComponent(r), t[a] = r)
@@ -36,15 +31,12 @@ class ComponentReadHelper
     }
     static ReadComponent(e)
     {
-
         if (e)
         {
-
             var o = "../../EntityFb/fb-component";
             t = e.componentType();
             switch (t)
             {
-
                 case fb_component_1.UnionComponent.AirWallSpawnerComponent:
                     var n = "AirWallSpawnerComponent";
                     p = ImportHelper_1.ImportHelper.CreateInstance(o, exports.requireModule, n);

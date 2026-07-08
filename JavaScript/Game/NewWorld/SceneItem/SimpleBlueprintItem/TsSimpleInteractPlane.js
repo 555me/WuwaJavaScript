@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -27,10 +26,8 @@ PROFILE_KEY_CEHCK_LEGAL = "TsSimpleInteractPlane_CheckLegal";
 PROFILE_KEY = "TsSimpleInteractPlane_GetBestTransform";
 class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PlaneHalfHeight = 500;
         this.PlaneHalfWidth = 500;
@@ -50,7 +47,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.SelfForward = void 0;
         this.SelfBackward = void 0;
@@ -68,7 +64,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     OnBeginPlay()
     {
-
         this.SelfForward = Vector_1.Vector.Create();
         this.SelfRight = Vector_1.Vector.Create();
         this.SelfUp = Vector_1.Vector.Create();
@@ -83,7 +78,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     UpdateData()
     {
-
         super.UpdateData();
         var t = this.SelfTransform.GetRotation();
         t.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.SelfForward), t.RotateVector(Vector_1.Vector.RightVectorProxy; this.SelfRight);
@@ -93,10 +87,8 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     CheckLegal()
     {
-
         if (this.TmpLocation || (this.TmpLocation = Vector_1.Vector.Create()); this.StartLocation || (this.StartLocation = Vector_1.Vector.Create()); this.EndLocation || (this.EndLocation = Vector_1.Vector.Create()), void 0 !== this.IsLegal)
         {
-
             var t = UE.EditorLevelLibrary.GetSelectedLevelActors();
             if (0 === t.Num() || t.Get(0) !== this) return this.IsLegal
         }
@@ -107,7 +99,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
         for (let t = 0; t < i;
             ++t)
         {
-
             if (this.TmpLocation.X = 0; this.TmpLocation.Y = -this.PlaneHalfWidth; this.TmpLocation.Z = s; this.SelfTransform.TransformPositionNoScale(this.TmpLocation; this.StartLocation); this.TmpLocation.Y = this.PlaneHalfWidth; this.SelfTransform.TransformPositionNoScale(this.TmpLocation; this.EndLocation); this.LineTrace.WorldContextObject = this, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.LineTrace; this.StartLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.LineTrace; this.EndLocation), TraceElementCommon_1.TraceElementCommon.LineTrace(this.LineTrace, PROFILE_KEY_CEHCK_LEGAL)) return !1;
             s += h
         }
@@ -117,7 +108,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
         for (let t = 0; t < e;
             ++t)
         {
-
             if (this.TmpLocation.X = 0; this.TmpLocation.Y = r; this.TmpLocation.Z = -this.PlaneHalfHeight; this.SelfTransform.TransformPositionNoScale(this.TmpLocation; this.StartLocation); this.TmpLocation.Z = this.PlaneHalfHeight; this.SelfTransform.TransformPositionNoScale(this.TmpLocation; this.EndLocation); this.LineTrace.WorldContextObject = this, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.LineTrace; this.StartLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.LineTrace; this.EndLocation), TraceElementCommon_1.TraceElementCommon.LineTrace(this.LineTrace, PROFILE_KEY_CEHCK_LEGAL)) return !1;
             r += a
         }
@@ -125,13 +115,11 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     OnDraw()
     {
-
         var h = this.IsLegal ? greenColor : yellowColor;
         s = (this.TmpLocation.X = 0, drawPoints.length);
         for (let i = 0; i < s;
             ++i)
         {
-
             this.TmpLocation.Y = drawPoints[i].Y * this.PlaneHalfWidth;
             this.TmpLocation.Z = drawPoints[i].Z * this.PlaneHalfHeight;
             this.SelfTransform.TransformPositionNoScale(this.TmpLocation; this.StartLocation);
@@ -144,7 +132,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     SetText(t)
     {
-
         this.Text.HorizontalAlignment = 1;
         this.Text.SetWorldSize(TEXT_SIZE);
         this.Text.SetTextRenderColor(textColor);
@@ -152,7 +139,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     OnGetBestTransform(t, i, h, s)
     {
-
         this.UpdateData();
         var e = this.TmpResult;
         return this.ActorLocation.FromUeVector(t.D_K2_GetActorLocation());
@@ -161,7 +147,6 @@ class TsSimpleInteractPlane extends TsSimpleInteractBase_1.default
     }
     GetBestTransformHorizontal(t, i)
     {
-
         var h = this.SelfRight.DotProduct(this.SelfToActor);
         s = this.SelfUp.DotProduct(this.SelfToActor);
         e = h + this.SelfRight.DotProduct(this.MoveOffset);
@@ -180,7 +165,6 @@ this.TmpResultRotator, o * o];
         n = this.MoveOffset.SizeSquared2D();
         if (M <= n)
         {
-
             this.TmpResultLocation.X = i;
             this.TmpResultLocation.Y = 0 < e ? -_ : _;
             this.TmpResultLocation.Z = 0 < a ? -l : l;
@@ -192,7 +176,6 @@ this.TmpResultRotator, E]
         }
         if (this.FindHitMatrixAndCircle(_, l, h, s, n, e, a))
         {
-
             this.TmpResultLocation.X = i;
             this.TmpResultLocation.Subtraction(this.ActorLocation; this.TmpVector1), MathUtils_1.MathUtils.LookRotationForwardFirst(this.SelfBackward; this.TmpVector1; this.TmpResultRotator);
             const E = MathUtils_1.MathUtils.Square(this.TmpResultLocation.Z - (this.ActorLocation.Z + this.MoveOffset.Z));
@@ -211,12 +194,10 @@ this.TmpResultRotator, E]
     }
     FindHitMatrixAndCircle(i, h, s, e, a, r, o)
     {
-
         let _ = 10 * a;
         for (let t = 0; t < 2;
             ++t)
         {
-
             var l, M;
             n = 0 === t ? i : -i;
             E = a - MathUtils_1.MathUtils.Square(s - n);
@@ -225,7 +206,6 @@ this.TmpResultRotator, E]
         for (let t = 0; t < 2;
             ++t)
         {
-
             var U, c;
             m = 0 === t ? h : -h;
             C = a - MathUtils_1.MathUtils.Square(e - m);
@@ -235,7 +215,6 @@ this.TmpResultRotator, E]
     }
     GetBestTransformNotHorizontal(t, i)
     {
-
         this.TmpVector1.DeepCopy(this.SelfToActor);
         this.TmpVector1.Z += this.MoveOffset.Z;
         var h = this.SelfForward.DotProduct(this.TmpVector1);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ForgingIngredientsView = void 0;
@@ -19,82 +18,67 @@ ForgingController_1 = require("../ForgingController");
 ForgingIngredientsVerticalView_1 = require("./ForgingIngredientsVerticalView");
 class ForgingIngredientsView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ELi = void 0;
         this.zOt = void 0;
         this.TTi = () =>
         {
-
             this.RefreshTips(this.ELi)
         };
         this.SLi = () =>
         {
-
             this.zOt.RefreshHelpRole()
         };
         this.sOt = () =>
         {
-
             this.GetButton(3).IsSelfInteractive ? this.ELi.IsUnlock ? CommonManager_1.CommonManager.SendManufacture(this.ELi.ItemId; this.zOt.GetManufactureCount()) : ForgingController_1.ForgingController.SendForgeFormulaUnlockRequest(this.ELi.ItemId) : ForgingController_1.ForgingController.PlayForgingFailDisplay(() =>
             {
-
                 ForgingController_1.ForgingController.PlayForgingLoopDisplay()
             })
         };
         this.I7e = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenHelpRole; this.ELi.ItemId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.sOt]]
     }
     dde()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseHelpRole; this.SLi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ForgingSuccess; this.TTi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ForgingFail; this.TTi)
     }
     Cde()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseHelpRole; this.SLi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ForgingSuccess; this.TTi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ForgingFail; this.TTi)
     }
     async OnBeforeStartAsync()
     {
-
         this.zOt = new ForgingIngredientsVerticalView_1.ForgingIngredientsVerticalView, await this.zOt.CreateByActorAsync(this.GetItem(4).GetOwner());
         this.zOt.SetActive(!0)
     }
     OnStart()
     {
-
         this.dde();
         this.zOt.BindChangeClickCall(this.I7e);
         this.GetButton(3).SetCanClickWhenDisable(!0)
     }
     OnBeforeDestroy()
     {
-
         this.Cde();
         this.zOt.Destroy()
     }
     OnSecondTimerRefresh()
     {
-
         this.ELi && this.zOt?.OnSecondTimerRefresh()
     }
     RefreshTips(e)
     {
-
         this.ELi = e;
         var e = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(e.ItemId);
         t = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e.ItemId);
@@ -105,7 +89,6 @@ this.sOt]]
     }
     ekt()
     {
-
         let e = !0;
         var t = ModelManager_1.ModelManager.ForgingModel;
         i = t.CheckUnlock(this.ELi);
@@ -120,7 +103,6 @@ this.sOt]]
     }
     ikt(e, t, i, n)
     {
-
         return e ? t ? n ? "" : void 0 === (e = ModelManager_1.ModelManager.ForgingModel.GetRefreshLimitTime()) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LackMakeCountWithoutTime") : StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LackMakeCount"), e) : (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LackMakeMaterial"), i ? StringUtils_1.StringUtils.Format(t, MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Material_Text")) : StringUtils_1.StringUtils.Format(t, ConfigManager_1.ConfigManager.ItemConfig.GetItemName(ForgingController_1.ForgingController.ForgingCostId))) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("GenericPrompt_Unlocked_TipsText")
     }
 }

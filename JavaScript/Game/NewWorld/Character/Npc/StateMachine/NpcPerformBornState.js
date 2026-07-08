@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcPerformBornState = void 0;
@@ -17,10 +16,8 @@ NpcPerformBaseState_1 = require("./NpcPerformBaseState");
 DEFAULT_MAX_BORN_MAT_EFFECT_TIME = 30;
 class NpcPerformBornState extends NpcPerformBaseState_1.NpcPerformBaseState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.w21 = void 0;
         this.A21 = void 0;
@@ -34,60 +31,49 @@ class NpcPerformBornState extends NpcPerformBaseState_1.NpcPerformBaseState
         this.XAl = void 0;
         this.OnBornMatEffectEnd = t =>
         {
-
             t === this.B21?.Handle && (this.ClearState(); this.StateMachine.Switch(1))
         }
     }
     OnCreate(t)
     {
-
         super.OnCreate(t);
         this.w21 = t?.ShowOnAwake?.RegisteredMontageId;
         this.x21 = t?.ShowOnAwake?.MaterialDa
     }
     OnStart()
     {
-
-        this.Owner.Entity.GetComponent(202)?.PauseAi("NpcPerformBornState");
+        this.Owner.Entity.GetComponent(204)?.PauseAi("NpcPerformBornState");
         this.k21()
     }
     OnExit(t)
     {
-
         this.ClearState();
-        this.Owner.Entity.GetComponent(202)?.ResumeAi("NpcPerformBornState")
+        this.Owner.Entity.GetComponent(204)?.ResumeAi("NpcPerformBornState")
     }
     OnDestroy()
     {
-
         this.ClearState()
     }
     k21()
     {
-
         this.pra()
     }
     pra()
     {
-
         this.O21();
         this.q21()
     }
     O21()
     {
-
         let t = void 0;
         if (t = this.w21 ? this.w21.IsAbp ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(this.w21.MontageId) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(this.w21.MontageId) : t)
         {
-
             const i = {
-
                 InitStateName: t?.InitState,
                 EndStatename: t?.EndState
             };
             ResourceSystem_1.ResourceSystem.LoadAsync(t.ActionMontage, UE.AnimMontage, (t, e) =>
             {
-
                 this.P21 = !0;
                 this.A21 = t;
                 this.Amu = i;
@@ -99,10 +85,8 @@ class NpcPerformBornState extends NpcPerformBaseState_1.NpcPerformBaseState
     }
     q21()
     {
-
         this.x21 && "" !== this.x21 ? ResourceSystem_1.ResourceSystem.LoadAsync(this.x21, UE.PrimaryDataAsset, (t, e) =>
         {
-
             this.U21 = !0;
             this.D21 = t;
             this._al()
@@ -110,11 +94,9 @@ class NpcPerformBornState extends NpcPerformBaseState_1.NpcPerformBaseState
     }
     _al()
     {
-
         var t;
         this?.ActorComp?.Actor?.IsValid() && this.P21 && this.U21 && (this.A21?.IsValid() && (t = this.A21.SequenceLength * MathUtils_1.MathUtils.SecondToMillisecond; this.rbt = t; this.PerformComp?.ClearAction(); this.PerformComp?.PlayPerformMontage(3,
         {
-
             MontageAsset: this.A21,
             AnimStateParam: this.Amu,
             IsLoop: !1
@@ -128,23 +110,18 @@ this.rbt]); this.G21())
     }
     G21()
     {
-
         0 === this.rbt ? this.StateMachine.Switch(1) : this.XAl = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.StateMachine.Switch(1)
         }; this.rbt)
     }
     TryAddBornMaterialEffectEvents()
     {
-
         if (0 === this.rbt && this.ActorComp && this.B21)
         {
-
             var t = this.D21;
             switch (this.B21.Type)
             {
-
                 case 1:
                     this.rbt = (t.Start + t.Loop) * MathUtils_1.MathUtils.SecondToMillisecond;
                     break;
@@ -158,13 +135,11 @@ this.rbt]); this.G21())
     }
     TryRemoveBornMaterialEffectEvents()
     {
-
         var t;
         this.ActorComp?.Actor?.IsValid() && this.ActorComp.Actor.CharRenderingComponent && (t = this.ActorComp.Actor.CharRenderingComponent, EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnRemoveMaterialController; this.OnBornMatEffectEnd) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnRemoveMaterialController; this.OnBornMatEffectEnd), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup; this.OnBornMatEffectEnd)) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup; this.OnBornMatEffectEnd)
     }
     ClearState()
     {
-
         this.TryRemoveBornMaterialEffectEvents();
         this.XAl && TimerSystem_1.TimerSystem.Remove(this.XAl);
         this.XAl = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ArtemisQteRingSingleItem = void 0;
@@ -12,10 +11,8 @@ LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
 ArtemisQteRingSingleAreaItem_1 = require("./ArtemisQteRingSingleAreaItem");
 class ArtemisQteRingSingleItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$pt = void 0;
         this.JZ = void 0;
@@ -24,12 +21,10 @@ class ArtemisQteRingSingleItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = [];
         t = this.GetItem(1);
@@ -39,13 +34,11 @@ class ArtemisQteRingSingleItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.$pt?.Clear();
         this.$pt = void 0
     }
     SetRotation(e)
     {
-
         e = Rotator_1.Rotator.Create(0, e, 0).ToUeRotator();
         this.JZ?.GetRootItem().SetUIRelativeRotation(e);
         this.aVf?.GetRootItem().SetUIRelativeRotation(e);
@@ -53,14 +46,12 @@ class ArtemisQteRingSingleItem extends UiPanelBase_1.UiPanelBase
     }
     InitItem()
     {
-
         this.GetRootItem()?.SetUIRelativeRotation(Rotator_1.Rotator.Create(0, 0, 0).ToUeRotator());
         this.GetRootItem()?.SetUIItemScale(new UE.Vector(1, 1, 1));
         this.GetRootItem()?.SetAlpha(1)
     }
     SetType(e)
     {
-
         this.SetActive(!0);
         this.JZ?.SetHighLight(2 === e);
         this.GetItem(0)?.SetUIActive(0 === e);
@@ -70,7 +61,6 @@ class ArtemisQteRingSingleItem extends UiPanelBase_1.UiPanelBase
     }
     SetFill(e)
     {
-
         this.JZ?.SetFillAmount(e);
         this.aVf?.SetFillAmount(e);
         this.hVf?.SetFillAmount(e);
@@ -80,17 +70,14 @@ class ArtemisQteRingSingleItem extends UiPanelBase_1.UiPanelBase
     }
     PlayAnim(e)
     {
-
         this.$pt.GetCurrentSequence() === e ? this.$pt.ReplaySequenceByKey(e) : (this.$pt.StopPlayingSequence(!1, !0); this.$pt.PlayLevelSequenceByName(e, !1))
     }
     PlayLevelSequenceByName(e)
     {
-
         this.$pt.PlayLevelSequenceByName(e)
     }
     StopPlayingSequence(e)
     {
-
         this.$pt.GetCurrentSequence() === e && this.$pt.StopPlayingSequence(!1, !0)
     }
 }

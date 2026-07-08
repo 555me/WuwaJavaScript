@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MowingTowerMainView = void 0;
@@ -30,10 +29,8 @@ MowingTowerMainLevelItem_1 = require("./MowingTowerMainLevelItem");
 ROLE_TEAM_SIZE = 3;
 class MowingTowerMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bLl = void 0;
         this.aSn = void 0;
@@ -46,46 +43,38 @@ class MowingTowerMainView extends UiViewBase_1.UiViewBase
         this.SPe = void 0;
         this.$Sn = () =>
         {
-
             var e = this.aSn.GetIfLevelTooLow();
             this.GetItem(20).SetUIActive(e)
         };
         this.Xho = () =>
         {
-
             this.QSn()
         };
         this.oWi = () =>
         {
-
             return new MowingTowerMainLevelItem_1.MowingTowerMainLevelItem
         };
         this.FLl = e =>
         {
-
             this.qLl = e;
             this.R5e()
         };
         this.VLl = () =>
         {
-
             UiManager_1.UiManager.IsViewOpen("MowingTowerRewardView") || UiManager_1.UiManager.OpenView("MowingTowerRewardView")
         };
         this.HLl = () =>
         {
-
             var e = this.aSn?.GetCurrentTeamMembers() ?? [[], []];
             e[0].length !== ROLE_TEAM_SIZE || e[1].length !== ROLE_TEAM_SIZE || e[0].includes(0) || e[1].includes(0) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MowingTowerNeedThreeRole") : MowingTowerController_1.MowingTowerController.RequestStartMowingTowerByTeamData(this.aSn)
         };
         this.yUl = () =>
         {
-
             UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView"; this.aSn?.GetCurrentSelectLevel()?.GetInstanceDungeonId())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UITexture], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIText], [16, UE.UIText], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIButtonComponent], [22, UE.UIItem], [23, UE.UIButtonComponent], [24, UE.UIText], [25, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.VLl], [21;
@@ -94,17 +83,14 @@ this.yUl]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMowingTowerMainView; this.FLl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMowingTowerBuff; this.Xho)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeMowingTowerMainView; this.FLl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeMowingTowerBuff; this.Xho)
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SUl = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.oWi);
@@ -116,13 +102,11 @@ this.yUl]]
     }
     OnStart()
     {
-
         ModelManager_1.ModelManager.MowingTowerModel.CurrentSelectActivityId = this.OpenParam;
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ModelManager_1.ModelManager.MowingTowerModel.CurrentSelectActivityId);
         this.bLl = e;
         this.lqe.SetCloseCallBack(() =>
         {
-
             if (0 === this.qLl) return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? void ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon() : void this.CloseMe();
             this.qLl = 0;
             this.SPe?.PlaySequencePurely("SwitchOut");
@@ -133,17 +117,14 @@ this.yUl]]
     }
     OnBeforeShow()
     {
-
         1 === this.qLl && this.QSn(), RedDotController_1.RedDotController.BindRedDot("MowingTowerReward"; this.GetItem(25), void 0; this.bLl.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMowingTowerRewardRedDot; this.bLl.Id)
     }
     OnBeforeHide()
     {
-
         RedDotController_1.RedDotController.UnBindGivenUi("MowingTowerReward"; this.GetItem(25); this.bLl.Id)
     }
     jLl(e = 0)
     {
-
         this.lqe.SetTitleByTextIdAndArgNew("MowingTowerSelectViewTitle");
         this.SUl?.RefreshByData(this.bLl.GetMowingTowerLevelDetailInfo(), () =>
         {});
@@ -151,7 +132,6 @@ this.yUl]]
     }
     WLl()
     {
-
         this.lqe.SetTitleByTextIdAndArgNew("MowingTowerLevelViewTitle");
         this.aSn = ModelManager_1.ModelManager.MowingTowerModel.CurrentTeamInfo;
         this.OLl?.RefreshTeamRole(this.aSn, 0);
@@ -165,14 +145,12 @@ this.yUl]]
     }
     KLl(e)
     {
-
         this.SetTextureByPath(e.GetNormalTexturePath(); this.GetTexture(6));
         var i = e.GetIsInfinite();
         e.GetId() % 2 == 0 || i ? (this.GetItem(7)?.SetUIActive(!1); this.GetItem(8)?.SetUIActive(!0)) : (this.GetItem(7)?.SetUIActive(!0); this.GetItem(8)?.SetUIActive(!1)), i ? (this.GetItem(9)?.SetColor(MowingTowerData_1.bgInfiniteMowingTowerColor); this.GetText(10)?.SetColor(MowingTowerData_1.infiniteMowingTowerColor); this.GetItem(7)?.SetColor(MowingTowerData_1.infiniteMowingTowerColor); this.GetItem(8)?.SetColor(MowingTowerData_1.infiniteMowingTowerColor)) : (this.GetItem(9)?.SetColor(MowingTowerData_1.bgNormalMowingTowerColor); this.GetText(10)?.SetColor(MowingTowerData_1.normalMowingTowerColor); this.GetItem(7)?.SetColor(MowingTowerData_1.normalMowingTowerColor); this.GetItem(8)?.SetColor(MowingTowerData_1.normalMowingTowerColor))
     }
     QLl(e)
     {
-
         var i = e.GetScore();
         t = 0 < i;
         s = this.GetText(12);
@@ -184,18 +162,15 @@ this.yUl]]
     }
     QSn()
     {
-
         var e = this.aSn.GetPrepareSelectBuff();
         this.kLl?.Refresh(e[0])
     }
     EUl(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), "MowingTowerMonsterTimes"; e.GetConfig()?.MonsterDes)
     }
     R5e(e = !1)
     {
-
         0 === this.qLl && (this.GetItem(5)?.SetUIActive(!0); this.GetItem(22)?.SetUIActive(!1); this.jLl(e));
         1 === this.qLl && (this.SPe?.PlaySequencePurely("SwitchIn"); this.GetItem(5)?.SetUIActive(!1); this.GetItem(22)?.SetUIActive(!0); this.WLl())
     }
@@ -203,22 +178,18 @@ this.yUl]]
 exports.MowingTowerMainView = MowingTowerMainView;
 class BuffEntry extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SlotIndex = 0;
         this.tyn = void 0;
         this.iyn = () =>
         {
-
             UiManager_1.UiManager.OpenView("MowingTowerBuffView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.iyn], [7;
@@ -226,7 +197,6 @@ this.iyn]]
     }
     Refresh(e)
     {
-
         this.tyn = e;
         this.GetButton(0)?.SetSelectionState(0);
         this.GetButton(0)?.SetSelfInteractive(!0);
@@ -238,44 +208,36 @@ this.iyn]]
     }
     Kqn()
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "BossRushBuffSelectTips")
     }
     bbn()
     {
-
         this.GetItem(8).SetUIActive(!1)
     }
     qfo()
     {
-
         this.GetItem(7).SetUIActive(0 !== this.tyn.BuffId)
     }
     oyn()
     {
-
         this.GetItem(1).SetUIActive(0 === this.tyn.BuffId);
         this.GetItem(2).SetUIActive(0 !== this.tyn.BuffId)
     }
     ryn()
     {
-
         0 !== this.tyn.BuffId && (this.nyn(); this.syn(); this.gSn())
     }
     gSn()
     {
-
         var e = ConfigManager_1.ConfigManager.MowingTowerConfig.GetMowingTowerBuffById(this.tyn.BuffId).Texture;
         this.SetTextureByPath(e; this.GetTexture(4))
     }
     syn()
     {
-
         var e = ConfigManager_1.ConfigManager.MowingTowerConfig.GetMowingTowerBuffById(this.tyn.BuffId);
         i = [];
         for (const s of e.DescriptionParam)
         {
-
             var t = RegExp(/\[(.*?)\]/g).exec(s);
             t && 1 < t.length && i.push(...t[1].split(","))
         }
@@ -283,17 +245,14 @@ this.iyn]]
     }
     nyn()
     {
-
         var e = ConfigManager_1.ConfigManager.MowingTowerConfig.GetMowingTowerBuffById(this.tyn.BuffId);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Name)
     }
 }
 class TeamData
 {
-
     constructor()
     {
-
         this.RoleId = 0;
         this.TeamInfo = void 0;
         this.BelongTo = 0;
@@ -302,37 +261,30 @@ class TeamData
 }
 class TeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ayn = new TeamData
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UISprite], [2, UE.UITexture]]
     }
     Refresh(e, i, t)
     {
-
         this.ayn = e;
         this.Zke()
     }
     Zke()
     {
-
         var e;
         0 === this.ayn.RoleId ? this.GetTexture(2).SetUIActive(!1) : (this.GetTexture(2).SetUIActive(!0); e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ayn.RoleId); this.SetRoleIcon(e.RoleHeadIconCircle; this.GetTexture(2); this.ayn.RoleId))
     }
 }
 class TeamListItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.aSn = void 0;
         this.XLl = 0;
@@ -343,20 +295,16 @@ class TeamListItem extends UiPanelBase_1.UiPanelBase
         this.$Sn = void 0;
         this.nqe = () =>
         {
-
             UiManager_1.UiManager.IsViewShow("QuickRoleSelectView") || UiManager_1.UiManager.OpenView("QuickRoleSelectView"; this.D5t(), (e, i) =>
             {
-
                 e && UiManager_1.UiManager.GetViewByName("MowingTowerMainView")?.AddChildViewById(i)
             })
         };
         this.X4t = i =>
         {
-
             for (let e = 0; e < ROLE_TEAM_SIZE; e++) this.aSn.SetIndexTeamMembers(this.XLl, e, 0);
             for (let e = 0; e < i.length; e++)
             {
-
                 var t = i[e];
                 this.aSn.SetIndexTeamMembers(this.XLl, e, t)
             }
@@ -366,28 +314,24 @@ class TeamListItem extends UiPanelBase_1.UiPanelBase
         this.KSn = () => new TeamRoleItem;
         this.XSn = () =>
         {
-
             this.$Sn?.();
             this.RefreshTeamRole(this.aSn; this.XLl)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.nqe]]
     }
     D5t()
     {
-
         var e = this.aSn.LevelInfo?.GetInstanceDungeonConfig(this.XLl).FightFormationId;
         e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e);
         i = [];
         for (const h of ModelManager_1.ModelManager.RoleModel.GetRoleList()) 0 !== h.GetRoleId() && i.push(h);
         for (const o of e.TrialRole)
         {
-
             var t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(o);
             t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t.Id);
             i.push(t)
@@ -396,7 +340,6 @@ this.nqe]]
         s = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, e[this.XLl], i);
         e = (ModelManager_1.ModelManager.MowingTowerModel.CurrentOptionArea = this.XLl; ModelManager_1.ModelManager.MowingTowerModel.OtherHalfAreaRoleList = e[1 - this.XLl]; ModelManager_1.ModelManager.MowingTowerModel.AddLevel = this.aSn.LevelInfo?.GetConfig()?.MowTowerLevel ?? [-1, -1]; s.OnHideFinish = () =>
         {
-
             ModelManager_1.ModelManager.MowingTowerModel.CurrentOptionArea = -1;
             ModelManager_1.ModelManager.MowingTowerModel.OtherHalfAreaRoleList = [];
             ModelManager_1.ModelManager.MowingTowerModel.AddLevel = [-1, -1]
@@ -407,7 +350,6 @@ this.nqe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.NSn = new CommonSelectItem_1.CommonElementItem;
         this.OSn = new CommonSelectItem_1.CommonElementItem, await this.NSn.CreateByActorAsync(this.GetItem(3).GetOwner());
         this.NSn.SetActive(!0), await this.OSn.CreateByActorAsync(this.GetItem(4).GetOwner());
@@ -418,21 +360,18 @@ this.nqe]]
     }
     RefreshTeamRole(i, t)
     {
-
         this.aSn = i;
         this.XLl = t;
         var e = i.GetCurrentTeamMembers()[t];
         s = [];
         for (s.push(...e.map(e => (
             {
-
                 RoleId: e,
                 TeamInfo: i,
                 BelongTo: t,
                 OnSelectRole: this.XSn
             }))); s.length < 3;) s.push(
         {
-
             RoleId: 0,
             TeamInfo: i,
             BelongTo: t,
@@ -444,10 +383,8 @@ this.nqe]]
     }
     JSn()
     {
-
         this.kSn.forEach(e =>
         {
-
             e.SetActive(!1)
         });
         var i = this.aSn.GetCurrentSelectLevel().GetRecommendElementIdArray(this.XLl);
@@ -457,12 +394,10 @@ this.nqe]]
     }
     Olt()
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BossRushRecommendLevel"; this.aSn.GetRecommendLevel().toString())
     }
     BindRefreshLowLevelTips(e)
     {
-
         this.$Sn = e
     }
 }

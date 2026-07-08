@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CombatLog = void 0;
@@ -13,31 +12,16 @@ Macro_1 = require("../../Core/Preprocessor/Macro");
 GlobalData_1 = require("../GlobalData");
 class CombatLog
 {
-
     static A5(o, r, e, t, a, s)
     {
-
         let i = 0;
         c = "";
         _ = "";
         "number" == typeof e ? i = e : ((n = e?.GetComponent(0)) && (i = n.GetCreatureDataId(); c = Protocol_1.Aki.Protocol.kks[n.GetEntityType()]), (n = e?.GetComponent(3))?.Actor?.IsValid() && (_ = n.Actor.GetName()));
         var n;
-        g = `[${
-
-r
-}][EntityId:${
-
-i
-}:${
-
-c
-}:${
-
-_
-}] ` + t;
+        g = `[${r}][EntityId:${i}:${c}:${_}] ` + t;
         switch (o)
         {
-
             case 0:
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, g, ...a);
                 break;
@@ -53,22 +37,18 @@ _
     }
     static Info(o, r, e, ...t)
     {
-
         this.A5(0, o, r, e, t)
     }
     static Warn(o, r, e, ...t)
     {
-
         this.A5(2, o, r, e, t)
     }
     static Error(o, r, e, ...t)
     {
-
         this.A5(3, o, r, e, t)
     }
     static ErrorWithStack(o, r, e, t, ...a)
     {
-
         t instanceof Error ? this.A5(3, o, r, e, a, t) : this.A5(3, o, r, e, [...a, ["error", t]])
     }
 }(exports.CombatLog = CombatLog).DebugCombatInfo = new Set;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevMediumItemGrid = void 0;
@@ -10,20 +9,16 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class RoleDevMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dFe = 0
     }
     OnRefresh(e, t, o)
     {
-
         var i = e.GetDataId();
         r = (this.dFe = i, ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(i,
         {
-
             ParamType: 0,
             OnlyMyRole: !0
         }));
@@ -33,7 +28,6 @@ class RoleDevMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
         let a = {};
         a = i ?
         {
-
             Type: 2,
             Data: e,
             ItemConfigId: e.GetRoleId(),
@@ -46,7 +40,6 @@ class RoleDevMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
             IsTrialRoleVisible: !1
         } : (i = e.GetRoleConfig(),
         {
-
             Type: 2,
             Data: e,
             ItemConfigId: e.GetRoleId(),
@@ -63,17 +56,14 @@ class RoleDevMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, !0)
     }
     GetKey()
     {
-
         return this.dFe
     }
 }

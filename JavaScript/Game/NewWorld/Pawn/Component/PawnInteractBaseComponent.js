@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, o)
 {
-
     var r;
     a = arguments.length;
     c = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PawnInteractBaseComponent = void 0;
@@ -20,7 +18,6 @@ const EntityComponent_1 = require("../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent");
 let PawnInteractBaseComponent = class PawnInteractBaseComponent extends EntityComponent_1.EntityComponent
 {
-
     InteractPawn(e = 0)
     {}
     CloseInteract(e = 0)
@@ -29,12 +26,11 @@ let PawnInteractBaseComponent = class PawnInteractBaseComponent extends EntityCo
     {}
     IsPawnInteractive()
     {
-
         return !1
     }
     get OwnerActor()
     {}
 };
-PawnInteractBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(131)], PawnInteractBaseComponent);
+PawnInteractBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(133)], PawnInteractBaseComponent);
 exports.PawnInteractBaseComponent = PawnInteractBaseComponent;
 //# sourceMappingURL=PawnInteractBaseComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MediumItemGridBuffIconComponent = void 0;
@@ -10,29 +9,23 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 MediumItemGridComponent_1 = require("./MediumItemGridComponent");
 class MediumItemGridBuffIconComponent extends MediumItemGridComponent_1.MediumItemGridComponent
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     GetResourceId()
     {
-
         return "UiItem_ItemType"
     }
     OnRefresh(t)
     {
-
         if (void 0 === t) this.SetActive(!1);
         else
         {
-
             let e = void 0;
             var r = ModelManager_1.ModelManager.MediumItemGridModel;
             switch (t)
             {
-
                 case 0:
                     break;
                 case 1:

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TeamTeleportFloatTips = void 0;
@@ -11,10 +10,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 GenericPromptFloatTipsBase_1 = require("./GenericPromptFloatTipsBase");
 class TeamTeleportFloatTips extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase
 {
-
     OnStart()
     {
-
         this.TickDuration = (this.OpenParam.Duration ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND, LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "TeamTeleport_Tips", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.TickDuration))
     }
     SetMainText()
@@ -23,7 +20,6 @@ class TeamTeleportFloatTips extends GenericPromptFloatTipsBase_1.GenericPromptFl
     {}
     OnTick(e)
     {
-
         this.TickTime >= this.TickDuration ? this.CloseMe() : (this.TickTime += e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "TeamTeleport_Tips", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.TickDuration - this.TickTime)))
     }
 }

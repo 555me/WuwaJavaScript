@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RenderConfig = exports.INVALID_SECTION_INDEX = void 0;
@@ -10,21 +9,17 @@ Protocol_1 = require("../../../Core/Define/Net/Protocol");
 exports.INVALID_SECTION_INDEX = 99999;
 class RenderConfig
 {
-
     static GenerateExtraMeshName(e)
     {
-
         return e + "_ExtraMesh"
     }
     static GetBodyTypeByName(e)
     {
-
         return this.Wlr || (this.Wlr = new Map([["CharacterMesh0", 0], ["WeaponCase0", 1], ["WeaponCase1", 1], ["WeaponCase2", 1], ["WeaponCase3", 1], ["WeaponCase4", 1], ["HuluCase", 2], ["OtherCase0", 3], ["OtherCase1", 3], ["OtherCase2", 3], ["OtherCase3", 3], ["OtherCase4", 3]]));
         this.Wlr.get(e)
     }
     static GetEntityRenderPriority(e, n)
     {
-
         if (e) return 3;
         this.Klr || (this.Klr = new Map([[Protocol_1.Aki.Protocol.kks.Proto_Player, 1], [Protocol_1.Aki.Protocol.kks.Proto_Npc, 2], [Protocol_1.Aki.Protocol.kks.Proto_Monster, 4], [Protocol_1.Aki.Protocol.kks.Proto_Vision, 5], [Protocol_1.Aki.Protocol.kks.Proto_Animal, 6], [Protocol_1.Aki.Protocol.kks.Proto_SceneItem, 7], [Protocol_1.Aki.Protocol.kks.Proto_Custom, 8]]));
         e = this.Klr.get(n);
@@ -32,18 +27,15 @@ class RenderConfig
     }
     static GetBodyNamesByBodyType(e)
     {
-
         return this.Qlr || (this.Qlr = new Map([[0, RenderConfig.MaterialControlAllCaseArray], [1, RenderConfig.MaterialControlBodyCaseArray], [2, RenderConfig.MaterialControlWeaponCaseArray], [3, RenderConfig.MaterialControlHuluCaseArray], [5, RenderConfig.MaterialControlOtherCaseArray], [4, RenderConfig.MaterialControlWeaponAndHuluCaseArray], [6, RenderConfig.MaterialControlExtraBodyCaseArray]]));
         this.Qlr.get(e)
     }
     static GetMaterialSlotType(e)
     {
-
         return e.startsWith("MI_") ? 1 : e.startsWith("OL_") ? 2 : e.startsWith("HETA_") ? 4 : e.startsWith("HET_") ? 3 : e.startsWith("FS_") ? 5 : 0
     }
     static GetMaterialPartType(e)
     {
-
         e = e.toLocaleLowerCase();
         return e.includes("bang") ? 0 : e.includes("hair") || e.includes("fur") ? 1 : e.includes("head") ? 2 : e.includes("face") ? 3 : e.includes("eye") ? 4 : e.includes("body") ? 5 : e.includes("up") ? 6 : e.includes("down") ? 7 : e.includes("leg") ? 8 : e.includes("cloth") ? 9 : e.includes("skirt") ? 10 : e.includes("star") ? 11 : e.includes("core") ? 12 : e.includes("hand") ? 13 : e.includes("wing") ? 14 : e.includes("prop") ? 15 : e.includes("weapon") ? 16 : 17
     }

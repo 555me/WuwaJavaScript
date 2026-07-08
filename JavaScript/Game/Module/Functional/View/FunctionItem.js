@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FunctionItem = void 0;
@@ -16,16 +15,13 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 FunctionController_1 = require("../FunctionController");
 class FunctionItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.FunctionId = 0;
         this.l4e = void 0;
         this.ije = () =>
         {
-
             var e;
             this.FunctionId && (FunctionController_1.FunctionController.OpenFunctionRelateView(this.FunctionId), 10010 !== this.FunctionId && 10040 !== this.FunctionId || ((e = new LogReportDefine_1.OnClickFunctionViewButtonLogEvent).i_id = this.FunctionId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)))
         };
@@ -33,19 +29,16 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase
     }
     GetButtonItem()
     {
-
         return this.GetButton(2).RootUIComp
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UISpriteTransition], [4, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.ije]]
     }
     UpdateItem(e)
     {
-
         this.FunctionId = e;
         var t = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionConfig(e);
         r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.FunctionName), ModelManager_1.ModelManager.FunctionModel.IsOpen(e));
@@ -55,19 +48,16 @@ this.ije]]
     }
     K8e()
     {
-
         var e;
         this.FunctionId && (this.l4e = ModelManager_1.ModelManager.FunctionModel.GetFunctionItemRedDotName(this.FunctionId); e = this.GetItem(4); this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, e) : e.SetUIActive(!1))
     }
     Ovt()
     {
-
         var e;
         this.l4e && (e = this.GetItem(4), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, e); this.l4e = void 0)
     }
     OnBeforeDestroy()
     {
-
         this.Ovt();
         var e = this.GetButton(2);
         e.OnPointEnterCallBack.Unbind(), e.OnPointExitCallBack.Unbind()

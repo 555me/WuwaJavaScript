@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CyberpunkLoadingView = void 0;
@@ -11,38 +10,32 @@ LoadingViewBase_1 = require("./LoadingViewBase");
 ICON_ROTATION_SPEED = 90;
 class CyberpunkLoadingView extends LoadingViewBase_1.LoadingViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
-        this.w10 = 0;
-        this.b10 = Rotator_1.Rotator.Create(0, 0, 0)
+        this.hev = 0;
+        this.lev = Rotator_1.Rotator.Create(0, 0, 0)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite]]
     }
     UpdateProgressRate(e)
     {
-
         this.GetSprite(0)?.SetFillAmount(e)
     }
     UpdateProgressValue(e)
     {}
     OnTick(e)
     {
-
         super.OnTick(e);
-        this.P10(e)
+        this._ev(e)
     }
-    P10(e)
+    _ev(e)
     {
-
-        this.w10 = (this.w10 + ICON_ROTATION_SPEED * e / 1e3) % 360;
+        this.hev = (this.hev + ICON_ROTATION_SPEED * e / 1e3) % 360;
         e = this.GetSprite(1);
-        e && (this.b10.Yaw = this.w10; e.SetUIRelativeRotation(this.b10.ToUeRotator()))
+        e && (this.lev.Yaw = this.hev; e.SetUIRelativeRotation(this.lev.ToUeRotator()))
     }
 }
 exports.CyberpunkLoadingView = CyberpunkLoadingView;

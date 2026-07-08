@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerRoleGrid = void 0;
@@ -9,21 +8,17 @@ const ModelManager_1 = require("../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class ShipTowerRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsHighlightIndex = void 0
     }
     OnRefresh(e, o, r)
     {
-
         var t = e.GetLevelData();
         i = e.GetDataId();
         d = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(i);
         t = {
-
             Type: 2,
             ItemConfigId: i,
             SkinId: e.GetRoleSkinId(),
@@ -41,17 +36,14 @@ class ShipTowerRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemG
     }
     OnForceSelected()
     {
-
         this.SetSelected(!0, !0)
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
 }

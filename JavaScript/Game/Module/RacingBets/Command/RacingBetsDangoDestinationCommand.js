@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsDangoDestinationCommand = void 0;
@@ -15,22 +14,18 @@ ChessController_1 = require("../../Activity/ActivityContent/ChessGameplay/ChessC
 RacingBetsCommandBase_1 = require("./RacingBetsCommandBase");
 class RacingBetsDangoDestinationCommand extends RacingBetsCommandBase_1.RacingBetsCommandBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eyc = 0;
         this.CommandType = 12
     }
     Init(e)
     {
-
         this.eyc = e
     }
     async OnExecute()
     {
-
         var e;
         t = CommonParamById_1.configCommonParamById.GetStringConfig("RacingBetsFinalEffect");
         a = (ModelManager_1.ModelManager.ChessModel?.GetChessItem(this.eyc))?.GetCurrentPoint();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonMonsterGrid = void 0;
@@ -14,33 +13,27 @@ GenericLayout_1 = require("../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../Util/LguiUtil");
 class InstanceDungeonMonsterGrid extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super();
         this.CurrentInstanceId = 0;
         this.V1i = 0;
         this.Mli = void 0;
         this.jli = () =>
         {
-
             return new TowerElementItem_1.TowerElementItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, ue_1.UIText], [1, ue_1.UIText], [2, ue_1.UITexture], [3, ue_1.UIHorizontalLayout]]
     }
     OnStart()
     {
-
         this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.jli)
     }
     Refresh(e, r, t)
     {
-
         this.V1i = e;
         var i;
         n = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(this.V1i);

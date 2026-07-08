@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var i;
     a = arguments.length;
     s = a < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiDangoDataComponent = void 0;
@@ -20,24 +18,20 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiDangoDataComponent = class UiDangoDataComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wpc = 0
     }
     set DangoId(e)
     {
-
         this.wpc = e
     }
     get DangoId()
     {
-
         return this.wpc
     }
 };
-UiDangoDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(28)], UiDangoDataComponent);
+UiDangoDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(29)], UiDangoDataComponent);
 exports.UiDangoDataComponent = UiDangoDataComponent;
 //# sourceMappingURL=UiDangoDataComponent.js.map

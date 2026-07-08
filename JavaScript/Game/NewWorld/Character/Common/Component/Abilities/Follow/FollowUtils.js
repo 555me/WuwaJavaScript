@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FollowUtils = void 0;
@@ -11,62 +10,50 @@ ModelManager_1 = require("../../../../../../Manager/ModelManager");
 IFollow_1 = require("./IFollow");
 class FollowUtils
 {
-
     static GetPlayerFollowHandler(o, l)
     {
-
-        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(240)?.GetOrCreateHandler(l)
+        return ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o)?.GetComponent(242)?.GetOrCreateHandler(l)
     }
     static GetPlayerFollowShooter(o)
     {
-
         return FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.FollowShooter)?.GetFollowShooter()
     }
     static SetPlayerFollowShooterEnable(o, l; e = 1; r = "")
     {
-
         o = FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.FollowShooter);
         return !!o && o.SetFollowShooterEnable(l, e, "FollowUtils: " + r)
     }
     static IsFollowShooterEnable(o)
     {
-
         return !!FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.FollowShooter)?.IsFollowShooterEnable()
     }
     static GetPlayerFollowVehicle(o, l)
     {
-
         o = FollowUtils.GetPlayerFollowHandler(o, IFollow_1.EPlayerFollowerHandlerType.Vehicle)?.GetPlayerFollowVehicle(l);
         if (o) return ModelManager_1.ModelManager.CreatureModel.GetEntity(o)
     }
     static IsFollowingPlayer(o, l)
     {
-
         for (const r in IFollow_1.EPlayerFollowerHandlerType)
             if (!isNaN(Number(r)))
             {
-
                 var e = Number(r);
                 if (FollowUtils.GetPlayerFollowHandler(l, e)?.HasFollower(o)) return !0
             } return !1
     }
     static IsFollowShooter(o)
     {
-
-        return o.Entity ? !!o.Entity?.GetComponent(238) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
+        return o.Entity ? !!o.Entity?.GetComponent(240) : !!(o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o.PbDataId)) && !!(0, IComponent_1.getComponent)(o.ComponentsData, "FollowShooterComponent")
     }
     static IsFollowShooterByEntity(o)
     {
-
-        return !!o.GetComponent(238)
+        return !!o.GetComponent(240)
     }
     static ShouldForwardToFrontChar(o)
     {
-
-        o = o.GetComponent(238);
+        o = o.GetComponent(240);
         if (o.IsAutonomousProxy)
         {
-
             var l;
             e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.EntityHandle?.Entity;
             if (e) return l = e.GetComponent(0).GetRoleId();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseEventEntityRedirectFilter = void 0;
@@ -22,10 +21,8 @@ TowerDefenseEventConfig_1 = require("./TowerDefenseEventConfig");
 ENTITY_POOL_SIZE = 100;
 class TowerDefenseEventWorldEntityModel
 {
-
     constructor()
     {
-
         this.Uid = 0;
         this.CombatId = 0;
         this.PropertyId = 0;
@@ -36,10 +33,8 @@ class TowerDefenseEventWorldEntityModel
 }
 class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirectFilter
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Bed = [];
         this.JNu = [];
@@ -47,13 +42,11 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
     }
     OnCreateEntity(e, t)
     {
-
         e = TowerDefenseEventEntityModel_1.TowerDefenseEventEntityModelBuilder.Get(e, t);
         return !!e && ((t = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "创建塔防实体失败: " + t, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
     }
     YNu(e)
     {
-
         let t = e;
         var e = ModelManager_1.ModelManager.TowerDefenseEventModel;
         r = e.GetEntity(t.Uid);
@@ -61,7 +54,6 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         t = r;
         else
         {
-
             r = e.TryAddEntity(t);
             if (r) return Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "创建塔防实体失败: " + r, ["creatureId", t.Uid], ["templateId", t.TemplateId], ["subTypeId", t.SubTypeId]), void t.Release()
         }
@@ -69,13 +61,11 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
     }
     OnInstantiateEntities()
     {
-
         for (const e of this.Bed) this.ZNu(e);
         this.Bed.length = 0
     }
     ZNu(t)
     {
-
         let r = void 0;
         o = void 0;
         n = void 0;
@@ -83,7 +73,6 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         var i = t;
         if ((0, TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(i))
         {
-
             var s = UE.KuroBuildingGridSubsystem.K2_FindBuildingGrid(GlobalData_1.GlobalData.World, i.GridId);
             if (!s?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "创建陷阱失败，找不到目标网格", ["creatureId", i.Uid], ["templateId", i.TemplateId], ["gridId", i.GridId], ["coords", i.Coords]));
             let e = TsTowerDefenseEventActor_1.default.GetTrapActor(i.Uid);
@@ -97,7 +86,6 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         }
         else
         {
-
             r = new UE.TransformDouble(t.Rotation.ToUeRotator(), t.Position.ToUeVector(), Vector_1.Vector.OneVectorDouble);
             var a;
             s = t;
@@ -106,7 +94,6 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         var l = this.IYc.get(t.Uid);
         if (l)
         {
-
             if (l.CombatId === t.CombatId && l.PropertyId === t.PropertyId && l.SplineId === t.SplineId && l.AssetPath === t.AssetPath) return;
             l.SplineId && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(l.SplineId, t.Uid, 2);
             l.CombatId = t.CombatId;
@@ -117,7 +104,6 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         }
         else
         {
-
             let e = TowerDefenseEventEntityRedirectFilter.TYc.Get();
             (e = e || TowerDefenseEventEntityRedirectFilter.TYc.Create()).Uid = t.Uid;
             e.CombatId = t.CombatId;
@@ -130,7 +116,6 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         let d = void 0;
         t.SplineId && (d = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t.SplineId, t.Uid, 2)), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
-
             CreatureId: t.Uid,
             SimpleCombatId: t.CombatId,
             AssetPath: t.AssetPath,
@@ -145,20 +130,17 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
     }
     OnRemoveEntity(e)
     {
-
         e = ModelManager_1.ModelManager.TowerDefenseEventModel.RemoveEntity(e);
         return e && (this.kpr(e), e.Release()), !0
     }
     kpr(e)
     {
-
         var t = e;
         t = ((0, TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(t) && (t = TsTowerDefenseEventActor_1.default.GetTrapActor(t.Uid)) && t.Destroy("TowerDefenseEventController.DestroyEntity"); this.IYc.get(e.Uid));
         t && (this.IYc.delete(e.Uid), TowerDefenseEventEntityRedirectFilter.TYc.Put(t), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntity(e.Uid, TowerDefenseEventRemoveReason_1.TowerDefenseEventRemoveReason.Destroy), t.SplineId) && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(t.SplineId, e.Uid, 2)
     }
     Reset()
     {
-
         ModelManager_1.ModelManager.TowerDefenseEventModel.GetAllEntities(this.JNu);
         for (const e of this.JNu) this.TryRemoveEntity(e.Uid);
         this.JNu.length = 0, TowerDefenseEventEntityModel_1.TowerDefenseEventEntityModelBuilder.Clear(), super.Reset();
@@ -168,33 +150,27 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
     }
     UpdateEntity(e)
     {
-
         var t, r, o, n;
         i = ModelManager_1.ModelManager.TowerDefenseEventModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));
         i ? (t = i, (0, TowerDefenseEventEntityModel_1.isTypeOfConfigInfo)(t) && ((r = (t = e.Uzc).QVu?.v9n ?? t.SKu?.v9n ?? t.bWc?.v9n ?? t.nld?.v9n) ? ((o = i.Clone()).ConfigId = r, t.QVu && (0, TowerDefenseEventEntityModel_1.isTypeOfTrapBaseInfo)(o) && ((n = o).Level = t.QVu.wpd; n.DeconstructReturn = t.QVu.AJc), (n = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(o, !0)) ? (o.Release(), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "塔防实体数据变更失败: " + n, ["creatureDataId", i.Uid], ["configId", r])) : (i.Update(o), o.Release(), ModelManager_1.ModelManager.GameModeModel.MapDone && this.ZNu(i))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "塔防实体数据变更失败: 未找到配置ID", ["entityId", e.F4n]))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "塔防实体数据变更失败: 未找到实体模型", ["entityId", e.F4n])
     }
     Zcd(e)
     {
-
         var t = e;
         return (0, TowerDefenseEventEntityModel_1.isTypeOfSpecialCellBaseInfo)(t) && 1 === t.CellType ? this.edd(e) : void 0
     }
     edd(e)
     {
-
         var t = (ModelManager_1.ModelManager.TowerDefenseEventModel?.GetEntity(e.OwnerId))?.ExtraInfo;
         e.ExtraInfo = t;
         return t =>
         {
-
             if (e.ExtraInfo && e.ExtraInfo[1])
             {
-
                 var r = e.ExtraInfo[1];
                 if (r && r.Params)
                     for (let e = 0; e < r.Params.Num(); e++)
                     {
-
                         var o = r.Params.GetKey(e);
                         n = r.Params.Get(o);
                         void 0 !== o && void 0 !== n && t.SetAttr(o, n)

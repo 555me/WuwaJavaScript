@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SdkTipsPopUpView = void 0;
@@ -14,10 +13,8 @@ AUTOCLOSETIME = 10;
 LOGINCLOSETIME = 2e3;
 class SdkTipsPopUpView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bWe = !1;
         this.Pe = void 0;
@@ -25,24 +22,19 @@ class SdkTipsPopUpView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem]]
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         1 === (this.Pe = e).ViewType ? this.UiViewSequence.AddSequenceFinishEvent("Start", () =>
         {
-
             TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 this.bWe = !0
             }, LOGINCLOSETIME)
         }) : this.UiViewSequence.AddSequenceFinishEvent("Start", () =>
         {
-
             this.UiViewSequence.PlaySequence("Loop")
         });
         this.GetItem(2)?.SetUIActive(1 === e.ViewType);
@@ -51,23 +43,19 @@ class SdkTipsPopUpView extends UiTickViewBase_1.UiTickViewBase
     }
     OnBeforeShow()
     {
-
         this.Pe?.NeedMask && UiLayer_1.UiLayer.SetShowMaskLayer("SdkLoading", !0)
     }
     OnBeforeHide()
     {
-
         this.Pe?.NeedMask && UiLayer_1.UiLayer.SetShowMaskLayer("SdkLoading", !1)
     }
     OnTick(e)
     {
-
         this.bWe && this.IsShow && (this.bWe = !1; this.CloseMe());
         0 === this.Pe?.ViewType && (this.Uqe += e / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.Uqe >= AUTOCLOSETIME) && this.CloseMe()
     }
     T2e(e)
     {
-
         this.GetText(1)?.SetText(e.Text)
     }
 }

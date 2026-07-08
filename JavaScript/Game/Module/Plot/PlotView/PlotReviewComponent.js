@@ -1,26 +1,21 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotReviewComponent = void 0;
 const InputManager_1 = require("../../../Ui/Input/InputManager");
 class PlotReviewComponent
 {
-
     constructor(t, s)
     {
-
         this.dce = !1;
         this.quc = void 0;
         this.xPC = !0;
         this.EnableReviewButton = s =>
         {
-
             if (this.dce !== s)
             {
-
                 this.dce = s;
                 let t = this.dce;
                 t && InputManager_1.InputManager.IsImmersiveMouseModeEnabled() && (t = this.xPC);
@@ -29,7 +24,6 @@ class PlotReviewComponent
         };
         this.Guc = () =>
         {
-
             this.dce && this.NTt?.()
         };
         this.quc = t;
@@ -40,19 +34,16 @@ class PlotReviewComponent
     }
     OnClear()
     {
-
         this.dce = !1;
         this.NTt = void 0;
         this.quc?.OnClickCallBack.Unbind()
     }
     IsReviewButtonEnabled()
     {
-
         return this.dce
     }
     UpdateImmersiveInputWakeState(t)
     {
-
         this.xPC = t
     }
 }

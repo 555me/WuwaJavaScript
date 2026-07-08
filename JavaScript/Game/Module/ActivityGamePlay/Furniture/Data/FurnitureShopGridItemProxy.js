@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FurnitureShopGridItemProxy = void 0;
@@ -9,16 +8,13 @@ const ModelManager_1 = require("../../../../Manager/ModelManager");
 FurnitureShopItemProxy_1 = require("./FurnitureShopItemProxy");
 class FurnitureShopGridItemProxy
 {
-
     constructor()
     {
-
         this.FurnitureShopItemProxy = new FurnitureShopItemProxy_1.FurnitureShopItemProxy;
         this.AtmosphereText = ""
     }
     UpdateFromPayShopGoods(r)
     {
-
         this.FurnitureShopItemProxy.UpdateFromPayShopGoods(r);
         r = ModelManager_1.ModelManager.FurnitureModel.GetFurnitureConfigByGoodsData(r);
         r && (this.AtmosphereText = r.Atmosphere.toString())

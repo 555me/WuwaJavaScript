@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSceneInteractionOperation = exports.unionToUnionSceneInteractionOperation = exports.UnionSceneInteractionOperation = void 0;
@@ -11,10 +10,8 @@ var UnionSceneInteractionOperation;
 
 function unionToUnionSceneInteractionOperation(e, n)
 {
-
     switch (UnionSceneInteractionOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableSceneInteractionOperation":
@@ -28,10 +25,8 @@ function unionToUnionSceneInteractionOperation(e, n)
 
 function unionListToUnionSceneInteractionOperation(e, n, t)
 {
-
     switch (UnionSceneInteractionOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableSceneInteractionOperation":
@@ -43,7 +38,6 @@ function unionListToUnionSceneInteractionOperation(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DisableSceneInteractionOperation = 1] = "DisableSceneInteractionOperation";
     e[e.EnableSceneInteractionOperation = 2] = "EnableSceneInteractionOperation"

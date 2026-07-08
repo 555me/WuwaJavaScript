@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerCardItem = void 0;
@@ -23,10 +22,8 @@ GuessJokerUtils_1 = require("../../GuessJokerUtils");
 GuessJokerCardBackItem_1 = require("./GuessJokerCardBackItem");
 class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.Gha = void 0;
         this.FLf = !1;
@@ -59,29 +56,24 @@ class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase
         this.IDg = new Map;
         this.Wpu = (t, i) =>
         {
-
             "Change" === t && "Change" === i && this.PDg()
         };
         this.JTt = t =>
         {
-
             var i = this.IDg.get(t);
             i && (i(); this.IDg.delete(t))
         };
         this.OnToggle = t =>
         {
-
             this._kg && this.NTt?.(this)
         };
         this.jLf = t =>
         {
-
             var i, s, e;
             this.RootItem && (i = this.qXg ? this.qXg.GetFloatValue(t) : t; s = this.OXg ? this.OXg.GetFloatValue(t) : t; e = this.iKu ? this.iKu.GetFloatValue(t) : t; i = this.Igo.X + (this.l$t.X - this.Igo.X) * i; s = this.Igo.Y + (this.l$t.Y - this.Igo.Y) * s; this.RootItem.SetAnchorOffset(new UE.Vector2D(i, s)); i = this.kUf + (this.qUf - this.kUf) * e; this.RootItem.SetUIRelativeScale3D(new UE.Vector(i, i, 1)); this.gae = i; s = this.NRm + (this.U$o - this.NRm) * t; e = new UE.Rotator(0, s, 0); this.RootItem.SetUIRelativeRotation(e); this.mC = s)
         };
         this.$Lf = () =>
         {
-
             this._Ke = !1;
             this.HLf?.()
         };
@@ -89,20 +81,17 @@ class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase
     }
     get Data()
     {
-
         if (this.Gha) return this.Gha;
         Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "CardData is undefined")
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [13, UE.UITexture], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [14, UE.UITexture]];
         this.BtnBindInfo = [[0;
 this.OnToggle]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [this.GXg();
 this.FXg();
 this.NXg()];
@@ -114,7 +103,6 @@ this.NXg()];
     }
     OnStart()
     {
-
         this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.jLf);
         this.GetItem(10).SetUIActive(!1);
         this.GetItem(11).SetUIActive(!1);
@@ -122,13 +110,11 @@ this.NXg()];
     }
     OnBeforeShow()
     {
-
         var t;
         this.Gha && (this.RefreshCardItem(); t = this.Gha.GetBelongPlayerType(); this.CardFlip(1 !== t, !1))
     }
     OnBeforeDestroy()
     {
-
         this.Gha = void 0;
         this.Delegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.jLf); this.Delegate = void 0);
         this.StopMove();
@@ -142,56 +128,46 @@ this.NXg()];
     }
     RefreshCardItem()
     {
-
         var t;
         this.Gha && (t = this.Gha.Value; this.Gha.IsBlank() ? this.PDg() : (this.Gha.IsJoker() ? (this.GetText(2).SetText(""); this.GetText(5).SetText("")) : (this.GetText(2).SetText("" + t); this.GetText(5).SetText("" + t)); this.SetTextureByPath(this.Gha.TexturePath; this.GetTexture(1))); this.GetItem(7).SetUIActive(this.Gha.IsBlank()))
     }
     PDg()
     {
-
         var t;
         this.Gha && this.Gha.IsBlank() && (t = this.Gha.Value; this.Gha.HasChanged() && !this.Gha.IsChangedToJoker() ? (this.GetText(9).SetText("" + t); this.GetText(5).SetText("" + t)) : (this.GetText(9).SetText(""); this.GetText(5).SetText("")); this.GetText(2).SetText(""); this.SetTextureByPath(this.Gha.TexturePath; this.GetTexture(1)))
     }
     RefreshCardChangeTexture()
     {
-
         this.Gha && this.Gha.IsBlank() && this.SetTextureByPath(this.Gha.TexturePath; this.GetTexture(13))
     }
     Z$f(t)
     {
-
         this.FLf = t;
         this.GetItem(3).SetUIActive(!this.FLf && !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsShowAiCards);
         this.GetItem(4).SetUIActive(this.FLf || ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsShowAiCards)
     }
     BindClickCallback(t)
     {
-
         this.NTt = t
     }
     ToggleStateChange(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(t ? 1 : 0, !1);
         this.GetExtendToggle(0)?.SetSelfInteractive(!t)
     }
     SetToggleState(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(t ? 1 : 0, !1)
     }
     CardFlip(t; i = !0)
     {
-
         i && t !== this.FLf ? this.PlayCardSequence(t ? "BackToFront" : "FrontToBack", () =>
         {
-
             this.Z$f(t)
         }) : this.Z$f(t)
     }
     CardUp(t, i)
     {
-
         var s = (0, GuessJokerDefine_1.getCardPositionConfig)(this.NLf);
         e = this.GetCurrentPosition();
         e = new Vector2D_1.Vector2D(e.X, e.Y + (t ? s.UpOffset : -s.UpOffset));
@@ -200,50 +176,41 @@ this.NXg()];
     }
     SetDark(t)
     {
-
         t ? this.PlayCardSequence("CardDark") : this.PlayCardSequence("CardBright")
     }
     SetClickEnable(t)
     {
-
         this._kg = t;
         this.GetExtendToggle(0)?.SetToggleState(t ? this.bxg ? 1 : 0 : 2, !1);
         this.GetExtendToggle(0)?.SetSelfInteractive(t)
     }
     SetChooseCardItem(t)
     {
-
         t ? this.PlayCardSequence("Sle") : this.PlayCardSequence("Unsle")
     }
     SetSelectCardItem(t)
     {
-
         this.PlayCardSequence("Press", t)
     }
     SetCheckCardItem(t)
     {
-
         this.FLf ? this.GetItem(12).SetUIActive(t) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "只有ai能使用SetCheckCardItem")
     }
     PlayCardSequence(t, i)
     {
-
         this.$pt?.PlaySequencePurely(t), i && this.IDg.set(t, i)
     }
     SetBlankCardDisable()
     {
-
         this.GetTexture(14).SetUIActive(!0);
         this.SetAlpha(GuessJokerDefine_1.GUESS_JOKER_CARD_DISABLE_ALPHA)
     }
     UpdateCardData(t)
     {
-
         this.Gha = t
     }
     SetUiParent(t)
     {
-
         this.TempWorldPos.FromUeVector(this.RootItem.D_K2_GetComponentLocation());
         this.ItemWorldTrans.FromUeTransform(t.K2_GetComponentToWorld());
         this.ItemWorldTrans.InverseTransformPosition(this.TempWorldPos; this.TempWorldPos);
@@ -253,28 +220,23 @@ this.NXg()];
     }
     SetPosition(t)
     {
-
         this.RootItem && this.RootItem.SetAnchorOffset(t.ToUeVector2D())
     }
     SetSize(t)
     {
-
         this.RootItem && (this.RootItem.SetUIRelativeScale3D(new UE.Vector(t, t, 1)); this.gae = t)
     }
     SetRotation(t)
     {
-
         var i;
         this.RootItem && (i = new UE.Rotator(0, t, 0); this.RootItem.SetUIRelativeRotation(i); this.mC = t)
     }
     SetAlpha(t)
     {
-
         this.RootItem && this.RootItem.SetUIItemAlpha(t)
     }
     SmoothMoveTo(t, i, s, e; h = GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig("GuessJokerMoveCardTime"))
     {
-
         this._Ke && this.StopMove();
         this.HLf = i;
         this._Ke = !0;
@@ -288,7 +250,6 @@ this.NXg()];
     }
     StopMove()
     {
-
         this.rPe && (this.rPe.Kill(); this.rPe.OnCompleteCallBack.Unbind(); this.rPe = void 0);
         this._Ke = !1;
         this.HLf?.();
@@ -296,74 +257,61 @@ this.NXg()];
     }
     GetCurrentPosition()
     {
-
         return this.RootItem ? this.RootItem.GetAnchorOffset() : new UE.Vector2D(0, 0)
     }
     async GXg()
     {
-
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Curve_MoveX");
         t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat, 102);
         this.qXg = await t.Promise
     }
     async FXg()
     {
-
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Curve_MoveY");
         t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat, 102);
         this.OXg = await t.Promise
     }
     async NXg()
     {
-
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Curve_Scale");
         t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat, 102);
         this.iKu = await t.Promise
     }
     SetChoose(t, i)
     {
-
         this.bxg !== t && (this.bxg = t, i && this.SetChooseCardItem(t), t ? this.ToggleStateChange(!0) : this.ToggleStateChange(!1))
     }
     GetChoose()
     {
-
         return this.bxg
     }
     GetPositionType()
     {
-
         return this.NLf
     }
     SetPositionType(t)
     {
-
         this.NLf = t
     }
     SetIndexInPanel(t)
     {
-
         this.VLf = 100 * this.NLf + t
     }
     SetHierarchyIndex(t)
     {
-
         var i = this.GetOriginalItem() ?? this.RootItem;
         i && i.SetHierarchyIndex(t)
     }
     GetGlobalIndex()
     {
-
         return this.VLf
     }
     SetChecking()
     {
-
         this.ZOg = !0
     }
     ClearCheckingSign()
     {
-
         this.ZOg && (this.ZOg = !1; this.PlayCardSequence("EvilPressUnsle"))
     }
 }

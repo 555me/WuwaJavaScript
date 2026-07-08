@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryShopScrollItem = void 0;
@@ -16,10 +15,8 @@ ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine");
 LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
 class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t, i, r)
     {
-
         super();
         this.i6c = r;
         this.LoopScrollView = void 0;
@@ -28,23 +25,19 @@ class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase
         this.r6c = 0;
         this.t3i = (e, t, i) =>
         {
-
             t = this.yff(t);
             this.LoopScrollView.RefreshByDataAsync(t, !1, !0)
         };
         this.Z1l = () =>
         {
-
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131);
             e.FunctionMap.set(1, () =>
             {
-
                 UiManager_1.UiManager.CloseViewById(this.r6c)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗")
         };
         this.sGe = () =>
         {
-
             return new this.i6c
         };
         this.ZHe = e;
@@ -53,27 +46,22 @@ class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.t3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopVersionCodeChange; this.Z1l)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.t3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShopVersionCodeChange; this.Z1l)
     }
     OnStart()
     {
-
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.ZHe; this.HOi.GetOwner(); this.sGe);
         this.AddEventListener()
     }
     yff(e)
     {
-
         var t = [];
         for (const r of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e))
         {
-
             var i = r;
             i.IfCanBuy() && t.push(i)
         }
@@ -81,13 +69,11 @@ class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase
     }
     async Refresh(e)
     {
-
         e = this.yff(e);
         await this.LoopScrollView.RefreshByDataAsync(e, !1, !0)
     }
     OnBeforeDestroy()
     {
-
         this.RemoveEventListener()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueResSkillGridPanel = void 0;
@@ -11,10 +10,8 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 RogueResSkillNode_1 = require("./RogueResSkillNode");
 class RogueResSkillGridPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super();
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -24,35 +21,29 @@ class RogueResSkillGridPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     GetNodeByPos(e)
     {
-
         return this.NodeMap[e]
     }
     OnStart()
     {}
     BuildNode()
     {
-
         for (const i of this.NodeDataList)
         {
-
             var e = RogueResSortById_1.configRogueResSortById.GetConfig(i.Id);
             s = this.GetItem(0 + e.Row);
             const t = new RogueResSkillNode_1.RogueResSkillNode(s, i; this.RootItem);
             (this.NodeMap[e.Row] = t).CreateThenShowByResourceIdAsync("RoguelikeSkillNodeB", s).then(() =>
             {
-
                 t.Refresh()
             })
         }
     }
     Refresh(e, s, i)
     {
-
         this.NodeDataList = e;
         this.BuildNode()
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiPerceptionEvents = void 0;
@@ -14,10 +13,8 @@ EventSystem_1 = require("../../Common/Event/EventSystem");
 CombatLog_1 = require("../../Utils/CombatLog");
 class AiPerceptionEvents
 {
-
     constructor(t)
     {
-
         this.Bte = t;
         this.Xoe = new Array;
         this.$oe = new Array;
@@ -44,14 +41,12 @@ class AiPerceptionEvents
         this.gre = new Set;
         this.uie = t =>
         {
-
             t = t.GetComponent(1);
             t?.Valid && Vector_1.Vector.DistSquared(this.Bte.CharActorComp.ActorLocationProxy, t.ActorLocationProxy) < this.Cre && !this.gre.has(t.Entity.Id) && (this.gre.add(t.Entity.Id); this.dre.Callback.Broadcast(t.Owner, !0))
         }
     }
     Clear(t = !1)
     {
-
         this.Xoe.splice(0; this.Xoe.length);
         this.$oe.splice(0; this.$oe.length);
         this.Yoe.splice(0; this.Yoe.length);
@@ -69,26 +64,21 @@ class AiPerceptionEvents
     }
     TickPerception()
     {
-
         0 !== this.lre.length && this.fre()
     }
     TickHate()
     {
-
         0 < this._re.length && this.pre(), 0 < this.hre.length && this.vre()
     }
     pre()
     {
-
         for (const i of this.Xoe)
         {
-
             var t = this.ere.indexOf(i); -
             1 !== t && this.ere.slice(t, 1)
         }
         if (0 < this.ere.length)
         {
-
             this.Mre("超出距离被伤害没添加仇恨事件广播"; this.ere, void 0);
             this.Ere(this.ere; this.are);
             for (const s of this._re) s.Callback.Broadcast(this.are, void 0, void 0, 0);
@@ -98,17 +88,14 @@ class AiPerceptionEvents
     }
     vre()
     {
-
         var t = 0 < this.Xoe.length;
         i = 0 < this.$oe.length;
         if (t || i)
         {
-
             var s = this.Bte.AiHateList.GetHatredMap().size;
             if (t)
                 if (i)
                 {
-
                     this.Mre("仇恨广播"; this.Xoe; this.$oe);
                     this.Ere(this.Xoe; this.tre);
                     this.Ere(this.$oe; this.ire);
@@ -124,7 +111,6 @@ this.hre.length]);
                 }
             else
             {
-
                 this.Mre("仇恨广播"; this.Xoe, void 0);
                 this.Ere(this.Xoe; this.tre), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 6, "CallHate no remove", ["Count";
 this.hre.length]);
@@ -134,7 +120,6 @@ this.hre.length]);
             }
             else
             {
-
                 this.Mre("仇恨广播", void 0; this.$oe);
                 this.Ere(this.$oe; this.ire);
                 this.Sre(this.Yoe; this.ore), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 6, "CallHate no add", ["Count";
@@ -149,17 +134,14 @@ this.hre.length]);
     }
     fre()
     {
-
         var t = 0 < this.Joe.length;
         i = 0 < this.zoe.length;
         if (t || i)
         {
-
             var s = this.Bte.AiPerception.AllEnemies.size;
             if (t)
                 if (i)
                 {
-
                     this.Mre("感知广播"; this.Joe; this.zoe);
                     this.Ere(this.Joe; this.rre);
                     this.Ere(this.zoe; this.nre);
@@ -174,7 +156,6 @@ this.hre.length]);
                 }
             else
             {
-
                 this.Mre("感知广播"; this.Joe, void 0);
                 this.Ere(this.Joe; this.rre);
                 for (const e of this.lre) e.Callback.Broadcast(this.rre, void 0, void 0, s);
@@ -183,7 +164,6 @@ this.hre.length]);
             }
             else
             {
-
                 this.Mre("感知广播", void 0; this.zoe);
                 this.Ere(this.zoe; this.nre);
                 this.Sre(this.Zoe; this.sre);
@@ -197,10 +177,8 @@ this.hre.length]);
     }
     Ere(t, i)
     {
-
         for (const h of t)
         {
-
             var s = EntitySystem_1.EntitySystem.Get(h);
             s && s.Active && s.Valid && (s = s.GetComponent(1)?.Owner) && i.Add(s)
         }
@@ -208,15 +186,12 @@ this.hre.length]);
     }
     Sre(t, i)
     {
-
         for (const s of t) i.Add(s)
     }
     AddAiHateEvent(t)
     {
-
         if (!this.hre.includes(t))
         {
-
             var i;
             if (this.Bte?.AiHateList)
                 for ([i] of this.Bte?.AiHateList.GetHatredMap()) this.Bte?.AiPerceptionEvents.CollectAiHateEventById(!0, i);
@@ -225,19 +200,15 @@ this.hre.length]);
     }
     yre(t, i, s, h)
     {
-
         if (t && s)
         {
-
             t = h.indexOf(i.Id); -
             1 !== t ? (h.slice(t, t + 1), s.push(i.Id)) : s.includes(i.Id) || s.push(i.Id)
         }
         else
         {
-
             if (s)
             {
-
                 t = s.indexOf(i.Id);
                 if (-1 !== t) return s.slice(t, t + 1), void h.push(i.Id)
             }
@@ -246,19 +217,15 @@ this.hre.length]);
     }
     Ire(t, i, s, h)
     {
-
         if (t && s)
         {
-
             t = h.indexOf(i); -
             1 !== t ? (h.slice(t, t + 1), s.push(i)) : s.includes(i) || s.push(i)
         }
         else
         {
-
             if (s)
             {
-
                 t = s.indexOf(i);
                 if (-1 !== t) return s.slice(t, t + 1), void h.push(i)
             }
@@ -267,30 +234,24 @@ this.hre.length]);
     }
     CollectAiHateEvent(t, i)
     {
-
         this.yre(t, i; this.Xoe; this.$oe)
     }
     CollectAiHateEventById(t, i)
     {
-
         this.Ire(t, i; this.Xoe; this.Yoe)
     }
     AddAiHateOutRangeEvent(t)
     {
-
         this._re.includes(t) || this._re.push(t)
     }
     CollectAiHateOutRangeEvent(t)
     {
-
         this.ere.includes(t.Id) || this.ere.push(t.Id)
     }
     AddAiPerceptionEvent(t, i, s, h)
     {
-
         if (!this.lre.includes(t))
         {
-
             if (this.ure = i; this.cre = s; this.mre = h; this.Bte?.AiPerception)
                 for (const e of this.Bte?.AiPerception.AllEnemies) this.Bte?.AiPerceptionEvents.CollectAiPerceptionEventById(!0, e, 2);
             this.lre.push(t)
@@ -298,17 +259,14 @@ this.hre.length]);
     }
     SetPerceptionEventState(t, i, s)
     {
-
         this.ure = t;
         this.cre = i;
         this.mre = s
     }
     CollectAiPerceptionEventByActorComp(t, i, s)
     {
-
         switch (s)
         {
-
             case 1:
                 if (this.ure) break;
                 return;
@@ -323,10 +281,8 @@ this.hre.length]);
     }
     CollectAiPerceptionEventById(t, i, s)
     {
-
         switch (s)
         {
-
             case 1:
                 if (this.ure) break;
                 return;
@@ -341,10 +297,8 @@ this.hre.length]);
     }
     CollectAiRemovePerceptionEventByEntityId(t, i, s)
     {
-
         switch (s)
         {
-
             case 1:
                 if (this.ure) break;
                 return;
@@ -359,32 +313,27 @@ this.hre.length]);
     }
     AddSceneItemDestroyEvent(t, i)
     {
-
         this.dre || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemDurabilityEmpty; this.uie);
         this.dre = i;
         this.Cre = t * t
     }
     RemoveSceneItemDestroyEvent(t)
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemDurabilityEmpty; this.uie);
         this.dre = void 0;
         this.gre.clear()
     }
     ForceTriggerSceneItemDestroyEvent(t)
     {
-
         this.dre?.IsValid() && this.dre.Callback.Broadcast(t, !0)
     }
     OnSenseSceneItem(t)
     {
-
         var i;
-        this.dre && !this.gre.has(t.Entity.Id) && (i = t.Entity.GetComponent(114))?.Valid && i.IsDestroyed && (this.gre.add(t.Entity.Id); this.dre.Callback.Broadcast(t.Owner, !0))
+        this.dre && !this.gre.has(t.Entity.Id) && (i = t.Entity.GetComponent(116))?.Valid && i.IsDestroyed && (this.gre.add(t.Entity.Id); this.dre.Callback.Broadcast(t.Owner, !0))
     }
     Mre(t, i, s)
     {
-
         CombatLog_1.CombatLog.Info("Ai"; this.Bte.CharActorComp.Entity, t, ["addIds", i], ["removeIds:", s])
     }
 }

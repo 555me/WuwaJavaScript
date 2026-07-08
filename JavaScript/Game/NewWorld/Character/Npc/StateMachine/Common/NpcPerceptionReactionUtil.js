@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcPerceptionReactionUtil = void 0;
@@ -18,10 +17,8 @@ TURN_SPEED = 2e4;
 BUBBLE_TIME = 3;
 class NpcPerceptionReactionUtil
 {
-
     static TurnToPlayer(e)
     {
-
         var t = e.GetComponent(2);
         r = t.ActorLocationProxy;
         i = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy;
@@ -32,8 +29,7 @@ class NpcPerceptionReactionUtil
     }
     static ShowHeadDialog(e, t, r)
     {
-
-        t < MathUtils_1.MathUtils.GetRandomFloatNumber(0, BUBBLE_RANDOM_MAX) || (t = e.GetComponent(89)) && (e = ConfigManager_1.ConfigManager.FlowConfig.GetRandomFlow(r.FlowListName, r.FlowId; e.GetComponent(2).Actor.ActorLabel, r.StateId)) && 0 !== e.TalkItems.length && (r = e.TalkItems[0], StringUtils_1.StringUtils.IsEmpty(r.TidTalk) || (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.TidTalk), r.WaitTime && 0 < r.WaitTime ? t.SetDialogueText(e, r.WaitTime) : t.SetDialogueText(e, BUBBLE_TIME)))
+        t < MathUtils_1.MathUtils.GetRandomFloatNumber(0, BUBBLE_RANDOM_MAX) || (t = e.GetComponent(90)) && (e = ConfigManager_1.ConfigManager.FlowConfig.GetRandomFlow(r.FlowListName, r.FlowId; e.GetComponent(2).Actor.ActorLabel, r.StateId)) && 0 !== e.TalkItems.length && (r = e.TalkItems[0], StringUtils_1.StringUtils.IsEmpty(r.TidTalk) || (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.TidTalk), r.WaitTime && 0 < r.WaitTime ? t.SetDialogueText(e, r.WaitTime) : t.SetDialogueText(e, BUBBLE_TIME)))
     }
 }
 exports.NpcPerceptionReactionUtil = NpcPerceptionReactionUtil;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleFavorData = void 0;
@@ -14,10 +13,8 @@ FavorItemInfo_1 = require("./DataInfo/FavorItemInfo");
 RoleModuleDataBase_1 = require("./RoleModuleDataBase");
 class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Level = 0;
         this.Exp = 0;
@@ -25,38 +22,31 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
     }
     GetFavorLevel()
     {
-
         return this.Level
     }
     SetFavorLevel(e)
     {
-
         this.Level = e
     }
     GetFavorExp()
     {
-
         return this.Exp
     }
     SetFavorExp(e)
     {
-
         this.Exp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleFavorExpChange)
     }
     UpdateRoleFavorData(e, t)
     {
-
         this.K1o.set(e; this.Q1o(t))
     }
     UpdateUnlockId(e, t, r)
     {
-
         var e = this.GetClientFavorTabType(e);
         o = this.K1o.get(e);
         a = o.length;
         for (let e = 0; e < a; e++)
         {
-
             var n = o[e];
             n.Id === r && (n.Status = 2)
         }
@@ -64,22 +54,18 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
     }
     UpdateCanUnlockId(e, r)
     {
-
         var t;
         e = this.GetClientFavorTabType(e);
         o = this.K1o.get(e);
         if (o)
         {
-
             var a = o.length;
             let t = !1;
             for (let e = 0; e < a; e++)
             {
-
                 var n = o[e];
                 if (n.Id === r)
                 {
-
                     t = !0;
                     n.Status = 1;
                     break
@@ -92,12 +78,10 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
     }
     Q1o(t)
     {
-
         var r = [];
         o = t.length;
         for (let e = 0; e < o; e++)
         {
-
             var a = t[e];
             r.push(this.X1o(a))
         }
@@ -105,21 +89,17 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
     }
     X1o(e)
     {
-
         var t = this.GetClientFavorItemStatus(e.H6n);
         return new FavorItemInfo_1.FavorItemInfo(e.s5n, t)
     }
     GetFavorItemState(t, e)
     {
-
         var r = this.K1o.get(e);
         if (r)
         {
-
             var o = r.length;
             for (let e = 0; e < o; e++)
             {
-
                 var a = r[e];
                 if (a.Id === t) return a.Status
             }
@@ -128,30 +108,25 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
     }
     GetClientFavorItemStatus(e)
     {
-
         let t = void 0;
         return e === Protocol_1.Aki.Protocol.h6s.Proto_ItemLocked ? t = 0 : e === Protocol_1.Aki.Protocol.h6s.Proto_ItemCanUnLock ? t = 1 : e === Protocol_1.Aki.Protocol.h6s.Proto_ItemUnLocked && (t = 2), t
     }
     GetClientFavorTabType(e)
     {
-
         return e === Protocol_1.Aki.Protocol.l6s.m8n ? 0 : e === Protocol_1.Aki.Protocol.l6s.Proto_Story ? 2 : e === Protocol_1.Aki.Protocol.l6s.Proto_Goods ? 4 : void 0
     }
     IsExistCanUnlockFavorItem()
     {
-
         for (var [e] of this.K1o)
             if (this.IsFavorItemCanUnlock(e)) return !0;
         return !1
     }
     IsFavorItemCanUnlock(e)
     {
-
         if (3 === e) return ModelManager_1.ModelManager.MotionModel.IfRoleMotionCanUnlock(this.RoleId);
         var t = this.K1o.get(e);
         if (t)
         {
-
             var r = t.length;
             for (let e = 0; e < r; e++)
                 if (1 === t[e].Status) return !0
@@ -160,16 +135,13 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
     }
     GetUnlockActionIndexList()
     {
-
         var t = [];
         r = this.K1o.get(3);
         if (r)
         {
-
             var o = r.length;
             for (let e = 0; e < o; e++)
             {
-
                 var a = r[e];
                 2 === a.Status && (a = ConfigManager_1.ConfigManager.MotionConfig.GetMotionConfig(a.Id), t.push(a.Sort))
             }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengeMonsterLevelItem = void 0;
@@ -23,10 +22,8 @@ LEVEL_DIFF_COLOR_NORMAL = "#FF9517";
 LEVEL_DIFF_COLOR_HARD = "#FF1E18";
 class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Leu = void 0;
         this.weu = void 0;
@@ -36,23 +33,19 @@ class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemB
         this.SPe = void 0;
         this.HsC = (e, t, i, s) =>
         {
-
             this.jsC(this.NsC)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UITexture], [2, UE.UITexture]]
     }
     async OnCreateAsync()
     {
-
         await this.Peu(LEVEL_DIFF_SPRITE_EASY, 0), await this.Peu(LEVEL_DIFF_SPRITE_NORMAL, 1), await this.Peu(LEVEL_DIFF_SPRITE_HARD, 2)
     }
     OnStart()
     {
-
         super.OnStart();
         this.weu = this.GetTexture(1);
         this.Aeu = this.GetTexture(2);
@@ -60,19 +53,16 @@ class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemB
     }
     OnBeforeDestroy()
     {
-
         this.Leu?.clear();
         this.SPe?.Clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeTotalLevelChanged; this.HsC), super.OnBeforeDestroy()
     }
     OnInitExtraParams(e)
     {
-
         e = e.FlagChallengeLevel;
         this.$sC(e)
     }
     $sC(e)
     {
-
         e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMonsterLevelConfigById(e).Level;
         this.NsC = e;
         this.GetArtText(0)?.SetText(e.toString());
@@ -80,17 +70,14 @@ class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemB
     }
     jsC(e)
     {
-
         var t = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId;
         t = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelDiffType(t, e);
         if (t !== this.VsC)
         {
-
             this.VsC = t;
             e = this.Leu?.get(t);
             switch (e && this.weu?.SetTexture(e); this.SPe?.StopCurrentSequence(!1, !0), t)
             {
-
                 case 0:
                     this.Aeu?.SetColor(UE.Color.FromHex(LEVEL_DIFF_COLOR_EASY));
                     this.SPe?.PlaySequencePurely("Start01");
@@ -107,11 +94,9 @@ class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemB
     }
     async Peu(t, i)
     {
-
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Texture; e =>
         {
-
             e ? (void 0 === this.Leu && (this.Leu = new Map); this.Leu.set(i, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 97, "怪物士气等级差图标加载失败", ["path", t]);
             s.SetResult()
         }, 100), s.Promise

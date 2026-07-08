@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.clearFollowShooterAttachStrategiesStateForSceneComponent = exports.getSceneComponentAttachStrategy = exports.setSceneComponentAttachStrategy = exports.getAllFollowShooterAttachStrategies = exports.getFollowShooterAttachStrategy = exports.LockOnAimTarget = exports.CameraAimTarget = void 0;
@@ -13,17 +12,14 @@ Global_1 = require("../../../../../../Global");
 IFollow_1 = require("./IFollow");
 class CameraAimTarget extends IFollow_1.FollowShooterAimTarget
 {
-
     constructor(t, e)
     {
-
         super();
         this.CameraForwardDistance = t;
         this.UpVector = e
     }
     ComputeBaseRotator(t)
     {
-
         var e = Global_1.Global.CharacterCameraManager.D_GetActorForwardVector();
         e = Global_1.Global.CharacterCameraManager.D_GetCameraLocation().op_Addition(e.op_Multiply(this.CameraForwardDistance)).op_Subtraction(t).GetSafeNormal(MathUtils_1.MathUtils.KindaSmallNumber);
         return UE.KuroAnimMathLibrary.LookRotation_ForwardFirst(e.op_ToVector(); this.UpVector)
@@ -32,37 +28,30 @@ class CameraAimTarget extends IFollow_1.FollowShooterAimTarget
 exports.CameraAimTarget = CameraAimTarget;
 class LockOnAimTarget extends IFollow_1.FollowShooterAimTarget
 {
-
     constructor(t)
     {
-
         super();
         this.TargetLocationDouble = t
     }
     ComputeBaseRotator(t)
     {
-
         return UE.KismetMathLibrary.D_FindLookAtRotation(t; this.TargetLocationDouble)
     }
 }
 exports.LockOnAimTarget = LockOnAimTarget;
 class DirectAttachStrategy
 {
-
     OnAttach(t, e, o)
     {
-
         t.K2_AttachToComponent(o, e.Socket, e.AttachLocationRule, e.AttachRotationRule, e.AttachScaleRule, !1);
         t.SetAbsolute(e.AbsoluteLocation, e.AbsoluteRotation, e.AbsoluteScale)
     }
     OnDetach(t, e)
     {
-
         t.K2_DetachFromComponent(e.DetachLocationRule, e.DetachRotationRule, e.DetachScaleRule, !1)
     }
     UpdateTransform(t, e)
     {
-
         t.SetAbsolute(!1, !0, !1);
         var o = t.D_K2_GetComponentToWorld();
         r = e.AimTarget.ComputeTargetWorldRotator(o.GetLocation(), e.RotateOffset);
@@ -73,18 +62,14 @@ class DirectAttachStrategy
 }
 class SocketTrackingStrategy
 {
-
     constructor()
     {
-
-        this.Fi0 = new Map
+        this.nT0 = new Map
     }
     OnAttach(t, e, o)
     {
-
-        this.Fi0.set(t,
+        this.nT0.set(t,
         {
-
             TargetComponent: new WeakRef(o),
             SocketName: e.Socket
         });
@@ -93,51 +78,43 @@ class SocketTrackingStrategy
     }
     OnDetach(t, e)
     {
-
-        this.Fi0.delete(t)
+        this.nT0.delete(t)
     }
     ClearForSceneComponent(t)
     {
-
-        this.Fi0.delete(t)
+        this.nT0.delete(t)
     }
     UpdateTransform(t, e)
     {
-
-        var o = this.Ni0(t);
+        var o = this.sT0(t);
         if (o)
         {
-
             var r;
             a = o.TargetComponent.deref();
             if (a?.IsValid()) return a = a.D_K2_GetComponentLocation();
             a = e.AimTarget.ComputeTargetWorldRotator(a, e.RotateOffset);
-            r = this.Vi0(t, o) ?? t.K2_GetComponentRotation();
-            e = (r = UE.KismetMathLibrary.RInterpTo(r, a, e.DeltaTimeMs / CommonDefine_1.MILLIONSECOND_PER_SECOND, e.RotationInterpSpeed)).Quaternion().AngularDistance(a.Quaternion()) * MathCommon_1.MathCommon.RadToDeg, (a = this.Hi0(o, r)) && t.D_K2_SetWorldTransform(a, !1, void 0, !0), e
+            r = this.aT0(t, o) ?? t.K2_GetComponentRotation();
+            e = (r = UE.KismetMathLibrary.RInterpTo(r, a, e.DeltaTimeMs / CommonDefine_1.MILLIONSECOND_PER_SECOND, e.RotationInterpSpeed)).Quaternion().AngularDistance(a.Quaternion()) * MathCommon_1.MathCommon.RadToDeg, (a = this.hT0(o, r)) && t.D_K2_SetWorldTransform(a, !1, void 0, !0), e
         }
     }
-    Ni0(t)
+    sT0(t)
     {
-
-        var e = this.Fi0.get(t);
+        var e = this.nT0.get(t);
         if (e)
         {
-
             if (e.TargetComponent.deref()?.IsValid()) return e;
-            this.Fi0.delete(t)
+            this.nT0.delete(t)
         }
     }
-    Hi0(t, e)
+    hT0(t, e)
     {
-
         var o = t.TargetComponent.deref();
         if (o?.IsValid()) return t = o.D_GetSocketTransform(t.SocketName, 2);
         o = o.D_K2_GetComponentToWorld();
         e = UE.KismetMathLibrary.MakeTransformDouble(o.GetLocation(), e; o.GetScale3D().op_ToVector()), UE.KismetMathLibrary.D_ComposeTransforms(t, e)
     }
-    Vi0(t, e)
+    aT0(t, e)
     {
-
         var o = e.TargetComponent.deref();
         if (o?.IsValid()) return o = o.D_GetSocketTransform(e.SocketName, 2);
         e = t.K2_GetComponentRotation();
@@ -148,20 +125,17 @@ const strategyRegistry = new Map;
 
 function registerFollowShooterAttachStrategy(t, e)
 {
-
     strategyRegistry.set(t, e)
 }
 
 function getFollowShooterAttachStrategy(t)
 {
-
     t = strategyRegistry.get(t);
     return t || strategyRegistry.get(0)
 }
 
 function getAllFollowShooterAttachStrategies()
 {
-
     return [...strategyRegistry.values()]
 }
 exports.getFollowShooterAttachStrategy = getFollowShooterAttachStrategy;
@@ -170,19 +144,16 @@ const sceneComponentAttachStrategyMap = new Map;
 
 function setSceneComponentAttachStrategy(t, e)
 {
-
     sceneComponentAttachStrategyMap.set(t, e)
 }
 
 function getSceneComponentAttachStrategy(t)
 {
-
     return sceneComponentAttachStrategyMap.get(t) ?? 0
 }
 
 function clearFollowShooterAttachStrategiesStateForSceneComponent(t)
 {
-
     for (const e of strategyRegistry.values()) e instanceof SocketTrackingStrategy && e.ClearForSceneComponent(t);
     sceneComponentAttachStrategyMap.delete(t)
 }

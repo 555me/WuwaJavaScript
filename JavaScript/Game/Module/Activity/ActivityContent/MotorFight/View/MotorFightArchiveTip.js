@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightArchiveTip = void 0;
@@ -16,23 +15,19 @@ ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 MotorFightLevelDetailView_1 = require("./MotorFightLevelDetailView");
 class MotorFightArchiveTip extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.oMg = 0;
         this.nMg = 0;
         this.xMo = () =>
         {
-
             var i = this.CNe.GetLevelDataById(this.nMg);
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.EnterMotorFightDungeonDirectly(this.nMg, i.RoleId, !0)
         };
         this.sMg = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.RequestSettlement(!1);
             var i = this.CNe.GetLevelDataById(this.oMg);
             i = new MotorFightLevelDetailView_1.MotorFightLevelDetailViewModel(this.CNe, i);
@@ -41,7 +36,6 @@ class MotorFightArchiveTip extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.xMo], [1;
@@ -49,7 +43,6 @@ this.sMg]]
     }
     OnBeforeShow()
     {
-
         this.oMg = this.OpenParam;
         this.CNe = ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.GetMotorFightActivityData();
         var i;

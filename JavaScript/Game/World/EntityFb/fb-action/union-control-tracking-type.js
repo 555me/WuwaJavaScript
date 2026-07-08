@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionControlTrackingType = exports.unionToUnionControlTrackingType = exports.UnionControlTrackingType = void 0;
@@ -11,10 +10,8 @@ var UnionControlTrackingType;
 
 function unionToUnionControlTrackingType(n, r)
 {
-
     switch (UnionControlTrackingType[n])
     {
-
         case "NONE":
             return;
         case "ControlTrackingOther":
@@ -28,10 +25,8 @@ function unionToUnionControlTrackingType(n, r)
 
 function unionListToUnionControlTrackingType(n, r, o)
 {
-
     switch (UnionControlTrackingType[n])
     {
-
         case "NONE":
             return;
         case "ControlTrackingOther":
@@ -43,7 +38,6 @@ function unionListToUnionControlTrackingType(n, r, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.ControlTrackingOther = 1] = "ControlTrackingOther";
     n[n.ControlTrackingSelf = 2] = "ControlTrackingSelf"

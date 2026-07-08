@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BlackCoastTaskData = exports.BlackCoastStageInfo = exports.BlackCoastProgressRewardData = void 0;
@@ -13,10 +12,8 @@ ActivityCommonDefine_1 = require("../../ActivityCommonDefine");
 ActivityBlackCoastController_1 = require("./ActivityBlackCoastController");
 class BlackCoastProgressRewardData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Goal = 0;
         this.Achieved = !1;
@@ -26,10 +23,8 @@ class BlackCoastProgressRewardData
     }
     GetPreviewReward()
     {
-
         if (0 === this.cbe.length)
         {
-
             if (0 === this.DropId) return [];
             var t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.DropId);
             this.cbe = t
@@ -38,17 +33,14 @@ class BlackCoastProgressRewardData
     }
     GetState()
     {
-
         return this.Achieved ? 2 : !this.GetCurrentGoal || this.GetCurrentGoal() < this.Goal ? 1 : 0
     }
 }
 exports.BlackCoastProgressRewardData = BlackCoastProgressRewardData;
 class BlackCoastStageInfo
 {
-
     constructor(t, e)
     {
-
         this.StageId = t;
         this.Index = e;
         this.TaskMap = new Map;
@@ -56,12 +48,10 @@ class BlackCoastStageInfo
         this.jOe = (t, e) => t.Status !== e.Status ? t.Status - e.Status : t.SortId !== e.SortId ? t.SortId - e.SortId : t.TaskId - e.TaskId;
         this.Nja = t =>
         {
-
             t && ActivityBlackCoastController_1.ActivityBlackCoastController.RequestTaskReward(this.StageId, t)
         };
         for (const r of ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetAllTaskConfigByStageId(this.StageId))
         {
-
             var s = new BlackCoastTaskData(r.TaskId);
             s.JumpId = r.JumpId;
             s.SortId = r.SortId;
@@ -73,7 +63,6 @@ class BlackCoastStageInfo
     }
     get StageState()
     {
-
         if (!this.kja) return 0;
         for (const t of this.TaskMap.values())
             if (!t.IsTaken) return 1;
@@ -81,24 +70,20 @@ class BlackCoastStageInfo
     }
     get IsUnlock()
     {
-
         return 0 !== this.StageState
     }
     GetVideoSource()
     {
-
         return ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetStageConfig(this.StageId).VideoSource
     }
     GetRewardState()
     {
-
         for (const t of this.TaskMap.values())
             if (0 === t.Status) return !0;
         return !1
     }
     GetTaskProgress()
     {
-
         var t = this.TaskMap.size;
         let e = 0;
         for (const s of this.TaskMap.values()) s.IsTaken && e++;
@@ -106,21 +91,17 @@ class BlackCoastStageInfo
     }
     GetTaskList()
     {
-
         return Array.from(this.TaskMap.values()).sort(this.jOe)
     }
     GetLockConditionText()
     {
-
         var t = ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetStageConfig(this.StageId);
         return LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.OpenConditionId) ?? ""
     }
     StageUpdate(t)
     {
-
         for (const a of t.cMs)
         {
-
             var e, s;
             r = this.TaskMap.get(a.s5n);
             r ? (e = r.IsFinished; s = (r.Current = a.lMs; r.Target = a.j6n; r.Status = ActivityCommonDefine_1.taskStateResolver[a.H6n], r.IsFinished), !e && s && this.Fja(r.TaskId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37, "[BlackCoastActivity] 活动Task不存在", ["StageId";
@@ -130,12 +111,10 @@ this.StageId], ["TaskId", a.s5n])
     }
     SetTaskRewardGot(t)
     {
-
         this.TaskMap.get(t).Status = 2
     }
     Fja(t)
     {
-
         var t = this.TaskMap.get(t);
         0 < t.JumpId && 8 === (t = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(t.JumpId)).SkipName && (t = Number(t.Val1), ModelManager_1.ModelManager.MapModel.RemoveMapMarksByConfigId(7, t))
     }
@@ -143,10 +122,8 @@ this.StageId], ["TaskId", a.s5n])
 exports.BlackCoastStageInfo = BlackCoastStageInfo;
 class BlackCoastTaskData
 {
-
     constructor(t)
     {
-
         this.TaskId = t;
         this.Status = 1;
         this.Current = 0;
@@ -159,12 +136,10 @@ class BlackCoastTaskData
     }
     get IsFinished()
     {
-
         return 1 !== this.Status
     }
     get IsTaken()
     {
-
         return 2 === this.Status
     }
 }

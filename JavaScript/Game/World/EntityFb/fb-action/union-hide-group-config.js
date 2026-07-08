@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionHideGroupConfig = exports.unionToUnionHideGroupConfig = exports.UnionHideGroupConfig = void 0;
@@ -12,10 +11,8 @@ var UnionHideGroupConfig;
 
 function unionToUnionHideGroupConfig(e, r)
 {
-
     switch (UnionHideGroupConfig[e])
     {
-
         case "NONE":
             return;
         case "HideSpecifyEntityGroup":
@@ -31,10 +28,8 @@ function unionToUnionHideGroupConfig(e, r)
 
 function unionListToUnionHideGroupConfig(e, r, n)
 {
-
     switch (UnionHideGroupConfig[e])
     {
-
         case "NONE":
             return;
         case "HideSpecifyEntityGroup":
@@ -48,7 +43,6 @@ function unionListToUnionHideGroupConfig(e, r, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.HideSpecifyEntityGroup = 1] = "HideSpecifyEntityGroup";
     e[e.HideWorldEntityAndLevelPlayGroup = 2] = "HideWorldEntityAndLevelPlayGroup";

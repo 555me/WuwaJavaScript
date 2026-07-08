@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CipherView = void 0;
@@ -25,10 +24,8 @@ FLAG = "Flag";
 LEN = 4;
 class CipherView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bye = void 0;
         this.qye = void 0;
@@ -39,33 +36,27 @@ class CipherView extends UiTickViewBase_1.UiTickViewBase
         this.OnKeySelectedHandle = void 0;
         this.kye = (e, i, t) =>
         {
-
             i = new CipherKey_1.CipherKey(i, t);
             return i.InitKey(this.OnKeySelectedHandle);
             this.qye.push(i),
             {
-
                 Key: t,
                 Value: i
             }
         };
         this.OnCloseClick = () =>
         {
-
             this.Oye || UiLayer_1.UiLayer.SetShowMaskLayer("CipherConfirmClick", !1), UiManager_1.UiManager.CloseView("CipherView")
         };
         this.OnConfirmClick = () =>
         {
-
             if (this.Oye)
             {
-
                 var e = ModelManager_1.ModelManager.CipherModel.IsPasswordCorrect();
                 let t = 0;
                 UiLayer_1.UiLayer.SetShowMaskLayer("CipherConfirmClick", !0);
                 for (const r of this.qye)
                 {
-
                     var i = ModelManager_1.ModelManager.CipherModel.GetCheckResultByIndex(t);
                     r.HandleConfirm(i);
                     this.Fye(t, i, !1), t++
@@ -73,16 +64,13 @@ class CipherView extends UiTickViewBase_1.UiTickViewBase
                 this.GetButton(1).SetEnable(!1);
                 this.Oye = !1, e ? (this.CorrectTimerId = TimerSystem_1.TimerSystem.Delay(() =>
                 {
-
                     this.TriggerInteraction(), UiManager_1.UiManager.CloseView("CipherView"), UiLayer_1.UiLayer.SetShowMaskLayer("CipherConfirmClick", !1)
                 }, 1500), AudioSystem_1.AudioSystem.PostEvent("ui_cipher_confirm_success")) : (this.Nye = TimerSystem_1.TimerSystem.Delay(() =>
                 {
-
                     this.GetButton(1).SetEnable(!0);
                     t = 0;
                     for (const i of this.qye)
                     {
-
                         var e = ModelManager_1.ModelManager.CipherModel.GetCheckResultByIndex(t);
                         e || i.HandleRest();
                         this.Fye(t, e, !0), t++
@@ -94,7 +82,6 @@ class CipherView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIHorizontalLayout], [3, UE.UINiagara], [4, UE.UINiagara], [5, UE.UINiagara], [6, UE.UINiagara]];
         this.Gye || (this.Gye = new Array);
         for (let e = this.Gye.length = 0; e < LEN; e++) this.Gye.push(e);
@@ -104,56 +91,46 @@ class CipherView extends UiTickViewBase_1.UiTickViewBase
     }
     OnStart()
     {
-
         this.OnKeySelectedHandle = (e, i) =>
         {
-
             this.Vye(e, i)
         };
         this.bye = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(2); this.kye)
     }
     OnAfterShow()
     {
-
         this.bye.RebuildLayoutByDataNew(this.Gye);
         for (let e = 0; e < LEN; e++) this.Vye(e, 0)
     }
     OnAfterHide()
     {
-
         this.bye.ClearChildren();
         this.Oye || UiLayer_1.UiLayer.SetShowMaskLayer("CipherConfirmClick", !1)
     }
     OnBeforeDestroy()
     {
-
         TimerSystem_1.TimerSystem.Has(this.CorrectTimerId) && TimerSystem_1.TimerSystem.Remove(this.CorrectTimerId), TimerSystem_1.TimerSystem.Has(this.Nye) && TimerSystem_1.TimerSystem.Remove(this.Nye)
     }
     OnAddEventListener()
     {
-
         this.GetButton(0).OnClickCallBack.Bind(this.OnCloseClick);
         this.GetButton(1).OnClickCallBack.Bind(this.OnConfirmClick)
     }
     OnRemoveEventListener()
     {
-
         this.GetButton(0).OnClickCallBack.Unbind();
         this.GetButton(1).OnClickCallBack.Unbind()
     }
     TriggerInteraction()
     {
-
         ControllerHolder_1.ControllerHolder.CipherController.RequestCipherComplete()
     }
     Fye(e, i, t)
     {
-
         let r = WRONG_COLOR;
         s = 0;
         if (i && (r = RIGHT_COLOR; s = 1), !i || !t) switch (t && (r = NORMAL_COLOR), e)
         {
-
             case 0:
                 this.GetUiNiagara(3).SetNiagaraVarFloat(COLOR, r);
                 this.GetUiNiagara(3).SetNiagaraVarFloat(FLAG, s);
@@ -173,11 +150,9 @@ class CipherView extends UiTickViewBase_1.UiTickViewBase
     }
     Vye(e, i)
     {
-
         var t = MathUtils_1.MathUtils.RangeClamp(i, 0, 9, .1, 1.5);
         switch (e)
         {
-
             case 0:
                 this.GetUiNiagara(3).SetNiagaraVarFloat(WPO, t);
                 break;

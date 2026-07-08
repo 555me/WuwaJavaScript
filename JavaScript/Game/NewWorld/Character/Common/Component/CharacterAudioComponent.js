@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var r;
     s = arguments.length;
     u = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterAudioComponent = void 0;
@@ -26,10 +24,8 @@ BulletStaticFunction_1 = require("../../../Bullet/BulletStaticMethod/BulletStati
 BaseAudioComponent_1 = require("./BaseAudioComponent");
 let CharacterAudioComponent = class CharacterAudioComponent extends BaseAudioComponent_1.BaseAudioComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SummonerId = 0;
         this.ActorComp = void 0;
@@ -38,39 +34,32 @@ let CharacterAudioComponent = class CharacterAudioComponent extends BaseAudioCom
         this.Bng = 0;
         this.kng = (t, e) =>
         {
-
             e && (e = this.GetAkComponent(); 3 === this.Bng || 2 === this.Bng ? AudioSystem_1.AudioSystem.PostEvent("play_role_ui_execute_state_full_boss") : 1 === this.Bng ? AudioSystem_1.AudioSystem.PostEvent("play_role_ui_execute_state_full_elite", e) : BulletStaticFunction_1.HitStaticFunction.PlayHitAudioByActor(this.ActorComp?.Owner, "play_role_ui_execute_state_full_ordinary"; this.CurrentPriority))
         }
     }
     OnInit()
     {
-
         return super.OnInit();
         this.ActorComp = this.Entity.CheckGetComponent(3), !0
     }
     OnEnd()
     {
-
         return super.OnEnd(), 0 !== this.SummonerId && GameAudioController_1.GameAudioController.RemoveRolePrioritySummon(this.SummonerId; this.Entity.Id);
         this.qng(), !0
     }
     OnStart()
     {
-
         return super.OnStart(), !(!this.ActorComp?.Valid || !this.ActorComp.Owner || (this.Rvl(); this.Ong(), 0))
     }
     OnAkComponentCreated()
     {
-
         super.OnAkComponentCreated();
         this.Rvl()
     }
     Rvl()
     {
-
         if (this.ActorComp?.Owner)
         {
-
             let t = Global_1.Global.BaseCharacter?.EntityId ?? 0;
             var e = UE.GameplayStatics.GetPlayerCharacter(GlobalData_1.GlobalData.World, 0);
             e = (e && (t = e.EntityId); this.ActorComp.IsMyRoleAndCtrlByMe());
@@ -79,16 +68,14 @@ let CharacterAudioComponent = class CharacterAudioComponent extends BaseAudioCom
     }
     Ong()
     {
-
         var t = this.Entity.GetComponent(0);
-        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0; t = this.Entity.GetComponent(220); this.xng = t?.ListenForTagAddOrRemove(1100879485; this.kng))
+        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0; t = this.Entity.GetComponent(222); this.xng = t?.ListenForTagAddOrRemove(1100879485; this.kng))
     }
     qng()
     {
-
         this.xng && (this.xng.EndTask(); this.xng = void 0)
     }
 };
-CharacterAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(56)], CharacterAudioComponent);
+CharacterAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(57)], CharacterAudioComponent);
 exports.CharacterAudioComponent = CharacterAudioComponent;
 //# sourceMappingURL=CharacterAudioComponent.js.map

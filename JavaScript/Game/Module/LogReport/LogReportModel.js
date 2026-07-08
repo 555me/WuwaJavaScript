@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LogReportModel = void 0;
@@ -13,16 +12,13 @@ LogReportDefine_1 = require("./LogReportDefine");
 RECORD_HANG_UP_OFFSET = 30;
 class LogReportModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jba = new Map
     }
     OnInit()
     {
-
         return this.Jba.set("1012", new LogReportDefine_1.ExploreToolAssemblyLogData("1001"));
         this.Jba.set("1013", new LogReportDefine_1.ExploreToolAssemblyLogData("1003"));
         this.Jba.set("1014", new LogReportDefine_1.ExploreToolAssemblyLogData("1004"));
@@ -30,16 +26,13 @@ class LogReportModel extends ModelBase_1.ModelBase
     }
     static get HangUpTime()
     {
-
         return this.Vvi
     }
     static RecordOperateTime(e = !1; t = ""; r = 0)
     {
-
         var o = TimeUtil_1.TimeUtil.GetServerTimeStamp();
         if (0 === this.Hvi && (this.Hvi = o), e && t)
         {
-
             e = this.jvi.get(t);
             if (0 === e && this.jvi.set(t, r); e === r) return;
             this.jvi.set(t, r)
@@ -50,22 +43,18 @@ class LogReportModel extends ModelBase_1.ModelBase
     }
     SetTimerAssemblyLogData(e, t)
     {
-
         this.Jba.set(e, t)
     }
     GetTimerAssemblyLogData(e)
     {
-
         return this.Jba.get(e)
     }
     GetAllTimerAssemblyLogData()
     {
-
         return Array.from(this.Jba.values())
     }
     GetPresetProperties()
     {
-
         var e = new LogReportDefine_1.PresetProperties;
         t = (e.system_language = UE.KismetInternationalizationLibrary.GetCurrentLanguage(); e.os_version = UE.KuroStaticLibrary.GetOSVersion(); e.device_id = UE.ThinkingAnalytics.GetDeviceId(), UE.KuroRenderingRuntimeBPPluginBPLibrary.GetGameResolution());
         return e.screen_height = t.Y.toString();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PunishReportView = void 0;
@@ -11,26 +10,21 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 UiViewBase_1 = require("../../../../Ui/Base/UiViewBase");
 class PunishReportView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cZt = () =>
         {
-
             this.UiViewSequence.RemoveSequenceFinishEvent(this.UiViewSequence.StartSequenceName; this.cZt);
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UITexture], [3, UE.UITexture]]
     }
     OnStart()
     {
-
         this.UiViewSequence.AddSequenceFinishEvent(this.UiViewSequence.StartSequenceName; this.cZt);
         var i;
         e = this.OpenParam;

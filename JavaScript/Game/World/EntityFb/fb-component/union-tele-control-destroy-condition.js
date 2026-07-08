@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTeleControlDestroyCondition = exports.unionToUnionTeleControlDestroyCondition = exports.UnionTeleControlDestroyCondition = void 0;
@@ -12,10 +11,8 @@ var UnionTeleControlDestroyCondition;
 
 function unionToUnionTeleControlDestroyCondition(o, t)
 {
-
     switch (UnionTeleControlDestroyCondition[o])
     {
-
         case "NONE":
             return;
         case "CreateBulletDestroyCondition":
@@ -31,10 +28,8 @@ function unionToUnionTeleControlDestroyCondition(o, t)
 
 function unionListToUnionTeleControlDestroyCondition(o, t, e)
 {
-
     switch (UnionTeleControlDestroyCondition[o])
     {
-
         case "NONE":
             return;
         case "CreateBulletDestroyCondition":
@@ -48,7 +43,6 @@ function unionListToUnionTeleControlDestroyCondition(o, t, e)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.CreateBulletDestroyCondition = 1] = "CreateBulletDestroyCondition";
     o[o.LetGoDestroyCondition = 2] = "LetGoDestroyCondition";

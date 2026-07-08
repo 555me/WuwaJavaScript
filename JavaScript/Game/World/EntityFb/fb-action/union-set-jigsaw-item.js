@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSetJigsawItem = exports.unionToUnionSetJigsawItem = exports.UnionSetJigsawItem = void 0;
@@ -10,10 +9,8 @@ var UnionSetJigsawItem;
 
 function unionToUnionSetJigsawItem(e, t)
 {
-
     switch (UnionSetJigsawItem[e])
     {
-
         case "NONE":
             return;
         case "MoveJigsawItem":
@@ -25,10 +22,8 @@ function unionToUnionSetJigsawItem(e, t)
 
 function unionListToUnionSetJigsawItem(e, t, i)
 {
-
     switch (UnionSetJigsawItem[e])
     {
-
         case "NONE":
             return;
         case "MoveJigsawItem":
@@ -38,7 +33,6 @@ function unionListToUnionSetJigsawItem(e, t, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.MoveJigsawItem = 1] = "MoveJigsawItem"
 }(UnionSetJigsawItem = exports.UnionSetJigsawItem || (exports.UnionSetJigsawItem = {}));

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueTaskView = void 0;
@@ -29,10 +28,8 @@ RogueTaskTabItem_1 = require("./RogueTaskTabItem");
 MAX_ROLE_COUNT = 3;
 class RogueTaskView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TabLayout = void 0;
         this.CurrentTypeIndex = 1;
@@ -48,7 +45,6 @@ class RogueTaskView extends UiViewBase_1.UiViewBase
         this.ou_ = () => new RogueTaskItem_1.RogueTaskItem;
         this.l6c = i =>
         {
-
             4 !== i || ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetActivityData().SaveFirstCheckRedDotState(1) || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueRewardUpdate); this.TabLayout.GetLayoutItemByIndex(this.TabTypeList.indexOf(i)).RefreshRedDot());
             for (let e = 0; e < this.TabTypeList.length; e++) this.TabLayout.GetLayoutItemByIndex(e).SetToggleState(i === this.TabTypeList[e], !1);
             this.CurrentTypeIndex = i;
@@ -56,37 +52,31 @@ class RogueTaskView extends UiViewBase_1.UiViewBase
         };
         this.H5c = () =>
         {
-
             this.TabLayout.GetLayoutItemByIndex(this.TabTypeList.indexOf(this.CurrentTypeIndex)).RefreshRedDot();
             this.Esi(this.CurrentTypeIndex)
         };
         this.a8c = () =>
         {
-
             var e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNewSeasonId();
             this.CloseMe(), UiManager_1.UiManager.IsViewOpen("RogueSeasonEntranceView") ? UiManager_1.UiManager.NormalResetToView("RogueSeasonEntranceView") : UiManager_1.UiManager.OpenView("RogueSeasonEntranceView", e)
         };
         this.Awe = () =>
         {
-
             this.CloseMe()
         };
         this.kOe = () =>
         {
-
             this.gxl()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText]];
         this.BtnBindInfo = [[6;
 this.a8c]]
     }
     OnStart()
     {
-
         this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
         this.gxl();
         this.TabLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.fqe);
@@ -97,53 +87,43 @@ this.a8c]]
     }
     OnBeforeDestroy()
     {
-
         this.lqe = void 0;
         this.ScrollView = void 0;
         this.TabLayout = void 0
     }
     async OnBeforeShowAsyncImplement()
     {
-
         await this.h8c(), await this.TabLayout.RefreshByDataAsync(this.cOn()).then(() =>
         {
-
             this.l6c(this.CurrentTypeIndex)
         })
     }
     OnBeforeShow()
     {
-
         this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.kOe, TimeUtil_1.TimeUtil.InverseMillisecond);
         this.kOe()
     }
     OnAfterHide()
     {
-
         TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.H5c)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.H5c)
     }
     async h8c()
     {
-
         var i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTaskRoleList();
         t = [7, 8, 9];
         if (i.length === MAX_ROLE_COUNT)
         {
-
             var s = [];
             for (let e = 0; e < i.length; e++)
             {
-
                 var r = new RogueTaskRoleItem_1.RogueTaskRoleItem(i[e], !1);
                 this.qKs.push(r), s.push(r.CreateThenShowByActorAsync(this.GetItem(t[e]).GetOwner()))
             }
@@ -152,7 +132,6 @@ this.a8c]]
     }
     cOn()
     {
-
         var e;
         i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetActivityData();
         t = RogueResTaskThemeById_1.configRogueResTaskThemeById.GetConfig(i.GetTaskThemeId());
@@ -163,7 +142,6 @@ this.a8c]]
     }
     Esi(e)
     {
-
         this.ypt.length = 0;
         this.ypt = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTaskDataListById(e).sort(ModelManager_1.ModelManager.ActivityPermanentRogueModel.SortTaskData);
         this.ScrollView.RefreshByDataAsync(this.ypt, !0);
@@ -172,13 +150,11 @@ this.a8c]]
     }
     gxl()
     {
-
         var e = MathUtils_1.MathUtils.LongToNumber(ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTaskEndTime());
         e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e; this.Ftl);
         i = this.GetText(10);
         i?.SetUIActive(void 0 !== e), i?.SetText(e ?? "0"), ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTaskIsEnd() && !this.USd && (this.USd = !0; i = () =>
         {
-
             UiManager_1.UiManager.ResetToBattleView()
         }, (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115)).FunctionMap.set(1, i), e.FunctionMap.set(0, i), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
     }

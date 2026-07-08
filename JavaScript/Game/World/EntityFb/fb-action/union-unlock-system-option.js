@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionUnlockSystemOption = exports.unionToUnionUnlockSystemOption = exports.UnionUnlockSystemOption = void 0;
@@ -14,10 +13,8 @@ var UnionUnlockSystemOption;
 
 function unionToUnionUnlockSystemOption(e, t)
 {
-
     switch (UnionUnlockSystemOption[e])
     {
-
         case "NONE":
             return;
         case "UnlockAchievementSystemItem":
@@ -37,10 +34,8 @@ function unionToUnionUnlockSystemOption(e, t)
 
 function unionListToUnionUnlockSystemOption(e, t, o)
 {
-
     switch (UnionUnlockSystemOption[e])
     {
-
         case "NONE":
             return;
         case "UnlockAchievementSystemItem":
@@ -58,7 +53,6 @@ function unionListToUnionUnlockSystemOption(e, t, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.UnlockAchievementSystemItem = 1] = "UnlockAchievementSystemItem";
     e[e.UnlockAtlasSystemItem = 2] = "UnlockAtlasSystemItem";

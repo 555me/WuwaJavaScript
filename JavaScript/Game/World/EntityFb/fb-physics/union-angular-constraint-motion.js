@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAngularConstraintMotion = exports.unionToUnionAngularConstraintMotion = exports.UnionAngularConstraintMotion = void 0;
@@ -12,10 +11,8 @@ var UnionAngularConstraintMotion;
 
 function unionToUnionAngularConstraintMotion(n, e)
 {
-
     switch (UnionAngularConstraintMotion[n])
     {
-
         case "NONE":
             return;
         case "AcmFree":
@@ -31,10 +28,8 @@ function unionToUnionAngularConstraintMotion(n, e)
 
 function unionListToUnionAngularConstraintMotion(n, e, t)
 {
-
     switch (UnionAngularConstraintMotion[n])
     {
-
         case "NONE":
             return;
         case "AcmFree":
@@ -48,7 +43,6 @@ function unionListToUnionAngularConstraintMotion(n, e, t)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.AcmFree = 1] = "AcmFree";
     n[n.AcmLimited = 2] = "AcmLimited";

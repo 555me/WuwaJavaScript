@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FIXED = exports.RATIO = exports.NurturePropItemData = exports.TipsAttributeData = exports.MINLEVEL = exports.PHANTOMTYPEALPHA = exports.UNPHANTOMTYPEALPHA = exports.WEAPONMATERIAL_ITEMTYPE = exports.WEAPON_ITEMTYPE = void 0;
@@ -12,10 +11,8 @@ exports.PHANTOMTYPEALPHA = 1;
 exports.MINLEVEL = 5;
 class TipsAttributeData
 {
-
     constructor(t, s, r)
     {
-
         this.Value = 0;
         this.IsRatio = !1;
         this.Id = t;
@@ -26,10 +23,8 @@ class TipsAttributeData
 exports.TipsAttributeData = TipsAttributeData;
 class NurturePropItemData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Count = 0;
         this.ItemType = 2;

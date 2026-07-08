@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TetrisShapeBagGridView = void 0;
@@ -16,10 +15,8 @@ GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 TetrisShapePanel_1 = require("./TetrisShapePanel");
 class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bjo = void 0;
         this.Pe = void 0;
@@ -36,7 +33,6 @@ class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract
         this.Agt = t => !!this.OnViewDrag && this.OnViewDrag(t);
         this.ER1 = t =>
         {
-
             if (this.HWC) return !1;
             this.HWC = !0;
             this.bjo?.SetUiActive(!0);
@@ -45,43 +41,36 @@ class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.Ngo = () =>
         {
-
             var t, i;
             this.fWC ? (this.fWC = !1, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(); t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0); this.ER1(t)) : (this.fWC = ControllerHolder_1.ControllerHolder.UiNavigationNewController.IsNavigationMousePositionDragging(); this.fWC && (t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), (i = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && i.HideCloseBtn(); this.MR1(t, !0); this.Agt(t)))
         };
         this.GFo = () =>
         {
-
             var t;
             this.fWC && (this.fWC = !1, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(); t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0); this.ER1(t))
         };
         this.pWC = () =>
         {
-
             var t;
             this.fWC && (this.fWC = !1; this.CWC = !0, (t = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && t.ShowCloseBtn(); t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0); this.ER1(t))
         }
     }
     SetPoolManager(t)
     {
-
         this.GgC = t;
         this.bjo && this.bjo.SetPoolManager(t)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.bjo = new TetrisShapePanel_1.TetrisShapePanel, await this.bjo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.GgC && this.bjo.SetPoolManager(this.GgC)
     }
     OnStart()
     {
-
         this.GetButton(0)?.OnPointerBeginDragCallBack.Bind(this.MR1);
         this.GetButton(0)?.OnPointerDragCallBack.Bind(this.Agt);
         this.GetButton(0)?.OnPointerEndDragCallBack.Bind(this.ER1);
@@ -92,12 +81,10 @@ class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract
     }
     PlayRefreshAnimation()
     {
-
         this._Vf.PlayLevelSequenceByName("Refresh")
     }
     Refresh(t, i, e)
     {
-
         this.Pe = t;
         this.Xy = e;
         this.bjo.RefreshView(t);
@@ -105,24 +92,20 @@ class TetrisShapeBagGridView extends GridProxyAbstract_1.GridProxyAbstract
     }
     WpC()
     {
-
         var t = this.GetButton(0);
         t && t.RootUIComp.SetRaycastTarget(void 0 !== this.Pe)
     }
     SetInteractAble(t)
     {
-
         var i = this.GetButton(0);
         i && i.RootUIComp.SetRaycastTarget(t && void 0 !== this.Pe)
     }
     Dfd()
     {
-
         return void 0 !== this.Pe
     }
     OnBeforeDestroy()
     {
-
         this._Vf?.Clear();
         this._Vf = void 0;
         this.fWC = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicSortDragCancel; this.pWC)

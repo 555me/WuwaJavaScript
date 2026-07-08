@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRogueEntityRedirectFilter = void 0;
@@ -22,10 +21,8 @@ SurvivorsRogueEntityModel_1 = require("./SurvivorsRogueEntityModel");
 ENTITY_POOL_SIZE = 100;
 class SurvivorsRogueWorldEntityModel
 {
-
     constructor()
     {
-
         this.Uid = 0;
         this.CombatId = 0;
         this.PropertyId = 0;
@@ -37,10 +34,8 @@ class SurvivorsRogueWorldEntityModel
 }
 class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirectFilter
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Bed = [];
         this.JNu = [];
@@ -48,13 +43,11 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
     }
     OnCreateEntity(e, r)
     {
-
         e = SurvivorsRogueEntityModel_1.SurvivorsRogueEntityModelBuilder.Get(e, r);
         return !!e && ((r = this.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 60, "创建幸存者实体失败: " + r, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
     }
     YNu(e)
     {
-
         let r = e;
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(1);
         t = e.GetEntity(r.Uid);
@@ -62,7 +55,6 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
         r = t;
         else
         {
-
             t = e.TryAddEntity(r);
             if (t) return Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 60, "创建幸存者实体失败: " + t, ["creatureId", r.Uid], ["templateId", r.TemplateId], ["subTypeId", r.SubTypeId]), void r.Release()
         }
@@ -70,19 +62,16 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
     }
     OnInstantiateEntities()
     {
-
         for (const e of this.Bed) this.ZNu(e);
         this.Bed.length = 0
     }
     ZNu(l)
     {
-
         const s = l.Uid;
         var e = new UE.TransformDouble(l.Rotation.ToUeRotator(), l.Position.ToUeVector(), Vector_1.Vector.OneVectorDouble);
         r = this.IYc.get(l.Uid);
         if (r)
         {
-
             if (r.CombatId === l.CombatId && r.PropertyId === l.PropertyId && r.SplineId === l.SplineId) return;
             r.SplineId && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r.SplineId, l.Uid, 2);
             r.CombatId = l.CombatId;
@@ -94,7 +83,6 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
         }
         else
         {
-
             let e = SurvivorsRogueEntityRedirectFilter.TYc.Get();
             (e = e || SurvivorsRogueEntityRedirectFilter.TYc.Create()).Uid = l.Uid;
             e.CombatId = l.CombatId;
@@ -108,7 +96,6 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
         let t = void 0;
         l.SplineId && (t = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(l.SplineId, l.Uid, 2)), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
-
             CreatureId: l.Uid,
             SimpleCombatId: l.CombatId,
             AssetPath: l.AssetPath,
@@ -121,13 +108,11 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
             RenderActor: void 0,
             FinishCallback: e =>
             {
-
                 var r, t, o, i;
                 n = l;
                 if (s === l.Uid)
                     if (2 === n.EntityType)
                     {
-
                         ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.SetKscPlayerEntity(e, n.Uid), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.OnPlayerEntityCreated();
                         for ([, r] of ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscEntities) r.Valid && (t = r.KscEntity?.GetMoveComponent()) && t.IsA(UE.KSC_Move_Approach.StaticClass()) && (o = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscPlayerEntity) && t.SetTargetEntity(o);
                         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRoguePlayerEntityCreated)
@@ -138,20 +123,17 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
     }
     OnRemoveEntity(e)
     {
-
         var r = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(1);
         t = r?.RemoveEntity(e);
         return t && (1 === t.EntityType ? (ConfigManager_1.ConfigManager.SurvivorsRogueConfig.IsBoss(t.TemplateId) && (r = r.GetLogicProxy(e)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueBossTrackedMarkerUpdate, r, !1); this.HDr(t, 0)) : this.HDr(t, 4), t.Release()), !0
     }
     HDr(e, r)
     {
-
         var t = this.IYc.get(e.Uid);
         t && (this.IYc.delete(e.Uid), SurvivorsRogueEntityRedirectFilter.TYc.Put(t), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntityByReasonType(e.Uid, r), t.SplineId) && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(t.SplineId, e.Uid, 2)
     }
     Reset()
     {
-
         ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(1).GetAllEntities(this.JNu);
         for (const e of this.JNu) this.TryRemoveEntity(e.Uid);
         this.JNu.length = 0, SurvivorsRogueEntityModel_1.SurvivorsRogueEntityModelBuilder.Clear(), super.Reset();
@@ -161,7 +143,6 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
     }
     FillUpModelInfo(e)
     {
-
         var r = e;
         if (1 === r.EntityType && !SurvivorsTemplateById_1.configSurvivorsTemplateById.GetConfig(r.ConfigId)) return "怪物配置不存在";
         r = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e.TemplateId);

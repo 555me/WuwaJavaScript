@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineState = void 0;
 class AiStateMachineState
 {
-
     constructor(t, i)
     {
-
         this.Node = void 0;
         this.StateData = void 0;
         this.Node = t;
@@ -18,12 +15,10 @@ class AiStateMachineState
     }
     Init()
     {
-
         return this.OnInit(this.StateData)
     }
     OnInit(t)
     {
-
         return !0
     }
     OnEnter(t, i)
@@ -38,14 +33,12 @@ class AiStateMachineState
     {}
     Tick(t, i)
     {
-
         this.OnTick(t, i)
     }
     OnTick(t, i)
     {}
     Clear()
     {
-
         this.OnClear();
         this.Node = void 0
     }

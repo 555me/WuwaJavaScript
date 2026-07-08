@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandBookPhantomItem = void 0;
@@ -13,33 +12,27 @@ HandBookCommonItem_1 = require("../HandBook/HandBookCommonItem");
 HandBookDefine_1 = require("../HandBook/HandBookDefine");
 class HandBookPhantomItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jei = void 0;
         this.kZt = void 0;
         this.GZt = void 0;
         this.OZt = e =>
         {
-
             this.GZt && this.GZt(this.kZt, 0)
         }
     }
     Initialize(e, o)
     {
-
         this.kZt = e, o && this.CreateThenShowByActor(o.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText]]
     }
     OnStart()
     {
-
         this.jei = new HandBookCommonItem_1.HandBookCommonItem;
         this.jei.Initialize(this.GetItem(0).GetOwner());
         var e = this.kZt.Config;
@@ -52,22 +45,18 @@ class HandBookPhantomItem extends UiPanelBase_1.UiPanelBase
     }
     BindToggleCallback(e)
     {
-
         this.GZt = e
     }
     SetToggleStateForce(e; o = 0)
     {
-
         this.jei.SetSelected(1 === e)
     }
     OnSelected(e)
     {
-
         this.jei.OnSelected(e)
     }
     OnBeforeDestroy()
     {
-
         this.jei = void 0;
         this.kZt = void 0;
         this.GZt = void 0

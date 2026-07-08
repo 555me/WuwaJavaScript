@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, n)
 {
-
     var o;
     s = arguments.length;
     r = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiRoleEyeHighLightComponent = void 0;
@@ -23,36 +21,29 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiRoleEyeHighLightComponent = class UiRoleEyeHighLightComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.n$t = void 0;
         this.OnRoleMeshLoadComplete = () =>
         {
-
             this.DisableEyeHighLight()
         }
     }
     OnInit()
     {
-
         this.n$t = this.Owner.CheckGetComponent(1)
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnRoleMeshLoadComplete)
     }
     OnEnd()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnRoleMeshLoadComplete)
     }
     DisableEyeHighLight()
     {
-
         var e = [new UE.FName("MI_Eyes"), new UE.FName("MI_Eye")];
         t = new UE.FName("LightDisableSwitch");
         i = this.n$t.MainMeshComponent;
@@ -60,10 +51,8 @@ let UiRoleEyeHighLightComponent = class UiRoleEyeHighLightComponent extends UiMo
     }
     cBr(e, t, i)
     {
-
         for (const s of t)
         {
-
             var n;
             o = e.GetMaterialIndex(s);
             o < 0 || (n = e.GetMaterial(o), e.CreateDynamicMaterialInstance(o, n)?.SetScalarParameterValue(i, 0))

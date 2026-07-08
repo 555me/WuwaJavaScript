@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,21 +10,17 @@ WuYinQuBattleNameDefines_1 = require("../WuYinQuBattleNameDefines");
 WuYinQuBattleStateBase_1 = require("./WuYinQuBattleStateBase");
 class WuYinQuBattleStateFighting1 extends WuYinQuBattleStateBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Timer = -0
     }
     GetFightingData()
     {
-
         return this.Owner.WuYinQuFightingData.WuYinQuFightingData1
     }
     OnEnter(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "进入战斗阶段");
         this.Owner.当前状态 = "战斗阶段1";
         var t;
@@ -36,7 +31,6 @@ class WuYinQuBattleStateFighting1 extends WuYinQuBattleStateBase_1.default
     {}
     OnExit(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "退出战斗阶段")
     }
 }

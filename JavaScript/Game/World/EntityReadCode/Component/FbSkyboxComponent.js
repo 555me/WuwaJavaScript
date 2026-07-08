@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSkyboxComponent = void 0;
 const UnionTriggerModeHelper_1 = require("./UnionTriggerModeHelper");
 class FbSkyboxComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -30,48 +27,40 @@ class FbSkyboxComponent
     }
     static Create(t)
     {
-
         if (t) return new FbSkyboxComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get WeatherDataAsset()
     {
-
         return this.$jh || (this.$jh = !0; this.Xjh = this.FbDataInternal.weatherDataAsset());
         this.Xjh
     }
     get PPTODDataAsset()
     {
-
         return this.Yjh || (this.Yjh = !0; this.zjh = this.FbDataInternal.pptodDataAsset());
         this.zjh
     }
     get SkyboxSetting()
     {
-
         return this.Jjh || (this.Jjh = !0; this.Zjh = this.FbDataInternal.skyboxSetting());
         this.Zjh
     }
     get FadeTime()
     {
-
         return this.e5h || (this.e5h = !0; this.t5h = this.FbDataInternal.fadeTime());
         this.t5h
     }
     get Priority()
     {
-
         return this.NIh || (this.NIh = !0; this.cui = this.FbDataInternal.priority());
         this.cui
     }
     get TriggerMode()
     {
-
         var t, i;
         return !this.i5h && (this.i5h = !0; t = this.FbDataInternal.triggerModeType(); i = UnionTriggerModeHelper_1.UnionTriggerModeHelper.GetUnionTriggerModeObject(t)) && (this.r5h = UnionTriggerModeHelper_1.UnionTriggerModeHelper.ReadUnionTriggerMode(t; this.FbDataInternal.triggerMode(i)));
         this.r5h

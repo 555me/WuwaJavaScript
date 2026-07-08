@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RbGridDirection2Input = exports.Input2RbGridDirection = exports.RB_CONFIG_DA_PATH = exports.RB_JUMP_SEQ_PATH = exports.RB_SEQ_BINDING_TAG = exports.RB_HALF_HEIGHT = exports.isRbBreakableObstacleInfo = exports.isRbBlockJumpState = exports.isRbBlockRollState = exports.isRbBlockIdleState = void 0;
@@ -10,25 +9,21 @@ Protocol_1 = require("../../../Core/Define/Net/Protocol");
 
 function isRbBlockIdleState(o)
 {
-
     return void 0 !== o
 }
 
 function isRbBlockRollState(o)
 {
-
     return void 0 !== o.Nfu
 }
 
 function isRbBlockJumpState(o)
 {
-
     return void 0 !== o.Nfu
 }
 
 function isRbBreakableObstacleInfo(o)
 {
-
     return void 0 !== o.UPm
 }
 exports.isRbBlockIdleState = isRbBlockIdleState;

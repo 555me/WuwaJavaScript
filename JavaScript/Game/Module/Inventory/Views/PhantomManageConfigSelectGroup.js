@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SelectGroup = exports.SelectItem = void 0;
@@ -13,38 +12,31 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class SelectItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.CallbackClickItem = void 0;
         this.CallbackGetState = void 0;
         this.Kwi = t =>
         {
-
             this.CallbackClickItem?.(t; this.Pe.Value)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UIText]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(0).OnStateChange.Add(this.Kwi)
     }
     OnDestroy()
     {
-
         this.GetExtendToggle(0).OnStateChange.Clear()
     }
     Refresh(t, e, i)
     {
-
         this.Pe = t;
         this.P5e();
         this.Kbe();
@@ -52,13 +44,11 @@ class SelectItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     P5e()
     {
-
         var t = this.Pe.Name;
         this.GetText(4).SetText(t)
     }
     Kbe()
     {
-
         var t, e;
         i = this.Pe.IconPath;
         s = this.GetItem(1);
@@ -66,23 +56,19 @@ class SelectItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     RefreshToggleState()
     {
-
         var t;
         this.CallbackGetState && (t = this.CallbackGetState(this.Pe.Value) ? 1 : 0; this.GetExtendToggle(0).SetToggleState(t, !1))
     }
     GetKey(t, e)
     {
-
         return this.Pe.Value
     }
 }
 exports.SelectItem = SelectItem;
 class SelectGroup extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.eGe = void 0;
@@ -90,7 +76,6 @@ class SelectGroup extends GridProxyAbstract_1.GridProxyAbstract
         this.qGe = [];
         this.Jqu = () =>
         {
-
             var t = new SelectItem;
             return t.CallbackClickItem = this.Kwi;
             t.CallbackGetState = this.GetSelectState, t
@@ -98,11 +83,9 @@ class SelectGroup extends GridProxyAbstract_1.GridProxyAbstract
         this.GetSelectState = t => this.zqu.has(t);
         this.Zqu = t =>
         {
-
             if (1 === t)
                 for (const i of this.eGe.GetLayoutItemMap().keys())
                 {
-
                     var e = i;
                     this.zqu.set(e, e)
                 }
@@ -111,26 +94,22 @@ class SelectGroup extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.Kwi = (t, e) =>
         {
-
             1 === t ? this.zqu.set(e, e) : this.zqu.delete(e);
             this.RefreshToggleAll()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIExtendToggle], [3, UE.UILayoutBase], [4, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.Zqu]]
     }
     OnStart()
     {
-
         this.eGe = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3); this.Jqu; this.GetItem(4).GetOwner())
     }
     Refresh(t, e, i)
     {
-
         this.Pe = t;
         this.yLr();
         var s = this.Pe.FilterRuleId;
@@ -142,7 +121,6 @@ this.Zqu]]
     }
     yLr()
     {
-
         var t = [];
         e = this.Pe;
         i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(e.FilterId);
@@ -152,10 +130,8 @@ this.Zqu]]
         a = ModelManager_1.ModelManager.FilterModel.GetFilterDataFuncByFilterType(h);
         for (const n of r)
         {
-
             var o = a([n])[0];
             o = {
-
                 FilterId: e.FilterId,
                 FilterRuleId: e.FilterRuleId,
                 Value: n,
@@ -170,19 +146,16 @@ this.Zqu]]
     }
     RefreshToggleAll()
     {
-
         var t = this.Pe.FilterId;
         ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t).IsSupportSelectAll && (t = this.zqu.size === this.qGe.length ? 1 : 0; this.GetExtendToggle(2).SetToggleState(t, !1))
     }
     RefreshGroupItem()
     {
-
         var t;
         for ([, t] of this.eGe.GetLayoutItemMap()) t.RefreshToggleState()
     }
     ResetSelect()
     {
-
         var t;
         this.zqu.clear();
         for ([, t] of this.eGe.GetLayoutItemMap()) t.RefreshToggleState();
@@ -190,17 +163,14 @@ this.Zqu]]
     }
     GetSelectValueList()
     {
-
         return Array.from(this.zqu.values())
     }
     GetKey(t, e)
     {
-
         return this.Pe.FilterRuleId
     }
     GetRuleId()
     {
-
         return this.Pe.FilterRuleId
     }
 }

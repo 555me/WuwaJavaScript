@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapAreaRewardPanel = void 0;
@@ -17,10 +16,8 @@ PROGRESS_ANIMATE_TIME = .5;
 REWARD_WIDTH = 120;
 class MapAreaRewardPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bOl = void 0;
         this.H3e = void 0;
@@ -39,7 +36,6 @@ class MapAreaRewardPanel extends UiPanelBase_1.UiPanelBase
         this.S2t = void 0;
         this.d2t = () =>
         {
-
             var t = this.GetSprite(2);
             i = this.GetItem(1);
             s = this.GetItem(5);
@@ -48,18 +44,15 @@ class MapAreaRewardPanel extends UiPanelBase_1.UiPanelBase
         };
         this.BOl = t =>
         {
-
             this.S2t.Refresh(t)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UISprite]]
     }
     OnStart()
     {
-
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.d2t);
         var t = this.GetItem(0);
         this.l2t = t.GetWidth();
@@ -67,31 +60,26 @@ class MapAreaRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.t2t = void 0;
         this.s2t = void 0;
         this.S2t = void 0
     }
     Init(t)
     {
-
         this.ChangeParamData(t)
     }
     InitCommonRewardPopup(t)
     {
-
         this.S2t = new CommonRewardPopup_1.CommonRewardPopup(t)
     }
     ChangeParamData(i)
     {
-
         this.bOl = i;
         this.qte = i.InitValue;
         this.h2t = 0;
         this.qOl.clear();
         for (let t = 0; t < i.RewardDataList.length; t++)
         {
-
             var s = i.RewardDataList[t];
             2 !== s.State && this.h2t++;
             this.qOl.set(s.Id, t)
@@ -103,50 +91,41 @@ class MapAreaRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     OnTickRefresh(t)
     {
-
         this.r2t && (this.n2t += t * TimeUtil_1.TimeUtil.Millisecond; t = MathUtils_1.MathUtils.Clamp(this.n2t / PROGRESS_ANIMATE_TIME, 0, 1); this.qte = MathUtils_1.MathUtils.Lerp(this.o2t; this.i2t, t); t = MathUtils_1.MathUtils.Clamp(this.qte / this.bOl.MaxValue, 0, 1); this.f2t(this.qte); this.C2t(t); this.qte === this.i2t) && this.p2t()
     }
     RefreshProgressBarDynamic(i)
     {
-
         i <= this.qte || (this.r2t && this.p2t(); this.s2t = []; this.bOl.RewardDataList.forEach(t =>
         {
-
             this.qte < t.Goal && t.Goal <= i && this.s2t?.push([t.Goal, t.Id])
         }); this.v2t(i))
     }
     UpdateRewardIds(t)
     {
-
         for (const i of t) this.sqe(i)
     }
     OnBeforeHide()
     {
-
         this.S2t?.SetActive(!1)
     }
     g2t()
     {
-
         let t = 0;
         for (const i of this.H3e.GetLayoutItemList()) i.RefreshSelf(), 2 !== i.DailyActiveState && t++;
         this.h2t = t
     }
     sqe(t)
     {
-
         t = this.qOl.get(t);
         void 0 !== t && this.H3e.GetLayoutItemByIndex(t)?.RefreshSelf()
     }
     f2t(t)
     {
-
         var i;
         0 !== this.s2t.length && (i = this.s2t[0])[0] <= t && (this.sqe(i[1]); this.s2t.shift(); this.h2t++)
     }
     C2t(t)
     {
-
         var i = this.bOl.RewardDataList.length;
         s = Math.min(this.h2t, i - 1) * this._2t;
         i = this.u2t * i * Math.min(t, 1);
@@ -155,7 +134,6 @@ class MapAreaRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     v2t(t)
     {
-
         this.i2t = t;
         this.o2t = this.qte;
         this.n2t = 0;
@@ -163,7 +141,6 @@ class MapAreaRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     p2t()
     {
-
         this.r2t = !1;
         this.qte = this.i2t;
         var t = MathUtils_1.MathUtils.Clamp(this.i2t / this.bOl.MaxValue, 0, 1);

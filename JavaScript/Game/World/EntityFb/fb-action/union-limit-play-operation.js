@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionLimitPlayOperation = exports.unionToUnionLimitPlayOperation = exports.UnionLimitPlayOperation = void 0;
@@ -16,10 +15,8 @@ var UnionLimitPlayOperation;
 
 function unionToUnionLimitPlayOperation(e, i)
 {
-
     switch (UnionLimitPlayOperation[e])
     {
-
         case "NONE":
             return;
         case "LimitPlayerAction":
@@ -43,10 +40,8 @@ function unionToUnionLimitPlayOperation(e, i)
 
 function unionListToUnionLimitPlayOperation(e, i, r)
 {
-
     switch (UnionLimitPlayOperation[e])
     {
-
         case "NONE":
             return;
         case "LimitPlayerAction":
@@ -68,7 +63,6 @@ function unionListToUnionLimitPlayOperation(e, i, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.LimitPlayerAction = 1] = "LimitPlayerAction";
     e[e.LimitPlayerBlockAll = 2] = "LimitPlayerBlockAll";

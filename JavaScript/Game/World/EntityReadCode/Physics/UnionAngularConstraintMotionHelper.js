@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionAngularConstraintMotionHelper = void 0;
@@ -11,13 +10,10 @@ FbAcmLimited_1 = require("./FbAcmLimited");
 FbAcmLocked_1 = require("./FbAcmLocked");
 class UnionAngularConstraintMotionHelper
 {
-
     static GetUnionAngularConstraintMotionObject(e)
     {
-
         switch (e)
         {
-
             case fb_physics_1.UnionAngularConstraintMotion.AcmFree:
                 return new fb_physics_1.AcmFree;
             case fb_physics_1.UnionAngularConstraintMotion.AcmLimited:
@@ -30,10 +26,8 @@ class UnionAngularConstraintMotionHelper
     }
     static ReadUnionAngularConstraintMotion(e, s)
     {
-
         if (void 0 !== s) switch (e)
         {
-
             case fb_physics_1.UnionAngularConstraintMotion.AcmFree:
                 return FbAcmFree_1.FbAcmFree.Create(s);
             case fb_physics_1.UnionAngularConstraintMotion.AcmLimited:

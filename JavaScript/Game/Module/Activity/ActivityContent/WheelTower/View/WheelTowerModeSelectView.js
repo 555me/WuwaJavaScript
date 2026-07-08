@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerModeSelectView = void 0;
@@ -22,10 +21,8 @@ ICON_PLAY = "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityMowingTower/Mowin
 ICON_LOCK = "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityMowingTower/MowingTower30/Main/SP_IconLock.SP_IconLock";
 class WheelTowerModeSelectView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0;
         this.Wrf = void 0;
@@ -34,33 +31,27 @@ class WheelTowerModeSelectView extends UiTickViewBase_1.UiTickViewBase
         this.Hea = void 0;
         this.ERf = () =>
         {
-
             this.Og(!0);
             this.GetItem(25)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.ActivityData.ShouldShowRewardRedDot())
         };
         this.zrf = () =>
         {
-
             UiManager_1.UiManager.OpenView("WheelTowerRewardView", void 0, (e, t) =>
             {
-
                 e && this.AddChildViewById(t)
             })
         };
         this.Jrf = () =>
         {
-
             UiManager_1.UiManager.OpenView("WheelTowerRoundSelectView")
         };
         this.lPe = () =>
         {
-
             ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.OnClickInstanceDungeonExitButton() : this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UIText], [6, UE.UITexture], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIText], [12, UE.UIButtonComponent], [13, UE.UIText], [14, UE.UIText], [15, UE.UIButtonComponent], [16, UE.UIText], [17, UE.UITexture], [18, UE.UITexture], [19, UE.UITexture], [20, UE.UITexture], [21, UE.UITexture], [22, UE.UITexture], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIItem]];
         this.BtnBindInfo = [[12;
 this.zrf], [15;
@@ -68,7 +59,6 @@ this.Jrf]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         t = (this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.Wrf = new ModeToggleItem, e.push(this.Wrf.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())); this.Qrf = new ModeToggleItem, e.push(this.Qrf.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), ModelManager_1.ModelManager.WheelTowerModel.ActivityData);
         i = t.IsLevelUnlocked(!1);
@@ -77,17 +67,14 @@ this.Jrf]]
     }
     OnStart()
     {
-
         this.Qyi?.SetCloseCallBack(this.lPe);
         this.Wrf?.SetToggleClickCallback(() =>
         {
-
             this.Aqd(!1);
             this.Og()
         });
         this.Qrf?.SetToggleClickCallback(() =>
         {
-
             this.Aqd(!0);
             this.Og()
         });
@@ -99,12 +86,10 @@ this.Jrf]]
     }
     OnBeforeDestroy()
     {
-
         this.Hea?.Clear()
     }
     Ipf()
     {
-
         var e = ModelManager_1.ModelManager.WheelTowerModel;
         this.R3a();
         let t = e.EndlessMode;
@@ -115,40 +100,33 @@ this.Jrf]]
     }
     OnTick(e)
     {
-
         var [t, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(ModelManager_1.ModelManager.WheelTowerModel.ActivityData);
         s = this.GetText(16);
         s?.SetUIActive(t), t && s?.SetText(i)
     }
     OnBeforeShow()
     {
-
         this.OnTick(0);
         this.ERf()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ERf)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ERf)
     }
     async OnBeforeShowAsyncImplementImplement()
     {
-
         await this.V8f()
     }
     Aqd(e)
     {
-
         ModelManager_1.ModelManager.WheelTowerModel.SetEndlessMode(e)
     }
     Iyf()
     {
-
         this.GetItem(1)?.SetUIActive(!0);
         this.GetItem(2)?.SetUIActive(!0);
         this.GetItem(23)?.SetUIActive(!0);
@@ -156,7 +134,6 @@ this.Jrf]]
     }
     Og(e = !1)
     {
-
         var t = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode;
         i = t ? "SwitchB_W" : "SwitchW_B";
         e = (this.Hea?.PlayOrReplaySequenceByName(i), e && this.Hea?.EndSequenceLastFrame(i); this.R3a(); this.Wrf?.SetToggleStateForce(!t); this.Qrf?.SetToggleStateForce(t), ModelManager_1.ModelManager.WheelTowerModel);
@@ -171,13 +148,11 @@ this.Jrf]]
     }
     R3a()
     {
-
         this.Wrf?.Refresh(!1);
         this.Qrf?.Refresh(!0)
     }
     async V8f()
     {
-
         var e;
         t = ModelManager_1.ModelManager.WheelTowerModel;
         i = [];
@@ -185,10 +160,8 @@ this.Jrf]]
     }
     _rm()
     {
-
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {
-
             ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         })
     }
@@ -196,35 +169,29 @@ this.Jrf]]
 exports.WheelTowerModeSelectView = WheelTowerModeSelectView;
 class ModeToggleItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Erf = void 0;
         this.N8e = () =>
         {
-
             this.Erf?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggleSpriteTransition], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.N8e]]
     }
     OnStart()
     {
-
         const e = this.GetExtendToggle(0);
         e.CanExecuteChange.Bind(() => 1 !== e.ToggleState);
         this.SetToggleStateForce(!1)
     }
     Refresh(e)
     {
-
         var t = ModelManager_1.ModelManager.WheelTowerModel;
         i = t.ActivityData.IsLevelUnlocked(e);
         s = t.IsLevelCompleted(e);
@@ -236,12 +203,10 @@ this.N8e]]
     }
     SetToggleClickCallback(e)
     {
-
         this.Erf = e
     }
     SetToggleStateForce(e)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, !1)
     }
 }

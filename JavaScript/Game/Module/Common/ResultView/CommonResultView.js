@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonResultView = void 0;
@@ -15,10 +14,8 @@ CommonResultButton_1 = require("./CommonResultButton");
 TIMERGAP = 1e3;
 class CommonResultView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ButtonMap = void 0;
         this.ButtonItemMap = void 0;
@@ -28,21 +25,17 @@ class CommonResultView extends UiViewBase_1.UiViewBase
         this.cbt = 0;
         this.mbt = (t, e, i) =>
         {
-
             e = new CommonItemSimpleGrid_1.CommonItemSimpleGrid(e.GetOwner());
             return e.RefreshItem(t[0].ItemId, t[1]),
             {
-
                 Key: i,
                 Value: e
             }
         };
         this.j3 = () =>
         {
-
             this._bt.forEach(t =>
             {
-
                 t.DoTimerCallBack(this.cbt)
             });
             this.cbt++;
@@ -51,12 +44,10 @@ class CommonResultView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UISprite]]
     }
     OnStart()
     {
-
         this.GetText(2).SetUIActive(!1);
         this.SetResultText("ChallengeGetReward");
         this.GetItem(3).SetUIActive(!1);
@@ -68,7 +59,6 @@ class CommonResultView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         this.jm();
         this.dbt();
         this.RewardLayout.ClearChildren();
@@ -78,7 +68,6 @@ class CommonResultView extends UiViewBase_1.UiViewBase
     {}
     Cbt(t)
     {
-
         var e = this.GetItem(3);
         i = this.GetItem(4);
         e = LguiUtil_1.LguiUtil.CopyItem(e, i);
@@ -87,17 +76,14 @@ class CommonResultView extends UiViewBase_1.UiViewBase
     }
     dbt()
     {
-
         for (const t of this.ButtonMap.values()) t.Destroy();
         this.ButtonMap.clear();
         this.ButtonItemMap.clear()
     }
     RefreshButtonList(e)
     {
-
         this._bt.forEach((t, e) =>
         {
-
             t.ResetData();
             t.SetActive(!1)
         });
@@ -108,31 +94,26 @@ class CommonResultView extends UiViewBase_1.UiViewBase
         for (let t = 0; t < s; t++)(t < o ? ((i = r[t]).SetData(e[t]), i) : (i = this.Cbt(e[t]); this._bt.push(i), i)).SetActive(!0);
         this._bt.forEach(t =>
         {
-
             t.DoRefreshCallBack()
         })
     }
     SetResultText(t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), t)
     }
     SetTipsText(t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t);
         this.GetText(2).SetUIActive(!0)
     }
     P3e()
     {
-
         this.ubt = TimerSystem_1.GameplayTimerSystem.Forever(this.j3, TIMERGAP)
     }
     OnTimer()
     {}
     jm()
     {
-
         TimerSystem_1.GameplayTimerSystem.Has(this.ubt) && TimerSystem_1.GameplayTimerSystem.Remove(this.ubt);
         this.ubt = void 0
     }

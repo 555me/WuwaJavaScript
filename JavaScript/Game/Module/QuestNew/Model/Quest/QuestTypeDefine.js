@@ -1,23 +1,20 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
-exports.LinkageQuest = exports.RecallQuest = exports.SpringFestivalInvitationQuest = exports.DangoActivityQuest = exports.HiddenQuest = exports.ActivityQuest = exports.PoiQuest = exports.GuideQuest = exports.RoleQuest = exports.TestQuest = exports.BranchQuest = exports.MainQuest = exports.createQuestObj = void 0;
-const DailyQuest_1 = require("./DailyQuest");
+exports.LinkageQuest = exports.SpringFestivalInvitationQuest = exports.DangoActivityQuest = exports.HiddenQuest = exports.ActivityQuest = exports.PoiQuest = exports.GuideQuest = exports.RoleQuest = exports.TestQuest = exports.BranchQuest = exports.MainQuest = exports.createQuestObj = void 0;
+const RecallQuest_1 = require("../../../RecallQuest/Model/RecallQuest/RecallQuest");
+DailyQuest_1 = require("./DailyQuest");
 Quest_1 = require("./Quest");
 
 function createQuestObj(s)
 {
-
     if (s)
     {
-
         let e = void 0;
         switch (s.Type)
         {
-
             case 100:
                 e = new TestQuest(100, s);
                 break;
@@ -52,7 +49,7 @@ function createQuestObj(s)
                 e = new SpringFestivalInvitationQuest(14, s);
                 break;
             case 15:
-                e = new RecallQuest(15, s);
+                e = new RecallQuest_1.RecallQuest(15, s);
                 break;
             case 16:
                 e = new LinkageQuest(16, s);
@@ -66,10 +63,8 @@ function createQuestObj(s)
 exports.createQuestObj = createQuestObj;
 class MainQuest extends Quest_1.Quest
 {
-
     SetUpBehaviorTree(e)
     {
-
         super.SetUpBehaviorTree(e);
         e.SetMapMarkResident(!0)
     }
@@ -102,9 +97,6 @@ exports.DangoActivityQuest = DangoActivityQuest;
 class SpringFestivalInvitationQuest extends Quest_1.Quest
 {}
 exports.SpringFestivalInvitationQuest = SpringFestivalInvitationQuest;
-class RecallQuest extends Quest_1.Quest
-{}
-exports.RecallQuest = RecallQuest;
 class LinkageQuest extends Quest_1.Quest
 {}
 exports.LinkageQuest = LinkageQuest;

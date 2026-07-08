@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FilterLogic = void 0;
@@ -31,13 +30,10 @@ WeaponHandBookFilter_1 = require("./Rule/WeaponHandBookFilter");
 WeaponSkinHandBookFilter_1 = require("./Rule/WeaponSkinHandBookFilter");
 class FilterLogic
 {
-
     constructor()
     {
-
         this.VLt = {
-
-[1]: new RoleFilter_1.RoleFilter,
+            [1]: new RoleFilter_1.RoleFilter,
             2: new PhantomFilter_1.PhantomFilter,
             3: new PhantomFetterFilter_1.PhantomFetterFilter,
             4: new CalabashCollectFilter_1.CalabashCollectFilter,
@@ -62,8 +58,7 @@ class FilterLogic
             23: new PinballRoleSelectFilter_1.PinballRoleSelectFilter
         };
         this.HLt = {
-
-[1]: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetElementFilterData,
+            [1]: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetElementFilterData,
             2: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetWeaponFilterData,
             3: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPhantomFilterData,
             4: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPhantomFilterData,
@@ -105,23 +100,21 @@ class FilterLogic
             43: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballRoleBdData,
             44: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballRoleClassData,
             45: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponTypeData,
-            46: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponQualityData
+            46: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponQualityData,
+            47: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetRoleLangCustomData
         }
     }
     GetDataFuncByType(e)
     {
-
         var r = this.HLt[e];
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 75, "GetDataFuncByType not found " + e), r
     }
     jLt(e)
     {
-
         return this.VLt[e].DefaultFilterList()
     }
     WLt(e, r)
     {
-
         var i = this.VLt[e];
         i = (i.InitFilterMap(); i.GetFilterFunction(r));
         if (i) return i;
@@ -129,21 +122,17 @@ class FilterLogic
     }
     KLt(e, r, i, t)
     {
-
         var n = this.WLt(r, i);
         if (!n) return e;
         var l = [];
         for (const F of e)
         {
-
             var o = n(F, t);
             if (o instanceof Array)
             {
-
                 for (const a of o)
                     if (t.has(a))
                     {
-
                         l.push(F);
                         break
                     }
@@ -154,10 +143,8 @@ class FilterLogic
     }
     QLt(e, r, i, t)
     {
-
         var n = this.WLt(r, i);
         if (!n) return {
-
             FindList: [],
             UnFindList: e
         };
@@ -165,16 +152,13 @@ class FilterLogic
         o = [];
         for (const a of e)
         {
-
             var F = n(a, t);
             if (F instanceof Array)
             {
-
                 let e = !1;
                 for (const u of F)
                     if (t.has(u))
                     {
-
                         l.push(a);
                         e = !0;
                         break
@@ -183,14 +167,12 @@ class FilterLogic
             else(t.has(F) ? l : o).push(a)
         }
         return {
-
             FindList: l,
             UnFindList: o
         }
     }
     GetFilterList(e, i, r, t, n)
     {
-
         var l = [];
         let o = [];
         var F, a;
@@ -200,12 +182,11 @@ class FilterLogic
             for (const L of e)(b(L) ? l : o).push(L);
         if (r && t)
         {
-
             let e = o;
-            var _, y, c;
+            var y, _, c;
             s = [];
             let r = !1;
-            for ([_, y] of n) y.size <= 0 || (r = !0; c = this.QLt(e, i, _, y); e = c.UnFindList, s.push(...c.FindList));
+            for ([y, _] of n) _.size <= 0 || (r = !0; c = this.QLt(e, i, y, _); e = c.UnFindList, s.push(...c.FindList));
             return r ? s.concat(l) : e.concat(l)
         }
         let p = o;
@@ -214,13 +195,11 @@ class FilterLogic
     }
     GetFilterItemDataList(e, r)
     {
-
         var i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(e);
         e = i.FilterType;
         t = this.HLt[e];
         if (t)
         {
-
             var n = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(r);
             r = t(i.IdList);
             for (const l of r) l.SetIsShowIcon(n.IsShowIcon);

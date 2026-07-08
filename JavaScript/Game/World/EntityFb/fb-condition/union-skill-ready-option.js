@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSkillReadyOption = exports.unionToUnionSkillReadyOption = exports.UnionSkillReadyOption = void 0;
@@ -12,10 +11,8 @@ var UnionSkillReadyOption;
 
 function unionToUnionSkillReadyOption(i, e)
 {
-
     switch (UnionSkillReadyOption[i])
     {
-
         case "NONE":
             return;
         case "ESkillReady":
@@ -31,10 +28,8 @@ function unionToUnionSkillReadyOption(i, e)
 
 function unionListToUnionSkillReadyOption(i, e, l)
 {
-
     switch (UnionSkillReadyOption[i])
     {
-
         case "NONE":
             return;
         case "ESkillReady":
@@ -48,7 +43,6 @@ function unionListToUnionSkillReadyOption(i, e, l)
     }
 }! function (i)
 {
-
     i[i.NONE = 0] = "NONE";
     i[i.ESkillReady = 1] = "ESkillReady";
     i[i.UltimateSkillReady = 2] = "UltimateSkillReady";

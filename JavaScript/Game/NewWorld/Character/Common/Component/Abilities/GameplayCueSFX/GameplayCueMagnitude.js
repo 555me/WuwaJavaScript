@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayCueMagnitude = void 0;
@@ -14,10 +13,8 @@ CharacterAttributeTypes_1 = require("../CharacterAttributeTypes");
 GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Y$o = !1;
         this.J$o = void 0;
@@ -34,68 +31,57 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase
         this.P3f = !1;
         this._yo = (t, i, s) =>
         {
-
             t === this.z$o ? this.rne = i : this.Value = i;
             this.eYo(this.Value)
         };
         this.tYo = t =>
         {
-
             this.eYo(t)
         }
     }
     OnInit()
     {
-
         this.one = this.CueConfig.Min;
         this.rne = this.CueConfig.Max
     }
     OnTick(t)
     {
-
         super.OnTick(t);
-        this.Z$o ? (t = this.iYo(); this.eYo(t, !1), t || (this.Z$o = 0)) : this.ajc ? MathUtils_1.MathUtils.IsNearlyEqual(this.Value, CameraController_1.CameraController.CameraRotator.Pitch) || this.eYo(CameraController_1.CameraController.CameraRotator.Pitch, !1) : this.P3f && this.eYo(Time_1.Time.FlowTime - this.JTf, !1)
+        this.Z$o ? (t = this.iYo(); this.eYo(t, !1), t || (this.Z$o = 0)) : this.ajc ? MathUtils_1.MathUtils.IsNearlyEqual(this.Value, CameraController_1.CameraController.MainModel.CameraRotator.Pitch) || this.eYo(CameraController_1.CameraController.MainModel.CameraRotator.Pitch, !1) : this.P3f && this.eYo(Time_1.Time.FlowTime - this.JTf, !1)
     }
     OnCreate()
     {
-
         this.iqi();
         this.Y$o = this.oYo()
     }
     OnDestroy()
     {
-
         this.rYo()
     }
     OnSetMagnitude(t)
     {}
     OnChangeRole(t)
     {
-
         this.rYo(), super.OnChangeRole(t);
         this.iqi();
         this.Y$o = this.oYo()
     }
     UseMagnitude()
     {
-
         return 0 !== this.CueConfig.Magni && !this.IsInstant
     }
     SyncMagnitude(t)
     {}
-    sbp()
+    fUp()
     {
-
         return !!(this.$te && this.m1t && this.Xte)
     }
     oYo()
     {
-
-        if (!this.UseMagnitude() || !this.sbp()) return !1;
+        if (!this.UseMagnitude() || !this.fUp()) return !1;
         let t = 0;
         switch (this.CueConfig.Magni)
         {
-
             case 1:
                 if (!this.Ii(this.CueConfig.AttrId, "属性Id没填！")) return !1;
                 this.z$o = CharacterAttributeTypes_1.attributeIdsWithMax.get(this.CueConfig.AttrId);
@@ -118,7 +104,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase
                 break;
             case 5:
                 this.ajc = this.CueConfig.bListenAttr;
-                t = CameraController_1.CameraController.CameraRotator.Pitch;
+                t = CameraController_1.CameraController.MainModel.CameraRotator.Pitch;
                 break;
             case 6:
                 this.JTf = Time_1.Time.FlowTime;
@@ -132,10 +118,8 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase
     }
     rYo()
     {
-
         if (this.Y$o) switch (this.CueConfig.Magni)
         {
-
             case 1:
                 this.CueConfig.bListenAttr && (this.$te.RemoveListener(this.CueConfig.AttrId; this._yo); this.z$o) && this.$te.RemoveListener(this.z$o; this._yo);
                 break;
@@ -156,7 +140,6 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase
     }
     eYo(t; i = !0)
     {
-
         if (!this.Ii(this.rne >= this.one, "Buff特效表Min>Max！有问题")) return !1;
         this.Value = t;
         t = this.Normalize();
@@ -168,33 +151,28 @@ this.EntityHandle.Id], ["Value", t]);
     }
     Normalize()
     {
-
         return this.Z$o ? this.Value : this.one === this.rne ? 0 : (MathUtils_1.MathUtils.Clamp(this.Value; this.one; this.rne) - this.one) / (this.rne - this.one)
     }
     ToRange(t)
     {
-
         return t * (this.rne - this.one) + this.one
     }
     Ii(t, i)
     {
-
         return !!t || (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, i, ["CueId";
 this.CueConfig.Id]), !1)
     }
     iYo()
     {
-
         var t = this.m1t.GetBuffByHandle(this.BuffHandleId)?.GetRemainDuration() ?? 0;
         i = this.m1t.GetBuffByHandle(this.BuffHandleId)?.Duration ?? 1;
         return 0 < i ? t / i : 0
     }
     iqi()
     {
-
-        this.$te = this.EntityHandle.Entity.GetComponent(185);
-        this.m1t = this.EntityHandle.Entity.GetComponent(225);
-        this.Xte = this.EntityHandle.Entity.GetComponent(220)
+        this.$te = this.EntityHandle.Entity.GetComponent(187);
+        this.m1t = this.EntityHandle.Entity.GetComponent(227);
+        this.Xte = this.EntityHandle.Entity.GetComponent(222)
     }
 }
 exports.GameplayCueMagnitude = GameplayCueMagnitude;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -12,10 +11,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskFightOrFlee extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FightOrFlee = "";
         this.IsInitTsVariables = !1;
@@ -24,29 +21,24 @@ class TsTaskFightOrFlee extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsFightOrFlee = ""
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsFightOrFlee = this.FightOrFlee)
     }
     ReceiveExecuteAI(e, t)
     {
-
         this.InitTsVariables();
         var r = e.AiController;
         if (r)
         {
-
             var r = r.CharActorComp;
             s = r.Entity.Id;
             if (!this.FightProbability)
             {
-
                 var r = r.CreatureData;
                 i = r.GetPbEntityInitData().ComponentsData;
                 i = (0, IComponent_1.getComponent)(i, "AnimalComponent");

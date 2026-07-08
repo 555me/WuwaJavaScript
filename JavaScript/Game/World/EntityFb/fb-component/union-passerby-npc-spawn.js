@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPasserbyNpcSpawn = exports.unionToUnionPasserbyNpcSpawn = exports.UnionPasserbyNpcSpawn = void 0;
@@ -10,10 +9,8 @@ var UnionPasserbyNpcSpawn;
 
 function unionToUnionPasserbyNpcSpawn(n, s)
 {
-
     switch (UnionPasserbyNpcSpawn[n])
     {
-
         case "NONE":
             return;
         case "PasserbyNpcFixIntervalSpawn":
@@ -25,10 +22,8 @@ function unionToUnionPasserbyNpcSpawn(n, s)
 
 function unionListToUnionPasserbyNpcSpawn(n, s, e)
 {
-
     switch (UnionPasserbyNpcSpawn[n])
     {
-
         case "NONE":
             return;
         case "PasserbyNpcFixIntervalSpawn":
@@ -38,7 +33,6 @@ function unionListToUnionPasserbyNpcSpawn(n, s, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.PasserbyNpcFixIntervalSpawn = 1] = "PasserbyNpcFixIntervalSpawn"
 }(UnionPasserbyNpcSpawn = exports.UnionPasserbyNpcSpawn || (exports.UnionPasserbyNpcSpawn = {}));

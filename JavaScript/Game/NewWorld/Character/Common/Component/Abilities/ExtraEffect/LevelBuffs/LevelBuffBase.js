@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelBuffBase = void 0;
 class LevelBuffBase
 {
-
     constructor(e, s, t, o, a)
     {
-
         this.Entity = e;
         this.BuffId = s;
         this.Params = t;

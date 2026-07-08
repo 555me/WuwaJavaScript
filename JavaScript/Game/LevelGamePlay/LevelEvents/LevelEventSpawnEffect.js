@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventSpawnEffect = void 0;
@@ -15,20 +14,16 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventSpawnEffect extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(t, e)
     {
-
         if (t)
         {
-
             var l = t;
             let e = void 0;
             a = void 0;
             r = void 0;
             switch (l.Pos2.Type)
             {
-
                 case 2:
                     a = l.Pos2.Pos;
                     break;

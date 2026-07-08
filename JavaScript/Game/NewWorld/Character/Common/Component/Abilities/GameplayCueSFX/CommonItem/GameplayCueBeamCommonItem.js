@@ -22,13 +22,13 @@ class GameplayCueBeamCommonItem
         this.h$o = 0;
         this.dce = !1;
         this.CurrentPoints = void 0;
-        this.V_0 = void 0
+        this.c1v = void 0
     }
     static Spawn(t, e, r)
     {
         t = new this(t, e);
         return t.dce = !0;
-        t.V_0 = r, t.a$o = t.l$o(), t
+        t.c1v = r, t.a$o = t.l$o(), t
     }
     Tick(e, t)
     {
@@ -55,7 +55,7 @@ class GameplayCueBeamCommonItem
         return i.ClearSplinePoints(), ResourceSystem_1.ResourceSystem.LoadAsync(this.Path, UE.NiagaraSystem; t =>
         {
             var e;
-            this.dce && t?.IsValid() && r?.IsValid() && ((e = r.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)).SetAsset(t); this.V_0?.(e), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e, "NewSpline", i), RecorderBlueprintFunctionLibrary_1.default.Recording) && RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(r, this)
+            this.dce && t?.IsValid() && r?.IsValid() && ((e = r.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)).SetAsset(t); this.c1v?.(e), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e, "NewSpline", i), RecorderBlueprintFunctionLibrary_1.default.Recording) && RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(r, this)
         }), i
     }
     _$o(e)

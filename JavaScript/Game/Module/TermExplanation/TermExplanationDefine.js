@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DEFAULT_HYPERLINK_HOVER_COLOR_HEX = exports.TERM_TEXT_ID_SUFFIX_DESC = exports.TERM_TEXT_ID_SUFFIX_TITLE = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CookMediumItemGrid = void 0;
@@ -11,41 +10,33 @@ LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMedi
 CookController_1 = require("../CookController");
 class CookMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$pt = void 0
     }
     OnStart()
     {
-
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     OnBeforeDestroy()
     {
-
         this.$pt.Clear();
         this.$pt = void 0
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
     OnRefresh(e, o, r)
     {
-
         this.SetSelected(o);
         var o = e.ItemId;
         i = {
-
             Type: 4,
             Data: e,
             IsNewVisible: e.IsNew,
@@ -55,7 +46,6 @@ class CookMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItem
         t = e.MainType;
         if (1 === t)
         {
-
             var n = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(o).FinalItemId;
             s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(n);
             if (!s) return;
@@ -67,7 +57,6 @@ class CookMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItem
         }
         if (0 === t)
         {
-
             l = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(o);
             n = l.FoodItemId;
             s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(n);

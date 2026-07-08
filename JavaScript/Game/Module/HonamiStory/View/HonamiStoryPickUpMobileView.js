@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryPickUpMobileView = void 0;
@@ -24,10 +23,8 @@ HonamiStoryItemTipsDetail_1 = require("./Backpack/Item/HonamiStoryItemTipsDetail
 HonamiStorySkillDescToggle_1 = require("./Backpack/Item/HonamiStorySkillDescToggle");
 class HonamiStoryPickUpMobileView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIm = void 0;
         this.CCd = void 0;
@@ -42,44 +39,36 @@ class HonamiStoryPickUpMobileView extends UiViewBase_1.UiViewBase
         this.C1m = void 0;
         this.D1c = () =>
         {
-
             this.C1m && this.C1m()
         };
         this.lyt = () =>
         {
-
             this.CloseMe()
         };
         this.IIm = () =>
         {
-
             this.EIm.OnClickedEquipToggle()
         };
         this.TIm = () =>
         {
-
             this.EIm.OnClickedBackpackToggle()
         };
         this.efm = (i, t) =>
         {
-
             this.tfm(i, t)
         };
         this.ifm = () =>
         {
-
             this.rfm()
         };
         this.jbe = (i, t, s, e) =>
         {
-
             this.rfm();
             this.jt_(i, t, s, e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIExtendToggle], [7, UE.UIExtendToggle], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.D1c], [6;
@@ -88,14 +77,12 @@ this.TIm]]
     }
     async OnBeforeStartAsync()
     {
-
         ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogic(this.dhm);
         this.dhm.SetInteractController(this.fCd);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(3));
         this.lqe.SetCloseCallBack(this.lyt);
         this.lqe.SetHelpCallBack(() =>
         {
-
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HonamiStoryDefine_1.HONAMI_HELP_BACKPACK)
         });
         var i = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId;
@@ -116,14 +103,12 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     OnStart()
     {
-
         this.GetItem(8).SetUIActive(!1);
         this.GetItem(9).SetUIActive(!1);
         this.rU1()
     }
     async pCd()
     {
-
         var i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(3);
         this.CCd = new HonamiStoryBackpackPanel_1.HonamiStoryBackpackPanel;
         this.CCd.OnEnterGridCb = this.efm;
@@ -136,7 +121,6 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     async bIm()
     {
-
         this.EIm = new HonamiStoryMobileEquipPanel_1.HonamiStoryMobileEquipPanel;
         this.EIm.ToggleA = this.GetExtendToggle(6);
         this.EIm.ToggleB = this.GetExtendToggle(7);
@@ -152,14 +136,12 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     async gCd()
     {
-
         this.mCd = new HonamiStoryDiscardBackpackPanel_1.HonamiStoryDiscardBackpackPanel;
         this.fCd.RegisterPanel(this.mCd);
         this.mCd.RegisterDragController(this.fCd), await this.mCd.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())
     }
     async rU1()
     {
-
         this._U1 = new HonamiStoryItemTipsBase_1.HonamiStoryItemTipsBase;
         this._U1.SetTipsState(0);
         this._U1.SetMaskAttach(this.GetButton(5));
@@ -170,34 +152,28 @@ this.P0m.CreateByResourceIdAsync("UiItem_TipHonamiStoryAttrChange"; this.GetItem
     }
     jt_(i, t, s, e)
     {
-
         var a;
         i && i.GetData() && (this.fCd.OnClickedItem(!0; i.GetData().GetIncId(), i); a = i.GetData(); this._U1?.Refresh(a, e; a.GetPosition(), i.OnHideCallback, t, s))
     }
     ShowTipsAttrChange(i, t)
     {
-
         this.Zmm.SetUiActive(!1);
         this.P0m.SetUiActive(!1), i && t.OperateData && 2 !== t.OperateData.GetItemType() && (i = i.GetData()) && (i = ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(i.GetIncId()); t = ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(t.OperateData.GetIncId()), i) && (this.P0m.SetUiActive(!0); this.P0m.Refresh(i, t, () =>
         {
-
             this.P0m.GetRootItem().SetUIParent(this.fCd.GetDragTipsRoot())
         }))
     }
     OnBeforeShow()
     {
-
         this.fCd.OnBeforeShow();
         this.p4m?.RefreshState()
     }
     rfm()
     {
-
         this.Zmm.SetUiActive(!1)
     }
     tfm(i, t)
     {
-
         var s = 4 === ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState();
         e = this._U1?.GetActive() ?? !1;
         a = HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView();

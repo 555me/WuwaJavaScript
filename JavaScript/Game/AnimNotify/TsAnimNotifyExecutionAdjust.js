@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -16,51 +15,41 @@ PROFILE_KEY = "FightCameraLogicComponent_CheckCollision_ExecutionAdjust";
 AIRWALL_PORFILENAME = "InvisibleWall";
 class TsAnimNotifyExecutionAdjust extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DetectionRadius = 100;
         this.CaughtId = ""
     }
     Constructor()
     {
-
         super.Constructor()
     }
     K2_Notify(e, t)
     {
-
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default)
         {
-
-            var i = e.CharacterActorComponent.Entity.GetComponent(57);
+            var i = e.CharacterActorComponent.Entity.GetComponent(58);
             if (i)
             {
-
                 i = i.PendingCaughtList.get(this.CaughtId);
                 if (i)
                 {
-
                     TsAnimNotifyExecutionAdjust.InitTrace();
                     var o = e.CharacterActorComponent?.ActorLocationProxy;
                     r = TsAnimNotifyExecutionAdjust.SphereTrace;
                     s = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(r, o), TraceElementCommon_1.TraceElementCommon.SetEndLocation(r, o); r.Radius = this.DetectionRadius, TraceElementCommon_1.TraceElementCommon.SphereTrace(r, PROFILE_KEY));
                     if (s)
                     {
-
                         let t = !1;
                         var n;
                         a = r.HitResult.ItemArray;
                         for (let e = 0; e < r.HitResult.GetHitCount(); e++)
                         {
-
                             var c = a.Get(e);
                             if (UE.KuroCollisionLibrary.GetCollisionProfileName(r.HitResult?.Components.Get(e), c)?.toString().includes(AIRWALL_PORFILENAME))
                             {
-
                                 t = !0;
                                 break
                             }
@@ -74,7 +63,6 @@ class TsAnimNotifyExecutionAdjust extends TsAnimNotifyBase_1.default
     }
     static InitTrace()
     {
-
         this.SphereTrace = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.SphereTrace.bIsSingle = !1;
         this.SphereTrace.bIgnoreSelf = !0;
@@ -85,7 +73,6 @@ class TsAnimNotifyExecutionAdjust extends TsAnimNotifyBase_1.default
     }
     GetNotifyName()
     {
-
         return "处决调整位置"
     }
 }

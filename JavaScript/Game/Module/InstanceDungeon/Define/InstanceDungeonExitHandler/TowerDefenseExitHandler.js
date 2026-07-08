@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseExitHandler = void 0;
@@ -10,15 +9,12 @@ TowerDefenceController_1 = require("../../../TowerDefence/TowerDefenceController
 InstanceDungeonExitHandlerBase_1 = require("./InstanceDungeonExitHandlerBase");
 class TowerDefenseExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonExitHandlerBase
 {
-
     Checker()
     {
-
         return TowerDefenceController_1.TowerDefenseController.CheckInInstanceDungeon()
     }
     HandleExit(e)
     {
-
         ControllerHolder_1.ControllerHolder.InstanceDungeonController.OpenNormalInstanceDungeonExitConfirmBox(207, e.ConfirmBack, e.CancelBack, e.IsButton)
     }
 }

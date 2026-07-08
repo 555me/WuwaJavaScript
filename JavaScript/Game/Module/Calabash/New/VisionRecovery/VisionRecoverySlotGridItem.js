@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionRecoverySlotGridItem = void 0;
 const VisionRecoverySlotItem_1 = require("./VisionRecoverySlotItem");
 class VisionRecoverySlotGridItem extends VisionRecoverySlotItem_1.VisionRecoverySlotItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -19,7 +16,6 @@ class VisionRecoverySlotGridItem extends VisionRecoverySlotItem_1.VisionRecovery
     }
     Refresh(e)
     {
-
         this.RefreshUi(e)
     }
     Clear()
@@ -30,7 +26,6 @@ class VisionRecoverySlotGridItem extends VisionRecoverySlotItem_1.VisionRecovery
     {}
     GetKey(e, t)
     {
-
         return this.GridIndex
     }
 }

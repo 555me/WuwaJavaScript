@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckTodTimePeriod = void 0;
@@ -14,10 +13,8 @@ NIGHT_HOUR_START = 18;
 NIGHT_HOUR_END = 6;
 class LevelConditionCheckTodTimePeriod extends LevelGeneralBase_1.LevelConditionBase
 {
-
     CheckNew(e, r)
     {
-
         if (!e) return !1;
         let i = 0;
         T = 0;

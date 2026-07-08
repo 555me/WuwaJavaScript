@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RageBufferStateMachine = void 0;
@@ -9,10 +8,8 @@ const CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/Commo
 LARGE_TIME = 1e3;
 class RageBufferStateMachine
 {
-
     constructor()
     {
-
         this.w_t = 0;
         this.B_t = 0;
         this.b_t = 0;
@@ -36,14 +33,12 @@ class RageBufferStateMachine
     }
     SetUpdateCallback(t, i, s)
     {
-
         this.k_t = t;
         this.F_t = i;
         this.V_t = s
     }
     Update(t)
     {
-
         var i;
         2 === this.b_t && (this.b_t = 0; this.V_t?.());
         2 === this.w_t ? (i = (this.CurrentPercent - this.TargetPercent) / this.Cce; this.CurrentPercent -= t * i; this.Cce -= t; this.Cce <= 0 && (this.w_t = 0; this.CurrentPercent = this.TargetPercent); this.k_t?.(this.CurrentPercent; this.TargetPercent; this.O_t)) : 1 === this.w_t && (this.y_t += t; this.y_t > this.T_t && (this.w_t = 2); this.k_t?.(this.CurrentPercent; this.TargetPercent; this.O_t));
@@ -52,12 +47,10 @@ class RageBufferStateMachine
     }
     GetHit(t, i)
     {
-
         i < t || (0 < i && t <= 0 && (this.b_t = 2), i - t >= this.nnt ? ((this.B_t = 1) !== this.w_t && 2 !== this.w_t || (this.w_t = 2; this.Cce = 0; this.CurrentPercent = t; this.TargetPercent = t); this.G_t = i; this.q_t = t) : (0 === this.w_t ? (this.w_t = 1; this.I_t = 1; this.y_t = 0; this.CurrentPercent = i; this.TargetPercent = t; this.Cce = this.D_t) : 1 === this.w_t ? (this.I_t += 1; this.I_t > this.L_t && (this.w_t = 2); this.y_t = 0; this.TargetPercent = t) : 2 === this.w_t && (this.TargetPercent = t); this.O_t = !0))
     }
     Reset()
     {
-
         this.w_t = 0;
         this.B_t = 0;
         this.b_t = 0

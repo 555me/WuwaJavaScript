@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LOAD_FINISHED_PROGRESS = exports.WORLD_DONE_END_PROGRESS = exports.CREATE_ENTITY_END_PROGRESS = exports.CHECK_STREAMING_END_PROGRESS = exports.CHECK_VOXEL_STREAMING_END_PROGRESS = exports.SETDATALAYER_AND_LOADSUBLEVEL_END_PROGRESS = exports.PRELOAD_END_PROGRESS = exports.OPENLEVEL_END_PROGRESS = exports.OPENLOADING_END_PROGRESS = exports.BASE_SPEED = exports.LOADED_SPEED_RATE = void 0;

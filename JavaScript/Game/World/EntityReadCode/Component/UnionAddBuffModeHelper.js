@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionAddBuffModeHelper = void 0;
@@ -11,13 +10,10 @@ FbFireBulletAddBuff_1 = require("./FbFireBulletAddBuff");
 FbImmediateAddBuff_1 = require("./FbImmediateAddBuff");
 class UnionAddBuffModeHelper
 {
-
     static GetUnionAddBuffModeObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionAddBuffMode.AdsorbAddBuff:
                 return new fb_component_1.AdsorbAddBuff;
             case fb_component_1.UnionAddBuffMode.FireBulletAddBuff:
@@ -30,10 +26,8 @@ class UnionAddBuffModeHelper
     }
     static ReadUnionAddBuffMode(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionAddBuffMode.AdsorbAddBuff:
                 return FbAdsorbAddBuff_1.FbAdsorbAddBuff.Create(t);
             case fb_component_1.UnionAddBuffMode.FireBulletAddBuff:

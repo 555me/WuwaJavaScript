@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityManager = void 0;
@@ -14,14 +13,17 @@ FloroRanchController_1 = require("../FloroBranch/FloroRanchController");
 FragmentMemoryActivityController_1 = require("../FragmentMemory/FragmentMemoryActivityController");
 HonamiStoryController_1 = require("../HonamiStory/HonamiStoryController");
 InfrastructureController_1 = require("../Infrastructure/InfrastructureController");
+KurotatoActivityController_1 = require("../Kurotato/KurotatoActivityController");
 ActivityPermanentRogueController_1 = require("../PermanentRogue/ActivityPermanentRogueController");
 PhantomArenaController_1 = require("../PhantomArena/PhantomArenaController");
 PhantomArenaGuideController_1 = require("../PhantomArena/PhantomArenaGuideController");
 RacingBetsController_1 = require("../RacingBets/RacingBetsController");
+SheriffController_1 = require("../Sheriff/SheriffController");
 SurvivorsActivityController_1 = require("../SurvivorsRogue/Activity/SurvivorsActivityController");
 TowerDefenceController_1 = require("../TowerDefence/TowerDefenceController");
 VillageInfrController_1 = require("../VillageInfr/VillageInfrController");
 WeeklyRogueController_1 = require("../WeeklyRogue/WeeklyRogueController");
+ActivityMotorGiftController_1 = require("././ActivityContent/MotorGift/ActivityMotorGiftController");
 ActivityLinkageController_1 = require("./ActivityContent/ActivityLinkPage/ActivityLinkageController");
 AdvanceNoticeController_1 = require("./ActivityContent/AdvanceNotice/AdvanceNoticeController");
 AnniversaryActivityController_1 = require("./ActivityContent/Anniversary/AnniversaryActivityController");
@@ -33,16 +35,17 @@ BeginnerCarnivalController_1 = require("./ActivityContent/BeginnerCarnival/Begin
 ActivityBlackCoastController_1 = require("./ActivityContent/BlackCoast/ActivityBlackCoastController");
 BossRushController_1 = require("./ActivityContent/BossRush/BossRushController");
 CiacconaActivityController_1 = require("./ActivityContent/Ciaccona/CiacconaActivityController");
-CyberPunkController_1 = require("./ActivityContent/CyberPunk/CyberPunkController");
 ActivityCollectionController_1 = require("./ActivityContent/Collection/ActivityCollectionController");
 CommonH5Controller_1 = require("./ActivityContent/CommonH5/CommonH5Controller");
 CoopActivityController_1 = require("./ActivityContent/Coop/CoopActivityController");
 ActivityCorniceMeetingController_1 = require("./ActivityContent/CorniceMeeting/ActivityCorniceMeetingController");
 CumulativeShopController_1 = require("./ActivityContent/CumulativeShop/CumulativeShopController");
+CyberPunkController_1 = require("./ActivityContent/CyberPunk/CyberPunkController");
 ActivityDailyAdventureController_1 = require("./ActivityContent/DailyAdventure/ActivityDailyAdventureController");
 DangoAbyssActivityController_1 = require("./ActivityContent/DangoAbyss/DangoAbyssActivityController");
 ActivityDangoMonopolyController_1 = require("./ActivityContent/DangoMonopoly/ActivityDangoMonopolyController");
 ActivityDirectTrainController_1 = require("./ActivityContent/DirectTrain/ActivityDirectTrainController");
+DirectTrainActivityController_1 = require("./ActivityContent/DirectTrain/MainActivity/DirectTrainActivityController");
 ActivityDoubleRewardController_1 = require("./ActivityContent/DoubleReward/ActivityDoubleRewardController");
 DropCatchActivityController_1 = require("./ActivityContent/DropCatch/DropCatchActivityController");
 ActivityEncircleController_1 = require("./ActivityContent/Encircle/ActivityEncircleController");
@@ -73,12 +76,17 @@ ActivityMowingController_1 = require("./ActivityContent/Mowing/ActivityMowingCon
 ActivityMowingRiskController_1 = require("./ActivityContent/MowingRisk/Controller/ActivityMowingRiskController");
 MowingTowerController_1 = require("./ActivityContent/MowingTower/MowingTowerController");
 MultiMotorController_1 = require("./ActivityContent/MultiMotor/MultiMotorController");
+ActivityNewbieCourseV2Controller_1 = require("./ActivityContent/NewbieCourseV2/ActivityNewbieCourseV2Controller");
+NewbieMainController_1 = require("./ActivityContent/NewbieMain/NewbieMainController");
+ActivityNewcomerJourneyController_1 = require("./ActivityContent/NewcomerJourney/ActivityNewcomerJourneyController");
 ActivityNewPlayerSupportController_1 = require("./ActivityContent/NewPlayerSupport/ActivityNewPlayerSupportController");
+ActivityNewPlayerSupportActivityV2Controller_1 = require("./ActivityContent/NewPlayerSupportActivityV2/ActivityNewPlayerSupportActivityV2Controller");
 ActivityNoviceJourneyController_1 = require("./ActivityContent/NoviceJourney/ActivityNoviceJourneyController");
 ActivityPhantomCollectController_1 = require("./ActivityContent/PhantomCollect/ActivityPhantomCollectController");
 PinballController_1 = require("./ActivityContent/Pinball/PinballController");
 ActivityPreWarmController_1 = require("./ActivityContent/PreWarm/ActivityPreWarmController");
 ActivityPrizeDrawingController_1 = require("./ActivityContent/PrizeDrawing/ActivityPrizeDrawingController");
+ActivityRealmBetweenController_1 = require("./ActivityContent/RealmBetween/ActivityRealmBetweenController");
 ActivityRegressController_1 = require("./ActivityContent/Regress/ActivityRegressController");
 RhythmShipController_1 = require("./ActivityContent/RhythmShip/RhythmShipController");
 ActivityRoadBookController_1 = require("./ActivityContent/RoadBook/ActivityRoadBookController");
@@ -110,16 +118,13 @@ WuWuLogisticsActivityController_1 = require("./ActivityContent/WuWuLogistics/WuW
 ActivityControllerHolder_1 = require("./ActivityControllerHolder");
 class ActivityManager
 {
-
     constructor()
     {}
     static Init()
     {
-
         this.G4e();
         for (const o in Protocol_1.Aki.Protocol.uks)
         {
-
             var t = Number(o);
             isNaN(t) || (t = this.N4e.get(t)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 27, "没有注册活动类型", ["type", t])
         }
@@ -127,11 +132,11 @@ class ActivityManager
     }
     static G4e()
     {
-
         this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_Parkour, new ActivityRunController_1.ActivityRunController);
         this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_GatherActivity, new ActivityCollectionController_1.ActivityCollectionController);
         this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_Sign, new ActivitySevenDaySignController_1.ActivitySevenDaySignController);
         this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewBieCourse, new ActivityNoviceJourneyController_1.ActivityNoviceJourneyController);
+        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2, new ActivityNewbieCourseV2Controller_1.ActivityNewbieCourseV2Controller);
         this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PureUIActivity, new ActivityUniversalController_1.ActivityUniversalController);
         this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_TowerGuide, new ActivityTowerGuideController_1.ActivityTowerGuideController);
         this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_WorldNewJourney, new ActivityBeginnerBookController_1.ActivityBeginnerBookController);
@@ -175,12 +180,12 @@ class ActivityManager
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PreHeatTaskActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.ActivityPreWarmController = t, new CoopActivityController_1.CoopActivityController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_CoopActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.CoopActivityController = t, new AdvanceNoticeController_1.AdvanceNoticeController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_AdvanceNoticeActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.AdvanceNoticeController = t, new ActivityMotorLinkageController_1.ActivityMotorLinkageController);
-        t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorcycleIpLink, t); ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController = t; this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecord, o); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_DropCatchActivity, new DropCatchActivityController_1.DropCatchActivityController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_RoadBookActivity, new ActivityRoadBookController_1.ActivityRoadBookController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecordGuide, new PhantomArenaGuideController_1.PhantomArenaGuideController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_TetrisActivity, new ActivityTetrisController_1.ActivityTetrisController), new CyberPunkController_1.CyberPunkController);
+        t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorcycleIpLink, t); ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController = t; this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecord, o); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_DropCatchActivity, new DropCatchActivityController_1.DropCatchActivityController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_RoadBookActivity, new ActivityRoadBookController_1.ActivityRoadBookController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_RealmBetween, new ActivityRealmBetweenController_1.ActivityRealmBetweenController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecordGuide, new PhantomArenaGuideController_1.PhantomArenaGuideController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_TetrisActivity, new ActivityTetrisController_1.ActivityTetrisController), new CyberPunkController_1.CyberPunkController);
         o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_EdgeRunnerActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController = t; ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController = new WheelTowerController_1.WheelTowerController; this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewTowerClimbing, ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController), new MotorParkourController_1.MotorParkourController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorParkourActivity, o); ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController = o, new CommonH5Controller_1.CommonH5Controller);
         o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_H5View, t); ActivityControllerHolder_1.ActivityControllerHolder.CommonH5Controller = t, new SpringManorController_1.SpringManorController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_SpringFestivalActivity, o); ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController = o, new ActivityNewPlayerSupportController_1.ActivityNewPlayerSupportController);
-        o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController = t, new MotorFightController_1.MotorFightController);
+        o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController = t; this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2, new ActivityNewPlayerSupportActivityV2Controller_1.ActivityNewPlayerSupportActivityV2Controller), new MotorFightController_1.MotorFightController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorFight, o); ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController = o, new TotalTopUpController_1.TotalTopUpController);
         o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_TotalTopUp, t); ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController = t, new MotorDecalLinkController_1.MotorDecalLinkController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorDecalActivity, o); ActivityControllerHolder_1.ActivityControllerHolder.MotorDecalLinkController = o, new ActivityFlagChallengeController_1.ActivityFlagChallengeController);
@@ -190,32 +195,31 @@ class ActivityManager
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_Rhythm, o); ActivityControllerHolder_1.ActivityControllerHolder.RhythmShipController = o, new BossPilingController_1.BossPilingController);
         o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_BossPiling, t); ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController = t, new GolemHackingController_1.GolemHackingController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_GolemCrackActivity, o); ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController = o, new WuWuLogisticsActivityController_1.WuWuLogisticsActivityController);
-        o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_WuWuWeekSign, t); ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController = t, new RoleGiftController_1.RoleGiftController);
+        o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_WuWuWeekSign, t); ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController = t; this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_ThroughTrainSummary, new DirectTrainActivityController_1.DirectTrainActivityController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PurePreviewActivity, new ActivityMotorGiftController_1.ActivityMotorGiftController), new RoleGiftController_1.RoleGiftController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_RoleGiftActivity, o); ActivityControllerHolder_1.ActivityControllerHolder.RoleGiftController = o, new PinballController_1.PinballController);
         o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PinballActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.PinballController = t, new MultiMotorController_1.MultiMotorController);
-        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorParkour, o);
-        ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController = o
+        t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorParkour, o); ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController = o, new KurotatoActivityController_1.KurotatoActivityController);
+        o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_Kurotato, t); ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController = t, new SheriffController_1.SheriffController);
+        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_SheriffActivity, o);
+        ActivityControllerHolder_1.ActivityControllerHolder.SheriffController = o;
+        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewbieAdventureV2, new ActivityNewcomerJourneyController_1.ActivityNewcomerJourneyController);
+        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewbieMain, new NewbieMainController_1.NewbieMainController)
     }
     static O4e()
     {
-
         this.N4e.forEach((t, o) =>
         {
-
             t.Init()
         })
     }
     static GetActivityController(t)
     {
-
         return this.N4e.get(t)
     }
     static Clear()
     {
-
         this.N4e.forEach((t, o) =>
         {
-
             t.Clear()
         });
         this.N4e.clear(), ActivityControllerHolder_1.ActivityControllerHolder.Clear()

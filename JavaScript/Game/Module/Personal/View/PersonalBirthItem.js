@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalBirthItem = void 0;
@@ -12,10 +11,8 @@ MIN_ALPHA = .5;
 MAX_ALPHA = 1;
 class PersonalBirthItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionItemAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Dates = void 0;
         this.kG = new UE.Vector(0);
@@ -24,28 +21,23 @@ class PersonalBirthItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionI
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     OnBeforeDestroy()
     {
-
         this.wst = void 0
     }
     RefreshItem()
     {
-
         this.wst = this.Dates[this.GetShowItemIndex()];
         this.GetText(0).SetText(String(this.wst))
     }
     SetData(t)
     {
-
         this.Dates = t
     }
     OnMoveItem(t)
     {
-
         var i = this.GetAttachItem().ExhibitionView.ItemActor.GetHeight();
         e = this.GetRootItem();
         e = Math.abs(e.GetAnchorOffsetY()) / (i / 2);
@@ -58,12 +50,10 @@ class PersonalBirthItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionI
     }
     BindOnSelected(t)
     {
-
         this.q6e = t
     }
     OnSelect()
     {
-
         this.q6e && this.q6e(this.wst)
     }
 }

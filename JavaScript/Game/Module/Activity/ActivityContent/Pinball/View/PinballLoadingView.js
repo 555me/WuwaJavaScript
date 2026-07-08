@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballLoadingView = void 0;
@@ -14,27 +13,22 @@ LoadingViewBase_1 = require("../../../../Loading/View/LoadingViewBase");
 LoopAutoScrollView_1 = require("../../../../Util/ScrollView/LoopAutoScrollView");
 class PinballLoadingView extends LoadingViewBase_1.LoadingViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OjC = void 0;
         this.V2e = () => new PinballLoadingTexView
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISliderComponent], [1, UE.UIText], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UITexture], [4, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
-        this.WBp(), await this.FjC()
+        this.jOp(), await this.FjC()
     }
     async FjC()
     {
-
         var e = this.GetScrollViewWithScrollbar(2);
         i = e.GetViewport().GetUIItem();
         o = this.GetTexture(3);
@@ -49,17 +43,14 @@ class PinballLoadingView extends LoadingViewBase_1.LoadingViewBase
     }
     UpdateProgressRate(e)
     {
-
         this.GetSlider(0)?.SetValue(e)
     }
     UpdateProgressValue(e)
     {
-
         this.SetTextProgressValue(1, e, "%")
     }
-    WBp()
+    jOp()
     {
-
         var e = CommonParamById_1.configCommonParamById.GetStringArrayConfig("PinballLoadingDecorationTex");
         i = [];
         if (e)
@@ -69,7 +60,6 @@ class PinballLoadingView extends LoadingViewBase_1.LoadingViewBase
     }
     OnBeforeDestroy()
     {
-
         this.OjC?.StopAutoScroll();
         this.OjC = void 0
     }
@@ -77,15 +67,12 @@ class PinballLoadingView extends LoadingViewBase_1.LoadingViewBase
 exports.PinballLoadingView = PinballLoadingView;
 class PinballLoadingTexView extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture]]
     }
     Refresh(e)
     {
-
         this.TrySetTextureByPath(e; this.GetTexture(0), "PinballLoadingView")
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapTravelMainView = void 0;
@@ -33,10 +32,8 @@ closeTweenGroupDefine = [1, -1, 0, -1];
 SPINE_LAYER_WIDTH = 2520;
 class MapTravelMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Otl = void 0;
         this.xVl = void 0;
@@ -57,49 +54,40 @@ class MapTravelMainView extends UiViewBase_1.UiViewBase
         this.BgLocation = void 0;
         this.kVl = () =>
         {
-
             0 === this.BVl ? this.CloseMe() : this.GVl()
         };
         this.$An = t =>
         {
-
             "LevelChange" === t && this._Vl(this.qVl)
         };
         this.OVl = () =>
         {
-
             this.qVl = this.qVl - 1;
             this.UiViewSequence.PlaySequence("SwitchLeft", !0)
         };
         this.FVl = () =>
         {
-
             this.qVl = this.qVl + 1;
             this.UiViewSequence.PlaySequence("SwitchRight", !0)
         };
         this.NVl = () =>
         {
-
             ActivityMapTravelController_1.ActivityMapTravelController.RequestMapTravelLevelUp(t =>
             {
-
                 this.Cjl = t
             })
         };
         this.dvt = t =>
         {
-
             0 === this.BVl && ("CommonRewardView" === t && (0 < this.gjl ? this.fjl() : this.VVl()), "RoleLevelUpSuccessAttributeView" === t) && this.VVl()
         };
         this.OnOpenSubView = t =>
         {
-
             this.jVl(t)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIMultiTemplateLayout], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UITexture], [20, UE.UIItem], [21, UE.UIItem], [22, UE.SpineSkeletonAnimationComponent], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.OVl], [5;
@@ -107,19 +95,16 @@ this.FVl]]
     }
     async OnBeforeStartAsync()
     {
-
         var t;
         this.ActivityBaseData = this.OpenParam;
         this.ActivityBaseData && (t = []; this.Otl = new PopupCaptionItem_1.PopupCaptionItem, t.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.Otl.SetCloseCallBack(this.kVl); this.xVl = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(0)); this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, t.push(this.wVl.CreateByActorAsync(this.GetItem(13).GetOwner())); this.PVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionActivate, t.push(this.PVl.CreateByActorAsync(this.GetItem(12).GetOwner())); this.UVl = new ActivityButtonItem_1.ActivityButtonItem, t.push(this.UVl.CreateByActorAsync(this.GetItem(11).GetOwner())); this.UVl.SetFunction(this.NVl), t.push(this.HVl()); this.RVl = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(7), () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid), await Promise.all(t))
     }
     async HVl()
     {
-
         var t, i;
         e = [];
         for ([t, i] of [[1, 14], [2, 15], [3, 16], [4, 17]])
         {
-
             var s = new MapTravelSubViewButton_1.MapTravelSubViewButton(t);
             e.push(s.CreateThenShowByActorAsync(this.GetItem(i).GetOwner()));
             this.DVl.set(t, s);
@@ -129,7 +114,6 @@ this.FVl]]
     }
     OnStart()
     {
-
         this.UVl.SetRedDotVisible(!0);
         this.qVl = this.ActivityBaseData.TravelLevel;
         var t = this.ActivityBaseData.GetActivityConfig();
@@ -143,34 +127,28 @@ this.FVl]]
     }
     OnBeforeShow()
     {
-
         this.D5e()
     }
     OnBeforeDestroy()
     {
-
         this.Y5l = void 0;
         this.BgLocation = void 0
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.dvt)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.dvt)
     }
     D5e()
     {
-
         this._Vl(this.qVl);
         this.WVl()
     }
     _Vl(t)
     {
-
         var i = t < this.ActivityBaseData.TravelLevel;
         e = (t < this.ActivityBaseData.TravelLevel ? this.QVl(t) : t === this.ActivityBaseData.TravelLevel ? this.KVl(t) : this.$Vl(t); this.ActivityBaseData.TravelLevelData.get(t));
         e = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetLevelExpConfig(e.Id);
@@ -178,9 +156,7 @@ this.FVl]]
         h = [];
         for (const a of 0 < e.RewardDropId ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.RewardDropId) : [])
         {
-
             var r = {
-
                 Item: a,
                 HasClaimed: i
             };
@@ -194,13 +170,11 @@ this.FVl]]
     }
     XVl(t, i)
     {
-
         this.z5l(t / i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "MapTravelExpYellow_Text", t, i);
         this.GetText(3).SetUIActive(!0)
     }
     z5l(t)
     {
-
         var t = MathUtils_1.MathUtils.Clamp(t, 0, 1);
         i = (this.GetTexture(2).SetFillAmount(t), 360 * (1 - t));
         this.Y5l.Yaw = i;
@@ -210,7 +184,6 @@ this.FVl]]
     }
     QVl(t)
     {
-
         var t = this.ActivityBaseData.TravelLevelData.get(t);
         i = t.TargetExp;
         t = t.TargetExp;
@@ -222,7 +195,6 @@ this.FVl]]
     }
     KVl(t)
     {
-
         var t = this.ActivityBaseData.MaxTravelLevel === t;
         i = !t && this.ActivityBaseData.CanTravelLevelUp();
         e = this.ActivityBaseData.GetCurrentExp();
@@ -235,7 +207,6 @@ this.FVl]]
     }
     $Vl(t)
     {
-
         var i = this.ActivityBaseData.TravelLevelData.get(t);
         t = this.ActivityBaseData.MaxTravelLevel === t;
         i = t ? i.AccumulateExp : i.TargetExp;
@@ -247,36 +218,29 @@ this.FVl]]
     }
     VVl()
     {
-
         this.Cjl && (this.UiViewSequence.PlaySequence("LevelUp", !1); this.qVl = this.qVl + 1; this._Vl(this.qVl); this.WVl())
     }
     fjl()
     {
-
         var i = CommonParamById_1.configCommonParamById.GetIntConfig("FlyStrengthItemId");
         i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(i);
         if (i && i.Parameters)
         {
-
             let t = 0;
             for (var [, e] of i.Parameters)
             {
-
                 t = e;
                 break
             }
             if (0 !== t)
             {
-
                 i = PropRewardConfById_1.configPropRewardConfById.GetConfig(t);
                 if (i)
                 {
-
                     let t = 0;
                     for (const s of i.Props)
                         if (10 === s.Id)
                         {
-
                             t = s.Value;
                             break
                         } 0 !== t && (t *= this.gjl, ActivityMapTravelController_1.ActivityMapTravelController.OpenSoarStrengthView(t))
@@ -286,12 +250,10 @@ this.FVl]]
     }
     WVl()
     {
-
         var t, i;
         e = this.ActivityBaseData.GetActivityConfig();
         for ([t, i] of this.DVl.entries())
         {
-
             var [s, h] = this.ActivityBaseData.GetTypeProgress(t);
             r = Math.ceil(s / h * 100);
             r = (i.SetProgressText(r + "%"); i.SetProgressTextChangeColor(s !== h); i.SetNameTextId(e.TabName.get(t)); this.ActivityBaseData.GetTypeRedDotState(t));
@@ -302,20 +264,16 @@ this.FVl]]
     }
     async YVl(t)
     {
-
         var i = this.SubViewProxyMap.get(t);
         if (!i)
         {
-
             var e = this.GetItem(18);
             switch (t)
             {
-
                 case 1:
                     var s = new MapTravelSubViewTravelTask_1.MapTravelSubViewTravelTask(this.ActivityBaseData);
                     s = (await s.CreateByResourceIdAsync("UiItem_TravelMapTask", e),
                     {
-
                         Type: t,
                         SpineSkinName: "Green",
                         UiProxy: s
@@ -325,7 +283,6 @@ this.FVl]]
                     s = new MapTravelSubViewPhantomQuest_1.MapTravelSubViewQuest(this.ActivityBaseData);
                     s = (await s.CreateByResourceIdAsync("UiItem_TravelMapPhantomTask", e),
                     {
-
                         Type: t,
                         SpineSkinName: "Blue",
                         UiProxy: s
@@ -335,7 +292,6 @@ this.FVl]]
                     s = new MapTravelSubViewPhantomCollect_1.MapTravelSubViewPhantomCollect(this.ActivityBaseData);
                     s = (await s.CreateByResourceIdAsync("UiItem_TravelMapPhantomCollect", e),
                     {
-
                         Type: t,
                         SpineSkinName: "Grey",
                         UiProxy: s
@@ -345,7 +301,6 @@ this.FVl]]
                     s = new MapTravelSubViewSoarChallenge_1.MapTravelSubViewSoarChallenge(this.ActivityBaseData);
                     s = (await s.CreateByResourceIdAsync("UiItem_TravelMapSoarChallenge", e),
                     {
-
                         Type: t,
                         SpineSkinName: "Orange",
                         UiProxy: s
@@ -357,19 +312,16 @@ this.FVl]]
     }
     async jVl(t)
     {
-
         this.BVl = t;
         const i = await this.YVl(t);
         if (i)
         {
-
             const e = this.ActivityBaseData.GetActivityConfig();
             this.SetTextureShowUntilLoaded(e.TabIcon.get(t); this.GetTexture(19));
             this.G1a(t, !0);
             this.GetSpine(22).SetSkin(i.SpineSkinName);
             this.GetSpine(22).SetAnimation(0, "AniOpen", !1).AnimationComplete.Add(() =>
             {
-
                 this.Otl.SetTitleByTextIdAndArgNew(e.TabName.get(t));
                 this.xVl.PlayLevelSequenceByName("Start", !1), i.UiProxy.SetActive(!0), i.UiProxy.PlayStartSequence()
             });
@@ -379,16 +331,13 @@ this.FVl]]
     }
     async GVl()
     {
-
         var t = this.BVl;
         const i = await this.YVl(t);
         i && (i.UiProxy.NeedDestroySelf && this.SubViewProxyMap.delete(t); this.D5e(), i.UiProxy.PlayCloseSequence().finally(() =>
         {
-
             i.UiProxy.SetActive(!1)
         }); this.G1a(t, !1); this.GetSpine(22).SetSkin(i.SpineSkinName); this.GetSpine(22).SetAnimation(0, "AniClose", !1).AnimationComplete.Add(() =>
         {
-
             var t = this.ActivityBaseData.GetActivityConfig();
             this.Otl.SetTitleByTextIdAndArgNew(t.TabName.get(0));
             this.xVl.PlayLevelSequenceByName("Start", !1), i.UiProxy.NeedDestroySelf && i.UiProxy.Destroy()
@@ -396,17 +345,14 @@ this.FVl]]
     }
     G1a(i, e)
     {
-
         var s = (e ? this.GetItem(20) : this.GetItem(21)).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
         h = s.Num();
         r = e ? openTweenGroupDefine : closeTweenGroupDefine;
         for (let t = 0; t < h; t++)
         {
-
             var a = s.Get(t);
             switch (r[t])
             {
-
                 case 1:
                     var n = a.GetPlayTween();
                     o = this.DVl.get(i).GetIconItem().K2_GetComponentLocation();
@@ -421,7 +367,6 @@ this.FVl]]
     }
     LWl(t, i, e)
     {
-
         e ? t.from = i : t.to = i
     }
 }

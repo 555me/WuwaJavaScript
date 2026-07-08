@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaToolLogic = void 0;
@@ -11,18 +10,14 @@ PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 PhantomArenaCardLogic_1 = require("./PhantomArenaCardLogic");
 class PhantomArenaToolLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLogic
 {
-
     CheckFunctionalSettingCondition(t)
     {
-
         return [!1, "PhantomBattle_1180"]
     }
     CheckMonsterSettingCondition(t)
     {
-
         if (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX)
         {
-
             if (t) return [!1, ""];
             if (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleCostPoint) - this.Card.Data.UseCost < 0) return [!1, "PhantomBattle_1051"]
         }
@@ -30,23 +25,19 @@ class PhantomArenaToolLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLogi
     }
     OnCheckRecycleSettingConditionFromHead()
     {
-
         return [!0, ""]
     }
     OnCheckRecycleSettingConditionFromFunctional()
     {
-
         return [!0, ""]
     }
     OnBeforeStart()
     {
-
         var t = this.Card.GetComponent(12);
         t && (t.SkillBtnClick = this.SkillBtnClick)
     }
     GetComponentsDataList()
     {
-
         var t = [];
         return this.Card.Data.HasClickActiveSkill && t.push([12, "UiItem_ActiveSkill";
 this.Card.GetPhantomArenaCardSpineRootItem()]);
@@ -55,17 +46,14 @@ this.Card.GetPhantomArenaCardSpineRootItem()]), t
     }
     OnRefresh()
     {
-
         var t = this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX;
         e = {
-
             SkillCd: this.Card.Data.SkillCd,
             InSelect: !1,
             InFight: t
         };
         e = (this.Card.GetComponent(12)?.Refresh(e),
         {
-
             EffectCount: this.Card.Data.CurEffectCount,
             EffectCountMax: this.Card.Data.MaxEffectCount,
             InFight: t
@@ -74,9 +62,7 @@ this.Card.GetPhantomArenaCardSpineRootItem()]), t
     }
     OnSetSelectedState(t)
     {
-
         t = {
-
             SkillCd: this.Card.Data.SkillCd,
             InSelect: t && !this.Card.Data.IsNpcCard,
             InFight: this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX
@@ -85,9 +71,7 @@ this.Card.GetPhantomArenaCardSpineRootItem()]), t
     }
     async OnRefreshEffect(t)
     {
-
         t = {
-
             EffectCount: t,
             EffectCountMax: this.Card.Data.MaxEffectCount,
             InFight: !0

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NotObtainedRoleDevWeaponViewItemData = void 0;
@@ -11,10 +10,8 @@ RoleDevWeaponRecommendItemDataFactory_1 = require("./RoleDevWeaponRecommendItemD
 RoleDevWeaponViewItemDataBase_1 = require("./RoleDevWeaponViewItemDataBase");
 class NotObtainedRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase_1.RoleDevWeaponViewItemDataBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tSd = void 0;
         this.iSd = void 0;
@@ -22,40 +19,33 @@ class NotObtainedRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase
     }
     InitByRoleType(e)
     {
-
         this.pie(e);
         this.lSd(e);
         this.RoleDevViewModelInternal?.CheckRoleIdIsCreated(e) || this.RoleDevViewModelInternal?.SetRoleWeaponTabType(e, 1)
     }
     pie(e)
     {
-
         ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e) && (this.jPd = !0)
     }
     lSd(e)
     {
-
         this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e);
         this.iSd = RoleDevWeaponRecommendItemDataFactory_1.RoleDevWeaponRecommendItemDataFactory.Create(e)
     }
     GetIsRoleObtained()
     {
-
         return !1
     }
     GetDevItemData()
     {
-
         return this.tSd
     }
     GetRecommendItemData()
     {
-
         return this.iSd
     }
     GetIsWeaponHighQuality()
     {
-
         return this.jPd
     }
 }

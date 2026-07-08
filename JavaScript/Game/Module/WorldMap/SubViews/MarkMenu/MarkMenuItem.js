@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MarkMenuItem = void 0;
@@ -14,10 +13,8 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 EnrichmentAreaItem_1 = require("../../../Map/Marks/MarkItem/EnrichmentAreaItem");
 class MarkMenuItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QWi = void 0;
         this.LevelSequencePlayer = void 0;
@@ -25,14 +22,12 @@ class MarkMenuItem extends UiPanelBase_1.UiPanelBase
     }
     async Init(e, t)
     {
-
         e.SetUIActive(!0), await this.CreateThenShowByActorAsync(e.GetOwner());
         this.QWi = t;
         this.MAi()
     }
     OnStart()
     {
-
         var e = this.GetExtendToggle(0).GetOwner().GetUIItem();
         this.Kp1 = new UiTextAdapterProxy_1.UiTextAdapterProxy(this.GetText(2));
         this.Kp1.Init();
@@ -40,22 +35,18 @@ class MarkMenuItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-
         this.PlayAppearSequence()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIText], [3, UE.UISprite], [4, UE.UISprite]]
     }
     SetOnClick(e)
     {
-
         this.GetExtendToggle(0).OnStateChange.Add(e)
     }
     MAi()
     {
-
         this.SetSpriteByPath(this.QWi.IconPath; this.GetSprite(1), !1);
         this.QWi instanceof EnrichmentAreaItem_1.EnrichmentAreaItem ? (e = this.QWi.MarkConfig.MarkTitle; t = ConfigManager_1.ConfigManager.MapConfig.GetLocalText(this.QWi.GetEnrichmentItemNameId()); this.Kp1.SetLocalText(e, t)) : this.Kp1.SetText(this.QWi.GetTitleText());
         var e = this.QWi.MarkItemEntity.ViewLifeCircle;
@@ -65,12 +56,10 @@ class MarkMenuItem extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeHideAsync()
     {
-
         return this.PlayDisappearSequence()
     }
     OnBeforeDestroy()
     {
-
         this.Kp1.Clear();
         this.GetExtendToggle(0).OnStateChange.Clear();
         this.LevelSequencePlayer && this.LevelSequencePlayer.Clear();
@@ -78,17 +67,14 @@ class MarkMenuItem extends UiPanelBase_1.UiPanelBase
     }
     async PlayReleaseSequence()
     {
-
         await this.LevelSequencePlayer.PlaySequenceAsync("Select", new CustomPromise_1.CustomPromise, !0)
     }
     PlayAppearSequence()
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
     }
     async PlayDisappearSequence()
     {
-
         await this.LevelSequencePlayer.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
 }

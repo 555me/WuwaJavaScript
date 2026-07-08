@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandBookQuestView = void 0;
@@ -25,10 +24,8 @@ HandBookController_1 = require("./HandBookController");
 HandBookQuestItem_1 = require("./HandBookQuestItem");
 class HandBookQuestView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RoleRootUiCameraHandleData = void 0;
         this.GenericScroll = void 0;
@@ -41,18 +38,15 @@ class HandBookQuestView extends UiViewBase_1.UiViewBase
         this.ZZt = void 0;
         this.Refresh = () =>
         {
-
             this.RefreshLoopScrollView();
             this.RefreshCollectText()
         };
         this.R6e = (e, t) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.pqe = e =>
         {
-
             this.L6e = Time_1.Time.Now;
             this.I6e = e;
             this.Refresh();
@@ -60,38 +54,31 @@ class HandBookQuestView extends UiViewBase_1.UiViewBase
         };
         this.yqe = e =>
         {
-
             e = this.yvt[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.Name))
         };
         this.CanToggleChange = () => !!Info_1.Info.IsInGamepad() || !this.L6e || Time_1.Time.Now - this.L6e >= this.ZZt;
         this.KPn = () =>
         {
-
             var e = new HandBookQuestItem_1.HandBookQuestItem;
             return this.WPn.push(e), e
         };
         this.aei = (e, t) => e.Id - t.Id;
         this.lyt = () =>
         {
-
             this.CloseMe()
         };
         this.OnHandBookRead = (e, t) =>
         {
-
             if (e === this.yvt[this.I6e].Type)
             {
-
                 var i = this.WPn.length;
                 for (let e = 0; e < i; e++)
                 {
-
                     var o = this.WPn[e].GetChildItemList();
                     n = o.length;
                     for (let e = 0; e < n; e++)
                     {
-
                         var s = o[e];
                         if (s.GetData()?.ConfigId === t) return void s.SetNewState(!1)
                     }
@@ -100,46 +87,38 @@ class HandBookQuestView extends UiViewBase_1.UiViewBase
         };
         this.OnPhotoSelect = e =>
         {
-
             for (const t of this.WPn)
                 for (const i of t.GetChildItemList()) i.GetTog().SetToggleStateForce(0, !1, !0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.QPn(), await this.InitCommonTabTitle()
     }
     OnStart()
     {
-
         this.Ivt?.SetHelpButtonShowState(!1);
         this.Refresh();
         this.AddEvent()
     }
     AddEvent()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotoSelect; this.OnPhotoSelect)
     }
     RemoveEvent()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotoSelect; this.OnPhotoSelect)
     }
     OnBeforeShow()
     {
-
         let e = !0;
         for (const i of this.WPn)
             for (const o of i.GetChildItemList())
             {
-
                 var t = o.GetTog();
                 e && o.GetIsUnlock() ? (t.SetToggleStateForce(1, !1, !0); e = !1) : t.SetToggleStateForce(0, !1, !0)
             }
@@ -147,7 +126,6 @@ class HandBookQuestView extends UiViewBase_1.UiViewBase
     }
     async InitCommonTabTitle()
     {
-
         this.ZZt = CommonParamById_1.configCommonParamById.GetIntConfig("panel_interval_time");
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe);
         e = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e; this.lyt); this.Ivt.SetCanChange(this.CanToggleChange); this.yvt.length);
@@ -156,22 +134,18 @@ class HandBookQuestView extends UiViewBase_1.UiViewBase
     }
     RefreshLoopScrollView()
     {
-
         this.s8e || (this.s8e = ConfigManager_1.ConfigManager.HandBookConfig.GetPlotTypeConfigList());
         var t = [];
         e = this.yvt[this.I6e].Type;
         for (const s of this.s8e)
             if (s.Type === e)
             {
-
                 var i = ConfigManager_1.ConfigManager.HandBookConfig.GetPlotHandBookConfigByType(s.Id);
                 if (i)
                 {
-
                     let e = !0;
                     for (const r of i)
                     {
-
                         var o = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(s.Type, r.Id);
                         e = void 0 === o && e
                     }
@@ -181,20 +155,17 @@ class HandBookQuestView extends UiViewBase_1.UiViewBase
         var n = this.GetScrollViewWithScrollbar(1);
         this.GenericScroll || (this.GenericScroll = new GenericScrollViewNew_1.GenericScrollViewNew(n; this.KPn; this.GetItem(3).GetOwner())), t.length <= 0 ? (this.GenericScroll.SetActive(!1); this.GetItem(4)?.SetUIActive(!0)) : (this.GenericScroll.SetActive(!0); this.GetItem(4)?.SetUIActive(!1); this.GenericScroll.RefreshByData(t, () =>
         {
-
             var e = this.GenericScroll?.GetItemByIndex(0);
             e && this.GenericScroll?.ScrollTo(e)
         }))
     }
     RefreshCollectText()
     {
-
         var e = HandBookController_1.HandBookController.GetCollectProgress(7);
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "RoleExp", e[0], e[1])
     }
     OnBeforeDestroy()
     {
-
         this.RoleRootUiCameraHandleData = void 0;
         this.GenericScroll = void 0;
         this.s8e = [];
@@ -203,7 +174,6 @@ class HandBookQuestView extends UiViewBase_1.UiViewBase
     }
     QPn()
     {
-
         this.yvt = ConfigManager_1.ConfigManager.HandBookConfig.GetQuestTabList()
     }
 }

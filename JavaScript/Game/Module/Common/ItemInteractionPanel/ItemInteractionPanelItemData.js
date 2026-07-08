@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemInteractionPanelItemData = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class ItemInteractionPanelItemData
 {
-
     constructor(t, e)
     {
-
         this.ItemConfigId = 0;
         this.HPt = 0;
         this.hPt = 0;
@@ -27,27 +24,22 @@ class ItemInteractionPanelItemData
     }
     SetCurrentCount(t)
     {
-
         this.HPt = t
     }
     GetCurrentCount()
     {
-
         return this.HPt
     }
     GetItemCount()
     {
-
         return this.hPt
     }
     IsEnable()
     {
-
         return this.hPt >= this.NeedCount
     }
     GetQualityId()
     {
-
         return this.jPt
     }
 }

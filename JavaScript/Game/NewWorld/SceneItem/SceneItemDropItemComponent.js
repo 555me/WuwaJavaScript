@@ -2,7 +2,6 @@
 var SceneItemDropItemComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var a;
     r = arguments.length;
     n = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemDropItemComponent = void 0;
@@ -59,10 +57,8 @@ TRAIL_EFFECTS = ["/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_UI_Sence_Tra
 DESTROY_EFFECTS = ["/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_UI_Sence_Xiaosan_001.DA_Fx_UI_Sence_Xiaosan_001", "/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_UI_Sence_Xiaosan_002.DA_Fx_UI_Sence_Xiaosan_002", "/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_UI_Sence_Xiaosan_003.DA_Fx_UI_Sence_Xiaosan_003", "/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_UI_Sence_Xiaosan_004.DA_Fx_UI_Sence_Xiaosan_004", "/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_UI_Sence_Xiaosan_005.DA_Fx_UI_Sence_Xiaosan_005"];
 class DropItemData
 {
-
     constructor()
     {
-
         this.ItemType = 0;
         this.ConfigId = 0;
         this.Config = void 0;
@@ -83,10 +79,8 @@ class DropItemData
 }
 let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemDropItemComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ovr = void 0;
         this.Hte = void 0;
@@ -100,29 +94,24 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
         this.oCn = Vector_1.Vector.Create();
         this.KHr = t =>
         {
-
             this.fGt && !this.fGt.DropFinished && this.fGt.MeshIsInited && (t = t / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.CheckDropRotation(t); this.rCn(t))
         };
         this.nCn = () =>
         {
-
             0 <= this.Hte.StaticMesh.GetComponentVelocity().Z || (this.fGt.DropState = 1; this.oCn.DeepCopy(this.Hte.ActorLocationProxy); this.Hte.StaticMesh.SetNotifyRigidBodyCollision(!1))
         };
         this.sCn = () =>
         {
-
             var t = this.Hte.StaticMesh.GetComponentVelocity();
             e = ConfigManager_1.ConfigManager.RewardConfig.GetFallToGroundSpeed();
             !this.aCn() && (this.oCn.DeepCopy(this.Hte.ActorLocationProxy), t.Size() >= Math.pow(e, 2)) || (this.Hte.StaticMesh.SetSimulatePhysics(!1); this.Hte.StaticMesh.SetUseCCD(!1), EffectSystem_1.EffectSystem.IsValid(this.Zdn) && EffectSystem_1.EffectSystem.StopEffectById(this.Zdn, "[SceneItemDropItemComponent.DownProcess]", !0); this.Zdn = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.Hte.ActorTransform; this.fGt.BornEffectPath, "[SceneItemDropItemComponent.DownProcess]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(this.Zdn) && EffectSystem_1.EffectSystem.GetEffectActor(this.Zdn)?.K2_AttachToComponent(this.Hte.StaticMesh, FNameUtil_1.FNameUtil.EMPTY, 2, 1, 0, !0); this.fGt.DropState = 2)
         };
         this.hCn = t =>
         {
-
             0 === this.fGt.AdsorptionType ? this.fGt.DropState = 4 : (this.fGt.AdsorptionProtectTime -= t, 0 < this.fGt.AdsorptionProtectTime || (this.lCn(); this.fGt.DropState = 3))
         };
         this._Cn = t =>
         {
-
             this.fGt.AdsorptionTime += t;
             var e, i;
             o = ConfigManager_1.ConfigManager.RewardConfig.GetMaxAdsorption();
@@ -130,76 +119,63 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
         };
         this.cCn = () =>
         {
-
             var t, e;
             i = Global_1.Global.BaseCharacter;
             i && (t = SceneItemDropItemComponent_1.cz, (e = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(i.CharacterActorComponent.ActorLocationProxy), e.Subtraction(this.Hte.ActorLocationProxy, t); i = ConfigManager_1.ConfigManager.RewardConfig.GetDropItemPickUpRange(), t.SizeSquared() > Math.pow(i, 2)) && this.uCn()
         };
         this.iXm = () =>
         {
-
             this.FixBornLocation()
         }
     }
     get DropItemConfig()
     {
-
         return this.fGt
     }
     OnClear()
     {
-
         return EffectSystem_1.EffectSystem.IsValid(this.Zdn) && (EffectSystem_1.EffectSystem.StopEffectById(this.Zdn, "[SceneItemDropItemComponent.OnClear]", !0); this.Zdn = 0);
         this.iCn && (TimerSystem_1.TimerSystem.Remove(this.iCn); this.iCn = void 0);
         this.tCn && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.DropItemStarted; this.tCn) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DropItemStarted; this.tCn); this.tCn = void 0), !0
     }
     OnInitData()
     {
-
         this.Ovr = this.Entity.GetComponent(0);
         var t = this.Ovr.ComponentDataMap.get("Mys");
         return !!t && (this.pie(t.Mys), !!this.fGt) && (this.mCn(t.Mys) && (this.Jdn = !0), !0)
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
+        return this.Hte = this.Entity.GetComponent(219);
         this.InitDropStateFunction(), !0
     }
     OnActivate()
     {
-
         this.zdn = 17 !== this.fGt?.ItemType;
         this.Jdn && (this.dCn(); this.Hte?.Owner?.SetActorHiddenInGame(!1));
         this.zdn && !Info_1.Info.EnableForceTick && this.Active && ComponentForceTickController_1.ComponentForceTickController.RegisterTick(this; this.KHr), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.iXm)
     }
     OnEnable()
     {
-
         this.zdn && !Info_1.Info.EnableForceTick && this.Entity?.IsInit && ComponentForceTickController_1.ComponentForceTickController.RegisterTick(this; this.KHr)
     }
     OnDisable(t)
     {
-
         this.zdn && !Info_1.Info.EnableForceTick && ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this)
     }
     OnEnd()
     {
-
         return this.zdn && !Info_1.Info.EnableForceTick && ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this), !0
     }
     pie(t)
     {
-
         var e = t.L8n;
         i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
         if (i)
         {
-
             var o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e);
             if (17 === o || i.Mesh)
             {
-
                 this.fGt = new DropItemData;
                 this.fGt.ItemType = o;
                 this.fGt.ConfigId = e;
@@ -210,7 +186,6 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
                 t = a.GetDropShowPlan(t.W9n);
                 switch (this.fGt.AdsorptionType = t?.Adsorption; this.fGt.StartSpeed = a.GetSpeed(); this.fGt.RotationProtectTime = a.GetDropRotationProtectTime(), o)
                 {
-
                     case 13:
                         var r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(i.QualityId);
                         this.fGt.BornEffectPath = r.AbyssSpecialEffects;
@@ -234,10 +209,8 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
     }
     mCn(t)
     {
-
         if (17 !== this.fGt?.ItemType)
         {
-
             if (!t.A5n) return !0;
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.A5n);
             if (!t) return !0;
@@ -245,14 +218,12 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
             var e = CommonParamById_1.configCommonParamById.GetFloatConfig("drop_item_show_time");
             e && (this.iCn = TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 this.iCn = void 0;
                 this.CCn()
             }, e * CommonDefine_1.MILLIONSECOND_PER_SECOND));
             const i = t.Id;
             this.tCn = t =>
             {
-
                 i === t && this.CCn()
             }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DropItemStarted; this.tCn)
         }
@@ -260,20 +231,17 @@ let SceneItemDropItemComponent = SceneItemDropItemComponent_1 = class SceneItemD
     }
     CCn()
     {
-
         this.iCn && (TimerSystem_1.TimerSystem.Remove(this.iCn); this.iCn = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.DropItemStarted; this.tCn) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DropItemStarted; this.tCn); this.tCn = void 0);
         this.Jdn || (this.Jdn = !0; this.zdn && (this.dCn(); this.Entity?.IsInit) && this.Hte?.Owner && this.Hte.Owner.SetActorHiddenInGame(!1))
     }
     dCn()
     {
-
         this.Khn();
         this.gCn();
         this.fCn()
     }
     pCn()
     {
-
         var t = (0, puerts_1.$ref)(void 0);
         t = (this.Hte.Owner.GetActorBounds(!1, void 0, t), (0, puerts_1.$unref)(t));
         e = this.Hte.ActorLocationProxy;
@@ -289,40 +257,33 @@ this.Entity.Id], ["Location", a], ["zOffset", i])
     }
     Khn()
     {
-
         this.fGt?.Config?.Mesh && (ResourceSystem_1.ResourceSystem.LoadAsync(this.fGt.Config.Mesh, UE.Object, (t, e) =>
         {
-
             var i = this.Hte?.StaticMesh;
             i?.IsValid() && t?.IsValid() && (this.pCn(); this.fGt.MeshIsInited = !0, t instanceof UE.StaticMesh && (i.SetStaticMesh(t); i.SetReceivesDecals(!1)); i.SetLinearDamping(LINEARDAMPING); i.SetAngularDamping(ANGULARDAMPING); i.SetEnableGravity(!0), (t = MathUtils_1.MathUtils.CommonTempVector).Set(2 * Math.random() - 1, 2 * Math.random() - 1, 2 * Math.random() - 1); i.SetCenterOfMass(t.ToUeVectorOld(), FNameUtil_1.FNameUtil.EMPTY); i.SetCollisionEnabled(2); i.SetSimulatePhysics(!0); i.SetCollisionProfileName(COLLISION_PROFILE_NAME); t = this.Ovr.GetRotation().Yaw; t = this.GetRandomForce(t), i.AddImpulse(t.ToUeVectorOld(), FNameUtil_1.FNameUtil.EMPTY, !0); i.BodyInstance.bLockXRotation = !0; i.BodyInstance.bLockYRotation = !0; i.SetConstraintMode(6); i.SetUseCCD(!0))
         }), ResourceSystem_1.ResourceSystem.LoadAsync(PHYSICAL_MATERIAL_PATH, UE.PhysicalMaterial, (t, e) =>
         {
-
             var i = this.Hte?.StaticMesh;
             i?.IsValid() && t?.IsValid() && t instanceof UE.PhysicalMaterial && (t.Restitution = ConfigManager_1.ConfigManager.RewardConfig.GetRestitution(); t.Friction = ConfigManager_1.ConfigManager.RewardConfig.GetFriction(); i.SetPhysMaterialOverride(t))
         }))
     }
     gCn()
     {
-
         var t = this.Hte.StaticMesh.D_GetRelativeTransform();
         this.Zdn = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, t, PARABOLIC_EFFECT, "[SceneItemDropItemComponent.InitEffects]"), EffectSystem_1.EffectSystem.IsValid(this.Zdn) && EffectSystem_1.EffectSystem.GetEffectActor(this.Zdn)?.K2_AttachToComponent(this.Hte.StaticMesh, FNameUtil_1.FNameUtil.EMPTY, 2, 0, 0, !0)
     }
     fCn()
     {
-
         var t;
-        e = this.Entity.GetComponent(212);
+        e = this.Entity.GetComponent(214);
         e && (e = e.GetInteractController()) && ((t = new LevelGameplayActionsDefine_1.ActionPickupDropItem).EntityId = this.Entity.Id, e.AddClientInteractOption(t))
     }
     OnForceTick(t)
     {
-
         this.KHr(t)
     }
     InitDropStateFunction()
     {
-
         this.eCn = new Map;
         this.eCn.set(0; this.nCn);
         this.eCn.set(1; this.sCn);
@@ -332,7 +293,6 @@ this.Entity.Id], ["Location", a], ["zOffset", i])
     }
     GetRandomForce(t)
     {
-
         var e, i, o;
         a = this.fGt.ShowPlanId;
         a = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(a);
@@ -340,32 +300,27 @@ this.Entity.Id], ["Location", a], ["zOffset", i])
     }
     rCn(t)
     {
-
         var e;
         this.Hte.SetActorLocation(this.Hte.StaticMesh.D_K2_GetComponentLocation());
         this.vCn() ? this.uCn() : (e = this.eCn.get(this.fGt.DropState)) && e(t)
     }
     lCn()
     {
-
         this.Hte.StaticMesh.SetCollisionEnabled(0), EffectSystem_1.EffectSystem.IsValid(this.Zdn) && EffectSystem_1.EffectSystem.StopEffectById(this.Zdn, "[SceneItemDropItemComponent.CreateAutoAttachEffect]", !0);
         this.Zdn = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.Hte.ActorTransform; this.fGt.TailEffectPath, "[SceneItemDropItemComponent.CreateAutoAttachEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.GetEffectActor(this.Zdn)?.K2_AttachToComponent(this.Hte.StaticMesh, FNameUtil_1.FNameUtil.EMPTY, 2, 1, 0, !0)
     }
     CheckDropRotation(t)
     {
-
         0 < this.fGt.RotationProtectTime && (this.fGt.RotationProtectTime -= t; this.fGt.RotationProtectTime <= 0) && this.Hte.StaticMesh.SetConstraintMode(0)
     }
     vCn()
     {
-
         var t;
         e = Global_1.Global.BaseCharacter;
         return !(!e || (e = e.CharacterActorComponent.ActorLocation; t = ConfigManager_1.ConfigManager.RewardConfig.GetHeightProtect(), Math.abs(e.Z - this.Hte.ActorLocationProxy.Z) < t) || 0 < this.Hte.StaticMesh.GetComponentVelocity().Z)
     }
     aCn()
     {
-
         var t = this.Hte.ActorLocationProxy;
         e = (0, puerts_1.$ref)(void 0);
         e = (this.Hte.Owner.GetActorBounds(!1, void 0, e), (0, puerts_1.$unref)(e));
@@ -373,19 +328,16 @@ this.Entity.Id], ["Location", a], ["zOffset", i])
     }
     DestroyWithEffect()
     {
-
         var t;
-        17 === this.fGt?.ItemType ? this.Entity.GetComponent(146).HandleDestroyState() : (this.Hte.StaticMesh.SetCollisionEnabled(0), ModelManager_1.ModelManager.InteractionModel.HandleInteractionHint(!1; this.Hte.Entity.Id), EffectSystem_1.EffectSystem.IsValid(this.Zdn) && (EffectSystem_1.EffectSystem.StopEffectById(this.Zdn, "[SceneItemDropItemComponent.DestroyWithEffect]", !0); this.Zdn = 0); t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.Hte.ActorTransform; this.fGt.DestroyEffectPath, "[SceneItemDropItemComponent.DestroyWithEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.GetEffectActor(t)?.K2_AttachToComponent(this.Hte.StaticMesh, FNameUtil_1.FNameUtil.EMPTY, 2, 1, 0, !0), AudioSystem_1.AudioSystem.PostEvent(PICKUP_AUDIO_EVENT_NAME); this.Entity.Disable("[SceneItemDropItemComponent.DestroyWithEffect] 播放销毁特效"), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity))
+        17 === this.fGt?.ItemType ? this.Entity.GetComponent(148).HandleDestroyState() : (this.Hte.StaticMesh.SetCollisionEnabled(0), ModelManager_1.ModelManager.InteractionModel.HandleInteractionHint(!1; this.Hte.Entity.Id), EffectSystem_1.EffectSystem.IsValid(this.Zdn) && (EffectSystem_1.EffectSystem.StopEffectById(this.Zdn, "[SceneItemDropItemComponent.DestroyWithEffect]", !0); this.Zdn = 0); t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.Hte.ActorTransform; this.fGt.DestroyEffectPath, "[SceneItemDropItemComponent.DestroyWithEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.GetEffectActor(t)?.K2_AttachToComponent(this.Hte.StaticMesh, FNameUtil_1.FNameUtil.EMPTY, 2, 1, 0, !0), AudioSystem_1.AudioSystem.PostEvent(PICKUP_AUDIO_EVENT_NAME); this.Entity.Disable("[SceneItemDropItemComponent.DestroyWithEffect] 播放销毁特效"), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity))
     }
     uCn()
     {
-
         this.fGt.DropState = 5, RewardController_1.RewardController.PickUpFightDrop(this.Ovr.GetCreatureDataId(); this.Ovr.GetPbDataId());
         this.fGt.DropFinished = !0
     }
     FixBornLocation()
     {
-
         var t, e;
         return !(!Global_1.Global.BaseCharacter || !Global_1.Global.BaseCharacter.CapsuleComponent || (t = ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(this.Ovr.GetEntityType()), !(e = this.rXm(-3e3 + FIX_SPAWN_TRACE_HEIGHT, t))[0]) || (this.Hte?.SetActorLocation(e[1].ToUeVector(), "SceneItemDropItemComponent.FixBornLocation"), t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:后", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
@@ -394,7 +346,6 @@ this.Hte?.Owner?.D_K2_GetActorLocation()]), 0))
     }
     rXm(t; e = !0)
     {
-
         var i, o, a;
         return this.Hte?.Valid ? (i = this.Hte.ActorLocationProxy, ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation.Reset(), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.Reset(); o = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation; a = ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation; this.Hte.ActorUpProxy.Multiply(-FIX_SPAWN_TRACE_HEIGHT, o); this.Hte.ActorUpProxy.Multiply(t, a), o.AdditionEqual(i), a.AdditionEqual(i); this.FixBornLocationInternal(i, o, a, !1, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] ActorComp为空。", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
@@ -402,7 +353,6 @@ this.Ovr.GetPbDataId()]), [!1, void 0])
     }
     FixBornLocationInternal(t, e, i, a; r = !0)
     {
-
         r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:前", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["K2_GetActorLocation";
@@ -417,7 +367,6 @@ this.Ovr.GetInitLocation()], ["射线开始位置", e], ["射线结束位置", i
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["isHit", n], ["hitResult.bBlockingHit", s.bBlockingHit], ["allowStartPenetrating", a], ["hitResult.bStartPenetrating", s.bStartPenetrating]), n && s.bBlockingHit)
         {
-
             if (!a && s.bStartPenetrating) return [!1, void 0];
             var _ = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation;
             let e = "";
@@ -428,11 +377,9 @@ this.Ovr.GetPbDataId()], ["isHit", n], ["hitResult.bBlockingHit", s.bBlockingHit
             for (let t = 0; t < h;
                 ++t)
             {
-
                 var m = s.Actors.Get(t);
                 if (m?.IsValid() && (e += m.GetName() + ", ", !m.IsA(UE.Character.StaticClass())))
                 {
-
                     if (!a && s.TimeArray.Get(t) < MathUtils_1.MathUtils.SmallNumber) return r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:起始碰撞", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["isHit", n], ["hitResult.bBlockingHit", s.bBlockingHit], ["allowStartPenetrating", a], ["hitResult.bStartPenetrating", s.bStartPenetrating], ["hitResult.time", s.TimeArray.Get(t)]), [!1, void 0];
@@ -449,6 +396,6 @@ this.Ovr.GetPbDataId()], ["Actors", e], ["HitLocationIndex", i], ["HitLocationNa
     }
 };
 SceneItemDropItemComponent.cz = Vector_1.Vector.Create();
-SceneItemDropItemComponent = SceneItemDropItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(162)], SceneItemDropItemComponent);
+SceneItemDropItemComponent = SceneItemDropItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(164)], SceneItemDropItemComponent);
 exports.SceneItemDropItemComponent = SceneItemDropItemComponent;
 //# sourceMappingURL=SceneItemDropItemComponent.js.map

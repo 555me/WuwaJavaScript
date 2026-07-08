@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssBattleTreasureItem = exports.DangoAbyssBattleTreasureRoot = void 0;
@@ -10,10 +9,8 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class DangoAbyssBattleTreasureRoot extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GFc = void 0;
         this.FFc = void 0;
@@ -22,25 +19,21 @@ class DangoAbyssBattleTreasureRoot extends UiPanelBase_1.UiPanelBase
     }
     InitItem(s, t)
     {
-
         this.GFc = s;
         this.FFc = t
     }
     async Init(s, t)
     {
-
         var e;
         i = [];
         r = this.GFc.Width;
         let a = -1;
         this.NFc.forEach(s =>
         {
-
             s.GetRootItem().SetUIActive(!1)
         });
         for ([e] of s)
         {
-
             a++;
             var o, h;
             n = 1 - (t - e) / t;
@@ -50,29 +43,24 @@ class DangoAbyssBattleTreasureRoot extends UiPanelBase_1.UiPanelBase
     }
     RefreshRewardItem(s)
     {
-
         for (const t of this.NFc) t.RefreshByCurrentPercentage(s)
     }
 }
 exports.DangoAbyssBattleTreasureRoot = DangoAbyssBattleTreasureRoot;
 class DangoAbyssBattleTreasureItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NeedPercentage = 0;
         this.RewardId = 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     RefreshByCurrentPercentage(s)
     {
-
         this.GetSprite(0)?.SetUIActive(this.NeedPercentage <= s)
     }
 }

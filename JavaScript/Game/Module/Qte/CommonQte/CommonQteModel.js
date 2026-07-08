@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonQteModel = void 0;
@@ -18,9 +17,12 @@ CommonQteDragItem_1 = require("../Item/CommonQteDragItem");
 CommonQteFocusSingleButton_1 = require("../Item/CommonQteFocusSingleButton");
 CommonQteFullScreenPullItem_1 = require("../Item/CommonQteFullScreenPullItem");
 CommonQteLongPressItem_1 = require("../Item/CommonQteLongPressItem");
+CommonQteRingMatchTapItem_1 = require("../Item/CommonQteRingMatchTapItem");
+CommonQteRingTapItem_1 = require("../Item/CommonQteRingTapItem");
 CommonQteRightScreenDragItem_1 = require("../Item/CommonQteRightScreenDragItem");
 CommonQteSelectOptionPanel_1 = require("../Item/CommonQteSelectOptionPanel");
 CommonQteSingleClickItem_1 = require("../Item/CommonQteSingleClickItem");
+CommonQteSuisuiSlideItem_1 = require("../Item/CommonQteSuisuiSlideItem");
 CommontQteFullScreenLongPress_1 = require("../Item/CommontQteFullScreenLongPress");
 CommonQteContinuousClickContext_1 = require("./CommonQteContinuousClickContext");
 CommonQteDragContext_1 = require("./CommonQteDragContext");
@@ -34,10 +36,8 @@ UI_EDITOR_PATH = "UIEditor";
 UI_RESOURCES_PATH = "UIResources";
 class CommonQteModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.hJ = -1;
         this.ZEl = 0;
@@ -50,22 +50,18 @@ class CommonQteModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-
         return this.ClearPreloadCache();
         this.tIl?.clear();
         this.tlc = void 0, !(this.$ad = void 0)
     }
-    CreateQteContext(t; o = void 0; n = void 0; r = 0; i = void 0)
+    CreateQteContext(t; o = void 0; n = void 0; i = 0; r = void 0)
     {
-
         var m = this.GetCommonQteConfig(t);
         if (m)
         {
-
             let e = void 0;
             switch (m.BaseConfig.QteType)
             {
-
                 case 0:
                     e = new CommonQteSingleClickContext_1.CommonQteSingleClickContext;
                     break;
@@ -85,54 +81,48 @@ class CommonQteModel extends ModelBase_1.ModelBase
                     return
             }
             return e.QteId = t;
-            e.Source = r;
+            e.Source = i;
             e.HandleId = this.ZEl++;
             e.SetConfig(m);
             e.SuccessCallback = o;
             e.FailCallback = n;
-            e.ExtraParams = i, e
+            e.ExtraParams = r, e
         }
     }
-    CreateQteGroupContext(t; e = void 0; o = void 0; n = 0; r = void 0)
+    CreateQteGroupContext(t; e = void 0; o = void 0; n = 0; i = void 0)
     {
-
-        var i = this.GetCommonQteGroupConfig(t);
-        if (i)
+        var r = this.GetCommonQteGroupConfig(t);
+        if (r)
         {
-
             var m = new CommonQteGroupContext_1.CommonQteGroupContext;
             m.QteGroupId = t;
             m.Source = n;
             m.HandleId = this.ZEl++;
-            m.SetGroupConfig(i);
+            m.SetGroupConfig(r);
             m.SuccessCallback = e;
             m.FailCallback = o;
-            m.ExtraParams = r;
-            for (let e = 0; e < i.CommonQteIdSet.Num(); e++)
+            m.ExtraParams = i;
+            for (let e = 0; e < r.CommonQteIdSet.Num(); e++)
             {
-
-                var s = i.CommonQteIdSet.Get(e);
-                a = this.CreateQteContext(s, void 0, m.OnContextFail, n, r);
-                a && (a.QteGroupId = t; a.GroupHandleId = m.HandleId; a.GroupContext = m; a.SetGroupConfig(i), m.AddContext(s, a; s === i.MainQteId))
+                var s = r.CommonQteIdSet.Get(e);
+                u = this.CreateQteContext(s, void 0, m.OnContextFail, n, i);
+                u && (u.QteGroupId = t; u.GroupHandleId = m.HandleId; u.GroupContext = m; u.SetGroupConfig(r), m.AddContext(s, u; s === r.MainQteId))
             }
             return m
         }
     }
     SetCurrentCommonQte(e)
     {
-
         this.hJ = e.HandleId;
         this.tIl || (this.tIl = new Map);
         this.tIl.set(e.HandleId, e)
     }
     GetCommonQteConfig(e)
     {
-
         var t = this.jXu?.get(e);
         if (t) return t;
         if (!this.tlc)
         {
-
             t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(DT_COMMON_QTE_PATH, UE.DataTable);
             if (!t?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "通用QTE配置加载失败", ["Path", DT_COMMON_QTE_PATH]));
             this.tlc = t
@@ -142,10 +132,8 @@ class CommonQteModel extends ModelBase_1.ModelBase
     }
     GetCommonQteGroupConfig(e)
     {
-
         if (!this.$ad)
         {
-
             var t = ResourceSystem_1.ResourceSystem.Load(DT_COMMON_QTE_GROUP_PATH, UE.DataTable);
             if (!t?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "通用QTE配置加载失败", ["Path", DT_COMMON_QTE_GROUP_PATH]));
             this.$ad = t
@@ -155,25 +143,21 @@ class CommonQteModel extends ModelBase_1.ModelBase
     }
     GetCommonQteViewName(e)
     {
-
         e = this.GetCommonQteConfig(e);
         if (e)
             if (0 === e.BaseConfig.QteType)
             {
-
                 var t = e.BaseConfig.SingleClickConfig;
                 if (0 === t.ViewType) return "CommonQteView";
                 if (3 === t.ViewType) return "CommonQteNoIconView"
             }
         else if (1 === e.BaseConfig.QteType)
         {
-
             t = e.BaseConfig.ContinuousClickConfig;
             if (0 === t.ViewType || 2 === t.ViewType) return "CommonQteContinuousClickView"
         }
         else if (3 === e.BaseConfig.QteType)
         {
-
             t = e.BaseConfig.LongPressConfig;
             if (0 === t.ViewType) return "CommonQteLongPressView";
             if (3 === t.ViewType) return "CommonQteNoIconLongPressView"
@@ -183,37 +167,36 @@ class CommonQteModel extends ModelBase_1.ModelBase
     }
     GetCommonQteItemName(e)
     {
-
         e = this.GetCommonQteConfig(e);
         if (e)
             if (0 === e.BaseConfig.QteType)
             {
-
                 if (1 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_QteBtnSingleTap";
-                if (2 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_FocusSingleButton"
+                if (2 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_FocusSingleButton";
+                if (4 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_QteBtnRingTab";
+                if (5 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_QteBtnRingMatch"
             }
         else
         {
-
             if (1 === e.BaseConfig.QteType) return "UiItem_QteBtnTapRapidly";
             if (3 === e.BaseConfig.QteType)
             {
-
                 if (1 === e.BaseConfig.LongPressConfig.ViewType) return "UiItem_QteBtnLongPress";
                 if (2 === e.BaseConfig.LongPressConfig.ViewType) return "UiItem_FullScreenLongPress"
             }
             else if (2 === e.BaseConfig.QteType)
             {
-
                 if (0 === e.BaseConfig.DragConfig.ViewType) return "UiItem_QteDrag";
                 if (2 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PullUp";
                 if (3 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PullDown";
                 if (4 === e.BaseConfig.DragConfig.ViewType) return "UiItem_CompassRotate";
-                if (5 === e.BaseConfig.DragConfig.ViewType) return "UiItem_RightScreenDragItem"
+                if (5 === e.BaseConfig.DragConfig.ViewType) return "UiItem_RightScreenDragItem";
+                if (6 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteSuisui";
+                if (7 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteSuisuiRight";
+                if (8 === e.BaseConfig.DragConfig.ViewType) return "UiItem_PlotQteSuisuiDown"
             }
             else if (4 === e.BaseConfig.QteType)
             {
-
                 if (0 === e.BaseConfig.SelectOptionConfig.ViewType) return "UiView_PlotInteraction";
                 if (1 === e.BaseConfig.SelectOptionConfig.ViewType) return "UiItem_QteObjectPos"
             }
@@ -221,10 +204,8 @@ class CommonQteModel extends ModelBase_1.ModelBase
     }
     CreateCommonQteItem(e)
     {
-
         switch (e)
         {
-
             case "UiItem_QteBtnSingleTap":
                 return new CommonQteSingleClickItem_1.CommonQteSingleClickItem;
             case "UiItem_QteBtnTapRapidly":
@@ -239,25 +220,31 @@ class CommonQteModel extends ModelBase_1.ModelBase
                 return new CommonQteCustomOptionPanel_1.CommonQteCustomOptionPanel;
             case "UiItem_PullUp":
             case "UiItem_PullDown":
+            case "UiItem_PlotQteSuisuiRight":
+            case "UiItem_PlotQteSuisuiDown":
                 return new CommonQteFullScreenPullItem_1.CommonQteFullScreenPullItem;
             case "UiItem_FocusSingleButton":
                 return new CommonQteFocusSingleButton_1.CommonQteFocusSingleButton;
+            case "UiItem_QteBtnRingTab":
+                return new CommonQteRingTapItem_1.CommonQteRingTapItem;
+            case "UiItem_QteBtnRingMatch":
+                return new CommonQteRingMatchTapItem_1.CommonQteRingMatchTapItem;
             case "UiItem_CompassRotate":
                 return new CommonQteCompassRotateItem_1.CommonQteCompassRotateItem;
             case "UiItem_FullScreenLongPress":
                 return new CommontQteFullScreenLongPress_1.CommonQteFullScreenLongPress;
             case "UiItem_RightScreenDragItem":
-                return new CommonQteRightScreenDragItem_1.CommonQteRightScreenDragItem
+                return new CommonQteRightScreenDragItem_1.CommonQteRightScreenDragItem;
+            case "UiItem_PlotQteSuisui":
+                return new CommonQteSuisuiSlideItem_1.CommonQteSuisuiSlideItem
         }
     }
     GetQteHandleId()
     {
-
         return this.hJ
     }
     ClearQteHandleId(e)
     {
-
         e = e ?? this.hJ;
         e = this.tIl?.get(e)?.QteId;
         e && (this.jXu?.delete(e); this.Dod?.delete(e));
@@ -265,12 +252,10 @@ class CommonQteModel extends ModelBase_1.ModelBase
     }
     GetQteContext(e)
     {
-
         return this.tIl?.get(e)
     }
     GetQteResource(e; t = !1)
     {
-
         if (!t) return this.Dod?.get(e);
         void 0 === this.Dod && (this.Dod = new Map);
         let o = this.Dod.get(e);
@@ -278,118 +263,97 @@ class CommonQteModel extends ModelBase_1.ModelBase
     }
     LoadQteResource(e)
     {
-
         var t, o;
         return this.Dod?.has(e) ? [] : (t = [], (o = this.GetQteIconPath(e)) && t.push(this.xod(e, o)), (o = this.GetQteScreenEffectPath(e, 1)) && t.push(this.Uod(e, o)), (o = this.GetQteScreenEffectPath(e, 2)) && t.push(this.Bod(e, o)), (o = this.GetQteCameraShakePath(e)) && t.push(this.kod(e, o)), (o = this.GetQteGamepadShakePath(e)) && t.push(this.KCg(e, o)), (o = this.GetQteScaleCurvePath(e)) && t.push(this.s3d(e, o)), t)
     }
     GetQteIconPath(t)
     {
-
         t = this.GetCommonQteConfig(t);
         if (t)
         {
-
             let e = void 0;
             return 0 === t.BaseConfig.QteType ? e = t.BaseConfig.SingleClickConfig.UIConfig.Icon.ToAssetPathName() : 1 === t.BaseConfig.QteType ? e = t.BaseConfig.ContinuousClickConfig.UIConfig.Icon.ToAssetPathName() : 3 === t.BaseConfig.QteType && (e = t.BaseConfig.LongPressConfig.UIConfig.Icon.ToAssetPathName()), e && "None" !== e ? e = e.includes(UI_EDITOR_PATH) ? e.replace(UI_EDITOR_PATH, UI_RESOURCES_PATH) : e : void 0
         }
     }
     GetQteScreenEffectPath(e, t)
     {
-
         e = this.GetCommonQteConfig(e);
         return e && (t = (1 === t ? e.ExtraConfig.ScreenEffectType1 : e.ExtraConfig.ScreenEffectType2).ToAssetPathName()) && "None" !== t ? t : void 0
     }
     GetQteCameraShakePath(e)
     {
-
         var e = this.GetCommonQteConfig(e);
         return (e = e && e.ExtraConfig.CameraShake.ToAssetPathName()) && "None" !== e ? e : void 0
     }
     GetQteGamepadShakePath(e)
     {
-
         var e = this.GetCommonQteConfig(e);
         return (e = e && e.ExtraConfig.GamepadShake.ToAssetPathName()) && "None" !== e ? e : void 0
     }
     GetQteScaleCurvePath(e)
     {
-
         var e = this.GetCommonQteConfig(e);
         return (e = e && e.ExtraConfig.UiScaleCurve.ToAssetPathName()) && "None" !== e ? e : void 0
     }
     async xod(o, n)
     {
-
-        const r = new CustomPromise_1.CustomPromise;
+        const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.LGUITexturePackerSpriteData; e =>
         {
-
             var t;
-            e ? ((t = this.GetQteResource(o, !0)) && (t.Icon = e); r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE加载图标失败", ["iconPath", n]); r.SetResult(!1))
-        }, 100), r.Promise
+            e ? ((t = this.GetQteResource(o, !0)) && (t.Icon = e); i.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE加载图标失败", ["iconPath", n]); i.SetResult(!1))
+        }, 100), i.Promise
     }
     async Uod(o, n)
     {
-
-        const r = new CustomPromise_1.CustomPromise;
+        const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.EffectScreenPlayData_C; e =>
         {
-
             var t;
-            e ? ((t = this.GetQteResource(o, !0)) && (t.ScreenEffect1 = e); r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE屏幕特效加载失败", ["path", n]); r.SetResult(!1))
-        }, 100), r.Promise
+            e ? ((t = this.GetQteResource(o, !0)) && (t.ScreenEffect1 = e); i.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE屏幕特效加载失败", ["path", n]); i.SetResult(!1))
+        }, 100), i.Promise
     }
     async Bod(o, n)
     {
-
-        const r = new CustomPromise_1.CustomPromise;
+        const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadTypeAsync("EffectModelPostProcess_C", () =>
         {
-
             ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.EffectModelPostProcess_C; e =>
             {
-
                 var t;
-                e ? ((t = this.GetQteResource(o, !0)) && (t.ScreenEffect2 = e); r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE屏幕特效加载失败", ["path", n]); r.SetResult(!1))
+                e ? ((t = this.GetQteResource(o, !0)) && (t.ScreenEffect2 = e); i.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE屏幕特效加载失败", ["path", n]); i.SetResult(!1))
             }, 100)
-        }), r.Promise
+        }), i.Promise
     }
     async kod(o, n)
     {
-
-        const r = new CustomPromise_1.CustomPromise;
+        const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.Class; e =>
         {
-
             var t;
-            e ? ((t = this.GetQteResource(o, !0)) && (t.CameraShake = e); r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE震屏效果加载失败", ["path", n]); r.SetResult(!1))
-        }, 100), r.Promise
+            e ? ((t = this.GetQteResource(o, !0)) && (t.CameraShake = e); i.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE震屏效果加载失败", ["path", n]); i.SetResult(!1))
+        }, 100), i.Promise
     }
     async KCg(o, n)
     {
-
-        const r = new CustomPromise_1.CustomPromise;
+        const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.KuroForceFeedbackEffect; e =>
         {
-
             var t;
-            e ? ((t = this.GetQteResource(o, !0)) && (t.GamepadShake = e); r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 18, "QTE手柄震动效果加载失败", ["path", n]); r.SetResult(!1))
-        }, 100), r.Promise
+            e ? ((t = this.GetQteResource(o, !0)) && (t.GamepadShake = e); i.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 18, "QTE手柄震动效果加载失败", ["path", n]); i.SetResult(!1))
+        }, 100), i.Promise
     }
     async s3d(o, n)
     {
-
-        const r = new CustomPromise_1.CustomPromise;
+        const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.CurveFloat; e =>
         {
-
             var t;
-            e ? ((t = this.GetQteResource(o, !0)) && (t.ScaleCurve = e); r.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE缩放曲线加载失败", ["path", n]); r.SetResult(!1))
-        }, 100), r.Promise
+            e ? ((t = this.GetQteResource(o, !0)) && (t.ScaleCurve = e); i.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "QTE缩放曲线加载失败", ["path", n]); i.SetResult(!1))
+        }, 100), i.Promise
     }
     ClearPreloadCache(e)
     {
-
         void 0 !== e ? (this.jXu?.delete(e); this.Dod?.delete(e)) : (this.jXu?.clear(); this.Dod?.clear())
     }
 }

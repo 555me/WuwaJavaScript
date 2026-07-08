@@ -2,7 +2,6 @@
 var SceneItemDamageComponent_1;
 __decorate = this && this.__decorate || function (e, t, i, n)
 {
-
     var o;
     r = arguments.length;
     s = r < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemDamageComponent = void 0;
@@ -30,10 +28,8 @@ SceneTeamController_1 = require("../../Module/SceneTeam/SceneTeamController");
 SceneItemHitUtils_1 = require("./Util/SceneItemHitUtils");
 let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamageComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xln = void 0;
         this.Qdn = -0;
@@ -46,7 +42,6 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
     }
     OnInitData(e)
     {
-
         var e = e.GetParam(SceneItemDamageComponent_1)[0];
         e = (this.Lo = e; this.n$t = this.Entity.GetComponent(1); this.Ydn = Vector_1.Vector.Create(this.Lo.HitPoint.X || 0; this.Lo.HitPoint.Y || 0; this.Lo.HitPoint.Z || 0); this.Entity.GetComponent(0));
         t = this.Lo.Durability;
@@ -58,42 +53,35 @@ e.GetPbDataId()]), !0
     }
     OnStart()
     {
-
-        return this.Xln = this.Entity.GetComponent(167);
+        return this.Xln = this.Entity.GetComponent(169);
         this.Xln.RegisterComponent(this; this.Lo);
         this.$dn = e =>
         {
-
             this.Zln(e)
         }, EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.$dn);
         this.Qlt = e =>
         {
-
             this.Xdn !== e && (this.Xdn = e)
         }, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemDurabilityChange; this.Qlt), !0
     }
     OnEnd()
     {
-
         return void 0 !== this.$dn && (EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.$dn); this.$dn = void 0), void 0 !== this.Qlt && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemDurabilityChange; this.Qlt); this.Qlt = void 0), !0
     }
     Zln(e)
     {
-
         if (this.Lo.MatchRoleOption && 0 < this.Lo.MatchRoleOption.length)
         {
-
             if (!SceneTeamController_1.SceneTeamController.IsMatchRoleOption(this.Lo.MatchRoleOption)) return
         }
         else if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return;
         var t = e.Attacker.GetComponent(1);
         i = SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchPlayerAttack(e);
-        !t?.Valid || !i && !this.iBp() || this.Lo?.HitBullet && !SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(this.Lo.HitBullet, e; this.Entity) || this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid";
+        !t?.Valid || !i && !this.RGp() || this.Lo?.HitBullet && !SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(this.Lo.HitBullet, e; this.Entity) || this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid";
 this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDamageChangeRequest(this.Entity.Id, e.DamageId))
     }
     GetHitPoint()
     {
-
         var e = Vector_1.Vector.Create(this.Ydn);
         t = Vector_1.Vector.Create();
         i = Vector_1.Vector.Create();
@@ -104,15 +92,13 @@ this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDama
     }
     GetMaxDurablePoint()
     {
-
         return this.Qdn
     }
-    iBp()
+    RGp()
     {
-
         return this.Lo?.HitBullet?.Type === IComponent_1.EHitBulletType.PlayerOrThrenodianAttack
     }
 };
-SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(161)], SceneItemDamageComponent);
+SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(163)], SceneItemDamageComponent);
 exports.SceneItemDamageComponent = SceneItemDamageComponent;
 //# sourceMappingURL=SceneItemDamageComponent.js.map

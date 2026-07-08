@@ -2,7 +2,6 @@
 var SceneItemRotatorComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var s;
     n = arguments.length;
     h = n < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemRotatorComponent = void 0;
@@ -30,10 +28,8 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 let SceneItemRotatorComponent = SceneItemRotatorComponent_1 = class SceneItemRotatorComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIe = void 0;
         this.Hte = void 0;
@@ -54,13 +50,10 @@ let SceneItemRotatorComponent = SceneItemRotatorComponent_1 = class SceneItemRot
         this.H7u = !1;
         this.VMn = (t, e) =>
         {
-
             if (this.GMn.delete(e), t)
             {
-
                 if (this.bMn.set(e, t), !(0 < this.GMn.size))
                 {
-
                     for (var [, i] of this.bMn)
                         if (!i) return;
                     this.NMn = !0;
@@ -72,14 +65,11 @@ this.EIe?.GetPbDataId()])
         };
         this.jMn = () =>
         {
-
             var t = this.Hte.GetInteractionMainActor();
             if (t)
             {
-
                 for (var [e] of this.qMn ?? [])
                 {
-
                     var i = "" === e ? t : this.Hte?.GetActorInSceneInteraction(e);
                     if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 找不到对应的旋转Actor，请检查实体配置和预制体", ["ActorKey", e], ["PbDataId";
 this.EIe?.GetPbDataId()]));
@@ -87,7 +77,6 @@ this.EIe?.GetPbDataId()]));
                 }
                 if (!this.FMn)
                 {
-
                     this.FMn = new Map;
                     for (var [o, s] of this.qMn ?? []) this.FMn.set(o, Rotator_1.Rotator.Create(s.RootComponent.D_GetRelativeTransform().Rotator()))
                 }
@@ -99,29 +88,22 @@ this.EIe?.GetPbDataId()])
         };
         this.g_n = (t, e) =>
         {
-
             this.kMn && this.WMn(t, !1)
         };
         this.Kbu = () =>
         {
-
             this.wMn?.OnRotateStopCallback.Remove(this.Kbu), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemRotateStopped)
         }
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemRotatorComponent_1)[0];
         this.EIe = this.Entity.GetComponent(0);
         this.BMn = new Map;
         for (const s of t.Config)
         {
-
             var e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s.State);
-            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, `[SceneItemRotatorComponent] 配置出错，找不到${
-
-s.State
-}对应的状态Id`, ["PbDataId";
+            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, `[SceneItemRotatorComponent] 配置出错，找不到${s.State}对应的状态Id`, ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
             var i = s.RotationConfig && 0 < s.RotationConfig.length ? s.RotationConfig : void 0;
             o = s.KeyRotatorConfig && 0 < s.KeyRotatorConfig.length ? s.KeyRotatorConfig : void 0;
@@ -133,29 +115,26 @@ this.EIe?.GetPbDataId()], ["State", s.State])
     }
     OnStart()
     {
-
-        if (this.Hte = this.Entity.GetComponent(217), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId";
+        if (this.Hte = this.Entity.GetComponent(219), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
         if (!this.Hte.Owner) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体的SceneItemActorComponent.Owner不可用", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
         if (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0); this.wMn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()), !this.wMn?.IsValid())
         {
-
             if (this.wMn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1), !this.wMn?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体Actor缺少KuroSceneItemMoveComponent，且动态创建失败", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
             this.wMn.Kuro_SetGravityDirect(this.Hte.ActorGravityDirectProxy.ToUeVectorOld());
             this.wMn.SetTickingMoveEnable(!1);
             this.H7u && this.wMn.SetKuroOnlyTickOutside(!0)
         }
-        return this.mBe = this.Entity.GetComponent(146);
-        this.mBe ? (this.Lie = this.Entity.GetComponent(211); this.Lie ? (this.B4u = this.Entity.GetComponent(331), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId";
+        return this.mBe = this.Entity.GetComponent(148);
+        this.mBe ? (this.Lie = this.Entity.GetComponent(213); this.Lie ? (this.B4u = this.Entity.GetComponent(335), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-
         return this.NMn = !1;
         this.OMn = !1;
         this.kMn = !1;
@@ -164,12 +143,10 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnTick(t)
     {
-
         this.H7u && this.B4u?.TickMovement(t)
     }
     OnDisable()
     {
-
         this.OMn = !1;
         this.kMn = !1;
         this.W1n = 0;
@@ -178,16 +155,13 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnEnable()
     {
-
         this.OMn || this.QMn(), !this.kMn && this.NMn && this.OMn && this.HMn()
     }
     KMn()
     {
-
         this.NMn = !0;
         for (var [, t] of this.BMn)
         {
-
             var e;
             i = t.RotationConfig && 0 < t.RotationConfig.length ? t.RotationConfig : void 0;
             t = t.KeyRotatorConfig && 0 < t.KeyRotatorConfig.length ? t.KeyRotatorConfig : void 0;
@@ -197,18 +171,15 @@ this.EIe?.GetPbDataId()]), !1)
         }
         if (!this.NMn)
         {
-
             this.GMn || (this.GMn = new Map);
             for (var [o, s] of this.bMn) s || (s = ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.CurveFloat; this.VMn); this.GMn.set(o, s))
         }
     }
     QMn()
     {
-
         this.OMn = !1;
         for (var [, t] of this.BMn)
         {
-
             t = t.RotatePoint ?? "";
             this.qMn || (this.qMn = new Map);
             this.qMn.has(t) || this.qMn.set(t, void 0)
@@ -218,22 +189,18 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnEnd()
     {
-
         if (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.jMn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.jMn); this.GMn)
             for (var [, t] of this.GMn) t && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
         return !0
     }
     HMn()
     {
-
         if (!this.kMn && this.NMn && this.OMn)
         {
-
             let t = 0;
             for (var [e] of this.BMn)
                 if (this.Lie.HasTag(e))
                 {
-
                     t = e;
                     break
                 } EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n);
@@ -243,10 +210,8 @@ this.EIe?.GetPbDataId()]), !1)
     }
     WMn(n, t)
     {
-
         if (this.kMn && (t || this.W1n !== n))
         {
-
             var t = this.BMn.get(this.W1n);
             e = this.BMn.get(n);
             if (t?.KeepLastRotation && !e && this.wMn.IsRotating()) this.EQl = this.W1n;
@@ -254,16 +219,13 @@ this.EIe?.GetPbDataId()]), !1)
             this.wMn.SetTickingRotateEnable(!1);
             else if (!e?.KeepLastRotation || n !== this.EQl || t || this.wMn.IsRotating())
             {
-
                 e = !!n && this.BMn.has(n);
                 if (this.wMn.IsRotating() && this.wMn.StopRotate(0, !e); this.W1n = n, e && !this.wMn.IsRotating())
                 {
-
                     t = this.BMn.get(n);
                     e = t.RotatePoint ? this.qMn.get(t.RotatePoint) : this.Hte.GetInteractionMainActor();
                     if (this.wMn.InitRotationData(e, t.IsLoop))
                     {
-
                         var h = this.FMn.get(t.RotatePoint ?? "");
                         let s = Rotator_1.Rotator.Create(e.RootComponent.D_GetRelativeTransform().Rotator());
                         var r = t.RotationConfig && 0 < t.RotationConfig.length ? t.RotationConfig : void 0;
@@ -271,10 +233,8 @@ this.EIe?.GetPbDataId()]), !1)
                         m = r ?? a;
                         if (m)
                         {
-
                             for (let o = 0; o < m.length; o++)
                             {
-
                                 let t = m[o];
                                 var _;
                                 v = Rotator_1.Rotator.Create();
@@ -297,6 +257,6 @@ this.EIe?.GetPbDataId()])
         }
     }
 };
-SceneItemRotatorComponent = SceneItemRotatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(180)], SceneItemRotatorComponent);
+SceneItemRotatorComponent = SceneItemRotatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(182)], SceneItemRotatorComponent);
 exports.SceneItemRotatorComponent = SceneItemRotatorComponent;
 //# sourceMappingURL=SceneItemRotatorComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ SkillBehaviorAction_1 = require("../NewWorld/Character/Common/Component/Skill/Sk
 CreatureController_1 = require("../World/Controller/CreatureController");
 class TsAnimNotifySummonRandom extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SummonIndex = 0;
         this.Action = void 0;
@@ -24,16 +21,13 @@ class TsAnimNotifySummonRandom extends TsAnimNotifyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
     K2_Notify(e, r)
     {
-
         var t, i;
         e = e.GetOwner();
         return !!(e && e instanceof TsBaseCharacter_1.default) && !(!e?.CharacterActorComponent?.IsAutonomousProxy || !(e = e?.CharacterActorComponent?.Entity)?.Valid || !((i = e.GetComponent(45)) && i.CurrentSkill && this.Action) || (i = {
-
             Entity: e,
             SkillComponent: i,
             Skill: i.CurrentSkill
@@ -41,7 +35,6 @@ class TsAnimNotifySummonRandom extends TsAnimNotifyBase_1.default
     }
     GetNotifyName()
     {
-
         return "随机召唤"
     }
 }

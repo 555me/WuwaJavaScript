@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FormationDataModel = void 0;
@@ -13,10 +12,8 @@ CharacterUnifiedStateTypes_1 = require("../../NewWorld/Character/Common/Componen
 CACHE_ON_LAND_SIZE = 15;
 class FormationDataModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PlayerAggroSet = new Set;
         this.OnLandPositionQueue = new Queue_1.Queue(CACHE_ON_LAND_SIZE);
@@ -25,42 +22,34 @@ class FormationDataModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return !0
     }
     OnClear()
     {
-
         return this.PlayerAggroSet.clear();
         this.OnLandPositionQueue.Clear(), !0
     }
     OnLeaveLevel()
     {
-
         return this.OnLandPositionQueue.Clear(), !0
     }
     RefreshOnLandPosition()
     {
-
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
         if (t)
         {
-
-            var e = t.GetComponent(188);
+            var e = t.GetComponent(190);
             r = e?.PositionState;
             e = e?.PositionSubState;
             if (r === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && e !== CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface && e !== CharacterUnifiedStateTypes_1.ECharPositionSubState.WalkOnAir)
             {
-
                 r = t.GetComponent(1);
                 e = r?.Owner;
                 if (e && !e.bHidden)
                 {
-
                     t = r.ActorLocationProxy;
                     if (t)
                     {
-
                         let e = void 0;
                         (e = (e = this.OnLandPositionQueue.Size >= CACHE_ON_LAND_SIZE ? this.OnLandPositionQueue.Pop() : e) || Vector_1.Vector.Create())?.DeepCopy(t);
                         this.OnLandPositionQueue.Push(e)
@@ -71,7 +60,6 @@ class FormationDataModel extends ModelBase_1.ModelBase
     }
     GetLastPositionOnLand()
     {
-
         return this.OnLandPositionQueue.Front
     }
 }

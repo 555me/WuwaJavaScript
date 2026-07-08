@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,10 +10,8 @@ GlobalData_1 = require("../../../GlobalData");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class TsDecoratorNowTimeCompare extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BlackboardKey = "";
         this.IsGreaterThan = !0;
@@ -26,7 +23,6 @@ class TsDecoratorNowTimeCompare extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsBlackboardKey = "";
         this.TsIsGreaterThan = !1;
@@ -34,12 +30,10 @@ class TsDecoratorNowTimeCompare extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsBlackboardKey = this.BlackboardKey; this.TsIsGreaterThan = this.IsGreaterThan; this.TsCompareValue = this.CompareValue)
     }
     PerformConditionCheckAI(e, t)
     {
-
         var r, o;
         return this.InitTsVariables(), !!this.TsBlackboardKey && ((r = e.AiController) ? (r = r.CharActorComp.Entity.Id; o = Time_1.Time.WorldTime, !(r = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(r; this.TsBlackboardKey)) || (o = o - r; this.TsIsGreaterThan ? o > this.TsCompareValue : this.TsCompareValue > o)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1))

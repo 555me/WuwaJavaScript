@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowModel = void 0;
@@ -14,10 +13,8 @@ LevelFlowResourceManager_1 = require("./LevelFlowResourceManager");
 LevelFlowTiTanData_1 = require("./LevelFlowTiTanData");
 class LevelFlowModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsDebug = !1;
         this.IsIgnoreForceMove = !1;
@@ -31,12 +28,10 @@ class LevelFlowModel extends ModelBase_1.ModelBase
         this.Ovg = void 0;
         this.kXd = (e, t) =>
         {
-
             if (t)
                 if (e.SectionId !== this.xXd.SectionId) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "section回调异常");
                 else if (this.xXd.Exit(); this.BXd++; this.BXd < this.TTf.GetCapacity())
             {
-
                 const e = this.TTf.GetSection(this.BXd);
                 e && (this.xXd = e; this.OXd(e))
             }
@@ -45,50 +40,41 @@ class LevelFlowModel extends ModelBase_1.ModelBase
         };
         this.Lrm = (e, t) =>
         {
-
             this.UUf ? (this.wXt(); this.Ovg?.(t); this.Ovg = void 0) : t ? e.SectionId !== this.xXd.SectionId ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "section回调异常") : this.xXd.Enter() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "回退都失败了，怎么能成功呢")
         };
         this.mTm = (e, t) =>
         {
-
             t && this.dTm.delete(e)
         }
     }
     InitTaskTreeInfo(e, t)
     {
-
         this._rf = e;
         this.urf = t
     }
     InitTiTanLevelFlowInfo()
     {
-
         this.TTf = new LevelFlowTiTanData_1.LevelFlowTiTanData;
         this.TTf.Init()
     }
     StartLevelFlow(e)
     {
-
         this.TTf.GetCapacity() <= 0 || (this.UUf = !1; this.BXd = e, (e = this.TTf.GetSection(this.BXd)) && (this.xXd = e; this.OXd(e)))
     }
     OnTick(e)
     {
-
         if (this.xXd)
         {
-
             this.xXd.Tick(e);
             for (const t of this.dTm) t.Tick(e)
         }
     }
     OXd(e)
     {
-
         e.BindCompleteCallBack(this.kXd), e.Enter()
     }
     ResetLevelFlow(e = !1)
     {
-
         this.UUf = e;
         this.xXd && (this.xXd.BindResetCompleteCallBack(this.Lrm); this.xXd.Reset());
         for (const t of this.dTm) t.Reset();
@@ -96,32 +82,26 @@ class LevelFlowModel extends ModelBase_1.ModelBase
     }
     RollBackLevelFlow(e)
     {
-
         this.xXd ? (this.Ovg = e; this.ResetLevelFlow(!0)) : e(!0)
     }
     PushDynamicAction(e)
     {
-
         this.IsEnd || this.xXd && (this.dTm.add(e), e.BindCompleteCallBack(this.mTm), e.Execute())
     }
     wXt()
     {
-
         this.xXd = void 0, LevelFlowResourceManager_1.LevelFlowResourceManager.Release()
     }
     get TreeIncId()
     {
-
         return this._rf
     }
     get TreeNodeId()
     {
-
         return this.urf
     }
     get IsEnd()
     {
-
         return this.UUf
     }
 }

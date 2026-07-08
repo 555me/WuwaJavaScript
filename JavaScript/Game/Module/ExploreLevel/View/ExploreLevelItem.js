@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreLevelItem = void 0;
@@ -13,10 +12,8 @@ SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ExploreLevelItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -25,7 +22,6 @@ class ExploreLevelItem extends UiPanelBase_1.UiPanelBase
         this.mVt = void 0;
         this.dVt = () =>
         {
-
             var e = this.cVt.GetAreaConfig();
             i = e.DeliveryMarkType;
             e = e.DeliveryMarkId;
@@ -33,13 +29,11 @@ class ExploreLevelItem extends UiPanelBase_1.UiPanelBase
         };
         this.CVt = () =>
         {
-
             this.mVt && this.mVt(this.cVt)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UISprite]];
         this.BtnBindInfo = [[4;
 this.dVt], [5;
@@ -53,13 +47,11 @@ this.CVt]]
     {}
     OnBeforeDestroy()
     {
-
         this.cVt = void 0;
         this.mVt = void 0
     }
     Refresh(e, i, t)
     {
-
         this.cVt = e;
         this.SetTextureByPath(ModelManager_1.ModelManager.ExploreLevelModel.ExploreScoreItemTexturePath; this.GetTexture(0));
         var s = e.GetAreaNameTextId();
@@ -70,12 +62,10 @@ this.CVt]]
     }
     BindOnClickedReceiveButton(e)
     {
-
         this.mVt = e
     }
     GetKey(e, i)
     {
-
         return this.GridIndex
     }
 }

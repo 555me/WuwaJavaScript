@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsDangoChangeHighCommand = void 0;
@@ -9,22 +8,18 @@ const ChessController_1 = require("../../Activity/ActivityContent/ChessGameplay/
 RacingBetsCommandBase_1 = require("./RacingBetsCommandBase");
 class RacingBetsDangoChangeHighCommand extends RacingBetsCommandBase_1.RacingBetsCommandBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CommandType = 6;
         this.ukc = void 0
     }
     Init(e)
     {
-
         this.ukc = e
     }
     async OnExecute()
     {
-
         let e = this.ukc.R5n[0].Kz_;
         s = this.ukc.R5n[0].vJ_;
         for (const t of this.ukc.R5n) s < t.vJ_ && (e = t.Kz_; s = t.vJ_);
@@ -32,7 +27,6 @@ class RacingBetsDangoChangeHighCommand extends RacingBetsCommandBase_1.RacingBet
     }
     LogInfo()
     {
-
         return "RacingBetsDangoChangeHighCommand"
     }
 }

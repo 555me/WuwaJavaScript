@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowContext = void 0;
@@ -11,10 +10,8 @@ StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 CAPACITY = 20;
 class FlowContext
 {
-
     constructor()
     {
-
         this.IsServerNotify = !1;
         this.FlowListName = "";
         this.FlowId = 0;
@@ -53,7 +50,6 @@ class FlowContext
     }
     Init(t, i)
     {
-
         this.ht();
         this.IsServerNotify = t.IsServerNotify;
         this.FlowIncId = t.FlowIncId;
@@ -73,7 +69,6 @@ class FlowContext
     }
     ht()
     {
-
         this.FlowIncId = -1;
         this.Context = void 0;
         this.CurActionId = 0;
@@ -109,59 +104,35 @@ class FlowContext
     }
     AddDeferredFinalizeFlag(t)
     {
-
         this.DeferredFinalizeFlags |= t
     }
     ConsumeDeferredFinalizeFlags()
     {
-
         var t = this.DeferredFinalizeFlags;
         return this.DeferredFinalizeFlags = 0, t
     }
     static Create()
     {
-
         let t = FlowContext.Pool.Get();
         return t = t || FlowContext.Pool.Create()
     }
     Recycle()
     {
-
         this.ht(), FlowContext.Pool.Put(this)
     }
     get FormatId()
     {
-
-        return this.FormatIdInner || (this.FormatIdInner = StringUtils_1.StringUtils.Format("{
-
-                0
-            },
-            {
-
-                1
-            },
-            {
-
-                2
-            }
-            ";
-            this.FlowListName; this.FlowId.toString(); this.FlowStateId.toString()));
-    this.FormatIdInner
-}
-LogError(t, ...i)
-{
-
-    Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, StringUtils_1.StringUtils.Format("[Flow] {
-
-            0
-        }
-        ",t),...i,["
-        IncId ";
-        this.FlowIncId], ["Id";
+        return this.FormatIdInner || (this.FormatIdInner = StringUtils_1.StringUtils.Format("{0},{1},{2}"; this.FlowListName; this.FlowId.toString(); this.FlowStateId.toString()));
+        this.FormatIdInner
+    }
+    LogError(t, ...i)
+    {
+        Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, StringUtils_1.StringUtils.Format("[Flow] {0}", t), ...i, ["IncId";
+this.FlowIncId], ["Id";
 this.FormatId], ["ActionId";
 this.CurActionId], ["SubActionId";
 this.CurSubActionId], ["TalkId";
 this.CurTalkId])
-}
+    }
 }(exports.FlowContext = FlowContext).Pool = new Pool_1.Pool(CAPACITY, () => new FlowContext);
 //# sourceMappingURL=FlowData.js.map

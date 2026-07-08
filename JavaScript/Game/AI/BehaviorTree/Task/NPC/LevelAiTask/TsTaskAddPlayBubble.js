@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../../../Core/Common/Log");
@@ -12,10 +11,8 @@ TsAiController_1 = require("../../../../Controller/TsAiController");
 TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FlowListName = "";
         this.FlowId = 0;
@@ -37,7 +34,6 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsFlowListName = "";
@@ -51,10 +47,8 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         if (!this.IsInitTsVariables || GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             this.IsInitTsVariables = !0;
             this.TsFlowListName = this.FlowListName;
             this.TsFlowId = this.FlowId;
@@ -67,7 +61,6 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
             var i = this.PbDataIds?.Num() ?? 0;
             for (let t = 0; t < i; t++)
             {
-
                 var s = this.PbDataIds.Get(t);
                 this.TsPbDataIds.push(s)
             }
@@ -75,18 +68,14 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
     }
     ReceiveExecuteAI(t, i)
     {
-
         if (this.InitTsVariables(), t instanceof TsAiController_1.default)
         {
-
             if (this.TsPbDataIds.length)
                 if (this.TsFlowListName)
                 {
-
                     var s = t.AiController.CharActorComp;
                     if (s)
                     {
-
                         var e = s.CreatureData.GetPbDataId();
                         o = [e];
                         let t = !1;
@@ -108,33 +97,27 @@ t.GetClass().GetName()]);
     }
     CreateCharacterFlowData()
     {
-
         var t = this.TsPbDataIds.slice();
         i = new DynamicFlowController_1.CharacterDynamicFlowData;
         s = {
-
             FlowListName: this.TsFlowListName,
             FlowId: this.TsFlowId,
             StateId: this.TsStateId
         };
         e = {
-
             Radius: this.TsEnterRadius,
             Height: this.TsEnterHeight
         };
         o = {
-
             Radius: this.TsLeaveRadius,
             Height: this.TsLeaveHeight
         };
         e = {
-
             EntityIds: t,
             EnterRadius: this.TsEnterRadius || void 0,
             LeaveRadius: this.TsLeaveRadius || void 0,
             TriggerCylinderConfig: this.TsLeaveHeight ?
             {
-
                 InnerConfig: e,
                 OuterConfig: o
             } : void 0,

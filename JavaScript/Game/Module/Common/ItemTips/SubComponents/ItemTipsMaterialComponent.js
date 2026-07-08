@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TipsMaterialComponent = void 0;
@@ -14,10 +13,8 @@ ItemTipsBaseSubComponent_1 = require("./ItemTipsBaseSubComponent");
 ItemTipsGetWay_1 = require("./ItemTipsGetWay");
 class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubComponent
 {
-
     constructor(i)
     {
-
         super(i);
         this.Pe = void 0;
         this.Axt = void 0;
@@ -25,38 +22,32 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIItem], [10, UE.UITexture], [11, UE.UIText], [12, UE.UIItem], [13, UE.UIText]]
     }
     OnStart()
     {
-
         var i = this.GetItem(6);
         this.Axt = new ItemTipsGetWay_1.TipsGetWayPanel(i)
     }
     OnBeforeDestroy()
     {
-
         this.Pe && (this.Pe = void 0, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(void 0))
     }
     Refresh(i)
     {
-
         var t = () =>
         {
-
             var i = this.Pe;
-            t = (this.q8p(i), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId));
-            e = this.G8p(t?.ItemType);
-            this.O8p(i, t?.ItemType, e);
-            this.F8p(i)
+            t = (this.aQp(i), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId));
+            e = this.hQp(t?.ItemType);
+            this.lQp(i, t?.ItemType, e);
+            this._Qp(i)
         };
         this.Pe = i, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(i);
         this.InAsyncLoading() ? this.OperationMap.set("Refresh", t) : t()
     }
-    q8p(i)
+    aQp(i)
     {
-
         var t = !StringUtils_1.StringUtils.IsEmpty(i.MaterialType);
         t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.MaterialType); this.GetText(0).SetUIActive(t); this.GetSprite(1).SetUIActive(void 0 !== i.FunctionSpritePath), i.FunctionSpritePath && this.SetSpriteByPath(i.FunctionSpritePath; this.GetSprite(1), !1), !StringUtils_1.StringUtils.IsEmpty(i.TxtEffect));
         t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TxtEffect, ...i.TxtEffectArgs); this.GetText(4).SetUIActive(t), !StringUtils_1.StringUtils.IsEmpty(i.TxtDescription));
@@ -64,21 +55,18 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
         this.GetText(5).SetUIActive(t);
         this.xxt(i.LimitTimeTxt)
     }
-    G8p(i)
+    hQp(i)
     {
-
         let t = !1;
         return t = void 0 !== i && !1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemTypeConfig(i)?.ShowStock ? !0 : t
     }
-    O8p(i, t, e)
+    lQp(i, t, e)
     {
-
         this.SetPanelNumVisible(!e);
         this.Pxt(this.GetWayDataList(i, t)), e || (t = i.Num; this.GetText(3).SetText(t.toString()); this.GetText(3).useChangeColor = 0 === t)
     }
-    F8p(i)
+    _Qp(i)
     {
-
         var t = ModelManager_1.ModelManager.RoleDevelopModel;
         e = void 0 !== t && 0 !== t.DevTargetRoleId && t.IsDevelopRoleNeedItem(i.ConfigId);
         s = e ? t.GetDevelopRoleNeedItemCount(i.ConfigId) : 0;
@@ -88,26 +76,26 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
     }
     GetWayDataList(i, t)
     {
-
         var e = 0 < i.Num;
         return 60005 === t && e ? [] : i.GetWayData ?? []
     }
     Pxt(i)
     {
-
-        this.GetItem(6).SetUIActive(0 !== i.length), i && this.Axt.Refresh(i)
+        var t = this.n1v(i);
+        this.GetItem(6).SetUIActive(t), i && this.Axt.Refresh(i)
+    }
+    n1v(i)
+    {
+        return 0 < i.length && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()
     }
     xxt(i)
     {
-
         this.GetItem(7).SetUIActive(void 0 !== i), i && this.GetText(8).SetText(i)
     }
     SetPanelNumVisible(i)
     {
-
         var t = () =>
         {
-
             this.GetItem(2).SetUIActive(i)
         };
         this.InAsyncLoading() ? this.OperationMap.set("SetPanelNumVisible", t) : t()

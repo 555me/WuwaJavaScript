@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingTaskData = void 0;
 class FishingTaskData
 {
-
     constructor()
     {
-
         this.TaskId = 0;
         this.Status = 1;
         this.JumpId = 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleArrowSubModel = exports.MOTOR_HORIZONTAL_MOVE_LIMIT = exports.TRACK_HALF_WIDTH = void 0;
@@ -16,10 +15,8 @@ MotorcycleArrowGenerate_1 = require("./MotorcycleArrowGenerate");
 ACTIVE_SKILL_ID = (exports.TRACK_HALF_WIDTH = 500; exports.MOTOR_HORIZONTAL_MOVE_LIMIT = 1e3, 220003);
 class MotorcycleArrowSubModel extends KscSubModelBase_1.KscSubModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ViewModeCollectionSelect = MotorcycleArrowCollectionSelectViewModel_1.MotorcycleArrowCollectionSelectViewModel.Create(this);
         this.DelayShowCollectionSelectView = 0;
@@ -69,39 +66,32 @@ class MotorcycleArrowSubModel extends KscSubModelBase_1.KscSubModelBase
     }
     GetSkillDtPath()
     {
-
         return MotorcycleArrowSubModel.SkillDtPath
     }
     GetEntityDtPath()
     {
-
         return MotorcycleArrowSubModel.EntityDtPath
     }
     SceneSegmentDtPath()
     {
-
         return MotorcycleArrowSubModel.SceneSegmentDtPath
     }
     SetMotorcycleKscEntity(t)
     {
-
         this.MotorcycleKscEntity = t;
         this.MotorcycleKscEntityId = t.EntityId_
     }
     GetMotorcycleArrowBattleSkillData()
     {
-
         return this.qBg || (this.qBg = new MotorcycleArrowBattleSkillData_1.MotorcycleArrowBattleSkillData(ACTIVE_SKILL_ID); this.qBg.InitData(InputMappingsDefine_1.actionMappings.载具漂移));
         this.qBg
     }
     OnInit()
     {
-
         return this.HeadStateManager.Init(), !0
     }
     OnClear()
     {
-
         return this.SubLevelIndex = 0;
         this.CurrentGroupWaveIndex = 0;
         this.LevelConfig = void 0;

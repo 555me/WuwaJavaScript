@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSpawnMonsterConfig = void 0;
@@ -9,10 +8,8 @@ const UnionSpawnMonsterCompleteConditionHelper_1 = require("./UnionSpawnMonsterC
 UnionSpawnMonsterPreConditionHelper_1 = require("./UnionSpawnMonsterPreConditionHelper");
 class FbSpawnMonsterConfig
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.tgh = !1;
         this.FFe = 0;
@@ -27,27 +24,22 @@ class FbSpawnMonsterConfig
     }
     static Create(t)
     {
-
         if (t) return new FbSpawnMonsterConfig(t)
     }
     get Id()
     {
-
         return this.tgh || (this.tgh = !0; this.FFe = this.FbDataInternal.id());
         this.FFe
     }
     get DelayTime()
     {
-
         return this.Gfh || (this.Gfh = !0; this.Ofh = this.FbDataInternal.delayTime());
         this.Ofh
     }
     get TargetsToAwake()
     {
-
         if (!this.Kqh)
         {
-
             this.Kqh = !0;
             this.$qh = new Array;
             var i = this.FbDataInternal.targetsToAwakeLength();
@@ -59,14 +51,12 @@ class FbSpawnMonsterConfig
     }
     get CompleteCondition()
     {
-
         var t, i;
         return !this.Xqh && (this.Xqh = !0; t = this.FbDataInternal.completeConditionType(); i = UnionSpawnMonsterCompleteConditionHelper_1.UnionSpawnMonsterCompleteConditionHelper.GetUnionSpawnMonsterCompleteConditionObject(t)) && (this.Yqh = UnionSpawnMonsterCompleteConditionHelper_1.UnionSpawnMonsterCompleteConditionHelper.ReadUnionSpawnMonsterCompleteCondition(t; this.FbDataInternal.completeCondition(i)));
         this.Yqh
     }
     get PreCondition()
     {
-
         var t, i;
         return !this.Hgh && (this.Hgh = !0; t = this.FbDataInternal.preConditionType(); i = UnionSpawnMonsterPreConditionHelper_1.UnionSpawnMonsterPreConditionHelper.GetUnionSpawnMonsterPreConditionObject(t)) && (this.Wgh = UnionSpawnMonsterPreConditionHelper_1.UnionSpawnMonsterPreConditionHelper.ReadUnionSpawnMonsterPreCondition(t; this.FbDataInternal.preCondition(i)));
         this.Wgh

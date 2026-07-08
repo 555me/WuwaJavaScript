@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaSubView = void 0;
@@ -18,10 +17,8 @@ ButtonItem_1 = require("../../../Common/Button/ButtonItem");
 PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Q6a = void 0;
         this.Ebu = void 0;
@@ -29,14 +26,11 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Zpu = void 0;
         this.p5t = e =>
         {
-
             UiManager_1.UiManager.OpenView("PhantomArenaEntranceView"; this.ActivityBaseData.Id)
         };
         this.Z6c = () =>
         {
-
             var e = {
-
                 TabViewName: "PhantomArenaEntranceTaskTabView",
                 ActivityId: this.ActivityBaseData.Id
             };
@@ -44,34 +38,28 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.Jj1 = () =>
         {
-
             UiManager_1.UiManager.OpenView("PhantomArenaMasterInfoView"; this.ActivityBaseData.Id)
         };
         this.Ibu = () =>
         {
-
             var e = this.ActivityBaseData;
             0 < e.RecommendQuestId && !ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e.RecommendQuestId) && UiManager_1.UiManager.OpenView("QuestView", e.RecommendQuestId)
         };
         this.Tbu = () =>
         {
-
             this.nOe()
         };
         this.bbu = (e, t) =>
         {
-
             t >= Protocol_1.Aki.Protocol.hTs.a3_ && this.nOe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.SpineSkeletonAnimationComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.Q6a.SetData(this.ActivityBaseData);
         this.Q6a.SetClickFunc(this.p5t), await this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
@@ -86,7 +74,6 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnBeforeShow()
     {
-
         var e = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? "IdleF" : "IdleM";
         this.GetSpine(6).SetAnimation(0, e, !0);
         this.nOe();
@@ -94,23 +81,19 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Tbu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityCrossDayRefresh; this.Tbu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.bbu)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Tbu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityCrossDayRefresh; this.Tbu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.bbu)
     }
     OnRefreshView()
     {
-
         this.nOe();
         this.K8e()
     }
     nOe()
     {
-
         this.Q6a.SetBtnText(PhantomArenaDefine_1.ACTIVITY_SUBVIEW_TEXT_UNLOCK);
         this.Q6a?.RefreshFunction();
         var [e, t] = ModelManager_1.ModelManager.PhantomArenaModel.IsInLimitTime(this.ActivityBaseData.Id);
@@ -120,14 +103,12 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     Uke()
     {
-
         var e = this.ActivityBaseData;
         this.Ebu.SetContentByTextId(e.RecommendQuestTips);
         this.Ebu.SetUiActive(0 < e.RecommendQuestId && !ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e.RecommendQuestId))
     }
     pmt()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaModel;
         t = e.GetMasterLevel(this.ActivityBaseData.Id);
         e = e.GetMasterLevelMax(this.ActivityBaseData.Id);
@@ -135,12 +116,10 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnBeforeHide()
     {
-
         this.Ovt()
     }
     K8e()
     {
-
         this.Ovt();
         this.evu.BindRedDot("RedDotPhantomArenaLimitReward"; this.ActivityBaseData.Id);
         this.Zpu.BindRedDot("RedDotPhantomArenaLevelReward"; this.ActivityBaseData.Id);
@@ -148,14 +127,12 @@ class PhantomArenaSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     Ovt()
     {
-
         this.evu.UnBindRedDot();
         this.Zpu.UnBindRedDot();
         this.Q6a?.GetFunctional()?.FunctionButton?.UnBindRedDot()
     }
     OnTimer()
     {
-
         var [e, t] = ModelManager_1.ModelManager.PhantomArenaModel.IsInLimitTime(this.ActivityBaseData.Id);
         this.evu?.SetUiActive(e), e && this.evu?.SetText(t)
     }

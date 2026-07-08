@@ -1,21 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponVisibleTagHelper = void 0;
 const GameplayTagUtils_1 = require("../../../../../../Core/Utils/GameplayTagUtils");
 class WeaponVisibleTagHelper
 {
-
     constructor()
     {
-
         this.cer = 0;
         this.mer = (i, s) =>
         {
-
             var t = this.cer;
             s ? this.cer++ : this.cer--;
             0 === t && 0 < this.cer ? this.der(!0; this.Owner) : 0 < t && 0 === this.cer && this.der(!1; this.Owner)
@@ -28,10 +24,8 @@ class WeaponVisibleTagHelper
     }
     Init(i, s, t, h)
     {
-
         if (t)
         {
-
             this.Clear();
             this.cer = 0;
             this.TagComp = s;
@@ -39,7 +33,6 @@ class WeaponVisibleTagHelper
             this.Owner = i;
             for (const e of t)
             {
-
                 var o;
                 "" !== e && (o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e); this.Tags.push(o))
             }
@@ -50,7 +43,6 @@ class WeaponVisibleTagHelper
     }
     Clear()
     {
-
         this.Owner = void 0;
         this.TagComp = void 0;
         this.der = void 0;

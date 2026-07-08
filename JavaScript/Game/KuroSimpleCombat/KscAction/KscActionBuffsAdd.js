@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KscActionBuffsAdd = void 0;
@@ -9,17 +8,14 @@ const MathUtils_1 = require("../../../Core/Utils/MathUtils");
 KscActionBase_1 = require("./KscActionBase");
 class KscActionBuffsAdd extends KscActionBase_1.KscActionBase
 {
-
     constructor(s)
     {
-
         super(MathUtils_1.MathUtils.LongToNumber(s.F4n ?? 0));
         this.Params = void 0;
         this.Params = s
     }
     async RunContent()
     {
-
         var s = this.KscCtrl.CurSubModel.GetLogicProxy(this.EntityId);
         void 0 === s ? (this.Warn("Skill", "刷新buff时找不到Id", ["EntityId";
 this.EntityId], ["Params";
@@ -27,22 +23,18 @@ this.Params]); this.SetResult()) : (await this.PId(s), await this.Promise?.Promi
     }
     async PId(s)
     {
-
         var t = this.KscCtrl.CurSubModel.KscEntities.get(s);
         if (t && t.Valid)
         {
-
             var i = Object.keys(this.Params.Uzc.JHu);
             try
             {
-
                 var a = await this.KscCtrl.LoadBuffAssets(i);
                 if (this.IsCancel) this.Warn("Skill", "buff加载完成后, 任务已被取消", ["id", s], ["Params";
 this.Params]);
                 else
                     for (const r of i)
                     {
-
                         var e = Number.parseInt(r);
                         h = a.get(e);
                         t.KscEntity.ApplyBuffSelf(h)
@@ -50,14 +42,12 @@ this.Params]);
             }
             catch (s)
             {
-
                 this.Warn("Skill", "实体子类型变更刷新异常" + s, ["id";
 this.EntityId], ["Params";
 this.Params])
             }
             finally
             {
-
                 this.SetResult()
             }
         }

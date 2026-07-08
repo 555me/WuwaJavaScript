@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCheckSystemState = exports.unionToUnionCheckSystemState = exports.UnionCheckSystemState = void 0;
@@ -12,10 +11,8 @@ var UnionCheckSystemState;
 
 function unionToUnionCheckSystemState(e, t)
 {
-
     switch (UnionCheckSystemState[e])
     {
-
         case "NONE":
             return;
         case "CheckCollectionShopState":
@@ -31,10 +28,8 @@ function unionToUnionCheckSystemState(e, t)
 
 function unionListToUnionCheckSystemState(e, t, o)
 {
-
     switch (UnionCheckSystemState[e])
     {
-
         case "NONE":
             return;
         case "CheckCollectionShopState":
@@ -48,7 +43,6 @@ function unionListToUnionCheckSystemState(e, t, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CheckCollectionShopState = 1] = "CheckCollectionShopState";
     e[e.CheckMoonBuildingState = 2] = "CheckMoonBuildingState";

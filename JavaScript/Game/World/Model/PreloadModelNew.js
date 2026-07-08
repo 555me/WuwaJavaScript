@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PreloadModelNew = exports.PreloadSkillSaveData = exports.PreloadModelConfigSaveData = exports.PreloadSaveData = void 0;
@@ -27,20 +26,16 @@ CloudGameManager_1 = require("../../Manager/CloudGameManager");
 PreloadDefine_1 = require("../../Preload/PreloadDefine");
 class PreloadSaveData
 {
-
     constructor()
     {
-
         this.Animations = void 0;
         this.Others = []
     }
 }
 class PreloadModelConfigSaveData extends(exports.PreloadSaveData = PreloadSaveData)
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorClassPath = void 0
     }
@@ -48,10 +43,8 @@ class PreloadModelConfigSaveData extends(exports.PreloadSaveData = PreloadSaveDa
 exports.PreloadModelConfigSaveData = PreloadModelConfigSaveData;
 class PreloadSkillSaveData extends PreloadSaveData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SkillId = void 0
     }
@@ -59,10 +52,8 @@ class PreloadSkillSaveData extends PreloadSaveData
 exports.PreloadSkillSaveData = PreloadSkillSaveData;
 class PreloadModelNew extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EnablePreloadLog = !1;
         this.ProjectPath = void 0;
@@ -92,12 +83,10 @@ class PreloadModelNew extends ModelBase_1.ModelBase
     }
     get HoldPreloadObject()
     {
-
         return this.REr
     }
     OnInit()
     {
-
         return this.ProjectPath = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectDir());
         this.JsonExportRootPath = UE.KismetSystemLibrary.ConvertToAbsolutePath(this.ProjectPath + "../Config/Client/Preload/");
         this.ModelConfigJsonExportPath = this.JsonExportRootPath + "ModelConfig/";
@@ -115,72 +104,58 @@ class PreloadModelNew extends ModelBase_1.ModelBase
     }
     G4a()
     {
-
         for (const e of PbDataPreloadAll_1.configPbDataPreloadAll.GetConfigList()) this.PbDataPreloadDataMap.has(e.MapId) || this.PbDataPreloadDataMap.set(e.MapId, new Map);
         this.PbDataPreloadDataMap.get(e.MapId)?.set(e.PbDataId, e)
     }
     EFl()
     {
-
         for (const e of BulletPreloadByAll_1.configBulletPreloadByAll.GetConfigList()) this.BulletPreloadDataMap.has(e.ActorBlueprint) || this.BulletPreloadDataMap.set(e.ActorBlueprint, new Map);
         this.BulletPreloadDataMap.get(e.ActorBlueprint)?.set(e.BulletId; this.AFl(e))
     }
     GetBulletPreloadData(e, t)
     {
-
         return PreloadDefine_1.PreloadSetting.LoadAllPreloadData ? this.BulletPreloadDataMap.get(e)?.get(t) : BulletPreloadByActorBlueprintAndBulletId_1.configBulletPreloadByActorBlueprintAndBulletId.GetConfig(e, t)
     }
     yFl()
     {
-
         CommonSkillPreloadAll_1.configCommonSkillPreloadAll.GetConfigList()?.forEach(e =>
         {
-
             this.CommonSkillPreloadDataMap?.push(e)
         })
     }
     GetCommonSkillPreloadData()
     {
-
         return this.CommonSkillPreloadDataMap
     }
     IFl()
     {
-
         var e;
         for (const t of ModelConfigPreloadByAll_1.configModelConfigPreloadByAll.GetConfigList()) this.ModelConfigPreloadDataMap.has(t.Id) || ((e = this.AFl(t)).ActorClassPath = t.ActorClassPath; this.ModelConfigPreloadDataMap.set(t.Id, e))
     }
     GetModelConfigPreloadData(e)
     {
-
         return PreloadDefine_1.PreloadSetting.LoadAllPreloadData ? this.ModelConfigPreloadDataMap.get(e) : ModelConfigPreloadById_1.configModelConfigPreloadById.GetConfig(e)
     }
     TFl()
     {
-
         for (const e of StateMachinePreloadByAll_1.configStateMachinePreloadByAll.GetConfigList()) this.StateMachinePreloadDataMap.has(e.FsmKey) || this.StateMachinePreloadDataMap.set(e.FsmKey; this.AFl(e))
     }
     GetStateMachinePreloadData(e)
     {
-
         return PreloadDefine_1.PreloadSetting.LoadAllPreloadData ? this.StateMachinePreloadDataMap.get(e) : StateMachinePreloadByFsmKey_1.configStateMachinePreloadByFsmKey.GetConfig(e)
     }
     LFl()
     {
-
         for (const e of TemplateDataPreloadByAll_1.configTemplateDataPreloadByAll.GetConfigList()) this.TemplatePreloadDataMap.has(e.Id) || this.TemplatePreloadDataMap.set(e.Id; this.AFl(e))
     }
     GetTemplatePreloadData(e)
     {
-
         return PreloadDefine_1.PreloadSetting.LoadAllPreloadData ? this.TemplatePreloadDataMap.get(e) : TemplateDataPreloadById_1.configTemplateDataPreloadById.GetConfig(e)
     }
     UFl()
     {
-
         for (const t of EntitySkillPreloadByAll_1.configEntitySkillPreloadByAll.GetConfigList())
         {
-
             var e = this.AFl(t);
             e.SkillId = t.SkillId;
             this.SkillPreloadDataMap.has(t.ActorBlueprint) ? this.SkillPreloadDataMap.get(t.ActorBlueprint)?.push(e) : this.SkillPreloadDataMap.set(t.ActorBlueprint, [e])
@@ -188,18 +163,15 @@ class PreloadModelNew extends ModelBase_1.ModelBase
     }
     GetSkillPreloadData(e)
     {
-
         return PreloadDefine_1.PreloadSetting.LoadAllPreloadData ? this.SkillPreloadDataMap.get(e) : EntitySkillPreloadByActorBlueprint_1.configEntitySkillPreloadByActorBlueprint.GetConfigList(e)
     }
     AFl(e)
     {
-
         var t = new PreloadSaveData;
         return 0 < e.ActorClass.length && (t.Others = t.Others?.concat(Array.from(e.ActorClass))), 0 < e.Animations.length && (t.Animations = Array.from(e.Animations)), 0 < e.Effects.length && (t.Others = t.Others?.concat(Array.from(e.Effects))), 0 < e.Audios.length && (t.Others = t.Others?.concat(Array.from(e.Audios))), 0 < e.Materials.length && (t.Others = t.Others?.concat(Array.from(e.Materials))), 0 < e.Meshes.length && (t.Others = t.Others?.concat(Array.from(e.Meshes))), 0 < e.AnimationBlueprints.length && (t.Others = t.Others?.concat(Array.from(e.AnimationBlueprints))), 0 < e.Others.length && (t.Others = t.Others?.concat(Array.from(e.Others))), t
     }
     OnClear()
     {
-
         return this.REr.Clear();
         this.REr?.IsValid() && this.REr.Clear();
         this.REr = void 0;
@@ -211,13 +183,11 @@ class PreloadModelNew extends ModelBase_1.ModelBase
     }
     AddPreloadResource(e)
     {
-
         var t;
         this.PreloadAssetMap.has(e) ? (t = this.PreloadAssetMap.get(e); this.PreloadAssetMap.set(e, t + 1)) : this.PreloadAssetMap.set(e, 1)
     }
     RemovePreloadResource(e)
     {
-
         if (!this.PreloadAssetMap.has(e)) return !1;
         let t = this.PreloadAssetMap.get(e);
         return 0 < t && (t--; this.PreloadAssetMap.set(e, t));
@@ -225,94 +195,76 @@ class PreloadModelNew extends ModelBase_1.ModelBase
     }
     ClearPreloadResource()
     {
-
         this.PreloadAssetMap.clear();
         this.REr.Clear();
         this.LoadingNeedWaitEntitySet.clear()
     }
     AddEntityAsset(e, t)
     {
-
         return !this.AllEntityAssetMap.has(e) && (this.AllEntityAssetMap.set(e, t), !0)
     }
     HasEntityAsset(e)
     {
-
         return this.AllEntityAssetMap.has(e)
     }
     GetEntityAssetElement(e)
     {
-
         return this.AllEntityAssetMap.get(e)
     }
     RemoveEntityAsset(e)
     {
-
         return this.AllEntityAssetMap.delete(e)
     }
     ClearEntityAsset()
     {
-
         this.AllEntityAssetMap.clear()
     }
     AddPbEntityAsset(e, t)
     {
-
         return !this.AllPbEntityAssetMap.has(e) && (this.AllPbEntityAssetMap.set(e, t), !0)
     }
     HasPbEntityAsset(e)
     {
-
         return this.AllPbEntityAssetMap.has(e)
     }
     GetPbEntityAssetElement(e)
     {
-
         return this.AllPbEntityAssetMap.get(e)
     }
     RemovePbEntityAsset(e)
     {
-
         return this.AllPbEntityAssetMap.delete(e)
     }
     ClearPbEntityAsset()
     {
-
         this.AllPbEntityAssetMap.forEach((e, t) =>
         {
-
             e.Clear()
         });
         this.AllPbEntityAssetMap.clear()
     }
     CleanPlotAsset()
     {
-
         this.PlotAssetManager.RemoveAllPreload()
     }
     AddNeedWaitEntity(e)
     {
-
         this.LoadingNeedWaitEntitySet.add(e)
     }
     RemoveNeedWaitEntity(e)
     {
-
         this.LoadingNeedWaitEntitySet.delete(e)
     }
     AddCommonSkill(e, t, i)
     {
-
         return this.PEr.has(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 重复添加技能", ["SkillId", e]), !1) : (this.PEr.set(e, [t, i]), !0)
     }
     IsCommonSkill(e)
     {
-
         return this.PEr.has(e)
     }
     GetCommonSkill(e)
     {
-
         return this.PEr.get(e)
     }
 }

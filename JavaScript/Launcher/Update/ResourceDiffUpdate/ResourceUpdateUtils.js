@@ -2,12 +2,10 @@
 
 function parseMp4FinishQuestFlagToSet(e)
 {
-
     var r = new Set;
     if (e && 0 !== e.length)
         for (let t = 0; t < e.length; t++)
         {
-
             var s;
             o = e[t];
             i = Math.floor(o) >>> 0;
@@ -18,7 +16,6 @@ function parseMp4FinishQuestFlagToSet(e)
 }
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.parseMp4FinishQuestFlagToSet = void 0;

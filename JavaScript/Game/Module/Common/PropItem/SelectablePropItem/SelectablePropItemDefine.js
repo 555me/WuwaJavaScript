@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SelectablePropData = void 0;
 const ModelManager_1 = require("../../../../Manager/ModelManager");
 class SelectablePropData
 {
-
     constructor()
     {
-
         this.IncId = 0;
         this.ItemId = 0;
         this.Count = 1;
@@ -25,7 +22,6 @@ class SelectablePropData
     }
     GetIsLock()
     {
-
         var t;
         return !(this.IncId < 0 || !(t = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.IncId))) && t.GetIsLock()
     }

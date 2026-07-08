@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AnniversarySubActivityWuWuPackUiItem = exports.AnniversarySubActivityWuWuPack = void 0;
@@ -13,16 +12,13 @@ AnniversarySubActivityDataBase_1 = require("./AnniversarySubActivityDataBase");
 AnniversaryActivityEnterItem_1 = require("./Item/AnniversaryActivityEnterItem");
 class AnniversarySubActivityWuWuPack extends AnniversarySubActivityDataBase_1.AnniversarySubActivityDataBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gV_ = void 0
     }
     get ActivityData()
     {
-
         return this.gV_ || (this.gV_ = this.GetActivityData());
         this.gV_
     }
@@ -30,7 +26,6 @@ class AnniversarySubActivityWuWuPack extends AnniversarySubActivityDataBase_1.An
     {}
     GetCurrentProgress()
     {
-
         let i = 0;
         t = 0;
         var r;
@@ -38,7 +33,6 @@ class AnniversarySubActivityWuWuPack extends AnniversarySubActivityDataBase_1.An
         if (e)
             for (const s of e)
             {
-
                 if (0 < s.DropId)
                     for (const o of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s.DropId)) o[0].ItemId === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (i += o[1]; r = this.ActivityData?.GetTaskPackById(s.Id)) && r.HadReward && (t += o[1]);
                 var a;
@@ -54,31 +48,24 @@ class AnniversarySubActivityWuWuPack extends AnniversarySubActivityDataBase_1.An
 exports.AnniversarySubActivityWuWuPack = AnniversarySubActivityWuWuPack;
 class AnniversarySubActivityWuWuPackUiItem extends AnniversaryActivityEnterItem_1.AnniversaryActivityEnterItem
 {
-
     ChildUpdateTips()
     {
-
         var t = this.GetText(1);
         if (t && this.Data)
         {
-
             t.SetUIActive(!1);
             var r = this.Data.GetActivityData();
             if (r && r.IsUnLock())
             {
-
                 var e;
                 a = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage();
                 if (a && 0 !== a.length)
                 {
-
                     let i = 0;
                     for (const n of a)
                     {
-
                         if (r.IsPackUnlocked(n.Id))
                         {
-
                             if (r.GetTaskPackById(n.Id)?.HadReward && r.TargetPackIsAllRewarded(n.Id)) continue;
                             return t.SetUIActive(!0), void t.ShowTextNew("Activity_Anniversary2_04_Reward")
                         }

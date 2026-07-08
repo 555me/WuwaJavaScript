@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GiftItemData = exports.InventoryGiftData = void 0;
 const UiPopViewData_1 = require("../../Ui/Define/UiPopViewData");
 class InventoryGiftData extends UiPopViewData_1.UiPopViewData
 {
-
     constructor(t, i, s, e, o)
     {
-
         super();
         this.InitializedSelectedId = void 0;
         this.SelectedCount = void 0;
@@ -27,10 +24,8 @@ class InventoryGiftData extends UiPopViewData_1.UiPopViewData
 exports.InventoryGiftData = InventoryGiftData;
 class GiftItemData
 {
-
     constructor(t, i, s)
     {
-
         this.ItemId = void 0;
         this.ItemCount = void 0;
         this.IncId = void 0;
@@ -41,7 +36,6 @@ class GiftItemData
     }
     SetPhantomItemData(t)
     {
-
         this.PhantomItemData = t
     }
 }

@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SignalItemBase = void 0;
 const UiComponentsAction_1 = require("../../../../Ui/Base/UiComponentsAction");
 class SignalItemBase extends UiComponentsAction_1.UiComponentsAction
 {
-
     constructor(t, s, i, e)
     {
-
         super();
         this.Type = 0;
         this.GameplayType = 2;
@@ -31,35 +28,29 @@ class SignalItemBase extends UiComponentsAction_1.UiComponentsAction
     }
     Reset()
     {
-
         this.CurrentRelativeX = 0;
         this.OnReset()
     }
     InitByGameplayType(t)
     {
-
         this.GameplayType = t
     }
     Update(t)
     {
-
         this.CurrentRelativeX = t;
         this.OnUpdate()
     }
     GetProgress()
     {
-
         return 0
     }
     OnCatchBtnDown()
     {
-
         this.IsCatchBtnDown = !0;
         this.RelativeXWhenCatchDown = this.CurrentRelativeX
     }
     OnCatchBtnUp()
     {
-
         this.IsCatchBtnDown = !1;
         this.RelativeXWhenCatchUp = this.CurrentRelativeX
     }
@@ -67,18 +58,15 @@ class SignalItemBase extends UiComponentsAction_1.UiComponentsAction
     {}
     OnUpdate()
     {
-
         var t;
         return !!this.RootHalfWidth && (t = this.CurrentRelativeX - this.Width; t = this.CurrentRelativeX >= -this.RootHalfWidth && t <= this.RootHalfWidth; this.RootItem?.SetUIActive(t), t)
     }
     TestCanBtnDown()
     {
-
         return !1
     }
     TestCanBtnUp()
     {
-
         return !1
     }
 }

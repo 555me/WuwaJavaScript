@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballAttributeDetailView = void 0;
@@ -12,10 +11,8 @@ GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollVi
 PinballAttributeDetailItem_1 = require("./PinballAttributeDetailItem");
 class PinballAttributeDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AttributeDataList = void 0;
         this.CaptionItem = void 0;
@@ -23,18 +20,15 @@ class PinballAttributeDetailView extends UiViewBase_1.UiViewBase
         this.zLg = () => new PinballAttributeDetailItem_1.PinballAttributeDetailItem;
         this.dV1 = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.AttributeDataList = this.OpenParam;
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem;
         this.AttrScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.zLg), await Promise.all([this.AttrScrollView.RefreshByDataAsync(this.AttributeDataList);

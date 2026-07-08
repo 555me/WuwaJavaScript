@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionStopGuestUiAnimationType = exports.unionToUnionStopGuestUiAnimationType = exports.UnionStopGuestUiAnimationType = void 0;
@@ -10,10 +9,8 @@ var UnionStopGuestUiAnimationType;
 
 function unionToUnionStopGuestUiAnimationType(t, e)
 {
-
     switch (UnionStopGuestUiAnimationType[t])
     {
-
         case "NONE":
             return;
         case "StopGuestCartethyia":
@@ -25,10 +22,8 @@ function unionToUnionStopGuestUiAnimationType(t, e)
 
 function unionListToUnionStopGuestUiAnimationType(t, e, n)
 {
-
     switch (UnionStopGuestUiAnimationType[t])
     {
-
         case "NONE":
             return;
         case "StopGuestCartethyia":
@@ -38,7 +33,6 @@ function unionListToUnionStopGuestUiAnimationType(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.StopGuestCartethyia = 1] = "StopGuestCartethyia"
 }(UnionStopGuestUiAnimationType = exports.UnionStopGuestUiAnimationType || (exports.UnionStopGuestUiAnimationType = {}));

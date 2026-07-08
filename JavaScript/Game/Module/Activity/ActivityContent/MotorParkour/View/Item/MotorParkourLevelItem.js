@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorParkourLevelItem = void 0;
@@ -13,10 +12,8 @@ TimeUtil_1 = require("../../../../../../Common/TimeUtil");
 GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 class MotorParkourLevelItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.TDe = void 0;
@@ -24,26 +21,22 @@ class MotorParkourLevelItem extends GridProxyAbstract_1.GridProxyAbstract
         {};
         this.N8e = () =>
         {
-
             this.Pe.IsUnLock || this.OnDeselected(!1);
             this.OnToggleCallback?.(this.Pe)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIArtText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIExtendToggleTextureTransition], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.N8e]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(0).bLockStateOnSelect = !0
     }
     async RefreshAsync(t, e, i)
     {
-
         this.Pe = t;
         var s = this.GetUiExtendToggleTextureTransition(5);
         await this.SetExtendToggleTextureTransitionGroupByPath(t.SelectedSmallBgTexture, s, [3, 4, 5]), await this.SetExtendToggleTextureTransitionGroupByPath(t.SmallBgTexture, s, [0, 1, 2]);
@@ -55,39 +48,32 @@ this.N8e]]
     }
     hmd()
     {
-
         this.Pe && this.Pe.IsUnLock && this.RefreshAsync(this.Pe, !1, 0)
     }
     kot()
     {
-
         this.xHe();
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.hmd()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     xHe()
     {
-
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     OnSelected(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(1);
         this.Pe.HasLevelRedDot && (this.Pe.ReadLevelRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Pe.ActivityId));
         this.GetItem(6)?.SetUIActive(this.Pe.HasLevelRedDot)
     }
     OnDeselected(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(0)
     }
     GetKey(t, e)
     {
-
         return t.Id
     }
 }

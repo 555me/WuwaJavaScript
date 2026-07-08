@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPrefabConfig = exports.unionToUnionPrefabConfig = exports.UnionPrefabConfig = void 0;
@@ -14,10 +13,8 @@ var UnionPrefabConfig;
 
 function unionToUnionPrefabConfig(e, n)
 {
-
     switch (UnionPrefabConfig[e])
     {
-
         case "NONE":
             return;
         case "PrefabConfig":
@@ -37,10 +34,8 @@ function unionToUnionPrefabConfig(e, n)
 
 function unionListToUnionPrefabConfig(e, n, o)
 {
-
     switch (UnionPrefabConfig[e])
     {
-
         case "NONE":
             return;
         case "PrefabConfig":
@@ -58,7 +53,6 @@ function unionListToUnionPrefabConfig(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.PrefabConfig = 1] = "PrefabConfig";
     e[e.RandomPrefabConfig = 2] = "RandomPrefabConfig";

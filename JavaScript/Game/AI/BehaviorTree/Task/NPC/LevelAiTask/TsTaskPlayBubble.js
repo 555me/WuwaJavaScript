@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../../../Core/Common/Log");
@@ -12,10 +11,8 @@ TsAiController_1 = require("../../../../Controller/TsAiController");
 TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FlowListName = "";
         this.FlowId = 0;
@@ -27,7 +24,6 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsFlowListName = "";
@@ -36,15 +32,12 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsFlowListName = this.FlowListName; this.TsFlowId = this.FlowId; this.TsStateId = this.StateId)
     }
     ReceiveExecuteAI(e, o)
     {
-
         var t, r;
         this.InitTsVariables(), e instanceof TsAiController_1.default ? this.TsFlowListName ? (r = e.AiController.CharActorComp) ? (t = {
-
             FlowListName: this.TsFlowListName,
             FlowId: this.TsFlowId,
             StateId: this.TsStateId
@@ -56,10 +49,8 @@ e.GetClass().GetName()]);
     }
     CreateCharacterFlowData(e, o)
     {
-
         var t = new DynamicFlowController_1.CharacterDynamicFlowData;
         o = {
-
             EntityIds: [],
             Flow: o,
             WaitTime: 0,
@@ -71,7 +62,6 @@ e.GetClass().GetName()]);
         t.BubbleData = o;
         t.Callback = () =>
         {
-
             ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(r)
         }, t
     }

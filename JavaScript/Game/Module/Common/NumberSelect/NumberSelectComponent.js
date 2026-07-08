@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NumberSelectComponent = void 0;
@@ -13,10 +12,8 @@ LongPressButtonItem_1 = require("../Button/LongPressButtonItem");
 MAX_VALUE = 9999;
 class NumberSelectComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.Fwt = void 0;
         this.Vwt = void 0;
@@ -27,15 +24,13 @@ class NumberSelectComponent extends UiPanelBase_1.UiPanelBase
         this.BY = 0;
         this.Kwt = MAX_VALUE;
         this.bY = 1;
-        this.MMp = !1;
+        this.uIp = !1;
         this.Qwt = () =>
         {
-
             this.SelectMax()
         };
         this.Xwt = t =>
         {
-
             this.Wwt = t;
             this.Vwt.SetInteractive(t !== this.Hwt.MaxValue);
             this.Fwt.SetInteractive(t !== this.Hwt.MinValue);
@@ -46,26 +41,22 @@ class NumberSelectComponent extends UiPanelBase_1.UiPanelBase
         };
         this.$wt = () =>
         {
-
             this.Hwt.SetValue(this.Wwt - 1, !0)
         };
         this.Ywt = () =>
         {
-
             this.Hwt.SetValue(this.Wwt + 1, !0)
         };
         this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIText], [4, UE.UISliderComponent], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
 this.Qwt]]
     }
     OnStart()
     {
-
         this.Hwt = this.GetSlider(4);
         this.Hwt.OnValueChangeCb.Bind(this.Xwt);
         this.Fwt = new LongPressButtonItem_1.LongPressButtonItem(this.GetButton(0), 1; this.$wt);
@@ -77,7 +68,6 @@ this.Qwt]]
     }
     OnBeforeDestroy()
     {
-
         this.Hwt.OnValueChangeCb.Unbind();
         this.Vwt.ShouldPlayLongPressSound = !1;
         this.Fwt.ShouldPlayLongPressSound = !1;
@@ -86,12 +76,11 @@ this.Qwt]]
     }
     Jwt()
     {
-
         var t = this.GetText(2);
         i = this.GetText(3);
         s = this.GetIfLimit();
-        e = this.MMp ? this.bY : s ? 0 : 1;
-        h = this.MMp ? this.bY : 1;
+        e = this.uIp ? this.bY : s ? 0 : 1;
+        h = this.uIp ? this.bY : 1;
         t.SetText(e.toString());
         i.SetText(this.BY.toString());
         this.Hwt.SetMaxValue(this.BY, !1);
@@ -102,38 +91,31 @@ this.Qwt]]
     }
     SetMaxBtnShowState(t)
     {
-
         this.GetButton(7)?.RootUIComp.SetUIActive(t)
     }
     GetIfLimit()
     {
-
         return this.BY <= 1
     }
     GetIfSelectMax()
     {
-
         return this.Wwt === this.BY
     }
     SelectMax()
     {
-
         this.Hwt.SetValue(this.BY, !1);
         this.Xwt(this.BY)
     }
     SetNumberSelectTipsText(t)
     {
-
         this.jwt.SetText(t)
     }
     SetNumberSelectTipsVisible(t)
     {
-
         this.jwt.SetUIActive(t)
     }
     SetComponentLimitState(t)
     {
-
         this.SetMinTextShowState(!t);
         this.GetItem(6).SetRaycastTarget(!t);
         this.Hwt.SetSelfInteractive(!t);
@@ -141,81 +123,66 @@ this.Qwt]]
     }
     SetMinTextShowState(t)
     {
-
         this.GetText(2).SetUIActive(t)
     }
     SetAddReduceButtonActive(t)
     {
-
         this.Fwt.SetActive(t);
         this.Vwt.SetActive(t)
     }
     SetAddReduceButtonInteractive(t)
     {
-
         this.SetAddButtonInteractive(t);
         this.SetReduceButtonInteractive(t)
     }
     SetAddButtonInteractive(t)
     {
-
         this.GetButton(1).SetSelfInteractive(t)
     }
     SetReduceButtonInteractive(t)
     {
-
         this.GetButton(0).SetSelfInteractive(t)
     }
     Init(t)
     {
-
         this.Pe = t;
         this.Refresh(this.Pe.MaxNumber)
     }
     GetSelectNumber()
     {
-
         return this.Wwt
     }
     SetLimitMaxValue(t)
     {
-
         this.Kwt = Math.min(t, MAX_VALUE)
     }
     SetLimitMaxValueForce(t)
     {
-
         this.Kwt = t
     }
     ResetLimitMaxValue()
     {
-
         this.Kwt = MAX_VALUE
     }
     SetMinValue(t)
     {
-
         this.bY = t
     }
     EnableUseCustomMinValue(t)
     {
-
-        this.MMp = t
+        this.uIp = t
     }
     Refresh(t)
     {
-
         this.BY = MathUtils_1.MathUtils.Clamp(t; this.bY; this.Kwt);
         this.Jwt()
     }
     ChangeValue(t; i = !0)
     {
-
         !i && this.Wwt === t || (this.Hwt.SetValue(t, !1); this.Xwt(t))
     }
     SetSliderAndButtonInteractive(t)
     {
-
         this.Fwt.SetInteractive(t);
         this.Vwt.SetInteractive(t);
         this.Hwt.SetSelfInteractive(t);

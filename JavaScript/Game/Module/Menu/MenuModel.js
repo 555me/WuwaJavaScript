@@ -140,7 +140,7 @@ class MenuModel extends ModelBase_1.ModelBase
     pac(e)
     {
         var t;
-        return !(Info_1.Info.IsPs5Platform() && 1 === e.Ps5Hide || Info_1.Info.IsXboxPlatform() && !Info_1.Info.IsWinGDKPlatform() && 1 === e.XboxHide || Info_1.Info.IsIosPlatform() && this.vac(e.Id) || (t = this.pNn.get(e.FunctionId)) && t.Check() || Application_1.Application.IsPublicationApp() && 4 === e.MainType || e.FunctionId === GameSettingsDefine_1.EFunction.KeyboardLockEnemyMode || e.FunctionId === GameSettingsDefine_1.EFunction.GamepadLockEnemyMode) && (Platform_1.Platform.IsCloudGame() ? this.yac(e) : this.Ij1(e))
+        return !(Info_1.Info.IsPs5Platform() && 1 === e.Ps5Hide || Info_1.Info.IsXboxPlatform() && !Info_1.Info.IsWinGDKPlatform() && 1 === e.XboxHide || Info_1.Info.IsXboxPlatform() && Info_1.Info.IsWinGDKPlatform() && 1 === e.WinGDKHide || Info_1.Info.IsIosPlatform() && this.vac(e.Id) || (t = this.pNn.get(e.FunctionId)) && t.Check() || Application_1.Application.IsPublicationApp() && 4 === e.MainType || e.FunctionId === GameSettingsDefine_1.EFunction.KeyboardLockEnemyMode || e.FunctionId === GameSettingsDefine_1.EFunction.GamepadLockEnemyMode) && (Platform_1.Platform.IsCloudGame() ? this.yac(e) : this.Ij1(e))
     }
     Ij1(e)
     {

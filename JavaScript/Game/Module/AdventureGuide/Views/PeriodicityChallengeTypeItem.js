@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PeriodicityChallengeTypeItem = void 0;
@@ -17,10 +16,8 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class PeriodicityChallengeTypeItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.q8e = 4;
         this.G8e = void 0;
@@ -29,20 +26,17 @@ class PeriodicityChallengeTypeItem extends GridProxyAbstract_1.GridProxyAbstract
         this.A5e = () => !this.W5e || this.W5e(this.q8e);
         this.N8e = e =>
         {
-
             1 === e && this.G8e(this.q8e; this.H5e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[4, UE.UIText], [8, UE.UIText], [3, UE.UISprite], [0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIItem], [7, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.N8e]]
     }
     OnStart()
     {
-
         this.H5e = this.GetExtendToggle(0);
         this.H5e?.CanExecuteChange.Bind(this.A5e);
         this.GetItem(2).SetUIActive(!1);
@@ -52,21 +46,17 @@ this.N8e]]
     }
     BindOnToggleFunc(i)
     {
-
         this.G8e = (e, t) =>
         {
-
             i(e, t)
         }
     }
     BindCanToggleExecuteChange(e)
     {
-
         this.W5e = e
     }
     Refresh(e, t, i)
     {
-
         this.q8e = e;
         var e = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.q8e);
         r = this.GetText(4);
@@ -79,14 +69,12 @@ this.N8e]]
     }
     RefreshSubText()
     {
-
         let e = void 0;
         var t;
         5 === this.q8e ? e = this.oMd() : 28 === this.q8e ? e = this.nMd() : 29 === this.q8e ? e = this.rMd() : 30 === this.q8e && (e = this.QfC()), e && (this.GetItem(7).SetUIActive(e.IsFinish); this.GetItem(2).SetUIActive(e.RedPoint); this.GetText(8).SetText(e.SubText), (t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.q8e))?.TimeOutDay) && this.IsTimeOutType() && (t = e.LeftTime <= t.TimeOutDay * TimeUtil_1.TimeUtil.OneDaySeconds; this.GetItem(12).SetUIActive(t))
     }
     oMd()
     {
-
         var e, t, i, r, s;
         if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10055)) return r = ModelManager_1.ModelManager.TowerModel;
         e = MathUtils_1.MathUtils.LongToNumber(r.TowerEndTime) - TimeUtil_1.TimeUtil.GetServerTime();
@@ -96,7 +84,6 @@ this.N8e]]
         s = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty();
         s = ConfigManager_1.ConfigManager.TowerClimbConfig.GetNewTowerDifficultTitle(s),
         {
-
             LeftTime: 0 < e ? e : 0,
             CurrentNum: t,
             TotalNum: i,
@@ -107,12 +94,10 @@ this.N8e]]
     }
     nMd()
     {
-
         var e, t, i;
         r = ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data;
         if (r && r.IsUnLock()) return [t, i] = (e = ModelManager_1.ModelManager.ShipTowerModel).GetEndlessRewardProgressNumData(),
         {
-
             LeftTime: e.GetRemainTime(),
             CurrentNum: t,
             TotalNum: i,
@@ -123,14 +108,12 @@ this.N8e]]
     }
     rMd()
     {
-
         var e, t, i;
         r = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
         if (r && r.IsUnLock()) return e = r.Score ?? 0;
         t = r.GetCycleConfig()?.MaxScore ?? 0;
         i = (ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityData)?.GetCycleConfig()?.CycleName ?? "",
         {
-
             LeftTime: r.GetCycleRemainTime() ?? 0,
             CurrentNum: e,
             TotalNum: t,
@@ -141,12 +124,10 @@ this.N8e]]
     }
     QfC()
     {
-
         var e;
         t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData;
         if (t && t.IsUnLock() && t.IsInCycle()) return e = t.IsLevelUnlocked(!0) ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal",
         {
-
             LeftTime: t.GetCycleRemainTime() ?? 0,
             CurrentNum: 0,
             TotalNum: 0,
@@ -157,7 +138,6 @@ this.N8e]]
     }
     RefreshDoubleIcon()
     {
-
         var e = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.q8e);
         t = ModelManager_1.ModelManager.ActivityRegressModel.IsHasDoubleDrop(this.q8e);
         e = void 0 !== e || t;
@@ -165,33 +145,27 @@ this.N8e]]
     }
     OnSelected(e)
     {
-
         e && this.SetSelectToggle(1)
     }
     SetSelectToggle(e = 1)
     {
-
         this.GetExtendToggle(0).SetToggleStateForce(e, !1, !0);
         this.G8e(this.q8e; this.H5e)
     }
     OnlySetSelectToggle(e = 1)
     {
-
         this.GetExtendToggle(0).SetToggleStateForce(e, !1, !0)
     }
     GetSelfToggle()
     {
-
         return this.GetExtendToggle(0)
     }
     GetButtonItem()
     {
-
         return this.GetExtendToggle(0)?.RootUIComp
     }
     IsTimeOutType()
     {
-
         return 5 === this.q8e || 28 === this.q8e || 29 === this.q8e || 30 === this.q8e
     }
 }

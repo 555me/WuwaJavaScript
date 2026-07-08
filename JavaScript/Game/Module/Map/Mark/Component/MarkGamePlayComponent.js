@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MarkGamePlayComponent = void 0;
@@ -14,10 +13,8 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 MapComponent_1 = require("../../Base/MapComponent");
 class MarkGamePlayComponent extends MapComponent_1.MapComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MarkId = 0;
         this.MarkType = 0;
@@ -26,70 +23,57 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
     }
     get ComponentType()
     {
-
         return 10
     }
     set GamePlayState(e)
     {
-
         this.PropertyMap.set(0, e)
     }
     get GamePlayState()
     {
-
         return this.PropertyMap.tryGet(0, 0)
     }
     get IsFinish()
     {
-
         return 0 === this.GameplayCompleteRewardIds.length && 0 !== this.GameplayRewardIdList.length ? this.IsAllRewardReceived : 2 === this.GamePlayState
     }
     get IsHide()
     {
-
         return 3 === this.GamePlayState
     }
     get IsDisable()
     {
-
         return 0 === this.MarkId || ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(this.MarkId).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable || this.IsHide
     }
     get IsTeleportLocked()
     {
-
         return 0 === this.MarkId || ModelManager_1.ModelManager.MapModel.IsTeleportLocked(this.MarkId)
     }
     get InGravityLayer()
     {
-
         return 0 !== this.MarkId && (0 === this.Gravity || this.Gravity === ModelManager_1.ModelManager.WorldMapModel.WorldMapGravity)
     }
     get CanShowGravityChildIcon()
     {
-
         return 0 !== this.MarkId && 0 !== this.Gravity && !this.InGravityLayer
     }
     UQu()
     {
-
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark) && 0 !== e.RelativeId) return e.RelativeId
     }
     Ulg()
     {
-
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeDungeonId
     }
     Vgg()
     {
-
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeType
     }
     get GameplayRewardIdList()
     {
-
         var e, t;
         if (1 !== this.Vgg()) return [];
         const r = this.UQu();
@@ -97,30 +81,25 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
     }
     GetNodeRewardId(e, t)
     {
-
         e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayNodeConfig(e, t);
         if ("ChildQuest" === e?.Type) return e.RewardId
     }
     GetTreasureBoxRewardId(e)
     {
-
         e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e; this.MapId);
         if (e) return (0, IComponent_1.getComponent)(e.ComponentsData, "RewardComponent")?.RewardId
     }
     get GameplayCompleteRewardIds()
     {
-
         var e;
         return 1 === this.Vgg() && void 0 !== (e = this.UQu()) && 0 !== e && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.CompleteRewardIds ?? [] : []
     }
     get GameplayDropPreviewItemList()
     {
-
         return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(this.GameplayRewardIdList)
     }
     get ReceivedGameplayRewardIdList()
     {
-
         var e, t, r, a;
         if (1 !== this.Vgg()) return [];
         const i = this.UQu();
@@ -128,24 +107,20 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
     }
     get RewardNodeIds()
     {
-
         var e;
         return 1 === this.Vgg() && void 0 !== (e = this.UQu()) && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.RewardNodeIds ?? [] : []
     }
     get RewardTreasureBoxIds()
     {
-
         var e = this.UQu();
         return void 0 !== e && 1 === this.Vgg() && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e)) ? e.RewardConfig?.TreasureBoxIds ?? [] : []
     }
     get ReceivedGameplayDropPreviewItemList()
     {
-
         return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemListByIdList(this.ReceivedGameplayRewardIdList)
     }
     get IsAllRewardReceived()
     {
-
         var e, t, r, a, i;
         n = this.UQu();
         return void 0 !== n && void 0 !== (e = this.Ulg()) && !!(n = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(n)) && (t = this.RewardNodeIds; r = this.RewardTreasureBoxIds; a = (i = ModelManager_1.ModelManager.LevelPlayReportModel).GetLevelPlayRewardNodeIds(e, n.Id); i = i.GetLevelPlayRewardTreasureBoxIds(e, n.Id), a.length >= t.length) && i.length >= r.length

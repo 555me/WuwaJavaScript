@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryWeaponData = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
 class HonamiStoryWeaponData
 {
-
     constructor(t)
     {
-
         this.xe = 0;
         this.kja = !1;
         this.PluginTags = [];
@@ -36,27 +33,22 @@ class HonamiStoryWeaponData
     }
     get WeaponId()
     {
-
         return this.xe
     }
     get IsUnlock()
     {
-
         return this.kja
     }
     SetUnlock(t)
     {
-
         this.kja = t
     }
     get Config()
     {
-
         return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetWeaponConfig(this.xe)
     }
     get WeaponType()
     {
-
         return this.Config.Type
     }
 }

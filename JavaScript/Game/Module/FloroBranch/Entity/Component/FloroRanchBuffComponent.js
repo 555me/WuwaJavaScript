@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (o, e, n, t)
 {
-
     var r;
     c = arguments.length;
     f = c < 3 ? e : null === t ? t = Object.getOwnPropertyDescriptor(e, n) : t;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (o, e, n, t)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchBuffComponent = void 0;
@@ -20,7 +18,6 @@ const FloroRanchComponentDefine_1 = require("../FloroRanchComponentDefine");
 FloroRanchEntityComponentBase_1 = require("./FloroRanchEntityComponentBase");
 let FloroRanchBuffComponent = class FloroRanchBuffComponent extends FloroRanchEntityComponentBase_1.FloroRanchEntityComponentBase
 {
-
     async ShowAddBuff(o)
     {}
 };

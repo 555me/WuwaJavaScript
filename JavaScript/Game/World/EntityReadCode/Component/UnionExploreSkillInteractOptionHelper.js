@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionExploreSkillInteractOptionHelper = void 0;
@@ -15,13 +14,10 @@ FbExploreSkillRagDollDestroySolidRock_1 = require("./FbExploreSkillRagDollDestro
 FbExploreSkillStatueInteractPoint_1 = require("./FbExploreSkillStatueInteractPoint");
 class UnionExploreSkillInteractOptionHelper
 {
-
     static GetUnionExploreSkillInteractOptionObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillCustom:
                 return new fb_component_1.ExploreSkillCustom;
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillLonelyDollPollutant:
@@ -42,10 +38,8 @@ class UnionExploreSkillInteractOptionHelper
     }
     static ReadUnionExploreSkillInteractOption(e, l)
     {
-
         if (void 0 !== l) switch (e)
         {
-
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillCustom:
                 return FbExploreSkillCustom_1.FbExploreSkillCustom.Create(l);
             case fb_component_1.UnionExploreSkillInteractOption.ExploreSkillLonelyDollPollutant:

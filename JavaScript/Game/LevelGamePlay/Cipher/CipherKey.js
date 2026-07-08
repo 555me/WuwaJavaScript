@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CipherKey = void 0;
@@ -13,10 +12,8 @@ INITGP = 0;
 LEN = 10;
 class CipherKey extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, i)
     {
-
         super();
         this.yye = void 0;
         this.Iye = void 0;
@@ -26,7 +23,6 @@ class CipherKey extends UiPanelBase_1.UiPanelBase
         this.Rye = 0;
         this.Uye = (t, i, e) =>
         {
-
             t = new CipherCircleAttachItem_1.CipherCircleAttachItem(t);
             return t.InitData(this.KeyIndex; this.Dye);
             this.Lye.push(t), t
@@ -36,18 +32,15 @@ class CipherKey extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Tye = new Array;
         for (let t = 0; t < 10; t++) this.Tye.push(t);
         this.Lye = new Array;
         this.Dye = t =>
         {
-
             this.Aye(t)
         };
         this.Iye?.Clear();
@@ -62,7 +55,6 @@ class CipherKey extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.RemoveEvent();
         this.Iye.Clear()
     }
@@ -72,24 +64,20 @@ class CipherKey extends UiPanelBase_1.UiPanelBase
     {}
     InitKey(t)
     {
-
         this.yye = t
     }
     Aye(t)
     {
-
         this.Rye = t;
         this.yye && this.yye(this.KeyIndex, t)
     }
     HandleConfirm(t)
     {
-
         for (const i of this.Lye)
             if (i.GetNumber() === this.Rye) return void i.HandleConfirm(t)
     }
     HandleRest()
     {
-
         this.Iye.ReloadView(LEN; this.Tye);
         this.Iye.AttachToIndex(0)
     }

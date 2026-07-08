@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,10 +10,8 @@ MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class KeepAwayFromGroundParam
 {
-
     constructor()
     {
-
         this.NowTime = -0;
         this.TotalTime = -0
     }
@@ -22,10 +19,8 @@ class KeepAwayFromGroundParam
 const paramsMap = new Map;
 class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.距离水平面最小高度 = 0;
         this.距离水平面最大高度 = 2e3;
@@ -38,7 +33,6 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
         this.TsMinHeight = -0;
         this.TsMaxHeight = -0;
         this.TsMaxSpeed = -0;
@@ -46,7 +40,6 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
     }
     K2_NotifyBegin(t, s, e)
     {
-
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         if (this.TsMinHeight = this.距离水平面最小高度; this.TsMaxHeight = this.距离水平面最大高度; this.TsMaxSpeed = this.MaxSpeed; this.TsTmpVector = Vector_1.Vector.Create(); this.TsMaxHeight < this.TsMinHeight) return Log_1.Log.CheckError() && Log_1.Log.Error("Test", 28, "Z轴帧事件参数错误"), !1;
@@ -58,25 +51,21 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
     }
     K2_NotifyTick(t, s, e)
     {
-
         var r;
         return !(e < MathUtils_1.MathUtils.KindaSmallNumber) && (t = t.GetOwner()) instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent, !!(r = paramsMap.get(t.Entity.Id))) && (this.MoveToTarget(e, r, t), r.NowTime += e, !0)
     }
     K2_NotifyEnd(t, s)
     {
-
         t = t.GetOwner();
         return t instanceof TsBaseCharacter_1.default && (paramsMap.delete(t.CharacterActorComponent.Entity.Id), !0)
     }
     GetRate(t, s)
     {
-
         let e = 1;
         t = s.NowTime + t;
         if (s.TotalTime <= t) e = 1;
         else if (this.MoveCurve)
         {
-
             var r = this.MoveCurve.GetFloatValue(s.NowTime / s.TotalTime);
             i = this.MoveCurve.GetFloatValue(t / s.TotalTime);
             if (1 <= r) return 0;
@@ -84,7 +73,6 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
         }
         else
         {
-
             i = MathUtils_1.MathUtils.GetCubicValue(s.NowTime / s.TotalTime);
             r = MathUtils_1.MathUtils.GetCubicValue(t / s.TotalTime);
             if (1 <= i) return 0;
@@ -94,11 +82,9 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
     }
     MoveToTarget(t, s, e)
     {
-
-        var r = e.Entity.GetComponent(191).GetHeightAboveGround(this.TsMaxHeight);
+        var r = e.Entity.GetComponent(193).GetHeightAboveGround(this.TsMaxHeight);
         if (r < this.TsMinHeight)
         {
-
             this.TsTmpVector.Set(0, 0; this.TsMinHeight - r);
             s = this.GetRate(t, s);
             if (s <= 0) return;
@@ -106,7 +92,6 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
         }
         else
         {
-
             if (!(r >= this.TsMaxHeight && e.ActorLocationProxy.Z > e.LastActorLocation.Z)) return;
             this.TsTmpVector.Set(0, 0, e.LastActorLocation.Z - e.ActorLocationProxy.Z)
         }
@@ -114,7 +99,6 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
     }
     GetNotifyName()
     {
-
         return "角色和地面保持一定距离"
     }
 }

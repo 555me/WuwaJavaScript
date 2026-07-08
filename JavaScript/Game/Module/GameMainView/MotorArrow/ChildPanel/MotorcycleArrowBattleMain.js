@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleArrowBattleMain = void 0;
@@ -21,10 +20,8 @@ MotorcycleArrowScore_1 = require("../ChildItem/MotorcycleArrowScore");
 SimpleBossStateItem_1 = require("../ChildItem/SimpleBossStateItem");
 class MotorcycleArrowBattleMain extends BattleChildViewPanel_1.BattleChildViewPanel
 {
-
     constructor()
     {
-
         super(...arguments);
         this.HpPlayerItem = void 0;
         this.BattleProgressItem = void 0;
@@ -40,7 +37,6 @@ class MotorcycleArrowBattleMain extends BattleChildViewPanel_1.BattleChildViewPa
         this.b8g = 0;
         this.Z4l = () =>
         {
-
             this.ButtonStop.RootUIComp.SetUIActive(!0);
             this.ScoreItem.ShowAsync();
             this.BattleProgressItem.ShowAsync();
@@ -49,27 +45,22 @@ class MotorcycleArrowBattleMain extends BattleChildViewPanel_1.BattleChildViewPa
         };
         this.zAg = t =>
         {
-
             2 === t.ActionType ? (this.BossHpItem?.SetActive(!1); this.BossHpItem2?.SetActive(!1)) : (this.BossHpItem?.GetActive() || (this.BossHpItem?.SetActive(!0); this.BossHpItem2?.SetActive(!0); this.BossHpItem?.UpdateHeadStateInfo(t, !1); this.BossHpItem2?.RefreshBossInfo(t)); this.BossHpItem?.UpdateHeadStateInfo(t); this.BossHpItem2?.UpdateHeadStateInfo(t))
         };
         this.BGg = t =>
         {
-
             this.BossHpItem2?.SetBossName(t)
         };
         this.kGg = () =>
         {
-
             UiManager_1.UiManager.OpenView("MotorFightPauseView")
         };
         this.Io = () =>
         {
-
             this.R8g?.Remove();
             this.SaveItem?.SetUIActive(!0);
             this.R8g = TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 this.R8g = void 0;
                 this.SaveItem?.SetUIActive(!1)
             }; this.b8g)
@@ -77,14 +68,12 @@ class MotorcycleArrowBattleMain extends BattleChildViewPanel_1.BattleChildViewPa
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.kGg]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.HpPlayerItem = new MotorcycleArrowHpPlayerItem_1.MotorcycleArrowHpPlayerItem, await this.HpPlayerItem.CreateByActorAsync(this.GetItem(1).GetOwner());
         this.BattleProgressItem = new MotorcycleArrowBattleProgressItem_1.MotorcycleArrowBattleProgressItem, await this.BattleProgressItem.CreateByActorAsync(this.GetItem(0).GetOwner());
@@ -105,24 +94,20 @@ this.kGg]]
     }
     OnBeforeDestroy()
     {
-
         this.OnRemoveEventListener();
         this.SaveItem?.SetUIActive(!1);
         this.R8g?.Remove()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorArrowBossHpChange; this.zAg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorArrowBossCreate; this.BGg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd; this.Z4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorArrowSave; this.Io)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorArrowBossHpChange; this.zAg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorArrowBossCreate; this.BGg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd; this.Z4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorArrowSave; this.Io)
     }
     OnTickBattleChildViewPanel(t)
     {
-
         this.BattleProgressItem?.OnTick(t);
         this.ScoreItem?.OnTick(t);
         this.HpPlayerItem?.OnTick(t);

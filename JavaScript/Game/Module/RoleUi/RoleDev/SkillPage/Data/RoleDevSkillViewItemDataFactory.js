@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevSkillViewItemDataFactory = void 0;
@@ -11,15 +10,12 @@ NotObtainedRoleDevSkillData_1 = require("./NotObtainedRoleDevSkillData");
 ObtainedRoleDevSkillData_1 = require("./ObtainedRoleDevSkillData");
 class RoleDevSkillViewItemDataFactory
 {
-
     static Create(e, a)
     {
-
         var l = RoleDevUtils_1.RoleDevUtils.GetRoleDevDataTypeByRoleId(e);
         let t = void 0;
         switch (l)
         {
-
             case 0:
                 t = new ObtainedRoleDevSkillData_1.ObtainedRoleDevSkillData;
                 break;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchRewardPreviewItem = void 0;
@@ -16,10 +15,8 @@ PROGRESS_BAR_NORMAL_HEIGHT = 224;
 PROGRESS_BAR_LAST_HEIGHT = 194;
 class DropCatchRewardPreviewItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AQo = 0;
         this.NTt = () =>
@@ -29,45 +26,37 @@ class DropCatchRewardPreviewItem extends GridProxyAbstract_1.GridProxyAbstract
         this.vef = !1;
         this.rOe = () =>
         {
-
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return t.ShowReceivedCallBack = () => this.vef, t
         };
         this.zbe = () =>
         {
-
             return new DropCatchRewardStarItem_1.DropCatchRewardStarItem
         };
         this.jYe = () =>
         {
-
             this.NTt?.(this.AQo)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIArtText], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIButtonComponent], [8, UE.UISprite]];
         this.BtnBindInfo = [[7;
 this.jYe]]
     }
     OnStart()
     {
-
         var t;
         this.bOe || ((t = this.GetScrollViewWithScrollbar(6)) && (this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(t; this.rOe)); this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.zbe))
     }
     Refresh(t, e, r)
     {
-
         if (t)
         {
-
             this.AQo = t.CfgId;
             var i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRewardById(this.AQo);
             if (i)
             {
-
                 this.vef = 2 === t.State;
                 var s = 1 === t.State || 2 === t.State;
                 a = this.GetArtText(2);
@@ -82,7 +71,6 @@ this.jYe]]
     }
     SetClickCallback(t)
     {
-
         this.NTt = t
     }
 }

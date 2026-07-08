@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomHandBookView = void 0;
@@ -26,10 +25,8 @@ HandBookFetterItem_1 = require("./HandBookFetterItem");
 HandBookPhantomItem_1 = require("./HandBookPhantomItem");
 class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.oti = [];
         this.rti = [];
@@ -39,7 +36,6 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         this.bZt = void 0;
         this.Refresh = () =>
         {
-
             this.RefreshTabComponent();
             this.RefreshPhantomTitle();
             this.RefreshPhantom();
@@ -48,19 +44,15 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.OnHandBookRead = (e, t) =>
         {
-
             if (1 === e)
             {
-
                 var n = this.BZt.length;
                 for (let e = 0; e < n; e++)
                 {
-
                     var o = this.BZt[e];
                     i = o.GetData();
                     if (i.Config.Id === t)
                     {
-
                         i.IsNew = !1;
                         o.SetNewFlagVisible(!1);
                         break
@@ -70,7 +62,6 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.TabToggleCallBack = e =>
         {
-
             this.SetDefaultState();
             this.GetItem(0).SetUIActive(!0);
             e = this.oti[e].Id;
@@ -78,13 +69,11 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.InitHandBookCommonItem = () =>
         {
-
             var e = new HandBookCommonItem_1.HandBookCommonItem;
             return this.BZt.push(e), e.BindOnExtendToggleStateChanged(this.OnToggleClick), e
         };
         this.OnToggleClick = e =>
         {
-
             var t = e.Data;
             e = e.MediumItemGrid.GridIndex;
             this.ScrollViewCommon.DeselectCurrentGridProxy();
@@ -93,38 +82,32 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.TabItemProxyCreate = (e, t) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.aei = (e, t) => e.Id - t.Id;
         this.InitHandBookPhantom = (e, t, n) =>
         {
-
             var o = new HandBookPhantomItem_1.HandBookPhantomItem;
             return o.Initialize(e, t), o.BindToggleCallback(this.OnPhantomToggleClick);
             this.nti.push(o),
             {
-
                 Key: n,
                 Value: o
             }
         };
         this.OnPhantomToggleClick = e =>
         {
-
             var t, n;
             0 !== this.sti && (t = e.Config; this.SetLockState(!1), e.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(1, t.ItemId), (n = ConfigManager_1.ConfigManager.HandBookConfig.GetPhantomHandBookConfigById(t.MonsterId)) ? e.IsLock || HandBookController_1.HandBookController.SetPhantomMeshShow(n.Id; this.qZt) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "怪物id为:" + t.MonsterId + "对应声骸图鉴数据找不到！"))
         };
         this.InitHandBookFetterItem = () =>
         {
-
             var e = new HandBookFetterItem_1.HandBookFetterItem;
             return e.BindFetterToggleCallback(this.Gei);
             this.rti.push(e), e
         };
         this.Gei = e =>
         {
-
             var t = e.GetGirdIndex();
             t = (this.ScrollViewFetter.DeselectCurrentGridProxy(); this.ScrollViewFetter.SelectGridProxy(t); this.ScrollViewFetter.RefreshGridProxy(t); e.GetPhantomFetter());
             e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name);
@@ -136,34 +119,28 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     OnStart()
     {
-
         this.SetDefaultState();
         this.Refresh()
     }
     OnAfterShow()
     {
-
         this.bZt = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName("1062")
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead)
     }
     RefreshPhantomContent(e)
     {
-
         var t, n, o, i;
         1 !== this.sti && (this.GetVerticalLayout(18).RootUIComp.SetUIActive(!1); i = e.Config, (n = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, i.Id)) && this.SetDateText(n.CreateTime), e.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(1, i.Id); n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.TypeDescrtption); t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Intensity), (o = []).push(t, e); this.SetNameText(n); this.InitInfoItemLayout(o), HandBookController_1.HandBookController.SetPhantomMeshShow(i.Id; this.qZt); t = []; e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Title1); n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Descrtption1); o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Title2); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Descrtption2), t.push(new HandBookDefine_1.HandBookContentItemData(e, n), new HandBookDefine_1.HandBookContentItemData(o, i)); this.InitContentItemLayout(t))
     }
     RefreshPhantom()
     {
-
         this.RefreshCollectText();
         this.GetItem(26).SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.HandBookConfig.GetPhantomHandBookConfig();
@@ -171,7 +148,6 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         o = t.length;
         for (let e = 0; e < o; e++)
         {
-
             var i, a;
             r = t[e];
             s = new HandBookDefine_1.HandBookCommonItemData;
@@ -183,12 +159,10 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     GetTabItemData(e)
     {
-
         var t = e.length;
         n = new Array;
         for (let e = 0; e < t; e++)
         {
-
             var o = new CommonTabItemBase_1.CommonTabItemData;
             0 === (o.Index = e) && (o.RedDotName = "PhantomHandBook");
             o.Data = this.TabList[e], n.push(o)
@@ -197,26 +171,22 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     RefreshCollectText()
     {
-
         var e = HandBookController_1.HandBookController.GetCollectProgress(1);
         this.SetCollectText(e[0], e[1])
     }
     RefreshLockText()
     {
-
         var e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("PhantomHandBookLock");
         this.SetLockText(e)
     }
     RefreshTabComponent()
     {
-
         this.oti = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetPhantomHandBookPageConfig());
         this.oti.sort(this.aei);
         var t = this.oti.length;
         n = [];
         for (let e = 0; e < t; e++)
         {
-
             var o = this.oti[e];
             n.push(new CommonTabData_1.CommonTabData(o.Icon, void 0))
         }
@@ -225,20 +195,17 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     RefreshPhantomTitle()
     {
-
         var e = ConfigManager_1.ConfigManager.HandBookConfig.GetHandBookEntranceConfig(1);
         this.InitCommonTabTitle(e.TitleIcon, new CommonTabTitleData_1.CommonTabTitleData(e.Name))
     }
     RefreshPhantomFetterTitle()
     {
-
         var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("Fetter");
         t = ConfigManager_1.ConfigManager.HandBookConfig.GetHandBookEntranceConfig(1);
         this.InitCommonTabTitle(t.TitleIcon, new CommonTabTitleData_1.CommonTabTitleData(e))
     }
     RefreshPhantomFetter()
     {
-
         this.GetItem(26).SetUIActive(!0);
         this.GetText(23).SetUIActive(!1);
         var t = ConfigManager_1.ConfigManager.HandBookConfig.GetPhantomFetterHandBookConfig();
@@ -246,7 +213,6 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         o = t.length;
         for (let e = 0; e < o; e++)
         {
-
             var i = t[e];
             i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(i.Id);
             n.push(i)
@@ -258,36 +224,30 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     InitToggleState()
     {
-
         var t = this.rti.length;
         for (let e = 0; e < t; e++)
         {
-
             var n = this.rti[e];
             0 === e ? (n.SetToggleStateForce(1), n.OnSelected(!0)) : n.SetToggleStateForce(0)
         }
     }
     RefreshHandBookPhantomLayout(e)
     {
-
         this.InitHandBookPhantomLayout([]);
         this.RefreshHandBookPhantomItemToggleState()
     }
     RefreshHandBookPhantomItemToggleState()
     {
-
         var t = this.nti.length;
         if (0 !== t)
             for (let e = 0; e < t; e++)
             {
-
                 var n = this.nti[e];
                 0 === e ? (n.SetToggleStateForce(1), n.OnSelected(!0)) : n.SetToggleStateForce(0)
             }
     }
     RefreshPhantomFetterLayout(e)
     {
-
         var t = [];
         n = ConfigManager_1.ConfigManager.TextConfig.GetTextById("FetterEffectDescription");
         o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.EffectDescription);
@@ -298,18 +258,15 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     OnBeforePlayCloseSequence()
     {
-
         UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.bZt)
     }
     OnBeforeCreate()
     {
-
         UiSceneManager_1.UiSceneManager.InitPhantomObserver();
         this.qZt = UiSceneManager_1.UiSceneManager.GetPhantomObserver()
     }
     OnBeforeDestroy()
     {
-
         UiSceneManager_1.UiSceneManager.DestroyPhantomObserver();
         this.qZt = void 0;
         this.oti = [];

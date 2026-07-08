@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QteCooperationHandler = void 0;
@@ -9,17 +8,15 @@ const Log_1 = require("../../../../../Core/Common/Log");
 SceneTeamController_1 = require("../../../SceneTeam/SceneTeamController");
 class QteCooperationHandler
 {
-
     Trigger(e, r)
     {
-
         if (!r.IsMyRole()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "上场角色为其他玩家的角色", ["CreatureDataId";
 r.GetCreatureDataId()]), SceneTeamController_1.SceneTeamController.TryUseMultiQte(r.EntityHandle), !0;
         var e = e.EntityHandle;
         r = r.EntityHandle;
-        o = e.Entity.GetComponent(108);
-        t = r.Entity.GetComponent(108);
-        n = e.Entity.GetComponent(220);
+        o = e.Entity.GetComponent(109);
+        t = r.Entity.GetComponent(109);
+        n = e.Entity.GetComponent(222);
         if (!o || !t) return !1;
         var a = t.GetQteTagData();
         if (!a) return !1;

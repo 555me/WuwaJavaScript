@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var r;
     a = arguments.length;
     s = a < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleTagComponent = void 0;
@@ -27,27 +25,22 @@ CombatMessage_1 = require("../../../../Module/CombatMessage/CombatMessage");
 BaseTagComponent_1 = require("../../../Common/Component/BaseTagComponent");
 let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTagComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OnFormationLoaded = () =>
         {
-
             var e = this.Entity.GetComponent(0);
             o = e.GetPlayerId();
             t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(o);
-            o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)?.GetComponent(220);
+            o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)?.GetComponent(222);
             if (o)
             {
-
                 var n, r;
                 t = t.some(e => e.EntityHandle?.Entity === this.Entity) && o;
                 a = new Map;
                 if (t)
                 {
-
                     var s = this.TagContainer;
                     i = o.TagContainer;
                     for (const l of this.TagContainer.GetAllExactTags()) a.set(l; i.GetExactTagCount(l) - s.GetRawTagCount(5, l));
@@ -63,23 +56,18 @@ this.Entity.Id])
     }
     OnCreate()
     {
-
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.OnFormationLoaded), !0
     }
     OnClear()
     {
-
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.OnFormationLoaded), !0
     }
     OnAnyTagChanged(e, o, t, n)
     {
-
         if (void 0 !== e && t !== o)
         {
-
             switch (e)
             {
-
                 case -1384309247:
                 case -1207177910:
                 case -1388400236:
@@ -88,10 +76,10 @@ this.Entity.Id])
             }
             super.OnAnyTagChanged(e, o, t, n);
             n = this.Entity.GetComponent(0)?.GetPlayerId();
-            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)?.GetComponent(214))?.OnTagChanged(e)
+            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)?.GetComponent(216))?.OnTagChanged(e)
         }
     }
 };
-RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(208)], RoleTagComponent);
+RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], RoleTagComponent);
 exports.RoleTagComponent = RoleTagComponent;
 //# sourceMappingURL=RoleTagComponent.js.map

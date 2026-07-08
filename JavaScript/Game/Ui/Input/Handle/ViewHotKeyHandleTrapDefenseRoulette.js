@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ViewHotKeyHandleTrapDefenseRoulette = void 0;
@@ -10,10 +9,8 @@ TrapDefenseRouletteMainViewProxy_1 = require("../../../Module/Roulette/ViewProxy
 ViewHotKeyHandleRoulette_1 = require("./ViewHotKeyHandleRoulette");
 class ViewHotKeyHandleTrapDefenseRoulette extends ViewHotKeyHandleRoulette_1.ViewHotKeyHandleRoulette
 {
-
     OnOpenViewImplement()
     {
-
         var e = new TrapDefenseRouletteMainViewProxy_1.TrapDefenseRouletteMainViewProxy;
         e.ActionType = Number(this.ViewParam[0]), ControllerHolder_1.ControllerHolder.RouletteController.OpenRouletteMainView(e)
     }

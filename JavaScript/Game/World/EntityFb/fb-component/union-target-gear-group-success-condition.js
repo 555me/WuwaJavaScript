@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTargetGearGroupSuccessCondition = exports.unionToUnionTargetGearGroupSuccessCondition = exports.UnionTargetGearGroupSuccessCondition = void 0;
@@ -13,10 +12,8 @@ var UnionTargetGearGroupSuccessCondition;
 
 function unionToUnionTargetGearGroupSuccessCondition(e, s)
 {
-
     switch (UnionTargetGearGroupSuccessCondition[e])
     {
-
         case "NONE":
             return;
         case "SuccessConditionCountDownState":
@@ -34,10 +31,8 @@ function unionToUnionTargetGearGroupSuccessCondition(e, s)
 
 function unionListToUnionTargetGearGroupSuccessCondition(e, s, t)
 {
-
     switch (UnionTargetGearGroupSuccessCondition[e])
     {
-
         case "NONE":
             return;
         case "SuccessConditionCountDownState":
@@ -53,7 +48,6 @@ function unionListToUnionTargetGearGroupSuccessCondition(e, s, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SuccessConditionCountDownState = 1] = "SuccessConditionCountDownState";
     e[e.SuccessConditionSameArbitraryState = 2] = "SuccessConditionSameArbitraryState";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AvignonActivitySubView = void 0;
@@ -14,27 +13,22 @@ ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class AvignonActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.CommonInfoPanel = void 0;
         this.tWt = () =>
         {
-
             ModelManager_1.ModelManager.AvignonModel.ReadRedDot(), UiManager_1.UiManager.OpenView("AvignonActivityMainView"; this.ActivityBaseData)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.CommonInfoPanel.SetData(this.ActivityBaseData);
         var e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())];
@@ -44,7 +38,6 @@ class AvignonActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRefreshView()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab; this.ActivityBaseData.Id);
         this.CommonInfoPanel.SetFunctionRedDotVisible(ModelManager_1.ModelManager.AvignonModel.CheckRedDot() || this.ActivityBaseData.HasStageRewardRedDot());
         this.CommonInfoPanel?.OnRefreshView()

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleBuffAddItem = void 0;
@@ -10,21 +9,17 @@ Log_1 = require("../../../../Core/Common/Log");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class MoraleBuffAddItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText]]
     }
     Refresh(r)
     {
-
         this.ItemData = r;
         var t = this.GetTexture(0);
         this.SetTextureByPath(r.IconPath, t);

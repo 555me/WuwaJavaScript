@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CookTipsView = void 0;
@@ -18,10 +17,8 @@ CookController_1 = require("../CookController");
 CookItemView_1 = require("./CookItemView");
 class CookTipsView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.fGt = void 0;
         this.iOt = void 0;
@@ -29,41 +26,33 @@ class CookTipsView extends UiPanelBase_1.UiPanelBase
         this.rOt = void 0;
         this.nOt = (e, i, t) =>
         {
-
             i = new CookItemView_1.MaterialItem(i);
             return i.Update(e, t), i.BindOnClickedCallback(this.jYe),
             {
-
                 Key: t,
                 Value: i
             }
         };
         this.jYe = e =>
         {
-
             e.K6n && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.L8n)
         };
         this.pGt = (e, i, t) =>
         {
-
             i = new CookItemView_1.MachiningClueItem(i);
             return i.Update(e.IsUnlock, e.ContentText),
             {
-
                 Key: t,
                 Value: i
             }
         };
         this.sOt = () =>
         {
-
             if (0 === ModelManager_1.ModelManager.CookModel.CurrentCookListType)
             {
-
                 var e = this.fGt;
                 switch (e.SubType)
                 {
-
                     case 6e4:
                         var i = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaByFormulaItemId(e.ItemId);
                         CookController_1.CookController.SendCookFormulaRequest(i.Id);
@@ -74,28 +63,24 @@ class CookTipsView extends UiPanelBase_1.UiPanelBase
             }
             else
             {
-
                 var t = this.fGt;
                 t.IsUnLock ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenCook, t.ItemId) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenProcessedStudy, t.ItemId)
             }
         };
         this.aOt = () =>
         {
-
             ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MaterialShort")
         };
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [6, UE.UIItem], [8, UE.UIItem], [12, UE.UIText], [14, UE.UIText], [15, UE.UIText], [16, UE.UIText], [17, UE.UIItem], [18, UE.UIHorizontalLayout], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIVerticalLayout], [22, UE.UIText], [23, UE.UIButtonComponent]];
         this.BtnBindInfo = [[23;
 this.aOt]]
     }
     OnBeforeDestroy()
     {
-
         this.oOt.ClearChildren();
         this.oOt = void 0;
         this.rOt.ClearChildren();
@@ -103,7 +88,6 @@ this.aOt]]
     }
     OnStart()
     {
-
         this.iOt = new CookItemView_1.ConfirmButtonCompose(this.GetItem(8));
         this.iOt.BindClickFunction(this.sOt);
         this.oOt = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(18); this.nOt);
@@ -111,10 +95,8 @@ this.aOt]]
     }
     RefreshTips(e)
     {
-
         switch ((this.fGt = e).MainType)
         {
-
             case 0:
                 this.hOt();
                 break;
@@ -124,11 +106,9 @@ this.aOt]]
     }
     hOt()
     {
-
         var e = this.fGt;
         switch (e.SubType)
         {
-
             case 6e4:
                 this._Ot();
                 this.uOt(e);
@@ -140,7 +120,6 @@ this.aOt]]
     }
     uOt(e)
     {
-
         var i = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaByFormulaItemId(e.ItemId);
         t = (this.dOt(1), ConfigManager_1.ConfigManager.TextConfig.GetTextById("Recipe"));
         t = (this.COt(t), ConfigManager_1.ConfigManager.CookConfig.GetLocalText(i.Name));
@@ -152,7 +131,6 @@ this.aOt]]
     }
     mOt(e)
     {
-
         var i = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(e.ItemId);
         t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(i.FoodItemId);
         t = (this.dOt(t), ConfigManager_1.ConfigManager.TextConfig.GetTextById("Dishes"));
@@ -170,7 +148,6 @@ this.aOt]]
     }
     _Ot()
     {
-
         this.GetText(3).SetUIActive(!0);
         this.GetText(12).SetUIActive(!0);
         this.GetItem(17).SetUIActive(!1);
@@ -181,7 +158,6 @@ this.aOt]]
     }
     cOt()
     {
-
         this.GetText(3).SetUIActive(!0);
         this.GetText(12).SetUIActive(!0);
         this.GetItem(17).SetUIActive(!0);
@@ -192,7 +168,6 @@ this.aOt]]
     }
     lOt()
     {
-
         this.yOt();
         var e = this.fGt;
         i = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(e.ItemId);
@@ -211,7 +186,6 @@ this.aOt]]
     }
     yOt()
     {
-
         this.GetText(3).SetUIActive(!1);
         this.GetText(12).SetUIActive(!1);
         this.GetItem(19).SetUIActive(!1);
@@ -222,81 +196,66 @@ this.aOt]]
     }
     gOt(e)
     {
-
         this.GetText(0).SetText(e)
     }
     fOt(e)
     {
-
         this.SetTextureByPath(e; this.GetTexture(1))
     }
     pOt(e)
     {
-
         this.GetText(3).SetText(e)
     }
     vOt(e)
     {
-
         this.GetText(12).SetText(e)
     }
     TOt(e)
     {
-
         this.GetText(22).SetText(e)
     }
     COt(e)
     {
-
         this.GetText(15).SetText(e)
     }
     dOt(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(14), "Have", e)
     }
     EOt(e, i, t)
     {
-
         t *= i, e *= i;
         e != t ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "AddProficiency", "+" + i) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "Proficiency"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(16), "CumulativeProficiency", e, t)
     }
     M3e(e, i)
     {
-
         this.iOt.UpdateText(e);
         this.iOt.RefreshButton(i)
     }
     MOt(e)
     {
-
         this.GetButton(23).GetOwner().GetUIItem().SetUIActive(!e)
     }
     SOt(e, i)
     {
-
         e = ModelManager_1.ModelManager.CookModel.GetCookMaterialList(e, i);
         this.oOt.RebuildLayoutByDataNew(e)
     }
     IOt()
     {
-
         var e = this.fGt;
         i = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(e.ItemId);
         t = new Array;
         for (const n of i.InterationId)
         {
-
             var s;
             r = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessMsgById(n);
             e.InteractiveList.includes(n) ? (s = ConfigManager_1.ConfigManager.CookConfig.GetLocalText(r.Introduce), t.push(
             {
-
                 IsUnlock: !0,
                 ContentText: s
             })) : (s = ConfigManager_1.ConfigManager.CookConfig.GetLocalText(r.Description), t.push(
             {
-
                 IsUnlock: !1,
                 ContentText: s
             }))

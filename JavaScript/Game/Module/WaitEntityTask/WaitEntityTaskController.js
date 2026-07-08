@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WaitEntityTaskController = void 0;
@@ -11,32 +10,26 @@ EventSystem_1 = require("../../Common/Event/EventSystem");
 ModelManager_1 = require("../../Manager/ModelManager");
 class WaitEntityTaskController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, WaitEntityTaskController.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, WaitEntityTaskController.zpe), !0
     }
     static OnClear()
     {
-
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, WaitEntityTaskController.GUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, WaitEntityTaskController.zpe), !0
     }
     static AddTask(e)
     {
-
         var t = WaitEntityTaskController.BOe++;
         return ModelManager_1.ModelManager.WaitEntityTaskModel.AddTask(t, e), t
     }
     static RemoveTask(e)
     {
-
         ModelManager_1.ModelManager.WaitEntityTaskModel.RemoveTask(e)
     }
 }(exports.WaitEntityTaskController = WaitEntityTaskController).BOe = 0;
 WaitEntityTaskController.GUe = (e, t, n) =>
 {
-
     var t = t.Entity.GetComponent(0);
     r = t.GetCreatureDataId();
     t = t.GetPbDataId();
@@ -44,7 +37,6 @@ WaitEntityTaskController.GUe = (e, t, n) =>
 };
 WaitEntityTaskController.zpe = (e, t) =>
 {
-
     var t = t.Entity.GetComponent(0);
     n = t.GetCreatureDataId();
     t = t.GetPbDataId();

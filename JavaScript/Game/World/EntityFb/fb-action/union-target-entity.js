@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTargetEntity = exports.unionToUnionTargetEntity = exports.UnionTargetEntity = void 0;
@@ -14,10 +13,8 @@ var UnionTargetEntity;
 
 function unionToUnionTargetEntity(t, e)
 {
-
     switch (UnionTargetEntity[t])
     {
-
         case "NONE":
             return;
         case "PlayerEntity":
@@ -37,10 +34,8 @@ function unionToUnionTargetEntity(t, e)
 
 function unionListToUnionTargetEntity(t, e, n)
 {
-
     switch (UnionTargetEntity[t])
     {
-
         case "NONE":
             return;
         case "PlayerEntity":
@@ -58,7 +53,6 @@ function unionListToUnionTargetEntity(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.PlayerEntity = 1] = "PlayerEntity";
     t[t.SelfEntity = 2] = "SelfEntity";

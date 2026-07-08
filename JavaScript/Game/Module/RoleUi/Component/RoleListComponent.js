@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleListComponent = void 0;
@@ -17,10 +16,8 @@ RoleController_1 = require("../RoleController");
 RoleListItem_1 = require("./RoleListItem");
 class RoleListComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollView = void 0;
         this.RoleViewAgent = void 0;
@@ -28,7 +25,6 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase
         this.RoleSystemUiParams = void 0;
         this.nFe = () =>
         {
-
             var e = new RoleListItem_1.RoleListItem;
             return e.ToggleCallBack = this.n1o;
             e.CanToggleExecuteChange = this.A5e, e
@@ -36,7 +32,6 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase
         this.A5e = e => this.ScrollView.GetGenericLayout().GetSelectedGridIndex() !== e && !UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation();
         this.n1o = e =>
         {
-
             this.ScrollView.GetGenericLayout().SelectGridProxy(e);
             this.RoleViewAgent.SetCurSelectRoleId(this.CurSelectDataId);
             e = this.RoleViewAgent.GetCurSelectRoleData();
@@ -45,42 +40,34 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase
     }
     get CurSelectDataId()
     {
-
         var e = this.ScrollView.GetGenericLayout().GetSelectedGridIndex();
         return !this.DataList || e < 0 || e >= this.DataList.length ? 0 : this.DataList[e].RoleDataId
     }
     GetSelfScrollView()
     {
-
         return this.ScrollView
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent]]
     }
     OnStart()
     {
-
         this.RoleViewAgent = this.OpenParam, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleListComponent"]) : this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.nFe)
     }
     UnBindRedDot()
     {
-
         RedDotController_1.RedDotController.UnBindRedDot("RoleSystemRoleList")
     }
     SetRoleSystemUiParams(e)
     {
-
         this.RoleSystemUiParams = e
     }
     async UpdateComponent(e)
     {
-
         var t = [];
         for (const o of e)
         {
-
             var i = new RoleListItem_1.RoleListItemData;
             i.RoleDataId = o;
             i.NeedShowTrial = this.RoleSystemUiParams?.RoleListNeedTrial ?? !0;
@@ -92,7 +79,6 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase
     }
     SetCurSelection(t)
     {
-
         var e = this.DataList.findIndex(e => e.RoleDataId === t);
         e < 0 || e >= this.DataList.length || (this.n1o(e), (e = this.ScrollView.GetItemByIndex(e)) && this.ScrollView.ScrollTo(e))
     }

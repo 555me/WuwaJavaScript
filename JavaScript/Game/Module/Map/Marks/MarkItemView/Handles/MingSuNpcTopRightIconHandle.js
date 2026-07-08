@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MingSuNpcTopRightIconHandle = void 0;
@@ -11,17 +10,14 @@ WorldMapDefine_1 = require("../../../../WorldMap/WorldMapDefine");
 MarkItemTopRightIconHandle_1 = require("./MarkItemTopRightIconHandle");
 class MingSuNpcTopRightIconHandle extends MarkItemTopRightIconHandle_1.MarkItemTopRightIconHandle
 {
-
     OnUpdate()
     {
-
         var a = this.Context.MarkItemEntity;
         if (a.GamePlay.IsDisable) this.SetVisible(!0);
         a.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.BLOCK_MARK_ICON_PATH);
         this.Context.SetSpriteByPathAction(a.Resource.TopRightIconPath; this.Context.TopRightIconSprite, !1);
         else
         {
-
             var n = a.GetComponent(15).MapMarkConfig;
             r = n.RelativeType;
             i = n.RelativeSubType;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardModel = void 0;
@@ -14,17 +13,14 @@ CHECK_GROUND_PROFILE_KEY = "RewardModel_CheckGroundHit";
 CHECK_WATER_PROFILE_KEY = "RewardModel_CheckWaterHit";
 class RewardModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.vao = void 0;
         this.Mao = void 0
     }
     koe()
     {
-
         this.vao = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.vao.WorldContextObject = GlobalData_1.GlobalData.World;
         this.vao.bIsSingle = !0;
@@ -38,7 +34,6 @@ class RewardModel extends ModelBase_1.ModelBase
     }
     CheckGroundHit(e, t, i)
     {
-
         this.vao || this.koe(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.vao, e);
         this.vao.SetEndLocation(e.X, e.Y, e.Z + i);
         this.vao.Radius = t;
@@ -48,7 +43,6 @@ class RewardModel extends ModelBase_1.ModelBase
     }
     CheckWaterHit(e, t, i, r)
     {
-
         this.Mao || this.koe(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Mao, e);
         this.Mao.SetEndLocation(t.X, t.Y, t.Z - i);
         let s = !1;

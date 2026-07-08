@@ -2,7 +2,6 @@
 var VehicleActionComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var n;
     c = arguments.length;
     r = c < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -13,25 +12,24 @@ __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleActionComponent = void 0;
-const EntityComponent_1 = require("../../../../Core/Entity/EntityComponent");
+const Log_1 = require("../../../../Core/Common/Log");
+EntityComponent_1 = require("../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent");
 Quat_1 = require("../../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
+ActionUtils_1 = require("../../../Utils/ActionUtils");
 GravityUtils_1 = require("../../../Utils/GravityUtils");
 DEFAULT_CATAPULT_TIME = .6;
 DEFAULT_CATAPULT_GRAVITY = 1960;
 let VehicleActionComponent = VehicleActionComponent_1 = class VehicleActionComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.VehicleCatapultComponent = void 0;
         this.VehicleSkillComponent = void 0;
@@ -39,37 +37,49 @@ let VehicleActionComponent = VehicleActionComponent_1 = class VehicleActionCompo
     }
     static get Dependencies()
     {
-
-        return [336, 46, 250]
+        return [340, 46, 252]
     }
     OnStart()
     {
-
-        return this.VehicleCatapultComponent = this.Entity.CheckGetComponent(336);
+        return this.VehicleCatapultComponent = this.Entity.CheckGetComponent(340);
         this.VehicleSkillComponent = this.Entity.CheckGetComponent(46);
-        this.VehicleActorComponent = this.Entity.CheckGetComponent(250), !0
+        this.VehicleActorComponent = this.Entity.CheckGetComponent(252), !0
     }
     async StartBounce(t)
     {
-
-        if (!this.VehicleSkillComponent?.Valid || !this.VehicleActorComponent?.Valid || !this.VehicleCatapultComponent?.Valid) return !1;
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "StartCatapult StartBounce"), !this.VehicleSkillComponent?.Valid || !this.VehicleActorComponent?.Valid || !this.VehicleCatapultComponent?.Valid) return !1;
         if (this.VehicleActorComponent.ActorGravityDirectProxy.DotProduct(this.VehicleActorComponent.ActorUpProxy) > MathUtils_1.MathUtils.KindaSmallNumber) return !1;
         var e = t.CurvePath ?? "";
         if ((t.UseLocalUp ? (this.VehicleActorComponent.ActorUpProxy.Multiply(t.Height, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.AdditionEqual(this.VehicleActorComponent.ActorLocationProxy)) : (MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.VehicleActorComponent.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravity(this.VehicleActorComponent.ActorGravityDirectProxy, MathUtils_1.MathUtils.CommonTempVector, t.Height)); this.VehicleCatapultComponent.SetConfig(t.Time ?? 0; this.VehicleActorComponent.ActorLocationProxy, MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempVector, e, 0, void 0; this.VehicleActorComponent.ActorGravityDirectProxy); this.VehicleCatapultComponent.StartCatapult(!1, t.NotClearDownVelocity), t.SkillId) && !await this.VehicleSkillComponent.BeginSkillAsync(t.SkillId,
             {
-
                 Reason: "VehicleActionComponent.StartBounce"
             })) return !1;
         return !0
     }
+    async StartCatapultToTarget(t, e, i; o = DEFAULT_CATAPULT_GRAVITY; n = !0; c = 0)
+    {
+        if (!this.VehicleActorComponent?.Valid || !this.VehicleCatapultComponent?.Valid || !this.VehicleSkillComponent?.Valid) return !1;
+        if (c)
+        {
+            const s = await this.VehicleSkillComponent.BeginSkillAsync(c,
+            {
+                Reason: "VehicleActionComponent.StartCatapultToTarget"
+            });
+            if (!s) return !1
+        }
+        var c = this.VehicleActorComponent.ActorLocationProxy;
+        r = this.VehicleActorComponent.ActorGravityDirectProxy;
+        const s = VehicleActionComponent_1.CatapultResult;
+        return ActionUtils_1.ActionUtils.CalcCatapultToTargetConfigByGravity(c, t, e, i, o, r; this.VehicleActorComponent.ActorForwardProxy, s);
+        this.VehicleCatapultComponent.SetConfig(s.Time1, s.StartPoint, s.MiddlePoint, s.EndPoint, "", s.GravityMagnitude, s.EndRotator, s.GravityDirect);
+        this.VehicleCatapultComponent.StartCatapult(!0, !1, n), !0
+    }
     async StartCatapult(t, e; i = 0)
     {
-
         if (!this.VehicleSkillComponent?.Valid || !this.VehicleActorComponent?.Valid || !this.VehicleCatapultComponent?.Valid) return !1;
         if (i && !await this.VehicleSkillComponent.BeginSkillAsync(i,
             {
-
-                Reason: "VehicleActionComponent.StartBounce"
+                Reason: "VehicleActionComponent.StartCatapult"
             })) return !1;
         var i = t.GetComponent(0).D_GetTransform();
         t = Vector_1.Vector.Create(i.GetLocation());
@@ -85,7 +95,10 @@ let VehicleActionComponent = VehicleActionComponent_1 = class VehicleActionCompo
 };
 VehicleActionComponent.TmpVector = Vector_1.Vector.Create();
 VehicleActionComponent.TmpVector2 = Vector_1.Vector.Create();
+VehicleActionComponent.TmpVector3 = Vector_1.Vector.Create();
 VehicleActionComponent.TmpRotator = Rotator_1.Rotator.Create();
-VehicleActionComponent = VehicleActionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(281)], VehicleActionComponent);
+VehicleActionComponent.TmpQuat = Quat_1.Quat.Create();
+VehicleActionComponent.CatapultResult = new ActionUtils_1.CatapultToTargetResult;
+VehicleActionComponent = VehicleActionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(284)], VehicleActionComponent);
 exports.VehicleActionComponent = VehicleActionComponent;
 //# sourceMappingURL=VehicleActionComponent.js.map

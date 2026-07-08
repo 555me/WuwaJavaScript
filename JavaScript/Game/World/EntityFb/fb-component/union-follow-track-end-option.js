@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionFollowTrackEndOption = exports.unionToUnionFollowTrackEndOption = exports.UnionFollowTrackEndOption = void 0;
@@ -12,10 +11,8 @@ var UnionFollowTrackEndOption;
 
 function unionToUnionFollowTrackEndOption(o, n)
 {
-
     switch (UnionFollowTrackEndOption[o])
     {
-
         case "NONE":
             return;
         case "FollowTrackToFoundation":
@@ -31,10 +28,8 @@ function unionToUnionFollowTrackEndOption(o, n)
 
 function unionListToUnionFollowTrackEndOption(o, n, t)
 {
-
     switch (UnionFollowTrackEndOption[o])
     {
-
         case "NONE":
             return;
         case "FollowTrackToFoundation":
@@ -48,7 +43,6 @@ function unionListToUnionFollowTrackEndOption(o, n, t)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.FollowTrackToFoundation = 1] = "FollowTrackToFoundation";
     o[o.FollowTrackToSplineDestination = 2] = "FollowTrackToSplineDestination";

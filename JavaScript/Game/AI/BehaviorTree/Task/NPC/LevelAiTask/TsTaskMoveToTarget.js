@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -19,10 +18,8 @@ MOVE_FAILED_TIME = 5;
 MIN_ARRIVE_DISTANCE_TOLERANCE = 30;
 class TsTaskMoveToTarget extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MoveMode = 0;
         this.MoveState = 0;
@@ -48,7 +45,6 @@ class TsTaskMoveToTarget extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsMoveMode = 0;
@@ -67,12 +63,10 @@ class TsTaskMoveToTarget extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsMoveMode = this.MoveMode; this.TsMoveState = this.MoveState; this.TsIsFollow = this.IsFollow; this.TsIsFly = this.IsFly; this.TsDistance = this.Distance; this.TsTargetEntityId = this.TargetEntityId; this.TsTargetPos = Vector_1.Vector.Create(this.TargetPos.X; this.TargetPos.Y; this.TargetPos.Z); this.LastLocation = Vector_1.Vector.Create(); this.TargetLocation = Vector_1.Vector.Create(); this.TmpVector = Vector_1.Vector.Create())
     }
     ReceiveExecuteAI(t, i)
     {
-
         this.InitTsVariables();
         var s;
         e = t.AiController;
@@ -81,13 +75,11 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     ReceiveTickAI(t, i, s)
     {
-
         var t = t.AiController;
         !t || (t = t.CharActorComp; this.CheckMoveFailed(t, s)) ? this.Finish(!0) : this.TsIsFollow && (this.GetMoveToTargetPosition(this.TmpVector) ? Vector_1.Vector.DistSquared(this.TmpVector; this.TargetLocation) > this.TsDistance * this.TsDistance && (this.TryFindPathToTarget(this.TmpVector) ? this.TargetLocation.DeepCopy(this.TmpVector) : this.Finish(!0)) : this.Finish(!0))
     }
     OnClear()
     {
-
         this.MoveComp && (this.MoveComp.StopMoveNew("TsTaskMoveToTarget.OnClear"); this.MoveComp = void 0);
         this.LastTime = 0;
         this.MoveFailedCountDown = 0;
@@ -96,11 +88,9 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     CheckMoveFailed(t, i)
     {
-
         var s = Vector_1.Vector.Dist(t.ActorLocationProxy; this.LastLocation);
         if ((Time_1.Time.WorldTime - this.LastTime) * MathUtils_1.MathUtils.MillisecondToSecond * MIN_MOVE_SPEED >= s)
         {
-
             if (this.MoveFailedCountDown += i; this.MoveFailedCountDown >= MOVE_FAILED_TIME) return t.SetActorLocation(this.TargetLocation.ToUeVector(), "[TsTaskMoveToLocation]长时间处于某点", !1), !0
         }
         else this.MoveFailedCountDown = 0;
@@ -109,10 +99,8 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     TryFindPathToTarget(t)
     {
-
         return !!this.MoveComp && this.MoveComp.MoveController.NavigateMoveToLocation(
         {
-
             Position: t,
             MoveState: this.ConvertToCharMoveState(this.TsMoveState),
             IsFly: this.TsIsFly,
@@ -120,18 +108,15 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
             UseNearestDirection: !1,
             CallbackList: [() =>
             {
-
                 this.Finish(!0)
-}],
+            }],
             ResetCondition: () => !1
         }, !0, !1, "TsTaskMoveToTarget.TryFindPathToTarget")
     }
     ConvertToCharMoveState(t)
     {
-
         switch (t)
         {
-
             case 1:
                 return CharacterUnifiedStateTypes_1.ECharMoveState.Walk;
             case 2:
@@ -141,10 +126,8 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     GetMoveToTargetPosition(t)
     {
-
         switch (this.TsMoveMode)
         {
-
             case 1:
                 t.DeepCopy(this.TsTargetPos);
                 break;

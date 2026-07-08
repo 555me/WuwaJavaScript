@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionHighlightExploreSkillIcon = exports.unionToUnionHighlightExploreSkillIcon = exports.UnionHighlightExploreSkillIcon = void 0;
@@ -11,10 +10,8 @@ var UnionHighlightExploreSkillIcon;
 
 function unionToUnionHighlightExploreSkillIcon(i, l)
 {
-
     switch (UnionHighlightExploreSkillIcon[i])
     {
-
         case "NONE":
             return;
         case "HideHighlightExploreSkillIcon":
@@ -28,10 +25,8 @@ function unionToUnionHighlightExploreSkillIcon(i, l)
 
 function unionListToUnionHighlightExploreSkillIcon(i, l, o)
 {
-
     switch (UnionHighlightExploreSkillIcon[i])
     {
-
         case "NONE":
             return;
         case "HideHighlightExploreSkillIcon":
@@ -43,7 +38,6 @@ function unionListToUnionHighlightExploreSkillIcon(i, l, o)
     }
 }! function (i)
 {
-
     i[i.NONE = 0] = "NONE";
     i[i.HideHighlightExploreSkillIcon = 1] = "HideHighlightExploreSkillIcon";
     i[i.ShowHighlightExploreSkillIcon = 2] = "ShowHighlightExploreSkillIcon"

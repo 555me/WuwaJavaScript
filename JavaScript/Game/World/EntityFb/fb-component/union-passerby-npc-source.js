@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPasserbyNpcSource = exports.unionToUnionPasserbyNpcSource = exports.UnionPasserbyNpcSource = void 0;
@@ -10,10 +9,8 @@ var UnionPasserbyNpcSource;
 
 function unionToUnionPasserbyNpcSource(e, s)
 {
-
     switch (UnionPasserbyNpcSource[e])
     {
-
         case "NONE":
             return;
         case "PasserbyNpcTemplateSource":
@@ -25,10 +22,8 @@ function unionToUnionPasserbyNpcSource(e, s)
 
 function unionListToUnionPasserbyNpcSource(e, s, r)
 {
-
     switch (UnionPasserbyNpcSource[e])
     {
-
         case "NONE":
             return;
         case "PasserbyNpcTemplateSource":
@@ -38,7 +33,6 @@ function unionListToUnionPasserbyNpcSource(e, s, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.PasserbyNpcTemplateSource = 1] = "PasserbyNpcTemplateSource"
 }(UnionPasserbyNpcSource = exports.UnionPasserbyNpcSource || (exports.UnionPasserbyNpcSource = {}));

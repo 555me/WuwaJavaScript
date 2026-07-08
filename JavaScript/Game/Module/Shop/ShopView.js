@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShopView = void 0;
@@ -27,10 +26,8 @@ ShopItemInfoDetailPanel_1 = require("./SubViews/ShopItemInfoDetailPanel");
 ShopMediumItemGrid_1 = require("./SubViews/ShopMediumItemGrid");
 class ShopView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mMo = 0;
         this.ShopItemScrollView = void 0;
@@ -41,14 +38,12 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
         this.H2f = void 0;
         this.Jgt = e =>
         {
-
             e = e.Data;
             e = this.CMo.indexOf(e);
             this.ShopItemScrollView.DeselectCurrentGridProxy(), e < 0 || this.ShopItemScrollView.SelectGridProxy(e)
         };
         this.Mxe = () =>
         {
-
             var e = new ShopPanelData_1.ShopPanelData;
             t = ModelManager_1.ModelManager.ShopModel.OpenItemInfo;
             e.ItemId = t.ItemId;
@@ -66,10 +61,8 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
         };
         this.fMo = (e, t, i, s) =>
         {
-
             ShopController_1.ShopController.SendShopBuyRequest(this.mMo, s, i, t, () =>
             {
-
                 var e = new ShopPanelData_1.ShopPanelData;
                 t = (ModelManager_1.ModelManager.ShopModel.OpenItemInfo = ModelManager_1.ModelManager.ShopModel.GetShopItemFullInfoByShopIdAndItemId(this.mMo, ModelManager_1.ModelManager.ShopModel.OpenItemInfo.Id), ModelManager_1.ModelManager.ShopModel.OpenItemInfo);
                 e.ItemId = t.ItemId;
@@ -88,18 +81,15 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
         };
         this.pMo = (e, t) =>
         {
-
             this.RefreshShopItemList();
             this.UpdateCurrency()
         };
         this.aoo = e =>
         {
-
             this.mMo === e && this.RefreshShopItemList(!1, !0)
         };
         this.vMo = () =>
         {
-
             this.PlaySequence("Sle"; this.Mxe);
             ModelManager_1.ModelManager.ShopModel.OpenItemInfo = ModelManager_1.ModelManager.ShopModel.GetShopItemFullInfoByShopIdAndItemId(this.mMo, ModelManager_1.ModelManager.ShopModel.OpenItemInfo.Id);
             var e = new ShopPanelData_1.ShopPanelData;
@@ -119,34 +109,28 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
         };
         this.MMo = () =>
         {
-
             this.UiViewSequence.PlaySequence("UnSle")
         }
     }
     get ShopInfo()
     {
-
         return ModelManager_1.ModelManager.ShopModel.GetShopInfo(this.mMo)
     }
     get u3e()
     {
-
         return this.ShopInfo?.UpdateTime
     }
     get SecondsToRefresh()
     {
-
         return this.gMo
     }
     set SecondsToRefresh(e)
     {
-
         e <= 0 && 0 < this.gMo && this.EMo();
         this.gMo = e
     }
     PushCameraHandle(e, t, i)
     {
-
         var s = this.OpenParam;
         let r = "";
         r = s.UiCameraName && "" !== s.UiCameraName ? s.UiCameraName : ConfigManager_1.ConfigManager.ShopConfig.GetShopInfoConfig(s.ShopId).UiCamera;
@@ -154,33 +138,27 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
     }
     PopCameraHandle(e, t, i, s)
     {
-
         UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.H2f)
     }
     OnBeforeCreate()
     {
-
         var e = "ShopView" + (1e4 + this.OpenParam.ShopId);
         this.Info.CommonPopBgKey = e
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [4, UE.UILoopScrollViewComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [5, UE.UIItem], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.dMo = new ShopItemInfoDetailPanel_1.ShopItemInfoDetailPanel, await Promise.all([this.dMo.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), ShopController_1.ShopController.SendShopInfoRequest(ModelManager_1.ModelManager.ShopModel.VersionId)])
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         this.mMo = e.ShopId;
         this.ShopItemScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4); this.GetItem(6).GetOwner(), () =>
         {
-
             var e = new ShopMediumItemGrid_1.ShopMediumItemGrid;
             return e.BindOnExtendToggleStateChanged(this.Jgt), e
         });
@@ -194,36 +172,30 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
     }
     yMo(e)
     {
-
         let t = "";
         var i = EntitySystem_1.EntitySystem.Get(ModelManager_1.ModelManager.ShopModel.InteractTarget);
-        i && (t = i.GetComponent(130)?.PawnName ?? "");
+        i && (t = i.GetComponent(132)?.PawnName ?? "");
         this.GetText(2).SetText(t)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenItemInfo; this.vMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseItemInfo; this.MMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem; this.pMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopUpdate; this.aoo)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenItemInfo; this.vMo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseItemInfo; this.MMo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem; this.pMo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShopUpdate; this.aoo)
     }
     OnTick(e)
     {
-
         this.SMo()
     }
     SMo()
     {
-
         var e;
         void 0 === this.u3e || 0 === this.u3e ? this.GetItem(1).SetUIActive(!1) : (e = this.FormatCountdown()) && LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "RefreshTime", e)
     }
     OnBeforeDestroy()
     {
-
         this.CMo.length = 0;
         this.ShopItemScrollView && this.ShopItemScrollView.ClearGridProxies();
         this.dMo && this.dMo.Destroy();
@@ -234,27 +206,22 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
     {}
     UpdateCurrency()
     {
-
         var e = ModelManager_1.ModelManager.ShopModel.GetShopConfig(this.mMo);
         e && this.yMo(e)
     }
     RefreshShopItemList(i = !1; s = !1)
     {
-
         var e = new AsyncTask_1.AsyncTask("ShopView.RefreshShopItemList", async () =>
         {
-
             if (this.CMo)
                 for (let e = 0; e < this.CMo.length; e++)
                 {
-
                     var t = this.CMo[e];
                     t = ModelManager_1.ModelManager.ShopModel.GetShopItemFullInfoByShopIdAndItemId(this.mMo, t.Id);
                     t && (this.CMo[e] = t)
                 }
             else
             {
-
                 var e = ModelManager_1.ModelManager.ShopModel.GetShopItemList(this.mMo);
                 this.CMo = e
             }
@@ -264,18 +231,15 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase
     }
     FormatCountdown()
     {
-
         var e = Math.trunc(this.u3e - TimeUtil_1.TimeUtil.GetServerTime());
         if (!((this.SecondsToRefresh = e) <= 0)) return ShopUtils_1.ShopUtils.FormatTime(e);
         ShopController_1.ShopController.SendShopUpdateRequest(this.mMo)
     }
     EMo()
     {
-
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(36);
         e.FunctionMap.set(1, () =>
         {
-
             ShopController_1.ShopController.SendShopUpdateRequest(this.mMo)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
     }

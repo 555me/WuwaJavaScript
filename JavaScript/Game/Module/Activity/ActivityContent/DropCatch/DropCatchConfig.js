@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchConfig = void 0;
@@ -18,61 +17,49 @@ DropCatchRoleById_1 = require("../../../../../Core/Define/ConfigQuery/DropCatchR
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class DropCatchConfig extends ConfigBase_1.ConfigBase
 {
-
     GetDropCatchGameplayByActivityId(e)
     {
-
         return DropCatchGameplayByActivityId_1.configDropCatchGameplayByActivityId.GetConfigList(e)
     }
     GetAllDropCatchRole()
     {
-
         return DropCatchRoleAll_1.configDropCatchRoleAll.GetConfigList()
     }
     GetDropCatchGameplayById(e)
     {
-
         return DropCatchGameplayById_1.configDropCatchGameplayById.GetConfig(e)
     }
     GetDropCatchRoleById(e)
     {
-
         return DropCatchRoleById_1.configDropCatchRoleById.GetConfig(e)
     }
     GetDropCatchDropItemById(e)
     {
-
         return DropCatchDropItemById_1.configDropCatchDropItemById.GetConfig(e)
     }
     GetAllDropItemConfig()
     {
-
         return DropCatchDropItemAll_1.configDropCatchDropItemAll.GetConfigList()
     }
     GetDropCatchDropPoolById(e)
     {
-
         return DropCatchDropPoolById_1.configDropCatchDropPoolById.GetConfig(e)
     }
     GetDropCatchRewardById(e)
     {
-
         return DropCatchRewardById_1.configDropCatchRewardById.GetConfig(e)
     }
     GetTargetRoleLevelInfo(e, o)
     {
-
         e = this.GetDropCatchGameplayByActivityId(e);
         if (e) return e.find(e => e.RoleId === o && 0 < e.ActivityId)
     }
     GetDropCatchRoleBookAll()
     {
-
         return DropCatchRoleBookAll_1.configDropCatchRoleBookAll.GetConfigList()
     }
     GetDropCatchRoleBookById(e)
     {
-
         return DropCatchRoleBookById_1.configDropCatchRoleBookById.GetConfig(e)
     }
 }

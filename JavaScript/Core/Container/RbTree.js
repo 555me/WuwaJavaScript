@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RbTree = void 0;
@@ -10,10 +9,8 @@ Log_1 = require("../Common/Log");
 Queue_1 = require("./Queue");
 class RbNode
 {
-
     constructor()
     {
-
         this.Parent = void 0;
         this.Left = void 0;
         this.Right = void 0;
@@ -22,12 +19,10 @@ class RbNode
     }
     BreakChildLink(i)
     {
-
         this.Left === i ? this.Left = void 0 : this.Right === i ? this.Right = void 0 : Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "待移除的节点并非其子节点")
     }
     Clear()
     {
-
         this.Parent = void 0;
         this.Left = void 0;
         this.Right = void 0;
@@ -37,10 +32,8 @@ class RbNode
 }
 class RbTree
 {
-
     constructor(i)
     {
-
         this.E7 = i;
         this.q7 = new Array;
         this.G7 = new Map;
@@ -50,7 +43,6 @@ class RbTree
     }
     Clear()
     {
-
         for (var [, i] of this.G7) i.Clear();
         this.q7.push(i);
         this.G7.clear();
@@ -60,31 +52,25 @@ class RbTree
     }
     get IsEmpty()
     {
-
         return !this.gc
     }
     get Size()
     {
-
         return this.t6
     }
     get ExtremelyLeft()
     {
-
         return this.N7?.Item
     }
     RemoveExtremelyLeft()
     {
-
         this.O7(this.N7)
     }
     Insert(t)
     {
-
         if (this.G7.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "Item已经在RbTree里面了", ["Item", t]);
         else
         {
-
             let i = this.q7.pop();
             (i = i || new RbNode).Item = t;
             i.IsRed = !0;
@@ -93,24 +79,19 @@ class RbTree
     }
     Remove(i)
     {
-
         var t = this.G7.get(i);
         void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "Item不在RbTree里面", ["Item", i]) : this.O7(t)
     }
     k7(t)
     {
-
         if (++this.t6; this.G7.set(t.Item, t); this.gc)
         {
-
             let i = this.gc;
             for (;;)
                 if (this.E7(t.Item, i.Item) < 0)
                 {
-
                     if (!i.Left)
                     {
-
                         (i.Left = t).Parent = i;
                         break
                     }
@@ -118,10 +99,8 @@ class RbTree
                 }
             else
             {
-
                 if (!i.Right)
                 {
-
                     (i.Right = t).Parent = i;
                     break
                 }
@@ -136,13 +115,11 @@ class RbTree
     }
     O7(i)
     {
-
         --this.t6;
         this.G7.delete(i.Item);
         let r = i;
         for (; r.Left || r.Right;)
         {
-
             let i = 0;
             t = r.Left;
             if (t)
@@ -161,19 +138,15 @@ class RbTree
     }
     F7(i)
     {
-
         this.gc.IsRed = !1;
         let t = i;
         for (; t.IsRed && t.Parent;)
         {
-
             var e = t.Parent;
             if (!e.IsRed)
             {
-
                 if (e.Left?.IsRed && e.Right?.IsRed)
                 {
-
                     e.Left.IsRed = !1;
                     e.Right.IsRed = !1;
                     e.IsRed = !0;
@@ -188,24 +161,19 @@ class RbTree
     }
     H7(i, t)
     {
-
         let e = t;
         s = i;
         for (; s;)
         {
-
             if (s.IsRed)
             {
-
                 e ? (s.IsRed = !1; s.Right.IsRed = !0, s.Right.Left?.IsRed ? this.F7(s.Right.Left) : s.Right.Right?.IsRed && this.F7(s.Right.Right)) : (s.IsRed = !1; s.Left.IsRed = !0, s.Left.Left?.IsRed ? this.F7(s.Left.Left) : s.Left.Right?.IsRed && this.F7(s.Left.Right));
                 break
             }
             if (e)
             {
-
                 if (s.Right.IsRed)
                 {
-
                     s.Right.IsRed = !1;
                     var r = s.Right.Left;
                     r.IsRed = !0;
@@ -214,14 +182,12 @@ class RbTree
                 }
                 if (s.Right.Right?.IsRed)
                 {
-
                     s.Right.Right.IsRed = !1;
                     this.W7(s);
                     break
                 }
                 if (s.Right.Left?.IsRed)
                 {
-
                     s.Right.Left.IsRed = !1;
                     this.j7(s.Right);
                     this.W7(s);
@@ -231,10 +197,8 @@ class RbTree
             }
             else
             {
-
                 if (s.Left.IsRed)
                 {
-
                     s.Left.IsRed = !1;
                     r = s.Left.Right;
                     r.IsRed = !0;
@@ -243,14 +207,12 @@ class RbTree
                 }
                 if (s.Left.Left?.IsRed)
                 {
-
                     s.Left.Left.IsRed = !1;
                     this.j7(s);
                     break
                 }
                 if (s.Left.Right?.IsRed)
                 {
-
                     s.Left.Right.IsRed = !1;
                     this.W7(s.Left);
                     this.j7(s);
@@ -265,14 +227,12 @@ class RbTree
     }
     V7()
     {
-
         for (; this.gc.Parent;) this.gc = this.gc.Parent;
         for (this.gc.IsRed = !1; this.N7.Parent?.Right === this.N7;) this.N7 = this.N7.Parent;
         for (; this.N7.Left;) this.N7 = this.N7.Left
     }
     j7(i)
     {
-
         var t = i.Parent;
         e = i.Left;
         s = e.Right;
@@ -280,7 +240,6 @@ class RbTree
     }
     W7(i)
     {
-
         var t = i.Parent;
         e = i.Right;
         s = e.Left;
@@ -288,27 +247,21 @@ class RbTree
     }
     ForEach(t)
     {
-
         if (this.gc)
         {
-
             let i = this.N7;
             for (; i;)
             {
-
                 if (!t(i.Item)) return;
                 if (i.Right)
                     for (i = i.Right; i.Left;) i = i.Left;
                 else
                 {
-
                     if (!i.Parent) break;
                     for (; i.Parent;)
                     {
-
                         if (i === i.Parent.Left)
                         {
-
                             i = i.Parent;
                             break
                         }
@@ -320,10 +273,8 @@ class RbTree
     }
     CheckRbTree()
     {
-
         if (this.gc)
         {
-
             if (this.gc.Parent || this.gc.IsRed) return !1;
             let i = this.gc;
             for (; i.Left;) i = i.Left;
@@ -334,7 +285,6 @@ class RbTree
             let t = -1;
             for (; !e.Empty;)
             {
-
                 var r = e.Pop();
                 h = s.Pop();
                 if (!r.Left || !r.Right)
@@ -342,13 +292,11 @@ class RbTree
                     else if (t !== h) return !1;
                 if (r.Left)
                 {
-
                     if (r.Left.IsRed && r.IsRed) return !1;
                     e.Push(r.Left), s.Push(r.Left.IsRed ? h : h + 1)
                 }
                 if (r.Right)
                 {
-
                     if (r.Right.IsRed && r.IsRed) return !1;
                     e.Push(r.Right), s.Push(r.Right.IsRed ? h : h + 1)
                 }
@@ -358,26 +306,19 @@ class RbTree
     }
     PrintRbTree()
     {
-
         if (this.gc)
         {
-
             let t = new Queue_1.Queue;
             e = (t.Push(this.gc), 1);
             s = new Queue_1.Queue;
             for (; 0 < e;)
             {
-
                 e = 0;
                 let i = "";
                 for (; !t.Empty;)
                 {
-
                     var r = t.Pop();
-                    r ? (r.IsRed ? i += `		(${
-
-Json_1.Json.Encode(r.Item)
-})` : i += `		` + Json_1.Json.Encode(r.Item), s.Push(r.Left), s.Push(r.Right), r.Left && e++, r.Right && e++) : (i += "\t\tNA", s.Push(void 0), s.Push(void 0))
+                    r ? (r.IsRed ? i += `		(${Json_1.Json.Encode(r.Item)})` : i += `		` + Json_1.Json.Encode(r.Item), s.Push(r.Left), s.Push(r.Right), r.Left && e++, r.Right && e++) : (i += "\t\tNA", s.Push(void 0), s.Push(void 0))
                 }
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Core", 6, i);
                 var h = t;

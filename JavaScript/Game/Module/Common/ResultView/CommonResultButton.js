@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonResultButton = void 0;
@@ -13,10 +12,8 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class CommonResultButton extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.IRe = void 0;
         this.rbt = 0;
@@ -24,7 +21,6 @@ class CommonResultButton extends UiPanelBase_1.UiPanelBase
         this.sbt = void 0;
         this.ije = () =>
         {
-
             this.nbt && this.nbt();
             this.DoClickCallBack()
         };
@@ -32,66 +28,54 @@ class CommonResultButton extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UITexture], [4, UE.UIText], [5, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.ije]]
     }
     OnBeforeDestroy()
     {
-
         this.ClearBtnTimer();
         this.nbt = void 0
     }
     ResetData()
     {
-
         this.sbt = void 0
     }
     SetData(t)
     {
-
         this.sbt = t
     }
     DoClickCallBack()
     {
-
         this.sbt?.GetButtonClickCallBack()?.()
     }
     DoTimerCallBack(t)
     {
-
         this.sbt?.GetButtonTimerCallBack()?.(t, this)
     }
     DoRefreshCallBack()
     {
-
         this.sbt?.GetButtonRefreshCallBack()?.(this)
     }
     SetBtnFunction(t)
     {
-
         this.nbt = t
     }
     SetBtnCanClick(t)
     {
-
         var i = this.GetButton(0);
         i.GetSelfInteractive() !== t && i.SetSelfInteractive(t)
     }
     SetBtnText(t, ...i)
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), t, i)
     }
     GetBtnText()
     {
-
         return this.GetText(1)
     }
     SetTipsItem(t, i)
     {
-
         i = "×" + (i ?? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t)).toString();
         this.GetText(4).SetText(i);
         this.SetItemIcon(this.GetTexture(3), t);
@@ -99,35 +83,29 @@ this.ije]]
     }
     SetTipsItemTextColor(t)
     {
-
         this.GetText(4).SetColor(t)
     }
     SetFloatText(t, ...i)
     {
-
         this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t, i)
     }
     GetBtnFloatText()
     {
-
         return this.GetText(2).SetUIActive(!0);
         this.GetText(2)
     }
     SetFloatTextWithTimer(t, i, e)
     {
-
         this.ClearBtnTimer(), i || this.SetBtnCanClick(i);
         this.rbt = t;
         this.IRe = TimerSystem_1.GameplayTimerSystem.Loop(() =>
         {
-
             this.rbt <= 0 ? i ? this.ije() : this.SetBtnCanClick(!0) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), e; this.rbt--)
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND, t + 1);
         this.GetText(2).SetUIActive(!0)
     }
     ClearBtnTimer()
     {
-
         TimerSystem_1.GameplayTimerSystem.Has(this.IRe) && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe);
         this.IRe = void 0
     }

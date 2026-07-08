@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActionReadHelper = exports.requireModule = void 0;
@@ -14,27 +13,21 @@ requireModule = o => require(o);
 exports.requireModule = requireModule;
 class ActionReadHelper
 {
-
     static ReadActionParams(o)
     {
-
         if (o)
         {
-
             var t = o.paramsExtActionPage();
             if (-1 !== t) return ActionReadHelper["ReadActionParams" + t](o)
         }
     }
     static ReadActionParams0(o)
     {
-
         if (o)
         {
-
             var t = o.params0Type();
             switch (t)
             {
-
                 case fb_action_1.UnionActionParams0.Interact:
                     var e = "Interact";
                     _ = ImportHelper_1.ImportHelper.CreateInstance(FB_ACTION_MODULE_PATH, exports.requireModule, e);
@@ -1065,14 +1058,11 @@ class ActionReadHelper
     }
     static ReadActionParams1(o)
     {
-
         if (o)
         {
-
             var t = o.params1Type();
             switch (t)
             {
-
                 case fb_action_2.UnionActionParams1.SetAudioState:
                     var e = "SetAudioState";
                     _ = ImportHelper_1.ImportHelper.CreateInstance(FB_ACTION_MODULE_PATH, exports.requireModule, e);

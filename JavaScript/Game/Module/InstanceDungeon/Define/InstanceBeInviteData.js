@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceBeInviteData = void 0;
@@ -9,10 +8,8 @@ const InstanceDungeonById_1 = require("../../../../Core/Define/ConfigQuery/Insta
 MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
 class InstanceBeInviteData
 {
-
     constructor()
     {
-
         this.j8 = 0;
         this.NUe = 0;
         this.he = "";
@@ -20,47 +17,38 @@ class InstanceBeInviteData
     }
     SetPlayerId(e)
     {
-
         this.j8 = e
     }
     GetPlayerId()
     {
-
         return this.j8
     }
     SetInstanceId(e)
     {
-
         this.NUe = e
     }
     GetInstanceId()
     {
-
         return this.NUe
     }
     SetName(e)
     {
-
         this.he = e
     }
     GetName()
     {
-
         return this.he
     }
     SetLimitTimestamp(e)
     {
-
         this.Eai = e
     }
     GetLimitTimestamp()
     {
-
         return this.Eai
     }
     GetInstanceName()
     {
-
         var e = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(this.NUe);
         if (e) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.MapName)
     }

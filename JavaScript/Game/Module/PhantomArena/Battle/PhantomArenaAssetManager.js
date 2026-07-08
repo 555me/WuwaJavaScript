@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaAssetManager = void 0;
@@ -18,26 +17,21 @@ PreloadDefine_1 = require("../../../Preload/PreloadDefine");
 GameModePromise_1 = require("../../../World/Define/GameModePromise");
 class PhantomArenaAssetManager
 {
-
     static yy1(e)
     {
-
         var a = new PreloadDefine_1.ModelAssetElement;
         return PhantomArenaAssetManager.Sy1.set(e, a), a
     }
     static My1(e)
     {
-
         return PhantomArenaAssetManager.Sy1.get(e)
     }
     static Ey1(e)
     {
-
         return PhantomArenaAssetManager.Sy1.get(e)?.Clear(), PhantomArenaAssetManager.Sy1.delete(e)
     }
     static async PreloadPhantomArenaAsset(r, e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 开始预加载", ["modelId", r]);
         const o = ModelManager_1.ModelManager.PreloadModelNew;
         var a = new CustomPromise_1.CustomPromise;
@@ -52,7 +46,6 @@ class PhantomArenaAssetManager
         m.Promise = a.Promise, m.AddCallback(e);
         m.MainAsset.AddObjectCallback = (e, a) =>
         {
-
             m && !m.IsDestroy && o.HoldPreloadObject.AddEntityAsset(r, e)
         };
         var A = ModelUtil_1.ModelUtil.GetModelConfig(r);
@@ -72,12 +65,10 @@ class PhantomArenaAssetManager
         let L = i.size;
         for (const [C, c] of i)
         {
-
             ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 10, "[预加载] 开始预加载其他资源", ["modelId", r], ["id", C], ["\nAssets", "\n" + Array.from(c.AssetPathSet).map(e => "" + e).join("\n")]);
             var f = new GameModePromise_1.GameModePromise;
             ControllerHolder_1.ControllerHolder.PreloadControllerNew.LoadAssetAsync(c, m.LoadPriority, !1, f; e =>
             {
-
                 --L || g?.Stop(), e || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "[预加载] 预加载其他资源失败", ["modelId", r], ["id", C])
             }), _.push(f.Promise)
         }
@@ -89,14 +80,12 @@ class PhantomArenaAssetManager
     }
     static RemovePhantomArenaAsset(e)
     {
-
         var a = ModelManager_1.ModelManager.PreloadModelNew;
         r = PhantomArenaAssetManager.My1(e);
         r ? 4 !== r.LoadState && (r.LoadState = 4, a.HoldPreloadObject.RemoveEntityAssets(e) || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 卸载模型还未加载完成", ["Key", e]), PhantomArenaAssetManager.Ey1(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("PhantomArena", 10, "[预加载]卸载完成", ["modelId", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 重复卸载", ["modelId", e])
     }
     static PreloadPhantomArenaAssetByCardConfigId(e)
     {
-
         var a, r;
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e).EntityConfigId;
         o = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e);
@@ -105,7 +94,6 @@ class PhantomArenaAssetManager
     }
     static RemovePhantomArenaAssetByCardConfigId(e)
     {
-
         var a, r;
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e).EntityConfigId;
         o = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e);
@@ -113,24 +101,16 @@ class PhantomArenaAssetManager
     }
     static Clear()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "[预加载] 清理");
         for (const e of PhantomArenaAssetManager.Sy1.keys()) PhantomArenaAssetManager.RemovePhantomArenaAsset(e);
         PhantomArenaAssetManager.Sy1.clear(), PhantomArenaAssetManager.as1.clear()
     }
     static ToString()
     {
-
         var e, a;
         r = new StringBuilder_1.StringBuilder;
         r.Append("ModelIdMap: ");
-        for ([e, a] of PhantomArenaAssetManager.as1) r.Append(`[ModelId:${
-
-e
-},Count:${
-
-a
-}]`), r.Append(" ");
+        for ([e, a] of PhantomArenaAssetManager.as1) r.Append(`[ModelId:${e},Count:${a}]`), r.Append(" ");
         return r.ToString()
     }
 }(exports.PhantomArenaAssetManager = PhantomArenaAssetManager).Sy1 = new Map;

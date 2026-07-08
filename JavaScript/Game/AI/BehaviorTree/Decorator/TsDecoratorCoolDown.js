@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ GlobalData_1 = require("../../../GlobalData");
 ModelManager_1 = require("../../../Manager/ModelManager");
 class TsDecoratorCoolDown extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Id = 0;
         this.RandomCdTime = void 0;
@@ -27,7 +24,6 @@ class TsDecoratorCoolDown extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsId = 0;
         this.TsRandomCdTime = void 0;
@@ -35,12 +31,10 @@ class TsDecoratorCoolDown extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsId = this.Id; this.TsRandomCdTime = new MathUtils_1.FastUeFloatRange(this.RandomCdTime); this.TsReturnTrueFirstTime = this.ReturnTrueFirstTime)
     }
     PerformConditionCheckAI(t, i)
     {
-
         var t = t.AiController;
         s = (this.InitTsVariables(), ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : Time_1.Time.WorldTime);
         let e = t.GetCoolDownTime(this.TsId);

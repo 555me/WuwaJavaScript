@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PsGamepadItem = void 0;
@@ -9,15 +8,12 @@ const UE = require("ue");
 GamepadItemBase_1 = require("./GamepadItemBase");
 class PsGamepadItem extends GamepadItemBase_1.GamepadItemBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UISprite], [9, UE.UISprite], [10, UE.UISprite], [11, UE.UISprite], [12, UE.UISprite], [13, UE.UISprite], [14, UE.UISprite], [15, UE.UISprite], [16, UE.UISprite]]
     }
     OnStart()
     {
-
         this.AddKeySprite("GenericUSBController_Axis1"; this.GetSprite(0));
         this.AddKeySprite("GenericUSBController_Axis2"; this.GetSprite(0));
         this.AddKeySprite("GenericUSBController_Axis3"; this.GetSprite(1));
@@ -37,16 +33,15 @@ class PsGamepadItem extends GamepadItemBase_1.GamepadItemBase
         this.AddKeySprite("GenericUSBController_Button14"; this.GetSprite(14));
         this.AddKeySprite("GenericUSBController_Button10"; this.GetSprite(15));
         this.AddKeySprite("GenericUSBController_Button9"; this.GetSprite(16));
-        this.AddKeySprite("GenericUSBController_Button9"; this.GetSprite(16));
-        this.AddKeySprite("GenericUSBController_Button9"; this.GetSprite(16));
-        this.AddKeySprite("GenericUSBController_Button9"; this.GetSprite(16));
         this.AddKeySprite("GenericUSBController_Button16"; this.GetSprite(2));
         this.AddKeySprite("GenericUSBController_Button17"; this.GetSprite(5));
         this.AddKeySprite("GenericUSBController_Button18"; this.GetSprite(3));
         this.AddKeySprite("GenericUSBController_Button19"; this.GetSprite(4));
+        this.AddKeySprite("Gamepad_Left2D"; this.GetSprite(0));
         this.AddKeySprite("Gamepad_LeftY"; this.GetSprite(0));
         this.AddKeySprite("Gamepad_LeftX"; this.GetSprite(0));
         this.AddKeySprite("Gamepad_LeftThumbstick"; this.GetSprite(0));
+        this.AddKeySprite("Gamepad_Right2D"; this.GetSprite(1));
         this.AddKeySprite("Gamepad_RightY"; this.GetSprite(1));
         this.AddKeySprite("Gamepad_RightX"; this.GetSprite(1));
         this.AddKeySprite("Gamepad_RightThumbstick"; this.GetSprite(1));
@@ -63,7 +58,9 @@ class PsGamepadItem extends GamepadItemBase_1.GamepadItemBase
         this.AddKeySprite("Gamepad_LeftTrigger"; this.GetSprite(11));
         this.AddKeySprite("Gamepad_RightShoulder"; this.GetSprite(12));
         this.AddKeySprite("Gamepad_RightTriggerAxis"; this.GetSprite(13));
-        this.AddKeySprite("Gamepad_RightTrigger"; this.GetSprite(13))
+        this.AddKeySprite("Gamepad_RightTrigger"; this.GetSprite(13));
+        this.AddKeySprite("Gamepad_Special_Left"; this.GetSprite(14));
+        this.AddKeySprite("Gamepad_Special_Right"; this.GetSprite(15))
     }
 }
 exports.PsGamepadItem = PsGamepadItem;

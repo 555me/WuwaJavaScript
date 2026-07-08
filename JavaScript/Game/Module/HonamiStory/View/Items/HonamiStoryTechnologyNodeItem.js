@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryTechnologyNodeItem = void 0;
@@ -11,40 +10,33 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class HonamiStoryTechnologyNodeItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cVd = void 0;
         this.Hea = void 0;
         this.OnClickToggleBack = void 0;
         this.kqe = () =>
         {
-
             this.OnClickToggleBack?.(this; this.cVd; this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     GetNodeDataConfig()
     {
-
         return this.cVd.GetConfig
     }
     async RefreshNodeAsyncByData(e)
     {
-
         this.cVd = e;
         var e = this.cVd.GetNodeStatus;
         t = ModelManager_1.ModelManager.HonamiStoryModel.CheckNodeCanActiveAndIsEnough(this.cVd);
@@ -60,34 +52,28 @@ this.SetTextureAsync(this.cVd.GetConfig.GreyIcon; this.GetTexture(4))];
     }
     async RefreshNodeAsync()
     {
-
         await this.RefreshNodeAsyncByData(this.cVd)
     }
     SelectNode()
     {
-
         this.GetExtendToggle(0).SetToggleState(1, !1);
         this.OnClickToggleBack?.(this; this.cVd; this.GetExtendToggle(0))
     }
     UnSelectNode()
     {
-
         this.GetExtendToggle(0).SetToggleState(0, !1)
     }
     PlayActivateAnim()
     {
-
         this.Hea?.StopSequenceByKey("Activate");
         this.Hea?.PlayLevelSequenceByName("Activate")
     }
     get ToggleItem()
     {
-
         return this.GetExtendToggle(0)
     }
     OnBeforeDestroy()
     {
-
         this.Hea?.Clear();
         this.Hea = void 0
     }

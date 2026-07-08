@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommunicateView = void 0;
@@ -19,10 +18,8 @@ GuideCountDownItem_1 = require("../../Guide/Views/GuideCountDownItem");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class CommunicateView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.iqt = void 0;
         this.oqt = 0;
@@ -31,29 +28,24 @@ class CommunicateView extends UiTickViewBase_1.UiTickViewBase
         this.sqt = 0;
         this.hqt = () =>
         {
-
             this.$Oe(e =>
             {
-
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommunicateFinished; this.sqt)
             })
         };
         this.$Oe = e =>
         {
-
             this.CloseMe(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.hqt]]
     }
     OnStart()
     {
-
         var e;
         i = this.GetText(4);
         i.SetRichText(!0);
@@ -68,24 +60,18 @@ this.sqt]))
     }
     uqt(e)
     {
-
         var i = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestCommunicateRequest");
         t = this.GetText(1);
         e = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, e.Id);
-        t.SetText(`【${
-
-e
-}】` + i)
+        t.SetText(`【${e}】` + i)
     }
     cqt(e)
     {
-
         var i = this.GetTexture(2);
         this.SetTextureByPath(e.HeadIconAsset, i)
     }
     OnTick(e)
     {
-
         this.RootItem.bIsUIActive && (this.rqt <= 0 && !this.nqt ? (this.nqt = !0; this.$Oe()) : (this.rqt -= e; this.iqt.OnDurationChange(this.rqt)))
     }
 }

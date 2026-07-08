@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AvignonStageTaskView = void 0;
@@ -19,10 +18,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 AvignonTaskItem_1 = require("./Item/AvignonTaskItem");
 class AvignonStageTaskView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xOe = 0;
         this.GSc = void 0;
@@ -36,18 +33,15 @@ class AvignonStageTaskView extends UiViewBase_1.UiViewBase
         this.VOe = () => new AvignonTaskItem_1.AvignonTaskItem;
         this.zja = i =>
         {
-
             ModelManager_1.ModelManager.AvignonModel.GetAvignonActivityId() === i && (i = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(this.Xja[this.Yja]); this._Xa(i.GetTaskList(), !1))
         };
         this.KOe = () =>
         {
-
             this.JSc = this.Yja - 1;
             this.PlaySequence("SwitchLeft")
         };
         this.QOe = () =>
         {
-
             var i = this.Yja + 1;
             t = this.Xja[i];
             t = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(t);
@@ -55,18 +49,15 @@ class AvignonStageTaskView extends UiViewBase_1.UiViewBase
         };
         this.AMo = () =>
         {
-
             this.CloseMe()
         };
         this.$An = i =>
         {
-
             "PageChange" === i && this.Og()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIVerticalLayout], [3, UE.UIItem], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UITexture], [9, UE.UISprite], [10, UE.UIText]];
         this.BtnBindInfo = [[7;
 this.KOe], [6;
@@ -74,7 +65,6 @@ this.QOe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.tPe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.HOe);
         this.qoh = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2); this.VOe);
         this.xOe = this.OpenParam;
@@ -90,17 +80,14 @@ this.QOe]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zja), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zja), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An)
     }
     Og()
     {
-
         this.tPe.GetLayoutItemByIndex(this.Yja).UpdateShow(!1);
         this.Yja = this.JSc;
         this.tPe.GetLayoutItemByIndex(this.Yja).UpdateShow(!0);
@@ -117,13 +104,11 @@ this.QOe]]
     }
     _Xa(i, t)
     {
-
         this.FSc();
         this.qoh.RefreshByData(i, void 0, t)
     }
     FSc()
     {
-
         var i = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(this.xOe);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BlackCoastTheme_TaskCompleteProgress"; i.GetTaskProgress())
     }

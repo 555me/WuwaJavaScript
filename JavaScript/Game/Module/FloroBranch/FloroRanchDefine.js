@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FLORO_RANCH_TOY_LEVELUP_PLAY_RATE_MAX = exports.FLORO_RANCH_TOY_LEVELUP_PLAY_RATE_HIGH = exports.FLORO_RANCH_TOY_LEVELUP_PLAY_RATE_MID = exports.FLORO_RANCH_TOY_LEVELUP_PLAY_RATE_DEFAULT = exports.FLORO_RANCH_TOY_SKILL_ANIM_WAIT_TIME = exports.FLORO_RANCH_CARD_ITEM_ANIM_GAP_TIME = exports.FLORO_RANCH_TERRAIN_TIP_HEIGHT_SHORT = exports.FLORO_RANCH_TERRAIN_TIP_HEIGHT_HIGHER = exports.FLORO_RANCH_TERRAIN_ITEM_COUNT = exports.FLORO_RANCH_DAY_WAGE_TASK_WAIT_TIME_4 = exports.FLORO_RANCH_DAY_WAGE_TASK_WAIT_TIME_3 = exports.FLORO_RANCH_DAY_WAGE_TASK_WAIT_TIME_2 = exports.FLORO_RANCH_DAY_WAGE_TASK_WAIT_TIME = exports.FLORO_RANCH_DAY_ACTION_WAIT_TIME = exports.FLORO_RANCH_DAY_START_TASK_WAIT_TIME = exports.FLORO_RANCH_CARD_ITEM_MAX_HIERACHY = exports.FLORO_RANCH_CARD_EVOLVE_UP_TIME = exports.FLORO_RANCH_CARD_FUSION_SHOW_TIME = exports.FLORO_RANCH_CARD_FUSION_HIDE_TIME = exports.FLORO_RANCH_CARD_SACRIFICE_TIME = exports.FLORO_RANCH_CARD_BE_EAT_TIME = exports.FLORO_RANCH_CARD_EAT_TIME = exports.FLORO_RANCH_CARD_MOVE_TIME = exports.FLORO_RANCH_CARD_NORAML_WAIT_ANIM_TIME = exports.FLORO_RANCH_CARD_HIDE_ANIM_WAIT_TIME = exports.FLORO_RANCH_CARD_SHOW_ANIM_WAIT_TIME = exports.floroRanchRewardLeftDirection = exports.floroRanchRewardRightDirection = exports.FLORO_RANCH_BEZIER_CENTER_FACTOR = exports.FLORO_RANCH_BEZIER_FACTOR = exports.floroRanchRewardPopUpSpeed = exports.floroRanchPopupRewardOffset = exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME_4 = exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME_3 = exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME_2 = exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME = exports.FLORO_RANCH_WEEKLY_SPINE_SCALE_FACTOR = exports.FLORO_RANCH_OTHER_VIEW_SPINE_SCALE = exports.FLORO_RANCH_GAME_PLAY_SPINE_SCALE = exports.FLORO_RANCH_CHAT_PANEL_HIDE_DELAY = exports.FLORO_RANCH_REWARD_COIN_BEZIER_WAIT_TIME = exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME_4 = exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME_3 = exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME_2 = exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME = exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME_4 = exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME_3 = exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME_2 = exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME = exports.FLORO_RANCH_REWARD_POPUP_TIME = void 0;
@@ -71,10 +70,8 @@ exports.FLORO_RANCH_SKIP_SPEED = 99;
 exports.floroRanchSpeedList = [exports.FLORO_RANCH_DEFAULT_SPEED, exports.FLORO_RANCH_MID_SPEED, exports.FLORO_RANCH_HIGH_SPEED];
 exports.floroRanchEndlessSpeedList = [exports.FLORO_RANCH_DEFAULT_SPEED, exports.FLORO_RANCH_MID_SPEED, exports.FLORO_RANCH_HIGH_SPEED, exports.FLORO_RANCH_MAX_SPEED];
 exports.floroRanchSpeedTimeMap = {
-
-[exports.FLORO_RANCH_DEFAULT_SPEED]:
+    [exports.FLORO_RANCH_DEFAULT_SPEED]:
     {
-
         PopupRewardStayTime: exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME,
         PopupRewardWaitTime: exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME,
         BezierCurveTime: exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME,
@@ -83,7 +80,6 @@ exports.floroRanchSpeedTimeMap = {
     },
     [exports.FLORO_RANCH_MID_SPEED]:
     {
-
         PopupRewardStayTime: exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME_2,
         PopupRewardWaitTime: exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME_2,
         BezierCurveTime: exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME_2,
@@ -92,7 +88,6 @@ exports.floroRanchSpeedTimeMap = {
     },
     [exports.FLORO_RANCH_HIGH_SPEED]:
     {
-
         PopupRewardStayTime: exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME_3,
         PopupRewardWaitTime: exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME_3,
         BezierCurveTime: exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME_3,
@@ -101,7 +96,6 @@ exports.floroRanchSpeedTimeMap = {
     },
     [exports.FLORO_RANCH_MAX_SPEED]:
     {
-
         PopupRewardStayTime: exports.FLORO_RANCH_REWARD_POPUP_STAY_TIME_4,
         PopupRewardWaitTime: exports.FLORO_RANCH_REWARD_POPUP_WAIT_TIME_4,
         BezierCurveTime: exports.FLORO_RANCH_REWARD_COIN_BEZIER_TIME_4,
@@ -111,8 +105,7 @@ exports.floroRanchSpeedTimeMap = {
 };
 exports.FLORO_RANCH_DEBUG_INFO_ITEM_PATH = "/Game/Aki/UI/UIResources/UiActivity/Prefabs/Activity25/Pasture/UiItem_FloroRanchEntityInfo.UiItem_FloroRanchEntityInfo";
 exports.floroRanchStageTransitionMap = {
-
-[0]: [1],
+    [0]: [1],
     1: [2, 4, 5],
     2: [3, 4, 5],
     3: [5],
@@ -120,17 +113,14 @@ exports.floroRanchStageTransitionMap = {
     5: []
 };
 exports.floroRanchDifficultyTextId = {
-
-[1]: "Farm_Difficulty1",
+    [1]: "Farm_Difficulty1",
     2: "Farm_Difficulty2",
     3: "Farm_Difficulty3"
 };
 class FloroRanchSelectRaceData
 {
-
     constructor(e, t, r)
     {
-
         this.RaceId = e;
         this.SubDungeonData = t;
         this.ActivityDataType = r
@@ -138,8 +128,7 @@ class FloroRanchSelectRaceData
 }
 exports.FloroRanchSelectRaceData = FloroRanchSelectRaceData;
 exports.entityTypePriority = {
-
-[1]: 1,
+    [1]: 1,
     2: 2,
     0: 3
 };

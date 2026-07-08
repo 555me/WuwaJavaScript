@@ -21,9 +21,9 @@ class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.sOn = void 0;
-        this.pWp = [];
-        this.x_0 = 0;
-        this.B_0 = "";
+        this.De0 = [];
+        this.Dhv = 0;
+        this.xhv = "";
         this.bOe = void 0;
         this.uuf = void 0;
         this.JGe = () =>
@@ -38,8 +38,8 @@ class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.Tu1 = () =>
         {
-            if (0 < this.x_0 && !(ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData())?.IsFunctionUnlocked(this.x_0)) return void(this.B_0 && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.B_0));
-            var t = parseInt(this.pWp[0], 10);
+            if (0 < this.Dhv && !(ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData())?.IsFunctionUnlocked(this.Dhv)) return void(this.xhv && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.xhv));
+            var t = parseInt(this.De0[0], 10);
             t <= 0 || (t = ConfigManager_1.ConfigManager.SkipInterfaceConfig?.GetAccessPathConfig(t)) && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.Id, t.Val1)
         }
     }
@@ -60,7 +60,7 @@ this.Tu1]]
     {
         this.sOn = t;
         var i = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerRewardConfigById(t.Id);
-        i && (this.pWp = i.SkipParam ?? []; this.x_0 = i.SkipCondition ?? 0; this.B_0 = i.HintText ?? ""; this.bOe?.RefreshByData(t.RewardList); this.T2e(t); this._Oe(t.Status, i.SkipType))
+        i && (this.De0 = i.SkipParam ?? []; this.Dhv = i.SkipCondition ?? 0; this.xhv = i.HintText ?? ""; this.bOe?.RefreshByData(t.RewardList); this.T2e(t); this._Oe(t.Status, i.SkipType))
     }
     GetKey(t, e)
     {
@@ -74,9 +74,9 @@ this.Tu1]]
     {
         this.GetText(4)?.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.QuestName) ?? "");
         t = t.GetProgressText();
-        this.GetText(8)?.SetText(this.vWp(t))
+        this.GetText(8)?.SetText(this.xe0(t))
     }
-    vWp(t)
+    xe0(t)
     {
         var e = t.split("/");
         return 2 !== e.length ? t : ([t, e] = e, `<color=#${parseInt(t,10)===parseInt(e,10)?"fefe22":"ffffff"}>${t}</color>/` + e)
@@ -87,7 +87,7 @@ this.Tu1]]
         i = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken;
         t = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning;
         e = 0 < (e ?? 0);
-        o = 0 < this.pWp.length;
+        o = 0 < this.De0.length;
         this.GetSprite(2)?.SetUIActive(i);
         this.GetItem(3)?.SetUIActive(i);
         this.GetButton(0)?.RootUIComp?.SetUIActive(t && e && o);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShopItemFullInfo = void 0;
@@ -12,10 +11,8 @@ ShopDefine_1 = require("../ShopDefine");
 ShopUtils_1 = require("../ShopUtils");
 class ItemPrice
 {
-
     constructor(t, i, e)
     {
-
         this.CoinId = t;
         this.CoinPrice = i;
         this.OriginalPrice = e
@@ -23,10 +20,8 @@ class ItemPrice
 }
 class ShopItemFullInfo
 {
-
     constructor(t, s, i)
     {
-
         this.DefaultPrice = void 0;
         this.Price = new Map;
         this.ConditionText = "";
@@ -37,7 +32,6 @@ class ShopItemFullInfo
         this.BuyLimit = s.Xqs;
         this.StackSize = s.UVn, s.Qqs.forEach((i, t) =>
         {
-
             var e = s.Yqs.find(t => t.ijn === i.ijn);
             e = new ItemPrice(i.ijn, i.Wqs, e?.Wqs ?? -1);
             this.Price.set(i.ijn, e);
@@ -55,7 +49,6 @@ class ShopItemFullInfo
     }
     get LockInfo()
     {
-
         var t, i, e, s;
         if (0 < this.BeginTime && this.BeginTime > TimeUtil_1.TimeUtil.GetServerTime()) return s = Math.trunc(this.BeginTime - TimeUtil_1.TimeUtil.GetServerTime());
         t = Math.trunc(s / ShopDefine_1.SECONDS_PER_DAY);
@@ -66,69 +59,56 @@ class ShopItemFullInfo
     }
     IsUnlocked()
     {
-
         return !(0 < this.BeginTime && this.BeginTime > TimeUtil_1.TimeUtil.GetServerTime() || this.IsLocked)
     }
     InSellTime()
     {
-
         return !(0 < this.EndTime) || TimeUtil_1.TimeUtil.GetServerTime() >= this.BeginTime && this.EndTime > TimeUtil_1.TimeUtil.GetServerTime()
     }
     IsAffordable(t = 1)
     {
-
         return !!this.DefaultPrice && ShopUtils_1.ShopUtils.GetResource(this.DefaultPrice.CoinId) >= this.DefaultPrice.CoinPrice * t
     }
     GetMaxBuyCount()
     {
-
         var t;
         return this.DefaultPrice ? (t = ShopUtils_1.ShopUtils.GetResource(this.DefaultPrice.CoinId); t = Math.trunc(t / this.DefaultPrice.CoinPrice), 0 < this.BuyLimit ? Math.min(this.BuyLimit - this.BoughtCount, t) : t) : -1
     }
     IsOutOfDate()
     {
-
         return 0 < this.EndTime && this.EndTime < TimeUtil_1.TimeUtil.GetServerTime()
     }
     IsSoldOut()
     {
-
         return 0 < this.BuyLimit && this.BoughtCount === this.BuyLimit
     }
     InSaleTime()
     {
-
         var t;
         return 0 < this.BeginTime && 0 < this.EndTime && (t = TimeUtil_1.TimeUtil.GetServerTime(); this.BeginTime < t) && t < this.EndTime
     }
     IsOutOfStock()
     {
-
         return 0 < this.BuyLimit && this.BoughtCount === this.BuyLimit || 0 < this.EndTime && this.EndTime < TimeUtil_1.TimeUtil.GetServerTime()
     }
     IsInteractive()
     {
-
         return this.IsUnlocked() && !this.IsOutOfStock()
     }
     GetMoneyId()
     {
-
         return this.DefaultPrice ? this.DefaultPrice.CoinId : -1
     }
     GetDefaultPrice()
     {
-
         return this.DefaultPrice ? this.DefaultPrice.CoinPrice : -1
     }
     GetPrice(t)
     {
-
         return this.Price && 0 !== this.Price.size ? this.Price.get(t)?.CoinPrice ?? 0 : -1
     }
     GetOriginalPrice()
     {
-
         return this.DefaultPrice ? this.DefaultPrice.OriginalPrice : -1
     }
 }

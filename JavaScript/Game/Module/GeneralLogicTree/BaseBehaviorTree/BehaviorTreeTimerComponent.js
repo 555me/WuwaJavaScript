@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BehaviorTreeTimerCenter = void 0;
@@ -17,10 +16,8 @@ TICK_INTETVAL_TIME = 20;
 FAILEDRANGE_INTERTVAL = 100;
 class BehaviorTreeTimerCenter
 {
-
     constructor(e, i)
     {
-
         this.$mt = BigInt(0);
         this.Yre = void 0;
         this.SJ = void 0;
@@ -30,23 +27,19 @@ class BehaviorTreeTimerCenter
     }
     Dispose()
     {
-
         for (var [, e] of this.SJ) e.Destroy();
         this.SJ.clear()
     }
     UpdateTimerInfo(e)
     {
-
         var i, r, t;
         e && (i = e.c9n, !e.dps || 0 === (r = MathUtils_1.MathUtils.LongToNumber(e.dps)) ? this.dQt(i) : (t = MathUtils_1.MathUtils.LongToNumber(e.QE_); this.CQt(i, r, t, e.b5n)))
     }
     CQt(r, e, i, t)
     {
-
         let s = void 0;
         switch (r)
         {
-
             case "CountDownChallenge":
             case "PublicTime":
             case "BehaviorTreeTimer1":
@@ -56,7 +49,6 @@ class BehaviorTreeTimerCenter
             case "BehaviorTreeTimer5":
                 if (!(s = this.GetTimer(r)))
                 {
-
                     var a = this.Yre.GetNode(t);
                     let e = 0;
                     i = "";
@@ -85,11 +77,9 @@ class BehaviorTreeTimerCenter
     }
     dQt(e)
     {
-
         var i = this.GetTimer(e);
         if (i) switch (e)
         {
-
             case GeneralLogicTreeDefine_1.OUTRANGEFAILED_TIMERTYPE:
             case GeneralLogicTreeDefine_1.NPCFARAWAY_TIMERTYPE:
             case "GameStartCountDown":
@@ -102,12 +92,10 @@ class BehaviorTreeTimerCenter
     }
     GetTimer(e)
     {
-
         return this.SJ.get(e)
     }
     GetRemainTime(e = "CountDownChallenge")
     {
-
         return this.GetTimer(e)?.GetRemainTime() ?? 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RouletteAssemblyView = void 0;
@@ -31,10 +30,8 @@ RouletteAssemblyGridItem_1 = require("./RouletteAssemblyGridItem");
 RouletteAssemblyTips_1 = require("./RouletteAssemblyTips");
 class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ts1 = void 0;
         this.vfo = void 0;
@@ -55,25 +52,21 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         this.bkf = void 0;
         this.fpo = t =>
         {
-
             this.ts1.OnRouletteTypeSwitch(t);
             this.nFm()
         };
         this.Ufo = () =>
         {
-
             var t = 0 === this.Afo ? 1 : 0;
             this.Afo = t
         };
         this.cEa = () =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "检测到输入设备变化,切换装配界面表现", ["新输入类型", Info_1.Info.InputControllerType]);
             this.xfo()
         };
         this.wfo = t =>
         {
-
             var i = this.Sfo?.GridIndex;
             this.Sfo = t, void 0 !== i && i !== this.Sfo.GridIndex && this.pfo.GetGridByIndex(i)?.SetGridToggleState(!1);
             this.pfo.SetCurrentGridByData(t);
@@ -81,27 +74,23 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Bfo = (t, i) =>
         {
-
             if (this.Sfo && 1 === i) return i = this.Sfo.GridIndex === t.GridIndex, Info_1.Info.IsInGamepad() && i && this.Ufo(), !i;
             return !0
         };
         this.SelectAssemblyGridIndex = 0;
         this.TempKeepSelect = !1;
-        this.T$p = () =>
+        this.NJp = () =>
         {
-
             var t;
             this.Mfo.IsGridDisplaying(this.SelectAssemblyGridIndex) && (t = this.Mfo.UnsafeGetGridProxy(this.SelectAssemblyGridIndex)?.GetRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t)
         };
         this.cHe = () =>
         {
-
             var t = new RouletteAssemblyGridItem_1.RouletteAssemblyGridItem;
             return t.BindOnExtendToggleStateChanged(this.bfo), t.BindOnCanExecuteChange(this.Vbt), t
         };
         this.bfo = t =>
         {
-
             var i = t.State;
             e = t.Data;
             t = t.MediumItemGrid;
@@ -110,18 +99,15 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Vbt = (t, i, e) =>
         {
-
             return !this.yfo || 1 !== e || this.yfo.Id !== t.Id
         };
         this.Xpt = () =>
         {
-
             var t = this.yfo;
             i = this.Sfo.DeepCopy();
             e = 2 === t.State;
             switch (t.State)
             {
-
                 case 2:
                     i.Id = 0;
                     i.Name = void 0;
@@ -135,7 +121,6 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
                     break;
                 case 1:
                 {
-
                     i.Id = t.Id;
                     i.State = 1;
                     var s = this.pfo.GetGridByValidId(t.Id);
@@ -157,7 +142,6 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Ofo = (t, i) =>
         {
-
             var e = t;
             let s = 0;
             if (this.TempKeepSelect) s = this.Mfo.GetSelectedGridIndex();
@@ -170,54 +154,44 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Ffo = t =>
         {
-
             this.OZt(1, t)
         };
         this.Vfo = t =>
         {
-
             this.OZt(13, t)
         };
         this.Hfo = () =>
         {
-
             this.jfo()
         };
         this.Wfo = () =>
         {
-
             this.CloseMe()
         };
         this.Nfo = () =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "保存当前轮盘数据", ["Type";
 this.ts1.CurrentRouletteType]), ControllerHolder_1.ControllerHolder.RouletteController.SaveRouletteDataRequest(this.ts1.CurrentRouletteListSaveData; t =>
             {
-
                 t || this.fpo(this.ts1.CurrentRouletteType)
             })
         };
         this._Ia = t =>
         {
-
             t = 1 === t ? 1 : 0;
             ModelManager_1.ModelManager.RouletteModel.SaveRouletteSelectConfig(t)
         };
         this.CUf = () =>
         {
-
             PhantomInteractController_1.PhantomInteractController.OpenPhantomVisionEditView()
         }
     }
     get pfo()
     {
-
         return this.ts1.GetRouletteComponent()
     }
     OnRegisterComponent()
     {
-
         this.OpenParam ? this.ts1 = this.OpenParam : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "[Roulette] 装配界面打开时未获取到参数");
         this.ts1.RegisterView(this);
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIExtendToggle], [4, UE.UIExtendToggle], [5, UE.UILoopScrollViewComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIExtendToggle], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem]];
@@ -228,17 +202,14 @@ this._Ia]]
     }
     OnAddEventListener()
     {
-
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.T$p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.NJp)
     }
     OnRemoveEventListener()
     {
-
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.T$p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.NJp)
     }
     async OnBeforeStartAsync()
     {
-
         this.RouletteUiItem = this.GetItem(1);
         this.Dfo = new ButtonItem_1.ButtonItem(this.GetItem(7));
         this.Dfo.SetFunction(this.Xpt);
@@ -264,13 +235,11 @@ this._Ia]]
     }
     OnStart()
     {
-
         this.tpo();
         this.ts1.Start()
     }
     OnBeforeDestroy()
     {
-
         this.ipo(), ModelManager_1.ModelManager.RouletteModel.SaveNewItemList();
         this.vfo && (this.vfo.Destroy(); this.vfo = void 0);
         this.Mfo && (this.Mfo.ClearGridProxies(); this.Mfo = void 0);
@@ -285,7 +254,6 @@ this._Ia]]
     }
     OnBeforeShow()
     {
-
         this.UOt ? (this.nAd.SelectTab(this.ts1.CurrentRouletteType); this.UOt = !1) : (this.Esi(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 95, "刷新滑动列表2", ["this.ViewProxy.AssemblyGridDataMap";
 this.ts1.AssemblyGridDataMap]));
         this.ts1.BeforeShow();
@@ -294,18 +262,15 @@ this.ts1.AssemblyGridDataMap]));
     }
     OnAfterHide()
     {
-
         this.bkf?.UnBindGivenUid(0)
     }
     OnTick(t)
     {
-
         var [t, i] = this.vfo.Tick(t);
         this.pfo.Refresh(t, i)
     }
     nFm()
     {
-
         this.zfo();
         this.Zfo();
         this.epo();
@@ -317,15 +282,12 @@ this.ts1.AssemblyGridDataMap]));
     }
     get Afo()
     {
-
         return this.Lfo
     }
     set Afo(t)
     {
-
         switch (this.Lfo = t)
         {
-
             case 0:
                 this.pfo.SetTipsActive(!0), Info_1.Info.IsInTouch() ? (this.pfo.RefreshTipsByText("Text_ExploreToolsChooseMobile_Text"); this.pfo.SetNameVisible(!1); this.pfo.SetRingVisible(!1)) : Info_1.Info.IsInGamepad() ? (this.pfo.RefreshTipsByText("Text_ExploreToolsChoosePC_Text"); this.pfo.SetRingVisible(!0)) : Info_1.Info.IsInKeyBoard() && (this.pfo.RefreshTipsByText("Text_ExploreToolsChoosePC_Text"); this.pfo.SetRingVisible(!1));
                 this.vfo.ActivateInput(!0);
@@ -341,31 +303,26 @@ this.ts1.AssemblyGridDataMap]));
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         var i;
         if (1 === t.length || isNaN(Number(t[0]))) return i = Number(t[0]), (i = this.Mfo?.GetGridAndScrollToByJudge(i, (t, i) => t === i.Id)) ? [i, i] : void 0;
         Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", t])
     }
     epo()
     {
-
         this.pfo.RefreshRouletteType()
     }
     Zfo()
     {
-
         this.pfo.RefreshRoulettePlatformType()
     }
     zfo()
     {
-
         this.pfo.RefreshRouletteInputType();
         var t = Info_1.Info.IsInGamepad();
         this.GetItem(12).SetUIActive(t), t && (t = 1 === ModelManager_1.ModelManager.RouletteModel.GetRouletteSelectConfig() ? 1 : 0; this.GetExtendToggle(11).SetToggleState(t, !1); t = this.GetText(13), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Text_ExploreToolsClose_Text"))
     }
     xfo()
     {
-
         this.zfo();
         this.tpo();
         this.Afo = 0;
@@ -373,7 +330,6 @@ this.ts1.AssemblyGridDataMap]));
     }
     tpo()
     {
-
         this.vfo?.Destroy();
         this.vfo = void 0;
         var t = this.GetItem(1).GetLGUISpaceAbsolutePosition();
@@ -386,7 +342,6 @@ this.ts1.AssemblyGridDataMap]));
     }
     opo()
     {
-
         this.pfo.Reset();
         let t = void 0;
         var i;
@@ -397,27 +352,22 @@ this.ts1.AssemblyGridDataMap]));
     }
     Jfo()
     {
-
         this.Mfo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetItem(6).GetOwner(); this.cHe)
     }
     lpo(t)
     {
-
         t = this.pfo.GetGridByValidId(t.Id);
         return t ? t.Data.GridIndex + 1 : 0
     }
     Esi(t = !1)
     {
-
         if (this.Sfo)
         {
-
             var i = this.Sfo.GridType;
             e = this.ts1.AssemblyGridDataMap.get(i) ?? [];
             s = [];
             for (let t = 0; t < e.length; t++)
             {
-
                 var h = e[t];
                 if (2 === i)
                     if (e[t].ItemType !== this.Efo) continue;
@@ -431,7 +381,6 @@ this.ts1.AssemblyGridDataMap]));
     }
     kfo(t, i)
     {
-
         this.yfo = void 0;
         this.Mfo.DeselectCurrentGridProxy();
         this.GetLoopScrollViewComponent(5).RootUIComp.SetUIActive(0 < i.length);
@@ -439,7 +388,6 @@ this.ts1.AssemblyGridDataMap]));
     }
     _po(t, i)
     {
-
         let e = 0;
         s = [];
         return 2 === i.GridType ? s.push(this.ts1.CurrentRouletteListSaveData.ExtraItemId) : s = this.ts1.CurrentRouletteListSaveData.RouletteIdList, s.includes(t.Id) && (e = 1);
@@ -447,13 +395,10 @@ this.ts1.AssemblyGridDataMap]));
     }
     qfo()
     {
-
         if (this.GetItem(14).SetUIActive(!1); this.yfo)
         {
-
             if (0 === this.yfo.GridType)
             {
-
                 var i = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(this.yfo.Id);
                 if (!i) return;
                 if (!(ControllerHolder_1.ControllerHolder.RouletteController.CheckCanExploreSkillEquip(this.yfo.Id) && i.AssemblyEquipButton)) return this.Dfo.SetActive(!1), void this.GetItem(14).SetUIActive(!0)
@@ -461,7 +406,6 @@ this.ts1.AssemblyGridDataMap]));
             let t = void 0;
             switch (this.yfo.State)
             {
-
                 case 2:
                     t = "Text_PhantomTakeOff_Text";
                     break;
@@ -479,23 +423,19 @@ this.ts1.AssemblyGridDataMap]));
     }
     Gfo(t, i)
     {
-
         var e;
         2 === i.GridType ? this.ts1.CurrentRouletteListSaveData.ExtraItemId = i.Id : (e = this.ts1.CurrentRouletteListSaveData.RouletteIdList, 0 <= t && t < e.length && (e[t] = i.Id))
     }
     RefreshItemFilterSort(t, i)
     {
-
         this.Mpt.UpdateData(t, i);
         this.Mpt.SetActive(!1)
     }
     RefreshTips()
     {
-
         let t = void 0;
         switch (this.yfo.GridType)
         {
-
             case 1:
                 return this.Rfo.SetActive(!1), void this.bkf?.SetUiActive(!1);
             case 0:
@@ -511,7 +451,6 @@ this.ts1.AssemblyGridDataMap]));
     }
     upo(t)
     {
-
         var i = new RouletteDefine_1.AssemblyTipsData;
         e = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(t.Id);
         i.GridType = 0;
@@ -527,30 +466,25 @@ this.ts1.AssemblyGridDataMap]));
         const s = new Set;
         return e.Authorization.forEach((t, i) =>
         {
-
             s.add(t)
         });
         i.Authorization = Array.from(s), i
     }
     cpo(t)
     {
-
         var i = new RouletteDefine_1.AssemblyTipsData;
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t.Id);
         if (i.GridType = 2; i.GridId = t.Id; i.BgQuality = e.QualityId; i.Title = t.Name; i.TextMain = e.AttributesDescription; i.TextSub = e.BgDescription, e.ItemAccess && 0 < e.ItemAccess?.length)
             for (const h of e.ItemAccess)
             {
-
                 var s = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(h);
                 s && (s = {
-
                     Id: h,
                     Type: s?.Type,
                     Text: s?.Description,
                     SortIndex: s?.SortIndex,
                     Function: () =>
                     {
-
                         SkipTaskManager_1.SkipTaskManager.RunByConfigId(h, t.Id)
                     }
                 }; i.GetWayData.push(s))
@@ -559,14 +493,11 @@ this.ts1.AssemblyGridDataMap]));
     }
     rpo()
     {
-
         if (this.Sfo)
         {
-
             var i = 2 === this.Sfo.GridType;
             if (this.GetItem(2).SetUIActive(i), i)
             {
-
                 let t = this.Efo;
                 i = this.Sfo.Id;
                 0 !== i && (t = ControllerHolder_1.ControllerHolder.SpecialItemController.IsSpecialItem(i) ? 13 : 1; this.Efo = t), (1 === t ? this.ToggleLeft : this.ToggleRight).SetToggleState(1)
@@ -576,22 +507,18 @@ this.ts1.AssemblyGridDataMap]));
     }
     $fo(t, i)
     {
-
         return !t || this.Efo !== i
     }
     OZt(t, i)
     {
-
         1 === i && this.Efo !== t && (this.Efo = t, (1 === this.Efo ? this.ToggleRight : this.ToggleLeft).SetToggleState(0); this.Esi())
     }
     jfo()
     {
-
         this.qfo()
     }
     ipo()
     {
-
         var t = this.ts1.OpenParam.EndSwitchSkillId;
         void 0 !== t && (ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(t, 0, "RouletteAssemblyView.SetExploreSkill"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(t))
     }

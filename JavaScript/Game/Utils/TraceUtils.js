@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TraceUtils = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 PROFILE_KEY = "TraceUtil";
 class TraceUtils
 {
-
     static LineTraceWithLocation(e, a, r)
     {
-
         var o = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation;
         a = (o.Set(e.X, e.Y, e.Z + a), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation);
         e = (a.Set(e.X, e.Y, e.Z + r), ModelManager_1.ModelManager.TraceElementModel.GetLineTrace());

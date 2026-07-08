@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSummonEntityType = exports.unionToUnionSummonEntityType = exports.UnionSummonEntityType = void 0;
@@ -10,10 +9,8 @@ var UnionSummonEntityType;
 
 function unionToUnionSummonEntityType(n, e)
 {
-
     switch (UnionSummonEntityType[n])
     {
-
         case "NONE":
             return;
         case "SummonVehicle":
@@ -25,10 +22,8 @@ function unionToUnionSummonEntityType(n, e)
 
 function unionListToUnionSummonEntityType(n, e, o)
 {
-
     switch (UnionSummonEntityType[n])
     {
-
         case "NONE":
             return;
         case "SummonVehicle":
@@ -38,7 +33,6 @@ function unionListToUnionSummonEntityType(n, e, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.SummonVehicle = 1] = "SummonVehicle"
 }(UnionSummonEntityType = exports.UnionSummonEntityType || (exports.UnionSummonEntityType = {}));

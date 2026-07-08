@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeSettleRecordItem = exports.RoguelikeSettleView = void 0;
@@ -28,94 +27,78 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 RogueArchiveInfoData_1 = require("../Define/RogueArchiveInfoData");
 class RoguelikeSettleView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RecordItemList = [];
         this.SkillPointRewardItem = void 0;
         this.OutSideRewardItem = void 0;
-        this._t0 = void 0;
-        this.cl0 = !0;
-        this.ut0 = () =>
+        this._C0 = void 0;
+        this.K70 = !0;
+        this.uC0 = () =>
         {
-
             var e = this.OpenParam;
-            e.Uzp === Protocol_1.Aki.Protocol.Uzp.Proto_CanSave && this.ct0(e.Dzp)
+            e.z_0 === Protocol_1.Aki.Protocol.z_0.Proto_CanSave && this.cC0(e.J_0)
         };
-        this.ne0 = () =>
+        this.nf0 = () =>
         {
-
-            this.OpenParam.Uzp = Protocol_1.Aki.Protocol.Uzp.Proto_Saved;
-            this._t0?.SetLocalTextNew("Rogue_NormalResult_Saved");
-            this._t0?.SetEnableClick(!1)
+            this.OpenParam.z_0 = Protocol_1.Aki.Protocol.z_0.Proto_Saved;
+            this._C0?.SetLocalTextNew("Rogue_NormalResult_Saved");
+            this._C0?.SetEnableClick(!1)
         };
         this.plo = () =>
         {
-
             const e = this.OpenParam;
-            var t = e.Uzp;
+            var t = e.z_0;
             const i = () =>
             {
-
                 ModelManager_1.ModelManager.RoguelikeModel?.CheckInRoguelike() ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() =>
                 {
-
                     UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
                 }) : this.CloseMe()
             };
             var s = () =>
             {
-
-                this.ct0(e.Dzp)
+                this.cC0(e.J_0)
             };
-            t === Protocol_1.Aki.Protocol.Uzp.Proto_CanSave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(516)).FunctionMap.set(1, () =>
+            t === Protocol_1.Aki.Protocol.z_0.Proto_CanSave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(516)).FunctionMap.set(1, () =>
             {
-
                 ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeAchieveGiveUpRequest(i)
             }), t.FunctionMap.set(2, s); t.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : i()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIText], [3, UE.UITexture], [4, UE.UIText], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIText], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIButtonComponent], [18, UE.UIItem], [19, UE.UITexture], [20, UE.UIText], [21, UE.UIText], [22, UE.UIText], [23, UE.UIItem]];
         this.BtnBindInfo = [[17;
 this.plo]]
     }
     async OnBeforeStartAsync()
     {
-
         this.SkillPointRewardItem = new RoguelikeSettleCurrencyItem, await this.SkillPointRewardItem.CreateThenShowByActorAsync(this.GetItem(18).GetOwner());
         this.OutSideRewardItem = new RoguelikeSettleCurrencyItem, await this.OutSideRewardItem.CreateThenShowByActorAsync(this.GetItem(16).GetOwner());
-        this._t0 = new ButtonItem_1.ButtonItem(this.GetItem(23));
-        this._t0.SetFunction(this.ut0)
+        this._C0 = new ButtonItem_1.ButtonItem(this.GetItem(23));
+        this._C0.SetFunction(this.uC0)
     }
     OnAfterShow()
     {
-
-        this.cl0 && (this.cl0 = !1; this.SkillPointRewardItem.StartAnim(); this.OutSideRewardItem.StartAnim())
+        this.K70 && (this.K70 = !1; this.SkillPointRewardItem.StartAnim(); this.OutSideRewardItem.StartAnim())
     }
     OnStart()
     {
-
-        this.pie(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.ne0)
+        this.pie(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.nf0)
     }
     OnBeforeDestroy()
     {
-
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.ne0);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.nf0);
         this.RecordItemList.forEach(e =>
         {
-
             e.Destroy()
         });
         this.RecordItemList = []
     }
     pie()
     {
-
         var e = this.OpenParam;
         t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e.H2s.v9n);
         i = t.GetRoleConfig();
@@ -123,7 +106,6 @@ this.plo]]
         o = TimeUtil_1.TimeUtil.GetTimeString(e.uqs);
         if (this.GetText(21).SetText(o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), i)
         {
-
             let e = i.FormationRoleCard;
             o = t.GetRoleSkinId(); -
             1 !== o && (i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(o); e = i.FormationRoleCard);
@@ -153,20 +135,17 @@ this.plo]]
         this.RecordItemList = [o, s, t];
         this.SkillPointRewardItem.Refresh(l.SkillPoint, r, e.cqs);
         this.OutSideRewardItem.Refresh(l.TokenItem, n, e.cqs);
-        i = e.Uzp;
-        o = i !== Protocol_1.Aki.Protocol.Uzp.Proto_CantSave;
-        this._t0?.SetUiActive(o), o && (i === Protocol_1.Aki.Protocol.Uzp.Proto_Saved ? (this._t0?.SetLocalTextNew("Rogue_NormalResult_Saved"); this._t0?.SetEnableClick(!1)) : (this._t0?.SetLocalTextNew("Rogue_NormalResult_CanSave"); this._t0?.SetEnableClick(!0)))
+        i = e.z_0;
+        o = i !== Protocol_1.Aki.Protocol.z_0.Proto_CantSave;
+        this._C0?.SetUiActive(o), o && (i === Protocol_1.Aki.Protocol.z_0.Proto_Saved ? (this._C0?.SetLocalTextNew("Rogue_NormalResult_Saved"); this._C0?.SetEnableClick(!1)) : (this._C0?.SetLocalTextNew("Rogue_NormalResult_CanSave"); this._C0?.SetEnableClick(!0)))
     }
-    ct0(t)
+    cC0(t)
     {
-
         new UiAsyncTask_1.UiAsyncTask("RoguelikeSettleView.OpenRoguelikeAchieveView", async () =>
         {
-
             var e = new RogueArchiveInfoData_1.RogueArchiveInfoData;
             e = (t && e.Update(t),
             {
-
                 Mode: 0,
                 TempRecordInfo: e
             });
@@ -177,10 +156,8 @@ this.plo]]
 exports.RoguelikeSettleView = RoguelikeSettleView;
 class RoguelikeSettleCurrencyItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrencyId = 0;
         this.InitCount = 0;
@@ -190,24 +167,20 @@ class RoguelikeSettleCurrencyItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [5, UE.UIText], [4, UE.UITexture], [6, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.rHd = new ScrollingNumberTool_1.ScrollingNumberTool, await this.rHd.InitCurve();
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetText(6));
         this.GetItem(3).SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
-
         this.rHd && (this.rHd.Clear(); this.rHd = void 0)
     }
     Refresh(e, t, i)
     {
-
         this.CurrencyId = e;
         this.Count = t;
         e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCurrencyConfig(this.CurrencyId);
@@ -218,10 +191,8 @@ class RoguelikeSettleCurrencyItem extends UiPanelBase_1.UiPanelBase
     }
     async StartAnim()
     {
-
         0 !== this.Count && (this.GetText(6)?.SetUIActive(!0), await this.SPe?.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise), await this.SPe?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise); this.GetText(6)?.SetUIActive(!1); this.rHd?.Init(this.InitCount; this.Count; e =>
         {
-
             this.GetText(2).SetText(Math.round(e).toString());
             e === this.Count && this.GetText(6).SetUIActive(!1)
         }); this.rHd?.StartScrolling())
@@ -229,10 +200,8 @@ class RoguelikeSettleCurrencyItem extends UiPanelBase_1.UiPanelBase
 }
 class RoguelikeSettleRecordItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t)
     {
-
         super();
         this.ItemType = void 0;
         this.Count = 0;
@@ -241,15 +210,12 @@ class RoguelikeSettleRecordItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText]]
     }
     OnStart()
     {
-
         switch (this.GetText(1).SetText(this.Count.toString()); this.ItemType)
         {
-
             case 0:
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "RoguelikeSettleKill");
                 break;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.serverStorageEntryRegistry = exports.SERVER_STORAGE_SAVE_DELAY = void 0;
@@ -15,8 +14,7 @@ ServerStorageSet_1 = require("./Container/ServerStorageSet");
 ServerStorageString_1 = require("./Container/ServerStorageString");
 exports.SERVER_STORAGE_SAVE_DELAY = 3e3;
 exports.serverStorageEntryRegistry = {
-
-[Protocol_1.Aki.Protocol.Wjg.Proto_Default]: ServerStorageBoolean_1.ServerStorageBoolean,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_Default]: ServerStorageBoolean_1.ServerStorageBoolean,
     [Protocol_1.Aki.Protocol.Wjg.XU1]: ServerStorageMapMap_1.ServerStorageMapMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_VisionSkin]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickSeason]: ServerStorageNumber_1.ServerStorageNumber,
@@ -63,6 +61,15 @@ exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck]: ServerStorageMap_1.ServerStorageMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_PhoneMsgChatShowRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_GolemCrack]: ServerStorageMap_1.ServerStorageMap,
-    [Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenDailyActivityTab]: ServerStorageMap_1.ServerStorageMap
+    [Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_WheelTowerSeasonReview]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_ThroughTrainFirstCheck]: ServerStorageSet_1.ServerStorageSet,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_VersionPayGiftRedDot]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_NormalPayGiftRedDot]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_FightPhotoTab]: ServerStorageSet_1.ServerStorageSet,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenDailyActivityTab]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_RoleLangCustomRecord]: ServerStorageSet_1.ServerStorageSet,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_RoleLangCustomFuncClicked]: ServerStorageBoolean_1.ServerStorageBoolean,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_ActivityRecommend]: ServerStorageBoolean_1.ServerStorageBoolean
 };
 //# sourceMappingURL=ServerStorageDefine.js.map

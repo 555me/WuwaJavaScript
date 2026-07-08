@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSkillTreeSkillItemBase = void 0;
@@ -16,10 +15,8 @@ RoleSkillDefine_1 = require("./RoleSkillDefine");
 RoleSkillIconItem_1 = require("./RoleSkillIconItem");
 class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pdo = void 0;
         this.ac = void 0;
@@ -28,63 +25,52 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
         this.O$f = !1;
         this.N8e = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick, this)
         }
     }
     OnStart()
     {
-
         this.pdo = new RoleSkillIconItem_1.RoleSkillIconItem(this.GetSkillIconItem(); this.IsIconTexture());
         this.InitBranchSequencePlayer();
         this.SetToggleCallBack(this.N8e)
     }
     InitBranchSequencePlayer()
     {
-
         var e = this.GetLeftBranchItem();
         e = (e && (this.y_g = new LevelSequencePlayer_1.LevelSequencePlayer(e)); this.GetRightBranchItem());
         e && (this.S_g = new LevelSequencePlayer_1.LevelSequencePlayer(e))
     }
     Update(e, t)
     {
-
         this.pdo.SetId(e, t);
         this.Refresh()
     }
     GetRoleId()
     {
-
         return this.pdo.GetRoleId()
     }
     GetSkillNodeId()
     {
-
         return this.pdo.GetSkillNodeId()
     }
     GetSkillId()
     {
-
         return this.pdo.GetSkillId()
     }
     GetUpgradeSkillId()
     {
-
         return this.pdo.GetUpgradeSkillId()
     }
     GetSkillTreeNodeConfig()
     {
-
         return this.pdo.GetSkillTreeNodeConfig()
     }
     GetSkillConfig()
     {
-
         return this.pdo.GetSkillConfig()
     }
     GetUpgradeSkillConfig()
     {
-
         return this.pdo.GetUpgradeSkillConfig()
     }
     GetSkillIconItem()
@@ -111,12 +97,10 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
     {}
     HasActiveBranchItem()
     {
-
         return this.GetLeftBranchItem()?.IsUIActiveSelf() || (this.GetRightBranchItem()?.IsUIActiveSelf() ?? !1)
     }
     Refresh()
     {
-
         this.pdo.Refresh();
         this.RefreshName();
         this.RefreshLevel();
@@ -126,14 +110,12 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
     }
     RefreshName()
     {
-
         var e, t;
         i = this.GetNameText();
         i && (e = this.GetUpgradeSkillConfig(); t = this.GetSkillConfig(); e = e || t; t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTypeNameLocalText(e.SkillType)) && i.SetText(t)
     }
     RefreshLevel()
     {
-
         var e = this.GetRoleId();
         t = this.GetSkillNodeId();
         e = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(e, t);
@@ -142,22 +124,18 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
     }
     SetToggleCallBack(e)
     {
-
         this.pdo.SetToggleCallBack(e)
     }
     SetToggleState(e; t = !1)
     {
-
         this.pdo.SetToggleState(e, t)
     }
     GetSkillIconToggleItem()
     {
-
         return this.pdo.GetToggleItem()
     }
     RefreshState()
     {
-
         var e;
         t = this.GetLockItem();
         i = this.GetStrongArrowUpItem();
@@ -166,41 +144,34 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
     }
     OnOtherNodeLevelChange()
     {
-
         3 !== this.ac && (this.pdo.RefreshState(); this.RefreshState())
     }
     OnSelfNodeLevelChange()
     {
-
         this.pdo.RefreshState();
         this.RefreshLevel();
         this.RefreshState()
     }
     OnNodeLevelChange(e)
     {
-
         e === this.GetSkillNodeId() ? this.OnSelfNodeLevelChange() : this.OnOtherNodeLevelChange()
     }
     GetType()
     {}
     IsIconTexture()
     {
-
         return !1
     }
     GetState()
     {
-
         return this.ac
     }
     TriggerToggle()
     {
-
         this.N8e()
     }
     RefreshShowTag()
     {
-
         var e, t;
         i = this.GetShowTagItem();
         s = this.GetShowTagTex();
@@ -208,7 +179,6 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
     }
     RefreshSkillBranch(e = !1)
     {
-
         var t, i, s;
         h = this.GetLeftBranchItem();
         r = this.GetRightBranchItem();
@@ -216,7 +186,6 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
     }
     oWg()
     {
-
         this.y_g?.PlayLevelSequenceByName("Start");
         this.y_g?.EndSequenceLastFrame("Start");
         this.S_g?.PlayLevelSequenceByName("Start");
@@ -224,19 +193,16 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase
     }
     dug()
     {
-
         var e = this.GetRoleId();
         t = this.GetSkillNodeId();
         return 0 !== e && 0 !== t && this.O$f && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e) && ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(t)
     }
     OnSkillBranchChanged()
     {
-
         this.dug() && this.RefreshSkillBranch(!0)
     }
     SetSkillBranchEnable(e)
     {
-
         this.O$f = e
     }
 }

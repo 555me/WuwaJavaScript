@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRogueCommandFactory = void 0;
@@ -14,14 +13,11 @@ SurvivorsRogueCommandShop_1 = require("./SurvivorsRogueCommandShop");
 SurvivorsRogueCommandWeaponSelect_1 = require("./SurvivorsRogueCommandWeaponSelect");
 class SurvivorsRogueCommandFactory
 {
-
     static Create(o)
     {
-
         let e = void 0;
         switch (o.R5n)
         {
-
             case "jTd":
                 e = 0;
                 break;
@@ -46,8 +42,7 @@ class SurvivorsRogueCommandFactory
         if (void 0 !== e) return new this.TypeCommandClassCtorMap[e](e)
     }
 }(exports.SurvivorsRogueCommandFactory = SurvivorsRogueCommandFactory).TypeCommandClassCtorMap = {
-
-[0]: SurvivorsRogueCommandRewardGot_1.SurvivorsRogueCommandRewardGot,
+    [0]: SurvivorsRogueCommandRewardGot_1.SurvivorsRogueCommandRewardGot,
     1: SurvivorsRogueCommandRewardSelect_1.SurvivorsRogueCommandRewardSelect,
     2: SurvivorsRogueCommandWeaponSelect_1.SurvivorsRogueCommandWeaponSelect,
     3: SurvivorsRogueCommandShop_1.SurvivorsRogueCommandShop,

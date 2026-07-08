@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FightPhotoLevelGroupItem = void 0;
@@ -14,10 +13,8 @@ ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
 AutoAttachItem_1 = require("../../../../../AutoAttach/AutoAttachItem");
 class FightPhotoLevelGroupItem extends AutoAttachItem_1.AutoAttachItem
 {
-
     constructor(t)
     {
-
         super();
         this.Pe = void 0;
         this.TDe = void 0;
@@ -26,12 +23,10 @@ class FightPhotoLevelGroupItem extends AutoAttachItem_1.AutoAttachItem
         this.CheckToggleCanClick = void 0;
         this.Q9d = () =>
         {
-
             this.RefreshRedDot()
         };
         this.N8e = () =>
         {
-
             this.GetExtendToggle(0)?.SetToggleStateForce(1, !1);
             this.OnToggleClickCallback?.(this.GetItemIndex(); this.Pe)
         };
@@ -39,40 +34,33 @@ class FightPhotoLevelGroupItem extends AutoAttachItem_1.AutoAttachItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UITexture], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.N8e]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(0)?.CanExecuteChange.Bind(this.UHl)
     }
     OnBeforeShow()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshFightPhotoLevelRedDot; this.Q9d)
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshFightPhotoLevelRedDot; this.Q9d)
     }
     OnSelect()
     {
-
         this.Pe && this.OnSelectCallback && this.OnSelectCallback(this.GetItemIndex(); this.Pe);
         this.GetExtendToggle(0)?.SetToggleStateForce(1, !1)
     }
     OnUnSelect()
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(0, !1)
     }
     OnRefreshItem(t)
     {
-
         var i = void 0 !== (this.Pe = t);
         this.GetItem(2)?.SetUIActive(i && t.IsFinished);
         this.GetItem(3)?.SetUIActive(i && !t.IsUnLock);
@@ -84,33 +72,27 @@ this.N8e]]
     }
     hmd()
     {
-
         this.Pe && this.Pe.IsUnLock && this.OnRefreshItem(this.Pe)
     }
     kot()
     {
-
         this.xHe();
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.hmd()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     xHe()
     {
-
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
     RefreshRedDot()
     {
-
         var t = void 0 !== this.Pe && this.Pe.HasRedDot;
         this.GetItem(7)?.SetUIActive(t)
     }
     OnMoveItem()
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(0, !1)
     }
 }

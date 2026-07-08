@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevPhantomVisionSuitItemData = void 0;
 class RoleDevPhantomVisionSuitItemData
 {
-
     constructor()
     {
-
         this.FFe = 0;
         this.FGi = "";
         this.Ivd = 0;
@@ -25,62 +22,50 @@ class RoleDevPhantomVisionSuitItemData
     }
     get Id()
     {
-
         return this.FFe
     }
     get Name()
     {
-
         return this.FGi
     }
     get Cost()
     {
-
         return this.Ivd
     }
     get ButtonName()
     {
-
         return this.Tvd
     }
     get MonsterDataList()
     {
-
         return this.B7d
     }
     get RewardDataList()
     {
-
         return this.k7d
     }
     get DungeonId()
     {
-
         return this.EMh
     }
     get FetterGroupId()
     {
-
         return this.O7d
     }
     get RoleId()
     {
-
         return this.JGi
     }
     get ItemType()
     {
-
         return this.q7d
     }
     get TypeIcon()
     {
-
         return this.uTm
     }
     InitByBaseData(t, e, s, i, h, r)
     {
-
         this.FFe = t;
         this.q7d = e;
         this.FGi = s;
@@ -90,37 +75,30 @@ class RoleDevPhantomVisionSuitItemData
     }
     SetItemType(t)
     {
-
         this.q7d = t
     }
     SetMonsterDataList(t)
     {
-
         this.B7d = [...t]
     }
     SetRewardDataList(t)
     {
-
         this.k7d = [...t]
     }
     AddMonsterDataItem(t)
     {
-
         this.B7d.push(t)
     }
     AddRewardDataItem(t)
     {
-
         this.k7d.push(t)
     }
     SetDungeonId(t)
     {
-
         this.EMh = t
     }
     SetFetterGroupInfo(t, e)
     {
-
         this.O7d = t;
         this.JGi = e
     }

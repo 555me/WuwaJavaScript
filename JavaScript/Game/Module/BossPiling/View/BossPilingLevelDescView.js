@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BossPilingLevelDescView = void 0;
@@ -15,10 +14,8 @@ ShipTowerMonsterInfoItem_1 = require("../../ShipTower/View/ShipTowerMonsterInfoI
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class BossPilingLevelDescView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LevelInfo = [];
         this.IsFirst = !0;
@@ -27,13 +24,11 @@ class BossPilingLevelDescView extends UiViewBase_1.UiViewBase
         this.LevelSequence = void 0;
         this.i4C = () =>
         {
-
             this.IsFirst = !0;
             this.RefreshPanel()
         };
         this.r4C = () =>
         {
-
             this.IsFirst = !1;
             this.RefreshPanel()
         };
@@ -41,7 +36,6 @@ class BossPilingLevelDescView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [3, UE.UIText], [4, UE.UIText], [5, UE.UIGridLayout]];
         this.BtnBindInfo = [[1;
 this.i4C], [2;
@@ -49,7 +43,6 @@ this.r4C]]
     }
     OnStart()
     {
-
         this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
         var i = this.OpenParam;
         this.IsFirst = i.IsFirst;
@@ -57,7 +50,6 @@ this.r4C]]
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.CaptionItem.SetHelpBtnActive(!1);
@@ -66,7 +58,6 @@ this.r4C]]
     }
     RefreshPanel()
     {
-
         this.LevelSequence.PlayOrReplaySequenceByName("Switch");
         var i = this.IsFirst ? this.LevelInfo[0] : this.LevelInfo[1];
         e = StringUtils_1.StringUtils.IsBlank(i.MonsterDesc) ? "BossPilingActivity_DungeonDetail17" : i.MonsterDesc;
@@ -76,16 +67,13 @@ this.r4C]]
     }
     RefreshLayout()
     {
-
         var i = this.IsFirst ? this.LevelInfo[0] : this.LevelInfo[1];
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(i.LevelId);
         t = [];
         for (const r of e.MonsterPreview)
         {
-
             var s = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(r);
             s = {
-
                 Title: s.Name ?? "",
                 Level: e.EntityLevel,
                 MonsterIcon: s.Icon,

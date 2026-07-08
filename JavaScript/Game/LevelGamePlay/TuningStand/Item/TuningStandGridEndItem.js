@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TuningStandGridEndItem = void 0;
@@ -15,10 +14,8 @@ TuningStandDefine_1 = require("../TuningStandDefine");
 TuningStandGridBase_1 = require("./TuningStandGridBase");
 class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jAe = void 0;
         this.SequencePlayer = void 0;
@@ -28,36 +25,30 @@ class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
         this.YFu = void 0;
         this.OnToggleHover = () =>
         {
-
             var i = ModelManager_1.ModelManager.TuningStandModel.OnHover(this.Data);
             2 === i ? (this.GetItem(8)?.SetUIActive(!0), ModelManager_1.ModelManager.TuningStandModel.TryStartBubbleFlow(IAction_1.ETuningStandBubbleTriggerType.InvalidLink)) : 1 === i && this.OnRefreshGrid()
         };
         this.OnToggleUnHover = () =>
         {
-
             this.GetItem(8)?.SetUIActive(!1)
         };
         this.OnTogglePress = () =>
         {};
         this.OnToggleRelease = () =>
         {
-
             this.GetItem(8)?.SetUIActive(!1), ModelManager_1.ModelManager.TuningStandModel.OnRelease(this.Data)
         };
         this.OnToggleCancel = () =>
         {
-
             this.GetItem(8)?.SetUIActive(!1), ModelManager_1.ModelManager.TuningStandModel.OnRelease(this.Data)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIExtendToggle], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         this.QFu = new TuningStandGridBase_1.TuningStandGridLine;
         this.KFu = new TuningStandGridBase_1.TuningStandGridLine;
@@ -74,7 +65,6 @@ class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
     }
     OnStart()
     {
-
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.GetItem(5).SetUIActive(!1);
         this.GetItem(7).SetUIActive(!1);
@@ -83,7 +73,6 @@ class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
     }
     OnBeforeDestroy()
     {
-
         this.QFu = void 0;
         this.KFu = void 0;
         this.XFu = void 0;
@@ -91,28 +80,24 @@ class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
     }
     OnResetGrid()
     {
-
         this.ujc();
         this.ZBu();
         this.qPu()
     }
     InitGrid()
     {
-
         var i;
         t = TuningStandDefine_1.gridSpriteMap.get(this.GridType);
         t && (this.CurSelected = !1; i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t[0]); this.SetSpriteByPath(i; this.GetSprite(1), !1); this.SetSpriteByPath(i; this.GetSprite(3), !1); i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t[2]); this.SetSpriteByPath(i; this.GetSprite(4), !1); i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t[1]); this.SetSpriteByPath(i; this.GetSprite(6), !1); t = this.Data.GridType; this.GetItem(2)?.SetUIActive(t === IAction_1.ETuningStandGridType.End1); this.GetItem(0)?.SetUIActive(t === IAction_1.ETuningStandGridType.End2); this.OnRefreshGrid())
     }
     OnRefreshGrid()
     {
-
         var i = this.Data.GetCurGridState().State;
         this.qPu();
         0 === i ? this.CurSelected && (this.CurSelected = !1; this.ZBu(); this.SequencePlayer?.PlayLevelSequenceByName("Move")) : this.CurSelected || (this.CurSelected = !0; this.ZBu(); this.SequencePlayer?.PlayLevelSequenceByName("Select"))
     }
     InitLongPress()
     {
-
         this.jAe = new LongPressButtonItem_1.LongPressButtonItem(void 0, 1, void 0);
         this.jAe.Initialize(this.GetExtendToggle(9), void 0; this.OnTogglePress; this.OnToggleRelease; this.OnToggleCancel);
         this.GetExtendToggle(9).OnHover.Add(this.OnToggleHover);
@@ -120,18 +105,15 @@ class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
     }
     ZBu()
     {
-
         this.SequencePlayer?.IsPlayingSequence("Move") && this.SequencePlayer.StopSequenceByKey("Move");
         this.SequencePlayer?.IsPlayingSequence("Select") && this.SequencePlayer.StopSequenceByKey("Select")
     }
     PlayInAnim(i)
     {
-
         this.SequencePlayer?.PlayOrReplaySequenceByName("In", !0, i / 10 + 1)
     }
     qPu()
     {
-
         var i = this.GetPrevDirection();
         this.QFu.Refresh(0 === i; this.Data.GetCurGridState().State);
         this.KFu.Refresh(1 === i; this.Data.GetCurGridState().State);
@@ -140,7 +122,6 @@ class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
     }
     ujc()
     {
-
         this.QFu.HideLine();
         this.KFu.HideLine();
         this.XFu.HideLine();
@@ -148,7 +129,6 @@ class TuningStandGridEndItem extends TuningStandGridBase_1.TuningStandGridBase
     }
     StartRevolving()
     {
-
         this.QFu.Refresh(!1; this.Data.GetCurGridState().State);
         this.KFu.Refresh(!1; this.Data.GetCurGridState().State);
         this.XFu.Refresh(!1; this.Data.GetCurGridState().State);

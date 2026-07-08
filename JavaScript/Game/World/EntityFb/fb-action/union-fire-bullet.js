@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionFireBullet = exports.unionToUnionFireBullet = exports.UnionFireBullet = void 0;
@@ -12,10 +11,8 @@ var UnionFireBullet;
 
 function unionToUnionFireBullet(e, r)
 {
-
     switch (UnionFireBullet[e])
     {
-
         case "NONE":
             return;
         case "FireBulletForwardFront":
@@ -31,10 +28,8 @@ function unionToUnionFireBullet(e, r)
 
 function unionListToUnionFireBullet(e, r, t)
 {
-
     switch (UnionFireBullet[e])
     {
-
         case "NONE":
             return;
         case "FireBulletForwardFront":
@@ -48,7 +43,6 @@ function unionListToUnionFireBullet(e, r, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.FireBulletForwardFront = 1] = "FireBulletForwardFront";
     e[e.FireBulletTrackPosition = 2] = "FireBulletTrackPosition";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattlePassWeaponView = void 0;
@@ -14,10 +13,8 @@ WeaponDetailTipsComponent_1 = require("../../../Weapon/WeaponDetailTipsComponent
 WeaponListComponent_1 = require("../../../Weapon/WeaponListComponent");
 class BattlePassWeaponView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.q2i = void 0;
         this.G2i = void 0;
@@ -26,7 +23,6 @@ class BattlePassWeaponView extends UiTabViewBase_1.UiTabViewBase
         this.Eya = 1;
         this.k2i = () =>
         {
-
             let e = this.G2i.GetCurSelectedData();
             var i;
             t = e.GetFullLevelWeaponData();
@@ -36,12 +32,10 @@ class BattlePassWeaponView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         this.q2i = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent;
         this.G2i = new WeaponListComponent_1.WeaponListComponent;
         this.G2i.Init(this.GetScrollViewWithScrollbar(1));
@@ -54,25 +48,20 @@ this.G2i.UpdateDataList(e)]); this.q2i.SetCanShowEquip(!1); this.ExtraParams);
     }
     OnBeforeShow()
     {
-
         this.G2i?.SetCurSelect(0)
     }
     OnAfterHide()
     {
-
         this.G2i?.CancelSelect()
     }
     OnClickFullLevelToggle(e)
     {
-
         this.RefreshToggleState(e)
     }
     RefreshToggleState(i)
     {
-
         if (i !== this.Eya && (this.Eya = i; this.IsShowOrShowing))
         {
-
             let e = this.G2i.GetCurSelectedData();
             var t = e.GetFullLevelWeaponData();
             1 === i && t && (e = t);

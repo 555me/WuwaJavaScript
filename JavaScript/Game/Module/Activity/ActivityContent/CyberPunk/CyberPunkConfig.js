@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CyberPunkConfig = void 0;
@@ -20,82 +19,66 @@ EdgeRunnerUnlockById_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRun
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class CyberPunkConfig extends ConfigBase_1.ConfigBase
 {
-
     GetEdgeRunnerUnlockConfigById(e)
     {
-
         return EdgeRunnerUnlockById_1.configEdgeRunnerUnlockById.GetConfig(e)
     }
     GetAllEdgeRunnerUnlockConfigList()
     {
-
         return EdgeRunnerUnlockAll_1.configEdgeRunnerUnlockAll.GetConfigList() ?? []
     }
     GetEdgeRunnerConfigById(e)
     {
-
         return EdgeRunnerById_1.configEdgeRunnerById.GetConfig(e)
     }
     GetEdgeRunnerTrialConfigById(e)
     {
-
         return EdgeRunnerTrialById_1.configEdgeRunnerTrialById.GetConfig(e)
     }
     GetEdgeRunnerTrialConfigListByActivityId(e)
     {
-
         return EdgeRunnerTrialByActivityId_1.configEdgeRunnerTrialByActivityId.GetConfigList(e) ?? []
     }
     GetEdgeRunnerScoreRewardConfigById(e)
     {
-
         return EdgeRunnerScoreRewardById_1.configEdgeRunnerScoreRewardById.GetConfig(e)
     }
     GetEdgeRunnerRewardConfigById(e)
     {
-
         return EdgeRunnerRewardById_1.configEdgeRunnerRewardById.GetConfig(e)
     }
     GetAllEdgeRunnerRewardConfigList()
     {
-
         return EdgeRunnerRewardAll_1.configEdgeRunnerRewardAll.GetConfigList() ?? []
     }
     GetEdgeRunnerLordGymConfigById(e)
     {
-
         return EdgeRunnerLordGymById_1.configEdgeRunnerLordGymById.GetConfig(e)
     }
     GetEdgeRunnerLordGymConfigListByActivityId(e)
     {
-
         return EdgeRunnerLordGymByActivityId_1.configEdgeRunnerLordGymByActivityId.GetConfigList(e) ?? []
     }
     GetStageConfig(e)
     {
-
         var r = EdgeRunnerLordGymById_1.configEdgeRunnerLordGymById.GetConfig(e);
         if (r) return r;
         Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 99, "[AdamSmasherConfig] 找不到关卡配置", ["stageId", e])
     }
     GetStageConfigList(e)
     {
-
         return EdgeRunnerLordGymByActivityId_1.configEdgeRunnerLordGymByActivityId.GetConfigList(e)
     }
     GetFirstRewardPreview(e)
     {
-
         return this.GetStageConfig(e)?.RewardId ?? 0
     }
     GetTrialRoleListByTrialActivityId(e)
     {
-
         return EdgeRunnerTrialByActivityId_1.configEdgeRunnerTrialByActivityId.GetConfigList(e)
     }
     GetTrialRoleListByCyberPunkActivityId(e)
     {
-
         return EdgeRunnerTrialByCyberPunkActivityId_1.configEdgeRunnerTrialByCyberPunkActivityId.GetConfigList(e)
     }
 }

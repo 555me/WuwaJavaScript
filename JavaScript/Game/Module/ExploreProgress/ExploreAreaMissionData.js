@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreAreaMissionData = void 0;
 const ModelManager_1 = require("../../Manager/ModelManager");
 class ExploreAreaMissionData
 {
-
     constructor(s)
     {
-
         this.AreaId = 0;
         this.QuestId = 0;
         this.QuestNameId = void 0;
@@ -27,13 +24,11 @@ class ExploreAreaMissionData
     }
     IsQuestVisible()
     {
-
         var s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
         return !!s && s.CanShowInUiPanel()
     }
     IsBranchQuest()
     {
-
         return 2 === this.QuestType
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightTalentGridPanel = void 0;
@@ -10,10 +9,8 @@ UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 MotorFightTalentNodeItem_1 = require("./MotorFightTalentNodeItem");
 class MotorFightTalentGridPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ycg = [];
         this.ScrollViewDelegate = void 0;
@@ -24,26 +21,21 @@ class MotorFightTalentGridPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async RefreshAsync(e, t, s)
     {
-
         var i = [];
         for (const n of e)
         {
-
             var o = this.GetItem(0 + n.Row);
             r = this.ycg[n.Row];
             if (r) r.Refresh();
             else
             {
-
                 const a = new MotorFightTalentNodeItem_1.MotorFightTalentNodeItem(o, n; this.RootItem);
                 i.push(a.CreateThenShowByResourceIdAsync("UiItem_MotorFightSkillTog", o).then(() =>
                 {
-
                     a.OnClickCallback = this.OnSelectTalentNode, a.Refresh()
                 }));
                 this.ycg[n.Row] = a
@@ -59,7 +51,6 @@ class MotorFightTalentGridPanel extends UiPanelBase_1.UiPanelBase
     {}
     GetKey(e, t)
     {
-
         return this.GridIndex
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewMapExplore = void 0;
@@ -20,10 +19,8 @@ ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityF
 ActivitySubMapExploreItem_1 = require("./ActivitySubMapExploreItem");
 class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.s4e = void 0;
@@ -31,19 +28,15 @@ class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBas
         this.loc = void 0;
         this.OnBtnJump = () =>
         {
-
             var e = this.loc?.RecommendAreaList;
             if (e?.length)
             {
-
                 var i = this.GetJumpExploreInfo();
                 if (i)
                 {
-
                     var t = i.AreaId;
                     if (!ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(t))
                     {
-
                         e = e.indexOf(t);
                         e = this.loc?.SourceList[e];
                         if (e) return void SkipTaskManager_1.SkipTaskManager.RunByConfigId(e)
@@ -55,71 +48,59 @@ class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBas
         };
         this.Bqe = () =>
         {
-
             var e = new ActivitySubMapExploreItem_1.ActivitySubMapExploreItem;
             return e.GetRewardCallBack = this.rJs, e
         };
         this.rJs = e =>
         {
-
             ActivityManager_1.ActivityManager.GetActivityController(this.ActivityBaseData.Type).RequestGetReward(e.TaskId)
         };
         this._oc = () =>
         {
-
             this.coc()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UIScrollViewWithScrollbarComponent], [11, UE.UIItem], [12, UE.UIButtonComponent], [13, UE.UIText], [14, UE.UIItem], [15, UE.UITexture], [16, UE.UITexture]];
         this.BtnBindInfo = [[12;
 this.OnBtnJump]]
     }
     GetJumpExploreInfo()
     {
-
         var e = this.loc.RecommendAreaList;
         if (1 === e.length) return ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e[0]);
         let i = void 0;
         return e.forEach(e =>
         {
-
             e = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e);
             e && (!i || e.GetProgress() < i.GetProgress()) && (i = e)
         }), i
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync(), await ControllerHolder_1.ControllerHolder.ExploreProgressController.AllExploreProgressAsyncRequest();
         this.s4e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10); this.Bqe);
         this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateByActorAsync(this.GetItem(14).GetOwner());
         this.wVl.ButtonCallBack = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this.ActivityBaseData.Id)
         }
     }
     OnStart()
     {
-
         this.ActivityBaseData.IsFirstUnlockState(1) && (this.ActivityBaseData.SetFirstUnlockState(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id))
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityMapExploreStateUpdate; this._oc)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityMapExploreStateUpdate; this._oc)
     }
     OnRefreshView()
     {
-
         this.coc();
         this.loc = ConfigManager_1.ConfigManager.ActivityMapExploreConfig.GetActivityInfo(this.ActivityBaseData.Id);
         var e = this.loc;
@@ -136,24 +117,20 @@ this.OnBtnJump]]
     }
     UpdateRemainTime()
     {
-
         var e, i, t;
         this.ActivityBaseData && ([e, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.ActivityBaseData), (t = this.GetText(4)).SetText(i); t.SetUIActive(e))
     }
     OnTimer(e)
     {
-
         this.UpdateRemainTime()
     }
     coc()
     {
-
         this.s4e?.SelectGridProxy(-1);
         this.s4e?.RefreshByData(this.ActivityBaseData.TaskList, void 0, !0)
     }
     uoc()
     {
-
         var e;
         i = this.ActivityBaseData.CanPreOpen();
         this.wVl.SetUiActive(!i);

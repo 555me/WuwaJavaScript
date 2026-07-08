@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionHitLogicType = exports.unionToUnionHitLogicType = exports.UnionHitLogicType = void 0;
@@ -14,10 +13,8 @@ var UnionHitLogicType;
 
 function unionToUnionHitLogicType(t, e)
 {
-
     switch (UnionHitLogicType[t])
     {
-
         case "NONE":
             return;
         case "HitLogicChangeCountDownState":
@@ -37,10 +34,8 @@ function unionToUnionHitLogicType(t, e)
 
 function unionListToUnionHitLogicType(t, e, n)
 {
-
     switch (UnionHitLogicType[t])
     {
-
         case "NONE":
             return;
         case "HitLogicChangeCountDownState":
@@ -58,7 +53,6 @@ function unionListToUnionHitLogicType(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.HitLogicChangeCountDownState = 1] = "HitLogicChangeCountDownState";
     t[t.HitLogicChangeLockState = 2] = "HitLogicChangeLockState";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpenSystemPhonograph = void 0;
@@ -11,10 +10,8 @@ UiManager_1 = require("../../../Ui/UiManager");
 OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemPhonograph extends OpenSystemBase_1.OpenSystemBase
 {
-
     async ExecuteOpenView(e, r)
     {
-
         e.GramophoneId && (ModelManager_1.ModelManager.PhonographModel.CurrentPlayActorEntityId = e.GramophoneId);
         ModelManager_1.ModelManager.PhonographModel.IsGlobal = e.SetMapMusic ?? !1;
         e = ModelManager_1.ModelManager.PhonographModel.GetUnlockItemIds();
@@ -22,7 +19,6 @@ class OpenSystemPhonograph extends OpenSystemBase_1.OpenSystemBase
     }
     GetViewName(e)
     {
-
         return 0 < ModelManager_1.ModelManager.PhonographModel.GetUnlockItemIds().length ? "PhonographNewMusicView" : "PhonographView"
     }
 }

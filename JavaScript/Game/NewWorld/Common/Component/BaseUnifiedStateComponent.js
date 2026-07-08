@@ -89,7 +89,7 @@ let BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = class BaseUnifiedS
     OnStart()
     {
         return this.ActorComponent = this.Entity.GetComponent(1);
-        this.TagComponent = this.Entity.GetComponent(220);
+        this.TagComponent = this.Entity.GetComponent(222);
         this.IsInGameInternal = !1;
         this.InitCharState(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Xrn), !0
     }
@@ -237,6 +237,6 @@ BaseUnifiedStateComponent.PositionEnumToTagIdInverse = void 0;
 BaseUnifiedStateComponent.DirectionEnumToTagId = void 0;
 BaseUnifiedStateComponent.DirectionEnumToTagIdInverse = void 0;
 BaseUnifiedStateComponent.BaseNeedLoad = !0;
-BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(113)], BaseUnifiedStateComponent);
+BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(115)], BaseUnifiedStateComponent);
 exports.BaseUnifiedStateComponent = BaseUnifiedStateComponent;
 //# sourceMappingURL=BaseUnifiedStateComponent.js.map

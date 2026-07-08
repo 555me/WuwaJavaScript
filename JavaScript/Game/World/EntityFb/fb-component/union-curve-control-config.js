@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCurveControlConfig = exports.unionToUnionCurveControlConfig = exports.UnionCurveControlConfig = void 0;
@@ -10,10 +9,8 @@ var UnionCurveControlConfig;
 
 function unionToUnionCurveControlConfig(o, n)
 {
-
     switch (UnionCurveControlConfig[o])
     {
-
         case "NONE":
             return;
         case "ChargeSlashControl":
@@ -25,10 +22,8 @@ function unionToUnionCurveControlConfig(o, n)
 
 function unionListToUnionCurveControlConfig(o, n, r)
 {
-
     switch (UnionCurveControlConfig[o])
     {
-
         case "NONE":
             return;
         case "ChargeSlashControl":
@@ -38,7 +33,6 @@ function unionListToUnionCurveControlConfig(o, n, r)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.ChargeSlashControl = 1] = "ChargeSlashControl"
 }(UnionCurveControlConfig = exports.UnionCurveControlConfig || (exports.UnionCurveControlConfig = {}));

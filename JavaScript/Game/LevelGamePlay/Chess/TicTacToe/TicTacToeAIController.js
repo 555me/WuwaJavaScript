@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TicTacToeAiController = void 0;
@@ -11,10 +10,8 @@ MAX_AI_ITERATION_COUNT = 20;
 MAX_PLAYER_ITERATION_COUNT = 5;
 class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mOa = 1;
         this.dOa = new Array;
@@ -41,7 +38,6 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     InitAi(t, i, s)
     {
-
         super.Init(t, i);
         this.mOa = s;
         this.ChessBoard.GetBoardInfo(this.dOa);
@@ -53,21 +49,18 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     MovePiece(t)
     {
-
         var i = this.SelectIndex;
         s = super.MovePiece(t);
         return s || Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 36, "[TicTacToe]AI Move Failed", ["oldIndex", i], ["newIndex", t]), s
     }
     OnStartRound()
     {
-
         this.ChessBoard.GetBoardInfo(this.dOa);
         let i = -1;
         s = -99999;
         h = -1;
         for (let t = 0; t < this.dOa.length; t++)
         {
-
             var r;
             this.dOa[t] === this.SelfCamp && (r = this.bOa(t))[0] > s && (i = t; s = r[0]; h = r[1])
         }
@@ -77,26 +70,22 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     OnStartGame()
     {
-
         super.OnStartGame();
         this.SOa.length = 0;
         this.TOa = this.IOa
     }
     qOa(t, i)
     {
-
         return 100 * t + i
     }
     bOa(t)
     {
-
         let i = -99999;
         s = -1;
         var h = this.ChessBoard.GetNoneNeighbors(t);
         if (!(h.length < 1))
             for (const a of h)
             {
-
                 this.dOa[t] = 0;
                 this.dOa[a] = this.SelfCamp;
                 this.fOa.length = 0;
@@ -114,25 +103,20 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     CheckGameOver(h, r)
     {
-
         var e = h[r];
         if (0 !== e)
         {
-
             var a = this.pOa.length;
             o = this.pOa.length / 2;
             if (r !== this.ChessBoard.CenterIndex)
             {
-
                 let t = this.ChessBoard.WinLineCount - 1;
                 var l = this.COa[r];
                 let i = this.COa[r];
                 for (; t--;)
                 {
-
                     if (h[i] !== e)
                     {
-
                         t++;
                         break
                     }
@@ -142,10 +126,8 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
                 let s = this.gOa[r];
                 for (; t--;)
                 {
-
                     if (h[s] !== e)
                     {
-
                         t++;
                         break
                     }
@@ -154,7 +136,6 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
                 if (t < 1) return !0;
                 if (e === h[this.ChessBoard.CenterIndex])
                 {
-
                     r = this.pOa.indexOf(r);
                     if (-1 < r)
                         if (e === h[this.pOa[(r + o) % a]]) return !0
@@ -163,7 +144,6 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
             else
                 for (let t = 0; t < o; t++)
                 {
-
                     var i = (t + o) % a;
                     if (e === h[this.pOa[t]] && e === h[this.pOa[i]]) return !0
                 }
@@ -172,7 +152,6 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     GOa(h, r, e, a, o, l, n)
     {
-
         if (e < 0) return 0;
         let f = 1;
         for (let t = a; t > e; t--) f *= this.POa;
@@ -180,13 +159,11 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
         _ = e - 1;
         if (h === l)
         {
-
             let s = -99999;
             for (let t = 0; t < r.length; t++)
                 if (r[t] === h)
                     for (const A of this.ChessBoard.GetNoneNeighborsWithCustomInfos(r, t))
                     {
-
                         if (0 !== r[A]) return -1;
                         if (r[t] = 0, r[A] = h; this.CheckGameOver(r, A)) return this.EOa * this.yOa * f;
                         let i = void 0;
@@ -202,7 +179,6 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
             if (r[s] === h)
                 for (const c of this.ChessBoard.GetNoneNeighborsWithCustomInfos(r, s))
                 {
-
                     if (0 !== r[c]) return -1;
                     if (r[s] = 0, r[c] = h; this.CheckGameOver(r, c)) return this.EOa * this.TOa * f;
                     let i = void 0;
@@ -215,7 +191,6 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     RefreshAiInfo(t)
     {
-
         this.IOa = t.LostWeight;
         this.LOa = t.RoundDecay;
         this.UOa = t.IterationCount;
@@ -224,7 +199,6 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     kOa(t, i, s, h, r)
     {
-
         let e = this.EOa;
         a = 0;
         o = 0;
@@ -239,24 +213,20 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     NOa(e, t)
     {
-
         var a = e[t];
         let o = -99999;
         var l = this.pOa.length;
         n = l / 2;
         for (let r = 0; r < n; r++)
         {
-
             let i = 0;
             s = -1;
             h = -1;
             for (let t = r; t < r + n; t++)
             {
-
                 var f = e[this.pOa[t]];
                 if (f === a)
                 {
-
                     s = i;
                     break
                 }
@@ -265,12 +235,10 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
             i = 0;
             for (let t = r; t > r - n; t--)
             {
-
                 var u = t < 0 ? t + l : t;
                 u = e[this.pOa[u]];
                 if (u === a)
                 {
-
                     s = Math.min(s, i);
                     break
                 }
@@ -279,11 +247,9 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
             i = 0;
             for (let t = r + n; t > r; t--)
             {
-
                 var _ = e[this.pOa[t]];
                 if (_ === a)
                 {
-
                     h = i;
                     break
                 }
@@ -291,12 +257,10 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
             }
             for (let t = r + n; t < r + n + n; t++)
             {
-
                 var T = t >= l ? t - l : t;
                 T = e[this.pOa[T]];
                 if (T === a)
                 {
-
                     h = Math.min(h, i);
                     break
                 }
@@ -308,13 +272,11 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     }
     OOa(i, s)
     {
-
         var h = this.ChessBoard.CenterIndex;
         r = this.ChessBoard.WinLineCount;
         e = 0 === i[h];
         if (i[h] !== s)
         {
-
             const a = this.kOa(i, s, r, e, !1);
             let t = this.NOa(i, h) - this.ROa * this.DOa;
             return e || (t -= this.ROa * this.DOa), Math.max(a, t)

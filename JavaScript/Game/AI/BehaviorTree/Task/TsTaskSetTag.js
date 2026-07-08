@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -13,10 +12,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskSetTag extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GameplayTag = void 0;
         this.ActorTag = "";
@@ -34,7 +31,6 @@ class TsTaskSetTag extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsGameplayTag = void 0;
@@ -46,27 +42,22 @@ class TsTaskSetTag extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsGameplayTag = this.GameplayTag; this.TsActorTag = FNameUtil_1.FNameUtil.GetDynamicFName(this.ActorTag); this.TsTargetKey = this.TargetKey; this.TsIsCommonTag = this.IsCommonTag; this.TsIsAdd = this.IsAdd; this.TsSetToPlayer = this.SetToPlayer)
     }
     ReceiveTickAI(t, s, i)
     {
-
         var e = t.AiController;
         if (e)
             if (this.InitTsVariables(); this.TsGameplayTag || this.TsActorTag)
             {
-
                 var h;
                 e = e.CharActorComp;
                 if (e?.Valid)
                 {
-
                     let s = e.Entity;
                     if (this.TsSetToPlayer) s = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
                     else if (this.TsTargetKey)
                     {
-
                         let t = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByWorld(this.TsTargetKey);
                         t = t || ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(e.Entity.Id; this.TsTargetKey);
                         s = t ? EntitySystem_1.EntitySystem.Get(t) : void 0
@@ -82,10 +73,9 @@ t.GetClass().GetName()]);
     }
     SetGameplayTag(t)
     {
-
-        this.TsIsCommonTag && (s = t.GetComponent(211)) && (i = this.TsGameplayTag.TagId; e = s.HasTag(i); this.TsIsAdd && !e ? s.AddTag(i) : !this.TsIsAdd && e && s.RemoveTag(i));
+        this.TsIsCommonTag && (s = t.GetComponent(213)) && (i = this.TsGameplayTag.TagId; e = s.HasTag(i); this.TsIsAdd && !e ? s.AddTag(i) : !this.TsIsAdd && e && s.RemoveTag(i));
         var s, i;
-        e = t.GetComponent(220);
+        e = t.GetComponent(222);
         e && (s = this.TsGameplayTag.TagId; i = e.HasTag(s); this.TsIsAdd && !i ? e.AddTag(s) : !this.TsIsAdd && i && e.RemoveTag(s))
     }
 }

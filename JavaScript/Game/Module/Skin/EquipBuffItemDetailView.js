@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EquipBuffItemDetailView = void 0;
@@ -14,7 +13,6 @@ TimeUtil_1 = require("../../Common/TimeUtil");
 InputSettings_1 = require("../../InputSettings/InputSettings");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
-RenderUtil_1 = require("../../Render/Utils/RenderUtil");
 UiViewBase_1 = require("../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../Ui/Common/PopupCaptionItem");
 InputDistributeController_1 = require("../../Ui/InputDistribute/InputDistributeController");
@@ -30,10 +28,8 @@ LguiUtil_1 = require("../Util/LguiUtil");
 disableNodeList = [6, 7, 9, 50, 13, 47, 51, 52, 53, 8, 31, 3, 4];
 class EquipBuffItemDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.C0t = void 0;
         this.Syl = 0;
@@ -44,99 +40,81 @@ class EquipBuffItemDetailView extends UiViewBase_1.UiViewBase
         this.Sql = 0;
         this.Eqt = (e, i) =>
         {
-
             2 === i.TouchType && this.Egt()
         };
         this.w8i = e =>
         {
-
             this.x8i = e.GetLocalPointInPlane()
         };
         this.B8i = e =>
         {
-
             var i;
             1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() || InputSettings_1.InputSettings.IsInputKeyDown("RightMouseButton") ? this.x8i = void 0 : (i = this.x8i; this.x8i = e.GetLocalPointInPlane(), i && (e = this.x8i.X - i.X; i = this.x8i.Y - i.Y, 0 != e && this.A8i.AddYawInput(e), 0 != i) && this.A8i.AddPitchInput(i))
         };
         this.b8i = e =>
         {
-
             this.x8i = void 0
         };
         this.N8i = e =>
         {
-
             0 !== e.scrollAxisValue && this.A8i.AddZoomInput(-e.scrollAxisValue)
         };
         this.q8i = e =>
         {
-
             0 !== e && Info_1.Info.IsInGamepad() && this.A8i.AddPitchInput(-e)
         };
         this.G8i = e =>
         {
-
             0 !== e && Info_1.Info.IsInGamepad() && this.A8i.AddYawInput(e)
         };
         this.PUn = (e, i) =>
         {
-
             0 !== i && Info_1.Info.IsInGamepad() && this.A8i.AddZoomInput(i)
         };
         this._mo = () =>
         {
-
             var e = UiCameraAnimationManager_1.UiCameraAnimationManager.GetLastHandleData();
             e && UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e.HandleName, !0, !0, "1001")
         };
         this.A5e = () => !(TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.Sql < ConfigManager_1.ConfigManager.SkinConfig.GetSkinDetailButtonSwitchGap());
         this.$Oe = () =>
         {
-
             this.CloseMe()
         };
         this.cmo = () =>
         {
-
             this.A8i?.PauseTick()
         };
         this.mmo = e =>
         {
-
             this.Tyl()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIExtendToggle], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIExtendToggle], [9, UE.UIItem], [10, UE.UIHorizontalLayout], [11, UE.UIItem], [14, UE.UITexture], [12, UE.UIText], [13, UE.UIItem], [15, UE.UIText], [16, UE.UIText], [17, UE.UIButtonComponent], [18, UE.UIItem], [19, UE.UIText], [20, UE.UIItem], [21, UE.UIText], [22, UE.UITexture], [23, UE.UITexture], [24, UE.UITexture], [25, UE.UIItem], [26, UE.UITexture], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIDraggableComponent], [30, UE.UITexture], [31, UE.UIExtendToggle], [32, UE.UIItem], [33, UE.UIItem], [34, UE.UITexture], [35, UE.UIText], [36, UE.UITexture], [37, UE.UIText], [38, UE.UIItem], [39, UE.UIItem], [40, UE.UIText], [43, UE.UITexture], [42, UE.UIText], [41, UE.UITexture], [44, UE.UIText], [45, UE.UIItem], [46, UE.UIItem], [47, UE.UIItem], [48, UE.UIExtendToggle], [49, UE.UIExtendToggle], [50, UE.UIText], [51, UE.UIItem], [52, UE.UIItem], [53, UE.UIItem]]
     }
     OnAddEventListener()
     {
-
         var e = this.GetDraggable(29);
         e.OnPointerBeginDragCallBack.Bind(this.w8i), e.OnPointerDragCallBack.Bind(this.B8i), e.OnPointerEndDragCallBack.Bind(this.b8i), e.OnPointerScrollCallBack.Bind(this.N8i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationTriggerRoleLookUp; this.q8i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationTriggerRoleTurn; this.G8i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationTriggerRoleZoom; this.PUn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationTriggerRoleReset; this._mo), InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2]; this.Eqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayCameraAnimationStart; this.cmo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle; this.mmo)
     }
     pmo()
     {
-
         var e = this.GetDraggable(29);
         e.OnPointerBeginDragCallBack.Unbind(), e.OnPointerDragCallBack.Unbind(), e.OnPointerEndDragCallBack.Unbind(), e.OnPointerScrollCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleLookUp; this.q8i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleTurn; this.G8i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleZoom; this.PUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationTriggerRoleReset; this._mo), InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2]; this.Eqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayCameraAnimationStart; this.cmo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle; this.mmo)
     }
     OnHandleLoadScene()
     {
-
         (this.dmo?.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase")
     }
     Egt()
     {
-
         var e;
         1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() && (e = TouchFingerManager_1.TouchFingerManager.GetFingerExpandCloseValue(TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two); this.A8i.AddZoomInput(-e))
     }
     OnBeforeShow()
     {
-
         var e = this.dmo?.Model;
         e = (e && UiModelUtil_1.UiModelUtil.SetVisible(e, !0), CommonParamById_1.configCommonParamById.GetStringConfig("ShopPreviewCharacterSkinIcon"));
         i = CommonParamById_1.configCommonParamById.GetStringConfig("ShopPreviewCharacterSkinPackIcon");
@@ -150,24 +128,20 @@ class EquipBuffItemDetailView extends UiViewBase_1.UiViewBase
     }
     OnAfterShow()
     {
-
-        this.Tyl(), RenderUtil_1.RenderUtil.BeginPSOSyncMode()
+        this.Tyl()
     }
     OnAfterHide()
     {
-
         var e = this.dmo?.Model;
-        e && UiModelUtil_1.UiModelUtil.SetVisible(e, !1), RenderUtil_1.RenderUtil.EndPSOSyncMode()
+        e && UiModelUtil_1.UiModelUtil.SetVisible(e, !1)
     }
     Tyl()
     {
-
         var e;
         UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() || (e = 0 === this.Syl ? ConfigManager_1.ConfigManager.PayShopConfig.GetBuySkinDetailRoleCameraConfigId() : ConfigManager_1.ConfigManager.PayShopConfig.GetBuySkinDetailWeaponCameraConfigId(); this.Ayl(e))
     }
     Ayl(e)
     {
-
         var i = UiCameraManager_1.UiCameraManager.Get();
         i = (this.A8i = i.AddUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent, !1), ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(e));
         this.A8i.InitDataByConfig(i);
@@ -182,7 +156,6 @@ class EquipBuffItemDetailView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(22);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.$Oe);
@@ -196,49 +169,41 @@ class EquipBuffItemDetailView extends UiViewBase_1.UiViewBase
     }
     OnBeforeHide()
     {
-
         this.pmo();
         this.A8i.PauseTick()
     }
     OnBeforeDestroy()
     {
-
         UiCameraManager_1.UiCameraManager.Get().DestroyUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent), UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo);
         this.dmo = void 0
     }
     xyl()
     {
-
         ControllerHolder_1.ControllerHolder.RoleController.RefreshUiSceneRoleActorByConfigId(this.C0t.RoleSkinData.GetRoleId(); this.C0t.RoleSkinData.GetItemId(), () =>
         {}), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectedRoleChanged)
     }
     OnHandleReleaseScene()
     {
-
         this.UDn()
     }
     UDn()
     {}
     Uyl()
     {
-
         this.Syl = 0
     }
     Og()
     {
-
         this.Nft(this.C0t);
         this.Iwn(this.C0t);
         this.xyl()
     }
     Iwn(e)
     {
-
         e ? (e = e.Description, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), e)) : this.GetText(12).SetText("")
     }
     Nft(e)
     {
-
         e ? (e = e.TitleName, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e)) : this.GetText(5).SetText("")
     }
 }

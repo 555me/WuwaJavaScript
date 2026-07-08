@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionDetectBattleTagType = exports.unionToUnionDetectBattleTagType = exports.UnionDetectBattleTagType = void 0;
@@ -10,10 +9,8 @@ var UnionDetectBattleTagType;
 
 function unionToUnionDetectBattleTagType(t, e)
 {
-
     switch (UnionDetectBattleTagType[t])
     {
-
         case "NONE":
             return;
         case "DetectBattleMonsterOnGround":
@@ -25,10 +22,8 @@ function unionToUnionDetectBattleTagType(t, e)
 
 function unionListToUnionDetectBattleTagType(t, e, n)
 {
-
     switch (UnionDetectBattleTagType[t])
     {
-
         case "NONE":
             return;
         case "DetectBattleMonsterOnGround":
@@ -38,7 +33,6 @@ function unionListToUnionDetectBattleTagType(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.DetectBattleMonsterOnGround = 1] = "DetectBattleMonsterOnGround"
 }(UnionDetectBattleTagType = exports.UnionDetectBattleTagType || (exports.UnionDetectBattleTagType = {}));

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CreateEntityData = void 0;
@@ -16,10 +15,8 @@ PublicUtil_1 = require("../../Common/PublicUtil");
 ModelManager_1 = require("../../Manager/ModelManager");
 class CreateEntityData
 {
-
     constructor()
     {
-
         this.CreatureDataId = 0;
         this.EntityType = 0;
         this.PbDataId = 0;
@@ -42,7 +39,6 @@ class CreateEntityData
     }
     Init(t)
     {
-
         return this.EntityData = t;
         this.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(t.s5n);
         this.EntityType = this.EntityData.zHn;
@@ -57,14 +53,12 @@ this.PbDataId]), !1)
     }
     InitPbEntityData()
     {
-
         CreateEntityData.arl.Start();
         let t = void 0;
         e = void 0;
         i = !1;
         switch (this.ConfigType)
         {
-
             case Protocol_1.Aki.Protocol.rLs.Proto_Global:
                 t = ModelManager_1.ModelManager.CreatureModel.GetDynamicEntityData(this.PbDataId);
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(t.BlueprintType);
@@ -83,7 +77,6 @@ this.ConfigType], ["PbDataId";
 this.PbDataId], ["TemplateId";
 this.PbDataId]), CreateEntityData.arl.Stop(), !1;
                 t = {
-
                     BlueprintType: e.BlueprintType,
                     Name: e.Name,
                     Id: e.Id
@@ -102,14 +95,12 @@ this.PbDataId]), CreateEntityData.arl.Stop(), !1
     }
     InitComponentData()
     {
-
         CreateEntityData.hrl.Start();
         this.ComponentDataMap.clear();
         var t = this.EntityData.zEs;
         if (t)
             for (const i of t)
             {
-
                 var e = i.C3s;
                 this.ComponentDataMap.set(e, i)
             }
@@ -117,16 +108,13 @@ this.PbDataId]), CreateEntityData.arl.Stop(), !1
     }
     AddComponent(t)
     {
-
         var e = t.Id;
         return e < 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "组件没有在RegisterComponent注册", ["Type", t.name]), !1) : this.ComponentSet.has(t) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "重复注册组件", ["Type", t.name], ["Id", e]), !1) : (this.Components.push(t); this.ComponentSet.add(t); this.ComponentsKey |= 1n << BigInt(e), !0)
     }
     AddDebugComponent(t)
     {
-
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
-
             var e = t.Id;
             if (e < 0) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "组件没有在RegisterComponent注册", ["Type", t.name]), !1;
             if (this.ComponentSet.has(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "重复注册组件", ["Type", t.name], ["Id", e]), !1;
@@ -138,39 +126,32 @@ this.PbDataId]), CreateEntityData.arl.Stop(), !1
     }
     HasComponent(t)
     {
-
         return this.ComponentSet.has(t)
     }
     SetParam(t, ...e)
     {
-
         this.ComponentParamMap || (this.ComponentParamMap = new Map);
         this.ComponentParamMap.set(t, e)
     }
     GetParam(t)
     {
-
         if (this.ComponentParamMap) return this.ComponentParamMap.get(t)
     }
     GetPbModelConfig()
     {
-
         if (this.PbModelConfigId) return this.ger || (this.ger = ModelManager_1.ModelManager.CreatureModel.GetEntityModel(this.PbModelConfigId));
         this.ger
     }
     static GetBaseInfo(t)
     {
-
         if (t.PbEntityInitData) return (0, IComponent_1.getComponent)(t.PbEntityInitData.ComponentsData, "BaseInfoComponent")
     }
     static GetAnimalComponentConfig(t)
     {
-
         if (t.PbEntityInitData) return (0, IComponent_1.getComponent)(t.PbEntityInitData.ComponentsData, "AnimalComponent")
     }
     static IsRobot(t)
     {
-
         var t = t.PbEntityInitData;
         e = (0, IComponent_1.getComponent)(t.ComponentsData, "InteractComponent");
         t = (0, IComponent_1.getComponent)(t.ComponentsData, "BubbleComponent");
@@ -178,20 +159,29 @@ this.PbDataId]), CreateEntityData.arl.Stop(), !1
     }
     static IsFollowShooter(t)
     {
-
         t = t.PbEntityInitData;
         return !!(0, IComponent_1.getComponent)(t.ComponentsData, "FollowShooterComponent")
     }
     static GetMonsterComponent(t)
     {
-
         if (t.PbEntityInitData) return (0, IComponent_1.getComponent)(t.PbEntityInitData.ComponentsData, "MonsterComponent")
     }
     static HasScanInfo(t)
     {
-
         t = this.GetBaseInfo(t)?.ScanFunction?.ScanId;
         return !!t && 0 !== t
+    }
+    static IsMonsterInAiGroup(t)
+    {
+        return !!t.PbEntityInitData && void 0 !== (0, IComponent_1.getComponent)(t.PbEntityInitData.ComponentsData, "GroupAiComponent")
+    }
+    static IsMonsterSpecialInteract(t, e)
+    {
+        t = CreateEntityData.GetMonsterComponent(t)?.EnableMonsterNpcInteraction?.Interactions;
+        if (t && 0 < t.length)
+            for (const i of t)
+                if (i.Type === e) return !0;
+        return !1
     }
 }(exports.CreateEntityData = CreateEntityData).arl = Stats_1.Stat.Create("InitPbEntityData");
 CreateEntityData.lrl = Stats_1.Stat.Create("DecompressEntityData");

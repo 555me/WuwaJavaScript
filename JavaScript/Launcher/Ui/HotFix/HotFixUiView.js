@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HotFixUiView = void 0;
@@ -28,10 +27,8 @@ HotFixPopupUiView_1 = require("./HotFixPopupUiView");
 HotFixToolWindowView_1 = require("./HotFixToolWindowView");
 class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
 {
-
     constructor()
     {
-
         super(...arguments);
         this.UiRoot = void 0;
         this.WorldContext = void 0;
@@ -44,35 +41,29 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
         this.xyr = "WutheringWave_";
         this.wyr = t =>
         {
-
             this.UiRoot = t
         };
         this.Byr = t =>
         {
-
             this.SetRootActorLaunchComponentsAction(t);
             this.SetContainerItemActive(!1)
         };
         this.SetDownLoadActive = t =>
         {
-
             this.GetElement(102).SetActive(t), LauncherLog_1.LauncherLog.Info("SetDownLoadActive", ["value", t])
         };
         this.SetFreeSpaceTipsPopActive = t =>
         {
-
             this.GetElement(103).SetActive(t), LauncherLog_1.LauncherLog.Info("SetHotFixDownLoadFreeSpaceTipsViewActive", ["value", t])
         };
         this.SetClearSubPackagePopActive = (t, i) =>
         {
-
             LauncherLog_1.LauncherLog.Info("HotFixDownSubPackageDownLoadMobileClearPopView", ["value", t]);
             var e = this.GetElement(104);
             e.SetActive(t), t && i && (e.OnCloseCallBack = i)
         };
         this.ShowClearSubPackagePopConfirmBox = t =>
         {
-
             LauncherLog_1.LauncherLog.Info("ShowClearSubPackagePopConfirmBox");
             this.SetConfirmationItemActive(!0);
             this.SetConfirmationTitle("HotFixTipsTitle");
@@ -81,7 +72,6 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
             this.SetConfirmationLeftButtonText("HotFixCancel");
             this.SetConfirmationLeftButtonCallBack(() =>
             {
-
                 this.SetConfirmationItemActive(!1);
                 this.SetClearSubPackagePopActive(!0)
             });
@@ -90,73 +80,60 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
             this.SetConfirmationRightButtonText("ConfirmText");
             this.SetConfirmationRightButtonCallBack(() =>
             {
-
                 this.SetConfirmationItemActive(!1), t()
             });
             this.SetConfirmationCloseButtonActive(!0);
             this.SetConfirmationCloseButtonCallBack(() =>
             {
-
                 this.SetConfirmationItemActive(!1);
                 this.SetClearSubPackagePopActive(!0)
             })
         };
         this.RefreshLoginStateOnLoginSuccess = () =>
         {
-
             this.NTf()
         };
         this.RefreshLoginStateBeforeLogin = () =>
         {
-
             this.VTf()
         };
         this.mw1 = () =>
         {
-
             HotFixManager_1.HotFixManager.ShowNoticeWindowByUser()
         };
         this.OnBtnLoginClick = () =>
         {
-
             LauncherLog_1.LauncherLog.Info("HotFixView OnBtnLoginClick"), HotFixManager_1.HotFixManager.SdkLogin(() =>
             {
-
                 this.RefreshLoginStateOnLoginSuccess()
             }, !0)
         };
         this.jTf = () =>
         {
-
             LauncherLog_1.LauncherLog.Info("HotFixView OnBtnExitClick"), UE.KuroSDKManager.KuroSDKEvent(5, "")
         };
         this.$Tf = () =>
         {
-
             LauncherLog_1.LauncherLog.Warn("HotFixView OnBtnLogOutClick,不应该触发")
         }
     }
     async InitAsync(t)
     {
-
         this.WorldContext = t, await Promise.all([HotPatchEventSystem_1.HotPatchEventSystem.InitRuntimeEventSystemActor(t), HotPatchInputManager_1.HotPatchInputManager.Init(t), LaunchUtil_1.LaunchUtil.LoadResourceAsync(LaunchUtil_1.LaunchUtil.UiRootPath; this.WorldContext, void 0; this.wyr, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)]), await LaunchUtil_1.LaunchUtil.LoadResourceAsync("/Game/Aki/UI/Module/HotFix/Prefab/UiView_HotFix.UiView_HotFix"; this.WorldContext; this.UiRoot.RootComponent; this.Byr, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG), await this.LoadResourceAsync(t);
         this.Cve = new UE.KuroTickManager(this.WorldContext, "HotFixUiTickManager");
         this.OnShow()
     }
     SetProtocolViewViewState(t)
     {
-
         this.iNa?.SetActive(t)
     }
     async ShowProtocolView(t)
     {
-
         this.iNa = new SdkProtocolView_1.SdkProtocolView;
         this.iNa.SetViewData(t), await this.iNa.Init(this.WorldContext; this.UiRoot.RootComponent)
     }
     async LoadResourceAsync(t)
     {
-
         await this.AttachElementAsyncFromPath(100, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_HotFixPopup.UiView_HotFixPopup", HotFixPopupUiView_1.HotFixPopupUiView);
         this.SetConfirmationItemActive(!1);
         var i = await this.AttachElementAsyncFromPath(101, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_ToolPopup.UiView_ToolPopup", HotFixToolWindowView_1.HotFixToolWindowView);
@@ -168,30 +145,24 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     async Gyr()
     {
-
         let e = new Map;
         t = (await new Promise(i =>
         {
-
             LauncherResourceLib_1.LauncherResourceLib.LoadAsync("/Game/Aki/HotPatch/Splash/SplashTable.SplashTable", UE.DataTable; t =>
             {
-
                 e = LaunchUtil_1.LaunchUtil.GetDataTableMap(t, "Path"), i(void 0)
             }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
         }), e.get(this.xyr + LauncherLanguageLib_1.LauncherLanguageLib.GetPackageLanguage()));
         t = t || e.get(this.xyr + LauncherLanguageLib_1.ENGLISH_ISO639_1), await new Promise(i =>
         {
-
             LauncherResourceLib_1.LauncherResourceLib.LoadAsync(t, UE.Texture; t =>
             {
-
                 this.GetTexture(6).SetTexture(t), i(void 0)
             }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
         })
     }
     OnStart()
     {
-
         this.GetButton(12).OnClickCallBack.Bind(this.mw1);
         this.GetButton(18).OnClickCallBack.Bind(this.OnBtnLoginClick);
         this.GetButton(14).OnClickCallBack.Bind(this.jTf);
@@ -202,7 +173,6 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     OnBeforeDestroy()
     {
-
         this.Cve && (this.Cve = void 0);
         this.xvi && (this.xvi.RemoveGamepadChange(); this.xvi = void 0);
         this.yyr && (this.yyr = void 0);
@@ -212,7 +182,6 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     OnShow()
     {
-
         var t;
         this.xvi || (t = new Map([["DownloadContinue", ["Ps5_Cilck_Continue", "手柄右边下键"]]]); this.xvi = new HotFixListenDeviceSwitchText_1.HotFixListenDeviceSwitchText(this.GetText(4), t); this.xvi.AddGamepadChange());
         this.yyr = this.GetText(8);
@@ -223,204 +192,166 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
         this.SetRepairButtonEnable(!1);
         this.SetRepairButtonCallBack(() =>
         {
-
             this.SetToolWindowActive(!0)
         }), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(13), "Notice_Btn_Text"), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(15), "Exit_Btn_Text"), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(17), "Exchange_Btn_Text"), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(19), "SignIn_Btn_Text");
         this.SetNoticeBtnActive(!Platform_1.Platform.IsAndroidPlatform())
     }
     SetContainerItemActive(t)
     {
-
         var i = this.GetItem(0);
         t && t !== i.IsUIActiveSelf() && this.SequencePlayer.PlaySequence("Start");
         this.GetItem(0).SetUIActive(t)
     }
     UpdateProgressRate(t)
     {
-
         this.SetProgressActive(!0);
         this.Tyr.SetFillAmount(t)
     }
     SetProgressActive(t)
     {
-
         this.GetTexture(2).SetUIActive(t);
         this.Tyr.SetUIActive(t)
     }
     SetConfirmationItemActive(t)
     {
-
         this.GetElement(100).SetActive(t)
     }
     SetToolWindowActive(t)
     {
-
         this.GetElement(101).SetActive(t), LauncherLog_1.LauncherLog.Info("SetToolWindowActive", ["value", t])
     }
     SetNoticeBtnActive(t)
     {
-
         this.GetText(13).SetUIActive(t);
         this.GetButton(12).SetSelfInteractive(t);
         this.GetButton(12).RootUIComp.SetUIActive(t)
     }
     SetProgressLeftTips(t, ...i)
     {
-
         this.xvi.SetLocalText(t, ...i);
         this.yyr.SetText("");
         this.Iyr.SetText("")
     }
     SetProgressText(t, ...i)
     {
-
         this.xvi.SetLocalText(t, ...i)
     }
     SetPatchText(t, ...i)
     {
-
         HotFixManager_1.HotFixManager.SetLocalText(this.yyr, t, ...i)
     }
     SetSpeedText(t, ...i)
     {
-
         HotFixManager_1.HotFixManager.SetLocalText(this.Iyr, t, ...i)
     }
     SetProgressLeftActive(t)
     {
-
         this.xvi.SetUiActive(t);
         this.yyr.SetUIActive(t);
         this.Iyr.SetUIActive(t)
     }
     SetProgressRightTips(t)
     {
-
         HotFixManager_1.HotFixManager.SetLocalText(this.GetText(5), t)
     }
     SetProgressRightActive(t)
     {
-
         this.GetText(5).SetUIActive(t)
     }
     SetConfirmationTitle(t)
     {
-
         this.GetElement(100).SetConfirmationTitle(t)
     }
     SetConfirmationContent(t, ...i)
     {
-
         this.GetElement(100).SetConfirmationContent(t, ...i)
     }
     SetConfirmationLeftButtonCallBack(t)
     {
-
         this.GetElement(100).SetConfirmationLeftButtonCallBack(t)
     }
     SetConfirmationRightButtonCallBack(t)
     {
-
         this.GetElement(100).SetConfirmationRightButtonCallBack(t)
     }
     SetConfirmationLeftButtonText(t)
     {
-
         this.GetElement(100).SetConfirmationLeftButtonText(t)
     }
     SetConfirmationRightButtonText(t)
     {
-
         this.GetElement(100).SetConfirmationRightButtonText(t)
     }
     SetConfirmationLeftButtonActive(t)
     {
-
         this.GetElement(100).SetConfirmationLeftButtonActive(t)
     }
     SetConfirmationRightButtonActive(t)
     {
-
         this.GetElement(100).SetConfirmationRightButtonActive(t)
     }
     SetConfirmationMiddleButtonCallBack(t)
     {
-
         this.GetElement(100).SetConfirmationMiddleButtonCallBack(t)
     }
     SetConfirmationMiddleButtonText(t)
     {
-
         this.GetElement(100).SetConfirmationMiddleButtonText(t)
     }
     SetConfirmationMiddleButtonActive(t)
     {
-
         this.GetElement(100).SetConfirmationMiddleButtonActive(t)
     }
     SetConfirmationCloseButtonCallBack(t)
     {
-
         this.GetElement(100).SetConfirmationCloseButtonCallBack(t)
     }
     SetConfirmationCloseButtonActive(t)
     {
-
         this.GetElement(100).SetConfirmationCloseButtonActive(t)
     }
     SetMaskButtonCallBack(t)
     {
-
         this.GetButton(10).OnClickCallBack.Unbind();
         this.GetButton(10).OnClickCallBack.Bind(t)
     }
     SetRepairButtonText(t)
     {
-
         HotFixManager_1.HotFixManager.SetLocalText(this.GetText(11), t)
     }
     SetRepairButtonEnable(t)
     {
-
         this.GetButton(9).SetSelfInteractive(t)
     }
     SetLoginInButtonActive(t)
     {
-
         this.GetButton(18).RootUIComp.SetUIActive(t)
     }
     SetExitButtonActive(t)
     {
-
         this.GetButton(14).RootUIComp.SetUIActive(t)
     }
     SetLogOutButtonActive(t)
     {
-
         this.GetButton(16).RootUIComp.SetUIActive(t)
     }
     SetRepairButtonCallBack(t)
     {
-
         this.GetButton(9).OnClickCallBack.Unbind();
         this.GetButton(9).OnClickCallBack.Bind(t)
     }
     GetLoginButtonActive()
     {
-
         return this.GetButton(18).RootUIComp.IsUIActiveSelf()
     }
     ShowAppInfoText(t)
     {
-
         this.GetText(1).SetText(BaseConfigController_1.BaseConfigController.GetVersionString())
     }
     SetNextFrameCallback(i, t)
     {
-
         const e = t =>
         {
-
             i();
             this.Cve.RemoveTick(0), (0, puerts_1.releaseManualReleaseDelegate)(e)
         };
@@ -428,35 +359,29 @@ class HotFixUiView extends LaunchComponentsAction_1.LaunchComponentsAction
     }
     async Hide()
     {
-
         await new Promise(t =>
         {
-
             this.SequencePlayer.StopSequence("Start", !0);
             this.SequencePlayer.PlaySequence("Close", () =>
             {
-
                 t(void 0)
             })
         })
     }
     Destroy()
     {
-
         super.Destroy();
         this.UiRoot && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.UiRoot, !0); this.UiRoot = void 0), HotPatchInputManager_1.HotPatchInputManager.Destroy(), HotPatchEventSystem_1.HotPatchEventSystem.Destroy();
         this.WorldContext && (this.WorldContext = void 0)
     }
     VTf()
     {
-
         LauncherLog_1.LauncherLog.Info("HotFixView ShowSdkLogOutState"), (0, LauncherSdk_1.canUseSdk)() && !Platform_1.Platform.IsCloudGame() && this.SetLoginInButtonActive(!0);
         this.SetExitButtonActive(!1);
         this.SetLogOutButtonActive(!1)
     }
     NTf()
     {
-
         LauncherLog_1.LauncherLog.Info("HotFixView ShowSdkLogInState");
         this.SetProgressActive(!0);
         this.SetLoginInButtonActive(!1)

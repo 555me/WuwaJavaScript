@@ -1,18 +1,16 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var n;
-    h = arguments.length;
-    r = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
+    r = arguments.length;
+    h = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(n = t[o]) && (r = (h < 3 ? n(r) : 3 < h ? n(e, i, r) : n(e, i)) || r);
-    return 3 < h && r && Object.defineProperty(e, i, r), r
+        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (h = (r < 3 ? n(h) : 3 < r ? n(e, i, h) : n(e, i)) || h);
+    return 3 < r && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleBreakWeaknessComponent = exports.BREAK_WEAKNESS_BUTTON_CONFIG_ID = void 0;
@@ -23,6 +21,8 @@ EntitySystem_1 = require("../../../../../Core/Entity/EntitySystem");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 GameplayTagUtils_1 = require("../../../../../Core/Utils/GameplayTagUtils");
+Vector_1 = require("../../../../../Core/Utils/Math/Vector");
+CameraModel_1 = require("../../../../Camera/CameraModel");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
@@ -30,17 +30,16 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 PhantomUtil_1 = require("../../../../Module/Phantom/PhantomUtil");
 SceneTeamController_1 = require("../../../../Module/SceneTeam/SceneTeamController");
 InputFunctionCommon_1 = require("../../Common/Component/Input/InputLayerFunction/InputFunctionCommon");
-BREAK_WEAKNESS_DELAY = 3e3;
+SkillUtils_1 = require("../../Common/Component/Skill/SkillUtils");
+BREAK_WEAKNESS_DELAY = 5e3;
 weaknessTag = (exports.BREAK_WEAKNESS_BUTTON_CONFIG_ID = 2004, 1100879485);
 triggerTag = -1709334266;
 activateButtonTag = 1945673966;
 targetForbiddenTags = [2050198060, 501201e3, 1659230325, -149285150];
 let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tRr = void 0;
         this.bkr = void 0;
@@ -50,192 +49,212 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
         this.b3d = void 0;
         this._se = 0;
         this.cdg = "";
-        this.ddg = 0;
-        this.kk1 = 0;
-        this.mdg = 0;
         this.z1g = [];
         this.uCg = void 0;
         this.hYf = [];
         this.I2r = [];
         this.lYf = [];
+        this.tG0 = [];
+        this.dav = Vector_1.Vector.Create();
         this.Zln = t =>
         {
-
             var e = t.Target;
             this.R3d(e, t)
         };
         this.w3d = (t, e, i, s) =>
         {
-
             this.R3d(t)
         };
         this.Zpe = t =>
         {
-
             t || this.L3d()
         };
-        this.q2t = t =>
+        this.xie = (t, e) =>
         {
-
-            t === this.Entity.Id && this.L3d()
+            var i;
+            e?.Entity === this.Entity && this._se && (e = this._se; i = this.cdg; this.L3d(!1), (t.Entity?.GetComponent(98))?.iG0(e, i) || (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(97))?.HideWeaknessButton())
         };
         this._Yf = (t, e) =>
         {
-
             e && this.L3d()
         };
         this.cCg = (t, e) =>
         {
-
             e || this.L3d()
         };
         this.cYf = (t, e) =>
         {
-
             e && this.L3d()
         };
         this.P3d = t =>
         {
-
             var e, i;
             t === this._se && this.I3d && (0, InputFunctionCommon_1.canResponseInput)(this.Entity) && !this.Dri() && (e = (t = EntitySystem_1.EntitySystem.Get(this._se))?.GetComponent(1)?.Owner, (i = new UE.GameplayEventData).Target = e; this.bkr.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(triggerTag), i), t && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.TriggerBreakWeakness; this.Entity, t; this.cdg); this.L3d())
+        };
+        this.BPr = (t, e) =>
+        {
+            e === CameraModel_1.MAIN_CAMERA && t && this.L3d()
         }
     }
     OnStart()
     {
-
         this.tRr = this.Entity.GetComponent(44);
         this.bkr = this.Entity.GetComponent(20);
-        this.Xte = this.Entity.GetComponent(220);
-        for (const i of this.tRr.GetAllSkillId())
-        {
-
-            var t = this.tRr.GetSkillInfo(i);
-            if (13 === t?.SkillGenre)
+        this.Xte = this.Entity.GetComponent(222);
+        for (const e of this.tRr.GetAllSkillId())
+            if (13 === this.tRr.GetSkillInfo(e)?.SkillGenre)
             {
-
                 this.I3d = !0;
-                t = ConfigManager_1.ConfigManager.WorldConfig.GetLockOnConfig(t.SkillTarget.LockOnConfigId);
-                this.ddg = t?.Distance ?? 0;
-                this.kk1 = t?.UpDistance ?? 0;
-                this.mdg = t?.DownDistance ?? 0;
                 break
-            }
-        }
-        var e;
+            } var t;
         return this.dYf();
-        this.I3d && (this.mYf(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleGoDown; this.q2t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d); this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom); e = this.Gin?.Entity) && !EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitLocal; this.Zln) && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharHitLocal; this.Zln), !0
+        this.I3d && (this.mYf(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr); this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom); t = this.Gin?.Entity) && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharHitLocal; this.Zln) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharHitLocal; this.Zln), !0
+    }
+    OnTick(t)
+    {
+        var e, i;
+        0 !== this.tG0.length && (e = this.tG0.splice(0); i = this.rG0(e); this.oG0(i ?? this.nG0(e)))
     }
     OnEnd()
     {
-
-        return this.I3d && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleGoDown; this.q2t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d); this.Gin?.Valid) && EventSystem_1.EventSystem.RemoveWithTarget(this.Gin.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln);
+        return this.I3d && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharLimitDodge; this.w3d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MonsterBeginBroken; this.P3d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr); this.Gin?.Valid) && EventSystem_1.EventSystem.RemoveWithTarget(this.Gin.Entity, EventDefine_1.EEventName.CharHitLocal; this.Zln);
         this.fYf();
         this.L3d(), !0
     }
     R3d(t, e)
     {
-
         if (this.Vti()) this.L3d();
-        else
-        {
-
-            var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(this.Entity.Id,
+        else if (ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(this.Entity.Id,
             {
-
                 ParamType: 1
-            })?.IsControl();
-            s = t?.GetComponent(220);
-            if (i && s?.HasTag(weaknessTag))
+            })?.IsControl() && this.sG0(t))
+        {
+            var i = this.tRr?.CurrentSkill;
+            if (13 !== i?.SkillInfo?.SkillGenre)
             {
-
-                for (const n of targetForbiddenTags)
-                    if (s.HasTag(n)) return;
-                i = this.tRr?.CurrentSkill;
-                if (13 !== i?.SkillInfo?.SkillGenre)
+                if (e)
                 {
-
-                    var i = t?.GetComponent(0);
-                    if (0 !== i?.GetMonsterMatchType())
-                    {
-
-                        if (e)
-                        {
-
-                            i = e.DamageId;
-                            if (!(ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(i))?.WeaknessLvl[0]) return
-                        }
-                        e && this.tRr?.SkillTarget?.Entity !== t || (i = this.tRr?.SkillTargetSocket ?? ""; this._se === t?.Id ? (this.cdg !== i && (this.cdg = i, (t?.GetComponent(96))?.UpdateTargetSocket(this.cdg)); this.BCe(); this.tWr()) : (this.cdg = i; this.BCe() && this.L3d(); this.WYf(t)))
-                    }
+                    i = e.DamageId;
+                    if (!(ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(i))?.WeaknessLvl[0]) return
                 }
+                i = this.tRr?.SkillTarget?.Entity?.Id ?? 0;
+                this.Xte?.HasTag(-1150819426) && t.Id !== i || (e = this.aG0(t, i, e); this.tG0.push(
+                {
+                    TargetEntity: t,
+                    TargetSocket: e,
+                    SkillTargetEntityId: i
+                }))
             }
         }
     }
+    rG0(t)
+    {
+        for (const e of t)
+            if (e.SkillTargetEntityId && e.TargetEntity.Id === e.SkillTargetEntityId && this.sG0(e.TargetEntity)) return e
+    }
+    nG0(t)
+    {
+        for (const e of t)
+            if (this.sG0(e.TargetEntity)) return e
+    }
+    oG0(t)
+    {
+        var e;
+        t && (e = t.TargetEntity; t = t.TargetSocket; this._se === e.Id ? (this.cdg !== t && (this.cdg = t; e.GetComponent(97)?.UpdateTargetSocket(this.cdg)); this.BCe(); this.tWr()) : (this._se && this.L3d(); this.WYf(e, t)))
+    }
     tWr()
     {
-
         this.b3d = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
         {
-
             this.L3d()
         }, BREAK_WEAKNESS_DELAY)
     }
     BCe()
     {
-
         return !(!TimerSystem_1.FlowTimeTimerSystem.Has(this.b3d) || (TimerSystem_1.FlowTimeTimerSystem.Remove(this.b3d); this.b3d = void 0))
     }
-    WYf(t)
+    aG0(t, e, i)
     {
-
+        return t?.Id === e ? this.tRr?.SkillTargetSocket ?? "" : this.mav(t, i) ?? ""
+    }
+    mav(t, e)
+    {
+        if (!t || !e) return "";
+        var i = t.GetComponent(3);
+        if (!i?.LockOnParts.size) return "";
+        var s;
+        n = t.GetComponent(77);
+        r = t.GetComponent(45);
+        let h = Number.MAX_VALUE;
+        a = "";
+        for ([, s] of i.LockOnParts)
+            if ((s.SoftLockValid || s.HardLockValid) && !r?.IgnoreSocketName.has(s.BoneNameString))
+            {
+                if (n && s.EnablePartName)
+                {
+                    var o = n.PartMapByBone.get(s.EnablePartName);
+                    if (o && !o.Active) continue
+                }
+                var _;
+                o = SkillUtils_1.SkillUtils.GetTargetSocketTransform(t, s.BoneNameString, 0, "破弱按钮", 2);
+                o && (this.dav.FromUeVector(o.GetLocation()), (_ = Vector_1.Vector.DistSquared(e.HitPosition; this.dav)) < h) && (h = _; a = s.BoneNameString)
+            } return a
+    }
+    sG0(t)
+    {
+        var e = t?.GetComponent(222);
+        if (!t || !e?.HasTag(weaknessTag)) return !1;
+        for (const i of targetForbiddenTags)
+            if (e.HasTag(i)) return !1;
+        return 0 !== t.GetComponent(0)?.GetMonsterMatchType()
+    }
+    iG0(t, e)
+    {
+        return !(!this.I3d || this.Vti() || !(t = EntitySystem_1.EntitySystem.Get(t)) || !this.sG0(t) || (this.WYf(t, e, !1), 0))
+    }
+    WYf(t, e; i = !0)
+    {
         this._se = t.Id;
-        this.gYf(t);
-        t.GetComponent(96)?.ShowWeaknessButton(this.cdg; this.ddg; this.kk1; this.mdg);
+        this.cdg = e;
+        this.gYf(t), i && t.GetComponent(97)?.ShowWeaknessButton(this.cdg);
         this.Xte?.AddTag(activateButtonTag);
         this.tWr()
     }
-    L3d()
+    L3d(t = !0)
     {
-
+        this.tG0.length = 0;
         this.CYf();
-        this._se && (this.BCe(), (EntitySystem_1.EntitySystem.Get(this._se)?.GetComponent(96))?.HideWeaknessButton(); this.Xte?.RemoveTag(activateButtonTag); this._se = 0; this.cdg = "")
+        this._se && (this.BCe(), t && (EntitySystem_1.EntitySystem.Get(this._se)?.GetComponent(97))?.HideWeaknessButton(); this.Xte?.RemoveTag(activateButtonTag); this._se = 0; this.cdg = "")
     }
     fdg(t, e, i, s)
     {
-
-        for (const h of e)
+        for (const r of e)
         {
-
-            var n = t.ListenForTagAddOrRemove(h, s);
+            var n = t.ListenForTagAddOrRemove(r, s);
             n && i.push(n)
         }
     }
     gdg(t)
     {
-
         if (0 !== t.length)
         {
-
             for (const e of t) e.EndTask();
             t.length = 0
         }
     }
     gYf(t)
     {
-
         this.CYf();
-        t = t.GetComponent(220);
+        t = t.GetComponent(222);
         t && (this.fdg(t, targetForbiddenTags; this.z1g; this._Yf); this.uCg = t.ListenForTagAddOrRemove(weaknessTag; this.cCg))
     }
     CYf()
     {
-
         this.gdg(this.z1g);
         this.uCg && (this.uCg.EndTask(); this.uCg = void 0)
     }
     dYf()
     {
-
         this.hYf.length = 0;
         this.I2r.length = 0;
         var t = ConfigManager_1.ConfigManager.SkillButtonConfig?.GetBehaviorCommonButtonConfig(exports.BREAK_WEAKNESS_BUTTON_CONFIG_ID);
@@ -243,26 +262,22 @@ let RoleBreakWeaknessComponent = class RoleBreakWeaknessComponent extends Entity
     }
     Vti()
     {
-
         return this.Xte?.HasAnyTag(this.hYf) ?? !1
     }
     Dri()
     {
-
         return this.Xte?.HasAnyTag(this.I2r) ?? !1
     }
     mYf()
     {
-
         this.fYf();
         this.Xte && 0 !== this.hYf.length && this.fdg(this.Xte; this.hYf; this.lYf; this.cYf)
     }
     fYf()
     {
-
         this.gdg(this.lYf)
     }
 };
-RoleBreakWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(97)], RoleBreakWeaknessComponent);
+RoleBreakWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(98)], RoleBreakWeaknessComponent);
 exports.RoleBreakWeaknessComponent = RoleBreakWeaknessComponent;
 //# sourceMappingURL=RoleBreakWeaknessComponent.js.map

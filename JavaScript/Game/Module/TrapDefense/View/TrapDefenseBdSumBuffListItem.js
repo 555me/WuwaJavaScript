@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseBdSumBuffListItem = void 0;
@@ -12,10 +11,8 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 TrapDefenseBdBuffItem_1 = require("./TrapDefenseBdBuffItem");
 class TrapDefenseBdSumBuffListItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.LayoutBdBuff = void 0;
@@ -27,7 +24,6 @@ class TrapDefenseBdSumBuffListItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnGetBdBuffConfig = void 0;
         this.CreateItemBdBuff = () =>
         {
-
             var e = new TrapDefenseBdBuffItem_1.TrapDefenseBdBuffItem;
             return e.OnSelectBuffItemCallback = this.k9u;
             e.OnIsShowBdBuffLockStateCallback = this.OnIsShowBdBuffLockStateCallback;
@@ -36,7 +32,6 @@ class TrapDefenseBdSumBuffListItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.k9u = (e, t) =>
         {
-
             this.IsFireForBuffClick = !0;
             this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex; this.DisplayIndex, !1);
             this.OnSelectBdBuffItemCallBack?.(e, t);
@@ -45,12 +40,10 @@ class TrapDefenseBdSumBuffListItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UILayoutBase], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(2);
         t = this.GetItem(3)?.GetOwner();
@@ -58,7 +51,6 @@ class TrapDefenseBdSumBuffListItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     async RefreshAsync(e)
     {
-
         this.ItemData = e;
         this.SetTextureByPath(e.Config.Icon; this.GetTexture(0));
         this.GetText(1)?.ShowTextNew(e.Config.Name);
@@ -66,12 +58,10 @@ class TrapDefenseBdSumBuffListItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnSelected()
     {
-
         this.IsFireForBuffClick || this.LayoutBdBuff.SelectGridProxy(Math.max(this.LastSelectBuffIndex, 0))
     }
     OnDeselected()
     {
-
         this.LayoutBdBuff.DeselectCurrentGridProxy()
     }
 }

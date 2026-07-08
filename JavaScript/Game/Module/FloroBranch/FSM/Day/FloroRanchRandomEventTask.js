@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchRandomEventTask = void 0;
@@ -9,23 +8,18 @@ const ModelManager_1 = require("../../../../Manager/ModelManager");
 FloroRanchDailyTaskBase_1 = require("./FloroRanchDailyTaskBase");
 class FloroRanchRandomEventTask extends FloroRanchDailyTaskBase_1.FloroRanchDailyTaskBase
 {
-
     constructor(a)
     {
-
         super();
         this.pIa = void 0;
         this.pIa = a
     }
     OnExecute()
     {
-
         var a = {
-
             EventData: this.pIa,
             CloseCallback: () =>
             {
-
                 this.Complete()
             }
         };

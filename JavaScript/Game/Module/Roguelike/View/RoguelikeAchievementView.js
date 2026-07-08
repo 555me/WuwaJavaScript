@@ -89,7 +89,7 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         this.TabComponent = void 0;
         this.AchievementGroupDataList = [];
         this.AchievementScrollView = void 0;
-        this.Tcp = 0;
+        this.Adp = 0;
         this.OnAchievementDataWithIdNotify = e =>
         {
             this.pqe(this.TabComponent.GetSelectedIndex())
@@ -102,7 +102,7 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         this.FKa = () =>
         {
             var e = [];
-            for (const t of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Tcp)) 1 === t.GetFinishState() && 0 < t.GetRewards().length && e.push(t.GetId());
+            for (const t of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Adp)) 1 === t.GetFinishState() && 0 < t.GetRewards().length && e.push(t.GetId());
             e.length <= 0 || AchievementController_1.AchievementController.RequestGetMultiAchievementReward(e, [])
         };
         this.CloseClick = () =>
@@ -121,7 +121,7 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         this.yqe = e =>
         {
             e = this.AchievementGroupDataList[e];
-            return this.Ia0(e)
+            return this.$30(e)
         }
     }
     OnRegisterComponent()
@@ -164,16 +164,16 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         var t = new CommonTabItemBase_1.CommonTabItemData;
         return t.RedDotName = "RoguelikeAchievementGroup";
         t.RedDotUid = e.GetId();
-        t.Data = this.Ia0(e), t
+        t.Data = this.$30(e), t
     }
-    Ia0(e)
+    $30(e)
     {
         return new CommonTabData_1.CommonTabData(e.GetTexture(), new CommonTabTitleData_1.CommonTabTitleData(e.GetTitleId()))
     }
     RefreshAchievementList(e)
     {
-        this.Tcp = e.GetId();
-        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Tcp);
+        this.Adp = e.GetId();
+        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Adp);
         e.sort((e, t) => t.GetFinishSort() - e.GetFinishSort());
         this.AchievementScrollView.RefreshByData(e, () =>
         {

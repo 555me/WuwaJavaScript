@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InteractionModel = exports.COLOR_SUFFIX = exports.COLOR_PREFIX = exports.LOCK_TEXTURE_PREFIX = exports.LOCK_TEXTURE = exports.UNLOCK_TEXTURE = void 0;
@@ -32,20 +31,16 @@ exports.COLOR_PREFIX = "<color=#e2524c>";
 exports.COLOR_SUFFIX = "</color>";
 class SameTipInteract
 {
-
     constructor()
     {
-
         this.EntityId = 0;
         this.CurrentDistance = 0
     }
 }
 class InteractionModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Uid = 9999;
         this.E_i = void 0;
@@ -70,12 +65,11 @@ class InteractionModel extends ModelBase_1.ModelBase
         this.AutoInteractionGuideCount = 0;
         this.AutoInteractionGuideAppearCount = 0;
         this.x_i = 0;
-        this.yWp = [];
-        this.SWp = 0
+        this.Be0 = [];
+        this.ke0 = 0
     }
     OnInit()
     {
-
         return this.AutoLongPressTime = CommonParamById_1.configCommonParamById.GetIntConfig("AutoLongPressTime");
         this.ActiveInteractGuideCount = CommonParamById_1.configCommonParamById.GetIntConfig("ActiveInteractGuideCount");
         this.ShowLongPressTime = CommonParamById_1.configCommonParamById.GetIntConfig("ShowLongPressTime");
@@ -83,66 +77,55 @@ class InteractionModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.E_i?.clear();
         this.y_i = void 0;
         this.I_i = void 0;
         this.D_i.length = 0;
         this.R_i.length = 0;
         this.U_i?.clear(), TsInteractionUtils_1.TsInteractionUtils.Clear(), InteractConfirmController_1.InteractConfirmController.Clear();
-        this.MWp(), !0
+        this.qe0(), !0
     }
     OnLeaveLevel()
     {
-
         return TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), !0
     }
     LoadInteractGuideData()
     {
-
         this.IsTriggerMobileGuide = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsTriggerMobileGuide, !1) ?? !1;
         this.IsTriggerDesktopGuide = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsTriggerDesktopGuide, !1) ?? !1
     }
     LoadAutoInteractionGuideAppearCount()
     {
-
         this.AutoInteractionGuideAppearCount = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.AutoInteractionGuideAppearCount, 0) ?? 0
     }
     SaveTriggerMobileGuide(t)
     {
-
         this.IsTriggerMobileGuide = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsTriggerMobileGuide, t)
     }
     SaveTriggerDesktopGuide(t)
     {
-
         this.IsTriggerDesktopGuide = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsTriggerDesktopGuide, t)
     }
     SaveAutoInteractionGuideAppearCount(t)
     {
-
         this.AutoInteractionGuideAppearCount = t, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.AutoInteractionGuideAppearCount, t)
     }
     IsInShowAutoInteractionGuideCountLimit()
     {
-
         return this.AutoInteractionGuideAppearCount < this.AutoInteractionGuideCount
     }
     w_i()
     {
-
         this.y_i = TsInteractionUtils_1.TsInteractionUtils.GetInteractionConfig("Common_Exit"), !this.y_i || this.y_i.交互选项组.Num() <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 17, "获取交互默认退出选项失败，请检查配置InteractionConfig是否有Common_Exit") : this.I_i = this.y_i.交互选项组.Get(0)
     }
     GetInteractEntitiesCount()
     {
-
         let t = 0;
         for (const e of this.R_i) e ? t += 1 < e.DirectOptionInstanceIds.length ? e.DirectOptionInstanceIds.length : 1 : t++;
         return t
     }
     GetInteractEntityByIndex(t)
     {
-
         let e = 0;
         for (const i of this.R_i)
             if (i && 1 < i.DirectOptionInstanceIds.length ? e += i.DirectOptionInstanceIds.length : e++, e > t) return i.EntityId;
@@ -150,21 +133,17 @@ class InteractionModel extends ModelBase_1.ModelBase
     }
     RefreshInteractEntities(e)
     {
-
         let t = 0;
         for (const n of this.R_i)
             if (n)
             {
-
                 var i = n.GetEntity();
                 if (i?.Valid)
                 {
-
                     if (SceneItemCaptureComponent_1.VISION_CAPTURE_WITH_RANGE)
                     {
-
                         let t = !1;
-                        for (const o of e) o.GetComponent(130)?.GetPawnNameKey() === SceneItemCaptureComponent_1.ABSORB_PAWN_NAME_KEY && (t = !0);
+                        for (const o of e) o.GetComponent(132)?.GetPawnNameKey() === SceneItemCaptureComponent_1.ABSORB_PAWN_NAME_KEY && (t = !0);
                         if (t) continue
                     }
                     var r = n.DirectOptionInstanceIds.length;
@@ -172,39 +151,33 @@ class InteractionModel extends ModelBase_1.ModelBase
                     this.CanAutoPickUp(i) && t++;
                     else
                     {
-
                         this.CanAutoPickUp(i) && (t += r);
                         for (let t = 0; t < r; t++) e.push(i)
                     }
                 }
             } return this.x_i = e.length, e.sort((t, e) =>
         {
-
-            t = t.GetComponent(212);
-            e = e.GetComponent(212);
+            t = t.GetComponent(214);
+            e = e.GetComponent(214);
             t = t.GetInteractController().InteractEntity.Priority;
             return e.GetInteractController().InteractEntity.Priority - t
         }), t
     }
     GetInteractItemCount()
     {
-
         return this.x_i
     }
     CanAutoPickUp(t)
     {
-
         var e;
-        return !!t?.Valid && !t.GetComponent(284)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(212))?.IsPawnInteractive() || !t.GetComponent(130)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
+        return !!t?.Valid && !t.GetComponent(287)?.GetIsDisableOneClickCollection() && !(!(e = t.GetComponent(214))?.IsPawnInteractive() || !t.GetComponent(132)?.IsDropItem() && !e.IsCollection() && (!e.IsAnimationItem() || !(e = t.GetComponent(0))?.Valid || !(t = e.GetPbEntityInitData()) || !(e = t.ComponentsData) || e.CollectComponent.Disabled))
     }
     GetOptionInstanceIdByIndex(t)
     {
-
         let e = t;
         for (const i of this.R_i)
             if (i && 0 < i.DirectOptionInstanceIds.length)
             {
-
                 if (e < i.DirectOptionInstanceIds.length) return i.DirectOptionInstanceIds[e];
                 e -= i.DirectOptionInstanceIds.length
             }
@@ -213,12 +186,10 @@ class InteractionModel extends ModelBase_1.ModelBase
     }
     GetOptionNameByIndex(t)
     {
-
         let e = t;
         for (const i of this.R_i)
             if (i && !i.IsAdvice && 0 < i.DirectOptionInstanceIds.length)
             {
-
                 if (e < i.DirectOptionNames.length) return i.DirectOptionNames[e];
                 e -= i.DirectOptionNames.length
             }
@@ -226,12 +197,10 @@ class InteractionModel extends ModelBase_1.ModelBase
     }
     GetConditionIconPath(t)
     {
-
         let e = t;
         for (const i of this.R_i)
             if (i && !i.IsAdvice && 0 < i.DirectOptionInstanceIds.length)
             {
-
                 if (e < i.DirectOptionConditionIcon.length) return i.DirectOptionConditionIcon[e];
                 e -= i.DirectOptionConditionIcon.length
             }
@@ -239,12 +208,10 @@ class InteractionModel extends ModelBase_1.ModelBase
     }
     GetToggleGray(t)
     {
-
         let e = t;
         for (const i of this.R_i)
             if (i && !i.IsAdvice && 0 < i.DirectOptionInstanceIds.length)
             {
-
                 if (e < i.DirectOptionGray.length) return i.DirectOptionGray[e];
                 e -= i.DirectOptionGray.length
             }
@@ -253,29 +220,23 @@ class InteractionModel extends ModelBase_1.ModelBase
     }
     GetCommonExitOption()
     {
-
         return this.I_i || this.w_i();
         this.I_i
     }
     EnterInteractCd(t = DEFAULT_CD)
     {
-
         this.T_i = TimeUtil_1.TimeUtil.GetServerTime() + t
     }
     InInteractCd()
     {
-
         return this.T_i > TimeUtil_1.TimeUtil.GetServerTime()
     }
     HandleInteractionHint(e, i; t = void 0)
     {
-
         if (e)
         {
-
             if (this.D_i.includes(i))
             {
-
                 if (TsInteractionUtils_1.TsInteractionUtils.IsInteractHintViewOpened()) return
             }
             else this.D_i.push(i);
@@ -284,18 +245,15 @@ class InteractionModel extends ModelBase_1.ModelBase
         }
         else
         {
-
             e = this.D_i.indexOf(i);
             if (-1 < e)
             {
-
                 this.D_i.splice(e, 1);
                 this.R_i.splice(e, 1);
                 let t = void 0;
                 for (const r of this.U_i)
                     if (r[1].EntityId === i)
                     {
-
                         t = r[0];
                         break
                     } t && this.U_i.delete(t), 0 < this.D_i.length || this.HasExternalInteractInfos() ? TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView() : TsInteractionUtils_1.TsInteractionUtils.CloseInteractHintView()
@@ -304,13 +262,11 @@ class InteractionModel extends ModelBase_1.ModelBase
     }
     CheckOptionUniqueness(t; e = void 0; i = -1)
     {
-
         var r, n;
         return 1 !== e.CustomOptionType && 3 !== e.CustomOptionType && !(e.IsUniqueness && e.UniequenessType === IAction_1.EInteractUniqueness.Closest && "" !== e.TidContent && -1 !== i && ((r = this.U_i.get(e.TidContent)) ? r.CurrentDistance > i && t !== r.EntityId ? (-1 < (n = this.D_i.indexOf(r.EntityId)) && (this.D_i.splice(n, 1); this.R_i.splice(n, 1)); r.EntityId = t; r.CurrentDistance = i, 0) : t !== r.EntityId || (r.CurrentDistance = i, 0) : ((n = new SameTipInteract).EntityId = t; n.CurrentDistance = i; this.U_i.set(e.TidContent, n), 0)))
     }
     AddInteractOption(t, e, i, r, n)
     {
-
         var o = this.GetInteractController(t);
         return o ? (e = this.GetDynamicConfig(e)) ? o.AddDynamicInteractOption(e, i, r, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 18, "交互选项配置丢失，请确认前后端配置是否一致", ["PbDataId";
 t.GetComponent(0)?.GetPbDataId()]), -1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 36, "AddInteractOption failed.InteractController is undefined", ["PbDataId";
@@ -318,72 +274,58 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     RemoveInteractOption(t, e)
     {
-
         t = this.GetInteractController(t);
         return !!t && t.RemoveDynamicInteractOption(e)
     }
     ChangeOptionText(t, e, i)
     {
-
         t = this.GetInteractController(t);
         t && t.ChangeOptionText(e, i)
     }
     GetInteractController(t)
     {
-
         if (t)
         {
-
-            t = t.GetComponent(212);
+            t = t.GetComponent(214);
             if (t) return t.GetInteractController()
         }
     }
     SetInteractTarget(t)
     {
-
         this.A_i !== t && (this.A_i = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "切换交互目标", ["entityId", t]), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
     get CurrentInteractEntityId()
     {
-
         return this.A_i
     }
     SetInterctCreatureDataId(t)
     {
-
         this.P_i = t
     }
     get InteractCreatureDataId()
     {
-
         return this.P_i
     }
     get InteractCreatureDataLongId()
     {
-
         if (void 0 !== this.P_i) return MathUtils_1.MathUtils.NumberToLong(this.P_i)
     }
     get CurrentInteractUeActor()
     {
-
         if (this.A_i)
         {
-
             var t = EntitySystem_1.EntitySystem.Get(this.A_i);
             if (t) return t.GetComponent(1)?.Owner
         }
     }
     b_i()
     {
-
         var t = (0, puerts_1.$ref)("");
         let e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.InteractOptionConfigPath);
         if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.InteractOptionConfigPath)), UE.BlueprintPathsLibrary.FileExists(e))
         {
-
             if (UE.KuroStaticLibrary.LoadFileToString(t, e); t = (0, puerts_1.$unref)(t))
             {
-
                 this.E_i = new Map;
                 t = JSON.parse(t);
                 if (t)
@@ -395,17 +337,13 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     GetDynamicConfig(t)
     {
-
         if (PublicUtil_1.PublicUtil.UseDbConfig())
         {
-
             if (this.E_i || (this.E_i = new Map), !this.E_i.get(t))
             {
-
                 var e = ConfigManager_1.ConfigManager.InteractOptionConfig.GetInteractionConfig(t);
                 if (!e) return;
                 var i = {
-
                     Guid: e.Guid,
                     Type: JSON.parse(e.Type),
                     Icon: e.Icon || void 0,
@@ -426,79 +364,65 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     SetInteractionHintDisable(t)
     {
-
         (this.L_i = t) && TsInteractionUtils_1.TsInteractionUtils.CloseInteractHintView()
     }
     get IsHideInteractHint()
     {
-
         return this.L_i
     }
     LockInteraction(t, e)
     {
-
-        t = t?.GetComponent(212);
+        t = t?.GetComponent(214);
         t && t.Valid && t.SetServerLockInteract(e, "Interacting Notify")
     }
     GetInteractEntityIds()
     {
-
         return this.D_i
     }
     LockInteract(t)
     {
-
         ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 36, "交互锁定状态不支持多重锁定，请做到配置成对") : (this.LockInteractionEntity = t, (t = []).push(12), t.push(18), t.push(19), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, t))
     }
     RecoverInteractFromLock()
     {
-
         var t;
-        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 212); this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
+        this.LockInteractionEntity && (t = EntitySystem_1.EntitySystem.GetComponent(this.LockInteractionEntity, 214); this.LockInteractionEntity = void 0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t?.AfterUnlockInteractionEntity(), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
     RegisterExternalInteractInfo(t)
     {
-
-        var e = this.SWp++;
-        return this.yWp.push(
+        var e = this.ke0++;
+        return this.Be0.push(
         {
-
             Id: e,
             Info: t
         }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 104, "[InteractionModel] 注册外部交互信息", ["Id", e], ["Text", t.Text]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView(), e
     }
     UnregisterExternalInteractInfo(e)
     {
-
-        var t = this.yWp.findIndex(t => t.Id === e);
-        0 <= t && (this.yWp.splice(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 104, "[InteractionModel] 取消注册外部交互信息", ["Id", e]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView())
+        var t = this.Be0.findIndex(t => t.Id === e);
+        0 <= t && (this.Be0.splice(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 104, "[InteractionModel] 取消注册外部交互信息", ["Id", e]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView())
     }
     GetExternalInteractInfos()
     {
-
-        return this.yWp
+        return this.Be0
     }
     HasExternalInteractInfos()
     {
-
-        return 0 < this.yWp.length
+        return 0 < this.Be0.length
     }
     GetExternalInteractInfoById(e)
     {
-
-        return this.yWp.find(t => t.Id === e)
+        return this.Be0.find(t => t.Id === e)
     }
     TriggerExternalInteractCallback(t)
     {
-
         var e = this.GetExternalInteractInfoById(t);
         e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 104, "[InteractionModel] 触发外部交互回调", ["Id", t]), e.Info.Callback())
     }
-    MWp()
+    qe0()
     {
-
-        this.yWp = [];
-        this.SWp = 0
+        this.Be0 = [];
+        this.ke0 = 0
     }
 }
 exports.InteractionModel = InteractionModel;

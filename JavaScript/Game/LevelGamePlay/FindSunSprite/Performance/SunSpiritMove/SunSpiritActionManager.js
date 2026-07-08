@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SunSpiritActionManager = void 0;
@@ -15,10 +14,8 @@ GameplayActionManager_1 = require("../../../Common/GameplayAction/GameplayAction
 SunSpiritActionTicker_1 = require("./SunSpiritActionTicker");
 class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManager
 {
-
     constructor()
     {
-
         super(...arguments);
         this.j4f = void 0;
         this.$4f = void 0;
@@ -31,10 +28,8 @@ class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManag
     }
     InitByConfig(i)
     {
-
         this.j4f = i.跳跃蒙太奇;
         this.$4f = {
-
             RotateSpeed: i.跳跃旋转速度,
             JumpTime: i.跳跃时间,
             MoveBaseHeightOffset: i.跳跃高度偏移基准,
@@ -45,7 +40,6 @@ class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManag
         };
         this.W4f = i.奔跑蒙太奇;
         this.Q4f = {
-
             RotateSpeed: i.奔跑旋转速度,
             MoveSpeed: i.奔跑移动速度
         };
@@ -57,7 +51,6 @@ class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManag
     }
     Clear()
     {
-
         super.Clear();
         this.j4f = void 0;
         this.$4f = void 0;
@@ -69,11 +62,9 @@ class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManag
     }
     ExecuteSunSpiritMove(i, t)
     {
-
         if (i.length <= 0) t();
         else
         {
-
             var e = [];
             for (const o of i)
                 for (const n of this.vMg(o)) e.push(n);
@@ -82,7 +73,6 @@ class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManag
     }
     ExecuteSunSpiritFail(i, t)
     {
-
         var e = [];
         o = new GameplayActionGroup_1.GameplayActionGroup;
         n = new NpcPlayMontageAction_1.NpcPlayMontageAction;
@@ -91,7 +81,6 @@ class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManag
     }
     ExecuteSunSpiritStopEndMontage(i)
     {
-
         var t = [];
         e = new GameplayActionGroup_1.GameplayActionGroup;
         o = new NpcStopMontageAction_1.NpcStopMontageAction;
@@ -100,7 +89,6 @@ class SunSpiritActionManager extends GameplayActionManager_1.GameplayActionManag
     }
     vMg(i)
     {
-
         var t, e, o;
         n = i.MoveTarget;
         a = i.PerformType;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FriendView = void 0;
@@ -30,10 +29,8 @@ FriendController_1 = require("../FriendController");
 FriendItem_1 = require("./FriendItem");
 class FriendView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.C9t = void 0;
         this.g9t = void 0;
@@ -48,54 +45,45 @@ class FriendView extends UiViewBase_1.UiViewBase
         this.y9t = void 0;
         this.I9t = () =>
         {
-
             return new FriendItem_1.FriendItem(this.Info.Name)
         };
         this.CloseClick = () =>
         {
-
             this.CloseMe()
         };
         this.R6e = (e, t) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.pqe = e =>
         {
-
             e = this.S9t[e];
             ModelManager_1.ModelManager.FriendModel.FilterState = e.Id;
             this.u8t()
         };
         this.yqe = e =>
         {
-
             e = this.S9t[e];
             let t = void 0;
             return 1 === e.Id ? t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("FriendFriend") : 2 === e.Id ? t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("FriendApplicationList") : 3 === e.Id && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("FriendRecentMultiplayerGame")), new CommonTabData_1.CommonTabData(e.IconPath, new CommonTabTitleData_1.CommonTabTitleData(t))
         };
         this.T9t = () =>
         {
-
             var e = ModelManager_1.ModelManager.FriendModel.FilterState;
             t = new UiPopViewData_1.UiPopViewData;
             1 === e && UiManager_1.UiManager.OpenView("FriendSearchView", t)
         };
         this.L9t = () =>
         {
-
             this.p9t.GetRootItem().SetRaycastTarget(!1);
             this.M9t && TimerSystem_1.GameplayTimerSystem.Has(this.M9t) && TimerSystem_1.GameplayTimerSystem.Remove(this.M9t);
             this.M9t = TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 this.p9t.GetRootItem().SetRaycastTarget(!0)
             }, TimerSystem_1.MIN_TIME);
             this.C8t = [];
             for (const t of this.f9t)
             {
-
                 var e = ModelManager_1.ModelManager.FriendModel.GetFriendDataInApplicationById(t.Id);
                 e && !e?.Debug && this.C8t.push(t.Id)
             }
@@ -103,60 +91,50 @@ class FriendView extends UiViewBase_1.UiViewBase
         };
         this.D9t = () =>
         {
-
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(59);
             this.v9t.GetRootItem().SetRaycastTarget(!1);
             this.E9t && TimerSystem_1.GameplayTimerSystem.Has(this.E9t) && TimerSystem_1.GameplayTimerSystem.Remove(this.E9t);
             this.E9t = TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 this.v9t.GetRootItem().SetRaycastTarget(!0)
             }, TimerSystem_1.MIN_TIME);
             this.C8t = [], e.FunctionMap.set(2, () =>
             {
-
                 for (const e of this.f9t) ModelManager_1.ModelManager.FriendModel.GetFriendDataInApplicationById(e.Id)?.Debug || this.C8t.push(e.Id);
                 FriendController_1.FriendController.RequestFriendApplyHandle(this.C8t, Protocol_1.Aki.Protocol.A6s.Proto_Reject)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
         this.R9t = () =>
         {
-
             var e = ModelManager_1.ModelManager.FriendModel.FilterState;
             t = new UiPopViewData_1.UiPopViewData;
             1 === e && UiManager_1.UiManager.OpenView("FriendBlackListView", t)
         };
         this.U9t = () =>
         {
-
             ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CopiedMyUid"), UE.LGUIBPLibrary.ClipBoardCopy(ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString())
         };
         this.e9t = () =>
         {
-
             this.u8t()
         };
         this.A9t = () =>
         {
-
             2 === ModelManager_1.ModelManager.FriendModel.FilterState && this.u8t()
         };
         this.m9t = t =>
         {
-
             for (let e = 0; e < this.C9t.length; e++)
                 if (this.C9t[e].Id === t) return void this.g9t.UnsafeGetGridProxy(e)?.RefreshMute()
         };
         this.P9t = () =>
         {
-
             this.C9t = FriendController_1.FriendController.CreateFriendItemSt(ModelManager_1.ModelManager.FriendModel.GetRecentlyTeamIds(), 0);
             this.bqe(this.C9t);
             this.x9t()
         };
         this.DDo = () =>
         {
-
             var e = !ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkFriendOnlyState();
             ControllerHolder_1.ControllerHolder.KuroSdkController.SaveSdkFriendOnlyState(e);
             this.u8t()
@@ -164,7 +142,6 @@ class FriendView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UILoopScrollViewComponent], [3, UE.UIItem], [4, UE.UIItem], [8, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [9, UE.UIButtonComponent], [5, UE.UIText], [10, UE.UIExtendToggle], [11, UE.UIText]];
         this.BtnBindInfo = [[9;
 this.U9t], [10;
@@ -172,17 +149,14 @@ this.DDo]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateFriendViewShow; this.e9t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FriendApplicationListUpdate; this.A9t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddMutePlayer; this.m9t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveMutePlayer; this.m9t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateRecentlyTeamDataEvent; this.P9t)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateFriendViewShow; this.e9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FriendApplicationListUpdate; this.A9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddMutePlayer; this.m9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveMutePlayer; this.m9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRecentlyTeamDataEvent; this.P9t)
     }
     async OnBeforeStartAsync()
     {
-
         Info_1.Info.IsHomeConsolePlatform() && this.GetButton(9)?.SetSelfInteractive(!1);
         this.y9t = this.GetLoopScrollViewComponent(2).RootUIComp;
         this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(6));
@@ -193,19 +167,16 @@ this.DDo]]
     }
     OnBeforeShow()
     {
-
         this.u8t()
     }
     OnBeforeDestroy()
     {
-
         this.Ivt && (this.Ivt.Destroy(); this.Ivt = void 0);
         this.S9t = [];
         this.g9t && (this.g9t = void 0), ModelManager_1.ModelManager.FriendModel.Clear(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshFriendApplicationRedDot), ModelManager_1.ModelManager.FriendModel.ClearTestFriendData()
     }
     async UDt()
     {
-
         this.S9t = ConfigManager_1.ConfigManager.FriendConfig.GetAllFilterConfigDuplicate();
         this.S9t.sort((e, t) => e.Id - t.Id);
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe);
@@ -217,11 +188,9 @@ this.DDo]]
     }
     u8t()
     {
-
         var e = ModelManager_1.ModelManager.FriendModel;
         switch (this.w9t(), e.FilterState)
         {
-
             case 1:
                 this.C9t = FriendController_1.FriendController.CreateFriendItemSt(e.GetFriendSortedListIds(), 0);
                 this.bqe(this.C9t);
@@ -244,11 +213,9 @@ this.DDo]]
     }
     B9t()
     {
-
         let e = !1;
         switch (ModelManager_1.ModelManager.FriendModel.FilterState)
         {
-
             case 1:
                 e = !0;
                 this.p9t.SetLocalText("FriendAddFriend");
@@ -268,11 +235,9 @@ this.DDo]]
     }
     w9t()
     {
-
         let e = "FriendNotAvailableFriend";
         switch (ModelManager_1.ModelManager.FriendModel.FilterState)
         {
-
             case 1:
                 break;
             case 2:
@@ -286,14 +251,12 @@ this.DDo]]
     }
     x9t()
     {
-
         var e = ConfigManager_1.ConfigManager.FriendConfig.GetFriendLimitByViewType(ModelManager_1.ModelManager.FriendModel.FilterState);
         t = this.GetText(1);
         i = this.C9t.length;
         let n = "FriendCount";
         switch (ModelManager_1.ModelManager.FriendModel.FilterState)
         {
-
             case 1:
                 break;
             case 2:
@@ -307,17 +270,14 @@ this.DDo]]
     }
     bqe(e)
     {
-
         this.g9t && 0 < e.length ? (this.y9t?.SetUIActive(!0); this.g9t.RefreshByData(e)) : this.y9t?.SetUIActive(!1)
     }
     iPa()
     {
-
         ControllerHolder_1.ControllerHolder.KuroSdkController.SupportSwitchFriendShowType() ? (this.GetExtendToggle(10).RootUIComp.SetUIActive(!0); this.GetText(11).SetUIActive(!0), Info_1.Info.IsPs5Platform() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "PlatformFriendOnly_PlayStation") : Info_1.Info.IsXboxPlatform() && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "PlatformFriendOnly_Xbox"); this.rPa()) : (this.GetExtendToggle(10).RootUIComp.SetUIActive(!1); this.GetText(11).SetUIActive(!1))
     }
     rPa()
     {
-
         var e = ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkFriendOnlyState() ? 1 : 0;
         this.GetExtendToggle(10).SetToggleState(e)
     }

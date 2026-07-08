@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 Error.stackTraceLimit = 500;
@@ -10,10 +9,8 @@ Vector_1 = require("../../Core/Utils/Math/Vector");
 tmpVector = Vector_1.Vector.Create();
 class TsAnimNotifyStateRotateBonesToTarget extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BoneNames = new UE.TArray;
         this.StartLerpTime = .5;
@@ -21,36 +18,34 @@ class TsAnimNotifyStateRotateBonesToTarget extends UE.KuroAnimNotifyState
         this.DefaultOffset = new UE.Vector;
         this.LerpSpeed = 1e3;
         this.TargetUpdateThreshold = 100;
-        this.HandleMap = new Map
+        this.PauseRotate = !1;
+        this.HandleMap = new Map;
+        this.PauseHandleMap = new Map
     }
     Constructor()
     {
-
-        this.HandleMap = new Map
+        this.HandleMap = new Map;
+        this.PauseHandleMap = new Map
     }
     Init()
     {
-
-        this.HandleMap || (this.HandleMap = new Map)
+        this.HandleMap || (this.HandleMap = new Map; this.PauseHandleMap = new Map)
     }
-    K2_NotifyBegin(t, e, s)
+    K2_NotifyBegin(t, s, e)
     {
-
         this.Init();
-        var i, r;
+        var i, h;
         t = t.GetOwner();
-        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(190)?.RotateBonesToTargetMgr) && ((r = this.HandleMap.get(t)) && i.StopBoneToTarget(r, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight; i.SetDefaultTarget(tmpVector; this.LerpSpeed; this.TargetUpdateThreshold); this.HandleMap.set(t; i.SetBoneToTarget(this.BoneNames; this.StartLerpTime)), !0)
+        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(192)?.RotateBonesToTargetMgr) && (this.PauseRotate ? ((h = this.PauseHandleMap.get(t)) && i.ClearPause(h, .1); this.PauseHandleMap.set(t, i.PauseByNames(this.BoneNames; this.StartLerpTime))) : ((h = this.HandleMap.get(t)) && i.StopBoneToTarget(h, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight; i.SetDefaultTarget(tmpVector; this.LerpSpeed; this.TargetUpdateThreshold); this.HandleMap.set(t; i.SetBoneToTarget(this.BoneNames; this.StartLerpTime))), !0)
     }
-    K2_NotifyEnd(t, e)
+    K2_NotifyEnd(t, s)
     {
-
-        var s, i;
+        var e, i;
         t = t.GetOwner();
-        return !!t.CharacterActorComponent && !!(s = t.GetEntityNoBlueprint()?.GetComponent(190)?.RotateBonesToTargetMgr) && ((i = this.HandleMap.get(t)) && (s.StopBoneToTarget(i; this.EndLerpTime); this.HandleMap.delete(t)), !0)
+        return !!t.CharacterActorComponent && !!(e = t.GetEntityNoBlueprint()?.GetComponent(192)?.RotateBonesToTargetMgr) && ((i = this.HandleMap.get(t)) && (e.StopBoneToTarget(i; this.EndLerpTime); this.HandleMap.delete(t)), (i = this.PauseHandleMap.get(t)) && (e.ClearPause(i; this.EndLerpTime); this.PauseHandleMap.delete(t)), !0)
     }
     GetNotifyName()
     {
-
         return "控制多根骨骼朝向目标"
     }
 }

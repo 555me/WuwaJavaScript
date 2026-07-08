@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CardDetailFactorDescItem = exports.CardDetailFactorDescItemData = void 0;
@@ -12,10 +11,8 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class CardDetailFactorDescItemData
 {
-
     constructor()
     {
-
         this.FactorConfigId = 0;
         this.IsActive = !0
     }
@@ -23,21 +20,17 @@ class CardDetailFactorDescItemData
 exports.CardDetailFactorDescItemData = CardDetailFactorDescItemData;
 class CardDetailFactorDescItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite]]
     }
     Refresh(t)
     {
-
         this.Data = t;
         let e = "";
         var r = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(t.FactorConfigId);

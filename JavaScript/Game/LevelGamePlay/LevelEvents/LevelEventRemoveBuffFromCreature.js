@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventRemoveBuffFromCreature = void 0;
@@ -10,20 +9,16 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gLe = void 0;
         this.fLe = void 0
     }
     ExecuteNew(e, t)
     {
-
         if (e)
         {
-
             if (this.gLe = e; this.fLe = [], void 0 !== e.EntityId && this.fLe.push(e.EntityId), e.EntityIds?.length)
                 for (const o of e.EntityIds) this.fLe.push(o);
             this.CreateWaitEntityTask(this.fLe)
@@ -33,15 +28,12 @@ class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteWhenEntitiesReady()
     {
-
         for (const o of this.fLe)
         {
-
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o);
             if (e?.IsInit)
             {
-
-                var t = e.Entity.GetComponent(187);
+                var t = e.Entity.GetComponent(189);
                 for (const s of this.gLe.BuffIds) t.RemoveBuff(s, -1, "LevelEventRemoveBuffFromCreature")
             }
         }
@@ -49,10 +41,8 @@ class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteInGm(e, t)
     {
-
         if (e)
         {
-
             if (this.gLe = e; this.fLe = [], void 0 !== e.EntityId && this.fLe.push(e.EntityId), e.EntityIds?.length)
                 for (const o of e.EntityIds) this.fLe.push(o);
             this.ExecuteWhenEntitiesReady()

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssPluginEquipView = void 0;
@@ -27,10 +26,8 @@ DangoAbyssItemMediumItemGrid_1 = require("./DangoAbyssItemMediumItemGrid");
 DangoAbyssPluginItem_1 = require("./DangoAbyssPluginItem");
 class DangoAbyssPluginEquipView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.iSc = void 0;
         this.A1c = void 0;
@@ -46,16 +43,13 @@ class DangoAbyssPluginEquipView extends UiViewBase_1.UiViewBase
         this.lhu = -1;
         this.K3e = () =>
         {
-
             var t = new DangoAbyssItemMediumItemGrid_1.DangoAbyssItemMediumItemGrid;
             return t.BindOnExtendToggleStateChanged(this.jbe), t.BindOnCanExecuteChange(this.OnCanExecuteChange), t
         };
         this.AOe = t =>
         {
-
             switch (t)
             {
-
                 case 0:
                     this.EGc();
                     break;
@@ -68,13 +62,11 @@ class DangoAbyssPluginEquipView extends UiViewBase_1.UiViewBase
         };
         this.k91 = () =>
         {
-
             var t = this.DM1();
             0 <= t && this.A1c.ScrollToGridIndex(t)
         };
         this.FNt = t =>
         {
-
             this.B91 = t;
             this.wGc();
             this.q91();
@@ -82,7 +74,6 @@ class DangoAbyssPluginEquipView extends UiViewBase_1.UiViewBase
         };
         this.cNc = () =>
         {
-
             const i = this.ahu;
             this.aSc();
             this.A1c.RefreshAllGridProxies();
@@ -95,43 +86,36 @@ class DangoAbyssPluginEquipView extends UiViewBase_1.UiViewBase
         };
         this.mh1 = t =>
         {
-
             t = this.FH1(t, -1);
             t < 0 || this.A1c.RefreshGridProxy(t)
         };
         this.I5t = () =>
         {
-
             this.yil.UnBind(this.AOe);
             this.CloseMe()
         };
         this.fh1 = () =>
         {
-
             ModelManager_1.ModelManager.DangoAbyssModel.GetRecoveryAvailable() && UiManager_1.UiManager.OpenView("DangoAbyssPluginRecoveryView"; this.yil)
         };
         this.S5c = (t, i, e) =>
         {
-
             return new DangoAbyssAttributeParentItem_1.DangoAbyssAttributeParentItem
         };
         this.jbe = t =>
         {
-
             var i = t.Data;
             e = this.yil.GetPluginItem();
             i.GetUniqueId() !== e?.GetUniqueId() && 1 === t.State && (e = ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemInfoById(i.GetUniqueId()); this.yil.SetPluginItem(e))
         };
         this.OnCanExecuteChange = (t, i, e) =>
         {
-
             var s = this.yil.GetPluginItem();
             return !(t.GetUniqueId() === s?.GetUniqueId()) || !(1 === e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UILoopScrollViewComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIDynScrollViewComponent], [12, UE.UIItem], [13, UE.UIButtonComponent], [14, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.I5t], [2;
@@ -139,12 +123,10 @@ this.fh1]]
     }
     GetLoopAudioEventSwitch()
     {
-
         return !ModelManager_1.ModelManager.DangoAbyssModel.CheckIfInSmallWorldInstance()
     }
     async OnBeforeStartAsync()
     {
-
         this.yil = this.OpenParam;
         this.iSc = new PluginPanel;
         this.iSc.ViewModel = this.yil;
@@ -156,7 +138,6 @@ this.fh1]]
     }
     OnBeforeShow()
     {
-
         this.yil.SetPluginItem(void 0, !0);
         this.yil.Bind(this.AOe);
         this.CB1 = [];
@@ -168,24 +149,20 @@ this.fh1]]
     }
     OnBeforeDestroy()
     {
-
         this.yil.SetSlotIndex(-1, !0);
         this.yil.SetPluginItem(void 0, !0);
         this.yil.UnBind(this.AOe)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate; this.cNc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.mh1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate; this.cNc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.mh1)
     }
     pO()
     {
-
         this.aSc();
         this.d4e();
         this.fvt();
@@ -193,12 +170,10 @@ this.fh1]]
     }
     aSc()
     {
-
         this.iSc.Refresh()
     }
     d4e()
     {
-
         var t = this.yil.GetSlotIndex();
         t = ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemListBySlotIndex(t);
         i = this.yil.GetDangoId();
@@ -206,20 +181,17 @@ this.fh1]]
     }
     fvt()
     {
-
         var t = this.yil.GetDangoId();
         ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(t) ? (this.GetItem(12).SetUIActive(!1); this.GetUIDynScrollViewComponent(11).RootUIComp.SetUIActive(!0); t = ModelManager_1.ModelManager.DangoAbyssModel.GetEquipViewAttributeDataById(t); t = ModelManager_1.ModelManager.DangoAbyssModel.SetEquipViewAttributeType(this.CB1, t); this.CB1 = t; this.y5c.RefreshByData(t)) : (this.GetItem(12).SetUIActive(!0); this.GetUIDynScrollViewComponent(11).RootUIComp.SetUIActive(!1))
     }
     wGc()
     {
-
         var t, i, e;
         s = this.yil.GetPluginItem();
         s ? (e = s.GetConfigId(); t = this.yil.GetSlotIndex(); i = this.yil.GetDangoId(); e = ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemTipsData(e; s.GetUniqueId(), t, i); s = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataByPram(e); this.Vvt.Refresh(s); this.Vvt.SetUiActive(!0)) : this.Vvt.SetUiActive(!1)
     }
     q91(t)
     {
-
         var i = this.B91;
         e = (this.GetItem(6).SetUIActive(i.length <= 0); this.yil.GetSlotIndex());
         s = i.length;
@@ -231,19 +203,16 @@ this.fh1]]
     }
     O91(t)
     {
-
         var i = this.B91;
         i = (this.DM1() < 0 && (i = i?.[0]; this.yil.SetPluginItem(i)); this.A1c.DeselectCurrentGridProxy(!1); this.DM1());
         this.A1c.SelectGridProxy(i), t || this.k91()
     }
     EGc()
     {
-
         this.pO()
     }
     IGc()
     {
-
         var t, i;
         e = this.yil.GetSlotIndex();
         s = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 75, "EquipView OnSlotIndexUpdate", ["index", e]); this.aSc(); this.yil.GetDangoId());
@@ -254,7 +223,6 @@ this.fh1]]
     }
     TGc()
     {
-
         this.A1c.DeselectCurrentGridProxy(!1);
         var t = this.DM1();
         this.A1c.SelectGridProxy(t);
@@ -263,22 +231,18 @@ this.fh1]]
     }
     DM1()
     {
-
         var t = this.yil.GetPluginItem();
         return t ? this.FH1(t.GetUniqueId(); t.GetConfigId()) : -1
     }
     FH1(e, s)
     {
-
         if (0 < e || 0 < s)
             for (let t = 0; i = this.B91.length; t < i;
                 ++t)
             {
-
                 var r = this.B91[t];
                 if (0 < e)
                 {
-
                     if (r.GetUniqueId() === e) return t
                 }
                 else if (r.GetConfigId() === s) return t
@@ -287,44 +251,36 @@ this.fh1]]
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         var i, e;
         if (0 !== t.length) return "PluginSelect" === (i = t[0]) ? !(t.length < 2) && (e = Number(t[1]); e = this.A1c?.GetGridByDisplayIndex(e)) ? [e, e] : void 0 : "InvalidAttr" === i ? (e = this.lhu, (e = this.y5c?.GetGridByDisplayIndex(e)) ? [e, e] : void 0) : "ValidAttr" === i ? (e = this.hhu, (e = this.y5c?.GetGridByDisplayIndex(e)) ? [e, e] : void 0) : "DangoPlugin" === i ? this.Vvt?.GetGuideUiItemAndUiItemForShowEx(t) : void 0
     }
     WO1()
     {
-
         return this.CB1.findIndex(t => !t.IsValid && !!t.Tag)
     }
     QO1()
     {
-
         return this.CB1.findIndex(t => t.IsChange && t.IsValid)
     }
 }
 exports.DangoAbyssPluginEquipView = DangoAbyssPluginEquipView;
 class PluginPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.hSc = new Map;
         this.ViewModel = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         for (let t = 0; t < DangoAbyssDefine_1.SLOT_COUNT; t++)
         {
-
             var e = new DangoAbyssPluginItem_1.DangoAbyssPluginItem(t, !0);
             e.ViewModel = this.ViewModel, i.push(e.CreateThenShowByActorAsync(this.GetItem(t).GetOwner()));
             this.hSc.set(t, e)
@@ -333,17 +289,14 @@ class PluginPanel extends UiPanelBase_1.UiPanelBase
     }
     Refresh()
     {
-
         var t = this.ViewModel.GetDangoId();
         t = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(t);
         t && this.aSc(t)
     }
     aSc(e)
     {
-
         this.hSc.forEach((t, i) =>
         {
-
             i = e.GetPluginSlotData(i);
             t.Refresh(i)
         })

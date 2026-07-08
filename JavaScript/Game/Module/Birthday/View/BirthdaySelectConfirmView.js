@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BirthdaySelectConfirmView = void 0;
@@ -18,36 +17,29 @@ LogReportDefine_1 = require("../../LogReport/LogReportDefine");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class BirthdaySelectConfirmView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QI1 = void 0;
         this.AQ1 = !1;
         this.KI1 = () =>
         {
-
             this.AQ1 || (this.CloseMe(); this.AQ1 = !0)
         };
         this.WI1 = () =>
         {
-
             this.AQ1 || (this.gL1(), UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, "BirthdayLetterView"; this.QI1, () =>
             {
-
                 UiManager_1.UiManager.CloseView("BirthdayRoleSelectView")
             }); this.AQ1 = !0)
         }
     }
     GetExtraResourceId(e)
     {
-
         return e ? ModelManager_1.ModelManager.BirthdayModel.GetSelectConfirmViewResource(e.Year) : ""
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.KI1], [2;
@@ -55,7 +47,6 @@ this.WI1]]
     }
     OnBeforeShow()
     {
-
         this.QI1 = this.OpenParam;
         var e = this.QI1.RoleId;
         let i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.GetRoleSkinId();
@@ -67,7 +58,6 @@ this.WI1]]
     }
     gL1()
     {
-
         var e = this.QI1.RoleId;
         i = new LogReportDefine_1.BirthdaySelectRoleEvent;
         e = (i.i_role_id = e, ModelManager_1.ModelManager.BirthdayModel.IsRoleSelected(e));

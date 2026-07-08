@@ -1,51 +1,42 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.shipTowerCurveRes = exports.shipTowerTextKey = exports.SHIP_TOWER_HELP_ID = exports.SHIP_TOWER_ZERO_SEASON = exports.SHIP_TOWER_MARK_ID = exports.shipTowerScoreGradeMap = void 0;
 exports.shipTowerScoreGradeMap = {
-
     D:
     {
-
         ResId: "T_ScoreD",
         Index: 1
     },
     C:
     {
-
         ResId: "T_ScoreC",
         Index: 2
     },
     B:
     {
-
         ResId: "T_ScoreB",
         Index: 3
     },
     A:
     {
-
         ResId: "T_ScoreA",
         Index: 4
     },
     S:
     {
-
         ResId: "T_ScoreS",
         Index: 5
     },
     SS:
     {
-
         ResId: "T_ScoreSS",
         Index: 6
     },
     SSS:
     {
-
         ResId: "T_ScoreSSS",
         Index: 7
     }
@@ -54,7 +45,6 @@ exports.SHIP_TOWER_MARK_ID = 302001;
 exports.SHIP_TOWER_ZERO_SEASON = 0;
 exports.SHIP_TOWER_HELP_ID = 201;
 exports.shipTowerTextKey = {
-
     TeamAreaNameUp: "GhostShipTeamName_Text3",
     TeamAreaNameDown: "GhostShipTeamName_Text4",
     AreaNameShallow: "GhostShipLevelStage_Text1",
@@ -114,7 +104,6 @@ exports.shipTowerTextKey = {
     LastReviewProgress: "GhostShipLastReview_Text"
 };
 exports.shipTowerCurveRes = {
-
     ChangeArea: "Ani_SliderCurve_InOut",
     FlipPage: "Ani_SliderCurve_Flat"
 };

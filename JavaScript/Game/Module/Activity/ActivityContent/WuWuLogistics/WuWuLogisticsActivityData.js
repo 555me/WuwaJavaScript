@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WuWuLogisticsActivityData = void 0;
@@ -16,37 +15,30 @@ WuWuTaskData_1 = require("./WuWuTaskData");
 WuWuTaskPackData_1 = require("./WuWuTaskPackData");
 class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QY = new Map;
-        this.hnp = new Map
+        this._np = new Map
     }
     PhraseEx(t)
     {
-
         if (t)
         {
-
             t = t.tqC;
             if (t)
             {
-
                 if (t.nAu)
                     for (const r of t.nAu) this.UpdateTaskData(r, 0);
                 if (t.oqC)
-                    for (const e of t.oqC) this.lnp(e)
+                    for (const e of t.oqC) this.unp(e)
             }
         }
     }
     UpdateTaskData(r; e = 0)
     {
-
         if (r)
         {
-
             var a = r.s5n;
             let t = this.QY.get(a);
             t || (t = new WuWuTaskData_1.WuWuTaskData; this.QY.set(a, t));
@@ -57,27 +49,22 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
             t.State = this.e6C(r.H6n)
         }
     }
-    lnp(t)
+    unp(t)
     {
-
         if (t)
         {
-
             var e = t.nqC;
-            let r = this.hnp.get(e);
+            let r = this._np.get(e);
             if (!r)
             {
-
                 r = new WuWuTaskPackData_1.WuWuTaskPackData;
-                this.hnp.set(e, r);
+                this._np.set(e, r);
                 var a = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage();
                 if (a)
                 {
-
                     let t = 0;
                     for (const i of a)
                     {
-
                         if (i.Id === e) break;
                         t = i.Id
                     }
@@ -86,15 +73,13 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
             }
             r.TaskPackId = e;
             r.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.KvC);
-            r.HadReward = t.Lip
+            r.HadReward = t.bip
         }
     }
     e6C(t)
     {
-
         switch (t)
         {
-
             case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish:
                 return 1;
             case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken:
@@ -105,46 +90,38 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     GetTaskById(t)
     {
-
         return this.QY.get(t)
     }
     GetTaskPackById(t)
     {
-
-        return this.hnp.get(t)
+        return this._np.get(t)
     }
     HasRewardToClaim()
     {
-
         for (const t of this.QY.values())
             if (this.IsPackUnlocked(t.TaskPackId) && t.CanReceiveReward) return !0;
         return !1
     }
     GetCompletedPackCount()
     {
-
         let t = 0;
-        for (const r of this.hnp.values()) this.TargetPackIsFullyRewarded(r.TaskPackId) && t++;
+        for (const r of this._np.values()) this.TargetPackIsFullyRewarded(r.TaskPackId) && t++;
         return t
     }
     GetTotalTaskCount()
     {
-
         return this.QY.size
     }
     GetTotalTaskPackCount()
     {
-
-        return this.hnp.size
+        return this._np.size
     }
     TargetPackIsAllCompleted(t)
     {
-
         t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(t);
         if (!t) return !1;
         for (const e of t)
         {
-
             var r = this.GetTaskById(e.Id);
             if (!r) return !1;
             if (!r.IsCompleted) return !1
@@ -153,12 +130,10 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     TargetPackIsAllRewarded(t)
     {
-
         t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(t);
         if (!t) return !1;
         for (const e of t)
         {
-
             var r = this.GetTaskById(e.Id);
             if (!r) return !1;
             if (!r.IsRewarded) return !1
@@ -167,18 +142,15 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     TargetPackIsFullyRewarded(t)
     {
-
         var r = this.GetTaskPackById(t);
         return !!r && this.TargetPackIsAllRewarded(t) && r.HadReward
     }
     TargetPackChildTaskHasReceiveReward(t)
     {
-
         t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(t);
         if (t)
             for (const e of t)
             {
-
                 var r = this.GetTaskById(e.Id);
                 if (!r) return !1;
                 if (r.CanReceiveReward) return !0
@@ -187,19 +159,16 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     TargetPackHasReceiveReward(t)
     {
-
         var r = this.GetTaskPackById(t);
         return !!r && !r.HadReward && this.TargetPackIsAllCompleted(t)
     }
     IsPackUnlocked(t)
     {
-
         t = this.GetTaskPackById(t);
         return !(!t || !t.IsUnlock) && (0 === t.PrePackCfgId || 0 < t.PrePackCfgId && this.TargetPackIsAllCompleted(t.PrePackCfgId))
     }
     GetDefaultOpenPackCfgId()
     {
-
         var t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetAllTaskPackage();
         if (!t || 0 === t.length) return 0;
         let r = 0;
@@ -208,17 +177,14 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
         i = 0;
         for (const s of t)
         {
-
             e = 0 === e ? s.Id : e;
             let t = !0;
             if (this.IsPackUnlocked(s.Id))
             {
-
                 var n = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(s.Id);
                 if (n)
                     for (const f of n)
                     {
-
                         var o = this?.GetTaskById(f.Id);
                         o && o.IsCompleted ? o?.CanReceiveReward && (r = 0 === r ? s.Id : r) : (a = 0 === a ? s.Id : a; t = !1)
                     }
@@ -231,20 +197,16 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     GetExDataRedPointShowState()
     {
-
         var t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage();
         if (t)
         {
-
             var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.XU1);
             for (const i of t)
             {
-
                 var e = this.IsPackUnlocked(i.Id);
                 a = this.GetTaskPackById(i.Id);
                 if (e && a)
                 {
-
                     if (!r.Get(this.Id, i.Id)) return !0;
                     if (this.TargetPackHasReceiveReward(i.Id)) return !0;
                     if (this.TargetPackChildTaskHasReceiveReward(i.Id)) return !0
@@ -255,11 +217,9 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     HasFirstUnlockPack()
     {
-
         var t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage();
         if (t)
         {
-
             var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.XU1);
             for (const e of t)
                 if (!r.Get(this.Id, e.Id) && this.IsPackUnlocked(e.Id)) return !0
@@ -268,11 +228,9 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     SetFirstUnlockPack()
     {
-
         var t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage();
         if (t)
         {
-
             var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.XU1);
             for (const e of t) !r.Get(this.Id, e.Id) && this.IsPackUnlocked(e.Id) && r.Set(this.Id, e.Id, e.Id);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
@@ -280,11 +238,9 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     GetTargetPackCanReceiveTaskIds(t)
     {
-
         t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(t);
         if (t)
         {
-
             var r = [];
             for (const e of t) this.GetTaskById(e.Id)?.CanReceiveReward && r.push(e.Id);
             return r
@@ -292,7 +248,6 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData
     }
     GetExDataFinishShowState()
     {
-
         if (0 === this.QY.size) return !1;
         var t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage();
         if (!t) return !1;

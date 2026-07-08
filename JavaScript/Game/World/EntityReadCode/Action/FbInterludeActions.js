@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbInterludeActions = void 0;
@@ -9,10 +8,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
 FbActionInfo_1 = require("./FbActionInfo");
 class FbInterludeActions
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.uvh = !1;
         this.dvh = void 0;
@@ -25,15 +22,12 @@ class FbInterludeActions
     }
     static Create(t)
     {
-
         if (t) return new FbInterludeActions(t)
     }
     get InterludeActionList()
     {
-
         if (!this.uvh)
         {
-
             this.uvh = !0;
             this.dvh = new Array;
             var i = this.FbDataInternal.interludeActionListLength();
@@ -41,7 +35,6 @@ class FbInterludeActions
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.interludeActionList(t, new fb_action_1.ActionInfo);
                     this.dvh.push(FbActionInfo_1.FbActionInfo.Create(s))
                 }
@@ -50,10 +43,8 @@ class FbInterludeActions
     }
     get DestroyEntityIds()
     {
-
         if (!this.mvh)
         {
-
             this.mvh = !0;
             this.Cvh = new Array;
             var i = this.FbDataInternal.destroyEntityIdsLength();
@@ -65,13 +56,11 @@ class FbInterludeActions
     }
     get IsFadeIn()
     {
-
         return this.gvh || (this.gvh = !0; this.fvh = this.FbDataInternal.isFadeIn());
         this.fvh
     }
     get IsFadeOut()
     {
-
         return this.pvh || (this.pvh = !0; this.vvh = this.FbDataInternal.isFadeOut());
         this.vvh
     }

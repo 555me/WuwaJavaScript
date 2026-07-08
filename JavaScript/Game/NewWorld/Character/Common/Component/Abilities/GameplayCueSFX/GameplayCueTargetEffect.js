@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayCueTargetEffect = void 0;
@@ -12,32 +11,26 @@ GameplayCueController_1 = require("./Controller/GameplayCueController");
 GameplayCueEffect_1 = require("./GameplayCueEffect");
 class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Die = void 0;
-        this.hbp = ""
+        this.CUp = ""
     }
     OnTick(e)
     {
-
         super.OnTick(e);
-        this.lbp()
+        this.pUp()
     }
     SetTargetMeshAndSocket()
     {
-
         var
         {
-
             Target: e,
             TargetSocket: t
-        } = this.M9p();
-        if (this.Die = e; this.hbp = t, e?.Entity?.Valid)
+        } = this.yXp();
+        if (this.Die = e; this.CUp = t, e?.Entity?.Valid)
         {
-
             var e = e.Entity.GetComponent(3);
             if (e) return this.TargetMesh = e.Actor.Mesh;
             e = t || this.CueConfig.Socket;
@@ -49,52 +42,44 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
     }
     AttachEffect(e = 0)
     {
-
         var t;
         EffectSystem_1.EffectSystem.IsValid(this.EffectViewHandle) && (t = EffectSystem_1.EffectSystem.GetEffectActor(this.EffectViewHandle)) && (this.Die?.Entity?.Valid ? (t.SetActorHiddenInGame(!1), t.K2_AttachToComponent(this.TargetMesh; this.TargetSocket; this.CueConfig.LocRule; this.CueConfig.RotaRule; this.CueConfig.SclRule, !1)) : t.SetActorHiddenInGame(!0))
     }
-    M9p()
+    yXp()
     {
-
-        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.E9p() : this.I9p()
+        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.SXp() : this.MXp()
     }
-    I9p()
+    MXp()
     {
-
         let e = void 0;
         t = "";
         var r = this.EntityHandle.Entity?.GetComponent(36);
         i = this.EntityHandle.Entity?.GetComponent(3);
         return r && i?.IsAutonomousProxy ? (e = r.GetCurrentTarget(); t = r.GetCurrentTargetSocketName()) : (i = this.EntityHandle.Entity?.GetComponent(45)) && (e = i.SkillTarget; t = i.SkillTargetSocket),
         {
-
             Target: e,
             TargetSocket: t
         }
     }
-    E9p()
+    SXp()
     {
-
         let e = void 0;
         t = "";
         var r = this.EntityHandle.Entity?.GetComponent(45);
         return r && (e = r.SkillTarget; t = r.SkillTargetSocket),
         {
-
             Target: e,
             TargetSocket: t
         }
     }
-    lbp()
+    pUp()
     {
-
         var
         {
-
             Target: e,
             TargetSocket: t
-        } = this.M9p();
-        e === this.Die && t === this.hbp || this.RefreshEffectStatus(!1)
+        } = this.yXp();
+        e === this.Die && t === this.CUp || this.RefreshEffectStatus(!1)
     }
 }
 exports.GameplayCueTargetEffect = GameplayCueTargetEffect;

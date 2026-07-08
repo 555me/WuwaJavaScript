@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressAreaSubView = void 0;
@@ -12,17 +11,14 @@ ActivityRegressTabGroupPanel_1 = require("../Panels/ActivityRegressTabGroupPanel
 ActivityRegressAreaActivityInfoPanel_1 = require("./ActivityRegressAreaActivityInfoPanel");
 class ActivityRegressAreaSubView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.r_1 = void 0;
         this.o_1 = void 0;
         this.Gda = void 0;
         this.Wwn = e =>
         {
-
             e = this.Gda[e].Config;
             this.o_1.RefreshByData(e);
             this.SequencePlayer.PlaySequence("Start")
@@ -30,18 +26,15 @@ class ActivityRegressAreaSubView extends ActivityRegressMainSubViewBase_1.Activi
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = ActivityRegressDefine_1.activityRegressMainViewComponentsInfo
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.GetItem(6).GetOwner();
         this.o_1 = new ActivityRegressAreaActivityInfoPanel_1.ActivityRegressAreaActivityInfoPanel, await this.o_1.CreateThenShowByActorAsync(e)
     }
     OnStart()
     {
-
         super.OnStart();
         var e = this.GetHorizontalLayout(0);
         i = this.GetItem(5);
@@ -51,17 +44,14 @@ class ActivityRegressAreaSubView extends ActivityRegressMainSubViewBase_1.Activi
     }
     OnBeforeDestroy()
     {
-
         this.r_1.Destroy();
         this.r_1 = void 0
     }
     OnUpdate(e)
     {
-
         var i = ModelManager_1.ModelManager.ActivityRegressModel.GetLastestRegressBaseConfigList(2);
         this.Gda = [], i.forEach(e =>
         {
-
             var i = new ActivityRegressDefine_1.ActivityRegressTabSwitchItemCommonData;
             i.RecallEntryType = 2;
             i.Config = e;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CiacconaGalChapterEntryView = void 0;
@@ -19,10 +18,8 @@ CiacconaGalTitleItem_1 = require("../CiacconaGalTitleItem");
 CiacconaGalChapterEntryItem_1 = require("./CiacconaGalChapterEntryItem");
 class CiacconaGalChapterEntryView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0;
         this.RO1 = void 0;
@@ -32,32 +29,26 @@ class CiacconaGalChapterEntryView extends UiViewBase_1.UiViewBase
         this.Pe = void 0;
         this.MBc = () =>
         {
-
             return new CiacconaGalChapterEntryItem_1.CiacconaGalChapterEntryItem
         };
         this.k4c = () =>
         {
-
             ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenEndingView()
         };
         this.O4c = () =>
         {
-
             ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenRewardViewByActivityId(this.Pe.Id)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [2, UE.UIItem], [1, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem;
         this.Qyi.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.sVc = new CiacconaGalTitleItem_1.CiacconaTitleInspirationItem(ModelManager_1.ModelManager.CiacconaGalModel.ActivityData);
@@ -72,17 +63,14 @@ class CiacconaGalChapterEntryView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         this.Og()
     }
     Og()
     {
-
         this.Pe = this.OpenParam;
         var e = [];
         for (const o of this.Pe.SlotIds)
         {
-
             var i = ModelManager_1.ModelManager.CiacconaGalModel.GetChapterSlotDataById(o);
             i && e.push(i)
         }
@@ -93,7 +81,6 @@ class CiacconaGalChapterEntryView extends UiViewBase_1.UiViewBase
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         return 0 !== e.length && (e = this.RO1?.GetGridByDisplayIndex(0)) ? [e, e] : void 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTeammateTeleportConfig = exports.unionToUnionTeammateTeleportConfig = exports.UnionTeammateTeleportConfig = void 0;
@@ -10,10 +9,8 @@ var UnionTeammateTeleportConfig;
 
 function unionToUnionTeammateTeleportConfig(e, t)
 {
-
     switch (UnionTeammateTeleportConfig[e])
     {
-
         case "NONE":
             return;
         case "TelePortAfterTimeOut":
@@ -25,10 +22,8 @@ function unionToUnionTeammateTeleportConfig(e, t)
 
 function unionListToUnionTeammateTeleportConfig(e, t, o)
 {
-
     switch (UnionTeammateTeleportConfig[e])
     {
-
         case "NONE":
             return;
         case "TelePortAfterTimeOut":
@@ -38,7 +33,6 @@ function unionListToUnionTeammateTeleportConfig(e, t, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.TelePortAfterTimeOut = 1] = "TelePortAfterTimeOut"
 }(UnionTeammateTeleportConfig = exports.UnionTeammateTeleportConfig || (exports.UnionTeammateTeleportConfig = {}));

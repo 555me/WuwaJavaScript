@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.costListRecommendLowLevel = exports.costListRecommendHighLevel = exports.MAX_EQUIP_COUNT = exports.BLACKSTONEIDNUM = exports.PROPOFFSET = exports.MINEXP = void 0;

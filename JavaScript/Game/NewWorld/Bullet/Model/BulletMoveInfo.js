@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletMoveInfo = void 0;
@@ -11,10 +10,8 @@ Vector_1 = require("../../../../Core/Utils/Math/Vector");
 BulletTraceElementPool_1 = require("./BulletTraceElementPool");
 class BulletMoveInfo
 {
-
     constructor()
     {
-
         this.SocketTransform = Transform_1.Transform.Create();
         this.BulletSpeedDir = Vector_1.Vector.Create();
         this.UpdateDirVector = Vector_1.Vector.Create();
@@ -49,7 +46,6 @@ class BulletMoveInfo
     }
     Clear()
     {
-
         this.SocketTransform.Reset();
         this.BulletSpeedDir.Reset();
         this.UpdateDirVector.Reset();

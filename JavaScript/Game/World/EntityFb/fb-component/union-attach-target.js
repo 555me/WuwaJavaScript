@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAttachTarget = exports.unionToUnionAttachTarget = exports.UnionAttachTarget = void 0;
@@ -12,10 +11,8 @@ var UnionAttachTarget;
 
 function unionToUnionAttachTarget(t, a)
 {
-
     switch (UnionAttachTarget[t])
     {
-
         case "NONE":
             return;
         case "ActorAttachTarget":
@@ -31,10 +28,8 @@ function unionToUnionAttachTarget(t, a)
 
 function unionListToUnionAttachTarget(t, a, e)
 {
-
     switch (UnionAttachTarget[t])
     {
-
         case "NONE":
             return;
         case "ActorAttachTarget":
@@ -48,7 +43,6 @@ function unionListToUnionAttachTarget(t, a, e)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.ActorAttachTarget = 1] = "ActorAttachTarget";
     t[t.DynamicAttachTarget = 2] = "DynamicAttachTarget";

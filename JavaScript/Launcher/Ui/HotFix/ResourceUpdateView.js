@@ -1,19 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ResourceUpdateViewBase = void 0;
 class ResourceUpdateViewBase
 {
-
     async ShowNotEnoughSpaceConfirmation(e)
     {
-
         return new Promise(e =>
         {
-
             e(!0)
         })
     }

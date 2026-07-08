@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FLY_INTERACT_CONFIG_PATH = exports.WEAPON_INTERACT_CONFIG_PATH = void 0;

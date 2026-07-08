@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GreatSwordTrialLevelItem = void 0;
@@ -11,10 +10,8 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class GreatSwordTrialLevelItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LevelIndex = 0;
         this.DisplayIndex = 0;
@@ -23,21 +20,18 @@ class GreatSwordTrialLevelItem extends GridProxyAbstract_1.GridProxyAbstract
         this.CanClickCallBack = void 0;
         this.OnClickToggle = t =>
         {
-
             1 === t && this.OnClickToggleCallBack?.(this.LevelIndex)
         };
         this.gke = () => !!this.CanClickCallBack && this.CanClickCallBack(this.LevelIndex)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.OnClickToggle]]
     }
     Refresh(t, e, i)
     {
-
         this.LevelIndex = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Config.TitleText);
         this.GetItem(5)?.SetUIActive(!t.Unlocked);
         this.GetItem(6)?.SetUIActive(t.Completed);
@@ -51,23 +45,19 @@ this.OnClickToggle]]
     {}
     GetKey(t, e)
     {
-
         return e
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.GetExtendToggle(0).bLockStateOnSelect = !0
     }
     OnStart()
     {
-
         this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke)
     }
     QXc(t, e)
     {
-
         var i = BlackSwordUIAssetById_1.configBlackSwordUIAssetById.GetConfig(t.Config.UIConfigId ?? 0);
         s = i?.LevelColors ?? [];
         r = i?.PatternPaths ?? [];
@@ -83,12 +73,10 @@ this.OnClickToggle]]
     }
     SetToggleState(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(t, !1)
     }
     GetToggleState()
     {
-
         return this.GetExtendToggle(0)?.GetToggleState() ?? 0
     }
 }

@@ -2,7 +2,6 @@
 var SceneItemAttachTargetComponent_1;
 __decorate = this && this.__decorate || function (t, e, n, i)
 {
-
     var s;
     a = arguments.length;
     o = a < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, n) : i;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, n, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemAttachTargetComponent = void 0;
@@ -25,10 +23,8 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 SceneItemDynamicAttachTargetComponent_1 = require("./SceneItemDynamicAttachTargetComponent");
 let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class SceneItemAttachTargetComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.EIe = void 0;
@@ -40,19 +36,15 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
     }
     static get Dependencies()
     {
-
-        return [217, 0]
+        return [219, 0]
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemAttachTargetComponent_1)[0];
         if (this.Lo = t; this.EIe = this.Entity.GetComponent(0); this.Lo?.AttachTarget)
         {
-
             switch (this.Iln = new SceneItemDynamicAttachTargetComponent_1.AttachParam; this.Lo.PosRule)
             {
-
                 case "Absolute":
                     this.Iln.PosAbsolute = !0;
                     this.Iln.PosAttachType = 1;
@@ -67,7 +59,6 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
             }
             switch (this.Lo.RotRule)
             {
-
                 case "Absolute":
                     this.Iln.RotAbsolute = !0;
                     this.Iln.RotAttachType = 1;
@@ -82,7 +73,6 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
             }
             switch (this.Lo.AttachTarget?.Type)
             {
-
                 case "Entity":
                     this.oln = this.Lo.AttachTarget.EntityId;
                     this.rln = this.Lo.AttachTarget.AttachPoint;
@@ -101,26 +91,21 @@ this.EIe?.GetPbDataId()]);
     }
     OnStart()
     {
-
-        return this.zOc = this.Entity.GetComponent(138), !!this.zOc || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", ["PbDataId:";
+        return this.zOc = this.Entity.GetComponent(140), !!this.zOc || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", ["PbDataId:";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-
         this.fln()
     }
     OnEnd()
     {
-
         return this.pln(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
     }
     fln()
     {
-
         switch (this.Lo?.AttachTarget?.Type)
         {
-
             case "Entity":
                 this.zOc.RegEntityTarget(this.oln; this.rln; this.Iln, "[SceneItemAttachTargetComponent] HandleTargetAttach");
                 break;
@@ -130,16 +115,14 @@ this.EIe?.GetPbDataId()]), !1)
     }
     pln()
     {
-
         switch (this.Lo?.AttachTarget?.Type)
         {
-
             case "Entity":
             case "Actor":
                 this.zOc.UnRegTarget("[SceneItemAttachTargetComponent] HandleTargetDetach")
         }
     }
 };
-SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(137)], SceneItemAttachTargetComponent);
+SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(139)], SceneItemAttachTargetComponent);
 exports.SceneItemAttachTargetComponent = SceneItemAttachTargetComponent;
 //# sourceMappingURL=SceneItemAttachTargetComponent.js.map

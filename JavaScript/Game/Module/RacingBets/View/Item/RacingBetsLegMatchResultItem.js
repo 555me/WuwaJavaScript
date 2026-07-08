@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsLegMatchResultItem = void 0;
@@ -11,15 +10,12 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class RacingBetsLegMatchResultItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText]]
     }
     Refresh(i)
     {
-
         this.GetText(0).SetText(i.Rank.toString());
         var t = DangoManager_1.DangoManager.GetDangoData(i.DangoId);
         this.GetText(2).ShowTextNew(t.NameKey);

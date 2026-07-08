@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingDockView = void 0;
@@ -27,10 +26,8 @@ FishingDockReputationItem_1 = require("./FishingDockReputationItem");
 FishingPermanentRewardButton_1 = require("./FishingPermanentRewardButton");
 class FishingDockView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.Dd_ = void 0;
@@ -41,55 +38,44 @@ class FishingDockView extends UiViewBase_1.UiViewBase
         this.mX_ = void 0;
         this.Awe = () =>
         {
-
             FishingController_1.FishingController.IsInFishingShip() ? FishingController_1.FishingController.ConfirmToTeleportToPort(() =>
             {
-
                 FishingController_1.FishingController.TeleportToPortPosition(ModelManager_1.ModelManager.FishingModel.DockId), UiManager_1.UiManager.OpenView("FishingLoadingView", !1, () =>
                 {
-
                     this.CloseMe()
                 })
             }) : UiManager_1.UiManager.OpenView("FishingLoadingView", !1, () =>
             {
-
                 this.CloseMe()
             })
         };
         this.aZl = () =>
         {
-
             UiManager_1.UiManager.OpenView("SailingView")
         };
         this._Zl = () =>
         {
-
             FishingController_1.FishingController.OpenFishingHandBookView()
         };
         this.cZl = () =>
         {
-
             FishingController_1.FishingController.OpenDockyardView()
         };
         this.uZl = () =>
         {
-
             FishingController_1.FishingController.OpenFishingTechRootView()
         };
         this.dZl = () =>
         {
-
             FishingController_1.FishingController.OpenDockyardShopView()
         };
         this.kx_ = () =>
         {
-
             this.bnc()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UIText], [10, UE.UIButtonComponent], [11, UE.UIText], [12, UE.UIButtonComponent], [13, UE.UIText], [14, UE.UIButtonComponent], [15, UE.UIButtonComponent], [16, UE.UIText], [17, UE.UIItem], [18, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this._Zl], [10;
@@ -100,17 +86,14 @@ this.aZl]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingRefreshBackpackData; this.kx_)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingRefreshBackpackData; this.kx_)
     }
     async OnBeforeStartAsync()
     {
-
         this.Bd_ = new FishingDockReputationItem_1.FishingDockReputationItem, await this.Bd_.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.Dd_ = new FishingDockQuestItem_1.FishingDockQuestItem, await this.Dd_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
         var i = ActivityFishingController_1.ActivityFishingController.GetCurrentActivityData();
@@ -125,13 +108,11 @@ this.aZl]]
     }
     OnStart()
     {
-
         this.Atl?.RefreshActive();
         this.XV_?.PlayLevelSequenceByName("Start"), RedDotController_1.RedDotController.BindRedDot("FishingTech"; this.GetItem(17))
     }
     OnBeforeShow()
     {
-
         this.Og();
         this.Atl?.RefreshActive();
         this.b7_();
@@ -140,19 +121,16 @@ this.aZl]]
     }
     OnBeforeDestroy()
     {
-
         ModelManager_1.ModelManager.FishingModel.DockId = 0, RedDotController_1.RedDotController.UnBindGivenUi("FishingTech"; this.GetItem(17)), FishingController_1.FishingController.ShowEffectInWorld()
     }
     b7_()
     {
-
         var i = ModelManager_1.ModelManager.DockyardModel.ShopId;
         i = ModelManager_1.ModelManager.PayShopModel.CheckShopItemCheckFlag(i);
         this.GetItem(18).SetUIActive(i)
     }
     Og()
     {
-
         this.Dd_?.RefreshItem();
         this.Bd_?.RefreshItem();
         var i = ModelManager_1.ModelManager.FunctionModel.IsOpen(10077);
@@ -167,12 +145,10 @@ this.aZl]]
     }
     uH_()
     {
-
         ModelManager_1.ModelManager.FishingModel.RefreshTechCanLevelUp()
     }
     bnc()
     {
-
         var i = ModelManager_1.ModelManager.DockyardModel.BackpackSize;
         e = ModelManager_1.ModelManager.DockyardModel.BackpackUseSize;
         t = e / i * 100 >= ModelManager_1.ModelManager.FishingModel.FishingBagRedPercentage;

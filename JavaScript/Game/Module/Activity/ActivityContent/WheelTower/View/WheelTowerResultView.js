@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerResultView = void 0;
@@ -18,10 +17,8 @@ WheelTowerResultRoundItem_1 = require("../Component/Result/WheelTowerResultRound
 WheelTowerResultScoreList_1 = require("../Component/Result/WheelTowerResultScoreList");
 class WheelTowerResultView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.zz = void 0;
         this.Zrf = void 0;
@@ -34,31 +31,25 @@ class WheelTowerResultView extends UiViewBase_1.UiViewBase
         this.FV_ = void 0;
         this.bl = e =>
         {
-
             "EnterS" === e && (this.Zrf?.Refresh(this.Pe.EndlessMode; this.Pe.CurrentRound; this.Pe.TotalRound); this.Crf?.Refresh(this.Pe.TotalScore; this.Pe.CurrentScore); this.crf?.Refresh(this.Pe.BossInfoList))
         };
         this.eof = () =>
         {
-
             this.sQl(this.Pe?.LeftButtonData)
         };
         this.tof = () =>
         {
-
             this.sQl(this.Pe?.CenterButtonData)
         };
         this.iof = () =>
         {
-
             this.sQl(this.Pe?.RightButtonData)
         };
         this.sQl = e =>
         {
-
             var t;
             e?.ConfirmBoxId ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e.ConfirmBoxId)).FunctionMap.set(2, () =>
             {
-
                 e.OnClick();
                 this.CloseMe()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : (e?.OnClick(); this.CloseMe())
@@ -66,12 +57,10 @@ class WheelTowerResultView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UINiagara], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Pe = this.OpenParam;
         var e = [];
         e.push(this.j8f());
@@ -81,7 +70,6 @@ class WheelTowerResultView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.Hea.PlaySequencePurely("Success");
         this.ZGe();
@@ -89,13 +77,11 @@ class WheelTowerResultView extends UiViewBase_1.UiViewBase
     }
     $8f()
     {
-
         var e = this.Pe?.ShowEndlessUnlockTips ?? !1;
         this.GetItem(7)?.SetUIActive(e)
     }
     ZGe()
     {
-
         this.Pe?.LeftButtonData && this.GV_?.SetShowText(this.Pe.LeftButtonData.Name);
         this.Pe?.CenterButtonData && this.H8f?.SetShowText(this.Pe.CenterButtonData.Name);
         this.Pe?.RightButtonData && this.FV_?.SetShowText(this.Pe.RightButtonData.Name);
@@ -108,22 +94,18 @@ class WheelTowerResultView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         this.Hea?.Clear()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.bl)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.bl)
     }
     async j8f()
     {
-
         this.zz = this.GetScrollViewWithScrollbar(3).GetContent().GetUIItem();
         this.Zrf = new WheelTowerResultRoundItem_1.WheelTowerResultRoundItem;
         this.Crf = new WheelTowerResultScoreList_1.WheelTowerResultScoreList;

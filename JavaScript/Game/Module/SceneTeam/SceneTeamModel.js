@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneTeamModel = void 0;
@@ -35,10 +34,8 @@ SceneTeamDefine_1 = require("./SceneTeamDefine");
 SceneTeamItem_1 = require("./SceneTeamItem");
 class SceneTeamModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xpo = void 0;
         this.$po = new Map;
@@ -70,24 +67,20 @@ class SceneTeamModel extends ModelBase_1.ModelBase
         this.SeamlessWaitUpdateTeamTimer = void 0;
         this.Mwa = e =>
         {
-
             this.vwa !== e && (this.vwa = e)
         }
     }
     get ChangingRole()
     {
-
         return !(this.BKl <= 0 || Date.now() - this.BKl > SceneTeamDefine_1.CHANGING_ROLE_TIMEOUT && (this.BKl = 0, 1))
     }
     set ChangingRole(e)
     {
-
         this.Kq1 = e;
         this.BKl = e ? Date.now() : 0
     }
     OnInit()
     {
-
         return this.Qtc = CommonParamById_1.configCommonParamById.GetFloatConfig("change_role_cooldown");
         this.ResetChangeRoleCooldown();
         this.Xpo = Stats_1.Stat.Create("SceneTeamModel.OnChangeRoleStat", "", StatDefine_1.BATTLESTAT_GROUP);
@@ -95,25 +88,21 @@ class SceneTeamModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGlobalFootstepMaterialChange; this.Mwa), !0
     }
     OnLeaveLevel()
     {
-
         return this.FinishSeamlessUpdateTeam();
         this.ResetChangeRoleCooldown(), ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel || this.evo(), !0
     }
     OnChangeMode()
     {
-
         return this.FinishSeamlessUpdateTeam();
         this.ResetChangeRoleCooldown();
         this.evo(), !0
     }
     evo()
     {
-
         this.Zpo = void 0;
         for (const e of this.$po.values()) e.Clear();
         this.$po.clear();
@@ -133,7 +122,6 @@ class SceneTeamModel extends ModelBase_1.ModelBase
     }
     FinishSeamlessUpdateTeam()
     {
-
         this.IsSeamlessUpdateTeam = !1;
         this.SeamlessUpdateTeamStartTime = 0;
         this.IsSeamlessUpdateTeamBlockInput && (this.IsSeamlessUpdateTeamBlockInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag());
@@ -142,14 +130,11 @@ class SceneTeamModel extends ModelBase_1.ModelBase
     }
     SwitchGroup(t, r; i = !1; o = !1)
     {
-
         var a = this.$po.get(t);
         if (a)
         {
-
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "切换编队组", ["PlayerId", t], ["GroupType", r]), r !== a.GetCurrentGroupType())
             {
-
                 this.uMl(t, a, r);
                 let e = o;
                 e || (a = this.CurrentGroupType; e = this.DGl(a, r));
@@ -160,20 +145,17 @@ class SceneTeamModel extends ModelBase_1.ModelBase
     }
     uMl(e, t, r)
     {
-
         t.SwitchGroup(r);
         e === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.CurrentGroupType = r; this.IsPhantomTeam = 2 === r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUpdateTeamGroupType))
     }
     UpdateGroupData(e, t)
     {
-
         let r = this.$po.get(e);
         r || (r = SceneTeamData_1.SceneTeamPlayer.Create(e); this.$po.set(e, r)), r.UpdateGroup(t.GroupType, t.GroupRoleList, t.CurrentRoleId, t.LivingState ?? 1, t.IsFixedLocation ?? !1), r.RefreshEntityEnable();
         t.GroupType === this.$po.get(e)?.GetCurrentGroupType() && this.tvo(!0)
     }
     UpdateGroupDataAndSwitchGroup(e, t)
     {
-
         let r = this.$po.get(e);
         r || (r = SceneTeamData_1.SceneTeamPlayer.Create(e); this.$po.set(e, r));
         var i = t.GroupType;
@@ -183,23 +165,19 @@ class SceneTeamModel extends ModelBase_1.ModelBase
     }
     AddRoleAndSwitchGroup(e, t, r)
     {
-
         var i;
         o = this.$po.get(e);
         o && (i = o.GetGroup(t)) && 2 !== i.GetLivingState() && (i.AddRoleList(r); this.uMl(e, o, t), o.RefreshEntityEnable(); this.tvo(!0))
     }
     UpdateAllPlayerData(t)
     {
-
         var r = [];
         for (const l of this.$po.keys())
         {
-
             let e = !1;
             for (const _ of t)
                 if (_.PlayerId === l)
                 {
-
                     e = !0;
                     break
                 } e || r.push(l)
@@ -210,7 +188,6 @@ class SceneTeamModel extends ModelBase_1.ModelBase
         i = this.CurrentGroupType;
         for (const m of t)
         {
-
             var o = m.PlayerId;
             a = m.CurrentGroupType;
             let t = this.$po.get(o);
@@ -220,13 +197,11 @@ class SceneTeamModel extends ModelBase_1.ModelBase
             this.uMl(o, t, a);
             for (const d of m.Groups)
             {
-
                 let e = d.CurrentRoleId;
                 if (s && d.GroupType === a)
                     for (const c of d.GroupRoleList)
                         if (c.RoleId === n)
                         {
-
                             Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "更新编队组数据时，覆盖服务端当前角色", ["ServerRoleId", e], ["ClientRoleId", n]);
                             e = n;
                             break
@@ -240,19 +215,16 @@ class SceneTeamModel extends ModelBase_1.ModelBase
     }
     DGl(e = 0; t = 0)
     {
-
         return t === e || SceneTeamDefine_1.needInheritTypeSet.has(e) || SceneTeamDefine_1.needInheritTypeSet.has(t)
     }
     UpdateGroupLivingStates(e, t)
     {
-
         var r = this.$po.get(e);
         if (r)
             for (var [i, o] of t) r.GetGroup(i)?.UpdateLivingState(o)
     }
     tvo(a; n = !1)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，开始");
         this._Mm();
         this.RefreshLastTransform();
@@ -267,18 +239,15 @@ class SceneTeamModel extends ModelBase_1.ModelBase
         const l = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         for (const d of ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer() : [l])
         {
-
             var t = this.$po.get(d)?.GetCurrentGroup();
             r = t?.GetRoleList();
             if (r && 0 !== r.length)
             {
-
                 d === l && (h = !t.IsFixedLocation);
                 var i = t.GetGroupType();
                 o = t.GetCurrentRole();
                 for (const c of r)
                 {
-
                     var _, f;
                     m = c.CreatureDataId;
                     m <= 0 || (f = c.RoleId; _ = c === o; f = SceneTeamItem_1.SceneTeamItem.Create(i, d, f, m); this.aPr.push(f); this.Jpo.add(d), e.push(m), f.IsMyRole() ? _ && (s = f) : f.SetRemoteIsControl(_))
@@ -287,44 +256,36 @@ class SceneTeamModel extends ModelBase_1.ModelBase
         }
         this.GetTeamItems(!0).length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，当前玩家无角色实体") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，等待加载开始"); this.Vpo = WaitEntityTask_1.WaitEntityTask.Create("SceneTeamModel.TeamGoBattle", e; e =>
         {
-
             e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，加载角色失败"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，等待加载结束");
             this.RefreshLastTransform();
             this.Bvl(a);
             var e = s?.EntityHandle;
             t = this.YBi?.EntityHandle;
             r = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam, e, t), e?.Entity);
-            if (r?.Valid && r.Active && r.GetComponent(220)?.HasAnyTag([-1384309247, -1388400236]) && (h = !1), s && s.CanControl()) e && e.Id === t?.Id ? this.YBi = s : (0 < s.GetGroupType() && ControllerHolder_1.ControllerHolder.SceneTeamController.SendSwitchRole(s); this.ChangeRole(s.GetCreatureDataId(),
+            if (r?.Valid && r.Active && r.GetComponent(222)?.HasAnyTag([-1384309247, -1388400236]) && (h = !1), s && s.CanControl()) e && e.Id === t?.Id ? this.YBi = s : (0 < s.GetGroupType() && ControllerHolder_1.ControllerHolder.SceneTeamController.SendSwitchRole(s); this.ChangeRole(s.GetCreatureDataId(),
             {
-
                 UseGoBattleSkill: n,
                 AllowRefreshTransform: h
             }));
             else
             {
-
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，当前角色不可上阵");
                 for (const i of this.aPr)
                     if (i.IsMyRole() && i.CanControl())
                     {
-
                         if (s?.IsDead())
                         {
-
                             const o = s.EntityHandle?.Entity;
-                            o && (o.DisableByKey(1, !0); o.GetComponent(103)?.SetTeamTag(2))
+                            o && (o.DisableByKey(1, !0); o.GetComponent(104)?.SetTeamTag(2))
                         }
                         return ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(i.GetCreatureDataId(),
                         {
-
                             FilterSameRole: !1
                         }), void this.pHs()
                     } if (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，未找到存活角色"), s)
                 {
-
                     this.ChangeRole(s.GetCreatureDataId(),
                     {
-
                         ForceChangeRole: !0,
                         AllowRefreshTransform: !0
                     });
@@ -339,13 +300,11 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     Bvl(e)
     {
-
         var t;
-        this.YBi && ((t = this.YBi.EntityHandle?.Entity) && Global_1.Global.BaseCharacter?.IsValid() ? e || (this.GetTeamPlayerData(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.IsRoleOnStageWithoutControl(this.YBi.GetCreatureDataId()) || (t.DisableByKey(1, !0); t.GetComponent(103)?.SetTeamTag(2)); this.YBi = void 0) : this.YBi = void 0)
+        this.YBi && ((t = this.YBi.EntityHandle?.Entity) && Global_1.Global.BaseCharacter?.IsValid() ? e || (this.GetTeamPlayerData(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.IsRoleOnStageWithoutControl(this.YBi.GetCreatureDataId()) || (t.DisableByKey(1, !0); t.GetComponent(104)?.SetTeamTag(2)); this.YBi = void 0) : this.YBi = void 0)
     }
     pHs()
     {
-
         0 < this.SeamlessUpdateTeamStartTime && this.ziC > this.SeamlessUpdateTeamStartTime && this.FinishSeamlessUpdateTeam();
         this.Vpo = void 0;
         this.IsTeamReady = !0;
@@ -355,20 +314,16 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     ivo()
     {
-
         var e = this.CurrentGroupType;
         if (e && !SceneTeamDefine_1.innerGroupType.includes(e))
         {
-
             if (!ModelManager_1.ModelManager.GameModeModel.IsMulti && 1 === e)
             {
-
                 var t = this.zpo ?? [];
                 r = [];
                 for (const a of this.GetTeamItems()) r.push(a.GetConfigId);
                 for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++)
                 {
-
                     var i = t[e];
                     o = r[e];
                     i !== o && (i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotRoleChange, i), o) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotRoleChange, o)
@@ -380,14 +335,11 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     OnAddEntity(e)
     {
-
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti)
         {
-
             e = e.Entity.GetComponent(0);
             if (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player)
             {
-
                 var t, r;
                 i = e.GetCreatureDataId();
                 o = ModelManager_1.ModelManager.CreatureModel;
@@ -396,7 +348,6 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
                     for (const n of this.aPr)
                         if (n.GetCreatureDataId() === i)
                         {
-
                             Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "更新联机场景队伍"), n.UpdateEntityHandle();
                             this.ivo();
                             break
@@ -406,40 +357,33 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     OnRemoveEntity(e)
     {
-
         var t = e.Entity;
         r = t.GetComponent(0).GetCreatureDataId();
         this.bhl.delete(r);
-        e.Id === this.GetCurrentEntity?.Id && (this.LastEntityIsOnGround = t.GetComponent(113).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground, ModelManager_1.ModelManager.GameModeModel.IsMulti || this.RefreshLastTransform(); this._Mm())
+        e.Id === this.GetCurrentEntity?.Id && (this.LastEntityIsOnGround = t.GetComponent(115).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground, ModelManager_1.ModelManager.GameModeModel.IsMulti || this.RefreshLastTransform(); this._Mm())
     }
     _Mm()
     {
-
         this.IsTeamReady = !1;
         this.LoadTeamPromise || (this.LoadTeamPromise = new GameModePromise_1.GameModePromise)
     }
     AddPreloadEntity(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "添加预加载角色实体", ["CreatureDataId", e]);
         this.bhl.add(e)
     }
     GetPreloadEntityData(e)
     {
-
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         for (const o of this.bhl)
         {
-
             var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
             i = r?.Entity;
             if (i?.Valid)
             {
-
                 i = i.GetComponent(0);
                 if (i && i.GetPlayerId() === t)
                 {
-
                     i = i.GetRoleId();
                     if (this.Ghl(i, e)) return [o, r]
                 }
@@ -448,50 +392,41 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     Ghl(e, t)
     {
-
         if (e === t) return !0;
         if (e > RoleDefine_1.ROBOT_DATA_MIN_ID && TrialRoleInfoById_1.configTrialRoleInfoById.GetConfig(e)?.GroupId === t) return !0;
         return !1
     }
     get GetCurrentTeamItem()
     {
-
         return this.YBi
     }
     get GetCurrentEntity()
     {
-
         return this.YBi?.EntityHandle
     }
     get GetPhysMaterial()
     {
-
         return this.vwa
     }
     GetTeamLength()
     {
-
         return this.aPr.length
     }
     GetTeamPlayerSize()
     {
-
         return this.Jpo.size
     }
     GetTeamItem(e, t)
     {
-
         for (const r of this.aPr)
             if (this.ovo(r, e, t)) return r
     }
     ovo(e, t, r)
     {
-
         if (r.OnlyMyRole && !e.IsMyRole()) return !1;
         if (r.IsControl && !e.IsControl()) return !1;
         switch (r.ParamType)
         {
-
             case 0:
                 return e.GetConfigId === t;
             case 1:
@@ -506,28 +441,24 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     GetTeamItems(e = !1)
     {
-
         var t = [];
         for (const r of this.aPr) e && !r.IsMyRole() || t.push(r);
         return t
     }
     GetTeamItemsByPlayer(e)
     {
-
         var t = [];
         for (const r of this.aPr) r.GetPlayerId() === e && t.push(r);
         return t
     }
     GetTeamRoleConfigIdList(e = !1; t = !1)
     {
-
         var r = [];
         for (const i of this.aPr) e && !i.IsMyRole() || r.push(t ? ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i.GetConfigId) : i.GetConfigId);
         return r
     }
     GetTeamEntities(e = !1)
     {
-
         var t;
         r = [];
         for (const i of this.aPr) e && !i.IsMyRole() || (t = i.EntityHandle) && r.push(t);
@@ -535,17 +466,14 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     GetAllGroupEntities(e)
     {
-
         var t = [];
         e = this.$po.get(e);
         if (e)
         {
-
             var r = ModelManager_1.ModelManager.CreatureModel;
             for (const o of e.GetGroupList())
                 for (const a of o.GetRoleList())
                 {
-
                     var i = r.GetEntity(a.CreatureDataId);
                     i?.IsInit && t.push(i)
                 }
@@ -554,7 +482,6 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     GetTeamItemsInRange(e, t)
     {
-
         var r;
         i = [];
         o = t * t;
@@ -563,40 +490,39 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     GetTeamPlayerData(e)
     {
-
         return this.$po.get(e)
+    }
+    HasPhantomRole()
+    {
+        for (const e of this.GetTeamItems(!0))
+            if (2 === ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.GetConfigId)?.RoleType) return !0;
+        return !1
     }
     ChangeRole(e; t = void 0)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "开始切换角色", ["CreatureDataId", e]);
         var r, i, o, a, n;
         s = this.GetTeamItem(e,
         {
-
             ParamType: 3
         });
         s && s.IsMyRole() ? (r = t?.ForceChangeRole ?? !1, s.CanControl(r) ? (r = this.GetCurrentTeamItem?.EntityHandle, (i = s.EntityHandle) ? (o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); this.$po.get(o)?.GetCurrentGroup()?.SetCurrentRole(s.GetCreatureDataId()); this.YBi = s, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBeforeChangeRole, i, r); o = t?.UseGoBattleSkill ?? !1; s = t?.CoolDown ?? 0; a = t?.GoDownWaitSkillEnd ?? !1; n = t?.AllowRefreshTransform ?? !i.Entity?.Active; t = t?.ForceInheritTransform ?? !0; this.Xpo.Start(), RoleTeamComponent_1.RoleTeamComponent.OnChangeRole(r, i, o, s, a, n, t); this.Xpo.Stop(), r && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleGoDown, r.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRole, i, r)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "角色实体无效", ["CreatureDataId", e])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "角色不允许操控", ["CreatureDataId", e])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "队伍实例不存在或非本机角色", ["CreatureDataId", e])
     }
     OtherPlayerChangeRole(e, t)
     {
-
         this.$po.get(e)?.GetCurrentGroup()?.SetCurrentRole(t)
     }
     RefreshLastTransform()
     {
-
         var e = this.GetCurrentEntity;
         e?.Valid ? (e = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(e))?.IsValid() ? (e = e.D_GetTransform(); this.Zpo = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "刷新继承位置信息成功", ["transform", e.ToString()])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "刷新继承位置信息时，当前角色Actor已失效") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "刷新继承位置信息时，当前角色实体已失效")
     }
     SetLastTransform(e)
     {
-
         this.Zpo = e
     }
     GetSpawnTransform()
     {
-
         var r = this.Zpo;
         if (r) return r;
         r = this.GetCurrentEntity;
@@ -604,7 +530,6 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
         r = GlobalData_1.GlobalData.World;
         if (r)
         {
-
             let e = void 0;
             t = void 0;
             var i = UiBlueprintFunctionLibrary_1.UiBlueprintFunctionLibrary.TestSceneLoadBornMode();
@@ -614,32 +539,26 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     GetChangeRoleCooldown()
     {
-
         return this.Wtc
     }
     ResetChangeRoleCooldown()
     {
-
         this.Wtc = this.Qtc
     }
     UpdateChangeRoleCooldown(e)
     {
-
         this.Wtc = e
     }
     RoleDeathEnded(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "开始执行队伍角色死亡逻辑", ["EntityId", e]);
         var e = this.GetTeamItem(e,
         {
-
             ParamType: 1
         });
         t = e?.EntityHandle?.Entity;
         if (t)
         {
-
             var r = e.GetGroupType();
             i = e.GetPlayerId();
             i = this.$po.get(i)?.GetCurrentGroup();
@@ -647,20 +566,16 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
                 if (2 === i.GetLivingState() || e.IsAutoRole()) Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "隐藏死亡角色"), t.DisableByKey(1, !0);
                 else if (t.GetComponent(3)?.IsAutonomousProxy)
             {
-
                 e = this.GetCurrentTeamItem;
                 if (e)
                     if (e.IsDead())
                     {
-
                         for (const a of this.GetTeamItems(!0))
                             if (a.CanControl())
                             {
-
                                 var o = a.GetCreatureDataId();
                                 Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "前台角色死亡进行切人", ["CreatureDataId", o]), ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(o,
                                 {
-
                                     GoBattleInvincible: !0
                                 });
                                 break
@@ -676,43 +591,36 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     IsAllDid()
     {
-
         for (const e of this.aPr)
             if (!e.IsDead()) return !1;
         return !0
     }
     GetCurrentGroupLivingState(e)
     {
-
         e = this.$po.get(e)?.GetCurrentGroup();
         return e ? e.GetLivingState() : 0
     }
     GetGroupLivingState(e, t)
     {
-
         e = this.$po.get(e)?.GetGroup(t);
         return e ? e.GetLivingState() : 0
     }
     InitializeOfflineSceneTeam(e, t, r)
     {
-
         if (1 !== UE.Actor.GetKuroNetMode())
         {
-
             var i = [ControllerHolder_1.ControllerHolder.CreatureController.GenUniqueId(), ControllerHolder_1.ControllerHolder.CreatureController.GenUniqueId(), ControllerHolder_1.ControllerHolder.CreatureController.GenUniqueId()];
             o = 100003;
             a = [0 < e ? e : o, 0 < t ? t : o, 0 < r ? r : o];
             n = this.GetSpawnTransform();
             if (n)
             {
-
                 const f = [];
                 var s = a.length;
                 let t = s;
                 for (let e = 1; e <= s;
                     ++e)
                 {
-
                     var h = i[e - 1];
                     const m = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
                     var l = a[e - 1];
@@ -730,10 +638,8 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
                     _.CreatureDataId = h;
                     _.RoleId = l, f.push(_), ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(d; e =>
                     {
-
-                        e && (t--, (e = d?.Entity) && (e.CheckGetComponent(103)?.SetTeamTag(2), e.DisableByKey(1, !0)); 0 === t) && (this.UpdateGroupData(m,
+                        e && (t--, (e = d?.Entity) && (e.CheckGetComponent(104)?.SetTeamTag(2), e.DisableByKey(1, !0)); 0 === t) && (this.UpdateGroupData(m,
                         {
-
                             GroupType: 1,
                             GroupRoleList: f,
                             CurrentRoleId: f[0].RoleId

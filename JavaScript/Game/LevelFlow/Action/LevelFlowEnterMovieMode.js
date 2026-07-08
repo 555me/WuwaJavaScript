@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowEnterMovieMode = void 0;
@@ -13,24 +12,19 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowEnterMovieMode extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OPt = void 0
     }
     Init(e)
     {
-
         return this.OPt = e, this
     }
     OnExecute()
     {
-
         var e;
         void 0 === this.OPt ? this.FinishExecute(!1) : (e = {
-
             BlendTime: this.OPt.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig("EnterMovieModeTimeThreshold") ?? 1,
             MovieCameraConfig: this.OPt.MovieCameraConfig,
             DelayDuration: this.OPt.EnableFuncConfig?.DelayDuration,
@@ -41,11 +35,9 @@ class LevelFlowEnterMovieMode extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     async j1f(e, o)
     {
-
         const i = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e; e =>
         {
-
             i.SetResult()
         }), o && ("BorderAnimFinished" === o.Type ? await i.Promise : "FixedTime" === o.Type && await TimerSystem_1.GameplayTimerSystem.Wait(o.Duration * TimeUtil_1.TimeUtil.InverseMillisecond));
         this.FinishExecute(!0)

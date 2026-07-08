@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowRemoveCueAction = void 0;
@@ -11,10 +10,8 @@ FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Fol
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowRemoveCueAction extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EntityId = 0;
         this.IsFloater = !1;
@@ -22,26 +19,21 @@ class LevelFlowRemoveCueAction extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     Init(e, o; t = !1)
     {
-
         return this.EntityId = e;
         this.IsFloater = t;
         this.CueIdList = o, this
     }
     OnExecute()
     {
-
         let e = void 0;
         if (e = this.IsFloater ? FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()) : ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.EntityId))
         {
-
             var o = e.Entity;
             if (o)
             {
-
-                var t = o.GetComponent(241);
+                var t = o.GetComponent(243);
                 if (t)
                 {
-
                     for (const i of this.CueIdList) t.RemoveCue(i);
                     this.FinishExecute(!0)
                 }

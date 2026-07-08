@@ -2,7 +2,6 @@
 var SceneItemLevitateMagnetComponent_1;
 __decorate = this && this.__decorate || function (e, t, i, n)
 {
-
     var s;
     o = arguments.length;
     r = o < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemLevitateMagnetComponent = void 0;
@@ -37,10 +35,8 @@ SceneItemMoveComponent_1 = require("./Common/Component/SceneItemMoveComponent");
 COS_45 = Math.cos(45 * Math.PI / 180);
 let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = class SceneItemLevitateMagnetComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Config = void 0;
         this.Hte = void 0;
@@ -58,24 +54,19 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
         this.Nnr = Vector_1.Vector.Create();
         this.GTn = e =>
         {
-
             e.Attacker.Id === Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.Id && LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.Hfn)
         };
         this.Zln = e =>
         {
-
             if (!this.Gce.IsMoving && this.Hte?.IsAutonomousProxy)
             {
-
                 if (ModelManager_1.ModelManager.GameModeModel.IsMulti) switch (this.Hfn)
                 {
-
                     case 2:
                         return;
                     case 0:
                         var t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e.Attacker.Id,
                         {
-
                             ParamType: 1
                         });
                         if (t && !t.IsMyRole()) return;
@@ -91,12 +82,10 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
         };
         this.wJa = (e, t) =>
         {
-
             t && (EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways; this.GTn))
         };
         this.Qfn = () =>
         {
-
             this.xEr = UE.NewObject(UE.TraceBoxElement.StaticClass());
             this.xEr.WorldContextObject = this.Hte.Owner;
             this.xEr.bIsSingle = !0;
@@ -119,7 +108,6 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
     }
     OnInitData(e)
     {
-
         e = e.GetParam(SceneItemLevitateMagnetComponent_1)[0];
         this.Config = e;
         e = this.Entity.GetComponent(0).GetBaseInfo();
@@ -127,13 +115,12 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
-        this.Gce = this.Entity.GetComponent(141);
-        this.Xln = this.Entity.GetComponent(167);
+        return this.Hte = this.Entity.GetComponent(219);
+        this.Gce = this.Entity.GetComponent(143);
+        this.Xln = this.Entity.GetComponent(169);
         this.Xln.RegisterComponent(this);
-        this.Ffn = this.Entity.GetComponent(151);
-        this.Lie = this.Entity.GetComponent(211);
+        this.Ffn = this.Entity.GetComponent(153);
+        this.Lie = this.Entity.GetComponent(213);
         this.Lie.AddTag(-1063846162);
         this.Lie.AddTagAddOrRemoveListener(-709838471; this.wJa);
         this.Lie.ContainsTag(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-709838471)) || (EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways; this.GTn)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Qfn);
@@ -141,17 +128,14 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
     }
     OnEnd()
     {
-
         return this.Lie.RemoveTagAddOrRemoveListener(-709838471; this.wJa), EventSystem_1.EventSystem.HasWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln) && EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways; this.GTn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitAlways; this.GTn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Qfn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Qfn), !0
     }
     OnTick(e)
     {
-
         this.Gce.IsMoving || (this.sxr = this.Disable("[SceneItemHitMoveComp]运动结束关闭Tick"); this.Ffn?.Valid && this.Ffn.OnMove(this.Vfn); this.Xfn(); this.Lie.AddTag(-1063846162))
     }
     Kfn(e)
     {
-
         var t = Vector_1.Vector.Create(e);
         i = Vector_1.Vector.Create(this.Hte.ActorUpProxy);
         n = (i.Normalize(), Vector_1.Vector.Create());
@@ -163,35 +147,29 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
         this.Hte.ActorQuatProxy.RotateVector(Vector_1.Vector.LeftVectorProxy, i);
         n = [
         {
-
             Direction: this.Hte.ActorForwardProxy,
             TagId: 503743627
-},
+        },
         {
-
             Direction: this.Hte.ActorRightProxy,
             TagId: -1945582411
-},
+        },
         {
-
             Direction: e,
             TagId: 1594082526
-},
+        },
         {
-
             Direction: i,
             TagId: 1996023206
-}];
+        }];
         for (const o of n)
         {
-
             const s = MathUtils_1.MathUtils.DotProduct(t, o.Direction);
             if (s > COS_45) return void this.Lie.AddTag(o.TagId)
         }
     }
     Xfn()
     {
-
         this.Lie.RemoveTag(503743627);
         this.Lie.RemoveTag(1594082526);
         this.Lie.RemoveTag(1996023206);
@@ -199,13 +177,11 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
     }
     UpdateBoxTrace(e, t)
     {
-
         var i;
         this.xEr && (i = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.Hte.GetSceneInteractionLevelHandleId()); e = Vector_1.Vector.Create(e.GetBlockLocationByIndex(t)); t = Vector_1.Vector.Create(); this.Hte?.ActorUpProxy.Multiply(this.jfn, t), e?.AdditionEqual(t); t = Rotator_1.Rotator.Create(this.Hte.ActorRotation); this.Hte.SetActorRotation(Rotator_1.Rotator.ZeroRotator), i.D_GetActorBounds(!1, void 0; this.Hme), TraceElementCommon_1.TraceElementCommon.SetBoxHalfSize(this.xEr, (0, puerts_1.$unref)(this.Hme)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.xEr, e), TraceElementCommon_1.TraceElementCommon.SetBoxOrientation(this.xEr, t); this.Hte.SetActorRotation(t.ToUeRotator()); this.Nnr = Vector_1.Vector.Create(this.Wfn.D_K2_GetActorLocation()))
     }
     StartBoxTrace(e)
     {
-
         if (!this.xEr) return !1;
         SceneItemLevitateMagnetComponent_1.TraceDebug && this.xEr.SetDrawDebugTrace(2);
         var t = Vector_1.Vector.Create(this.Nnr);
@@ -219,6 +195,6 @@ let SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = clas
     }
 };
 SceneItemLevitateMagnetComponent.TraceDebug = !1;
-SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(168)], SceneItemLevitateMagnetComponent);
+SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(170)], SceneItemLevitateMagnetComponent);
 exports.SceneItemLevitateMagnetComponent = SceneItemLevitateMagnetComponent;
 //# sourceMappingURL=SceneItemLevitateMagnetComponent.js.map

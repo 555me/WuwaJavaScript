@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionBulletCreateCondition = exports.unionToUnionBulletCreateCondition = exports.UnionBulletCreateCondition = void 0;
@@ -14,10 +13,8 @@ var UnionBulletCreateCondition;
 
 function unionToUnionBulletCreateCondition(n, o)
 {
-
     switch (UnionBulletCreateCondition[n])
     {
-
         case "NONE":
             return;
         case "OnCollisionCondition":
@@ -37,10 +34,8 @@ function unionToUnionBulletCreateCondition(n, o)
 
 function unionListToUnionBulletCreateCondition(n, o, i)
 {
-
     switch (UnionBulletCreateCondition[n])
     {
-
         case "NONE":
             return;
         case "OnCollisionCondition":
@@ -58,7 +53,6 @@ function unionListToUnionBulletCreateCondition(n, o, i)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.OnCollisionCondition = 1] = "OnCollisionCondition";
     n[n.OnHitCondition = 2] = "OnHitCondition";

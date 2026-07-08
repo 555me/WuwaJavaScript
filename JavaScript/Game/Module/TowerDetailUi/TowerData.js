@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerFloorInfo = exports.TOWER_TEAM_MAX_NUMBER = exports.TowerReward = exports.HIGH_COST = exports.redColor = exports.noneColor = exports.lowColor = exports.highColor = exports.RED_COLOR = exports.NONE_COLOR = exports.LOW_COLOR = exports.HIGH_COLOR = exports.OVERLOCK_RISK_DIFFICULTY = exports.VARIATION_RISK_DIFFICULTY = exports.HIGH_RISK_DIFFICULTY = exports.LOW_RISK_DIFFICULTY = void 0;
@@ -22,10 +21,8 @@ exports.redColor = UE.Color.FromHex(exports.RED_COLOR);
 exports.HIGH_COST = 4;
 class TowerReward
 {
-
     constructor(s, t, r)
     {
-
         this.Target = s;
         this.RewardId = t;
         this.Index = r;
@@ -36,10 +33,8 @@ exports.TowerReward = TowerReward;
 exports.TOWER_TEAM_MAX_NUMBER = 3;
 class TowerFloorInfo
 {
-
     constructor(s, t, r, e, o)
     {
-
         this.TowerId = s;
         this.Star = t;
         this.Formation = r;

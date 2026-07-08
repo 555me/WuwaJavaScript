@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GolemHackingCodePanel = void 0;
@@ -22,10 +21,8 @@ SCAN_START = 9;
 RESET_COOLDOWN = 400;
 class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.Proxy = e;
         this.CodeLayout = void 0;
@@ -33,76 +30,64 @@ class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
         this.BarLayout = void 0;
         this.InputLayout = void 0;
         this.BarAnimCount = -1;
-        this.$10 = 0;
+        this.Mtv = 0;
         this.XL1 = () =>
         {
-
             var e = this.Proxy.GetHelpTipsInfo();
             UiManager_1.UiManager.OpenView("GolemHackingGameTipsPopView", e)
         };
         this.vXu = () =>
         {
-
             var e = Time_1.Time.Now;
-            e - this.$10 < RESET_COOLDOWN || (this.$10 = e; this.Proxy.Reset())
+            e - this.Mtv < RESET_COOLDOWN || (this.Mtv = e; this.Proxy.Reset())
         };
-        this.Nup = (e, i) =>
+        this.$cp = (e, i) =>
         {
-
             for (const t of this.CodeLayout.GetLayoutItemList()) t.OnMatrixHover(e, i);
             this.InputLayout.GetLayoutItemByIndex(e)?.EnterInputCode(i)
         };
-        this.Vup = () =>
+        this.Wcp = () =>
         {
-
             for (const e of this.CodeLayout.GetLayoutItemList()) e.OnMatrixUnHover();
             for (const i of this.InputLayout.GetLayoutItemList()) i.ClearInputCode()
         };
-        this.Hup = (e, i) =>
+        this.Kcp = (e, i) =>
         {
-
             this.RefreshEnterPanel(e, i);
             this.RefreshCodePanel(i; 0 === e.length)
         };
-        this.jup = () =>
+        this.Qcp = () =>
         {
-
             this.GetButton(10)?.RootUIComp.SetUIActive(this.Proxy.NeedHelpBtn());
             this.Proxy.InitCodePanelInfo();
             this.GetTexture(1)?.SetAnchorOffsetX(SCAN_START);
             for (const e of this.CodeLayout.GetLayoutItemList()) e.OnMatrixUnHover()
         };
-        this.p5p = () =>
+        this.G$p = () =>
         {
-
             -1 !== this.BarAnimCount && (this.BarAnimCount--; 0 === this.BarAnimCount) && (this.Proxy.OnOneTurnEndAfterAnim(), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1); this.BarAnimCount = -1)
         };
-        this.$up = () =>
+        this.Xcp = () =>
         {
-
             return new GolemHackingCodeKeyListItem_1.GolemHackingCodeKeyListItem(this.Proxy)
         };
-        this.Wup = () =>
+        this.Ycp = () =>
         {
-
             return new GolemHackingCodeIconItem_1.GolemHackingCodeIconItem
         };
-        this.Kup = () =>
+        this.zcp = () =>
         {
-
             var e = new GolemHackingCodeKeyBarItem_1.GolemHackingCodeKeyBarItem;
-            return e.OnAnimEndCallback = this.p5p, e
+            return e.OnAnimEndCallback = this.G$p, e
         };
-        this.Qup = () =>
+        this.Jcp = () =>
         {
-
             var e = new GolemHackingCodeInputItem_1.GolemHackingCodeInputItem;
-            return e.OnBarAnimEnd = this.p5p, e
+            return e.OnBarAnimEnd = this.G$p, e
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIVerticalLayout], [4, UE.UISprite], [5, UE.UIVerticalLayout], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIButtonComponent]];
         this.BtnBindInfo = [[10;
 this.XL1], [11;
@@ -110,36 +95,31 @@ this.vXu]]
     }
     OnStart()
     {
-
         this.InitLayout();
         this.InitGamePlay();
         this.InitInfo()
     }
     InitLayout()
     {
-
-        this.CodeLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0); this.$up);
-        this.IconLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3); this.Wup);
-        this.BarLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5); this.Kup);
-        this.InputLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.Qup)
+        this.CodeLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0); this.Xcp);
+        this.IconLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3); this.Ycp);
+        this.BarLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5); this.zcp);
+        this.InputLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.Jcp)
     }
     InitGamePlay()
     {
-
-        this.Proxy.ResetCodeCallback = this.jup;
-        this.Proxy.HoverMatrixCallback = this.Nup;
-        this.Proxy.UnHoverMatrixCallback = this.Vup;
-        this.Proxy.EnterCodeCallback = this.Hup
+        this.Proxy.ResetCodeCallback = this.Qcp;
+        this.Proxy.HoverMatrixCallback = this.$cp;
+        this.Proxy.UnHoverMatrixCallback = this.Wcp;
+        this.Proxy.EnterCodeCallback = this.Kcp
     }
     InitInfo()
     {
-
         this.GetButton(10)?.RootUIComp.SetUIActive(this.Proxy.NeedHelpBtn());
         this.Proxy.InitCodePanelInfo()
     }
     RefreshEnterPanel(e, i)
     {
-
         var t = this.Proxy.GetMaxLength();
         t = (this.GetText(7)?.SetText(e.length + "/" + t), Math.min(e.length, t - 1));
         t = (this.GetTexture(1)?.SetAnchorOffsetX(SCAN_START + t * SCAN_INTERNAL); this.GetInputDataList(e, i));
@@ -148,7 +128,6 @@ this.vXu]]
     }
     GetInputDataList(i, e)
     {
-
         var t = this.Proxy.GetMaxLength();
         s = [];
         const o = this.Proxy.IsRestart && 0 === i.length;
@@ -158,7 +137,6 @@ this.vXu]]
             if (1 === m.State) n++;
             else if (2 === m.State)
         {
-
             r = !0;
             break
         }
@@ -166,14 +144,11 @@ this.vXu]]
         let a = 0;
         var l = (e, i) =>
         {
-
             (h || r || o) && (e.AnimIndex = i + 1, o ? e.AnimName = "Reset" : h ? (a++; e.AnimName = "Success") : r && (a++; e.AnimName = "Fail"))
         };
         for (let e = 0; e < GolemHackingGameDefine_1.GOLEM_HACKING_INPUT_MAX_LENGTH; e++)
         {
-
             var c = {
-
                 Code: "",
                 State: 3,
                 AnimIndex: 0,
@@ -185,14 +160,12 @@ this.vXu]]
     }
     RefreshCodePanel(e, i)
     {
-
         var t = [];
         s = [];
         let o = 0;
         r = 0;
         for (const n of e)
         {
-
             if (t.push(n.State), 0 !== n.State && o++; 2 === n.State && r++, i)
                 for (let e = 0; e < n.Code.length; e++) n.Code[e].AnimIndex = e + 1;
             s.push(n.Code)
@@ -204,7 +177,6 @@ this.vXu]]
     }
     GetHorizontalPanelByIndex(e)
     {
-
         if (!this.CodeLayout.IsLock) return this.CodeLayout.GetLayoutItemByIndex(e)
     }
 }

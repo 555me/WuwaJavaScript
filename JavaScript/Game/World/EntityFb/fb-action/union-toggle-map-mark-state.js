@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionToggleMapMarkState = exports.unionToUnionToggleMapMarkState = exports.UnionToggleMapMarkState = void 0;
@@ -12,10 +11,8 @@ var UnionToggleMapMarkState;
 
 function unionToUnionToggleMapMarkState(a, e)
 {
-
     switch (UnionToggleMapMarkState[a])
     {
-
         case "NONE":
             return;
         case "DisableMapMark":
@@ -31,10 +28,8 @@ function unionToUnionToggleMapMarkState(a, e)
 
 function unionListToUnionToggleMapMarkState(a, e, r)
 {
-
     switch (UnionToggleMapMarkState[a])
     {
-
         case "NONE":
             return;
         case "DisableMapMark":
@@ -48,7 +43,6 @@ function unionListToUnionToggleMapMarkState(a, e, r)
     }
 }! function (a)
 {
-
     a[a.NONE = 0] = "NONE";
     a[a.DisableMapMark = 1] = "DisableMapMark";
     a[a.HideMapMark = 2] = "HideMapMark";

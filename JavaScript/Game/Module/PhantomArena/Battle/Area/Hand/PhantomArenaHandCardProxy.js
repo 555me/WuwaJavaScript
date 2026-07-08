@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaHandCardProxy = void 0;
@@ -13,10 +12,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 class PhantomArenaHandCardProxy
 {
-
     constructor()
     {
-
         this.wi1 = void 0;
         this.AreaItem = void 0;
         this.Area = void 0;
@@ -27,7 +24,6 @@ class PhantomArenaHandCardProxy
     }
     Init(t, i, e)
     {
-
         this.wi1 = t;
         this.AreaItem = i;
         this.wi1.SetCardProxy(this);
@@ -36,7 +32,6 @@ class PhantomArenaHandCardProxy
     }
     PointerClickCard(t, i)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "点击手牌");
         this.Area.CardClick(t)
     }
@@ -44,93 +39,75 @@ class PhantomArenaHandCardProxy
     {}
     PointerDownCard(t, i)
     {
-
         this.WD_ = this.tEg(t);
         this.WD_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "按下手牌"); this.wi1.RecordLastDragPos(i.pointerPosition))
     }
     tEg(t)
     {
-
         return !this.IsInCardTween && (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.HasBattleCardByCardId(t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "场上存在相同卡牌id时不允许操作"), !1) : this.Area.IsCanDragCard(t))
     }
     PointerBeginDrag(t, i)
     {
-
         this.WD_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "开始拖动手牌"); this.Area.CardBeginDragByHand(this.wi1); this.wi1.PlaySequence("DragUpHandtoTable"); this.QX1())
     }
     PointerDragCard(t, i)
     {
-
         this.WD_ && (i = i.pointerPosition; this.wi1.MoveCard(i); this.Area.CardDraggingByHand(this.wi1))
     }
     PointerEndDrag(t, i)
     {
-
         this.WD_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "结束拖动手牌"); i = i.pointerPosition; this.wi1.RecordLastDragPos(i); this.Area.CardEndDragByHand(this.wi1))
     }
     async Remove()
     {
-
         await this.AreaItem.DestroyAsync()
     }
     async Clear()
     {
-
         await Promise.all([this.wi1.DestroyAsync();
 this.AreaItem.DestroyAsync()])
     }
     async RemoveBySequence()
     {
-
         await this.AreaItem.PlayMoveOutSequence()
     }
     async DissolveByLibrary()
     {
-
         this.wi1.PlayStateSequence("SeleClose");
         this.wi1.SetCardProxy(void 0), await Promise.all([this.wi1.Dissolve();
 this.RemoveBySequence()])
     }
     PlayInHandSequence()
     {
-
         this.Area.FunctionalArea.CheckSettingCardPosition(this.wi1) ? this.wi1.PlayStateSequence("UseStart") : this.wi1.PlayStateSequence("UseClose")
     }
     WX1()
     {
-
         this.Area.FunctionalArea.CheckSettingCardPosition(this.wi1) ? this.wi1.PlayStateSequence("SeleToUse") : this.wi1.PlayStateSequence("SeleClose")
     }
     QX1()
     {
-
         this.Area.FunctionalArea.CheckSettingCardPosition(this.wi1) && this.wi1.PlayStateSequence("UseToSele")
     }
     Y5g()
     {
-
         this.wi1.PlayStateSequence("UseClose")
     }
     CheckCardOutHandArea()
     {
-
         return !!this.Area.FunctionalArea.GetNearlyAreaItemProxyByCard(this.wi1) || !!this.Area.ViewProxy.CardRecycle.CheckCardInRecycleArea(this.wi1)
     }
     async PlayStartTimeLocationTween(t, i)
     {
-
         this.IsInCardTween = !0, await TimerSystem_1.GameplayTimerSystem.Wait(i);
         const e = new CustomPromise_1.CustomPromise;
         i = {
-
             StartCallback: () =>
             {
-
                 this.wi1.SetActive(!0)
             },
             CompleteCallback: () =>
             {
-
                 this.wi1.SetUiParent(this.AreaItem.GetRootItem(), !0);
                 this.IsInCardTween = !1;
                 e.SetResult()
@@ -144,22 +121,17 @@ this.RemoveBySequence()])
     }
     async PlayEndTimeLocationTween(t, i)
     {
-
         await TimerSystem_1.GameplayTimerSystem.Wait(i);
         const e = new CustomPromise_1.CustomPromise;
         i = {
-
             StartCallback: () =>
             {
-
                 this.wi1?.SetUiParent(this.Area.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.wi1.DestroyAsync().finally(() =>
                 {
-
                     e.SetResult()
                 })
             },
@@ -171,22 +143,17 @@ this.RemoveBySequence()])
     }
     async PlayDiscardCardTween(t, i)
     {
-
         await TimerSystem_1.GameplayTimerSystem.Wait(i);
         const e = new CustomPromise_1.CustomPromise;
         i = {
-
             StartCallback: () =>
             {
-
                 this.wi1.SetUiParent(this.Area.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.wi1.DestroyAsync().finally(() =>
                 {
-
                     e.SetResult()
                 })
             },
@@ -198,23 +165,18 @@ this.RemoveBySequence()])
     }
     async PlayHandRecycleCardTween(t)
     {
-
         var i = this.Area.ViewProxy.CardRecycle.GetRootItem();
         await TimerSystem_1.GameplayTimerSystem.Wait(t);
         const e = new CustomPromise_1.CustomPromise;
         t = {
-
             StartCallback: () =>
             {
-
                 this.wi1.SetUiParent(this.Area.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.DissolveByLibrary().finally(() =>
                 {
-
                     e.SetResult()
                 })
             },
@@ -227,18 +189,14 @@ this.RemoveBySequence()])
     }
     async PlayResetPositionTween()
     {
-
         const t = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.wi1.SetUiParent(this.Area.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.wi1.SetUiParent(this.AreaItem.GetRootItem(), !0);
                 this.WX1();
                 t.SetResult()
@@ -252,18 +210,14 @@ this.RemoveBySequence()])
     }
     async PlayHandToFunctionalTopTween(t, i)
     {
-
         const e = new CustomPromise_1.CustomPromise;
         var a = {
-
             StartCallback: () =>
             {
-
                 this.wi1.SetUiParent(this.Area.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 e.SetResult()
             },
             LocationCurveX: this.Area.RecycleCurve,
@@ -274,18 +228,14 @@ this.RemoveBySequence()])
     }
     async CallHandCardToFight(t)
     {
-
         const i = new CustomPromise_1.CustomPromise;
         var e = {
-
             CompleteCallback: () =>
             {
-
                 this.wi1.StopSequence("DragUpHandtoTable");
                 this.wi1.PlayStateSequence("SeleClose");
                 this.wi1.PlaySequenceAsync("PutDownHandtoTable").finally(() =>
                 {
-
                     i.SetResult()
                 })
             },
@@ -299,32 +249,26 @@ this.RemoveBySequence()])
     }
     SetCardSelectedState(t)
     {
-
         t ? (this.XGu = this.AreaItem.GetOriginalItem().GetHierarchyIndex(); this.AreaItem.GetOriginalItem().SetAsLastHierarchy(); this.wi1.SetSelectedState(!0)) : (-1 !== this.XGu && (this.AreaItem.GetOriginalItem().SetHierarchyIndex(this.XGu); this.XGu = -1); this.wi1.SetSelectedState(!1))
     }
     IsNoAllowDiscard()
     {
-
         return this.wi1.Data.IsNoAllowDiscard
     }
     GetCard()
     {
-
         return this.wi1
     }
     async RefreshCardData(t)
     {
-
         await this.wi1.RefreshAsync(t)
     }
     SetHierarchyIndex(t)
     {
-
         this.AreaItem.GetOriginalItem()?.SetHierarchyIndex(t)
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         var i;
         return t && 0 !== t.length && ("HandCard" === (i = t[0]) || "HandArea" === i) ? Info_1.Info.IsInGamepad() ? (i = this.AreaItem.GetGuideUiItem("0")) ? [i, i] : void 0 : this.wi1.GetGuideUiItemAndUiItemForShowEx(t) : void 0
     }

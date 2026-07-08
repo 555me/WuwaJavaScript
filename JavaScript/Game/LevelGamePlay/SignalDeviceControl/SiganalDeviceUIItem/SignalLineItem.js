@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LinkingLineItem = void 0;
@@ -13,10 +12,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class LinkingLineItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(i)
     {
-
         super();
         this.LineType = 3;
         this.SprBg = void 0;
@@ -29,17 +26,14 @@ class LinkingLineItem extends UiPanelBase_1.UiPanelBase
     }
     static Create(i)
     {
-
         return new LinkingLineItem(i)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UISprite]]
     }
     OnStart()
     {
-
         this.SprBg = this.GetSprite(0);
         this.SprLine = this.GetSprite(1);
         this.SprLineHalf = this.GetSprite(2);
@@ -55,7 +49,6 @@ class LinkingLineItem extends UiPanelBase_1.UiPanelBase
     }
     InitIcon(i; e = !1)
     {
-
         var t = 1 === ModelManager_1.ModelManager.SignalDeviceModel.ViewType;
         n = ModelManager_1.ModelManager.SignalDeviceModel.CurrentColor;
         let s = LinkingLineItem.ColorSpotIconMap.get(n);
@@ -76,7 +69,6 @@ class LinkingLineItem extends UiPanelBase_1.UiPanelBase
     }
     RotateLine(i)
     {
-
         var i = ModelManager_1.ModelManager.SignalDeviceModel.RotateMap.get(i);
         e = ModelManager_1.ModelManager.SignalDeviceModel.CacheRotator;
         e.Yaw = i;
@@ -84,7 +76,6 @@ class LinkingLineItem extends UiPanelBase_1.UiPanelBase
     }
     SetLineHalf(i)
     {
-
         this.SprLine.SetUIActive(!1);
         this.SprLineHalf.SetUIActive(!0);
         this.SprRay.SetUIActive(!1);

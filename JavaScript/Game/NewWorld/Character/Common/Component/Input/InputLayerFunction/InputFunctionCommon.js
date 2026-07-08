@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.hasEnoughEnergy = exports.createInputCommandFromDataTable = exports.canCharacterResponseInput = exports.canVehicleResponseInput = exports.canResponseInput = exports.createSkillCommand = void 0;
@@ -17,10 +16,8 @@ tempSkill = new Skill_1.Skill;
 
 function createSkillCommand(e, t)
 {
-
     if (0 !== t)
     {
-
         var r, n, o;
         e = e.GetComponent(44);
         if (e && e.Valid) return r = e.GetSkillInfo(t);
@@ -31,45 +28,37 @@ function createSkillCommand(e, t)
 
 function canResponseInput(e)
 {
-
-    return !!e.GetComponent(50)?.CanResponseInput() && !((e = e.GetComponent(220))?.HasAnyTag([-2044964178, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
+    return !!e.GetComponent(50)?.CanResponseInput() && !((e = e.GetComponent(222))?.HasAnyTag([-2044964178, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
 }
 
 function canVehicleResponseInput(e)
 {
-
-    return !!e.GetComponent(252)?.CanResponseInput() && !e.GetComponent(220)?.HasTag(1646668090)
+    return !!e.GetComponent(254)?.CanResponseInput() && !e.GetComponent(222)?.HasTag(1646668090)
 }
 
 function canCharacterResponseInput()
 {
-
     var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
     return !!e && !!canResponseInput(e)
 }
 
 function createInputCommandFromDataTable(e, t, r)
 {
-
     var n = EntitySystem_1.EntitySystem.Get(e);
     if (n)
     {
-
-        var o = EntitySystem_1.EntitySystem.GetComponent(e, 220);
+        var o = EntitySystem_1.EntitySystem.GetComponent(e, 222);
         i = EntitySystem_1.EntitySystem.GetComponent(e, 44);
         if (o && i)
         {
-
             e = ModelManager_1.ModelManager.InputModel?.GetInputCommandTransformData(t, r);
             if (e)
                 for (const a of e)
                     if (o.HasTag(a.Tag.TagId))
                     {
-
                         let e = !1;
                         if (e = 0 === a.BehaviorConditionGroup.Num() || SkillBehaviorCondition_1.SkillBehaviorCondition.SatisfyGroup(a.BehaviorConditionGroup, a.BehaviorConditionFormula,
                             {
-
                                 Entity: n,
                                 SkillComponent: i,
                                 Skill: tempSkill
@@ -82,8 +71,7 @@ function createInputCommandFromDataTable(e, t, r)
 
 function hasEnoughEnergy(e)
 {
-
-    e = e.GetComponent(185);
+    e = e.GetComponent(187);
     return e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4) >= e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4Max)
 }
 exports.createSkillCommand = createSkillCommand;

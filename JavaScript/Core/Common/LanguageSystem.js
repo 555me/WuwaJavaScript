@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LanguageSystem = exports.languageCultureMap = exports.languageSpeechMapping = exports.LanguageDefine = void 0;
@@ -17,10 +16,8 @@ Info_1 = require("./Info");
 Log_1 = require("./Log");
 class LanguageDefine
 {
-
     constructor(e, a, n)
     {
-
         this.LanguageType = e;
         this.LanguageCode = a;
         this.AudioCode = n
@@ -34,43 +31,35 @@ languageCodeMap = new Map;
 for (const d of languageList) languageTypeMap.set(d.LanguageType, d), languageCodeMap.set(d.LanguageCode, d);
 class LanguageSystem
 {
-
     static get PackageLanguage()
     {
-
         return LanguageSystem.T8 ?? CommonDefine_1.CHS
     }
     static set PackageLanguage(e)
     {
-
         var a = LanguageSystem.T8;
         LanguageSystem.T8 = e, UE.KuroVariableFunctionLibrary.RemoveStringValue("PackageLanguage"), UE.KuroVariableFunctionLibrary.SetStringValue("PackageLanguage", e), UE.LGUIFontData.SetAllFontCurrentCulture(exports.languageCultureMap.get(e)), Info_1.Info.IsPlayInEditor || UE.KismetInternationalizationLibrary.SetCurrentCulture(e, !0), e !== a && (UE.UIText.OnTsLanguageChange(); a = languageCodeMap.get(e), UE.UILangTexture.NotifyLanguageChange(a ? a.LanguageType : 1)), PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && PlatformSdkServer_1.PlatformSdkServer.SetLanguage(e), LauncherLanguageLib_1.LauncherLanguageLib.SetPackageLanguage(e)
     }
     static get PackageAudio()
     {
-
         return LanguageSystem.L8 ?? CommonDefine_1.CHS_AUDIO
     }
     static SetPackageAudio(a, e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "开始设置音频语种，对应【SetCurrentAudioCultureAsync】", ["Code", a]);
         LanguageSystem.L8 = a;
         const n = e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 30, "SetCurrentAudioCultureAsync", ["Success", e], ["Code", a]), (0, puerts_1.releaseManualReleaseDelegate)(n), e && AudioSystem_1.AudioSystem.SetState("language", a)
         };
         UE.AkGameplayStatics.SetCurrentAudioCultureAsync(a, (0, puerts_1.toManualReleaseDelegate)(n))
     }
     static D8(e)
     {
-
         return e.includes(CommonDefine_1.CHINESE_ISO639_1) ? CommonDefine_1.CHS : CommonDefine_1.ENGLISH_ISO639_1
     }
     static FirstTimeSetLanguage(e)
     {
-
         var a = UE.KismetSystemLibrary.GetDefaultLanguage();
         n = UE.NewArray(UE.BuiltinString);
         for (const r of CommonDefine_1.AVAILABLE_LANGUAGES) n.Add(r);
@@ -84,28 +73,29 @@ class LanguageSystem
     }
     static GetAllLanguageDefines()
     {
-
         return languageList
     }
     static GetLanguageDefineByType(e)
     {
-
         return languageTypeMap.get(e)
     }
     static GetLanguageDefineByCode(e)
     {
-
         return languageCodeMap.get(e)
     }
     static GetCultureOrDefault(e)
     {
-
         return e && 0 !== e.length ? e : LanguageSystem.PackageLanguage
     }
     static GetSpeechTypeByLanguageType(e)
     {
-
         return exports.languageSpeechMapping.get(e)
+    }
+    static GetLanguageTypeByAudioCode(e)
+    {
+        for (const a of languageList)
+            if (a.AudioCode === e) return a.LanguageType;
+        return 0
     }
 }(exports.LanguageSystem = LanguageSystem).GmShowLanguageKey = !1;
 LanguageSystem.GmReplaceTextContent = "";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionOpenQteConfig = exports.unionToUnionOpenQteConfig = exports.UnionOpenQteConfig = void 0;
@@ -11,10 +10,8 @@ var UnionOpenQteConfig;
 
 function unionToUnionOpenQteConfig(e, n)
 {
-
     switch (UnionOpenQteConfig[e])
     {
-
         case "NONE":
             return;
         case "OpenLevelQte":
@@ -28,10 +25,8 @@ function unionToUnionOpenQteConfig(e, n)
 
 function unionListToUnionOpenQteConfig(e, n, t)
 {
-
     switch (UnionOpenQteConfig[e])
     {
-
         case "NONE":
             return;
         case "OpenLevelQte":
@@ -43,7 +38,6 @@ function unionListToUnionOpenQteConfig(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.OpenLevelQte = 1] = "OpenLevelQte";
     e[e.OpenPanelQteQte = 2] = "OpenPanelQteQte"

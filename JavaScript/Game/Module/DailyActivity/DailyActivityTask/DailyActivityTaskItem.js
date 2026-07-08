@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DailyActivityTaskItem = exports.DailyActiveTaskData = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class DailyActiveTaskData
 {
-
     constructor()
     {
-
         this.RewardItemList = [];
         this.TaskId = 0;
         this.TaskState = 2;
@@ -33,10 +30,8 @@ class DailyActiveTaskData
 exports.DailyActiveTaskData = DailyActiveTaskData;
 class DailyActivityTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BOe = 0;
         this.Qkt = !1;
@@ -46,23 +41,19 @@ class DailyActivityTaskItem extends GridProxyAbstract_1.GridProxyAbstract
         this.SPe = void 0;
         this.$kt = () =>
         {
-
             this.BOe && this.O8u?.()
         };
         this.Ykt = () =>
         {
-
             this.BOe && (this.Qkt ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Uou) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable"))
         };
         this.jbe = () =>
         {
-
             this.BOe && this.Xkt && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Xkt)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.jbe], [5;
@@ -71,14 +62,12 @@ this.$kt]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy()
     {}
     Refresh(i, t, e)
     {
-
         this.BOe = i.TaskId;
         this.Qkt = i.IsFunctionUnlock, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "DailyTask_ProgressText", i.CurrentProgress.toString(), i.TargetProgress.toString());
         var s = ConfigManager_1.ConfigManager.DailyActivityConfig.GetActivityTaskConfigById(this.BOe);
@@ -87,7 +76,6 @@ this.$kt]]
         h = (2 !== s.UpdateType || (h = ModelManager_1.ModelManager.DailyActivityModel.AreaId) <= 0 || (h = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(h)) && (h = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(h.Title)) && a.push(h), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r, ...a); this.Uou = s.AccessId, i.RewardItemList[0]);
         switch (this.Xkt = h[0].ItemId; this.GetText(8).SetText("+" + h[1].toString()), i.TaskState)
         {
-
             case 2:
                 var o = 0 !== this.Uou;
                 this.GetText(2).SetUIActive(!o);
@@ -117,12 +105,10 @@ this.$kt]]
     }
     SetClickReceiveCb(i)
     {
-
         this.O8u = i
     }
     async PlayRewardAnimAsync()
     {
-
         await this.SPe.PlaySequenceAsync("Get", new CustomPromise_1.CustomPromise)
     }
 }

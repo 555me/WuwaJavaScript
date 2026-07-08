@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PreviewMinoItem = void 0;
@@ -10,27 +9,22 @@ TetrisStyleConfigByName_1 = require("../../../../Core/Define/ConfigQuery/TetrisS
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class PreviewMinoItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsUse = !1
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     OnStart()
     {
-
         this.GetSprite(0)?.SetWidth(this.RootItem.GetWidth());
         this.GetSprite(0)?.SetHeight(this.RootItem.GetHeight())
     }
     async StartShow(e, t, s, i)
     {
-
         this.IsUse = !0;
         t = TetrisStyleConfigByName_1.configTetrisStyleConfigByName.GetConfig(t), t && this.SetSpriteByPath(t.ImagePath; this.GetSprite(0), !1);
         t = this.RootItem.GetWidth();
@@ -41,20 +35,16 @@ class PreviewMinoItem extends UiPanelBase_1.UiPanelBase
     }
     async EndShow()
     {
-
         this.IsUse = !1, await this.HideAsync()
     }
     _ZC(e)
     {
-
         var t = {
-
             X: 0,
             Y: 0
         };
         switch (e)
         {
-
             case 2:
                 t.X = 1.5;
                 t.Y = 1.5;

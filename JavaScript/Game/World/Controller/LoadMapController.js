@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (o, e, a, r)
 {
-
     var l;
     t = arguments.length;
     n = t < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, a) : r;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (o, e, a, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LoadMapController = void 0;
@@ -43,22 +41,18 @@ TaskGraph_1 = require("../Task/TaskGraph");
 VideoResUpdate_1 = require("../../../Launcher/DiffPatch/Update/VideoResUpdate");
 class LoadMapController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return !0
     }
     static OnClear()
     {
-
         return !0
     }
     static OnTick(o)
     {}
     static async OpenLoadingAsync()
     {
-
         var o = GlobalData_1.GlobalData.World.GetWorld();
         e = UE.KuroLevelPlayLibrary.GetWorldInPackage(ModelManager_1.ModelManager.GameModeModel.MapPath);
         a = e?.K2_GetWorldSettings();
@@ -68,44 +62,34 @@ class LoadMapController extends ControllerBase_1.ControllerBase
         if (a.bEnableWorldPartition && !r) throw new Error("LoadMapController加载场景: 不允许直接从非WP到WP, 只能先从WP到非WP然后回*原*WP");
         r ? UE.NavigationSystemV1.DestroyStreamingDungeonNavSystem(o) : UE.NavigationSystemV1.CreateAndUseStreamingDungeonNavSystem(o, e, a.NavigationSystemConfig);
         r = ModelManager_1.ModelManager.GameModeModel;
-        if (r.RenderAssetDone = !1, r.EndDataLayerChange(), !r.BornLocation || !r.BornRotator) throw new Error(`LoadMapController加载场景: 出生点坐标无效 ${
-
-r.BornLocation
-}, ` + r.BornRotator);
+        if (r.RenderAssetDone = !1, r.EndDataLayerChange(), !r.BornLocation || !r.BornRotator) throw new Error(`LoadMapController加载场景: 出生点坐标无效 ${r.BornLocation}, ` + r.BornRotator);
         r.CreatePromise(), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(0, void 0, 1, !0), await ControllerHolder_1.ControllerHolder.GameModeController.OpenLoading()
     }
     static async CheckQuestResource()
     {
-
         VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "加载场景:开始检查视频资源"), ModelManager_1.ModelManager.QuestResourceModel.NeedCheckQuestResource() && await ModelManager_1.ModelManager.QuestResourceModel.CheckQuestResource(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("QuestResource", 70, "加载场景:完成检查视频资源")
     }
     static AK1()
     {
-
         ControllerHolder_1.ControllerHolder.GameModeController.InitStreamingSources(), ModelManager_1.ModelManager.GameModeModel.DisableStreamingSources()
     }
     static PK1(o)
     {
-
         var e = GlobalData_1.GlobalData.World.GetWorld();
         e?.IsValid() && (o ? UE.KuroLevelPlayLibrary.FakeAddAlwaysLoadedActorsToWorld(e) : UE.KuroLevelPlayLibrary.FakeRemoveAlwaysLoadedActorsFromWorld(e))
     }
     static xK1()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BeforeLoadMap), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "PreLoadLevelInstance"), UE.Actor.SetKuroNetMode(1), UiManager_1.UiManager.LockOpen(), Net_1.Net.PauseAllNotifyCallback(), ModelManager_1.ModelManager.GameModeModel.AddLoadMapHandle("LoadMapController.WorldPartitionLoadLevelInstance")
     }
     static UK1()
     {
-
         Net_1.Net.ResumeAllNotifyCallback(), UiManager_1.UiManager.UnLockOpen(), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!1), LguiEventSystemManager_1.LguiEventSystemManager.RefreshCurrentInputModule(), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.OPENLEVEL_END_PROGRESS)
     }
     static async LoadLevelInstanceAsync(l, o, t)
     {
-
         return new Promise((o, e) =>
         {
-
             var a = (0, puerts_1.$ref)(!1);
             MathUtils_1.MathUtils.CommonTempVector.Reset(), MathUtils_1.MathUtils.CommonTempRotator.Reset();
             const r = UE.LevelStreamingDynamic.LoadLevelInstance(GlobalData_1.GlobalData.World, l, MathUtils_1.MathUtils.CommonTempVector.ToUeVectorOld(), MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator(), a);
@@ -114,25 +98,20 @@ r.BornLocation
             r.SetShouldBeLoaded(!0);
             r.SetShouldBeVisible(t), (0, puerts_1.$unref)(a) || (Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 72, "LoadMapController加载场景:加载失败"), e(new Error("LoadMapController加载场景"))), ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.has(ModelManager_1.ModelManager.GameModeModel.LastMapPath) || ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.set(ModelManager_1.ModelManager.GameModeModel.LastMapPath, new Set), ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.get(ModelManager_1.ModelManager.GameModeModel.LastMapPath)?.add(r), t ? r.OnLevelShown.Add(() =>
             {
-
                 o(r), r.OnLevelShown.Clear()
             }) : o(r)
         })
     }
     static async LoadLevelsAsync()
     {
-
         var o = UE.KuroLevelPlayLibrary.GetWorldInPackage(ModelManager_1.ModelManager.GameModeModel.MapPath);
         if (o?.IsValid())
         {
-
             var e = o.K2_GetWorldSettings();
             if (e?.IsValid())
             {
-
                 if (LoadMapController.xK1(); ModelManager_1.ModelManager.GameModeModel.LoadMapControllerEnableWorldPartition = e.bEnableWorldPartition, e.bEnableWorldPartition)
                 {
-
                     LoadMapController.PK1(!0);
                     var a = ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.get(ModelManager_1.ModelManager.GameModeModel.MapPath);
                     if (a)
@@ -140,7 +119,6 @@ r.BornLocation
                 }
                 else
                 {
-
                     LoadMapController.AK1(), LoadMapController.PK1(!1);
                     var r = o.StreamingLevels;
                     l = new Array;
@@ -148,7 +126,6 @@ r.BornLocation
                     for (let o = 0; e = r.Num(); o < e;
                         ++o)
                     {
-
                         var t = r.Get(o);
                         n = t.GetWorldAssetPackageFName();
                         Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:", ["levelName ", n], ["bShouldBeLoaded ", t.bShouldBeLoaded], ["bShouldBeVisible ", t.bShouldBeVisible]), "" !== n.toString() && l.push(LoadMapController.LoadLevelInstanceAsync(n.toString(), t.bShouldBeLoaded, t.bShouldBeVisible))
@@ -161,43 +138,35 @@ r.BornLocation
     }
     static async ApplyMaterialParameterCollectionAsync(o)
     {
-
         var e = ELoadingPhase_1.PRELOAD_END_PROGRESS - ELoadingPhase_1.OPENLEVEL_END_PROGRESS;
         ControllerHolder_1.ControllerHolder.GameModeController.ApplyMaterialParameterCollection(o.BRs), await ModelManager_1.ModelManager.GameModeModel.ApplyMaterialParameterCollectionPromise.Promise, ControllerHolder_1.ControllerHolder.LoadingController.AddProgress(.2 * e, ELoadingPhase_1.PRELOAD_END_PROGRESS)
     }
     static async CommonAndEntityPreloadAsync()
     {
-
         var o = ELoadingPhase_1.PRELOAD_END_PROGRESS - ELoadingPhase_1.OPENLEVEL_END_PROGRESS;
         ControllerHolder_1.ControllerHolder.GameModeController.CheckPreload(() =>
         {
-
             ModelManager_1.ModelManager.GameModeModel.RemoveLoadMapHandle("LoadMapController.WorldPartitionLoadLevelInstance"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AfterLoadMap), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsAfterLoadMap)
         }), await ModelManager_1.ModelManager.GameModeModel.PreloadPromise.Promise, ControllerHolder_1.ControllerHolder.LoadingController.AddProgress(.6 * o, ELoadingPhase_1.PRELOAD_END_PROGRESS)
     }
     static async LoadBattleViewAsync()
     {
-
         var o = ELoadingPhase_1.PRELOAD_END_PROGRESS - ELoadingPhase_1.OPENLEVEL_END_PROGRESS;
         await BattleUiControl_1.BattleUiControl.PreloadBattleViewFromLoading(ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel), ControllerHolder_1.ControllerHolder.LoadingController.AddProgress(.1 * o, ELoadingPhase_1.PRELOAD_END_PROGRESS)
     }
     static async ControllerPreloadAsync()
     {
-
         var o = ELoadingPhase_1.PRELOAD_END_PROGRESS - ELoadingPhase_1.OPENLEVEL_END_PROGRESS;
         e = this.Manager.Preload();
         if (0 !== e.length)
         {
-
             var a = new Array;
             for (const l of e)
             {
-
                 const t = l[0];
                 var r = l[1];
                 r.Promise.then(o =>
                 {
-
                     o || Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 72, "LoadMapController加载场景:执行Controller预加载失败", ["Name", t])
                 }), a.push(r.Promise)
             }
@@ -206,43 +175,35 @@ r.BornLocation
     }
     static async AfterJoinSceneAsync()
     {
-
         await ModelManager_1.ModelManager.GameModeModel.AfterJoinSceneNotifyPromise.Promise
     }
     static async LoadSubLevelsAsync(o)
     {
-
         ControllerHolder_1.ControllerHolder.GameModeController.LoadDataLayers(o), ControllerHolder_1.ControllerHolder.GameModeController.UpdateStreamingQualityLevel(), await ControllerHolder_1.ControllerHolder.SubLevelController.CheckLoadSubLevels(o), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.SETDATALAYER_AND_LOADSUBLEVEL_END_PROGRESS)
     }
     static async VoxelStreamingAsync()
     {
-
         ModelManager_1.ModelManager.GameModeModel.LoadMapControllerEnableWorldPartition && (ControllerHolder_1.ControllerHolder.GameModeController.InitStreamingSources(), ControllerHolder_1.ControllerHolder.ResourceManagerController.InitBlockDownloadState(), ControllerHolder_1.ControllerHolder.WorldController.ManuallyClearStreamingPool(), ControllerHolder_1.ControllerHolder.GameModeController.AddOrRemoveRenderAssetsQueryViewInfo(ModelManager_1.ModelManager.GameModeModel.BornLocation, ResourceSystem_1.WAIT_RENDER_ASSET_DURATION), await ControllerHolder_1.ControllerHolder.GameModeController.CheckVoxelStreamingCompleted(ELoadingPhase_1.CHECK_VOXEL_STREAMING_END_PROGRESS - ELoadingPhase_1.SETDATALAYER_AND_LOADSUBLEVEL_END_PROGRESS, ELoadingPhase_1.CHECK_VOXEL_STREAMING_END_PROGRESS), ControllerHolder_1.ControllerHolder.WorldController.ForceGarbageCollection(!1)), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.CHECK_VOXEL_STREAMING_END_PROGRESS)
     }
     static async StreamingAsync()
     {
-
         ModelManager_1.ModelManager.GameModeModel.LoadMapControllerEnableWorldPartition && (await ControllerHolder_1.ControllerHolder.GameModeController.CheckStreamingCompleted(ELoadingPhase_1.CHECK_STREAMING_END_PROGRESS - ELoadingPhase_1.CHECK_VOXEL_STREAMING_END_PROGRESS, ELoadingPhase_1.CHECK_STREAMING_END_PROGRESS), ControllerHolder_1.ControllerHolder.WorldController.ForceGarbageCollection(!1), ControllerHolder_1.ControllerHolder.WorldController.ManuallyResetStreamingPool(), Info_1.Info.IsPlayInEditor && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "kepm.wp.RecordActivateGridActor"), ModelManager_1.ModelManager.GameModeModel.StopIndependentStreaming()), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.CHECK_STREAMING_END_PROGRESS)
     }
     static async CreateEntityAsync()
     {
-
         ControllerHolder_1.ControllerHolder.CameraController.ReturnLockOnCameraMode(), ControllerHolder_1.ControllerHolder.CreatureController.CreateEntityFromPending(Protocol_1.Aki.Protocol.Nks.Proto_SceneInit), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:加载编队(开始)"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:加载编队(完成)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:等待场景战斗实体加载(开始)"), await ModelManager_1.ModelManager.BulletModel.WaitSceneBulletOwnerInit()?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:等待场景战斗实体加载(完成)"), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.CREATE_ENTITY_END_PROGRESS)
     }
     static async RenderAssetStreamingAsync()
     {
-
         let o = !0;
         (o = Info_1.Info.IsPlayInEditor ? UE.KuroEditorUtilityLibrary.GetGConfigEditorSettings("/Script/KuroEditorUtility.KuroEditorUtilitySetting", "WaitHLODResInLoading") : o) ? await ControllerHolder_1.ControllerHolder.GameModeController.CheckRenderAssetsStreamingCompleted(ModelManager_1.ModelManager.GameModeModel.BornLocation, "LoadMapController加载场景"): Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 41, "LoadMapController加载场景:编辑器跳过等待Streaming阶段,加速进入场景。你可以在UGS勾选发布模式来恢复等待。", ["bWaitStreamingCompleted", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FixBornLocation), ControllerHolder_1.ControllerHolder.GameModeController.FixBornLocation(), ControllerHolder_1.ControllerHolder.RoleTriggerController.UpdateTransform(), ModelManager_1.ModelManager.GameModeModel.LoadMapControllerEnableWorldPartition && ModelManager_1.ModelManager.GameModeModel.AttachStreamingSourcesToActor(ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTriggerOrUndefined())
     }
     static async WorldDoneAsync(o)
     {
-
-        ModelManager_1.ModelManager.GameModeModel.WorldDone = !0, ModelManager_1.ModelManager.CreatureModel.SetIsLoadingScene(!1), ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(!0, !0, !0, !0), LevelEventLockInputState_1.LevelEventLockInputState.Unlock(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), GlobalData_1.GlobalData.BpEventManager.WorldDoneNotify.Broadcast(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldDone), ControllerHolder_1.ControllerHolder.RoleAudioController.SetUpdateAudioDynamicTrace(!0), ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 || o || await BattleUiControl_1.BattleUiControl.OpenBattleViewFromLoading(), o || (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ResetArmLengthAndRotation(Rotator_1.Rotator.ZeroRotator), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ResetInitialCameraRotation()), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.WORLD_DONE_END_PROGRESS)
+        ModelManager_1.ModelManager.GameModeModel.WorldDone = !0, ModelManager_1.ModelManager.CreatureModel.SetIsLoadingScene(!1), ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(!0, !0, !0, !0), LevelEventLockInputState_1.LevelEventLockInputState.Unlock(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), GlobalData_1.GlobalData.BpEventManager.WorldDoneNotify.Broadcast(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldDone), ControllerHolder_1.ControllerHolder.RoleAudioController.SetUpdateAudioDynamicTrace(!0), ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 || o || await BattleUiControl_1.BattleUiControl.OpenBattleViewFromLoading(), o || (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(Rotator_1.Rotator.ZeroRotator), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ResetInitialCameraRotation()), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.WORLD_DONE_END_PROGRESS)
     }
     static async LoadEndAsync(o)
     {
-
         LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("PreLoadLevelInstance"), ControllerHolder_1.ControllerHolder.WorldController.ForceGarbageCollection(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:关闭Loading界面(开始)"), await ControllerHolder_1.ControllerHolder.LoadingController.GameModeCloseLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:关闭Loading界面(完成)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:通知服务端加载完成（开始）"), await ControllerHolder_1.ControllerHolder.CreatureController.SceneLoadingFinishRequest(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:通知服务端加载完成（完成）");
         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !0;
         ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldDoneAndCloseLoading), ModelManager_1.ModelManager.GameModeModel.ResetPromise();
@@ -250,77 +211,59 @@ r.BornLocation
     }
     static async Load(e)
     {
-
         try
         {
-
             var o = new Map([[LoadMapController.OpenLoadingAsync.name,
             {
-
                 Run: LoadMapController.OpenLoadingAsync.bind(LoadMapController)
-}], [LoadMapController.CheckQuestResource.name,
+            }], [LoadMapController.CheckQuestResource.name,
             {
-
                 Run: LoadMapController.CheckQuestResource.bind(LoadMapController)
-}], [LoadMapController.LoadLevelsAsync.name,
+            }], [LoadMapController.LoadLevelsAsync.name,
             {
-
                 Run: LoadMapController.LoadLevelsAsync.bind(LoadMapController)
-}], [LoadMapController.ApplyMaterialParameterCollectionAsync.name,
+            }], [LoadMapController.ApplyMaterialParameterCollectionAsync.name,
             {
-
                 Run: LoadMapController.ApplyMaterialParameterCollectionAsync.bind(LoadMapController, e)
-}], [LoadMapController.CommonAndEntityPreloadAsync.name,
+            }], [LoadMapController.CommonAndEntityPreloadAsync.name,
             {
-
                 Run: LoadMapController.CommonAndEntityPreloadAsync.bind(LoadMapController)
-}], [LoadMapController.LoadBattleViewAsync.name,
+            }], [LoadMapController.LoadBattleViewAsync.name,
             {
-
                 Run: LoadMapController.LoadBattleViewAsync.bind(LoadMapController)
-}], [LoadMapController.ControllerPreloadAsync.name,
+            }], [LoadMapController.ControllerPreloadAsync.name,
             {
-
                 Run: LoadMapController.ControllerPreloadAsync.bind(LoadMapController)
-}], [LoadMapController.AfterJoinSceneAsync.name,
+            }], [LoadMapController.AfterJoinSceneAsync.name,
             {
-
                 Run: LoadMapController.AfterJoinSceneAsync.bind(LoadMapController)
-}], [LoadMapController.LoadSubLevelsAsync.name,
+            }], [LoadMapController.LoadSubLevelsAsync.name,
             {
-
                 Run: LoadMapController.LoadSubLevelsAsync.bind(LoadMapController, e)
-}], [LoadMapController.VoxelStreamingAsync.name,
+            }], [LoadMapController.VoxelStreamingAsync.name,
             {
-
                 Run: LoadMapController.VoxelStreamingAsync.bind(LoadMapController)
-}], [LoadMapController.StreamingAsync.name,
+            }], [LoadMapController.StreamingAsync.name,
             {
-
                 Run: LoadMapController.StreamingAsync.bind(LoadMapController)
-}], [LoadMapController.CreateEntityAsync.name,
+            }], [LoadMapController.CreateEntityAsync.name,
             {
-
                 Run: LoadMapController.CreateEntityAsync.bind(LoadMapController)
-}], [LoadMapController.RenderAssetStreamingAsync.name,
+            }], [LoadMapController.RenderAssetStreamingAsync.name,
             {
-
                 Run: LoadMapController.RenderAssetStreamingAsync.bind(LoadMapController)
-}], [LoadMapController.WorldDoneAsync.name,
+            }], [LoadMapController.WorldDoneAsync.name,
             {
-
                 Run: LoadMapController.WorldDoneAsync.bind(LoadMapController, !1)
-}], [LoadMapController.LoadEndAsync.name,
+            }], [LoadMapController.LoadEndAsync.name,
             {
-
                 Run: LoadMapController.LoadEndAsync.bind(LoadMapController, e.BKn)
-}]]);
+            }]]);
             a = [[LoadMapController.OpenLoadingAsync.name, LoadMapController.LoadLevelsAsync.name], [LoadMapController.LoadLevelsAsync.name, LoadMapController.AfterJoinSceneAsync.name], [LoadMapController.LoadLevelsAsync.name, LoadMapController.LoadSubLevelsAsync.name], [LoadMapController.AfterJoinSceneAsync.name, LoadMapController.ApplyMaterialParameterCollectionAsync.name], [LoadMapController.AfterJoinSceneAsync.name, LoadMapController.CommonAndEntityPreloadAsync.name], [LoadMapController.AfterJoinSceneAsync.name, LoadMapController.LoadBattleViewAsync.name], [LoadMapController.AfterJoinSceneAsync.name, LoadMapController.ControllerPreloadAsync.name], [LoadMapController.LoadSubLevelsAsync.name, LoadMapController.VoxelStreamingAsync.name], [LoadMapController.VoxelStreamingAsync.name, LoadMapController.StreamingAsync.name], [LoadMapController.ControllerPreloadAsync.name, LoadMapController.CreateEntityAsync.name], [LoadMapController.CommonAndEntityPreloadAsync.name, LoadMapController.CreateEntityAsync.name], [LoadMapController.CreateEntityAsync.name, LoadMapController.RenderAssetStreamingAsync.name], [LoadMapController.RenderAssetStreamingAsync.name, LoadMapController.WorldDoneAsync.name], [LoadMapController.WorldDoneAsync.name, LoadMapController.LoadEndAsync.name]];
             await new TaskGraph_1.TaskGraph(o, a).Run()
         }
         catch (o)
         {
-
             o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("GameMode", 72, "TaskGraph执行异常", o, ["error", o.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 72, "TaskGraph执行异常", ["error", o]), await ControllerHolder_1.ControllerHolder.GameModeController.Load(e)
         }
     }

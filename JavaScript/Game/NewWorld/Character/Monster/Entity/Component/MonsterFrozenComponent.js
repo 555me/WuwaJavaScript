@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var r;
     s = arguments.length;
     i = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MonsterFrozenComponent = void 0;
@@ -23,10 +21,8 @@ FROZEN_CUE_ID = 1003;
 CANCEL_FROZEN_CUE_ID = 100302;
 let MonsterFrozenComponent = class MonsterFrozenComponent extends BaseFrozenComponent_1.BaseFrozenComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FrozenHandle = void 0;
         this.FrozenCueHandle = GameplayCueController_1.INVALID_CUE_HANDLE;
@@ -34,25 +30,20 @@ let MonsterFrozenComponent = class MonsterFrozenComponent extends BaseFrozenComp
     }
     IsFrozen()
     {
-
         return this.IsFrozenInternal
     }
     SetFrozen(e)
     {
-
         if (this.IsFrozenInternal !== e)
         {
-
             this.IsFrozenInternal = e;
-            var t = this.Entity.GetComponent(135);
+            var t = this.Entity.GetComponent(137);
             const n = this.Entity.GetComponent(23);
-            var o = this.Entity.GetComponent(220)?.TagContainer;
+            var o = this.Entity.GetComponent(222)?.TagContainer;
             e ? (this.FrozenHandle = this.FrozenHandle ?? t?.SetTimeScale(1 / 0, 0, void 0, 1 / 0, 6); this.FrozenCueHandle === GameplayCueController_1.INVALID_CUE_HANDLE && (this.FrozenCueHandle = n.AddCue(FROZEN_CUE_ID)), o && (o.AddExactTag(6, -752177221), o.AddExactTag(6, 1447214865))) : (void 0 !== this.FrozenHandle && (t?.RemoveTimeScale(this.FrozenHandle); this.FrozenHandle = void 0), n.RemoveCueByHandle(this.FrozenCueHandle); this.FrozenCueHandle = n.AddCue(CANCEL_FROZEN_CUE_ID,
             {
-
                 EndCallback: () =>
                 {
-
                     n.RemoveCueByHandle(this.FrozenCueHandle);
                     this.FrozenCueHandle = GameplayCueController_1.INVALID_CUE_HANDLE
                 }
@@ -60,6 +51,6 @@ let MonsterFrozenComponent = class MonsterFrozenComponent extends BaseFrozenComp
         }
     }
 };
-MonsterFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(198)], MonsterFrozenComponent);
+MonsterFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(200)], MonsterFrozenComponent);
 exports.MonsterFrozenComponent = MonsterFrozenComponent;
 //# sourceMappingURL=MonsterFrozenComponent.js.map

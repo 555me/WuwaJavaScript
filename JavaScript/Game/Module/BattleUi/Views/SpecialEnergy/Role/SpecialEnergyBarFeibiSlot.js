@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarFeibiSlot = void 0;
@@ -13,19 +12,15 @@ CHANGE_EFFECT_OFFSET_X = 184.5;
 CHANGE_EFFECT_WIDTH = 369;
 class SpecialEnergyBarFeibiSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
 {
-
     constructor()
     {
-
         super(...arguments);
         this.rdt = [0, 0]
     }
     OnStart()
     {
-
         if (this.Config?.EffectColor)
         {
-
             var e = UE.Color.FromHex(this.Config.EffectColor);
             t = new UE.LinearColor(e);
             for (const E of this.SlotItemList) E.SetBarColor(e);
@@ -35,12 +30,10 @@ class SpecialEnergyBarFeibiSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarS
     }
     RefreshBarPercent(t = !1)
     {
-
         var E = this.PercentMachine.GetCurPercent();
         e = this.GetKeyEnable();
         for (let e = 0; e < this.SlotItemList.length; e++)
         {
-
             var r = this.SlotItemList[e];
             s = Math.floor((2 * E - e) * TOTAL_POINT_NUM) / TOTAL_POINT_NUM;
             s = Math.max(s, 0);

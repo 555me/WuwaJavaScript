@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UpWeaponGachaPoolItem = void 0;
@@ -13,10 +12,8 @@ GachaPoolItem_1 = require("./GachaPoolItem");
 WeaponDescribeComponent_1 = require("./WeaponDescribeComponent");
 class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mWt = void 0;
         this.dWt = new Map;
@@ -27,61 +24,49 @@ class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
     }
     get Rjt()
     {
-
         return this.pjt
     }
     Ujt()
     {
-
         this.pjt = !0
     }
     Jft()
     {
-
         var e;
         this.pjt = !1, 0 !== this.gWt.Size && (e = this.gWt.Pop()) && this.fWt(e)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         this.mWt = new WeaponDescribeComponent_1.WeaponDescribeComponent, await this.mWt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
     OnPlayStartSeq()
     {
-
         this.CWt && this.UFd(this.CWt)
     }
     OnAfterHide()
     {
-
         this.ydm()
     }
     Refresh()
     {
-
         var e;
         this.GachaViewInfo && (e = this.GachaViewInfo.ShowIdList[0]; this.fWt(e))
     }
     fWt(e)
     {
-
         this.Rjt ? this.gWt.Push(e) : (this.Ujt(); this.pWt(e).finally(() =>
         {
-
             this.Jft()
         }))
     }
     async pWt(t)
     {
-
         if (!this.IsDestroyOrDestroying)
         {
-
             this.mWt.Update(t);
             this.SetTextureByPath(this.GachaViewInfo.TextTexture; this.GetTexture(2));
             var t = this.GetItem(0);
@@ -89,19 +74,16 @@ class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
             h = this.dWt.get(s);
             if (!h || h !== this.CWt)
             {
-
                 this.ydm();
                 let e = h;
                 if (!e)
                 {
-
                     h = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(s, t);
                     e = h.GetComponentByClass(UE.UIItem.StaticClass());
                     let i = this.aGc.get(e);
                     i || (i = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.aGc.set(e, i));
                     e.GetOwner().OnSequencePlayEvent.Bind((e, t) =>
                     {
-
                         i && i.IsValid() && "Start" === e && "PlayLoop" === t && i.PlayLevelSequenceByName("Loop")
                     });
                     this.dWt.set(s, e)
@@ -114,18 +96,15 @@ class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
     }
     UFd(e)
     {
-
         e = this.aGc.get(e);
         e && (e.StopSequenceByKey("Loop"), e.PlayOrReplaySequenceByName("Start"))
     }
     hGc(e)
     {
-
         e && (e = this.aGc.get(e)) && e.StopCurrentSequence()
     }
     ydm()
     {
-
         this.CWt && (this.CWt.SetUIActive(!1); this.hGc(this.CWt); this.CWt = void 0)
     }
 }

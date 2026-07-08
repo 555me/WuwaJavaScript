@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerSettleWinView = void 0;
@@ -11,20 +10,16 @@ LoginDefine_1 = require("../../../Login/Data/LoginDefine");
 GuessJokerSettleViewBase_1 = require("./GuessJokerSettleViewBase");
 class GuessJokerSettleWinView extends GuessJokerSettleViewBase_1.GuessJokerSettleViewBase
 {
-
     GetWinnerName()
     {
-
         return ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetPlayerNameByType(0)
     }
     GetNpcPokerState()
     {
-
         return 10
     }
     GetEmojiTexturePath()
     {
-
         var e;
         r = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId();
         r = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(r);
@@ -32,7 +27,6 @@ class GuessJokerSettleWinView extends GuessJokerSettleViewBase_1.GuessJokerSettl
     }
     GetDescText()
     {
-
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId();
         e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(e);
         if (void 0 === e) return "";
@@ -46,7 +40,6 @@ class GuessJokerSettleWinView extends GuessJokerSettleViewBase_1.GuessJokerSettl
     }
     GetViewName()
     {
-
         return "GuessJokerSettleWinView"
     }
 }

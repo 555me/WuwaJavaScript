@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryLimitTaskView = void 0;
@@ -18,10 +17,8 @@ HonamiStoryController_1 = require("../HonamiStoryController");
 HonamiStoryDefine_1 = require("../HonamiStoryDefine");
 class HonamiStoryLimitTaskView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.lqe = void 0;
@@ -29,50 +26,41 @@ class HonamiStoryLimitTaskView extends UiViewBase_1.UiViewBase
         this.T8e = void 0;
         this.VOe = () =>
         {
-
             var i = new HonamiStoryLimitTaskItem_1.HonamiStoryLimitTaskItem;
             return i.OnClickToGet = this.qim, i
         };
         this.qim = i =>
         {
-
             var e = this.CNe.GetFinishedLimitTaskIds();
             HonamiStoryController_1.HonamiStoryController.SendHonamiStoryLimitTaskRewardRequest(e, () =>
             {
-
                 this.Oim();
                 this.dx_()
             })
         };
         this.mx_ = () =>
         {
-
             var i = this.CNe.GetFinishedScoreRewardIds();
             HonamiStoryController_1.HonamiStoryController.SendHonamiStoryScoreRewardRequest(i, () =>
             {
-
                 this.dx_()
             })
         };
         this.pcr = () =>
         {
-
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HonamiStoryDefine_1.HONAMI_HELP_MAIN)
         };
         this.Jvt = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CNe = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.hfl = new HonamiStoryLimitTaskProItem_1.HonamiStoryLimitTaskProItem;
@@ -88,31 +76,25 @@ this.Fim()]);
     }
     Oim()
     {
-
         new UiAsyncTask_1.UiAsyncTask("RefreshProgress", async () =>
         {
-
             await this.Gim()
         }).Run()
     }
     async Gim()
     {
-
         var i = this.CNe.GetLimitTaskDataList();
         await this.T8e.RefreshByDataAsync(i, !0)
     }
     dx_()
     {
-
         new UiAsyncTask_1.UiAsyncTask("RefreshProgress", async () =>
         {
-
             await this.Fim()
         }).Run()
     }
     async Fim()
     {
-
         var i = this.CNe.GetScoreRewardDataList();
         e = this.CNe.GetCurrentScore();
         await this.hfl.RefreshAsync(e, i)

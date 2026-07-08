@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeeklyRoguePhantomRewardItem = void 0;
@@ -14,10 +13,8 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class WeeklyRoguePhantomRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.SilentAreaId = 0;
@@ -28,12 +25,10 @@ class WeeklyRoguePhantomRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         this.mDf = () => new WeeklyRogueRewardFetterItem;
         this.Jmi = () =>
         {
-
             this.Oei(!1, !0)
         };
         this.Yai = t =>
         {
-
             t = 1 === t;
             this.GetButton(2).RootUIComp.SetUIActive(t);
             this.OnToggleStateChangeFunction && this.OnToggleStateChangeFunction(this.GetExtendToggle(3); this.GetButton(2); this.SilentAreaId, t)
@@ -41,14 +36,12 @@ class WeeklyRoguePhantomRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIExtendToggle], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.Jmi]]
     }
     OnStart()
     {
-
         this.InventoryGiftItem = new InventoryGiftCellItem_1.InventoryGiftCellItem;
         this.InventoryGiftItem.Initialize(this.GetItem(0).GetOwner());
         this.GetExtendToggle(3).OnStateChange.Add(this.Yai);
@@ -56,7 +49,6 @@ this.Jmi]]
     }
     Refresh(t, e, i)
     {
-
         this.Data = t;
         var s;
         r = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetBlackFlowerConfig(t.AreaAwardId);
@@ -64,12 +56,10 @@ this.Jmi]]
     }
     OnSelected(t)
     {
-
         this.IsSelectOnCb && this.Data && this.Oei(this.IsSelectOnCb(this.SilentAreaId))
     }
     Oei(t; e = !1)
     {
-
         this.GetExtendToggle(3).SetToggleState(t ? 1 : 0, e);
         this.GetButton(2).RootUIComp.SetUIActive(t)
     }
@@ -77,20 +67,16 @@ this.Jmi]]
 exports.WeeklyRoguePhantomRewardItem = WeeklyRoguePhantomRewardItem;
 class WeeklyRogueRewardFetterItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture]]
     }
     OnStart()
     {
-
         this.GetSprite(0)?.SetUIActive(!1)
     }
     Refresh(t, e, i)
     {
-
         var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(t);
         t && (t = t.FetterElementPath; this.SetTextureByPath(t; this.GetTexture(1)))
     }

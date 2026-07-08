@@ -1,10 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
-exports.RESETSPEED = exports.SPEEDUP = exports.ENTITY_TIMESCALE_PAUSE_THRESHOLD = exports.ENTITY_TIMESCALE_ENABLE_THRESHOLD = exports.RTPC_DOLBY_ATMOS = exports.RPTC_SKIP_PROGRESS = exports.RPTC_COVER_LEVEL_CLOSING = exports.RPTC_COVER_LEVEL_OPENING = exports.RTPC_COVER_LEVEL_DELTA = exports.RTPC_COVER_ALPHA = exports.RTPC_COVER_LEVEL = exports.RTPCGLOBALWET = exports.RTPCSNOWINTENSITY = exports.RTPCRAININTENSITY = exports.RTPCWINDINTENSITY = exports.RTPCTEXTREPLY = exports.RTPCSPEEDUP = exports.PLOT_NOT_VIDEO = exports.PLOT_VIDEO = exports.PLOT_VIDEO_GROUP = exports.STATEBACKGROUND = exports.STATEINCUTSCENE = exports.STATENORMAL = void 0;
+exports.RESETSPEED = exports.SPEEDUP = exports.ENTITY_TIMESCALE_PAUSE_THRESHOLD = exports.ENTITY_TIMESCALE_ENABLE_THRESHOLD = exports.RTPC_SPLINE_DRAG_SPEED_RATIO = exports.RTPC_SPLINE_DRAG_PROGRESS = exports.RTPC_DOLBY_ATMOS = exports.RPTC_SKIP_PROGRESS = exports.RPTC_COVER_LEVEL_CLOSING = exports.RPTC_COVER_LEVEL_OPENING = exports.RTPC_COVER_LEVEL_DELTA = exports.RTPC_COVER_ALPHA = exports.RTPC_COVER_LEVEL = exports.RTPCGLOBALWET = exports.RTPCSNOWINTENSITY = exports.RTPCRAININTENSITY = exports.RTPCWINDINTENSITY = exports.RTPCTEXTREPLY = exports.RTPCSPEEDUP = exports.PLOT_NOT_VIDEO = exports.PLOT_VIDEO = exports.PLOT_VIDEO_GROUP = exports.STATEBACKGROUND = exports.STATEINCUTSCENE = exports.STATENORMAL = void 0;
 exports.STATENORMAL = "normal";
 exports.STATEINCUTSCENE = "incutscene";
 exports.STATEBACKGROUND = "background";
@@ -24,6 +23,8 @@ exports.RPTC_COVER_LEVEL_OPENING = "ui_cover_level_opening";
 exports.RPTC_COVER_LEVEL_CLOSING = "ui_cover_level_closing";
 exports.RPTC_SKIP_PROGRESS = "ui_plot_skip_progress";
 exports.RTPC_DOLBY_ATMOS = "dolby_atmos";
+exports.RTPC_SPLINE_DRAG_PROGRESS = "level_spline_drag_progress";
+exports.RTPC_SPLINE_DRAG_SPEED_RATIO = "level_spline_drag_speed_ratio";
 exports.ENTITY_TIMESCALE_ENABLE_THRESHOLD = .8;
 exports.ENTITY_TIMESCALE_PAUSE_THRESHOLD = .0625;
 exports.SPEEDUP = 15;

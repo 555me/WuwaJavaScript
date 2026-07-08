@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerRecordScoreInfoPanel = void 0;
@@ -11,15 +10,12 @@ UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class WheelTowerRecordScoreInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText]]
     }
     Refresh()
     {
-
         var e = ModelManager_1.ModelManager.WheelTowerModel;
         r = e.SelectedRound;
         s = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode;

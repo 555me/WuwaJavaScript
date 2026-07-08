@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonMultipleConsumeFunction = exports.CommonMultipleConsumeComponent = void 0;
@@ -17,10 +16,8 @@ CommonConditionFilterComponent_1 = require("./CommonConditionFilterComponent");
 ConsumeItem_1 = require("./ConsumeItem");
 class CommonMultipleConsumeComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, i; e = !0; s = void 0)
     {
-
         super();
         this.ConsumeFunction = i;
         this.NeedConditionFilter = e;
@@ -37,24 +34,20 @@ class CommonMultipleConsumeComponent extends UiPanelBase_1.UiPanelBase
         this.eLt = void 0;
         this.tLt = () =>
         {
-
             this.ConsumeFunction.AutoFunction && this.ConsumeFunction.AutoFunction(this.QualityId)
         };
         this.iLt = () =>
         {
-
             this.CommonConditionFilterComponent.UpdateComponent(this.QualityId)
         };
         this.oLt = (t, i) =>
         {
-
             this.QualityId = t;
             this.GetText(10).ShowTextNew(i);
             this.eLt && this.eLt(t)
         };
         this.sGe = () =>
         {
-
             var t = new ConsumeItem_1.ConsumeItem(void 0; this.BelongView);
             return t.SetButtonFunction(this.ConsumeFunction.MaterialItemFunction), t
         };
@@ -63,7 +56,6 @@ class CommonMultipleConsumeComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIText], [4, UE.UILoopScrollViewComponent], [5, UE.UIButtonComponent], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIButtonComponent], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.tLt], [9;
@@ -71,7 +63,6 @@ this.iLt]]
     }
     OnStart()
     {
-
         this.StrengthItem = new ButtonItem_1.ButtonItem(this.GetItem(7));
         this.StrengthItem.SetFunction(this.ConsumeFunction.StrengthFunction);
         var t = this.GetLoopScrollViewComponent(4);
@@ -83,19 +74,16 @@ this.iLt]]
     }
     RefreshConditionFilter(t, i)
     {
-
         this.QualityId = t;
         this.GetText(10).ShowTextNew(i)
     }
     OnBeforeDestroy()
     {
-
         this.StrengthItem && (this.StrengthItem.Destroy(); this.StrengthItem = void 0);
         this.CommonConditionFilterComponent && (this.CommonConditionFilterComponent.Destroy(); this.CommonConditionFilterComponent = void 0)
     }
     UpdateComponent(t, i, e)
     {
-
         this.SetMaxState(!1);
         this.ConsumeList = e;
         this.LoopScrollView.ReloadProxyData(this.Xqe; this.MaxCount), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "WeaponMaterialLengthText", e.length; this.MaxCount);
@@ -106,85 +94,69 @@ this.iLt]]
     }
     SetMaxState(t)
     {
-
         this.GetItem(12).SetUIActive(!t);
         this.zTt && this.GetItem(13).SetUIActive(!t);
         this.SetStrengthItemEnable(!t), t ? this.SetStrengthItemText("LevelUpMax") : this.SetStrengthItemText(this.ZTt)
     }
     SetStrengthItemText(t)
     {
-
         this.StrengthItem.SetLocalText(t)
     }
     SetStrengthTextCode(t)
     {
-
         this.ZTt = t
     }
     SetStrengthItemEnable(t)
     {
-
         this.StrengthItem.SetEnableClick(t)
     }
     GetConsumeListSize()
     {
-
         return this.ConsumeList.length
     }
     GetEnoughMoney()
     {
-
         return this.EnoughMoney
     }
     SetIsNeedShowMaterial(t)
     {
-
         this.zTt = t
     }
     ShowMaterialItem(t)
     {
-
         this.GetItem(13).SetUIActive(t)
     }
     ShowConditionViewItem(t)
     {
-
         this.GetItem(11).SetUIActive(t)
     }
     SetIsNeedShowTitleLayout(t)
     {
-
         this.GetItem(14).SetUIActive(t)
     }
     SetMaxCount(t)
     {
-
         this.MaxCount = t
     }
     SetConsumeTexture(t)
     {
-
         this.SetItemIcon(this.GetTexture(0), t);
         this.SetItemIcon(this.GetTexture(2), t)
     }
     GetSelfLoopScroll()
     {
-
         return this.LoopScrollView
     }
     SetConditionFilterFunction(t)
     {
-
         this.eLt = t
     }
 }
 exports.CommonMultipleConsumeComponent = CommonMultipleConsumeComponent;
 class CommonMultipleConsumeFunction
 {
-
     constructor()
     {
-
         this.AutoFunction = void 0;
         this.DeleteSelectFunction = void 0;
         this.MaterialItemFunction = void 0;

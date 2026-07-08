@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchGameplayDropItem = void 0;
@@ -13,10 +12,8 @@ DropCatchGameplayDropItemView_1 = require("../Views/DropCatchGameplayDropItemVie
 DropCatchGameplayHelper_1 = require("./DropCatchGameplayHelper");
 class DropCatchGameplayDropItem
 {
-
     constructor()
     {
-
         this.NUe = 0;
         this.ETt = 0;
         this.ZWg = 0;
@@ -24,7 +21,6 @@ class DropCatchGameplayDropItem
         this.WU = Vector2D_1.Vector2D.Create();
         this.eKg = Vector2D_1.Vector2D.Create();
         this.tKg = {
-
             Left: 0,
             Right: 0,
             Top: 0,
@@ -39,7 +35,6 @@ class DropCatchGameplayDropItem
     }
     async OnInit(t)
     {
-
         this.nx = t.Context;
         this.NUe = t.InstanceId;
         this.ETt = t.ItemId;
@@ -49,55 +44,45 @@ this.ETt])
     }
     async SHe()
     {
-
         this.Yzt = new DropCatchGameplayDropItemView_1.DropCatchGameplayDropItemView, await this.Yzt.CreateByResourceIdAsync("UiItem_GoldCatchPnlDropItem")
     }
     OnTick(t)
     {
-
         this.rKg(t);
         this.oKg()
     }
     rKg(t)
     {
-
         t = this.WU.Y - this.Ist * t;
         this.nKg(t) || (this.sKg(); this.WU.Y = t; this.Yzt?.GetRootItem().SetAnchorOffset(this.WU.ToUeVector2D(!0)))
     }
     oKg()
     {
-
         DropCatchGameplayHelper_1.DropCatchGameplayHelper.CalculateBounds(this.WU; this.eKg; this.tKg)
     }
     nKg(t)
     {
-
         return t + this.eKg.Y / 2 < this.nx.GetGameplayArea().MinY && (this.nx.GetGameplayDropItemMgr().RecycleDropItem(this.NUe), !0)
     }
     sKg()
     {
-
         var t = this.nx.GetGameplayRoleMgr().GetRole();
         t ? this.tKg.Bottom <= t.GetBowlBounds().Top ? this.nx.GetGameplayCollisionMgr().AddCheckCollisionDropItemInstanceId(this.NUe) : this.tKg.Top < t.GetBowlBounds().Bottom && this.nx.GetGameplayCollisionMgr().RemoveCheckCollisionDropItemInstanceId(this.NUe) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "Role is null")
     }
     GetItemBounds()
     {
-
         return this.tKg
     }
     GetInstanceId()
     {
-
         return this.NUe
     }
     GetItemId()
     {
-
         return this.ETt
     }
     OnCollision(t)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "道具与角色碰撞", ["ItemId";
 this.ETt], ["InstanceId";
 this.NUe], ["RoleId";
@@ -109,25 +94,20 @@ t.GetRoleId()]);
     }
     OnAddScore()
     {
-
         0 !== this.AAe && this.nx.GetProxy().AddScore(this.AAe)
     }
     OnAddEnergy()
     {
-
         this.nx.GetGameplayRoleMgr().GetRole()?.AddEnergy(this.iKg, !0)
     }
     aKg()
     {
-
         this.nx.GetGameplayCommandMgr().ExecuteDropItemEffectCommand(this.ETt)
     }
     OnPerformance()
     {
-
         switch (2 === this.BEC && this.nx.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayAdd(); this.nx.GetProxy().GetGameplayView()?.CreateDropItemFxView(this.BEC; this.WU); this.sIC)
         {
-
             case 3:
                 AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_debuff");
                 break;
@@ -139,12 +119,10 @@ t.GetRoleId()]);
     }
     OnRecycle()
     {
-
         this.Yzt?.Hide()
     }
     Destroy()
     {
-
         this.Yzt?.Destroy();
         this.Yzt = void 0
     }

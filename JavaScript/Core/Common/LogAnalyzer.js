@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LogAnalyzer = void 0;
@@ -31,16 +30,12 @@ SIMPLIFY_REPORT_MESSAGE_MAX_LENGTH = 100;
 REPLACE_BRANCH_WORD = "branch_";
 class LogRecord extends Json_1.JsonObjBase
 {
-
     constructor(e, o, r, a, L, n, g, A, l, t, _)
     {
-
         if (super(); this.P4V = e; this.Br = o; this.PlayerId = r; this.Id = a; this.Level = L; this.Module = n; this.Category = g; this.Author = A; this.Msg = l; this.Stack = _; this.Sp = SHIPPING; this.Ed = IS_WITH_EDITOR; this.Context = {}, t)
         {
-
             let e = 0;
             for (const y in t) this.Context[e++] = {
-
                 Key: y,
                 Value: t[y]
             }
@@ -49,10 +44,8 @@ class LogRecord extends Json_1.JsonObjBase
 }
 class LogReportRecord extends Json_1.JsonObjBase
 {
-
     constructor(e, o, r, a, L)
     {
-
         super();
         this.PlayerId = e;
         this.Num = o;
@@ -65,47 +58,38 @@ class LogReportRecord extends Json_1.JsonObjBase
 }
 class LogAnalyzer
 {
-
     static SetPlayerId(e)
     {
-
         LogAnalyzer.j8 = e
     }
     static SetP4Version(e)
     {
-
         LogAnalyzer.W8 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 3, "P4Version信息", ["P4Version", LogAnalyzer.W8])
     }
     static GetP4Version(e)
     {
-
         return LogAnalyzer.W8
     }
     static SetBranch(e)
     {
-
         let o = e;
         o?.startsWith(REPLACE_BRANCH_WORD) && (o = o.substring(REPLACE_BRANCH_WORD.length)), LogAnalyzer.$i = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 3, "Branch信息", ["Branch", LogAnalyzer.$i])
     }
     static GetBranch()
     {
-
         return LogAnalyzer.$i
     }
     static Initialize(e, o)
     {
-
         LogAnalyzer.SetBranch(o), e && (LogAnalyzer.K8(), LogAnalyzer.Q8(); o = UE.KuroLogAnalyzerLibrary.Initialize(2..valueOf(), (0, puerts_1.toManualReleaseDelegate)(LogAnalyzer.X8)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Log", 3, "LogAnalyzer.Initialize", ["结果", o], ["Branch", LogAnalyzer.$i])
     }
     static Clear()
     {
-
         var e = UE.KuroLogAnalyzerLibrary.Clear();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 3, "LogAnalyzer.Clear", ["结果", e])
     }
     static K8()
     {
-
         Log_1.Log.Delegate = LogAnalyzer.t6;
         var o = Object.keys(Log_1.levelName).length;
         for (let e = LogAnalyzer.Y8.length = 0; e < o;
@@ -117,7 +101,6 @@ class LogAnalyzer
         let p = 0;
         LogAnalyzer.z8 = TimerSystem_1.GameplayTimerSystem.Forever(e =>
         {
-
             LogAnalyzer.Z8.Start(), p += 1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Log", 1, "日志级别统计", ["num", p], ["detail", LogAnalyzer.Y8]);
             var o = {};
             for (let e = 0; e < LogAnalyzer.Y8.length;
@@ -127,7 +110,6 @@ class LogAnalyzer
             for (const S of LogAnalyzer.t9) S[1] > STATISTICS_THRESHOLD && r.push(S);
             if (LogAnalyzer.t9.clear(), 0 < r.length)
             {
-
                 r.sort((e, o) => o[1] - e[1]);
                 r.length = Math.min(r.length, STATISTICS_MODULE_TOP_NUM), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Log", 1, "模块输出统计", ["num", p], ["detail", r]);
                 var a = {};
@@ -138,7 +120,6 @@ class LogAnalyzer
             for (const R of LogAnalyzer.i9) R[1] > STATISTICS_THRESHOLD && L.push(R);
             if (LogAnalyzer.i9.clear(), 0 < L.length)
             {
-
                 L.sort((e, o) => o[1] - e[1]);
                 L.length = Math.min(L.length, STATISTICS_ENGINE_CATEGORY_TOP_NUM), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Log", 1, "Category输出统计", ["num", p], ["detail", L]);
                 var n = {};
@@ -149,7 +130,6 @@ class LogAnalyzer
             for (let e = 0; e < LogAnalyzer.J8.length;
                 ++e)
             {
-
                 var A = LogAnalyzer.J8[e];
                 A > STATISTICS_THRESHOLD && g.push([LogDefine_1.logAuthorInfo[e][0], A])
             }
@@ -157,7 +137,6 @@ class LogAnalyzer
                 ++e) LogAnalyzer.J8[e] = 0;
             if (0 < g.length)
             {
-
                 g.sort((e, o) => o[1] - e[1]);
                 g.length = Math.min(g.length, STATISTICS_AUTHOR_TOP_NUM), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Log", 1, "作者输出统计", ["num", p], ["detail", g]);
                 var l = {};
@@ -169,23 +148,19 @@ class LogAnalyzer
             y = new Array;
             for (const c of LogAnalyzer.o9)
             {
-
                 var z = c[1];
                 t < z ? _.push(c) : z > STATISTICS_THRESHOLD && y.push(c)
             }
             if (LogAnalyzer.o9.clear(), 0 < _.length && Log_1.Log.CheckError() && Log_1.Log.Error("Log", 1, "日志输出过多", ["num", p], ["detail", _]), 0 < y.length)
             {
-
                 y.sort((e, o) => o[1] - e[1]);
                 y.length = Math.min(y.length, STATISTICS_MESSAGE_TOP_NUM), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Log", 1, "日志输出统计", ["num", p], ["detail", y]);
                 var i = {};
                 for (let e = 0; e < y.length;
                     ++e)
                 {
-
                     var T = y[e];
                     i[e] = {
-
                         Msg: T[0],
                         Count: T[1]
                     }
@@ -197,19 +172,15 @@ class LogAnalyzer
     }
     static Q8()
     {
-
         LogAnalyzer.r9 && (LogAnalyzer.r9.Remove(); LogAnalyzer.r9 = void 0);
         let a = 0;
         LogAnalyzer.r9 = TimerSystem_1.GameplayTimerSystem.Forever(e =>
         {
-
             if (LogAnalyzer.n9.Start(), a += 1, (LogAnalyzer.Zm = 0) !== LogAnalyzer.s9.size)
             {
-
                 var o = {};
                 let e = 0;
                 for (const r of LogAnalyzer.s9) o[e++] = {
-
                     Msg: r[0],
                     Count: r[1]
                 };
@@ -220,13 +191,11 @@ class LogAnalyzer
     }
     static A5(r, a, L, n, g, A, l, t, _, y)
     {
-
         LogAnalyzer.a9.Start(), LogAnalyzer.Y8[L] += 1;
         var o = LogAnalyzer.t9.get(n) ?? 0;
         if (LogAnalyzer.t9.set(n, o + 1), LogAnalyzer.J8[g] += 1, r ? (o = LogAnalyzer.o9.get(l) ?? 0, LogAnalyzer.o9.set(l, o + 1)) : (o = LogAnalyzer.o9.get(A) ?? 0, LogAnalyzer.o9.set(A, o + 1); o = LogAnalyzer.i9.get(y) ?? 0, LogAnalyzer.i9.set(y, o + 1)), LogAnalyzer.a9.Stop(), !(L > REPORT_LEVEL))
             if (LogAnalyzer.Zm < REPORT_NUM)
             {
-
                 LogAnalyzer.Zm += 1;
                 let e = l;
                 o = t;
@@ -234,7 +203,6 @@ class LogAnalyzer
             }
         else if (LogAnalyzer.s9.size < SIMPLIFY_REPORT_NUM)
         {
-
             let e = void 0;
             e = r ? l.length > SIMPLIFY_REPORT_MESSAGE_MAX_LENGTH ? l.substring(0, SIMPLIFY_REPORT_MESSAGE_MAX_LENGTH) : l : A;
             o = LogAnalyzer.s9.get(e) ?? 0;
@@ -243,7 +211,6 @@ class LogAnalyzer
     }
     static e9(e, o)
     {
-
         LogAnalyzer.h9.Start();
         o = Json_1.Json.Stringify(o);
         return o ? (cpp_1.FThinkingAnalyticsForPuerts.Track(e, o), cpp_1.FKuroAnalyticsForPuerts.Track(e, o), LogAnalyzer.h9.Stop(), !0) : (LogAnalyzer.h9.Stop(), !1)
@@ -266,16 +233,13 @@ LogAnalyzer.a9 = Stats_1.Stat.Create("LogAnalyzer.Count");
 LogAnalyzer.h9 = Stats_1.Stat.Create("LogAnalyzer.Track");
 LogAnalyzer.t6 = (e, o, r, a, L, n, g) =>
 {
-
     _a.A5(!0, e, o, r, a, void 0, L, n, g)
 };
 LogAnalyzer.X8 = (e, o, r, a) =>
 {
-
     let L = 2;
     switch (o)
     {
-
         case 1:
         case 2:
             L = 0;

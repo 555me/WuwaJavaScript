@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.StarLevelComponent = void 0;
@@ -9,18 +8,14 @@ const CookLevelView_1 = require("../../Cook/View/CookLevelView");
 GenericLayoutNew_1 = require("../../Util/Layout/GenericLayoutNew");
 class StarLevelComponent
 {
-
     constructor(e)
     {
-
         this.kGt = (e, o, t) =>
         {
-
             var r = new CookLevelView_1.StarItem;
             return r.CreateThenShowByActor(o.GetOwner());
             r.SetState(e),
             {
-
                 Key: t,
                 Value: r
             }
@@ -29,14 +24,12 @@ class StarLevelComponent
     }
     ShowLevel(o, e)
     {
-
         var t = new Array(e);
         for (let e = 0; e < o; e++) t[e] = !0;
         this.$be.RebuildLayoutByDataNew(t)
     }
     Clear()
     {
-
         this.$be.ClearChildren()
     }
 }

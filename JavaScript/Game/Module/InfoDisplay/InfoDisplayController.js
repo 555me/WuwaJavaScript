@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InfoDisplayController = exports.INFO_DISPLAY_ITEM_TYPE = void 0;
@@ -20,10 +19,8 @@ UiManager_1 = require("../../Ui/UiManager");
 exports.INFO_DISPLAY_ITEM_TYPE = 12;
 class InfoDisplayController extends ControllerBase_1.ControllerBase
 {
-
     static OpenInfoDisplay(e, o, r; n = !1, i)
     {
-
         if (UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeOneView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeTwoView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeThreeView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeFourNewView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeFiveView")) return !1;
         var a = CommonParamById_1.configCommonParamById.GetIntConfig("infodisplay_use_item_cd");
         if (0 !== InfoDisplayController.njt && Time_1.Time.Now - InfoDisplayController.njt <= 1e3 * a) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd"), !1;
@@ -35,48 +32,39 @@ class InfoDisplayController extends ControllerBase_1.ControllerBase
     }
     static OpenInfoDisplayImgView()
     {
-
         UiManager_1.UiManager.OpenView("InfoDisplayImgView")
     }
     static OpenInfoDisplayAttachmentBigImgView()
     {
-
         UiManager_1.UiManager.OpenView("InfoDisplayAttachmentBigImgView")
     }
     static OnInit()
     {
-
         return this.OnAddEvents(), !0
     }
     static OnClear()
     {
-
         return this.OnRemoveEvents(), !0
     }
     static OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse; this.OnItemUse)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse; this.OnItemUse)
     }
     static RequestReadDisplayInfo(e)
     {
-
         var o = new Protocol_1.Aki.Protocol.bos;
         o.T9n = e, Net_1.Net.Call(18925, o; e =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 27, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23410)
         })
     }
 }(exports.InfoDisplayController = InfoDisplayController).njt = 0;
 InfoDisplayController.OnItemUse = (e, o) =>
 {
-
     var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
     0 < e.Parameters.size && void 0 !== (e = e.Parameters.get(exports.INFO_DISPLAY_ITEM_TYPE)) && 0 !== e && InfoDisplayController.OpenInfoDisplay(e)
 };

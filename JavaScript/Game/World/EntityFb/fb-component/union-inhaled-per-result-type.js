@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionInhaledPerResultType = exports.unionToUnionInhaledPerResultType = exports.UnionInhaledPerResultType = void 0;
@@ -11,10 +10,8 @@ var UnionInhaledPerResultType;
 
 function unionToUnionInhaledPerResultType(e, n)
 {
-
     switch (UnionInhaledPerResultType[e])
     {
-
         case "NONE":
             return;
         case "InhaledChangeSelfState":
@@ -28,10 +25,8 @@ function unionToUnionInhaledPerResultType(e, n)
 
 function unionListToUnionInhaledPerResultType(e, n, t)
 {
-
     switch (UnionInhaledPerResultType[e])
     {
-
         case "NONE":
             return;
         case "InhaledChangeSelfState":
@@ -43,7 +38,6 @@ function unionListToUnionInhaledPerResultType(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.InhaledChangeSelfState = 1] = "InhaledChangeSelfState";
     e[e.InhaledDestroySelf = 2] = "InhaledDestroySelf"

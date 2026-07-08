@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MANUFACTURE_MATERIAL_ITEM_ADD_BUTTON_PATH = exports.MANUFACTURE_MATERIAL_ITEM_CONTENT_PATH = void 0;

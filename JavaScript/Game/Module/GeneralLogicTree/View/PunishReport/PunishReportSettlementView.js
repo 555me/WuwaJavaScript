@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PunishReportSettlementView = void 0;
@@ -17,10 +16,8 @@ PunishReportSettlementConditionItem_1 = require("./PunishReportSettlementConditi
 PunishReportSettlementSuccessItem_1 = require("./PunishReportSettlementSuccessItem");
 class PunishReportSettlementView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cfl = new PunishReportSettlementSuccessItem_1.PunishReportSettlementSuccessItem;
         this.TGl = [];
@@ -28,33 +25,27 @@ class PunishReportSettlementView extends UiViewBase_1.UiViewBase
         this.LGl = 0;
         this.UGl = () =>
         {
-
             for (const e of this.TGl) e.PlaySequence().finally(this.yct)
         };
         this.yct = () =>
         {
-
             this.LGl++;
             this.LGl >= this.TGl.length && TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 UiManager_1.UiManager.CloseView(this.Info.Name)
             }, 2e3)
         };
         this.e8l = e =>
         {
-
             "Start01" === e && this.UGl()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.OpenParam;
         i = e.States;
         t = (await this.Lfl(), ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id);
@@ -65,7 +56,6 @@ class PunishReportSettlementView extends UiViewBase_1.UiViewBase
         n?.SetUIActive(!1);
         for (let t = 0; t < r.ConditionTxtIds.length; t++)
         {
-
             var a = r.ConditionTxtIds[t];
             o = r.States[t];
             l = new PunishReportSettlementConditionItem_1.PunishReportSettlementConditionItem;
@@ -79,21 +69,17 @@ class PunishReportSettlementView extends UiViewBase_1.UiViewBase
     }
     async Lfl()
     {
-
         await this.cfl.CreateByResourceIdAsync("UiView_Challenge_Success_Prefab"; this.RootItem), await this.cfl.HideAsync()
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.BindSequenceCloseEvent(this.e8l)
     }
     OnAfterShow()
     {
-
         this.cfl.ShowTip(), TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.GetItem(0)?.SetUIActive(!0);
             this.SPe?.PlayLevelSequenceByName("Start01")
         }, 1e3)

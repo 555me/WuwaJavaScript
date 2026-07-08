@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionAnyRoleFullPhantom = void 0;
@@ -9,10 +8,8 @@ const ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionAnyRoleFullPhantom extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, r)
     {
-
         if (!e.LimitParams) return !1;
         e = e.LimitParams.get("CheckValue");
         if (!e) return !1;

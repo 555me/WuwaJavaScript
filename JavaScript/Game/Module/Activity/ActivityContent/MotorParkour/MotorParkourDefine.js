@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MOTORPARKOUR_WORLD_TO_UI_ROTATION_REVISE_ANGLE = exports.SPLINE_DISTANCE_INTERVAL = exports.worldToMotorParkourUiUnit = void 0;

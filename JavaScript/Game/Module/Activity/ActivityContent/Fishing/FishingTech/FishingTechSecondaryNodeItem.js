@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingTechSecondaryNodeItem = void 0;
@@ -14,56 +13,46 @@ RedDotController_1 = require("../../../../../RedDot/RedDotController");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 class FishingTechSecondaryNodeItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PRr = void 0;
         this.OnClickToggleBack = void 0;
         this.kqe = () =>
         {
-
             this.OnClickToggleBack?.(this.PRr; this.GetExtendToggle(0))
         };
         this.J9_ = () =>
         {
-
             this.GetExtendToggle(0).SetToggleState(1, !1);
             this.OnClickToggleBack?.(this.PRr; this.GetExtendToggle(0))
         };
         this.th_ = e =>
         {
-
             this.PRr?.ConfigId !== e && this.PRr?.PreNode !== e || (this.RefreshNode(this.PRr), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingTechNodeRedDotRefresh; this.PRr?.ConfigId))
         }
     }
     get CurrentNode()
     {
-
         return this.PRr
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFishingTechNodeRefresh; this.th_);
         this.GetExtendToggle(0)?.OnUndeterminedClicked.Add(this.J9_)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFishingTechNodeRefresh; this.th_), RedDotController_1.RedDotController.UnBindGivenUi("FishingNormalTechNode"; this.GetItem(7); this.PRr.ConfigId)
     }
     RefreshNode(e)
     {
-
         this.PRr = e;
         e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(this.PRr.ConfigId);
         this.SetTextureByPath(e.Icon; this.GetTexture(1));
@@ -75,12 +64,10 @@ this.kqe]]
     }
     SelectNode()
     {
-
         ModelManager_1.ModelManager.FishingModel.GetFishingTechUnlock(this.PRr.ConfigId) ? this.GetExtendToggle(0).SetToggleState(1, !0) : this.OnClickToggleBack?.(this.PRr; this.GetExtendToggle(0))
     }
     ch_()
     {
-
         var e = ModelManager_1.ModelManager.FishingModel.GetTechNodeCurrentLevel(this.PRr.ConfigId);
         t = ModelManager_1.ModelManager.FishingModel.GetTechNodeMaxLevel(this.PRr.ConfigId);
         this.GetText(5).SetText("Lv " + e + "/" + t);

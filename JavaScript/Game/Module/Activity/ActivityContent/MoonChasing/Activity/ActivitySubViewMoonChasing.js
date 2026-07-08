@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewMoonChasing = void 0;
@@ -23,10 +22,8 @@ ActivityQuestTipsItem_1 = require("../../UniversalComponents/Functional/Activity
 ActivityTitleTypeA_1 = require("../../UniversalComponents/Title/ActivityTitleTypeA");
 class ActivitySubViewMoonChasing extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.LNe = void 0;
@@ -38,42 +35,34 @@ class ActivitySubViewMoonChasing extends ActivitySubViewBase_1.ActivitySubViewBa
         this.s6e = void 0;
         this.wNe = i =>
         {
-
             i === this.ActivityBaseData.Id && this.BNe()
         };
         this.sta = () =>
         {
-
             UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetPreStageQuestId())
         };
         this.tDa = () =>
         {
-
             var i;
             this.ActivityBaseData.PermanentTargetOn && (i = 0 === this.ActivityBaseData.ActivityFlowState, ControllerHolder_1.ControllerHolder.MoonChasingController.OpenRewardView(i))
         };
         this.iDa = () =>
         {
-
             ControllerHolder_1.ControllerHolder.MoonChasingController.OpenHandbookView()
         };
         this.OpenRewardPopUp = () =>
         {
-
             var i;
             this.ActivityBaseData.LimitTimeRewardOn && (i = this.ActivityBaseData.GetAllRewardData()) && UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", i)
         };
         this.ONe = () =>
         {
-
             var i;
             if (1 !== this.ActivityBaseData.ActivityFlowState) return this.ActivityBaseData.GetPreGuideQuestFinishState() ? (i = {
-
                 MarkId: ConfigManager_1.ConfigManager.ActivityMoonChasingConfig.GetActivityMoonChasingConfig(this.ActivityBaseData.Id).FocusMarkId,
                 MarkType: 6
             }, void ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, i)) : this.ActivityBaseData.IsPreStageQuestFinished() ? void UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId()) : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(190)).FunctionMap.set(2, () =>
             {
-
                 UiManager_1.UiManager.OpenView("QuestView"; this.ActivityBaseData.GetUnFinishPreGuideQuestId())
             }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i));
             ControllerHolder_1.ControllerHolder.MoonChasingController.OpenMemoryEntranceView()
@@ -81,14 +70,12 @@ class ActivitySubViewMoonChasing extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem]]
     }
     OnSetData()
     {}
     async OnBeforeStartAsync()
     {
-
         var i = this.GetItem(0);
         i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()); this.GetItem(1));
         i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()); this.GetItem(2));
@@ -102,14 +89,12 @@ class ActivitySubViewMoonChasing extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     OnStart()
     {
-
         var i, t;
         e = this.ActivityBaseData.LocalConfig;
         e && (t = e.DescTheme; i = !StringUtils_1.StringUtils.IsEmpty(t); this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(t); this.LNe.SetActivityBaseData(this.ActivityBaseData); this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()); i = e.Desc; this.DNe.SetContentByTextId(i); t = this.ActivityBaseData.GetPreviewReward(); this.UNe.SetActive(0 < t.length); this.UNe.SetTitleByTextId("CollectActivity_reward"); this.UNe.InitGridLayout(this.UNe.InitCommonGridItem); this.UNe.RefreshItemLayout(t); this.GetItem(4).SetUIActive(!1); this.ANe.FunctionButton.SetFunction(this.ONe); this.nta.SetActive(!1); this.nta.SetRewardButtonFunction(this.sta))
     }
     OnRefreshView()
     {
-
         this.VNe();
         this.ata();
         this.ZGe();
@@ -117,41 +102,34 @@ class ActivitySubViewMoonChasing extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     OnTimer(i)
     {
-
         this.FNe()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-
         var t = this.GetGuideUiItem("0");
         if (void 0 !== t) return [t, t]
     }
     FNe()
     {
-
         var [i, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
     ata()
     {
-
         var i = this.ActivityBaseData.IsPreStageQuestFinished();
         t = this.ActivityBaseData.GetPreGuideQuestFinishState();
         this.nta.SetActive(!i && !t), i || (t = ConfigManager_1.ConfigManager.ActivityMoonChasingConfig.GetActivityMoonChasingConfig(this.ActivityBaseData.Id); this.nta.SetContentByTextId(t.StageQuestTips))
     }
     ZGe()
     {
-
         var i = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookUnlockCount();
         t = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetAllBuildingData().length;
         i = (this.Sfa.SetText(i.toString() + "/" + t.toString()), ModelManager_1.ModelManager.MoonChasingRewardModel.TargetTotalCount);
@@ -160,7 +138,6 @@ class ActivitySubViewMoonChasing extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     VNe()
     {
-
         var i = this.ActivityBaseData.IsUnLock();
         t = this.ActivityBaseData.GetPreGuideQuestFinishState();
         e = this.ActivityBaseData.ActivityFlowState;
@@ -176,7 +153,6 @@ class ActivitySubViewMoonChasing extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     BNe()
     {
-
         this.ANe.FunctionButton.SetRedDotVisible(this.ActivityBaseData.IsHasMoonChasingRedDot());
         this.Sfa.BindRedDot("MoonChasingHandbook");
         this.s6e.BindRedDot("MoonChasingRewardAndShop")

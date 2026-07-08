@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardExploreOnlineChallengePlayerItem = void 0;
@@ -13,36 +12,28 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine");
 class RewardExploreOnlineChallengePlayerItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite]]
     }
     OnStart()
     {
-
         this.GetTexture(0)?.SetUIActive(!1)
     }
     Refresh(i)
     {
-
         let r = 0;
         for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(i)) e.IsControl() && (r = e.GetConfigId);
         if (r)
         {
-
             var a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r)?.RoleHeadIconBig;
             if (a)
             {
-
                 const n = this.GetTexture(0);
                 if (n)
                 {
-
                     this.SetRoleIcon(a, n, r, void 0, () =>
                     {
-
                         n.SetUIActive(!0)
                     });
                     let e = void 0;

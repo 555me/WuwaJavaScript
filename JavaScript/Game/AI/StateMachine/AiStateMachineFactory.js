@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineFactory = void 0;
@@ -9,6 +8,7 @@ const AiStateMachineAction_1 = require("./Action/AiStateMachineAction");
 AiStateMachineActionActivateSkillGroup_1 = require("./Action/AiStateMachineActionActivateSkillGroup");
 AiStateMachineActionAddBuff_1 = require("./Action/AiStateMachineActionAddBuff");
 AiStateMachineActionAddTagCount_1 = require("./Action/AiStateMachineActionAddTagCount");
+AiStateMachineActionCameraLockOn_1 = require("./Action/AiStateMachineActionCameraLockOn");
 AiStateMachineActionChangeInstState_1 = require("./Action/AiStateMachineActionChangeInstState");
 AiStateMachineActionCue_1 = require("./Action/AiStateMachineActionCue");
 AiStateMachineActionDispatchGameEvent_1 = require("./Action/AiStateMachineActionDispatchGameEvent");
@@ -27,6 +27,7 @@ AiStateMachineConditionAttribute_1 = require("./Condition/AiStateMachineConditio
 AiStateMachineConditionAttributeRate_1 = require("./Condition/AiStateMachineConditionAttributeRate");
 AiStateMachineConditionBuffStack_1 = require("./Condition/AiStateMachineConditionBuffStack");
 AiStateMachineConditionCheckGroupPatrol_1 = require("./Condition/AiStateMachineConditionCheckGroupPatrol");
+AiStateMachineConditionCheckGroupPerform_1 = require("./Condition/AiStateMachineConditionCheckGroupPerform");
 AiStateMachineConditionCheckInstState_1 = require("./Condition/AiStateMachineConditionCheckInstState");
 AiStateMachineConditionCheckLastState_1 = require("./Condition/AiStateMachineConditionCheckLastState");
 AiStateMachineConditionCheckPositionState_1 = require("./Condition/AiStateMachineConditionCheckPositionState");
@@ -61,6 +62,7 @@ AiStateMachineStateTag_1 = require("./State/AiStateMachineStateTag");
 AiStateMachineTask_1 = require("./Task/AiStateMachineTask");
 AiStateMachineTaskBeHitMontage_1 = require("./Task/AiStateMachineTaskBeHitMontage");
 AiStateMachineTaskGroupPatrol_1 = require("./Task/AiStateMachineTaskGroupPatrol");
+AiStateMachineTaskGroupPerform_1 = require("./Task/AiStateMachineTaskGroupPerform");
 AiStateMachineTaskLeaveFight_1 = require("./Task/AiStateMachineTaskLeaveFight");
 AiStateMachineTaskMontage_1 = require("./Task/AiStateMachineTaskMontage");
 AiStateMachineTaskMoveToTarget_1 = require("./Task/AiStateMachineTaskMoveToTarget");
@@ -69,17 +71,13 @@ AiStateMachineTaskRandomMontage_1 = require("./Task/AiStateMachineTaskRandomMont
 AiStateMachineTaskSkill_1 = require("./Task/AiStateMachineTaskSkill");
 class AiStateMachineFactory
 {
-
     CreateTask(i, e)
     {
-
         let t = void 0;
         try
         {
-
             switch (e.Type)
             {
-
                 case 1:
                 case 2:
                     t = new AiStateMachineTaskSkill_1.AiStateMachineTaskSkill(i, e);
@@ -105,35 +103,28 @@ class AiStateMachineFactory
                 case 106:
                     t = new AiStateMachineTaskGroupPatrol_1.AiStateMachineTaskGroupPatrol(i, e);
                     break;
+                case 107:
+                    t = new AiStateMachineTaskGroupPerform_1.AiStateMachineTaskGroupPerform(i, e);
+                    break;
                 default:
                     t = new AiStateMachineTask_1.AiStateMachineTask(i, e)
             }
         }
         catch (e)
         {
-
             let t = "";
-            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化主状态失败异常 [${
-
-i.Name
-}|${
-
-i.Uuid
-}]
+            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化主状态失败异常 [${i.Name}|${i.Uuid}]
 error:` + t)
         }
         return t?.Init(), t
     }
     CreateState(i, e)
     {
-
         let t = void 0;
         try
         {
-
             switch (e.Type)
             {
-
                 case 1:
                     t = new AiStateMachineStateBuff_1.AiStateMachineStateBuff(i, e);
                     break;
@@ -185,29 +176,19 @@ error:` + t)
         }
         catch (e)
         {
-
             let t = "";
-            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点绑定状态异常 [${
-
-i.Name
-}|${
-
-i.Uuid
-}]
+            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点绑定状态异常 [${i.Name}|${i.Uuid}]
 error:` + t)
         }
         return t?.Init(), t
     }
     CreateAction(i, e)
     {
-
         let t = void 0;
         try
         {
-
             switch (e.Type)
             {
-
                 case 1:
                     t = new AiStateMachineActionAddBuff_1.AiStateMachineActionAddBuff(i, e);
                     break;
@@ -253,35 +234,28 @@ error:` + t)
                 case 22:
                     t = new AiStateMachineActionDispatchGameEvent_1.AiStateMachineActionDispatchGameEvent(i, e);
                     break;
+                case 105:
+                    t = new AiStateMachineActionCameraLockOn_1.AiStateMachineActionCameraLockOn(i, e);
+                    break;
                 default:
                     t = new AiStateMachineAction_1.AiStateMachineAction(i, e)
             }
         }
         catch (e)
         {
-
             let t = "";
-            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点Action失败，初始化异常，node[${
-
-i.Name
-}|${
-
-i.Uuid
-}]
+            e instanceof Error && (t = e.message), i.Owner.PushErrorMessage(`初始化节点Action失败，初始化异常，node[${i.Name}|${i.Uuid}]
 error:` + t)
         }
         return t?.Init(), t
     }
     CreateCondition(i, a, e, t)
     {
-
         let n = void 0;
         try
         {
-
             switch (a.Type)
             {
-
                 case 1:
                     n = new AiStateMachineConditionAnd_1.AiStateMachineConditionAnd(i, a, e);
                     break;
@@ -340,6 +314,9 @@ error:` + t)
                 case 106:
                     n = new AiStateMachineConditionCheckGroupPatrol_1.AiStateMachineConditionCheckGroupPatrol(i, a, e);
                     break;
+                case 109:
+                    n = new AiStateMachineConditionCheckGroupPerform_1.AiStateMachineConditionCheckGroupPerform(i, a, e);
+                    break;
                 case 31:
                     n = new AiStateMachineConditionCheckLastState_1.AiStateMachineConditionCheckLastState(i, a, e);
                     break;
@@ -349,21 +326,8 @@ error:` + t)
         }
         catch (e)
         {
-
             let t = "";
-            e instanceof Error && (t = e.message), i.Node.Owner.PushErrorMessage(`初始化节点条件失败，初始化异常，node[${
-
-i.Node.Name
-}|${
-
-i.Node.Uuid
-}]，name[${
-
-a.Name
-}]，type[${
-
-a.Type
-}]
+            e instanceof Error && (t = e.message), i.Node.Owner.PushErrorMessage(`初始化节点条件失败，初始化异常，node[${i.Node.Name}|${i.Node.Uuid}]，name[${a.Name}]，type[${a.Type}]
 error:` + t)
         }
         return n?.Init(t), n

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerAiCheckCardTask = void 0;
@@ -15,34 +14,26 @@ GuessJokerNpcPerformAction_1 = require("../Action/GuessJokerNpcPerformAction");
 GuessJokerTaskBase_1 = require("./GuessJokerTaskBase");
 class GuessJokerAiCheckCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
 {
-
     constructor(e)
     {
-
         super();
         this.nY1 = 0;
         this.nY1 = e.J7n
     }
     OnExecute()
     {
-
         var e, r, s;
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView() ? (e = this.Dag(); r = this.nY1, (s = []).push(new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 6)), s.push(new GuessJokerNpcPerformAction_1.GuessJokerNpcPerformAction(3, r)), s.push(new GuessJokerCheckCardAction_1.GuessJokerCheckCardAction(e)), s.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() =>
         {
-
             this.FinishTask()
         })), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(s)) : this.FinishTask()
     }
     Dag()
     {
-
         var r = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetHandCardsByPlayer(0);
         const s = this.nY1;
         var o = r.findIndex(e => e.Id === s);
-        if (-1 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `检查卡牌：${
-
-s
-}不存在`), [];
+        if (-1 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `检查卡牌：${s}不存在`), [];
         var e = r.length;
         t = Math.min(GuessJokerDefine_1.GUESS_JOKER_AI_CHECK_CARD_MAX_LENGTH, e);
         t = Math.floor(Math.random() * t) + GuessJokerDefine_1.GUESS_JOKER_AI_CHECK_CARD_MIN_LENGTH;
@@ -58,7 +49,6 @@ s
         n = a;
         else
         {
-
             if (!e) return [s];
             u = !1;
             n = t

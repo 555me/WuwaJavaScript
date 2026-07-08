@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BehaviorTreeExpressionComponent = void 0;
@@ -21,10 +20,8 @@ TrackMarkExpressController_1 = require("./TrackMarkExpressController");
 TrackTextExpressController_1 = require("./TrackTextExpressController");
 class BehaviorTreeExpressionComponent
 {
-
     constructor(e)
     {
-
         this.Yre = e;
         this.yQt = void 0;
         this.IQt = void 0;
@@ -33,19 +30,15 @@ class BehaviorTreeExpressionComponent
         this.Shg = !1;
         this.DQt = (e, t, i, r) =>
         {
-
             6 === e.Type && (e = this.Yre.GetNode(e.NodeId)) && (this.yQt?.UpdateOnNodeStatusChange(e, i, r), e.ContainTag(1) || (this.TQt?.UpdateOnNodeStatusChange(this.Yre, e, i), !this.Yre.IsTrackBoundToParent) || i !== Protocol_1.Aki.Protocol.BNs._5n && i !== Protocol_1.Aki.Protocol.BNs.Proto_CompletedSuccess && i !== Protocol_1.Aki.Protocol.BNs.Proto_CompletedFailed || (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.BoundParentTreeId)) && r.BindingExpressionHolder?.GetCurFocusLevelPlayId() === this.Yre.TreeConfigId && (r?.BindingExpressionHolder?.OnBindingNodeTextUpdate(), r?.BindingExpressionHolder?.OnBindingNodeTrackMarkUpdate()))
         };
         this.RSe = (t, e, i, r) =>
         {
-
             if (6 === t.Type)
             {
-
                 t = this.Yre.GetNode(t.NodeId);
                 if (t && "ChildQuest" === t.NodeType && t.ContainTag(0) && !t.ContainTag(1))
                 {
-
                     let e = !1;
                     e = 1 === r ? i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress : t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || !t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress;
                     r = i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Finished;
@@ -59,34 +52,27 @@ class BehaviorTreeExpressionComponent
         };
         this.UQt = (e, t, i) =>
         {
-
             this.Yre.TreeIncId === e && (this.yQt?.OnSuspend(t, i); this.TQt?.OnSuspend(i))
         };
         this.AQt = e =>
         {
-
             this.Yre.TreeIncId === e && (this.yQt?.OnCancelSuspend(); this.TQt?.OnCancelSuspend())
         };
         this.PQt = () =>
         {
-
             this.IQt?.OnBattleViewActive()
         };
         this.xQt = () =>
         {
-
             this.IQt?.OnBattleViewHide()
         };
         this.wQt = (t, i) =>
         {
-
             if (t && 6 === t.Type && i && t.TreeIncId === this.Yre.TreeIncId)
             {
-
                 let e = void 0;
                 switch (i.nvs)
                 {
-
                     case "vEs":
                         e = i.vEs.TEs;
                         break;
@@ -104,7 +90,6 @@ class BehaviorTreeExpressionComponent
         };
         this.BQt = e =>
         {
-
             e = this.Yre.TreeIncId === e;
             this.yQt?.OnBtApplyExpressionOccupation(e);
             this.TQt?.OnBtApplyExpressionOccupation(e);
@@ -113,7 +98,6 @@ class BehaviorTreeExpressionComponent
         };
         this.bQt = e =>
         {
-
             e = this.Yre.TreeIncId === e;
             this.yQt?.OnBtReleaseExpressionOccupation(e);
             this.TQt?.OnBtReleaseExpressionOccupation(e);
@@ -127,13 +111,11 @@ class BehaviorTreeExpressionComponent
     }
     Init()
     {
-
         this.tQt();
         this.Shg = !0
     }
     Dispose()
     {
-
         this.EnableTrack(!1, 2);
         this.yQt?.Clear();
         this.TQt?.Clear();
@@ -144,39 +126,32 @@ class BehaviorTreeExpressionComponent
     }
     EnableTrack(e; t = 0; i = !1)
     {
-
         this.Yre.IsTrackBoundToParent && !i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 74, "当前玩法追踪绑定于父任务，不能独立设置追踪状态", ["当前玩法";
 this.Yre.TreeConfigId]) : (this.yQt?.EnableTrack(e, t); this.TQt?.EnableTrack(e); this.IQt?.EnableTrack(e); this.LQt?.EnableAllEffects(e))
     }
     RefreshMapMark(e)
     {
-
         this.TQt?.EnableTrack(e)
     }
     ForceSetAllMapMarksVisible(e)
     {
-
         var t;
         for ([, t] of this.TQt?.GetAllTrackMarkCreator() ?? []) t.ForceSetAllMarksVisible(e)
     }
     StartTextExpress(e = 0)
     {
-
         this.yQt?.StartTextExpress(e)
     }
     EndTextExpress(e = 0)
     {
-
         this.yQt?.EndTextExpress(e)
     }
     GetNodeTrackPosition(e)
     {
-
         return (this.TQt?.GetNodeTrackMarkCreator(e))?.GetDefaultTrackPosition()
     }
     GetClosestMapMarkId()
     {
-
         if (!this.TQt) return 0;
         var e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
         if (!e) return 0;
@@ -186,12 +161,10 @@ this.Yre.TreeConfigId]) : (this.yQt?.EnableTrack(e, t); this.TQt?.EnableTrack(e)
         s = 0;
         for ([, t] of i)
         {
-
             var n = t.GetWorldMapTrackPositions();
             if (n)
                 for (var [o, h] of n)
                 {
-
                     h = this.pW1(e, h);
                     h < r && (r = h; s = o)
                 }
@@ -200,34 +173,28 @@ this.Yre.TreeConfigId]) : (this.yQt?.EnableTrack(e, t); this.TQt?.EnableTrack(e)
     }
     GetTrackAreaInfo(e)
     {
-
         return (this.TQt?.GetNodeTrackMarkCreator(e))?.GetTrackAreaInfo()
     }
     GetDefaultMark(e)
     {
-
         return (this.TQt?.GetNodeTrackMarkCreator(e))?.DefaultMapMarkId
     }
     GetTrackDistance(e)
     {
-
         var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
         return t && (e = this.GetNodeTrackPosition(e)) ? this.pW1(t, e) : TrackDefine_1.INVALID_TRACKDISTANCE
     }
     GetRangeMarkSize(e)
     {
-
         e = this.TQt?.GetNodeTrackMarkCreator(e);
         return e ? e.MarkRange : 0
     }
     GetRangeMarkShowDis(e)
     {
-
-        return (this.TQt?.GetNodeTrackMarkCreator(e)).RangeMarkShowDis
+        return (this.TQt?.GetNodeTrackMarkCreator(e))?.RangeMarkShowDis
     }
     CheckCanShow(e)
     {
-
         if (this.Yre.ContainTag(10)) return !0;
         var t = this.Yre.GetAllNodes();
         if (t && 0 !== t.size)
@@ -237,67 +204,54 @@ this.Yre.TreeConfigId]) : (this.yQt?.EnableTrack(e, t); this.TQt?.EnableTrack(e)
     }
     CheckCanShowTrackExpression()
     {
-
         return this.CheckCanShow(e => !e.ContainTag(1))
     }
     CreateMapMarks()
     {
-
         this.TQt?.CreateMapMarks()
     }
     GetBlackBoard()
     {
-
         return this.Yre
     }
     CreateShowData()
     {
-
         return this.Yre.CreateShowData()
     }
     UpdateLevelPlayConditionalMarks()
     {
-
         this.TQt?.UpdateLevelPlayConditionalMarks()
     }
     get BoundParentTreeId()
     {
-
         return this.Yre.BoundParentTreeId
     }
     set BoundParentTreeId(e)
     {
-
         this.Yre.BoundParentTreeId = e
     }
     get BoundParentNodeId()
     {
-
         return this.Yre.BoundParentNodeId
     }
     set BoundParentNodeId(e)
     {
-
         this.Yre.BoundParentNodeId = e
     }
     get IsValid()
     {
-
         return this.Shg
     }
     tQt()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView; this.PQt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView; this.xQt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeApplyExpressionOccupation; this.BQt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeReleaseExpressionOccupation; this.bQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeChildQuestNodeStatusChange; this.RSe), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeNodeProgressChange; this.wQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.DQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeSuspend; this.UQt), EventSystem_1.EventSystem.AddWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend; this.AQt)
     }
     iQt()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.PQt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView; this.xQt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeApplyExpressionOccupation; this.BQt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeReleaseExpressionOccupation; this.bQt), EventSystem_1.EventSystem.RemoveWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeChildQuestNodeStatusChange; this.RSe), EventSystem_1.EventSystem.RemoveWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeNodeProgressChange; this.wQt), EventSystem_1.EventSystem.RemoveWithTarget(this.Yre, EventDefine_1.EEventName.OnLogicTreeNodeStatusChange; this.DQt), EventSystem_1.EventSystem.RemoveWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeSuspend; this.UQt), EventSystem_1.EventSystem.RemoveWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend; this.AQt)
     }
     pW1(e, t)
     {
-
         return Math.round(Vector_1.Vector.Distance(t, e) * MapDefine_1.FLOAT_0_01)
     }
 }

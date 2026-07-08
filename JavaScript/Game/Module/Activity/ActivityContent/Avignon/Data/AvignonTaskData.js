@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AvignonTaskData = void 0;
 class AvignonTaskData
 {
-
     constructor(s)
     {
-
         this.TaskId = s;
         this.Status = 1;
         this.Current = 0;
@@ -22,12 +19,10 @@ class AvignonTaskData
     }
     get IsFinished()
     {
-
         return 1 !== this.Status
     }
     get IsTaken()
     {
-
         return 2 === this.Status
     }
 }

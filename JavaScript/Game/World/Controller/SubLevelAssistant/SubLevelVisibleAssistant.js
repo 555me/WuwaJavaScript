@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SubLevelVisibleAssistant = void 0;
@@ -27,10 +26,8 @@ ControllerAssistantBase_1 = require("../../../Module/GeneralLogicTree/Controller
 ScreenEffectSystem_1 = require("../../../Render/Effect/ScreenEffectSystem/ScreenEffectSystem");
 class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lW_ = void 0;
         this.cW_ = 0;
@@ -40,17 +37,14 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
     }
     OnDestroy()
     {
-
         this.gW_()
     }
     async SetSubLevelVisible(e)
     {
-
         return this.by1(e)
     }
     async by1(e)
     {
-
         return this.xe = e.ActionId;
         this._Dt = e.GroupId;
         this.nx = e.Context;
@@ -63,29 +57,24 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
     }
     qSr()
     {
-
         this.lW_ = new CustomPromise_1.CustomPromise
     }
     gW_()
     {
-
         this.lW_ = void 0
     }
     wsm(e)
     {
-
         e = e.TransitionOption;
         let t = !1;
         t = e?.Type !== IAction_1.EEnableSubLevelTransitionType.SceneCapture || !e.IsAllowInput, ModelManager_1.ModelManager.SubLevelModel.SetSubLevelSwitching(t), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
     Lsm(e)
     {
-
         ModelManager_1.ModelManager.SubLevelModel.UnsetSubLevelSwitching(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
     async dW_(i)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 开始", ["ActionId";
 this.xe], ["GroupId";
 this._Dt]);
@@ -93,13 +82,11 @@ this._Dt]);
         l = i.TransitionOption;
         if (l)
         {
-
             const o = new CustomPromise_1.CustomPromise;
             r = UE.KuroCaptureEventManager.Get();
             let e = !1;
             const n = () =>
             {
-
                 o.SetResult(), r && r.OnSceneColorCaptured.Remove(n)
             };
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 开始执行转换表现", ["ActionId";
@@ -108,7 +95,6 @@ this._Dt]), l.SceneCaptureEffect && !StringUtils_1.StringUtils.IsBlank(l.SceneCa
 this.xe], ["GroupId";
 this._Dt]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroCaptureSceneColor.Release"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroCaptureSceneColor.ImmediateCapture 5"), r ? (r.OnSceneColorCaptured.Add(n); e = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "获取 KuroCaptureEventManager 失败！"); this.cW_ = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Global_1.Global.BaseCharacter?.D_GetTransform(), l.SceneCaptureEffect, "[LevelEventSetSubLevelsVisible]", void 0, 3, void 0; e =>
             {
-
                 this.lW_.SetResult(e)
             }), EffectSystem_1.EffectSystem.GetEffectActor(this.cW_)?.K2_AttachToActor(Global_1.Global.BaseCharacter, void 0, 2, 2, 2, !1), 5 !== (s = await this.lW_.Promise) && Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 加载SceneCaptureEffect错误", ["loadResult", s], ["Path", l.SceneCaptureEffect], ["ActionId";
 this.xe], ["GroupId";
@@ -122,7 +108,6 @@ this._Dt]); t = await this.mW_(l.ScreenEffectLoop), Log_1.Log.CheckDebug()) && L
 this.xe], ["GroupId";
 this._Dt]), e || TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-
                 o.SetResult()
             }), await o.Promise, l.DelayTime && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间后(再处理子关卡): 开始", ["ActionId";
 this.xe], ["GroupId";
@@ -147,7 +132,6 @@ this._Dt])
     }
     async fW_(e)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SetVisibleImp开始", ["ActionId";
 this.xe], ["GroupId";
 this._Dt]);
@@ -161,7 +145,6 @@ this._Dt]);
     }
     async FCc(e)
     {
-
         var t, i;
         this.ve1(e, "enable") || ((i = (t = ModelManager_1.ModelManager.SubLevelModel).GetPreloadOrLoadedSubLevel(e))?.Level ? (await i.SetLevelVisible(!0, "LevelEventSetSubLevelsVisible.EnableLevel"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:EnableLevel", ["levelPath", e], ["ActionId";
 this.xe], ["GroupId";
@@ -173,7 +156,6 @@ this._Dt])))
     }
     async NCc(e)
     {
-
         var t;
         this.ve1(e, "disable") || ((t = ModelManager_1.ModelManager.SubLevelModel.GetPreloadOrLoadedSubLevel(e)) && t.Level ? (await t.SetLevelVisible(!1, "LevelEventSetSubLevelsVisible.DisableLevel"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:DisableLevel", ["levelPath", e], ["ActionId";
 this.xe], ["GroupId";
@@ -183,11 +165,9 @@ this._Dt]))
     }
     async mW_(e)
     {
-
         const t = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.EffectScreenPlayData_C; e =>
         {
-
             t.SetResult(e)
         });
         var i = await t.Promise;
@@ -199,12 +179,10 @@ this._Dt]), i
     }
     ve1(e, t)
     {
-
         if (!StringUtils_1.StringUtils.IsBlank(e)) return !1;
         let i = "";
         if (this.nx) switch (this.nx.Type)
         {
-
             case 1:
                 var s = EntitySystem_1.EntitySystem.Get(this.nx.EntityId)?.GetComponent(0);
                 i = (s?.GetPbDataId() ?? 0).toString();
@@ -212,18 +190,13 @@ this._Dt]), i
             case 6:
                 i = this.nx.TreeConfigId + "_" + this.nx.NodeId
         }
-        t = `想要${
-
-t
-}的子关卡路径为空,配置来源：` + i;
+        t = `想要${t}的子关卡路径为空,配置来源：` + i;
         return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenConfirmBoxByText(t), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant 想要disable的子关卡路径为空", ["subLevelPath", e], ["source", i]), !0
     }
     fj1(e, t)
     {
-
         e = Protocol_1.Aki.Protocol.N$_.create(
         {
-
             $$_: e,
             j$_: t
         });

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InputCombinationAxisBinding = void 0;
@@ -9,10 +8,8 @@ const Info_1 = require("../../../Core/Common/Info");
 InputSettings_1 = require("../InputSettings");
 class InputCombinationAxisBinding
 {
-
     constructor()
     {
-
         this.Mne = 0;
         this.hEe = new Map;
         this.lEe = new Map;
@@ -31,7 +28,6 @@ class InputCombinationAxisBinding
     }
     Initialize(t)
     {
-
         this.Mne = t.Id;
         this.sEe = t.AxisName;
         this.Lo = t;
@@ -53,7 +49,6 @@ class InputCombinationAxisBinding
     }
     Clear()
     {
-
         this.hEe.clear();
         this.lEe.clear();
         this.uEe.clear();
@@ -69,19 +64,16 @@ class InputCombinationAxisBinding
     }
     dEe()
     {
-
         this.hEe.clear();
         this.lEe.clear();
         for (var [t, i] of this.uEe)
         {
-
             var s = InputSettings_1.InputSettings.GetKey(i);
             s && ((s.IsKeyboardKey || s.IsMouseButton) && this.hEe.set(t, i), s.IsGamepadKey) && this.lEe.set(t, i)
         }
     }
     SwitchKeysByBindingType(t)
     {
-
         var i = this.A_f.get(t) ?? this.A_f.get(0);
         s = this.D_f.get(t) ?? this.D_f.get(0);
         e = this.k_f.get(t) ?? this.k_f.get(0);
@@ -92,7 +84,6 @@ class InputCombinationAxisBinding
             for (var [n, o] of s) h.set(n, o);
         if (e && this.k_f.set(t, e), h)
         {
-
             this.CurrentBindingType = t;
             this.uEe.clear();
             this.hEe.clear();
@@ -102,7 +93,6 @@ class InputCombinationAxisBinding
     }
     AddKey(t, i, s)
     {
-
         this.U_f(s).set(t, i);
         this.CurrentBindingType === s && this.uEe.set(t, i);
         var e = InputSettings_1.InputSettings.GetKey(i);
@@ -110,7 +100,6 @@ class InputCombinationAxisBinding
     }
     RemoveKey(t, i)
     {
-
         this.U_f(i).delete(t);
         this.x_f(i).delete(t);
         this.B_f(i).delete(t);
@@ -118,96 +107,78 @@ class InputCombinationAxisBinding
     }
     GetAxisName()
     {
-
         return this.sEe
     }
     SetKeyboardVersion(t, i)
     {
-
         this.S_f.set(i, t)
     }
     GetKeyboardVersion(t)
     {
-
         return this.S_f.get(t) ?? 0
     }
     SetGamepadVersion(t, i)
     {
-
         this.M_f.set(i, t)
     }
     GetGamepadVersion(t)
     {
-
         return this.M_f.get(t) ?? 0
     }
     GetCombinationAxisKeyMap()
     {
-
         return InputSettings_1.InputSettings.GetCombinationAxisKeyMap(this.sEe)
     }
     HasKeyboardCombinationAxis(t)
     {
-
         return 0 < this.x_f(t).size
     }
     HasGamepadCombinationAxis(t)
     {
-
         return 0 < this.B_f(t).size
     }
     GetAxisMappingType()
     {
-
         return this.aEe
     }
     GetSourceAxisValue(t)
     {
-
         let i = this.k_f.get(this.CurrentBindingType);
         return (i = i || this.k_f.get(0)).get(t)
     }
     GetConfigId()
     {
-
         return this.Mne
     }
     GetAllPcKeyNameMap(t)
     {
-
         for (var [i, s] of this.A_f) t.set(i, s)
     }
     GetPcKeyNameMap(t, i)
     {
-
         var s, e;
         for ([s, e] of this.x_f(i)) t.set(s, e)
     }
     GetAllGamepadKeyNameMap(t)
     {
-
         for (var [i, s] of this.D_f) t.set(i, s)
     }
     GetGamepadKeyNameMap(t, i)
     {
-
         var s, e;
         for ([s, e] of this.B_f(i)) t.set(s, e)
     }
     GetKeyMap(t, i)
     {
-
         var s, e;
         for ([s, e] of this.U_f(i)) t.set(s, e)
     }
     GetCopyKeyMapToBindingTypeMap()
     {
-
         var t, i;
         s = new Map;
         for ([t, i] of this.P_f)
         {
-
             var e, h;
             r = new Map;
             for ([e, h] of i) r.set(e, h);
@@ -217,35 +188,29 @@ class InputCombinationAxisBinding
     }
     GetCurrentPlatformKeyNameMap(t)
     {
-
         Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameMap(t; this.CurrentBindingType) : Info_1.Info.IsInGamepad() && this.GetGamepadKeyNameMap(t; this.CurrentBindingType)
     }
     HasKey(t, i, s)
     {
-
         return this.U_f(s).get(t) === i
     }
     U_f(t)
     {
-
         let i = this.P_f.get(t);
         return i || (i = new Map; this.P_f.set(t, i)), i
     }
     x_f(t)
     {
-
         let i = this.A_f.get(t);
         return i || (i = new Map; this.A_f.set(t, i)), i
     }
     B_f(t)
     {
-
         let i = this.D_f.get(t);
         return i || (i = new Map; this.D_f.set(t, i)), i
     }
     q_f(t)
     {
-
         let i = this.k_f.get(t);
         return i || (i = new Map; this.k_f.set(t, i)), i
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTargetEntityHelper = void 0;
@@ -13,13 +12,10 @@ FbTriggeredEntity_1 = require("./FbTriggeredEntity");
 FbVehicleEntity_1 = require("./FbVehicleEntity");
 class UnionTargetEntityHelper
 {
-
     static GetUnionTargetEntityObject(t)
     {
-
         switch (t)
         {
-
             case fb_action_1.UnionTargetEntity.PlayerEntity:
                 return new fb_action_1.PlayerEntity;
             case fb_action_1.UnionTargetEntity.SelfEntity:
@@ -36,10 +32,8 @@ class UnionTargetEntityHelper
     }
     static ReadUnionTargetEntity(t, e)
     {
-
         if (void 0 !== e) switch (t)
         {
-
             case fb_action_1.UnionTargetEntity.PlayerEntity:
                 return FbPlayerEntity_1.FbPlayerEntity.Create(e);
             case fb_action_1.UnionTargetEntity.SelfEntity:

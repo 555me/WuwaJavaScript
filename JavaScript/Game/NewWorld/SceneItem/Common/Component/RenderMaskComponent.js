@@ -2,7 +2,6 @@
 var RenderMaskComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var o;
     a = arguments.length;
     r = a < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RenderMaskComponent = void 0;
@@ -41,10 +39,8 @@ ColorUtils_1 = require("../../../../Utils/ColorUtils");
 MAX_SPEED = 600;
 let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.Jnl = !1;
@@ -65,12 +61,10 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     OnInitData(t)
     {
-
         t = t.GetParam(RenderMaskComponent_1)[0];
         if (this.Lo = t, !this.Lo) return !1;
         switch (this.Lo.RenderConfig.Type)
         {
-
             case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
                 this.Znl = this.Lo.RenderConfig.Radius;
                 this.tsl = FNameUtil_1.FNameUtil.GetDynamicFName("PCG_FlowerBridge");
@@ -90,29 +84,24 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     OnStart()
     {
-
         return this.Hte = this.Entity.GetComponent(1);
         this.Lo?.RenderConfig.Type === IComponent_1.ERenderSpecifiedRangeType.FlowerBridge && (this.bsr = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.bsr.bIsSingle = !1; this.bsr.bTraceComplex = !1; this.bsr.bIgnoreSelf = !0; this.bsr.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic); this.bsr.Radius = this.Znl; this.bsr.WorldContextObject = GlobalData_1.GlobalData.World), !0
     }
     OnEnd()
     {
-
         return this.isl();
         this.bsr && (this.bsr.Dispose(); this.bsr = void 0), !0
     }
     OnDisable(t)
     {
-
         this.isl()
     }
     OnEnable()
     {
-
         this.rsl()
     }
     OnTick(t)
     {
-
         var e = this.osl();
         i = this.Jnl !== e;
         if (e) return this.C11();
@@ -121,17 +110,13 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     rsl()
     {
-
         if (!this.esl)
         {
-
             var t = this.p11();
             if (t?.IsValid())
             {
-
                 switch (this.Lo?.RenderConfig.Type)
                 {
-
                     case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
                     case IComponent_1.ERenderSpecifiedRangeType.BookPage:
                         var e = UE.KismetMaterialLibrary.GetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_Radius"));
@@ -150,17 +135,13 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     isl()
     {
-
         if (this.esl)
         {
-
             var t = this.p11();
             if (t?.IsValid())
             {
-
                 switch (this.Lo?.RenderConfig.Type)
                 {
-
                     case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
                     case IComponent_1.ERenderSpecifiedRangeType.BookPage:
                         var e = UE.KismetMaterialLibrary.GetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_Radius"));
@@ -179,17 +160,14 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     Cl()
     {
-
         var t, e;
-        this.p11()?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity) && ((t = t.Entity?.GetComponent(191)) && this.Yrc && (e = MathUtils_1.MathUtils.RangeClamp(t.Speed, 0, MAX_SPEED, 0, 1); this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 7, "RenderMaskComponent", ["CurSpeed", t.Speed], ["RtpcValue", e]), AudioSystem_1.AudioSystem.SetRtpcValue("interact_level_chun_huaqiao", e)); this.C11())
+        this.p11()?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity) && ((t = t.Entity?.GetComponent(193)) && this.Yrc && (e = MathUtils_1.MathUtils.RangeClamp(t.Speed, 0, MAX_SPEED, 0, 1); this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 7, "RenderMaskComponent", ["CurSpeed", t.Speed], ["RtpcValue", e]), AudioSystem_1.AudioSystem.SetRtpcValue("interact_level_chun_huaqiao", e)); this.C11())
     }
     nsl()
     {
-
         if (this.Lo?.RenderConfig.Type !== IComponent_1.ERenderSpecifiedRangeType.FlowerBridge) return !0;
         if (this.bsr?.IsValid() && Global_1.Global.BaseCharacter?.IsValid() && this.tsl)
         {
-
             this.bsr.HitResult?.Clear(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.bsr, Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.bsr, Global_1.Global.BaseCharacter?.D_K2_GetActorLocation());
             var t = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.bsr, "RenderMaskComponent.RangeCheck");
             if (!t) return t;
@@ -197,7 +175,6 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
             for (let t = 0; t < e;
                 ++t)
             {
-
                 var i = (this.bsr.HitResult?.Actors?.Get(t))?.Tags.Contains(this.tsl);
                 if (i) return i
             }
@@ -206,26 +183,21 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     osl()
     {
-
         var t;
         return !this._un?.IsLocked && (!(t = this.Lo?.Condition) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t, void 0, LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)))
     }
     ToggleDebugMode(t)
     {
-
         Info_1.Info.IsBuildDevelopmentOrDebug && (this.DebugMode = t; this.bsr) && (TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.bsr, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.bsr, ColorUtils_1.ColorUtils.LinearRed); this.bsr.SetDrawDebugTrace(this.DebugMode ? 1 : 0))
     }
     C11()
     {
-
         var t = this.p11();
         if (t?.IsValid() && (this.FollowEntity && this.FollowEntity.Valid || (this.aGl(); this.FollowEntity)))
         {
-
             var e = this.FollowEntity.GetComponent(1);
             if (e) switch (this.Lo?.RenderConfig.Type)
             {
-
                 case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
                 case IComponent_1.ERenderSpecifiedRangeType.BookPage:
                     UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_CenterPosition"), UE.KismetMathLibrary.Conv_VectorDoubleToLinearColor(e.ActorLocationProxy.ToUeVector()));
@@ -244,11 +216,9 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     aGl()
     {
-
         var t = this.Lo?.RenderConfig;
         switch (t.CenterTarget.Type)
         {
-
             case "Player":
                 this.FollowEntity = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
                 break;
@@ -261,11 +231,9 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     p11()
     {
-
         let t = void 0;
         switch (this.Lo?.RenderConfig.Type)
         {
-
             case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
             case IComponent_1.ERenderSpecifiedRangeType.BookPage:
                 t = RenderDataManager_1.RenderDataManager.Get().GetSceneInteractionMaterialParameterCollection();
@@ -276,6 +244,6 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
         if (t?.IsValid()) return t
     }
 };
-RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(285)], RenderMaskComponent);
+RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], RenderMaskComponent);
 exports.RenderMaskComponent = RenderMaskComponent;
 //# sourceMappingURL=RenderMaskComponent.js.map

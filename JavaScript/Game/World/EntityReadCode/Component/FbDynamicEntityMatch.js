@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbDynamicEntityMatch = void 0;
@@ -9,10 +8,8 @@ const FbEntityCategory_1 = require("./FbEntityCategory");
 FbEntityState_1 = require("./FbEntityState");
 class FbDynamicEntityMatch
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Rwh = !1;
         this.wwh = void 0;
@@ -29,27 +26,22 @@ class FbDynamicEntityMatch
     }
     static Create(t)
     {
-
         if (t) return new FbDynamicEntityMatch(t)
     }
     get Category()
     {
-
         return this.Rwh || (this.Rwh = !0; this.wwh = FbEntityCategory_1.FbEntityCategory.Create(this.FbDataInternal.category()));
         this.wwh
     }
     get CategoryType()
     {
-
         return this.yFh || (this.yFh = !0; this.SFh = this.FbDataInternal.categoryType());
         this.SFh
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var i = this.FbDataInternal.entityIdsLength();
@@ -61,16 +53,13 @@ class FbDynamicEntityMatch
     }
     get State()
     {
-
         return this.Bch || (this.Bch = !0; this.Cbo = FbEntityState_1.FbEntityState.Create(this.FbDataInternal.state()));
         this.Cbo
     }
     get HasProperty()
     {
-
         if (!this.MFh)
         {
-
             this.MFh = !0;
             this.EFh = new Array;
             var i = this.FbDataInternal.hasPropertyLength();
@@ -82,10 +71,8 @@ class FbDynamicEntityMatch
     }
     get NoProperty()
     {
-
         if (!this.IFh)
         {
-
             this.IFh = !0;
             this.TFh = new Array;
             var i = this.FbDataInternal.noPropertyLength();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GachaShareOnePanel = void 0;
@@ -13,27 +12,22 @@ SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class GachaShareOnePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$be = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UIText], [7, UE.UISprite]]
     }
     OnStart()
     {
-
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(1));
         this.PKt()
     }
     PKt()
     {
-
         var e = this.OpenParam.e9n.L8n;
         i = GaChaShareById_1.configGaChaShareById.GetConfig(e);
         i = (this.SetTextureByPath(i.SharePic; this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Desc), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e));

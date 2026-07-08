@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiCameraAnimationConfig = void 0;
@@ -15,45 +14,36 @@ ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 DataTableUtil_1 = require("../../../Core/Utils/DataTableUtil");
 class UiCameraAnimationConfig extends ConfigBase_1.ConfigBase
 {
-
     GetViewConfig(e)
     {
-
         return UiShowByViewName_1.configUiShowByViewName.GetConfig(e)
     }
     GetUiCameraAnimationConfig(e)
     {
-
         return DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(17, e)
     }
     GetUiCameraAnimationBlendData(e)
     {
-
         return DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(16, e)
     }
     GetUiCameraMappingConfig(e)
     {
-
         return UiCameraMappingByViewName_1.configUiCameraMappingByViewName.GetConfig(e)
     }
     GetUiCameraMappingConfigById(e)
     {
-
         return UiCameraMappingById_1.configUiCameraMappingById.GetConfig(e)
     }
     GetChildUiCameraMappingConfig(e)
     {
-
         return ChildUiCameraMappingByViewName_1.configChildUiCameraMappingByViewName.GetConfig(e)
     }
     GetAllUiCameraMappingConfig()
     {
-
         return UiCameraMappingAll_1.configUiCameraMappingAll.GetConfigList()
     }
     GetAllChildUiCameraMappingConfig()
     {
-
         return ChildUiCameraMappingAll_1.configChildUiCameraMappingAll.GetConfigList()
     }
 }

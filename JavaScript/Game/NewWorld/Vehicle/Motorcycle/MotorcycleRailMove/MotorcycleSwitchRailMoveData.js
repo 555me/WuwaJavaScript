@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleSwitchRailMoveData = void 0;
@@ -15,10 +14,8 @@ MotorcycleRailMoveDefine_1 = require("./MotorcycleRailMoveDefine");
 MotorcycleRailMoveUtils_1 = require("./MotorcycleRailMoveUtils");
 class MotorcycleSwitchRailMoveData extends MotorcycleRailMoveDataBase_1.MotorcycleRailMoveDataBase
 {
-
     constructor(t, i)
     {
-
         super("SwitchRail", t, i);
         this.MoveConfig = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig;
         this.TargetSpline = void 0;
@@ -45,27 +42,22 @@ class MotorcycleSwitchRailMoveData extends MotorcycleRailMoveDataBase_1.Motorcyc
     }
     get JRf()
     {
-
         return this.MoveConfig.SwitchRailConfig
     }
     get XRf()
     {
-
         return this.MoveConfig.SwitchRailConfig.ParabolaMoveConfig
     }
     get ojo()
     {
-
         return this.MoveConfig.SwitchRailConfig.CommonConfig
     }
     get T8f()
     {
-
         return this.MoveConfig.BasicRailMoveConfig
     }
     OnTick(t)
     {
-
         this.TickUpdateMove(t);
         this.b8f(t);
         this.Jxg();
@@ -73,7 +65,6 @@ class MotorcycleSwitchRailMoveData extends MotorcycleRailMoveDataBase_1.Motorcyc
     }
     OnEnter(t)
     {
-
         if (!this.TargetSpline) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleSwitchRailMoveData] OnEnter Failed: Spline is undefined", ["SplineId";
 this.RelatedRail?.GetRailSplineId()]), !1;
         if (this.XRf.Duration <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleSwitchRailMoveData] OnEnter Failed: Duration有误", ["SplineId";
@@ -96,25 +87,22 @@ this.RelatedRail?.GetRailSplineId()]), !1;
         h = this.fHo;
         r = this.pHo;
         a = (this.uae.Subtraction(this._ae, t), Vector_1.Vector.DotProduct(t; this.GravityDir));
-        l = (this.GravityDir.Multiply(a, e), t.Subtraction(e, h), h.Division(this.XRf.Duration; this.jRm); this.GravityDir.Multiply(this.XRf.GravityAccelerationAbs, r), e.Addition(r.MultiplyEqual(-.5 * this.XRf.Duration * this.XRf.Duration); this.HRm); this.HRm.DivisionEqual(this.XRf.Duration); this.OwnerEntity.GetComponent(220));
+        l = (this.GravityDir.Multiply(a, e), t.Subtraction(e, h), h.Division(this.XRf.Duration; this.jRm); this.GravityDir.Multiply(this.XRf.GravityAccelerationAbs, r), e.Addition(r.MultiplyEqual(-.5 * this.XRf.Duration * this.XRf.Duration); this.HRm); this.HRm.DivisionEqual(this.XRf.Duration); this.OwnerEntity.GetComponent(222));
         for ([o, s] of this.ojo.ModifyVehicleTagsOnEnter) s ? l?.AddTag(o) : l?.RemoveTag(o);
         return !0
     }
     OnExit()
     {
-
         var t, i;
-        o = this.OwnerEntity.GetComponent(220);
+        o = this.OwnerEntity.GetComponent(222);
         for ([t, i] of this.ojo.ModifyVehicleTagsOnExit) i ? o?.AddTag(t) : o?.RemoveTag(t)
     }
     GetVelocity(t)
     {
-
         return this.HRm.Addition(this.jRm, t), !0
     }
     TickUpdateMove(t)
     {
-
         var t = Math.min(this.XRf.Duration - this.$Rm, t; this.T8f.MaxDeltaTimeForMoveUpdate);
         i = (this.$Rm += t; this.dHo);
         o = this.Tz;
@@ -125,7 +113,6 @@ this.RelatedRail?.GetRailSplineId()]), !1;
     }
     Jxg()
     {
-
         var t, i;
         this.ojo.EnableBlockingCheck && this.UEf ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSwitchRailMoveData] 检测到阻挡，不应用位移更新", ["BlockingTime";
 this.I8f], ["CurrentLocation";
@@ -133,16 +120,14 @@ this.I1e]) : (t = this.dHo; i = this.GetVelocity(t); this.MoveUpdater?.(this.I1e
     }
     FRm()
     {
-
         this.ojo.EnableBlockingCheck && this.UEf && this.I8f > this.ojo.MaxBlockingTimeOut ? (this.IsFinishMove = !0; this.IsFinishMoveOnFailure = !0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleSwitchRailMoveData] Finish move on blocking", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e])) : this.IsFinishMove = this.$Rm >= this.XRf.Duration
     }
     b8f(t)
     {
-
         var i, o;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(250); o = this.OwnerEntity.GetComponent(252), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSwitchRailMoveData] Blocked", ["BlockingTime";
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(252); o = this.OwnerEntity.GetComponent(254), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSwitchRailMoveData] Blocked", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e])) : this.I8f = 0)
     }

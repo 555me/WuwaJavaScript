@@ -49,7 +49,7 @@ class RouletteModel extends ModelBase_1.ModelBase
     }
     IsExploreRouletteOpen(e = !1)
     {
-        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(220))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
+        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(222))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
     }
     IsFunctionRouletteOpen()
     {
@@ -326,9 +326,9 @@ this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSele
         const r = [];
         o.Authorization.forEach((e, t) =>
         {
-            0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) && r.push([t, e])
+            0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) && (t = new LogReportDefine_1.ExploreToolAuthorizationLogData(t, e), r.push(t))
         });
-        t.o_authorization = r;
+        t.o_new_authorization = r;
         t.i_explore_tool_id = e, LogReportController_1.LogReportController.LogReport(t)
     }
     SendExploreToolEquipLogData(e, t, o, r)
@@ -338,9 +338,9 @@ this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSele
         const i = [];
         a.Authorization.forEach((e, t) =>
         {
-            0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) && i.push([t, e])
+            0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) && (t = new LogReportDefine_1.ExploreToolAuthorizationLogData(t, e), i.push(t))
         });
-        n.o_authorization = i;
+        n.o_new_authorization = i;
         n.i_explore_tool_id = e;
         n.i_operation = t;
         n.i_roulette_id = o, void 0 !== r && (n.i_item_id = r), LogReportController_1.LogReportController.LogReport(n)

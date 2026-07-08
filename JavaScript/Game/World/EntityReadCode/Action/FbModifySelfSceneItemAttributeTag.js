@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbModifySelfSceneItemAttributeTag = void 0;
 class FbModifySelfSceneItemAttributeTag
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -21,27 +18,22 @@ class FbModifySelfSceneItemAttributeTag
     }
     static Create(t)
     {
-
         if (t) return new FbModifySelfSceneItemAttributeTag(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get IsAddTag()
     {
-
         return this.pLh || (this.pLh = !0; this.vLh = this.FbDataInternal.isAddTag());
         this.vLh
     }
     get PerformanceTag()
     {
-
         if (!this.gLh)
         {
-
             this.gLh = !0;
             this.fLh = new Array;
             var e = this.FbDataInternal.performanceTagLength();

@@ -40,6 +40,7 @@ BattleUiPureModeData_1 = require("./BattleUiPureModeData");
 BattleUiRoleData_1 = require("./BattleUiRoleData");
 BattleUiSlideControlData_1 = require("./BattleUiSlideControlData");
 BattleUiSpecialEnergyBarData_1 = require("./BattleUiSpecialEnergyBarData");
+BattleUiTowerMergeHeadStateData_1 = require("./BattleUiTowerMergeHeadStateData");
 FullScreenEffectHandle_1 = require("./FullScreenEffectHandle");
 LevelUpCacheData_1 = require("./LevelUpCacheData");
 MissionViewRuleConfig_1 = require("./Views/BattleChildViewPanel/MissionViewRuleConfig");
@@ -58,6 +59,7 @@ class BattleUiModel extends ModelBase_1.ModelBase
         this.AudioData = void 0;
         this.ExploreModeData = void 0;
         this.MergeHeadStateData = void 0;
+        this.TowerMergeHeadStateData = void 0;
         this.EnvironmentKeyData = void 0;
         this.FormationPanelData = void 0;
         this.PureModeData = void 0;
@@ -189,6 +191,8 @@ class BattleUiModel extends ModelBase_1.ModelBase
         this.ExploreModeData.Init();
         this.MergeHeadStateData = new BattleUiMergeHeadStateData_1.BattleUiMergeHeadStateData;
         this.MergeHeadStateData.Init();
+        this.TowerMergeHeadStateData = new BattleUiTowerMergeHeadStateData_1.BattleUiTowerMergeHeadStateData;
+        this.TowerMergeHeadStateData.Init();
         this.EnvironmentKeyData = new BattleUiEnvironmentKeyData_1.BattleUiEnvironmentKeyData;
         this.EnvironmentKeyData.Init();
         this.FormationPanelData = new BattleUiFormationPanelData_1.BattleUiFormationPanelData;
@@ -224,6 +228,7 @@ class BattleUiModel extends ModelBase_1.ModelBase
         this.AudioData.OnLeaveLevel();
         this.ExploreModeData.OnLeaveLevel();
         this.MergeHeadStateData.OnLeaveLevel();
+        this.TowerMergeHeadStateData.OnLeaveLevel();
         this.EnvironmentKeyData.OnLeaveLevel();
         this.JoystickData.OnLeaveLevel();
         this.UXe = !1;
@@ -251,6 +256,8 @@ class BattleUiModel extends ModelBase_1.ModelBase
         this.ExploreModeData = void 0;
         this.MergeHeadStateData.Clear();
         this.MergeHeadStateData = void 0;
+        this.TowerMergeHeadStateData.Clear();
+        this.TowerMergeHeadStateData = void 0;
         this.EnvironmentKeyData.Clear();
         this.EnvironmentKeyData = void 0;
         this.FormationPanelData.Clear();
@@ -368,7 +375,8 @@ class BattleUiModel extends ModelBase_1.ModelBase
         this.qXe = e?.Id, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.bXe; this.qXe ?? 0);
         this.kxm = !0;
         this.VXe();
-        this.RefreshAllRoleSpecialState()
+        this.RefreshAllRoleSpecialState();
+        this.MotorcycleData?.OnChangeRole(t, e)
     }
     OnFormationLoaded()
     {
@@ -378,13 +386,15 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     OnAddEntity(t)
     {
-        this.MergeHeadStateData.OnAddEntity(t)
+        this.MergeHeadStateData.OnAddEntity(t);
+        this.TowerMergeHeadStateData.OnAddEntity(t)
     }
     OnRemoveEntity(t)
     {
         var e = this.pXe.get(t.Id);
         e && (this.pXe.delete(t.Id), e.Clear(); this.vXe === e && (this.vXe = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiRemoveRoleData, t.Entity));
-        this.MergeHeadStateData.OnRemoveEntity(t)
+        this.MergeHeadStateData.OnRemoveEntity(t);
+        this.TowerMergeHeadStateData.OnRemoveEntity(t)
     }
     HXe()
     {
@@ -658,9 +668,9 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
     }
     GetBossStateAreaType()
     {
-        for (let t = 0; t < 3; t++)
+        for (let t = 0; t < 4; t++)
             if (this.BossStateAreaList[t]) return t;
-        return 3
+        return 4
     }
     GetCount(t)
     {

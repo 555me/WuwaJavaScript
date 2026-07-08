@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, n)
 {
-
     var o;
     s = arguments.length;
     h = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiDangoStateMachineComponent = void 0;
@@ -22,10 +20,8 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiDangoStateMachineComponent = class UiDangoStateMachineComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sp1 = 0;
         this.BS1 = 0;
@@ -34,29 +30,24 @@ let UiDangoStateMachineComponent = class UiDangoStateMachineComponent extends Ui
         this.n$t = void 0;
         this.OnDangoMeshLoadComplete = () =>
         {
-
             this.m8()
         }
     }
     OnInit()
     {
-
         this.ywr = this.Owner.CheckGetComponent(0);
         this.n$t = this.Owner.CheckGetComponent(1)
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnDangoMeshLoadComplete)
     }
     OnEnd()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnDangoMeshLoadComplete)
     }
     SetState(e; t = 0; i = 0)
     {
-
         this.sp1 = e;
         this.BS1 = t;
         this.RU1 = i;
@@ -64,14 +55,11 @@ let UiDangoStateMachineComponent = class UiDangoStateMachineComponent extends Ui
     }
     m8()
     {
-
         if (2 === this.ywr.GetModelLoadState())
         {
-
             var e = this.GetDangoBp();
             switch (this.sp1)
             {
-
                 case 1:
                     e?.StartActionPerform(this.BS1);
                     break;
@@ -82,11 +70,10 @@ let UiDangoStateMachineComponent = class UiDangoStateMachineComponent extends Ui
     }
     GetDangoBp()
     {
-
         var e = this.n$t?.MainMeshComponent;
         if (e) return this.n$t?.GetDangoAnimInstanceFromSkeletalMesh(e)
     }
 };
-UiDangoStateMachineComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(30)], UiDangoStateMachineComponent);
+UiDangoStateMachineComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(31)], UiDangoStateMachineComponent);
 exports.UiDangoStateMachineComponent = UiDangoStateMachineComponent;
 //# sourceMappingURL=UiDangoStateMachineComponent.js.map

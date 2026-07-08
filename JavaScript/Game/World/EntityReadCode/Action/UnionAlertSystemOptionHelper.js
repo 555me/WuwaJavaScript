@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionAlertSystemOptionHelper = void 0;
@@ -12,13 +11,10 @@ FbModifyAlertValue_1 = require("./FbModifyAlertValue");
 FbSetAlertUiVisible_1 = require("./FbSetAlertUiVisible");
 class UnionAlertSystemOptionHelper
 {
-
     static GetUnionAlertSystemOptionObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionAlertSystemOption.EnableAlertArea:
                 return new fb_action_1.EnableAlertArea;
             case fb_action_1.UnionAlertSystemOption.EnableAlertUi:
@@ -33,10 +29,8 @@ class UnionAlertSystemOptionHelper
     }
     static ReadUnionAlertSystemOption(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionAlertSystemOption.EnableAlertArea:
                 return FbEnableAlertArea_1.FbEnableAlertArea.Create(t);
             case fb_action_1.UnionAlertSystemOption.EnableAlertUi:

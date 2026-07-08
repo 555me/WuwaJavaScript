@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowChangeEntityState = void 0;
@@ -12,10 +11,8 @@ LevelGeneralCommons_1 = require("../../LevelGamePlay/LevelGeneralCommons");
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowChangeEntityState extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OPt = void 0;
         this.tRl = 0;
@@ -23,16 +20,13 @@ class LevelFlowChangeEntityState extends LevelFlowActionBase_1.LevelFlowActionBa
     }
     Init(e)
     {
-
         return this.OPt = e, this
     }
     OnExecute()
     {
-
         var e = this.OPt;
         switch (e.Type)
         {
-
             case IAction_1.EChangeEntityState.Directly:
                 this.tRl = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.State);
                 this.fLe = [e.EntityId];
@@ -48,7 +42,6 @@ class LevelFlowChangeEntityState extends LevelFlowActionBase_1.LevelFlowActionBa
     }
     ExecuteWhenEntitiesReady()
     {
-
         for (const e of this.fLe) LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(e; this.tRl, "ShowInRefSequence");
         this.FinishExecute(!0)
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionPhysicsAttachTargetHelper = void 0;
@@ -11,13 +10,10 @@ FbEntityAttachTarget_1 = require("./FbEntityAttachTarget");
 FbPointAttachTarget_1 = require("./FbPointAttachTarget");
 class UnionPhysicsAttachTargetHelper
 {
-
     static GetUnionPhysicsAttachTargetObject(t)
     {
-
         switch (t)
         {
-
             case fb_component_1.UnionPhysicsAttachTarget.ActorAttachTarget:
                 return new fb_component_1.ActorAttachTarget;
             case fb_component_1.UnionPhysicsAttachTarget.EntityAttachTarget:
@@ -30,10 +26,8 @@ class UnionPhysicsAttachTargetHelper
     }
     static ReadUnionPhysicsAttachTarget(t, e)
     {
-
         if (void 0 !== e) switch (t)
         {
-
             case fb_component_1.UnionPhysicsAttachTarget.ActorAttachTarget:
                 return FbActorAttachTarget_1.FbActorAttachTarget.Create(e);
             case fb_component_1.UnionPhysicsAttachTarget.EntityAttachTarget:

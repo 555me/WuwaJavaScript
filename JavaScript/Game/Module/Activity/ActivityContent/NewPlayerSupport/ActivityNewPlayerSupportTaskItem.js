@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityNewPlayerSupportTaskItem = void 0;
@@ -18,40 +17,33 @@ ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 ActivityNewPlayerSupportDefine_1 = require("./ActivityNewPlayerSupportDefine");
 class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.H3e = void 0;
         this.T2o = () =>
         {
-
             var t;
             ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) ? FunctionController_1.FunctionController.OpenFunctionRelateView(10023) : (t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData?.GetFirstUnFinishMainQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
         };
         this.eOf = () =>
         {
-
             var t = this.Pe.TaskData;
             t.CanReceiveReward() && ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.RequestRewardTask(t.Id, !0)
         };
         this.sa_ = () =>
         {
-
             var t = this.Pe.TaskData.TaskConfig.TrialRoleGroupId;
             ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.OpenTrialRoleView(t)
         };
         this.I_1 = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UITexture], [5, UE.UISprite], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem]];
         this.BtnBindInfo = [[9;
 this.T2o], [8;
@@ -60,32 +52,27 @@ this.sa_]]
     }
     OnStart()
     {
-
         this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6); this.I_1)
     }
     Refresh(t, e, i)
     {
-
         this.Pe = t;
         this.j6a();
         this.tOf()
     }
     j6a()
     {
-
         var t = this.Pe.TaskData;
         const e = t.IsTaskReceived();
         var i = t.CanReceiveReward();
         i = (this.GetButton(9).RootUIComp.SetUIActive(t.IsTaskRunning()); this.GetButton(8).RootUIComp.SetUIActive(t.CanReceiveReward()); this.GetItem(10).SetUIActive(e); this.GetItem(2).SetUIActive(i); this.GetItem(1).SetUIActive(!i); t.GetRewardList());
         this.H3e?.RefreshByData(i, () =>
         {
-
             for (const t of this.H3e.GetLayoutItemList()) t.SetReceivedVisible(e)
         })
     }
     tOf()
     {
-
         var t = this.Pe.TaskData;
         e = t.IsTaskReceived();
         i = t.CanReceiveReward();
@@ -100,7 +87,6 @@ this.sa_]]
     }
     GetReceiveBtn()
     {
-
         return this.GetButton(8)?.RootUIComp
     }
 }

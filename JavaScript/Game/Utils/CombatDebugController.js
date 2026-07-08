@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CombatDebugController = void 0;
@@ -21,65 +20,23 @@ game = {};
 REFRESH_SERVER_INFO_PERIOD = 300;
 class CombatDebugController extends ControllerBase_1.ControllerBase
 {
-
     static CombatInfoMessage(e, t, o)
     {
-
-        CombatLog_1.CombatLog.DebugCombatInfo.has(e) && this.lgr.get(t) && (o ? (o = `[Message][${
-
-e
-}][${
-
-t
-}][EntityId:${
-
-MathUtils_1.MathUtils.LongToBigInt(o.F4n)
-}][PlayerId:${
-
-MathUtils_1.MathUtils.LongToNumber(o.Y8n)
-}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, o)) : (o = `[Message][${
-
-e
-}][${
-
-t
-}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, o)))
+        CombatLog_1.CombatLog.DebugCombatInfo.has(e) && this.lgr.get(t) && (o ? (o = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(o.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(o.Y8n)}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, o)) : (o = `[Message][${e}][${t}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, o)))
     }
     static CombatContextInfoMessage(e, t, o)
     {
-
-        CombatLog_1.CombatLog.DebugCombatInfo.has("Message") && this.lgr.get(t) && (o = o.K8n) && (e = `[Message][${
-
-e
-}][${
-
-t
-}][EntityId:${
-
-MathUtils_1.MathUtils.LongToBigInt(o.F4n)
-}][PlayerId:${
-
-MathUtils_1.MathUtils.LongToNumber(o.Y8n)
-}][MessageId:${
-
-MathUtils_1.MathUtils.LongToBigInt(o.$8n)
-}][PreMessageId:${
-
-MathUtils_1.MathUtils.LongToBigInt(o.X8n)
-}]`, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CombatInfo", 50, e)
+        CombatLog_1.CombatLog.DebugCombatInfo.has("Message") && this.lgr.get(t) && (o = o.K8n) && (e = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(o.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(o.Y8n)}][MessageId:${MathUtils_1.MathUtils.LongToBigInt(o.$8n)}][PreMessageId:${MathUtils_1.MathUtils.LongToBigInt(o.X8n)}]`, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CombatInfo", 50, e)
     }
     static FilterCmd(e)
     {
-
         return CombatDebugController.ScriptHelper.Init(), CombatDebugController.ScriptHelper.FilterCmd(e)
     }
     static EvalScript(script)
     {
-
         const filteredScript = CombatDebugController.FilterCmd(script);
         try
         {
-
             const preProcess = `
             const ModelManager = require('../Manager/ModelManager')?.ModelManager;
             const ControllerHolder = require('../Manager/ControllerHolder')?.ControllerHolder;
@@ -94,10 +51,7 @@ MathUtils_1.MathUtils.LongToBigInt(o.X8n)
             const UE = require('ue');
             const CombatScriptHelper = this.ScriptHelper;
             const Log = require('../../Core/Common/Log')?.Log;
-            const {
-
-ELogAuthor, ELogModule
-} = require('../../Core/Define/LogDefine') ?? {};
+            const {ELogAuthor, ELogModule} = require('../../Core/Define/LogDefine') ?? {};
             const TimerSystem = require('../../Core/Timer/TimerSystem')?.TimerSystem;
             const FormationAttributeController = require("../Module/Abilities/FormationAttributeController").FormationAttributeController;
             
@@ -107,31 +61,21 @@ ELogAuthor, ELogModule
         }
         catch (error)
         {
-
-            return error instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Editor", 19, "脚本执行异常", error, ["err", error.name], ["msg", error.message]), `${
-
-error.name
-}:${
-
-error.message
-}
+            return error instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Editor", 19, "脚本执行异常", error, ["err", error.name], ["msg", error.message]), `${error.name}:${error.message}
 ` + error.stack) : (Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 19, "脚本执行异常", ["error", error]), String(error))
         }
     }
     static DataReport(e, t)
     {
-
         ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS && Info_1.Info.IsBuildDevelopmentOrDebug && ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report(e, t)
     }
     static ir1()
     {
-
         var e;
-        this.DebugEntityId && (e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(205)) && (e.GetFormationBuffComp()?.Entity.GetComponent(24))?.ServerDebugInfoRequest()
+        this.DebugEntityId && (e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(207)) && (e.GetFormationBuffComp()?.Entity.GetComponent(24))?.ServerDebugInfoRequest()
     }
     static RefreshServerDebugInfo()
     {
-
         var e;
         !this.DebugEntityId || !(e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(24)) || Time_1.Time.Now - this.c4t < REFRESH_SERVER_INFO_PERIOD || (this.c4t = Time_1.Time.Now, e?.ServerDebugInfoRequest(), CombatDebugController.ir1())
     }

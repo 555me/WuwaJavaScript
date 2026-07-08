@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InfrastructureSettleViewButton = exports.InfrastructureSettleView = void 0;
@@ -19,36 +18,29 @@ ButtonItem_1 = require("../../Common/Button/ButtonItem");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class InfrastructureSettleView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Button = new InfrastructureSettleViewButton;
         this.zFe = () =>
         {
-
             UiManager_1.UiManager.ResetToBattleView()
         };
         this.tQf = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIText], [2, UE.UITexture], [5, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [13, UE.UIItem], [14, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         await this.ZFe()
     }
     OnStart()
     {
-
         this.GetItem(13).SetUIActive(!0);
         this.GetText(14).SetUIActive(!0);
         this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_Logo_Activity_1_UI"); this.GetTexture(2));
@@ -65,17 +57,14 @@ class InfrastructureSettleView extends UiViewBase_1.UiViewBase
     }
     OnAfterPlayStartSequence()
     {
-
         this.UiViewSequence.PlaySequence("Success", !0)
     }
     async ZFe()
     {
-
         await this.Button.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
     }
     ZGe()
     {
-
         this.GetItem(5).SetUIActive(!0);
         this.Button.SetUiActive(!0);
         this.Button.SetBtnText("Leave");
@@ -87,62 +76,51 @@ class InfrastructureSettleView extends UiViewBase_1.UiViewBase
 exports.InfrastructureSettleView = InfrastructureSettleView;
 class InfrastructureSettleViewButton extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RFe = void 0;
         this.iQf = void 0;
         this.q9a = new ButtonItem_1.ButtonItem;
         this.EVt = () =>
         {
-
             this.iQf?.()
         };
         this.UFe = () =>
         {
-
             this.RFe?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.UFe]]
     }
     async OnBeforeStartAsync()
     {
-
         await this.q9a.CreateThenShowByActorAsync(this.GetButton(4).GetOwner());
         this.q9a.SetFunction(this.EVt)
     }
     OnStart()
     {
-
         this.GetButton(4).RootUIComp.SetUIActive(!0);
         this.q9a.SetLocalTextNew("JijianTask_CompleteButton")
     }
     SetBtnText(t, ...e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), t, e)
     }
     HideFloatText()
     {
-
         this.GetText(2).SetUIActive(!1)
     }
     SetOnClickEvent(t)
     {
-
         this.RFe = t
     }
     SetOnClickLeftEvent(t)
     {
-
         this.iQf = t
     }
 }

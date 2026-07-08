@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbEntityGroupComponent = void 0;
@@ -11,10 +10,8 @@ FbFailureStateTrigger_1 = require("./FbFailureStateTrigger");
 FbFinishStateTrigger_1 = require("./FbFinishStateTrigger");
 class FbEntityGroupComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -29,21 +26,17 @@ class FbEntityGroupComponent
     }
     static Create(t)
     {
-
         if (t) return new FbEntityGroupComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var i = this.FbDataInternal.entityIdsLength();
@@ -55,10 +48,8 @@ class FbEntityGroupComponent
     }
     get StateTriggers()
     {
-
         if (!this.gVh)
         {
-
             this.gVh = !0;
             this.fVh = new Array;
             var i = this.FbDataInternal.stateTriggersLength();
@@ -66,7 +57,6 @@ class FbEntityGroupComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.stateTriggers(t, new fb_component_1.EntityStateTrigger);
                     this.fVh.push(FbEntityStateTrigger_1.FbEntityStateTrigger.Create(e))
                 }
@@ -75,13 +65,11 @@ class FbEntityGroupComponent
     }
     get FinishState()
     {
-
         return this.pVh || (this.pVh = !0; this.vVh = FbFinishStateTrigger_1.FbFinishStateTrigger.Create(this.FbDataInternal.finishState()));
         this.vVh
     }
     get FailureState()
     {
-
         return this.yVh || (this.yVh = !0; this.SVh = FbFailureStateTrigger_1.FbFailureStateTrigger.Create(this.FbDataInternal.failureState()));
         this.SVh
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkillButtonCustomHandleFactory = void 0;
@@ -9,21 +8,16 @@ const SkillButtonCustomById_1 = require("../../../../Core/Define/ConfigQuery/Ski
 SkillButtonCustomHandle_1 = require("./SkillButtonCustomHandle");
 class SkillButtonCustomHandleFactory
 {
-
     static GetSkillButtonCustomHandleById(t)
     {
-
         if (0 !== t)
         {
-
             t = SkillButtonCustomById_1.configSkillButtonCustomById.GetConfig(t);
             if (t)
             {
-
                 var o = this.GetSkillButtonCustomHandleByType(t.Type);
                 if (o)
                 {
-
                     for (const l of t.TagIds) o.TagIds.push(l);
                     for (const u of t.BuffIds) o.BuffIds.push(u);
                     for (const n of t.Params) o.Params.push(n)
@@ -34,7 +28,6 @@ class SkillButtonCustomHandleFactory
     }
     static GetSkillButtonCustomHandleByType(t)
     {
-
         var o = SkillButtonCustomHandleFactory.Map.get(t);
         if (o) return (o = new o).HandleType = t, o
     }

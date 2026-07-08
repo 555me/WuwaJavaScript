@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionDisableAlertConditionHelper = void 0;
@@ -10,13 +9,10 @@ FbDisableAlertAreaDungeonCondition_1 = require("./FbDisableAlertAreaDungeonCondi
 FbDisableAlertAreaQuestCondition_1 = require("./FbDisableAlertAreaQuestCondition");
 class UnionDisableAlertConditionHelper
 {
-
     static GetUnionDisableAlertConditionObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionDisableAlertCondition.DisableAlertAreaDungeonCondition:
                 return new fb_action_1.DisableAlertAreaDungeonCondition;
             case fb_action_1.UnionDisableAlertCondition.DisableAlertAreaQuestCondition:
@@ -27,10 +23,8 @@ class UnionDisableAlertConditionHelper
     }
     static ReadUnionDisableAlertCondition(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionDisableAlertCondition.DisableAlertAreaDungeonCondition:
                 return FbDisableAlertAreaDungeonCondition_1.FbDisableAlertAreaDungeonCondition.Create(t);
             case fb_action_1.UnionDisableAlertCondition.DisableAlertAreaQuestCondition:

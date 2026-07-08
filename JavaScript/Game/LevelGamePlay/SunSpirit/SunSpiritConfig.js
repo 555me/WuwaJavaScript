@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SunSpiritConfig = void 0;
 const Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
 class SunSpiritConfig
 {
-
     constructor()
     {
-
         this.CrowdAiConfig = void 0;
         this.CrowdAiSystemIndex = 0;
         this.AroundPlayerPosQueryRadius = 200;
@@ -42,7 +39,6 @@ class SunSpiritConfig
     }
     UpdateFromUeData(t)
     {
-
         this.CrowdAiConfig = t.CrowdAiConfig;
         this.CrowdAiSystemIndex = t.CrowdAiSystemIndex;
         this.AroundPlayerPosQueryRadius = t.AroundPlayerPosQueryRadius;

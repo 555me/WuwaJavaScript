@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SolarSpeedResultView = void 0;
@@ -16,10 +15,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 SolarSpeedDefine_1 = require("../SolarSpeedDefine");
 class SolarSpeedResultView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tFe = void 0;
         this.lGe = void 0;
@@ -28,31 +25,26 @@ class SolarSpeedResultView extends UiViewBase_1.UiViewBase
         this.P3_ = () => new this.Pe.PanelType;
         this.kZs = () =>
         {
-
             this.Pe.ConfirmClick?.();
             this.GetItem(3)?.SetUIActive(!1)
         };
         this.eFl = e =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "结果界面《start》动画触发", ["passData", e]);
             this.lH_()
         };
         this.Hlc = e =>
         {
-
             for (const t of this.tFe.GetLayoutItemList()) t.RefreshAddFriendByPlayerIdExternal(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.Pe = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.GetItem(3)?.SetUIActive(!0);
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.P3_);
         this.hH_ = this.tFe.GetUiAnimController();
@@ -62,30 +54,25 @@ class SolarSpeedResultView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.tFe.SetActive(!1);
         this.mGe()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.eFl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ApplicationSent; this.Hlc)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.eFl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ApplicationSent; this.Hlc)
     }
     async lH_()
     {
-
         await this.tFe.RefreshByDataAsync(this.Pe.RoleDataList);
         this.tFe.SetActive(!0);
         this.hH_.Play("Start")
     }
     mGe()
     {
-
         this.Pe.TitleId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); this.Pe.TitleId)
     }
 }

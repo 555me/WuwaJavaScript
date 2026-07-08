@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorParkourMainView = void 0;
@@ -22,10 +21,8 @@ MotorParkourLevelItem_1 = require("./Item/MotorParkourLevelItem");
 MotorParkourRankItem_1 = require("./Item/MotorParkourRankItem");
 class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.lbf = void 0;
@@ -34,7 +31,6 @@ class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase
         this.lqe = void 0;
         this.Og = i =>
         {
-
             this.lbf = i;
             this._bf.SelectGridProxy(this._bf.GetScrollItemByKey(i.Id)?.GridIndex);
             var e = this.GetTexture(8);
@@ -43,7 +39,6 @@ class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.GZt = i =>
         {
-
             var e;
             if (!i.IsUnLock) return i.IsReachUnlockTime() ? void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MotorParkour_GuideText_1") : (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("GuideTips_96101_Content"); e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.UnlockTime, e), void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e));
             this.Og(i);
@@ -51,21 +46,17 @@ class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.c71 = () =>
         {
-
             var i = new MotorParkourLevelItem_1.MotorParkourLevelItem;
             return i.OnToggleCallback = this.GZt, i
         };
         this.Nn1 = () =>
         {
-
             return new MotorParkourRankItem_1.MotorParkourRankItem
         };
         this.g6e = () =>
         {
-
             var i = this.CNe.GetSelectedLevelDataInRewardView();
             i = {
-
                 ActivityData: this.CNe,
                 SelectLevelData: i
             };
@@ -73,18 +64,15 @@ class MotorParkourMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.dxl = () =>
         {
-
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.EnterMotorParkourDungeonDirectly(this.lbf.Id)
         };
         this.AMo = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UITexture], [10, UE.UIVerticalLayout], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIButtonComponent], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UITexture]];
         this.BtnBindInfo = [[4;
 this.g6e], [13;
@@ -92,7 +80,6 @@ this.dxl]]
     }
     async OnBeforeStartAsync()
     {
-
         ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController.IsNeedShowMotorParkourMainView = !1;
         this.CNe = this.OpenParam;
         this._bf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.c71, void 0, !0);
@@ -105,10 +92,8 @@ this.dxl]]
     }
     OnBeforeShow()
     {
-
         this._bf.RefreshByData(this.CNe.GetLevelDataList(), () =>
         {
-
             this.Og(this.lbf);
             this._bf.LateScrollTo(this._bf.GetItemByKey(this.lbf.Id))
         }, !0);
@@ -122,7 +107,6 @@ this.dxl]]
     }
     OnTick(i)
     {
-
         var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
         e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, e);
         this.GetText(6)?.SetText(e)

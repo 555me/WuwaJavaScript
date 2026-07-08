@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CountDownChallengeView = void 0;
@@ -21,10 +20,8 @@ SWITCH_ANIM = "Switch";
 ADD_ANIM = "Add";
 class CountDownChallengeView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.f6a = 0;
         this.mNe = 0;
@@ -37,47 +34,34 @@ class CountDownChallengeView extends UiViewBase_1.UiViewBase
         this.SequencePlayer = void 0;
         this.PYt = (e, t) =>
         {
-
             var i, s, h;
             this.f6a = this.mNe;
             this.mNe = e;
             this.mNe <= 0 ? (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !0; this.CloseMe(e =>
             {
-
                 e && (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !1)
-            })) : (e = 10 <= this.mNe, 10 <= this.f6a && !e && (this.SequencePlayer.GetCurrentSequence() === SWITCH_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(SWITCH_ANIM)); s = ((s = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + s; h = ((h = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + h; i = Math.floor((this.mNe - Math.floor(this.mNe)) * ONE_HUNDRED); this.AYt?.SetText(s + `:${
-
-h
-}:` + ((i < 10 ? "0" : "") + i)); this.AYt?.SetArtTextData(e ? this.Nqa : this.Fqa), t && (this.kqa?.SetArtTextData(e ? this.Nqa : this.Fqa); s = Math.round((t - this.MYt) / 1e3); this.MYt = t, 0 !== s) && (this.kqa?.SetText(0 < s ? `+${
-
-s
-}s` : s + "s"); this.SequencePlayer.GetCurrentSequence() === ADD_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(ADD_ANIM)); h = PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Gqa); this.GetText(1)?.SetText(h))
+            })) : (e = 10 <= this.mNe, 10 <= this.f6a && !e && (this.SequencePlayer.GetCurrentSequence() === SWITCH_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(SWITCH_ANIM)); s = ((s = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + s; h = ((h = Math.floor(this.mNe % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + h; i = Math.floor((this.mNe - Math.floor(this.mNe)) * ONE_HUNDRED); this.AYt?.SetText(s + `:${h}:` + ((i < 10 ? "0" : "") + i)); this.AYt?.SetArtTextData(e ? this.Nqa : this.Fqa), t && (this.kqa?.SetArtTextData(e ? this.Nqa : this.Fqa); s = Math.round((t - this.MYt) / 1e3); this.MYt = t, 0 !== s) && (this.kqa?.SetText(0 < s ? `+${s}s` : s + "s"); this.SequencePlayer.GetCurrentSequence() === ADD_ANIM && this.SequencePlayer.StopCurrentSequence(!1, !0); this.SequencePlayer.PlayLevelSequenceByName(ADD_ANIM)); h = PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Gqa); this.GetText(1)?.SetText(h))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIArtText], [3, UE.UIArtText]]
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         e = (this.MYt = e.TimerEndTime; this.Gqa = e.UiTitleKey; this.AYt = this.GetArtText(2); this.kqa = this.GetArtText(3); this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); this.Nqa = this.AYt.GetArtTextData(), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("TextData_NumB1"));
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUIArtTextData, (e, t) =>
         {
-
             e && e.IsValid() ? this.Fqa = e : Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 18, "CountDownChallengeView找不到artTextData：TextData_NumB1")
         }, 100; this.MemoryTag)
     }
     OnAddEventListener()
     {
-
         super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGamePlayCdChanged; this.PYt)
     }
     OnRemoveEventListener()
     {
-
         super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGamePlayCdChanged; this.PYt)
     }
 }

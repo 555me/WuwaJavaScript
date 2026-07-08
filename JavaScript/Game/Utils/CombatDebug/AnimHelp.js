@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AnimHelp = void 0;
 const CombatDebugScript_1 = require("./CombatDebugScript");
 class AnimHelp extends CombatDebugScript_1.CombatScriptSet
 {
-
     constructor()
     {
-
         super();
         this.ResetAnimInstanceCmd = new CombatDebugScript_1.CombatScriptUnit("AnimHelp.ResetAnimInstanceCmd", `
 const entityId = 15;

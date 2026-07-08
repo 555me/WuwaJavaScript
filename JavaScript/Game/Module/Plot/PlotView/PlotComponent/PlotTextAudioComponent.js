@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotTextAudioComponent = void 0;
@@ -17,10 +16,8 @@ MAX_LOAD_AUDIO_TIME = 3e3;
 BREAK_TIME = 1e3;
 class PlotTextAudioComponent
 {
-
     constructor()
     {
-
         this.wTt = 0;
         this.dRC = "";
         this.Drc = 0;
@@ -38,7 +35,6 @@ class PlotTextAudioComponent
         this.yRC = void 0;
         this.OnAudioLoadTimeout = () =>
         {
-
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 音频加载超时");
             this.StopAudio();
             this.yRC?.()
@@ -46,14 +42,12 @@ class PlotTextAudioComponent
     }
     Init(t)
     {
-
         this.pRC = t.OnAudioStartDelegate;
         this.vRC = t.OnAudioEndDelegate;
         this.yRC = t.OnAudioLoadTimeoutDelegate
     }
     PlayTalkAudio(t)
     {
-
         if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "正在播放音频，无法同时播放"), !1;
         this.v$e = !0;
         var i = t.PlotAudioConfig;
@@ -63,13 +57,11 @@ class PlotTextAudioComponent
         s = (this.mRC = 0; this.gRC = t; this.wTt);
         return this.lZi = AudioSystem_1.AudioSystem.PostEvent(e, void 0,
         {
-
             ExternalSourceName: o.SubtitleSrc,
             ExternalSourceMediaName: i,
-            CallbackMask: 1048584,
+            CallbackMask: 8,
             CallbackHandler: (t, i) =>
             {
-
                 this.OnAudioPlayCallback(s, e, t, i)
             }
         });
@@ -77,17 +69,14 @@ class PlotTextAudioComponent
     }
     TryPlayTalkAudioByTalkItem(t)
     {
-
         t = t.PlayVoice ? PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk) : void 0;
         return !!t && this.PlayTalkAudio(
         {
-
             PlotAudioConfig: t
         })
     }
     PlayTone(t)
     {
-
         if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "正在播放音频，无法同时播放"), !1;
         var i = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(t.TimberId, t.UniversalToneId);
         if (!i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "通用语气配置无法获取，策划检查配置"), !1;
@@ -99,11 +88,9 @@ class PlotTextAudioComponent
         this.v$e = !0;
         this.lZi = AudioSystem_1.AudioSystem.PostEvent(o, void 0,
         {
-
-            CallbackMask: 1048584,
+            CallbackMask: 8,
             CallbackHandler: (t, i) =>
             {
-
                 this.OnAudioPlayCallback(e, o, t, i)
             }
         });
@@ -111,38 +98,30 @@ class PlotTextAudioComponent
     }
     TryPlayToneByTalkItem(t)
     {
-
         return !this.sye && !this.v$e && !(!(t = t.UniversalTone) || void 0 === t.TimberId || void 0 === t.UniversalToneId) && (t = {
-
             TimberId: t.TimberId,
             UniversalToneId: t.UniversalToneId
         }; this.PlayTone(t))
     }
     PauseAudio()
     {
-
         this.Gjr || (this.v$e ? (this.CRC?.Pause(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 暂停音频加载超时定时器")) : this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 暂停音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 1,
         {
-
             TransitionDuration: BREAK_TIME
         }); this.Gjr = !0))
     }
     ResumeAudio()
     {
-
         this.Gjr && (this.v$e ? (this.CRC?.Resume(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 恢复音频加载超时定时器")) : this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.$bn !== LanguageSystem_1.LanguageSystem.PackageAudio ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotTextLogic] 恢复时：音频切换了语言，重播"); this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio; this.StopAudio(); this.Replay()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 恢复时音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 2,
         {
-
             TransitionDuration: BREAK_TIME
         }); this.Gjr = !1)))
     }
     StopAudio()
     {
-
         this.RemoveAudioLoadTimeoutTimer();
         this.wTt++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0,
         {
-
             TransitionDuration: 0
         });
         this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
@@ -153,10 +132,8 @@ class PlotTextAudioComponent
     }
     Replay()
     {
-
         switch (this.mRC)
         {
-
             case 0:
                 this.gRC && this.PlayTalkAudio(this.gRC);
                 break;
@@ -166,22 +143,18 @@ class PlotTextAudioComponent
     }
     OnAudioPlayCallback(t, i, o, e)
     {
-
         t !== this.wTt ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotViewHud] 废弃的音频回调", ["id", t], ["eventName", i], ["type", o]) : 0 === o ? this.OnAudioEnd() : 3 === o && (this.Drc = e.Duration; this.OnAudioStart())
     }
     AddAudioLoadTimeoutTimer()
     {
-
         this.CRC ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 音频加载超时定时器已存在") : this.v$e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 正在加载音频，无法添加音频加载超时定时器") : this.sye ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 正在播放音频，无法添加音频加载超时定时器") : this.CRC = TimerSystem_1.GameplayTimerSystem.Delay(this.OnAudioLoadTimeout, MAX_LOAD_AUDIO_TIME)
     }
     RemoveAudioLoadTimeoutTimer()
     {
-
         this.CRC && (TimerSystem_1.GameplayTimerSystem.Remove(this.CRC); this.CRC = void 0)
     }
     OnAudioStart()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotViewHud] 音频播放开始");
         this.v$e = !1;
         this.sye = !0;
@@ -190,7 +163,6 @@ class PlotTextAudioComponent
     }
     OnAudioEnd()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotViewHud] 音频播放完毕");
         this.sye = !1;
         this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
@@ -199,32 +171,26 @@ class PlotTextAudioComponent
     }
     GetAudioDuration()
     {
-
         return this.Drc
     }
     GetIsPlaying()
     {
-
         return this.sye
     }
     GetIsLoading()
     {
-
         return this.v$e
     }
     GetIsPaused()
     {
-
         return this.Gjr
     }
     GetPlayType()
     {
-
         return this.mRC
     }
     GetEventName()
     {
-
         return this.dRC
     }
 }

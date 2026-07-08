@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpaceUtils = void 0;
@@ -12,21 +11,17 @@ MathUtils_1 = require("./MathUtils");
 boundPoints = [Vector_1.Vector.Create(1, 1, 1), Vector_1.Vector.Create(1, 1, -1), Vector_1.Vector.Create(1, -1, 1), Vector_1.Vector.Create(1, -1, -1), Vector_1.Vector.Create(-1, 1, 1), Vector_1.Vector.Create(-1, 1, -1), Vector_1.Vector.Create(-1, -1, 1), Vector_1.Vector.Create(-1, -1, -1)];
 class SpaceUtils
 {
-
     static vz()
     {
-
         return this.Mz.length ? this.Mz.pop() : Vector_1.Vector.Create()
     }
     static Ez(t)
     {
-
         this.Mz.push(...t);
         t.length = 0
     }
     static IsComponentInRingArea(t, i, s; h = void 0)
     {
-
         var e = s.D_GetComponentBounds();
         r = (this.Sz.FromUeVector(e.Origin); this.yz.FromUeVector(e.BoxExtent), i.X * i.X);
         if (r < this.yz.X * this.yz.X || r < this.yz.Y * this.yz.Y) return this.Sz.Z = 0;
@@ -46,7 +41,6 @@ class SpaceUtils
     }
     static G9s(t, i, s, h)
     {
-
         s.Subtraction(t; this.O9s);
         this.O9s.X < 0 && (this.O9s.X = -this.O9s.X);
         this.O9s.Y < 0 && (this.O9s.Y = -this.O9s.Y);
@@ -54,7 +48,6 @@ class SpaceUtils
         let e = !1;
         if (this.O9s.X < 0 && (this.O9s.X = 0; e = !0); this.O9s.Y < 0)
         {
-
             if (e) return !0;
             this.O9s.Y = 0
         }
@@ -62,12 +55,10 @@ class SpaceUtils
     }
     static RPc(t)
     {
-
         return this.yz.X > t || this.yz.Y > t
     }
     static IsComponentInSectorArea(t, i, s, h)
     {
-
         var e = h.D_GetComponentBounds();
         if (this.yz.FromUeVector(e.BoxExtent); this.RPc(i.X)) return !0;
         this.Sz.FromUeVector(e.Origin);
@@ -82,7 +73,6 @@ class SpaceUtils
         u = 0;
         for (const V of boundPoints)
         {
-
             this.yz.Multiply(V; this.Lz);
             this.Iz.RotateVector(this.Lz; this.Lz);
             this.Lz.AdditionEqual(this.Tz);
@@ -94,7 +84,6 @@ class SpaceUtils
         }
         if (a)
         {
-
             if (3 === _ && 3 === n && this.Az()) return this.Ez(this.Uz);
             this.Ez(this.Rz), !0;
             this.Ez(this.Uz);
@@ -104,7 +93,6 @@ class SpaceUtils
     }
     static Az()
     {
-
         for (const t of this.Uz)
             for (const i of this.Rz)
                 if (!(Math.abs(i.Y - t.Y) < MathUtils_1.MathUtils.SmallNumber) && 0 <= i.X - (i.X - t.X) / (i.Y - t.Y) * i.Y) return !0;
@@ -112,13 +100,11 @@ class SpaceUtils
     }
     static IsLocationInSideBullet(t, i)
     {
-
         var s = Vector_1.Vector.DistSquared(t.GetCollisionLocation(), i);
         i = t.BulletDataMain.Base;
         h = i.Size;
         switch (i.Shape)
         {
-
             case 0:
                 return s < h.X * h.X && s < h.Y * h.Y && s < h.Z * h.Z ? !0 : !1;
             case 1:

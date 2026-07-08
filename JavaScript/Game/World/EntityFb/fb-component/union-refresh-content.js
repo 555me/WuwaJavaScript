@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionRefreshContent = exports.unionToUnionRefreshContent = exports.UnionRefreshContent = void 0;
@@ -11,10 +10,8 @@ var UnionRefreshContent;
 
 function unionToUnionRefreshContent(e, n)
 {
-
     switch (UnionRefreshContent[e])
     {
-
         case "NONE":
             return;
         case "AllRefreshContent":
@@ -28,10 +25,8 @@ function unionToUnionRefreshContent(e, n)
 
 function unionListToUnionRefreshContent(e, n, t)
 {
-
     switch (UnionRefreshContent[e])
     {
-
         case "NONE":
             return;
         case "AllRefreshContent":
@@ -43,7 +38,6 @@ function unionListToUnionRefreshContent(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AllRefreshContent = 1] = "AllRefreshContent";
     e[e.RandomEntityRefreshContent = 2] = "RandomEntityRefreshContent"

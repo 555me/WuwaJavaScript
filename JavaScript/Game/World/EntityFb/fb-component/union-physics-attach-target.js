@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPhysicsAttachTarget = exports.unionToUnionPhysicsAttachTarget = exports.UnionPhysicsAttachTarget = void 0;
@@ -12,10 +11,8 @@ var UnionPhysicsAttachTarget;
 
 function unionToUnionPhysicsAttachTarget(t, a)
 {
-
     switch (UnionPhysicsAttachTarget[t])
     {
-
         case "NONE":
             return;
         case "ActorAttachTarget":
@@ -31,10 +28,8 @@ function unionToUnionPhysicsAttachTarget(t, a)
 
 function unionListToUnionPhysicsAttachTarget(t, a, e)
 {
-
     switch (UnionPhysicsAttachTarget[t])
     {
-
         case "NONE":
             return;
         case "ActorAttachTarget":
@@ -48,7 +43,6 @@ function unionListToUnionPhysicsAttachTarget(t, a, e)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.ActorAttachTarget = 1] = "ActorAttachTarget";
     t[t.EntityAttachTarget = 2] = "EntityAttachTarget";

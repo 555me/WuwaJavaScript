@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletEffectInfo = void 0;
 const EffectSystem_1 = require("../../../Effect/EffectSystem");
 class BulletEffectInfo
 {
-
     constructor()
     {
-
         this.EffectData = void 0;
         this.Effect = 0;
         this.EffectExtremity = 0;
@@ -24,7 +21,6 @@ class BulletEffectInfo
     }
     Clear()
     {
-
         EffectSystem_1.EffectSystem.IsValid(this.EffectExtremity) && EffectSystem_1.EffectSystem.StopEffectById(this.EffectExtremity, "[BulletEffectInfo.Clear]", !0), EffectSystem_1.EffectSystem.IsValid(this.EffectBlock) && EffectSystem_1.EffectSystem.StopEffectById(this.EffectBlock, "[BulletEffectInfo.Clear]", !0);
         this.EffectData = void 0;
         this.Effect = 0;

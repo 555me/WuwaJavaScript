@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Quest = void 0;
@@ -20,10 +19,8 @@ QuestDefine_1 = require("../../QuestDefine");
 QuestUtil_1 = require("../../QuestUtil");
 class Quest extends LogicTreeContainer_1.LogicTreeContainer
 {
-
     constructor(t, e)
     {
-
         super();
         this.InnerId = 0;
         this.InnerType = void 0;
@@ -63,113 +60,91 @@ this.InnerId], ["配置路径", QuestDefine_1.QUEST_CONFIGPATH])
     }
     get Id()
     {
-
         return this.InnerId ?? QuestDefine_1.INVALID_QUEST_ID
     }
     get Type()
     {
-
         return this.InnerType
     }
     get MainTypeId()
     {
-
         return this.InnerMainType
     }
     get ChapterId()
     {
-
         return this.Lo.ChapterId
     }
     get HideAcceptQuestMark()
     {
-
         return this.IsHideInTaskList || 11 === this.Type || this.Lo.IsHideAcceptMarkOnNpc
     }
     get Status()
     {
-
         return this.InnerStatus
     }
     get IsProgressing()
     {
-
         return this.Status === Protocol_1.Aki.Protocol.hTs.nvs
     }
     get IsInteractValid()
     {
-
         return !ModelManager_1.ModelManager.GameModeModel.IsMulti || "SingleHangUpOnline" !== this.OnlineType
     }
     get SubType()
     {
-
         return this.InnerSubType
     }
     get RewardId()
     {
-
         return 0 !== this.StageRewardId ? this.StageRewardId : this.$ro
     }
     get NameKey()
     {
-
         let t = this.Qro;
         return t = void 0 !== t && 0 !== t.length ? t : this.uno
     }
     get Name()
     {
-
         return PublicUtil_1.PublicUtil.GetConfigTextByKey(this.NameKey)
     }
     get QuestDescribe()
     {
-
         let t = this.Xro;
         return void 0 !== t && 0 !== t.length || (t = this.Kro), PublicUtil_1.PublicUtil.GetConfigTextByKey(t)
     }
     get QuestShowConditionDescribe()
     {
-
         return PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Lo.PreShowInfo?.TidPreShowDesc ?? "")
     }
     get QuestShowCondition()
     {
-
         return this.Lo.PreShowInfo?.PreShowCondition?.Conditions
     }
     get UnlockCondition()
     {
-
         return this.Lo.ProvideType?.Conditions
     }
     get QuestMarkId()
     {
-
         return QuestUtil_1.QuestUtil.GetQuestMarkId(this.MainTypeId; this.Id)
     }
     get FocusSetting()
     {
-
         return this.IH1
     }
     Destroy()
     {
-
         this.Lo = void 0;
         this.AcceptQuestOptionConfig && (ModelManager_1.ModelManager.MapModel.RemoveMapMark(12; this.Jro); this.Jro = 0), super.Destroy()
     }
     UpdateState(t, e)
     {
-
         var i = this.InnerStatus;
         i = (this.InnerStatus = t, i !== this.InnerStatus);
         if (i)
         {
-
             switch (t)
             {
-
                 case Protocol_1.Aki.Protocol.hTs.CTs:
                     this.OnQuestStateToReady();
                     break;
@@ -188,10 +163,8 @@ this.InnerId], ["配置路径", QuestDefine_1.QUEST_CONFIGPATH])
     }
     OnQuestStateToReady()
     {
-
         switch (this.DistributeType)
         {
-
             case "Interact":
                 ModelManager_1.ModelManager.QuestNewModel.AddCanAcceptQuest(this.Id);
                 this.AddAcceptQuestMark();
@@ -207,37 +180,31 @@ this.DistributeType])
     }
     AddAcceptQuestMark()
     {
-
         var t = this.IsHideInTaskList || 11 === this.Type;
         this.HideAcceptQuestMark || t || ((t = this.AcceptQuestOptionConfig) ? this.Zro(t.EntityId; this.DungeonId) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "交互接取的任务没有配交互选项", ["任务Id";
 this.Id]))
     }
     OnQuestToProgress()
     {
-
         ModelManager_1.ModelManager.QuestNewModel.RemoveCanAcceptQuest(this.Id);
         this.AcceptQuestOptionConfig && (ModelManager_1.ModelManager.MapModel.RemoveMapMark(12; this.Jro); this.Jro = 0)
     }
     OnQuestToFinish()
     {
-
         this.Finished = !0, QuestController_1.QuestNewController.TryChangeTrackedQuest2(this.Id);
         QuestController_1.QuestNewController.QuestRangeFailWarningTreeId === this.TreeId && QuestController_1.QuestNewController.HideCancelRangeFailWaringEffect()
     }
     OnQuestToDelete()
     {
-
         var t;
         ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id === this.Id && (t = this.Finished ? 1 : 0, QuestController_1.QuestNewController.RequestTrackQuest(this.Id, !1, 2, t));
         QuestController_1.QuestNewController.QuestRangeFailWarningTreeId === this.TreeId && QuestController_1.QuestNewController.HideCancelRangeFailWaringEffect()
     }
     Zro(t, e)
     {
-
         var i;
         ModelManager_1.ModelManager.CreatureModel.GetEntityData(t, e) ? (e = this.QuestMarkId) && this.IsInteractValid && 0 === this.Jro && ((i = ModelManager_1.ModelManager.QuestNewModel.QuestIdToExternalAddedQuestMarkId?.get(this.Id)) ? this.Jro = i : (i = new MapDefine_1.QuestMarkCreateInfo(
         {
-
             TrackTarget: t,
             MarkConfigId: e,
             MarkType: 12,
@@ -247,15 +214,18 @@ this.Id]))
             EntityConfigId: t,
             MapAndDungeonInfo:
             {
-
                 DungeonId: this.DungeonId
             }
         }); this.Jro = ModelManager_1.ModelManager.MapModel.CreateMapMark(i))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 49, "给任务添加地图标记时,找不到对应的实体", ["任务Id:";
 this.Id], ["实体Id", t])
     }
+    CanShowInRecall()
+    {
+        return !1
+    }
     CanShowInUiPanel()
     {
-
+        if (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && !this.CanShowInRecall()) return !1;
         if (this.IsQuestCanPreShow()) return !0;
         if ((this.Status === Protocol_1.Aki.Protocol.hTs.Proto_InActive || this.Status === Protocol_1.Aki.Protocol.hTs.CTs) && (this.LockByLackResource || this.LockByFocusMode)) return !this.IsHideInTaskList && 11 !== this.Type || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(this.Id) && void 0 !== HiddenQuestWhiteByQuestId_1.configHiddenQuestWhiteByQuestId.GetConfig(this.Id);
         if (this.Status !== Protocol_1.Aki.Protocol.hTs.nvs) return !1;
@@ -265,42 +235,34 @@ this.Id], ["实体Id", t])
     }
     IsQuestCanPreShow()
     {
-
         return ModelManager_1.ModelManager.QuestNewModel.IsPreShowQuest(this.Id)
     }
     IsQuestHasRecommendPreQuest()
     {
-
         return void 0 !== this.Yro
     }
     GetRecommendPreQuest()
     {
-
         return this.Yro
     }
     SetQuestStageName(t)
     {
-
         this.Qro = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuestStageNameChange; this.Id)
     }
     SetQuestStageDesc(t)
     {
-
         this.Xro = t
     }
     SetQuestStageReward(t)
     {
-
         this.StageRewardId = t
     }
     SetTrack(t; e = 0)
     {
-
         super.SetTrack(t, e), t && QuestController_1.QuestNewController.RedDotRequest(this.Id, 0)
     }
     GetCanAcceptMapMarkId()
     {
-
         return this.Jro
     }
 }

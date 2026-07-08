@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletCasterBatch = void 0, require("./BulletCasterSprint"), require("./BulletCasterStationary");
@@ -13,10 +12,8 @@ BulletCasterUtils_1 = require("./BulletCasterUtils");
 IBulletCaster_1 = require("./IBulletCaster");
 class BulletCasterBatch
 {
-
     constructor(t, e, s, i, r, o, l, h)
     {
-
         this.OwnerEntity = t;
         this.LoopInterval = e;
         this.DelayTime = s;
@@ -25,12 +22,10 @@ class BulletCasterBatch
         this.mCl = void 0;
         this.dCl = () =>
         {
-
             for (const t of this.BulletCasters) t.Start()
         };
         for (const m of i)
         {
-
             var a = m.BulletIndex - 1;
             a = new IBulletCaster_1.BulletCasterInitParam(t, m, l[a], o, r);
             u = BulletCasterFactory_1.BulletCasterClassFactory.GetInstance(h ?? IComponent_1.EBatchBulletMovementType.Sprint, a);
@@ -39,17 +34,14 @@ class BulletCasterBatch
     }
     Start()
     {
-
         this.DelayTime < TimerSystem_1.MIN_TIME ? this._Cl() : this.cCl = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this._Cl()
         }; this.DelayTime);
         this.SetTimeDilationRespectOwnerEntity()
     }
     Stop()
     {
-
         for (const t of this.BulletCasters) t.Stop();
         this.mCl?.Valid() && this.mCl.Remove();
         this.mCl = void 0;
@@ -58,21 +50,18 @@ class BulletCasterBatch
     }
     SetTimeDilationRespectOwnerEntity()
     {
-
-        var t = this.OwnerEntity.GetComponent(135);
+        var t = this.OwnerEntity.GetComponent(137);
         t = this.OwnerEntity.TimeDilation * (t?.CurrentTimeScale ?? 1);
         this.SetTimeDilation(t)
     }
     SetTimeDilation(t)
     {
-
         this.cCl?.Valid() && BulletCasterUtils_1.BulletCasterUtils.SetTimerHandleTimeDilation(this.cCl, t);
         this.mCl?.Valid() && BulletCasterUtils_1.BulletCasterUtils.SetTimerHandleTimeDilation(this.mCl, t);
         for (const e of this.BulletCasters) e.SetTimeDilation(t)
     }
     _Cl()
     {
-
         this.LoopInterval < TimerSystem_1.MIN_TIME ? this.dCl() : (this.dCl(); this.mCl = TimerSystem_1.TimerSystem.Forever(this.dCl; this.LoopInterval));
         this.SetTimeDilationRespectOwnerEntity()
     }

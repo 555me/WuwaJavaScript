@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowPlayPlot = void 0;
@@ -10,10 +9,8 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowPlayPlot extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yXd = StringUtils_1.EMPTY_STRING;
         this.B2o = 0;
@@ -27,7 +24,6 @@ class LevelFlowPlayPlot extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     Init(t, s, i, e, l, o, h, r)
     {
-
         return this.yXd = t;
         this.B2o = s;
         this.tRl = i;
@@ -40,7 +36,6 @@ class LevelFlowPlayPlot extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     OnExecute()
     {
-
         ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.yXd; this.B2o; this.tRl; this.nx; this.SXd; this.MXd; this.CXd; this.WHt; this.WU);
         this.FinishExecute(!0)
     }

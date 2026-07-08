@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GolemHackingConfig = void 0;
@@ -10,10 +9,8 @@ DaemonHackConfigCsvById_1 = require("../../../../Core/Define/ConfigQuery/DaemonH
 ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 class GolemHackingConfig extends ConfigBase_1.ConfigBase
 {
-
     GetPlayConfig(e)
     {
-
         var o = DaemonHackConfigCsvById_1.configDaemonHackConfigCsvById.GetConfig(e);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("GolemHacking", 77, "DaemonHackConfigCsv数据无效", ["Id", e]), o
     }

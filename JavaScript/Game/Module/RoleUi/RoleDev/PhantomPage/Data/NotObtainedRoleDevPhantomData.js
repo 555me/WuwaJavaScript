@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NotObtainedRoleDevPhantomData = void 0;
@@ -10,28 +9,23 @@ RoleDevPhantomDataUtils_1 = require("./RoleDevPhantomDataUtils");
 RoleDevPhantomViewItemDataBase_1 = require("./RoleDevPhantomViewItemDataBase");
 class NotObtainedRoleDevPhantomData extends RoleDevPhantomViewItemDataBase_1.RoleDevPhantomViewItemDataBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Mvd = []
     }
     InitByRoleType(t)
     {
-
         var e;
         this.RoleDevViewModelInternal && !this.RoleDevViewModelInternal.CheckRoleIdIsCreated(this.RoleId) && (e = RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils.GetDefaultRecommendFetterGroupId(this.RoleId); this.RoleDevViewModelInternal.SetRoleRecommendFetterGroupId(this.RoleId, e));
         this.RefreshSuitDataList()
     }
     GetSuitDataList()
     {
-
         return this.Mvd
     }
     RefreshSuitDataList()
     {
-
         var t;
         e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.RoleId);
         e && this.RoleDevViewModelInternal && (RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils.SortRecommendInfo(e); t = this.RoleDevViewModelInternal.GetRoleRecommendFetterGroupId(this.RoleId); this.Mvd = RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils.RefreshSuitDataListByRecommendInfo(this.RoleId, e, t))

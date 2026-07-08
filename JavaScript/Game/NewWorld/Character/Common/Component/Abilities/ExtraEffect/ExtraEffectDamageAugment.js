@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DamageAugment = void 0;
@@ -12,10 +11,8 @@ ExtraEffectBase_1 = require("./ExtraEffectBase");
 var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 class DamageAugment extends ExtraEffectBase_1.BuffEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gXo = EAttributeId.Proto_EAttributeType_None;
         this.fXo = -0;
@@ -24,7 +21,6 @@ class DamageAugment extends ExtraEffectBase_1.BuffEffect
     }
     InitParameters(t)
     {
-
         var e = t.ExtraEffectParameters;
         r = t.ExtraEffectGrowParameters1;
         t = t.ExtraEffectGrowParameters2;
@@ -36,16 +32,14 @@ class DamageAugment extends ExtraEffectBase_1.BuffEffect
     }
     OnExecute()
     {
-
         var t = this.gXo;
-        e = this.InstigatorEntity?.Entity?.CheckGetComponent(185);
+        e = this.InstigatorEntity?.Entity?.CheckGetComponent(187);
         r = this.fXo;
         s = this.pXo;
         r = r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
         let i = 0;
         switch (this.vXo)
         {
-
             case 0:
                 i = e.GetBaseValue(t);
                 break;
@@ -56,7 +50,6 @@ class DamageAugment extends ExtraEffectBase_1.BuffEffect
     }
     static ApplyEffects(t, e)
     {
-
         var r = e.Attacker.OwnerBuffComponent;
         s = e.Target.OwnerBuffComponent;
         let i = 0;

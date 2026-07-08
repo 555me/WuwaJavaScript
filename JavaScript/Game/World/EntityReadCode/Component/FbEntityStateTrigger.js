@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbEntityStateTrigger = void 0;
@@ -11,10 +10,8 @@ FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 FbEntityGroupCondition_1 = require("../Condition/FbEntityGroupCondition");
 class FbEntityStateTrigger
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.MVh = !1;
         this.EVh = void 0;
@@ -27,21 +24,17 @@ class FbEntityStateTrigger
     }
     static Create(t)
     {
-
         if (t) return new FbEntityStateTrigger(t)
     }
     get GroupCondition()
     {
-
         return this.MVh || (this.MVh = !0; this.EVh = FbEntityGroupCondition_1.FbEntityGroupCondition.Create(this.FbDataInternal.groupCondition()));
         this.EVh
     }
     get SuccessActions()
     {
-
         if (!this.IVh)
         {
-
             this.IVh = !0;
             this.TVh = new Array;
             var i = this.FbDataInternal.successActionsLength();
@@ -49,7 +42,6 @@ class FbEntityStateTrigger
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var o = this.FbDataInternal.successActions(t, new fb_action_1.ActionInfo);
                     this.TVh.push(FbActionInfo_1.FbActionInfo.Create(o))
                 }
@@ -58,10 +50,8 @@ class FbEntityStateTrigger
     }
     get FailActions()
     {
-
         if (!this.bVh)
         {
-
             this.bVh = !0;
             this.LVh = new Array;
             var i = this.FbDataInternal.failActionsLength();
@@ -69,7 +59,6 @@ class FbEntityStateTrigger
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var o = this.FbDataInternal.failActions(t, new fb_action_1.ActionInfo);
                     this.LVh.push(FbActionInfo_1.FbActionInfo.Create(o))
                 }
@@ -78,7 +67,6 @@ class FbEntityStateTrigger
     }
     get Condition()
     {
-
         return this.f_h || (this.f_h = !0; this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition()));
         this.X6o
     }

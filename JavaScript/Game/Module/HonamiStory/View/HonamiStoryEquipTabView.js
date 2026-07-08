@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryEquipTabView = void 0;
@@ -13,10 +12,8 @@ HonamiStoryEquipBackpackPanel_1 = require("./Backpack/HonamiStoryEquipBackpackPa
 HonamiStoryInteractController_1 = require("./Backpack/HonamiStoryInteractController");
 class HonamiStoryEquipTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Rgd = void 0;
         this.BackpackPanel = void 0;
@@ -24,24 +21,20 @@ class HonamiStoryEquipTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await Promise.all([this.DragController.Init(this.GetItem(3));
 this.$Xl();
 this.wgd()])
     }
     OnBeforeShow()
     {
-
         this.DragController.OnBeforeShow()
     }
     async wgd()
     {
-
         var a = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerBackpackData();
         this.Rgd = new HonamiStoryEquipBackpackPanel_1.HonamiStoryEquipBackpackPanel;
         this.DragController.RegisterPanel(this.Rgd);
@@ -49,7 +42,6 @@ this.wgd()])
     }
     async $Xl()
     {
-
         var a = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(1);
         this.BackpackPanel = new HonamiStoryBackpackPanel_1.HonamiStoryBackpackPanel;
         this.DragController.RegisterPanel(this.BackpackPanel);
@@ -57,7 +49,6 @@ this.wgd()])
     }
     GetGuideUiItemAndUiItemForShowEx(a)
     {
-
         var e;
         if (0 !== a.length) return "RolePanel" === (e = a[0]) || "Equips" === e || "AddBtn" === e || "UpdateBtn" === e ? this.Rgd?.GetGuideUiItemAndUiItemForShowEx(a) : "BtnSell" === e || "ToggleSelect" === e || "BtnReset" === e ? this.BackpackPanel?.GetGuideUiItemAndUiItemForShowEx(a) : void 0
     }

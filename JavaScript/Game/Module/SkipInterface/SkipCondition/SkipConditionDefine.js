@@ -1,26 +1,21 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.skipConditionCheckerMap = exports.TeleportStateConditionChecker = exports.QuestStateConditionChecker = exports.SystemFunctionConditionChecker = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class SystemFunctionConditionChecker
 {
-
     Parse(e)
     {
-
         return {
-
             ConditionType: 1,
             FunctionType: e[0]
         }
     }
     Check(e)
     {
-
         e = this.Parse(e).FunctionType;
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(e)
     }
@@ -28,12 +23,9 @@ class SystemFunctionConditionChecker
 exports.SystemFunctionConditionChecker = SystemFunctionConditionChecker;
 class QuestStateConditionChecker
 {
-
     Parse(e)
     {
-
         return {
-
             ConditionType: 2,
             QuestId: e[0],
             CheckQuestState: e[1]
@@ -41,7 +33,6 @@ class QuestStateConditionChecker
     }
     Check(e)
     {
-
         var e = this.Parse(e);
         t = e.QuestId;
         e = e.CheckQuestState;
@@ -52,12 +43,9 @@ class QuestStateConditionChecker
 exports.QuestStateConditionChecker = QuestStateConditionChecker;
 class TeleportStateConditionChecker
 {
-
     Parse(e)
     {
-
         return {
-
             ConditionType: 3,
             MarkId: e[0],
             CheckTeleportState: e[1]
@@ -65,7 +53,6 @@ class TeleportStateConditionChecker
     }
     Check(e)
     {
-
         var e = this.Parse(e);
         t = e.MarkId;
         e = e.CheckTeleportState;

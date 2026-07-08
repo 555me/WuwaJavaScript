@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CaveHoleSecondaryPanel = void 0;
@@ -9,25 +8,20 @@ const WorldMapSecondaryUiLayoutA_1 = require("../WorldMapSecondaryUiLayout/World
 WorldMapSecondaryUiLayoutHelper_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutHelper");
 class CaveHoleSecondaryPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OnConfirmBtnClick = () =>
         {
-
             this.HandleTrack()
         }
     }
     GetResourceId()
     {
-
         return "UiItem_GeneralPanel_Prefab"
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         super.SetupWorldMapSecondaryUiLayout();
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
@@ -36,7 +30,6 @@ class CaveHoleSecondaryPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecond
     }
     OnShowWorldMapSecondaryUi(e)
     {
-
         this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext);
         this.UpdateTopRightIconActive();
         this.UpdateRightDownIconActive();

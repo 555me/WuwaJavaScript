@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattlePassRewardGridItem = exports.BattlePassRewardItem = exports.BattlePassRewardData = void 0;
@@ -13,10 +12,8 @@ BattlePassController_1 = require("./../BattlePassController");
 BattlePassSmallGridItem_1 = require("./BattlePassSmallGridItem");
 class BattlePassRewardData
 {
-
     constructor(t)
     {
-
         this.FreeRewardItem = [];
         this.PayRewardItem = [];
         this.Level = 0;
@@ -24,7 +21,6 @@ class BattlePassRewardData
     }
     IsThisType(t)
     {
-
         for (const s of this.FreeRewardItem)
             if (s.ItemType === t) return !0;
         for (const e of this.PayRewardItem)
@@ -33,10 +29,8 @@ class BattlePassRewardData
     }
     GetItemCount(t, s)
     {
-
         if (t === Protocol_1.Aki.Protocol.ANs.Proto_Free)
         {
-
             const e = this.GetFreeRewardItem(s);
             return e.Item[1]
         }
@@ -45,13 +39,11 @@ class BattlePassRewardData
     }
     GetFreeRewardItem(t)
     {
-
         for (const s of this.FreeRewardItem)
             if (s.Item[0].ItemId === t) return s
     }
     GetPayRewardItem(t)
     {
-
         for (const s of this.PayRewardItem)
             if (s.Item[0].ItemId === t) return s
     }
@@ -59,64 +51,53 @@ class BattlePassRewardData
 exports.BattlePassRewardData = BattlePassRewardData;
 class BattlePassRewardItem
 {
-
     constructor(t, s; e = 0)
     {
-
         this.Item = void 0;
         this.ItemType = void 0;
         this.Item = [
         {
-
             IncId: 0,
             ItemId: t
-}, s];
+        }, s];
         this.ItemType = e
     }
 }
 exports.BattlePassRewardItem = BattlePassRewardItem;
 class BattlePassRewardGridItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.m2i = [];
         this.$Tt = void 0;
         this.d2i = t =>
         {
-
             t = t.Data[0].ItemId;
             this.jbe(this.$Tt.FreeRewardItem[0].ItemType, t, Protocol_1.Aki.Protocol.ANs.Proto_Free)
         };
         this.C2i = t =>
         {
-
             t = t.Data[0].ItemId;
             this.jbe(this.$Tt.PayRewardItem[0].ItemType, t, Protocol_1.Aki.Protocol.ANs.Proto_Pay)
         };
         this.g2i = t =>
         {
-
             t = t.Data[0].ItemId;
             this.jbe(this.$Tt.PayRewardItem[1].ItemType, t, Protocol_1.Aki.Protocol.ANs.Proto_Pay)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]];
         this.BtnBindInfo = []
     }
     jbe(t, s, e)
     {
-
         1 === t ? BattlePassController_1.BattlePassController.RequestTakeBattlePassReward(e; this.$Tt.Level, s; this.GridIndex) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(s)
     }
     OnStart()
     {
-
         var t = new BattlePassSmallGridItem_1.BattlePassSmallGridItem;
         t = (t.Initialize(this.GetItem(1).GetOwner()), t.BindOnExtendToggleClicked(this.d2i); this.m2i.push(t), new BattlePassSmallGridItem_1.BattlePassSmallGridItem);
         t = (t.Initialize(this.GetItem(2).GetOwner()), t.BindOnExtendToggleClicked(this.C2i); this.m2i.push(t), new BattlePassSmallGridItem_1.BattlePassSmallGridItem);
@@ -125,10 +106,8 @@ class BattlePassRewardGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t, s, e)
     {
-
         if (this.$Tt = t; this.GetText(0).SetText(t.Level.toString()); 1 === t.FreeRewardItem.length)
         {
-
             const e = 0;
             var r = this.m2i[0];
             r.SetActive(!0), r.RefreshItem(t.FreeRewardItem[0].Item, t.FreeRewardItem[0].ItemType)
@@ -139,7 +118,6 @@ class BattlePassRewardGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     GetGirdLevel()
     {
-
         return this.$Tt?.Level ?? -1
     }
 }

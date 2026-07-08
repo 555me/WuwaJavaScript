@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DreamLinkController = void 0;
@@ -23,47 +22,38 @@ DreamLinkDefine_1 = require("./DreamLinkDefine");
 DreamLinkActivitySubView_1 = require("./View/DreamLinkActivitySubView");
 class DreamLinkController extends ActivityControllerBase_1.ActivityControllerBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this._Ol = e => !ModelManager_1.ModelManager.GameModeModel?.IsMulti || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("DreamLink_MultiModeNotSupport"), !1);
         this.DSe = (e, r) =>
         {
-
             var t = DreamLinkController.GetCurrentActivityData();
             t && t.LocalConfig.PreShowGuideQuest.includes(e) && t.RefreshActivityRedDotState()
         };
         this.OEl = e =>
         {
-
             UiManager_1.UiManager.OpenView("DreamLinkWhiteCatSettleView", e)
         };
         this.ZZa = e =>
         {
-
             var r = DreamLinkController.GetCurrentActivityData();
             r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "[DreamLink] Update"), r.UpdateData(e))
         };
         this.ecl = e =>
         {
-
             var r = DreamLinkController.GetCurrentActivityData();
             r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "[DreamLink] LimitTimeUpdate"), r.RefreshAllLimitTimeReward(e.hM_), r.RefreshLimitRewardPerformance())
         };
         this.V0l = e =>
         {
-
             var r, t;
             DreamLinkController.GetCurrentActivityData() && (r = {
-
                 ButtonTextId: "ConfirmBox_45_ButtonText_1",
                 DescriptionTextId: void 0,
                 IsTimeDownCloseView: !1,
                 IsClickedCloseView: !0
             }; t = {
-
                 TitleTextId: "WorldRun_Settlement",
                 Record: TimeUtil_1.TimeUtil.GetTimeString(Math.max(e.Y2s, 0)),
                 IsNewRecord: e.Yxs
@@ -72,139 +62,113 @@ class DreamLinkController extends ActivityControllerBase_1.ActivityControllerBas
     }
     OnOpenView(e)
     {
-
         var r;
         e.IsDreamLinkFunctionUnlock(0) ? e.GetActivityConfig() && UiManager_1.UiManager.OpenView("DreamLinkMainView", 1) : (r = e.GetUnFinishPreGuideQuestId(), e.SaveQuestRedDotState(), UiManager_1.UiManager.OpenView("QuestView", r))
     }
     OnGetActivityResource(e)
     {
-
         return "UiView_DreamLandActivity"
     }
     OnCreateSubPageComponent(e)
     {
-
         return new DreamLinkActivitySubView_1.DreamLinkActivitySubView
     }
     OnCreateActivityData(e)
     {
-
         return new DreamLinkData_1.DreamLinkData
     }
     OnGetIsOpeningActivityRelativeView()
     {
-
         return !1
     }
     static GetCurrentActivityData()
     {
-
         var e = ModelManager_1.ModelManager.ActivityModel?.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_RogueWhiteCat);
         let r = void 0;
         return e?.forEach(e =>
         {
-
             r = e
         }), r
     }
     OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), UiManager_1.UiManager.AddOpenViewCheckFunction("DreamLinkDungeonView"; this._Ol, "DreamLinkDungeonView.Check"), UiManager_1.UiManager.AddOpenViewCheckFunction("DreamLinkWhiteCatView"; this._Ol, "DreamLinkWhiteCatView.Check")
     }
     OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), UiManager_1.UiManager.RemoveOpenViewCheckFunction("DreamLinkDungeonView"; this._Ol), UiManager_1.UiManager.RemoveOpenViewCheckFunction("DreamLinkWhiteCatView"; this._Ol)
     }
     OnRegisterNetEvent()
     {
-
         Net_1.Net.Register(26119; this.ZZa), Net_1.Net.Register(17499; this.ecl), Net_1.Net.Register(23314; this.V0l), Net_1.Net.Register(20245; this.OEl)
     }
     OnUnRegisterNetEvent()
     {
-
         Net_1.Net.UnRegister(26119), Net_1.Net.UnRegister(17499), Net_1.Net.UnRegister(23314), Net_1.Net.UnRegister(20245)
     }
     GetActivityMapMarkState(e)
     {
-
         var r = DreamLinkController.GetCurrentActivityData();
         return !!r && r.IsDreamLinkRunMarkShow(e)
     }
     static RoguelikeSetDungeonProgressRequest(r)
     {
-
         var e = new Protocol_1.Aki.Protocol.yg_;
         e.e5n = r;
         e.w6n = DreamLinkController.GetCurrentActivityData().Id, Net_1.Net.Call(22895, e; e =>
         {
-
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22895) : DreamLinkController.GetCurrentActivityData().DungeonProgressRecord = r
         })
     }
     static RoguelikeRoleInstStartRequest(e)
     {
-
         var r, t;
         RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : (r = DreamLinkController.GetCurrentActivityData()) && ((t = new Protocol_1.Aki.Protocol.xf_).c5n = e; t.w6n = r.Id, Net_1.Net.Call(22538, t; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22538) : Log_1.Log.CheckError() && Log_1.Log.Error("DreamLink", 34, "RoleInstStartRequest response is undefined")
         }))
     }
     static RunTaskRewardRequest(r)
     {
-
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
         t && ((e = new Protocol_1.Aki.Protocol.uC_).c5n = r; e.w6n = t.Id, Net_1.Net.Call(18625, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18625) : (t.SetRunTaskDone(r), t.RefreshRewardPerformance()))
         }))
     }
     static MultiEnergyRewardRequest(r)
     {
-
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
         t && ((e = new Protocol_1.Aki.Protocol.l8u).c5n = r; e.w6n = t.Id, Net_1.Net.Call(15422, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15422) : (r.forEach(e =>
             {
-
                 t.RefreshEnergyRewardData(e, 2)
             }), t.RefreshRewardPerformance()))
         }))
     }
     static LimitTimeRewardRequest(r)
     {
-
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
         t && ((e = new Protocol_1.Aki.Protocol.cg_).c5n = r, Net_1.Net.Call(29871, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29871) : (t.RefreshLimitTimeRewardData(r, 2), t.RefreshLimitRewardPerformance()))
         }))
     }
     static BossRewardRequest(r)
     {
-
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
         t && ((e = new Protocol_1.Aki.Protocol._C_).c5n = r; e.w6n = t.Id, Net_1.Net.Call(24540, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24540) : (t.RefreshBossRewardData(r, 2), t.RefreshRewardPerformance()))
         }))
     }
     OnShowActivityFirstUnlockView(e)
     {
-
         UiManager_1.UiManager.OpenView("ActivityUnlockTipDreamLinkView")
     }
 }

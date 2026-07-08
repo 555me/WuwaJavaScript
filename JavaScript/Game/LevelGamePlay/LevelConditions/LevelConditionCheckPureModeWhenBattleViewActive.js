@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckPureModeWhenBattleViewActive = void 0;
@@ -10,10 +9,8 @@ UiManager_1 = require("../../Ui/UiManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckPureModeWhenBattleViewActive extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, a)
     {
-
         var r = ModelManager_1.ModelManager.BattleUiModel.PureModeData?.IsOpen ?? !1;
         n = UiManager_1.UiManager.IsViewShow("BattleView");
         return r && n

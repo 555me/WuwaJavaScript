@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ReviveView = void 0;
@@ -22,10 +21,8 @@ TIME_SECOND = 1e3;
 AUTO_REVIVE_TIME = 60;
 class ReviveView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.HFt = 0;
         this.jFt = 0;
@@ -43,33 +40,27 @@ class ReviveView extends UiTickViewBase_1.UiTickViewBase
         this.eiu = !1;
         this.i3t = () =>
         {
-
             0 === this.WFt ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotRevive") : this.ZFt ? DeadReviveController_1.DeadReviveController.ReviveRequest(!1; this.tiu) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 4, "Time Or Times Limit!!!")
         };
         this.tiu = i =>
         {
-
             i && this.eiu && ControllerHolder_1.ControllerHolder.MoraleBattleController.SetReviveFromMoraleBattle(!0)
         };
         this.o3t = () =>
         {
-
             this.CloseMe(), ModelManager_1.ModelManager.DeadReviveModel.HandleOnClickGiveUpExternal ? ModelManager_1.ModelManager.DeadReviveModel.HandleOnClickGiveUpExternal() : InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon()
         };
         this.r3t = () =>
         {
-
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(98);
             i.SetTextArgs(this.JFt; this.zFt), i.FunctionMap.set(2, () =>
             {
-
                 this.ZFt ? DeadReviveController_1.DeadReviveController.ReviveRequest(!0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 4, "Time Or Times Limit!!!")
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIHorizontalLayout], [8, UE.UIButtonComponent], [9, UE.UIText], [10, UE.UITexture], [11, UE.UIText], [12, UE.UIText]];
         this.BtnBindInfo = [[2;
 this.i3t], [3;
@@ -78,7 +69,6 @@ this.r3t]]
     }
     OnStart()
     {
-
         this.XFt = this.GetText(4);
         this.$Ft = this.GetText(9);
         this.eiu = ModelManager_1.ModelManager.MoraleBattleModel.IsMoraleActive();
@@ -102,17 +92,14 @@ this.r3t]]
     }
     riu()
     {
-
         if (this.eiu) return ModelManager_1.ModelManager.MoraleModel.GetMoraleBuffDataList()
     }
     iiu()
     {
-
         return this.eiu ? "Morale_title_29" : ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig?.ReviveContent ?? ""
     }
     n3t()
     {
-
         let i = -1;
         var e, t, s, r;
         n = ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig;
@@ -121,22 +108,18 @@ this.r3t]]
     }
     OnTick(i)
     {
-
         (this.ZFt || this.jFt < 0) && this.QFt || (this.HFt += i; this.HFt >= TIME_SECOND && (this.HFt = 0; this.s3t(); this.a3t()))
     }
     s3t()
     {
-
         this.t3t || this.QFt || (this.KFt <= 0 ? (this.QFt = !0, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(); this.i3t()) : (--this.KFt, LguiUtil_1.LguiUtil.SetLocalText(this.$Ft, "ReviveItemTips"; this.KFt)))
     }
     a3t()
     {
-
         this.jFt <= 0 ? (this.ZFt = !0; this.XFt.SetUIActive(!1); this.YFt.SetInteractable(!0)) : (--this.jFt; this.XFt.SetText(this.jFt.toString() + "s"))
     }
     OnBeforeDestroy()
     {
-
         this.e3t && this.e3t.Clear();
         this.e3t = void 0;
         this.XFt = void 0;

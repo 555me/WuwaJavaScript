@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionNpcUiInteractOption = exports.unionToUnionNpcUiInteractOption = exports.UnionNpcUiInteractOption = void 0;
@@ -14,10 +13,8 @@ var UnionNpcUiInteractOption;
 
 function unionToUnionNpcUiInteractOption(n, t)
 {
-
     switch (UnionNpcUiInteractOption[n])
     {
-
         case "NONE":
             return;
         case "NpcUiInteractOnAntiqueShop":
@@ -37,10 +34,8 @@ function unionToUnionNpcUiInteractOption(n, t)
 
 function unionListToUnionNpcUiInteractOption(n, t, e)
 {
-
     switch (UnionNpcUiInteractOption[n])
     {
-
         case "NONE":
             return;
         case "NpcUiInteractOnAntiqueShop":
@@ -58,7 +53,6 @@ function unionListToUnionNpcUiInteractOption(n, t, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.NpcUiInteractOnAntiqueShop = 1] = "NpcUiInteractOnAntiqueShop";
     n[n.NpcUiInteractOnChengXiaoShanShop = 2] = "NpcUiInteractOnChengXiaoShanShop";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameBudgetTimeEstimationFramesOffset = void 0;
@@ -11,10 +10,8 @@ Log_1 = require("../Common/Log");
 MathCommon_1 = require("../Utils/Math/MathCommon");
 class GameBudgetTimeEstimationFramesOffset
 {
-
     constructor()
     {
-
         this.GK = 16.6;
         this.NK = 5;
         this.kK = 60;
@@ -28,12 +25,10 @@ class GameBudgetTimeEstimationFramesOffset
     }
     Initialize()
     {
-
         cpp_1.FKuroGameBudgetAllocatorInterface.SetBudgetTime(this.TickBudgetTime)
     }
     SetMaximumFrameRate(t)
     {
-
         this.GK = 1e3 / t * (Info_1.Info.IsMobilePlatform() ? .8 : .95);
         this.NK = this.GK / (Info_1.Info.IsMobilePlatform() ? 2.33 : 1.5);
         this.TickBudgetTime = Math.floor(this.GK / 2);
@@ -45,14 +40,11 @@ class GameBudgetTimeEstimationFramesOffset
     }
     UpdateBudgetTime(t)
     {
-
         var i = cpp_1.FKuroGameBudgetAllocatorInterface.GetLastFrameGameThreadConsumeTime();
         if (this.WK.length < this.kK)
         {
-
             if (this.WK.push(i - this.GK); this.WK.length === this.kK)
             {
-
                 let t = 0;
                 for (const h of this.WK) t += h;
                 this.FK = t / this.kK;
@@ -61,7 +53,6 @@ class GameBudgetTimeEstimationFramesOffset
         }
         else
         {
-
             this.jK++;
             this.jK >= this.kK && (this.jK = 0);
             var s = this.WK[this.jK];

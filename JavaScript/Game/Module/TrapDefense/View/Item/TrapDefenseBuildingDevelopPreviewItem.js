@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseDevelopPreviewLevelBranchItem = exports.TrapDefenseDevelopPreviewLevelInfoItem = exports.TrapDefenseDevelopPreviewLevelPointItem = void 0;
@@ -13,25 +12,20 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class TrapDefenseDevelopPreviewLevelPointItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem]]
     }
     Refresh(e, t, r)
     {
-
         this.GetItem(0)?.SetUIActive(e)
     }
 }
 exports.TrapDefenseDevelopPreviewLevelPointItem = TrapDefenseDevelopPreviewLevelPointItem;
 class TrapDefenseDevelopPreviewLevelInfoItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.Layout = void 0;
@@ -39,22 +33,18 @@ class TrapDefenseDevelopPreviewLevelInfoItem extends GridProxyAbstract_1.GridPro
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UIVerticalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.Bqe)
     }
     OnBeforeDestroy()
     {
-
         this.Layout = void 0
     }
     Refresh(e, t, r)
     {
-
         var i = (this.Data = e).Id;
         i = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(i);
         this.GetItem(6)?.SetAlpha(e.IsCurLevel ? 1 : .75);
@@ -66,20 +56,16 @@ class TrapDefenseDevelopPreviewLevelInfoItem extends GridProxyAbstract_1.GridPro
     }
     RefreshData()
     {
-
         var e, t;
         r = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(this.Data.Id);
         let i = !1;
         s = 0;
         if (1 === r.MachineType ? (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingById(this.Data.Id); t = (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingTypeById(e.BuildingType)).MaxLevel; i = r.Level === t; s = e.BranchCount) : (t = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryById(this.Data.Id); t = (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryTypeById(t.AuxiliaryType)).MaxLevel; s = e.BranchCount; i = r.Level === t), i && 1 < s)
         {
-
             var a = [];
             for (let e = 0; e <= s; e++)
             {
-
                 var n = {
-
                     MachineType: r.MachineType,
                     DataType: r.DataType,
                     Level: r.Level,
@@ -88,7 +74,6 @@ class TrapDefenseDevelopPreviewLevelInfoItem extends GridProxyAbstract_1.GridPro
                 n = ModelManager_1.ModelManager.TrapDefenseModel.ComposeMachineId(n);
                 o = this.Data.IsCurLevel && n !== this.Data.Id && 0 !== e;
                 n = {
-
                     Id: n,
                     IsCurLevel: (0 === e || n === this.Data.Id) && this.Data.IsCurLevel,
                     NeedAlpha: !!o || void 0
@@ -103,21 +88,17 @@ class TrapDefenseDevelopPreviewLevelInfoItem extends GridProxyAbstract_1.GridPro
 exports.TrapDefenseDevelopPreviewLevelInfoItem = TrapDefenseDevelopPreviewLevelInfoItem;
 class TrapDefenseDevelopPreviewLevelBranchItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem]]
     }
     Refresh(e, t, r)
     {
-
         var i = (this.Data = e).Id;
         i = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(i);
         let s = !1;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PowerModel = void 0;
@@ -16,10 +15,8 @@ PowerDefines_1 = require("./PowerDefines");
 OVERPOWERSHOPID = 17;
 class PowerModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.VXs = new Map;
         this.CurrentNeedPower = 0;
@@ -30,22 +27,18 @@ class PowerModel extends ModelBase_1.ModelBase
     }
     get PowerItemInfoList()
     {
-
         if (void 0 === this.roo)
         {
-
             this.roo = [];
             var e = ConfigManager_1.ConfigManager.PowerConfig.GetConfSortRule();
             r = new Array;
             for (const f of e.keys())
             {
-
                 var t = ItemInfoById_1.configItemInfoById.GetConfig(f);
                 t && r.push(t)
             }
             for (const h of r)
             {
-
                 var o = new PowerDefines_1.PowerItemInfo(h.Id);
                 o.ItemName = h.Name;
                 o.IsHideWhenZero = Boolean(e.get(o.ItemId));
@@ -54,13 +47,11 @@ class PowerModel extends ModelBase_1.ModelBase
             const a = Array.from(e.keys());
             this.roo.sort((e, r) =>
             {
-
                 return a.indexOf(e.ItemId) - a.indexOf(r.ItemId)
             })
         }
         for (const I of this.roo)
         {
-
             var n;
             i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(I.ItemId);
             i = (I.StackValue = i || 0; this.Eoo(I.ShopId));
@@ -71,106 +62,87 @@ class PowerModel extends ModelBase_1.ModelBase
     }
     GetPowerItemInfos(e)
     {
-
         for (const r of this.PowerItemInfoList)
             if (r.ItemId === e) return r
     }
     get NeedUpdateCountDown()
     {
-
         return this.GetPowerDataById(ItemDefines_1.EItemId.Power).GetNeedUpdateFlag()
     }
     get PowerCount()
     {
-
         return this.GetPowerDataById(ItemDefines_1.EItemId.Power).GetCurrentPower()
     }
     get PowerWithConvertedCount()
     {
-
         var e = this.GetPowerDataById(ItemDefines_1.EItemId.Power);
         r = this.GetPowerDataById(ItemDefines_1.EItemId.OverPower);
         return e.GetCurrentPower() + r.GetCurrentPower()
     }
     OnInit()
     {
-
         return this.VXs.set(10800, ItemDefines_1.EItemId.Power);
         this.VXs.set(ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.OverPower);
         this.v_l = !0
     }
     OnClear()
     {
-
         return !(this.v_l = !1)
     }
     UpdatePowerRenewTimer()
     {
-
         for (var [, e] of this.HXs) e.CheckPowerUpdate()
     }
     UpdatePowerData(e)
     {
-
         if (e)
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 27, "当前体力数据", ["data", e]);
             for (const r of e) this.RefreshPowerInfos(r)
         }
     }
     RefreshPowerInfos(e)
     {
-
         var r;
         e && (r = e.s5n; this.GetPowerDataById(r).Phrase(r, e.UPs, e.wPs))
     }
     CheckItemIfPowerItem(e)
     {
-
         return this.PowerItemKeyArray.includes(e)
     }
     GetPowerDataById(e)
     {
-
         let r = e;
         t = (this.VXs.has(e) && (r = this.VXs.get(e)); this.HXs.get(r));
         return t || (t = new(e === ItemDefines_1.EItemId.OverPower ? PowerData_1.OverPowerData : PowerData_1.PowerData); this.HXs.set(r, t)), t
     }
     Eoo(e)
     {
-
         e = ModelManager_1.ModelManager.ShopModel.GetShopItemList(e);
         return e && 0 !== e.length ? (e.sort((e, r) => e.Id - r.Id), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("PowerModule", 49, "体力系统获取商店数据失败"), [])
     }
     IsPowerEnough(e)
     {
-
         return !e || this.PowerCount >= e
     }
     IsPowerWithConvertedEnough(e)
     {
-
         return !e || this.PowerWithConvertedCount >= e
     }
     GetCurrentNeedPower(e)
     {
-
         return !this.IsPowerEnough(e) && e ? e - this.PowerCount : 0
     }
     GetOverPowerShopConfig()
     {
-
         return ConfigManager_1.ConfigManager.ShopConfig.GetShopFixedInfoByItemId(PowerDefines_1.EPowerShopType.BuyWithItem, OVERPOWERSHOPID)
     }
     GetCanShowPowerTip()
     {
-
         return this.v_l
     }
     SetCanShowPowerTip(e)
     {
-
         this.v_l = e
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponPreviewView = void 0;
@@ -17,10 +16,8 @@ WeaponListComponent_1 = require("../WeaponListComponent");
 WeaponSkinDefine_1 = require("../../Skin/Tab/Weapon/WeaponSkinDefine");
 class WeaponPreviewView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.q2i = void 0;
         this.G2i = void 0;
@@ -28,12 +25,10 @@ class WeaponPreviewView extends UiViewBase_1.UiViewBase
         this.Vjs = !0;
         this.AMo = () =>
         {
-
             UiManager_1.UiManager.CloseView("WeaponPreviewView")
         };
         this.k2i = () =>
         {
-
             let e = this.G2i.GetCurSelectedData();
             var i;
             t = e.GetFullLevelWeaponData();
@@ -44,7 +39,6 @@ class WeaponPreviewView extends UiViewBase_1.UiViewBase
         this.O2i = void 0;
         this.cea = e =>
         {
-
             let i = this.G2i.GetCurSelectedData();
             var t = i.GetFullLevelWeaponData();
             1 === e && t && (i = t);
@@ -53,12 +47,10 @@ class WeaponPreviewView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         this.q2i = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.q2i.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.q2i.SetCanShowEquip(!1);
         this.G2i = new WeaponListComponent_1.WeaponListComponent;
@@ -72,25 +64,21 @@ class WeaponPreviewView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2);
         var e = this.OpenParam;
         this.G2i?.SetCurSelect(e.SelectedIndex)
     }
     OnAfterHide()
     {
-
         this.G2i?.CancelSelect(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(0)
     }
     OnBeforeCreate()
     {
-
         var e = this.OpenParam?.WeaponObservers;
         e ? (this.N2i = e.WeaponObserver; this.O2i = e.WeaponScabbardObserver) : (this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(this.Vjs); this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver())
     }
     OnBeforeDestroy()
     {
-
         this.OpenParam?.WeaponObservers || (UiSceneManager_1.UiSceneManager.DestroyWeaponObserver(this.N2i); this.N2i = void 0, UiSceneManager_1.UiSceneManager.DestroyWeaponScabbardObserver(this.O2i); this.O2i = void 0)
     }
 }

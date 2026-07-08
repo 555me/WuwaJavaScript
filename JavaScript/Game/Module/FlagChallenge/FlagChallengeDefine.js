@@ -1,15 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FLAG_CHALLENGE_SETTLE_AUTO_LEAVE_TIME = exports.FLAG_CHALLENGE_EXP_PROGRESS_STEP = exports.FLAG_CHALLENGE_EXP_ITEM_COUNT = exports.FLAG_CHALLENGE_EXP_ITEM_CROSS_LEVEL_DIFF = exports.FLAG_CHALLENGE_EXP_ITEM_TWEEN_INTERVA = exports.FLAG_CHALLENGE_CHARACTER_BUFF_TIPS_PARAM = exports.EXTRA_TEMP_FLAG_CHALLENGE_MAX_LEVEL = exports.EXTRA_TEMP_FLAG_CHALLENGE_MAX_LEVEL_BUFF_ID = exports.flagChallengeStyleVideoPath = exports.flagChallengeStyleRes = void 0;
 exports.flagChallengeStyleRes = {
-
-[1]:
+    [1]:
     {
-
         LevelTabItemNormal: "T_MoraleTabNorGreen",
         LevelTabItemHover: "T_MoraleTabHoldGreen",
         LevelTabItemSelect: "T_MoraleTabSleGreen",
@@ -43,7 +40,6 @@ exports.flagChallengeStyleRes = {
     },
     2:
     {
-
         LevelTabItemNormal: "T_MoraleTabNorYellow",
         LevelTabItemHover: "T_MoraleTabHoldYellow",
         LevelTabItemSelect: "T_MoraleTabSleYellow",
@@ -77,7 +73,6 @@ exports.flagChallengeStyleRes = {
     },
     3:
     {
-
         LevelTabItemNormal: "T_MoraleTabNorRed",
         LevelTabItemHover: "T_MoraleTabHoldRed",
         LevelTabItemSelect: "T_MoraleTabSleRed",
@@ -111,7 +106,6 @@ exports.flagChallengeStyleRes = {
     },
     4:
     {
-
         LevelTabItemNormal: "T_MoraleTabNorRed",
         LevelTabItemHover: "T_MoraleTabHoldRed",
         LevelTabItemSelect: "T_MoraleTabSleRed",
@@ -145,8 +139,7 @@ exports.flagChallengeStyleRes = {
     }
 };
 exports.flagChallengeStyleVideoPath = {
-
-[1]: "/Game/Aki/UI/UIResources/UiActivity/Mp4/Morale/M_I_Morale_Green.M_I_Morale_Green",
+    [1]: "/Game/Aki/UI/UIResources/UiActivity/Mp4/Morale/M_I_Morale_Green.M_I_Morale_Green",
     2: "/Game/Aki/UI/UIResources/UiActivity/Mp4/Morale/M_I_Morale_Yellow.M_I_Morale_Yellow",
     3: "/Game/Aki/UI/UIResources/UiActivity/Mp4/Morale/M_I_Morale_Red.M_I_Morale_Red",
     4: "/Game/Aki/UI/UIResources/UiActivity/Mp4/Morale/M_I_Morale_Red.M_I_Morale_Red"

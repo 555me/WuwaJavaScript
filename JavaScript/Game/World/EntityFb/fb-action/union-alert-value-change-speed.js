@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAlertValueChangeSpeed = exports.unionToUnionAlertValueChangeSpeed = exports.UnionAlertValueChangeSpeed = void 0;
@@ -11,10 +10,8 @@ var UnionAlertValueChangeSpeed;
 
 function unionToUnionAlertValueChangeSpeed(e, a)
 {
-
     switch (UnionAlertValueChangeSpeed[e])
     {
-
         case "NONE":
             return;
         case "AddOrSubAlertValueChangeSpeed":
@@ -28,10 +25,8 @@ function unionToUnionAlertValueChangeSpeed(e, a)
 
 function unionListToUnionAlertValueChangeSpeed(e, a, n)
 {
-
     switch (UnionAlertValueChangeSpeed[e])
     {
-
         case "NONE":
             return;
         case "AddOrSubAlertValueChangeSpeed":
@@ -43,7 +38,6 @@ function unionListToUnionAlertValueChangeSpeed(e, a, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AddOrSubAlertValueChangeSpeed = 1] = "AddOrSubAlertValueChangeSpeed";
     e[e.CustomAlertValueChangeSpeed = 2] = "CustomAlertValueChangeSpeed"

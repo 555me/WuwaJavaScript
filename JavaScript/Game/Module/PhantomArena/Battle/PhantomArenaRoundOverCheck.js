@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaRoundOverCheck = void 0;
@@ -11,10 +10,8 @@ TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 class PhantomArenaRoundOverCheck
 {
-
     constructor(e)
     {
-
         this.Proxy = e;
         this.HasAnyOperationInternal = !0;
         this.DelayTime = 0;
@@ -24,22 +21,18 @@ class PhantomArenaRoundOverCheck
     }
     get HasAnyOperation()
     {
-
         return this.HasAnyOperationInternal
     }
     xHe()
     {
-
         this.TimerHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle); this.TimerHandle = void 0)
     }
     kot()
     {
-
         this.HasAnyOperationInternal = !0;
         this.Proxy.HideRoundOverEffect();
         this.Proxy.CheckRepeatCondition() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "PhantomArenaRoundOverCheck检测无操作条件满足"); this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.HasAnyOperationInternal = !1;
             this.Proxy.PlayRoundOverEffect();
             this.TimerHandle = void 0
@@ -47,18 +40,15 @@ class PhantomArenaRoundOverCheck
     }
     StartCheck()
     {
-
         this.kot()
     }
     RepeatCheck()
     {
-
         this.xHe();
         this.kot()
     }
     Clear()
     {
-
         this.HasAnyOperationInternal = !1;
         this.xHe()
     }

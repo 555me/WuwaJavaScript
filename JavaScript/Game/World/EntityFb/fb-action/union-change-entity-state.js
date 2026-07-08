@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionChangeEntityState = exports.unionToUnionChangeEntityState = exports.UnionChangeEntityState = void 0;
@@ -12,10 +11,8 @@ var UnionChangeEntityState;
 
 function unionToUnionChangeEntityState(t, e)
 {
-
     switch (UnionChangeEntityState[t])
     {
-
         case "NONE":
             return;
         case "ChangeEntityStateBatchDirectly":
@@ -31,10 +28,8 @@ function unionToUnionChangeEntityState(t, e)
 
 function unionListToUnionChangeEntityState(t, e, n)
 {
-
     switch (UnionChangeEntityState[t])
     {
-
         case "NONE":
             return;
         case "ChangeEntityStateBatchDirectly":
@@ -48,7 +43,6 @@ function unionListToUnionChangeEntityState(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.ChangeEntityStateBatchDirectly = 1] = "ChangeEntityStateBatchDirectly";
     t[t.ChangeEntityStateDirectly = 2] = "ChangeEntityStateDirectly";

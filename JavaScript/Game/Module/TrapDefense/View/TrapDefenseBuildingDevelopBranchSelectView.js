@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseBuildingDevelopBranchSelectView = void 0;
@@ -16,10 +15,8 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class TrapDefenseBuildingDevelopBranchSelectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.CurSelectedId = -1;
@@ -29,42 +26,35 @@ class TrapDefenseBuildingDevelopBranchSelectView extends UiViewBase_1.UiViewBase
         this.IsInDungeon = !1;
         this.iGu = () =>
         {
-
             -1 !== this.CurSelectedId && ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestTrapDefenseDevelopBranch(this.CurSelectedId).then(i =>
             {
-
                 i && this.CloseMe()
             })
         };
         this.J2i = () =>
         {
-
             this.CloseMe()
         };
         this.GIl = i =>
         {
-
             this.CurSelectedId = i === this.CurSelectedId ? -1 : i;
             this.GetButton(6)?.SetSelfInteractive(-1 !== this.CurSelectedId);
             this.UpdateSelected()
         };
         this.Bqe = () =>
         {
-
             var i = new TrapDefenseBuildingDevelopBranchSelectItem;
             return i.OnClickCb = this.GIl, i
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIVerticalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[6;
 this.iGu]]
     }
     OnStart()
     {
-
         var i = this.OpenParam;
         this.IsInDungeon = i.IsInDungeon;
         this.GetItem(5)?.SetUIActive(this.IsInDungeon);
@@ -78,25 +68,20 @@ this.iGu]]
     }
     OnBeforeDestroy()
     {
-
         this.CaptionItem = void 0;
         this.Data = void 0
     }
     UpdateData()
     {
-
         if (this.Data.GetHasBranch())
         {
-
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2); this.Data.GetName());
             this.SetTextureByPath(this.Data.GetIconPath(); this.GetTexture(1));
             var t = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(this.CurSelectedId);
             e = this.Data.GetBranchCount();
             for (let i = 1; i <= e; i++)
             {
-
                 var s = {
-
                     MachineType: t.MachineType,
                     DataType: t.DataType,
                     Level: t.Level,
@@ -104,7 +89,6 @@ this.iGu]]
                 };
                 s = ModelManager_1.ModelManager.TrapDefenseModel.ComposeMachineId(s);
                 s = {
-
                     Id: s,
                     IsCurLevel: this.Data.Id === s,
                     IsSelected: this.Data.Id === s
@@ -113,7 +97,6 @@ this.iGu]]
             }
             this.Layout.RefreshByData(this.DataList, () =>
             {
-
                 this.UpdateSelected();
                 for (const i of this.Layout.GetLayoutItemList()) i.GetRootItem().SetRaycastTarget(!this.IsInDungeon)
             }, !0);
@@ -124,7 +107,6 @@ this.iGu]]
     }
     UpdateSelected()
     {
-
         for (const i of this.DataList) i.IsSelected = this.CurSelectedId === i.Id;
         for (const t of this.Layout.GetLayoutItemList()) t.UpdateSelected()
     }
@@ -132,29 +114,24 @@ this.iGu]]
 exports.TrapDefenseBuildingDevelopBranchSelectView = TrapDefenseBuildingDevelopBranchSelectView;
 class TrapDefenseBuildingDevelopBranchSelectItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.OnClickCb = void 0;
         this.EXu = () =>
         {
-
             this.OnClickCb && this.OnClickCb(this.Data.Id)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIExtendToggle], [2, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.EXu]]
     }
     Refresh(i, t, e)
     {
-
         this.Data = i;
         var s = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(i.Id);
         h = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.GetBranchName(s.Branch);
@@ -163,7 +140,6 @@ this.EXu]]
     }
     UpdateSelected()
     {
-
         this.Data.IsSelected ? this.GetExtendToggle(1)?.SetToggleState(1) : this.GetExtendToggle(1)?.SetToggleState(0)
     }
 }

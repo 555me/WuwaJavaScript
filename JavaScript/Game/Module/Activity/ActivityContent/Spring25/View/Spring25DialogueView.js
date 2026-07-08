@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Spring25DialogueView = void 0;
@@ -17,22 +16,18 @@ ActivitySpring25Controller_1 = require("../Controller/ActivitySpring25Controller
 Spring25Define_1 = require("../Spring25Define");
 class Spring25DialogueView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lGe = void 0;
         this.L8e = void 0;
         this.YGl = void 0;
         this.zGl = () =>
         {
-
             ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleConfirmClickInDialogueView()
         };
         this.eFl = e =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 64, "对话事件触发", ["passData", e]);
             var i = this.OpenParam;
             e = Spring25Define_1.spring25DialogIndex.get(e);
@@ -41,12 +36,10 @@ class Spring25DialogueView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.OpenParam;
         e.IsOpening && (this.UiViewSequence.StartSequenceName = "Start02");
         this.lGe = new ButtonItem_1.ButtonItem(this.GetItem(0));
@@ -58,37 +51,30 @@ this.YGl.RefreshExternalByDataAsync(e.RightSpineData)])
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.eFl)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.eFl)
     }
 }
 exports.Spring25DialogueView = Spring25DialogueView;
 class RoleItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.SpineSkeletonAnimationComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.SpineSkeletonAnimationComponent]]
     }
     async RefreshExternalByDataAsync(e)
     {
-
         void 0 !== e.AtlasPath && void 0 !== e.SkeletonDataPath && (await this.SetSpineAssetByPath(e.AtlasPath, e.SkeletonDataPath; this.GetSpine(0)); this.GetSpine(0).SetAnimation(0, "idle", !0); this.GetText(2)?.SetText(""))
     }
     RefreshText(e)
     {
-
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), e)
     }
     RefreshAnim(e)
     {
-
         this.GetSpine(0).SetAnimation(0, e, !0)
     }
 }

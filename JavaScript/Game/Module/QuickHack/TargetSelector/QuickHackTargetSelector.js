@@ -16,7 +16,7 @@ class QuickHackTargetSelector
     {
         this.SelectRange = 0;
         this.ScreenRadiusSquared = 0;
-        this.AJp = (0, puerts_1.$ref)(void 0)
+        this.wc0 = (0, puerts_1.$ref)(void 0)
     }
     Init(e, r)
     {
@@ -31,7 +31,7 @@ class QuickHackTargetSelector
     {
         var a;
         o = Global_1.Global.CharacterController;
-        return !!o && !(!UE.GameplayStatics.D_ProjectWorldToScreen(o, e; this.AJp) || (o = (0, puerts_1.$unref)(this.AJp); r.Set(o.X, o.Y); a = (o = (e = ModelManager_1.ModelManager.BattleUiModel).ViewportSize).X * t; t = o.Y * t, r.X < -a) || r.X > o.X + a || r.Y < -t || r.Y > o.Y + t || (r.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset); r.Y = -r.Y, 0))
+        return !!o && !(!UE.GameplayStatics.D_ProjectWorldToScreen(o, e; this.wc0) || (o = (0, puerts_1.$unref)(this.wc0); r.Set(o.X, o.Y); a = (o = (e = ModelManager_1.ModelManager.BattleUiModel).ViewportSize).X * t; t = o.Y * t, r.X < -a) || r.X > o.X + a || r.Y < -t || r.Y > o.Y + t || (r.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset); r.Y = -r.Y, 0))
     }
 }
 exports.QuickHackTargetSelector = QuickHackTargetSelector;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerRewardItem = void 0;
@@ -13,10 +12,8 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class ShipTowerRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0;
         this.H3e = void 0;
@@ -24,18 +21,15 @@ class ShipTowerRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         this.BtnReceive = void 0;
         this.AA_ = () =>
         {
-
             this.ClickCallBack?.(this.fGt)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UISprite]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid);
         this.GetItem(4)?.SetUIActive(!1);
@@ -44,7 +38,6 @@ class ShipTowerRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t)
     {
-
         this.fGt = t;
         this.GetText(0)?.ShowTextNew(this.fGt.TitleKey);
         this.GetButton(1)?.RootUIComp.SetUIActive(this.fGt.IsReceive);

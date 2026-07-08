@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -25,10 +24,8 @@ NO_FORWARD_DISTANCE = 100;
 NO_FORWARD_TURN_SPEED = 1e4;
 class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MoveState = 0;
         this.MoveOnePath = !0;
@@ -66,7 +63,6 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.TsMoveState = 0;
         this.TsMoveOnePath = !1;
@@ -97,7 +93,6 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.TsMoveState = this.MoveState;
         this.TsMoveOnePath = this.MoveOnePath;
         this.TsCheckObstacleLength = this.CheckObstacleLength;
@@ -109,24 +104,20 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default
     }
     InitComp(t)
     {
-
         this.FrameRate = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate;
         this.FrameSeconds = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds;
         this.PatrolLogic = t.AiPatrol;
         this.PatrolConfig = this.PatrolLogic.GetConfig();
         this.PatrolConfig ? (this.IsMoveFlyingState = this.PatrolConfig.ContainZ; this.Entity = t.CharAiDesignComp.Entity; this.ActorComp = t.CharActorComp; this.MoveComp = this.Entity.GetComponent(50); this.IsMoveFlyingState && this.MoveComp && this.ActorComp?.Actor.KuroSetMovementMode(
         {
-
             Mode: 5,
             Context: "[TsTaskPatrolLogic.InitComp]"
-        }); this.StateComp = this.Entity.GetComponent(113); this.AnimComp = this.Entity.GetComponent(190); this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1); this.IsSplineLoading = !0; this.IsInitComp = !0) : this.Finish(!1)
+        }); this.StateComp = this.Entity.GetComponent(115); this.AnimComp = this.Entity.GetComponent(192); this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1); this.IsSplineLoading = !0; this.IsInitComp = !0) : this.Finish(!1)
     }
     ReceiveExecuteAI(t, i)
     {
-
         if (this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || this.InitTsVariables(), !this.IsInitComp)
         {
-
             var s = t.AiController;
             if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]), void this.FinishExecute(!1);
@@ -137,7 +128,6 @@ t.GetClass().GetName()]), void this.FinishExecute(!1);
     }
     InitBaseInfo()
     {
-
         this.CacheVector || (this.CacheVector = Vector_1.Vector.Create());
         this.CurTime = 0;
         this.IsPause = !1;
@@ -146,7 +136,6 @@ t.GetClass().GetName()]), void this.FinishExecute(!1);
     }
     InitTraceElement()
     {
-
         this.TraceElement = UE.NewObject(UE.TraceCapsuleElement.StaticClass());
         this.TraceElement.bIsSingle = !0;
         this.TraceElement.bIgnoreSelf = !0;
@@ -157,23 +146,19 @@ t.GetClass().GetName()]), void this.FinishExecute(!1);
     }
     SetTraceElement(t, i)
     {
-
         return this.TraceElement.SetStartLocation(t.X, t.Y, t.Z);
         this.TraceElement.SetEndLocation(i.X, i.Y, i.Z), TraceElementCommon_1.TraceElementCommon.CapsuleTrace(this.TraceElement, PROFILE_KEY)
     }
     CallOutside()
     {
-
         var t;
         GlobalData_1.GlobalData.BpEventManager && (t = this.PatrolLogic?.PatrolPoint) && t.IsMain && GlobalData_1.GlobalData.BpEventManager.AI巡逻达到样条点.Broadcast(this.ActorComp.Actor; this.PatrolLogic.PatrolIndex)
     }
     InitPatrolInfo()
     {
-
         var t = this.ActorComp.CreatureData;
         this.PatrolLogic.StartPatrol(this.TsUseLastMoveIndex, () =>
         {
-
             this.CallOutside()
         });
         t.SetPosAbnormal(!1);
@@ -181,22 +166,18 @@ t.GetClass().GetName()]), void this.FinishExecute(!1);
     }
     CheckSplineLoading()
     {
-
         return !(!this.IsSplineLoading || !this.PatrolLogic?.IsInitialized || (this.IsSplineLoading = !1))
     }
     ReceiveTickAI(t, i, s)
     {
-
         this.ForceExit ? this.Finish(!1) : this.IsPause || (this.CheckSplineLoading() ? (this.InitPatrolInfo(); this.PatrolLogic.CheckPatrolEnd()) : (this.CurTime += s; this.TsCheckObstacles && this.CurTime > this.TsCheckObstacleTime && (this.CurTime = 0; this.ExecuteObstacle(); this.IsAvoidObstacles) || (!this.PatrolLogic || this.CheckMoveEnd(this.PatrolLogic.PatrolPoint) ? (this.PatrolFinish(); this.Finish(!0)) : this.CheckCanMove() && this.MoveToPatrolPoint(s))))
     }
     CheckCanMove()
     {
-
         return !(this.ForceExit || this.IsPause || !this.MoveComp || !this.MoveComp.CanMove() || !this.MoveComp.CanUpdateMovingRotation())
     }
     MoveToPatrolPoint(t)
     {
-
         this.CacheVector.FromUeVector(this.PatrolLogic.PatrolPoint.Point);
         this.CacheVector.SubtractionEqual(this.ActorComp.ActorLocationProxy);
         this.IsMoveFlyingState || (this.CacheVector.Z -= this.ActorComp.HalfHeight);
@@ -211,17 +192,14 @@ this.CacheVector.Z];
     }
     TurnToNextPoint()
     {
-
         return !!this.PatrolLogic?.PatrolPoint && (this.CacheVector.FromUeVector(this.PatrolLogic.PatrolPoint.Point); this.CacheVector.SubtractionEqual(this.ActorComp.ActorLocationProxy); this.CacheVector.Size() < NO_FORWARD_DISTANCE) && this.PatrolLogic.CheckPatrolEnd()
     }
     CheckMoveEnd(t)
     {
-
         return !!this.TurnToNextPoint() || (t !== this.PatrolLogic.PatrolPoint && (this.TsMoveOnePath && t.IsMain && !t.IsIgnorePoint && t.Actions && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t.Actions, LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)); this.PatrolLogic.PatrolPoint.IsMain) && (this.CallOutside(); this.PatrolLogic.ResetBaseInfoByMainPoint(this.MoveComp; this.StateComp; this.TsMoveState)), !1)
     }
     TurnToDirect(t, i, s)
     {
-
         this.CacheVector.FromUeVector(t);
         this.CacheVector.Normalize();
         let h = PATROL_TURN_SPEED;
@@ -230,11 +208,9 @@ this.CacheVector.Z];
     }
     MoveCharacter(i, s, h)
     {
-
         if (this.CacheVector.FromUeVector(i); this.CacheVector.Normalize(); this.CacheVector.IsNearlyZero()) this.Entity.GetTickInterval() <= 1 && this.AnimComp.StopModelBuffer();
         else
         {
-
             i = this.TsMoveSpeed / this.FrameRate * (h / this.FrameSeconds);
             let t = h;
             this.CacheVector.Addition(this.ActorComp.ActorForwardProxy; this.CacheVector);
@@ -250,27 +226,23 @@ this.CacheVector.Z];
     }
     SetPatrolPointLocation()
     {
-
         this.CacheVector.FromUeVector(this.PatrolLogic.PatrolPoint.Point);
         this.IsMoveFlyingState || (this.CacheVector.Z += this.ActorComp.HalfHeight);
         this.ActorComp.SetActorLocation(this.CacheVector.ToUeVector(), "角色移动到位置.MoveCharacter", !1)
     }
     ExecuteObstacle()
     {
-
         var t, i;
         this.PatrolLogic?.PatrolPoint && this.PatrolLogic.PatrolPoint.Point && (this.CacheVector.FromUeVector(this.PatrolLogic.PatrolPoint.Point); this.CacheVector.SubtractionEqual(this.ActorComp.ActorLocationProxy); this.CacheVector.Z = 0; this.CacheVector.Normalize(); this.CacheVector.MultiplyEqual(this.TsCheckObstacleLength); this.CacheVector.AdditionEqual(this.ActorComp.ActorLocationProxy); t = this.SetTraceElement(this.ActorComp.ActorLocationProxy; this.CacheVector); i = this.TraceElement.HitResult, t) && i.bBlockingHit ? (this.IsAvoidObstacles || this.StopMove(); this.IsAvoidObstacles = !0) : this.IsAvoidObstacles = !1
     }
     StopMove()
     {
-
         this.AnimComp && this.AnimComp.StopModelBuffer();
         this.MoveComp && (this.MoveComp.Speed = 0; this.MoveComp.HasMoveInput = !1; this.MoveComp.IsSpecialMove = !1; this.MoveComp.StopMove(!0, "TsTaskPatrolLogic.OnClear"));
         this.ActorComp && this.ActorComp.ClearInput()
     }
     PatrolFinish()
     {
-
         this.ForceExit = !0;
         this.StopMove();
         this.CallOutside();
@@ -278,12 +250,10 @@ this.CacheVector.Z];
     }
     OnAbort()
     {
-
         this.PatrolFinish()
     }
     OnClear()
     {
-
         this.AIOwner instanceof TsAiController_1.default && (this.StopMove(); this.CurTime = 0; this.ForceExit = !1; this.IsPause = !1)
     }
 }

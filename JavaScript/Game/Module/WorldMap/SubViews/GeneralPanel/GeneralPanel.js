@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GeneralPanel = void 0;
@@ -18,10 +17,8 @@ WorldMapSecondaryUiLayoutA_1 = require("../WorldMapSecondaryUiLayout/WorldMapSec
 WorldMapSecondaryUiLayoutHelper_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutHelper");
 class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
 {
-
     constructor()
     {
-
         super(...arguments);
         this.u2o = void 0;
         this.H2o = void 0;
@@ -30,30 +27,25 @@ class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
         this.OnCreateDifficultyItem = () => new DifficultyItem;
         this.OnConfirmBtnClick = () =>
         {
-
             this.HandleFastMoveAndTrack()
         }
     }
     GetResourceId()
     {
-
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeStartAsync()
     {
-
         return this.RewardsView = new RewardItemBar_1.RewardItemBar, await this.RewardsView.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
         this.Ieh = new PopupListItemPanel_1.PopupListItemPanel, await this.Ieh.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), super.OnBeforeStartAsync()
     }
     OnStart()
     {
-
         this.H2o = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(16); this.OnCreateDifficultyItem);
         this.H2o.SetActive(!1), super.OnStart()
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         super.SetupWorldMapSecondaryUiLayout();
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1);
         this.Ieh.SetUiActive(!1);
@@ -64,7 +56,6 @@ class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
     }
     OnShowWorldMapSecondaryUi(e)
     {
-
         this.u2o = e;
         this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaAndIconByConfigOrDynamicConfigMarkItem(this.LayoutContext);
         this.UpdateTopRightIconActive();
@@ -74,14 +65,12 @@ class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
     }
     LYa()
     {
-
         var e = this.u2o.MarkConfig;
         1 === e.RelativeType && 5 === e.RelativeSubType && this.Zah();
         109002516 === this.u2o.TrackTarget && this.ehh()
     }
     Zah()
     {
-
         var e = this.u2o.MarkConfig.RelativeId;
         e = ModelManager_1.ModelManager.MingSuModel.GetDarkCoastDeliveryDataByLevelPlayId(e);
         t = e.GetDarkCoastDeliveryGuardState();
@@ -92,7 +81,6 @@ class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
     }
     ehh()
     {
-
         this.GetItem(14).SetUIActive(!0);
         this.GetVerticalLayout(5).RootUIComp.SetUIActive(!0);
         this.Ieh.SetUiActive(!0);
@@ -113,7 +101,6 @@ class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
     }
     mZa()
     {
-
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0);
         this.GetItem(8).SetUIActive(!0);
         var e = ModelManager_1.ModelManager.ExploreLevelModel.GetCountryExploreLevelData(WorldMapDefine_1.HUANG_LONG_COUNTRY_ID);
@@ -121,19 +108,16 @@ class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
         e = e.GetExploreLevelRewardData(t.GetExploreLevel() + 1);
         if (e)
         {
-
             var t = e.GetDropItemNumMap();
             i = [];
             if (t)
                 for (var [r, a] of t)
                 {
-
                     r = [
                     {
-
                         IncId: 0,
                         ItemId: r
-}, a];
+                    }, a];
                     i.push(r)
                 }
             this.RewardsView.RebuildRewardsByData(i);
@@ -144,17 +128,14 @@ class GeneralPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
     }
     OnBeforeDestroy()
     {
-
         this.H2o.ClearChildren(), super.OnBeforeDestroy()
     }
 }
 exports.GeneralPanel = GeneralPanel;
 class DifficultyItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -162,12 +143,10 @@ class DifficultyItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIText]]
     }
     Refresh(e, t, i)
     {
-
         var r = 4 === e.GetDarkCoastDeliveryGuardState() ? "T_MapDifficultyTick" : "T_MapDifficultyEmpty";
         r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r);
         this.SetTextureByPath(r; this.GetTexture(1));
@@ -184,7 +163,6 @@ class DifficultyItem extends UiPanelBase_1.UiPanelBase
     {}
     GetKey(e, t)
     {
-
         return this.GridIndex
     }
 }

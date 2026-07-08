@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SeqBaseAssistant = void 0;
@@ -9,10 +8,8 @@ const ModelManager_1 = require("../../../../Manager/ModelManager");
 ControllerAssistantBase_1 = require("../../../GeneralLogicTree/ControllerAssistant/ControllerAssistantBase");
 class SeqBaseAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Model = ModelManager_1.ModelManager.SequenceModel;
         this.IsRunning = !1;
@@ -21,7 +18,6 @@ class SeqBaseAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
     }
     DoCallback(s)
     {
-
         var e;
         this.Callback && (e = this.Callback; this.Callback = void 0, e(s))
     }
@@ -31,14 +27,12 @@ class SeqBaseAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
     {}
     async LoadPromise()
     {
-
         return this.Promise.Promise
     }
     PreAllPlay(s)
     {}
     async PreAllPlayPromise()
     {
-
         return this.Promise.Promise
     }
     PreEachPlay()
@@ -51,7 +45,6 @@ class SeqBaseAssistant extends ControllerAssistantBase_1.ControllerAssistantBase
     {}
     async AllStopPromise()
     {
-
         return this.Promise.Promise
     }
     LoadNecessaryData(s)

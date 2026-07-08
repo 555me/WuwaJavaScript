@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CumulativeShopConfig = void 0;
@@ -10,15 +9,12 @@ ConsumptiveTaskTabById_1 = require("../../../../../Core/Define/ConfigQuery/Consu
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class CumulativeShopConfig extends ConfigBase_1.ConfigBase
 {
-
     GetCumulativeShopTaskConfig(e)
     {
-
         return ConsumptiveTaskById_1.configConsumptiveTaskById.GetConfig(e)
     }
     GetCumulativeShopTaskTabConfig(e)
     {
-
         return ConsumptiveTaskTabById_1.configConsumptiveTaskTabById.GetConfig(e)
     }
 }

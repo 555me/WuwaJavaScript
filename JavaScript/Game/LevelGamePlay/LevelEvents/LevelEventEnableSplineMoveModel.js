@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventEnableSplineMoveModel = void 0;
@@ -16,20 +15,16 @@ LevelGeneralContextDefine_1 = require("../LevelGeneralContextDefine");
 CHECK_BASE_CHARACTER_INTERVAL = 500;
 class LevelEventEnableSplineMoveModel extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jwu = void 0;
         this.dea = void 0;
         this.Cea = new Array;
         this.gea = () =>
         {
-
             if (Global_1.Global.BaseCharacter?.IsValid())
             {
-
                 TimerSystem_1.GameplayTimerSystem.Remove(this.dea);
                 this.dea = void 0;
                 for (var [e, t] of this.Cea) this.ExecuteNew(e, t);
@@ -39,10 +34,8 @@ class LevelEventEnableSplineMoveModel extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(i, n)
     {
-
         if (i)
         {
-
             this.jwu = i;
             var s;
             o = this.jwu.Config;
@@ -51,11 +44,9 @@ class LevelEventEnableSplineMoveModel extends LevelGeneralBase_1.LevelEventBase
             t = !1;
             switch (o.Target.Type)
             {
-
                 case "Triggered":
                     if (n instanceof LevelGeneralContextDefine_1.TriggerContext)
                     {
-
                         if ((e = EntitySystem_1.EntitySystem.Get(n.OtherEntityId))?.Valid) break;
                         Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel: 未找到合法的触发者实体", ["Type", o.Target.Type], ["ContextType", n.Type])
                     }
@@ -69,31 +60,25 @@ class LevelEventEnableSplineMoveModel extends LevelGeneralBase_1.LevelEventBase
                 default:
                     return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel不接受此对象类型", ["Type", o.Target.Type]), void this.FinishExecute(!1)
             }
-            var r = e?.GetComponent(119);
+            var r = e?.GetComponent(121);
             r?.Valid ? ("Open" === o.Type ? r.StartSplineMove(o.SplineEntityId, o.Pattern, t) : r.EndSplineMove(o.SplineEntityId); this.FinishExecute(!0)) : this.FinishExecute(!1)
         }
         else this.FinishExecute(!1)
     }
     OnReset()
     {
-
         this.jwu = void 0
     }
     OnUpdateGuarantee()
     {
-
         if (this.jwu)
         {
-
             var e = {
-
                 Name: "DisableSplineMoveModel",
                 Params:
                 {
-
                     Config:
                     {
-
                         Type: "Close",
                         Target: this.jwu.Config.Target,
                         SplineEntityId: this.jwu.Config.SplineEntityId
@@ -102,7 +87,6 @@ class LevelEventEnableSplineMoveModel extends LevelGeneralBase_1.LevelEventBase
             };
             switch (this.jwu.Config.Type)
             {
-
                 case "Open":
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction; this.Type; this.BaseContext, e, !0);
                     break;

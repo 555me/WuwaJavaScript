@@ -2,7 +2,6 @@
 var SceneItemReboundComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var o;
     h = arguments.length;
     r = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemReboundComponent = void 0;
@@ -33,10 +31,8 @@ REFLECT_START_OFFSET = 30;
 REFLECT_BULLET_EFFECT_CD = 2e3;
 let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReboundComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ovn = void 0;
         this.kvn = void 0;
@@ -57,7 +53,6 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemReboundComponent_1)[0];
         this.Vvn = 0 < t.BulletId;
         this.Vvn && (this.Hvn = t.BulletId.toString());
@@ -67,9 +62,8 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
-        this.Lie = this.Entity.GetComponent(211);
+        return this.Hte = this.Entity.GetComponent(219);
+        this.Lie = this.Entity.GetComponent(213);
         this.Ovn = Vector_1.Vector.Create();
         this.kvn = Vector_1.Vector.Create();
         this.u9r = Vector_1.Vector.Create();
@@ -81,12 +75,10 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     }
     OnActivate()
     {
-
         this.p9r()
     }
     End()
     {
-
         return this.Hte = void 0;
         this.Ovn = void 0;
         this.kvn = void 0;
@@ -99,42 +91,35 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
     }
     p9r()
     {
-
         this.l9r || (this.l9r = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.l9r.bIsSingle = !1; this.l9r.bIgnoreSelf = !0; this.l9r.Radius = 75; this.l9r.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible));
-        this.l9r.WorldContextObject = this.Entity.GetComponent(217)?.Owner
+        this.l9r.WorldContextObject = this.Entity.GetComponent(219)?.Owner
     }
     CalculateReflectDir(t, e; i = void 0; s = !0)
     {
-
         if (((i ? (this.cie.DeepCopy(i.K2_GetActorRotation()); this.cie) : this.Hte.ActorRotationProxy).Vector(this.Fvn), Vector_1.Vector.ZeroVectorProxy.Subtraction(t, t), s) && t.DotProduct(this.Fvn) < 0) return !1;
         return e.DeepCopy(this.Fvn), !0
     }
     ReboundBullet(t, e)
     {
-
         if (this.Vvn && e.BulletRowName !== this.Hvn) return !1;
         this.Lie.HasTag(-1827668160) || (this.Lie.AddTag(-1827668160), TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.Lie.RemoveTag(-1827668160)
         }, REFLECT_BULLET_EFFECT_CD)), e.MoveInfo.BeginSpeedRotator.Vector(this.Ovn);
         this.Ovn.Multiply(this.jvn; this.cz), e.ActorComponent.ActorLocationProxy.Addition(this.cz; this.m9r), e.CollisionInfo.LastFramePosition.Subtraction(this.cz; this.u9r), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.l9r; this.u9r), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.l9r; this.m9r);
         let i = void 0;
         if (TraceElementCommon_1.TraceElementCommon.SphereTrace(this.l9r, PROFILE_BULLECT_TRACK))
         {
-
             let e = -1;
             for (let t = 0; t < this.l9r.HitResult.GetHitCount(); t++)
                 if (ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(this.l9r.HitResult.Actors.Get(t), !0)?.Id === this.Entity.Id)
                 {
-
                     e = t;
                     break
                 } - 1 < e && (i = this.l9r.HitResult.Actors.Get(e), TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.l9r.HitResult, e; this.cz))
         }
         if (!i)
         {
-
             if (this.Wvn) return !0;
             this.cz.DeepCopy(t.HitPosition)
         }
@@ -142,6 +127,6 @@ let SceneItemReboundComponent = SceneItemReboundComponent_1 = class SceneItemReb
         return t && (i = t), !(!this.CalculateReflectDir(this.Ovn; this.kvn, i, !1) || (MathUtils_1.MathUtils.LookRotationForwardFirst(this.kvn, Vector_1.Vector.UpVectorProxy, e.MoveInfo.BeginSpeedRotator); this.Wvn ? ((i ? (this.Ovn.DeepCopy(i.D_K2_GetActorLocation()); this.cie.FromUeRotator(i.K2_GetActorRotation()); this.cie) : (this.Ovn.DeepCopy(this.Hte.ActorLocationProxy); this.Hte.ActorRotationProxy)).Quaternion(this.e7o); this.kvn.Multiply(REFLECT_START_OFFSET; this.kvn)) : (this.kvn.Multiply(REFLECT_START_OFFSET; this.kvn); this.Ovn.DeepCopy(this.cz)); this.Ovn.Addition(this.kvn; this.Ovn); this.e7o.RotateVector(this.Kvn; this.cz); this.Ovn.Addition(this.cz; this.Ovn), e.ActorComponent.SetActorLocation(this.Ovn.ToUeVector()), e.ActorComponent.SetActorRotation(e.MoveInfo.BeginSpeedRotator.ToUeRotator()); e.LiveTimeAddDelta = 0; e.LiveTime = 0))
     }
 };
-SceneItemReboundComponent = SceneItemReboundComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(175)], SceneItemReboundComponent);
+SceneItemReboundComponent = SceneItemReboundComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(177)], SceneItemReboundComponent);
 exports.SceneItemReboundComponent = SceneItemReboundComponent;
 //# sourceMappingURL=SceneItemReboundComponent.js.map

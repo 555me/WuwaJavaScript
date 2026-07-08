@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configChildUiCameraMappingAll = void 0;
@@ -19,23 +18,18 @@ let handleId = 0;
 const initStat = Stats_1.Stat.CreateNoFlameGraph("configChildUiCameraMappingAll.Init");
 getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configChildUiCameraMappingAll.GetConfigList");
 exports.configChildUiCameraMappingAll = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfigList: (i = !0) =>
     {
-
         var o;
         if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(); o = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair))
         {
-
             if (i)
             {
-
                 var n = KEY_PREFIX + ")";
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(n);
                 if (a) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
@@ -43,7 +37,6 @@ exports.configChildUiCameraMappingAll = {
             const a = new Array;
             for (;;)
             {
-
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
                 var t = void 0;
                 if ([o, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !o) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();

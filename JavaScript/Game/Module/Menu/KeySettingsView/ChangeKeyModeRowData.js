@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChangeKeyModeRowData = void 0;
 class ChangeKeyModeRowData
 {
-
     constructor(t, s)
     {
-
         this.Index = 0;
         this.SpriteResourceId = void 0;
         this.DescriptionA = void 0;

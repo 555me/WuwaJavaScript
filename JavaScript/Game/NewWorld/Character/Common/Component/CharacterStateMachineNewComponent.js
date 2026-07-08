@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, a)
 {
-
     var n;
     i = arguments.length;
     r = i < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, o) : a;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, a)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterStateMachineNewComponent = void 0;
@@ -23,10 +21,8 @@ AiStateMachineGroup_1 = require("../../../../AI/StateMachine/AiStateMachineGroup
 CombatMessage_1 = require("../../../../Module/CombatMessage/CombatMessage");
 let CharacterStateMachineNewComponent = class CharacterStateMachineNewComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.StateMachineName = "";
         this.StateMachineJsonObject = void 0;
@@ -34,63 +30,52 @@ let CharacterStateMachineNewComponent = class CharacterStateMachineNewComponent 
     }
     OnTick(t)
     {
-
         this.StateMachineGroup.OnTick(t)
     }
     OnInit()
     {
-
         return this.StateMachineGroup = new AiStateMachineGroup_1.AiStateMachineGroup(this), !0
     }
     OnActivate()
     {
-
         return this.StateMachineGroup.OnActivate(), !0
     }
     OnEnd()
     {
-
         return this.StateMachineGroup?.Clear(), !(this.StateMachineGroup = void 0)
     }
     OnControl()
     {
-
         this.StateMachineGroup.OnControl()
     }
     static ChangeStateNotify(t, e, o)
     {
-
         o = MathUtils_1.MathUtils.LongToBigInt(o.$8n);
-        (t?.GetComponent(83))?.StateMachineGroup.HandleSwitch(e.$4n, e.J4n, e.z4n, o)
+        (t?.GetComponent(84))?.StateMachineGroup.HandleSwitch(e.$4n, e.J4n, e.z4n, o)
     }
     static ChangeStateConfirmNotify(t, e)
     {
-
-        (t?.GetComponent(83))?.StateMachineGroup.HandleChangeStateConfirm(e.$4n, e.Y4n)
+        (t?.GetComponent(84))?.StateMachineGroup.HandleChangeStateConfirm(e.$4n, e.Y4n)
     }
     static FsmResetNotify(t, e, o)
     {
-
         o = MathUtils_1.MathUtils.LongToBigInt(o.$8n);
-        (t?.GetComponent(83))?.StateMachineGroup.ResetStateMachine(e.Uys, o)
+        (t?.GetComponent(84))?.StateMachineGroup.ResetStateMachine(e.Uys, o)
     }
     static FsmBlackboardNotify(t, e)
     {
-
-        (t?.GetComponent(83))?.StateMachineGroup.HandleBlackboard(e)
+        (t?.GetComponent(84))?.StateMachineGroup.HandleBlackboard(e)
     }
     static FsmCustomBlackboardNotify(t, e)
     {
-
-        (t?.GetComponent(83))?.StateMachineGroup.HandleCustomBlackboard(e)
+        (t?.GetComponent(84))?.StateMachineGroup.HandleCustomBlackboard(e)
     }
     static FsmMontageDurationNotify(t, e)
     {
-
-        (t?.GetComponent(83))?.StateMachineGroup.SetMontagePredictEndParams(e.V7s, e.uwd)
+        (t?.GetComponent(84))?.StateMachineGroup.SetMontagePredictEndParams(e.V7s, e.uwd)
     }
 };
-CharacterStateMachineNewComponent.EventDrivenOn = !0, __decorate([CombatMessage_1.CombatNet.Listen("e3n", !0)], CharacterStateMachineNewComponent, "ChangeStateNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("t3n", !0)], CharacterStateMachineNewComponent, "ChangeStateConfirmNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("n3n", !0)], CharacterStateMachineNewComponent, "FsmResetNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("h3n", !0)], CharacterStateMachineNewComponent, "FsmBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("I3n", !0)], CharacterStateMachineNewComponent, "FsmCustomBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("QXC", !0)], CharacterStateMachineNewComponent, "FsmMontageDurationNotify", null);
-CharacterStateMachineNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(83)], CharacterStateMachineNewComponent);
+CharacterStateMachineNewComponent.EventDrivenOn = !0, __decorate([CombatMessage_1.CombatNet.Listen("e3n", !0)], CharacterStateMachineNewComponent, "ChangeStateNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("t3n", !0)], CharacterStateMachineNewComponent, "ChangeStateConfirmNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("n3n", !0)], CharacterStateMachineNewComponent, "FsmResetNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("h3n", !0)], CharacterStateMachineNewComponent, "FsmBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("I3n", !0)], CharacterStateMachineNewComponent, "FsmCustomBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("YXC", !0)], CharacterStateMachineNewComponent, "FsmMontageDurationNotify", null);
+CharacterStateMachineNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(84)], CharacterStateMachineNewComponent);
 exports.CharacterStateMachineNewComponent = CharacterStateMachineNewComponent;
 //# sourceMappingURL=CharacterStateMachineNewComponent.js.map

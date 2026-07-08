@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiSpineLoadModule = void 0;
@@ -12,18 +11,14 @@ GlobalData_1 = require("../GlobalData");
 UiResourceLoadModule_1 = require("./UiResourceLoadModule");
 class UiSpineAtlasLoadModule extends UiResourceLoadModule_1.UiResourceLoadModule
 {
-
     async LoadAtlasAssetAsync(e, o; s = "js_undefined")
     {
-
         if (GlobalData_1.GlobalData.World && o && o.IsValid())
         {
-
             this.CancelResource(o);
             const t = new CustomPromise_1.CustomPromise;
             e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.SpineAtlasAsset, (e, s) =>
             {
-
                 t.SetResult();
                 this.DeleteResourceHandle(o), o.IsValid() && (o.Atlas = e)
             }, 100, s);
@@ -33,18 +28,14 @@ class UiSpineAtlasLoadModule extends UiResourceLoadModule_1.UiResourceLoadModule
 }
 class UiSpineSkeletonLoadModule extends UiResourceLoadModule_1.UiResourceLoadModule
 {
-
     async LoadAtlasAssetAsync(e, o; s = "js_undefined")
     {
-
         if (GlobalData_1.GlobalData.World && o && o.IsValid())
         {
-
             this.CancelResource(o);
             const t = new CustomPromise_1.CustomPromise;
             e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.SpineSkeletonDataAsset, (e, s) =>
             {
-
                 t.SetResult();
                 this.DeleteResourceHandle(o), o.IsValid() && (o.SkeletonData = e)
             }, 100, s);
@@ -54,22 +45,18 @@ class UiSpineSkeletonLoadModule extends UiResourceLoadModule_1.UiResourceLoadMod
 }
 class UiSpineLoadModule
 {
-
     constructor()
     {
-
         this.BAr = new UiSpineAtlasLoadModule;
         this.bAr = new UiSpineSkeletonLoadModule
     }
     async LoadSpineAssetAsync(e, s, o, t)
     {
-
         await Promise.all([this.BAr.LoadAtlasAssetAsync(e, o, t);
 this.bAr.LoadAtlasAssetAsync(s, o, t)])
     }
     Clear()
     {
-
         this.BAr.Clear();
         this.bAr.Clear()
     }

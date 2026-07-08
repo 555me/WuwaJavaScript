@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DreamLinkConfig = void 0;
@@ -18,55 +17,44 @@ RogueWhiteCatRewardById_1 = require("../../../Core/Define/ConfigQuery/RogueWhite
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class DreamLinkConfig extends ConfigBase_1.ConfigBase
 {
-
     GetDreamLinkRoleDungeonConfig(e)
     {
-
         return DreamLinkRoleDungeonById_1.configDreamLinkRoleDungeonById.GetConfig(e)
     }
     GetActivityConfig(e)
     {
-
         return RogueWhiteCatById_1.configRogueWhiteCatById.GetConfig(e)
     }
     GetRogueBossInstanceConfig(e)
     {
-
         return RogueBossInstanceById_1.configRogueBossInstanceById.GetConfig(e)
     }
     GetRoleConfig(e)
     {
-
         return BattleLinkCharacterById_1.configBattleLinkCharacterById.GetConfig(e)
     }
     GetRoleConfigList()
     {
-
         return BattleLinkCharacterAll_1.configBattleLinkCharacterAll.GetConfigList()
     }
     GetEnergyRewardConfig(e)
     {
-
         return RogueWhiteCatRewardById_1.configRogueWhiteCatRewardById.GetConfig(e)
     }
     GetWorldRunConfig(e)
     {
-
         return DreamLinkWorldRunById_1.configDreamLinkWorldRunById.GetConfig(e)
     }
     GetWorldRunConfigByMarkId(e)
     {
-
         return DreamLinkWorldRunByMarkId_1.configDreamLinkWorldRunByMarkId.GetConfig(e)
     }
     GetLimitTimeRewardConfig(e)
     {
-
         return RogueLimitTimeRewardById_1.configRogueLimitTimeRewardById.GetConfig(e)
     }
     GetBossRewardConfig(e)
     {
-
         return RogueWhiteCatBossRewardById_1.configRogueWhiteCatBossRewardById.GetConfig(e)
     }
 }

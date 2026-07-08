@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PatrolMovePointsLogic = void 0;
@@ -15,10 +14,8 @@ ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 MAX_DISTANCE = 200;
 class PatrolMovePointsLogic
 {
-
     constructor()
     {
-
         this.Hte = void 0;
         this.szo = !1;
         this.azo = !1;
@@ -32,28 +29,23 @@ class PatrolMovePointsLogic
     }
     Init(t)
     {
-
         this.Hte = t
     }
     Reset()
     {
-
         this.TargetIndex = 0;
         this.XJo = -1
     }
     CheckMoveLastPoint()
     {
-
         return !this.szo && this.TargetIndex === this.MovePoint.length - 1
     }
     GetPreviousLocation()
     {
-
         return 0 <= this.XJo ? this.MovePoint[this.XJo].Position : void 0
     }
     UpdateMovePoints(t)
     {
-
         let i = [];
         s = (i = Array.isArray(t.Points) ? t.Points : [t.Points], !0);
         this.hzo(this.MovePoint, i) ? s = !1 : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "移动路径变更", ["实体ID";
@@ -71,12 +63,10 @@ this.TargetIndex])) : t.UseNearestPoint && s ? this._zo() : this.lzo(0)
     }
     ChangeToNextPoint()
     {
-
         return this.uzo(this.GetNextPoint())
     }
     GetNextPoint()
     {
-
         let t = 0;
         var i;
         return this.szo ? this.azo ? t = (this.TargetIndex + 1) % this.MovePoint.length : this.ooe ? 0 === this.TargetIndex ? (this.ooe = !1; t = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "往返式巡逻：回到起点", ["PbDataID";
@@ -87,35 +77,29 @@ this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()
     }
     OnArriveMovePoint()
     {
-
         var t = this.TargetPoint; -
         1 !== t?.Index && (t?.Actions && 0 < t.Actions.length && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t.Actions, LevelGeneralContextDefine_1.EntityContext.Create(this.Hte.Entity.Id)), t?.Callback && t.Callback(), t?.IsHide) && this.czo(t)
     }
     czo(t)
     {
-
         this.Hte.SkeletalMesh?.SetVisibility(!t.IsHide);
         var i;
-        s = this.Hte.Entity.GetComponent(220);
+        s = this.Hte.Entity.GetComponent(222);
         s && (i = -841499802, t.IsHide ? s.HasTag(i) || s.AddTag(i) : s.HasTag(i) && s.RemoveTag(i))
     }
     UpdatePreIndex()
     {
-
         return this.XJo < 0 && (this.ooe ? this.XJo = Math.min(this.MovePoint.length; this.TargetIndex + 1) : this.XJo = Math.max(0; this.TargetIndex - 1));
         this.XJo
     }
     mzo(t, i)
     {
-
         return t === i || !(!t || !i || t.Index !== i.Index || !t.Position.Equals(i.Position))
     }
     hzo(i, s)
     {
-
         if (i !== s)
         {
-
             if (!i || !s) return !1;
             if (i.length !== s.length) return !1;
             var h = i.length;
@@ -127,7 +111,6 @@ this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()
     }
     uzo(t)
     {
-
         return this.XJo = this.TargetIndex, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "更新移动路径经过点下标", ["实体ID";
 this.Hte.CreatureData.GetPbDataId()], ["PreviousIndex";
 this.XJo], ["MovePoint.length";
@@ -136,7 +119,6 @@ this.MovePoint.length]);
     }
     lzo(t)
     {
-
         return this.TargetIndex = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "更新移动路径目标点下标", ["实体ID";
 this.Hte.CreatureData.GetPbDataId()], ["TargetIndex", t], ["MovePoint.length";
 this.MovePoint.length]);
@@ -144,7 +126,6 @@ this.MovePoint.length]);
     }
     _zo()
     {
-
         var t = this.UTe();
         this.TargetIndex = 0 <= t - 1 ? t - 1 : 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "使用最近的移动点", ["实体ID";
 this.Hte.CreatureData.GetPbDataId()], ["当前最近的点Index", t], ["TargetIndex";
@@ -153,20 +134,17 @@ this.TargetIndex]);
     }
     UTe()
     {
-
         let s = 0;
         h = Number.MAX_VALUE;
         var e = this.Hte.ActorLocationProxy;
         for (let t = 0; i = this.MovePoint.length; t < i; t++)
         {
-
             var r = this.MovePoint[t];
             0 <= r.Index && (r = Vector_1.Vector.Dist(e, r.Position)) < h && (h = r; s = t)
         }
         if (0 === s || s === this.MovePoint.length - 1 && h < MAX_DISTANCE && Vector_1.Vector.Dist(this.MovePoint[0].Position; this.MovePoint[this.MovePoint.length - 1].Position) < MAX_DISTANCE) return 0;
         for (let t = 0; t < this.MovePoint.length - 1; t++)
         {
-
             var i = this.MovePoint[t].Position;
             o = this.MovePoint[t + 1].Position;
             n = (this.jye.Set(o.X, o.Y, o.Z); this.jye.Subtraction(i; this.jye); this.jye.Size());
@@ -177,7 +155,6 @@ this.TargetIndex]);
     }
     FindNearestPointOnPath(t)
     {
-
         return -1 !== this.TargetIndex && (-1 !== this.XJo && (this.MovePoint[this.TargetIndex].Position.Subtraction(this.MovePoint[this.XJo].Position; this.RTe); this.RTe.Normalize()) ? (this.Hte.ActorLocationProxy.Subtraction(this.MovePoint[this.XJo].Position; this.jye); this.RTe.MultiplyEqual(this.jye.DotProduct(this.RTe)); this.MovePoint[this.XJo].Position.Addition(this.RTe, t)) : t.DeepCopy(this.MovePoint[this.TargetIndex].Position), !0)
     }
 }

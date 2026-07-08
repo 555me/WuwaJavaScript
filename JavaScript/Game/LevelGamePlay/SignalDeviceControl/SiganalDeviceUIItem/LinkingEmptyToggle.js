@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LinkingEmptyToggle = void 0;
@@ -19,10 +18,8 @@ SignalDeviceModel_1 = require("../SignalDeviceModel");
 LinkingDotItem_1 = require("./LinkingDotItem");
 class LinkingEmptyToggle extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xy = -1;
         this.FromIndex = -1;
@@ -33,37 +30,31 @@ class LinkingEmptyToggle extends UiPanelBase_1.UiPanelBase
         this.KAe = void 0;
         this.QAe = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnToggleHover", ["index";
 this.Xy]), ModelManager_1.ModelManager.SignalDeviceModel.CurrentColor !== IAction_1.EPieceColorType.White ? AudioSystem_1.AudioSystem.PostEvent("play_amb_interact_signal_ui_drag") : AudioSystem_1.AudioSystem.PostEvent("play_amb_interact_signal_ui_move"), SignalDeviceController_1.SignalDeviceController.OnHovering(this.Xy)
         };
         this.XAe = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnTogglePress", ["index";
 this.Xy]);
             this.WAe.OnPressed(!0), SignalDeviceController_1.SignalDeviceController.OnDotPressed(this.Xy; this.lRe), ModelManager_1.ModelManager.SignalDeviceModel.CurrentColor !== IAction_1.EPieceColorType.White && AudioSystem_1.AudioSystem.PostEvent("play_amb_interact_signal_ui_choose")
         };
         this.$Ae = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnToggleRelease", ["index";
 this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
         };
         this.YAe = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnToggleCancel", ["index";
 this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
         };
         this.JAe = (e, i) =>
         {
-
             e && i.includes(this.Xy) && (this.WAe?.OnLinked(); this.WAe?.SetFxBoost(!0); this.GetExtendToggle(0).SetEnable(!1)), !e && i.includes(this.Xy) && (this.WAe?.OnPressed(!1); this.WAe?.RotateLine(!1); this.KAe?.Destroy())
         };
         this.zAe = () =>
         {
-
             this.GetExtendToggle(0).SetEnable(!0);
             this.WAe?.ResetIcon();
             this.WAe?.RotateLine(!1);
@@ -72,28 +63,23 @@ this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle]]
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSignalDeviceLinkingCheck; this.JAe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSignalDeviceReset; this.zAe)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSignalDeviceLinkingCheck; this.JAe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSignalDeviceReset; this.zAe)
     }
     InitData(e)
     {
-
         this.Xy = e;
         this.GetExtendToggle(0).OnHover.Add(this.QAe)
     }
     SetDotData(e, i)
     {
-
         this.WAe = new LinkingDotItem_1.LinkingDotItem;
         this.WAe.CreateThenShowByActor(e.GetOwner());
         this.WAe.InitIcon(i);
@@ -103,7 +89,6 @@ this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
     }
     SetLineData(e, i, t, s, n)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "SetLineData", ["neighborType", t]);
         this.KAe = i;
         this.KAe.CreateThenShowByActor(e.GetOwner());
@@ -113,7 +98,6 @@ this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
     }
     ResetStraightLineData(e, i, t)
     {
-
         this.KAe.Destroy();
         this.KAe = i;
         this.KAe.CreateThenShowByActor(e.GetOwner());
@@ -121,19 +105,16 @@ this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
     }
     ClearLineData()
     {
-
         this.KAe.Destroy();
         this.KAe = void 0
     }
     SetLineHalf()
     {
-
         var e = ModelManager_1.ModelManager.SignalDeviceModel.NeighboringType(this.FromIndex; this.Xy);
         this.KAe.SetLineHalf(e)
     }
     ResetCornerLineData(e, i, t, s, n)
     {
-
         this.KAe.Destroy();
         this.KAe = i;
         this.KAe.CreateThenShowByActor(e.GetOwner());
@@ -142,7 +123,6 @@ this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
     }
     SetDotRay(e; i = 0)
     {
-
         this.WAe?.RotateLine(e, i)
     }
 }

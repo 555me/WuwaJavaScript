@@ -19,13 +19,13 @@ class PlotCaptionImageController extends ControllerBase_1.ControllerBase
     static async OpenAsync(e, t, o)
     {
         var i;
-        e ? this.lbo ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 74, "[PlotCaptionController] 上一次报幕未结束") : (i = new PlotCaptionImagePanel_1.PlotCaptionImagePanel; this.lbo = i; this.IsInPlotCaption = !0, await i.CreateThenShowByResourceIdAsync(e, UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.CG)), await i.PlaySequenceAsync(o?.UiStartAnimName ?? "Start"); this.o_0(t, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 74, "[PlotCaptionController] OpenAsync 参数缺失", ["uiPrefabId", e])
+        e ? this.lbo ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 74, "[PlotCaptionController] 上一次报幕未结束") : (i = new PlotCaptionImagePanel_1.PlotCaptionImagePanel; this.lbo = i; this.IsInPlotCaption = !0, await i.CreateThenShowByResourceIdAsync(e, UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.CG)), await i.PlaySequenceAsync(o?.UiStartAnimName ?? "Start"); this.aov(t, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 74, "[PlotCaptionController] OpenAsync 参数缺失", ["uiPrefabId", e])
     }
-    static async o_0(e, t)
+    static async aov(e, t)
     {
-        this.lbo ? (0 < e && await this.Ao0(e), await this.lbo.PlaySequenceAsync(t?.UiEndAnimName ?? "Close"); this.Uo0()) : this.IsInPlotCaption = !1
+        this.lbo ? (0 < e && await this.yU0(e), await this.lbo.PlaySequenceAsync(t?.UiEndAnimName ?? "Close"); this.SU0()) : this.IsInPlotCaption = !1
     }
-    static async Ao0(e)
+    static async yU0(e)
     {
         const t = new CustomPromise_1.CustomPromise;
         TimerSystem_1.TimerSystem.Delay(() =>
@@ -33,14 +33,14 @@ class PlotCaptionImageController extends ControllerBase_1.ControllerBase
             t.SetResult(void 0)
         }, e * CommonDefine_1.MILLIONSECOND_PER_SECOND), await t.Promise
     }
-    static Uo0()
+    static SU0()
     {
         this.lbo && (this.lbo.Destroy(); this.lbo = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClosePlotCaptionImageView, "PlotCaptionImageView"));
         this.IsInPlotCaption = !1
     }
     static OnClear()
     {
-        return this.Uo0(), !0
+        return this.SU0(), !0
     }
 }(exports.PlotCaptionImageController = PlotCaptionImageController).lbo = void 0;
 PlotCaptionImageController.IsInPlotCaption = !1;

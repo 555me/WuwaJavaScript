@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbAddBuffToEntity = void 0;
 class FbAddBuffToEntity
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.a_h = !1;
         this.I9o = 0;
@@ -23,21 +20,17 @@ class FbAddBuffToEntity
     }
     static Create(t)
     {
-
         if (t) return new FbAddBuffToEntity(t)
     }
     get EntityId()
     {
-
         return this.a_h || (this.a_h = !0; this.I9o = this.FbDataInternal.entityId());
         this.I9o
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var i = this.FbDataInternal.entityIdsLength();
@@ -49,10 +42,8 @@ class FbAddBuffToEntity
     }
     get BuffIds()
     {
-
         if (!this.Vph)
         {
-
             this.Vph = !0;
             this.jph = new Array;
             var i = this.FbDataInternal.buffIdsLength();
@@ -64,10 +55,8 @@ class FbAddBuffToEntity
     }
     get PersistOnOfflineBuffIds()
     {
-
         if (!this.Hph)
         {
-
             this.Hph = !0;
             this.Wph = new Array;
             var i = this.FbDataInternal.persistOnOfflineBuffIdsLength();

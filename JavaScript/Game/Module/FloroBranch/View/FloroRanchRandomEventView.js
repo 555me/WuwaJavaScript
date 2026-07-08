@@ -88,7 +88,7 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
                     if (0 < t)
                         if (ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount - ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurToyCount() < t) return (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(520)).FunctionMap.set(2, () =>
                         {
-                            this._Jp(r)
+                            this.Gc0(r)
                         }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t);
                     var s = i.GetToyRelateQuality;
                     if (0 < s)
@@ -102,7 +102,7 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
                         if (e - i < o) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("WeeklyFarm_SameToyTip")
                     }
                 }
-                this._Jp(r)
+                this.Gc0(r)
             }
         };
         this.bDu = (e, i) =>
@@ -179,7 +179,7 @@ this.Ndu]]
         e = this.Juu.get(e);
         e && e.SetInfoPanelActive(!1)
     }
-    _Jp(e)
+    Gc0(e)
     {
         var e = e.Id;
         i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;

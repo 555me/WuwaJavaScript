@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CubicCurve = void 0;
 const CurveBase_1 = require("./CurveBase");
 class CubicCurve extends CurveBase_1.CurveBase
 {
-
     constructor(...e)
     {
-
         super();
         this.RJ = 0;
         this.Sl = 0;
@@ -22,7 +19,6 @@ class CubicCurve extends CurveBase_1.CurveBase
     }
     GetCurrentValueInternal(e)
     {
-
         return ((this.RJ * e + this.Sl) * e + this.UJ) * e
     }
 }

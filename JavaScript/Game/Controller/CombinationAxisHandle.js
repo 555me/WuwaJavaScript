@@ -12,7 +12,6 @@ InputSettings_1 = require("../InputSettings/InputSettings");
 InputSettingsManager_1 = require("../InputSettings/InputSettingsManager");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine");
-InputMappingsDefine_1 = require("../Ui/InputDistribute/InputMappingsDefine");
 class CombinationAxisHandle
 {
     constructor()
@@ -67,28 +66,28 @@ class CombinationAxisHandle
                 if (Info_1.Info.AxisInputOptimize)
                 {
                     this.M7a.clear();
-                    for (var [e, n] of this.Jde)
+                    for (var [e, s] of this.Jde)
                     {
-                        var s = InputSettings_1.InputSettings.GetUeKey(e);
-                        r = i.GetInputAnalogKeyState(s);
-                        for (const g of n)
+                        var n = InputSettings_1.InputSettings.GetUeKey(e);
+                        r = i.GetInputAnalogKeyState(n);
+                        for (const p of s)
                         {
                             var o;
-                            a = g.GetAxisName();
-                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a); o = r * g.GetSourceAxisValue(e); t = t || Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
+                            a = p.GetAxisName();
+                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a); o = r * p.GetSourceAxisValue(e); t = t || Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
                         }
                     }
                 }
                 else
                     for (var [u, h] of this.Jde)
                     {
-                        var p = InputSettings_1.InputSettings.GetUeKey(u);
-                        _ = i.GetInputAnalogKeyState(p);
+                        var l = InputSettings_1.InputSettings.GetUeKey(u);
+                        _ = i.GetInputAnalogKeyState(l);
                         for (const I of h)
                         {
-                            var l = I.GetAxisName();
-                            f = _ * I.GetSourceAxisValue(u);
-                            t = t || Math.abs(f) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(l, f)
+                            var f = I.GetAxisName();
+                            g = _ * I.GetSourceAxisValue(u);
+                            t = t || Math.abs(g) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(f, g)
                         }
                     }
                 this.InCombinationAxis = t
@@ -104,29 +103,21 @@ class CombinationAxisHandle
             {
                 var e = [];
                 i.GetKeyNameList(e);
-                for (const n of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, n) && (!this.Du0(this.Hde, n) || this.Bu0(this.Hde, n))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], ["keyName", n]), !1
+                for (const s of e)
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, s) && this.iEv(this.Hde, s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], ["keyName", s]), !1
             }
         }
         return !0
     }
-    Bu0(t, i)
+    iEv(t, i)
     {
         t = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByKeyName(t, i);
         if (t)
-            for (const n of t)
+            for (const s of t)
             {
-                var e = n.GetAxisName();
+                var e = s.GetAxisName();
                 if (e && ControllerHolder_1.ControllerHolder.InputDistributeController.HasAxisBind(e)) return !0
             }
-        return !1
-    }
-    Du0(t, i)
-    {
-        t = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByKeyName(t, i);
-        if (t)
-            for (const e of t)
-                if (e.GetAxisName() === InputMappingsDefine_1.axisMappings.UiLookInOut) return !0;
         return !1
     }
 }

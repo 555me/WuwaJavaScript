@@ -3,512 +3,358 @@
 
 /**
  * @fileoverview Global |this| required for resolving indexes in node.
- * @suppress {
-
-globalThis
-}
+ * @suppress {globalThis}
  */
 (function (global)
+{
+    'use strict';
+
+    // If we're in node require encoding-indexes and attach it to the global.
+    if (typeof module !== "undefined" && module.exports &&
+        !global["encoding-indexes"])
     {
+        global["encoding-indexes"] =
+            require("./encoding-indexes")["encoding-indexes"];
+    }
 
-        'use strict';
+    //
+    // Utilities
+    //
 
-        // If we're in node require encoding-indexes and attach it to the global.
-        if (typeof module !== "undefined" && module.exports &&
-            !global["encoding-indexes"])
+    /**
+     * @param {number} a The number to test.
+     * @param {number} min The minimum value in the range, inclusive.
+     * @param {number} max The maximum value in the range, inclusive.
+     * @return {boolean} True if a >= min and a <= max.
+     */
+    function inRange(a, min, max)
+    {
+        return min <= a && a <= max;
+    }
+
+    /**
+     * @param {!Array.<*>} array The array to check.
+     * @param {*} item The item to look for in the array.
+     * @return {boolean} True if the item appears in the array.
+     */
+    function includes(array, item)
+    {
+        return array.indexOf(item) !== -1;
+    }
+
+    var floor = Math.floor;
+
+    /**
+     * @param {*} o
+     * @return {Object}
+     */
+    function ToDictionary(o)
+    {
+        if (o === undefined) return {};
+        if (o === Object(o)) return o;
+        throw TypeError('Could not convert argument to dictionary');
+    }
+
+    /**
+     * @param {string} string Input string of UTF-16 code units.
+     * @return {!Array.<number>} Code points.
+     */
+    function stringToCodePoints(string)
+    {
+        // https://heycam.github.io/webidl/#dfn-obtain-unicode
+
+        // 1. Let S be the DOMString value.
+        var s = String(string);
+
+        // 2. Let n be the length of S.
+        var n = s.length;
+
+        // 3. Initialize i to 0.
+        var i = 0;
+
+        // 4. Initialize U to be an empty sequence of Unicode characters.
+        var u = [];
+
+        // 5. While i < n:
+        while (i < n)
         {
 
-            global["encoding-indexes"] =
-                require("./encoding-indexes")["encoding-indexes"];
-        }
+            // 1. Let c be the code unit in S at index i.
+            var c = s.charCodeAt(i);
 
-        //
-        // Utilities
-        //
+            // 2. Depending on the value of c:
 
-        /**
-   * @param {
-
-number
-} a The number to test.
-   * @param {
-
-number
-} min The minimum value in the range, inclusive.
-   * @param {
-
-number
-} max The maximum value in the range, inclusive.
-   * @return {
-
-boolean
-} True if a >= min and a <= max.
-   */
-        function inRange(a, min, max)
-        {
-
-            return min <= a && a <= max;
-        }
-
-        /**
-   * @param {
-
-!Array.<*>
-} array The array to check.
-   * @param {
-
-*
-} item The item to look for in the array.
-   * @return {
-
-boolean
-} True if the item appears in the array.
-   */
-        function includes(array, item)
-        {
-
-            return array.indexOf(item) !== -1;
-        }
-
-        var floor = Math.floor;
-
-        /**
-   * @param {
-
-*
-} o
-   * @return {
-
-Object
-}
-   */
-        function ToDictionary(o)
-        {
-
-            if (o === undefined) return {};
-            if (o === Object(o)) return o;
-            throw TypeError('Could not convert argument to dictionary');
-        }
-
-        /**
-   * @param {
-
-string
-} string Input string of UTF-16 code units.
-   * @return {
-
-!Array.<number>
-} Code points.
-   */
-        function stringToCodePoints(string)
-        {
-
-            // https://heycam.github.io/webidl/#dfn-obtain-unicode
-
-            // 1. Let S be the DOMString value.
-            var s = String(string);
-
-            // 2. Let n be the length of S.
-            var n = s.length;
-
-            // 3. Initialize i to 0.
-            var i = 0;
-
-            // 4. Initialize U to be an empty sequence of Unicode characters.
-            var u = [];
-
-            // 5. While i < n:
-            while (i < n)
+            // c < 0xD800 or c > 0xDFFF
+            if (c < 0xD800 || c > 0xDFFF)
             {
+                // Append to U the Unicode character with code point c.
+                u.push(c);
+            }
 
-                // 1. Let c be the code unit in S at index i.
-                var c = s.charCodeAt(i);
+            // 0xDC00 ≤ c ≤ 0xDFFF
+            else if (0xDC00 <= c && c <= 0xDFFF)
+            {
+                // Append to U a U+FFFD REPLACEMENT CHARACTER.
+                u.push(0xFFFD);
+            }
 
-                // 2. Depending on the value of c:
-
-                // c < 0xD800 or c > 0xDFFF
-                if (c < 0xD800 || c > 0xDFFF)
+            // 0xD800 ≤ c ≤ 0xDBFF
+            else if (0xD800 <= c && c <= 0xDBFF)
+            {
+                // 1. If i = n−1, then append to U a U+FFFD REPLACEMENT
+                // CHARACTER.
+                if (i === n - 1)
                 {
-
-                    // Append to U the Unicode character with code point c.
-                    u.push(c);
-                }
-
-                // 0xDC00 ≤ c ≤ 0xDFFF
-                else if (0xDC00 <= c && c <= 0xDFFF)
-                {
-
-                    // Append to U a U+FFFD REPLACEMENT CHARACTER.
                     u.push(0xFFFD);
                 }
-
-                // 0xD800 ≤ c ≤ 0xDBFF
-                else if (0xD800 <= c && c <= 0xDBFF)
+                // 2. Otherwise, i < n−1:
+                else
                 {
+                    // 1. Let d be the code unit in S at index i+1.
+                    var d = s.charCodeAt(i + 1);
 
-                    // 1. If i = n−1, then append to U a U+FFFD REPLACEMENT
-                    // CHARACTER.
-                    if (i === n - 1)
+                    // 2. If 0xDC00 ≤ d ≤ 0xDFFF, then:
+                    if (0xDC00 <= d && d <= 0xDFFF)
                     {
+                        // 1. Let a be c & 0x3FF.
+                        var a = c & 0x3FF;
 
-                        u.push(0xFFFD);
+                        // 2. Let b be d & 0x3FF.
+                        var b = d & 0x3FF;
+
+                        // 3. Append to U the Unicode character with code point
+                        // 2^16+2^10*a+b.
+                        u.push(0x10000 + (a << 10) + b);
+
+                        // 4. Set i to i+1.
+                        i += 1;
                     }
-                    // 2. Otherwise, i < n−1:
+
+                    // 3. Otherwise, d < 0xDC00 or d > 0xDFFF. Append to U a
+                    // U+FFFD REPLACEMENT CHARACTER.
                     else
                     {
-
-                        // 1. Let d be the code unit in S at index i+1.
-                        var d = s.charCodeAt(i + 1);
-
-                        // 2. If 0xDC00 ≤ d ≤ 0xDFFF, then:
-                        if (0xDC00 <= d && d <= 0xDFFF)
-                        {
-
-                            // 1. Let a be c & 0x3FF.
-                            var a = c & 0x3FF;
-
-                            // 2. Let b be d & 0x3FF.
-                            var b = d & 0x3FF;
-
-                            // 3. Append to U the Unicode character with code point
-                            // 2^16+2^10*a+b.
-                            u.push(0x10000 + (a << 10) + b);
-
-                            // 4. Set i to i+1.
-                            i += 1;
-                        }
-
-                        // 3. Otherwise, d < 0xDC00 or d > 0xDFFF. Append to U a
-                        // U+FFFD REPLACEMENT CHARACTER.
-                        else
-                        {
-
-                            u.push(0xFFFD);
-                        }
+                        u.push(0xFFFD);
                     }
                 }
-
-                // 3. Set i to i+1.
-                i += 1;
             }
 
-            // 6. Return U.
-            return u;
+            // 3. Set i to i+1.
+            i += 1;
         }
 
-        /**
-   * @param {
-
-!Array.<number>
-} code_points Array of code points.
-   * @return {
-
-string
-} string String of UTF-16 code units.
-   */
-        function codePointsToString(code_points)
-        {
-
-            var s = '';
-            for (var i = 0; i < code_points.length;
-                ++i)
-            {
-
-                var cp = code_points[i];
-                if (cp <= 0xFFFF)
-                {
-
-                    s += String.fromCharCode(cp);
-                }
-                else
-                {
-
-                    cp -= 0x10000;
-                    s += String.fromCharCode((cp >> 10) + 0xD800,
-                        (cp & 0x3FF) + 0xDC00);
-                }
-            }
-            return s;
-        }
-
-        //
-        // Implementation of Encoding specification
-        // https://encoding.spec.whatwg.org/
-        //
-
-        //
-        // 4. Terminology
-        //
-
-        /**
-   * An ASCII byte is a byte in the range 0x00 to 0x7F, inclusive.
-   * @param {
-
-number
-} a The number to test.
-   * @return {
-
-boolean
-} True if a is in the range 0x00 to 0x7F, inclusive.
-   */
-        function isASCIIByte(a)
-        {
-
-            return 0x00 <= a && a <= 0x7F;
-        }
-
-        /**
-         * An ASCII code point is a code point in the range U+0000 to
-         * U+007F, inclusive.
-         */
-        var isASCIICodePoint = isASCIIByte;
-
-        /**
-         * End-of-stream is a special token that signifies no more tokens
-         * are in the stream.
-         * @const
-         */
-        var end_of_stream = -1;
-
-        /**
-   * A stream represents an ordered sequence of tokens.
-   *
-   * @constructor
-   * @param {
-
-!(Array.<number>|Uint8Array)
-} tokens Array of tokens that provide
-   * the stream.
-   */
-        function Stream(tokens)
-        {
-
-            /** @type {
-
-!Array.<number>
-} */
-            this.tokens = [].slice.call(tokens);
-            // Reversed as push/pop is more efficient than shift/unshift.
-            this.tokens.reverse();
-        }
-
-        Stream.prototype = {
-
-            /**
-     * @return {
-
-boolean
-} True if end-of-stream has been hit.
-     */
-            endOfStream: function ()
-            {
-
-                return !this.tokens.length;
-            },
-
-            /**
-     * When a token is read from a stream, the first token in the
-     * stream must be returned and subsequently removed, and
-     * end-of-stream must be returned otherwise.
-     *
-     * @return {
-
-number
-} Get the next token from the stream, or
-     * end_of_stream.
-     */
-            read: function ()
-            {
-
-                if (!this.tokens.length)
-                    return end_of_stream;
-                return this.tokens.pop();
-            },
-
-            /**
-     * When one or more tokens are prepended to a stream, those tokens
-     * must be inserted, in given order, before the first token in the
-     * stream.
-     *
-     * @param {
-
-(number|!Array.<number>)
-} token The token(s) to prepend to the
-     * stream.
-     */
-            prepend: function (token)
-            {
-
-                if (Array.isArray(token))
-                {
-
-                    var tokens =
-                        /**@type {
-
-!Array.<number>
-}*/
-                        (token);
-                    while (tokens.length)
-                        this.tokens.push(tokens.pop());
-                }
-                else
-                {
-
-                    this.tokens.push(token);
-                }
-            },
-
-            /**
-     * When one or more tokens are pushed to a stream, those tokens
-     * must be inserted, in given order, after the last token in the
-     * stream.
-     *
-     * @param {
-
-(number|!Array.<number>)
-} token The tokens(s) to push to the
-     * stream.
-     */
-            push: function (token)
-            {
-
-                if (Array.isArray(token))
-                {
-
-                    var tokens =
-                        /**@type {
-
-!Array.<number>
-}*/
-                        (token);
-                    while (tokens.length)
-                        this.tokens.unshift(tokens.shift());
-                }
-                else
-                {
-
-                    this.tokens.unshift(token);
-                }
-            }
-        };
-
-        //
-        // 5. Encodings
-        //
-
-        // 5.1 Encoders and decoders
-
-        /** @const */
-        var finished = -1;
-
-        /**
-   * @param {
-
-boolean
-} fatal If true, decoding errors raise an exception.
-   * @param {
-
-number=
-} opt_code_point Override the standard fallback code point.
-   * @return {
-
-number
-} The code point to insert on a decoding error.
-   */
-        function decoderError(fatal, opt_code_point)
-        {
-
-            if (fatal)
-                throw TypeError('Decoder error');
-            return opt_code_point || 0xFFFD;
-        }
-
-        /**
-   * @param {
-
-number
-} code_point The code point that could not be encoded.
-   * @return {
-
-number
-} Always throws, no value is actually returned.
-   */
-        function encoderError(code_point)
-        {
-
-            throw TypeError('The code point ' + code_point + ' could not be encoded.');
-        }
-
-        /** @interface */
-        function Decoder()
-        {}
-        Decoder.prototype = {
-
-            /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point, or |finished|.
-     */
-            handler: function (stream, bite) {}
-        };
-
-        /** @interface */
-        function Encoder()
-        {}
-        Encoder.prototype = {
-
-            /**
-     * @param {
-
-Stream
-} stream The stream of code points being encoded.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit, or |finished|.
-     */
-            handler: function (stream, code_point) {}
-        };
-
-        // 5.2 Names and labels
-
-        // TODO: Define @typedef for Encoding: {
-
-        name: string, labels: Array. < string >
+        // 6. Return U.
+        return u;
     }
+
+    /**
+     * @param {!Array.<number>} code_points Array of code points.
+     * @return {string} string String of UTF-16 code units.
+     */
+    function codePointsToString(code_points)
+    {
+        var s = '';
+        for (var i = 0; i < code_points.length;
+            ++i)
+        {
+            var cp = code_points[i];
+            if (cp <= 0xFFFF)
+            {
+                s += String.fromCharCode(cp);
+            }
+            else
+            {
+                cp -= 0x10000;
+                s += String.fromCharCode((cp >> 10) + 0xD800,
+                    (cp & 0x3FF) + 0xDC00);
+            }
+        }
+        return s;
+    }
+
+    //
+    // Implementation of Encoding specification
+    // https://encoding.spec.whatwg.org/
+    //
+
+    //
+    // 4. Terminology
+    //
+
+    /**
+     * An ASCII byte is a byte in the range 0x00 to 0x7F, inclusive.
+     * @param {number} a The number to test.
+     * @return {boolean} True if a is in the range 0x00 to 0x7F, inclusive.
+     */
+    function isASCIIByte(a)
+    {
+        return 0x00 <= a && a <= 0x7F;
+    }
+
+    /**
+     * An ASCII code point is a code point in the range U+0000 to
+     * U+007F, inclusive.
+     */
+    var isASCIICodePoint = isASCIIByte;
+
+    /**
+     * End-of-stream is a special token that signifies no more tokens
+     * are in the stream.
+     * @const
+     */
+    var end_of_stream = -1;
+
+    /**
+     * A stream represents an ordered sequence of tokens.
+     *
+     * @constructor
+     * @param {!(Array.<number>|Uint8Array)} tokens Array of tokens that provide
+     * the stream.
+     */
+    function Stream(tokens)
+    {
+        /** @type {!Array.<number>} */
+        this.tokens = [].slice.call(tokens);
+        // Reversed as push/pop is more efficient than shift/unshift.
+        this.tokens.reverse();
+    }
+
+    Stream.prototype = {
+        /**
+         * @return {boolean} True if end-of-stream has been hit.
+         */
+        endOfStream: function ()
+        {
+            return !this.tokens.length;
+        },
+
+        /**
+         * When a token is read from a stream, the first token in the
+         * stream must be returned and subsequently removed, and
+         * end-of-stream must be returned otherwise.
+         *
+         * @return {number} Get the next token from the stream, or
+         * end_of_stream.
+         */
+        read: function ()
+        {
+            if (!this.tokens.length)
+                return end_of_stream;
+            return this.tokens.pop();
+        },
+
+        /**
+         * When one or more tokens are prepended to a stream, those tokens
+         * must be inserted, in given order, before the first token in the
+         * stream.
+         *
+         * @param {(number|!Array.<number>)} token The token(s) to prepend to the
+         * stream.
+         */
+        prepend: function (token)
+        {
+            if (Array.isArray(token))
+            {
+                var tokens = /**@type {!Array.<number>}*/ (token);
+                while (tokens.length)
+                    this.tokens.push(tokens.pop());
+            }
+            else
+            {
+                this.tokens.push(token);
+            }
+        },
+
+        /**
+         * When one or more tokens are pushed to a stream, those tokens
+         * must be inserted, in given order, after the last token in the
+         * stream.
+         *
+         * @param {(number|!Array.<number>)} token The tokens(s) to push to the
+         * stream.
+         */
+        push: function (token)
+        {
+            if (Array.isArray(token))
+            {
+                var tokens = /**@type {!Array.<number>}*/ (token);
+                while (tokens.length)
+                    this.tokens.unshift(tokens.shift());
+            }
+            else
+            {
+                this.tokens.unshift(token);
+            }
+        }
+    };
+
+    //
+    // 5. Encodings
+    //
+
+    // 5.1 Encoders and decoders
+
+    /** @const */
+    var finished = -1;
+
+    /**
+     * @param {boolean} fatal If true, decoding errors raise an exception.
+     * @param {number=} opt_code_point Override the standard fallback code point.
+     * @return {number} The code point to insert on a decoding error.
+     */
+    function decoderError(fatal, opt_code_point)
+    {
+        if (fatal)
+            throw TypeError('Decoder error');
+        return opt_code_point || 0xFFFD;
+    }
+
+    /**
+     * @param {number} code_point The code point that could not be encoded.
+     * @return {number} Always throws, no value is actually returned.
+     */
+    function encoderError(code_point)
+    {
+        throw TypeError('The code point ' + code_point + ' could not be encoded.');
+    }
+
+    /** @interface */
+    function Decoder()
+    {}
+    Decoder.prototype = {
+        /**
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point, or |finished|.
+         */
+        handler: function (stream, bite) {}
+    };
+
+    /** @interface */
+    function Encoder()
+    {}
+    Encoder.prototype = {
+        /**
+         * @param {Stream} stream The stream of code points being encoded.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit, or |finished|.
+         */
+        handler: function (stream, code_point) {}
+    };
+
+    // 5.2 Names and labels
+
+    // TODO: Define @typedef for Encoding: {name:string,labels:Array.<string>}
     // https://github.com/google/closure-compiler/issues/247
 
     /**
-   * @param {
-
-string
-} label The encoding label.
-   * @return {
-
-?{
-
-name:string,labels:Array.<string>
-}
-}
-   */
+     * @param {string} label The encoding label.
+     * @return {?{name:string,labels:Array.<string>}}
+     */
     function getEncoding(label)
     {
-
         // 1. Remove any leading and trailing ASCII whitespace from label.
         label = String(label).trim().toLowerCase();
 
@@ -517,50 +363,36 @@ name:string,labels:Array.<string>
         // encoding, and failure otherwise.
         if (Object.prototype.hasOwnProperty.call(label_to_encoding, label))
         {
-
             return label_to_encoding[label];
         }
         return null;
     }
 
     /**
-   * Encodings table: https://encoding.spec.whatwg.org/encodings.json
-   * @const
-   * @type {
-
-!Array.<{
-
-
-   *          heading: string,
-   *          encodings: Array.<{
-
-name:string,labels:Array.<string>
-}>
-   *
-}>
-}
-   */
+     * Encodings table: https://encoding.spec.whatwg.org/encodings.json
+     * @const
+     * @type {!Array.<{
+     *          heading: string,
+     *          encodings: Array.<{name:string,labels:Array.<string>}>
+     *        }>}
+     */
     var encodings = [
         {
-
             "encodings": [
                 {
-
                     "labels": [
             "unicode-1-1-utf-8",
             "utf-8",
             "utf8"
           ],
                     "name": "UTF-8"
-}
+        }
       ],
             "heading": "The Encoding"
-},
+    },
         {
-
             "encodings": [
                 {
-
                     "labels": [
             "866",
             "cp866",
@@ -568,9 +400,8 @@ name:string,labels:Array.<string>
             "ibm866"
           ],
                     "name": "IBM866"
-},
+        },
                 {
-
                     "labels": [
             "csisolatin2",
             "iso-8859-2",
@@ -583,9 +414,8 @@ name:string,labels:Array.<string>
             "latin2"
           ],
                     "name": "ISO-8859-2"
-},
+        },
                 {
-
                     "labels": [
             "csisolatin3",
             "iso-8859-3",
@@ -598,9 +428,8 @@ name:string,labels:Array.<string>
             "latin3"
           ],
                     "name": "ISO-8859-3"
-},
+        },
                 {
-
                     "labels": [
             "csisolatin4",
             "iso-8859-4",
@@ -613,9 +442,8 @@ name:string,labels:Array.<string>
             "latin4"
           ],
                     "name": "ISO-8859-4"
-},
+        },
                 {
-
                     "labels": [
             "csisolatincyrillic",
             "cyrillic",
@@ -627,9 +455,8 @@ name:string,labels:Array.<string>
             "iso_8859-5:1988"
           ],
                     "name": "ISO-8859-5"
-},
+        },
                 {
-
                     "labels": [
             "arabic",
             "asmo-708",
@@ -647,9 +474,8 @@ name:string,labels:Array.<string>
             "iso_8859-6:1987"
           ],
                     "name": "ISO-8859-6"
-},
+        },
                 {
-
                     "labels": [
             "csisolatingreek",
             "ecma-118",
@@ -665,9 +491,8 @@ name:string,labels:Array.<string>
             "sun_eu_greek"
           ],
                     "name": "ISO-8859-7"
-},
+        },
                 {
-
                     "labels": [
             "csiso88598e",
             "csisolatinhebrew",
@@ -682,18 +507,16 @@ name:string,labels:Array.<string>
             "visual"
           ],
                     "name": "ISO-8859-8"
-},
+        },
                 {
-
                     "labels": [
             "csiso88598i",
             "iso-8859-8-i",
             "logical"
           ],
                     "name": "ISO-8859-8-I"
-},
+        },
                 {
-
                     "labels": [
             "csisolatin6",
             "iso-8859-10",
@@ -704,27 +527,24 @@ name:string,labels:Array.<string>
             "latin6"
           ],
                     "name": "ISO-8859-10"
-},
+        },
                 {
-
                     "labels": [
             "iso-8859-13",
             "iso8859-13",
             "iso885913"
           ],
                     "name": "ISO-8859-13"
-},
+        },
                 {
-
                     "labels": [
             "iso-8859-14",
             "iso8859-14",
             "iso885914"
           ],
                     "name": "ISO-8859-14"
-},
+        },
                 {
-
                     "labels": [
             "csisolatin9",
             "iso-8859-15",
@@ -734,16 +554,14 @@ name:string,labels:Array.<string>
             "l9"
           ],
                     "name": "ISO-8859-15"
-},
+        },
                 {
-
                     "labels": [
             "iso-8859-16"
           ],
                     "name": "ISO-8859-16"
-},
+        },
                 {
-
                     "labels": [
             "cskoi8r",
             "koi",
@@ -752,17 +570,15 @@ name:string,labels:Array.<string>
             "koi8_r"
           ],
                     "name": "KOI8-R"
-},
+        },
                 {
-
                     "labels": [
             "koi8-ru",
             "koi8-u"
           ],
                     "name": "KOI8-U"
-},
+        },
                 {
-
                     "labels": [
             "csmacintosh",
             "mac",
@@ -770,9 +586,8 @@ name:string,labels:Array.<string>
             "x-mac-roman"
           ],
                     "name": "macintosh"
-},
+        },
                 {
-
                     "labels": [
             "dos-874",
             "iso-8859-11",
@@ -782,27 +597,24 @@ name:string,labels:Array.<string>
             "windows-874"
           ],
                     "name": "windows-874"
-},
+        },
                 {
-
                     "labels": [
             "cp1250",
             "windows-1250",
             "x-cp1250"
           ],
                     "name": "windows-1250"
-},
+        },
                 {
-
                     "labels": [
             "cp1251",
             "windows-1251",
             "x-cp1251"
           ],
                     "name": "windows-1251"
-},
+        },
                 {
-
                     "labels": [
             "ansi_x3.4-1968",
             "ascii",
@@ -823,18 +635,16 @@ name:string,labels:Array.<string>
             "x-cp1252"
           ],
                     "name": "windows-1252"
-},
+        },
                 {
-
                     "labels": [
             "cp1253",
             "windows-1253",
             "x-cp1253"
           ],
                     "name": "windows-1253"
-},
+        },
                 {
-
                     "labels": [
             "cp1254",
             "csisolatin5",
@@ -850,59 +660,52 @@ name:string,labels:Array.<string>
             "x-cp1254"
           ],
                     "name": "windows-1254"
-},
+        },
                 {
-
                     "labels": [
             "cp1255",
             "windows-1255",
             "x-cp1255"
           ],
                     "name": "windows-1255"
-},
+        },
                 {
-
                     "labels": [
             "cp1256",
             "windows-1256",
             "x-cp1256"
           ],
                     "name": "windows-1256"
-},
+        },
                 {
-
                     "labels": [
             "cp1257",
             "windows-1257",
             "x-cp1257"
           ],
                     "name": "windows-1257"
-},
+        },
                 {
-
                     "labels": [
             "cp1258",
             "windows-1258",
             "x-cp1258"
           ],
                     "name": "windows-1258"
-},
+        },
                 {
-
                     "labels": [
             "x-mac-cyrillic",
             "x-mac-ukrainian"
           ],
                     "name": "x-mac-cyrillic"
-}
+        }
       ],
             "heading": "Legacy single-byte encodings"
-},
+    },
         {
-
             "encodings": [
                 {
-
                     "labels": [
             "chinese",
             "csgb2312",
@@ -915,22 +718,19 @@ name:string,labels:Array.<string>
             "x-gbk"
           ],
                     "name": "GBK"
-},
+        },
                 {
-
                     "labels": [
             "gb18030"
           ],
                     "name": "gb18030"
-}
+        }
       ],
             "heading": "Legacy multi-byte Chinese (simplified) encodings"
-},
+    },
         {
-
             "encodings": [
                 {
-
                     "labels": [
             "big5",
             "big5-hkscs",
@@ -939,32 +739,28 @@ name:string,labels:Array.<string>
             "x-x-big5"
           ],
                     "name": "Big5"
-}
+        }
       ],
             "heading": "Legacy multi-byte Chinese (traditional) encodings"
-},
+    },
         {
-
             "encodings": [
                 {
-
                     "labels": [
             "cseucpkdfmtjapanese",
             "euc-jp",
             "x-euc-jp"
           ],
                     "name": "EUC-JP"
-},
+        },
                 {
-
                     "labels": [
             "csiso2022jp",
             "iso-2022-jp"
           ],
                     "name": "ISO-2022-JP"
-},
+        },
                 {
-
                     "labels": [
             "csshiftjis",
             "ms932",
@@ -976,15 +772,13 @@ name:string,labels:Array.<string>
             "x-sjis"
           ],
                     "name": "Shift_JIS"
-}
+        }
       ],
             "heading": "Legacy multi-byte Japanese encodings"
-},
+    },
         {
-
             "encodings": [
                 {
-
                     "labels": [
             "cseuckr",
             "csksc56011987",
@@ -998,15 +792,13 @@ name:string,labels:Array.<string>
             "windows-949"
           ],
                     "name": "EUC-KR"
-}
+        }
       ],
             "heading": "Legacy multi-byte Korean encodings"
-},
+    },
         {
-
             "encodings": [
                 {
-
                     "labels": [
             "csiso2022kr",
             "hz-gb-2312",
@@ -1015,72 +807,49 @@ name:string,labels:Array.<string>
             "iso-2022-kr"
           ],
                     "name": "replacement"
-},
+        },
                 {
-
                     "labels": [
             "utf-16be"
           ],
                     "name": "UTF-16BE"
-},
+        },
                 {
-
                     "labels": [
             "utf-16",
             "utf-16le"
           ],
                     "name": "UTF-16LE"
-},
+        },
                 {
-
                     "labels": [
             "x-user-defined"
           ],
                     "name": "x-user-defined"
-}
+        }
       ],
             "heading": "Legacy miscellaneous encodings"
-}
+    }
   ];
 
     // Label to encoding registry.
-    /** @type {
-
-Object.<string,{
-
-name:string,labels:Array.<string>
-}>
-} */
-    var label_to_encoding = {}; encodings.forEach(function (category)
+    /** @type {Object.<string,{name:string,labels:Array.<string>}>} */
+    var label_to_encoding = {};
+    encodings.forEach(function (category)
     {
-
         category.encodings.forEach(function (encoding)
         {
-
             encoding.labels.forEach(function (label)
             {
-
                 label_to_encoding[label] = encoding;
             });
         });
     });
 
     // Registry of of encoder/decoder factories, by encoding name.
-    /** @type {
-
-Object.<string, function({
-
-fatal:boolean
-}): Encoder>
-} */
+    /** @type {Object.<string, function({fatal:boolean}): Encoder>} */
     var encoders = {};
-    /** @type {
-
-Object.<string, function({
-
-fatal:boolean
-}): Decoder>
-} */
+    /** @type {Object.<string, function({fatal:boolean}): Decoder>} */
     var decoders = {};
 
     //
@@ -1088,65 +857,37 @@ fatal:boolean
     //
 
     /**
-   * @param {
-
-number
-} pointer The |pointer| to search for.
-   * @param {
-
-(!Array.<?number>|undefined)
-} index The |index| to search within.
-   * @return {
-
-?number
-} The code point corresponding to |pointer| in |index|,
-   *     or null if |code point| is not in |index|.
-   */
+     * @param {number} pointer The |pointer| to search for.
+     * @param {(!Array.<?number>|undefined)} index The |index| to search within.
+     * @return {?number} The code point corresponding to |pointer| in |index|,
+     *     or null if |code point| is not in |index|.
+     */
     function indexCodePointFor(pointer, index)
     {
-
         if (!index) return null;
         return index[pointer] || null;
     }
 
     /**
-   * @param {
-
-number
-} code_point The |code point| to search for.
-   * @param {
-
-!Array.<?number>
-} index The |index| to search within.
-   * @return {
-
-?number
-} The first pointer corresponding to |code point| in
-   *     |index|, or null if |code point| is not in |index|.
-   */
+     * @param {number} code_point The |code point| to search for.
+     * @param {!Array.<?number>} index The |index| to search within.
+     * @return {?number} The first pointer corresponding to |code point| in
+     *     |index|, or null if |code point| is not in |index|.
+     */
     function indexPointerFor(code_point, index)
     {
-
         var pointer = index.indexOf(code_point);
         return pointer === -1 ? null : pointer;
     }
 
     /**
-   * @param {
-
-string
-} name Name of the index.
-   * @return {
-
-(!Array.<number>|!Array.<Array.<number>>)
-}
-   *  */
+     * @param {string} name Name of the index.
+     * @return {(!Array.<number>|!Array.<Array.<number>>)}
+     *  */
     function index(name)
     {
-
         if (!('encoding-indexes' in global))
         {
-
             throw Error("Indexes missing." +
                 " Did you forget to include encoding-indexes.js first?");
         }
@@ -1154,19 +895,12 @@ string
     }
 
     /**
-   * @param {
-
-number
-} pointer The |pointer| to search for in the gb18030 index.
-   * @return {
-
-?number
-} The code point corresponding to |pointer| in |index|,
-   *     or null if |code point| is not in the gb18030 index.
-   */
+     * @param {number} pointer The |pointer| to search for in the gb18030 index.
+     * @return {?number} The code point corresponding to |pointer| in |index|,
+     *     or null if |code point| is not in the gb18030 index.
+     */
     function indexGB18030RangesCodePointFor(pointer)
     {
-
         // 1. If pointer is greater than 39419 and less than 189000, or
         // pointer is greater than 1237575, return null.
         if ((pointer > 39419 && pointer < 189000) || (pointer > 1237575))
@@ -1185,21 +919,15 @@ number
         for (i = 0; i < idx.length;
             ++i)
         {
-
-            /** @type {
-
-!Array.<number>
-} */
+            /** @type {!Array.<number>} */
             var entry = idx[i];
             if (entry[0] <= pointer)
             {
-
                 offset = entry[0];
                 code_point_offset = entry[1];
             }
             else
             {
-
                 break;
             }
         }
@@ -1210,19 +938,12 @@ number
     }
 
     /**
-   * @param {
-
-number
-} code_point The |code point| to locate in the gb18030 index.
-   * @return {
-
-number
-} The first pointer corresponding to |code point| in the
-   *     gb18030 index.
-   */
+     * @param {number} code_point The |code point| to locate in the gb18030 index.
+     * @return {number} The first pointer corresponding to |code point| in the
+     *     gb18030 index.
+     */
     function indexGB18030RangesPointerFor(code_point)
     {
-
         // 1. If code point is U+E7C7, return pointer 7457.
         if (code_point === 0xE7C7) return 7457;
 
@@ -1236,21 +957,15 @@ number
         for (i = 0; i < idx.length;
             ++i)
         {
-
-            /** @type {
-
-!Array.<number>
-} */
+            /** @type {!Array.<number>} */
             var entry = idx[i];
             if (entry[1] <= code_point)
             {
-
                 offset = entry[1];
                 pointer_offset = entry[0];
             }
             else
             {
-
                 break;
             }
         }
@@ -1261,26 +976,18 @@ number
     }
 
     /**
-   * @param {
-
-number
-} code_point The |code_point| to search for in the Shift_JIS
-   *     index.
-   * @return {
-
-?number
-} The code point corresponding to |pointer| in |index|,
-   *     or null if |code point| is not in the Shift_JIS index.
-   */
+     * @param {number} code_point The |code_point| to search for in the Shift_JIS
+     *     index.
+     * @return {?number} The code point corresponding to |pointer| in |index|,
+     *     or null if |code point| is not in the Shift_JIS index.
+     */
     function indexShiftJISPointerFor(code_point)
     {
-
         // 1. Let index be index jis0208 excluding all entries whose
         // pointer is in the range 8272 to 8835, inclusive.
         shift_jis_index = shift_jis_index ||
             index('jis0208').map(function (code_point, pointer)
             {
-
                 return inRange(pointer, 8272, 8835) ? null : code_point;
             });
         var index_ = shift_jis_index;
@@ -1291,25 +998,17 @@ number
     var shift_jis_index;
 
     /**
-   * @param {
-
-number
-} code_point The |code_point| to search for in the big5
-   *     index.
-   * @return {
-
-?number
-} The code point corresponding to |pointer| in |index|,
-   *     or null if |code point| is not in the big5 index.
-   */
+     * @param {number} code_point The |code_point| to search for in the big5
+     *     index.
+     * @return {?number} The code point corresponding to |pointer| in |index|,
+     *     or null if |code point| is not in the big5 index.
+     */
     function indexBig5PointerFor(code_point)
     {
-
         // 1. Let index be index Big5 excluding all entries whose pointer
         big5_index_no_hkscs = big5_index_no_hkscs ||
             index('big5').map(function (code_point, pointer)
             {
-
                 return (pointer < (0xA1 - 0x81) * 157) ? null : code_point;
             });
         var index_ = big5_index_no_hkscs;
@@ -1321,7 +1020,6 @@ number
             code_point === 0x2561 || code_point === 0x256A ||
             code_point === 0x5341 || code_point === 0x5345)
         {
-
             return index_.lastIndexOf(code_point);
         }
 
@@ -1340,20 +1038,13 @@ number
     // 8.1 Interface TextDecoder
 
     /**
-   * @constructor
-   * @param {
-
-string=
-} label The label of the encoding;
-   *     defaults to 'utf-8'.
-   * @param {
-
-Object=
-} options
-   */
+     * @constructor
+     * @param {string=} label The label of the encoding;
+     *     defaults to 'utf-8'.
+     * @param {Object=} options
+     */
     function TextDecoder(label, options)
     {
-
         // Web IDL conventions
         if (!(this instanceof TextDecoder))
             throw TypeError('Called as a function. Did you forget \'new\'?');
@@ -1367,30 +1058,15 @@ Object=
 
         /** @private */
         this._encoding = null;
-        /** @private @type {
-
-?Decoder
-} */
+        /** @private @type {?Decoder} */
         this._decoder = null;
-        /** @private @type {
-
-boolean
-} */
+        /** @private @type {boolean} */
         this._ignoreBOM = false;
-        /** @private @type {
-
-boolean
-} */
+        /** @private @type {boolean} */
         this._BOMseen = false;
-        /** @private @type {
-
-string
-} */
+        /** @private @type {string} */
         this._error_mode = 'replacement';
-        /** @private @type {
-
-boolean
-} */
+        /** @private @type {boolean} */
         this._do_not_flush = false;
 
         // 1. Let encoding be the result of getting an encoding from
@@ -1402,7 +1078,6 @@ boolean
             throw RangeError('Unknown encoding: ' + label);
         if (!decoders[encoding.name])
         {
-
             throw Error('Decoder not present.' +
                 ' Did you forget to include encoding-indexes.js first?');
         }
@@ -1426,7 +1101,6 @@ boolean
         // For pre-ES5 runtimes:
         if (!Object.defineProperty)
         {
-
             this.encoding = dec._encoding.name.toLowerCase();
             this.fatal = dec._error_mode === 'fatal';
             this.ignoreBOM = dec._ignoreBOM;
@@ -1438,18 +1112,12 @@ boolean
 
     if (Object.defineProperty)
     {
-
         // The encoding attribute's getter must return encoding's name.
         Object.defineProperty(TextDecoder.prototype, 'encoding',
         {
-
-            /** @this {
-
-TextDecoder
-} */
+            /** @this {TextDecoder} */
             get: function ()
             {
-
                 return this._encoding.name.toLowerCase();
             }
         });
@@ -1458,14 +1126,9 @@ TextDecoder
         // is fatal, and false otherwise.
         Object.defineProperty(TextDecoder.prototype, 'fatal',
         {
-
-            /** @this {
-
-TextDecoder
-} */
+            /** @this {TextDecoder} */
             get: function ()
             {
-
                 return this._error_mode === 'fatal';
             }
         });
@@ -1474,53 +1137,35 @@ TextDecoder
         // BOM flag is set, and false otherwise.
         Object.defineProperty(TextDecoder.prototype, 'ignoreBOM',
         {
-
-            /** @this {
-
-TextDecoder
-} */
+            /** @this {TextDecoder} */
             get: function ()
             {
-
                 return this._ignoreBOM;
             }
         });
     }
 
     /**
-   * @param {
-
-BufferSource=
-} input The buffer of bytes to decode.
-   * @param {
-
-Object=
-} options
-   * @return {
-
-string
-} The decoded string.
-   */
+     * @param {BufferSource=} input The buffer of bytes to decode.
+     * @param {Object=} options
+     * @return {string} The decoded string.
+     */
     TextDecoder.prototype.decode = function decode(input, options)
     {
-
         var bytes;
         if (typeof input === 'object' && input instanceof ArrayBuffer)
         {
-
             bytes = new Uint8Array(input);
         }
         else if (typeof input === 'object' && 'buffer' in input &&
             input.buffer instanceof ArrayBuffer)
         {
-
             bytes = new Uint8Array(input.buffer,
                 input.byteOffset,
                 input.byteLength);
         }
         else
         {
-
             bytes = new Uint8Array(0);
         }
 
@@ -1531,10 +1176,8 @@ string
         // BOM seen flag.
         if (!this._do_not_flush)
         {
-
             this._decoder = decoders[this._encoding.name](
             {
-
                 fatal: this._error_mode === 'fatal'
             });
             this._BOMseen = false;
@@ -1551,16 +1194,12 @@ string
         // 4. Let output be a new stream.
         var output = [];
 
-        /** @type {
-
-?(number|!Array.<number>)
-} */
+        /** @type {?(number|!Array.<number>)} */
         var result;
 
         // 5. While true:
         while (true)
         {
-
             // 1. Let token be the result of reading from stream.
             var token = input_stream.read();
 
@@ -1582,14 +1221,8 @@ string
 
             if (result !== null)
             {
-
                 if (Array.isArray(result))
-                    output.push.apply(output,
-                        /**@type {
-
-!Array.<number>
-}*/
-                        (result));
+                    output.push.apply(output, /**@type {!Array.<number>}*/ (result));
                 else
                     output.push(result);
             }
@@ -1602,21 +1235,14 @@ string
         // TODO: Align with spec algorithm.
         if (!this._do_not_flush)
         {
-
             do {
-
                 result = this._decoder.handler(input_stream, input_stream.read());
                 if (result === finished)
                     break;
                 if (result === null)
                     continue;
                 if (Array.isArray(result))
-                    output.push.apply(output,
-                        /**@type {
-
-!Array.<number>
-}*/
-                        (result));
+                    output.push.apply(output, /**@type {!Array.<number>}*/ (result));
                 else
                     output.push(result);
             } while (!input_stream.endOfStream());
@@ -1626,22 +1252,12 @@ string
         // A TextDecoder object also has an associated serialize stream
         // algorithm...
         /**
-     * @param {
-
-!Array.<number>
-} stream
-     * @return {
-
-string
-}
-     * @this {
-
-TextDecoder
-}
-     */
+         * @param {!Array.<number>} stream
+         * @return {string}
+         * @this {TextDecoder}
+         */
         function serializeStream(stream)
         {
-
             // 1. Let token be the result of reading from stream.
             // (Done in-place on array, rather than as a stream)
 
@@ -1650,24 +1266,20 @@ TextDecoder
             if (includes(['UTF-8', 'UTF-16LE', 'UTF-16BE']; this._encoding.name) &&
                 !this._ignoreBOM && !this._BOMseen)
             {
-
                 if (stream.length > 0 && stream[0] === 0xFEFF)
                 {
-
                     // 1. If token is U+FEFF, set BOM seen flag.
                     this._BOMseen = true;
                     stream.shift();
                 }
                 else if (stream.length > 0)
                 {
-
                     // 2. Otherwise, if token is not end-of-stream, set BOM seen
                     // flag and append token to stream.
                     this._BOMseen = true;
                 }
                 else
                 {
-
                     // 3. Otherwise, if token is not end-of-stream, append token
                     // to output.
                     // (no-op)
@@ -1683,19 +1295,12 @@ TextDecoder
     // 8.2 Interface TextEncoder
 
     /**
-   * @constructor
-   * @param {
-
-string=
-} label The label of the encoding. NONSTANDARD.
-   * @param {
-
-Object=
-} options NONSTANDARD.
-   */
+     * @constructor
+     * @param {string=} label The label of the encoding. NONSTANDARD.
+     * @param {Object=} options NONSTANDARD.
+     */
     function TextEncoder(label, options)
     {
-
         // Web IDL conventions
         if (!(this instanceof TextEncoder))
             throw TypeError('Called as a function. Did you forget \'new\'?');
@@ -1705,22 +1310,13 @@ Object=
 
         /** @private */
         this._encoding = null;
-        /** @private @type {
-
-?Encoder
-} */
+        /** @private @type {?Encoder} */
         this._encoder = null;
 
         // Non-standard
-        /** @private @type {
-
-boolean
-} */
+        /** @private @type {boolean} */
         this._do_not_flush = false;
-        /** @private @type {
-
-string
-} */
+        /** @private @type {string} */
         this._fatal = Boolean(options['fatal']) ? 'fatal' : 'replacement';
 
         // 1. Let enc be a new TextEncoder object.
@@ -1729,7 +1325,6 @@ string
         // 2. Set enc's encoding to UTF-8's encoder.
         if (Boolean(options['NONSTANDARD_allowLegacyEncoding']))
         {
-
             // NONSTANDARD behavior.
             label = label !== undefined ? String(label) : DEFAULT_ENCODING;
             var encoding = getEncoding(label);
@@ -1737,7 +1332,6 @@ string
                 throw RangeError('Unknown encoding: ' + label);
             if (!encoders[encoding.name])
             {
-
                 throw Error('Encoder not present.' +
                     ' Did you forget to include encoding-indexes.js first?');
             }
@@ -1745,13 +1339,11 @@ string
         }
         else
         {
-
             // Standard behavior.
             enc._encoding = getEncoding('utf-8');
 
             if (label !== undefined && 'console' in global)
             {
-
                 console.warn('TextEncoder constructor called with encoding label, ' +
                     'which is ignored.');
             }
@@ -1767,40 +1359,24 @@ string
 
     if (Object.defineProperty)
     {
-
         // The encoding attribute's getter must return encoding's name.
         Object.defineProperty(TextEncoder.prototype, 'encoding',
         {
-
-            /** @this {
-
-TextEncoder
-} */
+            /** @this {TextEncoder} */
             get: function ()
             {
-
                 return this._encoding.name.toLowerCase();
             }
         });
     }
 
     /**
-   * @param {
-
-string=
-} opt_string The string to encode.
-   * @param {
-
-Object=
-} options
-   * @return {
-
-!Uint8Array
-} Encoded bytes, as a Uint8Array.
-   */
+     * @param {string=} opt_string The string to encode.
+     * @param {Object=} options
+     * @return {!Uint8Array} Encoded bytes, as a Uint8Array.
+     */
     TextEncoder.prototype.encode = function encode(opt_string, options)
     {
-
         opt_string = opt_string === undefined ? '' : String(opt_string);
         options = ToDictionary(options);
 
@@ -1810,7 +1386,6 @@ Object=
         if (!this._do_not_flush)
             this._encoder = encoders[this._encoding.name](
             {
-
                 fatal: this._fatal === 'fatal'
             });
         this._do_not_flush = Boolean(options['stream']);
@@ -1821,15 +1396,11 @@ Object=
         // 2. Let output be a new stream
         var output = [];
 
-        /** @type {
-
-?(number|!Array.<number>)
-} */
+        /** @type {?(number|!Array.<number>)} */
         var result;
         // 3. While true, run these substeps:
         while (true)
         {
-
             // 1. Let token be the result of reading from input.
             var token = input.read();
             if (token === end_of_stream)
@@ -1840,32 +1411,20 @@ Object=
             if (result === finished)
                 break;
             if (Array.isArray(result))
-                output.push.apply(output,
-                    /**@type {
-
-!Array.<number>
-}*/
-                    (result));
+                output.push.apply(output, /**@type {!Array.<number>}*/ (result));
             else
                 output.push(result);
         }
         // TODO: Align with spec algorithm.
         if (!this._do_not_flush)
         {
-
             while (true)
             {
-
                 result = this._encoder.handler(input, input.read());
                 if (result === finished)
                     break;
                 if (Array.isArray(result))
-                    output.push.apply(output,
-                        /**@type {
-
-!Array.<number>
-}*/
-                        (result));
+                    output.push.apply(output, /**@type {!Array.<number>}*/ (result));
                 else
                     output.push(result);
             }
@@ -1885,79 +1444,41 @@ Object=
 
     // 9.1.1 utf-8 decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function UTF8Decoder(options)
     {
-
         var fatal = options.fatal;
 
         // utf-8's decoder's has an associated utf-8 code point, utf-8
         // bytes seen, and utf-8 bytes needed (all initially 0), a utf-8
         // lower boundary (initially 0x80), and a utf-8 upper boundary
         // (initially 0xBF).
-        var
-            /** @type {
-
-number
-} */
-            utf8_code_point = 0,
-            /** @type {
-
-number
-} */
+        var /** @type {number} */ utf8_code_point = 0,
+            /** @type {number} */
             utf8_bytes_seen = 0,
-            /** @type {
-
-number
-} */
+            /** @type {number} */
             utf8_bytes_needed = 0,
-            /** @type {
-
-number
-} */
+            /** @type {number} */
             utf8_lower_boundary = 0x80,
-            /** @type {
-
-number
-} */
+            /** @type {number} */
             utf8_upper_boundary = 0xBF;
 
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream and utf-8 bytes needed is not 0,
             // set utf-8 bytes needed to 0 and return error.
             if (bite === end_of_stream && utf8_bytes_needed !== 0)
             {
-
                 utf8_bytes_needed = 0;
                 return decoderError(fatal);
             }
@@ -1973,7 +1494,6 @@ number
                 // 0x00 to 0x7F
                 if (inRange(bite, 0x00, 0x7F))
                 {
-
                     // Return a code point whose value is byte.
                     return bite;
                 }
@@ -1981,7 +1501,6 @@ number
                 // 0xC2 to 0xDF
                 else if (inRange(bite, 0xC2, 0xDF))
                 {
-
                     // 1. Set utf-8 bytes needed to 1.
                     utf8_bytes_needed = 1;
 
@@ -1992,7 +1511,6 @@ number
                 // 0xE0 to 0xEF
                 else if (inRange(bite, 0xE0, 0xEF))
                 {
-
                     // 1. If byte is 0xE0, set utf-8 lower boundary to 0xA0.
                     if (bite === 0xE0)
                         utf8_lower_boundary = 0xA0;
@@ -2008,7 +1526,6 @@ number
                 // 0xF0 to 0xF4
                 else if (inRange(bite, 0xF0, 0xF4))
                 {
-
                     // 1. If byte is 0xF0, set utf-8 lower boundary to 0x90.
                     if (bite === 0xF0)
                         utf8_lower_boundary = 0x90;
@@ -2024,7 +1541,6 @@ number
                 // Otherwise
                 else
                 {
-
                     // Return error.
                     return decoderError(fatal);
                 }
@@ -2083,40 +1599,20 @@ number
 
     // 9.1.2 utf-8 encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     */
     function UTF8Encoder(options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2131,7 +1627,6 @@ number
             // U+0080 to U+07FF, inclusive:
             if (inRange(code_point, 0x0080, 0x07FF))
             {
-
                 // 1 and 0xC0
                 count = 1;
                 offset = 0xC0;
@@ -2139,7 +1634,6 @@ number
             // U+0800 to U+FFFF, inclusive:
             else if (inRange(code_point, 0x0800, 0xFFFF))
             {
-
                 // 2 and 0xE0
                 count = 2;
                 offset = 0xE0;
@@ -2147,7 +1641,6 @@ number
             // U+10000 to U+10FFFF, inclusive:
             else if (inRange(code_point, 0x10000, 0x10FFFF))
             {
-
                 // 3 and 0xF0
                 count = 3;
                 offset = 0xF0;
@@ -2176,28 +1669,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['UTF-8'] = function (options)
     {
-
         return new UTF8Encoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['UTF-8'] = function (options)
     {
-
         return new UTF8Decoder(options);
     };
 
@@ -2207,46 +1686,23 @@ fatal: boolean
 
     // 10.1 single-byte decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-!Array.<number>
-} index The encoding index.
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {!Array.<number>} index The encoding index.
+     * @param {{fatal: boolean}} options
+     */
     function SingleByteDecoder(index, options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream, return finished.
             if (bite === end_of_stream)
                 return finished;
@@ -2271,44 +1727,21 @@ number
 
     // 10.2 single-byte encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-!Array.<?number>
-} index The encoding index.
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {!Array.<?number>} index The encoding index.
+     * @param {{fatal: boolean}} options
+     */
     function SingleByteEncoder(index, options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2333,41 +1766,24 @@ number
 
     (function ()
     {
-
         if (!('encoding-indexes' in global))
             return;
         encodings.forEach(function (category)
         {
-
             if (category.heading !== 'Legacy single-byte encodings')
                 return;
             category.encodings.forEach(function (encoding)
             {
-
                 var name = encoding.name;
                 var idx = index(name.toLowerCase());
-                /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+                /** @param {{fatal: boolean}} options */
                 decoders[name] = function (options)
                 {
-
                     return new SingleByteDecoder(idx, options);
                 };
-                /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+                /** @param {{fatal: boolean}} options */
                 encoders[name] = function (options)
                 {
-
                     return new SingleByteEncoder(idx, options);
                 };
             });
@@ -2382,31 +1798,17 @@ fatal: boolean
 
     // 11.1.1 gbk decoder
     // gbk's decoder is gb18030's decoder.
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['GBK'] = function (options)
     {
-
         return new GB18030Decoder(options);
     };
 
     // 11.1.2 gbk encoder
     // gbk's encoder is gb18030's encoder with its gbk flag set.
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['GBK'] = function (options)
     {
-
         return new GB18030Encoder(options, true);
     };
 
@@ -2414,66 +1816,34 @@ fatal: boolean
 
     // 11.2.1 gb18030 decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function GB18030Decoder(options)
     {
-
         var fatal = options.fatal;
         // gb18030's decoder has an associated gb18030 first, gb18030
         // second, and gb18030 third (all initially 0x00).
-        var
-            /** @type {
-
-number
-} */
-            gb18030_first = 0x00,
-            /** @type {
-
-number
-} */
+        var /** @type {number} */ gb18030_first = 0x00,
+            /** @type {number} */
             gb18030_second = 0x00,
-            /** @type {
-
-number
-} */
+            /** @type {number} */
             gb18030_third = 0x00;
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream and gb18030 first, gb18030
             // second, and gb18030 third are 0x00, return finished.
             if (bite === end_of_stream && gb18030_first === 0x00 &&
                 gb18030_second === 0x00 && gb18030_third === 0x00)
             {
-
                 return finished;
             }
             // 2. If byte is end-of-stream, and gb18030 first, gb18030
@@ -2483,7 +1853,6 @@ number
                 (gb18030_first !== 0x00 || gb18030_second !== 0x00 ||
                     gb18030_third !== 0x00))
             {
-
                 gb18030_first = 0x00;
                 gb18030_second = 0x00;
                 gb18030_third = 0x00;
@@ -2493,7 +1862,6 @@ number
             // 3. If gb18030 third is not 0x00, run these substeps:
             if (gb18030_third !== 0x00)
             {
-
                 // 1. Let code point be null.
                 code_point = null;
                 // 2. If byte is in the range 0x30 to 0x39, inclusive, set
@@ -2502,7 +1870,6 @@ number
                 // 126 + gb18030 third − 0x81) × 10 + byte − 0x30.
                 if (inRange(bite, 0x30, 0x39))
                 {
-
                     code_point = indexGB18030RangesCodePointFor(
                         (((gb18030_first - 0x81) * 10 + gb18030_second - 0x30) * 126 +
                             gb18030_third - 0x81) * 10 + bite - 0x30);
@@ -2522,7 +1889,6 @@ number
                 // return error.
                 if (code_point === null)
                 {
-
                     stream.prepend(buffer);
                     return decoderError(fatal);
                 }
@@ -2539,7 +1905,6 @@ number
                 // gb18030 third to byte and return continue.
                 if (inRange(bite, 0x81, 0xFE))
                 {
-
                     gb18030_third = bite;
                     return null;
                 }
@@ -2560,7 +1925,6 @@ number
                 // gb18030 second to byte and return continue.
                 if (inRange(bite, 0x30, 0x39))
                 {
-
                     gb18030_second = bite;
                     return null;
                 }
@@ -2612,7 +1976,6 @@ number
             // gb18030 first to byte and return continue.
             if (inRange(bite, 0x81, 0xFE))
             {
-
                 gb18030_first = bite;
                 return null;
             }
@@ -2624,45 +1987,22 @@ number
 
     // 11.2.2 gb18030 encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   * @param {
-
-boolean=
-} gbk_flag
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     * @param {boolean=} gbk_flag
+     */
     function GB18030Encoder(options, gbk_flag)
     {
-
         var fatal = options.fatal;
         // gb18030's decoder has an associated gbk flag (initially unset).
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2737,28 +2077,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['gb18030'] = function (options)
     {
-
         return new GB18030Encoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['gb18030'] = function (options)
     {
-
         return new GB18030Decoder(options);
     };
 
@@ -2770,55 +2096,29 @@ fatal: boolean
 
     // 12.1.1 Big5 decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function Big5Decoder(options)
     {
-
         var fatal = options.fatal;
         // Big5's decoder has an associated Big5 lead (initially 0x00).
-        var
-            /** @type {
-
-number
-} */
-            Big5_lead = 0x00;
+        var /** @type {number} */ Big5_lead = 0x00;
 
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream and Big5 lead is not 0x00, set
             // Big5 lead to 0x00 and return error.
             if (bite === end_of_stream && Big5_lead !== 0x00)
             {
-
                 Big5_lead = 0x00;
                 return decoderError(fatal);
             }
@@ -2833,7 +2133,6 @@ number
             // substeps:
             if (Big5_lead !== 0x00)
             {
-
                 var lead = Big5_lead;
                 var pointer = null;
                 Big5_lead = 0x00;
@@ -2859,7 +2158,6 @@ number
                 // 1166    | U+00EA U+030C
                 switch (pointer)
                 {
-
                     case 1133:
                         return [0x00CA, 0x0304];
                     case 1135:
@@ -2897,7 +2195,6 @@ number
             // lead to byte and return continue.
             if (inRange(bite, 0x81, 0xFE))
             {
-
                 Big5_lead = bite;
                 return null;
             }
@@ -2909,40 +2206,20 @@ number
 
     // 12.1.2 Big5 encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     */
     function Big5Encoder(options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2978,28 +2255,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['Big5'] = function (options)
     {
-
         return new Big5Encoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['Big5'] = function (options)
     {
-
         return new Big5Decoder(options);
     };
 
@@ -3011,62 +2274,33 @@ fatal: boolean
 
     // 13.1.1 euc-jp decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function EUCJPDecoder(options)
     {
-
         var fatal = options.fatal;
 
         // euc-jp's decoder has an associated euc-jp jis0212 flag
         // (initially unset) and euc-jp lead (initially 0x00).
-        var
-            /** @type {
-
-boolean
-} */
-            eucjp_jis0212_flag = false,
-            /** @type {
-
-number
-} */
+        var /** @type {boolean} */ eucjp_jis0212_flag = false,
+            /** @type {number} */
             eucjp_lead = 0x00;
 
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream and euc-jp lead is not 0x00, set
             // euc-jp lead to 0x00, and return error.
             if (bite === end_of_stream && eucjp_lead !== 0x00)
             {
-
                 eucjp_lead = 0x00;
                 return decoderError(fatal);
             }
@@ -3081,7 +2315,6 @@ number
             // point whose value is 0xFF61 − 0xA1 + byte.
             if (eucjp_lead === 0x8E && inRange(bite, 0xA1, 0xDF))
             {
-
                 eucjp_lead = 0x00;
                 return 0xFF61 - 0xA1 + bite;
             }
@@ -3091,7 +2324,6 @@ number
             // to byte, and return continue.
             if (eucjp_lead === 0x8F && inRange(bite, 0xA1, 0xFE))
             {
-
                 eucjp_jis0212_flag = true;
                 eucjp_lead = bite;
                 return null;
@@ -3101,7 +2333,6 @@ number
             // euc-jp lead to 0x00, and run these substeps:
             if (eucjp_lead !== 0x00)
             {
-
                 var lead = eucjp_lead;
                 eucjp_lead = 0x00;
 
@@ -3114,7 +2345,6 @@ number
                 // jis0212 flag is unset and in index jis0212 otherwise.
                 if (inRange(lead, 0xA1, 0xFE) && inRange(bite, 0xA1, 0xFE))
                 {
-
                     code_point = indexCodePointFor(
                         (lead - 0xA1) * 94 + (bite - 0xA1),
                         index(!eucjp_jis0212_flag ? 'jis0208' : 'jis0212'));
@@ -3145,7 +2375,6 @@ number
             // inclusive, set euc-jp lead to byte and return continue.
             if (bite === 0x8E || bite === 0x8F || inRange(bite, 0xA1, 0xFE))
             {
-
                 eucjp_lead = bite;
                 return null;
             }
@@ -3157,40 +2386,20 @@ number
 
     // 13.1.2 euc-jp encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     */
     function EUCJPEncoder(options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -3237,28 +2446,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['EUC-JP'] = function (options)
     {
-
         return new EUCJPEncoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['EUC-JP'] = function (options)
     {
-
         return new EUCJPDecoder(options);
     };
 
@@ -3266,26 +2461,15 @@ fatal: boolean
 
     // 13.2.1 iso-2022-jp decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function ISO2022JPDecoder(options)
     {
-
         var fatal = options.fatal;
         /** @enum */
         var states = {
-
             ASCII: 0,
             Roman: 1,
             Katakana: 2,
@@ -3298,50 +2482,25 @@ fatal: boolean
         // state (initially ASCII), iso-2022-jp decoder output state
         // (initially ASCII), iso-2022-jp lead (initially 0x00), and
         // iso-2022-jp output flag (initially unset).
-        var
-            /** @type {
-
-number
-} */
-            iso2022jp_decoder_state = states.ASCII,
-            /** @type {
-
-number
-} */
+        var /** @type {number} */ iso2022jp_decoder_state = states.ASCII,
+            /** @type {number} */
             iso2022jp_decoder_output_state = states.ASCII,
-            /** @type {
-
-number
-} */
+            /** @type {number} */
             iso2022jp_lead = 0x00,
-            /** @type {
-
-boolean
-} */
+            /** @type {boolean} */
             iso2022jp_output_flag = false;
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // switching on iso-2022-jp decoder state:
             switch (iso2022jp_decoder_state)
             {
-
                 default:
                 case states.ASCII:
                     // ASCII
@@ -3350,7 +2509,6 @@ number
                     // 0x1B
                     if (bite === 0x1B)
                     {
-
                         // Set iso-2022-jp decoder state to escape start and return
                         // continue.
                         iso2022jp_decoder_state = states.EscapeStart;
@@ -3361,7 +2519,6 @@ number
                     if (inRange(bite, 0x00, 0x7F) && bite !== 0x0E &&
                         bite !== 0x0F && bite !== 0x1B)
                     {
-
                         // Unset the iso-2022-jp output flag and return a code point
                         // whose value is byte.
                         iso2022jp_output_flag = false;
@@ -3371,7 +2528,6 @@ number
                     // end-of-stream
                     if (bite === end_of_stream)
                     {
-
                         // Return finished.
                         return finished;
                     }
@@ -3388,7 +2544,6 @@ number
                     // 0x1B
                     if (bite === 0x1B)
                     {
-
                         // Set iso-2022-jp decoder state to escape start and return
                         // continue.
                         iso2022jp_decoder_state = states.EscapeStart;
@@ -3398,7 +2553,6 @@ number
                     // 0x5C
                     if (bite === 0x5C)
                     {
-
                         // Unset the iso-2022-jp output flag and return code point
                         // U+00A5.
                         iso2022jp_output_flag = false;
@@ -3408,7 +2562,6 @@ number
                     // 0x7E
                     if (bite === 0x7E)
                     {
-
                         // Unset the iso-2022-jp output flag and return code point
                         // U+203E.
                         iso2022jp_output_flag = false;
@@ -3419,7 +2572,6 @@ number
                     if (inRange(bite, 0x00, 0x7F) && bite !== 0x0E && bite !== 0x0F &&
                         bite !== 0x1B && bite !== 0x5C && bite !== 0x7E)
                     {
-
                         // Unset the iso-2022-jp output flag and return a code point
                         // whose value is byte.
                         iso2022jp_output_flag = false;
@@ -3429,7 +2581,6 @@ number
                     // end-of-stream
                     if (bite === end_of_stream)
                     {
-
                         // Return finished.
                         return finished;
                     }
@@ -3446,7 +2597,6 @@ number
                     // 0x1B
                     if (bite === 0x1B)
                     {
-
                         // Set iso-2022-jp decoder state to escape start and return
                         // continue.
                         iso2022jp_decoder_state = states.EscapeStart;
@@ -3456,7 +2606,6 @@ number
                     // 0x21 to 0x5F
                     if (inRange(bite, 0x21, 0x5F))
                     {
-
                         // Unset the iso-2022-jp output flag and return a code point
                         // whose value is 0xFF61 − 0x21 + byte.
                         iso2022jp_output_flag = false;
@@ -3466,7 +2615,6 @@ number
                     // end-of-stream
                     if (bite === end_of_stream)
                     {
-
                         // Return finished.
                         return finished;
                     }
@@ -3483,7 +2631,6 @@ number
                     // 0x1B
                     if (bite === 0x1B)
                     {
-
                         // Set iso-2022-jp decoder state to escape start and return
                         // continue.
                         iso2022jp_decoder_state = states.EscapeStart;
@@ -3493,7 +2640,6 @@ number
                     // 0x21 to 0x7E
                     if (inRange(bite, 0x21, 0x7E))
                     {
-
                         // Unset the iso-2022-jp output flag, set iso-2022-jp lead
                         // to byte, iso-2022-jp decoder state to trail byte, and
                         // return continue.
@@ -3506,7 +2652,6 @@ number
                     // end-of-stream
                     if (bite === end_of_stream)
                     {
-
                         // Return finished.
                         return finished;
                     }
@@ -3523,7 +2668,6 @@ number
                     // 0x1B
                     if (bite === 0x1B)
                     {
-
                         // Set iso-2022-jp decoder state to escape start and return
                         // continue.
                         iso2022jp_decoder_state = states.EscapeStart;
@@ -3533,7 +2677,6 @@ number
                     // 0x21 to 0x7E
                     if (inRange(bite, 0x21, 0x7E))
                     {
-
                         // 1. Set the iso-2022-jp decoder state to lead byte.
                         iso2022jp_decoder_state = states.LeadByte;
 
@@ -3555,7 +2698,6 @@ number
                     // end-of-stream
                     if (bite === end_of_stream)
                     {
-
                         // Set the iso-2022-jp decoder state to lead byte, prepend
                         // byte to stream, and return error.
                         iso2022jp_decoder_state = states.LeadByte;
@@ -3577,7 +2719,6 @@ number
                     // continue.
                     if (bite === 0x24 || bite === 0x28)
                     {
-
                         iso2022jp_lead = bite;
                         iso2022jp_decoder_state = states.Escape;
                         return null;
@@ -3624,7 +2765,6 @@ number
                     // 7. If state is non-null, run these substeps:
                     if (state !== null)
                     {
-
                         // 1. Set iso-2022-jp decoder state and iso-2022-jp decoder
                         // output state to states.
                         iso2022jp_decoder_state = iso2022jp_decoder_state = state;
@@ -3655,56 +2795,30 @@ number
 
     // 13.2.2 iso-2022-jp encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     */
     function ISO2022JPEncoder(options)
     {
-
         var fatal = options.fatal;
         // iso-2022-jp's encoder has an associated iso-2022-jp encoder
         // state which is one of ASCII, Roman, and jis0208 (initially
         // ASCII).
         /** @enum */
         var states = {
-
             ASCII: 0,
             Roman: 1,
             jis0208: 2
         };
-        var
-            /** @type {
-
-number
-} */
-            iso2022jp_state = states.ASCII;
+        var /** @type {number} */ iso2022jp_state = states.ASCII;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream and iso-2022-jp encoder
             // state is not ASCII, prepend code point to stream, set
             // iso-2022-jp encoder state to ASCII, and return three bytes
@@ -3712,7 +2826,6 @@ number
             if (code_point === end_of_stream &&
                 iso2022jp_state !== states.ASCII)
             {
-
                 stream.prepend(code_point);
                 iso2022jp_state = states.ASCII;
                 return [0x1B, 0x28, 0x42];
@@ -3730,7 +2843,6 @@ number
                 (code_point === 0x000E || code_point === 0x000F ||
                     code_point === 0x001B))
             {
-
                 return encoderError(0xFFFD);
             }
 
@@ -3770,7 +2882,6 @@ number
             if (isASCIICodePoint(code_point) &&
                 iso2022jp_state !== states.ASCII)
             {
-
                 stream.prepend(code_point);
                 iso2022jp_state = states.ASCII;
                 return [0x1B, 0x28, 0x42];
@@ -3783,7 +2894,6 @@ number
             if ((code_point === 0x00A5 || code_point === 0x203E) &&
                 iso2022jp_state !== states.Roman)
             {
-
                 stream.prepend(code_point);
                 iso2022jp_state = states.Roman;
                 return [0x1B, 0x28, 0x4A];
@@ -3806,7 +2916,6 @@ number
             // and return three bytes 0x1B 0x24 0x42.
             if (iso2022jp_state !== states.jis0208)
             {
-
                 stream.prepend(code_point);
                 iso2022jp_state = states.jis0208;
                 return [0x1B, 0x24, 0x42];
@@ -3823,28 +2932,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['ISO-2022-JP'] = function (options)
     {
-
         return new ISO2022JPEncoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['ISO-2022-JP'] = function (options)
     {
-
         return new ISO2022JPDecoder(options);
     };
 
@@ -3852,55 +2947,29 @@ fatal: boolean
 
     // 13.3.1 Shift_JIS decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function ShiftJISDecoder(options)
     {
-
         var fatal = options.fatal;
         // Shift_JIS's decoder has an associated Shift_JIS lead (initially
         // 0x00).
-        var
-            /** @type {
-
-number
-} */
-            Shift_JIS_lead = 0x00;
+        var /** @type {number} */ Shift_JIS_lead = 0x00;
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream and Shift_JIS lead is not 0x00,
             // set Shift_JIS lead to 0x00 and return error.
             if (bite === end_of_stream && Shift_JIS_lead !== 0x00)
             {
-
                 Shift_JIS_lead = 0x00;
                 return decoderError(fatal);
             }
@@ -3915,7 +2984,6 @@ number
             // these substeps:
             if (Shift_JIS_lead !== 0x00)
             {
-
                 var lead = Shift_JIS_lead;
                 var pointer = null;
                 Shift_JIS_lead = 0x00;
@@ -3972,7 +3040,6 @@ number
             // continue.
             if (inRange(bite, 0x81, 0x9F) || inRange(bite, 0xE0, 0xFC))
             {
-
                 Shift_JIS_lead = bite;
                 return null;
             }
@@ -3984,40 +3051,20 @@ number
 
     // 13.3.2 Shift_JIS encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     */
     function ShiftJISEncoder(options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -4071,28 +3118,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['Shift_JIS'] = function (options)
     {
-
         return new ShiftJISEncoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['Shift_JIS'] = function (options)
     {
-
         return new ShiftJISDecoder(options);
     };
 
@@ -4104,55 +3137,29 @@ fatal: boolean
 
     // 14.1.1 euc-kr decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function EUCKRDecoder(options)
     {
-
         var fatal = options.fatal;
 
         // euc-kr's decoder has an associated euc-kr lead (initially 0x00).
-        var
-            /** @type {
-
-number
-} */
-            euckr_lead = 0x00;
+        var /** @type {number} */ euckr_lead = 0x00;
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream and euc-kr lead is not 0x00, set
             // euc-kr lead to 0x00 and return error.
             if (bite === end_of_stream && euckr_lead !== 0)
             {
-
                 euckr_lead = 0x00;
                 return decoderError(fatal);
             }
@@ -4167,7 +3174,6 @@ number
             // substeps:
             if (euckr_lead !== 0x00)
             {
-
                 var lead = euckr_lead;
                 var pointer = null;
                 euckr_lead = 0x00;
@@ -4204,7 +3210,6 @@ number
             // euc-kr lead to byte and return continue.
             if (inRange(bite, 0x81, 0xFE))
             {
-
                 euckr_lead = bite;
                 return null;
             }
@@ -4216,40 +3221,20 @@ number
 
     // 14.1.2 euc-kr encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     */
     function EUCKREncoder(options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -4278,28 +3263,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['EUC-KR'] = function (options)
     {
-
         return new EUCKREncoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['EUC-KR'] = function (options)
     {
-
         return new EUCKRDecoder(options);
     };
 
@@ -4314,22 +3285,12 @@ fatal: boolean
     // 15.2 Common infrastructure for utf-16be and utf-16le
 
     /**
-   * @param {
-
-number
-} code_unit
-   * @param {
-
-boolean
-} utf16be
-   * @return {
-
-!Array.<number>
-} bytes
-   */
+     * @param {number} code_unit
+     * @param {boolean} utf16be
+     * @return {!Array.<number>} bytes
+     */
     function convertCodeUnitToBytes(code_unit, utf16be)
     {
-
         // 1. Let byte1 be code unit >> 8.
         var byte1 = code_unit >> 8;
 
@@ -4346,64 +3307,32 @@ boolean
 
     // 15.2.1 shared utf-16 decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-boolean
-} utf16_be True if big-endian, false if little-endian.
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {boolean} utf16_be True if big-endian, false if little-endian.
+     * @param {{fatal: boolean}} options
+     */
     function UTF16Decoder(utf16_be, options)
     {
-
         var fatal = options.fatal;
-        var
-            /** @type {
-
-?number
-} */
-            utf16_lead_byte = null,
-            /** @type {
-
-?number
-} */
+        var /** @type {?number} */ utf16_lead_byte = null,
+            /** @type {?number} */
             utf16_lead_surrogate = null;
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream and either utf-16 lead byte or
             // utf-16 lead surrogate is not null, set utf-16 lead byte and
             // utf-16 lead surrogate to null, and return error.
             if (bite === end_of_stream && (utf16_lead_byte !== null ||
                     utf16_lead_surrogate !== null))
             {
-
                 return decoderError(fatal);
             }
 
@@ -4412,7 +3341,6 @@ number
             if (bite === end_of_stream && utf16_lead_byte === null &&
                 utf16_lead_surrogate === null)
             {
-
                 return finished;
             }
 
@@ -4420,7 +3348,6 @@ number
             // and return continue.
             if (utf16_lead_byte === null)
             {
-
                 utf16_lead_byte = bite;
                 return null;
             }
@@ -4429,14 +3356,12 @@ number
             var code_unit;
             if (utf16_be)
             {
-
                 // utf-16be decoder flag is set
                 //   (utf-16 lead byte << 8) + byte.
                 code_unit = (utf16_lead_byte << 8) + bite;
             }
             else
             {
-
                 // utf-16be decoder flag is unset
                 //   (byte << 8) + utf-16 lead byte.
                 code_unit = (bite << 8) + utf16_lead_byte;
@@ -4449,7 +3374,6 @@ number
             // and then run these substeps:
             if (utf16_lead_surrogate !== null)
             {
-
                 var lead_surrogate = utf16_lead_surrogate;
                 utf16_lead_surrogate = null;
 
@@ -4458,7 +3382,6 @@ number
                 // ((lead surrogate − 0xD800) << 10) + (code unit − 0xDC00).
                 if (inRange(code_unit, 0xDC00, 0xDFFF))
                 {
-
                     return 0x10000 + (lead_surrogate - 0xD800) * 0x400 +
                         (code_unit - 0xDC00);
                 }
@@ -4474,7 +3397,6 @@ number
             // set utf-16 lead surrogate to code unit and return continue.
             if (inRange(code_unit, 0xD800, 0xDBFF))
             {
-
                 utf16_lead_surrogate = code_unit;
                 return null;
             }
@@ -4491,44 +3413,21 @@ number
 
     // 15.2.2 shared utf-16 encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-boolean
-} utf16_be True if big-endian, false if little-endian.
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {boolean} utf16_be True if big-endian, false if little-endian.
+     * @param {{fatal: boolean}} options
+     */
     function UTF16Encoder(utf16_be, options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -4556,57 +3455,29 @@ number
 
     // 15.3 utf-16be
     // 15.3.1 utf-16be decoder
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['UTF-16BE'] = function (options)
     {
-
         return new UTF16Encoder(true, options);
     };
     // 15.3.2 utf-16be encoder
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['UTF-16BE'] = function (options)
     {
-
         return new UTF16Decoder(true, options);
     };
 
     // 15.4 utf-16le
     // 15.4.1 utf-16le decoder
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['UTF-16LE'] = function (options)
     {
-
         return new UTF16Encoder(false, options);
     };
     // 15.4.2 utf-16le encoder
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['UTF-16LE'] = function (options)
     {
-
         return new UTF16Decoder(false, options);
     };
 
@@ -4614,42 +3485,22 @@ fatal: boolean
 
     // 15.5.1 x-user-defined decoder
     /**
-   * @constructor
-   * @implements {
-
-Decoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Decoder}
+     * @param {{fatal: boolean}} options
+     */
     function XUserDefinedDecoder(options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream The stream of bytes being decoded.
-     * @param {
-
-number
-} bite The next byte read from the stream.
-     * @return {
-
-?(number|!Array.<number>)
-} The next code point(s)
-     *     decoded, or null if not enough data exists in the input
-     *     stream to decode a complete code point.
-     */
+         * @param {Stream} stream The stream of bytes being decoded.
+         * @param {number} bite The next byte read from the stream.
+         * @return {?(number|!Array.<number>)} The next code point(s)
+         *     decoded, or null if not enough data exists in the input
+         *     stream to decode a complete code point.
+         */
         this.handler = function (stream, bite)
         {
-
             // 1. If byte is end-of-stream, return finished.
             if (bite === end_of_stream)
                 return finished;
@@ -4666,40 +3517,20 @@ number
 
     // 15.5.2 x-user-defined encoder
     /**
-   * @constructor
-   * @implements {
-
-Encoder
-}
-   * @param {
-
-{
-
-fatal: boolean
-}
-} options
-   */
+     * @constructor
+     * @implements {Encoder}
+     * @param {{fatal: boolean}} options
+     */
     function XUserDefinedEncoder(options)
     {
-
         var fatal = options.fatal;
         /**
-     * @param {
-
-Stream
-} stream Input stream.
-     * @param {
-
-number
-} code_point Next code point read from the stream.
-     * @return {
-
-(number|!Array.<number>)
-} Byte(s) to emit.
-     */
+         * @param {Stream} stream Input stream.
+         * @param {number} code_point Next code point read from the stream.
+         * @return {(number|!Array.<number>)} Byte(s) to emit.
+         */
         this.handler = function (stream, code_point)
         {
-
             // 1.If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -4719,28 +3550,14 @@ number
         };
     }
 
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     encoders['x-user-defined'] = function (options)
     {
-
         return new XUserDefinedEncoder(options);
     };
-    /** @param {
-
-{
-
-fatal: boolean
-}
-} options */
+    /** @param {{fatal: boolean}} options */
     decoders['x-user-defined'] = function (options)
     {
-
         return new XUserDefinedDecoder(options);
     };
 
@@ -4751,9 +3568,7 @@ fatal: boolean
 
     if (typeof module !== "undefined" && module.exports)
     {
-
         module.exports = {
-
             TextEncoder: global['TextEncoder'],
             TextDecoder: global['TextDecoder'],
             EncodingIndexes: global["encoding-indexes"]

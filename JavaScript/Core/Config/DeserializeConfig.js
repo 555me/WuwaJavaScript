@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DeserializeConfig = void 0;
@@ -12,13 +11,10 @@ MAX_CODES = 65535;
 tempCodes = new Array;
 class DeserializeConfig
 {
-
     static ParseInt(e; i = 0, ...o)
     {
-
         DeserializeConfig.X9.Start();
         var s = {
-
             Success: !0,
             Value: 0,
             Position: i
@@ -27,10 +23,8 @@ class DeserializeConfig
     }
     static ParseBigInt(e; i = 0, ...o)
     {
-
         DeserializeConfig.Y9.Start();
         var s = {
-
             Success: !0,
             Value: 0n,
             Position: i
@@ -39,10 +33,8 @@ class DeserializeConfig
     }
     static ParseFloat(e; i = 0, ...o)
     {
-
         DeserializeConfig.J9.Start();
         var s = {
-
             Success: !0,
             Value: 0,
             Position: i
@@ -51,10 +43,8 @@ class DeserializeConfig
     }
     static ParseFloat64(e; i = 0, ...o)
     {
-
         DeserializeConfig.dtl.Start();
         var s = {
-
             Success: !0,
             Value: 0,
             Position: i
@@ -63,10 +53,8 @@ class DeserializeConfig
     }
     static ParseBoolean(e; i = 0, ...o)
     {
-
         DeserializeConfig.z9.Start();
         var s = {
-
             Success: !0,
             Value: !1,
             Position: i
@@ -75,10 +63,8 @@ class DeserializeConfig
     }
     static ParseStringRange(s, t, r, ...a)
     {
-
         DeserializeConfig.Z9.Start();
         var n = {
-
             Success: !1,
             Value: "",
             Position: t
@@ -86,10 +72,8 @@ class DeserializeConfig
         if (s.byteLength < t + r) Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "配置表序列化 string 类型出错，请检查配置表定义与配置表数据是否一致！", ...a);
         else
         {
-
             if (0 !== r)
             {
-
                 let i = 0;
                 var g;
                 let o = void 0;
@@ -106,10 +90,8 @@ class DeserializeConfig
     }
     static ParseString(e; i = 0, ...o)
     {
-
         DeserializeConfig.e7.Start();
         let s = {
-
             Success: !1,
             Value: "",
             Position: i
@@ -117,7 +99,6 @@ class DeserializeConfig
         i = DeserializeConfig.ParseInt(e, i);
         if (i.Success && void 0 !== i.Value && void 0 !== i.Position)
         {
-
             var t = i.Value;
             i = i.Position;
             if (s.Position = i, t < 0) return Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "配置表序列化 string 类型出错，请检查配置表定义与配置表数据是否一致！", ...o), DeserializeConfig.e7.Stop(), s;

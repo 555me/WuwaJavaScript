@@ -519,7 +519,8 @@ this.G4t]]
         this.kre();
         this.SPe?.Clear();
         this.SPe = void 0;
-        this.d4t = !1, ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction && (ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction = !1, InstanceDungeonController_1.InstanceDungeonController.TeleportDungeonRequest([], !1)), ControllerHolder_1.ControllerHolder.FormationDragController.ClearDragData()
+        this.d4t = !1, ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction && (ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction = !1, InstanceDungeonController_1.InstanceDungeonController.TeleportDungeonRequest([], !1));
+        ModelManager_1.ModelManager.EditBattleTeamModel.FastReturnDungeonContext = void 0, ControllerHolder_1.ControllerHolder.FormationDragController.ClearDragData(), ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText()
     }
     OnStart()
     {
@@ -621,8 +622,9 @@ this.G4t]]
     }
     $oh()
     {
-        var e;
-        ModelManager_1.ModelManager.EditBattleTeamModel.NeedEntrance ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow() : (ModelManager_1.ModelManager.EditBattleTeamModel.NeedEntrance = !0; e = ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0], ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction ? (ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction = !1, InstanceDungeonController_1.InstanceDungeonController.TeleportDungeonRequest(e)) : InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, e, 0, 0, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.TransitionOption, ModelManager_1.ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(e)))
+        var e, t;
+        ModelManager_1.ModelManager.EditBattleTeamModel.NeedEntrance ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.ContinueEntranceFlow() : (ModelManager_1.ModelManager.EditBattleTeamModel.NeedEntrance = !0; e = ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0], ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction ? (ModelManager_1.ModelManager.EditBattleTeamModel.IsFormTeleportAction = !1, InstanceDungeonController_1.InstanceDungeonController.TeleportDungeonRequest(e)) : (t = ModelManager_1.ModelManager.EditBattleTeamModel.FastReturnDungeonContext) ? (ModelManager_1.ModelManager.EditBattleTeamModel.FastReturnDungeonContext = void 0, ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFastReturnDungeon(t.TreeIncId, t.NodeId, t.IsContinue, e, () =>
+        {})) : InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, e, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId, 0, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.TransitionOption, ModelManager_1.ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(e)))
     }
     A4t()
     {

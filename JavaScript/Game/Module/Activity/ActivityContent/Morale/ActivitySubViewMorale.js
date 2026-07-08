@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewMorale = void 0;
@@ -17,10 +16,8 @@ ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGenera
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 class ActivitySubViewMorale extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.CommonInfoPanel = void 0;
@@ -28,28 +25,23 @@ class ActivitySubViewMorale extends ActivitySubViewBase_1.ActivitySubViewBase
         this.FinishTipsSubPanel = void 0;
         this.Jk_ = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
         };
         this.Jtu = () =>
         {
-
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MoraleDefine_1.MORALE_ACTIVITY_CLOSE_HELP_ID)
         };
         this.Ztu = e =>
         {
-
             "MoraleAreaSumView" === e && this.UpdateTipsFinishNeedGetReward()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.CommonInfoPanel.SetData(this.ActivityBaseData);
@@ -64,19 +56,16 @@ class ActivitySubViewMorale extends ActivitySubViewBase_1.ActivitySubViewBase
     {}
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.Ztu);
         this.CommonInfoPanel?.GetFunctional()?.FunctionButton?.BindRedDot("Morale")
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.Ztu);
         this.CommonInfoPanel?.GetFunctional()?.FunctionButton?.UnBindGivenUid(0)
     }
     OnRefreshView()
     {
-
         this.GetText(2)?.ShowTextNew("Morale_title_20");
         this.ScoreProgressPanel.UpdateData();
         this.UpdateTipsFinishNeedGetReward();
@@ -84,18 +73,15 @@ class ActivitySubViewMorale extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     UpdateTipsFinishNeedGetReward()
     {
-
         var e = this.lIu();
         this.FinishTipsSubPanel.SetActive(e)
     }
     lIu()
     {
-
         return !!this.ActivityBaseData.IsUnLock() && !!this.ActivityBaseData.GetPreGuideQuestFinishState() && ModelManager_1.ModelManager.MoraleModel.IsProgressScoreReachTarget()
     }
     UpdateGuideQuestState()
     {
-
         var e, i;
         this.ActivityBaseData.IsUnLock() && (e = this.ActivityBaseData.GetPreGuideQuestFinishState(); this.GetItem(3).SetUIActive(e), e || (this.CommonInfoPanel.SetBtnText("Morale_title_36"); e = this.ActivityBaseData.GetPreShowGuideQuestName(), (i = this.CommonInfoPanel?.GetFunctional())?.FunctionButton?.SetUiActive(!0), i?.SetPanelConditionVisible(!0), i?.SetLockSpriteVisible(!1), i?.SetLockConditionButtonVisible(!1), i?.SetLockTextByTextId("Morale_title_35", e)))
     }

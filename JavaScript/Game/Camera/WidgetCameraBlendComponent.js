@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var h;
     r = arguments.length;
     n = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WidgetCameraBlendComponent = void 0;
@@ -24,10 +22,8 @@ Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 let WidgetCameraBlendComponent = class WidgetCameraBlendComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.uwr = -0;
         this.cwr = -0;
@@ -45,12 +41,10 @@ let WidgetCameraBlendComponent = class WidgetCameraBlendComponent extends Entity
     }
     get ZPr()
     {
-
         return this.ele
     }
     SetBlendParams(t, e, i, s, h, r, n, o, a, p, c)
     {
-
         this.cwr = t;
         this.uwr = t;
         this.mwr = e;
@@ -60,18 +54,15 @@ let WidgetCameraBlendComponent = class WidgetCameraBlendComponent extends Entity
     }
     OnStart()
     {
-
         return this.ele = this.Entity.GetComponent(12);
         this.ele.Valid
     }
     OnEnd()
     {
-
         return !(this.ele = void 0)
     }
     OnTick(t)
     {
-
         t = this.uwr - t;
         this.uwr = Math.max(t, 0);
         t = this.Ewr();
@@ -80,24 +71,20 @@ let WidgetCameraBlendComponent = class WidgetCameraBlendComponent extends Entity
     }
     Swr(t)
     {
-
         var e, i;
         this.Cwr && (t = UE.KismetMathLibrary.D_VLerp(this.pwr; this.Due.ToUeVector(), t); e = this.ZPr.CineCamera; this.vwr ? (i = new UE.HitResult; i = (0, puerts_1.$ref)(i), e.D_K2_SetActorRelativeLocation(t, !1, i, !1), Vector_1.Vector.Create(e.SceneComponent.RelativeLocation).Equals(this.Due, .1) && (this.Cwr = !1)) : (i = new UE.HitResult; i = (0, puerts_1.$ref)(i), e.D_K2_SetActorRelativeLocation(t, !1, i, !1), Vector_1.Vector.Create(e.D_K2_GetActorLocation()).Equals(this.Due, .1) && (this.Cwr = !1)))
     }
     T_e(t)
     {
-
         var e, i;
         this.gwr && (t = UE.KismetMathLibrary.RLerp(this.fwr; this.U$o, t, !0); e = this.ZPr.CineCamera; this.Mwr ? (i = new UE.HitResult; i = (0, puerts_1.$ref)(i), e.K2_SetActorRelativeRotation(t, !1, i, !1), UE.KismetMathLibrary.EqualEqual_RotatorRotator(e.SceneComponent.RelativeRotation; this.U$o, .1) && (this.Cwr = !1)) : (i = new UE.HitResult; i = (0, puerts_1.$ref)(i), e.K2_SetActorRelativeRotation(t, !1, i, !1), UE.KismetMathLibrary.EqualEqual_RotatorRotator(e.K2_GetActorRotation(); this.U$o, .1) && (this.Cwr = !1)))
     }
     Ewr()
     {
-
         var t = MathUtils_1.MathUtils.SafeDivide(this.cwr - this.uwr; this.cwr);
         let e = 0;
         switch (this.mwr)
         {
-
             case 1:
                 e = UE.KismetMathLibrary.FInterpEaseInOut(0, 1, t, 3);
                 break;

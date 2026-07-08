@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymBossCard = void 0;
@@ -14,10 +13,8 @@ LordGymBossCardItem_1 = require("./LordGymBossCardItem");
 SHOW_GAP = 4;
 class LordGymBossCard extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Iye = void 0;
         this.tPe = void 0;
@@ -25,38 +22,32 @@ class LordGymBossCard extends UiPanelBase_1.UiPanelBase
         this.nhd = void 0;
         this.shd = () =>
         {
-
             this.nhd?.SetUIActive(!1);
             this.ohd?.SetUIActive(!1)
         };
         this.HOe = () => new LordGymPageDot;
         this.uvt = (t, s, i) =>
         {
-
             t = new LordGymBossCardItem_1.LordGymBossCardItem(t);
             return t.BindOnSelected(this.ahd), t
         };
         this.ahd = t =>
         {
-
             this.tPe?.SelectGridProxy(t, !0);
             this.nhd?.SetUIActive(!0);
             this.ohd?.SetUIActive(!0)
         };
         this.rHt = () =>
         {
-
             this.Iye?.MoveToNextItem(-1)
         };
         this.nHt = () =>
         {
-
             this.Iye?.MoveToNextItem(1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIGridLayout]];
         this.BtnBindInfo = [[4;
 this.rHt], [5;
@@ -64,7 +55,6 @@ this.nHt]]
     }
     OnStart()
     {
-
         this.ohd = this.GetButton(4).RootUIComp;
         this.nhd = this.GetButton(5).RootUIComp;
         this.Iye = new CircleAttachView_1.CircleAttachView(this.GetItem(0).GetOwner());
@@ -76,18 +66,14 @@ this.nHt]]
     }
     Refresh(t)
     {
-
         if (this.Iye && this.tPe)
         {
-
             if (this.GetItem(2).SetUIActive(1 < t.length); this.Iye.ReloadView(t.length, t), 1 < t.length)
             {
-
                 this.Iye.EnableDragEvent();
                 const s = this.tPe.GetSelectedGridIndex();
                 this.tPe.RefreshByData(t, () =>
                 {
-
                     this.tPe?.SelectGridProxy(s < 0 ? 0 : s, !0)
                 })
             }
@@ -99,25 +85,20 @@ this.nHt]]
 exports.LordGymBossCard = LordGymBossCard;
 class LordGymPageDot extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle]]
     }
     Refresh(t, s, i)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(s ? 1 : 0)
     }
     OnSelected(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(1)
     }
     OnDeselected(t)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(0)
     }
 }

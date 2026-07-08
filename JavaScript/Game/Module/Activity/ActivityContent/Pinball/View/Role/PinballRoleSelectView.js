@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballRoleSelectView = void 0;
@@ -19,10 +18,8 @@ PinballRoleBdItem_1 = require("./PinballRoleBdItem");
 PinballRoleSelectGridItem_1 = require("./PinballRoleSelectGridItem");
 class PinballRoleSelectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenData = void 0;
         this.AllGridDataList = [];
@@ -37,38 +34,32 @@ class PinballRoleSelectView extends UiViewBase_1.UiViewBase
         this.FilterSortEntrance = void 0;
         this.Hlo = (i, t, e) =>
         {
-
             this.CurShowGridDataList = i;
             this.SelectedIndex = this.CurShowGridDataList.findIndex(i => i.RoleData.GetId() === this.SelectedRoleId), t || this.RoleScrollView.RefreshByData(this.CurShowGridDataList, !1, void 0, !0)
         };
         this.E$C = () =>
         {
-
             var i = new PinballRoleSelectGridItem_1.PinballRoleSelectGridItem;
             return i.BindOnStateChangeCallback(this.I$C), i
         };
         this.I$C = i =>
         {
-
             1 === i.State && (i = i.View; this.SelectRoleByIndex(i.GridIndex))
         };
         this.xpt = () =>
         {
-
             this.OpenData?.OnSelectConfirm(this.SelectedRoleId);
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText], [7, UE.UITexture], [8, UE.UIButtonComponent], [9, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.xpt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.OpenData = this.OpenParam;
         this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.E$C, !0);
         this.FilterSortEntrance = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(9); this.Hlo);
@@ -85,24 +76,19 @@ this.RefreshRoleAsync()])
     }
     OnBeforeShow()
     {
-
         this.RoleScrollView.ResetGridController()
     }
     BuildAllRoleDataList()
     {
-
         if (this.OpenData)
         {
-
             this.AllGridDataList.length = 0;
             var i = ModelManager_1.ModelManager.PinballModel;
             for (const h of this.OpenData.RoleDataList)
             {
-
                 var t = h.GetConfig();
                 e = h.IsLocked() ? new LguiUtil_1.TableTextArgNew(i.GetRoleNameByPinballRoleConfig(t)) : new LguiUtil_1.TableTextArgNew("Pinball_Character_List_01", [h.GetLevel()]);
                 e = {
-
                     Type: 1,
                     Id: h.GetId(),
                     BdId: t.Bd,
@@ -113,7 +99,6 @@ this.RefreshRoleAsync()])
                 s = this.OpenData.FormationRoleIds;
                 s = s ? s.indexOf(h.GetId()) : -1;
                 e = {
-
                     RoleData: h,
                     ItemData: e,
                     ClassIdList: t.PinballClass,
@@ -126,37 +111,30 @@ this.RefreshRoleAsync()])
     }
     SetSelectedRoleDataByRoleId(t)
     {
-
         var i = this.CurShowGridDataList.findIndex(i => i.RoleData.GetId() === t);
         return !(i < 0) && this.SetSelectedRoleDataByIndex(i)
     }
     SetSelectedRoleDataByIndex(i)
     {
-
         return !(i < 0 || i >= this.CurShowGridDataList.length || this.CurShowGridDataList[i].IsSelected) && (this.SelectedRoleData && (this.SelectedRoleData.IsSelected = !1); this.SelectedIndex = i; this.SelectedRoleData = this.CurShowGridDataList[i]; this.SelectedRoleId = this.SelectedRoleData.RoleData.GetId(); this.CurShowGridDataList[i].IsSelected = !0)
     }
     SelectRoleByIndex(i)
     {
-
         var t = this.SelectedIndex;
         this.SetSelectedRoleDataByIndex(i) && (0 <= t && t < this.CurShowGridDataList.length && this.RoleScrollView.UnsafeGetGridProxy(t)?.RefreshSelectedState(!1); this.RefreshRole(); this.UiViewSequence?.PlayOrReplaySequenceByName("Switch"))
     }
     SelectRoleByRoleId(t)
     {
-
         var i = this.CurShowGridDataList.findIndex(i => i.RoleData.GetId() === t);
         i < 0 || this.SelectRoleByIndex(i)
     }
     RefreshRole()
     {
-
         if (!(this.SelectedIndex < 0 || this.SelectedIndex >= this.CurShowGridDataList.length))
         {
-
             const t = this.CurShowGridDataList[this.SelectedIndex];
             var i = new UiAsyncTask_1.UiAsyncTask("RefreshRole", async () =>
             {
-
                 await this.RefreshRoleByRoleDataAsync(t)
             });
             this.RunAsyncTask(i)
@@ -164,13 +142,11 @@ this.RefreshRoleAsync()])
     }
     async RefreshRoleAsync()
     {
-
         var i;
         this.SelectedIndex < 0 || this.SelectedIndex >= this.CurShowGridDataList.length || (i = this.CurShowGridDataList[this.SelectedIndex], await this.RefreshRoleByRoleDataAsync(i))
     }
     async RefreshRoleByRoleDataAsync(i)
     {
-
         var t, e;
         i = i.RoleData;
         s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(i.GetId());

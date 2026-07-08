@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVehicleControlType = exports.unionToUnionVehicleControlType = exports.UnionVehicleControlType = void 0;
@@ -11,10 +10,8 @@ var UnionVehicleControlType;
 
 function unionToUnionVehicleControlType(e, t)
 {
-
     switch (UnionVehicleControlType[e])
     {
-
         case "NONE":
             return;
         case "VehicleEnterPathMove":
@@ -28,10 +25,8 @@ function unionToUnionVehicleControlType(e, t)
 
 function unionListToUnionVehicleControlType(e, t, o)
 {
-
     switch (UnionVehicleControlType[e])
     {
-
         case "NONE":
             return;
         case "VehicleEnterPathMove":
@@ -43,7 +38,6 @@ function unionListToUnionVehicleControlType(e, t, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.VehicleEnterPathMove = 1] = "VehicleEnterPathMove";
     e[e.VehicleExitPathMove = 2] = "VehicleExitPathMove"

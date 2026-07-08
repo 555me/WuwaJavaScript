@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionActorTurnToData = exports.unionToUnionActorTurnToData = exports.UnionActorTurnToData = void 0;
@@ -14,10 +13,8 @@ var UnionActorTurnToData;
 
 function unionToUnionActorTurnToData(t, r)
 {
-
     switch (UnionActorTurnToData[t])
     {
-
         case "NONE":
             return;
         case "ActorTurnToEmptyData":
@@ -37,10 +34,8 @@ function unionToUnionActorTurnToData(t, r)
 
 function unionListToUnionActorTurnToData(t, r, a)
 {
-
     switch (UnionActorTurnToData[t])
     {
-
         case "NONE":
             return;
         case "ActorTurnToEmptyData":
@@ -58,7 +53,6 @@ function unionListToUnionActorTurnToData(t, r, a)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.ActorTurnToEmptyData = 1] = "ActorTurnToEmptyData";
     t[t.ActorTurnToEntityData = 2] = "ActorTurnToEntityData";

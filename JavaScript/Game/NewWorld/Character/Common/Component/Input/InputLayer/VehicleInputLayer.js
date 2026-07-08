@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleInputLayer = void 0;
@@ -16,26 +15,22 @@ InputLayer_1 = require("../../../../../../Input/InputLayer");
 NPC_VEHICLE_INPUT_CLASS_PATH = "/Game/Aki/Character/NPC/BP_InputComponent_NpcVehicle.BP_InputComponent_NpcVehicle_C";
 class VehicleInputLayer extends InputLayer_1.InputLayer
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Aia = void 0;
         this.xBu = void 0
     }
     Init(s)
     {
-
         s = s.Entity;
         let t = void 0;
-        e = s.CheckGetComponent(250);
+        e = s.CheckGetComponent(252);
         t = e ? e.Actor.InputComponentClass?.AssetPathName?.toString() : (e = s.CheckGetComponent(3), NPC_VEHICLE_INPUT_CLASS_PATH);
         const n = e.Actor;
         this.ResetBpInputComp();
         this.Aia || (t ? ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; s =>
         {
-
             this.Aia = n.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.Aia.OwnerActor = n;
             this.xBu = this.Aia
@@ -44,21 +39,17 @@ n.GetName()]))
     }
     Clear()
     {
-
         this.Aia = void 0;
         this.xBu = void 0
     }
     GetLayerType()
     {
-
         return 4
     }
     HandlePress(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 return this.Aia.跳跃按下(t);
             case InputEnums_1.EInputAction.攀爬:
@@ -91,10 +82,8 @@ n.GetName()]))
     }
     HandleRelease(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 return this.Aia.跳跃抬起(t);
             case InputEnums_1.EInputAction.攀爬:
@@ -125,10 +114,8 @@ n.GetName()]))
     }
     HandleHold(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 return this.Aia.跳跃长按(t);
             case InputEnums_1.EInputAction.攀爬:
@@ -161,10 +148,8 @@ n.GetName()]))
     }
     DispatchPressEvent(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃按下事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerPress, s);
                 break;
@@ -210,10 +195,8 @@ n.GetName()]))
     }
     DispatchReleaseEvent(s, t)
     {
-
         if (this.Aia) switch (s)
         {
-
             case InputEnums_1.EInputAction.跳跃:
                 this.Aia.跳跃抬起事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerRelease, s);
                 break;
@@ -259,17 +242,14 @@ n.GetName()]))
     }
     GetBpInputComp()
     {
-
         return this.Aia
     }
     SetBpInputComp(s)
     {
-
         this.Aia = s
     }
     ResetBpInputComp()
     {
-
         this.Aia = this.xBu
     }
 }

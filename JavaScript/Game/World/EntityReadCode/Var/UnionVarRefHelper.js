@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionVarRefHelper = void 0;
@@ -12,13 +11,10 @@ FbOtherVarRef_1 = require("./FbOtherVarRef");
 FbSelfVarRef_1 = require("./FbSelfVarRef");
 class UnionVarRefHelper
 {
-
     static GetUnionVarRefObject(e)
     {
-
         switch (e)
         {
-
             case fb_var_1.UnionVarRef.ConstVarRef:
                 return new fb_var_1.ConstVarRef;
             case fb_var_1.UnionVarRef.GlobalVarRef:
@@ -33,10 +29,8 @@ class UnionVarRefHelper
     }
     static ReadUnionVarRef(e, r)
     {
-
         if (void 0 !== r) switch (e)
         {
-
             case fb_var_1.UnionVarRef.ConstVarRef:
                 return FbConstVarRef_1.FbConstVarRef.Create(r);
             case fb_var_1.UnionVarRef.GlobalVarRef:

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AttributeSelectGrid = void 0;
@@ -10,30 +9,25 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class AttributeSelectGrid extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.v1c = void 0;
         this.OnClickToggleCallBack = void 0;
         this.kqe = () =>
         {
-
             this.OnClickToggleCallBack?.(this.v1c; this.GridIndex)
         };
         this.Lke = () => !(!this.v1c || this.v1c.IsDisable)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIExtendToggle], [2, UE.UITexture], [3, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.kqe]]
     }
     OnStart()
     {
-
         this.GetItem(3).SetUIActive(!1);
         this.GetExtendToggle(1).CanExecuteChange.Unbind();
         this.GetExtendToggle(1).SetToggleState(2);
@@ -41,7 +35,6 @@ this.kqe]]
     }
     Refresh(t, i, s)
     {
-
         this.v1c = t;
         var e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t.PropIndexId);
         r = (this.GetText(0).ShowTextNew(e.Name); this.GetTexture(2));
@@ -50,17 +43,14 @@ this.kqe]]
     }
     OnSelected(t)
     {
-
         this.GetExtendToggle(1).SetToggleState(1, !1)
     }
     OnDeselected(t)
     {
-
         this.GetExtendToggle(1).SetToggleState(0, !1)
     }
     OnBeforeDestroy()
     {
-
         this.GetExtendToggle(1).CanExecuteChange.Unbind()
     }
 }

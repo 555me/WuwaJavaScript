@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpponentFunctionAreaProxy = void 0;
@@ -13,10 +12,8 @@ PhantomArenaAssetManager_1 = require("../PhantomArenaAssetManager");
 PhantomArenaDefine_1 = require("../PhantomArenaDefine");
 class OpponentFunctionAreaProxy
 {
-
     constructor(t, a)
     {
-
         this.ParentArea = void 0;
         this.Card = void 0;
         this.Index = -1;
@@ -28,12 +25,10 @@ class OpponentFunctionAreaProxy
     }
     SetAreaItem(t)
     {
-
         this.AreaItem = t
     }
     async AddCardById(t)
     {
-
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleCardByCardId(t);
         a = new PhantomArenaCard_1.PhantomArenaCard;
         i = (a.RegisterCardLogic(PhantomArenaLogicFactory_1.PhantomArenaLogicFactory.CreateLogic(a; t.GetCardType(); this.ParentArea.ParentArea.ViewProxy)); a.SetCardProxy(this); this.ParentArea.ParentArea.ViewProxy.GetDragRootItem());
@@ -42,7 +37,6 @@ class OpponentFunctionAreaProxy
     }
     async AddFightCardById(t)
     {
-
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleCardByCardId(t);
         a = new PhantomArenaCard_1.PhantomArenaCard;
         i = (a.RegisterCardLogic(PhantomArenaLogicFactory_1.PhantomArenaLogicFactory.CreateLogic(a; t.GetCardType(); this.ParentArea.ParentArea.ViewProxy)); a.SetCardProxy(this); this.GetCardAttachItem());
@@ -51,7 +45,6 @@ class OpponentFunctionAreaProxy
     }
     async AddCardByCardData(t)
     {
-
         var a = new PhantomArenaCard_1.PhantomArenaCard;
         i = (a.RegisterCardLogic(PhantomArenaLogicFactory_1.PhantomArenaLogicFactory.CreateLogic(a; t.GetCardType(); this.ParentArea.ParentArea.ViewProxy)); a.SetCardProxy(this); this.ParentArea.ParentArea.ViewProxy.GetDragRootItem());
         return await a.InitializePhantomArenaCard(t, i);
@@ -59,49 +52,39 @@ class OpponentFunctionAreaProxy
     }
     async SetCard(t, a)
     {
-
         this.Card || (this.Card = await this.AddCardById(t), await this.PlaySetBattleTween(a))
     }
     async ChangeCard(t)
     {
-
         this.Card = t;
         this.Card && await this.PlayChangeCardTween(this.Card.GetOriginalItem())
     }
     async DestroyCard()
     {
-
         this.Card && (this.IsNeedPreload && PhantomArenaAssetManager_1.PhantomArenaAssetManager.RemovePhantomArenaAssetByCardConfigId(this.Card.Data.ConfigId), await this.Card.DestroyAsync(); this.Card = void 0)
     }
     async DissolveCard()
     {
-
         this.Card && (this.IsNeedPreload && PhantomArenaAssetManager_1.PhantomArenaAssetManager.RemovePhantomArenaAssetByCardConfigId(this.Card.Data.ConfigId), await this.Card.Dissolve(); this.Card = void 0)
     }
     SetCardSelectedState(t)
     {
-
         this.Card && this.Card.SetSelectedState(t)
     }
     async PlaySetBattleTween(t)
     {
-
         const a = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetActive(!0)
             },
             CompleteCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.GetCardAttachItem(), !0);
                 this.Card?.StopSequence("DragUpHandtoTable");
                 this.Card?.PlaySequenceAsync("PutDownHandtoTable").finally(() =>
                 {
-
                     a.SetResult()
                 });
                 this.Card?.PlaySpineAnimAndEffect("start", !1)
@@ -115,23 +98,18 @@ class OpponentFunctionAreaProxy
     }
     async PlayChangeCardTween(t)
     {
-
         const a = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.ParentArea.ParentArea.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.GetCardAttachItem(), !0);
                 this.Card?.StopSequence("DragUpTabletoHand");
                 this.Card?.PlaySequenceAsync("PutDownHandtoTable").finally(() =>
                 {
-
                     a.SetResult()
                 });
                 this.Card?.PlaySpineAnimAndEffect("start", !1)
@@ -145,22 +123,17 @@ class OpponentFunctionAreaProxy
     }
     async PlayBackToRecycleTween()
     {
-
         var t = this.ParentArea.ParentArea.ViewProxy.CardRecycle.GetRootItem();
         const a = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.ParentArea.ParentArea.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.DissolveCard().finally(() =>
                 {
-
                     a.SetResult()
                 })
             },
@@ -173,7 +146,6 @@ class OpponentFunctionAreaProxy
     }
     PointerClickCard(t, a)
     {
-
         var i;
         this.x31 ? (i = !this.dXu; this.x31.ReceiveClickData(2, t; this.Index, i) ? i ? (this.dXu = !0; this.Card?.PlaySequence("Point")) : (this.dXu = !1; this.Card?.PlaySequence("PointClose")) : this.Card?.SetToggleState(0, !1)) : this.Card && (this.ParentArea.ParentArea.ViewProxy.ShowCardTips(this.Card.Data, !0); this.ParentArea.ParentArea.ViewProxy.SetSelectedCardId(t, 3))
     }
@@ -183,22 +155,18 @@ class OpponentFunctionAreaProxy
     {}
     CheckCanvasSortOrder(t, a)
     {
-
         return !!this.Card && !!a.SelectFightIdList.includes(this.Card.Data.FightId) && !(!t.includes(1) || !this.IsMonster)
     }
     HandleSortOrder()
     {
-
         this.Card && (this.Card.OverrideCanvasSortOrder(!0); this.Card.PlayStateSequence("PointStart"); this.IsInSkillInteract = !0)
     }
     CancelSortOrder()
     {
-
         this.Card && (this.Card.OverrideCanvasSortOrder(!1); this.Card.PlayStateSequence("PointClose"); 1 === this.Card.GetToggleState() && this.Card.SetToggleState(0, !1); this.dXu && this.Card.PlaySequence("PointClose"); this.dXu = !1; this.IsInSkillInteract = !1)
     }
     ReceiveUiInteract(t)
     {
-
         this.x31 = t
     }
 }

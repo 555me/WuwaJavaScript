@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CurveFloatHandle = exports.RichCurveKeyHandle = void 0;
@@ -10,10 +9,8 @@ MathUtils_1 = require("./MathUtils");
 MAX_flt = 3402823466e29;
 class RichCurveKeyHandle
 {
-
     constructor(t)
     {
-
         this.Joh = void 0;
         this.ArriveTangent = 0;
         this.ArriveTangentWeight = 0;
@@ -27,7 +24,6 @@ class RichCurveKeyHandle
     }
     ToUeRichCurveKey()
     {
-
         return this.Joh ? (this.Joh.InterpMode = this.InterpMode; this.Joh.TangentMode = this.TangentMode; this.Joh.TangentWeightMode = this.TangentWeightMode; this.Joh.Time = this.Time; this.Joh.Value = this.Value; this.Joh.ArriveTangent = this.ArriveTangent; this.Joh.ArriveTangentWeight = this.ArriveTangentWeight; this.Joh.LeaveTangent = this.LeaveTangent; this.Joh.LeaveTangentWeight = this.LeaveTangentWeight) : this.Joh = new UE.RichCurveKey(this.InterpMode; this.TangentMode; this.TangentWeightMode; this.Time; this.Value; this.ArriveTangent; this.ArriveTangentWeight; this.LeaveTangent; this.LeaveTangentWeight);
         this.Joh
     }
@@ -35,17 +31,13 @@ class RichCurveKeyHandle
 exports.RichCurveKeyHandle = RichCurveKeyHandle;
 class CurveFloatHandle
 {
-
     constructor(s)
     {
-
         if (this.Zoh = void 0; this.IsEventCurve = !1; this.FloatCurveKeys = []; this.FloatCurveDefaultValue = MAX_flt; this.FloatCurvePostInfinityExtrap = 4; this.FloatCurvePreInfinityExtrap = 4, s)
         {
-
             this.IsEventCurve = s.bIsEventCurve;
             for (let t = 0; t < s.FloatCurve.Keys.Num(); t++)
             {
-
                 var i = s.FloatCurve.Keys.Get(t);
                 this.FloatCurveKeys.push(new RichCurveKeyHandle(i))
             }
@@ -56,7 +48,6 @@ class CurveFloatHandle
     }
     MapRangeClampedTimeAndValue(t, s, i, h)
     {
-
         var e, a, r, l;
         o = (h[1] - h[0]) / (i[1] - i[0]) / ((s[1] - s[0]) / (t[1] - t[0]));
         for (const n of this.FloatCurveKeys) n.Time = MathUtils_1.MathUtils.RangeClamp(n.Time, ...t, ...s);
@@ -66,20 +57,17 @@ class CurveFloatHandle
     }
     AddKey(t, s, i)
     {
-
         let h = void 0;
         e = ("number" == typeof t ? ((h = new RichCurveKeyHandle).Time = t; h.Value = s ?? 0, i && (h.InterpMode = i)) : h = t instanceof UE.RichCurveKey ? new RichCurveKeyHandle(t) : t, -1);
         for (let t = 0; t < this.FloatCurveKeys.length; t++)
             if (this.FloatCurveKeys[t].Time > h.Time)
             {
-
                 e = t;
                 break
             } - 1 === e ? this.FloatCurveKeys.push(h) : this.FloatCurveKeys.splice(e, 0, h)
     }
     ToUeCurveFloat()
     {
-
         this.Zoh || (this.Zoh = new UE.CurveFloat);
         var t = this.Zoh.FloatCurve;
         this.Zoh.bIsEventCurve = this.IsEventCurve, t.Keys.Empty();

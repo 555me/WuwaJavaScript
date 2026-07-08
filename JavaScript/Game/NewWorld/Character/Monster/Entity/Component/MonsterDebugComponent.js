@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, r)
 {
-
     var n;
     i = arguments.length;
     s = i < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MonsterDebugComponent = void 0;
@@ -31,10 +29,8 @@ DELAY_TIME = 5e3;
 CHECK_TIME = 100;
 let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.HFt = 0;
         this.lqf = !1;
@@ -44,42 +40,34 @@ let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_
         this.wK = !1;
         this.tGf = e =>
         {
-
             !this.Entity.Active || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id !== e || this.lqf || (FormationDataController_1.FormationDataController.GlobalIsInFight && (this.wK = !0); this.tWr(); this.lqf = !0)
         };
         this.Dca = () =>
         {
-
             this._qf = !0
         };
         this.Zpe = e =>
         {
-
             e && (this.wK = !0)
         }
     }
     OnStart()
     {
-
         return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MonsterDebug; this.tGf), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), !0
     }
     OnTick(e)
     {
-
         this.lqf && !this.uqf && (this.HFt += e)
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MonsterDebug; this.tGf), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
         this.BCe(), !0
     }
     tWr()
     {
-
         this.j3 = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
         {
-
             this.BCe();
             var e = this.Entity?.GameBudgetManagedToken;
             this.HFt <= CHECK_TIME && (this.uqf = !0, CombatLog_1.CombatLog.Error("Skill"; this.Entity, "怪物状态出问题了！不Tick！", ["TimeCount";
@@ -94,10 +82,9 @@ this.Entity?.GetComponent(1)?.ActorLocationProxy], ["centerRoleLocation", GameBu
     }
     BCe()
     {
-
         TimerSystem_1.FlowTimeTimerSystem.Has(this.j3) && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.j3); this.j3 = void 0)
     }
 };
-MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(197)], MonsterDebugComponent);
+MonsterDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(199)], MonsterDebugComponent);
 exports.MonsterDebugComponent = MonsterDebugComponent;
 //# sourceMappingURL=MonsterDebugComponent.js.map

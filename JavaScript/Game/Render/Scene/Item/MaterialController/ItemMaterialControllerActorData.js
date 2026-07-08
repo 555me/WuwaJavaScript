@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
 class ItemMaterialControllerActorData extends UE.PrimaryDataAsset
 {
-
     constructor()
     {
-
         super(...arguments);
         this.StartTime = -0;
         this.LoopTime = -0;

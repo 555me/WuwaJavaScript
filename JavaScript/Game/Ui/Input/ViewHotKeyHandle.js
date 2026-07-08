@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ViewHotKeyHandle = void 0;
@@ -16,10 +15,8 @@ InputDistributeController_1 = require("../InputDistribute/InputDistributeControl
 UiManager_1 = require("../UiManager");
 class ViewHotKeyHandle
 {
-
     constructor(i)
     {
-
         this.ConfigId = void 0;
         this.ActionName = void 0;
         this.InputControllerType = 0;
@@ -41,12 +38,10 @@ class ViewHotKeyHandle
         this.Jya = 0;
         this.OnInputAction = (i, t) =>
         {
-
             !this.zya() || this.rPm?.(i, t) || (0 === t ? this.Press() : 1 === t && this.Release())
         };
         this.Zya = () =>
         {
-
             this.eIa();
             this.xmr()
         };
@@ -70,12 +65,10 @@ class ViewHotKeyHandle
     }
     get ViewName()
     {
-
         return this.DefaultViewName
     }
     Destroy()
     {
-
         this.UnBind();
         this.eIa();
         this.uti = void 0;
@@ -85,20 +78,16 @@ class ViewHotKeyHandle
     }
     Bind()
     {
-
         InputDistributeController_1.InputDistributeController.BindAction(this.ActionName; this.OnInputAction)
     }
     UnBind()
     {
-
         InputDistributeController_1.InputDistributeController.UnBindAction(this.ActionName; this.OnInputAction)
     }
     zya()
     {
-
         switch (this.InputControllerType)
         {
-
             case 0:
                 return !0;
             case 1:
@@ -111,22 +100,18 @@ class ViewHotKeyHandle
     }
     BindOpenViewCallback(i)
     {
-
         this.uti = i
     }
     BindCloseViewCallback(i)
     {
-
         this.Xya = i
     }
     Press()
     {
-
         !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.Jya = Time_1.Time.WorldTime; this.IsPressTrigger && this.tIa(); this.IsPressClose && this.wmr())
     }
     Release()
     {
-
         var i;
         this.eIa();
         this.IsReleaseTrigger && (i = Time_1.Time.WorldTime; this.ReleaseInvalidTime <= 0 || i - this.Jya <= this.ReleaseInvalidTime) && this.xmr();
@@ -134,25 +119,21 @@ class ViewHotKeyHandle
     }
     tIa()
     {
-
         return this.PressTriggerTime <= 0 ? this.xmr() : (this.eIa(); this.Yya = TimerSystem_1.GameplayTimerSystem.Delay(this.Zya; this.PressTriggerTime), !1)
     }
     eIa()
     {
-
         this.Yya && TimerSystem_1.GameplayTimerSystem.Has(this.Yya) && TimerSystem_1.GameplayTimerSystem.Remove(this.Yya);
         this.Yya = void 0
     }
     xmr()
     {
-
         if (UiManager_1.UiManager.IsViewOpen(this.ViewName)) return !1;
         if (ModelManager_1.ModelManager.LoadingModel.IsLoading) return !1;
         if (this.CheckHasInputLimit()) return !1;
         if (void 0 !== this.Smr && !this.Smr()) return !1;
         if (this.SpecialConditionCheck())
         {
-
             if (!this.sUl()) return !1;
             this.YHt()
         }
@@ -161,38 +142,31 @@ class ViewHotKeyHandle
     }
     wmr()
     {
-
         return !(!UiManager_1.UiManager.IsViewOpen(this.ViewName) || !UiManager_1.UiManager.IsViewShow(this.ViewName) || ModelManager_1.ModelManager.LoadingModel.IsLoading || void 0 !== this.gJa && !this.gJa() || (this.$Oe(), 0))
     }
     YHt()
     {
-
         !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.uti ? this.uti() : this.OnOpenViewImplement())
     }
     $Oe()
     {
-
         !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.Xya ? this.Xya() : UiManager_1.UiManager.CloseView(this.ViewName))
     }
     sUl()
     {
-
         var i = ModelManager_1.ModelManager.InputDistributeModel?.GetNotAllowFightInputViewNameSet();
         return !i || 0 === i.size || !!i.has(this.ViewName)
     }
     CheckHasInputLimit()
     {
-
         return LevelEventLockInputState_1.LevelEventLockInputState.InputLimitView.includes(this.ViewName)
     }
     SpecialConditionCheck()
     {
-
         return !0
     }
     OnOpenViewImplement()
     {
-
         UiManager_1.UiManager.OpenView(this.ViewName, 0 < this.ViewParam.length ? this.ViewParam : void 0)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiNodeBehaviourSpline = void 0;
@@ -20,19 +19,15 @@ LevelAiTaskSuccess_1 = require("../Tasks/LevelAiTaskSuccess");
 MAX_DISTANCE = 200;
 class SelfVarCompareParam
 {
-
     constructor(e, t)
     {
-
         this.Var1 = {
-
             Type: "Int",
             Source: "Self",
             Name: "DEFAULT_STATE"
         };
         this.Compare = "Eq";
         this.Var2 = {
-
             Type: "Int",
             Source: "Constant",
             Value: -1
@@ -44,18 +39,14 @@ class SelfVarCompareParam
 }
 class SelfVarSetParam
 {
-
     constructor(e, t)
     {
-
         this.VarLeft = {
-
             Type: "Int",
             Source: "Self",
             Name: "DEFAULT_STATE"
         };
         this.VarRight = {
-
             Type: "Int",
             Source: "Constant",
             Value: -1
@@ -66,10 +57,8 @@ class SelfVarSetParam
 }
 class LevelAiNodeBehaviourSpline extends LevelAiStandaloneNode_1.LevelAiStandaloneNode
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SplineId = void 0;
         this.CanRecordPlanProgress = !1;
@@ -81,16 +70,13 @@ class LevelAiNodeBehaviourSpline extends LevelAiStandaloneNode_1.LevelAiStandalo
     }
     MakePlanExpansions(e, t)
     {
-
         var i, r, s;
         void 0 !== this.SplineId && (this.PrintDescription("Behaviour Spline Make Plan Expansions", ["LevelIndex", e.CurrentLevelIndex], ["StepIndex", e.CurrentStepIndex]); this.DTe || this.HC(); this.CanRecordPlanProgress || this.TTe.Reset(); i = (s = e.MakePlanCopyWithAddedStep()).PlanCopy; r = s.OutAddedStep; s = s.OutAddedStepId; r.SubLevelIndex = e.AddLevel(i, s), e.SubmitCandidatePlan(i))
     }
     GetNextSteps(e, t)
     {
-
         if (!this.TTe.Equal(LevelAiPlan_1.LevelAiPlanStepId.None))
         {
-
             var i = this.TTe.LevelIndex;
             r = this.TTe.StepIndex;
             if (e.IsExecutingPlan && this.TTe.Reset(), 0 <= i && 0 <= r) return void e.AddNextStepsAfter(new LevelAiPlan_1.LevelAiPlanStepId(i, r - 1))
@@ -100,12 +86,10 @@ class LevelAiNodeBehaviourSpline extends LevelAiStandaloneNode_1.LevelAiStandalo
     }
     OnSubLevelStepFinished(e, t, i, r, s)
     {
-
         return 2 === r && this.TTe.CopyFrom(i), !0
     }
     HC()
     {
-
         var a = new GameSplineComponent_1.GameSplineComponent(this.SplineId);
         if (a.Initialize())
             if (a.Option.Type !== IComponent_1.ESplineType.LevelAI) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[LevelAiTaskMoveWithSpline] SplineComponent配置类型不是LevelAI", ["EntityId";
@@ -113,7 +97,6 @@ this.CreatureDataComponent.GetPbDataId()], ["SplineEntityId";
 this.SplineId]);
             else
             {
-
                 var o = new LevelAiTaskSuccess_1.LevelAiTaskSuccess;
                 n = (o.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description); o.Cost = this.Cost; this.NextNodes.push(o); a.GetNumberOfSplinePoints());
                 let t = 0;
@@ -127,7 +110,6 @@ this.SplineId]);
                 for (let e = 0; e < n;
                     ++e)
                 {
-
                     var p, S;
                     A = e;
                     L = a.Option.Points[e];
@@ -142,17 +124,14 @@ this.SplineId])
     }
     ATe(t, i, r, e, s, a)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 42, "生成MoveAlongStep", ["EntityId";
 this.CreatureDataComponent.GetPbDataId()], ["startIndex", r], ["endIndex", e]);
         var o = new LevelAiTaskMoveAlong_1.LevelAiTaskMoveAlong;
         n = (o.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " 样条路径" + r + "到" + e), []);
         for (let e = 0; e < i.length; e++)
         {
-
             var h = i[e];
             l = {
-
                 Index: e,
                 Position: Vector_1.Vector.Create(),
                 MoveSpeed: h.MoveSpeed,
@@ -167,22 +146,18 @@ this.CreatureDataComponent.GetPbDataId()], ["startIndex", r], ["endIndex", e]);
         s = i[i.length - 1];
         return s.Actions && 0 !== s.Actions.length ? (a = this.PTe(s.Actions, e), o.NextNodes.push(a.First),
         {
-
             First: o,
             Last: a.Last
         }) :
         {
-
             First: o,
             Last: o
         }
     }
     Yia(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return CharacterUnifiedStateTypes_1.ECharPositionState.Ground;
             case 2:
@@ -192,7 +167,6 @@ this.CreatureDataComponent.GetPbDataId()], ["startIndex", r], ["endIndex", e]);
     }
     UTe(i, r)
     {
-
         var e = this.CreatureDataComponent.Entity.GetComponent(3);
         if (!e) return 0;
         let s = 0;
@@ -201,7 +175,6 @@ this.CreatureDataComponent.GetPbDataId()], ["startIndex", r], ["endIndex", e]);
         n = Vector_1.Vector.Create();
         for (let e = 0; t = i.length; e < t; e++)
         {
-
             n.DeepCopy(r.GetWorldLocationAtSplinePoint(e));
             this.jye.Set(n.X, n.Y, n.Z);
             var h = Vector_1.Vector.Dist(o; this.jye);
@@ -212,14 +185,12 @@ this.CreatureDataComponent.GetPbDataId()], ["startIndex", r], ["endIndex", e]);
         if (0 === s) return 0;
         if (s === i.length - 1)
         {
-
             var e = i[0].Position;
             v = i[i.length - 1].Position;
             if (t.Set(e.X, e.Y, e.Z); l.Set(v.X, v.Y, v.Z), a < MAX_DISTANCE && Vector_1.Vector.Dist(t, l) < MAX_DISTANCE) return 0
         }
         for (let e = 0; e < i.length - 1; e++)
         {
-
             t.DeepCopy(r.GetWorldLocationAtSplinePoint(e)), l.DeepCopy(r.GetWorldLocationAtSplinePoint(e + 1));
             this.jye.Set(l.X, l.Y, l.Z);
             this.jye.Subtraction(t; this.jye);
@@ -231,27 +202,23 @@ this.CreatureDataComponent.GetPbDataId()], ["startIndex", r], ["endIndex", e]);
     }
     PTe(t, i)
     {
-
         let r = void 0;
         s = void 0;
         for (let e = 0; e < t.length;
             ++e)
         {
-
             var a = t[e];
             a = this.xTe(a, i, e);
             0 === e ? r = a : s.NextNodes.push(a);
             s = a
         }
         return {
-
             First: r,
             Last: s
         }
     }
     xTe(e, t, i)
     {
-
         var r = new(LevelAiRegistry_1.LevelAiRegistry.Instance().FindTaskCtor(e.Name));
         return r.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " 样条点" + t + " 行为" + i, e.Params), r
     }

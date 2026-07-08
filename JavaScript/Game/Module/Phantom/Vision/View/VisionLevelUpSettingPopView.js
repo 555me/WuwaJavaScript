@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionLevelUpSettingPopView = void 0;
@@ -10,59 +9,48 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../../Ui/Base/UiViewBase");
 class VisionLevelUpSettingPopView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.c1l = 0;
         this.tBt = 0;
         this.JDu = 0;
         this.ZDu = () =>
         {
-
             this.SetIdentify(0)
         };
         this.eBu = () =>
         {
-
             this.SetIdentify(1)
         };
         this.m1l = () =>
         {
-
             this.SetPutInMode(0)
         };
         this.d1l = () =>
         {
-
             this.SetPutInMode(1)
         };
         this.C1l = () =>
         {
-
             this.SetUseType(0)
         };
         this.g1l = () =>
         {
-
             this.SetUseType(1)
         };
         this.p1l = () =>
         {
-
             this.CloseMe()
         };
         this.xco = () =>
         {
-
             this.SaveSetting();
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [3, UE.UIExtendToggle], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIExtendToggle], [7, UE.UIExtendToggle]];
         this.BtnBindInfo = [[0;
 this.m1l], [1;
@@ -76,7 +64,6 @@ this.eBu]]
     }
     OnStart()
     {
-
         var i = ModelManager_1.ModelManager.PhantomBattleModel;
         this.c1l = i.GetVisionLevelUpMaterialPutInMode();
         this.tBt = i.GetVisionLevelUpMaterialUseType();
@@ -85,14 +72,12 @@ this.eBu]]
     }
     Refresh()
     {
-
         this.RefreshPutInModeToggle();
         this.RefreshUseTypeToggle();
         this.RefreshIdentifyToggle()
     }
     RefreshUseTypeToggle()
     {
-
         let i = void 0;
         t = void 0;
         t = 0 === this.tBt ? (i = 1, 0) : (i = 0, 1);
@@ -101,7 +86,6 @@ this.eBu]]
     }
     RefreshPutInModeToggle()
     {
-
         let i = void 0;
         t = void 0;
         t = 0 === this.c1l ? (i = 1, 0) : (i = 0, 1);
@@ -110,7 +94,6 @@ this.eBu]]
     }
     RefreshIdentifyToggle()
     {
-
         let i = void 0;
         t = void 0;
         t = 0 === this.JDu ? (i = 1, 0) : (i = 0, 1);
@@ -119,25 +102,21 @@ this.eBu]]
     }
     SetPutInMode(i)
     {
-
         this.c1l = i;
         this.RefreshPutInModeToggle()
     }
     SetUseType(i)
     {
-
         this.tBt = i;
         this.RefreshUseTypeToggle()
     }
     SetIdentify(i)
     {
-
         this.JDu = i;
         this.RefreshIdentifyToggle()
     }
     SaveSetting()
     {
-
         var i = ModelManager_1.ModelManager.PhantomBattleModel;
         i.SetVisionLevelUpMaterialPutInMode(this.c1l);
         i.SetVisionLevelUpMaterialUseType(this.tBt);

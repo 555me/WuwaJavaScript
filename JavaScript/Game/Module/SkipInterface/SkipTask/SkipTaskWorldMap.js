@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkipTaskWorldMap = void 0;
@@ -12,10 +11,8 @@ WorldMapController_1 = require("../../WorldMap/WorldMapController");
 SkipTask_1 = require("./SkipTask");
 class SkipTaskWorldMap extends SkipTask_1.SkipTask
 {
-
     OnRun(r, e)
     {
-
         var a;
         r = Number(r);
         e = Number(e);

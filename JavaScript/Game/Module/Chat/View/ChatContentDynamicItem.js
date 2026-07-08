@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChatContentDynamicItem = void 0;
@@ -13,27 +12,21 @@ SPACING = 60;
 NOTIME_SPACING = 40;
 class ChatContentDynamicItem extends UiPanelBase_1.UiPanelBase
 {
-
     async Init(e)
     {
-
         await super.CreateByActorAsync(e.GetOwner(), void 0, !0)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIItem], [2, UE.UIItem], [0, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText]]
     }
     GetItemSize(t)
     {
-
         switch (t.Type)
         {
-
             case 0:
             case 1:
             {
-
                 var a = this.GetItem(6).GetHeight();
                 let e = 0;
                 var r = t.ChatContentData.TimeStamp;

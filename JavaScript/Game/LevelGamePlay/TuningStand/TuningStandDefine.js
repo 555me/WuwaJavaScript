@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AK_COOL_DOWN = exports.FX_FLYING_TIME = exports.TUNINGSTAND_HELP_ID = exports.TOOLONG_DELAY_MIN = exports.TOOLONG_DELAY = exports.RESET_COOL_DOWN = exports.RESET_TIMES_THREDHOLD = exports.TuningGridData = exports.gridSpriteMap = exports.gridMainTypeMap = exports.gridValueMap = exports.ANIM_IN_TIME = exports.MAX_LINE = exports.MAX_ROW = void 0;
@@ -14,10 +13,8 @@ exports.gridMainTypeMap = new Map([[IAction_1.ETuningStandGridType.Start1, 1], [
 exports.gridSpriteMap = new Map([[IAction_1.ETuningStandGridType.Number1, ["SP_DigitalMazeNum01Nml", "SP_DigitalMazeNum01Red", "SP_DigitalMazeNum01Blue"]], [IAction_1.ETuningStandGridType.Number2, ["SP_DigitalMazeNum02Nml", "SP_DigitalMazeNum02Red", "SP_DigitalMazeNum02Blue"]], [IAction_1.ETuningStandGridType.Number3, ["SP_DigitalMazeNum03Nml", "SP_DigitalMazeNum03Red", "SP_DigitalMazeNum03Blue"]], [IAction_1.ETuningStandGridType.Number4, ["SP_DigitalMazeNum04Nml", "SP_DigitalMazeNum04Red", "SP_DigitalMazeNum04Blue"]], [IAction_1.ETuningStandGridType.End1, ["SP_DigitalMazeNum05Nml", "SP_DigitalMazeNum05Red", "SP_DigitalMazeNum05Blue"]], [IAction_1.ETuningStandGridType.End2, ["SP_DigitalMazeNum05Nml", "SP_DigitalMazeNum05Red", "SP_DigitalMazeNum05Blue"]]]);
 class TuningGridData
 {
-
     constructor()
     {
-
         this.zbu = 0;
         this.IsStatic = !0;
         this.GridLoc = [-1, -1];
@@ -25,34 +22,28 @@ class TuningGridData
         this.GridMainType = 0;
         this.GridValue = 0;
         this.StaticState = {
-
             State: 0
         };
         this.DynamicState = {
-
             State: 0
         }
     }
     set Index(t)
     {
-
         this.zbu = t;
         this.GridLoc[0] = Math.floor(this.Index / exports.MAX_LINE);
         this.GridLoc[1] = this.Index % exports.MAX_LINE
     }
     get Index()
     {
-
         return this.zbu
     }
     GetCurGridState()
     {
-
         return this.IsStatic ? this.StaticState : this.DynamicState
     }
     GetCenterDistance()
     {
-
         return Math.abs(this.GridLoc[0] - Math.floor(exports.MAX_ROW / 2)) + Math.abs(this.GridLoc[1] - Math.floor(exports.MAX_LINE / 2))
     }
 }

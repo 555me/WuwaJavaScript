@@ -1,18 +1,16 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, r)
 {
-
     var o;
     i = arguments.length;
     s = i < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, n) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, n, r);
     else
-        for (var l = e.length - 1; 0 <= l; l--)(o = e[l]) && (s = (i < 3 ? o(s) : 3 < i ? o(t, n, s) : o(t, n)) || s);
+        for (var a = e.length - 1; 0 <= a; a--)(o = e[a]) && (s = (i < 3 ? o(s) : 3 < i ? o(t, n, s) : o(t, n)) || s);
     return 3 < i && s && Object.defineProperty(t, n, s), s
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FightCameraDisplayComponent = void 0;
@@ -25,41 +23,44 @@ ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 let FightCameraDisplayComponent = class FightCameraDisplayComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
+        this.xL0 = void 0;
         this.uPr = void 0;
         this.nye = () =>
         {
-
-            ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel ? ControllerHolder_1.ControllerHolder.CameraController.ReturnLockOnCameraMode(0) : (this.uPr = ControllerHolder_1.ControllerHolder.CameraController.SpawnCameraActor(); 0 === ControllerHolder_1.ControllerHolder.CameraController.Model.CameraMode && ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.uPr, "FightCamera.OnWorldDone"))
+            ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel ? ControllerHolder_1.ControllerHolder.CameraController.ReturnLockOnCameraMode(0, 0, 0, () =>
+            {}; this.BL0.CameraName) : (this.uPr = ControllerHolder_1.ControllerHolder.CameraController.SpawnCameraActor(); 0 === this.BL0.CameraMode && ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.uPr, "FightCamera.OnWorldDone", 0, 0, 0, !1, !1; this.BL0.CameraName))
         };
         this.uMe = () =>
         {
-
-            ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel ? ControllerHolder_1.ControllerHolder.CameraController.ReturnLockOnCameraMode(0) : this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClearWorld"; this.uPr); this.uPr = void 0)
+            ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel ? ControllerHolder_1.ControllerHolder.CameraController.ReturnLockOnCameraMode(0, 0, 0, () =>
+            {}; this.BL0.CameraName) : this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClearWorld"; this.uPr); this.uPr = void 0)
         }
+    }
+    get BL0()
+    {
+        return this.xL0
     }
     get CameraActor()
     {
-
         return this.uPr
+    }
+    OnCreate(e)
+    {
+        return this.xL0 = e, !0
     }
     OnInit()
     {
-
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.uMe), !0
     }
     OnClear()
     {
-
-        return this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClear"; this.uPr); this.uPr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !0
+        return this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClear"; this.uPr); this.uPr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !(this.xL0 = void 0)
     }
     OnChangeTimeDilation(e)
     {
-
         this.uPr?.IsValid() && (this.uPr.CustomTimeDilation = e)
     }
 };

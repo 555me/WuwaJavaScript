@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleMapSummaryFettersTabView = void 0;
@@ -21,10 +20,8 @@ RogueBattleMapFetterTabItem_1 = require("../Component/RogueBattleMapFetterTabIte
 RogueBattleMapRoleListGrid_1 = require("../Component/RogueBattleMapRoleListGrid");
 class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ny1 = void 0;
         this.SE1 = void 0;
@@ -33,27 +30,22 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
         this.ypt = [];
         this.C5e = () =>
         {
-
             return new RogueBattleMapFetterTabItem_1.RogueBattleMapFetterTabItem
         };
         this.ME1 = () =>
         {
-
             return new RogueBattleMapRoleListGrid_1.RogueBattleMapRoleLayoutGrid
         };
         this.EE1 = () =>
         {
-
             return new RogueBattleMapFetterItem_1.RogueBattleMapFetterInfoItem
         };
         this.wvu = () =>
         {
-
             return new MapRogueFetterStarLvItem_1.MapRogueFetterStarLvItem
         };
         this.IE1 = e =>
         {
-
             this.UiViewSequence.HasSequenceNameInPlaying("Start") || (this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.UiViewSequence.ReplaySequence("Switch") : this.UiViewSequence.PlaySequence("Switch"));
             this.TE1(e);
             this.Ake(e);
@@ -61,21 +53,17 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.wx1 = () =>
         {
-
             if (ModelManager_1.ModelManager.RogueBattleModel.IsMapSummaryBondJumping)
             {
-
                 ModelManager_1.ModelManager.RogueBattleModel.IsMapSummaryBondJumping = !1;
                 let t = 0;
                 i = 0;
                 for (const r of this.ypt)
                 {
-
                     i++;
                     for (let e = 0; e < r.Config.length; e++)
                         if (r.Config[e] === ModelManager_1.ModelManager.RogueBattleModel.CurrentMapSummaryBond)
                         {
-
                             t = e / (r.Config.length + i);
                             break
                         } if (0 !== t) break
@@ -83,7 +71,6 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
                 const e = this.GetScrollViewWithScrollbar(0);
                 this.Ny1?.BindLateUpdate(() =>
                 {
-
                     e?.SetScrollProgress(t);
                     this.Ny1?.UnBindLateUpdate()
                 })
@@ -92,22 +79,18 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIText], [14, UE.UIText], [7, UE.UIText], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIVerticalLayout], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [15, UE.UIHorizontalLayout], [16, UE.UIItem]]
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryBondUpdate; this.IE1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryFettersSubTabUpdate; this.wx1)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryBondUpdate; this.IE1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryFettersSubTabUpdate; this.wx1)
     }
     OnStart()
     {
-
         this.Ny1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.C5e);
         this.SE1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.ME1);
         this.l01 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(10); this.EE1);
@@ -117,31 +100,26 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnBeforeShow()
     {
-
         this.bE1()
     }
     OnAfterShow()
     {
-
         this.UiViewSequence.PlaySequence("Start")
     }
     OnBeforeDestroy()
     {
-
         this.Ny1 = void 0;
         this.SE1 = void 0;
         this.l01 = void 0
     }
     bE1()
     {
-
         var e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetAllRogueResBond();
         t = ConfigManager_1.ConfigManager.RogueBattleConfig.GetAllRogueResBondType();
         i = new Map;
         for (const s of t) i.set(s.Id, []);
         for (const h of e)
         {
-
             var r = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(h.Id);
             a = r.Rarity;
             i.get(a)?.push(r.Id), i.get(a) || Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "常驻肉鸽缺少羁绊类型", ["bondId", r.Id], ["type", a])
@@ -149,16 +127,13 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
         var o = new Array;
         for (const g of t)
         {
-
             var n = i.get(g.Id);
             n && 0 !== n.length && ((n = [...i.get(g.Id)]).sort((e, t) =>
             {
-
                 e = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(e);
                 t = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(t);
                 return e.F6n === t.F6n ? e.Whc === t.Whc ? e.v9n - t.v9n : t.Whc - e.Whc : t.F6n - e.F6n
             }); 0 === ModelManager_1.ModelManager.RogueBattleModel.CurrentMapSummaryBond && 0 < n.length && (ModelManager_1.ModelManager.RogueBattleModel.CurrentMapSummaryBond = n[0]); n = {
-
                 IsSelected: i.get(g.Id).includes(ModelManager_1.ModelManager.RogueBattleModel.CurrentMapSummaryBond),
                 Config: n
             }, o.push(n))
@@ -166,13 +141,11 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
         this.ypt = o;
         this.Ny1.RefreshByData(o, () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResMapSummaryBondUpdate, ModelManager_1.ModelManager.RogueBattleModel.CurrentMapSummaryBond)
         })
     }
     TE1(e)
     {
-
         var t = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(e);
         i = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(e);
         t = ConfigManager_1.ConfigManager.RogueBattleConfig.GetBondLvConfigByLv(t.F6n);
@@ -180,13 +153,11 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
     }
     Ake(e)
     {
-
         e = ModelManager_1.ModelManager.RogueBattleModel.GetRoleListByBond(e);
         this.SE1?.RefreshByData(e)
     }
     Wjt(e)
     {
-
         var t = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(e);
         i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e);
         r = new Array;
@@ -194,14 +165,11 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
         i = Array.from(i.StarMap.entries()).sort((e, t) => e[0] - t[0]);
         if (0 < i.length)
         {
-
             var o, n;
             s = i.at(-1)[0];
             for ([o, n] of i)
             {
-
                 var h = {
-
                     StageLv: o,
                     StageStarLv: n,
                     CurrentLv: t.F6n,
@@ -209,7 +177,6 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
                 };
                 h = (a.push(h),
                 {
-
                     ConfigId: e,
                     Level: o,
                     IsReached: o <= t.F6n
@@ -226,7 +193,6 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         var t;
         if (e && !(e.length < 3)) return t = Number(e[1]), (this.l01?.GetLayoutItemByIndex(t - 1))?.GetGuideUiItemAndUiItemForShowEx(e)
     }

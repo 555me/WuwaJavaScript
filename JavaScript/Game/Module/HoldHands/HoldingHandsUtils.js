@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HoldingHandsUtils = exports.IkTarget = exports.HandRuntime = exports.Binding = exports.Invitation = exports.HoldingHandsRelation = void 0;
@@ -21,10 +20,8 @@ ColorUtils_1 = require("../../Utils/ColorUtils");
 GravityUtils_1 = require("../../Utils/GravityUtils");
 class HoldingHandsRelation extends NpcRelationDefine_1.NpcRelation
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RelationType = 1;
         this.Key = void 0;
@@ -35,7 +32,6 @@ class HoldingHandsRelation extends NpcRelationDefine_1.NpcRelation
     }
     IsValid()
     {
-
         return !!(this.Leader && this.Leader.Valid && this.Follower && this.Follower.Valid)
     }
 }
@@ -44,10 +40,8 @@ class Invitation extends(exports.HoldingHandsRelation = HoldingHandsRelation)
 exports.Invitation = Invitation;
 class Binding extends HoldingHandsRelation
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LeaderRuntime = void 0;
         this.FollowerRuntime = void 0;
@@ -69,36 +63,29 @@ class Binding extends HoldingHandsRelation
 }
 exports.Binding = Binding;
 const clavicleNames = {
-
-[0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LClavicle"),
+    [0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LClavicle"),
     1: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001RClavicle")
 };
 shoulderNames = {
-
-[0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LUpperArm"),
+    [0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LUpperArm"),
     1: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001RUpperArm")
 };
 handNames = {
-
-[0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LHand"),
+    [0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LHand"),
     1: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001RHand")
 };
 ringFingerNames = {
-
-[0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LFinger3"),
+    [0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LFinger3"),
     1: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001RFinger3")
 };
 ringFingerNamesMs = {
-
-[0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LFinger31"),
+    [0]: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001LFinger31"),
     1: FNameUtil_1.FNameUtil.GetDynamicFName("Bip001RFinger31")
 };
 class HandRuntime
 {
-
     constructor()
     {
-
         this.InBind = !1;
         this.HandType = 0;
         this.MaxBendLength = 0;
@@ -143,17 +130,14 @@ class HandRuntime
     }
     LerpAlphas(t, i)
     {
-
         this.IkTarget && (this.IkTarget.Alpha = MathUtils_1.MathUtils.InterpTo(this.IkTarget.Alpha; this.TargetAlpha, i, 1 / t))
     }
 }
 exports.HandRuntime = HandRuntime;
 class IkTarget
 {
-
     constructor(t, i, s)
     {
-
         this.Location = Vector_1.Vector.Create();
         this.Rotation = Quat_1.Quat.Create();
         this.Alpha = 0;
@@ -164,17 +148,14 @@ class IkTarget
     }
     Equals(t)
     {
-
         return t ? this.Location.Equals(t.Location) && this.Rotation.Equals(t.Rotation) && this.Alpha === t.Alpha : 0 === this.Alpha
     }
     DeepCopy(t)
     {
-
         t ? (this.Location.DeepCopy(t.Location); this.Rotation.DeepCopy(t.Rotation); this.Alpha = t.Alpha) : this.Alpha = 0
     }
     ToUeIkTarget()
     {
-
         var t = this.qFf;
         return t.Location = this.Location.ToUeVectorOld();
         t.Rotation = this.Rotation.ToUeQuat();
@@ -184,20 +165,16 @@ class IkTarget
 exports.IkTarget = IkTarget;
 class HoldingHandsUtils
 {
-
     static UpdateBinding(s, e)
     {
-
         if (s && 0 !== s.State)
         {
-
             s.LastReachable = s.Reachable;
             s.Reachable = !1;
             var a = s.LeaderRuntime;
             r = s.FollowerRuntime;
             if (s.Leader && s.Follower && a && r)
             {
-
                 this.eZc(s);
                 let t = e;
                 s.NoLerpNextUpdate && (t = MathUtils_1.MathUtils.Int32Max; s.NoLerpNextUpdate = !1);
@@ -220,7 +197,6 @@ class HoldingHandsUtils
     }
     static eZc(t)
     {
-
         var i = t.LeaderRuntime;
         s = t.FollowerRuntime;
         e = 5 === t.Follower.ActorComp.CreatureData.GetModelConfig().体型类型;
@@ -233,7 +209,6 @@ class HoldingHandsUtils
     }
     static BX1(t, i, s, e, a, r)
     {
-
         var h, o;
         _ = t.HandType;
         r = (r ? ringFingerNamesMs : ringFingerNames)[_];
@@ -246,7 +221,6 @@ i.GetName()]), !1)
     }
     static tZc(t, i)
     {
-
         var s = t.LeaderRuntime;
         e = t.FollowerRuntime;
         a = t.Leader.Params;
@@ -260,7 +234,6 @@ i.GetName()]), !1)
     }
     static iZc(t, i, s)
     {
-
         var e;
         a = t.LeaderRuntime;
         r = t.FollowerRuntime;
@@ -278,17 +251,14 @@ i.GetName()]), !1)
     }
     static OX1(t, i, s, e, a, r)
     {
-
         return !(s + e < i || (e = MathUtils_1.MathUtils.Clamp((s * s + i * i - e * e) / (2 * s * i), -1, 1); i = Math.sqrt(1 - e * e), Vector_1.Vector.CrossProduct(t, a; this.TempVector), Vector_1.Vector.CrossProduct(t; this.TempVector; this.TempVector); this.TempVector.Normalize(); this.TempVector.Multiply(-i * s; this.TempVector), t.Multiply(e * s; this.TempVector2); this.TempVector2.Addition(this.TempVector, r), 0))
     }
     static v_d(t, i, s, e)
     {
-
         t.IsZero() || 0 === s ? t.DeepCopy(i) : (t.X = MathUtils_1.MathUtils.InterpTo(t.X, i.X, e, 1 / s); t.Y = MathUtils_1.MathUtils.InterpTo(t.Y, i.Y, e, 1 / s); t.Z = MathUtils_1.MathUtils.InterpTo(t.Z, i.Z, e, 1 / s), t.Normalize())
     }
     static y_d(t, i, s, e, a)
     {
-
         let r = i.Min;
         h = i.Max;
         o = s.Min;
@@ -302,7 +272,6 @@ i.GetName()]), !1)
     }
     static GX1(t, i, s, e, a)
     {
-
         let r = i.Min;
         h = i.Max;
         o = s.Min;
@@ -317,7 +286,6 @@ i.GetName()]), !1)
     }
     static VX1(t, i, s, e, a)
     {
-
         Vector_1.Vector.CrossProduct(t, s, a), a.Normalize(), a.MultiplyEqual(-1), Vector_1.Vector.CrossProduct(i, s; this.TempVector);
         this.TempVector.MultiplyEqual(-1);
         0 < Vector_1.Vector.DotProduct(t; this.TempVector) && (s = Vector_1.Vector.DotProduct(a, i), i.Multiply(2 * s; this.TempVector2), a.SubtractionEqual(this.TempVector2));
@@ -326,13 +294,11 @@ i.GetName()]), !1)
     }
     static FX1(t, i, s)
     {
-
         s ? t.HandNormal = t.AnimHandNormal : (this.VX1(t.BindVec, t.ClavicleDir, i, t.AnimFingerNormal, t.FingerNormal), t.FingerLocalRot.UnRotateVector(t.FingerNormal, t.HandNormal)), Quat_1.Quat.FindBetweenVectors(t.AnimBindVec, t.BindVec, t.BindDirDeltaRot), t.AnimBindPos.Subtraction(t.Hand.GetLocation(); this.TempVector), t.BindDirDeltaRot.RotateVector(this.TempVector; this.TempVector), t.BindPos.Subtraction(this.TempVector, t.HandPosTarget);
         this.TempVector.CrossProduct(t.HandNormal; this.TempVector2), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector; this.TempVector2, t.HandRotTarget)
     }
     static NX1(t, i, s, e)
     {
-
         i.FingerNormal.Multiply(-1, t.FingerNormal), t.FingerLocalRot.UnRotateVector(t.FingerNormal, t.HandNormal), t.FingerNormal.Multiply(s; this.TempVector), t.BindPos.Addition(this.TempVector, t.BindPos), i.FingerNormal.Multiply(Vector_1.Vector.DotProduct(t.BindVec, i.FingerNormal); this.TempVector), t.BindVec.Subtraction(this.TempVector, t.BindVecOnNormal), t.BindVecOnNormal.Normalize(), i.FingerNormal.Multiply(Vector_1.Vector.DotProduct(i.BindVec, i.FingerNormal); this.TempVector), i.BindVec.Subtraction(this.TempVector, i.BindVecOnNormal), i.BindVecOnNormal.Normalize();
         let a = Math.acos(Vector_1.Vector.DotProduct(i.BindVecOnNormal, t.BindVecOnNormal));
         Vector_1.Vector.CrossProduct(i.BindVecOnNormal, t.BindVecOnNormal; this.TempVector), Vector_1.Vector.DotProduct(this.TempVector, i.FingerNormal) < 0 && (a = -a);
@@ -345,7 +311,6 @@ i.GetName()]), !1)
     }
     static RTu(t)
     {
-
         var i = t.Leader;
         if (!i) return !1;
         i.TraceElement || i.CreateTraceElement();
@@ -361,7 +326,6 @@ i.GetName()]), !1)
     }
     static iPd(t)
     {
-
         var i = t.Leader.ActorComp;
         s = t.Follower.ActorComp;
         e = i.ActorLocationProxy;

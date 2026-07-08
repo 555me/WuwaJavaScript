@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var i;
     r = arguments.length;
     s = r < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterAbilityComponent = void 0;
@@ -20,10 +18,8 @@ const RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterCompo
 BaseAbilityComponent_1 = require("./BaseAbilityComponent");
 let CharacterAbilityComponent = class CharacterAbilityComponent extends BaseAbilityComponent_1.BaseAbilityComponent
 {
-
     GetAbilitySystemComponent()
     {
-
         var e = this.Entity.GetComponent(3);
         if (e) return e.Actor.TryAddTsAbilitySystemComponent(), e.Actor.AbilitySystemComponent
     }

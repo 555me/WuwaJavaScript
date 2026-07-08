@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,10 +10,8 @@ GlobalData_1 = require("../../../../../GlobalData");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 class TsDecoratorTimeSpanCheck extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CheckType = 0;
         this.StartTime = new UE.Timecode;
@@ -26,7 +23,6 @@ class TsDecoratorTimeSpanCheck extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsCheckType = 0;
         this.TsStartTime = new UE.Timecode;
@@ -34,12 +30,10 @@ class TsDecoratorTimeSpanCheck extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckType = this.CheckType; this.TsStartTime = this.StartTime; this.TsEndTime = this.EndTime)
     }
     PerformConditionCheckAI(e, t)
     {
-
         if (!e.AiController) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1;
         this.InitTsVariables();
@@ -48,7 +42,6 @@ e.GetClass().GetName()]), !1;
         o = ControllerHolder_1.ControllerHolder.TimeOfDayController.CheckInMinuteSpan(e, r);
         switch (this.TsCheckType)
         {
-
             case 0:
                 return o;
             case 1:

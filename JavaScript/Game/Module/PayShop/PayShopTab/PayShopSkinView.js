@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PayShopSkinView = void 0;
@@ -19,10 +18,8 @@ PayShopDefine_1 = require("../PayShopDefine");
 PayShopSwitchItem_1 = require("./TabItem/PayShopSwitchItem");
 class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TabGroup = void 0;
         this.TabViewComponent = void 0;
@@ -34,12 +31,10 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase
         this.x4e = !0;
         this.fqe = (e, i) =>
         {
-
             return new PayShopSwitchItem_1.PayShopSwitchItem
         };
         this.pqe = e =>
         {
-
             this.CurrentSelectTabId = this.TabList[e];
             var i = this.CurrentSelectTabId;
             t = PayShopDefine_1.skinTabView[i];
@@ -47,11 +42,10 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase
             t = (this.TabViewComponent.ToggleCallBack(i, t, e; this._3i), new LogReportDefine_1.OnClickPayShopTabLogEvent);
             t.i_shop_id = this._3i;
             t.i_tab_id = i, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
-            this.NNp()
+            this.y9p()
         };
-        this.NNp = () =>
+        this.y9p = () =>
         {
-
             var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(this._3i; this.CurrentSelectTabId)?.MoneyList ?? [];
             e = 0 < e.length ? e : ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this._3i);
             0 < e.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TryRefreshRootShopMoney, e)
@@ -59,12 +53,10 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [3, UE.UIItem], [2, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem]]
     }
     OnStart()
     {
-
         this.TabGroup = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2).GetRootComponent(); this.fqe; this.pqe; this.GetItem(3));
         this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!1);
         this.GetItem(0).SetUIActive(!1);
@@ -74,31 +66,26 @@ this.GetViewName()])
     }
     OnBeforeShow()
     {
-
         this._3i = this.Params;
         this.GetText(5).SetUIActive(!1);
         this.QMg()
     }
     OnHideUiTabViewBase(e)
     {
-
         e && this.TabGroup.ResetSelectIndex();
         this.WMg = []
     }
     OnAfterShow()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "PayShop:TabView 界面AfterShow", ["ViewName";
 this.GetViewName()])
     }
     OnBeforeHide()
     {
-
         this.TabViewComponent.SetCurrentTabViewState(!1)
     }
     async CHe()
     {
-
         var e, i;
         t = this.TabList.length;
         t = (await this.TabGroup.RefreshTabItemByLengthAsync(t); this.TabGroup.GetTabItemMap());
@@ -106,23 +93,19 @@ this.GetViewName()])
     }
     OnBeforeDestroy()
     {
-
         this.TabGroup.Destroy();
         this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(); this.TabViewComponent = void 0)
     }
     RefreshView(e)
     {
-
         this.QMg()
     }
     OnTickUiTabViewBase(e)
     {
-
         if (this.eLg)
             if (!this.WMg || this.WMg.length <= 0) this.eLg = !1;
             else
             {
-
                 var i = [];
                 t = [];
                 for (const o of this.WMg)(o.NeedUpdate() || o.NeedDown()) && (o.IsDirect() ? i : t).push(o.GetGoodsId());
@@ -131,7 +114,6 @@ this.GetViewName()])
     }
     KMg()
     {
-
         var e = [];
         for (const i of ModelManager_1.ModelManager.PayShopModel.GetPayShopGoodsByTabType(6, 3)) i.IsShowInShop() && (i.InUpdateTime() || i.InUnPermanentSellTime() || i.WillSell()) && e.push(i);
         this.WMg = e;
@@ -139,19 +121,16 @@ this.GetViewName()])
     }
     QMg()
     {
-
         var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTableList(6);
         this.KMg();
         this.TabList = e.filter(e => 0 < ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(6, e).length);
         let i = 0;
         if (this.ExtraParams && this.x4e)
         {
-
             var t = this.ExtraParams;
             for (let e = 0; e < this.TabList.length; e++)
                 if (this.TabList[e] === t)
                 {
-
                     i = e;
                     break
                 } this.x4e = !1
@@ -159,7 +138,6 @@ this.GetViewName()])
         else i = this.TabGroup.TryGetSelectedIndex(i);
         this.CHe().finally(() =>
         {
-
             this.TabGroup.SelectToggleByIndex(i, !0);
             this.TabViewComponent.SetCurrentTabViewState(!0)
         })

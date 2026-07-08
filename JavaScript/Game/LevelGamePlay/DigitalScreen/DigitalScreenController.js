@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DigitalScreenController = void 0;
@@ -11,10 +10,8 @@ UiControllerBase_1 = require("../../Ui/Base/UiControllerBase");
 UiManager_1 = require("../../Ui/UiManager");
 class DigitalScreenController extends UiControllerBase_1.UiControllerBase
 {
-
     static async OpenDigitalScreenById(e, r; a = !1)
     {
-
         var i = ModelManager_1.ModelManager.DigitalScreenModel.GetDataConfig(e);
         if (!ModelManager_1.ModelManager.DigitalScreenModel.InitDigitalScreen(e)) return !1;
         let o = "DigitalScreenA";
@@ -22,11 +19,9 @@ class DigitalScreenController extends UiControllerBase_1.UiControllerBase
         let t = void 0;
         if (a)
         {
-
             const n = new CustomPromise_1.CustomPromise;
             UiManager_1.UiManager.OpenViewByPlot(o, r, (e, r) =>
             {
-
                 t = r;
                 n.SetResult()
             }), await n.Promise

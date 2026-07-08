@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayCueTraceRay = void 0;
@@ -22,10 +21,8 @@ DEFAULT_TRACE_RADIUS = 10;
 PROFILE_GAMEPLAY_CUE_TRACE_RAY = "ProfileGameplayCueTraceRay";
 class GameplayCueTraceRay extends GameplayCueEffect_1.GameplayCueEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mWi = void 0;
         this.XKl = 0;
@@ -49,25 +46,20 @@ class GameplayCueTraceRay extends GameplayCueEffect_1.GameplayCueEffect
         this.vq = !0;
         this.u$l = (t, e, i, s) =>
         {
-
             if (this.IsActive && this.vq && !(i < this.l$l || i === this.l$l && s < this._$l))
             {
-
                 this.l$l = i;
                 this._$l = s;
                 var h = e.HitResult?.GetHitCount();
                 if (h)
                 {
-
                     for (let t = this.s$l.length = 0; t < h; t++) this.s$l.push(
                     {
-
                         Distance: e.HitResult.DistanceArray.Get(t),
                         Index: t
                     });
                     if (0 < this.s$l.length)
                     {
-
                         this.s$l.sort((t, e) => t.Distance - e.Distance);
                         0 === this.a$l ? this.h$l.X = this.s$l[0].Distance / this.YKl : 1 === this.a$l ? this.h$l.Y = this.s$l[0].Distance / this.YKl : this.h$l.Z = this.s$l[0].Distance / this.YKl;
                         this.ege?.D_SetActorScale3D(this.h$l.ToUeVector());
@@ -84,14 +76,12 @@ class GameplayCueTraceRay extends GameplayCueEffect_1.GameplayCueEffect
     }
     OnInit()
     {
-
         super.OnInit();
         this.d$l();
         this.s$l = []
     }
     OnCreate()
     {
-
         var t;
         super.OnCreate();
         this.TargetSocket && (this.o$l = "None" !== this.TargetSocket.toString());
@@ -99,7 +89,6 @@ class GameplayCueTraceRay extends GameplayCueEffect_1.GameplayCueEffect
     }
     OnDestroy()
     {
-
         super.OnDestroy();
         this.mWi?.Dispose();
         this.mWi = void 0;
@@ -110,27 +99,23 @@ class GameplayCueTraceRay extends GameplayCueEffect_1.GameplayCueEffect
     }
     OnEnable()
     {
-
         super.OnEnable();
         this.vq = !0;
         this.r$l?.SetVisible(!0)
     }
     OnDisable()
     {
-
         super.OnDisable();
         this.vq = !1;
         this.r$l?.SetVisible(!1)
     }
     OnTick(t)
     {
-
         super.OnTick(t);
         this.vq && this.m$l()
     }
     d$l()
     {
-
         var e = this.CueConfig.Parameters;
         i = (0 < e.length && (this.XKl = Math.min(Number(e[0]), 1)), []);
         if (1 < e.length)
@@ -151,10 +136,8 @@ this.CueConfig.Parameters])
     }
     m$l()
     {
-
         if (this.mWi)
         {
-
             var i = this.ActorInternal;
             s = this.JKl;
             h = this.ZKl;

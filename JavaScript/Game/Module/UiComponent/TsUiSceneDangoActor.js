@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,23 +9,19 @@ ModelManager_1 = require("../../Manager/ModelManager");
 UiModelSystem_1 = require("../UiModel/UiModel/UiModelSystem");
 class TsUiSceneDangoActor extends UE.Actor
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Model = void 0;
         this.ActorIndex = 0
     }
     Constructor()
     {
-
         this.Model = void 0;
         this.ActorIndex = 0
     }
     Init(t, e)
     {
-
         this.ActorIndex = t;
         this.SetTickableWhenPaused(!0);
         this.SetActorTickEnabled(!0);
@@ -38,27 +33,22 @@ class TsUiSceneDangoActor extends UE.Actor
     }
     ReceiveTick(t)
     {
-
         this.Model?.Tick(t)
     }
     GetActorIndex()
     {
-
         return this.ActorIndex
     }
     SetState(t; e = 0; s = 0)
     {
-
         this.GetStateMachine()?.SetState(t, e, s)
     }
     GetStateMachine()
     {
-
-        return this.Model?.CheckGetComponent(30)
+        return this.Model?.CheckGetComponent(31)
     }
     Destroy()
     {
-
         this.Model?.End();
         this.Model?.Clear();
         this.Model = void 0;

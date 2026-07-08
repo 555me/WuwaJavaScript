@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaBuffEffectData = void 0;
@@ -11,47 +10,38 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 class PhantomArenaBuffEffectData
 {
-
     constructor()
     {
-
         this.B31 = [];
         this.CardSkillTriggerInfo = void 0;
         this.RoleSkillTriggerInfo = void 0
     }
     k31(t, e)
     {
-
         t = this.NewBuffEffectData(t, e);
         this.QPg(t)
     }
     QPg(t)
     {
-
         this.B31.push(t);
         this.KPg(t)
     }
     KPg(t)
     {
-
         t.Effect?.Xof && (t = t.Effect.Xof).nys === Protocol_1.Aki.Protocol.pBm.Proto_GamerFighterPlayer && ModelManager_1.ModelManager.PhantomArenaBattleModel.AddWaitReconstructCardIdList(t.$g1)
     }
     PushBuffEffectDataBySkillList(t, e)
     {
-
         for (const f of t) this.k31(f, e);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaTriggerSkillEffect)
     }
     PushBuffEffectDataBySkill(t)
     {
-
         this.k31(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaTriggerSkillEffect)
     }
     wBm(t, e)
     {
-
         t = {
-
             SourceFightId: t.sC1,
             SkillId: t._C1,
             SelectFightIdList: t.hC1,
@@ -62,15 +52,12 @@ class PhantomArenaBuffEffectData
     }
     PushBuffEffectDataByEffectList(t, e)
     {
-
         for (const f of t) this.wBm(f, e);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaTriggerSkillEffect)
     }
     PushBuffEffectDataByNpc(t, e, f, i)
     {
-
         t = {
-
             SourceFightId: t,
             SkillId: e.r5n,
             SelectFightIdList: e.hC1,
@@ -81,14 +68,11 @@ class PhantomArenaBuffEffectData
     }
     PopBuffEffectData()
     {
-
         return this.B31.shift()
     }
     SetCardSkillTriggerInfo(t, e, f, i, s, a, r)
     {
-
         this.CardSkillTriggerInfo = {
-
             InteractType: t,
             SelectFightIdList: e,
             SelectNum: f,
@@ -102,9 +86,7 @@ class PhantomArenaBuffEffectData
     }
     SetRoleSkillTriggerInfo(t, e, f, i)
     {
-
         this.RoleSkillTriggerInfo = {
-
             InteractType: t,
             SelectFightIdList: e,
             SelectNum: f,
@@ -117,9 +99,7 @@ class PhantomArenaBuffEffectData
     }
     NewBuffEffectData(t, e)
     {
-
         return {
-
             SourceFightId: t.sC1,
             SkillId: t.r5n,
             SelectFightIdList: t.hC1,

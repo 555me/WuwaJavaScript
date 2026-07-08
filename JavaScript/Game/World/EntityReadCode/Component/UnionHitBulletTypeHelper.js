@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionHitBulletTypeHelper = void 0;
@@ -13,13 +12,10 @@ FbHitBulletTypeOnlyDropAttack_1 = require("./FbHitBulletTypeOnlyDropAttack");
 FbHitBulletTypePlayerAttack_1 = require("./FbHitBulletTypePlayerAttack");
 class UnionHitBulletTypeHelper
 {
-
     static GetUnionHitBulletTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionHitBulletType.HitBulletTypeAllCharacterAttack:
                 return new fb_component_1.HitBulletTypeAllCharacterAttack;
             case fb_component_1.UnionHitBulletType.HitBulletTypeCrystalAttack:
@@ -36,10 +32,8 @@ class UnionHitBulletTypeHelper
     }
     static ReadUnionHitBulletType(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionHitBulletType.HitBulletTypeAllCharacterAttack:
                 return FbHitBulletTypeAllCharacterAttack_1.FbHitBulletTypeAllCharacterAttack.Create(t);
             case fb_component_1.UnionHitBulletType.HitBulletTypeCrystalAttack:

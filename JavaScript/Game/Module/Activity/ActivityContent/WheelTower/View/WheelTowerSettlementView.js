@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerSettlementView = void 0;
@@ -29,10 +28,8 @@ WheelTowerModeTitleItem_1 = require("../Component/WheelTowerModeTitleItem");
 WheelTowerDefine_1 = require("../WheelTowerDefine");
 class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.dzg = void 0;
@@ -54,34 +51,28 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.uyi = () => new WheelTowerSettlementRoleItem_1.WheelTowerSettlementRoleItem;
         this.zMC = () =>
         {
-
             this.XMC.PlayTween(0; this.Pe.TotalScore, WheelTowerDefine_1.WHEEL_TOWER_RESULT_SCORE_TWEEN_DURATION)
         };
         this.Ezg = () =>
         {
-
             var e = this.Pe?.CenterButtonData;
             e && this.sQl(e)
         };
         this.plo = () =>
         {
-
             var e = this.Pe?.LeftButtonData;
             e && this.sQl(e)
         };
         this.Izg = () =>
         {
-
             var e = this.Pe?.RightButtonData;
             e && this.sQl(e)
         };
         this.sQl = e =>
         {
-
             var t;
             e?.ConfirmBoxId ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e.ConfirmBoxId)).FunctionMap.set(2, () =>
             {
-
                 e.OnClick();
                 this.CloseMe()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : (e?.OnClick(); this.CloseMe())
@@ -89,21 +80,18 @@ class WheelTowerSettlementView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem]]
     }
     OnBeforeCreate()
     {
-
         this.FQc = new UiBehaviorGachaSequence_1.UiBehaviorGachaSequence;
         this.AddUiBehavior(this.FQc)
     }
     async OnBeforeStartAsync()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("WheelTower", 58, "WheelTowerSettlement Stop Current Skill");
         for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e.Entity?.GetComponent(44)?.StopAllSkills("WheelTowerSettlementStop");
-        CameraController_1.CameraController.SequenceCamera.PlayerComponent.GetIsInCinematic() && CameraController_1.CameraController.SequenceCamera.PlayerComponent.StopSequence();
+        CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.GetIsInCinematic() && CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.StopSequence();
         this.Pe = this.OpenParam;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.dzg = new WheelTowerModeTitleItem_1.WheelTowerModeSettlementTitleItem;
@@ -130,38 +118,31 @@ this.Mzg.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
     }
     OnHandleLoadScene()
     {
-
         this.BfC()
     }
     OnBeforeShow()
     {
-
         this.kfC();
         this.UiViewSequence.PlaySequence("Start01")
     }
     OnBeforeDestroy()
     {
-
         this.XMC?.Destroy()
     }
     kfC()
     {
-
         this.M_c || (this.Qma || this.BfC(); this.Qma && (this.M_c = !0; this.FQc.PlayRoleSequence(this.avc)))
     }
     BfC()
     {
-
         this.Qma || (this.Qma = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("SceneCamera1"), 0); this.Qma && this.FQc.BindSceneSequenceCamera(this.Qma));
         this.Hha || (this.Hha = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("UpdateInteractBP"), 0); this.Hha && (this.Hha.SetTickableWhenPaused(!0); this.FQc.BindUpdateInteractBp(this.Hha)))
     }
     JMC()
     {
-
         this.XMC = new LguiIntTween_1.LguiIntTween;
         this.XMC.UpdateTween = e =>
         {
-
             var t = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(e);
             t !== this.YMC && (this.YMC = t; this.UiViewSequence.PlaySequence("LevelUp"); this.pzg?.RefreshScoreLevel(t));
             this.pzg?.RefreshTotalScore(e)
@@ -170,12 +151,10 @@ this.Mzg.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
     }
     IvC(e)
     {
-
         let t = 1;
         i = 0;
         for (const o of e)
         {
-
             o.BossInfo.Round > t && (t = o.BossInfo.Round);
             var s = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(o.BossInfo.WaveConfigId);
             i = s.Wave
@@ -184,7 +163,6 @@ this.Mzg.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
     }
     Tzg()
     {
-
         var e = this.Pe,
             [t, i] = this.IvC(e.BossInfoList);
         i = i % e.MaxBossWaveNum;

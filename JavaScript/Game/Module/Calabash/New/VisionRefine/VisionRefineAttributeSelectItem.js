@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AttributeSelectItem = void 0;
@@ -13,15 +12,12 @@ AttributeModel_1 = require("../../../Attribute/AttributeModel");
 CommonComponentDefine_1 = require("../../../Common/CommonComponentDefine");
 class AttributeSelectItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem]]
     }
     c4e(e)
     {
-
         this.GetItem(3).SetUIActive(!1);
         this.GetItem(4).SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e.PropIndexId);
@@ -33,7 +29,6 @@ class AttributeSelectItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshUi(e)
     {
-
         e ? this.c4e(e) : (this.GetItem(3).SetUIActive(!0); this.GetItem(4).SetUIActive(!1))
     }
 }

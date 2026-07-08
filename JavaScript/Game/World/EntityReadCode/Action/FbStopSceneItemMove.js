@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbStopSceneItemMove = void 0;
 class FbStopSceneItemMove
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.V1h = !1;
         this.j1h = void 0;
@@ -19,15 +16,12 @@ class FbStopSceneItemMove
     }
     static Create(t)
     {
-
         if (t) return new FbStopSceneItemMove(t)
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var e = this.FbDataInternal.entityIdsLength();
@@ -39,7 +33,6 @@ class FbStopSceneItemMove
     }
     get StopType()
     {
-
         return this.ZEh || (this.ZEh = !0; this.eIh = this.FbDataInternal.stopType());
         this.eIh
     }

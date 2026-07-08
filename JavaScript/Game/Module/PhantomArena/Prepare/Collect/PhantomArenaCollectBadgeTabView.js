@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaCollectBadgeTabView = void 0;
@@ -23,10 +22,8 @@ CollectRewardItem_1 = require("./CollectRewardItem");
 CollectRewardPopup_1 = require("./CollectRewardPopup");
 class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityId = 0;
         this.gtu = 0;
@@ -37,26 +34,22 @@ class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
         this.Ctu = void 0;
         this.rOe = () =>
         {
-
             var e = new CollectRewardItem_1.CollectRewardItem;
             return e.RewardType = 0;
             e.CallbackClickReward = this.hoc, e
         };
         this.ptu = () =>
         {
-
             var e = new CollectBadgeGroupItem_1.CollectBadgeGroupItem;
             return e.CallbackClickBadge = this.ntu;
             e.CallbackCanChange = this.stu, e
         };
         this.vtu = () =>
         {
-
             return new CollectBadgeSkillItem_1.CollectBadgeSkillItem
         };
         this.cfu = () =>
         {
-
             var e = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectBadgeGroupDataList(this.ActivityId)?.[0]?.BadgeIdList[0];
             t = this.Ctu.GetScrollItemByIndex(0);
             this.gtu = e, (this.Gpo = t).SetSelectByIndex(0);
@@ -64,9 +57,7 @@ class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.hoc = (e, t) =>
         {
-
             2 === ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardStateById(e) ? this.hOe() : (e = {
-
                 RewardLists: ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardPopupTupleData(e),
                 MountItem: t,
                 PosBias: new UE.Vector(0, 30, 0)
@@ -74,12 +65,10 @@ class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.Fnu = () =>
         {
-
             this.jqe()
         };
         this.ntu = (e, t) =>
         {
-
             this.Gpo && this.gtu !== e && this.Gpo.SetDeselect();
             this.gtu = e;
             this.Gpo = t;
@@ -90,55 +79,45 @@ class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UISprite], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIScrollViewWithScrollbarComponent], [5, UE.UIItem], [6, UE.UIText], [7, UE.UISprite], [8, UE.UIVerticalLayout], [9, UE.UIVerticalLayout], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.ActivityId = this.ExtraParams;
         this.S2t = new CollectRewardPopup_1.CollectRewardPopup, await this.S2t.CreateByResourceIdAsync("UiItem_SoundRemnantArenaRewardPopup"; this.RootItem)
     }
     OnStart()
     {
-
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.rOe);
         this.Ctu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4); this.ptu);
         this.jlo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8); this.vtu)
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaBadgeRewardUpdate; this.Fnu)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaBadgeRewardUpdate; this.Fnu)
     }
     OnBeforeShow()
     {
-
         this.ytu();
         this.jqe()
     }
     OnAfterShow()
     {
-
         this.UiViewSequence.PlaySequence("Start")
     }
     ytu()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectBadgeGroupDataList(this.ActivityId);
         this.Ctu.RefreshByData(e; this.cfu)
     }
     nOe()
     {
-
         if (!(this.gtu <= 0))
         {
-
             var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeGroupIdById(this.gtu);
             i = ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeSkillByGroupId(t);
             i = (this.jlo.RefreshByData(i), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(this.gtu));
@@ -155,7 +134,6 @@ class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
     }
     jqe()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardConfigList(this.ActivityId);
         e = (this.H3e.RefreshByData(e), ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeUnlockCount(this.ActivityId));
         e = (this.GetArtText(0).SetText(e.toString()), ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardProgress(this.ActivityId));
@@ -163,7 +141,6 @@ class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
     }
     hOe()
     {
-
         var e = [];
         for (const t of ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardConfigList(this.ActivityId)) 2 === ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardStateById(t) && e.push(t);
         e.length <= 0 || PhantomArenaController_1.PhantomArenaController.BadgeRewardRequest(e; this.ActivityId)

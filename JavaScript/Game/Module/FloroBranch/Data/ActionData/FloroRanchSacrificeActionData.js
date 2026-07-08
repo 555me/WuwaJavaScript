@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchSacrificeActionData = void 0;
@@ -11,10 +10,8 @@ FloroRanchActionBase_1 = require("./FloroRanchActionBase");
 FloroRanchGroupActionData_1 = require("./FloroRanchGroupActionData");
 class FloroRanchSacrificeActionData extends FloroRanchActionBase_1.FloroRanchActionDataBase
 {
-
     constructor(t)
     {
-
         super(t);
         this.OVu = void 0;
         this.fPu = void 0;
@@ -22,14 +19,12 @@ class FloroRanchSacrificeActionData extends FloroRanchActionBase_1.FloroRanchAct
     }
     async OnExecute()
     {
-
         var t;
         await this.WaitIfPause();
         this.IsExit() || (t = this.CasterEntity.GetUiItemComponent(), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogSacrificeActionInfo(this.CasterEntity), await t.PlaySacrificeAnim(), await this.WaitIfPause(); this.IsExit()) || (ModelManager_1.ModelManager.FloroRanchGamePlayModel.RemoveOwnEntityData(this.CasterEntity); this.fPu = new FloroRanchGroupActionData_1.FloroRanchGroupActionData; this.fPu.InitActionData(this.OVu.RJ_); this.fPu.SetIgnoreCasterEntityAnim(this.CasterEntity.EntityId), await this.fPu.ExecuteAction())
     }
     OnExit()
     {
-
         this.fPu && this.fPu.Exit()
     }
 }

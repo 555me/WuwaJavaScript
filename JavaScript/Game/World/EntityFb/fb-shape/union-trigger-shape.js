@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTriggerShape = exports.unionToUnionTriggerShape = exports.UnionTriggerShape = void 0;
@@ -19,10 +18,8 @@ var UnionTriggerShape;
 
 function unionToUnionTriggerShape(e, r)
 {
-
     switch (UnionTriggerShape[e])
     {
-
         case "NONE":
             return;
         case "ActorCollisionTriggerShape":
@@ -52,10 +49,8 @@ function unionToUnionTriggerShape(e, r)
 
 function unionListToUnionTriggerShape(e, r, i)
 {
-
     switch (UnionTriggerShape[e])
     {
-
         case "NONE":
             return;
         case "ActorCollisionTriggerShape":
@@ -83,7 +78,6 @@ function unionListToUnionTriggerShape(e, r, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ActorCollisionTriggerShape = 1] = "ActorCollisionTriggerShape";
     e[e.ActorRefVolume = 2] = "ActorRefVolume";

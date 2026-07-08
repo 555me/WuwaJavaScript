@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionComparedAlertValue = exports.unionToUnionComparedAlertValue = exports.UnionComparedAlertValue = void 0;
@@ -12,10 +11,8 @@ var UnionComparedAlertValue;
 
 function unionToUnionComparedAlertValue(e, r)
 {
-
     switch (UnionComparedAlertValue[e])
     {
-
         case "NONE":
             return;
         case "CompareCustomAlertValue":
@@ -31,10 +28,8 @@ function unionToUnionComparedAlertValue(e, r)
 
 function unionListToUnionComparedAlertValue(e, r, a)
 {
-
     switch (UnionComparedAlertValue[e])
     {
-
         case "NONE":
             return;
         case "CompareCustomAlertValue":
@@ -48,7 +43,6 @@ function unionListToUnionComparedAlertValue(e, r, a)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CompareCustomAlertValue = 1] = "CompareCustomAlertValue";
     e[e.CompareMaxAlertValue = 2] = "CompareMaxAlertValue";

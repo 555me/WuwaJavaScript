@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryWeaponPanelItem = void 0;
@@ -15,10 +14,8 @@ HonamiStoryWeaponToggleItem_1 = require("./HonamiStoryWeaponToggleItem");
 BARSPRITE_MAP = new Map([[1, "SP_Offensive"], [2, "SP_Exploration"], [3, "SP_Survivability"]]);
 class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -28,7 +25,6 @@ class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase
         this.oam = [];
         this.ozd = () =>
         {
-
             var e = new HonamiStoryWeaponToggleItem_1.HonamiStoryWeaponToggleItem;
             return e.BindWeaponToggleClick(this.izd);
             this.oam.push(e), e
@@ -36,17 +32,14 @@ class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIItem], [2, UE.UIText], [3, UE.UISprite]]
     }
     OnStart()
     {
-
         this.rzd = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.ozd)
     }
     async RefreshAsync(e, t, i)
     {
-
         var a = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponDataListByType(e);
         o = [];
         n = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(BARSPRITE_MAP.get(e)) ?? "";
@@ -55,7 +48,6 @@ class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase
         a.sort((e, t) => e.WeaponId - t.WeaponId);
         for (const s of a)(!r || void 0 !== ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponEquipState(s.WeaponId)) && o.push(
         {
-
             WeaponId: s.WeaponId,
             UseWay: 1
         });
@@ -63,12 +55,10 @@ class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase
     }
     BindWeaponToggleClick(e)
     {
-
         this.izd = e
     }
     GetWeaponToggleList()
     {
-
         return this.oam
     }
     Clear()
@@ -79,7 +69,6 @@ class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase
     {}
     GetKey(e, t)
     {
-
         return this.GridIndex
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LineCrossEntranceView = void 0;
@@ -24,33 +23,27 @@ LineCrossClawItem_1 = require("./LineCrossClawItem");
 LineCrossDetailViewModel_1 = require("./LineCrossDetailViewModel");
 class LineCrossEntranceView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.kid = void 0;
         this.lqe = void 0;
         this.ScrollView = void 0;
         this.Bqe = () =>
         {
-
             return new LineCrossItem
         };
         this.AMo = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.kid = this.OpenParam;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetTitle(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LineCrossTitle") ?? "");
@@ -60,22 +53,18 @@ class LineCrossEntranceView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         this.Og()
     }
     Og()
     {
-
         this.bqe()
     }
     async bqe()
     {
-
         var i = ModelManager_1.ModelManager.LineCrossModel.GetShowGroupList(this.kid.Id);
         e = [];
         for (const o of i)
         {
-
             var t = new ItemData;
             t.GroupId = o;
             t.Data = this.kid, e.push(t)
@@ -86,12 +75,10 @@ class LineCrossEntranceView extends UiViewBase_1.UiViewBase
         for (let e = 0; e < r; e++)
             if (!ModelManager_1.ModelManager.LineCrossModel.GetGroupRewardState(this.kid.Id, i[e]))
             {
-
                 s = e;
                 break
             } this.ScrollView.BindLateUpdate(e =>
         {
-
             var i = this.ScrollView.GetItemByIndex(s);
             UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0);
             this.ScrollView.UnBindLateUpdate();
@@ -100,38 +87,31 @@ class LineCrossEntranceView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.kid.Id)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         return 0 !== e.length && "FirstLevel" === e[0] && (e = this.ScrollView?.GetItemByIndex(0)) ? [e, e] : void 0
     }
 }
 exports.LineCrossEntranceView = LineCrossEntranceView;
 class ItemData
 {
-
     constructor()
     {
-
         this.GroupId = 0;
         this.Data = void 0
     }
 }
 class LineCrossItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentData = void 0;
         this.Oid = void 0;
         this.YP = () =>
         {
-
             var e = this.CurrentData.Data.Id;
             i = this.CurrentData.GroupId;
             ModelManager_1.ModelManager.LineCrossModel.GetGroupUnlockState(e, i) ? ((e = new LineCrossDetailViewModel_1.LineCrossDetailViewModel).GroupId = i; e.LineCrossActivityData = this.CurrentData.Data; e.GridIndex = this.GridIndex, UiManager_1.UiManager.OpenView("LineCrossDetailView", e)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("LineCross_Challenge_LockTime")
@@ -139,25 +119,21 @@ class LineCrossItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UISprite], [8, UE.UISprite], [9, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.YP]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Oid = new LineCrossClawItem_1.LineCrossClawItem, await this.Oid.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     Refresh(e, i, t)
     {
-
         this.CurrentData = e;
         var r = ModelManager_1.ModelManager.LineCrossModel.GetGroupState(e.Data.Id, e.GroupId);
         s = ModelManager_1.ModelManager.LineCrossModel.GetIfHiddenGroup(e.Data.Id, e.GroupId);
         switch (r)
         {
-
             case 0:
                 this.Eid();
                 break;
@@ -179,31 +155,25 @@ this.YP]]
     }
     Gid(e, i)
     {
-
         this.Oid.Refresh(e, i)
     }
     BNe(e)
     {
-
         RedDotController_1.RedDotController.UnBindGivenUi("LineCrossGroupRedDot"; this.GetItem(9), e), RedDotController_1.RedDotController.BindRedDot("LineCrossGroupRedDot"; this.GetItem(9), void 0, e)
     }
     qid(e)
     {
-
         this.GetText(6).SetText((e + 1).toString())
     }
     v9i(e)
     {
-
         this.GetSprite(7).SetUIActive(e)
     }
     Qbe(e, i)
     {
-
         let t = "";
         switch (e)
         {
-
             case 0:
                 t = ModelManager_1.ModelManager.LineCrossModel.GetGroupRewardProgress(i.Data.Id, i.GroupId);
                 break;
@@ -220,13 +190,11 @@ this.YP]]
     }
     Wbe(e)
     {
-
         e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).Name;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e)
     }
     Eid()
     {
-
         this.GetTexture(1).SetColor(UE.Color.FromHex("3c187d"));
         this.GetSprite(3).SetColor(UE.Color.FromHex("a591b7"));
         this.GetText(5).SetColor(UE.Color.FromHex("ffffff"));
@@ -234,7 +202,6 @@ this.YP]]
     }
     Iid()
     {
-
         this.GetTexture(1).SetColor(UE.Color.FromHex("1a5e45"));
         this.GetSprite(3).SetColor(UE.Color.FromHex("84c991"));
         this.GetText(5).SetColor(UE.Color.FromHex("93de9e"));
@@ -242,7 +209,6 @@ this.YP]]
     }
     Rxt()
     {
-
         this.GetTexture(1).SetColor(UE.Color.FromHex("881e32"));
         this.GetSprite(3).SetColor(UE.Color.FromHex("5c4949"));
         this.GetText(5).SetColor(UE.Color.FromHex("ff4141"));

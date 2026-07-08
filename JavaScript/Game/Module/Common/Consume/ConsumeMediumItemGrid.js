@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ConsumeMediumItemGrid = void 0;
@@ -10,37 +9,29 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../MediumItemGrid/LoopScrollMediumItemGrid");
 class ConsumeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnRefresh(e, o, t)
     {
-
         var i = ConfigManager_1.ConfigManager.InventoryConfig;
         r = e[0].ItemId;
         n = e[0].IncId;
         s = e[1];
         if (0 === r)
         {
-
             const l = {
-
                 Type: 1
             };
             void this.Apply(l)
         }
         else
         {
-
             var a = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r);
             if (a)
             {
-
                 i = i.GetItemDataTypeByConfigId(r);
                 if (3 === i)
                 {
-
                     var d = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(n);
                     const l = {
-
                         Type: 4,
                         Data: e,
                         ItemConfigId: d.GetConfigId(!0),
@@ -51,7 +42,6 @@ class ConsumeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                         IsLevelTextUseChangeColor: !0,
                         ReduceButtonInfo:
                         {
-
                             IsVisible: !0,
                             LongPressConfigId: 1
                         }
@@ -62,10 +52,8 @@ class ConsumeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                 }
                 else if (2 === i)
                 {
-
                     d = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(n);
                     const l = {
-
                         Type: 4,
                         Data: e,
                         ItemConfigId: r,
@@ -75,7 +63,6 @@ class ConsumeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                         Level: d.GetResonanceLevel(),
                         ReduceButtonInfo:
                         {
-
                             IsVisible: !0,
                             LongPressConfigId: 1
                         }
@@ -84,16 +71,13 @@ class ConsumeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                 }
                 else
                 {
-
                     const l = {
-
                         Type: 4,
                         Data: e,
                         ItemConfigId: r,
                         StarLevel: a.QualityId,
                         ReduceButtonInfo:
                         {
-
                             IsVisible: !0,
                             LongPressConfigId: 1
                         }

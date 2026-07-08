@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryInteractOperateAgent = void 0;
 class HonamiStoryInteractOperateAgent
 {
-
     constructor()
     {
-
         this.StartOperateBackpack = void 0;
         this.OperateData = void 0;
         this.BaseWidth = 0;
@@ -20,7 +17,6 @@ class HonamiStoryInteractOperateAgent
     }
     Clear()
     {
-
         this.StartOperateBackpack = void 0;
         this.OperateData = void 0;
         this.BaseHeight = 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MergeMonsterHeadStateView = void 0;
@@ -22,10 +21,8 @@ CLOSE_VIEW_ANIM_TIME = 167;
 MAX_BUFF_ITEM_COUNT = 12;
 class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Info = void 0;
         this.SPe = void 0;
@@ -42,29 +39,24 @@ class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
         this.Hnt = new Map;
         this.jnt = i =>
         {
-
             i || this.Hide()
         };
         this.Wnt = i =>
         {
-
             i ? this.SPe.PlaySequencePurely("ShowView") : this.SPe.PlaySequencePurely("CloseView")
         };
         this.Knt = i =>
         {
-
             this.SPe.StopCurrentSequence()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UIItem], [9, UE.UISprite], [10, UE.UISprite], [11, UE.UIItem], [12, UE.UINiagara], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UISprite], [19, UE.UINiagara], [20, UE.UISprite], [21, UE.UISprite], [22, UE.UIItem], [23, UE.UINiagara], [24, UE.UINiagara], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIItem], [30, UE.UIItem], [31, UE.UIItem], [32, UE.UIItem], [34, UE.UIItem], [35, UE.UIItem]];
         this.fnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitEffectDuration")
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.Qnt();
         this.nnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4;
@@ -79,7 +71,6 @@ class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
     }
     Tst()
     {
-
         this.GetSprite(10).SetUIActive(!1);
         this.GetItem(11).SetUIActive(!1);
         this.GetItem(32)?.SetUIActive(!1);
@@ -88,7 +79,6 @@ class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
     }
     OnBeforeDestroy()
     {
-
         this.SPe.Clear();
         this.SPe = void 0;
         this.ont.Reset();
@@ -97,19 +87,16 @@ class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
     }
     OnBeforeShow()
     {
-
         this.Lst();
         this.ont.SetVisible(!0, SHOW_VIEW_ANIM_TIME)
     }
     Refresh(i)
     {
-
         this.Info = i;
         this.IsShowOrShowing && (void 0 === i ? this.ist() : this.Lst())
     }
     Lst()
     {
-
         this.xnt();
         this.Dst();
         this.Rst();
@@ -118,62 +105,51 @@ class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
     }
     Initialize(i)
     {
-
         super.Initialize(i);
         this.pnt = this.GetItem(8).GetParentAsUIItem().GetWidth(), ResourceSystem_1.ResourceSystem.LoadAsync("/LGUI/MPC_UIShader.MPC_UIShader", UE.MaterialParameterCollection; i =>
         {
-
             this.Cnt = i
         }, 103)
     }
     OnHealthChanged()
     {
-
         this.Rst(!0)
     }
     OnLanguageChange()
     {
-
         this.Dst()
     }
     Tick(i)
     {
-
         var t;
         this.IsShowOrShowing && (this.Ant && ((t = this.cnt.UpdatePercent(i)) < 0 ? this.ist() : t <= 1 && this.ast(t)); this.gnt > this.fnt && (this.hst(0); this.gnt = -1), 0 <= this.gnt && (this.gnt += i); this.mkn.Tick(i))
     }
     Rst(i = !1)
     {
-
         var t;
         this.Info.TotalHpMax <= 0 || (t = this.Info.TotalHp / this.Info.TotalHpMax; this.Cst(t), i ? this.fst(t) : this.ist(); this.snt = t)
     }
     fst(i)
     {
-
         var t;
         i < this.snt && (t = this.cnt.IsOriginState(); this.cnt.GetHit(i; this.snt), t && !this.cnt.IsOriginState() && this.ast(this.snt); this.Ant = !0; this.snt - i < this.nnt ? this.bnt(25) : (this.bnt(26); this.gnt = 0; this.hst(1)))
     }
     hst(i)
     {
-
         this.Cnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[合并血条]播放受击shader特效", ["", i]), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.Cnt, rgbSplitProgress, i))
     }
     ist()
     {
-
         this.GetItem(8).SetUIActive(!1);
         this.cnt.Reset();
         this.Ant = !1
     }
     Cst(i)
     {
-
         this.GetSprite(7).SetFillAmount(i)
     }
     ast(i)
     {
-
         var t = this.pnt * this.snt;
         i = this.pnt * i;
         t = i - t;
@@ -186,37 +162,31 @@ class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
     }
     xnt()
     {
-
         var i = this.GetText(0);
         i && i.SetUIActive(!1)
     }
     Dst()
     {
-
         var i = this.Info.MonsterGroupName;
         t = this.GetText(1);
         i ? t.SetText(PublicUtil_1.PublicUtil.GetConfigTextByKey(i)) : t.SetText("")
     }
     tst()
     {
-
         var i = this.Info.MonsterMergedHpBarSettings?.DisplayBuffIds;
         i ? this.mkn.RefreshBuff(i) : this.mkn.ClearAll()
     }
     jN1()
     {
-
         this.GetItem(32)?.SetUIActive(!1)
     }
     Qnt()
     {
-
         this.Est(25);
         this.Est(26)
     }
     Est(i)
     {
-
         var t = [];
         e = this.GetItem(i).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
         s = e.Num();
@@ -225,19 +195,16 @@ class MergeMonsterHeadStateView extends BattleChildView_1.BattleChildView
     }
     bnt(i)
     {
-
         i = this.Hnt.get(i);
         if (i)
             for (const t of i) t.Play()
     }
     HideWithAnim()
     {
-
         this.ont.SetVisible(!1, CLOSE_VIEW_ANIM_TIME)
     }
     GetResourceId()
     {
-
         return "UiItem_BossState_Prefab"
     }
 }

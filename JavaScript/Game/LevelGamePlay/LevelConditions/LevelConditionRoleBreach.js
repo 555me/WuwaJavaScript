@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionRoleBreach = void 0;
@@ -10,10 +9,8 @@ RoleInstance_1 = require("../../Module/RoleUi/View/ViewData/RoleInstance");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionRoleBreach extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, r, ...a)
     {
-
         if (!e.LimitParams) return !1;
         var n = e.LimitParams.get("Breach");
         if (!n) return !1;

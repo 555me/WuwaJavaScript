@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, o)
 {
-
     var r;
     i = arguments.length;
     c = i < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemDebugComponent = void 0;
@@ -20,13 +18,11 @@ const EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 let SceneItemDebugComponent = class SceneItemDebugComponent extends EntityComponent_1.EntityComponent
 {
-
     GetTagDebugStrings()
     {
-
-        return this.Entity.GetComponent(211).GetTagDebugStrings()
+        return this.Entity.GetComponent(213).GetTagDebugStrings()
     }
 };
-SceneItemDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(139)], SceneItemDebugComponent);
+SceneItemDebugComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(141)], SceneItemDebugComponent);
 exports.SceneItemDebugComponent = SceneItemDebugComponent;
 //# sourceMappingURL=SceneItemDebugComponent.js.map

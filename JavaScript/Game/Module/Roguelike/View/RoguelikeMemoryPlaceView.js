@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeMemoryPlaceView = void 0;
@@ -18,26 +17,21 @@ LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 RoguelikeController_1 = require("../RoguelikeController");
 class RoguelikeMemoryRewardItemData
 {
-
     constructor()
     {
-
         this.SeasonReward = void 0;
         this.Config = void 0
     }
 }
 class RoguelikeMemoryRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GridItem = void 0;
         this.Data = void 0;
         this.OnBtnRewardClick = () =>
         {
-
             var e = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().PointItem ?? 0;
             ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) >= this.Data.Config.Point && RoguelikeController_1.RoguelikeController.RoguelikeSeasonRewardReceiveRequest([this.Data?.Config?.Index ?? 0]).then(e =>
             {})
@@ -45,20 +39,17 @@ class RoguelikeMemoryRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4;
 this.OnBtnRewardClick]]
     }
     OnStart()
     {
-
         void 0 === this.GridItem && (this.GridItem = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid; this.GridItem.Initialize(this.GetItem(0).GetOwner()));
         this.GridItem.SetActive(!1)
     }
     Refresh(e, i, t)
     {
-
         this.Data = e;
         var r = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().PointItem ?? 0;
         r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r) >= e.Config.Point;
@@ -66,10 +57,9 @@ this.OnBtnRewardClick]]
         o = Array.from(o);
         o = [
         {
-
             IncId: 0,
             ItemId: o[0][0]
-}, o[0][1]];
+        }, o[0][1]];
         this.GridItem.Refresh(o);
         this.GetText(1).SetText(e.Config.Index.toString());
         this.GetSprite(2).useChangeColor = r;
@@ -79,10 +69,8 @@ this.OnBtnRewardClick]]
 }
 class RoguelikeMemoryPlaceView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CaptionItem = void 0;
         this.LoopScrollView = void 0;
@@ -90,18 +78,15 @@ class RoguelikeMemoryPlaceView extends UiViewBase_1.UiViewBase
         this.CreateLoopScrollItem = () => new RoguelikeMemoryRewardItem;
         this.OnBtnTokenOverViewClick = () =>
         {
-
             UiManager_1.UiManager.OpenView("RoguelikeTokenOverView"; this.SeasonData)
         };
         this.OnBtnAchievementViewClick = () =>
         {
-
             UiManager_1.UiManager.OpenView("RoguelikeAchievementView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIText], [6, UE.UIText], [5, UE.UIText], [7, UE.UILoopScrollViewComponent], [8, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.OnBtnTokenOverViewClick], [2;
@@ -109,11 +94,9 @@ this.OnBtnAchievementViewClick]]
     }
     OnStart()
     {
-
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(() =>
         {
-
             UiManager_1.UiManager.CloseView(this.Info.Name)
         });
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(7); this.GetItem(8).GetOwner(); this.CreateLoopScrollItem);
@@ -124,7 +107,6 @@ this.OnBtnAchievementViewClick]]
         t = [];
         for (let e = 0; e < i.length; e++)
         {
-
             var r = i[e];
             o = new RoguelikeMemoryRewardItemData;
             o.SeasonReward = this.SeasonData.Eqs[e];
@@ -135,7 +117,6 @@ this.OnBtnAchievementViewClick]]
     }
     UpdateView()
     {
-
         var e = this.SeasonData.Eqs.length;
         i = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().PointItem ?? 0;
         i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i);

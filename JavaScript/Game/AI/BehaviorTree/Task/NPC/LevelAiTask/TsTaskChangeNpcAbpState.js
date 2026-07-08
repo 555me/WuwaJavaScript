@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../../../Core/Common/Log");
@@ -10,10 +9,8 @@ TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 DEFAULT_BLEND_TIME = 100;
 class TsTaskChangeNpcAbpState extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EntityId = 0;
         this.TargetState = "";
@@ -21,30 +18,24 @@ class TsTaskChangeNpcAbpState extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.Handle = void 0
     }
     ReceiveExecuteAI(e, t)
     {
-
         var s = e.AiController;
         if (s)
         {
-
-            const i = (s.CharActorComp?.Entity)?.GetComponent(201);
+            const i = (s.CharActorComp?.Entity)?.GetComponent(203);
             i ? this.Handle = TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 this.Handle = void 0, i.PerformSwitchState(3,
                 {
-
                     TargetStateName: this.TargetState,
                     IsNoTransition: !1,
                     Context: "TsTaskChangeNpcApbState"
                 }, void 0, () =>
                 {
-
                     this.FinishExecute(!0)
                 })
             }, DEFAULT_BLEND_TIME) : this.FinishExecute(!0)
@@ -55,7 +46,6 @@ e.GetClass().GetName()]);
     }
     OnAbort()
     {
-
         this.Handle && TimerSystem_1.TimerSystem.Remove(this.Handle);
         this.Handle = void 0
     }

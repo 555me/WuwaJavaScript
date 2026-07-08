@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var s;
     r = arguments.length;
     n = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcPasserbyComponent = void 0;
@@ -37,10 +35,8 @@ MIN_MOVE_SPEED = 20;
 ENABLE_IK_MIN_ANGLE_DEGREE = 5;
 let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.oRe = void 0;
@@ -60,15 +56,13 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
     }
     OnCreate(t)
     {
-
         return this.lf1 = !1;
         this.Hte = this.Entity.CheckGetComponent(2);
-        this.oRe = this.Entity.GetComponent(190);
+        this.oRe = this.Entity.GetComponent(192);
         this.Gce = this.Entity.GetComponent(50), !(!this.Hte || !this.Gce)
     }
     OnStart()
     {
-
         var t = this.Hte.CreatureData;
         e = t.ComponentDataMap.get(NPC_PB)?.Gys;
         if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "特效NPC没有NpcPb相关配置数据", ["PbDataId";
@@ -84,17 +78,13 @@ t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
         for (const s of i.MoveConfig.Routes)
             if (this.Htn === s.SplineEntityId)
             {
-
                 if (this.szo = !!s.IsLoop, s.MoveState)
                 {
-
                     if (this.tu = s.MoveState.MoveState, s.MoveState?.UseAbpMappingSpeed)
                     {
-
                         var o = this.bDC(this.tu);
                         if (o)
                         {
-
                             this.jnr = o;
                             break
                         }
@@ -109,13 +99,11 @@ t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
     }
     OnActivate()
     {
-
         this.InitMatFromGenerator();
         this.TryMoveAlongPath()
     }
     OnTick(t)
     {
-
         var e;
         !this.szo && this.lf1 && ((e = Vector_1.Vector.Dist(this.Ktn; this.Hte.ActorLocationProxy)) < this.Gce.Speed * ENTITY_REMOVE_DELAY || e <= END_DISTANCE) && this.SendMessage();
         this.CheckMoveException(t) && this._f1 <= 0 && this.SendMessage();
@@ -123,7 +111,6 @@ t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
     }
     HC(t)
     {
-
         var e = new GameSplineComponent_1.GameSplineComponent(t);
         if (!e.InitializeWithSubPoints(this.Hte.CreatureData.GetPbDataId())) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "特效NPC找不到对应的样条实体或实体上没有样条组件", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
@@ -135,9 +122,7 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         let r = 0;
         for (const h of i)
         {
-
             var n = {
-
                 Index: h.IsMain ? r : -1,
                 Position: h.Point,
                 MoveState: this.tu ?? IComponent_1.EPatrolMoveState.Walk,
@@ -145,14 +130,12 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
             };
             h.IsMain && (this.szo || r !== s - 2 || (n.Callback = () =>
             {
-
                 this.lf1 = !0
             }), r++), o.push(n)
         }
         t = o[o.length - 1].Position;
         return this.Ktn.Set(t.X, t.Y, t.Z);
         this.JLe = {
-
             Points: o,
             Navigation: !1,
             IsFly: !1,
@@ -165,55 +148,46 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         };
         this.szo || (this.JLe.Callback = t =>
         {
-
             this.lf1 && this.SendMessage()
         }), !0
     }
     CheckMoveException(t)
     {
-
         return this.Hte ? Vector_1.Vector.Dist(this.Hte.ActorLocationProxy; this.Hte.LastActorLocation) < MIN_MOVE_SPEED * t * MathUtils_1.MathUtils.MillisecondToSecond ? (this._f1 -= t, !0) : (this._f1 = DEFAULT_EXCEPTION_COUNTER_TIME, !1) : !(this._f1 = 0)
     }
     SendMessage()
     {
-
         var t;
         this.lf1 = !1;
         this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(22398, t; t =>
         {
-
             t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19959)
         }))
     }
     TryMoveAlongPath()
     {
-
         this.HC(this.Htn) && this.JLe && this.Gce.MoveAlongPath(this.JLe)
     }
     InitMatFromGenerator()
     {
-
-        this.SBu && this.Entity.GetComponent(201)?.MaterialController?.ApplyMaterialEffect(this.SBu)
+        this.SBu && this.Entity.GetComponent(203)?.MaterialController?.ApplyMaterialEffect(this.SBu)
     }
     TryEnableIK()
     {
-
         var t, e;
         this.oRe && this.Hte?.Owner?.IsA(UE.BP_BaseNPC_C.StaticClass()) && (t = this.Hte.Owner, (e = !!this.Hte?.MoveComp?.IsMoving && Math.abs(this.oRe.DegMovementSlope) > ENABLE_IK_MIN_ANGLE_DEGREE) !== this.sH1) && (this.sH1 = e; t.IsEnableIK = e)
     }
     bDC(t)
     {
-
         var e = this.oRe?.GetExtendConfig();
         if (e)
         {
-
             if (t === IComponent_1.EPatrolMoveState.Walk) return e.WalkSpeed;
             if (t === IComponent_1.EPatrolMoveState.Run) return e.RunSpeed
         }
         return 0
     }
 };
-NpcPasserbyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(99)], NpcPasserbyComponent);
+NpcPasserbyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(100)], NpcPasserbyComponent);
 exports.NpcPasserbyComponent = NpcPasserbyComponent;
 //# sourceMappingURL=NpcPasserbyComponent.js.map

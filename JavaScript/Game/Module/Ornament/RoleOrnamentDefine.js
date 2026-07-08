@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ORANMENT_HELP_ID = exports.ORNAMENT_UNDRESS_TIPS = exports.ORNAMENT_DRESS_TIPS = void 0;

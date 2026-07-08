@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelGamePlayUtils = void 0;
@@ -25,37 +24,30 @@ OperationRestrictUtils_1 = require("./OperationRestrict/OperationRestrictUtils")
 vectorArrayName = FNameUtil_1.FNameUtil.GetDynamicFName("VectorArray");
 class LevelGamePlayUtils
 {
-
     static HasScanInfo(e)
     {
-
         e = e.GetBaseInfo()?.ScanFunction?.ScanId;
         return !!e && 0 !== e
     }
     static GetScanCompositeResult(t)
     {
-
         t = t.GetBaseInfo()?.ScanFunction?.ScanId;
         if (t && 0 !== t)
         {
-
             var a = LevelGamePlayUtils.SUe.get(t);
             if (a) return a;
             var r = GamePlayScanCompositeByUid_1.configGamePlayScanCompositeByUid.GetConfig(t);
             if (r)
             {
-
                 var i = [];
                 for (const o of r.ScanInfos)
                 {
-
                     var n = ConfigManager_1.ConfigManager.LevelGamePlayConfig.GetScanInfoById(o);
                     i.push(n)
                 }
                 let e = 0;
                 for (const s of i) s.Interval > e && (e = s.Interval);
                 return a = {
-
                     ScanInfos: i,
                     Interval: e,
                     ScanCompositeConfig: r
@@ -65,23 +57,19 @@ class LevelGamePlayUtils
     }
     static ReleaseOperationRestriction()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "关卡事件-设置玩家操作限制: 全部解除"), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll()
     }
     static LevelOperationRestriction(e)
     {
-
         e = JSON.parse(e);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "Set Player Operation Action"), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 5, "关卡事件-设置玩家操作限制", ["配置param:", e]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(e)
     }
     static CheckVarRefSame(e, t)
     {
-
         if (e.Source === t.Source) return !1;
         let a = !1;
         switch (e.Source)
         {
-
             case "Constant":
                 a = !0;
                 break;
@@ -98,10 +86,8 @@ class LevelGamePlayUtils
     }
     static GetVarValue(e, t)
     {
-
         switch (e.Source)
         {
-
             case "Constant":
                 return e.Value;
             case "Global":
@@ -117,10 +103,8 @@ class LevelGamePlayUtils
     }
     static DRn(t, a, e)
     {
-
         switch (e)
         {
-
             case "Entity":
                 var r = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(a);
                 if (r) return (r.Entity?.GetComponent(0))?.GetEntityVar(t);
@@ -129,7 +113,6 @@ class LevelGamePlayUtils
                 return (ModelManager_1.ModelManager.QuestNewModel.GetQuest(a)?.Tree)?.GetTreeVarByKey(t);
             case "LevelPlay":
             {
-
                 let e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(a)?.Tree;
                 return e || (r = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo())?.TreeConfigId === a && (e = r.Tree), e?.GetTreeVarByKey(t)
             }
@@ -139,10 +122,8 @@ class LevelGamePlayUtils
     }
     static RRn(e, t)
     {
-
         switch (t.Type)
         {
-
             case 1:
                 var a = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId);
                 if (a) return (a.Entity?.GetComponent(0))?.GetEntityVar(e);
@@ -156,7 +137,6 @@ class LevelGamePlayUtils
             case 11:
                 for (const i of t.Contexts)
                 {
-
                     var r = this.RRn(e, i);
                     if (void 0 !== r) return r
                 }
@@ -167,12 +147,10 @@ class LevelGamePlayUtils
     }
     static GetVarRefFormAiLevelVar(e)
     {
-
         let t = "Constant";
         a = "Entity";
         switch (e.VarSource)
         {
-
             case 0:
                 t = "Global";
                 break;
@@ -194,10 +172,8 @@ class LevelGamePlayUtils
         let r = void 0;
         switch (t)
         {
-
             case "Global":
                 var i = {
-
                     Type: "Int",
                     Source: t,
                     Keyword: e.VarName
@@ -206,7 +182,6 @@ class LevelGamePlayUtils
                 break;
             case "Self":
                 i = {
-
                     Type: "Int",
                     Source: t,
                     Name: e.VarName
@@ -215,7 +190,6 @@ class LevelGamePlayUtils
                 break;
             case "Other":
                 i = {
-
                     Type: "Int",
                     Source: t,
                     Name: e.VarName,
@@ -228,10 +202,8 @@ class LevelGamePlayUtils
     }
     static E$(e)
     {
-
         if (e) switch ((0, IVar_1.getVarTypeByIndex)(e.iTs))
         {
-
             case "Boolean":
                 return e.rTs;
             case "Float":
@@ -243,7 +215,6 @@ class LevelGamePlayUtils
             case "Transform":
                 return e.wn1 ?
                 {
-
                     X: e.wn1.l8n ? e.wn1.l8n.X : void 0,
                     Y: e.wn1.l8n ? e.wn1.l8n.Y : void 0,
                     Z: e.wn1.l8n ? e.wn1.l8n.Z : void 0,
@@ -257,11 +228,9 @@ class LevelGamePlayUtils
     }
     static GetEntityHandle(e, t)
     {
-
         let a = void 0;
         if (t) switch (t.Type)
         {
-
             case 1:
                 a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.EntityId);
                 break;
@@ -280,15 +249,13 @@ class LevelGamePlayUtils
     }
     static GetCustomTimeDilationByContext(e)
     {
-
         let t = void 0;
         switch (e.Type)
         {
-
             case 1:
             case 5:
                 var a = this.GetEntityHandle(void 0, e);
-                r = a?.Entity?.GetComponent(135);
+                r = a?.Entity?.GetComponent(137);
                 a?.Valid && r && (t = r.CurrentTimeScale * r.TimeDilation);
                 break;
             case 6:
@@ -306,10 +273,8 @@ class LevelGamePlayUtils
     }
     static GetCheckTargetConditionEntityHandles(e, t, a)
     {
-
         switch (e.Type)
         {
-
             case "OnlinePlayer":
                 return this.GetEntityHandlesByCheckOnlinePlayerConfig(e.OnlinePlayerConditionTargetOption, t, a);
             case "TargetEntity":
@@ -320,18 +285,15 @@ class LevelGamePlayUtils
     }
     static GetEntityHandlesByCheckOnlinePlayerConfig(e, t, a)
     {
-
         const r = new Array;
 
         function i()
         {
-
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
             e?.Valid ? r.push(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 玩家实体无效", ["PlayerId", ModelManager_1.ModelManager.CreatureModel.GetPlayerId()])
         }
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti) switch (e.Type)
         {
-
             case "Host":
                 ModelManager_1.ModelManager.CreatureModel.IsMyWorld() && i();
                 break;
@@ -343,11 +305,9 @@ class LevelGamePlayUtils
     }
     static GetEntityHandleByCheckTargetEntityConfig(e, t, a)
     {
-
         let r = void 0;
         switch (e.Type)
         {
-
             case "Self":
                 r = LevelGamePlayUtils.GetEntityHandle(t, a);
                 break;
@@ -365,27 +325,23 @@ class LevelGamePlayUtils
     }
     static TogglePlayerControl(e, t)
     {
-
         var a = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
         if (a?.Valid)
         {
-
-            var r = a.GetComponent(188);
+            var r = a.GetComponent(190);
             i = a.GetComponent(45);
             n = a.GetComponent(3);
-            o = a.GetComponent(69);
-            s = a.GetComponent(220);
-            a = a.GetComponent(191);
+            o = a.GetComponent(70);
+            s = a.GetComponent(222);
+            a = a.GetComponent(193);
             l = [-1697149502, -541178966, -542518289, -732810197, -1802431900, -1752099043, 581080458, -469423249, -2140742267, -1013832153];
             if (e)
             {
-
                 a?.StopMove(!1), a?.ResetMaxSpeed(r?.MoveState), n?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!0);
                 for (const c of l) s?.RemoveTag(c)
             }
             else
             {
-
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, t), r?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && r?.ExitAimStatus(), i?.CurrentSkill && i.EndOwnerAndFollowSkills(), n?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!1);
                 for (const f of l) s?.AddTag(f)
             }
@@ -394,10 +350,8 @@ class LevelGamePlayUtils
     }
     static SetSplinePointEffectParam(e, t, a)
     {
-
         if (EffectSystem_1.EffectSystem.IsValid(e))
         {
-
             var r = UE.NewArray(UE.Vector);
             i = new UE.Vector;
             for (const n of a) i.Set(n.Position.X ?? 0, n.Position.Y ?? 0, n.Position.Z ?? 0), r.Add(t.TransformPosition(i));
@@ -408,7 +362,6 @@ class LevelGamePlayUtils
     }
     static GetValueInCurveFloatRange(e, t)
     {
-
         if (e.FromMax - e.FromMin < MathUtils_1.MathUtils.SmallNumber) return t;
         let a = (t - e.FromMin) / (e.FromMax - e.FromMin);
         return e.CurveFloat && (a = e.CurveFloat.GetFloatValue(a));

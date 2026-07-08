@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SMALL_CONTENT_KEY = exports.SMALL_CONTNET_SIZE = exports.BIG_CONTENT_KEY = exports.BIG_CONTENT_SIZE = exports.preSelectedOffsetList = void 0;

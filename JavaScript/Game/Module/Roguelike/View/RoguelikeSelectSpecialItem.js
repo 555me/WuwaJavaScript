@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeSelectSpecialItem = void 0;
@@ -15,10 +14,8 @@ RoguelikeDefine_1 = require("../Define/RoguelikeDefine");
 RoguelikeSelectSpecialStarItem_1 = require("./RoguelikeSelectSpecialStarItem");
 class RoguelikeSelectSpecialItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(e)
     {
-
         super();
         this.mho = void 0;
         this.alo = void 0;
@@ -26,36 +23,30 @@ class RoguelikeSelectSpecialItem extends GridProxyAbstract_1.GridProxyAbstract
         this.zbe = () => new RoguelikeSelectSpecialStarItem_1.RoguelikeSelectSpecialStarItem;
         this.hlo = e =>
         {
-
             this.alo && this.alo(this; this.mho)
         };
         this.alo = e
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIHorizontalLayout], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIExtendToggle], [10, UE.UINiagara], [11, UE.UINiagara], [12, UE.UIItem], [13, UE.UINiagara], [14, UE.UINiagara]];
         this.BtnBindInfo = [[9;
 this.hlo]]
     }
     OnBeforeShow()
     {
-
         this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.zbe)
     }
     Refresh(e, i, t)
     {
-
         this.mho = e;
         var r = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(e.ConfigId);
         if (void 0 !== r)
         {
-
             const a = this.GetTexture(1);
             a.SetUIActive(!1);
             this.SetTextureByPath(r.Icon, a, void 0, () =>
             {
-
                 a.SetUIActive(!0)
             });
             var s = ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel();
@@ -72,11 +63,9 @@ this.hlo]]
     }
     Zbe(i, t)
     {
-
         var r = [];
         for (let e = 0; e < t; e++)
         {
-
             var s = i > e;
             r.push(s)
         }
@@ -84,7 +73,6 @@ this.hlo]]
     }
     SetSelect(e)
     {
-
         e = e ? 1 : 0;
         this.GetExtendToggle(9).SetToggleState(e)
     }

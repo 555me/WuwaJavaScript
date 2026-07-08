@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSwitchDataLayers = void 0;
 class FbSwitchDataLayers
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.YTh = !1;
         this.zTh = void 0;
@@ -19,15 +16,12 @@ class FbSwitchDataLayers
     }
     static Create(t)
     {
-
         if (t) return new FbSwitchDataLayers(t)
     }
     get LoadDataLayers()
     {
-
         if (!this.YTh)
         {
-
             this.YTh = !0;
             this.zTh = new Array;
             var s = this.FbDataInternal.loadDataLayersLength();
@@ -39,10 +33,8 @@ class FbSwitchDataLayers
     }
     get UnloadDataLayers()
     {
-
         if (!this.JTh)
         {
-
             this.JTh = !0;
             this.ZTh = new Array;
             var s = this.FbDataInternal.unloadDataLayersLength();

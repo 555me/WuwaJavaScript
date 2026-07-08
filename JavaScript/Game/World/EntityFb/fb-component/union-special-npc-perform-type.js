@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSpecialNpcPerformType = exports.unionToUnionSpecialNpcPerformType = exports.UnionSpecialNpcPerformType = void 0;
@@ -10,10 +9,8 @@ var UnionSpecialNpcPerformType;
 
 function unionToUnionSpecialNpcPerformType(e, r)
 {
-
     switch (UnionSpecialNpcPerformType[e])
     {
-
         case "NONE":
             return;
         case "BaseRoleNpcPerform":
@@ -25,10 +22,8 @@ function unionToUnionSpecialNpcPerformType(e, r)
 
 function unionListToUnionSpecialNpcPerformType(e, r, o)
 {
-
     switch (UnionSpecialNpcPerformType[e])
     {
-
         case "NONE":
             return;
         case "BaseRoleNpcPerform":
@@ -38,7 +33,6 @@ function unionListToUnionSpecialNpcPerformType(e, r, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BaseRoleNpcPerform = 1] = "BaseRoleNpcPerform"
 }(UnionSpecialNpcPerformType = exports.UnionSpecialNpcPerformType || (exports.UnionSpecialNpcPerformType = {}));

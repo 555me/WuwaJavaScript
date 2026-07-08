@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityControllerHolder = void 0;
 class ActivityControllerHolder
 {
-
     static Clear()
     {
-
         this.ActivitySolarSpeedController = void 0;
         this.ActivityInviteNewbieController = void 0;
         this.HonamiStoryController = void 0;
@@ -41,11 +38,14 @@ class ActivityControllerHolder
         this.PinballController = void 0;
         this.BossPilingController = void 0;
         this.GolemHackingController = void 0;
+        this.KurotatoActivityController = void 0;
         this.WuWuLogisticsActivityController = void 0;
         this.AnniversaryActivityController = void 0;
         this.RoleGiftController = void 0;
         this.CyberPunkController = void 0;
-        this.MultiMotorController = void 0
+        this.MultiMotorController = void 0;
+        this.NewbieMainController = void 0;
+        this.SheriffController = void 0
     }
 }(exports.ActivityControllerHolder = ActivityControllerHolder).ActivitySolarSpeedController = void 0;
 ActivityControllerHolder.DangoAbyssActivityController = void 0;
@@ -82,8 +82,11 @@ ActivityControllerHolder.RhythmShipController = void 0;
 ActivityControllerHolder.PinballController = void 0;
 ActivityControllerHolder.BossPilingController = void 0;
 ActivityControllerHolder.GolemHackingController = void 0;
+ActivityControllerHolder.KurotatoActivityController = void 0;
 ActivityControllerHolder.WuWuLogisticsActivityController = void 0;
 ActivityControllerHolder.RoleGiftController = void 0;
 ActivityControllerHolder.CyberPunkController = void 0;
 ActivityControllerHolder.MultiMotorController = void 0;
+ActivityControllerHolder.NewbieMainController = void 0;
+ActivityControllerHolder.SheriffController = void 0;
 //# sourceMappingURL=ActivityControllerHolder.js.map

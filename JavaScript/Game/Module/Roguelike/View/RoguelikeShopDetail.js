@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeShopDetail = exports.RoguelikeShopAttrItem = void 0;
@@ -18,20 +17,16 @@ RoguelikeController_1 = require("../RoguelikeController");
 CommonSelectItem_1 = require("./CommonSelectItem");
 class RoguelikeShopAttrItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem]]
     }
     Update(e)
     {
-
         var i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueAffixConfig(e.Id);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.AffixDesc);
         this.GetItem(1).SetUIActive(e.IsUnlock)
@@ -40,45 +35,36 @@ class RoguelikeShopAttrItem extends UiPanelBase_1.UiPanelBase
 exports.RoguelikeShopAttrItem = RoguelikeShopAttrItem;
 class RoguelikeShopDetail extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ylo = [];
         this.Sui = void 0;
         this.Fao = () =>
         {
-
             return new CommonSelectItem_1.CommonElementItem
         };
         this.ilo = () =>
         {
-
             RoguelikeController_1.RoguelikeController.RogueChooseDataResultRequest(6)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UITexture], [9, UE.UIText], [10, UE.UIText], [11, UE.UIHorizontalLayout]];
         this.BtnBindInfo = [[7;
 this.ilo]]
     }
     OnStart()
     {
-
         this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11); this.Fao)
     }
     Refresh(s)
     {
-
         var e = new AsyncTask_1.AsyncTask("RoguelikeShopDetail.Refresh", async () =>
         {
-
             if (s.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.hxs)
             {
-
                 var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(s.ConfigId);
                 i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.PokemonName), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e.PhantomItem));
                 if (!i) return !0;
@@ -90,17 +76,14 @@ this.ilo]]
                 const r = [];
                 s.AffixEntryList.forEach((e, i) =>
                 {
-
                     this.ylo[i] || (this.ylo[i] = new RoguelikeShopAttrItem, r.push(this.ylo[i].CreateThenShowByActorAsync(LguiUtil_1.LguiUtil.CopyItem(this.GetItem(5); this.GetItem(4)).GetOwner())))
                 }), await Promise.all(r), s.AffixEntryList.forEach((e, i) =>
                 {
-
                     this.ylo[i].Update(e)
                 })
             }
             else
             {
-
                 e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueBuffConfig(s.ConfigId);
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...e.BuffDescParam);
                 this.GetItem(4).SetUIActive(!1)

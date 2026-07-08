@@ -2,13 +2,11 @@
 var ETriggerEvent, EExecuteType;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.INVALID_TRIGGER_HANDLE = exports.EExecuteType = exports.ETriggerEvent = void 0,
     function (e)
     {
-
         e[e.BeHitTrigger = 0] = "BeHitTrigger";
         e[e.HitTrigger = 1] = "HitTrigger";
         e[e.AttributeChangedTrigger = 2] = "AttributeChangedTrigger";
@@ -35,11 +33,12 @@ exports.INVALID_TRIGGER_HANDLE = exports.EExecuteType = exports.ETriggerEvent = 
         e[e.RegionDetectTrigger = 24] = "RegionDetectTrigger";
         e[e.BreakWeaknessTrigger = 25] = "BreakWeaknessTrigger";
         e[e.EnterBattleTrigger = 26] = "EnterBattleTrigger";
-        e[e.LeaveBattleTrigger = 27] = "LeaveBattleTrigger"
+        e[e.LeaveBattleTrigger = 27] = "LeaveBattleTrigger";
+        e[e.ClearShowTargetTrigger = 28] = "ClearShowTargetTrigger";
+        e[e.BuffStackInstigatorTrigger = 29] = "BuffStackInstigatorTrigger"
     }(ETriggerEvent = exports.ETriggerEvent || (exports.ETriggerEvent = {})),
     function (e)
     {
-
         e[e.Default = 0] = "Default";
         e[e.DisableContinuousTrigger = 1] = "DisableContinuousTrigger"
     }(EExecuteType = exports.EExecuteType || (exports.EExecuteType = {}));

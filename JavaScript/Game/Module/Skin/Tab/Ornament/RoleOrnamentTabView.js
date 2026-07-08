@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleOrnamentTabView = void 0;
@@ -27,10 +26,8 @@ RoleOrnamentViewModel_1 = require("./RoleOrnamentViewModel");
 RoleSkinOrnamentItem_1 = require("./RoleSkinOrnamentItem");
 class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.L9m = void 0;
         this.yil = void 0;
@@ -38,34 +35,29 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase
         this.LFC = void 0;
         this.bFC = void 0;
         this.ZAt = void 0;
-        this.ukp = !1;
+        this.hFp = !1;
         this.wFC = () =>
         {
-
             var e = new RoleSkinOrnamentItem_1.RoleSkinOrnamentItem;
             return e.SetClickOrnamentCallback(this.PFC);
             e.SetGetPreviewSkinIdFunc(this.AFC);
             e.SetGetPreviewOrnamentIdFunc(this.DFC), e
         };
         this.UFC = () => new RoleOrnamentObtainItem_1.RoleOrnamentObtainItem;
-        this.nLp = () =>
+        this.YPp = () =>
         {
-
             this.GetItem(0).SetUIActive(!1)
         };
         this.P4g = e =>
         {
-
             0 === e && this.IsShowOrShowing && (this.oTl(); this.m4C())
         };
         this.fTu = e =>
         {
-
             0 === e ? (this.xFC(); this.BFC(); this.g4C(); this.iep(!0); this.ZZC()) : 1 === e && this.kFC()
         };
         this.jIl = e =>
         {
-
             var t = this.GetItem(0);
             1 === e ? (this.L9m.SetCaptionItemActive(!0); t.SetUIActive(!0); this.UiViewSequence.PlaySequence("UiIn", !0)) : (this.L9m.SetCaptionItemActive(!1); this.UiViewSequence.PlaySequence("UiOut", !0));
             this.iep();
@@ -73,18 +65,15 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.sOt = () =>
         {
-
             var e, t;
             i = this.yil.GetSelectedSkinId();
             ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i).IsLocked() ? (this.L9m.SetTabViewParam(
             {
-
                 SkinId: i
             }); this.L9m.SetSelectTabViewName("RoleSkinTabView")) : ControllerHolder_1.ControllerHolder.RoleController.CheckCanWearOrnamentAndShowTip() && (e = this.yil.GetSelectedOrnamentId(), ModelManager_1.ModelManager.RoleOrnamentModel.IsOwnOrnament(e)) && (t = ModelManager_1.ModelManager.RoleOrnamentModel.IsSkinWearingOrnament(e, i), ControllerHolder_1.ControllerHolder.RoleController.RequestChangeOrnamentRequest(i, e, !t))
         };
         this.PFC = (e, t) =>
         {
-
             var i = this.yil.GetSelectedOrnamentId();
             this.yil.SetPreSelectedOrnamentId(i);
             this.yil.SetSelectedSkinId(e);
@@ -92,21 +81,18 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.D01 = () =>
         {
-
             this.oTl();
             this.m4C();
             this.L9m.EndCameraInput()
         };
         this.qFC = () =>
         {
-
             this.m4C(!0);
             this.xFC(!1);
             this.OFC()
         };
         this.GFC = () =>
         {
-
             this.FFC();
             this.NFC()
         };
@@ -115,14 +101,12 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIExtendToggle], [3, UE.UIItem], [4, UE.UIVerticalLayout], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText], [8, UE.UIDraggableComponent], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.jIl]]
     }
     async OnBeforeStartAsync()
     {
-
         this.L9m = this.ExtraParams;
         this.L9m.Bind(this.P4g);
         this.yil = new RoleOrnamentViewModel_1.RoleOrnamentViewModel;
@@ -137,14 +121,13 @@ this.jIl]]
         e.RootUIComp.SetUIActive(!0);
         e.SetToggleState(1);
         this.GetDraggable(8).RootUIComp.SetUIActive(!1);
-        this.UiViewSequence.AddSequenceFinishEvent("UiOut"; this.nLp)
+        this.UiViewSequence.AddSequenceFinishEvent("UiOut"; this.YPp)
     }
     OnBeforeShow()
     {
-
         var e = this.L9m.GetModelState();
-        e = (2 !== e && 3 !== e || (this.ukp = !0); this.L9m.ViewData);
-        e.SkipOrnamentCameraBlend && (this.ukp = !0; e.SkipOrnamentCameraBlend = !1);
+        e = (2 !== e && 3 !== e || (this.hFp = !0); this.L9m.ViewData);
+        e.SkipOrnamentCameraBlend && (this.hFp = !0; e.SkipOrnamentCameraBlend = !1);
         this.L9m.SetModelState(0), RoleController_1.RoleController.PlayRoleMontage(3, !1);
         this.FFC();
         this.NFC();
@@ -152,28 +135,23 @@ this.jIl]]
     }
     OnBeforeHide()
     {
-
         this.L9m.EndCameraInput()
     }
     OnBeforeDestroy()
     {
-
         this.L9m.UnBind(this.P4g);
         this.yil.UnBind(this.fTu)
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkinRootViewDestroy; this.D01), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOrnamentChange; this.qFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOrnamentUnlock; this.GFC)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkinRootViewDestroy; this.D01), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOrnamentChange; this.qFC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOrnamentUnlock; this.GFC)
     }
     FFC()
     {
-
         let e = void 0;
         t = void 0;
         var i = this.L9m.GetTabViewParam();
@@ -184,7 +162,6 @@ this.jIl]]
     }
     xFC(e = !0)
     {
-
         var t = ModelManager_1.ModelManager.RoleOrnamentModel;
         i = this.yil.GetSelectedOrnamentId();
         s = t.GetRoleOrnamentData(i);
@@ -203,7 +180,6 @@ this.jIl]]
     }
     g4C()
     {
-
         var e = this.yil.GetSelectedOrnamentId();
         t = this.yil.GetSelectedSkinId();
         i = [];
@@ -212,18 +188,15 @@ this.jIl]]
     }
     T2e(e, t)
     {
-
         this.GetText(6).ShowTextNew(e);
         this.GetText(7).ShowTextNew(t)
     }
     NFC()
     {
-
         var e = this.L9m.RoleId;
         e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataList(e);
         e.sort((e, t) =>
         {
-
             e = e.IsWear();
             return e === t.IsWear() ? 0 : e ? -1 : 1
         });
@@ -231,37 +204,30 @@ this.jIl]]
     }
     tTl(e)
     {
-
         e = ModelManager_1.ModelManager.InventoryModel.GetGetWayDataList(e);
         this.LFC.RefreshByData(e)
     }
     kFC()
     {
-
         RoleController_1.RoleController.RefreshUiSceneRoleActor(this.L9m.TsUiSceneRoleActor; this.L9m.RoleId; this.yil.GetSelectedSkinId())
     }
     BFC()
     {
-
         for (const e of this.AZs.GetLayoutItemList()) e?.RefreshGridSelected()
     }
     OFC()
     {
-
         for (const e of this.AZs.GetLayoutItemList()) e?.RefreshOrnamentItems()
     }
     oTl()
     {
-
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.L9m.RoleId);
         void 0 !== e && void 0 !== this.L9m.TsUiSceneRoleActor && RoleController_1.RoleController.RefreshUiSceneRoleActor(this.L9m.TsUiSceneRoleActor; this.L9m.RoleId; e.GetRoleSkinId())
     }
     m4C(e = !1)
     {
-
         if (void 0 !== this.L9m.TsUiSceneRoleActor)
         {
-
             var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.L9m.RoleId);
             i = e ? this.yil.GetSelectedSkinId() : t.GetRoleSkinId();
             s = [];
@@ -271,57 +237,49 @@ this.jIl]]
     }
     ZZC()
     {
-
         var e = this.yil.GetSelectedOrnamentId();
         ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e).UiRoleState && ControllerHolder_1.ControllerHolder.RoleController.PlayRoleMontage(13)
     }
     U9m()
     {
-
         return this.yil.GetOrnamentTabCameraInputData(this.L9m.GetDragItem(); this.L9m.TsUiSceneRoleActor; this.eep())
     }
     tep()
     {
-
         var e = this.yil.GetSelectedOrnamentId();
         e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e);
         return this.eep() ? e.AllowHideUiCameraRotate : e.AllowUiCameraRotate
     }
     eep()
     {
-
         return 0 === this.GetExtendToggle(2).GetToggleState()
     }
     iep(e)
     {
-
         this.rep(e);
         this.L9m.StartCameraInput(this.U9m(); this.tep())
     }
     rep(e, t)
     {
-
         var i = this.yil.GetSelectedOrnamentId();
         s = this.yil.GetSelectedSkinId();
         n = this.eep();
-        r = this.ukp;
-        e = (this.ukp && (this.ukp = !1), n ? "1001" : this.$FC(i, e));
+        r = this.hFp;
+        e = (this.hFp && (this.hFp = !1), n ? "1001" : this.$FC(i, e));
         i = this.WFC(i, s, n);
         s = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(i);
-        s.ViewName = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(s, !r, !r, e, !1, () =>
+        s.ViewName = i;
+        s.OwnerViewName = this.GetViewName(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(s, !r, !r, e, !1, () =>
         {
-
             t?.()
         })
     }
     $FC(e, t)
     {
-
         return (t = t && this.yil.GetPreSelectedOrnamentId()) ? (ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t)?.UiCameraBlend)?.get(e) ?? UiCameraAnimationDefine_1.DEFAULT_BLEND_NAME : UiCameraAnimationDefine_1.DEFAULT_BLEND_NAME
     }
     WFC(e, t, i)
     {
-
         e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e);
         t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t);
         i = i ? e.HideUiCamera : e.UiCamera;
@@ -331,25 +289,20 @@ this.jIl]]
 exports.RoleOrnamentTabView = RoleOrnamentTabView;
 class RoleOrnamentHintItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent]]
     }
     SetLocalText(e, ...t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...t)
     }
     SetShowText(e)
     {
-
         this.GetText(1).ShowTextNew(e)
     }
     SetSprite(e; t = !1)
     {
-
         this.SetSpriteByPath(e; this.GetSprite(0), t)
     }
 }

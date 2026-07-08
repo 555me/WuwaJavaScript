@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlySkinChildTabItem = void 0;
@@ -12,26 +11,21 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class FlySkinChildTabItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.h3c = 1
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIExtendToggle], [2, UE.UIItem]]
     }
     OnBeforeDestroy()
     {
-
         this.Ovt()
     }
     Update(e)
     {
-
         this.h3c = e;
         e = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinTabName(e);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e);
@@ -40,29 +34,24 @@ class FlySkinChildTabItem extends UiPanelBase_1.UiPanelBase
     }
     K8e()
     {
-
         var e = this.GetItem(2);
         RedDotController_1.RedDotController.BindRedDot("FlySkinChildTab", e, void 0; this.h3c)
     }
     Ovt()
     {
-
         var e = this.GetItem(2);
         RedDotController_1.RedDotController.UnBindGivenUi("FlySkinChildTab", e; this.h3c)
     }
     SetItemToggleState(e, t)
     {
-
         this.GetExtendToggle(1).SetToggleState(e, t)
     }
     AddItemToggleStateChange(e)
     {
-
         this.GetExtendToggle(1).OnStateChange.Add(e)
     }
     SetCanItemToggleStateChange(e)
     {
-
         this.GetExtendToggle(1).CanExecuteChange.Bind(e)
     }
 }

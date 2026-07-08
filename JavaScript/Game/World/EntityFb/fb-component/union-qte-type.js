@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionQteType = exports.unionToUnionQteType = exports.UnionQteType = void 0;
@@ -10,10 +9,8 @@ var UnionQteType;
 
 function unionToUnionQteType(e, n)
 {
-
     switch (UnionQteType[e])
     {
-
         case "NONE":
             return;
         case "SingleBtnQte":
@@ -25,10 +22,8 @@ function unionToUnionQteType(e, n)
 
 function unionListToUnionQteType(e, n, t)
 {
-
     switch (UnionQteType[e])
     {
-
         case "NONE":
             return;
         case "SingleBtnQte":
@@ -38,7 +33,6 @@ function unionListToUnionQteType(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SingleBtnQte = 1] = "SingleBtnQte"
 }(UnionQteType = exports.UnionQteType || (exports.UnionQteType = {}));

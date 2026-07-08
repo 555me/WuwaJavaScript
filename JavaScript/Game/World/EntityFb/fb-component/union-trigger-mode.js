@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTriggerMode = exports.unionToUnionTriggerMode = exports.UnionTriggerMode = void 0;
@@ -11,10 +10,8 @@ var UnionTriggerMode;
 
 function unionToUnionTriggerMode(e, r)
 {
-
     switch (UnionTriggerMode[e])
     {
-
         case "NONE":
             return;
         case "SkyboxDistanceTrigger":
@@ -28,10 +25,8 @@ function unionToUnionTriggerMode(e, r)
 
 function unionListToUnionTriggerMode(e, r, o)
 {
-
     switch (UnionTriggerMode[e])
     {
-
         case "NONE":
             return;
         case "SkyboxDistanceTrigger":
@@ -43,7 +38,6 @@ function unionListToUnionTriggerMode(e, r, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SkyboxDistanceTrigger = 1] = "SkyboxDistanceTrigger";
     e[e.SkyboxGlobalTrigger = 2] = "SkyboxGlobalTrigger"

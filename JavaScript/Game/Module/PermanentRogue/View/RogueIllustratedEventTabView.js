@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueIllustratedEventTabView = void 0;
@@ -23,10 +22,8 @@ LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 RogueIllustratedEventGrid_1 = require("./RogueIllustratedEventGrid");
 class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xqe = void 0;
         this.cdi = [];
@@ -35,19 +32,16 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase
         this.N5c = void 0;
         this.cHe = () =>
         {
-
             var e = new RogueIllustratedEventGrid_1.RogueIllustratedEventItem;
             return e.BindOnItemButtonClickedCallback(this.BTt), e
         };
         this.BTt = (e, t) =>
         {
-
             var i;
             this.Kci === e ? (i = this.cdi.indexOf(e); this.xqe.DeselectCurrentGridProxy(!1); this.xqe.SelectGridProxy(i)) : this.Xpt(e)
         };
         this.V5c = () =>
         {
-
             var e = this.Params;
             t = e.Config;
             i = [];
@@ -56,12 +50,10 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.j5c = () =>
         {
-
             this.Kci && (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this.Kci) !== Protocol_1.Aki.Protocol.zps.CMs ? ItemController_1.ItemController.OpenItemTipsByItemId(this.$21) : ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueRes).RequestIllustrationAward([this.Kci]))
         };
         this.H5c = () =>
         {
-
             this.$5c();
             var e = this.Params.Config;
             this.cdi = this.W5c(e);
@@ -73,7 +65,6 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UITexture], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UITexture], [11, UE.UINiagara], [12, UE.UIItem], [13, UE.UIButtonComponent]];
         this.BtnBindInfo = [[13;
 this.V5c], [6;
@@ -81,52 +72,43 @@ this.j5c]]
     }
     async OnBeforeStartAsync()
     {
-
         this.N5c = new SmallItemGrid_1.SmallItemGrid, await this.N5c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
         this.N5c.BindOnCanExecuteChange(() => !1);
         this.N5c.BindOnExtendToggleClicked(this.j5c)
     }
     OnStart()
     {
-
         this.Vs1()
     }
     OnBeforeShow()
     {
-
         this.Q5c();
         this.$5c()
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.H5c)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.H5c)
     }
     OnBeforeDestroy()
     {
-
         this.Kci = void 0;
         this.xqe = void 0;
         this.N5c = void 0
     }
     Vs1()
     {
-
         this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.cHe)
     }
     Q5c()
     {
-
         var e = this.Params;
         t = e.Config;
         t = (this.cdi = this.W5c(t); this.xqe.RefreshByData(this.cdi, void 0, () =>
         {
-
             var e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this.cdi[0]);
             this.BTt(this.cdi[0], e)
         }, !0), ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEventCount(e.Config?.Id ?? 0; 1 === e.TabType));
@@ -134,16 +116,13 @@ this.j5c]]
     }
     W5c(e)
     {
-
         let t = new Set;
         var i = 1 === this.Params.TabType;
         i = (t = i ? ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNormalIndexSet(e) : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetMapIndexSet(e), Array.from(t.values()));
         const s = e =>
         {
-
             switch (e)
             {
-
                 case Protocol_1.Aki.Protocol.zps.Z6n:
                     return 2;
                 case Protocol_1.Aki.Protocol.zps.CMs:
@@ -154,7 +133,6 @@ this.j5c]]
         };
         return i.sort((e, t) =>
         {
-
             var i = s(ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(e));
             r = s(ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(t));
             return i === r ? (e = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e); t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(t); e.SortId === t.SortId ? e.Id - t.Id : e.SortId - t.SortId) : i - r
@@ -162,12 +140,10 @@ this.j5c]]
     }
     Xpt(e)
     {
-
         e && this.PCi(e)
     }
     PCi(e)
     {
-
         this.Kci && this.xqe.DeselectCurrentGridProxy();
         var t = this.cdi.indexOf(e);
         this.xqe.IsGridDisplaying(t) || this.xqe.ScrollToGridIndex(t);
@@ -178,7 +154,6 @@ this.j5c]]
     }
     RefreshItemTipsComp(e)
     {
-
         var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e);
         i = t.Id;
         e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(e);
@@ -188,21 +163,17 @@ this.j5c]]
         r = 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? r.HandBookBgFemalePath : r.HandBookBgPath;
         this.SetTextureByPath(r; this.GetTexture(3), void 0, () =>
         {
-
             this.GetTexture(3).SetSizeFromTexture()
         }), e !== Protocol_1.Aki.Protocol.zps.Z6n ? (r = (StringUtils_1.StringUtils.IsBlank(t.Desc) ? i : t).Desc; this.GetItem(7)?.SetUIActive(!1); this.GetItem(12)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r ?? "")) : (this.GetItem(7)?.SetUIActive(!0); this.GetItem(12)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "RogueRes_CollectionEventLock"));
         e === Protocol_1.Aki.Protocol.zps.ovs ? this.GetItem(8)?.SetUIActive(!1) : (this.GetItem(8)?.SetUIActive(!0); this.X5c(t.Award; e === Protocol_1.Aki.Protocol.zps.Z6n))
     }
     X5c(e, t)
     {
-
         e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e);
         if (!e) return !1;
         for (const r of e.DropPreview)
         {
-
             var i = {
-
                 Data: void 0,
                 Type: 4,
                 ItemConfigId: r[0],
@@ -222,7 +193,6 @@ this.j5c]]
     }
     $5c()
     {
-
         var e = this.Params;
         t = e.Config;
         e = 1 === e.TabType ? ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveNormalAward(t ? t.Id : 0) : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveMapAward(t ? t.Id : 0);

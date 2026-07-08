@@ -2,7 +2,6 @@
 var CreatureDataComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var s;
     r = arguments.length;
     n = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CreatureDataComponent = void 0;
@@ -51,10 +49,8 @@ IK_GROUND_TRACE_RADIUS = 300;
 WATER_TRACE_HEIGHT = 200;
 let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Wpo = 0;
         this.j8 = 0;
@@ -99,7 +95,7 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
         this.IsShowingHandFx = !1;
         this.AutonomousId = 0;
         this.nxl = 0;
-        this.Y9p = [];
+        this.XXp = [];
         this.OccupiedGridInfo = new Map;
         this.DynamicGridInfo = [];
         this.BoardCanMove = !0;
@@ -149,6 +145,8 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
         this.ExhibitionItemId = 0;
         this.FurnitureSlotId = 0;
         this.FurnitureId = 0;
+        this.DollGrabMachineInfo = void 0;
+        this.DollGrabShowcaseInfo = void 0;
         this.HuluSkinId = 0;
         this.wDe = 0;
         this.vH = 0;
@@ -191,24 +189,20 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
         this.TrapAuxiliaryConfigIds = void 0;
         this.ad1 = () =>
         {
-
             var t = ModelManager_1.ModelManager.TraceElementModel.GetTraceTypeElement(UE.TraceSphereElement.StaticClass(), QueryTypeDefine_1.KuroTraceTypeQuery.IkGround, GlobalData_1.GlobalData.World);
             e = (t.Radius = IK_GROUND_TRACE_RADIUS; this.GetPbLocation());
             if (ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation.DeepCopy(e), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.DeepCopy(e), MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.PIl), MathUtils_1.MathUtils.CommonTempVector.Normalize(), MathUtils_1.MathUtils.CommonTempVector.MultiplyEqual(IK_GROUND_TRACE_HEIGHT), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.AdditionEqual(MathUtils_1.MathUtils.CommonTempVector), TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t, ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation), TraceElementCommon_1.TraceElementCommon.SphereTrace(t, PROFILE_IK_GROUND_TRACE))
             {
-
                 e = t.HitResult;
                 if (e?.bBlockingHit) return TraceElementCommon_1.TraceElementCommon.GetImpactPoint(e, 0, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.ToUeVector()
             }
         };
         this.hd1 = () =>
         {
-
             var t = ModelManager_1.ModelManager.TraceElementModel.GetTraceTypeElement(UE.TraceLineElement.StaticClass(), QueryTypeDefine_1.KuroTraceTypeQuery.Water, GlobalData_1.GlobalData.World);
             e = this.GetPbLocation();
             if (ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation.DeepCopy(e), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.DeepCopy(e), MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.PIl), MathUtils_1.MathUtils.CommonTempVector.Normalize(), MathUtils_1.MathUtils.CommonTempVector.MultiplyEqual(WATER_TRACE_HEIGHT), ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation.SubtractionEqual(MathUtils_1.MathUtils.CommonTempVector), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.AdditionEqual(MathUtils_1.MathUtils.CommonTempVector), TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t, ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation), TraceElementCommon_1.TraceElementCommon.LineTrace(t, PROFILE_WATER_TRACE))
             {
-
                 e = t.HitResult;
                 if (e?.bBlockingHit) return TraceElementCommon_1.TraceElementCommon.GetHitLocation(e, 0, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.ToUeVector()
             }
@@ -217,12 +211,10 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.E0), !0
     }
     OnInitData(t)
     {
-
         var e;
         i = t;
         o = i.ComponentsKey;
@@ -230,142 +222,115 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
     }
     get ModelBlueprintPath()
     {
-
         return this.sXr
     }
     SetServerCamp(t)
     {
-
         this._Xr = t
     }
     get CanGetReward()
     {
-
         var t;
         return !(this.ZS1 <= 0) && (t = .001 * Date.now(); this.eM1 < t)
     }
     get IsPosAbnormal()
     {
-
         return this.mXr
     }
     SetPosAbnormal(t)
     {
-
         this.mXr = t
     }
     get EntityPbModelConfigId()
     {
-
         return this.gXr
     }
     get MotorContextId()
     {
-
         return this.DUf
     }
     get LiftFloor()
     {
-
         return this.fXr
     }
     get IsPlotPlayerOwned()
     {
-
         return !!this.pXr && this.pXr === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()
     }
     ClearPlotPlayerInfo()
     {
-
         this.pXr = void 0;
         this.vXr = !1
     }
     GetSummonRandomEntityId(t)
     {
-
         return t > this.GIc.length ? 0 : this.GIc[t]
     }
     SetSummonRandomInfo(t)
     {
-
         this.GIc = t
     }
     get IsConcomitantEntity()
     {
-
         return [Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom].includes(this.SummonType)
     }
     get VisionControlCreatureDataId()
     {
-
         return this.LXr
     }
     set VisionControlCreatureDataId(t)
     {
-
         this.LXr = t
     }
     get VisionServerEntityIds()
     {
-
         return this.NJm
     }
     set VisionServerEntityIds(t)
     {
-
         this.NJm = t
     }
     get CustomServerEntityIds()
     {
-
         return this.RXr
     }
     get BossRushCreatureDataId()
     {
-
         return this.ehm
     }
     get SummonEntityIds()
     {
-
         return this.UXr
     }
     set SummonEntityIds(t)
     {
-
         this.UXr = t
     }
     get ServerStartLocation()
     {
-
         return this.TXr
     }
     GetEntityVar(t)
     {
-
         return this.xRn.get(t)
     }
     SetEntityConditionalName(t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 26, "实体名称改变", ["id";
 this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.xm1 = void 0 : this.xm1 = t
     }
     SetEntityEntityConditionSecondName(t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 26, "实体称号改变", ["id";
 this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.Um1 = void 0 : this.Um1 = t
     }
     SetEntityEntityConditionFunctionPath(t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 26, "实体图标改变", ["id";
 this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.Dm1 = void 0 : this.Dm1 = t
     }
     SetMovementByProtocol(t)
     {
-
         void 0 === this.eXr && (this.eXr = Protocol_1.Aki.Protocol.C8n.create());
         this.eXr.f8n = t.f8n;
         this.eXr.KWn = t.KWn;
@@ -377,61 +342,49 @@ this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.Dm1 = void 
     }
     SetCreatureDataId(t)
     {
-
         this.Wpo = t
     }
     GetCreatureDataId()
     {
-
         return this.Wpo
     }
     GetPlayerId()
     {
-
         return this.j8
     }
     SetPlayerId(t)
     {
-
         this.j8 = t
     }
     GetOwnerId()
     {
-
         return MathUtils_1.MathUtils.LongToBigInt(MathUtils_1.MathUtils.NumberToLong(this.Ehh))
     }
     GetOwnerIncId()
     {
-
         return this.Ehh
     }
     SetOwnerIncId(t)
     {
-
         this.Ehh = t
     }
     GetRoleId()
     {
-
         return this.dFe
     }
     SetRoleId(t)
     {
-
         this.dFe = t
     }
     GetTrackingIsEnable()
     {
-
         return this.CXr
     }
     GetEntityCamp()
     {
-
         if (void 0 !== this._Xr) return this._Xr;
         if (this.GetPbEntityInitData())
         {
-
             var t = this.GetBaseInfo()?.Camp;
             if (void 0 !== t) return t
         }
@@ -442,250 +395,201 @@ this.GetPbDataId()]), 0
     }
     GetRoleConfig()
     {
-
         return this.$Qr || (this.$Qr = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe));
         this.$Qr
     }
     GetAutoRoleConfig()
     {
-
         return this.JZa || (this.JZa = ConfigManager_1.ConfigManager.RoleConfig.GetAutoRoleConfig(this.dFe));
         this.JZa
     }
     GetSkinModelId()
     {
-
         return this.nGl
     }
     GetSkinId()
     {
-
         return this.BIl
     }
     GetOrnamentIds()
     {
-
-        return this.Y9p
+        return this.XXp
     }
     SetOrnamentIds(t)
     {
-
-        this.Y9p = t
+        this.XXp = t
     }
     GetParaglidingSkinId()
     {
-
         return this.mNc
     }
     SetParaglidingSkinId(t)
     {
-
         this.mNc = t
     }
     GetSoarWingSkinId()
     {
-
         return this.fNc
     }
     SetSoarWingSkinId(t)
     {
-
         this.fNc = t
     }
     GetEntityType()
     {
-
         return this.fie
     }
     IsRole()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_Player
     }
     IsAutoRole()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_Player && this.zZa
     }
     IsPlayer()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_PlayerEntity
     }
     IsMonster()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_Monster
     }
     IsNpc()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc
     }
     IsVision()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_Vision
     }
     IsSceneItem()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_SceneItem
     }
     IsAnimal()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_Animal
     }
     IsCustom()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.Proto_Custom
     }
     IsCharacter()
     {
-
         return this.IsRole() || this.IsMonster() || this.IsNpc() || this.IsVision() || this.IsAnimal()
     }
     IsVehicle()
     {
-
         return this.fie === Protocol_1.Aki.Protocol.kks.HI_
     }
     IsScanTreasureBox()
     {
-
         var t = this.GetPbModelConfig()?.EntityType;
         return "TreasureBox" === t || "HookTreasureBox" === t
     }
     GetSubEntityType()
     {
-
         return this.QQr
     }
     SetEntityType(t)
     {
-
         this.fie = t
     }
     SetSubEntityType(t)
     {
-
         this.QQr = t
     }
     GetEntityConfigType()
     {
-
         return this.XQr
     }
     SetEntityConfigType(t)
     {
-
         this.XQr = t
     }
     GetLife()
     {
-
         return 0
     }
     GetMaxLife()
     {
-
         return 0
     }
     GetHardnessModeId()
     {
-
         return this.YQr
     }
     SetAiWeaponId(t)
     {
-
         this.oXr = t
     }
     GetAiWeaponId()
     {
-
         return this.oXr
     }
     SetDurabilityValue(t)
     {
-
         this.aXr = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemDurabilityChange, t)
     }
     GetDurabilityValue()
     {
-
         return this.aXr
     }
     SetHardnessModeId(t)
     {
-
         this.YQr = t
     }
     PXr(t)
     {
-
         this.MXr = new AdviceData_1.AdviceEntityData;
         this.MXr.Phrase(t)
     }
     GetAdviceInfo()
     {
-
         return this.MXr
     }
     SetSummonerId(t)
     {
-
         this.JQr = t
     }
     GetSummonerId()
     {
-
         return this.JQr
     }
     SetSummonerPlayerId(t)
     {
-
         this.zQr = t
     }
     GetSummonerPlayerId()
     {
-
         return this.zQr
     }
     SetSummonsVersion(t)
     {
-
         this.ZQr = t
     }
     GetSummonsVersion()
     {
-
         return this.ZQr
     }
     GetMovementInfo()
     {
-
         return this.eXr
     }
     SetMovementInfo(t)
     {
-
         this.eXr = t
     }
     GetPbLocation()
     {
-
         var t, e, i;
         return this.eXr?.P5n ? (t = (i = this.eXr.P5n).X || 0; e = i.Y || 0; i = i.Z || 0, new UE.VectorDouble(t, e, i)) : Vector_1.Vector.ZeroVectorDouble
     }
     GetLocation()
     {
-
         if (this.sd1)
         {
-
             var t = this.D_GetLocationIsSnap();
             if (t) return t;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 72, "寻找实体最近吸附的合法位置失败", ["MovementInfo";
@@ -696,18 +600,15 @@ this.dXr])
     }
     D_GetLocationIsSnap()
     {
-
         for (const e of [this.ad1;
 this.hd1])
         {
-
             var t = e();
             if (t) return t
         }
     }
     SetLocation(t)
     {
-
         this.eXr || (this.eXr = Protocol_1.Aki.Protocol.C8n.create());
         this.eXr.P5n || (this.eXr.P5n = Protocol_1.Aki.Protocol.Gks.create());
         this.eXr.P5n.X = t.X ?? 0;
@@ -718,13 +619,11 @@ this.hd1])
     }
     GetRotation()
     {
-
         var t, e, i;
         return this.eXr?.g8n ? (t = (i = this.eXr.g8n).Pitch || 0; e = i.Yaw || 0; i = i.Roll || 0, new UE.Rotator(t, e, i)) : new UE.Rotator(0, 0, 0)
     }
     SetRotation(t)
     {
-
         this.eXr || (this.eXr = Protocol_1.Aki.Protocol.C8n.create());
         this.eXr.g8n || (this.eXr.g8n = Protocol_1.Aki.Protocol.D2s.create());
         this.eXr.g8n.Pitch = t.Pitch;
@@ -733,73 +632,60 @@ this.hd1])
     }
     D_GetTransform()
     {
-
         var t = this.GetLocation();
         e = this.GetRotation();
         return UE.KismetMathLibrary.MakeTransformDouble(t, e, Vector_1.Vector.OneVector)
     }
     GetBlackboard()
     {
-
         return this.Yre
     }
     SetBlackboardsByProtocol(t)
     {
-
         if (void 0 !== t)
             for (const e of t) this.SetBlackboardByProtocol(e)
     }
     SetBlackboardByProtocol(t)
     {
-
         void 0 !== t && (t = BlackboardMap_1.BlackboardParam.CreateByProtocol(t)) && this.Yre.SetValue(t.GetKey(), t)
     }
     SetBlackboardsByConfig(t)
     {
-
         if (void 0 !== t)
             for (const i of t)
             {
-
                 var e = BlackboardMap_1.BlackboardParam.CreateByConfig(i);
                 e && this.Yre.SetValue(e.GetKey(), e)
             }
     }
     GetBlackboardByKey(t)
     {
-
         return this.Yre.GetValue(t)
     }
     SetBlackboard(t, e)
     {
-
         void 0 !== e && this.Yre.SetValue(t, e)
     }
     RemoveBlackboard(t)
     {
-
         return this.Yre.RemoveValue(t)
     }
     GetPublicTags()
     {
-
         return this.tXr
     }
     SetPublicTags(t)
     {
-
         this.tXr.length = 0;
         for (const e of t) this.AddPublicTags(e);
         this.mQt.has(e) || this.mQt.add(e)
     }
     AddPublicTags(t)
     {
-
         this.ContainsPublicTag(t) || (this.tXr.push(t); this.mQt.has(t)) || this.mQt.add(t)
     }
     RemovePublicTag(e)
     {
-
         for (let t = 0; t < this.tXr.length;
             ++t)
             if (this.tXr[t] === e) return this.tXr.splice(t, 1);
@@ -808,93 +694,75 @@ this.hd1])
     }
     ClearPublicTags()
     {
-
         this.tXr.length = 0
     }
     ContainsPublicTag(t)
     {
-
         for (const e of this.tXr)
             if (e === t) return !0;
         return !1
     }
     ContainsTag(t)
     {
-
         return this.mQt.has(t)
     }
     GetVisible()
     {
-
         return (!this.pXr || !this.vXr) && this.yne
     }
     SetVisible(t)
     {
-
         (this.yne = t) && (this.JVg = !1)
     }
     IsDisableByServer()
     {
-
         return this.JVg
     }
     GetComponentKey()
     {
-
         return this.AXr
     }
     SetComponentKey(t)
     {
-
         this.AXr = t
     }
     GetIsStaticInit()
     {
-
         return this.iXr
     }
     SetWeaponSkinId(t)
     {
-
         this.nxl = t
     }
     GetWeaponSkinId()
     {
-
         return this.nxl
     }
     SetIsStaticInit(t)
     {
-
         this.iXr = t
     }
     SetEntityCommonTags(t)
     {
-
         this.EntityCommonTags.clear();
         for (const e of t) this.EntityCommonTags.add(e)
     }
     UpdateEntityCommonTags(t)
     {
-
         if (0 !== t.length)
             for (const e of t) this.EntityCommonTags.has(e.m5n) ? e.lWn || this.EntityCommonTags.delete(e.m5n) : e.lWn && this.EntityCommonTags.add(e.m5n)
     }
     SetModelConfig(t)
     {
-
         var e;
         this.rXr !== t && (this.rXr = t, (e = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(0, t.toString())) ? this.nXr = e : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型配置不存在", ["ModelConfigId", t]))
     }
     GetModelId()
     {
-
         if (this.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player)
         {
-
             if (this.zZa)
             {
-
                 var t = this.GetAutoRoleConfig();
                 if (t) return t.ModelId;
                 Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "Ai角色缺少配置", ["CreatureDataId";
@@ -912,10 +780,8 @@ this.GetPbDataId()]), 0)
     }
     GetModelConfig()
     {
-
         if (!this.nXr)
         {
-
             let t = void 0;
             (t = this.dXr ? (0, IComponent_1.getComponent)(this.dXr.ComponentsData, "ModelComponent") : t) ? this.xXr(t.ModelType): this.nXr = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(0; this.GetModelId().toString())
         }
@@ -923,10 +789,8 @@ this.GetPbDataId()]), 0)
     }
     xXr(t)
     {
-
         switch (t.Type)
         {
-
             case "LevelPrefab":
                 this.nXr = new UE.SModelConfig;
                 this.sXr = IComponent_1.levelPrefabBpPathConfig[t.BlueprintPath];
@@ -947,7 +811,6 @@ this.GetPbDataId()]), 0)
                 e = UE.KismetSystemLibrary.Conv_SoftClassPathToSoftClassRef(e);
                 if (this.nXr.动画蓝图 = e, t.NpcModel) switch (t.NpcModel.Type)
                 {
-
                     case "Da":
                         var i = UE.KismetSystemLibrary.MakeSoftClassPath(t.NpcModel.Da);
                         this.nXr.DA = i;
@@ -975,7 +838,6 @@ this.GetPbDataId()]), 0)
     }
     GetEntityPropertyConfig()
     {
-
         if (this.t4r) return this.t4r;
         let t = "";
         this.fie === Protocol_1.Aki.Protocol.kks.Proto_Player ? (e = this.GetRoleConfig(); t = e.EntityProperty.toString()) : (e = this.GetBaseInfo())?.EntityPropertyId ? t = e.EntityPropertyId.toString() : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息EntityPropertyId", ["CreatureDataId";
@@ -989,42 +851,34 @@ this.GetPbDataId()]);
     }
     GetRemoveState()
     {
-
         return this.ou
     }
     SetRemoveState(t)
     {
-
         this.ou = t
     }
     SetInitLocation(t)
     {
-
         this.qne = t
     }
     GetInitLocation()
     {
-
         return this.qne
     }
     GetInitGravityDirection()
     {
-
         return this.PIl
     }
     GetInitLinearVelocity()
     {
-
         return this.hXr
     }
     GetInitCharacterState()
     {
-
         return this.lXr
     }
     Reset()
     {
-
         this.ClearPublicTags();
         this.mQt.clear();
         this.SetHardnessModeId(0);
@@ -1036,25 +890,20 @@ this.GetPbDataId()]);
     }
     GetPbDataId()
     {
-
         return this.wDe
     }
     SetPrefabId(t)
     {
-
         this.vH = t
     }
     GetPrefabId()
     {
-
         return this.vH
     }
     GetMonsterMatchType()
     {
-
         if (this.dXr)
         {
-
             var t = this.GetBaseInfo();
             if (t) return t.Category.MonsterMatchType;
             Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[CreatureData.GetMonsterMatchType] 实体的BaseInfoComponent空。", ["PbDataId";
@@ -1063,12 +912,10 @@ this.wDe])
     }
     SetPbDataByProtocol(t)
     {
-
         var e = t;
         if (this.wDe = e.v9n; this.vH = e.LEs; this.mXr = e.iys; this.SetOwnerIncId(MathUtils_1.MathUtils.LongToNumber(e.JE_)); this.XQr === Protocol_1.Aki.Protocol.rLs.Proto_Character) this.SetRoleId(t.v9n);
         else if (this.XQr !== Protocol_1.Aki.Protocol.rLs.Proto_OldEntity)
         {
-
             if (!this.dXr) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[CreatureDataComponent.SetPbDataByProtocol] PbEntityInitData数据为空。", ["EntityConfigType";
 this.XQr], ["PbDataId";
 this.wDe]), !1;
@@ -1102,7 +949,6 @@ this.wDe]), !1;
     }
     d3g(t)
     {
-
         var e;
         0 < t.eI_ ? (e = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinData(t.eI_); this.nGl = e?.GetRoleMeshId() ?? 0; this.BIl = t.eI_) : this.GetEntityType() === Protocol_1.Aki.Protocol.kks.HI_ ? "Motorcycle" === this.GetBaseInfo()?.Category.VehicleType && this.MotorOutlookInfo?.bvg && (e = MotorFrameById_1.configMotorFrameById.GetConfig(this.MotorOutlookInfo.bvg); this.nGl = e?.ModelId ?? 0; this.BIl = this.MotorOutlookInfo.bvg, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 6, "Motor Outlook Frame Equipped", ["SkinId";
 this.BIl], ["SkinModelId";
@@ -1110,15 +956,12 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
     }
     wXr(t)
     {
-
         this.ComponentDataMap.clear();
         for (const C of t)
         {
-
             var e = C.C3s;
             switch (this.ComponentDataMap.set(e, C), e)
             {
-
                 case "sys":
                     this.SetHardnessModeId(C.sys.$Wn);
                     break;
@@ -1154,9 +997,9 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
                     break;
                 case "Dys":
                     this.NJm.length = 0;
-                    for (const m of C.Dys.wzm) this.NJm.push(MathUtils_1.MathUtils.LongToNumber(m));
+                    for (const c of C.Dys.wzm) this.NJm.push(MathUtils_1.MathUtils.LongToNumber(c));
                     this.RXr.length = 0;
-                    for (const c of C.Dys.OIs) this.RXr.push(MathUtils_1.MathUtils.LongToNumber(c));
+                    for (const m of C.Dys.OIs) this.RXr.push(MathUtils_1.MathUtils.LongToNumber(m));
                     this.VisionControlCreatureDataId = MathUtils_1.MathUtils.LongToNumber(C.Dys.kIs);
                     this.ehm = MathUtils_1.MathUtils.LongToNumber(C.Dys.Vnm);
                     break;
@@ -1189,7 +1032,7 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
                     break;
                 case "_DC":
                     o = C._DC;
-                    this.Y9p = o.uDC ?? [];
+                    this.XXp = o.uDC ?? [];
                     break;
                 case "sI_":
                     var s = C.sI_;
@@ -1301,112 +1144,97 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
                     break;
                 case "mPg":
                     d = C.mPg;
-                    d && (this.FurnitureId = d.fPg; this.FurnitureSlotId = d.T4d)
+                    d && (this.FurnitureId = d.fPg; this.FurnitureSlotId = d.T4d);
+                    break;
+                case "bpp":
+                    this.DollGrabMachineInfo = C.bpp;
+                    break;
+                case "A3p":
+                    this.DollGrabShowcaseInfo = C.A3p
             }
         }
     }
     GetPbEntityInitData()
     {
-
         return this.dXr
     }
     GetPbModelConfig()
     {
-
         if (this.gXr && 0 !== this.gXr.length) return this.ger || (this.ger = ModelManager_1.ModelManager.CreatureModel.GetEntityModel(this.gXr));
         this.ger
     }
     UpdateRewardState(t)
     {
-
         t && (this.ZS1 = t.Np1; this.eM1 = MathUtils_1.MathUtils.LongToNumber(t.Vp1))
     }
     GetLoading()
     {
-
         return this.Dne
     }
     SetLoading(t)
     {
-
         this.Dne = t
     }
     GetPreloadFinished()
     {
-
         return this.yXr
     }
     SetPreloadFinished(t)
     {
-
         this.yXr = t
     }
     GetEntityCommonTags()
     {
-
         return this.EntityCommonTags
     }
     SetLivingStatus(t)
     {
-
         this.LivingStatus = t
     }
     GetLivingStatus()
     {
-
         return this.LivingStatus
     }
     SetEnterComponent(t)
     {
-
         this.IXr = t
     }
     GetEntityEnterComponentState()
     {
-
         return this.IXr
     }
     GetBaseInfo()
     {
-
         return this.EXr || (this.dXr ? (this.EXr = (0, IComponent_1.getComponent)(this.dXr.ComponentsData, "BaseInfoComponent"); this.EXr) : void 0)
     }
     GetEntityTidName()
     {
-
         return this.xm1 || this.GetBaseInfo()?.TidName
     }
     GetEntitySecondName()
     {
-
         return this.Um1
     }
     GetEntityFunctionIcon()
     {
-
         return this.Dm1
     }
     GetMonsterComponent()
     {
-
         if (this.dXr) return (0, IComponent_1.getComponent)(this.dXr.ComponentsData, "MonsterComponent")
     }
     GetAttributeComponent()
     {
-
         if (this.dXr) return (0, IComponent_1.getComponent)(this.dXr.ComponentsData, "AttributeComponent")
     }
     GetVisionComponent()
     {
-
         if (this.dXr) return (0, IComponent_1.getComponent)(this.dXr.ComponentsData, "VisionComponent")
     }
     GetEntityOnlineInteractType()
     {
-
         if (this.GetPbEntityInitData())
         {
-
             var t = this.GetBaseInfo()?.OnlineInteractType;
             if (void 0 !== t) return t
         }
@@ -1414,10 +1242,8 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
     }
     GetEntityTimeScaleModifyStrategy()
     {
-
         if (this.GetPbEntityInitData())
         {
-
             var t = this.GetBaseInfo()?.TimeScaleModifyStrategy;
             if (void 0 !== t) return t
         }
@@ -1425,17 +1251,14 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
     }
     GetFightInterConfig()
     {
-
         return this.SXr || (this.dXr ? (this.SXr = (0, IComponent_1.getComponent)(this.dXr.ComponentsData, "FightInteractComponent"); this.SXr) : void 0)
     }
     GetModelComponent()
     {
-
         if (this.dXr) return (0, IComponent_1.getComponent)(this.dXr.ComponentsData, "ModelComponent")
     }
     RequestPosAbnormal()
     {
-
         this.mXr = !0;
         var t = Protocol_1.Aki.Protocol.kes.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo);
@@ -1444,7 +1267,6 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
     }
     IsRealMonster()
     {
-
         var t = this.fie === Protocol_1.Aki.Protocol.kks.Proto_Monster;
         e = void 0 === this.GetMonsterComponent();
         i = 0 === this.GetMonsterComponent()?.FightConfigId;
@@ -1452,70 +1274,57 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
     }
     IsCharacterMonster()
     {
-
         var t;
         return void 0 === this.irl && (this.irl = !1; this.IsAutoRole() || this.IsMonster() && (t = this.GetMonsterComponent()?.FightConfigId) && (t = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(t)) && 0 < t.RoleMappingId) && (this.irl = !0);
         this.irl
     }
     IsSummonByCharacterMonster()
     {
-
         var t;
         return void 0 === this.rrl && (this.rrl = !1; this.IsMonster() && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.GetSummonerId()))?.Valid && (t = t.Entity.GetComponent(0))?.Valid && t.IsCharacterMonster()) && (this.rrl = !0);
         this.rrl
     }
     IsLowFrequencyUpdateStrategy()
     {
-
         return 1 === this.EXr?.EntityUpdateStrategy
     }
     IsHighFrequencyUpdateStrategy()
     {
-
         return 2 === this.EXr?.EntityUpdateStrategy
     }
     GetAwakedEntities()
     {
-
         return this.uXr || (this.uXr = []; this.dXr && this.dXr.Children && 0 < this.dXr.Children.length && this.dXr.Children.forEach(t =>
         {
-
             this.BXr(t) && this.uXr.push(this.bXr(t))
         }));
         this.uXr
     }
     bXr(t)
     {
-
         var e;
         return CreatureDataComponent_1.qXr.has(t) ? CreatureDataComponent_1.qXr.get(t) : (e = t.split("_"); e = parseInt(e[2]), CreatureDataComponent_1.qXr.set(t, e), e)
     }
     BXr(t)
     {
-
         return "e" === t.split("_")[0]
     }
     sQt(t)
     {
-
         for (const i of Object.keys(t))
         {
-
             var e = t[i];
             this.xRn.set(i, e), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate, i, e)
         }
     }
     UpdateVar(t, e)
     {
-
         this.xRn.set(t, e), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate, t, e)
     }
     nTa()
     {
-
         this.CustomServerEntityIds.forEach(t =>
         {
-
             CreatureGroupController_1.CreatureGroupController.AddBindEntity(t; this.Wpo)
         });
         for (const t of this.VisionServerEntityIds) CreatureGroupController_1.CreatureGroupController.AddBindEntity(t; this.Wpo);
@@ -1523,18 +1332,15 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
         this.JQr && CreatureGroupController_1.CreatureGroupController.AddBindEntity(this.Wpo; this.JQr);
         this.PbCombinePartInfoList && this.PbCombinePartInfoList.forEach(t =>
         {
-
             CreatureGroupController_1.CreatureGroupController.AddBindEntity(this.Wpo, MathUtils_1.MathUtils.LongToNumber(t.Tql))
         })
     }
     GetTemplateId()
     {
-
         return this.d7a?.Id ?? 0
     }
     GetTemplateData(t)
     {
-
         var e = this.d7a?.ComponentsData;
         if (e) return (0, IComponent_1.getComponent)(e, t)
     }

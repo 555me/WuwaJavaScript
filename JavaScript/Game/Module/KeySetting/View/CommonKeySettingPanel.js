@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonKeySettingPanel = void 0;
@@ -26,10 +25,8 @@ KeySettingViewModel_1 = require("../KeySettingViewModel");
 CommonKeySettingRowsPanel_1 = require("./CommonKeySettingRowsPanel");
 class CommonKeySettingPanel extends KeySettingPanelBase_1.KeySettingPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.vIa = void 0;
         this.vxi = void 0;
@@ -40,41 +37,34 @@ class CommonKeySettingPanel extends KeySettingPanelBase_1.KeySettingPanelBase
         this.m2n = void 0;
         this.Exi = () =>
         {
-
             1 === KeySettingViewModel_1.KeySettingViewModel.InputControllerType ? KeySettingViewModel_1.KeySettingViewModel.InputControllerType = 2 : 2 === KeySettingViewModel_1.KeySettingViewModel.InputControllerType && (KeySettingViewModel_1.KeySettingViewModel.InputControllerType = 1);
             this.bl(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
         };
         this.yxi = () =>
         {
-
             1 === KeySettingViewModel_1.KeySettingViewModel.InputControllerType ? KeySettingViewModel_1.KeySettingViewModel.InputControllerType = 2 : 2 === KeySettingViewModel_1.KeySettingViewModel.InputControllerType && (KeySettingViewModel_1.KeySettingViewModel.InputControllerType = 1);
             this.bl(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
         };
         this.Ixi = () =>
         {
-
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(179);
             e.FunctionMap.set(2, () =>
             {
-
                 KeySettingViewModel_1.KeySettingViewModel.ResetSettings(), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1);
                 this.bl()
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
         this.Prh = () =>
         {
-
             UiManager_1.UiManager.OpenView("OperationPreferencesView")
         };
         this.TZa = () =>
         {
-
             1 === KeySettingViewModel_1.KeySettingViewModel.CurrentDeviceType && (KeySettingViewModel_1.KeySettingViewModel.IsEditing && KeySettingViewModel_1.KeySettingViewModel.ExternalFinishEditKey(); this.bl())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIButtonComponent], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIButtonComponent], [16, UE.UIButtonComponent], [17, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.Exi], [1;
@@ -86,7 +76,6 @@ this.Prh]]
     }
     async OnBeforeStartAsync()
     {
-
         this.vxi = new PsGamepadItem_1.PsGamepadItem;
         this.pxi = new XboxGamepadItem_1.XboxGamepadItem;
         this.rzu = new CommonKeySettingRowsPanel_1.CommonKeySettingRowsPanel;
@@ -97,7 +86,6 @@ this.Prh]]
     }
     OnStart()
     {
-
         this.bl();
         this.Fxi();
         this.Rka(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDeviceLangChange; this.TZa);
@@ -105,26 +93,22 @@ this.Prh]]
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDeviceLangChange; this.TZa)
     }
     OnWaitKeySetting()
     {}
     OnBeforeBeginEditKey()
     {
-
         this.rzu?.StopScroll();
         this.ozu?.StopScroll()
     }
     OnBeginEditKey()
     {
-
         this.vIa?.SetAllKeyDisable();
         this.Fxi("EditKey_Text")
     }
     OnFinishEditKey()
     {
-
         this.Fxi()
     }
     OnKeyChange(e, t)
@@ -133,33 +117,27 @@ this.Prh]]
     {}
     OnKeyHover(e)
     {
-
         1 !== KeySettingViewModel_1.KeySettingViewModel.InputControllerType && (this.Mxi = e) && (e = e.GetDisplayKeyName(KeySettingViewModel_1.KeySettingViewModel.InputControllerType)) ? this.vIa?.SetKeysEnable(e) : this.vIa?.SetAllKeyDisable()
     }
     OnKeyUnHover(e)
     {
-
         1 !== KeySettingViewModel_1.KeySettingViewModel.InputControllerType && this.Mxi && this.Mxi.ConfigId !== e?.ConfigId || this.vIa?.SetAllKeyDisable()
     }
     bl()
     {
-
         this.jxi();
         this.Wxi();
         this.Kxi()
     }
     jxi()
     {
-
         var e = KeySettingDefine_1.keySettingDeviceInfoRecord[KeySettingViewModel_1.KeySettingViewModel.CurrentDeviceType];
         e && (e = e.NameTextId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e); 1 === KeySettingViewModel_1.KeySettingViewModel.CurrentDeviceType ? (this.GetButton(0)?.SetSelfInteractive(!1); this.GetButton(1)?.SetSelfInteractive(!0)) : (this.GetButton(0)?.SetSelfInteractive(!0); this.GetButton(1)?.SetSelfInteractive(!1)))
     }
     Wxi()
     {
-
         switch (KeySettingViewModel_1.KeySettingViewModel.InputControllerType)
         {
-
             case 1:
                 this.Pn1();
                 break;
@@ -169,13 +147,11 @@ this.Prh]]
     }
     Kxi()
     {
-
         var e;
         (2 === KeySettingViewModel_1.KeySettingViewModel.InputControllerType ? (e = InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum(), Info_1.Info.CheckIsPsGamepad(e) ? (this.vIa = this.vxi; this.vxi?.SetActive(!0); this.pxi) : (this.vIa = this.pxi; this.pxi?.SetActive(!0); this.vxi)) : (this.vIa = void 0; this.vxi?.SetActive(!1); this.pxi))?.SetActive(!1)
     }
     Pn1()
     {
-
         this.rzu?.Refresh(KeySettingViewModel_1.KeySettingViewModel.GetKeySettingDataList(), KeySettingViewModel_1.KeySettingViewModel.InputControllerType);
         this.rzu?.SetActive(!0);
         this.ozu?.SetActive(!1);
@@ -188,7 +164,6 @@ this.Prh]]
     }
     xn1()
     {
-
         this.ozu?.Refresh(KeySettingViewModel_1.KeySettingViewModel.GetKeySettingDataList(), KeySettingViewModel_1.KeySettingViewModel.InputControllerType);
         this.ozu?.SetActive(!0);
         this.rzu?.SetActive(!1);
@@ -205,12 +180,10 @@ this.Prh]]
     }
     Fxi(e)
     {
-
         StringUtils_1.StringUtils.IsEmpty(e) ? (this.GetItem(7)?.SetUIActive(!1); this.GetItem(11)?.SetUIActive(!0); this.m2n.StopCurrentSequence()) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e); this.GetItem(7)?.SetUIActive(!0); this.GetItem(11)?.SetUIActive(!1); this.m2n.PlayLevelSequenceByName("Start"))
     }
     Rka()
     {
-
         var e = Info_1.Info.IsHomeConsolePlatform();
         t = Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad();
         t = (this.GetButton(0)?.RootUIComp.SetUIActive(!e && !t); this.GetButton(1)?.RootUIComp.SetUIActive(!e && !t), InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum());

@@ -11,9 +11,6 @@ EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 GameplayCueController_1 = require("./Controller/GameplayCueController");
 GameplayCueMagnitude_1 = require("./GameplayCueMagnitude");
-SUIGUANG_MONSTER_NAME_KEYWORD = "BP_MB1SuiguangMd00501";
-SUIGUANG_OVERRIDE_CUE_ID = 1511800201;
-SUIGUANG_OVERRIDE_DA_PATH = "/Game/Aki/Render/Data/LucyXRay/DA_Lucy_XRay_BigMonster.DA_Lucy_XRay_BigMonster";
 class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude
 {
     constructor()
@@ -39,12 +36,7 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude
     }
     OnCreate()
     {
-        var e = this.ActorInternal?.GetName?.() ?? "";
-        t = this.CueConfig.Id === SUIGUANG_OVERRIDE_CUE_ID && e.includes(SUIGUANG_MONSTER_NAME_KEYWORD);
-        i = t ? SUIGUANG_OVERRIDE_DA_PATH : this.GetPath();
-        t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayCueMaterial: 怪物BP_MB1SuiguangMd00501 XRay DA临时替换", ["CueId";
-this.CueConfig.Id], ["ActorName", e], ["Origin";
-this.GetPath()], ["Override", SUIGUANG_OVERRIDE_DA_PATH]), ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Object; e =>
+        ResourceSystem_1.ResourceSystem.LoadAsync(this.GetPath(), UE.Object; e =>
         {
             this.IsActive && (this.BeginCallback?.(); this.Mgc = e; this.Wrd(); this.I$o(), super.OnCreate())
         })

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomManageSettingTitleItem = void 0;
@@ -15,87 +14,71 @@ InventoryDefine_1 = require("../InventoryDefine");
 PhantomManageSettingGrid_1 = require("./PhantomManageSettingGrid");
 class PhantomManageSettingTitleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Gqu = 1;
         this.s4e = void 0;
         this.fTu = t =>
         {
-
             2 !== t && 3 !== t && 4 !== t || this.RefreshByViewModelAsync()
         };
         this.hJs = (t, e) =>
         {
-
             1 === this.Gqu ? PhantomManageSettingTitleItem.ViewModel.SetEditDataById(t.RuleId, t.Value, e) : e ? (e = this.RB_(t), UiManager_1.UiManager.OpenView("PhantomManageConfigSelectView", e)) : PhantomManageSettingTitleItem.ViewModel.SetEditDataById(t.RuleId, t.Value, !1)
         };
         this.Hqu = t =>
         {
-
             for (var [e, i] of t) PhantomManageSettingTitleItem.ViewModel.SetEditDataByIdList(e, i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIVerticalLayout]]
     }
     OnStart()
     {
-
         PhantomManageSettingTitleItem.ViewModel.Bind(this.fTu)
     }
     OnBeforeDestroy()
     {
-
         PhantomManageSettingTitleItem.ViewModel.UnBind(this.fTu)
     }
     async RefreshAsync(t, e, i)
     {
-
         this.Pe = t;
         this.$qu(), await this.RefreshByViewModelAsync()
     }
     async RefreshByViewModelAsync()
     {
-
         this.s4e || await this.Wqu(this.Pe.FilterRuleId);
         var t = this.Qqu();
         await this.s4e.RefreshAsync(t)
     }
     Refresh(t, e, i)
     {
-
         var a = new UiAsyncTask_1.UiAsyncTask("RefreshAsync", async () =>
         {
-
             await this.RefreshAsync(t, e, i)
         });
         this.RunAsyncTask(a)
     }
     $qu()
     {
-
         var t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(this.Pe.FilterRuleId);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Title)
     }
     RefreshByView()
     {
-
         this.RefreshByViewModelAsync()
     }
     GetKey(t, e)
     {
-
         return t.FilterRuleId
     }
     async Wqu(t)
     {
-
         var e = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(t).FilterType;
         e = (this.Gqu = InventoryDefine_1.recFilterRuleToGirdType[e]; 1 === this.Gqu ? "UiItem_Inventory_EchoSetGroup02_Prefab" : "UiItem_Inventory_EchoSetGroup04_Prefab");
         t = (this.s4e = new PhantomManageSettingGrid_1.SettingGridLayout(t; this.Gqu); this.s4e.CallbackOnClicked = this.hJs; this.GetVerticalLayout(1));
@@ -103,10 +86,8 @@ class PhantomManageSettingTitleItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     RB_(t)
     {
-
         var e = PhantomManageSettingTitleItem.ViewModel.GetEditDataByRuleId(t.RuleId);
         return {
-
             GridType: ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(this.Pe.FilterId).GridType,
             FilterId: this.Pe.FilterId,
             RuleIdList: [t.RuleId],
@@ -116,7 +97,6 @@ class PhantomManageSettingTitleItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     Qqu()
     {
-
         var t = this.Pe.FilterRuleId;
         e = PhantomManageSettingTitleItem.ViewModel.GetSelectConfig();
         i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(t);
@@ -130,7 +110,6 @@ class PhantomManageSettingTitleItem extends GridProxyAbstract_1.GridProxyAbstrac
         h = [];
         h.push(
         {
-
             IsFirst: !0,
             IsEmpty: !n && s,
             IsAdd: 2 === i && n,
@@ -141,9 +120,7 @@ class PhantomManageSettingTitleItem extends GridProxyAbstract_1.GridProxyAbstrac
         });
         for (const g of a)
         {
-
             var o = {
-
                 IsFirst: !1,
                 IsEmpty: !1,
                 IsAdd: !1,

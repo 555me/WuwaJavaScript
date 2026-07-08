@@ -2,7 +2,6 @@
 var CharacterPhysicsAssetComponent_1;
 __decorate = this && this.__decorate || function (t, e, s, i)
 {
-
     var o;
     r = arguments.length;
     h = r < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, s) : i;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, s, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterPhysicsAssetComponent = void 0;
@@ -30,56 +28,46 @@ RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 ragDoll = new UE.FName("RagDoll");
 class PhysicsState
 {
-
     constructor()
     {
-
         this.Active = !1;
         this.QuitCache = !1
     }
     InitBaseState(t)
     {
-
         this.Active = t;
         this.QuitCache = !1
     }
     ClearAnimState()
     {
-
         this.QuitCache = !1
     }
     SetNewState(t)
     {
-
         this.Active && !t && (this.QuitCache = !0);
         this.Active = t
     }
     StateInherit(t)
     {
-
         this.Active = t.Active;
         this.QuitCache = t.QuitCache
     }
 }
 class PhysicsAssetLoader
 {
-
     constructor()
     {
-
         this.BoneNames = new Array;
         this.LoadSuccess = !1;
         this.ActorComp = void 0
     }
     SetDataAndLoadAsset(t, e, s)
     {
-
         if (this.LoadSuccess = !1; 0 === e.BoneNames.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "该角色未在角色物理资产配置表中配置骨骼名 /Config/j.角色物理资产", ["默认值Id", e.Id]), !1;
         const i = e.PhysicsAssetPath;
         if (!i || "" === i) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "该角色未在角色物理资产配置表中骨骼路径配置为空 /Config/j.角色物理资产", ["默认值Id", e.Id]), !1;
         this.ActorComp = t, ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.PhysicsAsset; t =>
         {
-
             t || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "该角色未在角色物理资产配置表中骨骼路径配置加载失败 /Config/j.角色物理资产", ["path", i]);
             this.ActorComp.Actor.Mesh.SetPhysicsAsset(t, !0);
             this.LoadSuccess = !0, s()
@@ -89,7 +77,6 @@ class PhysicsAssetLoader
     }
     ClearData()
     {
-
         this.BoneNames.length = 0;
         this.ActorComp = void 0;
         this.LoadSuccess = !1
@@ -97,10 +84,8 @@ class PhysicsAssetLoader
 }
 let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class CharacterPhysicsAssetComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ijr = !1;
         this.Tjr = void 0;
@@ -113,44 +98,37 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
         this.Ype = !1;
         this.I3r = t =>
         {
-
-            t = t.GetComponent(79);
+            t = t.GetComponent(80);
             t.Tjr.ClearAnimState()
         };
         this.Rjr = (t, e) =>
         {
-
             e ? this.Djr++ : this.Djr--;
             0 === this.Djr ? this.Ujr(!1) : this.Ujr(!0)
         }
     }
     static get Dependencies()
     {
-
-        return [3, 220, 190]
+        return [3, 222, 192]
     }
     OnInitData()
     {
-
         return this.Tjr = new PhysicsState;
         this.Ljr = new PhysicsAssetLoader, !0
     }
     OnStart()
     {
-
         if (this.Hte = this.Entity.GetComponent(3); this.Hte.CreatureData?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || !this.Hte.IsAutonomousProxy) return this.Ijr = !1, !(this.Hte = void 0);
-        this.Lie = this.Entity.GetComponent(220);
-        this.oRe = this.Entity.GetComponent(190);
+        this.Lie = this.Entity.GetComponent(222);
+        this.oRe = this.Entity.GetComponent(192);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         t = ConfigManager_1.ConfigManager.EntityPhysicsAssetConfig.GetPhysicsAssetConfigByRoleBody(t);
         for (const e of CharacterPhysicsAssetComponent_1.Ajr) this.Lie.HasTag(e) && this.Djr++;
         if (this.Tjr.InitBaseState(0 < this.Djr); this.Ijr = this.Ljr.SetDataAndLoadAsset(this.Hte, t, () =>
             {
-
                 this.Ujr(this.Tjr.Active, !0)
             }); this.Ijr)
         {
-
             if (this.Lie?.Valid)
                 for (const s of CharacterPhysicsAssetComponent_1.Ajr) this.Lie.HasTag(s) && this.Djr++;
             this.Cer.push(this.Lie.ListenForTagAddOrRemove(s; this.Rjr));
@@ -160,7 +138,6 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     }
     OnClear()
     {
-
         for (const t of this.Cer) t.EndTask();
         return this.Cer.length = 0;
         this.Ljr.ClearData();
@@ -168,14 +145,11 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
     }
     Ujr(e; t = !1)
     {
-
         if ((this.Tjr.Active !== e || t) && this.Ljr.LoadSuccess)
         {
-
             let t = !0;
             if (e)
             {
-
                 if (!(t = this.Hte.SetMeshCollisionEnabled(2, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "角色物理资产模拟设置CollisionEnable失败", ["Entity";
 this.Entity.Id]));
                 if (!(t = this.Hte.SetMeshCollisionObjectType(5, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "角色物理资产模拟设置CollisionObjectType失败", ["Entity";
@@ -187,7 +161,6 @@ this.Entity.Id])
             }
             else
             {
-
                 if (!(t = (t = t && this.Hte.SetMeshCollisionEnabled(0, "布娃娃效果")) && this.Hte.SetMeshCollisionObjectType(2, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "角色物理资产模拟重新设置Collision失败", ["Entity";
 this.Entity.Id]));
                 this.Hte.Actor.Mesh.SetSimulatePhysics(!1);
@@ -201,33 +174,22 @@ this.Entity.Id]);
     }
     GetRagRollQuitState()
     {
-
         var t = this.Tjr.QuitCache;
         return this.Tjr.QuitCache = !1, t
     }
     SetDebug(t)
     {
-
         this.Ype = t;
         this.Ype && (t = `
             ------------------------角色物理资产管理组件开启Debug----------------------
-            -物理资产: ${
-
-this.Hte.Actor.Mesh.PhysicsAssetOverride?.GetName()
-}
-            -驱动骨骼：${
-
-this.Ljr.BoneNames
-}
-            -脚本组件管理状态 是否激活：${
-
-this.Tjr.Active
-}
+            -物理资产: ${this.Hte.Actor.Mesh.PhysicsAssetOverride?.GetName()}
+            -驱动骨骼：${this.Ljr.BoneNames}
+            -脚本组件管理状态 是否激活：${this.Tjr.Active}
             -------------------------------------------------------------------------
             `, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, t)
     }
 };
 CharacterPhysicsAssetComponent.Ajr = [-648310348];
-CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(79)], CharacterPhysicsAssetComponent);
+CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(80)], CharacterPhysicsAssetComponent);
 exports.CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent;
 //# sourceMappingURL=CharacterPhysicsAssetComponent.js.map

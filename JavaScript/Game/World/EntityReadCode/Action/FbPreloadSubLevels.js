@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbPreloadSubLevels = void 0;
 class FbPreloadSubLevels
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -19,21 +16,17 @@ class FbPreloadSubLevels
     }
     static Create(t)
     {
-
         if (t) return new FbPreloadSubLevels(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get PreloadLevels()
     {
-
         if (!this.VTh)
         {
-
             this.VTh = !0;
             this.jTh = new Array;
             var e = this.FbDataInternal.preloadLevelsLength();

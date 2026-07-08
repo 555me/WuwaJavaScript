@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PerformSwitchState = void 0;
@@ -13,65 +12,55 @@ SWITCH_STATE_MAX_TIME = 3e4;
 FORCE_DELAY_UPDATE_TIME = 100;
 class PerformSwitchState extends PerformActionBase_1.PerformActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsAtomic = !0;
         this.Jh = void 0;
         this.Sj_ = void 0;
         this.Mj_ = void 0;
-        this.jvp = void 0;
+        this.ASp = void 0;
         this.qYm = () =>
         {
-
             this.Mj_ = void 0;
-            this.Jh.GetComponent(201)?.SwitchAnimState(this.Param)
+            this.Jh.GetComponent(203)?.SwitchAnimState(this.Param)
         };
         this.$rr = () =>
         {
-
             EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr);
             this.Lmu()
         };
         this.wmu = () =>
         {
-
             this.Jh?.Valid && (EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.NpcAnimStateSwitchEnd; this.wmu) && EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.NpcAnimStateSwitchEnd; this.wmu), EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr) && EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr); this.Sj_?.Remove(); this.Sj_ = void 0; this.Jh = void 0; this.FinishExecute())
         }
     }
     OnExecute()
     {
-
         var t;
-        this.PerformComp.Entity.GetComponent(2) && this.PerformComp.Entity.GetComponent(201)?.CanSwitchAnimState(this.Param.TargetStateName) ? (this.Jh = this.PerformComp.Entity, (t = this.Jh.GetComponent(49)).MontageManager.IsMontagePlaying() ? (t.MontageManager.StopMontage(
+        this.PerformComp.Entity.GetComponent(2) && this.PerformComp.Entity.GetComponent(203)?.CanSwitchAnimState(this.Param.TargetStateName) ? (this.Jh = this.PerformComp.Entity, (t = this.Jh.GetComponent(49)).GetMontageManager(this.Group).IsMontagePlaying() ? (t.GetMontageManager(this.Group).StopMontage(
         {
-
             Method: 0,
             BlendOutTime: .5
         }); this.Mj_ = TimerSystem_1.TimerSystem.Delay(this.qYm, 250)) : this.Lmu(), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.NpcAnimStateSwitchEnd; this.wmu); this.Sj_ = TimerSystem_1.TimerSystem.Delay(this.wmu, SWITCH_STATE_MAX_TIME)) : this.FinishExecute()
     }
     Lmu()
     {
-
-        (this.PerformComp?.Entity.GetComponent(194))?.IsTurning ? EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr) : this.jvp = TimerSystem_1.TimerSystem.Delay(() =>
+        (this.PerformComp?.Entity.GetComponent(196))?.IsTurning ? EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr) : this.ASp = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
-            this.jvp = void 0, (this.PerformComp?.Entity.GetComponent(201))?.SwitchAnimState(this.Param)
+            this.ASp = void 0, (this.PerformComp?.Entity.GetComponent(203))?.SwitchAnimState(this.Param)
         }, FORCE_DELAY_UPDATE_TIME)
     }
     OnReset()
     {
-
         this.Jh && (EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.NpcAnimStateSwitchEnd; this.wmu) && EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.NpcAnimStateSwitchEnd; this.wmu), EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr)) && EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.CharTurnEnd; this.$rr);
         this.Sj_?.Remove();
         this.Sj_ = void 0;
         this.Jh = void 0;
         this.Mj_?.Remove();
         this.Mj_ = void 0;
-        this.jvp?.Remove();
-        this.jvp = void 0
+        this.ASp?.Remove();
+        this.ASp = void 0
     }
 }
 exports.PerformSwitchState = PerformSwitchState;

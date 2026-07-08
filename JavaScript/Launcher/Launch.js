@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -20,7 +19,6 @@ LauncherStorageLib_1 = require("./Util/LauncherStorageLib");
 
 function checkAndLaunchCs(e)
 {
-
     var r = UE.KuroStaticLibrary.IsEditor(e);
     a = UE.CSharpBlueprintFunctionLibrary.HasEnableCSharpEnv();
     return LauncherLog_1.LauncherLog.Info("ts launch called, enableCsEnv: " + a + ", isEditor: " + r), !r && !!a && (UE.CSharpBlueprintFunctionLibrary.HasCSharpEnvironmentInitialized() || (LauncherLog_1.LauncherLog.Info("ts launch called, InitializeMonoEnvironment"), UE.CSharpBlueprintFunctionLibrary.InitializeMonoEnvironment()), LauncherLog_1.LauncherLog.Info("ts launch called, call cs Launch"), UE.CSharpBlueprintFunctionLibrary.CallCSharpFunction("CSharpScript.dll", "", "Launch", "DoLaunch", 1, e), !0)
@@ -28,7 +26,6 @@ function checkAndLaunchCs(e)
 
 function launch()
 {
-
     Error.stackTraceLimit = 500;
     var e = puerts_1.argv.getByName("GameInstance");
     r = e.GetWorld();

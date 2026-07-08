@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbDestroyEntity = void 0;
 class FbDestroyEntity
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.V1h = !1;
         this.j1h = void 0;
@@ -19,15 +16,12 @@ class FbDestroyEntity
     }
     static Create(t)
     {
-
         if (t) return new FbDestroyEntity(t)
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var s = this.FbDataInternal.entityIdsLength();
@@ -39,7 +33,6 @@ class FbDestroyEntity
     }
     get DelayDestroy()
     {
-
         return this.Ych || (this.Ych = !0; this.zch = this.FbDataInternal.delayDestroy());
         this.zch
     }

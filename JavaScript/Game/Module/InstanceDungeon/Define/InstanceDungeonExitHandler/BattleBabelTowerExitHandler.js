@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleBabelTowerExitHandler = void 0;
@@ -10,15 +9,12 @@ BabelTowerController_1 = require("../../../Activity/ActivityContent/BabelTower/B
 InstanceDungeonExitHandlerBase_1 = require("./InstanceDungeonExitHandlerBase");
 class BattleBabelTowerExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonExitHandlerBase
 {
-
     Checker()
     {
-
         return ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower()
     }
     HandleExit(e)
     {
-
         BabelTowerController_1.BabelTowerController.OnClickInstanceDungeonExitButton()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FrequencyMonitor = void 0;
@@ -13,10 +12,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 CombatDebugController_1 = require("./CombatDebugController");
 class FrequencyMonitor
 {
-
     constructor(e, o, r, ...t)
     {
-
         this.Ql = e;
         this.t6 = o;
         this.vgr = r;
@@ -26,14 +23,11 @@ class FrequencyMonitor
     }
     Execute()
     {
-
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
-
             for (this.Mgr.Push(Time_1.Time.NowSeconds); !this.Mgr.Empty && Time_1.Time.NowSeconds - this.Mgr.Front > this.Ql;) this.Mgr.Pop();
             if (this.Mgr.Size > this.t6)
             {
-
                 let e = [["msg";
 this.vgr], ["检查时间";
 this.Ql], ["检查次数";

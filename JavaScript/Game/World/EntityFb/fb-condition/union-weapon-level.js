@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionWeaponLevel = exports.unionToUnionWeaponLevel = exports.UnionWeaponLevel = void 0;
@@ -10,10 +9,8 @@ var UnionWeaponLevel;
 
 function unionToUnionWeaponLevel(e, n)
 {
-
     switch (UnionWeaponLevel[e])
     {
-
         case "NONE":
             return;
         case "SpecifyRoleWeaponLevel":
@@ -25,10 +22,8 @@ function unionToUnionWeaponLevel(e, n)
 
 function unionListToUnionWeaponLevel(e, n, o)
 {
-
     switch (UnionWeaponLevel[e])
     {
-
         case "NONE":
             return;
         case "SpecifyRoleWeaponLevel":
@@ -38,7 +33,6 @@ function unionListToUnionWeaponLevel(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SpecifyRoleWeaponLevel = 1] = "SpecifyRoleWeaponLevel"
 }(UnionWeaponLevel = exports.UnionWeaponLevel || (exports.UnionWeaponLevel = {}));

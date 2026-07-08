@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleSettleDataInfoPanel = void 0;
@@ -14,22 +13,18 @@ SIMPLE_EVENT_TYPE = 3;
 RANDOM_EVENT_TYPE = 1;
 class RogueBattleSettleDataInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IncId = 0;
         this.ResultView = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText]]
     }
     OnBeforeShow()
     {
-
         this.GetText(0).SetText(this.ResultView.SMs.toString());
         this.GetText(1).SetText(this.ResultView.zP1.toString());
         this.GetText(2).SetText(this.ResultView.JP1.toString());

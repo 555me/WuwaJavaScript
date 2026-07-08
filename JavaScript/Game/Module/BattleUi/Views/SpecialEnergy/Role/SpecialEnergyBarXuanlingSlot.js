@@ -1,0 +1,60 @@
+"use strict";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.SpecialEnergyBarXuanlingSlot = void 0;
+const SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
+KEY_ACTION_SP_ENERGY_NOT_FULL = 0;
+KEY_ACTION_SP_ENERGY_FULL = 1;
+TOTAL_EFFECT_POINT_NUM = 41;
+class SpecialEnergyBarXuanlingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
+{
+    constructor()
+    {
+        super(...arguments);
+        this.C1v = !1
+    }
+    OnStart()
+    {
+        this.OverrideColor = !0;
+        this.SetUseEffectMode(1), super.OnStart()
+    }
+    RefreshBarPercent(e = !1)
+    {
+        var r = this.PercentMachine.GetCurPercent();
+        t = this.GetKeyEnable();
+        for (let t = 0; t < this.SlotItemList.length; t++)
+        {
+            var _ = this.SlotItemList[t];
+            s = Math.max(0, Math.min(1, r));
+            s = this.GSv(s);
+            _.UpdatePercentWithFullEffect(s, s, e)
+        }
+        this.KeyItem?.RefreshKeyEnable(t, e)
+    }
+    GSv(t)
+    {
+        t = Math.max(0, Math.min(1, t));
+        return Math.ceil(t * TOTAL_EFFECT_POINT_NUM) / TOTAL_EFFECT_POINT_NUM
+    }
+    GetKeyEnable()
+    {
+        return !((this.AttributeComponent?.GetCurrentValue(this.AttributeId) ?? 0) <= 0) && super.GetKeyEnable()
+    }
+    SetKeyActionBySpEnergy(t; e = !1)
+    {
+        if (this.C1v !== t || e)
+        {
+            const r = (this.C1v = t) ? KEY_ACTION_SP_ENERGY_FULL : KEY_ACTION_SP_ENERGY_NOT_FULL;
+            e = this.Config.KeyInfoList.map(t => (
+            {
+                Action: r,
+                ActionType: t.ActionType
+            }));
+            this.KeyItem?.SwitchToKeyInfoList(e)
+        }
+    }
+}
+exports.SpecialEnergyBarXuanlingSlot = SpecialEnergyBarXuanlingSlot;
+//# sourceMappingURL=SpecialEnergyBarXuanlingSlot.js.map

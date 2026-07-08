@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CardSpineComponent = void 0;
@@ -10,29 +9,23 @@ UiAsyncTask_1 = require("../../../../../Ui/Base/UiAsyncTask");
 CardComponentBase_1 = require("../CardComponentBase");
 class CardSpineComponent extends CardComponentBase_1.CardComponentBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.SpineSkeletonAnimationComponent]]
     }
     OnStart()
     {
-
         this.SetActive(!0)
     }
     Refresh(e)
     {
-
         new UiAsyncTask_1.UiAsyncTask("Refresh", async () =>
         {
-
             await this.RefreshAsync(e)
         }).Run()
     }
     async RefreshAsync(e)
     {
-
         var s = this.GetSpine(0);
         n = s.GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
         t = e.CardSpineData;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LoopScrollView = void 0;
@@ -13,10 +12,8 @@ ScrollViewDelegate_1 = require("./ScrollViewDelegate");
 IS_DEBUG = !1;
 class OperationParam
 {
-
     constructor(i = void 0; t = !1; s = void 0; e = !1)
     {
-
         this.Data = i;
         this.KeepContentPosition = t;
         this.CallBack = s;
@@ -25,10 +22,8 @@ class OperationParam
 }
 class LoopScrollView
 {
-
     constructor(i, t, s; e = !1)
     {
-
         this.cNo = void 0;
         this.uGo = void 0;
         this.cGo = void 0;
@@ -44,26 +39,21 @@ class LoopScrollView
         this.HDa = !1;
         this.pNo = (i, t) =>
         {
-
             this.uGo.CreateGridProxy(i, t)
         };
         this.vNo = (i, t) =>
         {
-
             const s = this.uGo.CreateGridProxyAsync(i, t);
             this.HDa ? this.mNo.push(s) : (this.mNo.push(s), s.then(() =>
             {
-
                 var i = this.mNo.indexOf(s);
                 this.mNo.splice(i, 1)
             }))
         };
         this.MNo = (e, h) =>
         {
-
             if (!(0 < this.mNo.length || this.Iei === e && this.NCi === h))
             {
-
                 var r, o, n, a;
                 d = this.Iei;
                 l = this.NCi;
@@ -83,7 +73,6 @@ this.IGo])
         };
         this.pGo = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("LoopScrollView", 24, "LoopScrollView.OnDestroy");
             this.cNo.GetOwner().OnPreDestroyed.Remove(this.pGo);
             this.cNo.OnGridsUpdate.Unbind();
@@ -95,114 +84,92 @@ this.IGo])
     }
     get IGo()
     {
-
         return this.CN ? 0 : this.NCi - this.Iei + 1
     }
     get Iei()
     {
-
         return this.CNo
     }
     set Iei(i)
     {
-
         this.CNo = i
     }
     get NCi()
     {
-
         return this.gNo
     }
     set NCi(i)
     {
-
         this.gNo = i
     }
     get CN()
     {
-
         return -1 === this.NCi && -1 === this.Iei
     }
     get DataInited()
     {
-
         return this.fNo
     }
     get Rjt()
     {
-
         return this.pjt
     }
     Ujt()
     {
-
         this.pjt = !0
     }
     Jft()
     {
-
         var i;
         this.pjt = !1;
         this.gWt.Empty || (i = this.gWt.Pop(); this.RefreshByData(i.Data, i?.KeepContentPosition, i.CallBack, i.PlayGridAnim))
     }
     GetDisplayGridNum()
     {
-
         return this.IGo
     }
     GetPreservedGridNum()
     {
-
         return this.cNo ? this.cNo.GridArray.Num() : 0
     }
     GetDisplayGridStartIndex()
     {
-
         return this.Iei
     }
     GetDisplayGridEndIndex()
     {
-
         return this.NCi
     }
     GetGridAnimationInterval()
     {
-
         return this.cNo.GetGridAnimationInterval()
     }
     GetGridAnimationStartTime()
     {
-
         return this.cNo.GetGridAnimationStartTime()
     }
     NotifyAnimationStart()
     {
-
         this.cNo.SetInAnimation(!0)
     }
     NotifyAnimationEnd()
     {
-
         this.cNo.SetInAnimation(!1);
         this.znl?.()
     }
     SetAnimFinishDelegate(i)
     {
-
         this.znl = i
     }
     GetGrid(i)
     {
-
         i = this.cNo.GetGrid(i);
         if (i) return i.GetUIItem()
     }
     GetGridByDisplayIndex(i)
     {
-
         if (!(this.cNo.GridArray.Num() <= 0))
         {
-
             var t = this.cNo.GridArray.Get(i);
             if (t) return t.GetUIItem();
             Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, "Grid is NULL!", ["DisplayIndex", i])
@@ -210,153 +177,123 @@ this.IGo])
     }
     UnsafeGetGridProxy(i; t = !1)
     {
-
         var s = this.ENo(i, !0);
         if (-1 !== s)
         {
-
             if (!this.cGo || this.cGo.IsGridControlValid()) return this.uGo.GetGridProxy(s);
             t && Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, "动画还在播放时非法获取格子, gridIndex: " + i)
         }
     }
     ReloadGrids(i)
     {
-
         i !== this.uGo.GetDataLength() && this.MGo(i, !1)
     }
     ReloadProxyData(i, t; s = !0; e = !1)
     {
-
         this.uGo.ClearSelectInfo();
         this.uGo.SetDataProxy(i, t, s);
         this.MGo(t, e)
     }
     ReloadData(i; t = !1)
     {
-
         i.length === this.uGo.GetDataLength() ? (this.UpdateData(i); this.cGo?.PlayGridAnim(this.IGo, !0)) : (this.uGo.ClearSelectInfo(); this.uGo.SetData(i); this.MGo(i.length, t))
     }
     UpdateData(i)
     {
-
-        i.length !== this.uGo.GetDataLength() ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, `UpdateData要求新的数据长度必须跟旧的数据长度相等. 新长度: ${
-
-i.length
-}, 旧长度：` + this.uGo.GetDataLength()) : (this.uGo.SetData(i); this.RefreshAllGridProxies())
+        i.length !== this.uGo.GetDataLength() ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, `UpdateData要求新的数据长度必须跟旧的数据长度相等. 新长度: ${i.length}, 旧长度：` + this.uGo.GetDataLength()) : (this.uGo.SetData(i); this.RefreshAllGridProxies())
     }
     RefreshAllGridProxies()
     {
-
         if (!this.CN)
             for (let i = this.Iei; i <= this.NCi;
                 ++i) this.RefreshGridProxy(i)
     }
     RefreshGridProxy(i)
     {
-
         var t;
         i >= this.Iei && i <= this.NCi && (t = this.ENo(i); this.uGo.RefreshGridProxy(i, t))
     }
     ClearGridProxies()
     {
-
         this.uGo.ClearData();
         for (let i = this.Iei; i <= this.NCi;
             ++i) this.uGo.ClearGridProxy(i; this.ENo(i))
     }
     ClearSelectInfo()
     {
-
         this.uGo.ClearSelectInfo()
     }
     TryGetCachedData(i)
     {
-
         return this.uGo.TryGetCachedData(i)
     }
     SelectGridProxy(i; t = !1)
     {
-
         this.uGo.SelectGridProxy(i; this.ENo(i), t)
     }
     DeselectCurrentGridProxy(i = !1)
     {
-
         this.uGo.DeselectCurrentGridProxy(i)
     }
     GetSelectedGridIndex()
     {
-
         return this.uGo.GetSelectedGridIndex()
     }
     BindLateUpdate(i)
     {
-
         this.cNo.OnLateUpdate.Bind(i)
     }
     UnBindLateUpdate()
     {
-
         this.cNo.OnLateUpdate.Unbind()
     }
     MGo(i, t)
     {
-
         var s;
         this.cNo ? (s = this.fGo) ? (this.Iei = -1; this.NCi = -1; this.dNo = i; this.cNo.RefreshByData(s, i, t); this.fNo = !0; this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "更新数据错误，TemplateGrid为空!") : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "更新数据错误，UILoopScrollViewComponent组件为空!")
     }
     RefreshByData(i; t = !1, s; e = !1)
     {
-
         var h;
         this.Rjt ? (h = new OperationParam(i, t, s); this.gWt.Push(h)) : (this.Ujt(); this.RefreshByDataAsync(i, t, e).finally(() =>
         {
-
             s?.();
             this.Jft()
         }))
     }
     async RefreshByDataAsync(i; t = !1; s = !1)
     {
-
         i.length === this.uGo.GetDataLength() ? this.UpdateData(i) : (this.uGo.ClearSelectInfo(); this.uGo.SetData(i), await this.yNo(i.length, t)), s && this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)
     }
     async yNo(i, t)
     {
-
         var s;
         this.cNo ? (s = this.fGo) ? (this.Iei = -1; this.NCi = -1; this.dNo = i; this.HDa = !0; this.mNo.length = 0; this.cNo.RefreshByData(s, i, t), await Promise.all(this.mNo), 0 < this.mNo.length && (this.mNo.length = 0; this.cNo.RefreshByData(s, i, t)); this.HDa = !1; this.fNo = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，TemplateGrid为空!") : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，UILoopScrollViewComponent组件为空!")
     }
     IsGridDisplaying(i)
     {
-
         i = this.ENo(i, !1);
         return 0 <= i && i < this.IGo
     }
     ScrollToGridIndex(i; t = !0)
     {
-
         this.cNo.ScrollToGridIndex(i), t && this.ResetGridController()
     }
     ScrollToGridIndexLater(i; t = !0)
     {
-
         this.cNo.ScrollToGridIndexLater(i), t && this.ResetGridController()
     }
     ScrollToGridIndexWithTween(i; t = !0)
     {
-
         this.cNo.ScrollToGridIndex(i, !0), t && this.ResetGridController()
     }
     SNo(i)
     {
-
         var t = this.ENo(i);
         this.uGo.OnGridsUpdate(i, t; this.Iei; this.NCi)
     }
     ENo(i; t = !1)
     {
-
         return this.Iei < 0 || this.IGo <= 0 ? (t && Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "GetGridDisplayIndex: 未初始化", ["this.StartGridIndex";
 this.Iei], ["this.DisplayGridNum";
 this.IGo]), -1) : i < this.Iei || i >= this.Iei + this.IGo ? (t && Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "GetGridDisplayIndex: 未处于展示中", ["gridIndex", i], ["this.StartGridIndex";
@@ -365,23 +302,18 @@ this.Iei + this.IGo]), -1) : i % this.IGo
     }
     BindOnScrollValueChanged(i)
     {
-
         this.cNo.OnScrollValueChange.Bind(i)
     }
     GetGridAndScrollToByJudge(s, e; h = !0)
     {
-
         if (this.DataInited)
         {
-
             let i = 0;
             t = !1;
             for (const r of this.uGo.GetDatas())
             {
-
                 if (e(s, r))
                 {
-
                     t = !0;
                     break
                 }
@@ -394,33 +326,27 @@ this.Iei + this.IGo]), -1) : i % this.IGo
     }
     ScrollToNextLine(i = !0)
     {
-
         this.cNo.ScrollToNextLine(i)
     }
     SetTargetRootComponentActive(i)
     {
-
         this.cNo.GetRootComponent().SetUIActive(i)
     }
     ResetGridController()
     {
-
         this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)
     }
     ScrollToDisplayingIndex(i)
     {
-
         i = this.GetGridByDisplayIndex(i);
         i && this.cNo.ScrollTo(i)
     }
     GetUiAnimController()
     {
-
         return (this.cNo?.GetContent())?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
     GetDisplayGridEndIndexPurely()
     {
-
         var i, t, s, e;
         return -1 === this.BZi && (i = this.cNo?.GetViewport()?.GetUIItem()?.GetHeight() ?? 0; t = this.cNo?.PaddingVertical ?? 0; s = this.cNo?.SpacingVertical ?? 0, (e = this.cNo?.TemplateGrid?.GetUIItem()?.GetHeight() ?? 0) + s !== 0) && (this.BZi = Math.ceil((i - 2 * t + s) / (e + s)));
         this.Iei + this.BZi - 1

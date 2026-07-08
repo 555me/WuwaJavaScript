@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletLogicSupportController = void 0;
@@ -18,10 +17,8 @@ PROFILE_KEY = "BulletLogicSupportController_GetHitPointTransform";
 DRAW_TIME = 5;
 class BulletLogicSupportController extends BulletLogicController_1.BulletLogicController
 {
-
     constructor(t, e)
     {
-
         super(t, e);
         this.uoe = void 0;
         this.Q7o = void 0;
@@ -29,13 +26,11 @@ class BulletLogicSupportController extends BulletLogicController_1.BulletLogicCo
     }
     OnInit()
     {
-
         this.koe();
         this.Bullet.GetBulletInfo().BulletDataMain.Execution.SupportCamp.push(this.LogicController.Camp)
     }
     koe()
     {
-
         this.Q7o = new UE.TransformDouble;
         this.X7o = Vector_1.Vector.Create(0, 0, 0);
         this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass());
@@ -46,15 +41,13 @@ class BulletLogicSupportController extends BulletLogicController_1.BulletLogicCo
     }
     BulletLogicAction(t)
     {
-
         var e = t.GetBulletInfo();
         e.AttackerCamp !== this.LogicController.Camp || e.HasTag(this.LogicController.Tag) || (e.AddTag(this.LogicController.Tag), ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(this.LogicController.Effect) && (t = this.$7o(t), BulletStaticFunction_1.BulletStaticFunction.PlayBulletEffect(GlobalData_1.GlobalData.World; this.LogicController.Effect.ToAssetPathName(), t; this.Bullet.GetBulletInfo(), "[BulletLogicSupportController.BulletLogicAction] " + e.BulletRowName)))
     }
     $7o(t)
     {
-
-        var e = this.Bullet.GetComponent(182);
-        i = t.GetComponent(182).Owner;
+        var e = this.Bullet.GetComponent(184);
+        i = t.GetComponent(184).Owner;
         t = UE.KismetMathLibrary.D_TransformLocation(i.D_GetTransform(), t.Data.Base.CenterOffset.ToUeVector());
         o = UE.KismetMathLibrary.D_TransformLocation(e.ActorTransform; this.Bullet.Data.Base.CenterOffset.ToUeVector());
         this.uoe || this.koe();

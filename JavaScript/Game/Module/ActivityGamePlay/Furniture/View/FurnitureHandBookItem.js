@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FurnitureHandBookItem = void 0;
@@ -9,18 +8,14 @@ const ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class FurnitureHandBookItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0
     }
     OnRefresh(e, t, o)
     {
-
         e = {
-
             Type: 4,
             ItemConfigId: (this.fGt = e).FurnitureConfig.Id,
             IsLockVisible: e.IsLock,
@@ -35,18 +30,15 @@ class FurnitureHandBookItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0);
         this.fGt?.RedDotVisible && (this.fGt.RedDotVisible = !1, ControllerHolder_1.ControllerHolder.FurnitureController.SetFurnitureHandBookItemRedDotAsRead(this.fGt?.FurnitureConfig.Id ?? 0); this.SetRedDotVisible(!1))
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, !0)
     }
     GetKey()
     {
-
         return this.fGt?.FurnitureConfig.Id
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRoleData = exports.SurvivorsTeamEditRoleItemGird = exports.SurvivorsTeamEditView = void 0;
@@ -24,10 +23,8 @@ SurvivorsRogueCardDataFactory_1 = require("../../Card/SurvivorsRogueCardDataFact
 SurvivorsRoleTabDetail_1 = require("../TabView/SurvivorsRoleTabDetail");
 class SurvivorsTeamEditView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dmo = void 0;
         this.MNd = void 0;
@@ -40,13 +37,11 @@ class SurvivorsTeamEditView extends UiViewBase_1.UiViewBase
         this.TNd = void 0;
         this.cHe = () =>
         {
-
             var e = new SurvivorsTeamEditRoleItemGird;
             return e.BindOnExtendToggleStateChanged(this.j5e), e.BindOnCanExecuteChange(this.Vbt), e
         };
         this.j5e = e =>
         {
-
             var i = e.State;
             e = e.Data;
             1 === i && (this.Flo.DeselectCurrentGridProxy(); i = this.m0o.indexOf(e); this.Flo.SelectGridProxy(i); this.ENd = e; this.Og())
@@ -54,14 +49,11 @@ class SurvivorsTeamEditView extends UiViewBase_1.UiViewBase
         this.Vbt = (e, i, t) => !0;
         this.tWt = () =>
         {
-
             this.MNd.RoleId = this.ENd.SurRoleId, ControllerHolder_1.ControllerHolder.SurvivorsRogueController.OpenEnterInstConfirm()
         };
         this.QEu = () =>
         {
-
             var e = {
-
                 SelectTabType: 1,
                 SelectCfgId: this.ENd?.InitWeaponID
             };
@@ -69,13 +61,11 @@ class SurvivorsTeamEditView extends UiViewBase_1.UiViewBase
         };
         this.B6e = () =>
         {
-
             UiManager_1.UiManager.CloseView("SurvivorsTeamEditView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIInturnAnimController], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIExtendToggle], [10, UE.UIButtonComponent], [11, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.tWt], [10;
@@ -83,7 +73,6 @@ this.QEu]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(8));
         this.lqe.SetCloseCallBack(this.B6e);
         var e = [];
@@ -95,31 +84,25 @@ this.QEu]]
     }
     OnBeforeShow()
     {
-
         SurvivorsActivityController_1.SurvivorsActivityController.CheckIsActivityClose()
     }
     OnBeforeDestroy()
     {
-
         this.dmo && (UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo); this.dmo = void 0)
     }
     async Zqd()
     {
-
         this.ANo(), 0 < this.m0o.length && (this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(2).GetOwner(); this.cHe, !0), await this.Flo.RefreshByDataAsync(this.m0o, !1, !0); this.Flo.SelectGridProxy(0); this.ENd = this.m0o[0])
     }
     ANo()
     {
-
         this.MNd = ModelManager_1.ModelManager.SurvivorsRogueModel.SelectLevelInfo;
         var e = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData;
         if (void 0 !== e)
         {
-
             var i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsLevel(this.MNd.LevelId);
             for (const o of e.GetShowRoleList())
             {
-
                 var t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(o).TrialRoleId;
                 r = e.RoleMap.get(o);
                 s = i.InitRoles.includes(o);
@@ -132,7 +115,6 @@ this.QEu]]
     }
     Og()
     {
-
         this.GetItem(5)?.SetUIActive(this.ENd.IsUnLock);
         this.GetButton(6)?.RootUIComp.SetUIActive(this.ENd.IsUnLock);
         this.TNd.SetUiActive(!this.ENd.IsUnLock);
@@ -144,7 +126,6 @@ this.QEu]]
     }
     OnHandleLoadScene()
     {
-
         this.dmo || (this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1)), (this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"), ControllerHolder_1.ControllerHolder.RoleController.PlayRoleMontage(3, !1);
         this.Og()
     }
@@ -152,12 +133,9 @@ this.QEu]]
 exports.SurvivorsTeamEditView = SurvivorsTeamEditView;
 class SurvivorsTeamEditRoleItemGird extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnRefresh(e, i, t)
     {
-
         var r = {
-
             Type: 4,
             Data: e,
             ItemConfigId: e.GetRoleId(),
@@ -174,22 +152,18 @@ class SurvivorsTeamEditRoleItemGird extends LoopScrollMediumItemGrid_1.LoopScrol
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, !0)
     }
 }
 exports.SurvivorsTeamEditRoleItemGird = SurvivorsTeamEditRoleItemGird;
 class SurvivorsRoleData extends RoleDataBase_1.RoleDataBase
 {
-
     constructor(e, i, t)
     {
-
         super(i);
         this.IsSurvivorsTrial = !1;
         this.SurRoleId = e;
@@ -207,43 +181,35 @@ class SurvivorsRoleData extends RoleDataBase_1.RoleDataBase
     }
     IsTrialRole()
     {
-
         return !0
     }
     GetRoleId()
     {
-
         return this.Id
     }
     GetName(e)
     {
-
         var i = this.GetRoleConfig();
         return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(i.Name)
     }
     CanChangeName()
     {
-
         return !1
     }
     IsOnlineRole()
     {
-
         return !1
     }
     GetRoleCreateTime()
     {
-
         return 0
     }
     GetIsNew()
     {
-
         return !1
     }
     GetSurRoleConfig()
     {
-
         return ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(this.SurRoleId)
     }
 }

@@ -2,7 +2,6 @@
 var SceneItemPhysicalAttachComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var h;
     o = arguments.length;
     n = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemPhysicalAttachComponent = void 0;
@@ -33,10 +31,8 @@ EffectSystem_1 = require("../../../../Effect/EffectSystem");
 GlobalData_1 = require("../../../../GlobalData");
 let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = class SceneItemPhysicalAttachComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.Hte = void 0;
@@ -52,7 +48,6 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
         this.zln = Vector_1.Vector.Create();
         this.Zln = t =>
         {
-
             void 0 === this.Yln && this.e1n();
             this.Hte.PhysicsMode = 1;
             this.Qln?.SetLinearDamping(this.Lo?.DampingCoefficient ?? .1);
@@ -63,73 +58,61 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
         };
         this.i1n = (t, e) =>
         {
-
             void 0 !== this.rvi && EffectSystem_1.EffectSystem.IsValid(this.rvi) && t.includes(-1278190765) && (EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "[SceneItemPhysicalAttachComponent.StartHandleDestoryState]", !1); this.rvi = void 0)
         }
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemPhysicalAttachComponent_1)[0];
         return this.Lo = t, !0
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
+        return this.Hte = this.Entity.GetComponent(219);
         this.Qln = this.Hte.Owner?.GetComponentByClass(UE.StaticMeshComponent.StaticClass());
-        this.Xln = this.Entity.GetComponent(167);
+        this.Xln = this.Entity.GetComponent(169);
         this.Xln.RegisterComponent(this);
         this.mSe(), !0
     }
     OnActivate()
     {
-
         this.o1n(), StringUtils_1.StringUtils.IsEmpty(this.Lo?.EffectPath) || this.r1n();
         this.zln.DeepCopy(this.Hte.ActorLocationProxy);
         this.Hte?.GetPrimitiveComponent().SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.Pawn)
     }
     OnEnd()
     {
-
         return this.n1n();
         this.dSe(), !0
     }
     OnTick(t)
     {
-
         var e = UE.NewArray(UE.VectorDouble);
         e.Add(this.Jln.D_K2_GetActorLocation()), e.Add(this.Hte.ActorLocation);
         this.zie?.D_SetSplinePoints(e, 1, !0), !this.Yln?.IsValid() || 1 < this.Qln.GetPhysicsLinearVelocity().Size() || (e = this.Hte.ActorLocationProxy, 1 < Vector_1.Vector.Dist(this.zln, e)) || (this.Hte.PhysicsMode = 0; this.Yln.K2_DestroyActor(); this.Yln = void 0)
     }
     mSe()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged; this.i1n)
     }
     dSe()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.Zln), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged; this.i1n)
     }
     o1n()
     {
-
         const t = new UE.TransformDouble;
         var e;
         t.SetTranslation(this.Hte.ActorLocation), "RelativePoint" === this.Lo.AttachTarget.Type && (e = new UE.VectorDouble(this.Lo.AttachTarget.RelativePoint.X ?? 0; this.Lo.AttachTarget.RelativePoint.Y ?? 0; this.Lo.AttachTarget.RelativePoint.Z ?? 0); t.SetTranslation(this.Hte.ActorLocation.op_Addition(e))), void 0 !== this.Jln || this.$Wu || (this.$Wu = !0, ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_PhysicsAttachedBase_C", () =>
         {
-
             this.$Wu = !1;
             this.Jln = ActorSystem_1.ActorSystem.Get(UE.BP_PhysicsAttachedBase_C.StaticClass(), t)
         }))
     }
     e1n()
     {
-
         switch (void 0 === this.Yln && (this.Yln = ActorSystem_1.ActorSystem.Spawn(UE.PhysicsConstraintActor.StaticClass(), void 0, void 0)); this.Lo.AngularLimit.Swing1Motion.Type)
         {
-
             case "ACM_Free":
                 this.Yln.ConstraintComp.SetAngularSwing1Limit(0, 0);
                 break;
@@ -141,7 +124,6 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
         }
         switch (this.Lo.AngularLimit.Swing2Motion.Type)
         {
-
             case "ACM_Free":
                 this.Yln.ConstraintComp.SetAngularSwing2Limit(0, 0);
                 break;
@@ -153,7 +135,6 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
         }
         switch (this.Lo.AngularLimit.TwistMotion.Type)
         {
-
             case "ACM_Free":
                 this.Yln.ConstraintComp.SetAngularTwistLimit(0, 0);
                 break;
@@ -170,22 +151,19 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
     }
     r1n()
     {
-
         var t;
         this.Hnr = ActorSystem_1.ActorSystem.Get(UE.BP_BasePathLine_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble);
         this.Hnr && (this.Hnr.K2_AttachToActor(this.Jln, void 0, 2, 2, 2, !1), (t = UE.NewArray(UE.VectorDouble)).Add(this.Jln.D_K2_GetActorLocation()), t.Add(this.Hte.ActorLocation); this.zie = this.Hnr.GetComponentByClass(UE.SplineComponent.StaticClass()); this.zie.D_SetSplinePoints(t, 1, !0); this.rvi = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble; this.Lo?.EffectPath, "[SceneItemPhysicalAttachComponent.CreateSplineActor]", new EffectContext_1.EffectContext(void 0; this.Hnr)), EffectSystem_1.EffectSystem.IsValid(this.rvi)) && EffectSystem_1.EffectSystem.GetEffectActor(this.rvi).K2_AttachToActor(this.Hnr, void 0, 2, 2, 2, !1)
     }
     t1n()
     {
-
         this.$ln = this.Hte?.GetInteractionMainActor()
     }
     n1n()
     {
-
         void 0 !== this.Yln && (this.Yln.K2_DetachFromActor(1, 1, 1), ActorSystem_1.ActorSystem.Put("SceneItemPhysicalAttachComponent.ClearActors1"; this.Yln); this.Yln = void 0), void 0 !== this.rvi && (EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "[SceneItemPhysicalAttachComponent.ClearActors3]", !0); this.rvi = void 0), void 0 !== this.Hnr && (this.Hnr.K2_DetachFromActor(1, 1, 1), ActorSystem_1.ActorSystem.Put("SceneItemPhysicalAttachComponent.ClearActors4"; this.Hnr); this.Hnr = void 0), void 0 !== this.Jln && (ActorSystem_1.ActorSystem.Put("SceneItemPhysicalAttachComponent.ClearActors2"; this.Jln); this.Jln = void 0)
     }
 };
-SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(237)], SceneItemPhysicalAttachComponent);
+SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(239)], SceneItemPhysicalAttachComponent);
 exports.SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent;
 //# sourceMappingURL=SceneItemPhysicalAttachComponent.js.map

@@ -2,7 +2,6 @@
 var MotorcycleInputComponent_1;
 __decorate = this && this.__decorate || function (t, i, s, e)
 {
-
     var h;
     n = arguments.length;
     r = n < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, s, e)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleInputComponent = void 0;
@@ -40,10 +38,8 @@ VehicleInputComponent_1 = require("../Common/VehicleInputComponent");
 ASSIST_INPUT_DATA_ASSET_PATH = "/Game/Aki/Character/Vehicle/Motor/Data/DA/DA_MotorAssistInputConfig.DA_MotorAssistInputConfig";
 class AssistedInputInfo
 {
-
     constructor(t, i)
     {
-
         this.LastState = !1;
         this.CurrentTime = 0;
         this.hCc = !1;
@@ -61,29 +57,24 @@ class AssistedInputInfo
     {}
     UpdateAutoState()
     {
-
         return !1
     }
     SetAutoState(t)
     {
-
         t !== this.LastState && (this.LastState = t; this.UpdateAutoTag(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 42, "[MotorInput] 切换输入辅助状态", ["Type";
 this.DebugText], ["Entity";
 this.TagComp?.Entity.Id], ["Running", t])
     }
     AddTimeAccumulation(t)
     {
-
         this.yHf() ? this.CurrentTime += t : this.ClearTimeAccumulation()
     }
     ClearTimeAccumulation()
     {
-
         this.CurrentTime = 0
     }
     ResetAutoState(t)
     {
-
         this.ClearTimeAccumulation();
         this.SetAutoState(!1), t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 42, "[MotorInput] 打断输入辅助", ["Type";
 this.DebugText], ["Entity";
@@ -91,22 +82,18 @@ this.TagComp?.Entity.Id], ["context", t])
     }
     CheckTimeDuration()
     {
-
         return this.CurrentTime > this.Duration
     }
     GetCurrentTime()
     {
-
         return this.CurrentTime
     }
     GetDuration()
     {
-
         return this.Duration
     }
     yHf()
     {
-
         if (this.TagList && 0 < this.TagList.length)
             for (const t of this.TagList)
                 if (this.TagComp?.HasTag(t)) return !1;
@@ -114,64 +101,52 @@ this.TagComp?.Entity.Id], ["context", t])
     }
     CheckPermitSkill(t)
     {
-
         return this.SkillList.includes(t)
     }
     IsStartEnter()
     {
-
         return this.hCc
     }
     SetStartEnter(t)
     {
-
         this.hCc = t
     }
     IsIgnoreInput()
     {
-
         return this.kog
     }
     SetIgnoreInput(t)
     {
-
         this.kog = t
     }
     CheckGameplayTag()
     {
-
         return (this.TagComp?.HasTag(this.vHf) ?? !1) && this.yHf()
     }
     UpdateAutoTag(t)
     {
-
         t && !this.TagComp?.HasTag(this.vHf) && this.TagComp?.AddTag(this.vHf), !t && this.TagComp?.HasTag(this.vHf) && this.TagComp?.RemoveTag(this.vHf)
     }
 }
 class NitroBoostInfo extends AssistedInputInfo
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DebugText = "氮气维持";
         this.SHf = !1
     }
     UpdateAutoState()
     {
-
         var t = this.GetSettingEnable() && this.CheckGameplayTag();
         return this.LastState && !t && this.ResetAutoState("不满足默认条件"), t
     }
     GetSettingEnable()
     {
-
         return ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.AutoNitrogenSettingEnable || this.SHf
     }
     InitConfig(i)
     {
-
         this.Duration = i.NitroBoostTime;
         this.SHf = i.DebugNitroBoost;
         for (let t = 0; t < i.ForbidNitroBoostTag.GameplayTags.Num(); t++) this.TagList.push(i.ForbidNitroBoostTag.GameplayTags.Get(t).TagId);
@@ -180,28 +155,23 @@ class NitroBoostInfo extends AssistedInputInfo
 }
 class HoldThrottleInfo extends AssistedInputInfo
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DebugText = "油门维持";
         this.SHf = !1
     }
     UpdateAutoState()
     {
-
         var t = this.GetSettingEnable() && this.CheckGameplayTag();
         return this.LastState && !t && this.ResetAutoState("不满足默认条件"), t
     }
     GetSettingEnable()
     {
-
         return ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.AutoAcceleratorSettingEnable || this.SHf
     }
     InitConfig(i)
     {
-
         this.Duration = i.HoldThrottleTime;
         this.SHf = i.DebugHoldThrottle;
         for (let t = 0; t < i.ForbidHoldThrottleTag.GameplayTags.Num(); t++) this.TagList.push(i.ForbidHoldThrottleTag.GameplayTags.Get(t).TagId);
@@ -210,10 +180,8 @@ class HoldThrottleInfo extends AssistedInputInfo
 }
 let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInputComponent extends VehicleInputComponent_1.VehicleInputComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Rhm = !1;
         this.MHf = Vector_1.Vector.Create();
@@ -230,8 +198,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         this.Mrm = !1;
         this.BanSprint = () =>
         {
-
-            var t = this.PerformComp?.Driver?.GetComponent(220);
+            var t = this.PerformComp?.Driver?.GetComponent(222);
             this.Mrm = t?.HasTag(1664561458) || (this.TagComp?.HasTag(-9258219) ?? !1);
             this.RefreshSprint()
         };
@@ -239,14 +206,12 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         this.Erm = !1;
         this.BanDrift = () =>
         {
-
-            var t = this.PerformComp?.Driver?.GetComponent(220);
+            var t = this.PerformComp?.Driver?.GetComponent(222);
             this.Erm = t?.HasTag(952008256) || (this.TagComp?.HasTag(823224219) ?? !1) || (this.TagComp?.HasTag(-1809415382) ?? !1);
             this.RefreshBackBraking()
         };
         this.OnSoarChanged = (t, i) =>
         {
-
             this.InSprint && (i ? (this.TagComp.RemoveTag(735065266); this.TagComp.AddTag(-836971346)) : (this.TagComp.RemoveTag(-836971346); this.TagComp.AddTag(735065266)))
         };
         this.F7g = 60;
@@ -261,88 +226,70 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         {};
         this.NitroBoostChange = (t, i) =>
         {
-
             this.RefreshSprint()
         };
         this.BJe = (t, i, s) =>
         {
-
             this.EHf?.CheckPermitSkill(i) || this.RHf("氮气维持，使用了技能" + i, !0, !1);
             this.IHf?.CheckPermitSkill(i) || this.RHf("油门维持，使用了技能" + i, !1, !0)
         };
         this.Jze = () =>
         {
-
             this.RHf("角色死亡")
         };
         this.PMe = t =>
         {
-
             var i;
             this.PressingSprint && (i = this.Syg.get(4)) && ControllerHolder_1.ControllerHolder.InputDistributeController?.InputAction(i, !1);
             this.PressingBackBraking && (i = this.Syg.get(2)) && ControllerHolder_1.ControllerHolder.InputDistributeController?.InputAction(i, !1)
         };
         this.YC1 = t =>
         {
-
             var i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(t);
             i && !i.AllowAutoMotor && this.RHf("打开了UI" + t)
         }
     }
     get InSprint()
     {
-
         return this.InSprintInternal
     }
     set InSprint(t)
     {
-
         var i;
         this.InSprintInternal !== t && (this.InSprintInternal = t; i = this.TagComp?.HasTag(-1809415382) ? -836971346 : 735065266, t ? this.TagComp.AddTag(i) : this.TagComp.RemoveTag(i))
     }
     RefreshSprint()
     {
-
         var t = this.KYf();
-        i = (this.PressingSprint || t) && !this.Mrm && !this.InBackBraking;
-        this.AudioComp?.MotorNitroAccelerationFailure(this.Mrm, i; this.PressingSprint);
-        this.InSprint !== i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 6, "1176311 Sprint", ["NewState", i], ["Pr";
-this.PressingSprint], ["As", t], ["Ban";
-this.Mrm], ["Bck";
-this.InBackBraking]);
-        this.InSprint = i
+        t = (this.PressingSprint || t) && !this.Mrm && (this.TagComp?.HasTag(1278819615) || !this.InBackBraking);
+        this.AudioComp?.MotorNitroAccelerationFailure(this.Mrm, t; this.PressingSprint);
+        this.InSprint = t
     }
     get InBackBraking()
     {
-
         return this.InBackBrakingInternal
     }
     set InBackBraking(t)
     {
-
         this.InBackBrakingInternal !== t && (this.InBackBrakingInternal = t; this.MoveComp.BackBraking = t)
     }
     RefreshBackBraking()
     {
-
         this.InBackBraking = this.PressingBackBraking && !this.Erm;
         this.RefreshSprint()
     }
     OnEnterOrLeaveVehicle(t, i)
     {
-
         super.OnEnterOrLeaveVehicle(t, i), t.IsDriver && ((this.Rhm = i) ? this.O5a(t) : this.LHf(t); this.BanSprint(); this.BanDrift())
     }
     O5a(t)
     {
-
-        t = t.PassengerEntity?.GetComponent(220);
+        t = t.PassengerEntity?.GetComponent(222);
         t?.ListenForTagAddOrRemove(1664561458; this.BanSprint), t?.ListenForTagAddOrRemove(952008256; this.BanDrift), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), t && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ForceReleaseInput; this.PMe)
     }
     LHf(t)
     {
-
-        t = t.PassengerEntity?.GetComponent(220);
+        t = t.PassengerEntity?.GetComponent(222);
         this.PressingBackBraking = !1;
         this.PressingSprint = !1;
         this.InSprint = !1;
@@ -350,10 +297,9 @@ this.InBackBraking]);
     }
     OnStart()
     {
-
         return super.OnStart();
-        this.MoveComp = this.Entity.GetComponent(268);
-        this.AudioComp = this.Entity.GetComponent(305);
+        this.MoveComp = this.Entity.GetComponent(271);
+        this.AudioComp = this.Entity.GetComponent(309);
         this.TagComp?.ListenForTagAddOrRemove(-9258219; this.BanSprint);
         this.TagComp?.ListenForTagAddOrRemove(823224219; this.BanDrift);
         this.TagComp?.ListenForTagAddOrRemove(-1809415382; this.BanDrift);
@@ -367,7 +313,6 @@ this.InBackBraking]);
     }
     OnEnd()
     {
-
         return super.OnEnd();
         this.TagComp?.RemoveTagAddOrRemoveListener(-9258219; this.BanSprint);
         this.TagComp?.RemoveTagAddOrRemoveListener(823224219; this.BanDrift);
@@ -378,19 +323,16 @@ this.InBackBraking]);
     }
     OnDisable(t)
     {
-
         this.AirRotateInput = 0
     }
     OnTick(t)
     {
-
         super.OnTick(t);
         this.MoveVectorCache.IsNearlyZero() && !this.InSprint && !this.InBackBraking || (this.LastInputSeconds = Time_1.Time.NowSeconds);
         this.PHf(t)
     }
     UpdateVehicleInputDirectAndFacing()
     {
-
         var t = this.ActorComp;
         Info_1.Info.IsInTouch() ? (this.GetMoveVector(this.MotorInputCache); this.InputAdjustedTouch(this.MotorInputCache)) : (this.GetMoveVector(this.MotorInputCache); this.MotorInputCache.X = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.X, -1, 1); this.MotorInputCache.Y = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.Y, -1, 1));
         t.SetAirRotateInput(this.MotorInputCache), !Info_1.Info.IsPcInputModel() || Info_1.Info.IsInTouch() || Info_1.Info.IsInGamepad() || 5 === this.MoveComp.MotorSubState || (this.TmpVector1.DeepCopy(t.AirRotateInputProxy); this.TmpVector1.X = Math.min(0; this.TmpVector1.X) + this.AirRotateInput; t.SetAirRotateInput(this.TmpVector1));
@@ -402,22 +344,18 @@ this.InBackBraking]);
     }
     SetInputFacingFromInputDirect(t = 0)
     {
-
         this.ActorComp.SetInputFacing(this.ActorComp.ActorForwardProxy)
     }
     InputAdjustedTouch(t)
     {
-
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? 5 !== this.MoveComp.MotorSubState ? this.WfC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache; this.TmpVector1; this.F7g; this.N7g; this.WfC) : MotorcycleInputComponent_1.ConvertCycleInputToSquared(this.MotorInputCache; this.TmpVector1) : (this.TmpVector1.X = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.X, -1, 1); this.TmpVector1.Y = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.Y, -1, 1)), (this.PerformComp?.Driver?.GetComponent(220)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0; this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
+        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? 5 !== this.MoveComp.MotorSubState ? this.WfC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache; this.TmpVector1; this.F7g; this.N7g; this.WfC) : MotorcycleInputComponent_1.ConvertCycleInputToSquared(this.MotorInputCache; this.TmpVector1) : (this.TmpVector1.X = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.X, -1, 1); this.TmpVector1.Y = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.Y, -1, 1)), (this.PerformComp?.Driver?.GetComponent(222)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0; this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
     }
     ExecuteInputCommand(t, i)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[MotorcycleInputComponent.ExecuteInputCommand]执行指令", ["action", t.Action], ["commandType", t.Command.CommandType], ["commandValue", t.Command.IntValue], ["eventId", t.Id]);
         var s = t.Command;
         switch (s.CommandType)
         {
-
             case 4:
                 this.ExecuteSprint(s);
                 break;
@@ -433,67 +371,56 @@ this.InBackBraking]);
     }
     ExecuteSprint(t)
     {
-
         this.PressingSprint = !!t.IntValue;
         this.RefreshSprint()
     }
     ExecuteJump(t)
     {
-
         this.PressingBackBraking = !!t.IntValue;
         this.RefreshBackBraking(), t.IntValue && this.MoveComp?.SwitchAirMode()
     }
     ExecuteSkill(t)
     {
-
         var i;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 67, "[MotorcycleInputComponent.ExecuteSkill] ExecuteSkill", ["SkillId", t.IntValue]);
         this.LastInputSeconds = Time_1.Time.NowSeconds;
-        210012 === t.IntValue ? (i = this.Entity.GetComponent(249))?.Driver && i.TryLeave(i.Driver) : this.WZo(t.IntValue)
+        210012 === t.IntValue ? (i = this.Entity.GetComponent(251))?.Driver && i.TryLeave(i.Driver) : this.WZo(t.IntValue)
     }
     ExecuteSwitchWalk(t)
     {
-
         this.AirRotateInput = t.IntValue ? 1 : 0
     }
     WZo(t)
     {
-
         this.Entity.GetComponent(44).BeginSkill(t,
         {
-
             Reason: "MotorInputComponent.ExecuteSkill"
         })
     }
     ForceRefreshBraking()
     {
-
         this.InBackBraking = !this.InBackBraking;
         this.InBackBraking = !this.InBackBraking;
         this.RefreshSprint()
     }
     OnAddBlockAction(t)
     {
-
         t === InputEnums_1.EInputAction.跳跃 ? this.PressingBackBraking && (this.PressingBackBraking = !1; this.RefreshBackBraking()) : t === InputEnums_1.EInputAction.闪避 && this.PressingSprint && (this.PressingSprint = !1; this.RefreshSprint())
     }
     IsEnableExecuteCommandImmediately()
     {
-
         return !0
     }
     GetImmediateInputCommands(i)
     {
-
         if (0 !== i.length)
         {
-
             this.vyg.clear();
             this.yyg.clear();
             var s = [];
             let t = -1;
             for (const r of i)
             {
-
                 var e;
                 h = r.Command.CommandType;
                 n = this.vyg.get(h);
@@ -504,16 +431,13 @@ this.InBackBraking]);
     }
     QuerySkillPriority()
     {
-
         return 2
     }
     QueryCommandPriority(t)
     {
-
         var i = this.Syg.get(t.CommandType);
         if (void 0 !== i)
         {
-
             var i = ModelManager_1.ModelManager.InputModel?.GetInputData(3).GetActionNameByInputAction(i);
             if (i) return i = ModelManager_1.ModelManager.InputDistributeModel.IsActionInPress(i);
             1 === t.IntValue && i || 0 === t.IntValue ? 1 : -1
@@ -521,42 +445,34 @@ this.InBackBraking]);
     }
     Myg()
     {
-
         this.Syg.set(2, InputEnums_1.EInputAction.跳跃);
         this.Syg.set(4, InputEnums_1.EInputAction.闪避);
         this.Syg.set(8, InputEnums_1.EInputAction.走跑切换)
     }
     wHf()
     {
-
         ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_MotorAssistInputConfig_C", () =>
         {
-
             ResourceSystem_1.ResourceSystem.LoadAsync(ASSIST_INPUT_DATA_ASSET_PATH, UE.BP_MotorAssistInputConfig_C; t =>
             {
-
                 t && this.TagComp && (this.THf = t.DebugAssistDrift; this.IHf = new HoldThrottleInfo(this.TagComp, 285518931); this.IHf.InitConfig(t); this.EHf = new NitroBoostInfo(this.TagComp, -904464547); this.EHf.InitConfig(t))
             })
         })
     }
     AHf()
     {
-
         return ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.DriftAcceleratorSettingEnable || this.THf
     }
     RHf(t; i = !0; s = !0)
     {
-
         i && (this.EHf?.UpdateAutoState() ? this.EHf?.ResetAutoState(t) : this.EHf?.ClearTimeAccumulation()), s && (this.IHf?.UpdateAutoState() ? this.IHf?.ResetAutoState(t) : this.IHf?.ClearTimeAccumulation())
     }
     PHf(t)
     {
-
         this.Rhm ? (this.DHf(t); this.UHf(t)) : this.RHf("角色离开载具")
     }
     DHf(t)
     {
-
         var i = this.EHf?.GetSettingEnable();
         s = !this.Mrm && !this.InBackBraking;
         e = 0 <= this.MHf.X;
@@ -566,7 +482,6 @@ this.InBackBraking]);
     }
     UHf(t)
     {
-
         var i = this.IHf?.GetSettingEnable();
         s = 0 < this.MoveComp.Speed;
         e = 0 < this.MHf.X;
@@ -579,11 +494,9 @@ this.InBackBraking]);
     }
     KYf()
     {
-
         var t = this.EHf?.UpdateAutoState() ?? !1;
         if (t)
         {
-
             if (this.PressingSprint && !this.EHf?.IsStartEnter()) return this.RHf("氮气维持被新输入打断", !0, !1);
             this.EHf?.SetIgnoreInput(!0), !1;
             this.PressingSprint || this.EHf?.SetStartEnter(!1)
@@ -592,32 +505,27 @@ this.InBackBraking]);
     }
     GetNitroBoostInfo()
     {
-
         return this.EHf
     }
     GetHoldThrottleInfo()
     {
-
         return this.IHf
     }
     ExternalResetAssistInput(t; i = !0; s = !0)
     {
-
         this.RHf(t, i, s)
     }
     static ConvertCycleInputToSquared(t, i)
     {
-
         var s = t.Size();
         s <= MathUtils_1.MathUtils.KindaSmallNumber ? i.DeepCopy(t) : t.Multiply(s / Math.max(Math.abs(t.X), Math.abs(t.Y)), i)
     }
     static ConvertPolarInput(t, i, s, e, h)
     {
-
         var n, r;
         return t.IsNearlyZero() ? (i.Reset(), !0) : (r = Rotator_1.Rotator.NormalizeAxis(Math.atan2(t.Y, t.X) * MathUtils_1.MathUtils.RadToDeg); n = Math.abs(r); r = Math.sign(r), n < s ? (i.X = t.Size(); i.Y = r * (n / s), !0) : n < e ? (i.X = t.Size() * (h ? 1 : -1); i.Y = r, h) : (i.X = -t.Size(); i.Y = r * ((MathCommon_1.MathCommon.FlatAngle - n) / (MathCommon_1.MathCommon.FlatAngle - e)), !1))
     }
 };
-MotorcycleInputComponent = MotorcycleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(267)], MotorcycleInputComponent);
+MotorcycleInputComponent = MotorcycleInputComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(270)], MotorcycleInputComponent);
 exports.MotorcycleInputComponent = MotorcycleInputComponent;
 //# sourceMappingURL=MotorcycleInputComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,10 +9,8 @@ GlobalData_1 = require("../../../GlobalData");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class TsDecoratorBlackboardStringCompare extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BlackboardKey = "";
         this.Positive = !1;
@@ -27,7 +24,6 @@ class TsDecoratorBlackboardStringCompare extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsBlackboardKey = "";
         this.TsPositive = !1;
@@ -36,12 +32,10 @@ class TsDecoratorBlackboardStringCompare extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsBlackboardKey = this.BlackboardKey; this.TsPositive = this.Positive; this.TsExactly = this.Exactly; this.TsCompareValue = this.CompareValue)
     }
     PerformConditionCheckAI(t, r)
     {
-
         var s = t.AiController;
         if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]), !1;

@@ -2,7 +2,6 @@
 var AiGearStrategyComponent_1;
 __decorate = this && this.__decorate || function (e, t, i, r)
 {
-
     var n;
     o = arguments.length;
     s = o < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, i, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiGearStrategyComponent = void 0;
@@ -28,10 +26,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 let AiGearStrategyComponent = AiGearStrategyComponent_1 = class AiGearStrategyComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.R5a = "";
         this.U5a = void 0;
@@ -43,11 +39,9 @@ let AiGearStrategyComponent = AiGearStrategyComponent_1 = class AiGearStrategyCo
     }
     OnInitData(e)
     {
-
         var t = e.GetParam(AiGearStrategyComponent_1)[0];
         if (t) switch (this.lK_ = t.StrategyType.Type, t.StrategyType.Type)
         {
-
             case IComponent_1.EAiGearStrategy.RenjuStrategy:
                 var i = t.StrategyType.Chessboard;
                 if (!i) return !1;
@@ -67,15 +61,12 @@ let AiGearStrategyComponent = AiGearStrategyComponent_1 = class AiGearStrategyCo
     }
     OnStart()
     {
-
         return !0
     }
     OnActivate()
     {
-
         switch (this.lK_)
         {
-
             case IComponent_1.EAiGearStrategy.RenjuStrategy:
                 var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.D5a);
                 e?.IsInit && this.x5a(e);
@@ -86,39 +77,31 @@ let AiGearStrategyComponent = AiGearStrategyComponent_1 = class AiGearStrategyCo
     }
     x5a(e)
     {
-
-        this.A5a = EntitySystem_1.EntitySystem.GetComponent(e.Id, 150);
+        this.A5a = EntitySystem_1.EntitySystem.GetComponent(e.Id, 152);
         this.A5a && ResourceSystem_1.ResourceSystem.LoadAsync(this.R5a, UE.BP_AIGearStrategy_C; e =>
         {
-
             this.A5a?.RegisterAiInfo(e)
         })
     }
     uK_(e)
     {
-
-        this._K_ = this.Entity.GetComponent(315);
+        this._K_ = this.Entity.GetComponent(319);
         this._K_ && ResourceSystem_1.ResourceSystem.LoadAsync(this.R5a, UE.BP_AIRaceStrategy_C; e =>
         {
-
             this._K_?.RegisterAiInfo(e; this.cK_)
         })
     }
     CheckAiCondition()
     {
-
         return !this.U5a || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(this.U5a, void 0, LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id))
     }
     OnTick(e)
     {
-
         switch (this.lK_)
         {
-
             case IComponent_1.EAiGearStrategy.RenjuStrategy:
                 if (0 !== this.D5a && !this.A5a)
                 {
-
                     var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.D5a);
                     if (!t?.Valid || !t.Entity || !t.IsInit) return;
                     this.x5a(t)
@@ -131,6 +114,6 @@ let AiGearStrategyComponent = AiGearStrategyComponent_1 = class AiGearStrategyCo
         }
     }
 };
-AiGearStrategyComponent = AiGearStrategyComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(290)], AiGearStrategyComponent);
+AiGearStrategyComponent = AiGearStrategyComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(293)], AiGearStrategyComponent);
 exports.AiGearStrategyComponent = AiGearStrategyComponent;
 //# sourceMappingURL=AiGearStrategyComponent.js.map

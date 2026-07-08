@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionFadeOutScreen = void 0;
@@ -13,20 +12,16 @@ PlotModel_1 = require("../PlotModel");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionFadeOutScreen extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yDe = () =>
         {
-
             this.FinishExecute(!0)
         }
     }
     OnExecute()
     {
-
         ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1);
         var e = this.ActionInfo.Params;
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1;
@@ -35,7 +30,6 @@ class FlowActionFadeOutScreen extends FlowActionBase_1.FlowActionBase
     }
     OnBackgroundExecute()
     {
-
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1;
         this.FinishExecute(!0)
     }

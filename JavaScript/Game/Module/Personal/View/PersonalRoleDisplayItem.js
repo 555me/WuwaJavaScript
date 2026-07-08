@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalRoleDisplayItem = void 0;
@@ -12,30 +11,25 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class PersonalRoleDisplayItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(t)
     {
-
         super();
         this.dFe = 0;
         this.Lei = 0;
         this.Zqe = void 0;
         this.jbe = t =>
         {
-
             this.Zqe(this.dFe; this.Lei)
         }, t && this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UITexture], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIButtonComponent], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem]];
         this.BtnBindInfo = [[9;
 this.jbe]]
     }
     Refresh(t, e, i)
     {
-
         this.InitAllItemState();
         this.dFe = t;
         this.Lei = i;
@@ -43,28 +37,24 @@ this.jbe]]
     }
     mFe()
     {
-
         var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe).QualityId;
         t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleQualityInfo(t);
         this.SetSpriteByPath(t.Image; this.GetSprite(1), !1)
     }
     ShowLevelText()
     {
-
         var t = this.GetText(2);
         e = (t.SetUIActive(!0), ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe));
         e && (e = e.GetLevelData()) && (e = e.GetLevel(), LguiUtil_1.LguiUtil.SetLocalText(t, "LevelShow", e))
     }
     ShowNameText()
     {
-
         var t = this.GetText(4);
         e = (t.SetUIActive(!0), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe));
         e && t.ShowTextNew(e.Name)
     }
     InitAllItemState()
     {
-
         this.GetText(2).SetUIActive(!1);
         this.GetItem(3).SetUIActive(!1);
         this.GetText(4).SetUIActive(!1);
@@ -78,22 +68,18 @@ this.jbe]]
     {}
     SetClickCallback(t)
     {
-
         this.Zqe = t
     }
     GetRoleId()
     {
-
         return this.dFe
     }
     GetGirdIndex()
     {
-
         return this.Lei
     }
     SetUseState(t)
     {
-
         this.GetItem(10).SetUIActive(t)
     }
     SetSelectState(t; e = 0)

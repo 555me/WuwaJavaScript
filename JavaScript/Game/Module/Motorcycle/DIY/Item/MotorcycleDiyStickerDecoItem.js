@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleDiyStickerDecoItem = void 0;
@@ -13,10 +12,8 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class MotorcycleDiyStickerDecoItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Hea = void 0;
@@ -24,28 +21,23 @@ class MotorcycleDiyStickerDecoItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnClickToggleBack = void 0;
         this.jbe = () =>
         {
-
             this.Pe && this.OnClickToggleBack?.(this.Pe.ItemId; this.GetExtendToggle(0); this.GetItem(7))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.jbe]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), Promise.resolve()
     }
     Refresh(e, t, i)
     {
-
         if (e)
         {
-
             var r = !this.Pe || this.Pe.ItemId !== e.ItemId;
             o = (this.Pe = e; this.GetSprite(1));
             s = this.GetItem(2);
@@ -59,7 +51,6 @@ this.jbe]]
             l = M === e.ItemId;
             if (e.ItemId <= 0)
             {
-
                 var M = e.IsSticker ? CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerIcon") : CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyDecorationIcon");
                 g = e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(e.Part) : ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(e.Part);
                 s.SetUIActive(!0);
@@ -70,7 +61,6 @@ this.jbe]]
             }
             else
             {
-
                 s = e.IsSticker ? ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.ItemId) : ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e.ItemId);
                 if (!s) return;
                 o.SetUIActive(!0);
@@ -82,7 +72,6 @@ this.jbe]]
                 g = void 0 === this.G2e || this.G2e !== m;
                 switch (this.G2e = m)
                 {
-
                     case 2:
                     case 0:
                         break;
@@ -102,7 +91,6 @@ this.jbe]]
     }
     OnSelected()
     {
-
         this.jbe()
     }
 }

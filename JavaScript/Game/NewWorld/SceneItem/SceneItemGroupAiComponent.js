@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var r;
     i = arguments.length;
     p = i < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemGroupAiComponent = void 0;
@@ -20,6 +18,6 @@ const EntityComponent_1 = require("../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent");
 let SceneItemGroupAiComponent = class SceneItemGroupAiComponent extends EntityComponent_1.EntityComponent
 {};
-SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(291)], SceneItemGroupAiComponent);
+SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(294)], SceneItemGroupAiComponent);
 exports.SceneItemGroupAiComponent = SceneItemGroupAiComponent;
 //# sourceMappingURL=SceneItemGroupAiComponent.js.map

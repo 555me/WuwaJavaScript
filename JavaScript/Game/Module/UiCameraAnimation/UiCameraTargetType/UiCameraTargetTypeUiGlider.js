@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiCameraTargetTypeUiGlider = void 0;
@@ -9,17 +8,14 @@ const UiSceneManager_1 = require("../../UiComponent/UiSceneManager");
 UiCameraTargetTypeBase_1 = require("./UiCameraTargetTypeBase");
 class UiCameraTargetTypeUiGlider extends UiCameraTargetTypeBase_1.UiCameraTargetTypeBase
 {
-
     GetTargetActor()
     {
-
         return (UiSceneManager_1.UiSceneManager.GetGliderSkeletalHandle()?.Model?.CheckGetComponent(1))?.Actor
     }
     GetTargetBodyKey()
     {}
     GetTargetSkeletalMesh()
     {
-
         return (UiSceneManager_1.UiSceneManager.GetGliderSkeletalHandle()?.Model?.CheckGetComponent(1))?.MainMeshComponent
     }
 }

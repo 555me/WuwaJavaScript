@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbCycleMoveToPoints = void 0;
@@ -10,10 +9,8 @@ UnionMoveToPointTypeHelper_1 = require("./UnionMoveToPointTypeHelper");
 FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbCycleMoveToPoints
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -28,21 +25,17 @@ class FbCycleMoveToPoints
     }
     static Create(t)
     {
-
         if (t) return new FbCycleMoveToPoints(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get Points()
     {
-
         if (!this.NEh)
         {
-
             this.NEh = !0;
             this.VEh = new Array;
             var i = this.FbDataInternal.pointsLength();
@@ -50,7 +43,6 @@ class FbCycleMoveToPoints
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.points(t, new fb_var_1.VectorInfo);
                     this.VEh.push(FbVectorInfo_1.FbVectorInfo.Create(e))
                 }
@@ -59,19 +51,16 @@ class FbCycleMoveToPoints
     }
     get IsLoop()
     {
-
         return this.Dfh || (this.Dfh = !0; this.Bfh = this.FbDataInternal.isLoop());
         this.Bfh
     }
     get StopTime()
     {
-
         return this.jEh || (this.jEh = !0; this.HEh = this.FbDataInternal.stopTime());
         this.HEh
     }
     get MoveMotion()
     {
-
         var t, i;
         return !this.WEh && (this.WEh = !0; t = this.FbDataInternal.moveMotionType(); i = UnionMoveToPointTypeHelper_1.UnionMoveToPointTypeHelper.GetUnionMoveToPointTypeObject(t)) && (this.QEh = UnionMoveToPointTypeHelper_1.UnionMoveToPointTypeHelper.ReadUnionMoveToPointType(t; this.FbDataInternal.moveMotion(i)));
         this.QEh

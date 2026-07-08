@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InventoryGiftController = void 0;
@@ -19,10 +18,8 @@ ItemDefines_1 = require("../Item/Data/ItemDefines");
 InventoryGiftData_1 = require("./InventoryGiftData");
 class InventoryGiftController extends UiControllerBase_1.UiControllerBase
 {
-
     static SendItemGiftUseRequest(t, e, r)
     {
-
         var n = Protocol_1.Aki.Protocol.dns.create();
         n.L8n = t;
         n.m9n = e;
@@ -33,31 +30,25 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase
         const a = r.GetCount() - e;
         Net_1.Net.Call(24997, n; e =>
         {
-
             var r;
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23280) : (UiManager_1.UiManager.IsViewShow("InventoryGiftView") && UiManager_1.UiManager.CloseView("InventoryGiftView"), (e = ModelManager_1.ModelManager.InventoryModel.GetAcquireData()) && (r = [
             {
-
                 ItemId: t,
                 IncId: 0
-}, a]; e.SetRemainItemCount(a); e.SetMaxAmount(a); e.SetItemData([r]); this.ShowAcquireView(e))))
+            }, a]; e.SetRemainItemCount(a); e.SetMaxAmount(a); e.SetItemData([r]); this.ShowAcquireView(e))))
         })
     }
     static SendGiftPackPreviewRequest(o, _, l; s = 1)
     {
-
         var e = new Protocol_1.Aki.Protocol.bg_;
         e.Igl = _.Id, Net_1.Net.Call(22749, e; e =>
         {
-
             if (e)
             {
-
                 var r, t;
                 n = [];
                 for ([r, t] of _.Content)
                 {
-
                     var i = new InventoryGiftData_1.GiftItemData(r, t, 0);
                     e.Ab_[r] && i.SetPhantomItemData(e.Ab_[r]), n.push(i)
                 }
@@ -68,26 +59,22 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase
     }
     static ShowAcquireView(e)
     {
-
         ModelManager_1.ModelManager.InventoryModel.SetAcquireData(e), UiManager_1.UiManager.IsViewShow("AcquireView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAcquireView, e) : UiManager_1.UiManager.OpenView("AcquireView", e)
     }
     static ShowRewardViewWithCountAndId(e, r)
     {
-
         var t = new AcquireData_1.AcquireData;
         n = (t.SetAcquireViewType(1), []);
         n.push([
         {
-
             IncId: 0,
             ItemId: e
-}, r]);
+        }, r]);
         t.SetItemData(n);
         InventoryGiftController.ShowAcquireView(t)
     }
     static ShowRewardViewWithList(e)
     {
-
         var r = new AcquireData_1.AcquireData;
         r.SetAcquireViewType(1);
         r.SetItemData(e);
@@ -95,41 +82,34 @@ class InventoryGiftController extends UiControllerBase_1.UiControllerBase
     }
     static CloseAcquireView()
     {
-
         UiManager_1.UiManager.IsViewShow("AcquireView") && UiManager_1.UiManager.CloseView("AcquireView")
     }
     static OnRegisterNetEvent()
     {
-
         Net_1.Net.Register(24266, InventoryGiftController.ItemGiftUseNotify)
     }
     static OnUnRegisterNetEvent()
     {
-
         Net_1.Net.UnRegister(24266)
     }
 }(exports.InventoryGiftController = InventoryGiftController).ItemGiftUseNotify = r =>
 {
-
     var e = r.s5n;
     e = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(e);
     if (1 !== e.ShowType && 0 === e.ShowType)
     {
-
         var t = r.OUs.length;
         n = [];
         for (let e = 0; e < t; e++)
         {
-
             var i = r.OUs[e];
             a = i.s5n;
             i = i.m9n;
             n.push([
             {
-
                 IncId: 0,
                 ItemId: a
-}, i])
+            }, i])
         }
         e = new AcquireData_1.AcquireData;
         e.SetAcquireViewType(1);

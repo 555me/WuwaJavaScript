@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InventoryGiftView = void 0;
@@ -19,10 +18,8 @@ InventoryGiftController_1 = require("../InventoryGiftController");
 InventoryGiftItem_1 = require("./InventoryGiftItem");
 class InventoryGiftView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.vVt = void 0;
         this.x5e = [];
@@ -36,12 +33,10 @@ class InventoryGiftView extends UiViewBase_1.UiViewBase
         this.WGe = void 0;
         this.ClickClose = () =>
         {
-
             UiManager_1.UiManager.CloseView("InventoryGiftView")
         };
         this.OnClickConfirm = () =>
         {
-
             var t = [];
             e = this.zmi.length;
             for (let i = 0; i < e; i++) t.push(this.zmi[i].ItemId);
@@ -49,19 +44,16 @@ class InventoryGiftView extends UiViewBase_1.UiViewBase
         };
         this.OnClickErrorConfirm = () =>
         {
-
             var i = this.Zmi.GiftPackage.AvailableNum;
             ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SelectGiftItem", i)
         };
         this.KGe = i =>
         {
-
             var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ItemUseCount");
             return new LguiUtil_1.TableTextArgNew(t, i)
         };
         this.sGe = () =>
         {
-
             var i = new InventoryGiftItem_1.InventoryGiftItem;
             return i.Initialize();
             i.SetOnToggleStateChangeFunction(this.OnToggleStateChangeFunction);
@@ -70,26 +62,22 @@ class InventoryGiftView extends UiViewBase_1.UiViewBase
         };
         this.idi = i =>
         {
-
             return this.x5e[i]
         };
         this.OnToggleStateChangeFunction = (i, t, e, s) =>
         {
-
             var h = this.Zmi.GiftPackage.AvailableNum;
             e ? (this.zmi.length === h && (e = this.zmi.shift()) && this.vVt?.UnsafeGetGridProxy(this.x5e.indexOf(e))?.RefreshSelectState(); this.zmi.push(s)) : (h = this.zmi.indexOf(s); this.zmi.splice(h, 1));
             this.RefreshSelectCountInfo()
         };
         this.OnReduceFunction = i =>
         {
-
             i = this.zmi.indexOf(i); -
             1 !== i && (this.zmi.splice(i, 1); this.RefreshSelectCountInfo())
         };
         this.OnIsSelectOnFunction = i => this.zmi.includes(i);
         this.RefreshSelectCountInfo = () =>
         {
-
             var i = this.Zmi.GiftPackage.AvailableNum;
             t = this.zmi.length;
             t = (LguiUtil_1.LguiUtil.SetLocalText(this.ts, "SelectRewardFromPool", i, t, i); t === i);
@@ -98,7 +86,6 @@ class InventoryGiftView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UILoopScrollViewComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.OnClickConfirm], [2;
@@ -107,7 +94,6 @@ this.ClickClose]]
     }
     OnStart()
     {
-
         this.Zmi = this.OpenParam;
         this.x5e = this.Zmi.ItemList;
         this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3); this.GetItem(4).GetOwner(); this.sGe);
@@ -120,7 +106,6 @@ this.ClickClose]]
         var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Zmi.ConfigId);
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.HGe, i.Name); this.WGe = new NumberSelectComponent_1.NumberSelectComponent(this.GetItem(7)),
         {
-
             MaxNumber: ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.Zmi.ConfigId),
             GetExchangeTableText: this.KGe,
             ValueChangeFunction: () =>
@@ -129,11 +114,9 @@ this.ClickClose]]
         if (this.Pam() && this.WGe.SetLimitMaxValue(ConfigManager_1.ConfigManager.CommonConfig.GetGiftMaxNineNineNine()); this.WGe.Init(i); this.Zmi.InitializedSelectedId)
             for (let i = 0; i < this.x5e.length; i++)
             {
-
                 var t = this.x5e[i];
                 if (t.ItemId === this.Zmi.InitializedSelectedId)
                 {
-
                     this.zmi.push(t);
                     this.vVt.ScrollToGridIndex(i, !1);
                     this.vVt.SelectGridProxy(i, !0);
@@ -145,24 +128,20 @@ this.ClickClose]]
     }
     Pam()
     {
-
         var i = this.Zmi.ConfigId;
         return 0 !== i && 11 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i).ItemType
     }
     OnAfterShow()
     {
-
         var i, t;
         this.Zmi ? (i = this.Zmi.GiftPackage.AvailableNum; t = this.zmi.length; this.odi(t === i)) : this.odi(!1)
     }
     OnAfterHide()
     {
-
         UiBlurLogic_1.UiBlurLogic.ResumeTopUiRenderAfterBlur()
     }
     OnBeforeDestroy()
     {
-
         this.vVt = void 0;
         this.x5e = [];
         this.zmi = [];
@@ -177,7 +156,6 @@ this.ClickClose]]
     }
     odi(i)
     {
-
         this.edi.SetInteractable(i);
         this.tdi.RootUIComp.SetUIActive(!i)
     }

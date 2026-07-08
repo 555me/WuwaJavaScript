@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GiftPackageItem = void 0;
@@ -12,27 +11,22 @@ CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallIte
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class GiftPackageItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CommonItemSimpleGrid = void 0;
         this.ItemId = 0
     }
     Initialize(e)
     {
-
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText]]
     }
     OnStart()
     {
-
         this.CommonItemSimpleGrid = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.CommonItemSimpleGrid.Initialize(this.GetItem(0).GetOwner())
     }
@@ -40,7 +34,6 @@ class GiftPackageItem extends UiPanelBase_1.UiPanelBase
     {}
     UpdateItem(e, t)
     {
-
         this.ItemId = e;
         this.CommonItemSimpleGrid.RefreshByConfigId(e);
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);

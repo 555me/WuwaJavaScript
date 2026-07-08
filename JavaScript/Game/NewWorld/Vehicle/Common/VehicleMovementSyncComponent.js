@@ -2,7 +2,6 @@
 var VehicleMovementSyncComponent_1;
 __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var r;
     i = arguments.length;
     l = i < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleMovementSyncComponent = void 0;
@@ -28,10 +26,8 @@ VehiclePathMoveController_1 = require("../Controller/VehiclePathMoveController")
 MOTORCYCLE_MOVE_SYNC_INTERVAL = .3;
 let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class VehicleMovementSyncComponent extends BaseMovementSyncComponent_1.BaseMovementSyncComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.InputComp = void 0;
         this.VehicleMoveComp = void 0;
@@ -40,21 +36,17 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
     }
     OnStart()
     {
-
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(256); this.VehicleMoveComp = this.Entity.GetComponent(252); this.PerformComp = this.Entity.GetComponent(249); this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(259); this.VehicleMoveComp = this.Entity.GetComponent(254); this.PerformComp = this.Entity.GetComponent(251); this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
     }
     DefaultEnableMovementSync()
     {
-
         return !0
     }
     GetCurrentMoveSample()
     {
-
         var e;
         t = super.GetCurrentMoveSample();
         return ModelManager_1.ModelManager.GameModeModel.IsMulti && (e = this.ActorComp.ActorVelocityProxy; t.f8n = {
-
             X: e.X,
             Y: e.Y,
             Z: e.Z
@@ -62,18 +54,15 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
     }
     ApplyMoveSample(e, t, o, n, r, i, l, s, c, h, m)
     {
-
         super.ApplyMoveSample(e, t, o, n, r, i, l, s, c, h, m);
         this.MoveComp?.SetForceSpeed(n);
         this.VehicleMoveComp?.SetForceSpeed(n)
     }
     CustomAfterTickInternal(e)
     {
-
         var t;
         o = VehiclePathMoveController_1.VehiclePathMoveController.GetEntitySplineMoveInfo(this.Entity);
         o && "Motorcycle" !== this.PerformComp?.VehicleType ? Time_1.Time.NowSeconds - this.Li_ >= VehicleMovementSyncComponent_1.VehiclePathRatioSyncInterval && ((t = Protocol_1.Aki.Protocol.g0_.create()).F4n = this.ActorComp.CreatureData.GetCreatureDataId(); t.Ii_ = o.SplineId; t.Ti_ = 1e4 * o.State.PathRatio; t.l8n = {
-
             X: this.ActorComp.ActorLocationProxy.X,
             Y: this.ActorComp.ActorLocationProxy.Y,
             Z: this.ActorComp.ActorLocationProxy.Z
@@ -82,26 +71,22 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
     }
     CollectSampleAndSend(e)
     {
-
         this.ActorComp?.CreatureData.IsVehicle() && super.CollectSampleAndSend(e)
     }
     HandleSplineMoveNotify(e, t)
     {
-
         VehiclePathMoveController_1.VehiclePathMoveController.GetEntitySplineMoveInfo(this.Entity) && (CombatLog_1.CombatLog.Info("Move"; this.Entity, "ReceiveSplineMove", ["Ratio", 1e-4 * t]), VehiclePathMoveController_1.VehiclePathMoveController.SyncEntityPathRatio(this.Entity, e, 1e-4 * t))
     }
     CustomPreTickInternal(e)
     {
-
         VehiclePathMoveController_1.VehiclePathMoveController.GetEntitySplineMoveInfo(this.Entity) || super.CustomPreTickInternal(e)
     }
     GetSingleModeMoveSyncInterval()
     {
-
         return "Motorcycle" !== this.PerformComp?.VehicleType ? 1 : MOTORCYCLE_MOVE_SYNC_INTERVAL
     }
 };
 VehicleMovementSyncComponent.VehiclePathRatioSyncInterval = 2;
-VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehicleMovementSyncComponent);
+VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(262)], VehicleMovementSyncComponent);
 exports.VehicleMovementSyncComponent = VehicleMovementSyncComponent;
 //# sourceMappingURL=VehicleMovementSyncComponent.js.map

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSpawnMonsterPreDependOnPreceding = void 0;
 class FbSpawnMonsterPreDependOnPreceding
 {
-
     constructor(e)
     {
-
         this.FbDataInternal = e;
         this.u_h = !1;
         this.f8o = void 0;
@@ -19,21 +16,17 @@ class FbSpawnMonsterPreDependOnPreceding
     }
     static Create(e)
     {
-
         if (e) return new FbSpawnMonsterPreDependOnPreceding(e)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get Ids()
     {
-
         if (!this.tkh)
         {
-
             this.tkh = !0;
             this.ikh = new Array;
             var t = this.FbDataInternal.idsLength();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleSummaryTeamTabView = void 0;
@@ -16,34 +15,28 @@ RogueBattleMapRoleAttrInfo_1 = require("../Component/RogueBattleMapRoleAttrInfo"
 RogueBattleSummaryRoleItem_1 = require("../Component/RogueBattleSummaryRoleItem");
 class RogueBattleSummaryTeamTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FB1 = 0;
         this.ky1 = void 0;
         this.TSn = void 0;
         this.GB1 = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.FB1);
             RoleController_1.RoleController.OnSelectedRoleChange(this.FB1, e.SkinId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     OnAfterShow()
     {
-
         this.UiViewSequence.PlaySequence("Start")
     }
     async OnBeforeStartAsync()
     {
-
         this.ky1 = new RogueBattleMapRoleAttrInfo_1.RogueBattleMapRoleAttributeItem, await this.ky1.CreateByActorAsync(this.GetItem(0).GetOwner());
         this.AddChild(this.ky1);
         this.TSn = new RogueBattleSummaryRoleItem_1.RogueBattleSummaryRoleItem, await this.TSn.CreateByActorAsync(this.GetItem(1).GetOwner());
@@ -51,17 +44,14 @@ class RogueBattleSummaryTeamTabView extends UiTabViewBase_1.UiTabViewBase
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryTeamShowAgain; this.GB1)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryTeamShowAgain; this.GB1)
     }
     OnBeforeShow()
     {
-
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems()[0].GetConfigId;
         this.FB1 = e;
         this.GB1();
@@ -69,7 +59,6 @@ class RogueBattleSummaryTeamTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnBeforeDestroy()
     {
-
         this.ky1 = void 0;
         this.TSn = void 0
     }

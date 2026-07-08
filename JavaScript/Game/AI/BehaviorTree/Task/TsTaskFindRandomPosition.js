@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -12,10 +11,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskFindRandomPosition extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.StartPositionOffset = void 0;
         this.MinRange = 0;
@@ -31,7 +28,6 @@ class TsTaskFindRandomPosition extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsStartPositionOffset = void 0;
@@ -42,12 +38,10 @@ class TsTaskFindRandomPosition extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsStartPositionOffset = Vector_1.Vector.Create(this.StartPositionOffset); this.TsMinRange = this.MinRange; this.TsMaxRange = this.MaxRange; this.TsUseFullRange = this.UseFullRange; this.TsSaveBlackBoardKey = this.SaveBlackBoardKey)
     }
     ReceiveExecuteAI(t, s)
     {
-
         this.InitTsVariables();
         var i;
         e = t.AiController;
@@ -56,7 +50,6 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
     }
     CalculateTargetPosition(t)
     {
-
         var s = t.ActorLocationProxy;
         t = t.ActorForwardProxy;
         i = MathUtils_1.MathUtils.GetRandomFloatNumber(0, MathUtils_1.PI_DEG_DOUBLE);

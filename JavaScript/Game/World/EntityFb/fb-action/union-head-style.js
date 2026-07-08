@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionHeadStyle = exports.unionToUnionHeadStyle = exports.UnionHeadStyle = void 0;
@@ -14,10 +13,8 @@ var UnionHeadStyle;
 
 function unionToUnionHeadStyle(e, a)
 {
-
     switch (UnionHeadStyle[e])
     {
-
         case "NONE":
             return;
         case "HeadStyleMonsterDisplay":
@@ -37,10 +34,8 @@ function unionToUnionHeadStyle(e, a)
 
 function unionListToUnionHeadStyle(e, a, n)
 {
-
     switch (UnionHeadStyle[e])
     {
-
         case "NONE":
             return;
         case "HeadStyleMonsterDisplay":
@@ -58,7 +53,6 @@ function unionListToUnionHeadStyle(e, a, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.HeadStyleMonsterDisplay = 1] = "HeadStyleMonsterDisplay";
     e[e.HeadStyleNormal = 2] = "HeadStyleNormal";

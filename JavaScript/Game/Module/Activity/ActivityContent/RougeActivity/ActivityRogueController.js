@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRogueController = void 0;
@@ -20,101 +19,81 @@ ActivityRogueData_1 = require("./ActivityRogueData");
 ActivitySubViewRogue_1 = require("./ActivitySubViewRogue");
 class ActivityRogueController extends ActivityControllerBase_1.ActivityControllerBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DSe = (t, r) =>
         {
-
             ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_RougeActivity).forEach(e =>
             {
-
                 e.OnQuestStateChange(t, r)
             })
         }
     }
     OnGetIsOpeningActivityRelativeView()
     {
-
         return !1
     }
     OnOpenView(e)
     {
-
         2 === this.vFe(e.Id) && ActivityRogueController.ActivityFunctionExecute(e.Id)
     }
     vFe(e)
     {
-
         e = ConfigManager_1.ConfigManager.ActivityRogueConfig?.GetActivityUniversalConfig(e);
         if (e) return e.FunctionType
     }
     OnGetActivityResource(e)
     {
-
         e = ConfigManager_1.ConfigManager.ActivityRogueConfig?.GetActivityUniversalConfig(e.Id);
         return e ? e.ActivityResource : "UiItem_ActivityRouge"
     }
     OnCreateSubPageComponent(e)
     {
-
         return new ActivitySubViewRogue_1.ActivitySubViewRogue
     }
     OnCreateActivityData(e)
     {
-
         return ActivityRogueController.ActivityId = e.s5n, new ActivityRogueData_1.ActivityRougeData
     }
     OnInit()
     {
-
         return ActivityRogueController.MFe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "初始化肉鸽活动"), !0
     }
     OnClear()
     {
-
         return ActivityRogueController.OpenViewFuncMap.clear(), !0
     }
     OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe)
     }
     OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe)
     }
     static GetCurrentActivityData()
     {
-
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ActivityRogueController.ActivityId);
         if (e) return e
     }
     static RefreshActivityRedDot()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
     }
     static ActivityFunctionExecute(e)
     {
-
         e = ConfigManager_1.ConfigManager.ActivityRogueConfig?.GetActivityUniversalConfig(e);
         if (e)
         {
-
             var t, r;
             i = e.FunctionParams;
             switch (e.FunctionType)
             {
-
                 case 0:
                     break;
                 case 1:
                 {
-
                     let e = void 0;
                     i && 1 <= i.length && (e = Number(i[0]));
                     this.EFe(e);
@@ -128,18 +107,15 @@ class ActivityRogueController extends ActivityControllerBase_1.ActivityControlle
     }
     static EFe(e)
     {
-
         UiManager_1.UiManager.OpenView("QuestView", e)
     }
     static SFe(e, t)
     {
-
         var r = ActivityRogueController.OpenViewFuncMap.get(e);
         r ? r(t) : UiManager_1.UiManager.OpenView(e, t)
     }
     static MFe()
     {
-
         this.OpenViewFuncMap.set("WorldMapView"; this.yFe);
         this.OpenViewFuncMap.set("RoguelikeActivityView"; this.IFe)
     }
@@ -147,11 +123,9 @@ class ActivityRogueController extends ActivityControllerBase_1.ActivityControlle
 ActivityRogueController.OpenViewFuncMap = new Map;
 ActivityRogueController.yFe = e =>
 {
-
     var t = e ? Number(e[0]) : void 0;
     if (void 0 !== t && !ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(t)) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable");
     t = {
-
         MarkId: e ? Number(e[0]) : void 0,
         MarkType: 0,
         OpenFogId: 0
@@ -160,7 +134,6 @@ ActivityRogueController.yFe = e =>
 };
 ActivityRogueController.IFe = e =>
 {
-
     RoguelikeController_1.RoguelikeController.OpenRoguelikeActivityView().then(void 0)
 };
 //# sourceMappingURL=ActivityRogueController.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PowerView = void 0;
@@ -24,10 +23,8 @@ COUN_NOT_ENOUGH_COLOR = "9D2437FF";
 WHITECOLOR = "FFFFFFFF";
 class PowerView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Soo = void 0;
         this.yoo = void 0;
@@ -40,18 +37,15 @@ class PowerView extends UiTickViewBase_1.UiTickViewBase
         this.Aoo = -1;
         this.bAt = () =>
         {
-
             this.CloseMe()
         };
         this.qAt = () =>
         {
-
             var e;
             1 === this.Ioo.Type ? (this.CloseMe(), PowerController_1.PowerController.OpenPowerView()) : 2 === this.Ioo.Type ? ModelManager_1.ModelManager.PowerModel.PowerCount + this.Too.RenewValue > this.Roo ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBound") : 0 === this.Too.RemainCount && this.Too.ItemId !== ItemDefines_1.EItemId.OverPower ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_PowerDescribe_Astrite_Not")) : this.Too.CostValue > this.Too.StackValue ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Too.ItemName); e = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PowerPropsCannotExchange"), e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)) : PowerController_1.PowerController.ExchangePower(this.Too, 1) : this.CloseMe()
         };
         this.xoo = e =>
         {
-
             var t = e.Data;
             e = e.MediumItemGrid;
             this.OFt?.SetSelected(!1);
@@ -61,41 +55,32 @@ class PowerView extends UiTickViewBase_1.UiTickViewBase
         };
         this.pqt = () =>
         {
-
             var e = ModelManager_1.ModelManager.PowerModel.PowerCount / this.Doo;
-            this.GetSlider(14).SetValue(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 49, `补充时打印体力${
-
-ModelManager_1.ModelManager.PowerModel.PowerCount
-}/` + this.Doo);
+            this.GetSlider(14).SetValue(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 49, `补充时打印体力${ModelManager_1.ModelManager.PowerModel.PowerCount}/` + this.Doo);
             this.roo = this.jXs();
             this.Soo.RefreshByData(this.roo);
             this.Ioo && (0 < (e = this.Ioo.AutoClosePowerCount) && ModelManager_1.ModelManager.PowerModel.PowerCount >= e ? this.CloseMe() : (this.Ioo.UpdateCurrentNeedPower && (e = ModelManager_1.ModelManager.PowerModel.PowerCount - this.Ioo.PowerCount; ModelManager_1.ModelManager.PowerModel.CurrentNeedPower = Math.max(ModelManager_1.ModelManager.PowerModel.CurrentNeedPower - e, 0)); this.Ioo.PowerCount = ModelManager_1.ModelManager.PowerModel.PowerCount))
         };
         this.Boo = e =>
         {
-
             e === ItemDefines_1.EItemId.BlackCard && (this.roo = this.jXs(); this.Soo.RefreshByData(this.roo));
             this.Too && this.woo(this.Too);
             this.yoo?.SetBottomText(ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerMoney(ItemDefines_1.EItemId.BlackCard).toString())
         };
         this.xdi = (e, t) =>
         {
-
             e && t && (this.Soo && this.Too?.ItemId !== ItemDefines_1.EItemId.OverPower && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBuySucceed"; this.Too.RenewValue); this.roo = this.jXs(); this.Soo.RefreshByData(this.roo); this.Too) && this.woo(this.Too)
         };
         this.qoo = () =>
         {
-
             this.roo = this.jXs();
             this.Soo.RefreshByData(this.roo)
         };
         this.Esi = (e, t, i) =>
         {
-
             var s = new MediumItemGrid_1.MediumItemGrid;
             t = (s.Initialize(t.GetOwner()),
             {
-
                 Data: e,
                 Type: 4,
                 ItemConfigId: e.ItemId,
@@ -104,7 +89,6 @@ ModelManager_1.ModelManager.PowerModel.PowerCount
             return s.Apply(t), s.BindOnExtendToggleClicked(this.xoo), e.CostValue > e.StackValue || 0 === e.RemainCount ? s.SetBottomTextColor(COUN_NOT_ENOUGH_COLOR) : s.SetBottomTextColor(WHITECOLOR);
             e.ItemId === ItemDefines_1.EItemId.BlackCard && (this.yoo = s),
             {
-
                 Key: i,
                 Value: s
             }
@@ -112,7 +96,6 @@ ModelManager_1.ModelManager.PowerModel.PowerCount
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIScrollViewWithScrollbarComponent], [8, UE.UIText], [9, UE.UIVerticalLayout], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIButtonComponent], [14, UE.UISliderComponent], [15, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.bAt], [2;
@@ -120,22 +103,18 @@ this.qAt]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPowerChanged; this.pqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGoodUnlock; this.qoo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.Boo)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPowerChanged; this.pqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGoodUnlock; this.qoo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.Boo)
     }
     OnBeforeShow()
     {
-
         this.ITt()
     }
     async ITt()
     {
-
         var e = this.ChildPopView.PopItem;
         let t = [ItemDefines_1.EItemId.BlackCard];
         t = ModelManager_1.ModelManager.FunctionModel.IsOpen(10066) ? [ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.Power, ItemDefines_1.EItemId.BlackCard] : [ItemDefines_1.EItemId.Power, ItemDefines_1.EItemId.BlackCard];
@@ -147,7 +126,6 @@ this.qAt]]
     }
     OnStart()
     {
-
         var e;
         this.GetItem(11).SetUIActive(!1);
         this.GetButton(13).RootUIComp.SetUIActive(!1), PowerController_1.PowerController.SendUpdatePowerRequest([ItemDefines_1.EItemId.Power, ItemDefines_1.EItemId.OverPower]);
@@ -165,34 +143,28 @@ this.qAt]]
     }
     jXs()
     {
-
         var e = [];
         for (const t of ModelManager_1.ModelManager.PowerModel.PowerItemInfoList) t.StackValue <= 0 && t.IsHideWhenZero || e.push(t);
         return e
     }
     OnBeforeDestroy()
     {
-
         this.Soo && (this.Soo.ClearChildren(); this.Soo = void 0)
     }
     OnTick(e)
     {
-
         this.WXs();
         this.QXs(this.Too?.ItemId)
     }
     PYt(e, t)
     {
-
         this.GetText(5).SetText(e);
         this.GetText(4).SetText(t)
     }
     Noo()
     {
-
         switch (this.Ioo.Type)
         {
-
             case 2:
                 LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "PowerTitle"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "PowerCancel"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "PowerConfirm");
                 break;
@@ -207,35 +179,29 @@ this.qAt]]
     }
     woo(e)
     {
-
         this.Wbe(e);
         this.$Xs(e.ItemId)
     }
     Wbe(e)
     {
-
         var t, i, s;
         e.ItemId !== ItemDefines_1.EItemId.OverPower ? (t = e.ItemId === ItemDefines_1.EItemId.BlackCard ? "Text_PowerDescribe_Astrite_Text" : "Text_PowerDescribe_Text"; i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.ItemName); s = e.RemainCount < 0 ? 0 : e.RemainCount, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t, e.CostValue, i, e.RenewValue, s)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "GetOverPower")
     }
     $Xs(e)
     {
-
         this.QXs(e)
     }
     QXs(e)
     {
-
         e && (this.YXs(); e = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1.EItemId.Power); this.GetItem(11).SetUIActive(0 === e.GetPowerRecoveryMode()))
     }
     WXs()
     {
-
         var e = this.Too?.ItemId;
         e !== ItemDefines_1.EItemId.BlackCard && e !== ItemDefines_1.EItemId.Power && e !== ItemDefines_1.EItemId.OverPower && 10800 !== e || (e = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1.EItemId.Power); this.PYt(e.GetFullRecoverText(); e.GetNextTimerRecoverText()))
     }
     YXs()
     {
-
         var e = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1.EItemId.Power);
         this.GetItem(15).SetUIActive(e.CheckPowerIfMax())
     }

@@ -30,6 +30,7 @@ OpenSystemCyberpunkCollaborationVehicleShare_1 = require("./OpenSystem/OpenSyste
 OpenSystemCyberpunkCollaborationVehicleShareInProgress_1 = require("./OpenSystem/OpenSystemCyberpunkCollaborationVehicleShareInProgress");
 OpenSystemDangoAbyssView_1 = require("./OpenSystem/OpenSystemDangoAbyssView");
 OpenSystemDigitalScreen_1 = require("./OpenSystem/OpenSystemDigitalScreen");
+OpenSystemDollShowcaseDelivery_1 = require("./OpenSystem/OpenSystemDollShowcaseDelivery");
 OpenSystemDreamLinkLevel_1 = require("./OpenSystem/OpenSystemDreamLinkLevel");
 OpenSystemDrinksGamePlayView_1 = require("./OpenSystem/OpenSystemDrinksGamePlayView");
 OpenSystemDrinksSelectRoleView_1 = require("./OpenSystem/OpenSystemDrinksSelectRoleView");
@@ -62,6 +63,7 @@ OpenSystemInteractiveComic_1 = require("./OpenSystem/OpenSystemInteractiveComic"
 OpenSystemLifePointDraw_1 = require("./OpenSystem/OpenSystemLifePointDraw");
 OpenSystemLordGym_1 = require("./OpenSystem/OpenSystemLordGym");
 OpenSystemLordGymLordEntranceSelectView_1 = require("./OpenSystem/OpenSystemLordGymLordEntranceSelectView");
+OpenSystemMachineryFactoryTouch_1 = require("./OpenSystem/OpenSystemMachineryFactoryTouch");
 OpenSystemMingSuTi_1 = require("./OpenSystem/OpenSystemMingSuTi");
 OpenSystemMoraleAreaSum_1 = require("./OpenSystem/OpenSystemMoraleAreaSum");
 OpenSystemMotorcycleDevelop_1 = require("./OpenSystem/OpenSystemMotorcycleDevelop");
@@ -72,6 +74,8 @@ OpenSystemPhantomArenaChallengeView_1 = require("./OpenSystem/OpenSystemPhantomA
 OpenSystemPhonograph_1 = require("./OpenSystem/OpenSystemPhonograph");
 OpenSystemPhotographView_1 = require("./OpenSystem/OpenSystemPhotographView");
 OpenSystemPunishReportSettlement_1 = require("./OpenSystem/OpenSystemPunishReportSettlement");
+OpenSystemQuestMultiLineTipsView_1 = require("./OpenSystem/OpenSystemQuestMultiLineTipsView");
+OpenSystemQuestMultiLineView_1 = require("./OpenSystem/OpenSystemQuestMultiLineView");
 OpenSystemQuestReview_1 = require("./OpenSystem/OpenSystemQuestReview");
 OpenSystemRegionalTerminal_1 = require("./OpenSystem/OpenSystemRegionalTerminal");
 OpenSystemRegionQuest_1 = require("./OpenSystem/OpenSystemRegionQuest");
@@ -83,6 +87,9 @@ OpenSystemRogueShop_1 = require("./OpenSystem/OpenSystemRogueShop");
 OpenSystemRogueTowerTrial_1 = require("./OpenSystem/OpenSystemRogueTowerTrial");
 OpenSystemRoleDescription_1 = require("./OpenSystem/OpenSystemRoleDescription");
 OpenSystemScratchTicketMain_1 = require("./OpenSystem/OpenSystemScratchTicketMain");
+OpenSystemSheriffAnomaly_1 = require("./OpenSystem/OpenSystemSheriffAnomaly");
+OpenSystemSheriffCriminalIdentityConfirmed_1 = require("./OpenSystem/OpenSystemSheriffCriminalIdentityConfirmed");
+OpenSystemSheriffMainStoryError_1 = require("./OpenSystem/OpenSystemSheriffMainStoryError");
 OpenSystemShipTower_1 = require("./OpenSystem/OpenSystemShipTower");
 OpenSystemShopView_1 = require("./OpenSystem/OpenSystemShopView");
 OpenSystemShower_1 = require("./OpenSystem/OpenSystemShower");
@@ -103,6 +110,7 @@ OpenSystemVillageInfrBuildSuccessView_1 = require("./OpenSystem/OpenSystemVillag
 OpenSystemVillageInfrDelivery_1 = require("./OpenSystem/OpenSystemVillageInfrDelivery");
 OpenSystemWeeklyRogueTokenSelect_1 = require("./OpenSystem/OpenSystemWeeklyRogueTokenSelect");
 OpenSystemWorldMap_1 = require("./OpenSystem/OpenSystemWorldMap");
+OpenSystemWriteLetter_1 = require("./OpenSystem/OpenSystemWriteLetter");
 OpenVillageInfrMainView_1 = require("./OpenSystem/OpenVillageInfrMainView");
 class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
 {
@@ -121,9 +129,9 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
         {
             e === this.WDe && (this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.QDe))
         };
-        this.r_0 = () =>
+        this.oov = () =>
         {
-            this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.r_0)
+            this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.oov)
         };
         this.SBf = e =>
         {
@@ -225,7 +233,15 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
         this.KDe.set("TetrisBoardGameEndlessLevel", new OpenSystemTetrisBoardGameEndlessLevel_1.OpenSystemTetrisBoardGameEndlessLevel(this));
         this.KDe.set("InteractiveComic", new OpenSystemInteractiveComic_1.OpenSystemInteractiveComic(this));
         this.KDe.set("CyberpunkCollaborationVehicleShare", new OpenSystemCyberpunkCollaborationVehicleShare_1.OpenSystemCyberpunkCollaborationVehicleShare(this));
-        this.KDe.set("CyberpunkCollaborationVehicleShareInProgress", new OpenSystemCyberpunkCollaborationVehicleShareInProgress_1.OpenSystemCyberpunkCollaborationVehicleShareInProgress(this))
+        this.KDe.set("CyberpunkCollaborationVehicleShareInProgress", new OpenSystemCyberpunkCollaborationVehicleShareInProgress_1.OpenSystemCyberpunkCollaborationVehicleShareInProgress(this));
+        this.KDe.set("QuestBranch", new OpenSystemQuestMultiLineView_1.OpenSystemQuestMultiLineView(this));
+        this.KDe.set("QuestBranchTips", new OpenSystemQuestMultiLineTipsView_1.OpenSystemQuestMultiLineTipsView(this));
+        this.KDe.set("SheriffCriminalIdentityConfirmed", new OpenSystemSheriffCriminalIdentityConfirmed_1.OpenSystemSheriffCriminalIdentityConfirmed(this));
+        this.KDe.set("SheriffAnomaly", new OpenSystemSheriffAnomaly_1.OpenSystemSheriffAnomaly(this));
+        this.KDe.set("SheriffMainStoryError", new OpenSystemSheriffMainStoryError_1.OpenSystemSheriffMainStoryError(this));
+        this.KDe.set("DollGrabDelivery", new OpenSystemDollShowcaseDelivery_1.OpenSystemDollShowcaseDelivery(this));
+        this.KDe.set("MechascoutMindSpaceDungeon", new OpenSystemMachineryFactoryTouch_1.OpenSystemMachineryFactoryTouch(this));
+        this.KDe.set("WriteLetter", new OpenSystemWriteLetter_1.OpenSystemWriteLetter(this))
     }
     OnReset()
     {
@@ -246,7 +262,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             this.WDe = s;
             let e = !1;
             var r = n;
-            if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 212)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
+            if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 214)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
             {
                 e || ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem")
             }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem]行为打开界面,异步", ["SystemType", t.SystemType]);
@@ -255,7 +271,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
                 r = await i.ExecuteOpenView(t, n);
                 if (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem]行为打开界面,同步", ["SystemType", t.SystemType], ["IsSuccess", r]), !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 执行打开界面失败算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), void this.FinishExecute(!0)
             }
-            this.WDe ? (this.XDe(t, i, n); this.IsAsync ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(); this.FinishExecute(!0)) : ("PlotCaptionImageView" !== this.WDe && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), "OpenFinished" === t.SyncOpenSystemBoardFinishTiming ? this.FinishExecute(!0) : "PlotCaptionImageView" === this.WDe ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.r_0) : EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.QDe))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 没有对应界面名算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"); this.FinishExecute(!0))
+            this.WDe ? (this.XDe(t, i, n); this.IsAsync ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(); this.FinishExecute(!0)) : ("PlotCaptionImageView" !== this.WDe && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), "OpenFinished" === t.SyncOpenSystemBoardFinishTiming ? this.FinishExecute(!0) : "PlotCaptionImageView" === this.WDe ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.oov) : EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.QDe))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 没有对应界面名算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"); this.FinishExecute(!0))
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 10, "系统类型对应的处理方法未注册", ["OpenSystemType", t.SystemType])
     }
@@ -281,7 +297,7 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             {
                 let e = void 0;
                 i = i?.EntityId;
-                (e = i ? EntitySystem_1.EntitySystem.Get(i)?.GetComponent(202) : e) && (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n); e.SetUiOpenPerformance(n, t.BoardId))
+                (e = i ? EntitySystem_1.EntitySystem.Get(i)?.GetComponent(204) : e) && (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n); e.SetUiOpenPerformance(n, t.BoardId))
             }
     }
 }

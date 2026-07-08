@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionToggleAirWall = exports.unionToUnionToggleAirWall = exports.UnionToggleAirWall = void 0;
@@ -11,10 +10,8 @@ var UnionToggleAirWall;
 
 function unionToUnionToggleAirWall(l, e)
 {
-
     switch (UnionToggleAirWall[l])
     {
-
         case "NONE":
             return;
         case "CloseAirWall":
@@ -28,10 +25,8 @@ function unionToUnionToggleAirWall(l, e)
 
 function unionListToUnionToggleAirWall(l, e, n)
 {
-
     switch (UnionToggleAirWall[l])
     {
-
         case "NONE":
             return;
         case "CloseAirWall":
@@ -43,7 +38,6 @@ function unionListToUnionToggleAirWall(l, e, n)
     }
 }! function (l)
 {
-
     l[l.NONE = 0] = "NONE";
     l[l.CloseAirWall = 1] = "CloseAirWall";
     l[l.OpenAirWall = 2] = "OpenAirWall"

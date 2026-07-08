@@ -9,13 +9,6 @@ Log_1 = require("../../../Core/Common/Log");
 Queue_1 = require("../../../Core/Container/Queue");
 class TaskSystem
 {
-    static ContainsTask(t)
-    {
-        if (this.dlh?.Name === t) return !0;
-        for (let s = 0; s < this.$Er.Size; s++)
-            if (this.$Er.Get(s)?.Name === t) return !0;
-        return !1
-    }
     static get Promise()
     {
         return this.KEr?.Promise
@@ -42,8 +35,7 @@ class TaskSystem
         this.$Er.Clear();
         this.QEr = void 0;
         this.HasLoadingTask = !1;
-        this.Running = !1;
-        this.dlh = void 0
+        this.Running = !1
     }
     static async XEr()
     {
@@ -53,24 +45,24 @@ this.$Er.Size]);
         t = -1;
         for (; this.$Er.Size;)
         {
-            var i = this.$Er.Pop();
-            e = (this.dlh = i, t++, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task前", ["Index", t], ["Name", i.Name], ["剩余Task个数";
-this.$Er.Size]), await i.Run());
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task后", ["Index", t], ["Name", i.Name], ["Result", e], ["剩余Task个数";
+            var e = this.$Er.Pop();
+            i = (t++, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task前", ["Index", t], ["Name", e.Name], ["剩余Task个数";
+this.$Er.Size]), await e.Run());
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task后", ["Index", t], ["Name", e.Name], ["Result", i], ["剩余Task个数";
 this.$Er.Size]), !this.Ife) break;
-            if (!e)
+            if (!i)
             {
                 s = !1;
                 break
             }
         }
-        if (this.dlh = void 0, !this.Ife) return Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:结束", ["InitState";
+        if (!this.Ife) return Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:结束", ["InitState";
 this.Ife], ["Success", s]), !1;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:结束", ["Success", s]);
         this.Running = !1;
         this.KEr.SetResult(s);
-        var r = this.QEr;
-        return this.AW(), r?.(s), s
+        var a = this.QEr;
+        return this.AW(), a?.(s), s
     }
 }(exports.TaskSystem = TaskSystem).$Er = new Queue_1.Queue;
 TaskSystem.HasLoadingTask = !1;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BossRushBuffSelectInGameItem = void 0;
@@ -11,33 +10,27 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class BossRushBuffSelectInGameItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ClickCallBack = void 0;
         this.Vao = e =>
         {
-
             this.ClickCallBack?.(1 === e ? this : void 0)
         }
     }
     SetClickCallBack(e)
     {
-
         this.ClickCallBack = e
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIText], [5, UE.UIExtendToggle], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.Vao]]
     }
     OnStart()
     {
-
         this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
         this.GetSprite(7).SetUIActive(!1);
@@ -47,12 +40,10 @@ this.Vao]]
     }
     RefreshItem(e)
     {
-
         var e = ConfigManager_1.ConfigManager.BossRushConfig?.GetBossRushBuffConfigById(e);
         t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), []);
         for (const s of e.DescriptionParam)
         {
-
             var i = RegExp(/\[(.*?)\]/g).exec(s);
             i && 1 < i.length && t.push(...i[1].split(","))
         }
@@ -61,7 +52,6 @@ this.Vao]]
     }
     SetToggleUnCheck()
     {
-
         this.GetExtendToggle(5).SetToggleState(0)
     }
 }

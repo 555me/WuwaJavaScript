@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionVehicleControlTypeHelper = void 0;
@@ -10,13 +9,10 @@ FbVehicleEnterPathMove_1 = require("./FbVehicleEnterPathMove");
 FbVehicleExitPathMove_1 = require("./FbVehicleExitPathMove");
 class UnionVehicleControlTypeHelper
 {
-
     static GetUnionVehicleControlTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionVehicleControlType.VehicleEnterPathMove:
                 return new fb_action_1.VehicleEnterPathMove;
             case fb_action_1.UnionVehicleControlType.VehicleExitPathMove:
@@ -27,10 +23,8 @@ class UnionVehicleControlTypeHelper
     }
     static ReadUnionVehicleControlType(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionVehicleControlType.VehicleEnterPathMove:
                 return FbVehicleEnterPathMove_1.FbVehicleEnterPathMove.Create(t);
             case fb_action_1.UnionVehicleControlType.VehicleExitPathMove:

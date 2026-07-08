@@ -27,14 +27,14 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Pe = void 0;
-        this.jGp = void 0;
-        this.$Gp = void 0;
+        this.qVp = void 0;
+        this.GVp = void 0;
         this.s4e = void 0;
         this.vpm = void 0;
         this.ypm = void 0;
         this.oad = () =>
         {
-            this.jGp?.();
+            this.qVp?.();
             this.Pe && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.GetId(), 2, 10)
         };
         this.y8i = () =>
@@ -43,12 +43,12 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase
             this.Pe && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e.GetItemId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
         this.Bqe = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem;
-        this.WGp = () =>
+        this.OVp = () =>
         {
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = t.GetIncId() ?? 0; t = t.GetItemId(), 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, t) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t))
         };
-        this.KGp = () =>
+        this.FVp = () =>
         {
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(t.GetRoleId()); t = {
@@ -67,21 +67,21 @@ this.y8i]]
     }
     async OnBeforeStartAsync()
     {
-        this.QGp();
+        this.NVp();
         this.dAn(), await this.Oa1()
     }
-    QGp()
+    NVp()
     {
-        this.$Gp = new SmallItemGrid_1.SmallItemGrid;
-        this.$Gp.Initialize(this.GetItem(4).GetOwner());
-        this.$Gp.BindOnExtendToggleClicked(this.WGp)
+        this.GVp = new SmallItemGrid_1.SmallItemGrid;
+        this.GVp.Initialize(this.GetItem(4).GetOwner());
+        this.GVp.BindOnExtendToggleClicked(this.OVp)
     }
     async Oa1()
     {
         this.vpm = new ButtonItem_1.ButtonItem, await this.vpm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
         this.ypm = new ButtonItem_1.ButtonItem, await this.ypm.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
-        this.vpm.SetFunction(this.KGp);
-        this.ypm.SetFunction(this.KGp)
+        this.vpm.SetFunction(this.FVp);
+        this.ypm.SetFunction(this.FVp)
     }
     dAn()
     {
@@ -96,7 +96,7 @@ this.y8i]]
     RefreshWeaponView()
     {
         var e, t, i, o, r, s, a;
-        this.Pe && (e = this.Pe.GetDevelopRoleData(); r = this.Pe.GetProjectData(); s = e.GetWeaponInstance(); t = this.$Gp; o = e.GetWeaponLevel(); i = this.GetText(6), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); e.GetWeaponName()); t.SetToggleInteractive(void 0 !== s); this.GetItem(12).SetUIActive(void 0 !== s), s ? (a = {
+        this.Pe && (e = this.Pe.GetDevelopRoleData(); r = this.Pe.GetProjectData(); s = e.GetWeaponInstance(); t = this.GVp; o = e.GetWeaponLevel(); i = this.GetText(6), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); e.GetWeaponName()); t.SetToggleInteractive(void 0 !== s); this.GetItem(12).SetUIActive(void 0 !== s), s ? (a = {
             Type: 4,
             ItemConfigId: s.GetItemId(),
             BottomTextId: "Text_LevelShow_Text",
@@ -125,7 +125,7 @@ this.y8i]]
     }
     SetClickSwitchCallback(e)
     {
-        this.jGp = e
+        this.qVp = e
     }
 }
 exports.RoleDevelopProjectWeaponDevItem = RoleDevelopProjectWeaponDevItem;

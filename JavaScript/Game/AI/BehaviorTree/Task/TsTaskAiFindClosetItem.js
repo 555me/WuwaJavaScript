@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -12,10 +11,8 @@ AiInteractionItemQueryManager_1 = require("../../../NewWorld/SceneItem/AiInterac
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskAiFindClosetItem extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Range = 0;
         this.ItemBlackboardKey = "";
@@ -35,7 +32,6 @@ class TsTaskAiFindClosetItem extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsRange = 0;
@@ -47,10 +43,8 @@ class TsTaskAiFindClosetItem extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         if (!this.IsInitTsVariables || GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             if (this.IsInitTsVariables = !0; this.TsRange = this.Range; this.TsItemBlackboardKey = this.ItemBlackboardKey; this.TsItemDistanceBlackboardKey = this.ItemDistanceBlackboardKey; this.TsItemLocationBlackboardKey = this.ItemLocationBlackboardKey; this.TsSearchFilterIsMarkByAi = this.SearchFilterIsMarkByAi; this.TsFilter = new AiInteractionItemQueryManager_1.AiInteractionSearchFilter; 0 === this.Tag?.Num()) this.TsFilter.Tag = void 0;
             else
                 for (let t = 0; t < this.Tag.Num();
@@ -61,10 +55,9 @@ class TsTaskAiFindClosetItem extends TsTaskAbortImmediatelyBase_1.default
     }
     ReceiveExecuteAI(t, i)
     {
-
         var e;
         s = t.AiController;
-        s ? (this.InitTsVariables(); s = s.CharActorComp; i = i.D_K2_GetActorLocation(); this.TsFilter.IsSearchedMarkByAi = this.TsSearchFilterIsMarkByAi; this.TsFilter.Entity = s.Entity, !(i = AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().GetCloseActor(i; this.TsUseNavigation ? 1 : 0; this.TsFilter, t)) || i.Length > this.TsRange ? this.FinishExecute(!1) : (ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(s.Entity.Id; this.TsItemBlackboardKey, i.Entity.Id), ControllerHolder_1.ControllerHolder.BlackboardController.SetFloatValueByEntity(s.Entity.Id; this.TsItemDistanceBlackboardKey, i.Length), (e = i.Entity.GetComponent(0)) && (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && (e = i.Entity.GetComponent(217).ActorLocation, ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s.Entity.Id; this.TsItemLocationBlackboardKey, e.X, e.Y, e.Z)); this.FinishExecute(!0)))) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
+        s ? (this.InitTsVariables(); s = s.CharActorComp; i = i.D_K2_GetActorLocation(); this.TsFilter.IsSearchedMarkByAi = this.TsSearchFilterIsMarkByAi; this.TsFilter.Entity = s.Entity, !(i = AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().GetCloseActor(i; this.TsUseNavigation ? 1 : 0; this.TsFilter, t)) || i.Length > this.TsRange ? this.FinishExecute(!1) : (ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(s.Entity.Id; this.TsItemBlackboardKey, i.Entity.Id), ControllerHolder_1.ControllerHolder.BlackboardController.SetFloatValueByEntity(s.Entity.Id; this.TsItemDistanceBlackboardKey, i.Length), (e = i.Entity.GetComponent(0)) && (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && (e = i.Entity.GetComponent(219).ActorLocation, ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s.Entity.Id; this.TsItemLocationBlackboardKey, e.X, e.Y, e.Z)); this.FinishExecute(!0)))) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()])
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.spring25DialogIndex = exports.START_FEMALE_CHAT_CONFIG_ID = exports.START_MALE_CHAT_CONFIG_ID = exports.ALL_CHARACTER_INVITED = exports.FUNCTION_AND_NUMBER_TEXT_ID = exports.BUTTON_TEXT_ID_IN_DIALOG = exports.REMAIN_CHANCE_NOT_ENOUGH = exports.NO_LETTER_TIPS_TEXT_ID = exports.BUTTON_TEXT_ID_IN_SUBVIEW = exports.REWARD_TITLE_TEXT_ID_IN_SUBVIEW = exports.PROGRESS_TEXT_ID_IN_SUBVIEW = exports.PROGRESS_BLINK_WAITING_TIME = exports.SANHUA_SKIN_ITEM_ID = void 0;

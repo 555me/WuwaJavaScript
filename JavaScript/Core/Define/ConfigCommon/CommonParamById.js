@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configCommonParamById = void 0;
@@ -26,7 +25,6 @@ stringListCache = new Map;
 
 function getDataView(t)
 {
-
     var a, o;
     return (a = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ["command", COMMAND])) ? (a = (a = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, t, ...logPair, ["Id", t])) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", t])) ? (o = void 0, [a, o] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", t]), ConfigCommon_1.ConfigCommon.Reset(handleId), [a, o]) : (ConfigCommon_1.ConfigCommon.Reset(handleId), [!1, void 0]) : [!1, void 0]
 }
@@ -50,16 +48,13 @@ LONG54_ARRAY_STAT_PREFIX = "configCommonParamById.GetLong54ArrayConfig(";
 getStringArrayConfigStat = Stats_1.Stat.CreateNoFlameGraph("configCommonParamById.GetStringArrayConfig");
 STRING_ARRAY_STAT_PREFIX = "configCommonParamById.GetStringArrayConfig(";
 exports.configCommonParamById = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetIntConfig: t =>
     {
-
         var a = Stats_1.Stat.CreateNoFlameGraph("" + INT_STAT_PREFIX + t + ")");
         o = (getIntConfigStat?.Start(), a?.Start(), intCache.get(t));
         if (o) return a?.Stop(), getIntConfigStat?.Stop(), o;
@@ -69,7 +64,6 @@ exports.configCommonParamById = {
     },
     GetFloatConfig: t =>
     {
-
         var a = Stats_1.Stat.CreateNoFlameGraph("" + FLOAT_STAT_PREFIX + t + ")");
         o = (getFloatConfigStat?.Start(), a?.Start(), floatCache.get(t));
         if (o) return a?.Stop(), getFloatConfigStat?.Stop(), o;
@@ -79,7 +73,6 @@ exports.configCommonParamById = {
     },
     GetLong54Config: t =>
     {
-
         var a = Stats_1.Stat.CreateNoFlameGraph("" + LONG54_STAT_PREFIX + t + ")");
         o = (getLong54ConfigStat?.Start(), a?.Start(), long54Cache.get(t));
         if (o) return a?.Stop(), getLong54ConfigStat?.Stop(), o;
@@ -89,7 +82,6 @@ exports.configCommonParamById = {
     },
     GetBoolConfig: t =>
     {
-
         var a = Stats_1.Stat.CreateNoFlameGraph("" + BOOL_STAT_PREFIX + t + ")");
         o = (getBoolConfigStat?.Start(), a?.Start(), boolCache.get(t));
         if (o) return a?.Stop(), getBoolConfigStat?.Stop(), o;
@@ -99,7 +91,6 @@ exports.configCommonParamById = {
     },
     GetStringConfig: t =>
     {
-
         var a = Stats_1.Stat.CreateNoFlameGraph("" + STRING_STAT_PREFIX + t + ")");
         o = (getStringConfigStat?.Start(), a?.Start(), stringCache.get(t));
         if (o) return a?.Stop(), getStringConfigStat?.Stop(), o;
@@ -109,22 +100,18 @@ exports.configCommonParamById = {
     },
     GetIntArrayConfig: o =>
     {
-
         var n = Stats_1.Stat.CreateNoFlameGraph("" + INT_ARRAY_STAT_PREFIX + o + ")");
         if (getIntArrayConfigStat?.Start(), n?.Start(); r = intListCache.get(o)) return n?.Stop(), getIntArrayConfigStat?.Stop(), r;
         var [t, i] = getDataView(o);
         if (t)
         {
-
             var r = new Array;
             g = DeserializeConfig_1.DeserializeConfig.ParseInt(i, 0, ...logPair, ["Id", o]);
             if (g.Success)
             {
-
                 let a = g.Position;
                 for (let t = 0; t < g.Value; t++)
                 {
-
                     var e = DeserializeConfig_1.DeserializeConfig.ParseInt(i, a, ...logPair, ["Id", o]);
                     if (!e.Success) return n?.Stop(), void getIntArrayConfigStat?.Stop();
                     a = e.Position, r.push(e.Value)
@@ -136,22 +123,18 @@ exports.configCommonParamById = {
     },
     GetFloatArrayConfig: o =>
     {
-
         var n = Stats_1.Stat.CreateNoFlameGraph("" + FLOAT_ARRAY_STAT_PREFIX + o + ")");
         if (getFloatArrayConfigStat?.Start(), n?.Start(); r = floatListCache.get(o)) return n?.Stop(), getFloatArrayConfigStat?.Stop(), r;
         var [t, i] = getDataView(o);
         if (t)
         {
-
             var r = new Array;
             g = DeserializeConfig_1.DeserializeConfig.ParseInt(i, 0, ...logPair, ["Id", o]);
             if (g.Success)
             {
-
                 let a = g.Position;
                 for (let t = 0; t < g.Value; t++)
                 {
-
                     var e = DeserializeConfig_1.DeserializeConfig.ParseFloat(i, a, ...logPair, ["Id", o]);
                     if (!e.Success) return n?.Stop(), void getFloatArrayConfigStat?.Stop();
                     a = e.Position, r.push(e.Value)
@@ -163,22 +146,18 @@ exports.configCommonParamById = {
     },
     GetLong54ArrayConfig: o =>
     {
-
         var n = Stats_1.Stat.CreateNoFlameGraph("" + LONG54_ARRAY_STAT_PREFIX + o + ")");
         if (getLong54ArrayConfigStat?.Start(), n?.Start(); r = long54ListCache.get(o)) return n?.Stop(), getLong54ArrayConfigStat?.Stop(), r;
         var [t, i] = getDataView(o);
         if (t)
         {
-
             var r = new Array;
             g = DeserializeConfig_1.DeserializeConfig.ParseInt(i, 0, ...logPair, ["Id", o]);
             if (g.Success)
             {
-
                 let a = g.Position;
                 for (let t = 0; t < g.Value; t++)
                 {
-
                     var e = DeserializeConfig_1.DeserializeConfig.ParseFloat64(i, a, ...logPair, ["Id", o]);
                     if (!e.Success) return n?.Stop(), void getLong54ArrayConfigStat?.Stop();
                     a = e.Position, r.push(e.Value)
@@ -190,22 +169,18 @@ exports.configCommonParamById = {
     },
     GetStringArrayConfig: o =>
     {
-
         var n = Stats_1.Stat.CreateNoFlameGraph("" + STRING_ARRAY_STAT_PREFIX + o + ")");
         if (getStringArrayConfigStat?.Start(), n?.Start(); r = stringListCache.get(o)) return n?.Stop(), getStringArrayConfigStat?.Stop(), r;
         var [t, i] = getDataView(o);
         if (t)
         {
-
             var r = new Array;
             g = DeserializeConfig_1.DeserializeConfig.ParseInt(i, 0, ...logPair, ["Id", o]);
             if (g.Success)
             {
-
                 let a = g.Position;
                 for (let t = 0; t < g.Value; t++)
                 {
-
                     var e = DeserializeConfig_1.DeserializeConfig.ParseString(i, a, ...logPair, ["Id", o]);
                     if (!e.Success) return n?.Stop(), void getStringArrayConfigStat?.Stop();
                     a = e.Position, r.push(e.Value)

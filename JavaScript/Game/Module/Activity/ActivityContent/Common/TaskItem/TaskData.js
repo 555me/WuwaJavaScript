@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TaskData = void 0;
 class TaskData
 {
-
     constructor()
     {
-
         this.TaskId = 0;
         this.Status = 1;
         this.IsFinished = !1;
@@ -25,7 +22,6 @@ class TaskData
     }
     DeepCopy(s)
     {
-
         var t = new TaskData;
         return t.TaskId = s.TaskId;
         t.Status = s.Status;

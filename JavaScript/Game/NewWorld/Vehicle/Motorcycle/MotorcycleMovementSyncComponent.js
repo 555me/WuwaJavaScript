@@ -26,21 +26,21 @@ let MotorcycleMovementSyncComponent = class MotorcycleMovementSyncComponent exte
     constructor()
     {
         super(...arguments);
-        this.j_p = (e, t) =>
+        this.zup = (e, t) =>
         {
             var o;
-            this.ActorComp.IsMoveAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Vtp.create()).LWn = e; o.F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Send(17444, o))
+            this.ActorComp.IsMoveAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Htp.create()).LWn = e; o.F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Send(17444, o))
         }
     }
     OnPostActivate()
     {
-        super.OnPostActivate(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.j_p)
+        super.OnPostActivate(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.zup)
     }
     OnEnd()
     {
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.j_p), super.OnEnd()
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.zup), super.OnEnd()
     }
 };
-MotorcycleMovementSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(279)], MotorcycleMovementSyncComponent);
+MotorcycleMovementSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(282)], MotorcycleMovementSyncComponent);
 exports.MotorcycleMovementSyncComponent = MotorcycleMovementSyncComponent;
 //# sourceMappingURL=MotorcycleMovementSyncComponent.js.map

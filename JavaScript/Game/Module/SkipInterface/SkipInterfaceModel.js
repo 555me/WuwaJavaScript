@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkipInterfaceModel = void 0;
@@ -13,10 +12,8 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 SkipConditionContext_1 = require("./SkipCondition/SkipConditionContext");
 class SkipInterfaceModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ResetToBattleViewCount = 0;
         this.ContainerLimitCount = 3;
@@ -25,12 +22,10 @@ class SkipInterfaceModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.ResetToBattleViewCount = CommonParamById_1.configCommonParamById.GetIntConfig("ResetToBattleViewCount"), !0
     }
     CheckAccessPathCondition(e)
     {
-
         let t = !0;
         var i;
         o = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(e);
@@ -39,16 +34,13 @@ class SkipInterfaceModel extends ModelBase_1.ModelBase
     }
     FullUpdateAccessPathTimeServerConfig(e)
     {
-
         this.pFl.clear(), e.forEach(e =>
         {
-
             this.pFl.set(e.s5n, e)
         })
     }
     IsAccessPathInOpenTime(e)
     {
-
         var t;
         e = this.pFl.get(e);
         return !e || (t = MathUtils_1.MathUtils.LongToNumber(e.cps); e = MathUtils_1.MathUtils.LongToNumber(e.dps), t <= (t = TimeUtil_1.TimeUtil.GetServerTimeStamp()) && t <= e)

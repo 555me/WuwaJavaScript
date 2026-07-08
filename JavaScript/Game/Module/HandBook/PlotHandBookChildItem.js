@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotHandBookChildItem = void 0;
@@ -19,22 +18,18 @@ HandBookDefine_1 = require("./HandBookDefine");
 ConfigCommon_1 = require("../../../Core/Config/ConfigCommon");
 class PlotHandBookChildItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(e = void 0)
     {
-
         super();
         this.kZt = void 0;
         this.Lei = 0;
         this.ati = e =>
         {
-
             const t = this.kZt.Config;
             if (this.kZt.IsLock) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CurPlotHandBookLock");
             this.GetTog()?.SetToggleStateForce(0, !1, !0);
             else
             {
-
                 this.kZt.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(7, t.Id);
                 var i = t.Type;
                 o = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetPlotHandBookConfigByType(i));
@@ -48,7 +43,6 @@ class PlotHandBookChildItem extends GridProxyAbstract_1.GridProxyAbstract
                 _ = [];
                 for (let e = 0; e < n; e++)
                 {
-
                     const t = o[e];
                     var u;
                     d = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(7, t.Id);
@@ -67,21 +61,18 @@ class PlotHandBookChildItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.OnHandBookRead = (e, t) =>
         {
-
             7 === e && t === (this.kZt?.Config)?.Id && this.GetItem(2)?.SetUIActive(!1)
         };
         this.aei = (e, t) => e.Id - t.Id, e && this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIExtendToggle]];
         this.BtnBindInfo = [[4;
 this.ati]], EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead)
     }
     Refresh(e, t, i)
     {
-
         this.kZt = e;
         this.Lei = i;
         var i = this.kZt.Config;
@@ -97,24 +88,20 @@ this.ati]], EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRea
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead);
         this.kZt = void 0;
         this.Lei = 0
     }
     GetTog()
     {
-
         return this.GetExtendToggle(4)
     }
     GetData()
     {
-
         return this.kZt
     }
     GetIsUnlock()
     {
-
         return !!this.kZt && !this.kZt.IsLock
     }
 }

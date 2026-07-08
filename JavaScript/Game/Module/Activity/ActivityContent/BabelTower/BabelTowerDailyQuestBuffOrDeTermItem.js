@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BabelTowerDailyQuestBuffOrDeTermItem = void 0;
@@ -13,20 +12,16 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 BabelTowerController_1 = require("./BabelTowerController");
 class BabelTowerDailyQuestBuffOrDeTermItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Mne = 0;
         this.jQ1 = !1;
         this.YP = () =>
         {
-
             let e = !1;
             e = this.jQ1 ? BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetDeTermIsLock(this.Mne) : BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetBuffIsLock(this.Mne);
             var r = {
-
                 IsDeTerm: this.jQ1,
                 ConfigId: this.Mne,
                 ShowWays: e
@@ -36,14 +31,12 @@ class BabelTowerDailyQuestBuffOrDeTermItem extends GridProxyAbstract_1.GridProxy
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.YP]]
     }
     Refresh(e, r, t)
     {
-
         this.Mne = e.ConfigId;
         this.jQ1 = e.IsDeTerm;
         let i = void 0;

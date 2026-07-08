@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotMotorcycleDiyTab = void 0;
@@ -10,21 +9,17 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotMotorcycleDiyTab extends RedDotBase_1.RedDotBase
 {
-
     IsMultiple()
     {
-
         return !0
     }
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.MotorDiyInfoUpdate, EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate]
     }
     OnCheck()
     {
-
-        return ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasAnyNewItem()
+        return ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasAnyNewItemForDiyTab()
     }
 }
 exports.RedDotMotorcycleDiyTab = RedDotMotorcycleDiyTab;

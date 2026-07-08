@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventChangeSelfEntityState = void 0;
@@ -11,22 +10,18 @@ LevelGeneralBase_1 = require("../LevelGeneralBase");
 LevelGeneralCommons_1 = require("../LevelGeneralCommons");
 class LevelEventChangeSelfEntityState extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tRl = 0;
         this.wDe = 0
     }
     ExecuteNew(e, t, a)
     {
-
         var e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.EntityState);
         let s = void 0;
         switch (t.Type)
         {
-
             case 1:
                 s = t.EntityId;
                 break;
@@ -40,13 +35,11 @@ class LevelEventChangeSelfEntityState extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteWhenEntitiesReady()
     {
-
         LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(this.wDe; this.tRl, "LevelEventChangeSelfEntityState");
         this.FinishExecute(!0)
     }
     OnReset()
     {
-
         this.tRl = 0;
         this.wDe = 0
     }

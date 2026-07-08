@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionPrefabConfigHelper = void 0;
@@ -13,13 +12,10 @@ FbSlashTowerPrefabConfig_1 = require("./FbSlashTowerPrefabConfig");
 FbTowerDungeonPrefabConfig_1 = require("./FbTowerDungeonPrefabConfig");
 class UnionPrefabConfigHelper
 {
-
     static GetUnionPrefabConfigObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionPrefabConfig.PrefabConfig:
                 return new fb_action_1.PrefabConfig;
             case fb_action_1.UnionPrefabConfig.RandomPrefabConfig:
@@ -36,10 +32,8 @@ class UnionPrefabConfigHelper
     }
     static ReadUnionPrefabConfig(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_action_1.UnionPrefabConfig.PrefabConfig:
                 return FbPrefabConfig_1.FbPrefabConfig.Create(n);
             case fb_action_1.UnionPrefabConfig.RandomPrefabConfig:

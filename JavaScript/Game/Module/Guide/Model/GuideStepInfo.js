@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuideStepInfo = void 0;
@@ -24,6 +23,7 @@ UiManager_1 = require("../../../Ui/UiManager");
 UiModel_1 = require("../../../Ui/UiModel");
 TutorialController_1 = require("../../Tutorial/TutorialController");
 GuideDefine_1 = require("../GuideDefine");
+GuideTestUtil_1 = require("../GuideTestUtil");
 UiBehaviorGuideFocus_1 = require("../Views/UiBehaviorGuideFocus");
 GuideViewData_1 = require("./GuideViewData");
 TutorialListInfo_1 = require("./TutorialListInfo");
@@ -34,10 +34,8 @@ class InitState extends StateBase_1.StateBase
 {}
 class ExecutingState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.QJt = !0;
         this.XJt = !1;
@@ -46,21 +44,17 @@ class ExecutingState extends StateBase_1.StateBase
     }
     JJt()
     {
-
         const e = this.Owner;
         if (e.GuideView) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "重复打开引导界面", ["步骤Id", e.Id]);
         else switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "引导界面打开", ["步骤Id", e.Id]), e.Config.ContentType)
         {
-
             case 3:
             {
-
                 var i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(this.Owner.Id);
                 const t = this.Owner.OwnerGroup.GetIfPreExecute();
                 s = i.SilentUnlock;
                 TutorialController_1.TutorialController.TryUnlockAndOpenTutorialTip(i.Id; i =>
                 {
-
                     i ? this.QJt ? s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 74, "图文引导静默解锁", ["步骤Id", e.Id]); this.Owner.SwitchState(4)) : t || this.zJt(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "打开教学引导失败, 当前已退出执行状态, 步骤ID: " + e.Id) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "打开教学引导失败, 教学目录请求解锁协议返回失败, 触发打断, 步骤ID: " + e.Id); this.Owner.SwitchState(3))
                 }), t && !s && this.zJt(e);
                 break
@@ -71,67 +65,54 @@ class ExecutingState extends StateBase_1.StateBase
     }
     zJt(i)
     {
-
         i = new TutorialListInfo_1.TutorialListInfo(i);
         i.Init(), ModelManager_1.ModelManager.GuideModel.AddTutorialInfo(i)
     }
     ZJt()
     {
-
         void 0 !== this.YJt && (TimerSystem_1.GameplayTimerSystem.Remove(this.YJt); this.YJt = void 0)
     }
     ezt()
     {
-
         void 0 !== this.$Jt && (TimerSystem_1.GameplayTimerSystem.Remove(this.$Jt); this.$Jt = void 0)
     }
     tzt()
     {
-
         var i = this.Owner.Config.Duration;
         if (0 !== i && void 0 === this.$Jt)
         {
-
             let e = GUARANTEED_TIME;
             i > GUARANTEED_TIME && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 16, "引导保底时间被配置修改", ["步骤Id";
 this.Owner.Id], ["组Id";
 this.Owner.OwnerGroup.Id], ["新保底时间", i]); e = i + OFFSET_TIME);
             this.$Jt = TimerSystem_1.GameplayTimerSystem.Delay(i =>
             {
-
                 this.$Jt = void 0;
-                this.Owner.Config.IsTimeUpAsFinish ? this.Owner.SwitchState(4) : (Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, `[引导步骤][时停设置超过保底时长(${
-
-e
-}秒)未清除, 触发保底机制恢复时停, 请检查引导配置触发流程是否合理！]`, ["步骤Id";
+                this.Owner.Config.IsTimeUpAsFinish ? this.Owner.SwitchState(4) : (Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, `[引导步骤][时停设置超过保底时长(${e}秒)未清除, 触发保底机制恢复时停, 请检查引导配置触发流程是否合理！]`, ["步骤Id";
 this.Owner.Id]); this.Owner.SwitchState(3))
             }, e)
         }
     }
     OnEnter()
     {
-
         this.QJt = !0;
         var i = this.Owner.Config;
         e = i.TimeScale;
         e = (4 === i.ContentType && ModelManager_1.ModelManager.GuideModel.AddFocusGuideGroupToView(this.Owner.OwnerGroup), e < 1 && !ModelManager_1.ModelManager.GameModeModel.IsMulti ? (InputDistributeController_1.InputDistributeController.RefreshInputTag(), UiTimeDilation_1.UiTimeDilation.SetTimeDilationHighLevel(e, "GuideStep"); this.tzt()) : 0 < this.Owner.OwnerGroupPriority && this.tzt(); i.ShowDelay);
         0 < e ? (this.ZJt(); this.YJt = TimerSystem_1.GameplayTimerSystem.Delay(i =>
         {
-
             this.YJt = void 0;
             this.izt()
         }, e)) : this.izt()
     }
     izt()
     {
-
         this.JJt();
         this.Owner.ViewData.IsAttachToBattleView = UiManager_1.UiManager.IsViewOpen("BattleView");
         this.XJt = this.Owner.SetLimitInputDistribute()
     }
     OnExit()
     {
-
         this.QJt = !1;
         var i;
         e = this.Owner;
@@ -144,70 +125,56 @@ this.Owner.Id]); this.Owner.SwitchState(3))
 }
 class PendingState extends StateBase_1.StateBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xJt = void 0
     }
     jm()
     {
-
         void 0 !== this.xJt && (TimerSystem_1.GameplayTimerSystem.Remove(this.xJt); this.xJt = void 0)
     }
     OnEnter()
     {
-
         this.jm();
         this.xJt = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.Owner.CanEnterExecuting() && (this.jm(); this.Owner.SwitchState(1))
         }, 1e3)
     }
     OnExit()
     {
-
         this.Owner.StopLockInput();
         this.jm()
     }
 }
 class BreakState extends StateBase_1.StateBase
 {
-
     OnEnter()
     {
-
         4 === this.Owner.Config.ContentType && ModelManager_1.ModelManager.GuideModel.RemoveFocusGuideGroupFromView(this.Owner.OwnerGroup);
         this.Owner.OwnerGroup.Break()
     }
 }
 class FinishState extends StateBase_1.StateBase
 {
-
     OnEnter()
     {
-
         4 === this.Owner.Config.ContentType && ModelManager_1.ModelManager.GuideModel.RemoveFocusGuideGroupFromView(this.Owner.OwnerGroup);
         this.Owner.OwnerGroup.PumpStep()
     }
 }
 class EndState extends StateBase_1.StateBase
 {
-
     OnEnter()
     {
-
         4 === this.Owner.Config.ContentType && ModelManager_1.ModelManager.GuideModel.RemoveFocusGuideGroupFromView(this.Owner.OwnerGroup)
     }
 }
 class GuideStepInfo
 {
-
     constructor(i, e)
     {
-
         this.Id = 0;
         this.OwnerGroup = void 0;
         this.OwnerGroupPriority = 0;
@@ -234,18 +201,15 @@ class GuideStepInfo
     }
     get Config()
     {
-
         return this.rzt || (this.rzt = ConfigManager_1.ConfigManager.GuideConfig.GetStep(this.Id));
         this.rzt
     }
     TryEnterExecuting()
     {
-
         this.CanEnterExecuting() ? this.SwitchState(1) : this.SwitchState(2)
     }
     AssignGuideView(i)
     {
-
         var e, t;
         i && (e = i.Info.Name; t = i.GetViewId(), 1 !== this.StateMachine.CurrentState ? (UiManager_1.UiManager.CloseViewById(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "引导界面赋值失败, 当前步骤已经终止, 清理已打开的引导界面", ["步骤Id";
 this.Id], ["viewName", e], ["viewId", t])) : (this.GuideView = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "引导界面赋值", ["步骤Id";
@@ -253,44 +217,38 @@ this.Id], ["viewName", e], ["viewId", t])))
     }
     SwitchState(i)
     {
-
         5 === this.StateMachine.CurrentState && 0 !== i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "[引导状态切换:步骤]失败, 当前步骤已被外部终止", ["步骤Id";
 this.Id], ["当前状态", stateDesc[this.StateMachine.CurrentState]], ["切换到的状态", stateDesc[i]]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "[引导状态切换:步骤] 成功", ["步骤Id";
 this.Id], ["当前状态", stateDesc[this.StateMachine.CurrentState]], ["切换到的状态", stateDesc[i]]); this.StateMachine.Switch(i))
     }
     szt()
     {
-
         return UiLayer_1.UiLayer.IsUiActive() ? ModelManager_1.ModelManager.GuideModel.ShouldBlockGuideBecauseUiNotRender ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting] 失败 ShouldBlockGuideBecauseUiNotRender"), !1) : !UiManager_1.UiManager.IsViewShow("PhantomExploreView") || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting] 失败 轮盘界面开始"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting] 失败 UiLayer.IsUiActive() Fail"), !1)
     }
     azt()
     {
-
         if (4 === this.Config.ContentType && ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(this.Id).UseMask) return !0;
         return !1
     }
     hzt()
     {
-
         var i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(this.Id);
-        e = i.ViewName;
-        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导步骤未配置界面名称", ["步骤Id", i.GuideId]), !1;
-        var t = UiConfig_1.UiConfig.TryGetViewInfo(e);
-        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 取不到ViewInfo", ["ViewName", e]), !1;
-        let s = void 0;
-        return t.Type === UiLayerType_1.ELayerType.Float ? (s = UiModel_1.UiModel.GetFloatView(e)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting.GetFloatView] No float view") : s = UiModel_1.UiModel.GetTopView(t.Type), s ? s.Info.Name !== e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "当前打开的界面与聚焦步骤的目标界面不一致", ["当前打开界面", s.Info.Name], ["聚焦引导目标界面", e], ["步骤Id", i.GuideId]), !1) : (i.DynamicTabName ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideFocusNeedUiTabView, this, i) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "设置引导attachedview", ["当前打开界面", s.Info.Name], ["界面id", s.ComponentId], ["步骤Id", i.GuideId]); this.ViewData.SetAttachedView(s)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 没有top view", ["ViewType", t.Type]), !1)
+        let e = i.ViewName;
+        var t = i.DynamicTabName;
+        if (GuideTestUtil_1.GuideTestUtil.CheckIsTestStep(this.Id) && (s = GuideTestUtil_1.GuideTestUtil.GuideTestParams; e = s.ViewName), !e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导步骤未配置界面名称", ["步骤Id", i.GuideId]), !1;
+        var s = UiConfig_1.UiConfig.TryGetViewInfo(e);
+        if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 取不到ViewInfo", ["ViewName", e]), !1;
+        let a = void 0;
+        return s.Type === UiLayerType_1.ELayerType.Float ? (a = UiModel_1.UiModel.GetFloatView(e)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting.GetFloatView] No float view") : a = UiModel_1.UiModel.GetTopView(s.Type), a ? a.Info.Name !== e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "当前打开的界面与聚焦步骤的目标界面不一致", ["当前打开界面", a.Info.Name], ["聚焦引导目标界面", e], ["步骤Id", i.GuideId]), !1) : (t ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideFocusNeedUiTabView, this, i) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "设置引导attachedview", ["当前打开界面", a.Info.Name], ["界面id", a.ComponentId], ["步骤Id", i.GuideId]); this.ViewData.SetAttachedView(a)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 没有top view", ["ViewType", s.Type]), !1)
     }
     RQl()
     {
-
         return !!UiTimeDilation_1.UiTimeDilation.IsUiTimeDilated || void 0 === UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Pop) && "BattleView" === UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name
     }
     lzt()
     {
-
         this.nzt || (ModelManager_1.ModelManager.GuideModel.AddGuideLockInput(); this.nzt = TimerSystem_1.GameplayTimerSystem.Delay(i =>
         {
-
             Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "[Guide][引导触发后5秒没打开对应界面,触发保底]", ["步骤Id";
 this.Id]);
             this.SwitchState(3), ModelManager_1.ModelManager.GuideModel.IsGuideLockingInput && ModelManager_1.ModelManager.GuideModel.RemoveGuideLockInput()
@@ -298,26 +256,21 @@ this.Id]);
     }
     StopLockInput()
     {
-
         void 0 !== this.nzt && (ModelManager_1.ModelManager.GuideModel.RemoveGuideLockInput(), TimerSystem_1.GameplayTimerSystem.Remove(this.nzt); this.nzt = void 0)
     }
     CanEnterExecuting()
     {
-
         if (!this.szt()) return !1;
         switch (this.Config.ContentType)
         {
-
             case 4:
             {
-
                 if (!this.hzt()) return this.StopLockInput(), !1;
                 this.azt() && this.lzt();
                 const e = this.ViewData.GetAttachedView();
                 var i;
                 return e ? (this.ozt || (this.ozt = new UiBehaviorGuideFocus_1.UiBehaviorGuideFocus(e); this.ozt.SetParam(this)); this.ozt.SetOwner(e), !!this.ozt.PrepareForOpenGuideFocus() && (!(i = UiManager_1.UiManager.GetViewByName("GuideFocusView")) || i.WaitToDestroy || i.IsDestroyOrDestroying ? (this.GuideFocusBehaviorProxy || (this.GuideFocusBehaviorProxy = new UiBehaviorBase_1.UiBehaviorBaseProxy(this.ozt); this.GuideFocusBehaviorProxy.CreateAsync().then(() =>
                 {
-
                     this.GuideFocusBehaviorProxy && (this.GuideFocusBehaviorProxy.StartAsync(), e.AddUiBehaviorProxy(this.GuideFocusBehaviorProxy))
                 }, () =>
                 {})); this.StopLockInput(), !0) : (ModelManager_1.ModelManager.GuideModel.BreakTypeViewStep(this.Config.ContentType), !1))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导  依附的页签界面不存在或未打开", ["this.Id";
@@ -325,12 +278,10 @@ this.Id]), !1)
             }
             case 1:
             {
-
                 let i = !1;
                 for (const t of GuideDefine_1.guideTipsAllowedViews)
                     if (UiManager_1.UiManager.IsViewOpen(t))
                     {
-
                         i = !0;
                         break
                     } return i ? UiManager_1.UiManager.IsViewOpen("GuideTipsView") ? (ModelManager_1.ModelManager.GuideModel.BreakTypeViewStep(this.Config.ContentType), !1) : !(!this.RQl() && this.Config.TimeScale < 1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "[Guide][有时停的【tip引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", ["步骤Id";
@@ -346,30 +297,25 @@ this.Id]), 1));
     }
     ClearGuideFocusBehavior()
     {
-
         this.ozt?.CleanGuideStep();
         this.ozt = void 0;
         this.GuideFocusBehaviorProxy = void 0
     }
     SetLimitInputDistribute()
     {
-
         let i = !1;
         switch (this.Config.ContentType)
         {
-
             case 4:
                 var e = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(this.Id);
                 e.LimitInputEnums.forEach(i =>
                 {
-
                     ModelManager_1.ModelManager.InputDistributeModel.AddToLimitInputDistributeActions(i)
                 }), ModelManager_1.ModelManager.InputDistributeModel.HasActionLimitSet() && ((e.UseClick || e.UseMask || this.Config.TimeScale < 1) && (ModelManager_1.ModelManager.InputDistributeModel.AddToLimitInputDistributeActions(InputMappingsDefine_1.actionMappings.Ui左键点击), ModelManager_1.ModelManager.InputDistributeModel.AddToLimitInputDistributeActions(InputMappingsDefine_1.actionMappings.显示鼠标)); i = !0);
                 break;
             case 1:
                 ConfigManager_1.ConfigManager.GuideConfig.GetGuideTips(this.Id).LimitInputEnums.forEach(i =>
                 {
-
                     ModelManager_1.ModelManager.InputDistributeModel.AddToLimitInputDistributeActions(i)
                 }), ModelManager_1.ModelManager.InputDistributeModel.HasActionLimitSet() && (i = !0)
         }

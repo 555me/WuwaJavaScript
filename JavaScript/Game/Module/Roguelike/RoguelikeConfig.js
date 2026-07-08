@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeConfig = void 0;
@@ -41,170 +40,136 @@ RougePopularEntrieById_1 = require("../../../Core/Define/ConfigQuery/RougePopula
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class RoguelikeConfig extends ConfigBase_1.ConfigBase
 {
-
     GetRogueBuffConfig(e)
     {
-
         return RogueBuffPoolById_1.configRogueBuffPoolById.GetConfig(e)
     }
     GetRogueCharacterConfig(e)
     {
-
         return RogueCharacterById_1.configRogueCharacterById.GetConfig(e)
     }
     GetRoguePhantomConfig(e)
     {
-
         if (0 !== e) return RoguePokemonById_1.configRoguePokemonById.GetConfig(e)
     }
     GetRogueAffixConfig(e)
     {
-
         return RogueAffixById_1.configRogueAffixById.GetConfig(e)
     }
     GetRogueCharacterBuffConfig(e)
     {
-
         return RogueCharacterBuffById_1.configRogueCharacterBuffById.GetConfig(e)
     }
     GetRogueTalentTreeConfig()
     {
-
         return RogueTalentTreeAll_1.configRogueTalentTreeAll.GetConfigList() ?? []
     }
     GetRogueTalentTreeById(e)
     {
-
         return RogueTalentTreeById_1.configRogueTalentTreeById.GetConfig(e)
     }
     GetRogueTalentTreeDescConfig(e)
     {
-
         return RogueTalentTreeDescById_1.configRogueTalentTreeDescById.GetConfig(e)
     }
     GetRogueParamConfig(e = 1)
     {
-
         return RogueParamById_1.configRogueParamById.GetConfig(e)
     }
     GetRogueCurrencyConfig(e)
     {
-
         return RogueCurrencyById_1.configRogueCurrencyById.GetConfig(e)
     }
     GetRogueSeasonReward(e)
     {
-
         return RogueSeasonRewardBySeasonId_1.configRogueSeasonRewardBySeasonId.GetConfigList(e)
     }
     GetRogueTokenBySeasonId(e = 0)
     {
-
         return RogueTokenBySeasonId_1.configRogueTokenBySeasonId.GetConfigList(e)
     }
     GetRogueSeasonConfigById(e)
     {
-
         return RogueSeasonById_1.configRogueSeasonById.GetConfig(e)
     }
     GetRogueSeasonConfigList()
     {
-
         return RogueSeasonAll_1.configRogueSeasonAll.GetConfigList()
     }
     GetRogueEventConfigById(e)
     {
-
         return RogueEventById_1.configRogueEventById.GetConfig(e)
     }
     GetRogueQualityConfigByQualityId(e)
     {
-
         return RogueQualityConfigById_1.configRogueQualityConfigById.GetConfig(e)
     }
     GetElementLevelConfigById(e)
     {
-
         return ElementLevelByLevel_1.configElementLevelByLevel.GetConfig(e)
     }
     GetRoguelikeRoomTypeConfigById(e)
     {
-
         return RogueRoomTypeById_1.configRogueRoomTypeById.GetConfig(e)
     }
     GetRoguelikePopularEntriesById(e)
     {
-
         return RougePopularEntrieById_1.configRougePopularEntrieById.GetConfig(e)
     }
     GetRoguelikePopularEntries()
     {
-
         return RougePopularEntrieAll_1.configRougePopularEntrieAll.GetConfigList()
     }
     GetRoguelikeSpecialConfig(e)
     {
-
         return RougeMiraclecreationById_1.configRougeMiraclecreationById.GetConfig(e)
     }
     GetRoguelikeMiraclecreationColorConfig(e)
     {
-
         return RougeMiraclecreationColorById_1.configRougeMiraclecreationColorById.GetConfig(e)
     }
     GetRoguePopularEntrieArg(e, o)
     {
-
         return RoguePopularEntrieArgBySeasonIdAndInstId_1.configRoguePopularEntrieArgBySeasonIdAndInstId.GetConfig(e, o)
     }
     GetRogueRoomShowConfig(e)
     {
-
         return RogueRoomShowConfigById_1.configRogueRoomShowConfigById.GetConfig(e)
     }
     GetRoguelikeRoomPoolConfig(e)
     {
-
         return RogueRoomPoolById_1.configRogueRoomPoolById.GetConfig(e)
     }
     GetRogueInstConfig(e)
     {
-
         return RogueInstByInstId_1.configRogueInstByInstId.GetConfig(e)
     }
     GetRogueHotEntryGroupConfig(e)
     {
-
         return RogueHotEntryGroupByGroupId_1.configRogueHotEntryGroupByGroupId.GetConfig(e)
     }
     GetRogueHotEntryConfig(e)
     {
-
         return RogueHotEntryById_1.configRogueHotEntryById.GetConfig(e)
     }
     GetRogueHotEntryOverviewConfig(e)
     {
-
         return RogueHotEntryOverviewById_1.configRogueHotEntryOverviewById.GetConfig(e)
     }
     GetRogueHotEntryTypeConfig(e)
     {
-
         return RogueHotEntryTypeById_1.configRogueHotEntryTypeById.GetConfig(e)
     }
     GetRogueSkillConfig(e)
     {
-
         return RogueSkillById_1.configRogueSkillById.GetConfig(e)
     }
     GetRogueTowerConfig(e)
     {
-
         return RogueTowerById_1.configRogueTowerById.GetConfig(e)
     }
     GetRogueTowerBuffConfig(e)
     {
-
         return RogueTowerBuffById_1.configRogueTowerBuffById.GetConfig(e)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SeekTraceModel = exports.SeekTraceItemData = void 0;
@@ -9,10 +8,8 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase");
 IAction_1 = require("../../../UniverseEditor/Interface/IAction");
 class SeekTraceItemData
 {
-
     constructor()
     {
-
         this.ItemType = 0;
         this.BasePosition = [0, 0];
         this.FilledPositionOffsetList = [];
@@ -23,10 +20,8 @@ class SeekTraceItemData
 exports.SeekTraceItemData = SeekTraceItemData;
 class SeekTraceModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsGameFinish = !1;
         this.GameFinishResult = !1;

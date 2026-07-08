@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorParkourActivityData = void 0;
@@ -14,45 +13,37 @@ ActivityData_1 = require("../../../ActivityData");
 MotorParkourLevelData_1 = require("./MotorParkourLevelData");
 class MotorParkourActivityData extends ActivityData_1.ActivityBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.KTf = new Map;
         this.dQa = []
     }
     OnInit(t)
     {
-
         this.XTf()
     }
     PhraseEx(t)
     {
-
         t = t.HIf;
         t && this.UpdateMotorParkourLevelList(t.jIf)
     }
     GetExDataRedPointShowState()
     {
-
         for (const t of this.dQa)
             if (t.HasLevelRedDot || t.HasRewardRedDot) return !0;
         return !1
     }
     GetExDataFinishShowState()
     {
-
         for (const t of this.dQa)
             if (!t.IsFinished) return !1;
         return !0
     }
     XTf()
     {
-
         for (const e of ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelByActivityId(this.Id))
         {
-
             var t = new MotorParkourLevelData_1.MotorParkourLevelData(e);
             this.KTf.set(e.Id, t);
             this.dQa.push(t)
@@ -62,10 +53,8 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData
     }
     UpdateMotorParkourLevelList(t)
     {
-
         for (const r of t)
         {
-
             var e = r.$If;
             e = this.KTf.get(e);
             if (!e) return;
@@ -77,18 +66,15 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData
     }
     UpdateMotorParkourLevelBestRecordTime(t, e)
     {
-
         t = this.GetLevelDataById(t);
         return (e <= t.BestRecordTime || 0 === t.BestRecordTime) && (t.BestRecordTime = e, !0)
     }
     GetSelectedLevelData()
     {
-
         let e = -1;
         r = -1;
         for (let t = 0; t < this.dQa.length; t++)
         {
-
             var i = this.dQa[t];
             if (i.HasRewardRedDot) return i;
             i.IsUnLock && !i.IsPass && -1 === e && (e = t), i.IsUnLock || -1 !== r || (r = t)
@@ -97,11 +83,9 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData
     }
     GetSelectedLevelDataInRewardView()
     {
-
         let e = -1;
         for (let t = 0; t < this.dQa.length; t++)
         {
-
             var r = this.dQa[t];
             if (r.HasRewardRedDot) return r; -
             1 !== e || r.IsFinished || (e = t)
@@ -110,33 +94,28 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData
     }
     RewardHasRedDot()
     {
-
         for (const t of this.dQa)
             if (t.HasRewardRedDot) return !0;
         return !1
     }
     GetLevelDataList()
     {
-
         return this.dQa
     }
     GetLevelDataById(t)
     {
-
         var e = this.KTf.get(t);
         if (e) return e;
         Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "获取摩托跑酷关卡数据失败，关卡不存在", ["levelId", t])
     }
     GetAllTaskNum()
     {
-
         let t = 0;
         for (const e of this.dQa) t += e.AllTaskNum;
         return t
     }
     GetFinishedTaskNum()
     {
-
         let t = 0;
         for (const e of this.dQa) t += e.FinishedTaskNum;
         return t

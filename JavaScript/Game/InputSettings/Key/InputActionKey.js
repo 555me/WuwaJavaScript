@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InputActionKey = void 0;
@@ -10,10 +9,8 @@ FNameUtil_1 = require("../../../Core/Utils/FNameUtil");
 InputSettings_1 = require("../InputSettings");
 class InputActionKey
 {
-
     constructor()
     {
-
         this.ActionName = "";
         this.IsAlt = !1;
         this.IsCmd = !1;
@@ -27,7 +24,6 @@ class InputActionKey
     }
     CreateUeData()
     {
-
         this.UeActionName = FNameUtil_1.FNameUtil.GetDynamicFName(this.ActionName);
         this.UeKeyName = FNameUtil_1.FNameUtil.GetDynamicFName(this.KeyName);
         this.UeKey = new UE.Key(this.UeKeyName);
@@ -35,7 +31,6 @@ class InputActionKey
     }
     static New(t, i, e, s, h, n)
     {
-
         var r = new InputActionKey;
         return r.ActionName = t;
         r.IsShift = i;
@@ -46,7 +41,6 @@ class InputActionKey
     }
     static NewByInputActionKeyMapping(t)
     {
-
         var i = new InputActionKey;
         return i.ActionName = t.ActionName.toString();
         i.IsShift = t.bShift;
@@ -57,7 +51,6 @@ class InputActionKey
     }
     static Refresh(t, i, e, s, h, n, r)
     {
-
         t.ActionName = i;
         t.IsShift = e;
         t.IsCtrl = s;
@@ -76,22 +69,18 @@ class InputActionKey
     }
     ToUeInputActionKeyMapping()
     {
-
         return this.UeInputActionKeyMapping
     }
     GetKey()
     {
-
         return InputSettings_1.InputSettings.GetKey(this.KeyName)
     }
     GetKeyIconPath()
     {
-
         return this.GetKey()?.GetKeyIconPath() ?? ""
     }
     IsEqual(t)
     {
-
         return this.ActionName === t.ActionName.toString() && this.KeyName === t.Key.KeyName.toString() && this.IsAlt === t.bAlt && this.IsCmd === t.bCmd && this.IsCtrl === t.bCtrl && this.IsShift === t.bShift
     }
 }

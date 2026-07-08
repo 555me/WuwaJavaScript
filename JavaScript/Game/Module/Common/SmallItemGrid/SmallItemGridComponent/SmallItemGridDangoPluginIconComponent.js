@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SmallItemGridDangoPluginIconComponent = void 0;
@@ -12,30 +11,24 @@ DangoAbyssDefine_1 = require("../../../Dango/DangoAbyss/DangoAbyssDefine");
 SmallItemGridComponent_1 = require("./SmallItemGridComponent");
 class SmallItemGridDangoPluginIconComponent extends SmallItemGridComponent_1.SmallItemGridComponent
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture]]
     }
     GetLayoutLevel()
     {
-
         return 2
     }
     GetResourceId()
     {
-
         return "UiItem_ItemChipIcon"
     }
     RefreshByInfo(e)
     {
-
         this.OnRefresh(e)
     }
     OnRefresh(e)
     {
-
         var n, o;
         e = e.PluginItemId;
         r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoItemById(e);

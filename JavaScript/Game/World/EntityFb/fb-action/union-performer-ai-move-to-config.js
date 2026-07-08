@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPerformerAiMoveToConfig = exports.unionToUnionPerformerAiMoveToConfig = exports.UnionPerformerAiMoveToConfig = void 0;
@@ -12,10 +11,8 @@ var UnionPerformerAiMoveToConfig;
 
 function unionToUnionPerformerAiMoveToConfig(e, o)
 {
-
     switch (UnionPerformerAiMoveToConfig[e])
     {
-
         case "NONE":
             return;
         case "PerformerAiMoveToEntity":
@@ -31,10 +28,8 @@ function unionToUnionPerformerAiMoveToConfig(e, o)
 
 function unionListToUnionPerformerAiMoveToConfig(e, o, r)
 {
-
     switch (UnionPerformerAiMoveToConfig[e])
     {
-
         case "NONE":
             return;
         case "PerformerAiMoveToEntity":
@@ -48,7 +43,6 @@ function unionListToUnionPerformerAiMoveToConfig(e, o, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.PerformerAiMoveToEntity = 1] = "PerformerAiMoveToEntity";
     e[e.PerformerAiMoveToPlayer = 2] = "PerformerAiMoveToPlayer";

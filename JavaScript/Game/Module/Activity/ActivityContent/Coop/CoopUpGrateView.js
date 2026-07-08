@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CoopUpLevelTogItem = exports.CoopUpGrateView = void 0;
@@ -13,10 +12,8 @@ UiManager_1 = require("../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class CoopUpGrateView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.CNe = void 0;
@@ -29,11 +26,9 @@ class CoopUpGrateView extends UiViewBase_1.UiViewBase
         this.lEC = [];
         this.OnClickGoBtn = () =>
         {
-
             var i = this.CNe?.GetRoleCurCoopLevel(this.dFe);
             t = this.CNe?.GetRoleCurCoopLevelId(this.dFe);
             i = {
-
                 ActivityData: this.CNe,
                 Index: this.CNe.GetRoleIndexByRoleId(this.dFe),
                 Level: i,
@@ -45,14 +40,12 @@ class CoopUpGrateView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.OnClickGoBtn]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         this.oEC = new CoopUpLevelTogItem;
         this.nEC = new CoopUpLevelTogItem;
@@ -67,10 +60,8 @@ this.hEC], i.push(this.oEC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()
     }
     OnStart()
     {
-
         if (this.CNe = this.OpenParam.ActivityData; this.dFe = this.OpenParam.RoleId; this.dFe)
         {
-
             var i = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopRoleConfigByRoleId(this.dFe);
             i = (i?.LevelUpRolePortrait && this.SetTextureByPath(i.LevelUpRolePortrait; this.GetTexture(0)); this.CNe?.GetRoleCurCoopLevelId(this.dFe));
             if (!i) return;
@@ -81,16 +72,13 @@ this.hEC], i.push(this.oEC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()
     }
     _EC()
     {
-
         var i = this.CNe?.GetRoleData(this.dFe);
         if (i)
         {
-
             var t = i.LevelUpViewShowType;
             e = i.GetCoopLevelDataList();
             switch (t)
             {
-
                 case 1:
                     this.uEC(e);
                     break;
@@ -101,7 +89,6 @@ this.hEC], i.push(this.oEC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()
     }
     uEC(i)
     {
-
         this.GetItem(2).SetUIActive(!1);
         this.GetItem(3).SetUIActive(!1);
         this.GetItem(4).SetUIActive(!0);
@@ -110,7 +97,6 @@ this.hEC], i.push(this.oEC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()
     }
     cEC(t)
     {
-
         this.GetItem(2).SetUIActive(!0);
         this.GetItem(3).SetUIActive(!0);
         this.GetItem(4).SetUIActive(!0);
@@ -118,7 +104,6 @@ this.hEC], i.push(this.oEC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()
         this.GetItem(6).SetUIActive(!0);
         for (let i = 0; i < t.length; i++)
         {
-
             var e = t[i];
             this.lEC[i].RefreshView(e)
         }
@@ -127,15 +112,12 @@ this.hEC], i.push(this.oEC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()
 exports.CoopUpGrateView = CoopUpGrateView;
 class CoopUpLevelTogItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIArtText], [5, UE.UIArtText], [6, UE.UIArtText]]
     }
     RefreshView(i)
     {
-
         var t = i.State;
         this.GetItem(3).SetUIActive(1 === t);
         this.GetItem(0).SetUIActive(1 === t);
@@ -145,7 +127,6 @@ class CoopUpLevelTogItem extends UiPanelBase_1.UiPanelBase
     }
     SetRomaNumArtTxt(i)
     {
-
         this.GetArtText(5).SetText(i.toString());
         this.GetArtText(6).SetText(i.toString());
         this.GetArtText(4).SetText(i.toString())

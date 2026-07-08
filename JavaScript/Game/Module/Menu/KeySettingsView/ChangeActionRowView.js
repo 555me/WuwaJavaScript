@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChangeActionRowView = void 0;
@@ -11,35 +10,29 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ChangeActionRowView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.uPi = void 0;
         this.IsRevert = !1;
         this.q6e = void 0;
         this.Jgt = t =>
         {
-
             1 === t && this.q6e && this.q6e(this; this.IsRevert)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIText], [2, UE.UIText], [0, UE.UIExtendToggle]];
         this.BtnBindInfo = [[0;
 this.Jgt]]
     }
     OnBeforeDestroy()
     {
-
         this.uPi = void 0
     }
     Refresh(t, i, e)
     {
-
         this.uPi = t;
         this.IsRevert = e;
         var t = this.uPi.BothActionName;
@@ -58,12 +51,10 @@ this.Jgt]]
     }
     BindOnSelected(t)
     {
-
         this.q6e = t
     }
     SetSelected(t)
     {
-
         t ? this.GetExtendToggle(0)?.SetToggleState(1) : this.GetExtendToggle(0)?.SetToggleState(0)
     }
 }

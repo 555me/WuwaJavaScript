@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotMontageConfig = void 0;
@@ -13,28 +12,23 @@ OverlayAbpMontageDataById_1 = require("../../../Core/Define/ConfigQuery/OverlayA
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class PlotMontageConfig extends ConfigBase_1.ConfigBase
 {
-
     GetPlotMontageConfig(e)
     {
-
         var o = MontageDataById_1.configMontageDataById.GetConfig(e, !1);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 42, "找不到剧情蒙太奇配置", ["Montage ID", e]), o
     }
     GetPlotAbpMontageConfig(e)
     {
-
         var o = AbpMontageDataById_1.configAbpMontageDataById.GetConfig(e, !1);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 38, "找不到剧情ABP蒙太奇配置", ["Montage ID", e]), o
     }
     GetOverlayAbpMontageConfig(e)
     {
-
         var o = OverlayAbpMontageDataById_1.configOverlayAbpMontageDataById.GetConfig(e, !1);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 42, "找不到剧情叠加ABP蒙太奇配置", ["Montage ID", e]), o
     }
     GetAbpStateConfig(e)
     {
-
         var o = AbpStateByAbp_1.configAbpStateByAbp.GetConfig(e);
         return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 50, "多状态ABP找不到状态定义", ["ABP Path", e]), o
     }

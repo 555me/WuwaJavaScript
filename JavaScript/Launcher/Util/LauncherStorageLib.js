@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LauncherStorageLib = exports.ELauncherStorageDeviceKey = exports.ELauncherStorageGlobalKey = void 0;
@@ -11,7 +10,6 @@ LauncherLog_1 = require("./LauncherLog");
 var ELauncherStorageGlobalKey, ELauncherStorageDeviceKey;
 ! function (e)
 {
-
     e[e.PlayMenuInfo = 0] = "PlayMenuInfo";
     e[e.MenuData = 1] = "MenuData";
     e[e.NotFirstTimeOpenPush = 2] = "NotFirstTimeOpenPush";
@@ -37,29 +35,29 @@ var ELauncherStorageGlobalKey, ELauncherStorageDeviceKey;
 }(ELauncherStorageGlobalKey = exports.ELauncherStorageGlobalKey || (exports.ELauncherStorageGlobalKey = {})),
 function (e)
 {
-
     e[e.CacheP4Version = 0] = "CacheP4Version";
     e[e.PatchP4Version = 1] = "PatchP4Version";
     e[e.PatchVersion = 2] = "PatchVersion";
     e[e.LauncherPatchVersion = 3] = "LauncherPatchVersion";
     e[e.RemoteVersionUpdate = 4] = "RemoteVersionUpdate";
-    e[e.EntryModifyTime = 5] = "EntryModifyTime";
-    e[e.PreDownloadUpdateTime = 6] = "PreDownloadUpdateTime";
-    e[e.PreDownloadVerCfgUpdateTime = 7] = "PreDownloadVerCfgUpdateTime";
-    e[e.PreDownloadConfig = 8] = "PreDownloadConfig";
-    e[e.PreDownloadRecord = 9] = "PreDownloadRecord";
-    e[e.PreDownloadState = 10] = "PreDownloadState";
-    e[e.RemoteVideoCfgUpdateTime = 11] = "RemoteVideoCfgUpdateTime";
-    e[e.PreDownloadVideoCfgUpdateTime = 12] = "PreDownloadVideoCfgUpdateTime";
-    e[e.PreDownloadVideoConfig = 13] = "PreDownloadVideoConfig";
-    e[e.UserSelectedVideoUpdate = 14] = "UserSelectedVideoUpdate";
-    e[e.IsNewUserSelected = 15] = "IsNewUserSelected";
-    e[e.UserFirstSelectedVideoUpdate = 16] = "UserFirstSelectedVideoUpdate";
-    e[e.UserFirstSelectedReportFlag = 17] = "UserFirstSelectedReportFlag";
-    e[e.PakKeyUpdateTime = 18] = "PakKeyUpdateTime";
-    e[e.MajorVerPatchMode = 19] = "MajorVerPatchMode";
-    e[e.GameLoadCompleteFlag = 20] = "GameLoadCompleteFlag";
-    e[e.SelectedMaxOrMinPackType = 21] = "SelectedMaxOrMinPackType"
+    e[e.OH_Preset_Version = 5] = "OH_Preset_Version";
+    e[e.EntryModifyTime = 6] = "EntryModifyTime";
+    e[e.PreDownloadUpdateTime = 7] = "PreDownloadUpdateTime";
+    e[e.PreDownloadVerCfgUpdateTime = 8] = "PreDownloadVerCfgUpdateTime";
+    e[e.PreDownloadConfig = 9] = "PreDownloadConfig";
+    e[e.PreDownloadRecord = 10] = "PreDownloadRecord";
+    e[e.PreDownloadState = 11] = "PreDownloadState";
+    e[e.RemoteVideoCfgUpdateTime = 12] = "RemoteVideoCfgUpdateTime";
+    e[e.PreDownloadVideoCfgUpdateTime = 13] = "PreDownloadVideoCfgUpdateTime";
+    e[e.PreDownloadVideoConfig = 14] = "PreDownloadVideoConfig";
+    e[e.UserSelectedVideoUpdate = 15] = "UserSelectedVideoUpdate";
+    e[e.IsNewUserSelected = 16] = "IsNewUserSelected";
+    e[e.UserFirstSelectedVideoUpdate = 17] = "UserFirstSelectedVideoUpdate";
+    e[e.UserFirstSelectedReportFlag = 18] = "UserFirstSelectedReportFlag";
+    e[e.PakKeyUpdateTime = 19] = "PakKeyUpdateTime";
+    e[e.MajorVerPatchMode = 20] = "MajorVerPatchMode";
+    e[e.GameLoadCompleteFlag = 21] = "GameLoadCompleteFlag";
+    e[e.SelectedMaxOrMinPackType = 22] = "SelectedMaxOrMinPackType"
 }(ELauncherStorageDeviceKey = exports.ELauncherStorageDeviceKey || (exports.ELauncherStorageDeviceKey = {}));
 const DBPATH = "LocalStorage/LocalStorage";
 DEVICEDBPATH = "DeviceSaved/DeviceStorage";
@@ -73,10 +71,8 @@ USE_JOURNAL_MODE = 2;
 
 function getJournalMode(e)
 {
-
     switch (e)
     {
-
         case 0:
             return "PRAGMA journal_mode=DELETE";
         case 1:
@@ -91,72 +87,59 @@ function getJournalMode(e)
 }
 class LauncherStorageLib
 {
-
     static LockDbPath(e, r)
     {
-
         LauncherLog_1.LauncherLog.Info("[LauncherStorageLib][LockDbPath] 设置锁", ["isLockDbPath", e], ["reason", r]);
         this.twc = e
     }
     static Initialize()
     {
-
         this.gU || (this.gU = !0, LauncherStorageLib.cde(), LauncherStorageLib.mde())
     }
     static Destroy()
     {}
     static GetGlobal(e; r = void 0)
     {
-
         e = LauncherStorageLib.gde(e);
         if (e)
         {
-
             var e = LauncherStorageLib.fde(e, !1);
             if (e[0]) return (e = e[1]) ? LauncherStorageLib.pde(e) : r
         }
     }
     static SetGlobal(e, r)
     {
-
         e = LauncherStorageLib.gde(e);
         return !!e && (null == r ? (LauncherLog_1.LauncherLog.Error("value值非法", ["keyName", e], ["value", r]), !1) : !!(r = LauncherStorageLib.O8(r)) && LauncherStorageLib.vde(e, r, !1))
     }
     static DeleteGlobal(e)
     {
-
         e = LauncherStorageLib.gde(e);
         return !!e && LauncherStorageLib.Mde(e, !1)
     }
     static GetDeviceSaved(e; r = void 0)
     {
-
         e = LauncherStorageLib.O4l(e);
         if (e)
         {
-
             var e = LauncherStorageLib.fde(e, !0);
             if (e[0]) return (e = e[1]) ? LauncherStorageLib.pde(e) : r
         }
     }
     static SetDeviceSaved(e, r)
     {
-
         e = LauncherStorageLib.O4l(e);
         return !!e && (null == r ? (LauncherLog_1.LauncherLog.Error("value值非法", ["keyName", e], ["value", r]), !1) : !!(r = LauncherStorageLib.O8(r)) && LauncherStorageLib.vde(e, r, !0))
     }
     static DeleteDeviceSaved(e)
     {
-
         e = LauncherStorageLib.O4l(e);
         return !!e && LauncherStorageLib.Mde(e, !0)
     }
     static GetDeviceSavedString(e; r = void 0)
     {
-
         if (e)
         {
-
             var a = LauncherStorageLib.fde(e, !0);
             if (a[0]) return (a = a[1]) ? LauncherStorageLib.pde(a) : r
         }
@@ -164,39 +147,31 @@ class LauncherStorageLib
     }
     static SetDeviceSavedString(e, r)
     {
-
         return e ? null == r ? (LauncherLog_1.LauncherLog.Error("value值非法", ["key", e], ["value", r]), !1) : !!(r = LauncherStorageLib.O8(r)) && LauncherStorageLib.vde(e, r, !0) : (LauncherLog_1.LauncherLog.Error("key值非法", ["key", e]), !1)
     }
     static DeleteDeviceSavedString(e)
     {
-
         return e ? LauncherStorageLib.Mde(e, !0) : (LauncherLog_1.LauncherLog.Error("key值非法", ["key", e]), !1)
     }
     static cde()
     {
-
         var e = UE.KuroLauncherLibrary.GameSavedDir();
         LauncherStorageLib.Sde || (LauncherStorageLib.Sde = e + DBPATH + DBSUFFIX), LauncherStorageLib.F4l || (LauncherStorageLib.F4l = e + DEVICEDBPATH + DBSUFFIX)
     }
     static mde()
     {
-
         if (!this.twc)
         {
-
             let r = LauncherStorageLib.Sde;
             a = (LauncherLog_1.LauncherLog.Info("OpenSync", ["dbFilePath", r]), UE.KuroSqliteLibrary.OpenCreateDB(r, USE_THREAD));
             if (!a)
             {
-
                 LauncherLog_1.LauncherLog.Error("打开DB失败！", ["dbFilePath", r]);
                 for (let e = 2; e <= DBNUM; e++)
                 {
-
                     var t = UE.KuroLauncherLibrary.GameSavedDir();
                     if (r = t + DBPATH + e + DBSUFFIX; a = UE.KuroSqliteLibrary.OpenCreateDB(r, USE_THREAD))
                     {
-
                         LauncherStorageLib.Sde = r;
                         break
                     }
@@ -209,15 +184,12 @@ class LauncherStorageLib
         a = (LauncherLog_1.LauncherLog.Info("OpenSync", ["deviceDbPath", r]), UE.KuroSqliteLibrary.OpenCreateDB(r, USE_THREAD));
         if (!a)
         {
-
             LauncherLog_1.LauncherLog.Error("打开DB失败！", ["deviceDbPath", r]);
             for (let e = 2; e <= DBNUM; e++)
             {
-
                 var n = UE.KuroLauncherLibrary.GameSavedDir();
                 if (r = n + DEVICEDBPATH + e + DBSUFFIX; a = UE.KuroSqliteLibrary.OpenCreateDB(r, USE_THREAD))
                 {
-
                     LauncherStorageLib.F4l = r;
                     break
                 }
@@ -228,14 +200,9 @@ class LauncherStorageLib
     }
     static Ide()
     {
-
-        var e = `create table if not exists ${
-
-TABLENAME
-}(key text primary key not null , value text not null)`;
+        var e = `create table if not exists ${TABLENAME}(key text primary key not null , value text not null)`;
         if (!this.twc)
         {
-
             var r = LauncherStorageLib.Sde;
             const a = UE.KuroSqliteLibrary.Execute(r, e);
             a || LauncherLog_1.LauncherLog.Error("创建DbTable失败！", ["command", e])
@@ -246,51 +213,22 @@ TABLENAME
     }
     static fde(e, r)
     {
-
         var a;
-        return !r && this.twc ? (LauncherLog_1.LauncherLog.Info("[LauncherStorageLib][LockDbPath] 获取默认值", ["keyName", e]), [!0, void 0]) : (r = r ? LauncherStorageLib.F4l : LauncherStorageLib.Sde; e = `SELECT value FROM ${
-
-TABLENAME
-} WHERE key ='${
-
-e
-}'`; a = (0, puerts_1.$ref)(void 0), (r = UE.KuroSqliteLibrary.QueryValue(r, e, a)) === SQLITE_ERR ? [!1, void 0] : r === SQLITE_NO_DATA ? [!0, void 0] : [!0, (0, puerts_1.$unref)(a)])
+        return !r && this.twc ? (LauncherLog_1.LauncherLog.Info("[LauncherStorageLib][LockDbPath] 获取默认值", ["keyName", e]), [!0, void 0]) : (r = r ? LauncherStorageLib.F4l : LauncherStorageLib.Sde; e = `SELECT value FROM ${TABLENAME} WHERE key ='${e}'`; a = (0, puerts_1.$ref)(void 0), (r = UE.KuroSqliteLibrary.QueryValue(r, e, a)) === SQLITE_ERR ? [!1, void 0] : r === SQLITE_NO_DATA ? [!0, void 0] : [!0, (0, puerts_1.$unref)(a)])
     }
     static vde(e, r, a)
     {
-
-        return !a && this.twc ? (LauncherLog_1.LauncherLog.Info("[LauncherStorageLib][LockDbPath] 跳过设置值", ["keyName", e], ["value", r]), !0) : (a = a ? LauncherStorageLib.F4l : LauncherStorageLib.Sde; e = `insert into ${
-
-TABLENAME
-} (key,value) values('${
-
-e
-}' , '${
-
-r
-}') on CONFLICT(key) do update set value = '${
-
-r
-}'`, USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(a, e), !0) : UE.KuroSqliteLibrary.Execute(a, e))
+        return !a && this.twc ? (LauncherLog_1.LauncherLog.Info("[LauncherStorageLib][LockDbPath] 跳过设置值", ["keyName", e], ["value", r]), !0) : (a = a ? LauncherStorageLib.F4l : LauncherStorageLib.Sde; e = `insert into ${TABLENAME} (key,value) values('${e}' , '${r}') on CONFLICT(key) do update set value = '${r}'`, USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(a, e), !0) : UE.KuroSqliteLibrary.Execute(a, e))
     }
     static Mde(e, r)
     {
-
-        return !r && this.twc ? (LauncherLog_1.LauncherLog.Info("[LauncherStorageLib][LockDbPath] 跳过删除值", ["key", e]), !0) : (r = r ? LauncherStorageLib.F4l : LauncherStorageLib.Sde; e = `delete from ${
-
-TABLENAME
-} where key = '${
-
-e
-}'`, USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(r, e), !0) : UE.KuroSqliteLibrary.Execute(r, e))
+        return !r && this.twc ? (LauncherLog_1.LauncherLog.Info("[LauncherStorageLib][LockDbPath] 跳过删除值", ["key", e]), !0) : (r = r ? LauncherStorageLib.F4l : LauncherStorageLib.Sde; e = `delete from ${TABLENAME} where key = '${e}'`, USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(r, e), !0) : UE.KuroSqliteLibrary.Execute(r, e))
     }
     static gde(e)
     {
-
         if (null == e) LauncherLog_1.LauncherLog.Error("key值非法", ["key", e]);
         else
         {
-
             var r = ELauncherStorageGlobalKey[e];
             if (r) return r;
             LauncherLog_1.LauncherLog.Error("keyName值非法", ["key", e])
@@ -298,11 +236,9 @@ e
     }
     static O4l(e)
     {
-
         if (null == e) LauncherLog_1.LauncherLog.Error("key值非法", ["key", e]);
         else
         {
-
             var r = ELauncherStorageDeviceKey[e];
             if (r) return r;
             LauncherLog_1.LauncherLog.Error("keyName值非法", ["key", e])
@@ -310,29 +246,23 @@ e
     }
     static O8(r)
     {
-
         try
         {
-
             return JSON.stringify(r, LauncherStorageLib.Dde)
         }
         catch (e)
         {
-
             e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("序列化异常", e, ["value", r], ["error", e.message]) : LauncherLog_1.LauncherLog.Error("序列化异常", ["value", r], ["error", e])
         }
     }
     static pde(r)
     {
-
         try
         {
-
             return JSON.parse(r, LauncherStorageLib.Rde)
         }
         catch (e)
         {
-
             e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("反序列化异常", e, ["text", r], ["error", e.message]) : LauncherLog_1.LauncherLog.Error("反序列化异常", ["text", r], ["error", e])
         }
     }
@@ -342,7 +272,6 @@ LauncherStorageLib.gU = !1;
 LauncherStorageLib.twc = !1;
 LauncherStorageLib.Dde = (e, r) =>
 {
-
     if (void 0 === r) return "___undefined___";
     if (Number.isNaN(r)) return "___NaN___";
     if (r === 1 / 0) return "___Infinity___";
@@ -350,7 +279,6 @@ LauncherStorageLib.Dde = (e, r) =>
     if (null === r) return null;
     switch (typeof r)
     {
-
         case "boolean":
             return r ? "___1B___" : "___0B___";
         case "bigint":
@@ -358,12 +286,10 @@ LauncherStorageLib.Dde = (e, r) =>
         case "object":
             return r instanceof Map ?
             {
-
                 ___MetaType___: "___Map___",
                 Content: Array.from(r.entries())
             } : r instanceof Set ?
             {
-
                 ___MetaType___: "___Set___",
                 Content: Array.from(r.values())
             } : r;
@@ -373,15 +299,12 @@ LauncherStorageLib.Dde = (e, r) =>
 };
 LauncherStorageLib.Rde = (e, r) =>
 {
-
     if (null == r) return r;
     switch (typeof r)
     {
-
         case "string":
             switch (r)
             {
-
                 case "___undefined___":
                     return;
                 case "___NaN___":
@@ -392,7 +315,6 @@ LauncherStorageLib.Rde = (e, r) =>
                     return -1 / 0;
                 default:
                 {
-
                     let e = r;
                     if ("___1B___" === e) return !0;
                     if ("___0B___" === e) return !1;
@@ -404,7 +326,6 @@ LauncherStorageLib.Rde = (e, r) =>
             var a = r;
             if (a?.___MetaType___)
             {
-
                 if ("___Map___" === a.___MetaType___) return new Map(a.Content);
                 if ("___Set___" === a.___MetaType___) return new Set(a.Content)
             }

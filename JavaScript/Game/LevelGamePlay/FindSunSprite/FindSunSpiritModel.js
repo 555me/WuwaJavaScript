@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FindSunSpiritModel = exports.FindSunSpiritLevelConfig = exports.FindSunSpiritLevelPlay = exports.FindSunSpiritModifier = exports.FindSunSpiritGrid = exports.FindSunSpiritEndTarget = void 0;
@@ -11,10 +10,8 @@ Vector_1 = require("../../../Core/Utils/Math/Vector");
 ILevelPlay_1 = require("../../../UniverseEditor/Interface/ILevelPlay");
 class FindSunSpiritEndTarget
 {
-
     constructor()
     {
-
         this.TargetLocation = Vector_1.Vector.Create();
         this.TargetRotator = Rotator_1.Rotator.Create()
     }
@@ -22,10 +19,8 @@ class FindSunSpiritEndTarget
 exports.FindSunSpiritEndTarget = FindSunSpiritEndTarget;
 class FindSunSpiritGrid
 {
-
     constructor()
     {
-
         this.Type = ILevelPlay_1.EFindSunSpiritGridType.Empty;
         this.IsBlock = !1;
         this.IsMutable = !1
@@ -34,10 +29,8 @@ class FindSunSpiritGrid
 exports.FindSunSpiritGrid = FindSunSpiritGrid;
 class FindSunSpiritModifier
 {
-
     constructor()
     {
-
         this.GridIndex = 0;
         this.GridX = 0;
         this.GridY = 0;
@@ -47,10 +40,8 @@ class FindSunSpiritModifier
 exports.FindSunSpiritModifier = FindSunSpiritModifier;
 class FindSunSpiritLevelPlay
 {
-
     constructor()
     {
-
         this.CurrentStep = 0;
         this.SelectedModifierIndex = 0;
         this.GridList = [];
@@ -61,10 +52,8 @@ class FindSunSpiritLevelPlay
 exports.FindSunSpiritLevelPlay = FindSunSpiritLevelPlay;
 class FindSunSpiritLevelConfig
 {
-
     constructor()
     {
-
         this.CurrentLevelId = 0;
         this.GridList = void 0;
         this.LevelWidth = 0;
@@ -80,10 +69,8 @@ class FindSunSpiritLevelConfig
 exports.FindSunSpiritLevelConfig = FindSunSpiritLevelConfig;
 class FindSunSpiritModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentCameraActor = void 0;
         this.GlobalConfig = void 0;

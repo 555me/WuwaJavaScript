@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseMonsterTypeItem = void 0;
@@ -12,10 +11,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 TrapDefenseMonsterItem_1 = require("./TrapDefenseMonsterItem");
 class TrapDefenseMonsterTypeItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.ClickCallBack = void 0;
@@ -25,13 +22,11 @@ class TrapDefenseMonsterTypeItem extends GridProxyAbstract_1.GridProxyAbstract
         this.IsFireForBuffClick = !1;
         this.CreateItemMonster = () =>
         {
-
             var e = new TrapDefenseMonsterItem_1.TrapDefenseMonsterItem;
             return e.OnSelectMonsterItemCallback = this.jjc, e
         };
         this.jjc = e =>
         {
-
             this.IsFireForBuffClick = !0;
             this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex; this.DisplayIndex, !1);
             this.OnSelectMonsterCallBack?.(e);
@@ -40,12 +35,10 @@ class TrapDefenseMonsterTypeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UILayoutBase], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(2);
         t = this.GetItem(3)?.GetOwner();
@@ -53,7 +46,6 @@ class TrapDefenseMonsterTypeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     async RefreshAsync(e)
     {
-
         this.ItemData = e;
         var t = this.GetSprite(0);
         this.SetSpriteByPath(e.Config.Icon, t, !1);
@@ -62,12 +54,10 @@ class TrapDefenseMonsterTypeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnSelected()
     {
-
         this.IsFireForBuffClick || this.LayoutMonster.SelectGridProxy(Math.max(this.LastSelectMonsterIndex, 0))
     }
     OnDeselected()
     {
-
         this.LayoutMonster.DeselectCurrentGridProxy()
     }
 }

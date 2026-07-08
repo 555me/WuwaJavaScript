@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaEntranceShopTabView = void 0;
@@ -14,10 +13,8 @@ PayShopItem_1 = require("../../../PayShop/PayShopTab/TabItem/PayShopItem");
 LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
 class PhantomArenaEntranceShopItem extends PayShopItem_1.PayShopItem
 {
-
     OnStart()
     {
-
         super.OnStart();
         this.SetRedDotState(!1);
         this.SetResellShowState(!0)
@@ -25,21 +22,17 @@ class PhantomArenaEntranceShopItem extends PayShopItem_1.PayShopItem
 }
 class PhantomArenaEntranceShopTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityId = 0;
         this.xqe = void 0;
         this.InitItem = () =>
         {
-
             return new PhantomArenaEntranceShopItem
         };
         this.OnRefreshGoods = () =>
         {
-
             ModelManager_1.ModelManager.PhantomArenaModel.OnShopViewOpen(this.ActivityId);
             var e = ModelManager_1.ModelManager.PhantomArenaModel.GetShopList(this.ActivityId);
             this.xqe?.RefreshByData(e, void 0, void 0, !0)
@@ -47,33 +40,27 @@ class PhantomArenaEntranceShopTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.ActivityId = this.ExtraParams;
         this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.InitItem)
     }
     OnBeforeDestroy()
     {
-
         this.xqe = void 0
     }
     OnBeforeShow()
     {
-
         this.OnRefreshGoods()
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.OnRefreshGoods)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.OnRefreshGoods)
     }
 }

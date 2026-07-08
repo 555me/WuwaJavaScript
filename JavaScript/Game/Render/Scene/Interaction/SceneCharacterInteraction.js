@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -23,10 +22,8 @@ PROFILE_KEY = "SceneCharacterInteraction_CheckInWater";
 AUDIO_TAG_PREFIX = "Audio_";
 class SceneCharacterInteraction
 {
-
     constructor()
     {
-
         this.OwnerCharacter = void 0;
         this.SwimComponent = void 0;
         this.EnviInteractionComponent = void 0;
@@ -56,55 +53,45 @@ class SceneCharacterInteraction
     }
     SetInWater()
     {
-
         this.IsInWaterOrOnMaterial = !0;
         this.PhysicalMaterial = void 0
     }
     SetOnMaterial(t)
     {
-
         this.IsInWaterOrOnMaterial = !0;
         this.PhysicalMaterial = t
     }
     GetInWater()
     {
-
         return this.IsInWaterOrOnMaterial && void 0 === this.PhysicalMaterial
     }
     GetInAudioShr()
     {
-
         return this.IsInAudioShr
     }
     GetAudioShrTag()
     {
-
         return this.AudioShrTag || FNameUtil_1.FNameUtil.NONE
     }
     GetWaterHitLocationZ()
     {
-
         return this.EnviInteractionData ? this.EnviInteractionData.HitWaterLocation.Z : Number.NEGATIVE_INFINITY
     }
     GetWaterDepth()
     {
-
         return this.UseCppCheck ? this.EnviInteractionData ? this.EnviInteractionData.WaterDepth : 0 : this.WaterHeight - (this.TsActorLocation.Z - this.CapsuleHalfHeight)
     }
     Start(t, i; e = 1)
     {
-
         this.OwnerCharacter = t;
         this.UpdateWaterStateInternalScale = e, i ? (this.Config = i; this.Init(); this.Enable()) : Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, ": 创建了没有配置的交互控制", ["this.OwnerCharacter.GetName()";
 this.OwnerCharacter.GetName()])
     }
     FindAudioShrubTagFromComp(i)
     {
-
         for (let t = 0; t < i.Tags.Num();
             ++t)
         {
-
             var e = i.Tags.Get(t).toString();
             if (e.startsWith(AUDIO_TAG_PREFIX)) return new UE.FName(e.substring(AUDIO_TAG_PREFIX.length))
         }
@@ -112,10 +99,8 @@ this.OwnerCharacter.GetName()])
     }
     Update(i)
     {
-
         if (this.IsEnable && (this.UseCppCheck = 0 < UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.Kuro.InteractionEffect.UseCppWaterEffect"); this.UseCppCheck && (this.EnviInteractionData = this.EnviInteractionComponent?.GetEnviInteractionData()), UE.KismetSystemLibrary.IsValid(this.OwnerCharacter)))
         {
-
             this.ActorLocation = this.OwnerCharacter.D_K2_GetActorLocation();
             this.TsPreviousActorLocation.DeepCopy(this.TsActorLocation);
             this.TsActorLocation.FromUeVector(this.ActorLocation);
@@ -135,7 +120,6 @@ this.OwnerCharacter.GetName()])
     }
     Init()
     {
-
         this.OwnerCharacter?.CapsuleComponent && (this.CapsuleHalfHeight = this.OwnerCharacter.CapsuleComponent.CapsuleHalfHeight; this.WaterEffect = new SceneCharacterWaterEffect_1.SceneCharacterWaterEffect; this.WaterEffect.Config = this.Config.水特效; this.WaterEffect.Start(this.OwnerCharacter); this.WaterEffect.Enable(), Info_1.Info.IsMobilePlatform() || (this.TriggerEffect = new SceneCharacterTriggerEffect_1.SceneCharacterTriggerEffect; this.TriggerEffect.Start(this.OwnerCharacter); this.TriggerEffect.Enable(); this.FoliageEffect = new SceneCharacterFoliageEffect_1.SceneCharacterFoliageEffect; this.FoliageEffect.Start(this.OwnerCharacter); this.FoliageEffect.Enable()));
         var t = 1 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(this.OwnerCharacter);
         this.IsEnable = !1;
@@ -146,18 +130,16 @@ this.OwnerCharacter.GetName()])
     }
     Enable()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "交互配置启用", ["Actor";
 this.OwnerCharacter?.GetName()]), SceneCharacterInteraction.koe();
         this.IsEnable = !0;
-        this.SwimComponent = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(84);
+        this.SwimComponent = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(85);
         this.EnviInteractionComponent = this.OwnerCharacter?.GetComponentByClass(UE.KuroEnviInteractionComponent.StaticClass());
         this.EnviInteractionComponent && (this.EnviInteractionComponent.bUpdateWaterEID = !0; this.EnviInteractionComponent.bUpdateRainOcclusion = !0);
         this.OwnerCharacter.CapsuleComponent && this.CheckInWater(0)
     }
     Disable()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "交互配置禁用", ["Actor";
 this.OwnerCharacter?.GetName()]);
         this.IsEnable = !1;
@@ -169,23 +151,19 @@ this.OwnerCharacter?.GetName()]);
     }
     GetEnabled()
     {
-
         return this.IsEnable
     }
     Destroy()
     {
-
         this.Disable()
     }
     ClearInWaterOrOnMaterialState()
     {
-
         this.IsInWaterOrOnMaterial = !1;
         this.PhysicalMaterial = void 0
     }
     static koe()
     {
-
         var t = UE.NewObject(UE.TraceSphereElement.StaticClass());
         i = (t.WorldContextObject = GlobalData_1.GlobalData.World; t.bIsSingle = !1; t.bIgnoreSelf = !0; t.Radius = 1, UE.NewArray(UE.BuiltinByte));
         i = (i.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), i.Add(QueryTypeDefine_1.KuroObjectTypeQuery.KuroWater), (0, puerts_1.$ref)(i));
@@ -196,18 +174,14 @@ this.OwnerCharacter?.GetName()]);
     }
     static SetTraceDebug(t)
     {
-
         SceneCharacterInteraction.bsr.SetDrawDebugTrace(t ? 2 : 0)
     }
     CheckInWater(t)
     {
-
         if (this.UseCppCheck)
         {
-
             if (this.EnviInteractionData)
             {
-
                 var e = this.OwnerCharacter.CapsuleComponent;
                 h = Vector_1.Vector.Create();
                 e = (h.FromUeVector(e.D_K2_GetComponentLocation()), Vector_1.Vector.Create());
@@ -218,11 +192,10 @@ this.OwnerCharacter?.GetName()]);
         }
         else if (this.Config?.启用水面交互)
         {
-
             SceneCharacterInteraction.bsr || SceneCharacterInteraction.koe();
             var e = this.OwnerCharacter.CapsuleComponent;
             h = e.D_K2_GetComponentLocation();
-            s = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(191);
+            s = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(193);
             let t = new UE.VectorDouble(0, 0, e.CapsuleHalfHeight);
             i = new UE.VectorDouble(0, 0, -e.CapsuleHalfHeight - this.Config.射线向下延长);
             s && (s = s.GravityDirect.ToUeVector().GetSafeNormal(MathCommon_1.MathCommon.SmallNumber); t = s.op_Multiply(-e.CapsuleHalfHeight); i = s.op_Multiply(e.CapsuleHalfHeight + this.Config.射线向下延长));
@@ -233,14 +206,12 @@ this.OwnerCharacter?.GetName()]);
             e = h.HitResult;
             if (s && e.bBlockingHit)
             {
-
                 var r = h.HitResult;
                 a = r.GetHitCount();
                 o = RenderDataManager_1.RenderDataManager.Get().GetGlobalFootstepMaterial();
                 for (let i = 0; i < a;
                     ++i)
                 {
-
                     if (2 === UE.KuroCollisionLibrary.GetBodyInstance(r, i).CollisionResponses.ResponseToChannels.GameTraceChannel2) return this.WaterHeight = r.LocationZ_Array.Get(i);
                     this.WaterNormal = Vector_1.Vector.Create(r.ImpactNormalX_Array.Get(i), r.ImpactNormalY_Array.Get(i), r.ImpactNormalZ_Array.Get(i)), void this.SetInWater();
                     var n = r.Components.Get(i);

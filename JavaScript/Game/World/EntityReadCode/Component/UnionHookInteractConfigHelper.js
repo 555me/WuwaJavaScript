@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionHookInteractConfigHelper = void 0;
@@ -16,13 +15,10 @@ FbSlashHook_1 = require("./FbSlashHook");
 FbSuiGuangHook_1 = require("./FbSuiGuangHook");
 class UnionHookInteractConfigHelper
 {
-
     static GetUnionHookInteractConfigObject(o)
     {
-
         switch (o)
         {
-
             case fb_component_1.UnionHookInteractConfig.ChargeSlashHook:
                 return new fb_component_1.ChargeSlashHook;
             case fb_component_1.UnionHookInteractConfig.FixedPointHook:
@@ -45,10 +41,8 @@ class UnionHookInteractConfigHelper
     }
     static ReadUnionHookInteractConfig(o, e)
     {
-
         if (void 0 !== e) switch (o)
         {
-
             case fb_component_1.UnionHookInteractConfig.ChargeSlashHook:
                 return FbChargeSlashHook_1.FbChargeSlashHook.Create(e);
             case fb_component_1.UnionHookInteractConfig.FixedPointHook:

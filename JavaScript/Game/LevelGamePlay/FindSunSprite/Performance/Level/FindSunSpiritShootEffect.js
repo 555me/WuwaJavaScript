@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FindSunSpiritShootEffect = void 0;
@@ -15,10 +14,8 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 OFFSET_LENGTH = -150;
 class FindSunSpiritShootEffect
 {
-
     constructor()
     {
-
         this.y4g = "";
         this.S4g = "";
         this.Mme = Transform_1.Transform.Create();
@@ -27,14 +24,12 @@ class FindSunSpiritShootEffect
     }
     InitConfig(t, e)
     {
-
         this.y4g = t;
         this.S4g = e;
         this.Mme.SetRotation(ModelManager_1.ModelManager.FindSunSpiritModel.LevelQuat)
     }
     SpawnEffect(t)
     {
-
         var e = this.cz;
         i = this.fz;
         i = (e.FromUeVector(Global_1.Global.CharacterCameraManager.D_GetCameraLocation()), i.FromUeVector(Global_1.Global.CharacterCameraManager.GetActorUpVector()), e.AdditionEqual(i.MultiplyEqual(OFFSET_LENGTH)); this.Mme);

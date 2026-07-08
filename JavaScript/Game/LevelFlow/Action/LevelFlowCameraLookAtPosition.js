@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowCameraLookAtPosition = void 0;
@@ -17,10 +16,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowCameraLookAtPosition extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jwu = void 0;
         this.LLe = Vector_1.Vector.Create();
@@ -31,17 +28,14 @@ class LevelFlowCameraLookAtPosition extends LevelFlowActionBase_1.LevelFlowActio
     }
     Init(e, o)
     {
-
         return this.jwu = e;
         this.CXd = o, this
     }
     OnExecute()
     {
-
         if (void 0 === this.jwu) this.FinishExecute(!1);
         else
         {
-
             const _ = this.jwu;
             var o = _.Pos.X ?? 0;
             t = _.Pos.Y ?? 0;
@@ -59,11 +53,9 @@ class LevelFlowCameraLookAtPosition extends LevelFlowActionBase_1.LevelFlowActio
             this.FinishExecute(!1);
             else
             {
-
                 r = _.PosEntityId ?? void 0;
                 if (void 0 !== r)
                 {
-
                     if (!this.dA1(r; this.LLe)) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition overridePositionEntityId failed"), void this.FinishExecute(!1)
                 }
                 else this.LLe.Set(o, t, i);
@@ -71,37 +63,32 @@ class LevelFlowCameraLookAtPosition extends LevelFlowActionBase_1.LevelFlowActio
                 let e = void 0;
                 if (void 0 !== l)
                 {
-
                     if (e = this.dae, !this.dA1(l, e)) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition overrideEndPositionEntityId failed"), void this.FinishExecute(!1)
                 }
                 else _.CameraPos ? (e = this.dae).Set(_.CameraPos.X, _.CameraPos.Y, _.CameraPos.Z) : e = void 0;
-                if (_.BanInput && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition BanInput"); ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), _.HideUi && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition HideUi"), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1)), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitSequenceDialogue(), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraGuide(this.LLe, a, n, s, _.LockCamera ?? !1, e, _.Fov, _.CancelBuffer ?? !1, _.IsLockCameraPos ?? !1, _.ArmLength ?? 0); this.CXd) _.BanInput && (ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), _.HideUi && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1);
+                if (_.BanInput && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition BanInput"); ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), _.HideUi && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition HideUi"), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1)), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitSequenceDialogue(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraGuide(this.LLe, a, n, s, _.LockCamera ?? !1, e, _.Fov, _.CancelBuffer ?? !1, _.IsLockCameraPos ?? !1, _.ArmLength ?? 0); this.CXd) _.BanInput && (ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), _.HideUi && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1);
                 this.FinishExecute(!0);
                 this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop", ["params.BanInput", _.BanInput], ["params.HideUi", _.HideUi], ["params.CancelBlendOut", _.CancelBlendOut]);
                 else
                 {
-
                     let e = a + n;
                     _.CancelBlendOut || (e += s), TimerSystem_1.GameplayTimerSystem.Delay(() =>
                     {
-
                         _.BanInput && (ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), _.HideUi && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1);
                         this.FinishExecute(!0);
                         this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync Finish", ["params.BanInput", _.BanInput], ["params.HideUi", _.HideUi], ["params.CancelBlendOut", _.CancelBlendOut], ["endTime", e])
                     }, e * CommonDefine_1.MILLIONSECOND_PER_SECOND);
                     this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync", ["params.BanInput", _.BanInput], ["params.HideUi", _.HideUi], ["params.CancelBlendOut", _.CancelBlendOut], ["endTime", e])
                 }
-                Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(69)?.InterruptAutoMoving("进入相机调整LookAtPosition", !0)
+                Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(70)?.InterruptAutoMoving("进入相机调整LookAtPosition", !0)
             }
         }
     }
     dA1(e, o)
     {
-
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
         if (t?.Valid)
         {
-
             var i = t.Entity.GetComponent(1);
             if (i?.Valid) return o.DeepCopy(i.ActorLocationProxy), !0;
             i = t.Entity.GetComponent(0);
@@ -109,7 +96,6 @@ class LevelFlowCameraLookAtPosition extends LevelFlowActionBase_1.LevelFlowActio
         }
         else
         {
-
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e);
             if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 57, "[CameraLookAt]覆盖实体不存在", ["pbDataId", e]), !1;
             i = t.Transform;

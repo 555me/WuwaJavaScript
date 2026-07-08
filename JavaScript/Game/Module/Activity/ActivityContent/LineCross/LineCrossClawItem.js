@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LineCrossClawItem = void 0;
@@ -10,20 +9,16 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class LineCrossClawItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UISprite], [5, UE.UISprite]]
     }
     Refresh(s, e)
     {
-
         let i = "";
         r = "";
         switch (e)
         {
-
             case 0:
                 this.Eid();
                 i = "T_CrosslineCraw1";
@@ -52,7 +47,6 @@ class LineCrossClawItem extends UiPanelBase_1.UiPanelBase
     }
     Eid()
     {
-
         this.GetTexture(0).SetColor(UE.Color.FromHex("764372"));
         this.GetTexture(1).SetColor(UE.Color.FromHex("444dba"));
         this.GetTexture(2).SetColor(UE.Color.FromHex("c594ff"));
@@ -64,7 +58,6 @@ class LineCrossClawItem extends UiPanelBase_1.UiPanelBase
     }
     Iid()
     {
-
         this.GetTexture(0).SetColor(UE.Color.FromHex("764372"));
         this.GetTexture(1).SetColor(UE.Color.FromHex("6dac75"));
         this.GetTexture(2).SetColor(UE.Color.FromHex("b2ffbf"));
@@ -76,7 +69,6 @@ class LineCrossClawItem extends UiPanelBase_1.UiPanelBase
     }
     Rxt()
     {
-
         this.GetTexture(0).SetColor(UE.Color.FromHex("4e4e4e"));
         this.GetTexture(1).SetColor(UE.Color.FromHex("5d6161"));
         this.GetTexture(2).SetColor(UE.Color.FromHex("c65959"));

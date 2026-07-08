@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionLevelSequenceTransition = exports.unionToUnionLevelSequenceTransition = exports.UnionLevelSequenceTransition = void 0;
@@ -11,10 +10,8 @@ var UnionLevelSequenceTransition;
 
 function unionToUnionLevelSequenceTransition(n, e)
 {
-
     switch (UnionLevelSequenceTransition[n])
     {
-
         case "NONE":
             return;
         case "CameraTransition":
@@ -28,10 +25,8 @@ function unionToUnionLevelSequenceTransition(n, e)
 
 function unionListToUnionLevelSequenceTransition(n, e, i)
 {
-
     switch (UnionLevelSequenceTransition[n])
     {
-
         case "NONE":
             return;
         case "CameraTransition":
@@ -43,7 +38,6 @@ function unionListToUnionLevelSequenceTransition(n, e, i)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.CameraTransition = 1] = "CameraTransition";
     n[n.MaskTransition = 2] = "MaskTransition"

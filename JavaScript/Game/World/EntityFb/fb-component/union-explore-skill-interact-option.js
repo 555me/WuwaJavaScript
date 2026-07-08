@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionExploreSkillInteractOption = exports.unionToUnionExploreSkillInteractOption = exports.UnionExploreSkillInteractOption = void 0;
@@ -16,10 +15,8 @@ var UnionExploreSkillInteractOption;
 
 function unionToUnionExploreSkillInteractOption(l, e)
 {
-
     switch (UnionExploreSkillInteractOption[l])
     {
-
         case "NONE":
             return;
         case "ExploreSkillCustom":
@@ -43,10 +40,8 @@ function unionToUnionExploreSkillInteractOption(l, e)
 
 function unionListToUnionExploreSkillInteractOption(l, e, o)
 {
-
     switch (UnionExploreSkillInteractOption[l])
     {
-
         case "NONE":
             return;
         case "ExploreSkillCustom":
@@ -68,7 +63,6 @@ function unionListToUnionExploreSkillInteractOption(l, e, o)
     }
 }! function (l)
 {
-
     l[l.NONE = 0] = "NONE";
     l[l.ExploreSkillCustom = 1] = "ExploreSkillCustom";
     l[l.ExploreSkillLonelyDollPollutant = 2] = "ExploreSkillLonelyDollPollutant";

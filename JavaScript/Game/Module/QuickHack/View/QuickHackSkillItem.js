@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuickHackSkillItem = void 0;
@@ -19,64 +18,53 @@ QuickHackController_1 = require("../QuickHackController");
 QuickHackDefine_1 = require("../QuickHackDefine");
 class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$pt = void 0;
         this.i6i = void 0;
         this.vq = !0;
         this.q$C = ResourceSystem_1.ResourceSystem.InvalidId;
         this.G$C = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.Lr0 = "";
+        this.vL0 = "";
         this.t$C = e =>
         {
-
             this.$8d(e.IsSuccess)
         };
         this.oFe = e =>
         {
-
             this.eht(1 === e);
             1 === e && this.i6i && QuickHackController_1.QuickHackController.SelectSkill(this.i6i)
         };
         this.vjm = () =>
         {
-
-            StringUtils_1.StringUtils.IsBlank(this.Lr0) || AudioSystem_1.AudioSystem.PostEvent(this.Lr0)
+            StringUtils_1.StringUtils.IsBlank(this.vL0) || AudioSystem_1.AudioSystem.PostEvent(this.vL0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UIText], [5, UE.UIText], [6, UE.UISprite], [7, UE.UIText], [8, UE.UIExtendToggleSpriteTransition], [9, UE.UITexture], [10, UE.UIItem], [11, UE.UIItem]]
     }
     OnStart()
     {
-
         var e = this.GetExtendToggle(0);
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         e.bLockStateOnSelect = !0, e.OnStateChange.Add(this.oFe), e.OnPointDownCallBack.Bind(this.vjm)
     }
     InitSelectSkillAudioPath(e)
     {
-
-        this.Lr0 = e
+        this.vL0 = e
     }
     PlayUseSkillSequence()
     {
-
         this.$pt && (this.$pt.StopPrevSequence(!1, !0); this.$pt.PlaySequencePurely("PitchOn"))
     }
     PlayDisableSequence()
     {
-
         this.$pt && (this.$pt.StopPrevSequence(!1, !0); this.$pt.PlaySequencePurely("Refused"))
     }
     Refresh(e, i, t)
     {
-
         t = t < QuickHackDefine_1.quickHackSkillItemOffsets.length ? QuickHackDefine_1.quickHackSkillItemOffsets[t] : 0;
         this.GetExtendToggle(0).RootUIComp.SetAnchorOffsetX(t);
         this.i6i?.UnRegisterOnCheckSkillCanUse(this.t$C);
@@ -90,7 +78,6 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         var e = this.GetExtendToggle(0);
         e.OnStateChange.Remove(this.oFe), e.OnPointDownCallBack.Unbind();
         this.O$C();
@@ -99,12 +86,10 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
     }
     $8d(c)
     {
-
         var o = this.GetText(7);
         n = c ? QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_STATE_TEXT : QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_STATE_TEXT;
         if (LguiUtil_1.LguiUtil.SetLocalTextNew(o, n); this.vq !== c)
         {
-
             this.vq = c;
             let e = !1;
             i = void 0;
@@ -117,13 +102,11 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
             this.O$C();
             this.q$C = ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), UE.LGUISpriteData_BaseObject; e =>
             {
-
                 var i;
                 this.q$C = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (i = this.GetUiExtendToggleSpriteTransition(8))?.IsValid() && i.SetStateSprite(0, e)
             }, 100; this.MemoryTag);
             this.G$C = ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), UE.LGUISpriteData_BaseObject; e =>
             {
-
                 var i;
                 this.G$C = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (i = this.GetUiExtendToggleSpriteTransition(8))?.IsValid() && (i.SetStateSprite(1, e); i.SetStateSprite(2, e); i.SetStateSprite(3, e); i.SetStateSprite(4, e); i.SetStateSprite(5, e))
             }, 100; this.MemoryTag);
@@ -143,26 +126,22 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
     }
     OnSelected()
     {
-
         var e = this.GetExtendToggle(0);
         e.SetToggleState(1), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e.RootUIComp, !0);
         this.eht(!0)
     }
     OnDeselected()
     {
-
         this.GetExtendToggle(0).SetToggleState(0);
         this.eht(!1)
     }
     O$C()
     {
-
         this.q$C !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.q$C); this.q$C = ResourceSystem_1.ResourceSystem.InvalidId);
         this.G$C !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.G$C); this.G$C = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     eht(e)
     {
-
         var i = this.GetItem(11);
         t = ModelManager_1.ModelManager.QuickHackModel.CurrentSkillList?.length ?? 0;
         i.SetUIActive(1 < t && e)

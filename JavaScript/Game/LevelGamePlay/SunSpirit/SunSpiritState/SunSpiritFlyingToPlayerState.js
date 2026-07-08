@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SunSpiritFlyingToPlayerState = void 0;
@@ -16,10 +15,8 @@ SunSpiritFlyingEffectState_1 = require("./SunSpiritFlyingEffectState");
 SunSpiritOccupiedByPlayerState_1 = require("./SunSpiritOccupiedByPlayerState");
 class SunSpiritFlyingToPlayerState extends SunSpiritFlyingEffectState_1.SunSpiritFlyingEffectState
 {
-
     constructor(t, i, r, e, a, n)
     {
-
         super(2, t, i, r);
         this.GearConfigId = e;
         this.GearSocketIndex = a;
@@ -34,7 +31,6 @@ this.SunSpiritData.ConfigId]), !1));
     }
     qYf()
     {
-
         if (!this.dqf || !this.mqf) return !1;
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (!t) return !1;
@@ -47,19 +43,15 @@ this.SunSpiritData.ConfigId]), !1));
     }
     geg()
     {
-
         var t = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
         if (t)
         {
-
             var i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
             if (i)
             {
-
                 var r = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem;
                 if (r)
                 {
-
                     r = r.QueryUsablePositionForBoid(i.ActorLocationProxy.ToUeVectorOld(), t.AroundPlayerPosQueryRadius, t.AroundPlayerPosQueryBoidRadius, t.AroundPlayerPosQueryMaxTryCount);
                     if (!r.IsZero()) return this.dqf && this.mqf || (this.dqf = Vector_1.Vector.Create(); this.mqf = Quat_1.Quat.Create());
                     this.dqf.DeepCopy(r), void this.mqf.FromUeQuat(i.ActorQuatProxy)
@@ -77,24 +69,21 @@ this.SunSpiritData.ConfigId]);
     }
     OnSunSpiritFlyToTargetEnd(t = !1; i = !1)
     {
-
         super.OnSunSpiritFlyToTargetEnd(t, i);
         this.SunSpiritData.StopAllAndSetNextSunSpiritState(new SunSpiritOccupiedByPlayerState_1.SunSpiritOccupiedByPlayerState(this.SunSpiritData))
     }
     OnEnter()
     {
-
         super.OnEnter();
         var t = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
         if (!t) return !1;
         if (this.feg = t.FlyFromGearToPlayerMaxOffsetForReQueryTargetLoc * t.FlyFromGearToPlayerMaxOffsetForReQueryTargetLoc, !this.SunSpiritData.Transform || this.SunSpiritData.Transform.GetLocation().IsZero())
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 找不到已有位置，重设飞行起点", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]);
             var t = Vector_1.Vector.Create();
             i = Quat_1.Quat.Create();
-            if (!(ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(345))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId";
+            if (!(ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(351))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]), !1;
             this.SunSpiritData.SetLocationAndRotation(t, i)
         }

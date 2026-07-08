@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.battleQteChangeRole = void 0;
@@ -11,17 +10,14 @@ CooperationController_1 = require("../../Battle/Cooperation/CooperationControlle
 
 function battleQteChangeRole(r)
 {
-
     var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
-    if (!e?.EntityHandle?.Entity?.GetComponent(220)?.HasTag(-1697149502))
+    if (!e?.EntityHandle?.Entity?.GetComponent(222)?.HasTag(-1697149502))
     {
-
         var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
         n = a.length;
         t = a.indexOf(e);
         for (let o = 1; o < n; o++)
         {
-
             let e = t + o;
             e >= n && (e -= n);
             var i = a[e];

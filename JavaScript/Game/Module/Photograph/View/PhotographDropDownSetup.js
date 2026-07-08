@@ -28,7 +28,7 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase
         {
             return new LguiUtil_1.TableTextArgNew(e.TextId)
         };
-        this.aHp = () =>
+        this.sYp = () =>
         {
             this.MarkPhotoSetupRedDotAsRead(() =>
             {
@@ -50,7 +50,7 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase
     {
         this.hbi = new CommonDropDown_1.CommonDropDown(this.GetItem(1); e => new OneTextDropDownItem_1.OneTextDropDownItem(e); e => new OneTextTitleItem_1.OneTextTitleItem(e)), await this.hbi.Init();
         this.hbi.SetOnSelectCall(this.ELt);
-        this.hbi.SetOnOpenCall(this.aHp)
+        this.hbi.SetOnOpenCall(this.sYp)
     }
     OnStart()
     {

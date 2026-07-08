@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SECONDS_PER_MIN = exports.TICK_TIME = void 0;

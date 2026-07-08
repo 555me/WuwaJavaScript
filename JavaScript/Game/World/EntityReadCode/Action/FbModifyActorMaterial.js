@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbModifyActorMaterial = void 0;
@@ -10,10 +9,8 @@ UnionModifyActorMaterialTypeHelper_1 = require("./UnionModifyActorMaterialTypeHe
 FbActorRef_1 = require("../Actor/FbActorRef");
 class FbModifyActorMaterial
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.PLh = !1;
         this.ULh = void 0;
@@ -22,15 +19,12 @@ class FbModifyActorMaterial
     }
     static Create(t)
     {
-
         if (t) return new FbModifyActorMaterial(t)
     }
     get ActorRefs()
     {
-
         if (!this.PLh)
         {
-
             this.PLh = !0;
             this.ULh = new Array;
             var r = this.FbDataInternal.actorRefsLength();
@@ -38,7 +32,6 @@ class FbModifyActorMaterial
                 for (let t = 0; t < r;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.actorRefs(t, new fb_actor_1.ActorRef);
                     this.ULh.push(FbActorRef_1.FbActorRef.Create(e))
                 }
@@ -47,7 +40,6 @@ class FbModifyActorMaterial
     }
     get Config()
     {
-
         var t, r;
         return !this.bSh && (this.bSh = !0; t = this.FbDataInternal.configType(); r = UnionModifyActorMaterialTypeHelper_1.UnionModifyActorMaterialTypeHelper.GetUnionModifyActorMaterialTypeObject(t)) && (this.TAe = UnionModifyActorMaterialTypeHelper_1.UnionModifyActorMaterialTypeHelper.ReadUnionModifyActorMaterialType(t; this.FbDataInternal.config(r)));
         this.TAe

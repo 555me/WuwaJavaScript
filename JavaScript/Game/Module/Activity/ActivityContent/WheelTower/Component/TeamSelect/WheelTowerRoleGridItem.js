@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerRoleGridItem = void 0;
@@ -12,28 +11,22 @@ TowerData_1 = require("../../../../../TowerDetailUi/TowerData");
 WheelTowerDefine_1 = require("../../WheelTowerDefine");
 class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dFe = 0;
         this.Erf = void 0
     }
     OnStart()
     {
-
         this.BindOnCanExecuteChange(() => !1)
     }
     OnRefresh(o, e, r)
     {
-
         var t = o.RoleId;
         if (0 === t)
         {
-
             const h = {
-
                 Type: 6,
                 IsClickable: !1
             };
@@ -41,7 +34,6 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
         }
         else
         {
-
             this.dFe = t;
             var a = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(t);
             i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t);
@@ -54,7 +46,6 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
             let e = 0;
             e = d ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(t)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : i.GetLevelData().GetLevel();
             const h = {
-
                 Type: 2,
                 Data: i,
                 ItemConfigId: a,
@@ -64,7 +55,6 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
                 ElementId: i.GetRoleConfig().ElementId,
                 ShowCostData:
                 {
-
                     Cost: l,
                     Color: 0 < l ? TowerData_1.highColor : TowerData_1.redColor
                 },
@@ -83,12 +73,10 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
     }
     SetToggleClickCallback(e)
     {
-
         this.Erf = e
     }
     OnExtendToggleClicked()
     {
-
         this.Erf?.(this.dFe)
     }
 }

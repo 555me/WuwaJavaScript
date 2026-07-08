@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpponentHandCardItem = void 0;
@@ -13,10 +12,8 @@ UiSequencePlayer_1 = require("../../../../Ui/Base/UiSequencePlayer");
 PhantomArenaCardTweenLogic_1 = require("../Card/PhantomArenaCardTweenLogic");
 class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TweenLogic = void 0;
         this.CardSequence = void 0;
@@ -24,12 +21,10 @@ class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem]]
     }
     OnStart()
     {
-
         this.CardSequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.TweenLogic = new PhantomArenaCardTweenLogic_1.PhantomArenaCardTweenLogic;
         this.TweenLogic.Init(this.GetItem(0));
@@ -37,30 +32,24 @@ class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.TweenLogic.Destroy();
         this.CardSequence.Clear()
     }
     SetAreaItem(e)
     {
-
         this.AreaItem = e
     }
     async PlayStartTimeLocationTween(e, t)
     {
-
         await TimerSystem_1.GameplayTimerSystem.Wait(t);
         const i = new CustomPromise_1.CustomPromise;
         t = {
-
             StartCallback: () =>
             {
-
                 this.GetItem(0).SetAlpha(1)
             },
             CompleteCallback: () =>
             {
-
                 i.SetResult()
             },
             LocationCurveX: this.AreaItem.DrawCardCurveX,
@@ -71,14 +60,11 @@ class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
     }
     async PlayEndTimeLocationTween(e, t)
     {
-
         await TimerSystem_1.GameplayTimerSystem.Wait(t);
         const i = new CustomPromise_1.CustomPromise;
         t = {
-
             CompleteCallback: () =>
             {
-
                 this.GetItem(0).SetAlpha(0);
                 i.SetResult()
             },
@@ -90,18 +76,14 @@ class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
     }
     async PlayAddCardTween(e)
     {
-
         const t = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.GetItem(0).SetAlpha(1)
             },
             CompleteCallback: () =>
             {
-
                 t.SetResult()
             },
             LocationCurveX: this.AreaItem.DrawCardCurveX,
@@ -112,18 +94,14 @@ class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
     }
     async PlayBackToLibraryTween(e)
     {
-
         const t = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.CardSequence.PlaySequencePurely("MoveOut")
             },
             CompleteCallback: () =>
             {
-
                 t.SetResult()
             },
             LocationCurveX: this.AreaItem.DiscardCardCurveX,
@@ -133,21 +111,16 @@ class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
     }
     async PlayBackToRecycleTween(e)
     {
-
         const t = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.CardSequence.PlaySequencePurely("MoveOut")
             },
             CompleteCallback: () =>
             {
-
                 this.DissolveByLibrary().finally(() =>
                 {
-
                     t.SetResult()
                 })
             },
@@ -158,26 +131,22 @@ class OpponentHandCardItem extends UiPanelBase_1.UiPanelBase
     }
     PlaySequence(e; t = !1)
     {
-
         this.CardSequence.StopPrevSequence(!1, !0);
         this.CardSequence.PlaySequencePurely(e, !1, t)
     }
     async DissolveByLibrary()
     {
-
         var e = new CustomPromise_1.CustomPromise;
         await this.CardSequence.PlaySequenceAsync("Dissolve", e)
     }
     async PlayRemoveSequence()
     {
-
         this.GetItem(0).SetAlpha(0);
         var e = new CustomPromise_1.CustomPromise;
         await this.CardSequence.PlaySequenceAsync("MoveOut", e), await this.DestroyAsync()
     }
     async PlayMoveInSequence()
     {
-
         var e = new CustomPromise_1.CustomPromise;
         await this.CardSequence.PlaySequenceAsync("MoveIn", e)
     }

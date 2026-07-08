@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TimePointRewardItem = void 0;
@@ -14,10 +13,8 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class TimePointRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.gOe = void 0;
@@ -25,25 +22,21 @@ class TimePointRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnClickToGet = void 0;
         this.UFe = () =>
         {
-
             1 === this.Pe?.RewardState && this.OnClickToGet?.(this.Pe.Id)
         };
         this.hJs = () =>
         {
-
             1 === this.Pe?.RewardState ? this.OnClickToGet?.(this.Pe.Id) : this.qsi && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.UFe]]
     }
     OnStart()
     {
-
         this.gOe = new SmallItemGrid_1.SmallItemGrid;
         this.gOe.Initialize(this.GetItem(1).GetOwner());
         this.gOe.BindOnCanExecuteChange(() => !1);
@@ -51,22 +44,18 @@ this.UFe]]
     }
     Refresh(i, t, e)
     {
-
         this.Pe = i;
         var r = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(this.Pe.Id);
         if (r)
         {
-
             var s = [];
             for (const n of r.Rewards)
             {
-
                 var h = [
                 {
-
                     IncId: 0,
                     ItemId: n.Item1
-}, n.Item2];
+                }, n.Item2];
                 s.push(h)
             }
             this.qsi = s[0];
@@ -74,7 +63,6 @@ this.UFe]]
             a = this.GetText(4);
             switch (i.RewardState)
             {
-
                 case 0:
                     o.SetUIActive(!1);
                     a.ShowTextNew("TimePointRewardActivity_RewardDesc01");
@@ -97,9 +85,7 @@ this.UFe]]
     }
     cNe()
     {
-
         var i = {
-
             Data: this.Pe,
             Type: 4,
             ItemConfigId: this.qsi[0].ItemId,
@@ -112,26 +98,22 @@ this.UFe]]
     }
     uJs(i)
     {
-
         i = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(i * TimeUtil_1.TimeUtil.Millisecond);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "TimePointRewardActivity_TimeDesc01", i.Month, i.Day)
     }
     _Js(i)
     {
-
         const t = this.GetSprite(5);
         t.SetUIActive(!1);
         i = "SP_TimePointReward_Index0" + i;
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
         this.SetSpriteByPath(i, t, !1, void 0, () =>
         {
-
             t.SetUIActive(!0)
         })
     }
     lJs(i)
     {
-
         this.GetText(4).SetChangeColor(i; this.GetText(4).changeColor)
     }
 }

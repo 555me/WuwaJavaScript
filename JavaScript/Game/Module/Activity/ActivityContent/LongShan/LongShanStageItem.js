@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LongShanStageItem = void 0;
@@ -12,17 +11,14 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class LongShanStageItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t)
     {
-
         super();
         this.xOe = 0;
         this.CNe = void 0;
         this.OnClickStageDetail = void 0;
         this.qNn = () =>
         {
-
             this.OnClickStageDetail?.(this.xOe)
         };
         this.CNe = e;
@@ -30,19 +26,16 @@ class LongShanStageItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.qNn]]
     }
     OnStart()
     {
-
         this.RefreshState()
     }
     RefreshState()
     {
-
         var e = LongShanStageById_1.configLongShanStageById.GetConfig(this.xOe);
         t = this.CNe.GetStageInfoById(this.xOe);
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Title), void 0 === t);
@@ -52,12 +45,10 @@ this.qNn]]
     }
     SetButtonInteractive(e)
     {
-
         this.GetButton(0)?.SetSelfInteractive(e)
     }
     GetLongShanButton()
     {
-
         return this.GetButton(0).RootUIComp
     }
 }

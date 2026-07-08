@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCenterTextShowAnim = exports.unionToUnionCenterTextShowAnim = exports.UnionCenterTextShowAnim = void 0;
@@ -12,10 +11,8 @@ var UnionCenterTextShowAnim;
 
 function unionToUnionCenterTextShowAnim(e, t)
 {
-
     switch (UnionCenterTextShowAnim[e])
     {
-
         case "NONE":
             return;
         case "ICenterTextFadeOut":
@@ -31,10 +28,8 @@ function unionToUnionCenterTextShowAnim(e, t)
 
 function unionListToUnionCenterTextShowAnim(e, t, n)
 {
-
     switch (UnionCenterTextShowAnim[e])
     {
-
         case "NONE":
             return;
         case "ICenterTextFadeOut":
@@ -48,7 +43,6 @@ function unionListToUnionCenterTextShowAnim(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ICenterTextFadeOut = 1] = "ICenterTextFadeOut";
     e[e.ICenterTextShowAll = 2] = "ICenterTextShowAll";

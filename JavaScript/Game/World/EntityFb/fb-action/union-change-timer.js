@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionChangeTimer = exports.unionToUnionChangeTimer = exports.UnionChangeTimer = void 0;
@@ -12,10 +11,8 @@ var UnionChangeTimer;
 
 function unionToUnionChangeTimer(e, n)
 {
-
     switch (UnionChangeTimer[e])
     {
-
         case "NONE":
             return;
         case "AddTime":
@@ -31,10 +28,8 @@ function unionToUnionChangeTimer(e, n)
 
 function unionListToUnionChangeTimer(e, n, i)
 {
-
     switch (UnionChangeTimer[e])
     {
-
         case "NONE":
             return;
         case "AddTime":
@@ -48,7 +43,6 @@ function unionListToUnionChangeTimer(e, n, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AddTime = 1] = "AddTime";
     e[e.ReduceTime = 2] = "ReduceTime";

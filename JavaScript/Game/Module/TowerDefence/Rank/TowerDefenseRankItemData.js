@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseRankItemData = exports.TowerDefenseRankRoleData = void 0;
@@ -16,10 +15,8 @@ OTHER_RANKBG = "T_TipItemBgMask";
 MAX_COUNT = 3;
 class TowerDefenseRankRoleData
 {
-
     constructor()
     {
-
         this.IsEmpty = !0;
         this.RoleSkinId = 0;
         this.RoleLevel = 0;
@@ -31,10 +28,8 @@ class TowerDefenseRankRoleData
 exports.TowerDefenseRankRoleData = TowerDefenseRankRoleData;
 class TowerDefenseRankItemData
 {
-
     constructor(t, e, s)
     {
-
         this.IsSelfInData = !1;
         this.ServerData = void 0;
         this.IsOnline = !1;
@@ -53,24 +48,19 @@ class TowerDefenseRankItemData
     }
     get IsEmpty()
     {
-
         return 0 === this.ServerData.fnc.length
     }
     get PassScore()
     {
-
         return this.IsDifficult ? this.ServerData.Qxs : this.ServerData.SMs
     }
     ysc()
     {
-
         if (this.IsOnline)
         {
-
             for (let t = 0; e = this.ServerData.fnc.length; t < e; t++)
                 for (const r of this.ServerData.fnc[t].Y7n)
                 {
-
                     var s = new TowerDefenseRankRoleData;
                     s.RoleSkinId = r.eI_;
                     s.RoleLevel = r.Ebs;
@@ -82,17 +72,14 @@ class TowerDefenseRankItemData
                 }
             for (let t = this.RoleDataList.length; t < MAX_COUNT; t++)
             {
-
                 var e = new TowerDefenseRankRoleData;
                 this.RoleDataList.push(e)
             }
         }
         else if (0 < this.ServerData.fnc.length)
         {
-
             for (const a of this.ServerData.fnc[0].Y7n)
             {
-
                 var t = new TowerDefenseRankRoleData;
                 t.RoleSkinId = a.eI_;
                 t.RoleLevel = a.Ebs;
@@ -103,7 +90,6 @@ class TowerDefenseRankItemData
             }
             for (let t = this.RoleDataList.length; t < MAX_COUNT; t++)
             {
-
                 var i = new TowerDefenseRankRoleData;
                 this.RoleDataList.push(i)
             }
@@ -111,12 +97,10 @@ class TowerDefenseRankItemData
     }
     Ssc()
     {
-
         for (const t of this.ServerData.fnc) this.vsc.set(t.W5n, t.H8n)
     }
     Msc()
     {
-
         var t = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         for (const e of this.ServerData.fnc)
             if (e.W5n === t) return !0;
@@ -124,15 +108,12 @@ class TowerDefenseRankItemData
     }
     GetPlayerNameList()
     {
-
         var t = [];
         for (const s of this.ServerData.fnc)
         {
-
             var e = this.vsc.get(s.W5n);
             t.push(
             {
-
                 PlayerId: s.W5n,
                 PlayerName: e
             })
@@ -141,38 +122,31 @@ class TowerDefenseRankItemData
     }
     RefreshPlayerName(t)
     {
-
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         this.vsc.has(e) && (t = t ? "" : ModelManager_1.ModelManager.PlayerInfoModel.GetAccountName(); this.vsc.set(e, t))
     }
     get TopThreeNumColor()
     {
-
         return this.IsFirst ? FIRSTPLAYER_COLOR : this.IsSecond ? SECONDPLAYER_COLOR : this.IsThird ? THIRDPLAYER_COLOR : "FFFFFFFF"
     }
     get RankBg()
     {
-
         return this.IsFirst ? FIRST_RANKBG : this.IsSecond ? SECOND_RANKBG : this.IsThird ? THIRD_RANKBG : OTHER_RANKBG
     }
     get IsFirst()
     {
-
         return 1 === this.Rank && this.IsInRank
     }
     get IsSecond()
     {
-
         return 2 === this.Rank && this.IsInRank
     }
     get IsThird()
     {
-
         return 3 === this.Rank && this.IsInRank
     }
     get IsTopThree()
     {
-
         return this.IsFirst || this.IsSecond || this.IsThird
     }
 }

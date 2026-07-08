@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleBuyRoleView = void 0;
@@ -21,10 +20,8 @@ RogueBattleBuyRolePreviewPanel_1 = require("../Component/RogueBattleBuyRolePrevi
 RogueBattleShopButton_1 = require("../Component/RogueBattleShopButton");
 class RogueBattleBuyRoleView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Svu = -1;
         this.Mvu = !1;
@@ -37,30 +34,25 @@ class RogueBattleBuyRoleView extends UiViewBase_1.UiViewBase
         this.c01 = void 0;
         this.JGn = () =>
         {
-
             ControllerHolder_1.ControllerHolder.MapRogueController.OpenMapHelpView()
         };
         this.d01 = () =>
         {
-
             var t = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this._Xe);
             t && t.Select(Protocol_1.Aki.Protocol.pd1.Proto_GiveUp)
         };
         this.vlo = () =>
         {
-
             var t;
             e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this._Xe);
             e && ((t = e.Data.GEc.QEc).fm1 > ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.mm1) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RogueBattle_RefreshItemNotEnough") : t.So1 >= t.yo1 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RogueBattle_RefreshCountMax") : e.Select(Protocol_1.Aki.Protocol.pd1.Proto_Refresh))
         };
         this.bvu = () =>
         {
-
             this.Mvu && this.Rvu()
         };
         this.UIi = (t, e) =>
         {
-
             var i;
             s = this.Svu;
             0 <= this.Svu && (i = this.Lvu(this.Svu); this.c01.IsGridDisplaying(i)) && this.c01.UnsafeGetGridProxy(i)?.Deselect(this.Svu);
@@ -73,7 +65,6 @@ class RogueBattleBuyRoleView extends UiViewBase_1.UiViewBase
         this.vIl = t => this.Svu === t;
         this.Bqe = () =>
         {
-
             var t = new RogueBattleBuyRoleItem_1.RogueBattleBuyRoleGroupItem;
             return t.OnSelectCallback = this.UIi;
             t.IsSelectOn = this.vIl, t
@@ -81,19 +72,16 @@ class RogueBattleBuyRoleView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UILoopScrollViewComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIButtonComponent]];
         this.BtnBindInfo = [[9;
 this.bvu]]
     }
     Lvu(t)
     {
-
         return Math.floor(t / 2)
     }
     Rvu()
     {
-
         var t;
         0 <= this.Svu && (t = this.Lvu(this.Svu); this.c01.IsGridDisplaying(t)) && this.c01.UnsafeGetGridProxy(t)?.Deselect(this.Svu);
         this.Svu = -1;
@@ -101,16 +89,13 @@ this.bvu]]
     }
     async OnBeforeStartAsync()
     {
-
         this._Xe = this.OpenParam;
         var t = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this._Xe);
         t = (t && (t.UpdateViewFunc = () =>
         {
-
             this.RefreshRoleList()
         }; t.CloseViewFunc = () =>
         {
-
             this.CloseMe()
         }), []);
         this.Evu = new MapRogueTitleItem_1.MapRogueTitleItem, t.push(this.Evu.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
@@ -125,7 +110,6 @@ this.bvu]]
         this.lqe.SetHelpBtnActive(!0);
         this.UiViewSequence.AddSequenceFinishEvent("SwClose", () =>
         {
-
             this.GetItem(7).SetUIActive(!1)
         });
         this.ZGe.SetFunction(this.vlo);
@@ -133,7 +117,6 @@ this.bvu]]
     }
     s7u()
     {
-
         this.Mvu = !1;
         this.lqe.SetCloseBtnActive(!0);
         this.lqe.SetHelpBtnActive(!0);
@@ -142,19 +125,15 @@ this.bvu]]
     }
     z3e(t)
     {
-
         this.Mvu === t || (this.Mvu = t; this.lqe.SetCloseBtnActive(!t); this.lqe.SetHelpBtnActive(!t); this.RefreshBtnRefresh(); this.UiViewSequence?.StopSequenceByKey("SwClose", !1, !0); this.GetItem(7).SetUIActive(!0), t) || (this.Ivu.RefreshFetter(); this.UiViewSequence?.PlaySequence("SwClose"))
     }
     async RefreshRoleList()
     {
-
         var t = new UiAsyncTask_1.UiAsyncTask("RogueBattleBuyRoleView.RefreshRoleList", async () =>
         {
-
             var t = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this._Xe);
             if (t)
             {
-
                 var e = t.Data.GEc.QEc.fIc;
                 t = (this.RefreshBtnRefresh(); this.GetLoopScrollViewComponent(2));
                 i = this.GetItem(3).GetWidth();
@@ -164,7 +143,6 @@ this.bvu]]
                 h = [];
                 for (let t = 0; t < o; t += 2)
                 {
-
                     var r = new RogueBattleBuyRoleItem_1.RoleBuyInfoGroupData;
                     t < e.length && (r.Data1 = e[t]), t + 1 < e.length && (r.Data2 = e[t + 1]), h.push(r)
                 }
@@ -176,14 +154,12 @@ this.bvu]]
     }
     RefreshBtnRefresh()
     {
-
         var t;
         e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this._Xe);
         e && (t = 0 < (e = e.Data.GEc.QEc).yo1 && !this.Mvu; this.ZGe.SetActive(t), t) && (void 0 !== e.fm1 && (t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.mm1); this.ZGe.SetCostText(e.fm1.toString(), t < e.fm1)); this.ZGe.SetText("RogueBattle_BuyRole_RefreshCost", e.So1, e.yo1), void 0 !== e.mm1) && this.ZGe.SetCostItem(e.mm1)
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         var e;
         if (0 !== t.length) return "FirstRole" === (e = t[0]) ? this.c01?.UnsafeGetGridProxy(0)?.GetGuideUiItemAndUiItemForShowEx(t) : "FirstFetter" === e ? this.Ivu?.GetGuideUiItemAndUiItemForShowEx(t) : void 0
     }

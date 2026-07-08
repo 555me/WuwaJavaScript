@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionRecoveryChoosePanel = void 0;
@@ -19,10 +18,8 @@ ItemTipsComponent_1 = require("../../../Common/ItemTips/ItemTipsComponent");
 ItemTipsUtilTool_1 = require("../../../Common/ItemTips/ItemTipsUtilTool");
 class VisionRecoveryChoosePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.UiViewSequence = void 0;
         this.Fvt = void 0;
@@ -34,42 +31,35 @@ class VisionRecoveryChoosePanel extends UiPanelBase_1.UiPanelBase
         this.d3a = void 0;
         this.OnClickMask = () =>
         {
-
             this.GetItem(3).SetUIActive(!1);
             this.GetButton(2).RootUIComp.SetUIActive(!1)
         };
         this.OnClickCloseBtn = () =>
         {
-
             this.Hvt ? this.Hvt() : this.SetActive(!1)
         };
         this.OnClickSelectAllToggle = e =>
         {
-
             this.d3a && this.d3a(e)
         };
         this.Wvt = (e, t) =>
         {
-
             e = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(e, t);
             this.ShowTipsComponent(e)
         };
         this.Qvt = e =>
         {
-
             this.Fvt.UpdateByDataList(e);
             this.Vvt.SetActive(!1);
             this.jvt && this.jvt(e)
         };
         this.Aqu = () =>
         {
-
             UiManager_1.UiManager.OpenView("PhantomManageView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIExtendToggle], [9, UE.UIButtonComponent]];
         this.BtnBindInfo = [[2;
 this.OnClickMask], [6;
@@ -79,18 +69,15 @@ this.Aqu]]
     }
     OnBeforeCreateImplement()
     {
-
         this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this);
         this.AddUiBehavior(this.UiViewSequence)
     }
     async OnBeforeStartAsync()
     {
-
         this.Vvt = new ItemTipsComponent_1.ItemTipsComponentContentComponent, await this.Vvt.CreateByActorAsync(this.GetItem(3).GetOwner())
     }
     OnStart()
     {
-
         this.SetButtonUiActive(9, !0);
         this.Fvt = new CommonItemSelectView_1.CommonItemSelectView(this.GetItem(0));
         this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(5); this.Qvt);
@@ -98,24 +85,20 @@ this.Aqu]]
     }
     OnAfterShow()
     {
-
         this.OnAddEventListener()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectItemAdd; this.Wvt)
     }
     RefreshUi(e)
     {
-
         this.Fvt.UpdateSelectableComponent(e.SelectableComponentType, e.ItemDataBaseList, e.SelectedDataList, e.SelectableComponentData, e.ExpData);
         this.Mpt.SetSortToggleState(e.InitSortToggleState);
         this.UpdateFilterComponent(e.UseWayId, e.ItemDataBaseList), e.SelectedDataList.length <= 0 && this.GetExtendToggle(7).SetToggleStateForce(0)
     }
     UpdateFilterComponent(e, t)
     {
-
         let i = !1;
         s = !1;
         var n;
@@ -125,55 +108,45 @@ this.Aqu]]
     }
     SetAllSelectToggleVisible(e)
     {
-
         this.GetExtendToggle(7).RootUIComp.SetUIActive(e)
     }
     UpdatePartByIndex(e)
     {
-
         this.Fvt.RefreshPartByIndex(e)
     }
     BindClickCloseCallBack(e)
     {
-
         this.Hvt = e
     }
     BindClickSelectAllToggleCallback(e)
     {
-
         this.d3a = e
     }
     BindFilterSortRefresh(e)
     {
-
         this.jvt = e
     }
     ShowTipsComponent(e)
     {
-
         this.Vvt.Refresh(e);
         this.GetItem(3).SetUIActive(!0);
         this.GetButton(2).RootUIComp.SetUIActive(!0)
     }
     OnBeforeHide()
     {
-
         this.OnRemoveEventListener()
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectItemAdd; this.Wvt)
     }
     OnBeforeDestroy()
     {
-
         this.Fvt.Destroy();
         this.Vvt.Destroy()
     }
     GetFilterToggleItem()
     {
-
         return this.vpt?.GetFilterToggleItem()
     }
 }

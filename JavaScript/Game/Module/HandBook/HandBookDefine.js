@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponHandBookDynamicLayoutItemData = exports.WeaponHandBookDynamicData = exports.MonsterHandBookDynamicData = exports.HandBookNounDynamicData = exports.HandBookChipDynamicData = exports.noSelectColor = exports.selectColor = exports.HandBookQuestViewOpenParam = exports.HandBookPlotDynamicData = exports.HandBookQuestDynamicData = exports.HandBookQuestNode = exports.HandBookPhotoData = exports.HandBookCommonItemData = exports.HandBookDropItemData = exports.HandBookContentItemData = exports.HandBookEntry = void 0;
 const UE = require("ue");
 class HandBookEntry
 {
-
     constructor(t, o, s, a)
     {
-
         this.Id = t;
         this.CreateTime = o;
         this.Num = s;
@@ -21,10 +18,8 @@ class HandBookEntry
 exports.HandBookEntry = HandBookEntry;
 class HandBookContentItemData
 {
-
     constructor(t, o)
     {
-
         this.Title = t;
         this.Desc = o
     }
@@ -32,10 +27,8 @@ class HandBookContentItemData
 exports.HandBookContentItemData = HandBookContentItemData;
 class HandBookDropItemData
 {
-
     constructor(t, o, s)
     {
-
         this.Title = t;
         this.Place = o;
         this.ItemData = s
@@ -44,10 +37,8 @@ class HandBookDropItemData
 exports.HandBookDropItemData = HandBookDropItemData;
 class HandBookCommonItemData
 {
-
     constructor()
     {
-
         this.Icon = "";
         this.QualityId = 0;
         this.Title = "";
@@ -59,10 +50,8 @@ class HandBookCommonItemData
 exports.HandBookCommonItemData = HandBookCommonItemData;
 class HandBookPhotoData
 {
-
     constructor()
     {
-
         this.TextureList = void 0;
         this.TypeText = void 0;
         this.NameText = void 0;
@@ -76,10 +65,8 @@ class HandBookPhotoData
 exports.HandBookPhotoData = HandBookPhotoData;
 class HandBookQuestNode
 {
-
     constructor(t = ""; o = void 0; s = 0; a = 0)
     {
-
         this.TidText = t;
         this.FlowListName = o;
         this.FlowId = s;
@@ -89,20 +76,16 @@ class HandBookQuestNode
 exports.HandBookQuestNode = HandBookQuestNode;
 class HandBookQuestDynamicData
 {
-
     constructor()
     {
-
         this.TidText = ""
     }
 }
 exports.HandBookQuestDynamicData = HandBookQuestDynamicData;
 class HandBookPlotDynamicData
 {
-
     constructor()
     {
-
         this.PlotAudio = void 0;
         this.TalkOwnerName = void 0;
         this.TalkText = void 0;
@@ -120,10 +103,8 @@ class HandBookPlotDynamicData
 exports.HandBookPlotDynamicData = HandBookPlotDynamicData;
 class HandBookQuestViewOpenParam
 {
-
     constructor()
     {
-
         this.ConfigIdList = void 0;
         this.Index = 0
     }
@@ -133,10 +114,8 @@ exports.selectColor = UE.Color.FromHex("ECE5D8FF");
 exports.noSelectColor = UE.Color.FromHex("ADADADFF");
 class HandBookChipDynamicData
 {
-
     constructor()
     {
-
         this.HandBookChipConfigId = 0;
         this.HandBookCommonItemData = void 0;
         this.IsShowContent = !1
@@ -145,10 +124,8 @@ class HandBookChipDynamicData
 exports.HandBookChipDynamicData = HandBookChipDynamicData;
 class HandBookNounDynamicData
 {
-
     constructor()
     {
-
         this.HandBookNounConfigId = 0;
         this.HandBookCommonItemData = void 0;
         this.IsShowContent = !1
@@ -157,10 +134,8 @@ class HandBookNounDynamicData
 exports.HandBookNounDynamicData = HandBookNounDynamicData;
 class MonsterHandBookDynamicData
 {
-
     constructor()
     {
-
         this.TitleId = void 0;
         this.MonsterList = void 0
     }
@@ -168,10 +143,8 @@ class MonsterHandBookDynamicData
 exports.MonsterHandBookDynamicData = MonsterHandBookDynamicData;
 class WeaponHandBookDynamicData
 {
-
     constructor()
     {
-
         this.TitleId = void 0;
         this.ItemData = void 0
     }
@@ -179,10 +152,8 @@ class WeaponHandBookDynamicData
 exports.WeaponHandBookDynamicData = WeaponHandBookDynamicData;
 class WeaponHandBookDynamicLayoutItemData
 {
-
     constructor()
     {
-
         this.IsSkin = !1;
         this.ItemId = void 0
     }

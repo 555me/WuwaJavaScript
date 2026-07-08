@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPlayerAttribute = exports.unionToUnionPlayerAttribute = exports.UnionPlayerAttribute = void 0;
@@ -10,10 +9,8 @@ var UnionPlayerAttribute;
 
 function unionToUnionPlayerAttribute(t, e)
 {
-
     switch (UnionPlayerAttribute[t])
     {
-
         case "NONE":
             return;
         case "HealthAttribute":
@@ -25,10 +22,8 @@ function unionToUnionPlayerAttribute(t, e)
 
 function unionListToUnionPlayerAttribute(t, e, r)
 {
-
     switch (UnionPlayerAttribute[t])
     {
-
         case "NONE":
             return;
         case "HealthAttribute":
@@ -38,7 +33,6 @@ function unionListToUnionPlayerAttribute(t, e, r)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.HealthAttribute = 1] = "HealthAttribute"
 }(UnionPlayerAttribute = exports.UnionPlayerAttribute || (exports.UnionPlayerAttribute = {}));

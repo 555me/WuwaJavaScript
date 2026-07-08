@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MarkItemUtil = void 0;
@@ -37,6 +36,8 @@ PlayerMarkItem_1 = require("./MarkItem/PlayerMarkItem");
 PunishReportMarkItem_1 = require("./MarkItem/PunishReportMarkItem");
 SceneGameplayMarkItem_1 = require("./MarkItem/SceneGameplayMarkItem");
 ServerMarkItem_1 = require("./MarkItem/ServerMarkItem");
+SheriffAnomalyMarkItem_1 = require("./MarkItem/SheriffAnomalyMarkItem");
+SheriffQuestMarkItem_1 = require("./MarkItem/SheriffQuestMarkItem");
 SoundBoxMarkItem_1 = require("./MarkItem/SoundBoxMarkItem");
 TaskMarkItem_1 = require("./MarkItem/TaskMarkItem");
 TeleportMarkItem_1 = require("./MarkItem/TeleportMarkItem");
@@ -46,19 +47,16 @@ TreasureBoxDetectorMarkItem_1 = require("./MarkItem/TreasureBoxDetectorMarkItem"
 TreasureBoxMarkItem_1 = require("./MarkItem/TreasureBoxMarkItem");
 VillageInfrMarkItem_1 = require("./MarkItem/VillageInfrMarkItem");
 VillageInfrTreeMarkItem_1 = require("./MarkItem/VillageInfrTreeMarkItem");
+DollGrabMachineMarkItem_1 = require("./MarkItem/DollGrabMachineMarkItem");
 class MarkItemUtil
 {
-
     static Create(r, a, t, k)
     {
-
         if (r)
         {
-
             let e = void 0;
             switch (r.CreateType)
             {
-
                 case 0:
                     e = MarkItemUtil.CreateConfigMark(r.MarkId, r.MarkConfig, a, t, k);
                     break;
@@ -74,14 +72,11 @@ class MarkItemUtil
     }
     static CreateConfigMark(r, a, t, k, M)
     {
-
         if (a)
         {
-
             let e = void 0;
             switch (a.ObjectType)
             {
-
                 case 1:
                     e = new AreaMarkItem_1.AreaMarkItem(r, a, M, t, k);
                     break;
@@ -149,6 +144,15 @@ class MarkItemUtil
                 case 48:
                     e = new VillageInfrTreeMarkItem_1.VillageInfrTreeMarkItem(r, a, M, t, k);
                     break;
+                case 49:
+                    e = new SheriffAnomalyMarkItem_1.SheriffAnomalyMarkItem(r, a, M, t, k);
+                    break;
+                case 50:
+                    e = new SheriffQuestMarkItem_1.SheriffQuestMarkItem(r, a, M, t, k);
+                    break;
+                case 51:
+                    e = new DollGrabMachineMarkItem_1.DollGrabMachineMarkItem(r, a, M, t, k);
+                    break;
                 default:
                     e = new ConfigMarkItem_1.ConfigMarkItem(r, a, M, t, k)
             }
@@ -157,14 +161,11 @@ class MarkItemUtil
     }
     static CreateDynamicMark(r, a, t, k)
     {
-
         if (r)
         {
-
             let e = void 0;
             switch (r.MarkType)
             {
-
                 case 9:
                     e = new CustomMarkItem_1.CustomMarkItem(r, k, a, t);
                     break;
@@ -215,24 +216,20 @@ class MarkItemUtil
     }
     static CreateEntityMark(e, r, a, t, k, M)
     {
-
         r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r);
         if (r) return e = new EntityMarkItem_1.EntityMarkItem(e, r, a, t, k, M);
         this.bDl(e, r.GravityFlip), e
     }
     static CreateDynamicEntityMark(e, r, a, t, k, M)
     {
-
         r = ConfigManager_1.ConfigManager.MapConfig.GetDynamicConfigMark(r);
         if (r) return a = new DynamicEntityMarkItem_1.DynamicEntityMarkItem(e, r, a, t, k, M), (k = ModelManager_1.ModelManager.MapModel.GetMark(r.ObjectType, e)) && (a.OverrideMapId = k.MapId);
         this.kQu(a, k?.MapGravity ?? 0, t), a
     }
     static IsTrackPointedMarkInCurrentDungeon(e; r = !1)
     {
-
         switch (e.TrackSource)
         {
-
             case 1:
                 return this.Lhf(e, r);
             case 2:
@@ -243,11 +240,9 @@ class MarkItemUtil
     }
     static Lhf(e; r = !1)
     {
-
         var a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
         if (e.Id <= 0)
         {
-
             const t = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id);
             return t && t.MapId ? 12 === t.MarkType || a === t.MapId : r
         }
@@ -256,27 +251,22 @@ class MarkItemUtil
     }
     static Phf(e)
     {
-
         var r;
         a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id;
         return !a || !e.TrackInstanceId || !(!(r = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id)) || !r.InstanceDungeonId || 12 !== r.MarkType) || a === e.TrackInstanceId
     }
     static IsHideTrackInView(e)
     {
-
         return 12 !== e.MarkType && (void 0 !== e.TrackHudEnable ? !e.TrackHudEnable : 1 === e.TrackSource)
     }
     static CanShowTrackMark(e)
     {
-
         return void 0 !== e && MarkItemUtil.IsTrackPointedMarkInCurrentDungeon(e, !0) && !MarkItemUtil.IsHideTrackInView(e)
     }
     static bDl(e, r)
     {
-
         e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleMark(
         {
-
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: r,
@@ -285,10 +275,8 @@ class MarkItemUtil
     }
     static Sn_(e)
     {
-
         e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleConfigMark(
         {
-
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: e.MarkConfig.GravityFlip,
@@ -299,10 +287,8 @@ class MarkItemUtil
     }
     static hf1(e, r)
     {
-
         e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleServerMark(
         {
-
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: r,
@@ -312,10 +298,8 @@ class MarkItemUtil
     }
     static kQu(e, r, a)
     {
-
         e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleDynamicConfigMark(
         {
-
             MarkId: e.MarkId,
             MarkType: e.MarkType,
             Gravity: r,

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSetTeleControlConfig = exports.unionToUnionSetTeleControlConfig = exports.UnionSetTeleControlConfig = void 0;
@@ -11,10 +10,8 @@ var UnionSetTeleControlConfig;
 
 function unionToUnionSetTeleControlConfig(e, n)
 {
-
     switch (UnionSetTeleControlConfig[e])
     {
-
         case "NONE":
             return;
         case "OpenGravity":
@@ -28,10 +25,8 @@ function unionToUnionSetTeleControlConfig(e, n)
 
 function unionListToUnionSetTeleControlConfig(e, n, t)
 {
-
     switch (UnionSetTeleControlConfig[e])
     {
-
         case "NONE":
             return;
         case "OpenGravity":
@@ -43,7 +38,6 @@ function unionListToUnionSetTeleControlConfig(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.OpenGravity = 1] = "OpenGravity";
     e[e.SetResetPosition = 2] = "SetResetPosition"

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapExploreToolUsingInfo = void 0;
 class MapExploreToolUsingInfo
 {
-
     constructor()
     {
-
         this.CharId = 0;
         this.SkillId = 0;
         this.PhantomSkillId = 0;

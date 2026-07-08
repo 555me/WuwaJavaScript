@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -19,10 +18,8 @@ TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 NAVIGATION_COMPLETE_DISTANCE = 10;
 class TsTaskRandomNavMeshPathMove extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MoveState = 0;
         this.BlackboardLocation = "";
@@ -47,7 +44,6 @@ class TsTaskRandomNavMeshPathMove extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.SelectedTargetLocation = void 0;
         this.FoundPath = !1;
@@ -64,30 +60,25 @@ class TsTaskRandomNavMeshPathMove extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsMoveState = this.MoveState; this.TsBlackboardLocation = this.BlackboardLocation; this.TsSampling = this.Sampling; this.TsRandomRange = this.RandomRange; this.TsEndDistance = this.EndDistance; this.TsTurnSpeed = this.TurnSpeed; this.TsOpenDebugNode = this.OpenDebugNode)
     }
     ReceiveExecuteAI(t, i)
     {
-
         this.InitTsVariables();
         var s = t.AiController;
         if (s)
         {
-
             var e = s.CharActorComp;
             r = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s.CharAiDesignComp.Entity.Id; this.TsBlackboardLocation);
             if (r)
             {
-
                 this.SelectedTargetLocation = WorldGlobal_1.WorldGlobal.ToUeVector(r);
                 this.FindRandomPath(t, e.ActorLocation; this.SelectedTargetLocation);
                 this.FoundPath = 0 < this.NavigationPath.length;
                 this.CurrentNavigationIndex = 1;
-                var o = s.CharAiDesignComp?.Entity.GetComponent(188);
+                var o = s.CharAiDesignComp?.Entity.GetComponent(190);
                 if (o?.Valid) switch (this.TsMoveState)
                 {
-
                     case 1:
                         o.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
                         break;
@@ -110,7 +101,6 @@ t.GetClass().GetName()]);
     }
     FindRandomPath(e, r, t)
     {
-
         this.NavigationPath || (this.NavigationPath = new Array);
         var i = Vector_1.Vector.Create(r);
         o = Vector_1.Vector.Create(t);
@@ -119,12 +109,10 @@ t.GetClass().GetName()]);
         if (i < this.TsRandomRange || this.TsSampling < 1) this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r, t; this.NavigationPath);
         else
         {
-
             let s = r;
             var a = i / (this.TsSampling + 1);
             for (let i = 0; i < this.TsSampling; i++)
             {
-
                 let t = Vector_1.Vector.Create();
                 h.Multiply((i + 1) * a, t), t.Addition(Vector_1.Vector.Create(r), t);
                 t = this.CalculateRandomPosition(t);
@@ -138,7 +126,6 @@ t.GetClass().GetName()]);
     }
     CalculateRandomPosition(t)
     {
-
         var i = MathUtils_1.MathUtils.GetRandomFloatNumber(0, MathUtils_1.PI_DEG_DOUBLE);
         s = Vector_1.Vector.Create(Vector_1.Vector.ForwardVector);
         i = (s.RotateAngleAxis(i, Vector_1.Vector.UpVectorProxy, s), MathUtils_1.MathUtils.GetRandomFloatNumber(0; this.TsRandomRange));
@@ -146,13 +133,11 @@ t.GetClass().GetName()]);
     }
     ReceiveTickAI(t, i, s)
     {
-
         var e, r;
         this.FoundPath && t instanceof TsAiController_1.default ? (t = t.AiController.CharActorComp; e = this.NavigationPath[this.CurrentNavigationIndex]; this.TsOpenDebugNode && this.IsEditor && UE.KismetSystemLibrary.D_DrawDebugSphere(this, e.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearRed), (e = Vector_1.Vector.Create(e)).Subtraction(t.ActorLocationProxy, e); e.Z = 0; r = e.Size(); this.CurrentNavigationIndex === this.NavigationPath.length - 1 && r < this.TsEndDistance ? this.Finish(!0) : (r < NAVIGATION_COMPLETE_DISTANCE && this.CurrentNavigationIndex++, e.DivisionEqual(r); t.SetInputDirect(e, !0), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t, e; this.TsTurnSpeed))) : this.Finish(!1)
     }
     OnClear()
     {
-
         this.AIOwner instanceof TsAiController_1.default && AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TuningStandGridItem = void 0;
@@ -14,10 +13,8 @@ TuningStandGridNumItem_1 = require("./TuningStandGridNumItem");
 TuningStandGridStartItem_1 = require("./TuningStandGridStartItem");
 class TuningStandGridItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.Grid = void 0;
@@ -25,17 +22,14 @@ class TuningStandGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t, i, e)
     {
-
         (this.Data = t).GridType !== IAction_1.ETuningStandGridType.Empty && this.Grid && (this.Grid.SetUiActive(!1); this.eRu(); this.PlayShowAnim())
     }
     async CreateGrid()
     {
-
         var t = this.Data;
         let i = "";
         switch (t.GridMainType)
         {
-
             case 3:
                 i = "UiItem_DigitalMazeLatticeEnd";
                 this.Grid = new TuningStandGridEndItem_1.TuningStandGridEndItem(t);
@@ -56,37 +50,30 @@ class TuningStandGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     RefreshGrid()
     {
-
         this.Data.GridType !== IAction_1.ETuningStandGridType.Empty && this.Grid.OnRefreshGrid()
     }
     GetGrid()
     {
-
         return this.Grid
     }
     eRu()
     {
-
         this.Data.GridType !== IAction_1.ETuningStandGridType.Empty && this.Grid.ResetGrid(this.Data)
     }
     PlayShowAnim()
     {
-
         if (this.Data.GridType !== IAction_1.ETuningStandGridType.Empty)
         {
-
             this.TimeHandle && (TimerSystem_1.TimerSystem.Has(this.TimeHandle) && TimerSystem_1.TimerSystem.Remove(this.TimeHandle); this.TimeHandle = void 0);
             const e = this.Data.GetCenterDistance();
             if (0 === e) this.Grid.SetUiActive(!0);
             this.Grid.PlayInAnim(0);
             else
             {
-
                 let i = 0;
                 for (let t = 1; t <= e; t++) i += TuningStandDefine_1.ANIM_IN_TIME / t;
                 this.TimeHandle = TimerSystem_1.TimerSystem.Delay(() =>
                 {
-
                     this.Grid.SetUiActive(!0);
                     this.Grid.PlayInAnim(e)
                 }, i / 2)
@@ -95,12 +82,10 @@ class TuningStandGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnLinkMiss(t)
     {
-
         this.Data.GridType !== IAction_1.ETuningStandGridType.Empty && this.Grid.OnLinkMiss(t)
     }
     StartRevolving()
     {
-
         this.Data.GridType !== IAction_1.ETuningStandGridType.Empty && this.Grid.StartRevolving()
     }
 }

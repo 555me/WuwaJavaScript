@@ -2,7 +2,6 @@
 var ProjectorComponent_1;
 __decorate = this && this.__decorate || function (t, e, o, r)
 {
-
     var i;
     s = arguments.length;
     n = s < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, o) : r;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, o, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ProjectorComponent = void 0;
@@ -32,10 +30,8 @@ EventSystem_1 = require("../../Common/Event/EventSystem");
 PROJECTED_OBJECT_KEY = "ProjectedObject";
 let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIe = void 0;
         this.Hte = void 0;
@@ -51,24 +47,19 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
         this.kUC = !1;
         this.Rnn = () =>
         {
-
             if (this.BUC && !this.BUC.IsFulfilled())
             {
-
                 const o = this.Hte?.GetActorInSceneInteraction(PROJECTED_OBJECT_KEY);
                 if (o?.IsValid())
                 {
-
                     const r = this.K0h;
                     if (r)
                     {
-
                         this.UUC = o;
                         var t = Transform_1.Transform.Create(o.D_GetTransform());
                         const i = ActorSystem_1.ActorSystem.Get(UE.StaticMeshActor.StaticClass(), t.ToUeTransform());
                         i?.IsValid() ? (i.SetActorHiddenInGame(!0); this.xUC = i, ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.StaticMesh; t =>
                         {
-
                             var e;
                             this.Valid && this.xUC === i && (i.IsValid() && o.IsValid() ? t?.IsValid() ? (e = i.StaticMeshComponent) ? (e.SetMobility(2); e.SetStaticMesh(t); e.SetVisibility(!0); e.SetCastShadow(!1); e.MobileCastShadow = !1, i.K2_AttachToActor(o, void 0, 2, 2, 2, !1); i.SetActorHiddenInGame(!1); this.kUC = !0; this.qUC(!0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent投影网格组件缺失"); this.OUC("[ProjectorComponent] MissingMeshComp"); this.qUC(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent投影网格加载失败", ["meshPath", r]); this.OUC("[ProjectorComponent] LoadMeshFail"); this.qUC(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent投影Actor失效"); this.OUC("[ProjectorComponent] InvalidActor"); this.qUC(!1)))
                         })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent投影Actor创建失败", ["meshPath", r]); this.qUC(!1))
@@ -83,62 +74,50 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
     }
     static get Dependencies()
     {
-
-        return [217, 0]
+        return [219, 0]
     }
     get ProjectorConfig()
     {
-
         return this.Lo
     }
     get Pattern()
     {
-
         return this.wUC
     }
     get MeshPath()
     {
-
         return this.K0h
     }
     get BackgroundDecalPath()
     {
-
         return this.PUC
     }
     get BackgroundEntityId()
     {
-
         return this.AUC
     }
     get TargetRotators()
     {
-
         return this.DUC
     }
     get AttachActor()
     {
-
         return this.UUC
     }
     get ProjectedActor()
     {
-
         return this.xUC
     }
     get IsMeshReady()
     {
-
         return this.kUC
     }
     WaitForMeshReady()
     {
-
         return this.kUC ? Promise.resolve(!0) : (this.BUC || (this.BUC = new CustomPromise_1.CustomPromise); this.BUC.Promise)
     }
     OnInitData(t)
     {
-
         var t = t.GetParam(ProjectorComponent_1)?.[0];
         return this.Lo = t;
         this.EIe = this.Entity.GetComponent(0);
@@ -148,22 +127,19 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
+        return this.Hte = this.Entity.GetComponent(219);
         this.BUC || (this.BUC = new CustomPromise_1.CustomPromise);
         this.Lo && this.wUC ? this.Hte ? this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent缺少SceneItemActorComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]); this.qUC(!1)) : this.qUC(!1), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn);
         this.OUC("[ProjectorComponent] End");
         this.qUC(!1), !0
     }
     OnClear()
     {
-
         return this.OUC("[ProjectorComponent] Clear");
         this.qUC(!1);
         this.BUC = void 0;
@@ -179,11 +155,9 @@ this.EIe?.GetPbDataId()]); this.qUC(!1)) : this.qUC(!1), !0
     }
     GUC(t)
     {
-
         if (this.DUC.length = 0, t && 0 !== t.length)
             for (const o of t)
             {
-
                 var e = Rotator_1.Rotator.Create(o.Y ?? 0, o.Z ?? 0, o.X ?? 0);
                 e.Normalize(e);
                 this.DUC.push(e)
@@ -191,17 +165,15 @@ this.EIe?.GetPbDataId()]); this.qUC(!1)) : this.qUC(!1), !0
     }
     OUC(t)
     {
-
         this.xUC?.IsValid() && ActorSystem_1.ActorSystem.Put(t; this.xUC);
         this.xUC = void 0;
         this.kUC = !1
     }
     qUC(t)
     {
-
         this.BUC && !this.BUC.IsFulfilled() && this.BUC.SetResult(t)
     }
 };
-ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(360)], ProjectorComponent);
+ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(366)], ProjectorComponent);
 exports.ProjectorComponent = ProjectorComponent;
 //# sourceMappingURL=ProjectorComponent.js.map

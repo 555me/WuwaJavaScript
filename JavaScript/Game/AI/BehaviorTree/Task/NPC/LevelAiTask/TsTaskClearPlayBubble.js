@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../../../Core/Common/Log");
@@ -11,15 +10,12 @@ TsAiController_1 = require("../../../../Controller/TsAiController");
 TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 class TsTaskClearPlayBubble extends TsTaskAbortImmediatelyBase_1.default
 {
-
     Constructor()
     {
-
         super.Constructor()
     }
     ReceiveExecuteAI(e, o)
     {
-
         var r, l;
         e instanceof TsAiController_1.default ? (r = e.AiController.CharActorComp) ? (r = r.CreatureData.GetPbDataId(), (l = new DynamicFlowController_1.DynamicFlowActorInfo).PbDataId = r, ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(l)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
 e.GetClass().GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";

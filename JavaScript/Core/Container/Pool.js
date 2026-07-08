@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Pool = void 0;
 const Log_1 = require("../Common/Log");
 class Pool
 {
-
     constructor(t, s; e = void 0)
     {
-
         this.f7 = t;
         this.a7 = s;
         this.h7 = e;
@@ -21,15 +18,12 @@ class Pool
     }
     get Size()
     {
-
         return this.M7 + this.p7.length
     }
     Create()
     {
-
         if (this.a7)
         {
-
             var t = this.a7();
             if (t) return this.M7 += 1;
             this.v7.add(t), t;
@@ -39,7 +33,6 @@ class Pool
     }
     Get()
     {
-
         var t;
         if (!(this.p7.length <= 0)) return t = this.p7.pop();
         this.M7 += 1;
@@ -47,11 +40,9 @@ class Pool
     }
     Put(t)
     {
-
         if (t)
             if (this.v7.delete(t))
             {
-
                 if (--this.M7; this.Size < this.f7) return this.p7.push(t), !0;
                 this.h7?.(t)
             }
@@ -61,7 +52,6 @@ class Pool
     }
     Clear()
     {
-
         for (const t of this.p7) this.h7?.(t);
         this.p7.length = 0;
         this.M7 = 0;

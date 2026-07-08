@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandBookQuestChildItem = void 0;
@@ -17,16 +16,13 @@ HandBookController_1 = require("./HandBookController");
 HandBookDefine_1 = require("./HandBookDefine");
 class HandBookQuestChildItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.kZt = void 0;
         this.Lei = 0;
         this.mei = () =>
         {
-
             var e = this.kZt?.Config;
             e.QuestId ? this.HBn(e.Type) : this.Oxn(e.Type)
         };
@@ -34,14 +30,12 @@ class HandBookQuestChildItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UISprite], [7, UE.UITexture], [3, UE.UIExtendToggle]];
         this.BtnBindInfo = [[3;
 this.mei]]
     }
     Refresh(e, t, i)
     {
-
         this.SetUiActive(!1);
         this.kZt = e;
         this.Lei = i;
@@ -51,7 +45,6 @@ this.mei]]
         o = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         this.SetTextureByPath(1 === o ? i.MaleTexture : i.FemaleTexture; this.GetTexture(0), void 0, () =>
         {
-
             this.SetUiActive(!0)
         });
         this.GetText(1).ShowTextNew(i.Name);
@@ -61,44 +54,36 @@ this.mei]]
     }
     GetData()
     {
-
         return this.kZt
     }
     SetNewState(e)
     {
-
         this.GetItem(2).SetUIActive(e)
     }
     SetToggleState(e)
     {
-
         this.GetExtendToggle(3).SetToggleStateForce(e, !1, !0);
         1 === e && this.dei()
     }
     dei()
     {
-
         var e, t;
         this.kZt.IsNew && (t = (e = this.kZt.Config).Type; t = ConfigManager_1.ConfigManager.HandBookConfig?.GetPlotTypeConfig(t)?.Type, HandBookController_1.HandBookController.SendIllustratedReadRequest(t, e.Id))
     }
     OnBeforeDestroy()
     {
-
         this.kZt = void 0
     }
     GetTog()
     {
-
         return this.GetExtendToggle(3)
     }
     GetIsUnlock()
     {
-
         return !!this.kZt && !this.kZt.IsLock
     }
     Oxn(e)
     {
-
         this.dei();
         var t = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetPlotHandBookConfigByType(e));
         i = (t.sort(this.aei), ConfigManager_1.ConfigManager.HandBookConfig.GetPlotTypeConfig(e));
@@ -111,7 +96,6 @@ this.mei]]
         g = [];
         for (let e = 0; e < r; e++)
         {
-
             var _;
             l = t[e];
             u = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(7, l.Id);
@@ -129,7 +113,6 @@ this.mei]]
     }
     HBn(e)
     {
-
         this.dei();
         var t = this.kZt?.Config.QuestId;
         i = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetPlotHandBookConfigByType(e));
@@ -139,7 +122,6 @@ this.mei]]
         a = new HandBookDefine_1.HandBookQuestViewOpenParam;
         for (let e = 0; e < o; e++)
         {
-
             var s = i[e];
             ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(r.Type, s.Id) && (n.push(s.Id); t === s.QuestId) && (a.Index = n.indexOf(s.Id))
         }

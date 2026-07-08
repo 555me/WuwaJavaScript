@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BaseConfigController = void 0;
@@ -25,10 +24,8 @@ BUILD_INFO_PATCH_OVERRIDE = "/Aki/ConfigDB/Misc/BuildInfo.txt";
 CONFIG_VERSION_PATCH_OVERRIDE = "/Aki/ConfigDB/Misc/ConfigVersion.txt";
 class BaseConfigController
 {
-
     static async RequestBaseData(e)
     {
-
         var r = BaseConfigController.GetPublicValue("InternalPrefix").split(";
             ");
             t = new Array; i = cpp_1.KuroApplication.IsBuildShipping();
@@ -40,17 +37,14 @@ class BaseConfigController
             let n = 0;
             const s = (0, puerts_1.$ref)(void 0); e = await BaseConfigController.DoRequest(t; e => BaseConfigController.TMi(e), e, r ? (e, r) =>
             {
-
                 return UE.KuroLauncherLibrary.Decrypt(r.Result, s) ? "number" == typeof (r = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(s))).ModifyTime && ((void 0 === o || r.ModifyTime > n) && (o = r; n = r.ModifyTime), r.ModifyTime < a) && LauncherLog_1.LauncherLog.Error("远程入口配置过期", ["http", e], ["local", a], ["remote", r.ModifyTime]) : LauncherLog_1.LauncherLog.Error("解析启动配置内容失败，异常流程", ["http", e]), void 0 !== o
             } : void 0);
             if (r)
             {
-
                 if (n > a && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.EntryModifyTime, n), !o) return LauncherLog_1.LauncherLog.Error("获取CDN数据失败，异常流程"), !1
             }
             else
             {
-
                 if (!e) return LauncherLog_1.LauncherLog.Error("获取CDN数据失败，异常流程"), !1;
                 if (!UE.KuroLauncherLibrary.Decrypt(e.Result, s)) return LauncherLog_1.LauncherLog.Error("解析启动配置内容失败，异常流程"), !1;
                 o = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(s))
@@ -60,7 +54,6 @@ class BaseConfigController
         }
         static Kka()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo().GrayBox;
             if (e)
                 if (e.Items?.length)
@@ -69,50 +62,41 @@ class BaseConfigController
                             if (BaseConfigModel_1.BaseConfigModel.GrayBoxConfigMap.has(t.Name)) LauncherLog_1.LauncherLog.Error("存在相同的Name", ["Name", t.Name], ["Content", JSON.stringify(t)]);
                             else
                             {
-
                                 if (void 0 !== t.Divisor)
                                 {
-
                                     if (t.Divisor <= 1)
                                     {
-
                                         LauncherLog_1.LauncherLog.Error("Divisor必须大于1", ["Name", t.Name], ["Divisor", t.Divisor]);
                                         continue
                                     }
                                     if (void 0 === t.Left)
                                     {
-
                                         LauncherLog_1.LauncherLog.Error("Left参数无效", ["Name", t.Name], ["Left", t.Left]);
                                         continue
                                     }
                                     if (void 0 === t.Right)
                                     {
-
                                         LauncherLog_1.LauncherLog.Error("Right参数无效", ["Name", t.Name], ["Right", t.Right]);
                                         continue
                                     }
                                     if (t.Left >= t.Right)
                                     {
-
                                         LauncherLog_1.LauncherLog.Error("Left必须小于Right的值", ["Name", t.Name], ["Left", t.Left], ["Right", t.Right]);
                                         continue
                                     }
                                     if (t.Right > t.Divisor)
                                     {
-
                                         LauncherLog_1.LauncherLog.Error("Right必须小于等于Divisor的值", ["Name", t.Name], ["Right", t.Right], ["Divisor", t.Divisor]);
                                         continue
                                     }
                                 }
                                 var r = {
-
                                     Divisor: t.Divisor,
                                     Left: t.Left,
                                     Right: t.Right
                                 };
                                 if (t.Ids?.length)
                                 {
-
                                     r.PlayerIds = new Set;
                                     for (const i of t.Ids) r.PlayerIds.add(i)
                                 }
@@ -124,52 +108,41 @@ class BaseConfigController
         }
         static async DoRequest(o, a, t; n = void 0)
         {
-
             let s = void 0;
             if (0 !== o.length)
             {
-
                 let e = void 0;
                 e = Platform_1.Platform.IsPs5Platform() ? async (e, r) => t ? (await t.ShowDialog(!1, "HotFixTipsTitle", "GetRemoteConfigFailed", void 0, void 0, "HotFixRetry"), r()) :
                 {
-
                     Success: !(s = void 0)
                 }: async (e, r) =>
                 {
-
                     return t ? await t.ShowDialog(!0, "HotFixTipsTitle", "GetRemoteConfigFailed", "HotFixQuit", "HotFixRetry", void 0) ? r() : (AppUtil_1.AppUtil.QuitGame("BaseConfig"), await t.WaitFrame(),
                     {
-
                         Success: !0
                     }) :
                     {
-
                         Success: !(s = void 0)
                     }
                 };
                 return await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () =>
                 {
-
                     let e = !1;
                     for (const i of o)
                     {
-
                         var r = a(i);
                         t = await (0, UrlPrefixHttpRequest_1.httpRequest)(r);
                         if (200 !== t.Code) LauncherLog_1.LauncherLog.Warn("从CDN获取配置失败", ["reason", t.Result], ["errorCode", t.Code], ["http", r]);
                         else
                         {
-
                             if (!n) return s = t,
                             {
-
                                 Success: !0
                             };
                             e = n(r, t)
                         }
                     }
                     return {
-
                         Success: e
                     }
                 }, e), s
@@ -178,20 +151,16 @@ class BaseConfigController
         }
         static CheckGrayBoxHit(e, r)
         {
-
             if (e?.length)
                 if (r)
                 {
-
                     var t = BaseConfigModel_1.BaseConfigModel.BoxResultMap.get(e);
                     if (t) return 1 === t;
                     t = BaseConfigModel_1.BaseConfigModel.GrayBoxConfigMap.get(e);
                     if (t)
                     {
-
                         if (t.Divisor)
                         {
-
                             var i = r % t.Divisor;
                             if (i >= t.Left && i < t.Right) return BaseConfigModel_1.BaseConfigModel.BoxResultMap.set(e, 1), !0
                         }
@@ -206,20 +175,16 @@ class BaseConfigController
         }
         static CheckGrayBoxHitByDeviceId(e, r)
         {
-
             if (e?.length)
                 if (r?.length)
                 {
-
                     var t = BaseConfigModel_1.BaseConfigModel.BoxResultMap.get(e);
                     if (t) return 1 === t;
                     t = BaseConfigModel_1.BaseConfigModel.GrayBoxConfigMap.get(e);
                     if (t)
                     {
-
                         if (t.Divisor)
                         {
-
                             var i = UE.KuroStaticLibrary.HashStringWithSHA1(r);
                             if (!i) return LauncherLog_1.LauncherLog.Error("灰度检查: deviceId的SHA1值不合法", ["Name", e], ["DeviceId", r], ["SHA1", i ?? ""]), !1;
                             i = BigInt("0x" + i.substring(0, 8));
@@ -237,112 +202,93 @@ class BaseConfigController
         }
         static GetCdnReturnConfigInfo()
         {
-
             return BaseConfigModel_1.BaseConfigModel.EntryJson
         }
         static GetCdnUrl()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.CdnUrl
         }
         static GetSpeedRatio()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.SpeedRatio
         }
         static GetPriceRatio()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.PriceRatio
         }
         static GetNoticeUrl()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.NoticeUrl
         }
         static GetGARUrl()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.GARUrl
         }
         static GetGmIsOpen()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             return !!e && e.GmOpen
         }
         static GetRptIsOpen()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             return !e || e.RptOpen
         }
         static IsUseThreadCheck()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             return !!e && e.AsyncCheck
         }
         static IsUseNewHttpTimer()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             return !!e && e.NewHttpTimer
         }
         static IsUseNewHttpApi()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             return !!e && e.NewHttpApi
         }
         static GetIosAuditFirstDownloadTip()
         {
-
             var e = cpp_1.KuroApplication.IniPlatformName();
             return ("IOS" === e || "Mac" === e) && !!(e = BaseConfigController.GetCdnReturnConfigInfo()) && e.IosAuditFirstDownloadTip
         }
         static GetIosAuditFirstDownloadTipWithSkip()
         {
-
             var e = cpp_1.KuroApplication.IniPlatformName();
             return ("IOS" === e || "Mac" === e) && (e = (0, puerts_1.$ref)(void 0), UE.KuroVariableFunctionLibrary.GetBoolValue("IosAuditNeedHotPatch", e), !(0, puerts_1.$unref)(e)) && BaseConfigController.GetIosAuditFirstDownloadTip()
         }
         static GetSdkEnvironment()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.SDKEnvironment
         }
         static GetMixUri()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             return e ? e.MixUri : ""
         }
         static GetResUri()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             return e ? e.ResUri : ""
         }
         static GetLoginServers()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.LoginServers
         }
         static GetLoginServerById(r)
         {
-
             var t = this.GetLoginServers();
             if (t)
             {
-
                 var i = t.length;
                 for (let e = 0; e < i; e++)
                     if (r === t[e].id) return t[e]
@@ -350,7 +296,6 @@ class BaseConfigController
         }
         static GetGachaUrl()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.GachaUrl
         }
@@ -358,21 +303,17 @@ class BaseConfigController
         {}
         static GetPrivateServers()
         {
-
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.PrivateServers
         }
         static GetPublicValue(e)
         {
-
             if (!BaseConfigModel_1.BaseConfigModel.PublicConfigLoaded)
             {
-
                 var r = UE.KuroStaticLibrary.LoadFileToStringArray(BaseDefine_1.BaseDefine.GetPublicConfigPath());
                 for (let e = 0; e < r.Num();
                     ++e)
                 {
-
                     var t = r.Get(e).split("=");
                     BaseConfigModel_1.BaseConfigModel.BaseConfig.set(t[0], t[1])
                 }
@@ -383,7 +324,6 @@ class BaseConfigController
         }
         static TMi(e)
         {
-
             var r = BaseConfigController.GetPackageConfigOrDefault("Stream");
             t = cpp_1.KuroApplication.IsWithEditor() ? BaseDefine_1.EDITOR : BaseDefine_1.PACK;
             i = cpp_1.KuroApplication.GetAppReleaseType();
@@ -391,27 +331,21 @@ class BaseConfigController
             a = UE.KuroLauncherLibrary.GetAppInternalUseType();
             n = this.iSr();
             r = (LauncherLog_1.LauncherLog.Info("包构建参数", ["branch", r], ["platform", t], ["edition", i], ["sdk", o], ["internalUseType", a], ["version", n]); BaseConfigController.GetPublicValue("UrlPath"));
-            t = e + `/${
-
-r
-}/index.json`;
+            t = e + `/${r}/index.json`;
             return LauncherLog_1.LauncherLog.Info("创建的cdn1地址", ["newHttp", t]), t
         }
         static iSr()
         {
-
             return UE.KuroLauncherLibrary.GetAppVersion()
         }
         static GetPackageConfigOrDefault(e; r = void 0)
         {
-
             BaseConfigModel_1.BaseConfigModel.ParamsConfigInited || (t = "" + UE.BlueprintPathsLibrary.ProjectConfigDir() + BUILD_INFO_BASE_PACKAGE; BaseConfigModel_1.BaseConfigModel.ParamsConfigInited = BaseConfigController.fJl(t), BaseConfigModel_1.BaseConfigModel.ParamsConfigInited || LauncherLog_1.LauncherLog.Error("找不到ParamsConfig文件!"), BaseConfigController.LoadConfigVersion(), BaseConfigController.LoadPatchBuildInfo(!1));
             var t = BaseConfigModel_1.BaseConfigModel.BuildInfoMap.get(e);
             return t || r
         }
         static GetPackageClientFightConfig()
         {
-
             var e = UE.BlueprintPathsLibrary.ProjectContentDir() + "/Aki/Config/Json/CompareFightData/ClientFightDataInfo.json";
             r = (0, puerts_1.$ref)("");
             r = (UE.KuroStaticLibrary.LoadFileToString(r, e); e = (0, puerts_1.$unref)(r), JSON.parse(e));
@@ -419,18 +353,15 @@ r
         }
         static LoadPatchBuildInfo(e)
         {
-
             var r;
             cpp_1.KuroApplication.IsWithEditor() || (r = "" + UE.BlueprintPathsLibrary.ProjectContentDir() + BUILD_INFO_PATCH_OVERRIDE, BaseConfigController.fJl(r) || (r = "" + UE.BlueprintPathsLibrary.ProjectContentDir() + BUILD_INFO_PATCH_OVERRIDE_OLD, BaseConfigController.fJl(r)); r = BaseConfigController.GetPackageConfigOrDefault("JSDebugId"), LauncherLog_1.LauncherLog.SetJsDebugId(r))
         }
         static fJl(e)
         {
-
             var r = UE.KuroStaticLibrary.LoadFileToStringArray(e);
             for (let e = 0; e < r.Num();
                 ++e)
             {
-
                 var t = r.Get(e);
                 i = t.split("=");
                 i && 2 <= i.length ? BaseConfigModel_1.BaseConfigModel.BuildInfoMap.set(i[0].trim(), i[1].trim()) : LauncherLog_1.LauncherLog.Info("无法解析数据", ["param", t])
@@ -439,18 +370,15 @@ r
         }
         static LoadConfigVersion()
         {
-
             var e = "" + UE.BlueprintPathsLibrary.ProjectContentDir() + CONFIG_VERSION_PATCH_OVERRIDE;
             BaseConfigController.CX_(e)
         }
         static CX_(e)
         {
-
             var r = UE.KuroStaticLibrary.LoadFileToStringArray(e);
             for (let e = 0; e < r.Num();
                 ++e)
             {
-
                 var t = r.Get(e);
                 i = t.split("=");
                 i && 2 <= i.length ? BaseConfigModel_1.BaseConfigModel.ConfigVersionMap.set(i[0].trim(), i[1].trim()) : LauncherLog_1.LauncherLog.Info("无法解析数据", ["param", t])
@@ -459,12 +387,10 @@ r
         }
         static GetConfigVersion(e)
         {
-
             return BaseConfigModel_1.BaseConfigModel.ConfigVersionMap.get(e) ?? ""
         }
         static GetP4Version()
         {
-
             var e = this.GetPackageConfigOrDefault("Changelist");
             r = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchP4Version);
             t = (LauncherEnum_1.IS_DIFF_PATCH ? RemoteConfig_1.RemoteInfo?.NewConfig : RemoteConfig_1.RemoteInfo?.Config)?.ChangeList;
@@ -472,7 +398,6 @@ r
         }
         static GetVersionString()
         {
-
             let e = "CN";
             "CN" !== BaseConfigController.GetPublicValue("SdkArea") && (e = "OS");
             let r = cpp_1.KuroApplication.IniPlatformName();
@@ -485,22 +410,7 @@ r
             a = n || s || a;
             n = UE.KuroLauncherLibrary.GetAppVersion();
             s = this.GetP4Version();
-            return e + `_${
-
-t
-}_${
-
-i
-}_${
-
-n
-}_${
-
-o
-}_${
-
-a
-}_` + s
+            return e + `_${t}_${i}_${n}_${o}_${a}_` + s
         }
     }
     exports.BaseConfigController = BaseConfigController;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TutorialSaveData = exports.TutorialItemData = exports.TutorialUtils = exports.ETutorialType = void 0;
@@ -11,7 +10,6 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 var ETutorialType;
 ! function (t)
 {
-
     t[t.All = 0] = "All";
     t[t.QteReaction = 1] = "QteReaction";
     t[t.Enemy = 2] = "Enemy";
@@ -21,31 +19,20 @@ var ETutorialType;
 }(ETutorialType = exports.ETutorialType || (exports.ETutorialType = {}));
 class TutorialUtils
 {
-
     static AddSearchHighlight(t)
     {
-
-        return `<color=${
-
-CommonParamById_1.configCommonParamById.GetStringConfig("TutorialSearchColor").toLowerCase()
-}>${
-
-t
-}</color>`
+        return `<color=${CommonParamById_1.configCommonParamById.GetStringConfig("TutorialSearchColor").toLowerCase()}>${t}</color>`
     }
     static get MaxLatestTutorial()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("MaxLatestTutorial")
     }
     static GetTutorialTypeIconPath(t)
     {
-
         if (this.wRo.has(t)) return t = TutorialUtils.wRo.get(t), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t)
     }
     static GetTutorialTypeTxt(t)
     {
-
         if (this.BRo.has(t)) return TutorialUtils.BRo.get(t)
     }
 }(exports.TutorialUtils = TutorialUtils).FixedDropDropShowPlanId = 1;
@@ -53,10 +40,8 @@ TutorialUtils.wRo = new Map([[ETutorialType.All, "SP_TutorialIconAll"], [ETutori
 TutorialUtils.BRo = new Map([[ETutorialType.All, "GuideTutorialType_0"], [ETutorialType.QteReaction, "GuideTutorialType_1"], [ETutorialType.Enemy, "GuideTutorialType_2"], [ETutorialType.System, "GuideTutorialType_3"], [ETutorialType.Adventure, "GuideTutorialType_4"], [ETutorialType.BuffOnEnemy, "GuideTutorialType_5"]]);
 class TutorialItemData
 {
-
     constructor()
     {
-
         this.IsTypeTitle = !1;
         this.TextId = void 0;
         this.Text = void 0;
@@ -68,10 +53,8 @@ class TutorialItemData
 exports.TutorialItemData = TutorialItemData;
 class TutorialSaveData
 {
-
     constructor()
     {
-
         this.TimeStamp = 0;
         this.TutorialId = 0;
         this.HasRedDot = !1;
@@ -79,19 +62,16 @@ class TutorialSaveData
     }
     get IsExcludedFromWiki()
     {
-
         var t;
         return void 0 === this.vKl && void 0 !== (t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(this.TutorialId)?.ExcludeFromWiki) && (this.vKl = t);
         this.vKl ?? !1
     }
     get TutorialData()
     {
-
         return ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(this.TutorialId)
     }
     GetTutorialTitle()
     {
-
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.TutorialData.GroupName) ?? ""
     }
 }

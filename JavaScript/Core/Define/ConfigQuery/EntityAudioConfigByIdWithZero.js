@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configEntityAudioConfigByIdWithZero = void 0;
@@ -21,65 +20,31 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configEntityAudioConfigByIdWit
 getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configEntityAudioConfigByIdWithZero.GetConfig");
 CONFIG_STAT_PREFIX = "configEntityAudioConfigByIdWithZero.GetConfig(";
 exports.configEntityAudioConfigByIdWithZero = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfig: (o, i, n; t = !0) =>
     {
-
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var C = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${
-
-o
-}#${
-
-i
-}#${
-
-n
-})`);
+        var C = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o}#${i}#${n})`);
         e = (C?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (e)
         {
-
             if (t)
             {
-
-                var f = KEY_PREFIX + `#${
-
-o
-}#${
-
-i
-}#${
-
-n
-})`;
+                var f = KEY_PREFIX + `#${o}#${i}#${n})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(f);
                 if (g) return C?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
             }
             if (e = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindString(handleId, 2, i, ...logPair) && ConfigCommon_1.ConfigCommon.BindString(handleId, 3, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o], ["Id", i], ["Id", n]))
             {
-
                 f = void 0;
                 if ([e, f] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o], ["Id", i], ["Id", n]), e)
                 {
-
                     const g = EntityAudioConfig_1.EntityAudioConfig.getRootAsEntityAudioConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(f.buffer)));
-                    return t && (e = KEY_PREFIX + `#${
-
-o
-}#${
-
-i
-}#${
-
-n
-})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), C?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                    return t && (e = KEY_PREFIX + `#${o}#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), C?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

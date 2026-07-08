@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventRestoreFromVision = void 0;
@@ -10,27 +9,21 @@ Global_1 = require("../../Global");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventRestoreFromVision extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, t, s)
     {
-
         if (e)
         {
-
             const r = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
             e = r?.GetComponent(45);
             if (e && r)
             {
-
-                var o = r.GetComponent(63)?.AttributeSharerIds;
+                var o = r.GetComponent(64)?.AttributeSharerIds;
                 if (o)
                 {
-
                     for (const i of o)
                     {
-
                         const r = EntitySystem_1.EntitySystem.Get(i);
-                        if (r) return void r.GetComponent(220)?.AddTag(-2042072030)
+                        if (r) return void r.GetComponent(222)?.AddTag(-2042072030)
                     }
                     e.EndOwnerAndFollowSkills()
                 }

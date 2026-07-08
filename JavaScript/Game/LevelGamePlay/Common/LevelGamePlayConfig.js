@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelGamePlayConfig = void 0;
@@ -10,10 +9,8 @@ GamePlayScanByUid_1 = require("../../../Core/Define/ConfigQuery/GamePlayScanByUi
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class LevelGamePlayConfig extends ConfigBase_1.ConfigBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eIe = void 0;
         this.ScanMaxDistance = 0;
@@ -26,7 +23,6 @@ class LevelGamePlayConfig extends ConfigBase_1.ConfigBase
     }
     OnInit()
     {
-
         return this.eIe = new Map;
         this.ScanMaxDistance = CommonParamById_1.configCommonParamById.GetIntConfig("scan_max_distance") ?? 0;
         this.ScanShowInteractionEffectMaxDistance = CommonParamById_1.configCommonParamById.GetIntConfig("scan_interaction_effect_max_distance") ?? 0;
@@ -38,12 +34,10 @@ class LevelGamePlayConfig extends ConfigBase_1.ConfigBase
     }
     OnClear()
     {
-
         return !(this.eIe = void 0)
     }
     GetScanInfoById(e)
     {
-
         var a = this.eIe?.get(e);
         return a || (a = GamePlayScanByUid_1.configGamePlayScanByUid.GetConfig(e)) && this.eIe.set(e, a), a
     }

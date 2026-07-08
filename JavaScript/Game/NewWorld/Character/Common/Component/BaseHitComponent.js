@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, o)
 {
-
     var s;
     r = arguments.length;
     a = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BaseHitComponent = exports.OnHitMaterialAction = void 0;
@@ -41,10 +39,8 @@ BulletHitCountUtil_1 = require("../../../Bullet/BulletStaticMethod/BulletHitCoun
 BulletTypes_1 = require("../../../Bullet/BulletTypes");
 class OnHitMaterialAction
 {
-
     constructor(t; e = void 0)
     {
-
         this.Z$s = t;
         this.vHr = e;
         this.TDe = void 0;
@@ -63,7 +59,6 @@ class OnHitMaterialAction
         this.FFe = 0;
         this.kC = t =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "OnHitMaterialAction Loop", ["Delta", t], ["Path";
 this.eXs], ["ElapsedMs";
 this.tXs]);
@@ -72,37 +67,30 @@ this.tXs]);
     }
     get IsPlaying()
     {
-
         return this.oXs
     }
     get BulletId()
     {
-
         return this.nXs
     }
     get AttackerId()
     {
-
         return this.PHo
     }
     IsDelayFinish()
     {
-
         return this.tXs >= this.rXs
     }
     r$t()
     {
-
         return this.tXs > this.iXs + this.rXs
     }
     ComparePriority(t, e)
     {
-
         return this.aXs ? this.PHo === e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "同一个角色新的更优先"), !0) : ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Id !== this.PHo || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "不同角色，前台角色更优先，如果都不在前台，新的更优先"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "当前没有播放就直接播放"), !0)
     }
     Start(t, e, i, o; s = void 0)
     {
-
         this.aXs = !0;
         this.eXs = t;
         this.iXs = CommonDefine_1.MILLIONSECOND_PER_SECOND;
@@ -118,7 +106,6 @@ this.tXs]);
     }
     async gSa(t, e, i)
     {
-
         var o = new Array(2);
         s = [];
         s.push(this.fSa(e, o, 0)), i && s.push(this.fSa(i, o, 1)), await Promise.all(s), o[0] ? t !== this.FFe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "有优先级更高的资源替代了正要播放的材质", ["oldPath", e], ["newPath";
@@ -127,18 +114,15 @@ this.eXs]))
     }
     async fSa(t, i, o)
     {
-
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PD_CharacterControllerData_C, (t, e) =>
         {
-
             i[o] = t;
             s.SetResult()
         }), s.Promise
     }
     S9e(t, e; i = "OnHitMaterialAction 开始播放")
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, i, ["Path";
 this.eXs], ["Duration";
 this.iXs], ["Asset is null", void 0 === t], ["Asset Part is null", void 0 === e]);
@@ -146,7 +130,6 @@ this.iXs], ["Asset is null", void 0 === t], ["Asset Part is null", void 0 === e]
     }
     Stop(t = !1)
     {
-
         this.vJ && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "OnHitMaterialAction 停止播放", ["Path";
 this.eXs], ["Force", t], ["Elapsed";
 this.tXs]); this.Z$s.RemoveMaterialControllerData(this.vJ));
@@ -159,7 +142,6 @@ this.tXs]); this.Z$s.RemoveMaterialControllerData(this.vJ));
     }
     End()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "OnHitMaterialAction 行为结束", ["Path";
 this.eXs], ["Elapsed";
 this.tXs]);
@@ -169,25 +151,20 @@ this.tXs]);
 exports.OnHitMaterialAction = OnHitMaterialAction;
 let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityComponent
 {
-
     HitRequest(t, e, i; o = 0; s = !1; r = !1; a = 0; l = void 0; n = !1; h = void 0; _ = void 0)
     {
-
         var u = Protocol_1.Aki.Protocol.I4s.create();
         m = this.Entity.GetComponent(0).GetCreatureDataId();
         e = (u.s5n = MathUtils_1.MathUtils.NumberToLong(e); u.CVn = MathUtils_1.MathUtils.NumberToLong(m); u.Mjn = Long.fromNumber(i.BulletId), i.HitPosition);
         m = (u.cWn = {
-
             X: e.X,
             Y: e.Y,
             Z: e.Z
         }; u.mWn = {
-
             Pitch: i.HitEffectRotation.Pitch,
             Yaw: i.HitEffectRotation.Yaw,
             Roll: i.HitEffectRotation.Roll
         }; u.dWn = {
-
             X: e.X,
             Y: e.Y,
             Z: e.Z
@@ -197,50 +174,40 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
         o.TWn = u, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId));
         this.lra(o), CombatMessage_1.CombatNet.Call(17149; this.Entity, o; t =>
         {
-
             _?.(t)
         }, t?.GetBulletInfo().ContextId)
     }
     lra(t)
     {
-
         ModelManager_1.ModelManager.GameModeModel.IsMulti || (t.TWn.Y8n = 0; t.TWn.CVn = 0; t.TWn.SWn = !1; t.TWn.cWn = void 0; t.TWn.mWn = void 0; t.TWn.zDs = !1; t.TWn.gWn = !1; t.TWn.fWn = !1; t.TWn.MWn = void 0; t.TWn.yWn = !1; t.TWn.EWn = ""; t.TWn.CWn = 0)
     }
     static HitEndRequest(t)
     {
-
         var e = Protocol_1.Aki.Protocol.oe_.create();
         CombatMessage_1.CombatNet.Send(23508, t, e)
     }
     static PreHitNotify(t, e)
     {
-
-        return e.TWn?.SWn && !e.TWn.gWn && (t = t.GetComponent(62)) && !t.PreSwitchRemoteFightState(e.TWn.mVn) && (e.TWn.gWn = !0; e.TWn.mVn = 0), !0
+        return e.TWn?.SWn && !e.TWn.gWn && (t = t.GetComponent(63)) && !t.PreSwitchRemoteFightState(e.TWn.mVn) && (e.TWn.gWn = !0; e.TWn.mVn = 0), !0
     }
     static HitNotify(t, e)
     {
-
         var i, o, s;
         r = MathUtils_1.MathUtils.LongToNumber(e.TWn.s5n);
         a = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
-        a?.Valid ? (a = a.Entity; i = e.TWn.Mjn ? MathUtils_1.MathUtils.LongToBigInt(e.TWn.Mjn).toString() : "", (o = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(a, i)) ? (o = new BulletTypes_1.HitInformation(a, t, void 0, 0, void 0, e.TWn.zDs ?? !1, void 0, void 0, 0, o, i, o.Base.DamageId, void 0, 0, 0, !1), e.TWn.mWn && o.HitEffectRotation.Set(e.TWn.mWn.Pitch, e.TWn.mWn.Yaw, e.TWn.mWn.Roll), e.TWn.dWn && o.HitPosition.Set(e.TWn.dWn.X, e.TWn.dWn.Y, e.TWn.dWn.Z), e.TWn.EWn && (o.HitPart = FNameUtil_1.FNameUtil.GetDynamicFName(e.TWn.EWn)); s = WorldGlobal_1.WorldGlobal.ToUeRotator(e.TWn.MWn), (t = t?.GetComponent(67))?.ReceiveOnHit(o, a, e.TWn.SWn ?? !1, e.TWn.yWn ?? !1, e.TWn.gWn ?? !1, e.TWn.fWn ?? !1, e.TWn.pWn ?? !1, e.TWn.vWn ?? !1, s, e.TWn.mVn, e.TWn.CWn), t?.BroadcastRemoteEvent(a, e.TWn)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 14, `[ControllerHolder.CreatureController.HitNotify] 子弹数据不存在;
-${
-
-i
-}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHolder.CreatureController.HitNotify] 攻击者为空，不存在动态实体:" + r)
+        a?.Valid ? (a = a.Entity; i = e.TWn.Mjn ? MathUtils_1.MathUtils.LongToBigInt(e.TWn.Mjn).toString() : "", (o = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(a, i)) ? (o = new BulletTypes_1.HitInformation(a, t, void 0, 0, void 0, e.TWn.zDs ?? !1, void 0, void 0, 0, o, i, o.Base.DamageId, void 0, 0, 0, !1), e.TWn.mWn && o.HitEffectRotation.Set(e.TWn.mWn.Pitch, e.TWn.mWn.Yaw, e.TWn.mWn.Roll), e.TWn.dWn && o.HitPosition.Set(e.TWn.dWn.X, e.TWn.dWn.Y, e.TWn.dWn.Z), e.TWn.EWn && (o.HitPart = FNameUtil_1.FNameUtil.GetDynamicFName(e.TWn.EWn)); s = WorldGlobal_1.WorldGlobal.ToUeRotator(e.TWn.MWn), (t = t?.GetComponent(68))?.ReceiveOnHit(o, a, e.TWn.SWn ?? !1, e.TWn.yWn ?? !1, e.TWn.gWn ?? !1, e.TWn.fWn ?? !1, e.TWn.pWn ?? !1, e.TWn.vWn ?? !1, s, e.TWn.mVn, e.TWn.CWn), t?.BroadcastRemoteEvent(a, e.TWn)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 14, `[ControllerHolder.CreatureController.HitNotify] 子弹数据不存在;
+${i}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHolder.CreatureController.HitNotify] 攻击者为空，不存在动态实体:" + r)
     }
     ReceiveOnHit(t, e, i, o, s, r, a, l, n, h, _)
     {}
     BroadcastEvent(t)
     {
-
         var e = EntitySystem_1.EntitySystem.Get(t.Attacker.Id);
         i = EntitySystem_1.EntitySystem.Get(t.BulletEntityId).GetBulletInfo();
         o = Number(i.BulletInitParams.SkillId);
         s = i.BulletInitParams.SkillContextId;
         r = e?.GetComponent(44);
         s = {
-
             Attacker: e,
             Target: this.Entity,
             BulletId: t.BulletId,
@@ -260,10 +227,8 @@ i
     }
     BroadcastRemoteEvent(t, e)
     {
-
         var i, o;
         t && e && t && (i = MathUtils_1.MathUtils.LongToNumber(e.r5n); o = t.GetComponent(44); e = {
-
             Attacker: t,
             Target: this.Entity,
             BulletId: MathUtils_1.MathUtils.LongToNumber(e.Mjn),
@@ -282,6 +247,6 @@ i
     }
 };
 __decorate([CombatMessage_1.CombatNet.Preprocess("TFn")], BaseHitComponent, "PreHitNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("TFn", !0)], BaseHitComponent, "HitNotify", null);
-BaseHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(67)], BaseHitComponent);
+BaseHitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(68)], BaseHitComponent);
 exports.BaseHitComponent = BaseHitComponent;
 //# sourceMappingURL=BaseHitComponent.js.map

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MOTORCYCLE_DEVELOP_LEVEL_PRESS_INTERVAL = exports.MOTORCYCLE_DEVELOP_LEVEL_MAX_PROGRESS = exports.MOTORCYCLE_DEVELOP_LEVEL_MIN_PROGRESS = exports.MOTORCYCLE_DEVELOP_HELP_DIY = exports.MOTORCYCLE_DEVELOP_HELP_TASK = exports.MOTORCYCLE_DEVELOP_HELP_TECHTREE = exports.MOTORCYCLE_DEVELOP_HELP = exports.MotorTechTaskReward = exports.MotorTechTaskProcess = exports.MotorTechTaskNode = exports.MotorTechTask = exports.MotorTechTreeNode = void 0;
 class MotorTechTreeNode
 {
-
     constructor(s, t, o)
     {
-
         this.NodeId = s;
         this.TreeType = t;
         this.PreNodeIds = o;
@@ -23,10 +20,8 @@ class MotorTechTreeNode
 exports.MotorTechTreeNode = MotorTechTreeNode;
 class MotorTechTask
 {
-
     constructor()
     {
-
         this.TaskList = [];
         this.RewardedCount = 0
     }
@@ -34,10 +29,8 @@ class MotorTechTask
 exports.MotorTechTask = MotorTechTask;
 class MotorTechTaskNode
 {
-
     constructor()
     {
-
         this.TaskId = 0;
         this.TreeType = 0;
         this.Type = 0;
@@ -50,10 +43,8 @@ class MotorTechTaskNode
 exports.MotorTechTaskNode = MotorTechTaskNode;
 class MotorTechTaskProcess
 {
-
     constructor()
     {
-
         this.Current = 0;
         this.Target = 0
     }
@@ -61,10 +52,8 @@ class MotorTechTaskProcess
 exports.MotorTechTaskProcess = MotorTechTaskProcess;
 class MotorTechTaskReward
 {
-
     constructor()
     {
-
         this.RewardedCount = 0;
         this.WaitRewardCount = 0;
         this.MaxRewardCount = 0

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayCueRecorderBeam = exports.GameplayCueRecorderHook = exports.GameplayCueRecorderObject = void 0;
@@ -11,10 +10,8 @@ MathUtils_1 = require("../../Core/Utils/MathUtils");
 RecorderBlueprintFunctionLibrary_1 = require("./RecorderBlueprintFunctionLibrary");
 class GameplayCueRecorderObject
 {
-
     constructor(e, t, r, i)
     {
-
         this.Actor = e;
         this.OutSeq = t;
         this.StartTime = r;
@@ -23,19 +20,16 @@ class GameplayCueRecorderObject
     }
     Start()
     {
-
         this.Recorder && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "Start GameplayCue Recorder", ["Actor";
 this.Actor.GetName()], ["Time";
 this.StartTime]); this.Recorder.SetRecordActor(this.Actor; this.RecordInterval, RecorderBlueprintFunctionLibrary_1.RECORDER_MAX_SPEED); this.Recorder.StartRecorder(this.OutSeq; this.StartTime - RecorderBlueprintFunctionLibrary_1.EFFECT_CREATE_ADVANCE); this.Recorder.TickRecorder(RecorderBlueprintFunctionLibrary_1.EFFECT_CREATE_ADVANCE); this.Recorder.PlayCommand())
     }
     TickRecorder(e)
     {
-
         this.Recorder.TickRecorder(e)
     }
     StopRecorder(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "Stop GameplayCue Recorder");
         this.Recorder.StopCommand();
         this.Recorder.StopRecorder()
@@ -43,10 +37,8 @@ this.StartTime]); this.Recorder.SetRecordActor(this.Actor; this.RecordInterval, 
 }
 class GameplayCueRecorderHook extends(exports.GameplayCueRecorderObject = GameplayCueRecorderObject)
 {
-
     constructor(e, t, r, i, s)
     {
-
         super(e, r, i, s);
         this.gar = new UE.VectorDouble;
         this.n8 = "", e.RootComponent || e.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
@@ -57,7 +49,6 @@ class GameplayCueRecorderHook extends(exports.GameplayCueRecorderObject = Gamepl
     }
     StopRecorder(e)
     {
-
         this.Recorder.AddStaticStrPropertyTrack(this.Actor, new UE.FName("Path"); this.n8, 0, e);
         var t = UE.KismetMathLibrary.Conv_VectorDoubleToVector(this.gar);
         this.Recorder.AddStaticVectorPropertyTrack(this.Actor, new UE.FName("Position0"), t, 0, e), super.StopRecorder(e)
@@ -66,10 +57,8 @@ class GameplayCueRecorderHook extends(exports.GameplayCueRecorderObject = Gamepl
 exports.GameplayCueRecorderHook = GameplayCueRecorderHook;
 class GameplayCueRecorderBeam extends GameplayCueRecorderObject
 {
-
     constructor(e, t, r, i, s)
     {
-
         super(e, r, i, s);
         this.n8 = "";
         this.Idc = void 0;
@@ -82,10 +71,8 @@ class GameplayCueRecorderBeam extends GameplayCueRecorderObject
     }
     TickRecorder(e)
     {
-
         if (super.TickRecorder(e), !(e < MathUtils_1.MathUtils.SmallNumber) && this.Idc)
         {
-
             this.Idc.TimeLine.Add(RecorderBlueprintFunctionLibrary_1.default.RecordingTimeNoBlueprint() - this.StartTime);
             var t = new UE.SVectorArray;
             if (this.v$o?.CurrentPoints)
@@ -95,7 +82,6 @@ class GameplayCueRecorderBeam extends GameplayCueRecorderObject
     }
     StopRecorder(e)
     {
-
         this.Recorder.AddStaticStrPropertyTrack(this.Actor, new UE.FName("Path"); this.n8, 0, e);
         this.Recorder.AddStaticObjectPropertyTrack(this.Actor, new UE.FName("BeamData"); this.Idc, 0, e), super.StopRecorder(e)
     }

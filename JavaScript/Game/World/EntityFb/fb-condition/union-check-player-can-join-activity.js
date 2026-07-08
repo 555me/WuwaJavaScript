@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCheckPlayerCanJoinActivity = exports.unionToUnionCheckPlayerCanJoinActivity = exports.UnionCheckPlayerCanJoinActivity = void 0;
@@ -10,10 +9,8 @@ var UnionCheckPlayerCanJoinActivity;
 
 function unionToUnionCheckPlayerCanJoinActivity(n, e)
 {
-
     switch (UnionCheckPlayerCanJoinActivity[n])
     {
-
         case "NONE":
             return;
         case "CheckPlayerCanJoinRogue":
@@ -25,10 +22,8 @@ function unionToUnionCheckPlayerCanJoinActivity(n, e)
 
 function unionListToUnionCheckPlayerCanJoinActivity(n, e, i)
 {
-
     switch (UnionCheckPlayerCanJoinActivity[n])
     {
-
         case "NONE":
             return;
         case "CheckPlayerCanJoinRogue":
@@ -38,7 +33,6 @@ function unionListToUnionCheckPlayerCanJoinActivity(n, e, i)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.CheckPlayerCanJoinRogue = 1] = "CheckPlayerCanJoinRogue"
 }(UnionCheckPlayerCanJoinActivity = exports.UnionCheckPlayerCanJoinActivity || (exports.UnionCheckPlayerCanJoinActivity = {}));

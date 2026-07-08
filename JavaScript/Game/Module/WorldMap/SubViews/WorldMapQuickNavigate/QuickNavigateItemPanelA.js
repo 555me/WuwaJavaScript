@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuickNavigateItemPanelA = void 0;
@@ -13,28 +12,23 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class QuickNavigateItemPanelA extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RYa = void 0;
         this.kqe = () =>
         {
-
             this.Ilh(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapFirstNavigateSelect; this.RYa)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     RefreshByData(e)
     {
-
         var e = (this.RYa = e).CountryId;
         e = CountryById_1.configCountryById.GetConfig(e);
         t = this.GetText(1);
@@ -45,7 +39,6 @@ this.kqe]]
     }
     Ilh()
     {
-
         var e = this.GetExtendToggle(0);
         this.RYa.HasState ? e.SetToggleState(this.RYa.IsExpand ? 1 : 0) : e.SetToggleState(this.RYa.IsSelected ? 1 : 0)
     }

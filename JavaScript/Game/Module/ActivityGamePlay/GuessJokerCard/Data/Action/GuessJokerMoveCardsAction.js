@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerMoveCardsAction = void 0;
@@ -10,10 +9,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 GuessJokerActionBase_1 = require("./GuessJokerActionBase");
 class GuessJokerMoveCardsAction extends GuessJokerActionBase_1.GuessJokerActionBase
 {
-
     constructor(s, e)
     {
-
         super();
         this.kRu = [];
         this.l$t = 7;
@@ -22,21 +19,17 @@ class GuessJokerMoveCardsAction extends GuessJokerActionBase_1.GuessJokerActionB
     }
     OnStart()
     {
-
         var s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         if (s)
             if (0 === this.kRu.length) this.Done = !0;
             else
             {
-
                 var e = s.GetPositionPanel(this.l$t);
                 if (e)
                 {
-
                     var t = [];
                     for (const o of this.kRu)
                     {
-
                         var i;
                         r = s.GetCardItemById(o);
                         r && (i = r.GetPositionType()) !== this.l$t && ((i = s.GetPositionPanel(i)) && i.RemoveCardByCardId(o), t.push(r))
@@ -45,7 +38,6 @@ class GuessJokerMoveCardsAction extends GuessJokerActionBase_1.GuessJokerActionB
                     7 === e.Position && AudioSystem_1.AudioSystem.PostEvent("play_ui_springfestival_ghostcard_card_discard");
                     this.AnimateCardsToTarget(this.l$t, e, () =>
                     {
-
                         this.Done = !0
                     })
                 }

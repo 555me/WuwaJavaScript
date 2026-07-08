@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CombatDebugDrawController = void 0;
@@ -15,10 +14,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 CombatDebugController_1 = require("./CombatDebugController");
 class CombatDebugDrawController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return this.RedColor = new UE.LinearColor(1, 0, 0, 1);
         this.GreenColor = new UE.LinearColor(0, 1, 0, 1);
         this.BlueColor = new UE.LinearColor(0, 0, 1, 1);
@@ -30,7 +27,6 @@ class CombatDebugDrawController extends ControllerBase_1.ControllerBase
     }
     static OnTick(r)
     {
-
         this.DebugMonsterControl
     }
 }(exports.CombatDebugDrawController = CombatDebugDrawController).DebugMonsterMovePath = !1;

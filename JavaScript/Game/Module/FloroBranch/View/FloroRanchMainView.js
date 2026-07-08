@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchMainView = void 0;
@@ -23,10 +22,8 @@ FloroRanchController_1 = require("../FloroRanchController");
 FloroRanchDefine_1 = require("../FloroRanchDefine");
 class FloroRanchMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.fs1 = void 0;
@@ -38,95 +35,85 @@ class FloroRanchMainView extends UiViewBase_1.UiViewBase
         this.pct = !1;
         this.$Ou = () =>
         {
-
             this.bNe()
         };
         this.JSi = () =>
         {
-
             this.RefreshView()
         };
         this.efu = () =>
         {
-
             UiManager_1.UiManager.OpenView("FloroRanchLimitRewardView")
         };
         this.tfu = () =>
         {
-
             UiManager_1.UiManager.OpenView("FloroRanchPermanentRewardView")
         };
         this.WEu = () =>
         {
-
             UiManager_1.UiManager.OpenView("FloroRanchSkillView",
             {
-
                 CanSelect: !1,
                 ActivityDataType: 0
             })
         };
         this.QEu = () =>
         {
-
             UiManager_1.UiManager.OpenView("FloroRanchHandBookView")
         };
         this.KEu = () =>
         {
-
             UiManager_1.UiManager.OpenView("FloroRanchTechnologyView")
         };
         this.XEu = () =>
         {
-
-            if (ModelManager_1.ModelManager.GameModeModel.IsMulti) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan");
-            else if (this.CNe.HasUnFinishedSubIns())
+            if (!this.pct)
+                if (ModelManager_1.ModelManager.GameModeModel.IsMulti) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan");
+                else if (this.CNe.HasUnFinishedSubIns())
             {
-
-                const n = this.CNe.GetUnFinishedSubDungeonData();
-                var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(334);
-                i = this.CNe.GetFloroRanchDungeonData(n.InstanceId);
-                i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.GetDungeonName());
-                t = n.Difficulty;
-                t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FloroRanchDefine_1.floroRanchDifficultyTextId[t]);
-                s = this.CNe.GetSavedStage();
-                e.SetTextArgs(i, t, s.toString());
-                e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, () =>
+                const o = this.CNe.GetUnFinishedSubDungeonData();
+                var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(334);
+                t = this.CNe.GetFloroRanchDungeonData(o.InstanceId);
+                t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.GetDungeonName());
+                s = o.Difficulty;
+                s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FloroRanchDefine_1.floroRanchDifficultyTextId[s]);
+                n = this.CNe.GetSavedStage();
+                i.SetTextArgs(t, s, n.toString());
+                i.IsEscViewTriggerCallBack = !1;
+                let e = !(this.pct = !0);
+                i.FunctionMap.set(1, () =>
                 {
-
-                    this.pct || (this.pct = !0, FloroRanchController_1.FloroRanchController.SendFloroRanchAbandonArchiveRequest(this.CNe.Id, n.Id, () =>
+                    e = !0, FloroRanchController_1.FloroRanchController.SendFloroRanchAbandonArchiveRequest(this.CNe.Id, o.Id, () =>
                     {
-
                         this.pct = !1, UiManager_1.UiManager.OpenView("FloroRanchDungeonSelectView")
-                    }))
-                }), e.FunctionMap.set(2, () =>
+                    })
+                }), i.FunctionMap.set(2, () =>
                 {
-
-                    this.pct || (this.pct = !0, FloroRanchController_1.FloroRanchController.SendFloroRanchStartPlayRequest(this.CNe.Id, n.Id, void 0, void 0, () =>
+                    e = !0, FloroRanchController_1.FloroRanchController.SendFloroRanchStartPlayRequest(this.CNe.Id, o.Id, void 0, void 0; e =>
                     {
-
-                        this.pct = !1
-                    }))
-                }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+                        e || (this.pct = !1)
+                    })
+                });
+                i.DestroyFunction = () =>
+                {
+                    e || (this.pct = !1)
+                }, void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
             }
             else UiManager_1.UiManager.OpenView("FloroRanchDungeonSelectView")
         };
         this.AMo = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [8, UE.UIItem], [7, UE.UIText], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.XEu]]
     }
     OnStart()
     {
-
         new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.AMo);
         this.CNe = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         this.fs1 = new ButtonItem_1.ButtonItem(this.GetItem(1));
@@ -143,29 +130,24 @@ this.XEu]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchDataRedDot; this.$Ou), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSettlement; this.JSi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.JSi)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchDataRedDot; this.$Ou), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSettlement; this.JSi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.JSi)
     }
     OnBeforeShow()
     {
-
         this.RefreshView();
         this.sSt();
         this.bNe();
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             this.sSt()
         }, 1e3)
     }
     bNe()
     {
-
         var e = this.CNe.IsSkillHasRedDot();
         e = (this.HOu?.SetRedDotVisible(e); this.iPu?.SetRedDotVisible(this.CNe.IsHandBookHasRedDot()); this.CNe.GetTechnologyProgress());
         this.rPu?.SetText(e);
@@ -173,7 +155,6 @@ this.XEu]]
     }
     RefreshView()
     {
-
         var e = this.CNe.GetPermanentRewardProgress();
         e = (this.Zmu?.SetText(e); this.Zmu?.SetRedDotVisible(this.CNe.IsPermanentTaskHasRedDot()); this.fs1?.SetRedDotVisible(this.CNe.IsLimitTaskHasRedDot()); this.CNe.GetHandBookProgress());
         e = (this.iPu?.SetText(e); this.GetItem(9)?.SetUIActive(this.CNe.IsDungeonHasRedDot()); this.CNe.HasUnFinishedSubIns());
@@ -183,18 +164,12 @@ this.XEu]]
     }
     sSt()
     {
-
         !this.CNe.IsInLimitTime() && this.TDe && (this.GetItem(1)?.SetUIActive(this.CNe.IsInLimitTime()), TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0);
-        var e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.GetLimitTimeActivityEndTime(), "{
-
-            0
-        }
-        ");
+        var e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.GetLimitTimeActivityEndTime(), "{0}");
         this.fs1?.SetText(e)
     }
     OnBeforeHide()
     {
-
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0);
         this.pct = !1
     }

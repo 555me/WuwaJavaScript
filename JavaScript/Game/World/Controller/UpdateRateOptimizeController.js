@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UpdateRateOptimizeController = void 0;
@@ -19,32 +18,25 @@ RAYTRACING_URO_CHECK_DISTANCE = 12e4;
 DELAY_ENABLE_URO_TIME = 3e3;
 class UpdateRateOptimizeController extends ControllerBase_1.ControllerBase
 {
-
     static get CurFrameValidEntityHandles()
     {
-
         return this.EntityHandlesCache[this.CurIndex]
     }
     static get LastFrameValidEntityHandles()
     {
-
         return this.EntityHandlesCache[1 - this.CurIndex]
     }
     static OnInit()
     {
-
         return this.IsEnableRayTraceReflection = !!GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.RayTracedReflection, 0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateRayTraceReflection; this.UpdateRayTraceReflection), super.OnInit()
     }
     static OnTick(t)
     {
-
         if (this.IsEnableRayTraceReflection)
         {
-
             this.TempEntities.length = 0, UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDisableNPCOptAsRayTracing(GlobalData_1.GlobalData.World) && ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(RAYTRACING_URO_CHECK_DISTANCE, 496; this.TempEntities, !0, !1);
             this.EnableUpdateRateOptimizationForArray(!1; this.TempEntities; t =>
             {
-
                 this.CurFrameValidEntityHandles.add(t);
                 this.LastFrameValidEntityHandles.delete(t);
                 this.PendingEnableEntityHandles.delete(t)
@@ -62,17 +54,14 @@ class UpdateRateOptimizeController extends ControllerBase_1.ControllerBase
     }
     static OnClear()
     {
-
         return this.ResetState(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRayTraceReflection; this.UpdateRayTraceReflection), !0
     }
     static OnLeaveLevel()
     {
-
         return this.ResetState(), !0
     }
     static ResetState()
     {
-
         this.TempEntities.length = 0;
         this.CurFrameValidEntityHandles.clear();
         this.LastFrameValidEntityHandles.clear();
@@ -80,34 +69,28 @@ class UpdateRateOptimizeController extends ControllerBase_1.ControllerBase
     }
     static EnableUpdateRateOptimizationForArray(t, e, i)
     {
-
         if (0 !== e.length)
             for (const r of e)
             {
-
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(253);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }
     static EnableUpdateRateOptimizationForSet(t, e, i)
     {
-
         if (0 !== e.size)
             for (const r of e)
             {
-
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(253);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }
     static EnableUpdateRateOptimizationForMap(t, e, i)
     {
-
         if (0 !== e.size)
             for (const r of e.keys())
             {
-
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(253);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }
@@ -119,7 +102,6 @@ UpdateRateOptimizeController.PendingEnableEntityHandles = new Map;
 UpdateRateOptimizeController.TempEntities = new Array;
 UpdateRateOptimizeController.UpdateRayTraceReflection = t =>
 {
-
     _a.IsEnableRayTraceReflection !== t && (_a.IsEnableRayTraceReflection = t)
 };
 //# sourceMappingURL=UpdateRateOptimizeController.js.map

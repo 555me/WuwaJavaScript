@@ -1,45 +1,37 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TETRIS_CELL_START_EFX = exports.NORMAL_EFX = exports.GREAT_EFX = exports.LOSE_EFX = exports.LOCK_COLOR_1 = exports.OPEN_COLOR_1 = exports.COMPLETE_COLOR_1 = exports.LOCK_COLOR_0 = exports.OPEN_COLOR_0 = exports.COMPLETE_COLOR_0 = exports.TETRIS_CELL_REMOVE_DELAY = exports.TETRIS_CELL_START_TIME = exports.TETRIS_REDPOINT_KEY = exports.PREVLOCK_TEXT = exports.LOCK_TEXT = exports.OPEN_TEXT = exports.DONE_TEXT = exports.GRID_CENTER = exports.GRID_SIZE = exports.BOARDCOLS = exports.BOARDROWS = exports.configMap = void 0;
 exports.configMap = {
-
     O:
     {
-
         Gem: 1,
         Color: 1
     },
     B:
     {
-
         Gem: 2,
         Color: 2
     },
     G:
     {
-
         Gem: 3,
         Color: 3
     },
     P:
     {
-
         Gem: 4,
         Color: 4
     },
     Y:
     {
-
         Gem: 5,
         Color: 5
     },
     R:
     {
-
         Gem: 6,
         Color: 6
     }

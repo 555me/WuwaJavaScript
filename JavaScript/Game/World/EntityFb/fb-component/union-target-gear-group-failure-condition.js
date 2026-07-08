@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTargetGearGroupFailureCondition = exports.unionToUnionTargetGearGroupFailureCondition = exports.UnionTargetGearGroupFailureCondition = void 0;
@@ -12,10 +11,8 @@ var UnionTargetGearGroupFailureCondition;
 
 function unionToUnionTargetGearGroupFailureCondition(t, i)
 {
-
     switch (UnionTargetGearGroupFailureCondition[t])
     {
-
         case "NONE":
             return;
         case "FailureConditionArbitraryState":
@@ -31,10 +28,8 @@ function unionToUnionTargetGearGroupFailureCondition(t, i)
 
 function unionListToUnionTargetGearGroupFailureCondition(t, i, e)
 {
-
     switch (UnionTargetGearGroupFailureCondition[t])
     {
-
         case "NONE":
             return;
         case "FailureConditionArbitraryState":
@@ -48,7 +43,6 @@ function unionListToUnionTargetGearGroupFailureCondition(t, i, e)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.FailureConditionArbitraryState = 1] = "FailureConditionArbitraryState";
     t[t.FailureConditionHitTargetEntity = 2] = "FailureConditionHitTargetEntity";

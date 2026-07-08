@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, r)
 {
-
     var o;
     s = arguments.length;
     n = s < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiWeaponMovementComponent = void 0;
@@ -36,10 +34,8 @@ MAX_DROP_HEIGHT = 1e4;
 ON_WATER_MAX_DIST = 5;
 let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.EIe = void 0;
@@ -50,7 +46,6 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     OnInitData()
     {
-
         this.EIe = this.Entity.GetComponent(0);
         this.Whn = .01;
         var t = this.EIe.GetPbEntityInitData();
@@ -60,20 +55,16 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217), !0
+        return this.Hte = this.Entity.GetComponent(219), !0
     }
     OnTick(t)
     {
-
         this.EnableMovement && this.UpdateMovement(t)
     }
     UpdateMovement(t)
     {
-
         switch (this.Hte.SetActorLocation(this.Hte.StaticMesh.D_K2_GetComponentLocation()); this.jhn)
         {
-
             case 0:
                 this.UpdateItemBorn(t);
                 break;
@@ -86,23 +77,19 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     UpdateItemBorn(t)
     {
-
         var e = MathUtils_1.MathUtils.CommonTempVector;
         e.FromConfigVector(this.EIe.GetInitLinearVelocity() ?? Vector_1.Vector.ZeroVector), e.IsNearlyZero() ? this.jhn = 2 : (this.Khn(); this.jhn = 1)
     }
     UpdateItemFall(t)
     {
-
-        (this.Qhn() || this.Xhn() || this.$hn()) && (this.jhn = 2; this.Yhn(), ModelManager_1.ModelManager.GameModeModel.IsMulti || this.Entity.GetComponent(171)?.CollectSampleAndSend(!0))
+        (this.Qhn() || this.Xhn() || this.$hn()) && (this.jhn = 2; this.Yhn(), ModelManager_1.ModelManager.GameModeModel.IsMulti || this.Entity.GetComponent(173)?.CollectSampleAndSend(!0))
     }
     UpdateItemStay(t)
     {
-
         this.EnableMovement = !1
     }
     Khn()
     {
-
         var t;
         e = this.Hte.StaticMesh;
         i = (e.SetCollisionProfileName(COLLISION_PROFILE_NAME); e.SetCollisionEnabled(2); e.SetSimulatePhysics(!0), 0 <= this.Whn && e.SetMassOverrideInKg(FNameUtil_1.FNameUtil.NONE; this.Whn, !0); e.SetEnableGravity(!0); e.SetConstraintMode(6); e.SetUseCCD(!0), MathUtils_1.MathUtils.CommonTempVector);
@@ -111,7 +98,6 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     Yhn()
     {
-
         var t = this.Hte.StaticMesh;
         t.SetCollisionEnabled(0);
         t.SetSimulatePhysics(!1);
@@ -123,7 +109,6 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     Jhn()
     {
-
         this.mWi || (this.mWi = UE.NewObject(UE.TraceLineElement.StaticClass()));
         this.mWi.WorldContextObject = GlobalData_1.GlobalData.World;
         this.mWi.bIsSingle = !0;
@@ -134,7 +119,6 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     zhn(t)
     {
-
         this.Jhn();
         var e = this.Hte.ActorLocationProxy;
         e = (this.mWi.SetStartLocation(e.X, e.Y, e.Z); this.mWi.SetEndLocation(e.X, e.Y, e.Z + t), TraceElementCommon_1.TraceElementCommon.LineTrace(this.mWi, "AiWeaponMovementComponent.TraceHitWater"));
@@ -143,22 +127,19 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
     }
     Qhn()
     {
-
         var t;
         return !(0 < this.Hte.StaticMesh.GetComponentVelocity().Z) && (t = (t = this.EIe.GetInitLocation()) ? this.Hte.ActorLocationProxy.Z - t.Z : 0, Math.abs(t) > MAX_DROP_HEIGHT || (t = (t = Global_1.Global.BaseCharacter?.CharacterActorComponent.ActorLocation) ? this.Hte.ActorLocationProxy.Z - t.Z : 0, Math.abs(t) > MAX_DROP_HEIGHT))
     }
     Xhn()
     {
-
         var t = this.Hte.StaticMesh.GetComponentVelocity();
         return t.Z <= 0 && Math.abs(t.Z) <= GROUND_MAX_Z_VEL && t.SizeSquared2D() <= GROUND_MAX_XY_VEL_SQUARED
     }
     $hn()
     {
-
         return !!(this.Hte.StaticMesh.GetComponentVelocity().Z <= 0 && this.zhn(-ON_WATER_MAX_DIST))
     }
 };
-AiWeaponMovementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(136)], AiWeaponMovementComponent);
+AiWeaponMovementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(138)], AiWeaponMovementComponent);
 exports.AiWeaponMovementComponent = AiWeaponMovementComponent;
 //# sourceMappingURL=AiWeaponMovementComponent.js.map

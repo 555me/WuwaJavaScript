@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.inst2DamageView = exports.inst2DamageDynamicBatch = exports.DEFAULT_DAMAGE_VIEW = exports.DEFAULT_DAMAGE_DYNAMIC_BATCH = exports.DAMAGE_SEQUENCE_PRELOAD_COUNT = exports.DAMAGE_SEQUENCE_POOL_CAPACITY = void 0;

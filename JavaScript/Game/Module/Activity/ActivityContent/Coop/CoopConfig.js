@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CoopConfig = void 0;
@@ -14,35 +13,28 @@ CoopTaskConfigByID_1 = require("../../../../../Core/Define/ConfigQuery/CoopTaskC
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class CoopConfig extends ConfigBase_1.ConfigBase
 {
-
     GetCoopConfigById(e)
     {
-
         return CoopRoleLevelByID_1.configCoopRoleLevelByID.GetConfig(e)
     }
     GetCoopConfigAllLevel(e, o)
     {
-
         return CoopRoleLevelAllLevelData_1.configCoopRoleLevelAllLevelData.GetConfigList(e, o)
     }
     GetCoopRoleConfigByRoleId(e)
     {
-
         return CoopRoleByRoleId_1.configCoopRoleByRoleId.GetConfig(e)
     }
     GetCoopSpRewardConfigById(e)
     {
-
         return CoopSpRewardById_1.configCoopSpRewardById.GetConfig(e)
     }
     GetCoopSpRewardConfigByActivityId(e)
     {
-
         return CoopSpRewardListByActivityId_1.configCoopSpRewardListByActivityId.GetConfigList(e)
     }
     GetCoopTaskConfigById(e)
     {
-
         return CoopTaskConfigByID_1.configCoopTaskConfigByID.GetConfig(e)
     }
 }

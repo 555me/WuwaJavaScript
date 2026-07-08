@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightDetailAttrItem = void 0;
@@ -14,17 +13,14 @@ GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class MotorFightDetailAttrItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.SPe = void 0;
         this.QLg = () => !!this.Lo.Desc;
         this.OnToggleClick = e =>
         {
-
             e = 1 === e;
             this.GetItem(5).SetUIActive(e);
             e = e ? "Show" : "Hide";
@@ -33,14 +29,12 @@ class MotorFightDetailAttrItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.OnToggleClick]]
     }
     OnStart()
     {
-
         var e = this.GetExtendToggle(0);
         e.CanExecuteChange.Unbind(), e.CanExecuteChange.Bind(this.QLg);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
@@ -48,7 +42,6 @@ this.OnToggleClick]]
     }
     Refresh(e, t, i)
     {
-
         this.Lo = e.Config, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Config.Name);
         this.GetSprite(4)?.SetUIActive(0 < e.Config.Desc.length), e.Config.Desc && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Config.Desc);
         var r = this.GetSprite(1);
@@ -58,7 +51,6 @@ this.OnToggleClick]]
     }
     OnBeforeDestroy()
     {
-
         this.SPe && (this.SPe.Clear(); this.SPe = void 0)
     }
 }

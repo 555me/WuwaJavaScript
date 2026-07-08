@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotNewPlayerSupportTrialRoleEntrance = void 0;
@@ -10,15 +9,12 @@ ActivityControllerHolder_1 = require("../../../Module/Activity/ActivityControlle
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotNewPlayerSupportTrialRoleEntrance extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.CurWorldLevelChange, EventDefine_1.EEventName.OnActivityNewPlayerSupportEntranceRedDotUpdate, EventDefine_1.EEventName.OnGroupTrialRoleChanged]
     }
     OnCheck(e)
     {
-
         var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.ActivityData;
         return !!t && (t.IsTrialRoleUpgradeRedPoint() || t.IsTrialRoleEntranceRedDot())
     }

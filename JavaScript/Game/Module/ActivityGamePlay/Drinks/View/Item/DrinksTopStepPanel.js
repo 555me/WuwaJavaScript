@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DrinksTopStepPanel = void 0;
@@ -13,10 +12,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 DrinksTopStepItem_1 = require("./DrinksTopStepItem");
 class DrinksTopStepPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurStep = 0;
         this.StepItemList = [];
@@ -28,12 +25,10 @@ class DrinksTopStepPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         this.StepItem1 = new DrinksTopStepItem_1.DrinksTopStepItem(0);
         this.StepItemList.push(this.StepItem1), t.push(this.StepItem1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
@@ -48,19 +43,16 @@ class DrinksTopStepPanel extends UiPanelBase_1.UiPanelBase
     }
     UpdateStep()
     {
-
         var t = ModelManager_1.ModelManager.DrinksModel.GetCurStep();
         this.RefreshTitle(t);
         for (const e of this.StepItemList) e.UpdateCurState(t)
     }
     UpdateStepItem()
     {
-
         for (const t of this.StepItemList) t.UpdateStepItem()
     }
     RefreshTitle(t)
     {
-
         t = ConfigManager_1.ConfigManager.DrinksConfig.GetStepConfig(t);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.StepTitle)
     }

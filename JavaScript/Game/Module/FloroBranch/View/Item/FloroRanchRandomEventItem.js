@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchRandomEventItem = void 0;
@@ -12,31 +11,25 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class FloroRanchRandomEventItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NTt = void 0;
         this.RDu = 0;
         this.kqe = () =>
         {
-
             this.NTt(this.GridIndex; this.RDu)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         var e = {
-
             UiText: this.GetText(1),
             ViewType: 0,
             Style: 2,
@@ -46,7 +39,6 @@ this.kqe]]
     }
     Refresh(e, t, r)
     {
-
         this.RDu = e;
         var i;
         e = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchWeeklyChoiceById(this.RDu);
@@ -54,22 +46,18 @@ this.kqe]]
     }
     BindClickCallback(e)
     {
-
         this.NTt = e
     }
     OnSelected(e)
     {
-
         this.GetExtendToggle(0).SetToggleStateForce(1)
     }
     OnDeselected(e)
     {
-
         this.GetExtendToggle(0).SetToggleStateForce(0)
     }
     OnBeforeDestroy()
     {
-
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(1))
     }
 }

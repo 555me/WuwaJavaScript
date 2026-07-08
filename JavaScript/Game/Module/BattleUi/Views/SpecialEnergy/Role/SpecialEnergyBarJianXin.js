@@ -1,34 +1,28 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarJianXin = void 0;
 const SpecialEnergyBarPointGraduate_1 = require("../SpecialEnergyBarPointGraduate");
 class SpecialEnergyBarJianXin extends SpecialEnergyBarPointGraduate_1.SpecialEnergyBarPointGraduate
 {
-
     constructor()
     {
-
         super(...arguments);
         this.zmt = 0;
         this.Zmt = t =>
         {
-
             0 < t && this.SlotItem.PlayUseEffectWithPercent(this.zmt)
         }
     }
     AddEvents()
     {
-
         super.AddEvents();
         this.ListenForTagCountChanged(2044061337; this.Zmt)
     }
     RefreshBarPercent(t = !1)
     {
-
         let i = this.PercentMachine.GetCurPercent();
         1 === this.PercentMachine.GetTargetPercent() && (i = 1);
         this.IsKeyEnable = i >= this.Config.DisableKeyOnPercent;

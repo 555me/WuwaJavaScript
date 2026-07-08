@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueInfoView = void 0;
@@ -18,10 +17,8 @@ RogueInfoViewTokenDetail_1 = require("./RogueInfoViewTokenDetail");
 TopPanel_1 = require("./TopPanel");
 class RogueInfoView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TopPanel = void 0;
         this.ElementPanel = void 0;
@@ -32,7 +29,6 @@ class RogueInfoView extends UiViewBase_1.UiViewBase
         this.SDn = void 0;
         this.Bho = () =>
         {
-
             this.OverviewPage?.SetViewModel(this.HLn);
             this.TokenDetailPage?.SetViewModel(this.HLn);
             this.TokenDetailPage?.RefreshSelectedDetail();
@@ -40,28 +36,23 @@ class RogueInfoView extends UiViewBase_1.UiViewBase
         };
         this.bho = (e, i) =>
         {
-
             this.TokenDetailPage.OnSelected(e, i)
         };
         this.qho = e =>
         {
-
             1 === e && this.ChangePage(0)
         };
         this.Gho = e =>
         {
-
             1 === e && this.ChangePage(1)
         };
         this.Nho = e =>
         {
-
             1 === e && this.ChangePage(2)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIExtendToggle], [5, UE.UIExtendToggle], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIExtendToggle], [10, UE.UIItem], [11, UE.UIText]];
         this.BtnBindInfo = [[4;
 this.qho], [5;
@@ -70,18 +61,15 @@ this.Nho]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeInfoSelectedToken; this.bho), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeDataUpdate; this.Bho)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeInfoSelectedToken; this.bho), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeDataUpdate; this.Bho)
     }
     async OnBeforeStartAsync()
     {
-
-        this.le0();
+        this.lf0();
         this.ElementPanel = new ElementPanel_1.ElementPanel;
         this.TokenDetailPage = new RogueInfoViewTokenDetail_1.RogueInfoViewTokenDetail;
         this.OverviewPage = new RogueInfoOverview_1.RogueInfoOverview;
@@ -91,10 +79,8 @@ this.Nho]]
     }
     OnStart()
     {
-
         this.TopPanel.CloseCallback = () =>
         {
-
             this.CloseMe()
         };
         this.ElementPanel.Refresh(this.HLn.GetElementInfoList());
@@ -102,16 +88,14 @@ this.Nho]]
         this.TokenDetailPage.SetViewModel(this.HLn);
         this.who.Refresh(this.HLn.SpecialEntryList);
         var e = this.HLn.DefaultPage;
-        i = this.zi0(e);
+        i = this.CT0(e);
         this.GetExtendToggle(i).SetToggleState(1, !1);
         this.ChangePage(e)
     }
-    zi0(e)
+    CT0(e)
     {
-
         switch (e)
         {
-
             case 1:
                 return 5;
             case 2:
@@ -122,7 +106,6 @@ this.Nho]]
     }
     ChangePage(e)
     {
-
         void 0 !== this.SDn && (0 === this.SDn ? this.OverviewPage : 1 === this.SDn ? this.TokenDetailPage : this.who).UiViewSequence.PlaySequence("Close");
         this.TokenDetailPage.SetActive(1 === e);
         this.OverviewPage.SetActive(0 === e);
@@ -130,9 +113,8 @@ this.Nho]]
         this.TokenDetailPage.Update(this.HLn.BuffEntryList);
         0 === e ? (this.GetItem(8).SetUIActive(!1); this.OverviewPage.UiViewSequence.PlaySequence("Start")) : 1 === e ? (this.TokenDetailPage.UiViewSequence.PlaySequence("Start"); e = this.HLn.IsBuffEntryEmpty(); this.GetItem(8).SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RogueNoTokenTips"), e || this.TokenDetailPage.SelectFirstGrid()) : (this.who.UiViewSequence.PlaySequence("Start"); this.GetItem(8).SetUIActive(this.HLn.IsSpecialEntryEmpty()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RogueNoSpecialTips"))
     }
-    le0()
+    lf0()
     {
-
         var e = this.OpenParam;
         e && (this.HLn = e)
     }

@@ -240,11 +240,11 @@ Game.ora = async () =>
 };
 Game.TickPriority2 = e =>
 {
-    Core_1.Core.ForbiddenTickPriority || TickSystem_1.TickSystem.IsPaused || (PlotController_1.PlotController.TickPriority2(e), HoldingHandsController_1.HoldingHandsController.TickPriority2(e), UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming && UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond), CombatMessageController_1.CombatMessageController.TickPriority1(e), VehiclePathMoveController_1.VehiclePathMoveController.TickPriority1(e), ComponentForceTickController_1.ComponentForceTickController.MoveTickPriority1(e))
+    Core_1.Core.ForbiddenTickPriority || TickSystem_1.TickSystem.IsPaused || (PlotController_1.PlotController.TickPriority2(e), HoldingHandsController_1.HoldingHandsController.TickPriority2(e), UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming && !UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode && UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond), CombatMessageController_1.CombatMessageController.TickPriority1(e), VehiclePathMoveController_1.VehiclePathMoveController.TickPriority1(e), ComponentForceTickController_1.ComponentForceTickController.MoveTickPriority1(e))
 };
 Game.TickPriority1 = e =>
 {
-    Core_1.Core.ForbiddenTickPriority ? UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2() : (TickSystem_1.TickSystem.IsPaused || UeMovementTickManageComponent_1.UeMovementTickController.TickManagersPriority1(e), UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2(), TickSystem_1.TickSystem.SetTickFunctionCompletionCallbackInMainThread(0, 1))
+    Core_1.Core.ForbiddenTickPriority ? UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode ? UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond) : UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2() : (TickSystem_1.TickSystem.IsPaused || UeMovementTickManageComponent_1.UeMovementTickController.TickManagersPriority1(e), UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode ? UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagers(e * MathUtils_1.MathUtils.MillisecondToSecond) : UeSkeletalTickManageComponent_1.UeSkeletalTickController.TickManagersStep2(), TickSystem_1.TickSystem.SetTickFunctionCompletionCallbackInMainThread(0, 1))
 };
 Game.r6 = e =>
 {

@@ -1,34 +1,28 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CameraSubModeController = void 0;
 class CameraSubModeController
 {
-
-    Start()
+    Start(t)
     {
-
-        this.OnStart()
+        this.OnStart(t)
     }
     Tick(t)
     {
-
         this.OnTick(t)
     }
     AfterTick(t)
     {
-
         this.OnAfterTick(t)
     }
     End()
     {
-
         this.OnEnd()
     }
-    OnStart()
+    OnStart(t)
     {}
     OnTick(t)
     {}

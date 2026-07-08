@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeRoomFloatTips = void 0;
@@ -12,25 +11,20 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 GenericPromptFloatTipsBase_1 = require("./GenericPromptFloatTipsBase");
 class RoguelikeRoomFloatTips extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase
 {
-
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos.push([2, UE.UISprite])
     }
     SetMainText()
     {
-
         var e;
         ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "RoguelikeRoomFloatTips_Normal", ModelManager_1.ModelManager.WeeklyRogueModel.CurrentLayer, ModelManager_1.ModelManager.WeeklyRogueModel.MaxLayer), LguiUtil_1.LguiUtil.SetLocalTextNew(this.ExtraText, "RoguelikeRoomFloatTips_NormalDesc")) : (e = ModelManager_1.ModelManager.RoguelikeModel.CurRoomType === Protocol_1.Aki.Protocol.d8s.Proto_Normal; this.MainText.SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "RoguelikeRoomFloatTips_Normal", ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, ModelManager_1.ModelManager.RoguelikeModel.TotalRoomCount))
     }
     SetExtraText()
     {
-
         switch (this.GetSprite(2).SetUIActive(!1), ModelManager_1.ModelManager.RoguelikeModel.CurRoomType)
         {
-
             case Protocol_1.Aki.Protocol.d8s.Proto_Normal:
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.ExtraText, "RoguelikeRoomFloatTips_NormalDesc");
                 break;

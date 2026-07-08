@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeeklyRogueUnit = void 0;
@@ -24,10 +23,8 @@ HudUnitBase_1 = require("../HudUnitBase");
 CLOSE_ANIM_TIME = 550;
 class WeeklyRogueUnit extends HudUnitBase_1.HudUnitBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SPe = void 0;
         this.x8c = void 0;
@@ -47,24 +44,20 @@ class WeeklyRogueUnit extends HudUnitBase_1.HudUnitBase
         this.Nml = !1;
         this.lgu = () =>
         {
-
             this.Hwc()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem]], Info_1.Info.IsInTouch() || this.ComponentRegisterInfos.push([6, UE.UIItem])
     }
     async OnBeforeStartAsync()
     {
-
         var e;
         Info_1.Info.IsInTouch() || (e = this.GetItem(6); this.x8c = new CombineKeyItem_1.CombineKeyItem, await this.x8c.CreateByActorAsync(e.GetOwner()); this.x8c.SetUiActive(!1))
     }
     OnStart()
     {
-
         super.OnStart();
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.InitTweenAnim(5);
@@ -73,7 +66,6 @@ class WeeklyRogueUnit extends HudUnitBase_1.HudUnitBase
         var i = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.GetCycleConfig()?.BattleBuffIdMap;
         if (i)
         {
-
             let e = i.get(this.sNu);
             e = e || i.get(0);
             this.eHr = e ?? 0
@@ -87,20 +79,17 @@ this.eHr]);
     }
     Kbe()
     {
-
         const i = this.GetTexture(2);
         i.SetUIActive(!1);
         var e = this.aNu?.ButtonIcon;
         e ? this.Cdt = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture2D; e =>
         {
-
             this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId, e && (i.SetUIActive(!0); i.SetTexture(e))
         }, 103; this.MemoryTag) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 17, "神器图标路径为空", ["神器Id";
 this.sNu])
     }
     OnBeforeShow()
     {
-
         super.OnBeforeShow(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.lgu);
         this.Hwc();
         this.SPe.PlaySequencePurely("Start");
@@ -114,18 +103,15 @@ this.sNu])
     }
     Hwc()
     {
-
         var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
         e && (this.m1t = e.BuffComponent)
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.lgu)
     }
     OnBeforeDestroy()
     {
-
         this.StopTweenAnim(5), super.OnBeforeDestroy();
         this.SPe?.Clear();
         this.SPe = void 0;
@@ -135,7 +121,6 @@ this.sNu])
     }
     async OnBeforeHideAsync()
     {
-
         this.SPe.StopCurrentSequence();
         this.SPe.PlaySequencePurely("Close");
         this.XWu();
@@ -143,43 +128,36 @@ this.sNu])
         this.uat = new CustomPromise_1.CustomPromise;
         this.j3 = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.j3 = void 0;
             this.XWu()
         }, CLOSE_ANIM_TIME), await this.uat.Promise
     }
     XWu()
     {
-
         this.uat && (this.uat.SetResult(); this.uat = void 0)
     }
     BCe()
     {
-
         this.j3 && (TimerSystem_1.TimerSystem.Remove(this.j3); this.j3 = void 0)
     }
     MNu()
     {
-
         var e = ModelManager_1.ModelManager.WeeklyRogueModel.GetBuffIdListByType(4);
         0 < e.length ? this.SNu = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(e[0]) : this.SNu = this.aNu
     }
     Tick(e)
     {
-
         super.Tick(e);
         this.IsShowOrShowing && (this.bst && this.m1t?.GetBuffByHandle(this.p2a) || (this.bst = this.m1t?.GetBuffById(this.eHr); this.p2a = this.bst?.Handle ?? 0); this.bst ? (e = this.bst.GetRemainDuration(); this.x_t(e / this.bst.Duration); this.bMc(e < 1)) : this.x_t(0))
     }
     x_t(e)
     {
-
         this.Nll.Yaw = -360 * e;
         this.edt?.SetUIRelativeRotation(this.Nll);
         this.oNu?.SetFillAmount(e)
     }
     bMc(e)
     {
-
         this.Nml !== e && ((this.Nml = e) ? this.PlayTweenAnim(5) : (this.StopTweenAnim(5); this.GetItem(4)?.SetAlpha(1)))
     }
 }

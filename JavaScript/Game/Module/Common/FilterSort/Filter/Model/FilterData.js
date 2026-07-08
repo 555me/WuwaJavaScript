@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FilterItemData = void 0;
 class FilterItemData
 {
-
     constructor(t = 0; s = void 0; i = void 0)
     {
-
         this.FilterId = t;
         this.Content = s;
         this.xst = i;
@@ -20,12 +17,10 @@ class FilterItemData
     }
     SetIsShowIcon(t)
     {
-
         this.rDt = t
     }
     GetIconPath()
     {
-
         if (this.rDt) return this.xst
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionChangeTimerHelper = void 0;
@@ -11,13 +10,10 @@ FbReduceTime_1 = require("./FbReduceTime");
 FbSetTime_1 = require("./FbSetTime");
 class UnionChangeTimerHelper
 {
-
     static GetUnionChangeTimerObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionChangeTimer.AddTime:
                 return new fb_action_1.AddTime;
             case fb_action_1.UnionChangeTimer.ReduceTime:
@@ -30,10 +26,8 @@ class UnionChangeTimerHelper
     }
     static ReadUnionChangeTimer(e, i)
     {
-
         if (void 0 !== i) switch (e)
         {
-
             case fb_action_1.UnionChangeTimer.AddTime:
                 return FbAddTime_1.FbAddTime.Create(i);
             case fb_action_1.UnionChangeTimer.ReduceTime:

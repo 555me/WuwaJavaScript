@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTeleportTransitionOption = exports.unionToUnionTeleportTransitionOption = exports.UnionTeleportTransitionOption = void 0;
@@ -16,10 +15,8 @@ var UnionTeleportTransitionOption;
 
 function unionToUnionTeleportTransitionOption(t, e)
 {
-
     switch (UnionTeleportTransitionOption[t])
     {
-
         case "NONE":
             return;
         case "TeleportTransitionInDigitalScreen":
@@ -43,10 +40,8 @@ function unionToUnionTeleportTransitionOption(t, e)
 
 function unionListToUnionTeleportTransitionOption(t, e, n)
 {
-
     switch (UnionTeleportTransitionOption[t])
     {
-
         case "NONE":
             return;
         case "TeleportTransitionInDigitalScreen":
@@ -68,7 +63,6 @@ function unionListToUnionTeleportTransitionOption(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.TeleportTransitionInDigitalScreen = 1] = "TeleportTransitionInDigitalScreen";
     t[t.TeleportTransitionInSeamlessType = 2] = "TeleportTransitionInSeamlessType";

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, i)
 {
-
     var n;
     a = arguments.length;
     r = a < 3 ? o : null === i ? i = Object.getOwnPropertyDescriptor(o, t) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchUiRoleSkillComponent = void 0;
@@ -22,55 +20,45 @@ FloroRanchComponentDefine_1 = require("../FloroRanchComponentDefine");
 FloroRanchUiItemBaseComponent_1 = require("./FloroRanchUiItemBaseComponent");
 let FloroRanchUiRoleSkillComponent = class FloroRanchUiRoleSkillComponent extends FloroRanchUiItemBaseComponent_1.FloroRanchUiItemBaseComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.hqu = void 0
     }
     GetUiItem()
     {
-
         return this.hqu || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchUiRoleSkillComponent GetUiItem 实体不存在", ["entityId";
 this.OwnerEntity.EntityId]);
         this.hqu
     }
     async PlayShowAnim()
     {
-
         return this.hqu || (this.hqu = await this.CreateUiItem()), await this.hqu.PlayShowAnim();
         this.hqu
     }
     async CreateUiItem()
     {
-
         var e = UiManager_1.UiManager.GetViewByName("FloroRanchGamePlayView");
         if (e) return e.BindRoleSkillItem(this.OwnerEntity)
     }
     async PlayHideAnim()
     {
-
         this.hqu && (await this.hqu.PlayHideAnim(); this.hqu.UnbindData(); this.hqu = void 0)
     }
     async PlayNormalAnim()
     {
-
         this.hqu && await this.hqu.PlayNormalAnim()
     }
     async PlaySkillAnim()
     {
-
         this.hqu && await this.hqu.PlaySkillAnim()
     }
     Pause()
     {
-
         this.hqu && this.hqu.Pause()
     }
     Resume()
     {
-
         this.hqu && this.hqu.Resume()
     }
 };

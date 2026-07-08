@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleHandBookRootView = void 0;
@@ -12,58 +11,48 @@ RoleRootView_1 = require("../RoleUi/RoleRootView");
 UiCameraAnimationManager_1 = require("../UiCameraAnimation/UiCameraAnimationManager");
 class RoleHandBookRootView extends RoleRootView_1.RoleRootView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.qlo = "";
         this.Glo = !0
     }
     OnCheckIfNeedScene()
     {
-
         return this.Glo
     }
     OnHandleLoadScene()
     {
-
         var e = DynamicTabCamera_1.DynamicTabCamera.GetUiCameraHandleName("RoleHandBookPreviewView");
         this.RoleRootUiCameraHandleData = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !1, !1)
     }
     OnHandleReleaseScene()
     {
-
         UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.RoleRootUiCameraHandleData)
     }
     OnBeforeCreate()
     {
-
         this.qlo = this.OpenParam;
         this.Glo = "RoleHandBookSelectionView" !== this.qlo
     }
     InitRoleIdList()
     {
-
         ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleConfig.GetRoleListByType(1)).sort((e, i) => e.Id - i.Id)
     }
     UpdateSelectRoleInstance()
     {}
     OnAfterShow()
     {
-
         this.TabViewComponent.SetCurrentTabViewState(!0)
     }
     RebuildTabItem()
     {
-
         this.TabDataList = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RoleHandBookRootView");
         var e = this.TabDataList.length;
         this.TabComponent.RefreshTabItemByLength(e)
     }
     OnStart()
     {
-
         this.InitTabComponent();
         this.GetButton(1).GetRootComponent().SetUIActive(!1);
         this.GetItem(3).SetUIActive(!1);
@@ -73,17 +62,14 @@ class RoleHandBookRootView extends RoleRootView_1.RoleRootView
     }
     LoadFloorEffect()
     {
-
         this.Glo && super.LoadFloorEffect()
     }
     OnBeforeDestroy()
     {
-
         this.ClearData()
     }
     OnAfterHide()
     {
-
         this.TabViewComponent.SetCurrentTabViewState(!1)
     }
 }

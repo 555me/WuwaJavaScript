@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, a)
 {
-
     var s;
     r = arguments.length;
     n = r < 3 ? t : null === a ? a = Object.getOwnPropertyDescriptor(t, i) : a;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, a)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterGaitComponent = void 0;
@@ -23,10 +21,8 @@ CharacterUnifiedStateTypes_1 = require("./Abilities/CharacterUnifiedStateTypes")
 STOP_SPEED = 5;
 let CharacterGaitComponent = class CharacterGaitComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.Gce = void 0;
@@ -34,23 +30,19 @@ let CharacterGaitComponent = class CharacterGaitComponent extends EntityComponen
     }
     OnStart()
     {
-
         return this.Hte = this.Entity.GetComponent(3);
-        this.Gce = this.Entity.GetComponent(191);
-        this.HBr = this.Entity.GetComponent(188), !(!this.Hte || !this.Gce || !this.HBr)
+        this.Gce = this.Entity.GetComponent(193);
+        this.HBr = this.Entity.GetComponent(190), !(!this.Hte || !this.Gce || !this.HBr)
     }
     OnTick(e)
     {
-
         var t, i;
         this.Hte.IsAutonomousProxy && (t = this.HBr.MoveState; i = this.HBr.PositionState; this.Gce.HasMoveInput || this.UpdateMoveReleasing(i, t))
     }
     UpdateMoveReleasing(e, t)
     {
-
         if (e === CharacterUnifiedStateTypes_1.ECharPositionState.Ground) switch (t)
         {
-
             case CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop:
             case CharacterUnifiedStateTypes_1.ECharMoveState.RunStop:
             case CharacterUnifiedStateTypes_1.ECharMoveState.SprintStop:
@@ -62,10 +54,8 @@ let CharacterGaitComponent = class CharacterGaitComponent extends EntityComponen
     }
     SetRunStop()
     {
-
         switch (this.HBr.MoveState)
         {
-
             case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
                 this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop);
                 break;
@@ -77,6 +67,6 @@ let CharacterGaitComponent = class CharacterGaitComponent extends EntityComponen
         }
     }
 };
-CharacterGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(65)], CharacterGaitComponent);
+CharacterGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(66)], CharacterGaitComponent);
 exports.CharacterGaitComponent = CharacterGaitComponent;
 //# sourceMappingURL=CharacterGaitComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballWeaponData = void 0;
@@ -9,10 +8,8 @@ const Log_1 = require("../../../../../../Core/Common/Log");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 class PinballWeaponData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.IncId = 0;
         this.FuncValue = 0;
@@ -29,7 +26,6 @@ class PinballWeaponData
     }
     Phrase(t)
     {
-
         this.Id = t.v9n;
         this.IncId = t.b9n;
         this.FuncValue = t.Vws;
@@ -41,22 +37,18 @@ this.Id])
     }
     GetCanDecompose()
     {
-
         return !this.GetIsLock() && 0 === this.RoleId
     }
     SetIsLock(t)
     {
-
         t ? this.FuncValue |= 1 : this.FuncValue &= -2
     }
     GetIsLock()
     {
-
         return 0 < (1 & this.FuncValue)
     }
     GetIsPersonWeapon()
     {
-
         return 0 < this.PersonType
     }
 }

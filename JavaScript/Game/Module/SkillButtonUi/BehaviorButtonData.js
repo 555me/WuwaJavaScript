@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BehaviorButtonData = void 0;
@@ -13,10 +12,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine");
 class BehaviorButtonData
 {
-
     constructor()
     {
-
         this.EntityHandle = void 0;
         this.Config = void 0;
         this.u1t = void 0;
@@ -49,11 +46,10 @@ class BehaviorButtonData
     }
     Refresh(t, i)
     {
-
         this.EntityHandle = t;
         this.Config = i;
         t = t.Entity;
-        if (this.InputAction = i.ActionType; this.ButtonType = i.ButtonType; this.ActionName = InputEnums_1.EInputAction[this.InputAction]; this.DefaultSkillId = i.SkillId; this.Kst = t.GetComponent(220); this.u1t = t.GetComponent(0); this.TSo = t.GetComponent(44); this.State = 0; this.SkillIconPathList = [], i.SkillIcons)
+        if (this.InputAction = i.ActionType; this.ButtonType = i.ButtonType; this.ActionName = InputEnums_1.EInputAction[this.InputAction]; this.DefaultSkillId = i.SkillId; this.Kst = t.GetComponent(222); this.u1t = t.GetComponent(0); this.TSo = t.GetComponent(44); this.State = 0; this.SkillIconPathList = [], i.SkillIcons)
             for (const s of i.SkillIcons) this.SkillIconPathList.push(s);
         this.RoleConfig = this.u1t?.GetRoleConfig();
         this.qSo();
@@ -65,7 +61,6 @@ class BehaviorButtonData
     }
     qSo()
     {
-
         this.DisableTagIds.length = 0;
         this.DisableSkillIdTagIds.clear();
         this.VisibleTagIds.length = 0;
@@ -76,7 +71,6 @@ class BehaviorButtonData
         for (var [i, s] of this.Config.DisableSkillIdTags)
             if (s)
             {
-
                 let t = this.DisableSkillIdTagIds.get(i);
                 t || (t = new Set; this.DisableSkillIdTagIds.set(i, t));
                 for (const f of s.ArrayInt) t.add(f)
@@ -89,7 +83,6 @@ class BehaviorButtonData
     }
     RefreshSkillId()
     {
-
         var t, i;
         s = this.SkillId;
         this.SkillId = this.DefaultSkillId;
@@ -97,7 +90,6 @@ class BehaviorButtonData
         for ([t, i] of this.SkillIdTagMap)
             if (this.mSo(t))
             {
-
                 this.SkillId = i;
                 this.E9_ = t;
                 break
@@ -105,12 +97,10 @@ class BehaviorButtonData
     }
     Jlo()
     {
-
         this.SkillId ? this.ESo = this.TSo.GetSkillInfo(this.SkillId) : this.ESo = void 0
     }
     RefreshIsEnable()
     {
-
         for (const s of this.DisableTagIds)
             if (this.mSo(s)) return void(this.IsEnableInternal = !1);
         if (this.SkillId)
@@ -120,13 +110,11 @@ class BehaviorButtonData
     }
     RefreshIsVisible()
     {
-
         if (0 < this.VisibleTagIds.length)
             for (const t of this.VisibleTagIds)
                 if (this.mSo(t)) return void(this.IsVisibleInternal = !0);
         if (101 !== this.ButtonType || this.RoleConfig?.IsAim || ModelManager_1.ModelManager.BattleUiModel.MotorcycleData?.IsDriving)
         {
-
             for (const i of this.HiddenTagIds)
                 if (this.mSo(i)) return void(this.IsVisibleInternal = !1);
             this.IsVisibleInternal = !0
@@ -135,7 +123,6 @@ class BehaviorButtonData
     }
     RefreshSkillTexturePath()
     {
-
         if (this.I9_ = 0; this.SkillIconTagIds && 0 < this.SkillIconTagIds.length)
             for (const i of this.SkillIconTagIds)
                 if (this.mSo(i) && this.T9_(i)) return;
@@ -145,79 +132,64 @@ class BehaviorButtonData
     }
     RefreshDynamicEffect()
     {
-
         for (var [t, i] of this.DynamicEffectTagIdMap)
             if (this.mSo(t)) return void(this.DynamicEffectId = i);
         this.DynamicEffectId = 0
     }
     mSo(t)
     {
-
         return !!this.Kst && this.Kst.HasTag(t)
     }
     RefreshSkillTexturePathBySkillIconTag(t)
     {
-
         0 !== this.I9_ ? this.RefreshSkillTexturePath() : this.T9_(t)
     }
     T9_(t)
     {
-
         var i;
         s = ConfigManager_1.ConfigManager.SkillButtonConfig.GetSkillIconConfigByTag(t);
         return !!s && (i = s.IconPath; this.SkillIconName = s.Name, !StringUtils_1.StringUtils.IsEmpty(i)) && (this.SkillTexturePath = i; this.I9_ = t, !0)
     }
     IsEnable()
     {
-
         return this.IsEnableInternal
     }
     GetSkillId()
     {
-
         return this.SkillId
     }
     GetDisableSkillIdTagIds()
     {
-
         return this.DisableSkillIdTagIds
     }
     SetEnable(t)
     {
-
         this.IsEnableInternal = t
     }
     GetButtonType()
     {
-
         return this.ButtonType
     }
     IsVisible()
     {
-
         return this.IsVisibleInternal
     }
     GetSkillTexturePath()
     {
-
         return this.SkillTexturePath
     }
     IsSkillIdChangeByTag()
     {
-
         return 0 !== this.E9_
     }
     GetDynamicEffectConfig()
     {
-
         if (0 !== this.DynamicEffectId) return ConfigManager_1.ConfigManager.SkillButtonConfig.GetSkillButtonEffectConfig(this.DynamicEffectId)
     }
     GetActionName()
     {
-
         if (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving)
         {
-
             var t = BehaviorButtonData.mXf.get(this.ButtonType);
             if (t) return t
         }

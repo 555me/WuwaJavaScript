@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattlePhantomAffix = void 0;
@@ -17,10 +16,8 @@ RogueBattleTokenElementWithCount_1 = require("./RogueBattleTokenElementWithCount
 COMPLETE = "Complete";
 class RogueBattlePhantomAffix extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.ElementLayout = void 0;
@@ -30,18 +27,15 @@ class RogueBattlePhantomAffix extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIHorizontalLayout]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.ElementLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.jli);
         this.AdaptationElementLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.jli), Promise.resolve()
     }
     Refresh(t, e, i)
     {
-
         this.Data = t;
         this.RefreshLayout();
         this.RefreshElement();
@@ -50,20 +44,17 @@ class RogueBattlePhantomAffix extends GridProxyAbstract_1.GridProxyAbstract
     }
     RefreshAttrText()
     {
-
         var t, e, i;
         s = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResAffix(this.Data.v9n);
         s && (t = ModelManager_1.ModelManager.RogueBattleModel.DescMode; e = this.GetText(0), (i = this.GetText(7))?.SetColor(this.Data?.t5c ? UE.Color.FromHex("BEFE58FF") : UE.Color.FromHex("ECE5D8FF")), e?.SetColor(this.Data?.t5c ? UE.Color.FromHex("BEFE58FF") : UE.Color.FromHex("ECE5D8FF")); 0 === t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(e, s.AffixDescSimple), LguiUtil_1.LguiUtil.SetLocalTextNew(i, s.AffixDescSimple)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(e, s.AffixDesc, ...s.AffixDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(i, s.AffixDesc, ...s.AffixDescParam)))
     }
     RefreshUnlock()
     {
-
         this.GetSprite(3).SetUIActive(this.Data.t5c);
         this.GetSprite(4).SetUIActive(!this.Data.t5c)
     }
     RefreshLayout()
     {
-
         var t = this.GetText(0);
         t = t.GetTextRenderSize().X < t.Width;
         e = this.GetHorizontalLayout(1).GetRootComponent().GetParentAsUIItem();
@@ -76,13 +67,11 @@ class RogueBattlePhantomAffix extends GridProxyAbstract_1.GridProxyAbstract
     }
     RefreshElement()
     {
-
         const t = RogueBattleUtils_1.RogueBattleUtils.ConvertElementUnitsToElementInfo(this.Data.ZVc);
         this.ElementLayout.RefreshByData(t);
         this.AdaptationElementLayout.RefreshByData(t);
         var e = new UiAsyncTask_1.UiAsyncTask("RogueBattlePhantomAffix.RefreshElement", async () =>
         {
-
             await Promise.all([this.ElementLayout.RefreshByDataAsync(t);
 this.AdaptationElementLayout.RefreshByDataAsync(t)])
         });
@@ -90,7 +79,6 @@ this.AdaptationElementLayout.RefreshByDataAsync(t)])
     }
     PlayComplete()
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName(COMPLETE)
     }
 }

@@ -5,13 +5,10 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.MotorcycleDiyImportPresetView = void 0;
 const UE = require("ue");
-Info_1 = require("../../../../../../Core/Common/Info");
 CommonParamById_1 = require("../../../../../../Core/Define/ConfigCommon/CommonParamById");
 MultiTextLang_1 = require("../../../../../../Core/Define/ConfigQuery/MultiTextLang");
 Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 FNameUtil_1 = require("../../../../../../Core/Utils/FNameUtil");
-EventDefine_1 = require("../../../../../Common/Event/EventDefine");
-EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
@@ -21,7 +18,6 @@ UiManager_1 = require("../../../../../Ui/UiManager");
 CommonInputViewController_1 = require("../../../../Common/InputView/Controller/CommonInputViewController");
 UiCameraInputComponent_1 = require("../../../../Common/UiCamera/UiCameraInputComponent");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
-UiNavigationNewController_1 = require("../../../../UiNavigation/New/UiNavigationNewController");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
 MotorcycleUiModelUtil_1 = require("../../../Model/MotorcycleUiModelUtil");
@@ -29,6 +25,10 @@ MotorcycleDiyPresetDecorationItem_1 = require("../../Item/MotorcycleDiyPresetDec
 MotorcycleDiyPresetItem_1 = require("../../Item/MotorcycleDiyPresetItem");
 MotorcycleDiyPresetStickerItem_1 = require("../../Item/MotorcycleDiyPresetStickerItem");
 MotorcycleDiyDefine_1 = require("../../MotorcycleDiyDefine");
+EventSystem_1 = require("../../../../../Common/Event/EventSystem");
+EventDefine_1 = require("../../../../../Common/Event/EventDefine");
+UiNavigationNewController_1 = require("../../../../UiNavigation/New/UiNavigationNewController");
+Info_1 = require("../../../../../../Core/Common/Info");
 class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
 {
     constructor()
@@ -39,30 +39,30 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
         this.t2f = void 0;
         this.Gyf = void 0;
         this.KEg = void 0;
-        this.Mwp = void 0;
-        this.Ewp = void 0;
+        this.PDp = void 0;
+        this.ADp = void 0;
         this.ebl = void 0;
         this.zqo = void 0;
         this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent;
         this.r2f = [];
         this.XEg = [];
         this.YEg = 0;
-        this.Iwp = void 0;
-        this.T7p = void 0;
-        this.Twp = -1;
-        this.Rwp = "";
-        this.Lwp = 0;
+        this.UDp = void 0;
+        this.XQp = void 0;
+        this.DDp = -1;
+        this.xDp = "";
+        this.BDp = 0;
         this.dIf = !0;
-        this.Mu0 = !1;
-        this.cJp = [830, -490];
-        this.dJp = [637, -390];
+        this.B0v = !1;
+        this.tc0 = [830, -490];
+        this.ic0 = [637, -390];
         this.o2f = (e, t, i) =>
         {
             this.ebl && this.ebl.SetToggleState(0);
             this.ebl = i;
             this.ebl.SetToggleState(1);
-            this.Twp = t;
-            this.bwp(e)
+            this.DDp = t;
+            this.kDp(e)
         };
         this.s2f = () =>
         {
@@ -71,91 +71,91 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
         };
         this.a2f = () => new MotorcycleDiyPresetStickerItem_1.MotorcycleDiyPresetStickerItem;
         this.JEg = () => new MotorcycleDiyPresetDecorationItem_1.MotorcycleDiyPresetDecorationItem;
-        this.hh0 = () =>
+        this.Y40 = () =>
         {
-            var e = this.Iwp;
+            var e = this.UDp;
             t = 0 === e.OfficialId;
-            e && (t ? (this.Twp = -1; e = ModelManager_1.ModelManager.MotorcycleDiyModel; this.Pwp(!0; this.Twp, !1, !0), (t = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).IsCurEquipped = !0; t.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DIYProjectPresent") ?? ""; t.FrameId = e.GetEquippedFrameId(); t.StickerIds = e.GetEquippedStickerIdList(); t.DecorateIds = e.GetEquippedDecorationIdList(); this.e2f.RefreshPresetInfo(t); this.e2f.SetToggleState(1)) : this.Pwp(!1, 0, !1, !0))
+            e && (t ? (this.DDp = -1; e = ModelManager_1.ModelManager.MotorcycleDiyModel; this.GDp(!0; this.DDp, !1, !0), (t = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).IsCurEquipped = !0; t.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DIYProjectPresent") ?? ""; t.FrameId = e.GetEquippedFrameId(); t.StickerIds = e.GetEquippedStickerIdList(); t.DecorateIds = e.GetEquippedDecorationIdList(); this.e2f.RefreshPresetInfo(t); this.e2f.SetToggleState(1)) : this.GDp(!1, 0, !1, !0))
         };
-        this.wwp = e =>
+        this.qDp = e =>
         {
-            this.Ewp.SetToggleStateForce(0, !1);
+            this.ADp.SetToggleStateForce(0, !1);
             this.e2f.SetToggleState(1);
-            this.Pwp(!0, -1, !0, !0);
+            this.GDp(!0, -1, !0, !0);
             this.UiViewSequence?.PlaySequencePurely("Switch")
         };
-        this.Awp = e =>
+        this.ODp = e =>
         {
-            this.Mwp.SetToggleStateForce(0, !1);
-            this.Pwp(!1, 0, !1, !0);
+            this.PDp.SetToggleStateForce(0, !1);
+            this.GDp(!1, 0, !1, !0);
             this.UiViewSequence?.PlaySequencePurely("Switch")
         };
         this.tSf = () =>
         {
             this.dIf = !this.dIf;
             var e = this.dIf;
-            this.GetItem(31).SetUIActive(e), e && Info_1.Info.IsInGamepad() && (e = this.t2f.GetItemByIndex(this.Twp)) && (this.Mu0 = !0, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0, !0))
+            this.GetItem(31).SetUIActive(e), e && Info_1.Info.IsInGamepad() && (e = this.t2f.GetItemByIndex(this.DDp)) && (this.B0v = !0, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0, !0, !0))
         };
-        this.Uwp = () =>
+        this.FDp = () =>
         {
-            this.sBp(this.T7p);
+            this.wGp(this.XQp);
             var e = {
                 PartTabIndex: 1,
                 IsNeedResetMotor: !0,
-                PresetData: this.T7p,
+                PresetData: this.XQp,
                 CustomMode: 0,
                 OnNewCustomPresetCreated: e =>
                 {
-                    this.Twp = e
+                    this.DDp = e
                 }
             };
             UiManager_1.UiManager.OpenView("MotorcycleDiyEditRootView", e)
         };
-        this.xwp = () =>
+        this.VDp = () =>
         {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(489);
             e.FunctionMap.set(2, () =>
             {
-                ControllerHolder_1.ControllerHolder.MotorcycleDiyController.DeleteMotorOutlookPresetRequest(this.Iwp.CustomId, () =>
+                ControllerHolder_1.ControllerHolder.MotorcycleDiyController.DeleteMotorOutlookPresetRequest(this.UDp.CustomId, () =>
                 {
-                    this.Twp = this.Twp - 1, 0 < ModelManager_1.ModelManager.MotorcycleDiyModel.GetAllPresetDataList(!0).length && (this.Twp = Math.max(this.Twp, 0));
-                    this.Twp < 0 && this.e2f.SetToggleState(1);
-                    this.Pwp(!0; this.Twp)
+                    this.DDp = this.DDp - 1, 0 < ModelManager_1.ModelManager.MotorcycleDiyModel.GetAllPresetDataList(!0).length && (this.DDp = Math.max(this.DDp, 0));
+                    this.DDp < 0 && this.e2f.SetToggleState(1);
+                    this.GDp(!0; this.DDp)
                 })
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
-        this.Bwp = () =>
+        this.HDp = () =>
         {
-            this.Iwp && this.sBp(this.Iwp);
+            this.UDp && this.wGp(this.UDp);
             var e = {
                 PartTabIndex: 1,
                 IsNeedResetMotor: !0,
-                PresetData: this.Iwp,
+                PresetData: this.UDp,
                 CustomMode: 1
             };
             UiManager_1.UiManager.OpenView("MotorcycleDiyEditRootView", e)
         };
-        this.kwp = () =>
+        this.jDp = () =>
         {
-            CommonInputViewController_1.CommonInputViewController.OpenMotorcycleDiyNameInputView(this.aBp; this.Rwp)
+            CommonInputViewController_1.CommonInputViewController.OpenMotorcycleDiyNameInputView(this.PGp; this.xDp)
         };
-        this.aBp = async e =>
+        this.PGp = async e =>
         {
             var t = ModelManager_1.ModelManager.MotorcycleDiyModel;
             i = t.GetEquippedFrameId();
             o = t.GetEquippedStickerIdList();
             r = t.GetEquippedDecorationIdList();
             o = await ControllerHolder_1.ControllerHolder.MotorcycleDiyController.CreateMotorOutlookPresetRequestAsync(o, r, i, e);
-            return o === Protocol_1.Aki.Protocol.Q4n.KRs && (t.ResetSelectedItemInfo(); this.Pwp(!0; t.GetAllPresetDataList(!0).length - 1), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIYProjectTips02")), o
+            return o === Protocol_1.Aki.Protocol.Q4n.KRs && (t.ResetSelectedItemInfo(); this.GDp(!0; t.GetAllPresetDataList(!0).length - 1), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIYProjectTips02")), o
         };
-        this.qwp = () =>
+        this.$Dp = () =>
         {
-            CommonInputViewController_1.CommonInputViewController.OpenMotorcycleDiyNameInputView(this.hBp; this.Iwp?.Name ?? "")
+            CommonInputViewController_1.CommonInputViewController.OpenMotorcycleDiyNameInputView(this.AGp; this.UDp?.Name ?? "")
         };
-        this.hBp = async e =>
+        this.AGp = async e =>
         {
-            e = await ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EditMotorOutlookPresetRequestAsync(this.Iwp.CustomId; this.Iwp.StickerIds; this.Iwp.DecorateIds; this.Iwp.FrameId, e);
-            return e === Protocol_1.Aki.Protocol.Q4n.KRs && (this.Pwp(!0; this.Twp), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIYProjectTips05")), e
+            e = await ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EditMotorOutlookPresetRequestAsync(this.UDp.CustomId; this.UDp.StickerIds; this.UDp.DecorateIds; this.UDp.FrameId, e);
+            return e === Protocol_1.Aki.Protocol.Q4n.KRs && (this.GDp(!0; this.DDp), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIYProjectTips05")), e
         };
         this.iSf = () =>
         {
@@ -164,7 +164,7 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
             {
                 ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorOutLookRequest(this.r2f; this.XEg; this.YEg, () =>
                 {
-                    this.e2f.RefreshPresetInfo(this.Iwp), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYTips02");
+                    this.e2f.RefreshPresetInfo(this.UDp), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYTips02");
                     this.CloseMe()
                 })
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
@@ -181,14 +181,14 @@ class MotorcycleDiyImportPresetView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIVerticalLayout], [3, UE.UIExtendToggle], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UITexture], [7, UE.UIScrollViewWithScrollbarComponent], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIScrollViewWithScrollbarComponent], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIDraggableComponent], [22, UE.UIItem], [30, UE.UIItem], [21, UE.UIText], [19, UE.UIExtendToggle], [20, UE.UIExtendToggle], [24, UE.UIExtendToggle], [26, UE.UIHorizontalLayout], [23, UE.UIButtonComponent], [27, UE.UIButtonComponent], [28, UE.UIButtonComponent], [29, UE.UIButtonComponent], [25, UE.UIButtonComponent], [13, UE.UIButtonComponent], [31, UE.UIItem], [32, UE.UIText], [33, UE.UIItem], [34, UE.UIItem]];
         this.BtnBindInfo = [[19;
-this.wwp], [20;
-this.Awp], [24;
+this.qDp], [20;
+this.ODp], [24;
 this.tSf], [23;
-this.Uwp], [27;
-this.xwp], [28;
-this.Bwp], [29;
-this.kwp], [25;
-this.qwp], [13;
+this.FDp], [27;
+this.VDp], [28;
+this.HDp], [29;
+this.jDp], [25;
+this.$Dp], [13;
 this.iSf]]
     }
     async OnBeforeStartAsync()
@@ -201,16 +201,16 @@ this.iSf]]
 this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         this.lqe.SetCloseCallBack(this.lPe);
         this.lqe.SetHelpBtnActive(!1);
-        this.Lwp = CommonParamById_1.configCommonParamById.GetIntConfig("MotorOutlookPresetSaveMax") ?? 0;
-        this.Rwp = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DIYProjectDefaultName") ?? "";
+        this.BDp = CommonParamById_1.configCommonParamById.GetIntConfig("MotorOutlookPresetSaveMax") ?? 0;
+        this.xDp = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DIYProjectDefaultName") ?? "";
         var e = ModelManager_1.ModelManager.MotorcycleDiyModel;
-        t = (this.T7p = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData; this.T7p.FrameId = e.GetDefaultFrameId(); this.T7p.StickerIds = e.GetDefaultStickerIdList(); this.T7p.DecorateIds = e.GetDefaultDecorationIdList(); this.T7p.Name = this.Rwp; this.Iwp = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData; this.Iwp);
-        e = (t.IsCurEquipped = !0; t.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DIYProjectPresent") ?? ""; t.FrameId = e.GetEquippedFrameId(); t.StickerIds = e.GetEquippedStickerIdList(); t.DecorateIds = e.GetEquippedDecorationIdList(); this.e2f.RefreshPresetInfo(t); this.e2f.OnClickToggleBack = this.o2f; this.e2f.OnSelected(); this.Mwp = this.GetExtendToggle(19); this.Mwp.SetToggleStateForce(1, !1); this.Ewp = this.GetExtendToggle(20); this.Mwp.CanExecuteChange.Bind(() =>
+        t = (this.XQp = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData; this.XQp.FrameId = e.GetDefaultFrameId(); this.XQp.StickerIds = e.GetDefaultStickerIdList(); this.XQp.DecorateIds = e.GetDefaultDecorationIdList(); this.XQp.Name = this.xDp; this.UDp = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData; this.UDp);
+        e = (t.IsCurEquipped = !0; t.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DIYProjectPresent") ?? ""; t.FrameId = e.GetEquippedFrameId(); t.StickerIds = e.GetEquippedStickerIdList(); t.DecorateIds = e.GetEquippedDecorationIdList(); this.e2f.RefreshPresetInfo(t); this.e2f.OnClickToggleBack = this.o2f; this.e2f.OnSelected(); this.PDp = this.GetExtendToggle(19); this.PDp.SetToggleStateForce(1, !1); this.ADp = this.GetExtendToggle(20); this.PDp.CanExecuteChange.Bind(() =>
         {
-            return 1 !== this.Mwp.GetToggleState()
-        }); this.Ewp.CanExecuteChange.Bind(() =>
+            return 1 !== this.PDp.GetToggleState()
+        }); this.ADp.CanExecuteChange.Bind(() =>
         {
-            return 1 !== this.Ewp.GetToggleState()
+            return 1 !== this.ADp.GetToggleState()
         }); this.InitCameraInputData(); this.GetScrollViewWithScrollbar(1).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass()));
         this.zqo = e;
         this.zqo?.Play()
@@ -218,15 +218,15 @@ this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     OnBeforeShow()
     {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0);
-        this.Pwp(!0; this.Twp, !0)
+        this.GDp(!0; this.DDp, !0)
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.hh0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.Y40)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.hh0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.Y40)
     }
     OnAfterShow()
     {
@@ -242,17 +242,17 @@ this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
     }
-    Pwp(e; t = -1; i = !0; o = !1)
+    GDp(e; t = -1; i = !0; o = !1)
     {
         var r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetAllPresetDataList(e);
         s = r.length;
-        h = s >= this.Lwp;
+        h = s >= this.BDp;
         this.GetButton(23).RootUIComp.SetUIActive(e);
         this.GetButton(23).SetSelfInteractive(!h);
         this.GetItem(4).SetUIActive(!e);
         this.GetItem(33).SetUIActive(e);
         this.GetItem(34).SetUIActive(e);
-        this.GetItem(22).SetUIActive(s <= 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "DIYProjectList", s; this.Lwp);
+        this.GetItem(22).SetUIActive(s <= 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "DIYProjectList", s; this.BDp);
         this.t2f.SetActive(0 < s);
         this.t2f.RefreshByData(r, () =>
         {
@@ -267,7 +267,7 @@ this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
             }
         }, o)
     }
-    bwp(e)
+    kDp(e)
     {
         this.zEg(e);
         this.ZEg(e);
@@ -275,12 +275,12 @@ this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         var t = 0 < e.CustomId;
         i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetAllPresetDataList(!0).length;
         o = e.IsCurEquipped;
-        i = i >= this.Lwp;
-        i = (this.GetItem(30).SetUIActive(o && i); this.GetButton(29).RootUIComp.SetUIActive(o && !i); this.GetButton(27).RootUIComp.SetUIActive(t); this.GetButton(25).RootUIComp.SetUIActive(t); this.GetButton(28).RootUIComp.SetUIActive(t); this.GetButton(13).RootUIComp.SetUIActive(!o); this.GetText(32).SetText(e.Name), 0 < e.CustomId && (this.Iwp = e); this.GetButton(25).RootUIComp.IsUIActiveSelf());
+        i = i >= this.BDp;
+        i = (this.GetItem(30).SetUIActive(o && i); this.GetButton(29).RootUIComp.SetUIActive(o && !i); this.GetButton(27).RootUIComp.SetUIActive(t); this.GetButton(25).RootUIComp.SetUIActive(t); this.GetButton(28).RootUIComp.SetUIActive(t); this.GetButton(13).RootUIComp.SetUIActive(!o); this.GetText(32).SetText(e.Name), 0 < e.CustomId && (this.UDp = e); this.GetButton(25).RootUIComp.IsUIActiveSelf());
         t = this.GetHorizontalLayout(26).RootUIComp;
-        t.SetWidth((i ? this.cJp : this.dJp)[0]);
-        t.SetAnchorOffsetX((i ? this.cJp : this.dJp)[1]);
-        this.Mu0 ? this.Mu0 = !1 : (o = {
+        t.SetWidth((i ? this.tc0 : this.ic0)[0]);
+        t.SetAnchorOffsetX((i ? this.tc0 : this.ic0)[1]);
+        this.B0v ? this.B0v = !1 : (o = {
             FrameId: this.YEg,
             StickerIds: this.r2f,
             DecorationIds: this.XEg
@@ -339,7 +339,7 @@ this.e2f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         };
         this.CameraInputComponent.InitData(e)
     }
-    sBp(e)
+    wGp(e)
     {
         const i = ModelManager_1.ModelManager.MotorcycleDiyModel;
         e.StickerIds.forEach((e, t) =>

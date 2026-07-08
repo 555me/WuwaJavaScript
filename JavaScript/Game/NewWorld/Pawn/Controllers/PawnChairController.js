@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PawnChairController = exports.SubEntityInteractLogicController = void 0;
@@ -12,41 +11,34 @@ Vector_1 = require("../../../../Core/Utils/Math/Vector");
 ModelManager_1 = require("../../../Manager/ModelManager");
 class SubEntityInteractLogicController
 {
-
     constructor(t)
     {
-
         this.MasterEntity = void 0;
         this.Entity = void 0;
         this.CreatureDataComp = void 0;
         this.InteractComp = void 0;
         this.CreatureDataComp = t;
         this.Entity = t.Entity;
-        this.InteractComp = this.Entity.GetComponent(212)?.GetInteractController()
+        this.InteractComp = this.Entity.GetComponent(214)?.GetInteractController()
     }
     Possess(t; r = 0)
     {
-
         return !0
     }
     UnPossess(t)
     {
-
         return !0
     }
     IsPossessed()
     {
-
         return void 0 !== this.MasterEntity
     }
     IsPossessedBy(t)
     {
-
         return void 0 !== this.MasterEntity && this.MasterEntity === t
     }
     Dispose()
     {
-
         this.MasterEntity = void 0;
         this.Entity = void 0;
         this.CreatureDataComp = void 0;
@@ -56,27 +48,22 @@ class SubEntityInteractLogicController
 SubEntityInteractLogicController.TmpVector2 = Vector_1.Vector.Create();
 class PawnChairController extends SubEntityInteractLogicController
 {
-
     constructor()
     {
-
         super(...arguments);
         this.x4a = 40;
         this.mrr = void 0
     }
     Possess(t, r)
     {
-
         return this.MasterEntity = t, !0
     }
     UnPossess(t)
     {
-
         return !(this.MasterEntity = void 0)
     }
     GetSitLocation()
     {
-
         var t = PawnChairController.TmpVector;
         r = (t.Reset(), PawnChairController.TmpVector2);
         s = this.Entity.GetComponent(1);
@@ -88,15 +75,12 @@ class PawnChairController extends SubEntityInteractLogicController
     }
     GetForwardDirection()
     {
-
         return this.Entity.GetComponent(1).ActorRightProxy
     }
     drr(r)
     {
-
         if (this.mrr && this.MasterEntity && this.mrr.GetIsSceneInteractionLoadCompleted())
         {
-
             var s = r ? 0 : 2;
             i = this.MasterEntity.GetComponent(2);
             t = (0, puerts_1.$ref)(void 0);
@@ -108,7 +92,6 @@ this.mrr.CreatureData.GetPbDataId()]);
             for (let t = 0; t < o;
                 ++t)
             {
-
                 var n = e.Get(t);
                 h = (0, puerts_1.$ref)(void 0);
                 a = (n.GetAttachedActors(h), (0, puerts_1.$unref)(h));
@@ -116,7 +99,6 @@ this.mrr.CreatureData.GetPbDataId()]);
                 for (let t = 0; t < l;
                     ++t)
                 {
-
                     var u = a.Get(t);
                     u.IsValid() && (i.Actor.IgnoreActorWhenMoving(a.Get(t), r, !0), (u = u)?.IsValid()) && u.GetComponentByClass(UE.StaticMeshComponent.StaticClass())?.SetCollisionResponseToChannel(2, s)
                 }
@@ -125,20 +107,17 @@ this.mrr.CreatureData.GetPbDataId()]);
     }
     ResetCollision()
     {
-
-        this.Entity.GetComponent(217) && this.drr(!1)
+        this.Entity.GetComponent(219) && this.drr(!1)
     }
     IgnoreCollision()
     {
-
-        this.Entity.GetComponent(217) && this.drr(!0)
+        this.Entity.GetComponent(219) && this.drr(!0)
     }
     IsSceneInteractionLoadCompleted()
     {
-
         var t;
-        r = this.Entity.GetComponent(217);
-        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.Valid || (this.mrr = t.Entity.GetComponent(217), !this.mrr) || !this.mrr.GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
+        r = this.Entity.GetComponent(219);
+        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.Valid || (this.mrr = t.Entity.GetComponent(219), !this.mrr) || !this.mrr.GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
     }
 }
 exports.PawnChairController = PawnChairController;

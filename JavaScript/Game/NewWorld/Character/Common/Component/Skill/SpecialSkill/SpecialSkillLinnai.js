@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialSkillLinnai = void 0;
@@ -13,10 +12,8 @@ JUMP_EXIT_CLIMB_DELAY_TIME = 800;
 SPECIAL_TAG_LISTENER_DA = "/Game/Aki/Character/Role/FemaleM/LinNai/Data/DA_SpecialTagConfig.DA_SpecialTagConfig";
 class SpecialSkillLinnai extends SpecialSkillBase_1.SpecialSkillBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hsg = 0;
         this.RWr = void 0;
@@ -27,7 +24,6 @@ class SpecialSkillLinnai extends SpecialSkillBase_1.SpecialSkillBase
         this.NSg = void 0;
         this.$sg = i =>
         {
-
             var t = this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground;
             e = this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air;
             s = this.Gce?.LastJumpTime ?? 0;
@@ -41,25 +37,22 @@ class SpecialSkillLinnai extends SpecialSkillBase_1.SpecialSkillBase
         };
         this.VSg = (i, t) =>
         {
-
             t ? this.RWr?.ResetClimbObjectConfig("FemaleLinnaiSpecial") : this.RWr?.ResetClimbObjectConfig("FemaleM")
         }
     }
     OnStart()
     {
-
         var i = this.SpecialSkillComponent.Entity;
-        this.Gce = i.GetComponent(191);
-        this.jsg = i.GetComponent(221);
+        this.Gce = i.GetComponent(193);
+        this.jsg = i.GetComponent(223);
         this.RWr = i.GetComponent(38);
-        this.Lie = i.GetComponent(220);
-        this.rJo = i.GetComponent(113);
+        this.Lie = i.GetComponent(222);
+        this.rJo = i.GetComponent(115);
         this.Hsg = this.jsg?.InitTagListenerConfig(SPECIAL_TAG_LISTENER_DA; this.$sg) ?? 0;
         this.NSg = this.Lie?.ListenForTagAddOrRemove(35512583; this.VSg)
     }
     OnEnd()
     {
-
         this.jsg?.RemoveTagListenerConfig(this.Hsg);
         this.Lie?.RemoveTagAddOrRemoveListener(35512583; this.VSg);
         this.NSg?.EndTask();

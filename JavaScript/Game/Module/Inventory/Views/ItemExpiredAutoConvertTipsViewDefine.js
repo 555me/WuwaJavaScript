@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemExpiredAutoConvertTipsViewDefine = void 0;
 class ItemExpiredAutoConvertTipsViewDefine
 {
-
     constructor()
     {
-
         this.TitleText = "";
         this.BeforeTitleText = "";
         this.AfterTitleText = "";

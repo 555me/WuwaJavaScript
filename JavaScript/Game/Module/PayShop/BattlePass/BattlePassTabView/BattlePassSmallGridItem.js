@@ -1,20 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattlePassSmallGridItem = void 0;
 const CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallItemGrid");
 class BattlePassSmallGridItem extends CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
 {
-
     RefreshItem(e, t)
     {
-
         var m = e[1];
         e = {
-
             Data: e,
             Type: 4,
             ItemConfigId: e[0].ItemId,

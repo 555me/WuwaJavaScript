@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.globalConfigTemp = exports.globalConfig = exports.BRANCH_EXTENSIONS_DIR = exports.USE_TEMP_PATH = exports.GLOBAL_CONFIG_PATH = void 0;
@@ -9,10 +8,8 @@ const Init_1 = require("./Init");
 
 function getGlobalConfig()
 {
-
     return (0, Init_1.isUe5)() ?
     {
-
         ActionConfigPath: "Content/Data/Json/Action.json",
         ComponentConfigPath: "Content/Data/Json/Component.json",
         EntityConfigPath: "Content/Data/Json/Entity.json",
@@ -70,7 +67,6 @@ function getGlobalConfig()
         AreaQuestTracking: "Content/Data/Json/AreaQuestTracking.json"
     } :
     {
-
         FlowListDir: "../Config/Raw/Tables/k.可视化编辑/j.剧情",
         QuestListDir: "../Config/Raw/Tables/k.可视化编辑/r.任务",
         LevelPlayListDir: "../Config/Raw/Tables/k.可视化编辑/w.玩法",
@@ -140,7 +136,6 @@ exports.USE_TEMP_PATH = "../Config/Raw/Tables/k.可视化编辑/__Temp__/UseTemp
 exports.BRANCH_EXTENSIONS_DIR = "../Config/Raw/Tables/k.可视化编辑/b.BranchExtensions";
 exports.globalConfig = getGlobalConfig();
 exports.globalConfigTemp = {
-
     ActionConfigPath: "Content/Data/Json/Action.json",
     ComponentConfigPath: "Content/Data/Json/Component.json",
     EntityConfigPath: "Content/Aki/Data/UniverseEditorConfig/Entity.json",

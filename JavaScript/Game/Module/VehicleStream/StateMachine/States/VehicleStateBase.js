@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleStateBase = void 0;
@@ -16,10 +15,8 @@ ActorUtils_1 = require("../../../../Utils/ActorUtils");
 VehicleStreamDefine_1 = require("../../VehicleStreamDefine");
 class VehicleStateBase
 {
-
     constructor(e, t)
     {
-
         this.State = e;
         this.BlackBoard = t;
         this.HitLocation = Vector_1.Vector.Create();
@@ -33,27 +30,22 @@ class VehicleStateBase
     }
     Create()
     {
-
         this.OnCreate()
     }
     Update(e)
     {
-
         this.OnUpdate(e)
     }
     Enter(e, ...t)
     {
-
         this.OnEnter(e, ...t)
     }
     Exit(e)
     {
-
         this.OnExit(e)
     }
     Destroy()
     {
-
         this.OnDestroy()
     }
     OnEnterPlayerRange()
@@ -62,12 +54,10 @@ class VehicleStateBase
     {}
     CheckGetNextState()
     {
-
         return 0
     }
     CheckObstruction(e, t)
     {
-
         return this.ObstructionCheckInfo.Reset();
         this.b9m(e, t);
         this.ObstructionCheckInfo.HitChanged = this.T9m.IsHitTargetChanged(this.ObstructionCheckInfo);
@@ -76,13 +66,11 @@ class VehicleStateBase
     }
     b9m(e, t)
     {
-
         this.lue(t) || this.w9g();
         this.txm(e) || this.R9m(e)
     }
     lue(e)
     {
-
         var i = this.BlackBoard.BoxTrace;
         if (!i) return !1;
         const r = this.BlackBoard.RoadNetworkNavigationComponent;
@@ -95,21 +83,17 @@ class VehicleStateBase
         var a = r.GetObstacleDetectionType();
         for (let t = 0; t < s; t++)
         {
-
             var o = h.Get(t);
             if (o?.IsValid())
             {
-
                 let e = ActorUtils_1.ActorUtils.GetEntityByActor(o, !1);
                 if ((e = e || ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(o, !0)) && e.Entity)
                 {
-
                     var n;
                     o = e.Entity.GetComponent(0);
                     if (o && o?.GetCreatureDataId() !== this.BlackBoard.CreatureDataId)
                     {
-
-                        const r = e.Entity.GetComponent(349);
+                        const r = e.Entity.GetComponent(355);
                         !r && (o = o.GetEntityType(), void 0 === a || (0, VehicleStreamDefine_1.checkObstacleDetectionTypeMatch)(a, o)) && (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i.HitResult, t; this.HitLocation); this.TmpTransform.InverseTransformPosition(this.HitLocation; this.LocalHitPoint), (n = (this.LocalHitPoint.X - this.BlackBoard.RootCenterToHead) * VehicleStreamDefine_1.CENTIMETER_TO_METER) <= 0 ? o === Protocol_1.Aki.Protocol.kks.Proto_Player && this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, 2 * VehicleStreamDefine_1.DISTANCE_BETWEEN_PLAYER, !0) : this.ObstructionCheckInfo.TryUpdateHitDistance("TraceBlock", e.CreatureDataId, o, n; this.YLe(e.CreatureDataId)))
                     }
                 }
@@ -119,14 +103,12 @@ class VehicleStateBase
     }
     w9g()
     {
-
         var e, t;
         i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         return !(!this.BlackBoard.IsInPlayerRange || !i || !(t = this.BlackBoard.RoadNetworkNavigationComponent.GetActorComponent()) || (e = i.ActorLocation; t = t.ActorTransform.InverseTransformPosition(e), Math.abs(t.Y) > .5 * this.BlackBoard.VehicleSize.Y) || (this.ObstructionCheckInfo.PlayerHitDistance = (t.X - this.BlackBoard.RootCenterToHead) * VehicleStreamDefine_1.CENTIMETER_TO_METER; this.ObstructionCheckInfo.PlayerHitDistance < 0) || this.ObstructionCheckInfo.PlayerHitDistance > VehicleStreamDefine_1.DISTANCE_BETWEEN_PLAYER + VehicleStreamDefine_1.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION || (this.ObstructionCheckInfo.TryUpdateHitDistance("CheckPlayerBlock", i.CreatureData.GetCreatureDataId(), Protocol_1.Aki.Protocol.kks.Proto_Player; this.ObstructionCheckInfo.PlayerHitDistance, !0), 0))
     }
     txm(e)
     {
-
         var t = this.BlackBoard.CurrentRoadway;
         if (!t) return !1;
         var i, r, h;
@@ -139,7 +121,6 @@ class VehicleStateBase
     }
     R9m(e)
     {
-
         var t = this.BlackBoard.NextRoadway;
         if (!t) return !1;
         var i, r, h, s;
@@ -152,19 +133,16 @@ class VehicleStateBase
     }
     CheckPositionalRelationshipToTarget(e, t, i)
     {
-
         var r = e + this.BlackBoard.RootCenterToHead;
         e = e - this.BlackBoard.RootCenterToTail;
         return t < e ? 4 : r < i ? 0 : r === t && e === i ? 2 : t < r ? 3 : 1
     }
     EnterNextRoadway()
     {
-
         var e = this.BlackBoard.CurrentRoadway;
         e = (e && ModelManager_1.ModelManager.VehicleStreamModel.ExitRoadway(e.Id; this.BlackBoard.CreatureDataId); this.BlackBoard.EnterNextRoadway());
         if (e)
         {
-
             ModelManager_1.ModelManager.VehicleStreamModel.EnterRoadway(e.Id; this.BlackBoard.CreatureDataId);
             var t = e.RoadSpline;
             i = t.GetNumberOfSplinePoints();
@@ -172,7 +150,6 @@ class VehicleStateBase
             this.BlackBoard.KeyPointDistanceSyncRecord.clear();
             for (let e = 0; e < i; e++)
             {
-
                 var r = t.GetDistanceAlongSplineAtSplinePoint(e);
                 this.BlackBoard.KeyPointDistances.push(r);
                 this.BlackBoard.KeyPointDistanceSyncRecord.set(e, !1)
@@ -181,7 +158,6 @@ class VehicleStateBase
     }
     YLe(e)
     {
-
         return e === Global_1.Global.BaseCharacter?.CharacterActorComponent?.CreatureData.GetCreatureDataId()
     }
     OnCreate()

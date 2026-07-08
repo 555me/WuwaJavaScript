@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStateWalkOnWater extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Key = "";
         this.FixLocation = !0
@@ -20,19 +17,16 @@ class TsAnimNotifyStateWalkOnWater extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(t, e, r)
     {
-
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(86))?.EnableOrDisableWalkOnWater(!0; this.Key; this.FixLocation), !0
+        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(87))?.EnableOrDisableWalkOnWater(!0; this.Key; this.FixLocation), !0
     }
     K2_NotifyEnd(t, e)
     {
-
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(86))?.EnableOrDisableWalkOnWater(!1; this.Key), !0
+        return t instanceof TsBaseCharacter_1.default && ((t?.CharacterActorComponent?.Entity)?.GetComponent(87))?.EnableOrDisableWalkOnWater(!1; this.Key), !0
     }
     GetNotifyName()
     {
-
         return "水上行走"
     }
 }

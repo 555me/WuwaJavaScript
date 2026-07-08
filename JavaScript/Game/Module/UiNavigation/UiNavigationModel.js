@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiNavigationModel = void 0;
@@ -13,10 +12,8 @@ UiNavigationGlobalData_1 = require("./New/UiNavigationGlobalData");
 UiNavigationViewManager_1 = require("./New/UiNavigationViewManager");
 class UiNavigationModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yBo = new CursorData_1.Cursor;
         this.IsOpenLog = !1;
@@ -27,7 +24,6 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     InputControllerModeChange()
     {
-
         for (const t of this.Nqo.values())
             for (const e of t) e.RefreshMode();
         for (const i of this.Oqo.values())
@@ -36,7 +32,6 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     CustomShieldHotKeyComponent(t, e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "业务触发自定义屏蔽热键组件", ["excludeHotKeyIndexSet", t], ["bActive", e]);
         for (const i of this.Nqo.values())
             for (const o of i) t.has(o.GetHotKeyMapIndex()) || o.OnlySetVisibleMode(128, e);
@@ -46,89 +41,72 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.ClearCursor(), UiNavigationGlobalData_1.UiNavigationGlobalData.ClearBlockListener(), !0
     }
     SetCursorFollowItem(t)
     {
-
         this.yBo.SetFollowItem(t)
     }
     SetIsUseMouse(t)
     {
-
         this.yBo.SetIsUseMouse(t)
     }
     MarkMoveInstantly()
     {
-
         this.yBo.IsMoveInstantly = !0
     }
     SetCursorActiveDelayTime(t)
     {
-
         this.yBo.SetCursorActiveDelayTime(t)
     }
     TrySetCursorActive(t)
     {
-
         this.yBo.TrySetUseItemUiActive(t)
     }
     RefreshCursorActive()
     {
-
         this.yBo.RefreshCursorActive()
     }
     RepeatMove()
     {
-
         this.yBo.RepeatMove()
     }
     ClearCursor()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "清理光标");
         this.yBo.Clear()
     }
     OnLeaveLevel()
     {
-
         return this.ClearCursor(), !0
     }
     Tick(t)
     {
-
         this.yBo.Tick(t)
     }
     AddActionHotKeyComponent(t, e)
     {
-
         this.Nqo.set(t, e)
     }
     GetActionHotKeyComponentSet(t)
     {
-
         return this.Nqo.get(t)
     }
     GetOrAddActionHotKeyComponentSet(t)
     {
-
         let e = this.Nqo.get(t);
         return e || (e = new Set; this.AddActionHotKeyComponent(t, e)), e
     }
     Vqo(t, e)
     {
-
         var i = new Set(e[0]);
         t = this.GetPlatformKeyNameDataByActionName(t);
         if (t)
         {
-
             e = e[1];
             if (e === t[1])
                 if (e)
                 {
-
                     var o = new Set;
                     for (const r of t[0]) i.has(r) && o.add(r);
                     if (o.size === i.size) return Array.from(o)
@@ -140,7 +118,6 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     rNa(t, e)
     {
-
         t = this.GetPlatformKeyNameListByAxisName(t);
         if (t)
             for (const i of t)
@@ -148,42 +125,35 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     GetPlatformKeyNameDataByActionName(t)
     {
-
         var e = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(t);
         if (e)
         {
-
             var i = [];
             if (e.GetCurrentPlatformKeyNameList(i), 0 < i.length) return [i, !0]
         }
         e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t);
         if (e)
         {
-
             i = [];
             if (e.GetCurrentPlatformKeyNameList(i), 0 < i.length) return [i, !1]
         }
     }
     GetPlatformKeyNameListByAxisName(t)
     {
-
         t = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(t);
         if (t)
         {
-
             var e = [];
             if (t.GetCurrentPlatformKeyNameList(e), 0 < e.length) return e
         }
     }
     CheckActionNameListInNavigation(t)
     {
-
         var e = this.GetPlatformKeyNameDataByActionName(t);
         if (e)
             for (var [i, o] of this.Nqo)
                 if (t !== i)
                 {
-
                     var r = this.Vqo(i, e);
                     if (r)
                         for (const n of o)
@@ -192,11 +162,9 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     CheckAxisNameListInNavigation(t)
     {
-
         var e = this.GetPlatformKeyNameListByAxisName(t);
         if (e)
         {
-
             var i, o;
             r = new Set(e);
             for ([i, o] of this.Oqo)
@@ -209,18 +177,15 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     GetGamepadKeyNameListByActionName(t)
     {
-
         var e = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(t);
         if (e)
         {
-
             var i = [];
             if (e.GetCurrentGamepadKeyNameList(i), 0 < i.length) return i
         }
         e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t);
         if (e)
         {
-
             i = [];
             if (e.GetCurrentGamepadKeyNameList(i), 0 < i.length) return i
         }
@@ -228,43 +193,35 @@ class UiNavigationModel extends ModelBase_1.ModelBase
     }
     AddAxisHotKeyComponent(t, e)
     {
-
         this.Oqo.set(t, e)
     }
     GetAxisHotKeyComponentSet(t)
     {
-
         return this.Oqo.get(t)
     }
     GetOrAddAxisHotKeyComponentsSet(t)
     {
-
         let e = this.Oqo.get(t);
         return e || (e = new Set; this.AddAxisHotKeyComponent(t, e)), e
     }
     AddPlatformListener(t)
     {
-
         this.kqo.add(t)
     }
     RemovePlatformListener(t)
     {
-
         this.kqo.delete(t)
     }
     get GuideFocusListener()
     {
-
         return this.Fqo
     }
     SetGuideFocusListener(t)
     {
-
         this.Fqo = t
     }
     ResetGuideFocusListener()
     {
-
         this.Fqo = void 0
     }
 }

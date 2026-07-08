@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerRecordRoleGridItem = void 0;
@@ -12,16 +11,13 @@ TowerData_1 = require("../../../../../TowerDetailUi/TowerData");
 WheelTowerDefine_1 = require("../../WheelTowerDefine");
 class WheelTowerRecordRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnStart()
     {
-
         this.BindOnCanExecuteChange(() => !1);
         this.SetToggleInteractive(!1)
     }
     OnRefresh(e, r, o)
     {
-
         var a = e.RoleId;
         t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(a);
         i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t);
@@ -31,7 +27,6 @@ class WheelTowerRecordRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScroll
         let M = 0;
         M = n ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(a)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : i.GetLevelData().GetLevel();
         a = {
-
             Type: 2,
             Data: i,
             ItemConfigId: t,
@@ -41,13 +36,9 @@ class WheelTowerRecordRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScroll
             ElementId: i.GetRoleConfig().ElementId,
             ShowCostData:
             {
-
                 Cost: l,
                 Color: TowerData_1.highColor,
-                Text: l - d + `(-${
-
-d
-})`
+                Text: l - d + `(-${d})`
             },
             SkillBranchIndex: -1 < e.SkillBranchIndex ? e.SkillBranchIndex : void 0
         };

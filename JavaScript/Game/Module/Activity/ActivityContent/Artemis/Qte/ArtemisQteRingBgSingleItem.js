@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ArtemisQteRingBgSingleItem = void 0;
@@ -13,10 +12,8 @@ ArtemisQteDefine_1 = require("./ArtemisQteDefine");
 ArtemisQteRingSingleAreaItem_1 = require("./ArtemisQteRingSingleAreaItem");
 class ArtemisQteRingBgSingleItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, i, t)
     {
-
         super();
         this.StartIndex = e;
         this.EndIndex = i;
@@ -27,12 +24,10 @@ class ArtemisQteRingBgSingleItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         i = this.GetItem(1);
         i = (i.SetAlpha(1); this.JZ = new ArtemisQteRingSingleAreaItem_1.ArtemisQteRingSingleAreaItem, e.push(this.JZ.CreateThenShowByActorAsync(i.GetOwner())); this.GetItem(2));
@@ -42,12 +37,10 @@ class ArtemisQteRingBgSingleItem extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-
         this.AU()
     }
     AU()
     {
-
         var e = this.GetItem(1);
         i = this.GetItem(2);
         t = Math.max(this.StartIndex - 1, 0) * FishingQteDefine_1.FISHINGQTE_SINGLECELL_ANGLE;
@@ -58,10 +51,8 @@ class ArtemisQteRingBgSingleItem extends UiPanelBase_1.UiPanelBase
     }
     SetType(e)
     {
-
         switch (e)
         {
-
             case 1:
             case 2:
                 break;

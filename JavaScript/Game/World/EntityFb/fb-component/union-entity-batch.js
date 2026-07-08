@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionEntityBatch = exports.unionToUnionEntityBatch = exports.UnionEntityBatch = void 0;
@@ -10,10 +9,8 @@ var UnionEntityBatch;
 
 function unionToUnionEntityBatch(t, n)
 {
-
     switch (UnionEntityBatch[t])
     {
-
         case "NONE":
             return;
         case "EntityListBatch":
@@ -25,10 +22,8 @@ function unionToUnionEntityBatch(t, n)
 
 function unionListToUnionEntityBatch(t, n, i)
 {
-
     switch (UnionEntityBatch[t])
     {
-
         case "NONE":
             return;
         case "EntityListBatch":
@@ -38,7 +33,6 @@ function unionListToUnionEntityBatch(t, n, i)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.EntityListBatch = 1] = "EntityListBatch"
 }(UnionEntityBatch = exports.UnionEntityBatch || (exports.UnionEntityBatch = {}));

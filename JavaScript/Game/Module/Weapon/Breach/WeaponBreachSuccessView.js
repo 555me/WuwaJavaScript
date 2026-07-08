@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponBreachSuccessView = void 0;
@@ -15,35 +14,29 @@ StarItem_1 = require("../../RoleUi/View/StarItem");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class WeaponBreachSuccessView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.StarLayout = void 0;
         this.SuccessStarItem = void 0;
         this.DOo = 0;
         this.vke = () =>
         {
-
             return new StarItem_1.StarItem
         };
         this.qAt = () =>
         {
-
             UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(9), UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.qAt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DOo = this.OpenParam;
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo);
         t = (this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.vke); e.GetWeaponConfig());
@@ -57,24 +50,19 @@ this.qAt]]
     }
     OnAfterPlayStartSequence()
     {
-
         this.SuccessStarItem?.PlayActiveSequence();
         this.UiViewSequence.PlaySequencePurely("Loop")
     }
     async UpdateStar(e, t)
     {
-
         var i = e - 1;
         if (!(i < 0))
         {
-
             var r = new Array(t);
             for (let e = 0; e < t;
                 ++e)
             {
-
                 var a = {
-
                     StarOnActive: e < i,
                     StarOffActive: e >= i,
                     StarNextActive: !1,

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionLeisureInteractOptionHelper = void 0;
@@ -25,13 +24,10 @@ FbStandControl2_1 = require("./FbStandControl2");
 FbSuperCatapult_1 = require("./FbSuperCatapult");
 class UnionLeisureInteractOptionHelper
 {
-
     static GetUnionLeisureInteractOptionObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionLeisureInteractOption.Bounce:
                 return new fb_action_1.Bounce;
             case fb_action_1.UnionLeisureInteractOption.Catapult:
@@ -72,10 +68,8 @@ class UnionLeisureInteractOptionHelper
     }
     static ReadUnionLeisureInteractOption(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionLeisureInteractOption.Bounce:
                 return FbBounce_1.FbBounce.Create(t);
             case fb_action_1.UnionLeisureInteractOption.Catapult:

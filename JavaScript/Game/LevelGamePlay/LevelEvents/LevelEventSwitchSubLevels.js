@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventSwitchLevels = void 0;
@@ -14,27 +13,21 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventSwitchLevels extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.WRe = e =>
         {
-
             e && this.FinishExecute(!0)
         }
     }
     ExecuteNew(e, r)
     {
-
         if (e)
         {
-
             var t = e;
             switch (t.Type)
             {
-
                 case IAction_1.ESwitchSubLevelsType.Directly:
                     this.KRe(t);
                     break;
@@ -48,23 +41,19 @@ class LevelEventSwitchLevels extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteInGm(e, r)
     {
-
         this.FinishExecute(!0)
     }
     QRe(e)
     {
-
         ControllerHolder_1.ControllerHolder.SubLevelController.PreloadSubLevel(e.PreloadLevels);
         this.FinishExecute(!0)
     }
     KRe(e)
     {
-
         let r = void 0;
         t = void 0;
         if (e.TeleportEntityId)
         {
-
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.TeleportEntityId);
             if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 3, "[ControllerHolder.CreatureController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。", ["TeleportEntityId", e.TeleportEntityId]));
             var l = o.Transform.Pos;

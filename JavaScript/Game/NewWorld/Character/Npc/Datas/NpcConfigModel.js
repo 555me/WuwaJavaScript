@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcConfigModel = void 0;
@@ -12,21 +11,17 @@ IGlobal_1 = require("../../../../../UniverseEditor/Interface/IGlobal");
 PublicUtil_1 = require("../../../../Common/PublicUtil");
 class NpcConfigModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jZ = void 0
     }
     OnInit()
     {
-
         return this.XZ(), !0
     }
     XZ()
     {
-
         this.jZ = new Map;
         let e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.MontageConfigPath);
         PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.MontageConfigPath));
@@ -36,7 +31,6 @@ class NpcConfigModel extends ModelBase_1.ModelBase
     }
     GetMontageConfig(e)
     {
-
         return this.jZ.get(e)
     }
 }

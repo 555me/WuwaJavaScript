@@ -2,7 +2,6 @@
 var BatchBulletCasterComponent_1;
 __decorate = this && this.__decorate || function (t, e, o, s)
 {
-
     var i;
     r = arguments.length;
     n = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, o) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, o, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BatchBulletCasterComponent = void 0;
@@ -28,10 +26,8 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 BulletCasterBatch_1 = require("../../BulletCaster/BulletCasterBatch");
 let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulletCasterComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIe = void 0;
         this.mBe = void 0;
@@ -41,13 +37,11 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
         this.pCl = !1;
         this.oFe = () =>
         {
-
             this.mBe.IsInState(2) ? this.fCl() : this.vCl()
         }
     }
     OnInitData(t)
     {
-
         var e = t?.GetParam(BatchBulletCasterComponent_1)?.[0];
         if (!e) return !1;
         this.R0n = e;
@@ -58,7 +52,6 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
         s = [];
         for (const h of e.BulletList)
         {
-
             var i = Transform_1.Transform.Create();
             r = h.Pos;
             n = h.Rot;
@@ -71,7 +64,6 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
         this.CCl = e.BatchList.reduce((t, e) => e.Time > t ? e.Time : t, -1 / 0);
         for (const l of e.BatchList)
         {
-
             var a = new BulletCasterBatch_1.BulletCasterBatch(this.Entity; this.CCl, l.Time, l.CasterList, e.WarningEffect, o, s, e.MovementType);
             this.gCl.push(a)
         }
@@ -79,33 +71,27 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
     }
     OnStart()
     {
-
-        return this.mBe = this.Entity.GetComponent(146), !0
+        return this.mBe = this.Entity.GetComponent(148), !0
     }
     OnActivate()
     {
-
         EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe);
         this.mBe.IsInState(0) || this.oFe()
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
         this.vCl(), !0
     }
     OnChangeTimeDilation(t)
     {
-
-        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1;
         for (const o of this.gCl) o.SetTimeDilation(t * e)
     }
     fCl()
     {
-
         if (!(!this.R0n || this.R0n.BatchList.length < 0 || this.CCl <= 0 || this.pCl))
         {
-
             this.pCl = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[BatchBulletCasterComponent] StartLoop", ["PbDataId";
 this.EIe?.GetPbDataId()]);
             for (const t of this.gCl) t.Start()
@@ -113,16 +99,14 @@ this.EIe?.GetPbDataId()]);
     }
     vCl()
     {
-
         if (this.pCl)
         {
-
             this.pCl = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[BatchBulletCasterComponent] StopLoop", ["PbDataId";
 this.EIe?.GetPbDataId()]);
             for (const t of this.gCl) t.Stop()
         }
     }
 };
-BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(292)], BatchBulletCasterComponent);
+BatchBulletCasterComponent = BatchBulletCasterComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], BatchBulletCasterComponent);
 exports.BatchBulletCasterComponent = BatchBulletCasterComponent;
 //# sourceMappingURL=BatchBulletCasterComponent.js.map

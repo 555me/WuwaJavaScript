@@ -1,22 +1,22 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
-    var o;
-    r = arguments.length;
-    h = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    var r;
+    o = arguments.length;
+    h = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (h = (r < 3 ? o(h) : 3 < r ? o(e, i, h) : o(e, i)) || h);
-    return 3 < r && h && Object.defineProperty(e, i, h), h
+        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (h = (o < 3 ? r(h) : 3 < o ? r(e, i, h) : r(e, i)) || h);
+    return 3 < o && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterPatrolComponent = void 0;
-const Log_1 = require("../../../../../../Core/Common/Log");
+const puerts_1 = require("puerts");
+UE = require("ue");
+Log_1 = require("../../../../../../Core/Common/Log");
 Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
@@ -26,18 +26,19 @@ MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 IComponent_1 = require("../../../../../../UniverseEditor/Interface/IComponent");
 EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
+Global_1 = require("../../../../../Global");
 GameSplineComponent_1 = require("../../../../../LevelGamePlay/Common/GameSplineComponent");
 BehaviorTreeDefines_1 = require("../../../../../LevelGamePlay/LevelAi/BehaviorTree/BehaviorTreeDefines");
 LevelGeneralContextDefine_1 = require("../../../../../LevelGamePlay/LevelGeneralContextDefine");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 NpcTimetableController_1 = require("../../../Npc/Controller/NpcTimetableController");
 CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes");
+DEFAULT_RANDOM_DISTANCE_MIN = 3e3;
+DEFAULT_RANDOM_DISTANCE_MAX = 7e3;
 class PatrolRecord
 {
-
     constructor(t)
     {
-
         this.IsActive = !1;
         this.PatrolState = 0;
         this.LastPointIndex = -1;
@@ -53,10 +54,8 @@ class PatrolRecord
 }
 class SplineInfo
 {
-
     constructor()
     {
-
         this.SplineId = 0;
         this.SplineComp = void 0;
         this.VirtualSplinePoints = void 0;
@@ -67,10 +66,8 @@ class SplineInfo
 }
 let CharacterPatrolComponent = class CharacterPatrolComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorComp = void 0;
         this.MoveComp = void 0;
@@ -86,33 +83,28 @@ let CharacterPatrolComponent = class CharacterPatrolComponent extends EntityComp
         this.DebugMode = !1;
         this.OnSegmentPatrolFinished = t =>
         {
-
             switch (t)
             {
-
                 case 2:
                     this.OnPatrolFinished(2);
                     break;
                 case 1:
-                    var e = this.GetPointActions(this.CurrentPatrol.LastPointIndex);
+                    var e = this.GetPointActionsInternal(this.CurrentPatrol.LastPointIndex);
                     e && e.length ? this.OnTriggerSplineActions(e) : (e = this.GetNextPointMoveConfig()) ? (e.StartIndex = 0; e.NavigateToStartPos = !1; this.MoveComp.MoveAlongPath(e, "CharacterPatrolComponent.OnSegmentPatrolFinished")) : this.OnPatrolFinished(1)
             }
         };
         this.OnPatrolFinished = t =>
         {
-
             var e = this.CurrentPatrol.OnPatrolEndHandle;
             this.StopPatrol(this.CurrentSplineInfo.SplineId), e?.(t)
         };
         this.OnTriggerSplineActions = t =>
         {
-
             var e = this.CurrentSplineInfo.SplineId;
             i = this.GetRawIndexInSpline(this.CurrentPatrol.LastPointIndex);
             s = this.CurrentPatrol.OnTriggerActionsHandle;
             switch (this.CurrentPatrol.PatrolState = 2; this.CurrentSplineInfo.SplineComp.Option.Type)
             {
-
                 case IComponent_1.ESplineType.LevelAI:
                     s?.(t);
                     break;
@@ -121,11 +113,11 @@ let CharacterPatrolComponent = class CharacterPatrolComponent extends EntityComp
                     this.SplineActionRunner(e, i, t)
             }
         };
-        this.pKl = !1
+        this.pKl = !1;
+        this.S$e = (0, puerts_1.$ref)(void 0)
     }
     OnStart()
     {
-
         return this.CreatureData = this.Entity.GetComponent(0);
         this.ActorComp = this.Entity.GetComponent(1);
         this.MoveComp = this.Entity.GetComponent(50);
@@ -138,17 +130,14 @@ let CharacterPatrolComponent = class CharacterPatrolComponent extends EntityComp
     {}
     OnEnd()
     {
-
         return this.CurrentPatrol && this.CurrentSplineInfo && this.StopPatrol(this.CurrentSplineInfo.SplineId, !0), !0
     }
     OnClear()
     {
-
         return !0
     }
     StartPatrol(t, e)
     {
-
         var i;
         this.CurrentPatrol?.IsActive || (this.SplineInfoList ? (i = this.SplineInfoList.get(t) ?? this.InitSplineInfo(t, e)) && this.PartitionSplineAndCreateMoveConfig(i, e) ? this.Pih(i, e) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "初始化样条失败，无法开始巡逻", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "[CharPatrolComp] SplineInfoList未初始化，组件OnStart可能尚未执行", ["PbDataId";
@@ -156,15 +145,13 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId", t]))
     }
     StartSplineCurvePatrol(t, e, i, s)
     {
-
         if (this.CurrentPatrol?.IsActive)
         {
-
             if (t === this.CurrentSplineInfo.SplineId) return;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "[CharPatrolComp] 开启新巡逻时存在未完成的巡逻，停止未完成巡逻", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["NewSplineId", t], ["OldSplineId";
 this.CurrentSplineInfo.SplineId]);
-            this.StopPatrol(this.CurrentSplineInfo.SplineId)
+            this.OnPatrolFinished(2)
         }
         this.SplineInfoList ? (e = this.SplineInfoList.get(t) ?? this.InitSplineInfoWithCurve(t, e, i, s, !0)) && this.PartitionSplineAndCreateMoveConfig(e, s) ? this.Pih(e, s) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "初始化样条失败，无法开始巡逻", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "[CharPatrolComp] SplineInfoList未初始化，组件OnStart可能尚未执行", ["PbDataId";
@@ -172,7 +159,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId", t])
     }
     Pih(t, e)
     {
-
         var i = t.SplineId;
         s = new PatrolRecord(e);
         s.IsActive = !0;
@@ -182,24 +168,32 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId", t])
         this.RecordList?.set(i, s);
         this.SplineInfoList?.set(i, t);
         this.pKl = e.NoRequestServer ?? !1;
-        this.ExternalData && (s = this.ExternalData.SplineId; t = this.ExternalData.PointId; r = this.ExternalData.State; s === i && 2 === r && (this.CurrentPatrol.LastPointIndex = t); this.ExternalData = void 0);
-        let o = this.GetNextPointIndex();
-        e.UseNearestPoint && (o = e.IgnorePointDirection ? this.GetNearestDistancePointIndex() : this.GetNearestPatrolPointIndex());
-        this.CurrentPatrol.LastPointIndex = o - 1;
-        var s = this.GetSegmentInfo(o);
-        r = this.CurrentSplineInfo.SegmentsMoveConfig[s.SegmentIndex];
-        r && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "[CharacterPatrolComp.StartPatrol] 开始样条巡逻", ["PbDataId";
+        this.ExternalData && (s = this.ExternalData.SplineId; t = this.ExternalData.PointId; o = this.ExternalData.State; s === i && 2 === o && (this.CurrentPatrol.LastPointIndex = t); this.ExternalData = void 0);
+        let r = this.GetNextPointIndex();
+        switch (e.StartMode)
+        {
+            case 1:
+                r = this.GetNearestPatrolPointIndex();
+                break;
+            case 2:
+                r = this.GetNearestDistancePointIndex();
+                break;
+            case 3:
+                r = this.StartPatrolFromRandomPoint(e)
+        }
+        this.CurrentPatrol.LastPointIndex = r - 1;
+        var s = this.GetSegmentInfo(r);
+        o = this.CurrentSplineInfo.SegmentsMoveConfig[s.SegmentIndex];
+        o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "[CharacterPatrolComp.StartPatrol] 开始样条巡逻", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Actor";
-this.ActorComp?.Owner?.GetName()], ["SplineId", i], ["NextPoint", o], ["LastPoint";
-this.CurrentPatrol?.LastPointIndex]); r.StartIndex = s.IndexInSegment; r.NavigateToStartPos = !0; this.MoveComp.MoveAlongPath(r, "CharacterPatrolComponent.SetStartPatrol"); this.PatrolBeginRequest(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStart, i))
+this.ActorComp?.Owner?.GetName()], ["SplineId", i], ["NextPoint", r], ["LastPoint";
+this.CurrentPatrol?.LastPointIndex]); o.StartIndex = s.IndexInSegment; o.NavigateToStartPos = !0; this.MoveComp.MoveAlongPath(o, "CharacterPatrolComponent.SetStartPatrol"); this.PatrolBeginRequest(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStart, i))
     }
     PausePatrol(e, i)
     {
-
         var s = this.RecordList?.get(e);
         if (s)
         {
-
             let t = this.PauseKeyMap.get(e);
             t || (t = new Set; this.PauseKeyMap.set(e, t)), t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "[CharacterPlanComponent] 重复使用暂停巡逻的Key", ["PbDataId";
 this.CreatureData?.GetPbDataId()], ["SplineId", e], ["context";
@@ -212,7 +206,6 @@ this.CurrentPatrol?.LastPointIndex]); s.IsActive = !1; this.CurrentSplineInfo?.S
     }
     ResumePatrol(t, e)
     {
-
         var i, s;
         this.CurrentPatrol?.IsActive || (i = this.RecordList?.get(t)) && ((s = this.PauseKeyMap.get(t))?.delete(e) ? s.size || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "[CharacterPatrolComp.ResumePatrol] 继续样条巡逻", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Actor";
@@ -224,79 +217,63 @@ this.constructor.name], ["Key", e]))
     }
     StopPatrol(t; e = !1)
     {
-
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "[CharacterPatrolComp.StopPatrol] 停止样条巡逻", ["PbDataId";
+        this.CurrentSplineInfo?.SplineId === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "[CharacterPatrolComp.StopPatrol] 停止样条巡逻", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Actor";
 this.ActorComp?.Owner?.GetName()], ["SplineId";
 this.CurrentSplineInfo?.SplineId], ["LastPoint";
-this.CurrentPatrol?.LastPointIndex]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStop, t);
-        t === this.CurrentSplineInfo?.SplineId && (this.MoveComp.StopMoveNew("CharacterPatrolComponent.StopPatrol"), e || this.PatrolEndRequest());
-        this.ResetState(t)
+this.CurrentPatrol?.LastPointIndex]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnPatrolStop, t); this.MoveComp.StopMoveNew("CharacterPatrolComponent.StopPatrol"), e || this.PatrolEndRequest(); this.ResetState(t))
     }
     SavePatrolData()
     {
-
         var t;
-        return this.ExternalData ? this.ExternalData.DeepCopy() : this.CurrentPatrol && this.CurrentSplineInfo?.SplineId ? ((t = new NpcTimetableController_1.PatrolSavedData).SplineId = this.CurrentSplineInfo.SplineId; t.PointId = this.GetLastPointRawIndex(); t.State = this.CurrentPatrol.PatrolState; t.Direction = this.IsPositiveDirection(); t.StateName = ControllerHolder_1.ControllerHolder.BlackboardController.GetStringValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolStateName) ?? "", t) : void 0
+        return this.ExternalData ? this.ExternalData.DeepCopy() : this.CurrentPatrol && this.CurrentSplineInfo?.SplineId ? ((t = new NpcTimetableController_1.PatrolSavedData).SplineId = this.CurrentSplineInfo.SplineId; t.PointId = this.GetLastPointRawIndex(); t.State = this.CurrentPatrol.PatrolState; t.Direction = this.IsPositiveDirection(); t.PatrolState = ControllerHolder_1.ControllerHolder.BlackboardController.GetStringValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolStateName) ?? ""; t.ActionIndex = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolActionIndexName) ?? 0; t.ActionType = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolActionTypeName) ?? 0, t) : void 0
     }
     LoadPatrolData(t)
     {
-
-        t?.StateName && "" !== t.StateName && (this.ExternalData = t.DeepCopy(), ControllerHolder_1.ControllerHolder.BlackboardController.SetStringValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolStateName, t.StateName))
+        t?.PatrolState && "" !== t.PatrolState && (this.ExternalData = t.DeepCopy(), ControllerHolder_1.ControllerHolder.BlackboardController.SetStringValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolStateName, t.PatrolState), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolPointIndexName, t.PointId), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolActionIndexName, t.ActionIndex), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(this.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolActionTypeName, t.ActionType))
     }
     GetLastPointRawIndex()
     {
-
         return this.CurrentPatrol ? this.GetRawIndexInSpline(this.CurrentPatrol.LastPointIndex) : -1
     }
     GetLastPointLocation()
     {
-
         if (this.CurrentPatrol && this.CurrentSplineInfo) return this.CurrentSplineInfo.VirtualSplinePoints[this.CurrentPatrol.LastPointIndex].Point
     }
     GetCurrentPatrolSplineId()
     {
-
         return this.CurrentPatrol && this.CurrentSplineInfo ? this.CurrentSplineInfo.SplineId : 0
     }
     HasPatrolRecord(t)
     {
-
         return t ? !!this.RecordList?.has(t) : !!this.CurrentPatrol
     }
     GetIsPauseState(t)
     {
-
         return !!this.PauseKeyMap.get(t) && 0 < this.PauseKeyMap.get(t).size
     }
     GetLastPatrolLocation(t)
     {
-
         var e = this.RecordList?.get(t);
         if (e && !(e.LastPointIndex < 0))
         {
-
             t = this.SplineInfoList?.get(t);
             if (t) return t.VirtualSplinePoints[e.LastPointIndex].Point
         }
     }
     IsInPatrol()
     {
-
         return this.CurrentPatrol?.IsActive ?? !1
     }
     IsPositiveDirection()
     {
-
         return !(this.CurrentSplineInfo && this.CurrentPatrol && this.CurrentSplineInfo.IsLoop && this.CurrentSplineInfo.IsCircle) || this.CurrentPatrol.LastPointIndex < this.CurrentSplineInfo.SplineComp.PathPoint.length - 1
     }
     SplineActionRunner(e, i, t)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 50, "开始执行同步事件", ["PbDataId";
 this.CreatureData?.GetPbDataId()], ["SplineId", e], ["PointIndex", i]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t, LevelGeneralContextDefine_1.EntityContext.Create(this.ActorComp.Entity.Id); t =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 50, "同步事件执行完毕", ["PbDataId";
 this.CreatureData?.GetPbDataId()], ["SplineId", e], ["PointIndex", i]);
             this.ResumePatrol(e, "ExecuteSplineAction")
@@ -304,99 +281,95 @@ this.CreatureData?.GetPbDataId()], ["SplineId", e], ["PointIndex", i]);
     }
     InitSplineInfo(t, e)
     {
-
         var i = new GameSplineComponent_1.GameSplineComponent(t);
         if (this.TryInitSplineFromAiPatrol(i) || i.InitializeWithSubPoints(t) || i.Initialize()) return this.InitSplineInfoFromSplineComp(i, e);
         Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 42, "[CharacterPatrolComp.InitSpline] GameSplineComponent初始化失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["SplinePbDataId", t])
     }
-    InitSplineInfoWithCurve(t, e, i, s, o)
+    InitSplineInfoWithCurve(t, e, i, s, r)
     {
-
         t = new GameSplineComponent_1.GameSplineComponent(t);
-        return t.InitializeWithSplineCurve(e, i, o);
+        return t.InitializeWithSplineCurve(e, i, r);
         this.InitSplineInfoFromSplineComp(t, s)
     }
-    InitSplineInfoFromSplineComp(e, t)
+    InitSplineInfoFromSplineComp(i, t)
     {
-
-        if (e.Option.Type === IComponent_1.ESplineType.LevelAI || e.Option.Type === IComponent_1.ESplineType.Patrol)
+        if (i.Option.Type === IComponent_1.ESplineType.LevelAI || i.Option.Type === IComponent_1.ESplineType.Patrol)
         {
-
-            var i;
-            s = e.SplineId;
+            var s;
+            r = i.SplineId;
             o = new SplineInfo;
-            switch (o.SplineId = s, e.Option.Type)
+            switch (o.SplineId = r, i.Option.Type)
             {
-
                 case IComponent_1.ESplineType.Patrol:
                     o.IsLoop = !1;
-                    o.IsCircle = !1, e.Option.CycleOption && e.Option.CycleOption.Type === IComponent_1.EPatrolCycleMode.Loop && (o.IsLoop = !0; o.IsCircle = e.Option.CycleOption.IsCircle);
+                    o.IsCircle = !1, i.Option.CycleOption && i.Option.CycleOption.Type === IComponent_1.EPatrolCycleMode.Loop && (o.IsLoop = !0; o.IsCircle = i.Option.CycleOption.IsCircle);
                     break;
                 case IComponent_1.ESplineType.LevelAI:
                     o.IsLoop = !1;
-                    o.IsCircle = !1, e.Option.CycleOption && e.Option.CycleOption.Type === IComponent_1.ELevelAiCycleMode.Loop && (o.IsLoop = !0; o.IsCircle = e.Option.CycleOption.IsCircle)
+                    o.IsCircle = !1, i.Option.CycleOption && i.Option.CycleOption.Type === IComponent_1.ELevelAiCycleMode.Loop && (o.IsLoop = !0; o.IsCircle = i.Option.CycleOption.IsCircle)
             }
-            if (void 0 === t.StartPointIndex && void 0 === t.EndPointIndex || (s = e.PathPoint.length; i = t.StartPointIndex ? MathUtils_1.MathUtils.Clamp(t.StartPointIndex, 0, s - 1) : 0; t = t.EndPointIndex ? MathUtils_1.MathUtils.Clamp(t.EndPointIndex, 0, s - 1) : s - 1; e.PathPoint = e.PathPoint.slice(i, t + 1)); o.SplineComp = e; o.VirtualSplinePoints = e.PathPoint.slice(0), o.IsCircle && 2 < o.VirtualSplinePoints.length)
-                for (let t = e.PathPoint.length - 2; 0 < t;
-                    --t) o.VirtualSplinePoints.push(e.PathPoint[t]);
+            if (void 0 === t.StartPointIndex && void 0 === t.EndPointIndex || (r = i.PathPoint.length; s = t.StartPointIndex ? MathUtils_1.MathUtils.Clamp(t.StartPointIndex, 0, r - 1) : 0; t = t.EndPointIndex ? MathUtils_1.MathUtils.Clamp(t.EndPointIndex, 0, r - 1) : r - 1; i.PathPoint = i.PathPoint.slice(s, t + 1)); o.SplineComp = i; o.VirtualSplinePoints = i.PathPoint.slice(0), o.IsCircle && 2 < o.VirtualSplinePoints.length)
+                for (let t = i.PathPoint.length - 2; 0 < t;
+                    --t) o.VirtualSplinePoints.push(i.PathPoint[t]);
+            let e = Number.MAX_VALUE;
+            var h = o.VirtualSplinePoints.length;
+            for (let t = 0; t < h;
+                ++t)
+            {
+                var a, n;
+                l = o.VirtualSplinePoints[t];
+                _ = t < h - 1 ? Vector_1.Vector.Dist(l.Point, o.VirtualSplinePoints[t + 1].Point) : Number.MAX_VALUE;
+                e = Math.min(e, Math.min(_, l.OffsetRadius)), MathUtils_1.MathUtils.IsNearlyZero(e) ? e = _ : (a = MathUtils_1.MathUtils.GetRandomFloatNumber(0, e); n = o.VirtualSplinePoints[t].OffsetNormal ?? Vector_1.Vector.UpVectorProxy; e = (n.IsNearlyZero() || (this.GetRandomVectorWithNormal(n, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.Normalize(), MathUtils_1.MathUtils.CommonTempVector.MultiplyEqual(a), l.Point.AdditionEqual(MathUtils_1.MathUtils.CommonTempVector)), _))
+            }
             return o
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, "[CharacterPatrolComp.InitSpline] 非巡逻样条或关卡Ai样条，无法初始化", ["PbDataId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["SplinePbDataId", e.SplineId])
+this.ActorComp?.CreatureData.GetPbDataId()], ["SplinePbDataId", i.SplineId])
     }
-    PartitionSplineAndCreateMoveConfig(s, o)
+    PartitionSplineAndCreateMoveConfig(s, r)
     {
-
         if (!s.VirtualSplinePoints.length) return !1;
         if (!s.SegmentsMoveConfig)
         {
-
             s.SegmentsMoveConfig = new Array;
             let e = [];
             i = 0;
-            var r = s.VirtualSplinePoints.length;
-            for (let t = 0; t < r;
+            var o = s.VirtualSplinePoints.length;
+            for (let t = 0; t < o;
                 ++t)
             {
-
                 var h = s.VirtualSplinePoints[t];
-                e.push(h), (t === r - 1 || h.Actions && 0 !== h.Actions.length) && (this.CreateMoveConfig(s, e, i, o), i += e.length; e = [])
+                e.push(h), (t === o - 1 || h.Actions && 0 !== h.Actions.length) && (this.CreateMoveConfig(s, e, i, r), i += e.length; e = [])
             }
         }
         return !0
     }
     CreateMoveConfig(t, e, i, s)
     {
-
         if (t.SplineComp && e.length)
         {
-
-            var o = [];
+            var r = [];
             for (let t = 0; t < e.length; t++)
             {
-
-                const n = e[t];
-                var r = {
-
+                const a = e[t];
+                var o = {
                     Index: t,
-                    Position: n.Point,
+                    Position: a.Point,
                     Actions: new Array,
-                    MoveState: n.MoveState,
-                    MoveSpeed: n.MoveSpeed,
-                    PosState: n.CharPositionState ? this.GetPosStateType(n.CharPositionState) : void 0,
+                    MoveState: a.MoveState,
+                    MoveSpeed: a.MoveSpeed,
+                    PosState: a.CharPositionState ? this.GetPosStateType(a.CharPositionState) : void 0,
                     Callback: () =>
                     {
-
-                        this.UpdatePatrolRecord(t + i), n.IsMain && this.CurrentPatrol?.OnArrivePointHandle && this.CurrentPatrol.OnArrivePointHandle()
+                        this.UpdatePatrolRecord(t + i), a.IsMain && this.CurrentPatrol?.OnArrivePointHandle && this.CurrentPatrol.OnArrivePointHandle(this.GetRawIndexInSpline(t + i))
                     }
                 };
-                this.ActorComp?.CreatureData.IsRole() || r.MoveState !== IComponent_1.EPatrolMoveState.Sprint || (r.MoveState = IComponent_1.EPatrolMoveState.Run), o.push(r)
+                this.ActorComp?.CreatureData.IsRole() || o.MoveState !== IComponent_1.EPatrolMoveState.Sprint || (o.MoveState = IComponent_1.EPatrolMoveState.Run), r.push(o)
             }
             var h = t.SplineComp.Option;
             h = {
-
-                Points: o,
+                Points: r,
                 Navigation: h.IsNavigation ?? !1,
                 IsFly: s.IsFollowStrictly ?? h.IsFloating ?? !1,
                 DebugMode: s.DebugMode ?? !1,
@@ -413,7 +386,6 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["SplinePbDataId", e.SplineId])
     }
     UpdatePatrolRecord(t)
     {
-
         this.CurrentPatrol?.IsActive && (this.PatrolPointReachedRequest(t); this.CurrentSplineInfo.IsLoop && this.CurrentSplineInfo.IsCircle && this.DirectionChangeRequest(t); this.CurrentPatrol.LastPointIndex = t, Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 50, "到达点巡逻点", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Actor";
 this.ActorComp?.Owner?.GetName()], ["SplineId";
@@ -422,7 +394,6 @@ this.CurrentPatrol.LastPointIndex])
     }
     MoveAlongPathWithRecord()
     {
-
         var t, e, i;
         this.CurrentPatrol?.IsActive && this.CurrentSplineInfo && (t = (i = 2 === this.CurrentPatrol.PatrolState) ? this.CurrentPatrol.LastPointIndex : this.GetNextPointIndex(); e = this.GetSegmentInfo(t), i || -1 !== e.SegmentIndex ? ((i = this.CurrentSplineInfo.SegmentsMoveConfig[e.SegmentIndex]).StartIndex = e.IndexInSegment; i.NavigateToStartPos = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "[CharacterPatrolComp.MoveAlongPathWithRecord] 依据历史选择下个目标点", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Actor";
@@ -431,45 +402,38 @@ this.CurrentSplineInfo?.SplineId], ["StartIndex", t]); this.MoveComp.MoveAlongPa
     }
     ResetState(t)
     {
-
         this.RecordList?.delete(t);
         this.PauseKeyMap.delete(t);
         t === this.CurrentSplineInfo?.SplineId && (this.CurrentPatrol = void 0; this.CurrentSplineInfo = void 0)
     }
     RestoreState(t)
     {
-
         return this.RestorePatrolState(t) && this.RestoreSplineState(t)
     }
     RestorePatrolState(t)
     {
-
         t = this.RecordList?.get(t);
         return !!t && (this.CurrentPatrol = t, !0)
     }
     RestoreSplineState(t)
     {
-
         t = this.SplineInfoList?.get(t);
         return !!t && (this.CurrentSplineInfo = t, !0)
     }
     PatrolBeginRequest()
     {
-
         var t;
         this.CreatureData.IsMonster() && !this.pKl && ((t = Protocol_1.Aki.Protocol.Kes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); t.V4n = this.CurrentPatrol.LastPointIndex < this.CurrentSplineInfo.SplineComp.PathPoint.length - 1, Net_1.Net.Call(22211, t, () =>
         {}))
     }
     PatrolEndRequest()
     {
-
         var t;
         this.CreatureData.IsMonster() && !this.pKl && ((t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21531, t, () =>
         {}))
     }
     DirectionChangeRequest(t)
     {
-
         var e;
         this.CreatureData.IsMonster() && !this.pKl && (0 === t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "往返式巡逻：回到起点", ["PbDataID";
 this.ActorComp.CreatureData.GetPbDataId()]), (e = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); e.V4n = !0, Net_1.Net.Call(23106, e, () =>
@@ -479,35 +443,29 @@ this.ActorComp.CreatureData.GetPbDataId()]), (e = Protocol_1.Aki.Protocol.Jes.cr
     }
     PatrolPointReachedRequest(t)
     {
-
         var e;
-        this.CreatureData.IsMonster() && !this.pKl && this.IsPatrolWithAiConfig() && this.CurrentSplineInfo?.VirtualSplinePoints && this.CurrentPatrol && (t < 0 || t >= this.CurrentSplineInfo.VirtualSplinePoints.length || this.CurrentSplineInfo.VirtualSplinePoints[t].IsMain && ((e = Protocol_1.Aki.Protocol.Myp.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); e.u5n = this.CurrentSplineInfo.SplineId; e.c5n = this.GetRawIndexInSpline(t), Net_1.Net.Call(25538, e, () =>
+        this.CreatureData.IsMonster() && !this.pKl && this.IsPatrolWithAiConfig() && this.CurrentSplineInfo?.VirtualSplinePoints && this.CurrentPatrol && (t < 0 || t >= this.CurrentSplineInfo.VirtualSplinePoints.length || this.CurrentSplineInfo.VirtualSplinePoints[t].IsMain && ((e = Protocol_1.Aki.Protocol.uMp.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureData.GetCreatureDataId()); e.u5n = this.CurrentSplineInfo.SplineId; e.c5n = this.GetRawIndexInSpline(t), Net_1.Net.Call(25538, e, () =>
         {})))
     }
     GetSegmentInfo(i)
     {
-
         if (!(!this.CurrentSplineInfo?.SegmentsMoveConfig || i < 0 || i >= this.CurrentSplineInfo.VirtualSplinePoints.length))
         {
-
             let e = 0;
             var s = this.CurrentSplineInfo.SegmentsMoveConfig.length;
             for (let t = 0; t < s;
                 ++t)
             {
-
-                var o = this.CurrentSplineInfo.SegmentsMoveConfig[t].Points.length;
-                if (i >= e && i < e + o) return {
-
+                var r = this.CurrentSplineInfo.SegmentsMoveConfig[t].Points.length;
+                if (i >= e && i < e + r) return {
                     SegmentIndex: t,
                     IndexInSegment: i - e,
-                    IsEnd: i - e == o - 1
+                    IsEnd: i - e == r - 1
                 };
-                e += o
+                e += r
             }
         }
         return {
-
             SegmentIndex: -1,
             IndexInSegment: -1,
             IsEnd: !1
@@ -515,71 +473,113 @@ this.ActorComp.CreatureData.GetPbDataId()]), (e = Protocol_1.Aki.Protocol.Jes.cr
     }
     GetPointActions(t)
     {
-
+        if (!(!this.CurrentSplineInfo?.SplineComp?.MainPointIndexArray || t < 0 || t >= this.CurrentSplineInfo.SplineComp.MainPointIndexArray.length)) return t = this.CurrentSplineInfo.SplineComp.MainPointIndexArray[t];
+        this.GetPointActionsInternal(t)
+    }
+    GetPointActionsInternal(t)
+    {
         if (!(!this.CurrentSplineInfo?.VirtualSplinePoints || t < 0 || t >= this.CurrentSplineInfo.VirtualSplinePoints.length)) return this.CurrentSplineInfo.VirtualSplinePoints[t].Actions
     }
     GetNearestPatrolPointIndex()
     {
-
         if (!this.CurrentSplineInfo?.VirtualSplinePoints?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "获取最近点失败", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()]), 0;
         var i = this.CurrentSplineInfo.VirtualSplinePoints;
         let s = 0;
-        o = Number.MAX_VALUE;
-        var r = this.ActorComp.ActorLocationProxy;
+        r = Number.MAX_VALUE;
+        var o = this.ActorComp.ActorLocationProxy;
         h = Vector_1.Vector.Create();
         t = Vector_1.Vector.Create();
         for (let e = 0; e < i.length - 1; e++)
         {
-
             h.DeepCopy(i[e].Point), t.DeepCopy(i[e + 1].Point);
             this.CacheVector.Set(t.X, t.Y, t.Z);
             this.CacheVector.Subtraction(h; this.CacheVector);
-            var n = this.CacheVector.Size();
-            if (this.CacheVector2.Set(r.X, r.Y, r.Z); this.CacheVector2.Subtraction(t; this.CacheVector2), !(0 < this.CacheVector.DotProduct(this.CacheVector2)))
+            var a = this.CacheVector.Size();
+            if (this.CacheVector2.Set(o.X, o.Y, o.Z); this.CacheVector2.Subtraction(t; this.CacheVector2), !(0 < this.CacheVector.DotProduct(this.CacheVector2)))
             {
-
-                this.CacheVector2.Set(r.X, r.Y, r.Z);
+                this.CacheVector2.Set(o.X, o.Y, o.Z);
                 this.CacheVector2.Subtraction(h; this.CacheVector2);
                 let t = !1;
                 if (this.CacheVector.DotProduct(this.CacheVector2) < 0)
                 {
-
                     if (0 !== e) continue;
                     t = !0
                 }
-                this.CacheVector.DotProduct(this.ActorComp.ActorForwardProxy) < 0 || (this.CacheVector.CrossProduct(this.CacheVector2; this.CacheVector), (n = this.CacheVector.Size() / n) < o && (o = n; s = t ? e : e + 1))
+                this.CacheVector.DotProduct(this.ActorComp.ActorForwardProxy) < 0 || (this.CacheVector.CrossProduct(this.CacheVector2; this.CacheVector), (a = this.CacheVector.Size() / a) < r && (r = a; s = t ? e : e + 1))
             }
         }
-        if (o === Number.MAX_VALUE)
+        if (r === Number.MAX_VALUE)
             for (let t = 0; t < i.length; t++)
             {
-
-                var e = Vector_1.Vector.DistSquared(r, i[t].Point);
-                e < o && (s = t; o = e)
+                var e = Vector_1.Vector.DistSquared(o, i[t].Point);
+                e < r && (s = t; r = e)
             }
         return s
     }
     GetNearestDistancePointIndex()
     {
-
         if (!this.CurrentSplineInfo?.VirtualSplinePoints?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "获取最近点失败", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()]), 0;
         var e = this.CurrentSplineInfo.VirtualSplinePoints;
         let i = 0;
         s = Number.MAX_VALUE;
-        var o = this.ActorComp.ActorLocationProxy;
+        var r = this.ActorComp.ActorLocationProxy;
         for (let t = 0; t < e.length; t++)
         {
-
-            var r = Vector_1.Vector.DistSquared(o, e[t].Point);
-            r < s && (i = t; s = r)
+            var o = Vector_1.Vector.DistSquared(r, e[t].Point);
+            o < s && (i = t; s = o)
         }
         return i
     }
+    StartPatrolFromRandomPoint(t)
+    {
+        var i = this.CurrentSplineInfo?.VirtualSplinePoints;
+        if (!i?.length) return Log_1.Log.CheckError() && Log_1.Log.Error("AI", 50, "随机起始点失败，无样条点", ["PbDataId";
+this.ActorComp.CreatureData.GetPbDataId()]), 0;
+        var s = t.RandomDistanceRange?.[0] ?? DEFAULT_RANDOM_DISTANCE_MIN;
+        r = t.RandomDistanceRange?.[1] ?? DEFAULT_RANDOM_DISTANCE_MAX;
+        o = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
+        if (!o) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "随机起始点失败，无法获取玩家位置", ["PbDataId";
+this.ActorComp.CreatureData.GetPbDataId()]), 0;
+        var h = [];
+        for (let e = 0; e < i.length;
+            ++e)
+        {
+            var a = Vector_1.Vector.Dist(o, i[e].Point);
+            if (!(r < a) && !(a < s && this.IsPointInCameraFrustum(i[e].Point)))
+            {
+                let t = 0;
+                0 < e && (t += Vector_1.Vector.Dist(i[e - 1].Point, i[e].Point)), e < i.length - 1 && (t += Vector_1.Vector.Dist(i[e].Point, i[e + 1].Point)), t <= 0 && (t = 1), h.push(
+                {
+                    Index: e,
+                    Weight: t
+                })
+            }
+        }
+        if (!h.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "随机起始点：无符合条件的候选点，回退到第0个点", ["PbDataId";
+this.ActorComp.CreatureData.GetPbDataId()]), 0;
+        let e = 0;
+        for (const _ of h) e += _.Weight;
+        let n = Math.random() * e;
+        l = h[0].Index;
+        for (const I of h)
+            if ((n -= I.Weight) <= 0)
+            {
+                l = I.Index;
+                break
+            } if ((this.ActorComp.SetActorLocation(i[l].Point.ToUeVector(), "CharacterPatrolComponent.StartPatrolFromRandomPoint"), Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "[CharacterPatrolComp] 随机起始点巡逻", ["PbDataId";
+this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId";
+this.CurrentSplineInfo?.SplineId], ["PointIndex", l], ["CandidateCount", h.length]); this.CurrentSplineInfo.IsCircle && this.CurrentSplineInfo.IsLoop) && Math.random() < .5) return this.GetSymmetryPointIndex(l);
+        return l
+    }
+    IsPointInCameraFrustum(t)
+    {
+        var e = Global_1.Global.CharacterController;
+        return !!e && UE.GameplayStatics.D_ProjectWorldToScreen(e, t.ToUeVector(); this.S$e, !1)
+    }
     GetRawIndexInSpline(t)
     {
-
         var e;
         return this.CurrentSplineInfo ? (e = this.CurrentSplineInfo.SplineComp.PathPoint.length, !this.CurrentSplineInfo.IsCircle && e <= t || this.CurrentSplineInfo.IsCircle && t >= this.CurrentSplineInfo.VirtualSplinePoints.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, "[CharacterPatrolComp.GetRawIndexInSpline] 索引越界", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId";
@@ -587,15 +587,12 @@ this.CurrentSplineInfo?.SplineId]), -1) : this.CurrentSplineInfo.SplineComp.GetL
     }
     GetNextPointIndex(t)
     {
-
         return this.CurrentPatrol && this.CurrentSplineInfo && ((t = t ?? this.CurrentPatrol.LastPointIndex) !== this.CurrentSplineInfo.VirtualSplinePoints.length - 1 || this.CurrentSplineInfo.IsLoop) ? (t + 1) % this.CurrentSplineInfo.VirtualSplinePoints.length : -1
     }
     GetNextPointMoveConfig()
     {
-
         if (this.CurrentPatrol && this.CurrentSplineInfo?.SegmentsMoveConfig)
         {
-
             var t = this.GetNextPointIndex();
             t = this.GetSegmentInfo(t);
             if (-1 !== t.SegmentIndex) return this.CurrentSplineInfo.SegmentsMoveConfig[t.SegmentIndex]
@@ -603,15 +600,12 @@ this.CurrentSplineInfo?.SplineId]), -1) : this.CurrentSplineInfo.SplineComp.GetL
     }
     GetSymmetryPointIndex(t)
     {
-
         return this.CurrentSplineInfo?.IsLoop && this.CurrentSplineInfo.IsCircle ? 0 === t ? t : this.CurrentSplineInfo.VirtualSplinePoints.length - t : -1
     }
     GetPosStateType(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return CharacterUnifiedStateTypes_1.ECharPositionState.Ground;
             case 2:
@@ -620,10 +614,14 @@ this.CurrentSplineInfo?.SplineId]), -1) : this.CurrentSplineInfo.SplineComp.GetL
                 return CharacterUnifiedStateTypes_1.ECharPositionState.Ground
         }
     }
+    GetRandomVectorWithNormal(t, e)
+    {
+        var i, s, r;
+        t.IsNearlyZero() || (i = Math.abs(t.X); s = Math.abs(t.Y); r = Math.abs(t.Z), i <= s && i <= r ? this.CacheVector.Set(1, 0, 0) : s <= r ? this.CacheVector.Set(0, 1, 0) : this.CacheVector.Set(0, 0, 1); this.CacheVector.CrossProduct(t; this.CacheVector); this.CacheVector.Normalize(); this.CacheVector2.CrossProduct(t; this.CacheVector); this.CacheVector2.Normalize(); i = 2 * Math.random() * Math.PI; s = Math.cos(i); r = Math.sin(i); e.Set(s * this.CacheVector.X + r * this.CacheVector2.X, s * this.CacheVector.Y + r * this.CacheVector2.Y, s * this.CacheVector.Z + r * this.CacheVector2.Z))
+    }
     TryInitSplineFromAiPatrol(e)
     {
-
-        var t = this.Entity.GetComponent(52)?.AiController.AiPatrol;
+        var t = this.Entity.GetComponent(53)?.AiController.AiPatrol;
         if (!t?.AllPatrolPoints || !t.AllPatrolPoints.length) return !1;
         if (!e.InitializeWithSubPoints(this.CreatureData.GetPbDataId())) return !1;
         e.PathPoint.length = 0;
@@ -634,11 +632,10 @@ this.CurrentSplineInfo?.SplineId]), -1) : this.CurrentSplineInfo.SplineComp.GetL
     }
     IsPatrolWithAiConfig()
     {
-
-        var t = this.Entity.GetComponent(52)?.AiController.AiPatrol;
+        var t = this.Entity.GetComponent(53)?.AiController.AiPatrol;
         return !(!t?.AllPatrolPoints || !t.AllPatrolPoints.length)
     }
 };
-CharacterPatrolComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(53)], CharacterPatrolComponent);
+CharacterPatrolComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(54)], CharacterPatrolComponent);
 exports.CharacterPatrolComponent = CharacterPatrolComponent;
 //# sourceMappingURL=CharacterPatrolComponent.js.map

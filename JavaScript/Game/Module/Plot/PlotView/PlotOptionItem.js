@@ -283,7 +283,7 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     CheckToggleGray()
     {
-        return !this.Szi && (this.Mzi ? !this.Mzi.ConditionCheck : !this.Option?.ConditionCheck || !!this.Option?.Config.ReadMarkEnabled && !this.Option.Config.ChangeIcon && ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi; this.OptionIndex))
+        return !this.Szi && (this.Mzi ? !this.Mzi.ConditionCheck : !!this.Option && ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi; this.OptionIndex) && ModelManager_1.ModelManager.PlotModel.IsOptionEntryFullyRead(this.Ezi; this.OptionIndex))
     }
     Refresh(t, i, e)
     {

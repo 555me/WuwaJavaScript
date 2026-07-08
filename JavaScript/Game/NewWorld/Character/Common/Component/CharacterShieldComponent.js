@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var r;
     s = arguments.length;
     n = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterShieldComponent = exports.CharacterShield = void 0;
@@ -28,10 +26,8 @@ SceneTeamController_1 = require("../../../../Module/SceneTeam/SceneTeamControlle
 AbilityEvent_1 = require("./Abilities/AbilityEvent");
 class CharacterShield
 {
-
     constructor(e, t, i)
     {
-
         this.Id = e;
         this.TemplateId = t;
         this.Value = i;
@@ -46,10 +42,8 @@ class CharacterShield
 exports.CharacterShield = CharacterShield;
 let CharacterShieldComponent = class CharacterShieldComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.m1t = void 0;
         this.Xte = void 0;
@@ -58,18 +52,15 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
     }
     get ShieldTotal()
     {
-
         return this.Qjr
     }
     OnStart()
     {
-
-        return this.m1t = this.Entity.CheckGetComponent(187);
-        this.Xte = this.Entity.CheckGetComponent(220), !0
+        return this.m1t = this.Entity.CheckGetComponent(189);
+        this.Xte = this.Entity.CheckGetComponent(222), !0
     }
     OnActivate()
     {
-
         this.Kjr.clear();
         this.Qjr = 0;
         var e = this.Entity.GetComponent(0).ComponentDataMap.get("Jys")?.Jys?.LTs;
@@ -79,13 +70,11 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
     }
     Xjr(e)
     {
-
         0 === this.Qjr && 0 < e ? this.Xte.AddTag(1219330576) : 0 < this.Qjr && this.Qjr + e <= 0 && this.Xte.RemoveTag(1219330576);
         this.Qjr += e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharShieldChange; this.Qjr)
     }
     Add(e, t, i; o = 0)
     {
-
         var r;
         this.Kjr.get(e) ? this.ChangeValue(e, t, i, o) : (r = new CharacterShield(e, t, i); this.Kjr.set(e, r); this.Xjr(r.ShieldValue); this.o8d(0, i, o, t));
         this.m1t.TriggerEvents(7; this.m1t,
@@ -93,25 +82,21 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
     }
     Remove(e, t; i = 1)
     {
-
         var o = this.Kjr.get(e);
         o && (this.Xjr(-o.ShieldValue); this.$jr(); this.Kjr.delete(e); this.o8d(o.ShieldValue, 0, i, t))
     }
     ChangeValue(e, t, i; o = 2)
     {
-
         var r;
         s = this.Kjr.get(e);
         s ? (r = s.ShieldValue; s.ShieldValue = i; this.Xjr(i - r); this.o8d(r, i, o, t)) : this.Add(e, t, i)
     }
     static OnShieldUpdateNotify(e, t)
     {
-
-        var i = e?.GetComponent(82);
+        var i = e?.GetComponent(83);
         if (i)
             for (const s of t.kAs)
             {
-
                 var o = s.OAs;
                 r = Protocol_1.Aki.Protocol.O4s;
                 o === r.Proto_EShieldUpdateTypeAdd && 0 < s.ETs ? i.Add(s.uVn, s.v9n, s.ETs) : o === r.Proto_EShieldUpdateTypeDel && 0 === s.ETs ? i.Remove(s.uVn, s.v9n) : o === r.Proto_EShieldUpdateTypeModify && 0 < s.ETs ? i.ChangeValue(s.uVn, s.v9n, s.ETs) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 35, "护盾更新错误", ["shield", s])
@@ -119,7 +104,6 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
     }
     GetShieldValue(e)
     {
-
         if (0 === e) return this.ShieldTotal;
         let t = 0;
         for (const i of this.Kjr.values()) i.TemplateId === e && (t += i.ShieldValue);
@@ -127,22 +111,19 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
     }
     $jr()
     {
-
         this.m1t.TriggerEvents(8; this.m1t,
         {})
     }
     o8d(e, t, i, o)
     {
-
-        SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 4, AbilityEvent_1.DEFAULT_KEY; this.Entity, e, t, i, o)
+        SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 5, AbilityEvent_1.DEFAULT_KEY; this.Entity, e, t, i, o)
     }
     GetDebugShieldInfo()
     {
-
         return this.Kjr.entries()
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("E3n", !1)], CharacterShieldComponent, "OnShieldUpdateNotify", null);
-CharacterShieldComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(82)], CharacterShieldComponent);
+CharacterShieldComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(83)], CharacterShieldComponent);
 exports.CharacterShieldComponent = CharacterShieldComponent;
 //# sourceMappingURL=CharacterShieldComponent.js.map

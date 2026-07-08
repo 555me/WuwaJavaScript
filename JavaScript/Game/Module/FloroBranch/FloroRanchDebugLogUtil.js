@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchDebugLogUtil = void 0;
@@ -17,7 +16,6 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 class FloroRanchDebugLogUtil
 {
-
     static LogDayStart()
     {}
     static LogBuffActionInfo(t, e, o)
@@ -38,7 +36,6 @@ class FloroRanchDebugLogUtil
     {}
     static L9u(t)
     {
-
         return StringUtils_1.EMPTY_STRING
     }
     static LogToyLevelUpActionInfo(t, e, o)
@@ -53,7 +50,6 @@ class FloroRanchDebugLogUtil
     {}
     static A9u(t)
     {
-
         return StringUtils_1.EMPTY_STRING
     }
     static A5(t)

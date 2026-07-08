@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BlackCoastRewardPanel = void 0;
@@ -14,10 +13,8 @@ BlackCoastRewardItem_1 = require("./BlackCoastRewardItem");
 REWARD_WIDTH = 120;
 class BlackCoastRewardPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.ActivityBaseData = void 0;
         this.H3e = void 0;
@@ -31,7 +28,6 @@ class BlackCoastRewardPanel extends UiPanelBase_1.UiPanelBase
         this.c2t = 0;
         this.d2t = () =>
         {
-
             var t = this.GetItem(1);
             i = this.GetSprite(2);
             i = (LguiUtil_1.LguiUtil.CopyItem(i, t).SetUIActive(!0); this.GetItem(5));
@@ -39,7 +35,6 @@ class BlackCoastRewardPanel extends UiPanelBase_1.UiPanelBase
             t = (LguiUtil_1.LguiUtil.CopyItem(t, i).SetUIActive(!0), new BlackCoastRewardItem_1.BlackCoastRewardItem);
             return t.RequestGetAllAvailableReward = () =>
             {
-
                 var t = this.ActivityBaseData.GetAllAvailableProgressRewardIds();
                 0 < t.length && ActivityBlackCoastController_1.ActivityBlackCoastController.RequestDataProgressReward(this.ActivityBaseData.Id, t)
             }, t
@@ -48,12 +43,10 @@ class BlackCoastRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UISprite]]
     }
     OnStart()
     {
-
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.d2t);
         var t = this.GetItem(0);
         this.l2t = t.GetWidth();
@@ -63,12 +56,10 @@ class BlackCoastRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.t2t = void 0
     }
     Refresh()
     {
-
         this.qte = this.ActivityBaseData.GetProgressItemCount();
         this.h2t = 0;
         var t = this.ActivityBaseData.GetAllProgressRewardData();
@@ -79,12 +70,10 @@ class BlackCoastRewardPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshLayout()
     {
-
         this.H3e.RefreshByData(this.ActivityBaseData.GetAllProgressRewardData())
     }
     C2t(t)
     {
-
         var i = Math.min(this.h2t; this.c2t - 1) * this._2t;
         t = this.u2t * this.c2t * Math.min(t, 1);
         i = this.l2t - i - t;

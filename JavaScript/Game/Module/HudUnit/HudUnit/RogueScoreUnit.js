@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueScoreUnit = void 0;
@@ -39,10 +38,8 @@ sequenceNameList = ["StartD", "StartC", "StartB", "StartA", "StartS", "StartSS"]
 musicStateList = ["none", "d", "c", "b", "a", "s", "ss"];
 class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IIn = 0;
         this.SBn = void 0;
@@ -67,11 +64,9 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
         this.zRn = -1;
         this.HIn = (t, i) =>
         {
-
             var e;
             if (this.IIn !== t && (this.IIn = t; this.SBn !== i && (s = this.SBn?.Level ?? 0; e = void 0 !== this.SBn; this.SBn = i; this.SBn ? (this.jIn(this.SBn.Level); this.WIn(this.SBn.Level); this.KIn(this.SBn.Level); this.QIn(this.SBn.Level); this.XZi(this.SBn.Level; this.SBn.Level > s), e && this.XIn(this.SBn.Level)) : (this.SetVisible(!1); this.XZi(0, !1))); this.SBn))
             {
-
                 var i = this.SBn.LowerUpperLimits[0];
                 s = this.SBn.LowerUpperLimits[1];
                 let e = 0;
@@ -81,7 +76,6 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
         };
         this.yIn = () =>
         {
-
             this.kIn = !0;
             this.VIn = Time_1.Time.Now;
             this.zRn = UP_EFFECT_TIME;
@@ -90,12 +84,10 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UINiagara], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
     }
     async OnCreateAsync()
     {
-
         var t = [];
         for (let e = 0; e < scoreTexturePathList.length; e++) t.push(this.$In(scoreTexturePathList[e], e; this.qIn));
         for (let e = 0; e < scoreBgTexturePathList.length; e++) t.push(this.$In(scoreBgTexturePathList[e], e; this.GIn));
@@ -104,40 +96,33 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
     }
     async $In(e, t, i)
     {
-
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture; e =>
         {
-
             i[t] = e;
             s.SetResult()
         }, 103; this.MemoryTag), s.Promise
     }
     async YIn(e, t, i)
     {
-
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.NiagaraSystem; e =>
         {
-
             i[t] = e;
             s.SetResult()
         }, 103; this.MemoryTag), s.Promise
     }
     async eUn(e)
     {
-
         const t = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialParameterCollection; e =>
         {
-
             this.Cnt = e;
             t.SetResult()
         }, 103; this.MemoryTag), t.Promise
     }
     OnStart()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[RogueScoreUnit]OnStart");
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.UIn = this.GetTexture(0);
@@ -147,7 +132,6 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
         this.wIn = this.GetUiNiagara(2);
         for (let e = 3; e <= 8; e++)
         {
-
             var t = this.GetItem(e);
             this.XIt.push(t)
         }
@@ -155,29 +139,24 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
     }
     OnBeforeDestroy()
     {
-
         this.SPe.Clear();
         this.SPe = void 0
     }
     async OnShowAsyncImplementImplement()
     {
-
         this.OIn = !0, await this.SPe.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise);
         this.OIn = !1
     }
     async OnBeforeHideAsync()
     {
-
         await this.SPe.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
     UpdateScore(e, t)
     {
-
         (this.IsShowOrShowing || this.IsHideOrHiding) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "肉鸽战斗评分UI更新", ["score", e], ["level", t?.Level]); this.RIn.UpdateTargetScore(e, t))
     }
     jIn(e)
     {
-
         e = this.qIn[e - 1];
         this.UIn.SetTexture(e);
         this.AIn?.SetAllStateTexture(e);
@@ -185,7 +164,6 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
     }
     WIn(e)
     {
-
         var t = this.GIn[e - 1];
         this.PIn.SetTexture(t);
         this.xIn?.SetAllStateTexture(t);
@@ -196,45 +174,36 @@ class RogueScoreUnit extends HudUnitBase_1.HudUnitBase
     }
     KIn(e)
     {
-
         var e = scoreNiagaraIndexList[e - 1];
         this.BIn !== e && (this.BIn = e; e = this.NIn[e]; this.wIn.SetNiagaraSystem(e); this.wIn.ActivateSystem(!0))
     }
     QIn(e)
     {
-
         e -= 1;
         this.bIn !== e && (0 <= this.bIn && this.XIt[this.bIn].SetUIActive(!1), 0 <= e && this.XIt[e].SetUIActive(!0); this.bIn = e)
     }
     XZi(e, t)
     {
-
         ModelManager_1.ModelManager.BattleScoreModel.RougeScoreMusicState.State = musicStateList[e], t ? AudioSystem_1.AudioSystem.PostEvent("play_ui_rogue_combo") : AudioSystem_1.AudioSystem.PostEvent("play_ui_rogue_combo_down")
     }
     XIn(e)
     {
-
         this.OIn || this.SPe.PlaySequencePurely(sequenceNameList[e - 1])
     }
     Fst(e)
     {
-
         this.PIn.SetCustomMaterialScalarParameter(filledAmount, e)
     }
     ZRn(e)
     {
-
         this.Cnt && UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.Cnt, rgbSplitProgress, e)
     }
     Tick(e)
     {
-
         if (RogueScoreUnit.Ult.Start(); this.GetVisible())
         {
-
             if (this.RIn.Tick(e); this.kIn)
             {
-
                 let e = Time_1.Time.Now - this.VIn;
                 t = (e >= UP_ANIM_TIME && (e = UP_ANIM_TIME; this.kIn = !1), 0);
                 t = e < HALF_UP_ANIM_TIME ? e / HALF_UP_ANIM_TIME : (UP_ANIM_TIME - e) / (UP_ANIM_TIME - HALF_UP_ANIM_TIME);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarYouNuoSlot = void 0;
@@ -12,10 +11,8 @@ SpecialEnergyBarKeyItem_1 = require("../SpecialEnergyBarKeyItem");
 SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 class SpecialEnergyBarYouNuoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wZt = [];
         this.dJs = [];
@@ -25,21 +22,17 @@ class SpecialEnergyBarYouNuoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBar
     }
     OnInitData()
     {
-
         this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(141001));
         this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(141002))
     }
     async InitKeyItem(e)
     {
-
         if (await super.InitKeyItem(e), !Info_1.Info.IsInTouch())
         {
-
             this.dJs.push(this.KeyItem);
             var t = [];
             for (const i of this.wZt)
             {
-
                 var r = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem;
                 r.SetConfig(i);
                 this.dJs.push(r);
@@ -50,12 +43,10 @@ class SpecialEnergyBarYouNuoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBar
     }
     OnStart()
     {
-
         this.OverrideColor = !0, super.OnStart();
         var e = this.wZt[1];
         if (e.EffectColor)
         {
-
             var e = UE.Color.FromHex(e.EffectColor);
             t = new UE.LinearColor(e);
             for (const r of this.SlotItemList) r.SetFullEffectColor(t; this.IsMorph)
@@ -65,7 +56,6 @@ class SpecialEnergyBarYouNuoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBar
     }
     aLd(e)
     {
-
         var t = UE.Color.FromHex(e.EffectColor);
         e = UE.Color.FromHex(e.PointColor);
         this.Gwc.push(t);
@@ -73,17 +63,14 @@ class SpecialEnergyBarYouNuoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBar
     }
     SetFullEffectPercent(e)
     {
-
         this.wbd !== e && (this.wbd = e; this.RefreshBarPercent())
     }
     RefreshBarPercent(t = !1)
     {
-
         var r = this.PercentMachine.GetCurPercent();
         i = r >= this.wbd;
         for (let e = 0; e < this.SlotItemList.length; e++)
         {
-
             var s = this.SlotItemList[e];
             a = r * this.SlotNum - e;
             s.UpdatePercentWithFullEffectEnable(a, i, t)
@@ -91,18 +78,15 @@ class SpecialEnergyBarYouNuoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBar
     }
     SetKeyItemEnable(e, t; r = !1)
     {
-
         Info_1.Info.IsInTouch() || this.dJs[e].RefreshKeyEnable(t, r)
     }
     SetKeyItemType(t)
     {
-
         if (!Info_1.Info.IsInTouch())
             for (let e = 0; e < this.dJs.length; e++) this.dJs[e].SetUiActive(t === e)
     }
     SetBarColor(e)
     {
-
         if (e < this.Gwc.length)
             for (const t of this.SlotItemList) t.SetBarColor(this.Gwc[e]);
         t.SetPointColor(this.sLd[e])

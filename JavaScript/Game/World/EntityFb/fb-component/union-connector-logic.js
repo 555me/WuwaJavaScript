@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionConnectorLogic = exports.unionToUnionConnectorLogic = exports.UnionConnectorLogic = void 0;
@@ -10,10 +9,8 @@ var UnionConnectorLogic;
 
 function unionToUnionConnectorLogic(n, o)
 {
-
     switch (UnionConnectorLogic[n])
     {
-
         case "NONE":
             return;
         case "ConnectorRange":
@@ -25,10 +22,8 @@ function unionToUnionConnectorLogic(n, o)
 
 function unionListToUnionConnectorLogic(n, o, e)
 {
-
     switch (UnionConnectorLogic[n])
     {
-
         case "NONE":
             return;
         case "ConnectorRange":
@@ -38,7 +33,6 @@ function unionListToUnionConnectorLogic(n, o, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.ConnectorRange = 1] = "ConnectorRange"
 }(UnionConnectorLogic = exports.UnionConnectorLogic || (exports.UnionConnectorLogic = {}));

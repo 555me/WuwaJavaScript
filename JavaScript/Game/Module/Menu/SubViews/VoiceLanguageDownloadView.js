@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.VoiceLanguageToggle = exports.VoiceLanguageDownloadView = void 0;
-const Log_1 = require("../../../../Core/Common/Log");
+const LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem");
+Log_1 = require("../../../../Core/Common/Log");
+CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 NetworkDefine_1 = require("../../../../Launcher/NetworkDefine");
 ResourceUpdateView_1 = require("../../../../Launcher/Ui/HotFix/ResourceUpdateView");
@@ -13,6 +15,7 @@ LanguageUpdateManager_1 = require("../../../../Launcher/Update/LanguageUpdateMan
 LauncherTextLib_1 = require("../../../../Launcher/Util/LauncherTextLib");
 LocalStorage_1 = require("../../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
+PublicUtil_1 = require("../../../Common/PublicUtil");
 GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine");
 GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager");
 GlobalData_1 = require("../../../GlobalData");
@@ -24,6 +27,7 @@ UiManager_1 = require("../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 ReconnectDefine_1 = require("../../ReConnect/ReconnectDefine");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
+LguiUtil_1 = require("../../Util/LguiUtil");
 MenuController_1 = require("../MenuController");
 LanguageSettingViewBase_1 = require("./LanguageSettingViewBase");
 class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettingViewBase
@@ -56,10 +60,14 @@ class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettin
                 switch (this.SelectedToggle.Updater.Status)
                 {
                     case 2:
-                        (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(72)).SetTextArgs(this.SelectedToggle.GetMainText()), t.FunctionMap.set(2, () =>
+                        t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(72);
+                        var i = this.RoleLangDeleteHint.IsUIActiveSelf();
+                        this.CheckRoleLangCustom() && i && (i = !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading ? "VoiceDIY_DeleteResourceResetDefault_Login" : "VoiceDIY_DeleteResourceResetDefaultTip"; t.Tip = PublicUtil_1.PublicUtil.GetConfigTextByKey(i); t.SetTipsBgRed = !0);
+                        t.SetTextArgs(this.SelectedToggle.GetMainText()), t.FunctionMap.set(2, () =>
                         {
                             this.SelectedToggle.Updater.Delete(GlobalData_1.GlobalData.World);
-                            this.RefreshUiBySelect(this.SelectedToggle)
+                            this.RefreshUiBySelect(this.SelectedToggle), ModelManager_1.ModelManager.RoleLangCustomModel?.CheckAndApplyPlayerVoiceAll();
+                            this.RefreshRoleHint(this.SelectedToggle)
                         });
                         break;
                     case 0:
@@ -69,7 +77,7 @@ class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettin
                         else
                         {
                             const a = !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading;
-                            var i = AppUtil_1.AppUtil.GetNetworkConnectionType() === NetworkDefine_1.ENetworkType.Cell;
+                            i = AppUtil_1.AppUtil.GetNetworkConnectionType() === NetworkDefine_1.ENetworkType.Cell;
                             let e = 71;
                             e = a ? i ? 524 : 523 : i ? 70 : 71;
                             t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e);
@@ -103,10 +111,14 @@ this.SelectedToggle.Updater.LanguageCode])) : (this.SelectedToggle.Updater.Updat
     }
     OnStart()
     {
-        super.OnStart(), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency();
+        super.OnStart();
+        this.CoverRoleLangToggle.RootUIComp.SetUIActive(!1), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency();
         this.CancelButton.SetFunction(this.bBi);
         this.ConfirmButton.SetFunction(this.GBi), CloudGameManager_1.CloudGameManager.IsCloudGame && this.ConfirmButton.SetUiActive(!1);
-        this.ChildPopView?.PopItem?.OverrideBackBtnCallBack(this.bBi)
+        this.ChildPopView?.PopItem?.OverrideBackBtnCallBack(this.bBi);
+        this.RoleLangDeleteHint.SetUIActive(!1);
+        var e = !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading ? "VoiceDIY_DeleteResource_Login" : "DeleteResource_VoiceDIY_Tip";
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.RoleLangDeleteHintTxt, e)
     }
     OnBeforeDestroy()
     {
@@ -142,7 +154,33 @@ e.GetIndex()], ["targetIndex", t], ["updaterStatus", a.Status], ["isDownloading"
     }
     OnSelected(e, t)
     {
+        this.RefreshRoleHint(e);
         this.RefreshUiBySelect(e)
+    }
+    CheckRoleLangCustom()
+    {
+        return 2 === (this.SelectedToggle?.Updater.Status ?? 0) && !!CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom") && (!GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || 0 < (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleLangCustomRecord) ?? new Set).size)
+    }
+    RefreshRoleHint(e)
+    {
+        if (this.CheckRoleLangCustom())
+        {
+            var t = e.GetIndex();
+            e = LanguageSystem_1.LanguageSystem.GetLanguageTypeByAudioCode(LanguageSystem_1.LanguageSystem.PackageAudio);
+            if (t === e) this.RoleLangDeleteHint.SetUIActive(!1);
+            else if (!GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading) this.RoleLangDeleteHint.SetUIActive(!0);
+            else
+            {
+                let e = !1;
+                for (const i of (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleVoiceMap) ?? new Map).values())
+                    if (i === t)
+                    {
+                        e = !0;
+                        break
+                    } this.RoleLangDeleteHint.SetUIActive(e)
+            }
+        }
+        else this.RoleLangDeleteHint.SetUIActive(!1)
     }
     RefreshUiBySelect(e)
     {
@@ -172,6 +210,7 @@ class VoiceLanguageToggle extends LanguageSettingViewBase_1.LanguageToggleBase
         super(...arguments);
         this.IRn = void 0;
         this.Updater = void 0;
+        this.pDv = StringUtils_1.EMPTY_STRING;
         this.FBi = void 0
     }
     async ShowNotEnoughSpaceConfirmation(a)
@@ -202,17 +241,17 @@ this.IRn])
     {
         var i = this.GetText(2);
         if (this.Updater)
-            if (i.SetUIActive(!0); this.Updater.IsDownloading) i.SetText(StringUtils_1.EMPTY_STRING);
+            if (i.SetUIActive(!0); this.Updater.IsDownloading) i.SetText(this.pDv);
             else
             {
                 let e = StringUtils_1.EMPTY_STRING;
                 t = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.TotalDiskSize);
                 var a = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE);
-                n = this.Index === a;
+                o = this.Index === a;
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] VoiceLanguageToggle.RefreshUi", ["index";
 this.Index], ["targetIndex", a], ["languageCode";
 this.IRn], ["updaterStatus";
-this.Updater.Status], ["isInUse", n]), n ? e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("InUse") : 1 === this.Updater.Status ? (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Pausing"); a = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.LocalDiskSize); n = t; this.ProgressBuilder.Clear(); this.ProgressBuilder.Append(a, StringUtils_1.SLASH_STRING, n); t = this.ProgressBuilder.ToString()) : 0 === this.Updater.Status && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotDownloaded"); t = StringUtils_1.EMPTY_STRING);
+this.Updater.Status], ["isInUse", o]), o ? e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("InUse") : 1 === this.Updater.Status ? (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Pausing"); a = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.LocalDiskSize); o = t; this.ProgressBuilder.Clear(); this.ProgressBuilder.Append(a, StringUtils_1.SLASH_STRING, o); t = this.ProgressBuilder.ToString()) : 0 === this.Updater.Status && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotDownloaded"); t = StringUtils_1.EMPTY_STRING);
                 this.ProgressBuilder.Clear();
                 this.ProgressBuilder.Append(e, StringUtils_1.TAB_STRING, t);
                 i.SetText(this.ProgressBuilder.ToString())
@@ -244,7 +283,8 @@ this.Index])
         t = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(t);
         this.ProgressBuilder.Clear();
         this.ProgressBuilder.Append(e, StringUtils_1.SLASH_STRING, t);
-        this.GetText(2).SetText(this.ProgressBuilder.ToString())
+        this.pDv = this.ProgressBuilder.ToString();
+        this.GetText(2).SetText(this.pDv)
     }
     OnBeforeDestroy()
     {

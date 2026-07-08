@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiCameraControlRotationComponent = void 0;
@@ -19,10 +18,8 @@ UiCameraComponent_1 = require("./UiCameraComponent");
 UiCameraPostEffectComponent_1 = require("./UiCameraPostEffectComponent");
 class VirtualCamera
 {
-
     constructor()
     {
-
         this.ArmLength = 0;
         this.MinArmLength = 0;
         this.MaxArmLength = 0;
@@ -39,7 +36,6 @@ class VirtualCamera
     }
     DeepCopy(t)
     {
-
         this.ArmLength = t.ArmLength;
         this.MinArmLength = t.MinArmLength;
         this.MaxArmLength = t.MaxArmLength;
@@ -57,10 +53,8 @@ class VirtualCamera
 }
 class UiCameraControlRotationComponent extends UiCameraComponent_1.UiCameraComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DefaultCamera = new VirtualCamera;
         this.LastCamera = new VirtualCamera;
@@ -103,22 +97,18 @@ class UiCameraControlRotationComponent extends UiCameraComponent_1.UiCameraCompo
     }
     OnActivate()
     {
-
         this.EnableTick()
     }
     OnDeactivate()
     {
-
         this.RemoveTick()
     }
     InitDataByConfig(t)
     {
-
         this.InitData(t.倍化手柄输入倍率, t.移动端旋转输入倍率, t.移动端缩放输入倍率, t.镜头Yaw灵敏度系数, t.镜头Pitch灵敏度系数, t.镜头缩放灵敏度系数, t.最小臂长, t.最大臂长, t.Pitch限制Min, t.Pitch限制Max, t.Yaw限制Min, t.Yaw限制Max, t.相机相对角色的最低高度, t.最大臂长时的光圈, t.最小臂长时的光圈)
     }
     InitData(t, i, s, h, e, a, o, r, n, _, U, l, m, C, p)
     {
-
         this.eUo = t;
         this.tUo = i;
         this.iUo = s;
@@ -138,7 +128,6 @@ class UiCameraControlRotationComponent extends UiCameraComponent_1.UiCameraCompo
     }
     UpdateData(t, i, s, h, e)
     {
-
         var a, o;
         r = this.GetCameraStructure();
         r && (a = r.GetActorLocation(); o = r.GetSpringRelativeRotation(); this.DesiredCamera.ArmRotation.DeepCopy(o); this.DesiredCamera.DefaultLookCenterLocation.DeepCopy(a); this.TempSourceLocation.DeepCopy(t); this.TempCameraLocation.DeepCopy(a); t = Vector_1.Vector.Dist2D(this.TempSourceLocation; this.TempCameraLocation); a = o.Pitch; o = MathCommon_1.MathCommon.WrapAngle(a); a = MathCommon_1.MathCommon.DegreeToRadian(o); o = t * Math.tan(a) + this.TempCameraLocation.Z; this.TempLookCenterLocation.X = this.TempSourceLocation.X; this.TempLookCenterLocation.Y = this.TempSourceLocation.Y; this.TempLookCenterLocation.Z = o; this.DesiredCamera.LookCenterLocation.DeepCopy(this.TempLookCenterLocation); this.DesiredCamera.ArmLength = r.GetSpringArmLength(); this.gUo = r.GetSpringArmLength(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCamera", 43, "UiCameraControlRotationComponent初始化", ["初始臂长";
@@ -146,7 +135,6 @@ this.gUo]); this.DesiredCamera.ArmHeight = this.TempLookCenterLocation.Z - this.
     }
     OnTick(t)
     {
-
         this.fUo || this.TUo(t);
         this.FPr();
         this.LUo();
@@ -157,14 +145,12 @@ this.gUo]); this.DesiredCamera.ArmHeight = this.TempLookCenterLocation.Z - this.
     }
     AUo()
     {
-
         this.mUo = 0;
         this.dUo = 0;
         this.CUo = 0
     }
     TUo(t)
     {
-
         let i = this.mUo;
         s = this.dUo;
         h = this.CUo;
@@ -175,14 +161,12 @@ this.gUo]); this.DesiredCamera.ArmHeight = this.TempLookCenterLocation.Z - this.
     }
     FPr()
     {
-
         let t = this.DesiredCamera.ArmRotation.Yaw;
         t = 180 < (t %= 360) ? t - 360 : t, Math.abs(this.DesiredCamera.YawLimitMin) + Math.abs(this.DesiredCamera.YawLimitMax) < 360 && (t = MathUtils_1.MathUtils.Clamp(t; this.DesiredCamera.YawLimitMin; this.DesiredCamera.YawLimitMax));
         this.DesiredCamera.ArmRotation.Yaw = t
     }
     LUo()
     {
-
         var t = this.DesiredCamera.ArmRotation.Pitch;
         t = 180 < (t %= 360) ? t - 360 : t;
         t = MathUtils_1.MathUtils.Clamp(t; this.DesiredCamera.PitchLimitMin; this.DesiredCamera.PitchLimitMax);
@@ -190,12 +174,10 @@ this.gUo]); this.DesiredCamera.ArmHeight = this.TempLookCenterLocation.Z - this.
     }
     DUo()
     {
-
         this.DesiredCamera.ArmLength = MathUtils_1.MathUtils.Clamp(this.DesiredCamera.ArmLength; this.DesiredCamera.MinArmLength; this.DesiredCamera.MaxArmLength)
     }
     StartFade(t, i, s, h, e, a)
     {
-
         this.LastCamera.DeepCopy(this.CurrentCamera);
         this.EUo = s;
         this.SUo = h;
@@ -208,12 +190,10 @@ this.gUo]); this.DesiredCamera.ArmHeight = this.TempLookCenterLocation.Z - this.
     }
     RUo(t)
     {
-
         this.fUo && this.MUo ? (this.vUo += t; this.vUo >= this.pUo ? (this.fUo = !1; this.MUo = void 0; this.CurrentCamera.DeepCopy(this.DesiredCamera)) : (t = this.MUo.GetFloatValue(this.vUo / this.pUo); this.EUo && (this.CurrentCamera.ArmLength = MathUtils_1.MathUtils.Lerp(this.LastCamera.ArmLength; this.DesiredCamera.ArmLength, t)); this.SUo && (this.CurrentCamera.ArmRotation.Pitch = MathUtils_1.MathUtils.Lerp(this.LastCamera.ArmRotation.Pitch; this.DesiredCamera.ArmRotation.Pitch, t)); this.yUo && (this.CurrentCamera.ArmRotation.Yaw = MathUtils_1.MathUtils.Lerp(this.LastCamera.ArmRotation.Yaw; this.DesiredCamera.ArmRotation.Yaw, t)); this.IUo && (this.CurrentCamera.ArmRotation.Roll = MathUtils_1.MathUtils.Lerp(this.LastCamera.ArmRotation.Roll; this.DesiredCamera.ArmRotation.Roll, t)))) : this.CurrentCamera.DeepCopy(this.DesiredCamera)
     }
     UUo()
     {
-
         var t = this.CurrentCamera.ArmRotation;
         i = (this.TempLookCenterLocation.DeepCopy(this.CurrentCamera.LookCenterLocation); this.TempLookCenterLocation);
         let s = this.CurrentCamera.ArmLength;
@@ -234,21 +214,17 @@ this.gUo]); this.DesiredCamera.ArmHeight = this.TempLookCenterLocation.Z - this.
     }
     UpdateHeightOffset(t)
     {
-
         t < this.gUo ? this.CurrentCamera.HeightOffset = MathUtils_1.MathUtils.RangeClamp(t; this.lUo; this.gUo; this.hUo, 0) : this.CurrentCamera.HeightOffset = MathUtils_1.MathUtils.RangeClamp(t; this.gUo; this._Uo, 0; this.aUo)
     }
     UpdateAperture(t)
     {
-
         this.CurrentCamera.Aperture = MathUtils_1.MathUtils.RangeClamp(t; this.lUo; this._Uo; this.cUo; this.uUo);
         this.OwnerUiCamera.GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent)?.SetCameraAperture(this.CurrentCamera.Aperture)
     }
     UpdateFloorReflectionSetting()
     {
-
         if (this.zeh)
         {
-
             this.TempSourceLocation.Addition(this.Xeh; this.Yeh);
             var i = this.Yeh.ToUeVector();
             let t = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i; this.$eh);
@@ -257,45 +233,37 @@ this.gUo]); this.DesiredCamera.ArmHeight = this.TempLookCenterLocation.Z - this.
     }
     SetNeedFloorReflection(t)
     {
-
         this.zeh = t
     }
     AddZoomInput(t)
     {
-
         this.CUo = t
     }
     AddYawInput(t)
     {
-
         this.mUo = t
     }
     AddPitchInput(t)
     {
-
         this.dUo = t
     }
     DoMoveForward(t, i, s)
     {
-
         this.DesiredCamera.ArmLength = this.DesiredCamera.ArmLength - t;
         this.StartFade(i, s, !0, !1, !1, !1)
     }
     SetArmLength(t)
     {
-
         this.DesiredCamera.ArmLength = t
     }
     SetArmRotation(t, i, s)
     {
-
         this.DesiredCamera.ArmRotation.Pitch = t;
         this.DesiredCamera.ArmRotation.Yaw = i;
         this.DesiredCamera.ArmRotation.Roll = s
     }
     SetArmRotationByDefaultCamera()
     {
-
         var t = this.DefaultCamera.ArmRotation;
         this.SetArmRotation(t.Pitch, t.Yaw, t.Roll)
     }

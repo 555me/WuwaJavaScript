@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var r;
     s = arguments.length;
     n = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -21,10 +19,8 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 SkillBehaviorCondition_1 = require("../NewWorld/Character/Common/Component/Skill/SkillBehavior/SkillBehaviorCondition");
 class TsAnimNotifyBase extends UE.KuroAnimNotify
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AN执行的前提条件 = void 0
     }
@@ -32,10 +28,8 @@ class TsAnimNotifyBase extends UE.KuroAnimNotify
     {}
     K2_NotifyConditionCheck(e, t)
     {
-
         var i;
         return 0 === (this.AN执行的前提条件?.Num() ?? 0) || (e = e?.GetOwner()) instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && (i = e.GetComponent(45); e = {
-
             Entity: e,
             SkillComponent: i,
             Skill: i?.CurrentSkill

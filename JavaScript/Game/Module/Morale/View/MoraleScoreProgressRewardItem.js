@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleScoreProgressRewardItem = void 0;
@@ -11,23 +10,19 @@ SmallItemGrid_1 = require("../../Common/SmallItemGrid/SmallItemGrid");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class MoraleScoreProgressRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.RewardItem = void 0;
         this.ClickCallBack = void 0;
         this.hoc = () =>
         {
-
             this.ClickCallBack?.(this.ItemData)
         }
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.RewardItem = new SmallItemGrid_1.SmallItemGrid;
         this.RewardItem.Initialize(this.GetItem(1).GetOwner());
@@ -36,16 +31,13 @@ class MoraleScoreProgressRewardItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     Refresh(t)
     {
-
         this.ItemData = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["";
 this.ItemData]);
         t = {
-
             Data: this.ItemData,
             Type: 4,
             ItemConfigId: this.ItemData.ItemId,
@@ -58,7 +50,6 @@ this.ItemData]);
     }
     GetCountStr()
     {
-
         return 0 < this.ItemData.ItemNum ? this.ItemData.ItemNum.toString() : ""
     }
 }

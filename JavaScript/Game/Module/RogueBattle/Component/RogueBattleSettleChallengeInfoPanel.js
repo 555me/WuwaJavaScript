@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleSettleChallengeInfoPanel = void 0;
@@ -19,10 +18,8 @@ RogueBattleSettleInfoPanelWithList_1 = require("./RogueBattleSettleInfoPanelWith
 RogueBattleSettleInfoRoleGrid_1 = require("./RogueBattleSettleInfoRoleGrid");
 class RogueBattleSettleChallengeInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LU1 = void 0;
         this.wU1 = void 0;
@@ -31,12 +28,10 @@ class RogueBattleSettleChallengeInfoPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         let e = "";
         t = "";
         this.ResultView.gM_ ? (i = RogueResEndById_1.configRogueResEndById.GetConfig(this.ResultView.ax1)) && (e = i.WinDesc; t = i.Title) : (i = ConfigManager_1.ConfigManager.MapRogueConfig?.GetInsGridConfigByInstId(this.ResultView.r6n)) && (e = i.LoseDesc; t = i.LoseTitle);

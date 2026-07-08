@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -12,10 +11,8 @@ GlobalData_1 = require("../../../GlobalData");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskDestroySelf extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsPause = !1;
         this.IsInitTsVariables = !1;
@@ -23,28 +20,24 @@ class TsTaskDestroySelf extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsIsPause = !1
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsIsPause = this.IsPause)
     }
     ReceiveExecuteAI(e, s)
     {
-
         this.InitTsVariables();
         const r = e.AiController;
         var t, o;
-        r ? (t = r.CharActorComp; o = r.CharActorComp.Entity.GetComponent(52); this.TsIsPause ? (o?.DisableAi("玩家主控权"), t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && TimerSystem_1.TimerSystem.Next(e =>
+        r ? (t = r.CharActorComp; o = r.CharActorComp.Entity.GetComponent(53); this.TsIsPause ? (o?.DisableAi("玩家主控权"), t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && TimerSystem_1.TimerSystem.Next(e =>
         {
-
             var s = r.CharActorComp;
             t = r.CharActorComp.Entity;
-            t.GetComponent(52) && (Global_1.Global.CharacterController.Possess(s.Actor), (s = t.GetComponent(191)) && s.StopMove(!1, "TsTaskDestroySelf.ReceiveExecuteAI"), (s = t.GetComponent(69)).ClearMoveVectorCache(); s.SetActive(!0))
+            t.GetComponent(53) && (Global_1.Global.CharacterController.Possess(s.Actor), (s = t.GetComponent(193)) && s.StopMove(!1, "TsTaskDestroySelf.ReceiveExecuteAI"), (s = t.GetComponent(70)).ClearMoveVectorCache(); s.SetActive(!0))
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "已废弃的行为树任务节点", ["Type";
 e.GetClass().GetName()]); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]); this.FinishExecute(!1))

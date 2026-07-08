@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballItemView = void 0;
@@ -31,48 +30,42 @@ ROLE_SPRITE_QUALITY_PATH = "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33
 MAX_QUALITY_ID = 5;
 class PinballItemView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.wxC = [];
-        this.w2p = void 0;
-        this.b2p = 0;
+        this.m3p = void 0;
+        this.g3p = 0;
         this.LongPressButton = void 0;
         this.swt = void 0;
         this.LPt = void 0;
         this.rEd = void 0;
-        this.B7p = void 0;
+        this.cXp = void 0;
         this.yPt = void 0;
         this.IPt = void 0;
         this.TPt = void 0;
         this.DPt = void 0;
         this.RPt = void 0;
         this.hwt = void 0;
-        this.P2p = async t =>
+        this.f3p = async t =>
         {
-
             var i;
-            e = ++this.b2p;
+            e = ++this.g3p;
             s = this.GetItem(8);
-            s && (t = t.GoodsData?.GetGoodsId() ?? 0; i = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, t), 0 < t && !i ? this.w2p || (t = new PinballShopItemNewTagView_1.PinballShopItemNewTagView, await (this.w2p = t).CreateThenShowByResourceIdAsync(PinballShopItemNewTagView_1.PinballShopItemNewTagView.ResourceId, s), e !== this.b2p && this.w2p === t && (await t.DestroyAsync(); this.w2p = void 0)) : await this.A2p())
+            s && (t = t.GoodsData?.GetGoodsId() ?? 0; i = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, t), 0 < t && !i ? this.m3p || (t = new PinballShopItemNewTagView_1.PinballShopItemNewTagView, await (this.m3p = t).CreateThenShowByResourceIdAsync(PinballShopItemNewTagView_1.PinballShopItemNewTagView.ResourceId, s), e !== this.g3p && this.m3p === t && (await t.DestroyAsync(); this.m3p = void 0)) : await this.C3p())
         };
         this.CPt = new Set;
         this.mPt = new Map;
         this.RYu = (t, i) =>
         {
-
             i ? this.CPt.add(t) : this.CPt.delete(t)
         };
         this.PPt = t =>
         {
-
             this.OnExtendToggleStateChanged(t);
             this.rEd && this.rEd(
             {
-
                 View: this,
                 State: t,
                 Data: this.Data
@@ -80,33 +73,27 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase
         };
         this.Lke = () => !this.LPt || this.LPt(
         {
-
             View: this,
             State: this.GetItemToggle().GetToggleState(),
             Data: this.Data
         });
         this.OnClickedReduceButton = () =>
         {
-
             var t;
             this.swt && (t = {
-
                 View: this,
                 Data: this.Data
             }; this.swt(t))
         };
         this.OnLongPressActivate = t =>
         {
-
             this.DPt && this.DPt(t, this; this.Data)
         };
         this.CanItemLongPressClick = () => !this.RPt || this.RPt(this; this.Data);
         this.UPt = () =>
         {
-
             var t;
             this.yPt && (t = {
-
                 View: this,
                 State: this.GetItemToggle().GetToggleState(),
                 Data: this.Data
@@ -114,16 +101,13 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase
         };
         this.APt = () =>
         {
-
             var t;
             this.IPt && (t = {
-
                 View: this,
                 State: this.GetItemToggle().GetToggleState(),
                 Data: this.Data
             }; this.IPt(t));
             this.TPt && (t = {
-
                 View: this,
                 State: this.GetItemToggle().GetToggleState(),
                 Data: this.Data
@@ -131,15 +115,12 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase
         };
         this.lwt = t =>
         {
-
             this.hwt && this.hwt(t, this; this.Data)
         };
-        this.k7p = () =>
+        this.dXp = () =>
         {
-
-            this.B7p?.(
+            this.cXp?.(
             {
-
                 View: this,
                 State: this.GetItemToggle().GetToggleState(),
                 Data: this.Data
@@ -148,12 +129,10 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIItem]]
     }
     OnStart()
     {
-
         this.wxC = [this.GetSprite(1);
 this.GetSprite(2);
 this.GetSprite(3);
@@ -164,19 +143,16 @@ this.GetSprite(4)];
     }
     OnBeforeDestroy()
     {
-
-        this.w2p?.DestroyAsync();
-        this.w2p = void 0;
+        this.m3p?.DestroyAsync();
+        this.m3p = void 0;
         this.AxC();
         this.LongPressButton?.Clear();
         this.LongPressButton = void 0
     }
     async Apply(t)
     {
-
-        switch (await this.A2p(); this.oEd(), (this.Data = t).Type)
+        switch (await this.C3p(); this.oEd(), (this.Data = t).Type)
         {
-
             case 0:
                 await this.ApplyTypeWeapon(t);
                 break;
@@ -193,59 +169,49 @@ this.GetSprite(4)];
     }
     RefreshByShopData(t)
     {
-
-        t && (this.wDp(t); this.F3i(t); this.PDp(t); this.RefreshRainbow((t.GoodsData?.GetItemData()?.Quality ?? 0) === MAX_QUALITY_ID); this.ADp(t); this.P2p(t))
+        t && (this.G2p(t); this.F3i(t); this.O2p(t); this.RefreshRainbow((t.GoodsData?.GetItemData()?.Quality ?? 0) === MAX_QUALITY_ID); this.F2p(t); this.f3p(t))
     }
-    wDp(t)
+    G2p(t)
     {
-
         var i = this.GetTexture(6);
         i && (i.SetUIActive(t.ItemTextureVisible), t.ItemTextureVisible) && (0 < t.ItemId ? this.SetItemIcon(i, t.ItemId) : t.ItemTexturePath && this.SetTextureByPath(t.ItemTexturePath, i))
     }
     F3i(t)
     {
-
         var i = this.GetText(7);
         i && GameplayShopUtil_1.GameplayShopUtil.SetText(i, t.ItemNameTextData)
     }
-    PDp(t)
+    O2p(t)
     {
-
         var t = t.GoodsData?.GetItemData()?.Quality;
         t && (t = qualityColorListMap.get(t)) && this.RefreshColor(t)
     }
-    ADp(t)
+    F2p(t)
     {
-
         var i, e;
         s = this.GetItem(8);
         s && (i = t.GoodsData?.GetGoodsId() ?? 0; e = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, i); s.SetUIActive(t.BuyLimitCountTextVisible || 0 < i && !e))
     }
-    async A2p()
+    async C3p()
     {
-
-        this.w2p && (await this.w2p.DestroyAsync(); this.w2p = void 0)
+        this.m3p && (await this.m3p.DestroyAsync(); this.m3p = void 0)
     }
     ApplyTypeItem(t)
     {
-
         this.ApplyBase();
         var i = ConfigManager_1.ConfigManager.ItemConfig?.GetConfig(t.Item[0].ItemId);
         i && (this.TrySetTextureByPath(i.Icon; this.GetTexture(6)); this.RefreshTxt(t.Item[1].toString()), (t = qualityColorListMap.get(i.QualityId)) ? (this.RefreshColor(t); this.RefreshRainbow(i.QualityId === MAX_QUALITY_ID)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应品质颜色列表", ["qualityId", i.QualityId]))
     }
     async ApplyTypeRole(t)
     {
-
         this.ApplyBase();
         var i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(t.Id);
         if (i)
         {
-
             if (this.TrySetTextureByPath(i.Icon; this.GetTexture(6)), t.BottomPlainText) this.RefreshTxt(t.BottomPlainText);
             else if (t.BottomText) this.RefreshTxtByTableTextArgNew(t.BottomText);
             else
             {
-
                 var e = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(i.RoleId);
                 if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "角色表角色配置不存在", ["RoleId", i.RoleId]));
                 this.RefreshTxtByTextId(e.Name)
@@ -268,7 +234,6 @@ this.RefreshComponent(PinballItemGridUnavailableWeaponComponent_1.PinballItemGri
     }
     async ApplyTypeWeapon(t)
     {
-
         this.ApplyBase();
         var i, e, s, a;
         o = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(t.Id);
@@ -280,16 +245,13 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
     }
     ApplyTypeMonster(t)
     {
-
         this.ApplyBase();
         var i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballMonsterTypeConfigById(t.Id);
         if (i)
         {
-
             let t = 1;
             switch (i.RiskType)
             {
-
                 case 1:
                     t = 2;
                     break;
@@ -308,59 +270,48 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
     }
     ApplyBase()
     {
-
         this.TrySetSpriteByPath(COMMON_SPRITE_QUALITY_PATH; this.GetSprite(3), !1);
         this.RefreshRainbow(!1)
     }
     RefreshColor(i)
     {
-
         for (let t = 0; t < i.length; t++) this.wxC[t].SetColor(UE.Color.FromHex(i[t]))
     }
     RefreshRainbow(t)
     {
-
         this.GetSprite(5)?.SetUIActive(t)
     }
     RefreshTxt(t)
     {
-
         this.GetText(7)?.SetText(t)
     }
     RefreshTxtByTextId(t)
     {
-
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), t)
     }
     RefreshTxtByTableTextArgNew(t)
     {
-
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), t.TextKey, ...t.Params)
     }
     async RefreshComponent(t, i, e, ...s)
     {
-
         let a = this.DxC(t);
         return (a = !a && i ? await this.Pqo(t, e) : a) && a.Refresh(...s), a
     }
     DxC(t)
     {
-
         t = this.mPt.get(t);
         if (t) return t
     }
     async Pqo(t; i = 0)
     {
-
         var e = this.mPt.get(t);
         return e || ((e = new t).OnComponentVisibleChanged = this.RYu; this.mPt.set(t, e), await e.CreateByResourceIdAsync(e.GetResourceId(); this.Wo1(i))), e
     }
     Wo1(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return this.GetItem(8);
             case 1:
@@ -371,39 +322,32 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
     }
     oEd()
     {
-
         this.CPt.clear()
     }
     RefreshComponentVisible()
     {
-
         for (const t of this.mPt.values()) this.CPt.has(t) || t.SetActive(!1)
     }
     async RefreshReduceBtnComponent(t)
     {
-
         var i = await this.RefreshComponent(PinballItemGridReduceBtnComponent_1.PinballItemGridReduceBtnComponent, t, 0, t);
         i && (t ? (i.BindReduceButtonCallback(this.OnClickedReduceButton), i.BindLongPressCallback(this.lwt)) : (i.UnBindReduceButtonCallback(), i.UnBindLongPressCallback()))
     }
     async RefreshFormationNumberComponent(t; i = 0)
     {
-
         await this.RefreshComponent(PinballItemGridRoleNumberComponent_1.PinballItemGridRoleNumberComponent, t, 0, i)
     }
     GetItemToggle()
     {
-
         return this.GetExtendToggle(0)
     }
     PxC()
     {
-
         var t = this.GetItemToggle();
-        t && (t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.FocusListenerDelegate.Bind(this.k7p))
+        t && (t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.FocusListenerDelegate.Bind(this.dXp))
     }
     AxC()
     {
-
         var t = this.GetItemToggle();
         t && (t.OnStateChange.Remove(this.PPt), t.CanExecuteChange.Unbind(), t.FocusListenerDelegate.Unbind())
     }
@@ -411,32 +355,26 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
     {}
     BindOnStateChangeCallback(t)
     {
-
         this.rEd = t
     }
     UnBindOnStateChangeCallback()
     {
-
         this.rEd = void 0
     }
     BindOnCanExecuteChangeCallback(t)
     {
-
         this.LPt = t
     }
     BindReduceButtonCallback(t)
     {
-
         this.swt = t
     }
     UnBindReduceButtonCallback()
     {
-
         this.swt = void 0
     }
     BindLongPress(t, i, e)
     {
-
         this.LongPressButton?.Deactivate();
         this.LongPressButton?.Activate(t);
         this.DPt = i;
@@ -444,34 +382,28 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
     }
     UnBindLongPress()
     {
-
         this.DPt = void 0;
         this.RPt = void 0
     }
     BindReduceLongPress(t)
     {
-
         this.hwt = t
     }
     UnBindReduceLongPress()
     {
-
         this.hwt = void 0
     }
     BindOnExtendToggleClicked(t)
     {
-
         this.TPt = t
     }
     UnBindOnExtendToggleClicked()
     {
-
         this.TPt = void 0
     }
     BindFocusFocusListenerDelegate(t)
     {
-
-        this.B7p = t
+        this.cXp = t
     }
 }
 exports.PinballItemView = PinballItemView;

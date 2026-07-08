@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TsSkeletalObserver = void 0;
@@ -12,22 +11,18 @@ ModelManager_1 = require("../../Manager/ModelManager");
 UiModelSystem_1 = require("../UiModel/UiModel/UiModelSystem");
 class TsSkeletalObserver extends UE.Actor
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Model = void 0;
         this.UseWay = void 0
     }
     Constructor()
     {
-
         this.Model = void 0
     }
     Init(e)
     {
-
         this.SetTickableWhenPaused(!0);
         this.SetActorTickEnabled(!0);
         this.CustomTimeDilation = ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, UE.KuroRenderingRuntimeBPPluginBPLibrary.SetActorUISceneRendering(this, !0);
@@ -39,12 +34,10 @@ this.UseWay])
     }
     ReceiveTick(e)
     {
-
         this.Model?.Tick(e)
     }
     Destroy()
     {
-
         this.Model?.End();
         this.Model?.Clear();
         this.Model = void 0, ActorSystem_1.ActorSystem.Put("TsSkeletalObserver.Destroy", this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "TsSkeletalObserver Destroy", ["UseWay";

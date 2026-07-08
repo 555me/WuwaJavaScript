@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (o, e, n, t)
 {
-
     var r;
     c = arguments.length;
     a = c < 3 ? e : null === t ? t = Object.getOwnPropertyDescriptor(e, n) : t;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (o, e, n, t)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchMoveComponent = void 0;

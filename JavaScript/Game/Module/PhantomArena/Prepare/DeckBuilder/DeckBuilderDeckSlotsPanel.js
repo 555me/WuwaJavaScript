@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DeckBuilderDeckSlotsPanel = void 0;
@@ -19,10 +18,8 @@ DeckBuilderFieldCardItem_1 = require("./DeckBuilderFieldCardItem");
 ITEM_LOCATION_TOLERANCE = .1;
 class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.CurCoreSlotData = void 0;
@@ -38,114 +35,93 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
         this.Oeu = new Map;
         this.mYm = t =>
         {
-
             this.RefreshFieldCardEffectUnlock(t)
         };
         this.e61 = () =>
         {
-
             var t = new DeckBuilderCardSlotItem_1.DeckBuilderCardSlotItem;
             return t.LongPressStartTime = this.Data?.SlotLongPressStartTime ?? 0;
             t.LongPressEndTime = this.Data?.SlotLongPressEndTime ?? 0;
             t.CanToggleChange = this.i61;
             t.ShortClickCallback = t =>
             {
-
                 this.Data?.OnNormalSlotItemSortClick?.(t)
             };
             t.LongPressCallback = (t, i) =>
             {
-
                 this.Data?.OnNormalSlotItemLongPress?.(t, i)
             };
             t.LongPressEndCallback = this.Data?.OnSlotItemLongPressEnd;
             t.OnToggleStateChange = (t, i) =>
             {
-
                 this.Data?.OnNormalSlotItemToggleStateChange?.(t, i)
             };
             t.OnPointEnterCallback = t =>
             {
-
                 this.Data?.OnSlotCardPointEnterCallback?.(t)
             };
             t.OnPointExitCallback = () =>
             {
-
                 this.Data?.OnSlotCardPointExitCallback?.()
             }, t
         };
         this.i61 = t => this.Data.CanNormalSlotItemToggleChange(t);
         this.QTu = () =>
         {
-
             var t = new DeckBuilderCardSlotItem_1.DeckBuilderCardSlotItem;
             return t.CanToggleChange = this.KTu;
             t.ShortClickCallback = t =>
             {
-
                 this.Data?.OnCoreSlotItemSortClick?.(t)
             };
             t.LongPressCallback = (t, i) =>
             {
-
                 this.Data?.OnCoreSlotItemLongPress?.(t, i)
             };
             t.LongPressEndCallback = () =>
             {
-
                 this.Data?.OnSlotItemLongPressEnd?.()
             };
             t.OnToggleStateChange = (t, i) =>
             {
-
                 this.Data?.OnCoreSlotItemToggleStateChange?.(t, i)
             };
             t.OnPointEnterCallback = t =>
             {
-
                 this.Data?.OnSlotCardPointEnterCallback?.(t)
             };
             t.OnPointExitCallback = () =>
             {
-
                 this.Data?.OnSlotCardPointExitCallback?.()
             }, t
         };
         this.KTu = t => this.Data.CanCoreSlotItemToggleChange(t);
         this.fYm = () =>
         {
-
             var t = new DeckBuilderCardSlotItem_1.DeckBuilderCardSlotItem;
             return t.CanToggleChange = this.gYm;
             t.ShortClickCallback = t =>
             {
-
                 this.Data?.OnCoreSlotItemSortClick?.(t)
             };
             t.LongPressCallback = (t, i) =>
             {
-
                 this.Data?.OnCoreSlotItemLongPress?.(t, i)
             };
             t.LongPressEndCallback = () =>
             {
-
                 this.Data?.OnSlotItemLongPressEnd?.()
             };
             t.OnToggleStateChange = (t, i) =>
             {
-
                 this.Data?.OnFieldSlotItemToggleStateChange?.(t, i)
             };
             t.OnPointEnterCallback = t =>
             {
-
                 this.Data?.OnSlotCardPointEnterCallback?.(t)
             };
             t.OnPointExitCallback = () =>
             {
-
                 this.Data?.OnSlotCardPointExitCallback?.()
             }, t
         };
@@ -153,23 +129,19 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
         this.jli = () => new CardElementItem_1.CardElementItem;
         this.qeu = t =>
         {
-
             1 === t && this.SwitchMaskState(2)
         };
         this.XTu = t =>
         {
-
             1 === t && this.SwitchMaskState(1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [2, UE.UIItem], [9, UE.UIItem], [4, UE.UILayoutBase], [3, UE.UIText], [5, UE.UIItem], [7, UE.UIItem], [11, UE.UILayoutBase], [10, UE.UIText], [12, UE.UIItem], [13, UE.UIScrollViewWithScrollbarComponent], [14, UE.UIVerticalLayout], [15, UE.UIItem], [6, UE.UIItem], [1, UE.UIExtendToggle], [8, UE.UIExtendToggle], [16, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.WTu = this.QTu();
         this.NormalSlotScrollLayout = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(13); this.e61, void 0, !1; this.GetVerticalLayout(14));
         this.CoreElementLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(4); this.jli);
@@ -180,7 +152,6 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
         t.SetToggleState(2);
         this.Oeu.set(1,
         {
-
             SlotType: 1,
             Toggle: t,
             MaskItem: this.GetItem(2),
@@ -189,7 +160,6 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
         i.SetToggleState(2);
         this.Oeu.set(2,
         {
-
             SlotType: 2,
             Toggle: i,
             MaskItem: this.GetItem(9),
@@ -198,7 +168,6 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshByData(t)
     {
-
         this.Data = t;
         this.dYm && (this.dYm.OnEffectBtnClickCallback = this.Data.OnFieldCardItemEffectBtnClick; this.dYm.FieldSlotItem.LongPressStartTime = this.Data?.SlotLongPressStartTime ?? 0; this.dYm.FieldSlotItem.LongPressEndTime = this.Data?.SlotLongPressEndTime ?? 0);
         this.WTu && (this.WTu.LongPressStartTime = this.Data?.SlotLongPressStartTime ?? 0; this.WTu.LongPressEndTime = this.Data?.SlotLongPressEndTime ?? 0), t.IsNeedRequestCheckCardSkillUnlock && PhantomArenaController_1.PhantomArenaController.RequestCheckCardSkillUnlock(t.DeckInfo; this.mYm);
@@ -208,18 +177,15 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshCardSlot(t; i = !1)
     {
-
         this.RefreshCoreCardSlot(t);
         this.RefreshFieldCardSlot(t);
         this.RefreshNormalCardSlot(t, i)
     }
     Diu(t)
     {
-
         var i = t.CardId;
         e = this.Data.ShowLocked && !ModelManager_1.ModelManager.PhantomArenaModel.IsCardUnlock(i);
         return {
-
             SlotInfo: t,
             Locked: e,
             RedDotState: e && ModelManager_1.ModelManager.PhantomArenaModel.CanCardUnlock(i),
@@ -229,7 +195,6 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshCoreCardSlot(t)
     {
-
         var i = this.Data.DeckInfo;
         e = i.GetCoreCardSlot();
         s = i.IsCoreCardSlotLocked();
@@ -240,27 +205,23 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshFieldCardSlot(t)
     {
-
         var i;
         this.Data.IsNeedFieldCard ? (this.dYm?.SetUiActive(!0); i = this.Data.DeckInfo; this.dYm?.RefreshItem(i, t), (i = i.GetFieldCardSlot()) && (i = this.Diu(i), t && t === i.SlotInfo.CardId && (i.NeedPlayAddAnim = !0); this.dYm?.RefreshSlotItem(i))) : this.dYm?.SetUiActive(!1)
     }
     RefreshNormalCardSlot(t; i = 0; e = 0)
     {
-
         var s = this.Data.DeckInfo;
         h = Array.from(s.GetNormalCardSlotList());
         ModelManager_1.ModelManager.PhantomArenaModel.SortCardSlotList(h; this.Data.SortContext);
         this.CurNormalSlotDataList = [];
         for (const a of h)
         {
-
             var r = this.Diu(a);
             r.NeedPlayAddAnim = void 0 !== t && t === r.SlotInfo.CardId;
             this.CurNormalSlotDataList.push(r)
         }
         this.NormalSlotScrollLayout?.RefreshByData(this.CurNormalSlotDataList, () =>
         {
-
             var t;
             0 === e || (t = this.CurNormalSlotDataList.findIndex(t => t.SlotInfo.CardId === e)) < 0 || (t = this.NormalSlotScrollLayout.GetItemByIndex(t)) && 0 !== this.NormalSlotScrollLayout.IsItemInViewport(t, ITEM_LOCATION_TOLERANCE) && this.NormalSlotScrollLayout.ScrollTo(t)
         });
@@ -273,11 +234,9 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshFieldCardEffectUnlock(t)
     {
-
         var i;
         e = this.Data.DeckInfo.GetFieldCardSlot();
         e && this.dYm && (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e.CardId); i = t.cGm >= t.uGm ? e.FieldConditionDesc : e.FieldUnlockConditionDesc; t = {
-
             CurrentProgress: t.cGm,
             MaxProgress: t.uGm,
             Icon: e.FieldConditionIcon,
@@ -286,13 +245,11 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshCardSlotElements()
     {
-
         this.YTu();
         this.y61()
     }
     YTu()
     {
-
         var t = this.Data.DeckInfo.GetCoreCardSlot();
         i = [];
         t && i.push(t.Element);
@@ -300,79 +257,66 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     }
     y61()
     {
-
         this.NormalElementLayout?.RefreshByData(this.Data.DeckInfo.GetElementList())
     }
     RefreshNameText()
     {
-
         this.GetText(0).SetText(this.Data.DeckInfo.GetDeckName())
     }
     RefreshBySortContext(t)
     {
-
         this.Data.SortContext = t;
         this.RefreshNormalCardSlot()
     }
     SelectFieldCardSlot()
     {
-
         var t = this.Data.DeckInfo.GetFieldCardSlot();
         return void 0 !== t && (this.NormalSlotScrollLayout?.SelectGridProxy(); this.WTu.OnDeselected(!1); this.ZX1 = t.CardId, !0)
     }
     SelectCoreCardSlot()
     {
-
         var t = this.Data.DeckInfo.GetCoreCardSlot();
         return void 0 !== t && (this.NormalSlotScrollLayout?.SelectGridProxy(); this.dYm?.FieldSlotItem?.OnDeselected(!1); this.WTu.OnSelected(!1); this.ZX1 = t.CardId, !0)
     }
     SelectNormalCardSlotByIndex(t)
     {
-
         return this.WTu.OnDeselected(!1);
         this.dYm?.FieldSlotItem?.OnDeselected(!1);
         this.NormalSlotScrollLayout.SelectGridProxy(t), t < 0 || t >= this.CurNormalSlotDataList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "SelectNormalCardSlotByIndex Error, index out of range"), !1) : (this.ZX1 = this.CurNormalSlotDataList[t].SlotInfo.CardId, !0)
     }
     RefreshOutlookByCardId(i)
     {
-
         var t = this.Data.ShowOutlook && ModelManager_1.ModelManager.PhantomArenaModel.IsCardOutlookUnlock(i);
         e = this.CurCoreSlotData;
         e && i === e.SlotInfo.CardId ? (e.OutlookUnlocked = t; this.WTu.RefreshOutlookState()) : (e = this.CurNormalSlotDataList.findIndex(t => t.SlotInfo.CardId === i)) < 0 || (this.CurNormalSlotDataList[e].OutlookUnlocked = t; this.NormalSlotScrollLayout.GetScrollItemByIndex(e)?.RefreshOutlookState())
     }
     GetSelectedCardId()
     {
-
         return this.ZX1
     }
     SetMaskAreaEnabled(t, i)
     {
-
         var e;
         s = this.Oeu.get(t);
         s && s.Enabled !== i && (s.Enabled = i; e = s.Toggle, i ? this.keu === t ? (s.MaskItem.SetUIActive(!1); e.SetToggleState(1, !1)) : (s.MaskItem.SetUIActive(!0); e.SetToggleState(0, !1)) : (e.SetToggleState(2, !1); this.keu === t && (this.keu = 0)))
     }
     SwitchMaskState(t)
     {
-
         var i, e;
         this.keu !== t && (i = this.Oeu.get(t)) && i.Enabled && (i = this.Oeu.get(this.keu); e = this.Oeu.get(t); this.keu = t, i && i.Enabled && (i.MaskItem.SetUIActive(!0), i.Toggle.SetToggleState(0, !1)), e) && e.Enabled && (e.MaskItem.SetUIActive(!1), e.Toggle.SetToggleState(1, !1))
     }
     GamepadTriggerDeckBuilderCardInfoView(i)
     {
-
         if (i === this.WTu.GetRootItem()) this.WTu.TriggerLongPress();
         else
             for (let t = 0; t < this.CurNormalSlotDataList.length; t++)
             {
-
                 var e = this.NormalSlotScrollLayout.GetScrollItemByIndex(t);
                 if (e?.GetRootItem() === i) return void e.TriggerLongPress()
             }
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         return t && !(t.length <= 0) && "CardInGroup" === t[0] && (t = Number(t[1]); t = this.NormalSlotScrollLayout?.GetItemByIndex(t)) ? [t, t] : void 0
     }
 }

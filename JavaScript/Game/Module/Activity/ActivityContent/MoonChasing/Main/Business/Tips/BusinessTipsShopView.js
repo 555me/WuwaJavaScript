@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BusinessTipsShopView = void 0;
@@ -22,10 +21,8 @@ VALUE_TIME = .5;
 SHOPPING_TIME = 2e3;
 class BusinessTipsShopView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CharacterListModule = void 0;
         this.HelperRoleItem = void 0;
@@ -39,36 +36,30 @@ class BusinessTipsShopView extends UiViewBase_1.UiViewBase
         this.k1a = !1;
         this.OAn = i =>
         {
-
             for (const t of this.CharacterListModule.GetItemList()) t.RefreshProgressAdd(i);
             1 === i && (t.RefreshProgress(i); t.SetLightProgressWidth())
         };
         this.Mke = () =>
         {
-
             this.CloseMe()
         };
         this.t2e = () =>
         {
-
             this.RemoveTimerHandle() && this.r2e()
         };
         this.i2e = () => new CharacterItemWithAdd_1.CharacterItemWithAdd;
         this.q1a = () =>
         {
-
             this.Jpa();
             this.zpa()
         };
         this.$pa = i =>
         {
-
             for (const t of this.CharacterListModule.GetItemList()) t.RefreshCurrentValue(i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIButtonComponent], [8, UE.UIItem], [9, UE.UIItem], [11, UE.UIItem], [10, UE.UIItem], [12, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
 this.Mke], [12;
@@ -76,7 +67,6 @@ this.t2e]]
     }
     async PAr()
     {
-
         this.CharacterListModule = new CharacterListModule_1.CharacterListModule(this.i2e), await this.CharacterListModule.CreateByActorAsync(this.GetItem(1).GetOwner());
         var i = this.OpenParam;
         t = (this.e2e = i.LastData.GetCharacterDataList(), await this.CharacterListModule.RefreshByDataAsync(this.e2e), ModelManager_1.ModelManager.MoonChasingBusinessModel.GetEditTeamDataById(i.RoleId));
@@ -84,12 +74,10 @@ this.t2e]]
     }
     get N1a()
     {
-
         return this.OpenParam.IsMoreSuccessful
     }
     async H1a()
     {
-
         var i = this.OpenParam;
         this.HelperRoleItem = new BusinessShopRoleItem_1.BusinessShopRoleItem;
         this.HelperRoleItem.Refresh(i.RoleId), await this.HelperRoleItem.CreateThenShowByActorAsync(this.GetItem(11).GetOwner()), await this.HelperRoleItem.RefreshAsync();
@@ -97,7 +85,6 @@ this.t2e]]
     }
     async F1a()
     {
-
         this.PlayerRoleItem = new BusinessShopRoleItem_1.BusinessShopRoleItem;
         var i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPlayerRoleId();
         this.PlayerRoleItem.Refresh(i), await this.PlayerRoleItem.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), await this.PlayerRoleItem.RefreshAsync();
@@ -105,7 +92,6 @@ this.t2e]]
     }
     j1a()
     {
-
         var i = this.OpenParam;
         t = i.RoleId;
         t = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetEditTeamDataById(t);
@@ -113,13 +99,11 @@ this.t2e]]
     }
     async mJs()
     {
-
         await Promise.all([this.H1a();
 this.F1a()])
     }
     async OnBeforeStartAsync()
     {
-
         this.GetItem(2)?.SetUIActive(!1);
         this.GetItem(4)?.SetUIActive(!1);
         this.GetButton(7)?.RootUIComp.SetUIActive(!1);
@@ -132,25 +116,21 @@ this.mJs()]), AudioSystem_1.AudioSystem.PostEvent("play_ui_zuiyuejie_loading")
     }
     OnBeforeShow()
     {
-
         this.GetItem(9)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Moonfiesta_PartnerTip5");
         this.TimeHandle = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.TimeHandle = void 0;
             this.r2e()
         }, SHOPPING_TIME)
     }
     OnBeforeDestroy()
     {
-
         this.Delegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.OAn); this.Delegate = void 0);
         this.ValueDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.$pa); this.ValueDelegate = void 0);
         this.gzi()
     }
     r2e()
     {
-
         (this.k1a ? (this.UiViewSequence?.PlaySequencePurely("Success"); this.GetItem(4)) : (this.UiViewSequence?.PlaySequencePurely("Fail"); this.GetItem(2)))?.SetUIActive(!0);
         this.N1a ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Moonfiesta_TravelGreatSuccess") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Moonfiesta_PartnerTip4");
         var i = this.OpenParam;
@@ -162,34 +142,28 @@ this.mJs()]), AudioSystem_1.AudioSystem.PostEvent("play_ui_zuiyuejie_loading")
     }
     RemoveTimerHandle()
     {
-
         return !(!this.TimeHandle || (TimerSystem_1.GameplayTimerSystem.Remove(this.TimeHandle); this.TimeHandle = void 0))
     }
     qAn()
     {
-
         for (const i of this.CharacterListModule.GetItemList()) i.RefreshAddText()
     }
     gzi()
     {
-
         this.ExpTweener && (this.ExpTweener.Kill(); this.ExpTweener = void 0)
     }
     Ypa()
     {
-
         for (const i of this.CharacterListModule.GetItemList()) i.SetLightProgressWidth(), i.PlayAddAction(), i.RefreshAddText();
         this.ExpTweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.Delegate, 0, 1, SHOP_TWEEN_TIME);
         this.ExpTweener?.OnCompleteCallBack.Bind(this.q1a), AudioSystem_1.AudioSystem.PostEvent("play_ui_zhuiyuejie_favorability")
     }
     Jpa()
     {
-
         for (const i of this.CharacterListModule.GetItemList()) i.PlayEndAction()
     }
     zpa()
     {
-
         this.ExpTweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.ValueDelegate, 0, 1, VALUE_TIME)
     }
 }

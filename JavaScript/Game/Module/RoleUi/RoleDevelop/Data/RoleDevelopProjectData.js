@@ -142,9 +142,9 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
         o = e.GetWeaponLevel();
         e = e.GetWeaponExp();
         for (let e = o; e < a; e++) r += t.GetLevelExp(e);
-        return r = r + this.sGp() - e
+        return r = r + this.Z4p() - e
     }
-    sGp()
+    Z4p()
     {
         var e = this.DevelopRoleData;
         r = e.GetWeaponInstance();
@@ -264,11 +264,11 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
             var t = i.SkillNodeId;
             a = r ? ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(this.Id, t) : i.CurrentLevel;
             o = i.TargetLevel;
-            this.vKp(t, a, o, e)
+            this.fo0(t, a, o, e)
         }
         return Array.from(e.values())
     }
-    vKp(r, t, a, o)
+    fo0(r, t, a, o)
     {
         if (!(a - t <= 0))
             for (let e = t + 1; e <= a; e++)

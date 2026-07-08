@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, n, t)
 {
-
     var a;
     i = arguments.length;
     r = i < 3 ? o : null === t ? t = Object.getOwnPropertyDescriptor(o, n) : t;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, n, t)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchEmptyUiComponent = void 0;
@@ -21,21 +19,17 @@ FloroRanchComponentDefine_1 = require("../FloroRanchComponentDefine");
 FloroRanchUiItemBaseComponent_1 = require("./FloroRanchUiItemBaseComponent");
 let FloroRanchEmptyUiComponent = class FloroRanchEmptyUiComponent extends FloroRanchUiItemBaseComponent_1.FloroRanchUiItemBaseComponent
 {
-
     GetUiItem()
     {
-
         Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchEmptyUiComponent GetUiItem 实体不存在", ["entityId";
 this.OwnerEntity.EntityId])
     }
     async PlayShowAnim()
     {
-
         await Promise.resolve()
     }
     async CreateUiItem()
     {
-
         await Promise.resolve()
     }
     async PlayHideAnim()

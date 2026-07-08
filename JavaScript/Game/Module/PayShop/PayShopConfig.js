@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PayShopConfig = void 0;
@@ -15,78 +14,63 @@ PayShopRecommendById_1 = require("../../../Core/Define/ConfigQuery/PayShopRecomm
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class PayShopConfig extends ConfigBase_1.ConfigBase
 {
-
     GetPayShopGoodsLocalText(o)
     {
-
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)
     }
     GetPayShopConfig(o)
     {
-
         var e = PayShopById_1.configPayShopById.GetConfig(o);
         return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商城数据失败,查看商业化商城表格PayShop", ["商城ID", o]), e
     }
     GetPayShopDirectGoods(o)
     {
-
         var e = PayShopDirectGoodsByGoodsId_1.configPayShopDirectGoodsByGoodsId.GetConfig(o);
         return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询直购商品ID数据失败,查看商业化商城表格PayShopDirectGoods", ["直购商品ID", o]), e
     }
     GetPayShopCondition(o)
     {
-
         var e = PayShopConditionById_1.configPayShopConditionById.GetConfig(o);
         return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商品条件ID数据失败,查看商业化商城表格PayShopCondition", ["商品条件ID", o]), e
     }
     GetPayShopConditionLocalText(o)
     {
-
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)
     }
     GetShopDiscountLabel(o)
     {
-
         return "ShopDiscountLabel_" + o
     }
     GetMonthCardShopId()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("MonthCardPayItemId")
     }
     GetMonthCardRewardId()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("MonthCardRewardId")
     }
     GetRecommendRoleSkinIdList()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("RecommendRoleSkinId")
     }
     GetRecommendDataById(o)
     {
-
         return PayShopRecommendById_1.configPayShopRecommendById.GetConfig(o)
     }
     GetBuySkinDetailWeaponCameraId()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("BuySkinDetailWeaponCameraId")
     }
     GetBuySkinDetailRoleCameraId()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("BuySkinDetailRoleCameraId")
     }
     GetBuySkinDetailRoleCameraConfigId()
     {
-
         return CommonParamById_1.configCommonParamById.GetStringConfig("BuySkinDetailRoleCameraConfigId")
     }
     GetBuySkinDetailWeaponCameraConfigId()
     {
-
         return CommonParamById_1.configCommonParamById.GetStringConfig("BuySkinDetailWeaponCameraConfigId")
     }
 }

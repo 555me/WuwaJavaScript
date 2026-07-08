@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuickNavigateLoopScrollAreaGridItem = void 0;
@@ -16,35 +15,29 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 WorldMapDefine_1 = require("../../WorldMapDefine");
 class QuickNavigateLoopScrollAreaGridItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.kqe = () =>
         {
-
             this.Ilh(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondNavigateSelect; this.GridIndex)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIExtendToggle], [4, UE.UIHorizontalLayout], [5, UE.UISprite], [6, UE.UISprite]];
         this.BtnBindInfo = [[3;
 this.kqe]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(3).bLockStateOnSelect = !1;
         this.GetSprite(5).SetUIActive(!1);
         this.GetSprite(6).SetUIActive(!1)
     }
     Refresh(e, t, i)
     {
-
         var r = (this.Pe = e).AreaNavigateInfo.AreaId;
         a = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r);
         a = (this.UYa(a.Title), 1 !== e.RefreshType && 2 !== e.RefreshType && 4 !== e.RefreshType || this.Ilh(), MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId());
@@ -52,7 +45,6 @@ this.kqe]]
         const s = ModelManager_1.ModelManager.ExploreProgressModel.GetOnlinePlayerIndexListByAreaId(r);
 [5, 6].forEach(e =>
         {
-
             var t = s.pop();
             e = this.GetSprite(e);
             i = void 0 !== t;
@@ -61,13 +53,11 @@ this.kqe]]
     }
     UYa(e)
     {
-
         var t = this.GetText(1);
         LguiUtil_1.LguiUtil.SetLocalTextNew(t, e)
     }
     Ilh()
     {
-
         var e = this.GetExtendToggle(3);
         this.Pe.IsSelected ? e.SetToggleState(1) : e.SetToggleState(0)
     }

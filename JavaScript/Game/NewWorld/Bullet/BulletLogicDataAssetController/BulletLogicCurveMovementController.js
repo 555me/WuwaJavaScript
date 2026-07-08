@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletLogicCurveMovementController = void 0;
@@ -30,49 +29,41 @@ HEIGHT_DETECT = 500;
 DRAW_DURATION = 5;
 class BulletLogicCurveMovementController extends BulletLogicController_1.BulletLogicController
 {
-
     constructor(t, e)
     {
-
         super(t, e);
         this.zie = void 0;
         this.r1t = -0;
         this.uoe = void 0;
         this._7o = 0;
         this.u7o = 1;
-        this.Hte = this.Bullet.GetComponent(182);
+        this.Hte = this.Bullet.GetComponent(184);
         this.a7o = this.Bullet.GetBulletInfo()
     }
     OnInit()
     {
-
         ResourceSystem_1.ResourceSystem.LoadAsync(this.LogicController.SplineTrace.ToAssetPathName(), UE.Class; t =>
         {
-
             this.c7o(t)
         });
         this.a7o.BulletDataMain.Execution.MovementReplaced = !0
     }
     OnBulletDestroy()
     {
-
         this.zie && (ActorSystem_1.ActorSystem.Put("BulletLogicCurveMovementController.OnBulletDestroy"; this.zie.GetOwner()); this.zie = void 0)
     }
     c7o(t)
     {
-
         var e, i;
         this.Bullet?.Valid && this.LogicController.SplineTrace && (i = (e = this.m7o()) ? UE.KismetMathLibrary.D_FindLookAtRotation(this.Hte.ActorLocation, e) : void 0; i = UE.KismetMathLibrary.MakeTransformDouble(this.Hte.ActorLocation, e ? i : this.Hte.ActorRotation, Vector_1.Vector.OneVector); t = ActorSystem_1.ActorSystem.Get(t, i), ObjectUtils_1.ObjectUtils.IsValid(t) ? t.IsA(UE.BP_BasePathLineBullet_C.StaticClass()) ? (this.zie = t.Spline; i = this.zie.GetNumberOfSplinePoints(); t = this.zie.D_GetLocationAtSplinePoint(i - 1, 1); i = this.zie.D_GetLocationAtSplinePoint(0, 1); i = UE.VectorDouble.DistSquared(i, t); t = e ? UE.VectorDouble.DistSquared(this.Hte.ActorLocation, e) : this.zie.GetSplineLength(), e && (this.u7o = Math.sqrt(t / i); this.zie.GetOwner().D_SetActorScale3D(Vector_1.Vector.OneVectorDouble.op_Multiply(this.u7o))); this.r1t = this.d7o(); this.zie.Duration = this.r1t) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "加载的Spline不是BP_BasePathLineBullet_C类型") : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "加载的Spline为空"))
     }
     BulletLogicAction(t)
     {
-
         var e, i;
         this.zie && (e = this._7o; this.a7o.NeedDestroy || (i = this.zie.D_GetLocationAtTime(e, 1, !0); this.Hte.SetActorLocation(i); this.LogicController.IsForwardTangent && (i = this.zie.GetRotationAtTime(e, 1, !0); this.Hte.SetActorRotation(i)); this._7o += t * this.Hte.TimeDilation), e >= this.r1t) && (ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(this.LogicController.EffectOnReach) && (i = this.Hte.Owner; t = EffectSystem_1.EffectSystem.SpawnEffect(i, i.D_GetTransform(); this.LogicController.EffectOnReach.ToAssetPathName(), "[BulletLogicCurveMovementController.BulletLogicAction]", new EffectContext_1.EffectContext(this.a7o.Attacker ? this.a7o.Attacker.Id : void 0)), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, t, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)); this.LogicController.IsDestroyReach) && BulletController_1.BulletController.DestroyBullet(this.Bullet.Id; this.LogicController.IsSummonOnReach)
     }
     koe()
     {
-
         this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass());
         this.uoe.WorldContextObject = GlobalData_1.GlobalData.World;
         this.uoe.bIsSingle = !0;
@@ -82,7 +73,6 @@ class BulletLogicCurveMovementController extends BulletLogicController_1.BulletL
     }
     m7o()
     {
-
         var t = this.a7o.Target?.Valid ? this.a7o.TargetActorComp : void 0;
         if (this.LogicController.UseTargetLocation) return BulletUtil_1.BulletUtil.GetTargetLocation(t, FNameUtil_1.FNameUtil.NONE; this.a7o);
         this.uoe || this.koe();
@@ -96,7 +86,6 @@ class BulletLogicCurveMovementController extends BulletLogicController_1.BulletL
     }
     d7o()
     {
-
         var t = this.LogicController.Duration;
         e = this.LogicController.MaxSpeed;
         i = this.LogicController.MinSpeed;

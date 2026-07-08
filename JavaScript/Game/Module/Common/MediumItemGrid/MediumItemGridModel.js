@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MediumItemGridModel = void 0;
@@ -10,10 +9,8 @@ ModelBase_1 = require("../../../../Core/Framework/ModelBase");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 class MediumItemGridModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemGridCoolDownSecond = 0;
         this.AttackBuffSpritePath = "";
@@ -25,7 +22,6 @@ class MediumItemGridModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.ItemGridCoolDownSecond = CommonParamById_1.configCommonParamById.GetIntConfig("ItemGridCoolDownSecond");
         this.AttackBuffSpritePath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ItemIconAttack");
         this.DefenseBuffSpritePath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ItemIconShield");
@@ -36,7 +32,6 @@ class MediumItemGridModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return !0
     }
 }

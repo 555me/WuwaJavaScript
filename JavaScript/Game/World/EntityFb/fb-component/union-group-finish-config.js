@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionGroupFinishConfig = exports.unionToUnionGroupFinishConfig = exports.UnionGroupFinishConfig = void 0;
@@ -11,10 +10,8 @@ var UnionGroupFinishConfig;
 
 function unionToUnionGroupFinishConfig(n, i)
 {
-
     switch (UnionGroupFinishConfig[n])
     {
-
         case "NONE":
             return;
         case "GroupFinishDestroy":
@@ -28,10 +25,8 @@ function unionToUnionGroupFinishConfig(n, i)
 
 function unionListToUnionGroupFinishConfig(n, i, o)
 {
-
     switch (UnionGroupFinishConfig[n])
     {
-
         case "NONE":
             return;
         case "GroupFinishDestroy":
@@ -43,7 +38,6 @@ function unionListToUnionGroupFinishConfig(n, i, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.GroupFinishDestroy = 1] = "GroupFinishDestroy";
     n[n.GroupFinishSilence = 2] = "GroupFinishSilence"

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelLoadingModel = void 0;
@@ -12,10 +11,8 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 class LevelLoadingModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CameraFadeShowPromise = void 0;
         this.CameraFadeHidePromise = void 0;
@@ -25,86 +22,71 @@ class LevelLoadingModel extends ModelBase_1.ModelBase
     }
     get IsLoading()
     {
-
         return this.ypi
     }
     OnInit()
     {
-
         return this.Epi = new Map;
         this.Spi = new Map, !0
     }
     OnClear()
     {
-
         return this.Epi?.clear();
         this.Epi = void 0;
         this.Spi?.clear(), !(this.Spi = void 0)
     }
     SetLoadingState(e)
     {
-
         this.ypi !== e && ((this.ypi = e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 7, "LevelLoading:LoadingModeEnable"), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "LevelLoading"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddLevelLoadingTimeDilationTag)) : (this.Ipi(); this.ClearLoadingPerforms(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 7, "LevelLoading:LoadingModeDisable"), LoadModeManager_1.LoadModeManager.IsReasonTargetNotDefault("LevelLoading") && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("LevelLoading"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveLevelLoadingTimeDilationTag)))
     }
     AddLoadingReason(e, o)
     {
-
         this.Epi.set(e, o);
         this.AddLoadingPerform(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:AddLoadingReason", ["reason", e])
     }
     RemoveLoadingReason(e)
     {
-
         var o = this.GetPerformByReason(e);
         this.Epi.delete(e);
         this.RemoveLoadingPerform(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:RemoveLoadingReason", ["reason", e])
     }
     AddLoadingPerform(e)
     {
-
         var o = this.Spi.get(e) ?? 0;
         this.Spi.set(e, ++o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:AddLoadingPerform", ["perform", e], ["count", o])
     }
     RemoveLoadingPerform(e)
     {
-
         var o = this.Spi.get(e);
         o && (this.Spi.set(e, --o), o <= 0) && (this.Spi.delete(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 18, "LevelLoading:RemoveLoadingPerform", ["perform", e])
     }
     GetPerformByReason(e)
     {
-
         return this.Epi.get(e)
     }
     Ipi()
     {
-
         this.Epi.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:ClearLoadingReason")
     }
     ClearLoadingPerforms()
     {
-
         this.Spi.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:ClearLoadingPerforms")
     }
     CheckLoadingPerformsEmpty()
     {
-
         return 0 === this.Spi.size
     }
     CheckLoadingPerformExist(e)
     {
-
         return !!this.IsLoading && !!this.Spi.get(e)
     }
     FinishCameraShowPromise()
     {
-
         this.CameraFadeShowPromise?.SetResult();
         this.CameraFadeShowPromise = void 0
     }
     FinishCameraHidePromise()
     {
-
         this.CameraFadeHidePromise?.SetResult();
         this.CameraFadeHidePromise = void 0
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GravityHookController = void 0;
@@ -11,54 +10,125 @@ Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 Net_1 = require("../../../../Core/Net/Net");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
+CameraGravityController_1 = require("../../../Camera/FightCameraController/CameraGravityController");
+Global_1 = require("../../../Global");
 ModelManager_1 = require("../../../Manager/ModelManager");
-GravityUtils_1 = require("../../../Utils/GravityUtils");
 class GravityHookController
 {
-
-    static ChangeGravity(e, t, o, r, i)
+    static ChangeGravity(r, e, t, a, o, i)
     {
-
-        var a, l, _;
-        e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-        e?.Valid && (a = (e = e.Entity).GetComponent(191))?.Valid && (e = e.GetComponent(59))?.Valid && (e = e.InteractingTarget)?.Valid && (l = e.GetHookInteractConfig()) && "GravityHook" === l.Type && (_ = a.GravityDirect; e = e.Entity.GetComponent(1); l = GravityUtils_1.GravityUtils.GetGravityDirectionByConfigAndActor(l.GravityDirection, e); _ = MathUtils_1.MathUtils.GetAngleByVectorDot(_, l); _ = MathUtils_1.MathUtils.RangeClamp(_, t, o, r, i); a.SetGravityDirectByNumber(l.X, l.Y, l.Z, !0, _ * MathUtils_1.MathUtils.SecondToMillisecond), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 更新重力方向", ["GravityDirect", l], ["SmoothSecond", _]), (t = new Protocol_1.Aki.Protocol.DIf).F4n = MathUtils_1.MathUtils.NumberToLong(e.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, t; e =>
-        {
-
-            e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 请求更新重力方向失败")
-        }))
+        var r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
+        r?.Valid && ((r = r.Entity).GetComponent(256)?.Valid ? this.tX0(r, e, t, a, o, i) : this.iX0(r, e, t, a, o, i))
     }
-    static GetGravityHookLockInfo(e)
+    static iX0(r, e, t, a, o, i)
     {
-
-        var e = this.NQd(e);
-        t = new UE.SGravityHookLockInfo;
-        return e ? (t.IsValid = !0; t.Location = e.ToUeVector()) : (t.IsValid = !1; t.Location = Vector_1.Vector.ZeroVectorDouble), t
-    }
-    static NQd(e)
-    {
-
-        e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-        if (e?.Valid)
+        var l = r.GetComponent(193);
+        if (l?.Valid)
         {
-
-            e = e.Entity.GetComponent(109);
-            if (e?.Valid)
+            var _ = r.GetComponent(60);
+            if (_?.Valid)
             {
-
-                e = e.GetCurrentTarget();
-                if (e?.Valid)
+                _ = _.InteractingTarget;
+                if (_?.Valid)
                 {
-
-                    e = e.GetHookInteractConfig();
-                    if (e && "GravityHook" === e.Type)
+                    var v = Vector_1.Vector.Create();
+                    if (_.GetGravityDirect(v, !0))
                     {
-
-                        e = e.CameraLookAtPointId;
-                        if (e)
+                        l = l.GravityDirect;
+                        l = MathUtils_1.MathUtils.GetAngleByVectorDot(l, v);
+                        e = MathUtils_1.MathUtils.RangeClamp(l, e, t, a, o);
+                        t = r.GetComponent(51);
+                        if (t?.Valid)
                         {
-
-                            e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e)?.Transform?.Pos;
-                            if (e) return Vector_1.Vector.Create(e.X ?? 0, e.Y ?? 0, e.Z ?? 0)
+                            if (t.SetGravityByPriority(0, v, !0, e * MathUtils_1.MathUtils.SecondToMillisecond), i)
+                            {
+                                a = 0 < e ? e : l * MathUtils_1.MathUtils.DegToRad / Math.PI * .5;
+                                o = (CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset(); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 2; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = a, ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent);
+                                if (!o?.Valid) return;
+                                o.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
+                            }
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 更新重力方向", ["GravityDirect", v], ["SmoothSecond", e]);
+                            r = _.Entity.GetComponent(1);
+                            t = new Protocol_1.Aki.Protocol.DIf;
+                            t.F4n = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, t; r =>
+                            {
+                                r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 请求更新重力方向失败")
+                            })
+                        }
+                    }
+                }
+            }
+        }
+    }
+    static tX0(t, a, o, i, l, _)
+    {
+        var v = t.GetComponent(256);
+        if (v?.Valid)
+        {
+            var C = t.GetComponent(62);
+            if (C?.Valid)
+            {
+                C = C.InteractingTarget;
+                if (C?.Valid)
+                {
+                    var n = Vector_1.Vector.Create();
+                    if (C.GetGravityDirect(n, !1))
+                    {
+                        var C = t.GetComponent(254)?.GravityDirect;
+                        let r = -1;
+                        e = -1;
+                        C && (C = MathUtils_1.MathUtils.GetAngleByVectorDot(C, n); a = MathUtils_1.MathUtils.RangeClamp(C, a, o, i, l); r = a * MathUtils_1.MathUtils.SecondToMillisecond; e = 0 < a ? a : C * MathUtils_1.MathUtils.DegToRad / Math.PI * .5);
+                        t.GetComponent(255)?.SetGravityDirectForVehicle(0, n, !1, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 载具更新重力方向", ["GravityDirect", n], ["OverrideSmoothTime", r]);
+                        o = v.Driver;
+                        if (o && Global_1.Global.BaseCharacter && o.Id === Global_1.Global.BaseCharacter.EntityId)
+                        {
+                            if (_)
+                            {
+                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset();
+                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 2;
+                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1;
+                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = e;
+                                i = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+                                if (!i?.Valid) return;
+                                i.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
+                            }
+                            l = o.GetComponent(1);
+                            a = new Protocol_1.Aki.Protocol.DIf;
+                            a.F4n = MathUtils_1.MathUtils.NumberToLong(l.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, a; r =>
+                            {
+                                r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 载具请求更新驾驶员重力方向失败")
+                            })
+                        }
+                    }
+                }
+            }
+        }
+    }
+    static GetGravityHookLockInfo(r)
+    {
+        var r = this.NQd(r);
+        e = new UE.SGravityHookLockInfo;
+        return r ? (e.IsValid = !0; e.Location = r.ToUeVector()) : (e.IsValid = !1; e.Location = Vector_1.Vector.ZeroVectorDouble), e
+    }
+    static NQd(r)
+    {
+        r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
+        if (r?.Valid)
+        {
+            r = r.Entity.GetComponent(111);
+            if (r?.Valid)
+            {
+                r = r.GetCurrentTarget();
+                if (r?.Valid)
+                {
+                    r = r.GetHookInteractConfig();
+                    if (r && "GravityHook" === r.Type)
+                    {
+                        r = r.CameraLookAtPointId;
+                        if (r)
+                        {
+                            r = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(r)?.Transform?.Pos;
+                            if (r) return Vector_1.Vector.Create(r.X ?? 0, r.Y ?? 0, r.Z ?? 0)
                         }
                     }
                 }

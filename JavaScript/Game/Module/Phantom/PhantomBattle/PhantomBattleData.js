@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomBattleData = void 0;
@@ -12,16 +11,13 @@ PhantomDataBase_1 = require("./Data/PhantomDataBase");
 PhantomBattleModel_1 = require("./PhantomBattleModel");
 class PhantomBattleData extends PhantomDataBase_1.PhantomDataBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wTt = 0
     }
     SetData(e)
     {
-
         this.wTt = e.b9n ?? 0;
         this.PhantomLevel = e.$ws ?? 0;
         this.ItemId = e.s5n ?? 0;
@@ -37,16 +33,13 @@ class PhantomBattleData extends PhantomDataBase_1.PhantomDataBase
     }
     GetUniqueId()
     {
-
         return this.wTt
     }
     GetMainPropArray()
     {
-
         var e = new Array;
         for (const r of this.GetPhantomMainProp())
         {
-
             var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(r.Yws);
             a = new PhantomBattleModel_1.PhantomSortStruct;
             a.PhantomPropId = t.PropId;
@@ -57,11 +50,9 @@ class PhantomBattleData extends PhantomDataBase_1.PhantomDataBase
     }
     GetSubPropArray()
     {
-
         var e = new Array;
         for (const n of this.GetPhantomSubProp())
         {
-
             var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(n.Yws);
             a = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(n.Yws);
             r = new PhantomBattleModel_1.PhantomSortStruct;
@@ -73,12 +64,10 @@ class PhantomBattleData extends PhantomDataBase_1.PhantomDataBase
     }
     GetIfHaveRecommendMainProp(e)
     {
-
         var t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(e; this.GetCost())?.GetMainAttrRecommendInfo();
         if (t)
             for (const n of this.GetPhantomMainProp())
             {
-
                 var a = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(n.Yws);
                 r = t.length;
                 for (let e = 0; e < r; e++)
@@ -88,12 +77,10 @@ class PhantomBattleData extends PhantomDataBase_1.PhantomDataBase
     }
     GetIfHaveRecommendSubProp(e)
     {
-
         var t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(e; this.GetCost())?.GetSubAttrRecommendInfo();
         if (t)
             for (const n of this.GetPhantomSubProp())
             {
-
                 var a = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(n.Yws);
                 r = t.length;
                 for (let e = 0; e < r; e++)
@@ -103,7 +90,6 @@ class PhantomBattleData extends PhantomDataBase_1.PhantomDataBase
     }
     IsBreach()
     {
-
         return 0 < this.PhantomSubProp.length
     }
 }

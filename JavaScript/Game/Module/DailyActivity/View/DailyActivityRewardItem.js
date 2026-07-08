@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DailyActivityRewardItem = exports.DailyActivityRewardData = void 0;
@@ -9,15 +8,14 @@ const UE = require("ue");
 CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
+ModelManager_1 = require("../../../Manager/ModelManager");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 DailyActivityDefine_1 = require("../DailyActivityDefine");
 class DailyActivityRewardData
 {
-
     constructor(t, i, e)
     {
-
         this.MaxIndex = 0;
         this.Progress = 0;
         this.RewardId = 0;
@@ -29,10 +27,8 @@ class DailyActivityRewardData
 exports.DailyActivityRewardData = DailyActivityRewardData;
 class DailyActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CJs = void 0;
         this.qsi = void 0;
@@ -44,12 +40,10 @@ class DailyActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CJs = this.GetSprite(0);
         this.qsi = new DailyActivityRewardItemContent;
         this.qsi.RewardRequestDelegate = this.RewardRequestDelegate;
@@ -57,39 +51,33 @@ class DailyActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t, i, e)
     {
-
         var s = t.Progress;
-        h = (e + 1) / t.MaxIndex;
-        r = e / t.MaxIndex;
-        h <= s ? this.CJs.SetFillAmount(1) : this.CJs.SetFillAmount(0 < (s = s - r) ? s / (h - r) : 0);
+        r = (e + 1) / t.MaxIndex;
+        h = e / t.MaxIndex;
+        r <= s ? this.CJs.SetFillAmount(1) : this.CJs.SetFillAmount(0 < (s = s - h) ? s / (r - h) : 0);
         this.Pe = t;
         this.qsi.Refresh(t.RewardId, i, e);
         this.DailyActiveState = this.qsi.DailyActiveState
     }
     RefreshProgress(t)
     {
-
         this.Pe.Progress = t;
         this.RefreshSelf()
     }
     RefreshSelf()
     {
-
         this.Refresh(this.Pe, !1; this.GridIndex)
     }
     async PlayRewardAnimAsync()
     {
-
         await this.qsi?.PlayRewardAnimAsync()
     }
 }
 exports.DailyActivityRewardItem = DailyActivityRewardItem;
 class DailyActivityRewardItemContent extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jkt = 0;
         this.DailyActiveState = void 0;
@@ -98,10 +86,8 @@ class DailyActivityRewardItemContent extends GridProxyAbstract_1.GridProxyAbstra
         this.DataAdapter = void 0;
         this.zkt = () =>
         {
-
             switch (this.DailyActiveState)
             {
-
                 case 2:
                     this.Zkt(!1);
                     break;
@@ -115,14 +101,12 @@ class DailyActivityRewardItemContent extends GridProxyAbstract_1.GridProxyAbstra
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIButtonComponent], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UINiagara], [7, UE.UINiagara], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.zkt]]
     }
     OnStart()
     {
-
         this.GetUiNiagara(6).SetAlpha(0);
         this.GetUiNiagara(7).SetUIActive(!1);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
@@ -131,14 +115,12 @@ this.zkt]]
     {}
     Refresh(t, i, e)
     {
-
         this.Jkt = t;
         t = this.DataAdapter?.GoalMap.get(this.Jkt);
         t && (this.SetRewardGoalValue(t.Goal); this.DailyActiveState !== t.State ? this.RefreshRewardState(t.State, void 0 === this.DailyActiveState) : 3 === this.DailyActiveState && this.GetUiNiagara(7).SetUIActive(!1); this.gje(e))
     }
     gje(t)
     {
-
         var t = t === (this.DataAdapter?.GoalMap.size ?? 0) - 1;
         i = this.GetItem(9);
         e = this.GetItem(10);
@@ -147,22 +129,18 @@ this.zkt]]
     }
     RefreshSelf()
     {
-
         this.Refresh(this.Jkt, !1, 0)
     }
     async PlayRewardAnimAsync()
     {
-
         await this.SPe?.PlaySequenceAsync("Revieved", new CustomPromise_1.CustomPromise)
     }
     SetRewardGoalValue(t)
     {
-
         this.GetText(0).SetText(t.toString())
     }
     RefreshRewardState(i, t)
     {
-
         var e = [this.GetSprite(4);
 this.GetSprite(2);
 this.GetSprite(3)];
@@ -178,21 +156,18 @@ this.GetSprite(3)];
     }
     Zkt(t)
     {
-
         var i = [];
-        for (const h of this.DataAdapter?.GetRewardById(this.Jkt) ?? [])
+        for (const r of this.DataAdapter?.GetRewardById(this.Jkt) ?? [])
         {
-
             var e = {
-
-                Id: h[0].ItemId,
-                Num: h[1],
-                Received: t
+                Id: r[0].ItemId,
+                Num: r[1],
+                Received: t,
+                IsDoubleRewardVisible: ModelManager_1.ModelManager.DailyActivityModel.ShouldShowLivenessRewardDoubleTag(r[0].ItemId)
             };
             i.push(e)
         }
         var s = {
-
             RewardLists: i,
             MountItem: this.GetButton(1).RootUIComp,
             PosBias: new UE.Vector(0, 30, 0)

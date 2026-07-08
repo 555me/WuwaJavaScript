@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -14,10 +13,8 @@ TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 TOLERANCE = 3;
 class TsTaskTurnToPosition extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TargetPos = new UE.Vector;
         this.TurnSpeed = 180;
@@ -29,7 +26,6 @@ class TsTaskTurnToPosition extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.TsTargetPos = void 0;
         this.TsTurnSpeed = 180;
@@ -38,12 +34,10 @@ class TsTaskTurnToPosition extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsTargetPos = Vector_1.Vector.Create(this.TargetPos.X; this.TargetPos.Y; this.TargetPos.Z); this.TsTurnSpeed = this.TurnSpeed)
     }
     ReceiveExecuteAI(t, i)
     {
-
         this.InitTsVariables();
         var s;
         e = t.AiController;
@@ -54,17 +48,14 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
     }
     ReceiveTickAI(t, i, s)
     {
-
         GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Character) < TOLERANCE && (this.Character.Entity.GetComponent(50).CharacterMovement.MovementMode = this.MovementMode; this.Finish(!0))
     }
     OnAbort()
     {
-
         this.Character?.ClearInput()
     }
     OnClear()
     {
-
         this.Character = void 0;
         this.MovementMode = 0
     }

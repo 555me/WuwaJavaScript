@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, o, e, i)
 {
-
     var r;
     s = arguments.length;
     l = s < 3 ? o : null === i ? i = Object.getOwnPropertyDescriptor(o, e) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, o, e, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActorComponent = void 0;
@@ -26,10 +24,8 @@ BaseActorComponent_1 = require("../../Common/Component/BaseActorComponent");
 BulletActorPool_1 = require("../BulletActorPool");
 let BulletActorComponent = class BulletActorComponent extends BaseActorComponent_1.BaseActorComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bjo = void 0;
         this.NeedDetach = !1;
@@ -39,14 +35,10 @@ let BulletActorComponent = class BulletActorComponent extends BaseActorComponent
     }
     OnStart()
     {
-
         var t = this.Entity.GetBulletInfo();
         o = t.BulletDataMain;
         e = (this.bjo = o.Base.Shape; this.VBr = o.Move.IsLockScale, BulletActorPool_1.BulletActorPool.Get(this.bjo));
-        return GlobalData_1.GlobalData.IsPlayInEditor && (e.ActorLabel = `BulletActor_${
-
-this.bjo
-}_` + t.BulletRowName);
+        return GlobalData_1.GlobalData.IsPlayInEditor && (e.ActorLabel = `BulletActor_${this.bjo}_` + t.BulletRowName);
         e.EntityId = this.Entity.Id;
         t.Actor = e;
         this.ActorInternal = t.Actor, o.IsPerformance && this.ActorInternal.K2_SetDeferedConcurrentUpdateTransform(!0);
@@ -54,16 +46,13 @@ this.bjo
     }
     OnActivate()
     {
-
         this.ActorInternal.Kuro_SetRole(2);
         this.LastActorLocation.DeepCopy(this.ActorLocationProxy)
     }
     OnClear()
     {
-
         if (this.ActorInternal)
         {
-
             if (this.VBr && this.ActorInternal.RootComponent.SetAbsolute(!1, !1, !1), 0 < this.ChildrenAttached.length)
                 for (const e of this.ChildrenAttached) e?.IsValid() && e.GetParentActor() === this.ActorInternal && e.K2_DetachFromActor(1, 1, 1);
             var t = this.Entity?.GetBulletInfo();
@@ -80,22 +69,19 @@ this.Entity?.Id], ["BulletRowName", t?.BulletRowName]), BulletActorPool_1.Bullet
     }
     SetAttachToComponent(t, o, e, i, r, s)
     {
-
         this.ActorInternal.K2_AttachToComponent(t, o, e, i, r, s);
         this.ResetAllCachedTime()
     }
     AddBulletLocalRotator(t)
     {
-
         this.ActorInternal.K2_AddActorLocalRotation(t, !0, void 0, !1);
         this.ResetAllCachedTime()
     }
     SetBulletCustomTimeDilation(t)
     {
-
         this.ActorInternal.CustomTimeDilation = t
     }
 };
-BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(182)], BulletActorComponent);
+BulletActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(184)], BulletActorComponent);
 exports.BulletActorComponent = BulletActorComponent;
 //# sourceMappingURL=BulletActorComponent.js.map

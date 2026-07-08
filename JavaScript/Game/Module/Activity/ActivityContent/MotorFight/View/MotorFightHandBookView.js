@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightHandBookView = void 0;
@@ -15,10 +14,8 @@ MotorFightItemDetailPanel_1 = require("./Item/MotorFightItemDetailPanel");
 MotorFightTitleItem_1 = require("./Item/MotorFightTitleItem");
 class MotorFightHandBookView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.mcg = void 0;
         this.hLt = 1;
@@ -30,7 +27,6 @@ class MotorFightHandBookView extends UiViewBase_1.UiViewBase
         this.kAg = t => this.mcg.GetItemUnlockNum(t);
         this.Bco = (t, i) =>
         {
-
             this.dxg = t;
             this.Mcg.RefreshProxyDirectly(this.hLt);
             this.hLt = i;
@@ -41,18 +37,15 @@ class MotorFightHandBookView extends UiViewBase_1.UiViewBase
         this.aui = t => !!this.dxg && this.dxg.Id === t;
         this.AMo = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIMultiTemplateScrollViewComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.mcg = this.OpenParam;
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
@@ -63,15 +56,12 @@ class MotorFightHandBookView extends UiViewBase_1.UiViewBase
     }
     Ecg()
     {
-
         for (const e of this.mcg.GetMotorFightItemTypeList())
         {
-
             var t = new MotorFightTitleItem_1.MotorFightItemTypeTemplateData;
             t = (t.Data = e; t.GetUnlockNum = this.kAg; this.Scg.push(t); this.mcg.GetMotorFightItemDataListByType(e.Id));
             for (const s of t)
             {
-
                 var i = new MotorFightGridItem_1.MotorFightGridTemplateData;
                 i.Data = s;
                 i.OnClickCb = this.Bco;
@@ -82,7 +72,6 @@ class MotorFightHandBookView extends UiViewBase_1.UiViewBase
     }
     OnBeforeHide()
     {
-
         this.mcg.ReadHandBookRedDot()
     }
 }

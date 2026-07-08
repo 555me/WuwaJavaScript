@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiBehaviorGachaSequence = void 0;
@@ -24,10 +23,8 @@ RenderModuleController_1 = require("../../Render/Manager/RenderModuleController"
 UiLayer_1 = require("../UiLayer");
 class UiBehaviorGachaSequence
 {
-
     constructor()
     {
-
         this.C4_ = !1;
         this.NHu = 0;
         this.RoleShowSequence = void 0;
@@ -39,55 +36,44 @@ class UiBehaviorGachaSequence
     }
     OnAfterUiStart()
     {
-
         this.C4_ = 0 === UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.SkyBlending.AllowSettingLerpPerFrame");
         this.C4_ && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.SkyBlending.AllowSettingLerpPerFrame 1"), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 0"), Info_1.Info.IsLowMemoryDevice && (this.NHu = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.DepthOfFieldQuality"), 0 !== this.NHu) && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.DepthOfFieldQuality 0"), ControllerHolder_1.ControllerHolder.MenuController.CloseAllFilter()
     }
     BindUpdateInteractBp(e)
     {
-
         this.Hha = e;
         this.Hha.SetTickableWhenPaused(!0)
     }
     BindSceneSequenceCamera(e)
     {
-
         this.Qma = e
     }
     BindEmptySequenceCamera(e)
     {
-
         this.Kma = e
     }
     async PreloadLevelSequenceList(e)
     {
-
         var r = [];
         for (const a of e) 0 < a && !this.cVi.has(a) && r.push(this.PreLoadLevelSequence(a));
         await Promise.all(r)
     }
     async PreLoadLevelSequence(e)
     {
-
         e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "Invalid roleId", ["roleId", e]) : this.cVi.has(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "LevelSequenceActor already cached", ["roleId", e]) : await PersonalUtil_1.PersonalUtil.PreloadRoleSequence(e; this.cVi; this.Fpd)
     }
     PlayRoleSequence(r)
     {
-
         if (r && !(r <= 0))
         {
-
             const a = this.cVi.get(r);
             a ? this.RoleShowSequence ? (UiLayer_1.UiLayer.SetShowMaskLayer("PersonalRootView", !0), AudioSystem_1.AudioSystem.PostEvent(PersonalDefine_1.STOP_AUDIO_EVENT_NAME, void 0,
             {
-
                 CallbackMask: 1,
                 CallbackHandler: e =>
                 {
-
                     0 === e && (this.RoleShowSequence?.Pause(); this.RoleShowSequence?.GoToEndAndStop(0), TimerSystem_1.GameplayTimerSystem.Next(() =>
                     {
-
                         this.jQc(r, a), UiLayer_1.UiLayer.SetShowMaskLayer("PersonalRootView", !1)
                     }))
                 }
@@ -96,14 +82,11 @@ class UiBehaviorGachaSequence
     }
     jQc(e, r)
     {
-
         if (this.Qma)
         {
-
             var a = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
             if (a)
             {
-
                 GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("PlaySequence");
                 var i = r.GetSequence();
                 i = (UE.KuroSequencePerformanceManager.CloseKuroPerformanceMode(), UE.KuroSequencePerformanceManager.OpenKuroPerformanceMode(i), CameraController_1.CameraController.SetViewTarget(this.Qma, "UiBehaviorGachaSequence"); r.bOverrideInstanceData = !0; r.SetTickableWhenPaused(!ModelManager_1.ModelManager.GameModeModel.IsMulti), r.AddBindingByTag(GachaScanView_1.SCENE_CAMERA_TAG; this.Qma, !1, !0), r.DefaultInstanceData);
@@ -111,7 +94,6 @@ class UiBehaviorGachaSequence
                 if (i.TransformOrigin = o, 0 < a.BindPoint?.length) i.TransformOriginActor = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(a.BindPoint), 1);
                 else
                 {
-
                     a = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("KuroUiSceneRoot"), 1);
                     const o = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(a.D_GetTransform());
                     i.TransformOrigin = o
@@ -126,35 +108,29 @@ class UiBehaviorGachaSequence
     }
     PlayEmptySequence()
     {
-
         this.Kma ? (this.StopCurrentSequence(); this.Hha?.UpdateGachaShowItem(3, 4), CameraController_1.CameraController.SetViewTarget(this.Kma, "RoleNewJoinView.SceneEmptyCamera")) : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "未设置SceneEmptyCamera")
     }
     StopCurrentSequence()
     {
-
         this.RoleShowSequence && (this.RoleShowSequence.Pause(); this.RoleShowSequence.GoToEndAndStop(0), AudioSystem_1.AudioSystem.PostEvent(PersonalDefine_1.STOP_AUDIO_EVENT_NAME))
     }
     SetSequencePlayBackSetting(e, r)
     {
-
         var a = this.cVi.get(e);
         a ? a.PlaybackSettings = r : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "UiBehaviorGachaSequence 未找到SequenceActor", ["roleId", e])
     }
     ReleaseLevelSequenceActor(e)
     {
-
         var r;
         a = this.cVi.get(e);
         a && ((r = a?.GetSequence()) && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(r, !1, !0), UE.KuroActorManager.DestroyActor(a); this.cVi.delete(e); this.Fpd.has(e)) && (ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(this.Fpd.get(e)); this.Fpd.delete(e))
     }
     OnBeforeDestroy()
     {
-
         this.StopCurrentSequence();
         this.Hha?.EndGachaScene();
         for (const r of this.cVi.values())
         {
-
             var e = r?.GetSequence();
             e && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !1, !0), UE.KuroActorManager.DestroyActor(r)
         }

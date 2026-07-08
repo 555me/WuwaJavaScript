@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbFlowInfo = void 0;
@@ -10,10 +9,8 @@ FbStateInfo_1 = require("./FbStateInfo");
 UnionVarContextHelper_1 = require("./UnionVarContextHelper");
 class FbFlowInfo
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Ixh = !1;
         this.Txh = void 0;
@@ -38,21 +35,17 @@ class FbFlowInfo
     }
     static Create(t)
     {
-
         if (t) return new FbFlowInfo(t)
     }
     get ObjType()
     {
-
         return this.Ixh || (this.Ixh = !0; this.Txh = this.FbDataInternal.objType());
         this.Txh
     }
     get Children()
     {
-
         if (!this.bxh)
         {
-
             this.bxh = !0;
             this.Lxh = new Array;
             var i = this.FbDataInternal.childrenLength();
@@ -64,10 +57,8 @@ class FbFlowInfo
     }
     get Reference()
     {
-
         if (!this.Axh)
         {
-
             this.Axh = !0;
             this.xxh = new Array;
             var i = this.FbDataInternal.referenceLength();
@@ -79,10 +70,8 @@ class FbFlowInfo
     }
     get WeakReference()
     {
-
         if (!this.Rxh)
         {
-
             this.Rxh = !0;
             this.wxh = new Array;
             var i = this.FbDataInternal.weakReferenceLength();
@@ -94,41 +83,34 @@ class FbFlowInfo
     }
     get Id()
     {
-
         return this.tgh || (this.tgh = !0; this.FFe = this.FbDataInternal.id());
         this.FFe
     }
     get Name()
     {
-
         return this.x_h || (this.x_h = !0; this.FGi = this.FbDataInternal.name());
         this.FGi
     }
     get DungeonId()
     {
-
         return this.MMh || (this.MMh = !0; this.EMh = this.FbDataInternal.dungeonId());
         this.EMh
     }
     get _folded()
     {
-
         return this.ogh || (this.ogh = !0; this.ngh = this.FbDataInternal.folded());
         this.ngh
     }
     get VarContext()
     {
-
         var t, i;
         return !this.Pxh && (this.Pxh = !0; t = this.FbDataInternal.varContextType(); i = UnionVarContextHelper_1.UnionVarContextHelper.GetUnionVarContextObject(t)) && (this.Uxh = UnionVarContextHelper_1.UnionVarContextHelper.ReadUnionVarContext(t; this.FbDataInternal.varContext(i)));
         this.Uxh
     }
     get States()
     {
-
         if (!this.Dxh)
         {
-
             this.Dxh = !0;
             this.Bxh = new Array;
             var i = this.FbDataInternal.statesLength();
@@ -136,7 +118,6 @@ class FbFlowInfo
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.states(t, new fb_action_1.StateInfo);
                     this.Bxh.push(FbStateInfo_1.FbStateInfo.Create(s))
                 }

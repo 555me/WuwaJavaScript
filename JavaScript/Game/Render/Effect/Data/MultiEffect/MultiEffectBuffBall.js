@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MultiEffectBuffBall = void 0;
@@ -11,10 +10,8 @@ EffectSystem_1 = require("../../../../Effect/EffectSystem");
 MultiEffectBase_1 = require("./MultiEffectBase");
 class MultiEffectBuffBall extends MultiEffectBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BaseNum = 0;
         this.SpinSpeed = -0;
@@ -25,7 +22,6 @@ class MultiEffectBuffBall extends MultiEffectBase_1.default
     }
     Init(t)
     {
-
         super.Init(t);
         this.BaseNum = t.get("BaseNum");
         this.SpinSpeed = t.get("SpinSpeed");
@@ -36,12 +32,10 @@ class MultiEffectBuffBall extends MultiEffectBase_1.default
     }
     GetDesiredNum(t)
     {
-
         return Math.ceil(this.BaseNum * t - this.Zlr)
     }
     Update(t, s, e)
     {
-
         var i = e.length;
         t = (this.BaseAngle -= t * this.SpinSpeed; this.BaseNum * s);
         s = Math.floor(t);
@@ -50,7 +44,6 @@ class MultiEffectBuffBall extends MultiEffectBase_1.default
         f = Math.min(s, i);
         for (let t = 0; t < f; t++)
         {
-
             var a = h * t + this.BaseAngle;
             a = (this.TempUeVector.Set(Math.cos(a) * this.Radius, Math.sin(a) * this.Radius, 0), e[t]);
             EffectSystem_1.EffectSystem.IsValid(a) && EffectSystem_1.EffectSystem.GetEffectActor(a).D_K2_SetActorRelativeLocation(this.TempUeVector, !1, void 0, !0)

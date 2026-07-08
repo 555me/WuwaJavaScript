@@ -2,7 +2,6 @@
 var SceneItemJigsawItemComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var n;
     o = arguments.length;
     h = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemJigsawItemComponent = void 0;
@@ -29,10 +27,8 @@ sinValue = [0, 1, 0, -1];
 cosValue = [1, 0, -1, 0];
 let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneItemJigsawItemComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Config = void 0;
         this.CreatureDataComp = void 0;
@@ -47,7 +43,6 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
         this.Wcn = 0;
         this.gIe = (t, e) =>
         {
-
             var i = 793256493;
             s = 741712776;
             n = 1488947861;
@@ -66,43 +61,35 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     set PutDownIndex(t)
     {
-
         this.Hcn = t
     }
     get PutDownIndex()
     {
-
         return this.Hcn
     }
     set PutDownBase(t)
     {
-
         this.jcn = t
     }
     get PutDownBase()
     {
-
         return this.jcn
     }
     get Rotation()
     {
-
         return this.Wcn
     }
     set Rotation(t)
     {
-
         this.Wcn = t
     }
     OnInitData(t)
     {
-
         var t = t.GetParam(SceneItemJigsawItemComponent_1)[0];
         e = (this.Config = t; this.Config.FillCfg);
         i = this.Config.FillCfg;
         switch (this.Config.FillCfg.Type)
         {
-
             case IComponent_1.EFillType.Fixed:
                 var s = i.Centre;
                 this.Vcn = new SceneItemJigsawBaseComponent_1.JigsawIndex(s.RowIndex, s.ColumnIndex);
@@ -118,35 +105,30 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
+        return this.Hte = this.Entity.GetComponent(219);
         this.CreatureDataComp = this.Entity.GetComponent(0);
-        this.fcn = this.Entity.GetComponent(172);
-        this.Lie = this.Entity.GetComponent(211);
+        this.fcn = this.Entity.GetComponent(174);
+        this.Lie = this.Entity.GetComponent(213);
         this.Lie?.AddTagAddOrRemoveListener(793256493; this.gIe);
         this.Lie?.AddTagAddOrRemoveListener(741712776; this.gIe);
         this.Lie?.AddTagAddOrRemoveListener(1488947861; this.gIe), !0
     }
     OnEnd()
     {
-
         return this.Lie?.RemoveTagAddOrRemoveListener(793256493; this.gIe);
         this.Lie?.RemoveTagAddOrRemoveListener(741712776; this.gIe);
         this.Lie?.RemoveTagAddOrRemoveListener(1488947861; this.gIe), !0
     }
     OnActivate()
     {
-
         this.wcn()
     }
     wcn()
     {
-
         var t = this.Config.FillCfg;
         if (t.Type === IComponent_1.EFillType.Fixed)
             if (t.ModelId)
             {
-
                 var e = [];
                 for (const i of this.Fcn) e.push(i);
                 this.fcn.InitGenerateInfo(t.ModelId.toString(), e; t => Vector_1.Vector.Create(this.GetBlockLocationByIndex(t)))
@@ -155,24 +137,20 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     GetCenterIndex()
     {
-
         return this.Vcn
     }
     GetActiveBlockOffset(t)
     {
-
         var e = [];
         for (const i of this.Fcn) e.push(this.Kcn(new SceneItemJigsawBaseComponent_1.JigsawIndex(i.Row - this.Vcn.Row, i.Col - this.Vcn.Col), t));
         return e
     }
     RotateSelf()
     {
-
         this.Wcn += 90
     }
     Kcn(t, e)
     {
-
         var e = (e ?? this.Wcn) / 90 % sinValue.length;
         i = t.Row * cosValue[e] - t.Col * sinValue[e];
         t = t.Row * sinValue[e] + t.Col * cosValue[e];
@@ -180,22 +158,18 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     GetBlockLocationByIndex(t)
     {
-
         var e, i;
         s = this.Config.FillCfg;
         return s.Type !== IComponent_1.EFillType.Fixed ? this.Hte.ActorLocationProxy : t.Row >= s.Config.Row || t.Col >= s.Config.Column ? void 0 : (i = (e = this.Vcn).Row - t.Row; e = e.Col - t.Col; t = s.Config.Size; s = Vector2D_1.Vector2D.Create(t, t).MultiplyEqual(Vector2D_1.Vector2D.Create(i, e)); t = new UE.VectorDouble(s.X, -s.Y, 0), (i = Vector_1.Vector.Create(0, 0, 0)).FromUeVector(this.Hte.ActorTransform.TransformPosition(t)), i)
     }
     OnPutDownToBase(t)
     {
-
         this.jcn = t;
         for (const i of this.Fcn)
         {
-
             var e = this.Kcn(new SceneItemJigsawBaseComponent_1.JigsawIndex(i.Row - this.Vcn.Row, i.Col - this.Vcn.Col));
             switch (e.Row += this.PutDownIndex.Row, e.Col += this.PutDownIndex.Col; t.GetBlockStateByIndex(e))
             {
-
                 case 1:
                     this.fcn.AddTagsByIndex(i, -1682391476);
                     break;
@@ -206,15 +180,12 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     OnPickUpFormBase(t)
     {
-
         this.jcn = void 0;
         for (const i of this.Fcn)
         {
-
             var e = this.Kcn(new SceneItemJigsawBaseComponent_1.JigsawIndex(i.Row - this.Vcn.Row, i.Col - this.Vcn.Col));
             switch (e.Row += this.PutDownIndex.Row, e.Col += this.PutDownIndex.Col; t.GetBlockStateByIndex(e))
             {
-
                 case 1:
                     this.fcn.RemoveTagsByIndex(i, -1682391476);
                     break;
@@ -225,38 +196,32 @@ let SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = class SceneI
     }
     OnFinish()
     {
-
         for (const t of this.Fcn) this.fcn.AddTagsByIndex(t, 754952868)
     }
     GetNextMoveTargetOnHit(t)
     {
-
         if (this.PutDownBase?.Valid) return [(t = this.PutDownBase.GetNextPosByDirection(this.PutDownIndex, t; this.Entity)).GetKey() !== this.PutDownIndex.GetKey();
 this.PutDownBase.GetBlockLocationByIndex(t), t]
     }
     OnMove(t)
     {
-
         this.PutDownBase.OnItemMove(this, t)
     }
     RemoveMagnetTipsTag()
     {
-
         this.PutDownBase.RemoveMagnetTipsTag(this.PutDownIndex)
     }
     GetAllActivatedBlockPos()
     {
-
         var t = [];
         for (const i of this.Fcn)
         {
-
             var e = this.GetBlockLocationByIndex(i);
             e && t.push(Vector_1.Vector.Create(e))
         }
         return t
     }
 };
-SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(151)], SceneItemJigsawItemComponent);
+SceneItemJigsawItemComponent = SceneItemJigsawItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(153)], SceneItemJigsawItemComponent);
 exports.SceneItemJigsawItemComponent = SceneItemJigsawItemComponent;
 //# sourceMappingURL=SceneItemJigsawItemComponent.js.map

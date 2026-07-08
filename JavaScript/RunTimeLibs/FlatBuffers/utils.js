@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: true
 });
 exports.isLittleEndian = exports.float64 = exports.float32 = exports.int32 = void 0;

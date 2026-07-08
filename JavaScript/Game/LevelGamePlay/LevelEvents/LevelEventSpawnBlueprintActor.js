@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventSpawnBlueprintActor = void 0;
@@ -15,33 +14,26 @@ LevelGameplayActionsDefine_1 = require("../LevelGameplayActionsDefine");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, t)
     {
-
         LevelEventSpawnBlueprintActor.ExecuteNewManually(e, t)
     }
     static ExecuteNewManually(e, t)
     {
-
         e instanceof LevelGameplayActionsDefine_1.ActionSpawnBlueprintActor && (void 0 === e.SpawnBlueprintParam ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[LevelEventSpawnBlueprintActor] 无效参数", ["inParams", e], ["context", t]) : 0 === e.SpawnBlueprintParam.Type && LevelEventSpawnBlueprintActor.aMm(e.SpawnBlueprintParam))
     }
     static async tJ(e)
     {
-
         const t = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadTypeAsync(e, () =>
         {
-
             t.SetResult()
         }), await t.Promise
     }
     static hMm(t, r)
     {
-
         if (t?.IsValid())
         {
-
             t.ResetInternalState();
             let e = void 0;
             var a;
@@ -50,52 +42,42 @@ class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase
     }
     static async aMm(t)
     {
-
         const r = t.TrackTargetWhileRotateBlueprintType ?? "BP_KuroTrackTargetWhileRotate_C";
         a = t.DestructibleStoneBlueprintType ?? "BP_KuroDestructibleActor_Stone_C";
         let o = void 0;
         i = void 0;
         var s = new Map([[r,
         {
-
             Run: this.tJ.bind(this, r)
-}], ["SpawntrackTargetWhileRotate",
+        }], ["SpawntrackTargetWhileRotate",
         {
-
             Run: async () =>
             {
-
                 var e = ResourceSystem_1.ResourceSystem.GetLoadedType(r);
                 e && e.IsA(UE.Class.StaticClass()) && (o = ActorSystem_1.ActorSystem.Spawn(e, t.StartTransform, void 0))
             }
-}], [a,
+        }], [a,
         {
-
             Run: this.tJ.bind(this, a)
-}], ["SpawndestructibleActor",
+        }], ["SpawndestructibleActor",
         {
-
             Run: async () =>
             {
-
                 var e = ResourceSystem_1.ResourceSystem.GetLoadedType(a);
                 e && e.IsA(UE.Class.StaticClass()) && (i = ActorSystem_1.ActorSystem.Spawn(e, t.StartTransform, void 0))
             }
-}]]);
+        }]]);
         e = [[r, "SpawntrackTargetWhileRotate"], [a, "SpawndestructibleActor"]];
         if (await new TaskGraph_1.TaskGraph(s, e).Run(); o = o; i = i, o?.IsValid() && i?.IsValid())
         {
-
             s = o.GetComponentByClass(UE.KuroFauxPhysicsTrackTargetComponent.StaticClass());
             s?.IsValid() && t.TargetToTrack?.IsValid() && (s.ResetPhysics(), s.StartTrackTarget(t.TargetToTrack), s.OnStopTrackTarget.Add(e =>
             {
-
                 i?.IsValid() && (i.DetachRootComponentFromParent(!0), i.ApplyDamage(t.DamageAmount, i.K2_GetActorLocation(), e, 100), t.Callback?.()), o?.IsValid() && ActorSystem_1.ActorSystem.Put("LevelEventSpawnBlueprintActor.SpawnDestructibleStoneTrackTargetWhileRotate", o)
             }));
             let e = void 0;
             switch (t.RotateParam.Type)
             {
-
                 case 0:
                     e = o.GetComponentByClass(UE.KuroFauxPhysicsAxisRotateComponent.StaticClass()), void 0 !== t.RotateParam.LocalRotationAxis && (e.LocalRotationAxis = t.RotateParam.LocalRotationAxis), t.RotateParam.AngularForceRadians && e.ApplyAngularForce(t.RotateParam.AngularForceRadians), t.RotateParam.AngularImpulseRadians && e.ApplyAngularImpulse(t.RotateParam.AngularImpulseRadians), t.RotateParam.AngleMovementRadians && e.ApplyAngularMovement(t.RotateParam.AngleMovementRadians);
                     break;

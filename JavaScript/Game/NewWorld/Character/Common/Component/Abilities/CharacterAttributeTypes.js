@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.attrsAutoRecoverMaxMap = exports.attrsAutoRecoverSpeedMap = exports.attrsCurrentValueClamp = exports.attrsNotClampZero = exports.attributeIdsMaxToAttrId = exports.attributeIdsWithMax = exports.stateAttributeIds = exports.energyAttrIds = exports.specialEnergyIds = exports.DIVIDED_TEN_THOUSAND = exports.PER_TEN_THOUSAND = exports.ATTRIBUTE_ID_MAX = exports.EAttributeId = void 0;

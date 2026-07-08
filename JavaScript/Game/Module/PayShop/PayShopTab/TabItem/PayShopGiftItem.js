@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PayShopGiftItem = void 0;
@@ -19,10 +18,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 SOLDOUT_ALPHA = .6;
 class PayShopGiftItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(i; t = void 0)
     {
-
         super();
         this.Data = void 0;
         this.SellTimerId = void 0;
@@ -34,24 +31,20 @@ class PayShopGiftItem extends GridProxyAbstract_1.GridProxyAbstract
         this.GTt = void 0;
         this.Bke = () =>
         {
-
             this.GetExtendToggle(0).SetToggleState(0, !1);
             this.ToggleFunction(this.Data.GetGoodsId())
         };
         this.Gsi = () =>
         {
-
             HelpController_1.HelpController.OpenHelpById(this.t5e)
         };
         this.iFi = i =>
         {
-
             var t = this.Data.GetGoodsData();
             t.IsDirect() || t.Price.Id === i && this.SetPrice()
         };
         this.c3i = () =>
         {
-
             this.DiscountTimerId = void 0;
             this.SetDiscountTime();
             this.Data.HasDiscount() || (this.SetPrice(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GoodsRefreshDiscountTime; this.Data.GetGoodsId()))
@@ -61,7 +54,6 @@ class PayShopGiftItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [12, UE.UIItem], [13, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.Bke], [13;
@@ -69,53 +61,44 @@ this.Gsi]]
     }
     OnStart()
     {
-
         this.GetButton(13).RootUIComp.SetUIActive(!1)
     }
     AddEventListener()
     {
-
         this.u3i || (this.u3i = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.iFi))
     }
     RemoveEventListener()
     {
-
         this.u3i && (this.u3i = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.iFi))
     }
     SetBelongViewName(i)
     {
-
         this.GTt = i
     }
     Refresh(i)
     {
-
         this.AddEventListener();
         this.RefreshGiftItem(i)
     }
     RefreshGiftItem(i)
     {
-
         this.Data = i;
         this.RefreshState()
     }
     Clear()
     {
-
         this.RemoveEventListener();
         this.RemoveSellTimer();
         this.RemoveDiscountTimer()
     }
     OnBeforeDestroy()
     {
-
         this.RemoveEventListener();
         this.RemoveSellTimer();
         this.RemoveDiscountTimer(), LguiResourceManager_1.LguiResourceManager.CancelLoadPrefab(this.zbt)
     }
     RefreshState()
     {
-
         var i = this.Data.GetItemData();
         this.SetQuality(i.Quality);
         this.SetIcon();
@@ -128,7 +111,6 @@ this.Gsi]]
     }
     SetQuality(i)
     {
-
         i = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i);
         let t = i.PayShopTexture;
         1 === this.m3i && (t = i.NewPayShopTexture);
@@ -136,13 +118,11 @@ this.Gsi]]
     }
     SetIcon()
     {
-
         var i = this.GetTexture(1);
         this.SetItemIcon(i; this.Data.GetItemData().ItemId; this.GTt)
     }
     SetTips()
     {
-
         this.RootItem.SetAlpha(1);
         var i;
         t = this.GetText(4);
@@ -150,19 +130,14 @@ this.Gsi]]
     }
     SetPrice()
     {
-
         var i;
         t = this.GetText(7);
         e = this.GetTexture(5);
         s = this.GetText(6);
-        this.Data.IsDirect() ? (t.SetUIActive(!1); e.SetUIActive(!1); i = this.Data.GetDirectPriceText(); s.SetText(i)) : (e.SetUIActive(!0), (i = this.Data.GetPriceData()).OriginalPrice ? (t.SetUIActive(!0); t.SetText(`<s>${
-
-i.OriginalPrice.toString()
-}</s>`)) : t.SetUIActive(!1); s.SetText(i.NowPrice.toString()); s.SetChangeColor(i.OwnNumber() < i.NowPrice, s.changeColor); this.SetItemIcon(e, i.CurrencyId))
+        this.Data.IsDirect() ? (t.SetUIActive(!1); e.SetUIActive(!1); i = this.Data.GetDirectPriceText(); s.SetText(i)) : (e.SetUIActive(!0), (i = this.Data.GetPriceData()).OriginalPrice ? (t.SetUIActive(!0); t.SetText(`<s>${i.OriginalPrice.toString()}</s>`)) : t.SetUIActive(!1); s.SetText(i.NowPrice.toString()); s.SetChangeColor(i.OwnNumber() < i.NowPrice, s.changeColor); this.SetItemIcon(e, i.CurrencyId))
     }
     SetDiscountTime()
     {
-
         this.RemoveDiscountTimer();
         var i;
         t = this.GetItem(8);
@@ -172,20 +147,17 @@ i.OriginalPrice.toString()
     }
     SetSellTime()
     {
-
         this.RemoveSellTimer();
         var i, t;
         e = this.GetItem(12);
         this.Data.IsPermanentSell() ? e.SetUIActive(!1) : this.Data.InSellTime() && (i = this.Data.GetEndTimeRemainData(); t = this.GetText(11); e.SetUIActive(!0), "string" == typeof i ? t.SetText(i) : (LguiUtil_1.LguiUtil.SetLocalText(t, i.TextId, i.TimeValue); this.SellTimerId = TimerSystem_1.RealTimeTimerSystem.Delay(() =>
         {
-
             this.SellTimerId = void 0;
             this.SetSellTime()
         }, i.RemainingTime * CommonDefine_1.MILLIONSECOND_PER_SECOND)))
     }
     SetName(i)
     {
-
         var t;
         e = this.GetText(3);
         s = this.Data.GetGoodsData();
@@ -193,10 +165,8 @@ i.OriginalPrice.toString()
     }
     ShowDebugText()
     {
-
         GlobalData_1.GlobalData.IsPlayInEditor && (this.Ybt ? this.Ybt?.SetText(this.Data.GetGoodsId().toString()) : (LguiResourceManager_1.LguiResourceManager.CancelLoadPrefab(this.zbt); this.zbt = LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId("UiItem_DebugText_Prefab"; this.RootItem; i =>
         {
-
             this.zbt = LguiResourceManager_1.LguiResourceManager.InvalidId;
             this.Ybt = i.GetComponentByClass(UE.UIText.StaticClass());
             this.Ybt?.SetText(this.Data.GetGoodsId().toString())
@@ -204,22 +174,18 @@ i.OriginalPrice.toString()
     }
     RemoveSellTimer()
     {
-
         void 0 !== this.SellTimerId && (TimerSystem_1.RealTimeTimerSystem.Remove(this.SellTimerId); this.SellTimerId = void 0)
     }
     RemoveDiscountTimer()
     {
-
         void 0 !== this.DiscountTimerId && (TimerSystem_1.RealTimeTimerSystem.Remove(this.DiscountTimerId); this.DiscountTimerId = void 0)
     }
     SetToggleFunction(i)
     {
-
         this.ToggleFunction = i
     }
     SetTipsIdAndShowTipsButton(i)
     {
-
         this.GetButton(13).RootUIComp.SetUIActive(!0);
         this.t5e = i
     }

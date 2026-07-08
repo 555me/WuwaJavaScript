@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ GlobalData_1 = require("../../../GlobalData");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class TsDecoratorNearChainEdge extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DistToChainEdgeLessThan = 0;
         this.IsInitTsVariables = !1;
@@ -23,18 +20,15 @@ class TsDecoratorNearChainEdge extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsDistToChainEdgeLessThan = -0
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsDistToChainEdgeLessThan = this.DistToChainEdgeLessThan)
     }
     PerformConditionCheckAI(e, r)
     {
-
         this.InitTsVariables();
         var o, t;
         a = e.AiController;

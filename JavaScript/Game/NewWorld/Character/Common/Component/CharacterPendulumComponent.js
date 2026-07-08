@@ -2,7 +2,6 @@
 var CharacterPendulumComponent_1;
 __decorate = this && this.__decorate || function (t, e, n, i)
 {
-
     var r;
     s = arguments.length;
     o = s < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, n) : i;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, n, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterPendulumComponent = void 0;
@@ -32,10 +30,8 @@ UPDATE_UP_Z2 = 11;
 LIMIT_FORCE = 6e5;
 let CharacterPendulumComponent = CharacterPendulumComponent_1 = class CharacterPendulumComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ujr = void 0;
         this.cjr = !1;
@@ -55,124 +51,102 @@ let CharacterPendulumComponent = CharacterPendulumComponent_1 = class CharacterP
     }
     set Hooked(t)
     {
-
         this.cjr = t
     }
     get Hooked()
     {
-
         return this.cjr
     }
     set UpLength(t)
     {
-
         this.mjr = t
     }
     get UpLength()
     {
-
         return this.mjr
     }
     set GrabPoint(t)
     {
-
         this.djr.FromUeVector(t)
     }
     get GrabPoint()
     {
-
         return this.djr.ToUeVector()
     }
     set SocketName(t)
     {
-
         this.kCe = t
     }
     get SocketName()
     {
-
         return this.kCe
     }
     set RopeForce(t)
     {
-
         this.Cjr = t
     }
     get RopeForce()
     {
-
         return this.Cjr
     }
     set DistanceRopeToActor(t)
     {
-
         this.gjr = t
     }
     get DistanceRopeToActor()
     {
-
         return this.gjr
     }
     set AirControl(t)
     {
-
         this.fjr = t
     }
     get AirControl()
     {
-
         return this.fjr
     }
     OnStart()
     {
-
         var t = this.Entity.CheckGetComponent(3);
-        t = (this.ujr = t.Actor, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMovePendulum; this.Mjr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Ejr); this.Entity.GetComponent(191).CharacterMovement);
+        t = (this.ujr = t.Actor, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMovePendulum; this.Mjr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Ejr); this.Entity.GetComponent(193).CharacterMovement);
         return this.vjr = t.AirControl, !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMovePendulum; this.Mjr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Ejr);
         this.Sjr(), !0
     }
     OnTick(t)
     {
-
         1 === this.pjr ? this.pjr = 0 : this.yjr(t)
     }
     DrawCube(t, e)
     {
-
         var n, i, r, s;
         t && (n = 156; n = new UE.LinearColor(n, n, n, n); i = t.GetLocation(); r = new UE.Vector(10, 10, 10); r = new UE.VectorDouble(.5 * r.X, .5 * r.Y, .5 * r.Z); s = t.Rotator(), UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, i, r, n, s, e, 30); i = .5; r = UE.KismetMathLibrary.D_TransformLocation(t, new UE.VectorDouble(i, i, i)); s = UE.KismetMathLibrary.D_TransformLocation(t, new UE.VectorDouble(-i, -i, -i)), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, r, s, n, e, 15); r = UE.KismetMathLibrary.D_TransformLocation(t, new UE.VectorDouble(i, -i, i)); s = UE.KismetMathLibrary.D_TransformLocation(t, new UE.VectorDouble(-i, i, i)), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, r, s, n, e, 15))
     }
     yjr(t)
     {
-
         var e, n, i;
-        this.cjr && (this.Anr.FromUeVector(this.ujr.D_GetVelocity()); e = 1, t > LIMIT_FRAME_TIME && (i = t > LIMIT_FRAME_TIME2 ? t / LIMIT_FRAME_TIME2 : t / LIMIT_FRAME_TIME, 1 < (e = this.Anr.Size() / i)) && this.Anr.Z < 0 && (i = this.Entity.GetComponent(191); n = t > LIMIT_FRAME_TIME2 ? UPDATE_UP_Z2 : UPDATE_UP_Z, CharacterPendulumComponent_1.TmpVector.Set(0, 0, Math.abs(this.Anr.Z) / e * n), i.MoveCharacter(CharacterPendulumComponent_1.TmpVector, t * MathUtils_1.MathUtils.MillisecondToSecond, "钩锁.ThrowRopeAndSwing")), (e = Vector_1.Vector.Create(this.ujr.D_K2_GetActorLocation())).Subtraction(this.djr, e); n = Vector_1.Vector.DotProduct(this.Anr, e), e.Normalize(); i = Vector_1.Vector.Create(), e.Multiply(n, i), i.Multiply(this.RopeForce, i); t = this.Entity.GetComponent(191).CharacterMovement, i.Size() > LIMIT_FORCE && (i.Normalize(), i.Multiply(LIMIT_FORCE, i)), t.AddForce(i.ToUeVectorOld()); t.AirControl = this.fjr)
+        this.cjr && (this.Anr.FromUeVector(this.ujr.D_GetVelocity()); e = 1, t > LIMIT_FRAME_TIME && (i = t > LIMIT_FRAME_TIME2 ? t / LIMIT_FRAME_TIME2 : t / LIMIT_FRAME_TIME, 1 < (e = this.Anr.Size() / i)) && this.Anr.Z < 0 && (i = this.Entity.GetComponent(193); n = t > LIMIT_FRAME_TIME2 ? UPDATE_UP_Z2 : UPDATE_UP_Z, CharacterPendulumComponent_1.TmpVector.Set(0, 0, Math.abs(this.Anr.Z) / e * n), i.MoveCharacter(CharacterPendulumComponent_1.TmpVector, t * MathUtils_1.MathUtils.MillisecondToSecond, "钩锁.ThrowRopeAndSwing")), (e = Vector_1.Vector.Create(this.ujr.D_K2_GetActorLocation())).Subtraction(this.djr, e); n = Vector_1.Vector.DotProduct(this.Anr, e), e.Normalize(); i = Vector_1.Vector.Create(), e.Multiply(n, i), i.Multiply(this.RopeForce, i); t = this.Entity.GetComponent(193).CharacterMovement, i.Size() > LIMIT_FORCE && (i.Normalize(), i.Multiply(LIMIT_FORCE, i)), t.AddForce(i.ToUeVectorOld()); t.AirControl = this.fjr)
     }
     Sjr()
     {
-
         this.cjr = !1;
-        this.Entity.GetComponent(191).CharacterMovement.AirControl = this.vjr
+        this.Entity.GetComponent(193).CharacterMovement.AirControl = this.vjr
     }
     SetPendulumData(t, e, n, i, r, s, o, h, _, a, E)
     {
-
         this.cjr = !0;
         this.pjr = 1
     }
     Reset()
     {
-
         this.pjr = 0;
         this.Sjr()
     }
 };
 CharacterPendulumComponent.TmpVector = Vector_1.Vector.Create();
-CharacterPendulumComponent = CharacterPendulumComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(78)], CharacterPendulumComponent);
+CharacterPendulumComponent = CharacterPendulumComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(79)], CharacterPendulumComponent);
 exports.CharacterPendulumComponent = CharacterPendulumComponent;
 //# sourceMappingURL=CharacterPendulumComponent.js.map

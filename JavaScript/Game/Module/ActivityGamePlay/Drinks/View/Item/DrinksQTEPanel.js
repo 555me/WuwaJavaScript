@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DrinksQTEPanel = void 0;
@@ -17,10 +16,8 @@ QTE_POINTER_RANGE_MIN = -45;
 QTE_POINTER_RANGE_MAX = 45;
 class DrinksQTEPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MaxTime = 9;
         this.CurTime = 0;
@@ -38,19 +35,16 @@ class DrinksQTEPanel extends UiPanelBase_1.UiPanelBase
         this.IsFront = !0;
         this.RXf = () =>
         {
-
             this.Button?.SetSelfActive(!1);
             this.UpdateSectionItem(), ModelManager_1.ModelManager.DrinksModel.GetProxy().SetNeedTick(!1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         this.Button = new DrinksQTEItem_1.DrinksQTEButton;
         this.Button.OnClickedCb = this.RXf, t.push(this.Button.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
@@ -67,14 +61,12 @@ this.TwoPart2], await Promise.all(t)
     }
     OnStart()
     {
-
         this.MaxTime = ConfigManager_1.ConfigManager.DrinksConfig.GetQTETimeLimit();
         this.Speed = ConfigManager_1.ConfigManager.DrinksConfig.GetQTESpeed();
         this.GetItem(6)?.SetUIRelativeRotation(this.CurRot.ToUeRotator())
     }
     StartQTE()
     {
-
         this.IsFront = !0;
         var t = ModelManager_1.ModelManager.DrinksModel.GetProxy();
         t = (t.HideClose(); t.SetNeedTick(!0); this.CurRot.Yaw = QTE_POINTER_RANGE_MAX; this.GetItem(6)?.SetUIRelativeRotation(this.CurRot.ToUeRotator()); this.CurTime = 0; this.Button?.SetSelfActive(!0), ModelManager_1.ModelManager.DrinksModel);
@@ -88,7 +80,6 @@ this.TwoPart2], await Promise.all(t)
     }
     InitSectionItem()
     {
-
         this.ThreePart1.SetUiActive(3 === this.QTEList.length);
         this.ThreePart2.SetUiActive(3 === this.QTEList.length);
         this.ThreePart3.SetUiActive(3 === this.QTEList.length);
@@ -98,19 +89,16 @@ this.TwoPart2], await Promise.all(t)
     }
     UpdateSectionItem()
     {
-
         var i = this.GetEndSection();
         for (let t = 0; t < this.QTEList.length; t++)(3 === this.QTEList.length ? this.ThreePartList : this.TwoPartList)[t].SetIsSelected(t === i)
     }
     OnProcessEnd()
     {
-
         var t = this.GetEndSection();
         ModelManager_1.ModelManager.DrinksModel?.OnDrinkBaseQTEEnd(this.QTEList[t])
     }
     GetEndSection()
     {
-
         var t = this.CurRot.Yaw + 45;
         i = (QTE_POINTER_RANGE_MAX - QTE_POINTER_RANGE_MIN) / this.QTEList.length;
         t = Math.max(1, Math.ceil(t / i));
@@ -118,7 +106,6 @@ this.TwoPart2], await Promise.all(t)
     }
     OnTick(t)
     {
-
         this.CurTime += t;
         t = (QTE_POINTER_RANGE_MAX - QTE_POINTER_RANGE_MIN) / this.Speed * t;
         let i = this.CurRot.Yaw + t * (this.IsFront ? -1 : 1);
@@ -130,7 +117,6 @@ this.TwoPart2], await Promise.all(t)
     }
     OnFadeSequenceEnd()
     {
-
         this.OnProcessEnd();
         this.RootItem?.SetUIActive(!1)
     }

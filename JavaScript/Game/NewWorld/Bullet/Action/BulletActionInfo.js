@@ -1,40 +1,33 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActionInfoDelayDestroyBullet = exports.BulletActionInfoAttachActor = exports.BulletActionInfoDestroyBullet = exports.BulletActionInfoSummonBullet = exports.BulletActionInfoSimple = exports.BulletActionInfoBase = void 0;
 const Log_1 = require("../../../../Core/Common/Log");
 class BulletActionInfoBase
 {
-
     constructor(t)
     {
-
         this.IsInPool = !1;
         this.Index = 0;
         this.Type = t
     }
     Clear()
     {
-
         Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletActionInfo need override clear()")
     }
 }
 class BulletActionInfoSimple extends(exports.BulletActionInfoBase = BulletActionInfoBase)
 {
-
     Clear()
     {}
 }
 exports.BulletActionInfoSimple = BulletActionInfoSimple;
 class BulletActionInfoSummonBullet extends BulletActionInfoBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ChildrenType = void 0;
         this.Victim = void 0;
@@ -45,7 +38,6 @@ class BulletActionInfoSummonBullet extends BulletActionInfoBase
     }
     Clear()
     {
-
         this.ChildrenType = void 0;
         this.Victim = void 0;
         this.IsStayInCharacter = !1;
@@ -56,10 +48,8 @@ class BulletActionInfoSummonBullet extends BulletActionInfoBase
 exports.BulletActionInfoSummonBullet = BulletActionInfoSummonBullet;
 class BulletActionInfoDestroyBullet extends BulletActionInfoBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SummonChild = !1;
         this.DestroyEffectImmediately = !1;
@@ -67,7 +57,6 @@ class BulletActionInfoDestroyBullet extends BulletActionInfoBase
     }
     Clear()
     {
-
         this.SummonChild = !1;
         this.DestroyReason = void 0
     }
@@ -75,10 +64,8 @@ class BulletActionInfoDestroyBullet extends BulletActionInfoBase
 exports.BulletActionInfoDestroyBullet = BulletActionInfoDestroyBullet;
 class BulletActionInfoAttachActor extends BulletActionInfoBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsParentActor = !1;
         this.Actor = void 0;
@@ -92,7 +79,6 @@ class BulletActionInfoAttachActor extends BulletActionInfoBase
     }
     Clear()
     {
-
         this.IsParentActor = !1;
         this.Actor = void 0;
         this.SocketName = void 0;
@@ -107,10 +93,8 @@ class BulletActionInfoAttachActor extends BulletActionInfoBase
 exports.BulletActionInfoAttachActor = BulletActionInfoAttachActor;
 class BulletActionInfoDelayDestroyBullet extends BulletActionInfoBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DelayTime = 0;
         this.SummonChild = !1;
@@ -118,7 +102,6 @@ class BulletActionInfoDelayDestroyBullet extends BulletActionInfoBase
     }
     Clear()
     {
-
         this.DelayTime = 0;
         this.SummonChild = !1;
         this.IgnoreBulletActorTimeScale = !1

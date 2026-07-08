@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionFanInteractOption = exports.unionToUnionFanInteractOption = exports.UnionFanInteractOption = void 0;
@@ -11,10 +10,8 @@ var UnionFanInteractOption;
 
 function unionToUnionFanInteractOption(n, t)
 {
-
     switch (UnionFanInteractOption[n])
     {
-
         case "NONE":
             return;
         case "FanInteractByFKey":
@@ -28,10 +25,8 @@ function unionToUnionFanInteractOption(n, t)
 
 function unionListToUnionFanInteractOption(n, t, e)
 {
-
     switch (UnionFanInteractOption[n])
     {
-
         case "NONE":
             return;
         case "FanInteractByFKey":
@@ -43,7 +38,6 @@ function unionListToUnionFanInteractOption(n, t, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.FanInteractByFKey = 1] = "FanInteractByFKey";
     n[n.FanInteractByHit = 2] = "FanInteractByHit"

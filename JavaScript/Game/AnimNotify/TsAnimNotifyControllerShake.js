@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
@@ -13,10 +12,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 CharacterUtils_1 = require("../NewWorld/Character/CharacterUtils");
 class TsAnimNotifyControllerShake extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Effect = void 0;
         this.Name = void 0;
@@ -26,19 +23,15 @@ class TsAnimNotifyControllerShake extends TsAnimNotifyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
     K2_Notify(r, e)
     {
-
         if (Info_1.Info.IsInGamepad())
         {
-
             r = r.GetOwner();
             if (r instanceof TsBaseCharacter_1.default && r.CharacterActorComponent?.IsAutonomousProxy && Global_1.Global.CharacterController)
             {
-
                 r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.GetEntityIdNoBlueprint());
                 if (!r?.Valid) return !1;
                 if (!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r)) return !1;
@@ -49,7 +42,6 @@ class TsAnimNotifyControllerShake extends TsAnimNotifyBase_1.default
     }
     GetNotifyName()
     {
-
         return "手柄震动"
     }
 }

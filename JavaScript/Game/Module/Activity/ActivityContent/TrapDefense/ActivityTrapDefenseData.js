@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityTrapDefenseData = void 0;
@@ -13,15 +12,12 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 ActivityData_1 = require("../../ActivityData");
 class ActivityTrapDefenseData extends ActivityData_1.ActivityBaseData
 {
-
     GetExDataRedPointShowState()
     {
-
         return !!ModelManager_1.ModelManager.RedDotModel.GetRedDot("TrapDefense")?.IsRedDotActive() || ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.IsShowRougeModeTipsToActivity()
     }
     PhraseEx(e)
     {
-
         var e = e._Hc;
         e && (ModelManager_1.ModelManager.TrapDefenseModel?.InitData(this.Id), ModelManager_1.ModelManager.TrapDefenseModel?.UpdateActivityData(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "Data PhraseEx", ["", e], ["Id";
 this.Id], ["Type";
@@ -29,7 +25,6 @@ this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdat
     }
     GetExDataFinishShowState()
     {
-
         return ModelManager_1.ModelManager.TrapDefenseModel.RewardData.IsFixedRewardAllClaimed()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HANDLE_MASK = exports.BUFF_HANDLE_PREFIX_BYTE = exports.BUFF_HANDLE_ID_BYTE = exports.MIN_BUFF_EXECUTION_EFFECT_PERIOD = exports.MIN_BUFF_PERIOD = exports.INFINITY_DURATION = exports.SUCCESS_INSTANT_BUFF_HANDLE = exports.MIN_BUFF_REMAIN_DURATION = exports.NULL_INSTIGATOR_ID = exports.INVALID_BUFF_HANDLE = exports.USE_INTERNAL_DURATION = exports.DEFAULT_SERVER_GE_DURATION = exports.DEFAULT_GE_SERVER_ID = exports.DEFAULT_BUFF_LEVEL = exports.DYNAMIC_BUFF_ID = exports.NULL_BUFF_ID = void 0;

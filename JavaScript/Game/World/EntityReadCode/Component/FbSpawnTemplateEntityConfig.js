@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSpawnTemplateEntityConfig = void 0;
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbSpawnTemplateEntityConfig
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.FPc = !1;
         this.NPc = void 0;
@@ -24,33 +21,27 @@ class FbSpawnTemplateEntityConfig
     }
     static Create(t)
     {
-
         if (t) return new FbSpawnTemplateEntityConfig(t)
     }
     get TemplateBpType()
     {
-
         return this.FPc || (this.FPc = !0; this.NPc = this.FbDataInternal.templateBpType());
         this.NPc
     }
     get PosOffset()
     {
-
         return this.VPc || (this.VPc = !0; this.jPc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.posOffset()));
         this.jPc
     }
     get RotOffset()
     {
-
         return this.HPc || (this.HPc = !0; this.$Pc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.rotOffset()));
         this.$Pc
     }
     get GroupTypes()
     {
-
         if (!this.WPc)
         {
-
             this.WPc = !0;
             this.QPc = new Array;
             var i = this.FbDataInternal.groupTypesLength();

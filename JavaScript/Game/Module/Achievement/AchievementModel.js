@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AchievementModel = void 0;
@@ -15,10 +14,8 @@ RECENT_FINISHED_LIST_LENGTH = 5;
 showFunctionList = [1];
 class AchievementModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentSelectCategory = void 0;
         this.CurrentSelectGroup = void 0;
@@ -41,11 +38,9 @@ class AchievementModel extends ModelBase_1.ModelBase
     }
     Ube(e)
     {
-
         const t = new Array;
         ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupAchievementList(e).forEach(e =>
         {
-
             e = this.GetAchievementData(e.Id);
             t.push(e)
         });
@@ -53,12 +48,10 @@ class AchievementModel extends ModelBase_1.ModelBase
     }
     Abe(e)
     {
-
         var t = ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementCategoryGroups(e);
         const i = new Array;
         t.forEach(e =>
         {
-
             e = this.GetAchievementGroupData(e.Id);
             i.push(e)
         });
@@ -66,44 +59,36 @@ class AchievementModel extends ModelBase_1.ModelBase
     }
     Pbe()
     {
-
         this.Sbe = new Array, ConfigManager_1.ConfigManager.AchievementConfig.GetAllAchievementCategory().forEach(e =>
         {
-
             var t = new AchievementData_1.AchievementCategoryData(e.Id);
             showFunctionList.includes(e.FunctionType) && this.Sbe.push(t)
         })
     }
     xbe(e)
     {
-
         this.Lbe.includes(e) || this.Lbe.push(e)
     }
     wbe(e)
     {
-
         this.Dbe.includes(e) || this.Dbe.push(e)
     }
     Bbe(e)
     {
-
         var t = this.Lbe.indexOf(e);
         t = (0 <= t && this.Lbe.splice(t, 1); this.Dbe.indexOf(e));
         0 <= t && this.Dbe.splice(t, 1)
     }
     bbe()
     {
-
         this.Lbe.sort(this.Rbe)
     }
     qbe()
     {
-
         this.Dbe.sort(this.Rbe)
     }
     Gbe(e)
     {
-
         var t;
         i = new AchievementData_1.AchievementData(e);
         i.IfSingleAchievement() || 0 < (t = i.GetNextLink()) && this.GetAchievementData(t).SetLastLink(e);
@@ -111,23 +96,19 @@ class AchievementModel extends ModelBase_1.ModelBase
     }
     Nbe(e)
     {
-
         var t = new AchievementData_1.AchievementGroupData(e);
         this.Tbe.set(e, t)
     }
     PhraseBaseData(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Achievement", 27, "Achievement PhraseBaseData response");
         this.Lbe = new Array;
         this.Dbe = new Array;
         this.Ibe.clear();
         this.Ebe.clear(), e.hvs.forEach(e =>
         {
-
             this.GetAchievementGroupData(e.svs.s5n).Phrase(e.svs), e.avs.forEach(e =>
             {
-
                 var t = this.GetAchievementData(e.s5n);
                 t.Phrase(e);
                 1 === t.GetFinishState() ? this.xbe(t) : 2 === t.GetFinishState() && this.wbe(t)
@@ -138,12 +119,10 @@ class AchievementModel extends ModelBase_1.ModelBase
     }
     PhraseUpdateData(e)
     {
-
         for (const t of e.avs) this.GetAchievementData(t.s5n).Phrase(t)
     }
     OnAchievementProgressNotify(e)
     {
-
         var t = this.GetAchievementData(e.s5n);
         i = t.GetFinishState();
         e = (t.Phrase(e); t.GetFinishState());
@@ -154,7 +133,6 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
     }
     OnAchievementGroupProgressNotify(e)
     {
-
         var t = this.GetAchievementGroupData(e.svs.s5n);
         i = t.GetFinishState();
         e = (t.Phrase(e.svs); t.GetFinishState());
@@ -163,13 +141,11 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
     }
     OnAchievementCountChangeNotify(e)
     {
-
         this.Ith = e.nS_;
         this.Eth = e.oS_
     }
     GetGroupAchievements(e; t = !0)
     {
-
         let i = this.Ebe.get(e);
         if (i || (this.Ube(e); i = this.Ebe.get(e)), !t) return i;
         var r = new Array;
@@ -178,55 +154,45 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
     }
     GetGroupAchievementsIsRedDot(e)
     {
-
         return this.GetGroupAchievements(e, !1).some(e => e.RedPoint())
     }
     GetAchievementCategoryIndex(t)
     {
-
         return this.GetAchievementCategoryArray().findIndex(e => e.GetId() === t.GetId())
     }
     GetAchievementCategoryGroups(e; t = !0)
     {
-
         let i = this.ybe.get(e);
         if (i || (this.Abe(e); i = this.ybe.get(e)), !t) return i ?? [];
         const r = new Array;
         return i.forEach(e =>
         {
-
             e.GetShowState() && r.push(e)
         }), r.sort((e, t) => e.GetSort() - t.GetSort()), r
     }
     GetAchievementData(t)
     {
-
         if (!this.Ibe.get(t)) try
         {
-
             this.Gbe(t)
         }
         catch (e)
         {
-
             e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Achievement", 58, "成就初始化异常", e, ["id", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Achievement", 58, "成就初始化异常", ["error", e])
         }
         return this.Ibe.get(t)
     }
     GetAllAchievementData()
     {
-
         return this.Ibe
     }
     GetAchievementCategoryArray()
     {
-
         return 0 === this.Sbe.length && this.Pbe();
         this.Sbe
     }
     GetCategory(t)
     {
-
         var i = this.GetAchievementCategoryArray();
         let r = void 0;
         for (let e = 0; e < i.length; e++) i[e].GetId() === t && (r = i[e]);
@@ -234,25 +200,21 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
     }
     GetAchievementGroupData(e)
     {
-
         if (e) return this.Tbe.has(e) || this.Nbe(e);
         this.Tbe.get(e)
     }
     GetAllAchievementGroupData()
     {
-
         return this.Tbe
     }
     GetRecentFinishedAchievementList()
     {
-
         var t, i;
         r = new Array;
         this.bbe();
         for (let e = 0; e < this.Lbe.length && r.length < RECENT_FINISHED_LIST_LENGTH; e++) r.includes(this.Lbe[e].GetId()) || this.Lbe[e].GetShowState() && (t = this.GetAchievementGroupData(this.Lbe[e].GetGroupId()); t = ConfigManager_1.ConfigManager.AchievementConfig.GetCategoryFunctionType(t.GetCategory()), showFunctionList.includes(t)) && r.push(this.Lbe[e].GetId());
         if (r.length < RECENT_FINISHED_LIST_LENGTH)
         {
-
             this.qbe();
             for (let e = 0; e < this.Dbe.length && r.length < RECENT_FINISHED_LIST_LENGTH; e++) r.includes(this.Dbe[e].GetId()) || this.Dbe[e].GetShowState() && (i = this.GetAchievementGroupData(this.Dbe[e].GetGroupId()); i = ConfigManager_1.ConfigManager.AchievementConfig.GetCategoryFunctionType(i.GetCategory()), showFunctionList.includes(i)) && r.push(this.Dbe[e].GetId())
         }
@@ -260,17 +222,14 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
     }
     GetAchievementRedPointState()
     {
-
         return this.GetAchievementCategoryArray().some(e => this.GetCategoryRedPointState(e.GetId()))
     }
     GetCategoryRedPointState(e)
     {
-
         return this.GetAchievementCategoryGroups(e, !1).some(e => e.SmallItemRedPoint())
     }
     GetCategoryStarNum(e)
     {
-
         let t = 0;
         for (const i of this.GetAchievementCategoryGroups(e))
             for (const r of this.GetGroupAchievements(i.GetId())) t += r.GetMaxStar();
@@ -278,41 +237,33 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
     }
     GetFinishedAchievementNum()
     {
-
         return this.Ith
     }
     GetAchievementFinishedStar()
     {
-
         return this.Eth
     }
     RefreshSearchResult()
     {
-
         var e = this.GetAchievementCategoryArray();
         this.Mbe = new Map, e.forEach(e =>
         {
-
             var t = this.Obe(e.GetId(); this.CurrentSearchText);
             0 < Array.from(t.keys()).length && this.Mbe.set(e, t)
         })
     }
     GetSearchResult()
     {
-
         return this.Mbe
     }
     GetSearchResultIfNull()
     {
-
         let e = !0;
         for (const t of this.Mbe.values())
         {
-
             for (const i of t.values())
                 if (0 < i.length)
                 {
-
                     e = !1;
                     break
                 } if (!e) break
@@ -321,17 +272,14 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
     }
     Obe(e, t)
     {
-
         var i = new Map;
         r = this.GetAchievementCategoryGroups(e);
         for (let e = 0; e < r.length; e++)
         {
-
             var n = this.GetGroupAchievements(r[e].GetId());
             const s = new Array;
             n.forEach(e =>
             {
-
                 e.GetTitle() && e.GetDesc() || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Achievement", 27, "成就分类找不到名称", ["id";
 e.GetId()], ["title";
 e.GetTitle()], ["desc";
@@ -342,17 +290,14 @@ e.GetDesc()]), (e.GetTitle()?.includes(t) || e.GetDesc()?.includes(t)) && s.push
     }
     GetSearchResultData(e)
     {
-
         const r = new Array;
         for (const t of e.keys()) e.get(t).forEach((e, t) =>
         {
-
             var i = new AchievementData_1.AchievementSearchData;
             i.AchievementSearchGroupData = new AchievementData_1.AchievementSearchGroupData;
             i.AchievementSearchGroupData.AchievementGroupData = t;
             i.AchievementSearchGroupData.AchievementDataLength = e.length, r.push(i), e.forEach(e =>
             {
-
                 var t = new AchievementData_1.AchievementSearchData;
                 t.AchievementData = e, r.push(t)
             })
@@ -361,29 +306,24 @@ e.GetDesc()]), (e.GetTitle()?.includes(t) || e.GetDesc()?.includes(t)) && s.push
     }
     IsHideAchievementGroup(e)
     {
-
         e = this.GetAchievementGroupData(e)?.GetCategory();
         e = ConfigManager_1.ConfigManager.AchievementConfig.GetCategoryFunctionType(e);
         return !showFunctionList.includes(e)
     }
     GmClearData()
     {
-
         this.CurrentFinishAchievementArray.length = 0
     }
     GetCategoryIdList()
     {
-
         return this.Sbe.map(e => e.GetId())
     }
     GetGroupDataList()
     {
-
         return Array.from(this.Tbe.keys())
     }
     GetAchievementDataList()
     {
-
         return Array.from(this.Ibe.keys())
     }
 }(exports.AchievementModel = AchievementModel).SortByTabIndex = (e, t) => t.GetFinishSort() - e.GetFinishSort();

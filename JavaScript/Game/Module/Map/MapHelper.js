@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapHelper = void 0;
@@ -13,18 +12,14 @@ ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController");
 MapUtil_1 = require("./MapUtil");
 class MapHelper
 {
-
     static CheckAndShowCrossMapTips(e, r, i, a)
     {
-
         e = ModelManager_1.ModelManager.MapModel.GetMarkMapConfigId(e, r);
         r = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         if (MapUtil_1.MapUtil.IsDungeonDiffWorld(e, r))
         {
-
             if (void 0 !== i && 0 < i)
             {
-
                 r = this.GetLevelOneAreaNameLocalTextId(i);
                 if (!StringUtils_1.StringUtils.IsBlank(r)) return i = ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(r), void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("CrossMapMainTips", i)
             }
@@ -34,17 +29,14 @@ class MapHelper
     }
     static GetLevelOneAreaNameLocalTextId(e)
     {
-
         var r = ConfigManager_1.ConfigManager.AreaConfig.GetLevelOneAreaId(e);
         r = 0 !== r ? r : e;
         return ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r)?.Title ?? ""
     }
     static GetDoubleRestAndMaxTimes(e)
     {
-
         if (1 === e.MarkConfig.RelativeSubType)
         {
-
             var i = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetDungeonUpActivity([3], !1);
             a = void 0 !== i;
             let e = 0;

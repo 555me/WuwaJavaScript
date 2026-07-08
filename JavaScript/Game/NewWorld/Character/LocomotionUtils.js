@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LocomotionUtils = void 0;
@@ -15,15 +14,12 @@ HIT_TIME_THREHOLD = .95;
 SIN_COS_45 = Math.cos(Math.PI / 4);
 class LocomotionUtils
 {
-
     static Yaa(t, e, o, i, r)
     {
-
         return TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, i), TraceElementCommon_1.TraceElementCommon.ShapeTrace(t, e, PROFILE_KEY, PROFILE_KEY) && e.HitResult ? e.HitResult.bStartPenetrating || e.HitResult.TimeArray.Get(0) <= MathUtils_1.MathUtils.SmallNumber ? 1 : (TraceElementCommon_1.TraceElementCommon.SetEndLocation(o, i), TraceElementCommon_1.TraceElementCommon.ShapeTrace(t, o, PROFILE_KEY, PROFILE_KEY) && o.HitResult && 0 < o.HitResult.GetHitCount() && o.HitResult.TimeArray.Get(0) < HIT_TIME_THREHOLD ? 0 : (TraceElementCommon_1.TraceElementCommon.GetHitLocation(e.HitResult, 0, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "DetectCapsuleSizeLocation Found", ["Out", r]), 2)) : 0
     }
     static FindSpaceForExitClimb(t, e, o, i, r)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "FindSpaceForExitClimb Start", ["Id", t.Entity.Id], ["HalfHeight", e], ["Radius", o], ["MinRadius", i], ["Location", t.ActorLocationProxy]);
         var _, a;
         s = t.Actor.CapsuleComponent;
@@ -31,18 +27,15 @@ class LocomotionUtils
     }
     static FindSpaceForSafety(t, e, o, i)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "FindSpaceForSafety Start", ["Id", t.Entity.Id], ["HalfHeight", e], ["Radius", o], ["Location", t.ActorLocationProxy]);
         var r = t.Actor.CapsuleComponent;
         if (r)
         {
-
             var _ = ModelManager_1.ModelManager.TraceElementModel.GetCapsuleTrace();
             a = (_.WorldContextObject = t.Actor; _.Radius = o; _.HalfHeight = e, TraceElementCommon_1.TraceElementCommon.SetEndLocation(_, t.ActorLocationProxy), ModelManager_1.ModelManager.TraceElementModel.GetActorTrace());
             o = (a.WorldContextObject = t.Actor; a.Radius = 1, TraceElementCommon_1.TraceElementCommon.SetStartLocation(a, t.ActorLocationProxy), [Vector_1.Vector.Create(0, 0, e / 2), Vector_1.Vector.Create(4 * o, 0, e / 2), Vector_1.Vector.Create(4 * -o, 0, e / 2), Vector_1.Vector.Create(0, 4 * o, e / 2), Vector_1.Vector.Create(0, 4 * -o, e / 2), Vector_1.Vector.Create(SIN_COS_45 * o * 4, SIN_COS_45 * o * 4, e / 2), Vector_1.Vector.Create(-SIN_COS_45 * o * 4, SIN_COS_45 * o * 4, e / 2), Vector_1.Vector.Create(SIN_COS_45 * o * 4, -SIN_COS_45 * o * 4, e / 2), Vector_1.Vector.Create(-SIN_COS_45 * o * 4, -SIN_COS_45 * o * 4, e / 2)]);
             for (const n of o)
             {
-
                 t.ActorQuatProxy.RotateVector(n; this.Tz), t.ActorLocationProxy.Addition(this.Tz; this.Lz);
                 var s = this.Yaa(r, _, a; this.Lz, i);
                 if (2 === s) return !0;

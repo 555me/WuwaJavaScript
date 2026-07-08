@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbCallByCondition = void 0;
@@ -10,10 +9,8 @@ FbActionInfo_1 = require("./FbActionInfo");
 FbConditions_1 = require("./FbConditions");
 class FbCallByCondition
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.ich = !1;
         this.rch = void 0;
@@ -24,21 +21,17 @@ class FbCallByCondition
     }
     static Create(t)
     {
-
         if (t) return new FbCallByCondition(t)
     }
     get Conditions()
     {
-
         return this.ich || (this.ich = !0; this.rch = FbConditions_1.FbConditions.Create(this.FbDataInternal.conditions()));
         this.rch
     }
     get TrueActions()
     {
-
         if (!this.och)
         {
-
             this.och = !0;
             this.nch = new Array;
             var i = this.FbDataInternal.trueActionsLength();
@@ -46,7 +39,6 @@ class FbCallByCondition
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.trueActions(t, new fb_action_1.ActionInfo);
                     this.nch.push(FbActionInfo_1.FbActionInfo.Create(s))
                 }
@@ -55,10 +47,8 @@ class FbCallByCondition
     }
     get FalseActions()
     {
-
         if (!this.sch)
         {
-
             this.sch = !0;
             this.ach = new Array;
             var i = this.FbDataInternal.falseActionsLength();
@@ -66,7 +56,6 @@ class FbCallByCondition
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.falseActions(t, new fb_action_1.ActionInfo);
                     this.ach.push(FbActionInfo_1.FbActionInfo.Create(s))
                 }

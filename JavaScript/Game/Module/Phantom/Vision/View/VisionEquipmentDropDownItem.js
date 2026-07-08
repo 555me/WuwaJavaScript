@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionEquipmentDropDownItem = void 0;
@@ -13,33 +12,27 @@ DropDownItemBase_1 = require("../../../Common/DropDown/Item/DropDownItemBase");
 VisionFetterSuitItem_1 = require("./VisionFetterSuitItem");
 class VisionEquipmentDropDownItem extends DropDownItemBase_1.DropDownItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ko_ = 0;
         this.bxt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem]];
         this.BtnBindInfo = []
     }
     GetDropDownToggle()
     {
-
         return this.GetExtendToggle(0)
     }
     SetRoleId(e)
     {
-
         this.ko_ = e
     }
     OnShowDropDownItemBase(t)
     {
-
         var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.ko_);
         let i = !1;
         e && 0 < e.length && (i = !!e.find(e => e.GetRecommendFetterGroupId() === t));
@@ -58,7 +51,6 @@ class VisionEquipmentDropDownItem extends DropDownItemBase_1.DropDownItemBase
     }
     OnBeforeDestroy()
     {
-
         this.bxt?.Destroy()
     }
 }

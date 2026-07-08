@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballLevelItem = void 0;
@@ -13,10 +12,8 @@ GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout");
 class PinballLevelItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OnTogLevelClick = void 0;
         this.Pe = void 0;
@@ -24,10 +21,8 @@ class PinballLevelItem extends UiPanelBase_1.UiPanelBase
         this.vke = () => new PinballLevelStarItem;
         this.pfm = () =>
         {
-
             var e, t;
-            this.Pe && (t = this.Jcp(this.Pe.LevelId); e = this.Zcp(this.Pe.LevelId); t = {
-
+            this.Pe && (t = this.rmp(this.Pe.LevelId); e = this.omp(this.Pe.LevelId); t = {
                 LevelId: this.Pe.LevelId,
                 RealLevelId: this.Pe.LevelId,
                 LevelStarConditionIds: this.Pe.LevelStarConditionIds,
@@ -41,68 +36,57 @@ class PinballLevelItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.pfm]]
     }
     OnStart()
     {
-
         this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.vke)
     }
-    Jcp(e)
+    rmp(e)
     {
-
         return 1 !== ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelLockStatus(e)
     }
-    Zcp(e)
+    omp(e)
     {
-
         return ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelPreConditionLockTexts(e)
     }
     Refresh(t)
     {
-
         this.Pe = t;
         var i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(t.LevelId);
         r = i.StarCond.length;
         s = [];
         for (let e = 0; e < r; e++)
         {
-
             var a = i.StarCond[e];
             n = t.LevelStarConditionIds.includes(a);
             s.push(
             {
-
                 ConditionId: a,
                 Passed: n
             })
         }
         this.$be.RefreshByData(s);
-        var e = this.Jcp(t.LevelId);
+        var e = this.rmp(t.LevelId);
         this.GetItem(3).SetUIActive(e);
         this.GetItem(4).SetUIActive(!e)
     }
     SelectLevel()
     {
-
         this.pfm()
     }
 }
 exports.PinballLevelItem = PinballLevelItem;
 class PinballLevelStarItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     Refresh(e, t, i)
     {
-
         this.GetSprite(0).SetUIActive(e.Passed)
     }
 }

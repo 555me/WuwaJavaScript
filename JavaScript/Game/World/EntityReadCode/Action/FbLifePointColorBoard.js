@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbLifePointColorBoard = void 0;
@@ -9,10 +8,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
 FbColorPiece_1 = require("./FbColorPiece");
 class FbLifePointColorBoard
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.bSh = !1;
         this.TAe = void 0;
@@ -23,15 +20,12 @@ class FbLifePointColorBoard
     }
     static Create(t)
     {
-
         if (t) return new FbLifePointColorBoard(t)
     }
     get Config()
     {
-
         if (!this.bSh)
         {
-
             this.bSh = !0;
             this.TAe = new Array;
             var i = this.FbDataInternal.configLength();
@@ -39,7 +33,6 @@ class FbLifePointColorBoard
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var r = this.FbDataInternal.config(t, new fb_action_1.ColorPiece);
                     this.TAe.push(FbColorPiece_1.FbColorPiece.Create(r))
                 }
@@ -48,10 +41,8 @@ class FbLifePointColorBoard
     }
     get Colors()
     {
-
         if (!this.TIh)
         {
-
             this.TIh = !0;
             this.bIh = new Array;
             var i = this.FbDataInternal.colorsLength();
@@ -63,7 +54,6 @@ class FbLifePointColorBoard
     }
     get TargetColor()
     {
-
         return this.LIh || (this.LIh = !0; this.AIh = this.FbDataInternal.targetColor());
         this.AIh
     }

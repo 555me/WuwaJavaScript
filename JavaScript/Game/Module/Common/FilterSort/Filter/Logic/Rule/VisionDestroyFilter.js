@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionDestroyFilter = void 0;
@@ -11,19 +10,15 @@ CommonFilter_1 = require("./CommonFilter");
 VisionDestroyFilterLogic_1 = require("./VisionDestroyFilterLogic");
 class VisionDestroyFilter extends CommonFilter_1.CommonFilter
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GetPhantomItemId = i =>
         {
-
             return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(i.GetConfigId()).PhantomItem.MonsterId
         };
         this.Pqu = i =>
         {
-
             var i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.GetUniqueId()).GetPhantomFirstMainProp().Yws;
             i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(i);
             e = i.AddType;
@@ -32,18 +27,15 @@ class VisionDestroyFilter extends CommonFilter_1.CommonFilter
         };
         this.xqu = i =>
         {
-
             return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(i.GetUniqueId())?.GetCost() ?? 0
         };
         this.ZLt = i =>
         {
-
             return ModelManager_1.ModelManager.InventoryModel.GetPhantomManageSelectSet()?.has(i.GetUniqueId()) ?? !1
         }
     }
     OnInitFilterMap()
     {
-
         this.FilterMap.set(3; this.GetPhantomItemId);
         this.FilterMap.set(14, VisionDestroyFilterLogic_1.VisionDestroyFilterLogic.GetPhantomRarity);
         this.FilterMap.set(18; this.GetPhantomItemId);
@@ -60,7 +52,6 @@ class VisionDestroyFilter extends CommonFilter_1.CommonFilter
     }
     DefaultFilterList()
     {
-
         return [this.ZLt]
     }
 }

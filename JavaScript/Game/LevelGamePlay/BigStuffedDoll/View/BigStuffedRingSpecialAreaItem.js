@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BigStuffedRingSpecialAreaItem = void 0;
@@ -15,10 +14,8 @@ BigStuffedDefine_1 = require("../BigStuffedDefine");
 BigStuffedRingSubItem_1 = require("./BigStuffedRingSubItem");
 class BigStuffedRingSpecialAreaItem extends BigStuffedRingSubItem_1.BigStuffedRingSubItem
 {
-
     constructor(t, i, e)
     {
-
         super(t, i);
         this.Wfl = new Map;
         this.Qfl = new Map;
@@ -32,14 +29,12 @@ class BigStuffedRingSpecialAreaItem extends BigStuffedRingSubItem_1.BigStuffedRi
     }
     OnStart()
     {
-
         super.OnStart();
         this.TextureRing.SetUIActive(!1);
         this.SpawnAllContinuousArea()
     }
     OnBeforeDestroy()
     {
-
         this.Wfl.clear();
         this.Qfl.clear();
         this.Kfl.clear();
@@ -47,7 +42,6 @@ class BigStuffedRingSpecialAreaItem extends BigStuffedRingSubItem_1.BigStuffedRi
     }
     SpawnAllContinuousArea()
     {
-
         this.Xfl();
         this.Tbl();
         this.Lbl();
@@ -55,7 +49,6 @@ class BigStuffedRingSpecialAreaItem extends BigStuffedRingSubItem_1.BigStuffedRi
     }
     SpawnSingleContinuousArea(t)
     {
-
         this.Abl(t);
         this.Dbl(t, 1 !== this.RingConfig.MultiBoxGroup);
         this.Rbl(t);
@@ -63,7 +56,6 @@ class BigStuffedRingSpecialAreaItem extends BigStuffedRingSubItem_1.BigStuffedRi
     }
     Tbl()
     {
-
         var i = this.Ebl.GetValidAreas();
         t = (this.Ebl.GetGoodAreas().clear(); 0 === this.RingConfig.InvalidBox.length);
         if (t)
@@ -73,7 +65,6 @@ class BigStuffedRingSpecialAreaItem extends BigStuffedRingSubItem_1.BigStuffedRi
     }
     Dbl(t, i)
     {
-
         this.Ebl.RemoveGoodArea(t);
         var e;
         s = this.Ebl.GetValidAreas();
@@ -82,7 +73,6 @@ this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + B
     }
     xbl(t, i)
     {
-
         var e = i.StartCellIndex;
         i = i.EndCellIndex;
         s = (0, BigStuffedDefine_1.calculateCellSize)(e, i);
@@ -91,14 +81,12 @@ this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + B
     }
     Lbl()
     {
-
         var t;
         if (this.Ebl.GetPerfectAreas().clear(), 0 !== this.RingConfig.PerfectBox)
             for ([t] of this.Ebl.GetGoodAreas()) this.Rbl(t)
     }
     Rbl(t)
     {
-
         this.Ebl.RemovePerfectArea(t);
         var i, e, s;
         h = this.RingConfig.PerfectBox;
@@ -106,13 +94,11 @@ this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + B
     }
     wbl()
     {
-
         var t, i;
         e = ModelManager_1.ModelManager.BigStuffedDollModel.CurrentScore;
         let s = 0;
         for ([t, i] of this.RingConfig.BonusRate)
         {
-
             if (!(e >= t)) break;
             s = i
         }
@@ -120,26 +106,22 @@ this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + B
     }
     Ubl()
     {
-
         for (var [, t] of this.Qfl) t.SetAsLastHierarchy();
         for (var [, i] of this.Kfl) i.SetAsLastHierarchy()
     }
     Pbl(t)
     {
-
         this.Qfl.get(t)?.SetAsLastHierarchy();
         this.Kfl.get(t)?.SetAsLastHierarchy()
     }
     tvl(t, i, e, s)
     {
-
         let h = this.jfl.pop();
         h || (r = LguiUtil_1.LguiUtil.DuplicateActor(this.TextureRing.GetOwner(); this.RootItem); h = r.GetComponentByClass(UE.UITexture.StaticClass()));
         var r = (e - 1) * BigStuffedDefine_1.SINGLECELL_ANGLE;
         a = (h.SetUIRelativeRotation(Rotator_1.Rotator.Create(0, -r, 0).ToUeRotator()); h.SetFillAmount(s / BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT); h.SetCustomMaterialScalarParameter(this.awl, s / BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT), (e + s - 1) % BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT);
         switch (i)
         {
-
             case 0:
                 this.Ebl.AddGoodArea(t, e, a);
                 this.Wfl.set(t, h);
@@ -159,18 +141,15 @@ this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + B
     }
     evl(t)
     {
-
         let i = 3;
         return i = 2 === t.length ? this.rvl(t[0], t[1]) : i
     }
     rvl(t, i)
     {
-
         return Math.min(i, Math.floor(MathUtils_1.MathUtils.GetRandomRange(t, i + 1)))
     }
     Xfl()
     {
-
         for (var [, t] of this.Wfl) this.jfl.push(t);
         t.SetUIActive(!1);
         this.Wfl.clear();
@@ -183,7 +162,6 @@ this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + B
     }
     Abl(t)
     {
-
         var i = this.Wfl.get(t);
         i = (i && (this.jfl.push(i); i.SetUIActive(!1); this.Wfl.delete(t)); this.Qfl.get(t));
         i = (i && (this.jfl.push(i); i.SetUIActive(!1); this.Wfl.delete(t)); this.Kfl.get(t));

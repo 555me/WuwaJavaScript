@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -13,10 +12,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 DataLayerTransitionTask_1 = require("./DataLayerTransitionTask");
 class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVolume
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FunctionEnable = !0;
         this.UseTransitionWhenTeleport = !1;
@@ -40,14 +37,12 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
         this.ExecutingTransitionTasks = new Set;
         this.OnTransitionTaskFinish = t =>
         {
-
             this.ExecutingTransitionTasks.delete(t);
             this.TryStartNextTask()
         }
     }
     Constructor()
     {
-
         this.MatPathForActivatingDataLayers = void 0;
         this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
         this.MatPathForDeactivatingDataLayers = void 0;
@@ -60,28 +55,23 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
         this.ExecutingTransitionTasks = new Set;
         this.OnTransitionTaskFinish = t =>
         {
-
             this.ExecutingTransitionTasks.delete(t);
             this.TryStartNextTask()
         }
     }
     SetMatForActivatingDataLayers(t)
     {
-
         this.MatForActivatingDataLayers = t;
         this.MatPathForActivatingDataLayers = void 0;
         this.MatForActivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForActivatingDataLayersLoadingHandle); this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     SetMatForActivatingDataLayersByPath(t)
     {
-
         if (this.MatForActivatingDataLayers = void 0; this.MatPathForActivatingDataLayers = t; this.MatForActivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForActivatingDataLayersLoadingHandle); this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let e = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.KuroSceneMatModifyDataAsset; t =>
             {
-
                 e = !0;
                 this.MatForActivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetMatForActivatingDataLayers(t)
@@ -91,26 +81,21 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
     }
     WasMatForActivatingDataLayersSet()
     {
-
         return this.MatForActivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.MatPathForActivatingDataLayers?.length : !!this.MatForActivatingDataLayers?.IsValid()
     }
     SetMatForDeactivatingDataLayers(t)
     {
-
         this.MatForDeactivatingDataLayers = t;
         this.MatPathForDeactivatingDataLayers = void 0;
         this.MatForDeactivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForDeactivatingDataLayersLoadingHandle); this.MatForDeactivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     SetMatForDeactivatingDataLayersByPath(t)
     {
-
         if (this.MatForDeactivatingDataLayers = void 0; this.MatPathForDeactivatingDataLayers = t; this.MatForDeactivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MatForDeactivatingDataLayersLoadingHandle); this.MatForDeactivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let e = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.KuroSceneMatModifyDataAsset; t =>
             {
-
                 e = !0;
                 this.MatForDeactivatingDataLayersLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetMatForDeactivatingDataLayers(t)
@@ -120,12 +105,10 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
     }
     WasMatForDeactivatingDataLayersSet()
     {
-
         return this.MatForDeactivatingDataLayersLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.MatPathForDeactivatingDataLayers?.length : !!this.MatForDeactivatingDataLayers?.IsValid()
     }
     SetSeqForSourceIn(t, e)
     {
-
         this.SeqForSourceIn = t;
         this.SeqPathForSourceIn = void 0;
         this.SeqMarkBeforeModifyMatForSourceIn = e;
@@ -133,14 +116,11 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
     }
     SetSeqForSourceInByPath(t; s = "")
     {
-
         if (this.SeqForSourceIn = void 0; this.SeqPathForSourceIn = t; this.SeqMarkBeforeModifyMatForSourceIn = s; this.SeqForSourceInLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.SeqForSourceInLoadingHandle); this.SeqForSourceInLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let e = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LevelSequence; t =>
             {
-
                 e = !0;
                 this.SeqForSourceInLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetSeqForSourceIn(t, s)
@@ -150,12 +130,10 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
     }
     WasSeqForSourceInSet()
     {
-
         return this.SeqForSourceInLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.SeqPathForSourceIn?.length : !!this.SeqForSourceIn?.IsValid()
     }
     SetSeqForSourceOut(t, e)
     {
-
         this.SeqForSourceOut = t;
         this.SeqPathForSourceOut = void 0;
         this.SeqMarkBeforeModifyMatForSourceOut = e;
@@ -163,14 +141,11 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
     }
     SetSeqForSourceOutByPath(t; s = "")
     {
-
         if (this.SeqForSourceOut = void 0; this.SeqPathForSourceOut = t; this.SeqMarkBeforeModifyMatForSourceOut = s; this.SeqForSourceOutLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.SeqForSourceOutLoadingHandle); this.SeqForSourceOutLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId), t)
         {
-
             let e = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LevelSequence; t =>
             {
-
                 e = !0;
                 this.SeqForSourceOutLoadingHandle = ResourceSystem_1.ResourceSystem.InvalidId;
                 this.SetSeqForSourceOut(t, s)
@@ -180,15 +155,12 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
     }
     WasSeqForSourceOutSet()
     {
-
         return this.SeqForSourceOutLoadingHandle !== ResourceSystem_1.ResourceSystem.InvalidId ? !!this.SeqPathForSourceOut?.length : !!this.SeqForSourceOut?.IsValid()
     }
     OnStateChanged()
     {
-
         if (this.FunctionEnable)
         {
-
             var e, s;
             i = new Set;
             r = new Set;
@@ -216,10 +188,8 @@ this.State], ["DataLayersToActivate", o.ToActivateDataLayerLabels], ["DataLayers
     }
     TryStartNextTask()
     {
-
         if (!this.ExecutingTransitionTasks.size)
         {
-
             let t = void 0;
             for (; !this.TransitionTaskQueue.Empty && !t;) t = this.TransitionTaskQueue.Pop();
             t && (this.ExecutingTransitionTasks.add(t), t.StartTask())

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDescribeComponent = void 0;
@@ -12,10 +11,8 @@ LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout");
 class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cWt = 0;
         this.SPe = void 0;
@@ -26,17 +23,14 @@ class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [3, UE.UITexture], [4, UE.UISprite], [2, UE.UIHorizontalLayout], [5, UE.UISprite], [6, UE.UIButtonComponent], [7, UE.UIItem]];
         this.BtnBindInfo = [[6, () =>
         {
-
             this.OnClickLookCallback?.()
-}]]
+        }]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.PlayLevelSequenceByName("Start");
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2));
@@ -45,7 +39,6 @@ class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase
     }
     Update(e; t = !1)
     {
-
         this.cWt = e;
         var i, s, r;
         e = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(this.cWt);
@@ -53,17 +46,14 @@ class RoleDescribeComponent extends UiPanelBase_1.UiPanelBase
     }
     n4e(e)
     {
-
         this.$be.RebuildLayout(e)
     }
     GetJumpBtnRoot()
     {
-
         return this.GetItem(7)
     }
     SetLookBtnActive(e)
     {
-
         this.GetButton(6).RootUIComp.SetUIActive(e)
     }
 }

@@ -124,12 +124,12 @@ class BattleUiRoleData
     {
         this.EntityHandle = t;
         this.IsCurEntity = i;
-        this.AttributeComponent = t.Entity.GetComponent(185);
-        this.GameplayTagComponent = t.Entity.GetComponent(220);
-        this.RoleElementComponent = t.Entity.GetComponent(101);
-        this.BuffComponent = t.Entity.GetComponent(187);
-        this.ShieldComponent = t.Entity.GetComponent(82);
-        this.RoleQteComponent = t.Entity.GetComponent(108);
+        this.AttributeComponent = t.Entity.GetComponent(187);
+        this.GameplayTagComponent = t.Entity.GetComponent(222);
+        this.RoleElementComponent = t.Entity.GetComponent(102);
+        this.BuffComponent = t.Entity.GetComponent(189);
+        this.ShieldComponent = t.Entity.GetComponent(83);
+        this.RoleQteComponent = t.Entity.GetComponent(109);
         this.CreatureDataComponent = t.Entity.GetComponent(0);
         this.BaseDeathComponent = t.Entity.GetComponent(17);
         this.ActorComp = t.Entity.GetComponent(3);

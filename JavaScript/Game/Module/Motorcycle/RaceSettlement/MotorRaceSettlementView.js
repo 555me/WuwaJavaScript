@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorRaceSettlementView = void 0;
@@ -11,29 +10,24 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 GeneralLogicTreeController_1 = require("../../GeneralLogicTree/GeneralLogicTreeController");
 class MotorRaceSettlementView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Nvr = 0;
         this._Xe = -1;
         this.cbf = () =>
         {
-
             this.Nvr = 1;
             this.CloseMe()
         };
         this.dbf = () =>
         {
-
             this.Nvr = 0;
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [12, UE.UIText], [13, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.cbf], [4;
@@ -41,7 +35,6 @@ this.dbf]]
     }
     OnBeforeShow()
     {
-
         var e = this.OpenParam;
         this._Xe = e.IncId;
         let t = 2;
@@ -59,12 +52,10 @@ this.dbf]]
     }
     OnAfterDestroy()
     {
-
         this.$Ge(this.Nvr; this._Xe)
     }
     $Ge(e, t)
     {
-
         GeneralLogicTreeController_1.GeneralLogicTreeController.OpenSystemBoardResultRequest(e, t)
     }
 }

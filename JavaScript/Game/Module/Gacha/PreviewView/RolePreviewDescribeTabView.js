@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RolePreviewDescribeTabView = void 0;
@@ -13,10 +12,8 @@ RoleController_1 = require("../../RoleUi/RoleController");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class RolePreviewDescribeTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CharacterVoiceTitleText = void 0;
         this.CharacterVoiceNameText = void 0;
@@ -25,18 +22,15 @@ class RolePreviewDescribeTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UITexture], [7, UE.UIText]]
     }
     OnStart()
     {
-
         this.gCt();
         this.PlayMontageStart()
     }
     OnBeforeDestroy()
     {
-
         this.CharacterVoiceTitleText = void 0;
         this.CharacterVoiceNameText = void 0;
         this.AttributeIconTexture = void 0;
@@ -44,7 +38,6 @@ class RolePreviewDescribeTabView extends UiTabViewBase_1.UiTabViewBase
     }
     gCt()
     {
-
         var e;
         i = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance();
         i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i.GetRoleId());
@@ -58,24 +51,20 @@ class RolePreviewDescribeTabView extends UiTabViewBase_1.UiTabViewBase
     }
     SetCharacterVoiceInfo()
     {
-
         this.CharacterVoiceTitleText.SetUIActive(!1);
         this.CharacterVoiceNameText.SetUIActive(!1)
     }
     SetAttributeInfo()
     {
-
         this.AttributeIconTexture.SetUIActive(!1);
         this.AttributeText.SetUIActive(!1)
     }
     PlayMontageStart()
     {
-
         RoleController_1.RoleController.PlayRoleMontage(3)
     }
     OnBeforeShow()
     {
-
         this.PlayMontageStart()
     }
 }

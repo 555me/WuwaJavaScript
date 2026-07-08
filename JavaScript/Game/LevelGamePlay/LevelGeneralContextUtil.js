@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelGeneralContextUtil = void 0;
@@ -11,17 +10,13 @@ ModelManager_1 = require("../Manager/ModelManager");
 LevelGeneralContextDefine_1 = require("./LevelGeneralContextDefine");
 class LevelGeneralContextUtil
 {
-
     static CreateByServerContext(t)
     {
-
         if (t)
         {
-
             let e = void 0;
             switch (t.fvs)
             {
-
                 case Protocol_1.Aki.Protocol.TOs.pvs:
                     e = LevelGeneralContextUtil.UUe(t.fvs, t.pvs);
                     break;
@@ -70,6 +65,18 @@ class LevelGeneralContextUtil
                 case Protocol_1.Aki.Protocol.TOs.xvs:
                     e = LevelGeneralContextDefine_1.QuestContext.Create(t.xvs.B5n, t.fvs);
                     break;
+                case Protocol_1.Aki.Protocol.TOs.hM0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.hM0.cM0, t.fvs);
+                    break;
+                case Protocol_1.Aki.Protocol.TOs.lM0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.lM0.cM0, t.fvs);
+                    break;
+                case Protocol_1.Aki.Protocol.TOs._M0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t._M0.cM0, t.fvs);
+                    break;
+                case Protocol_1.Aki.Protocol.TOs.uM0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.uM0.cM0, t.fvs);
+                    break;
                 case Protocol_1.Aki.Protocol.TOs.bvs:
                     e = LevelGeneralContextUtil.AUe(t.fvs, t.bvs.ups);
                     break;
@@ -111,20 +118,17 @@ class LevelGeneralContextUtil
     }
     static AUe(e, t)
     {
-
         var o = MathUtils_1.MathUtils.LongToBigInt(t.w5n);
         return LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(t.hps, o, t.lps, t.b5n, e)
     }
     static UUe(e, t)
     {
-
         t = MathUtils_1.MathUtils.LongToNumber(t.w5n);
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
         return LevelGeneralContextDefine_1.EntityContext.Create(t?.Id, e)
     }
     static $Cd(e, t, o)
     {
-
         t = MathUtils_1.MathUtils.LongToNumber(t.w5n);
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
         o = o.fvs !== Protocol_1.Aki.Protocol.TOs.Svs ? LevelGeneralContextUtil.CreateByServerContext(o) : void 0;

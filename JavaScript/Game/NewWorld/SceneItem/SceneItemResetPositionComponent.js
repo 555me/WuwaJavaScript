@@ -2,7 +2,6 @@
 var SceneItemResetPositionComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var o;
     n = arguments.length;
     r = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemResetPositionComponent = void 0;
@@ -34,10 +32,8 @@ ActorUtils_1 = require("../../Utils/ActorUtils");
 TRIGGER_COMPONENT_TAG = new UE.FName("TriggerComponent");
 let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class SceneItemResetPositionComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fMn = void 0;
         this.Jll = !1;
@@ -51,32 +47,27 @@ let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class 
         this.Een = void 0;
         this.OnRemoveEntity = (t, e) =>
         {
-
             var i = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
             this.EIe.GetPbDataId() === i ? this.MMn = !0 : this.wS.includes(i) && (this.vMn.push(i), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity))
         };
         this.GUe = (t, e, i) =>
         {
-
             var s = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
             this.wS?.includes(s) && (EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity); this.vMn.includes(s)) && (e = this.vMn.indexOf(s); this.vMn.splice(e, 1))
         };
         this.rtn = (t, e) =>
         {
-
             var i;
-            this.MMn || (e = this.ftn(e))?.Valid && (!(i = e.Entity.GetComponent(217)) || i.IsReadyForOverlap && i.Active) && this.wS && (i = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(i)) && !this.vMn.includes(i) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
+            this.MMn || (e = this.ftn(e))?.Valid && (!(i = e.Entity.GetComponent(219)) || i.IsReadyForOverlap && i.Active) && this.wS && (i = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(i)) && !this.vMn.includes(i) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
         };
         this.itn = (t, e, i, s) =>
         {
-
             var o;
-            this.MMn || (e = this.ftn(e))?.Valid && (!(o = e.Entity.GetComponent(217)) || o.IsReadyForOverlap && o.Active) && this.wS && (o = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(o)) && !this.vMn.includes(o) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
+            this.MMn || (e = this.ftn(e))?.Valid && (!(o = e.Entity.GetComponent(219)) || o.IsReadyForOverlap && o.Active) && this.wS && (o = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0; this.wS.includes(o)) && !this.vMn.includes(o) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0; this.Entity.GetComponent(0).GetCreatureDataId())
         }
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemResetPositionComponent_1)[0];
         return this.wS = t.EntityIds;
         this.Lo = t;
@@ -84,7 +75,6 @@ let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class 
     }
     OnStart()
     {
-
         this.EIe = this.Entity.GetComponent(0);
         this.pMn = this.EIe.D_GetTransform();
         var t = this.Entity.GetComponent(1);
@@ -93,15 +83,12 @@ let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class 
     }
     Koh()
     {
-
         const e = this.Lo.Range;
         if ("Box" === e.Type ? this._tn(e) : "Sphere" === e.Type ? this.utn(e) : "Volume" === e.Type && this.mtn(e); this.fMn)
         {
-
             if ("Volume" === e.Type) this.fMn.OnActorEndOverlap.Add(this.rtn);
             else
             {
-
                 if (!this.Sen) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemResetPositionComponent] TriggerComponent创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()]), !1;
@@ -111,15 +98,12 @@ this.EIe.GetPbDataId()]), !1;
         }
         else
         {
-
             if ("Volume" !== e.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemResetPositionComponent] TriggerItem创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()]), !1;
             {
-
                 const i = t =>
                 {
-
                     t?.toString() === e.VolumeKey && (t = this.Een.GetKuroTriggerVolume(FNameUtil_1.FNameUtil.GetDynamicFName(e.VolumeKey)); this.Jll = !1; this.fMn = t; this.fMn.OnActorEndOverlap.Add(this.rtn); this.mSe(); this.Een.OnTriggerVolumeAddToSubsystem.Remove(i))
                 };
                 this.Een.OnTriggerVolumeAddToSubsystem.Add(i)
@@ -129,18 +113,15 @@ this.EIe.GetPbDataId()]), !1;
     }
     OnClear()
     {
-
         return this.dSe();
         this.Jll && this.fMn?.IsValid() && (this.fMn.K2_DetachFromActor(), ActorSystem_1.ActorSystem.Put("SceneItemResetPositionComponent.OnClear"; this.fMn));
         this.Jll = !1, !(this.fMn = void 0)
     }
     mSe()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe);
         for (const i of this.wS)
         {
-
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
             t && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity)
         }
@@ -149,12 +130,10 @@ this.EIe.GetPbDataId()]), !1;
     }
     dSe()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this)
     }
     _tn(t)
     {
-
         var e, i;
         this.fMn || (this.Jll = !0; this.fMn = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(); this.pMn));
         this.Sen = this.fMn?.D_AddComponentByClass(UE.BoxComponent.StaticClass(), !1; this.pMn, !1);
@@ -162,7 +141,6 @@ this.EIe.GetPbDataId()]), !1;
     }
     utn(t)
     {
-
         var e;
         this.fMn || (this.Jll = !0; this.fMn = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(); this.pMn));
         this.Sen = this.fMn?.D_AddComponentByClass(UE.SphereComponent.StaticClass(), !1; this.pMn, !1);
@@ -170,17 +148,15 @@ this.EIe.GetPbDataId()]), !1;
     }
     mtn(t)
     {
-
         this.Een = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTriggerVolumeManager.StaticClass());
         t = this.Een.GetKuroTriggerVolume(FNameUtil_1.FNameUtil.GetDynamicFName(t.VolumeKey));
         t && (this.Jll = !1; this.fMn = t)
     }
     ftn(t)
     {
-
         if (UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C.StaticClass())) return ActorUtils_1.ActorUtils.GetEntityByActor(t)
     }
 };
-SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(178)], SceneItemResetPositionComponent);
+SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(180)], SceneItemResetPositionComponent);
 exports.SceneItemResetPositionComponent = SceneItemResetPositionComponent;
 //# sourceMappingURL=SceneItemResetPositionComponent.js.map

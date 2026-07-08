@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityBubbleComponent = void 0;
@@ -10,10 +9,8 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 class ActivityBubbleComponent
 {
-
     constructor(e, t, i, r)
     {
-
         this.frg = e;
         this.grg = t;
         this.Crg = i;
@@ -23,7 +20,6 @@ class ActivityBubbleComponent
     }
     RefreshBubble(e)
     {
-
         this.Pe = e;
         var t = ModelManager_1.ModelManager.ActivityModel;
         if (e.RedPointShowState) return this.HideBubble(), !1;
@@ -40,30 +36,25 @@ class ActivityBubbleComponent
     }
     ShowBubble()
     {
-
         this.vrg = !0;
         this.frg.SetUIActive(!0)
     }
     HideBubble()
     {
-
         this.vrg = !1;
         this.frg.SetUIActive(!1)
     }
     CheckToUpdateBubbleClickState()
     {
-
         var e;
         return !(!this.vrg || 0 === this.Pe.BubbleType) && (e = ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id; this.Pe.BubbleType), ModelManager_1.ModelManager.ActivityModel.SetBubbleHasClicked(this.Pe.Id; this.Pe.BubbleType), e !== ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id; this.Pe.BubbleType))
     }
     GetIsShowBubble()
     {
-
         return this.vrg
     }
     L2e(e)
     {
-
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         return Math.max(e - t, 1)
     }

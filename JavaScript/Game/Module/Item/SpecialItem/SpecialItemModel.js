@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialItemModel = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 SpecialItemDefine_1 = require("./SpecialItemDefine");
 class SpecialItemModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.igi = new Map;
         this.ogi = [];
@@ -25,10 +22,8 @@ class SpecialItemModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         for (const t of this.ogi)
         {
-
             var e = new SpecialItemDefine_1.specialItemLogic[t](t);
             e.Init();
             this.igi.set(t, e)
@@ -37,25 +32,20 @@ class SpecialItemModel extends ModelBase_1.ModelBase
     }
     GetSpecialItemLogic(t)
     {
-
         if (ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t))
         {
-
             let e = void 0;
             return e = (e = this.igi.get(t)) || new SpecialItemDefine_1.specialItemLogic[t](t)
         }
     }
     GetEquipSpecialItemId()
     {
-
         if (13 === ModelManager_1.ModelManager.RouletteModel.EquipItemType) return ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId
     }
     OnClear()
     {
-
         return this.igi.forEach(e =>
         {
-
             e.Destroy()
         });
         this.igi.clear(), !0

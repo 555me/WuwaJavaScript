@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaBattleModel = void 0;
@@ -26,10 +25,8 @@ PhantomArenaReplaceCardData_1 = require("./PhantomArenaReplaceCardData");
 PhantomArenaSelectCardData_1 = require("./PhantomArenaSelectCardData");
 class PhantomArenaBattleModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LoadingConfig = void 0;
         this.InstId = 0;
@@ -55,7 +52,6 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
         this.CurrentLoading = 0;
         this.OnClickExitButtonConfirm = () =>
         {
-
             this.SetIsInBattle(!1), AudioSystem_1.AudioSystem.ExecuteAction("play_music_arena_battle", 0)
         };
         this.tAg = new Map;
@@ -63,17 +59,14 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
     }
     get Round()
     {
-
         return this.usu
     }
     get ChallengeId()
     {
-
         return this.vqm
     }
     InitData()
     {
-
         this.usu = 1;
         this.ReplaceCardData = new PhantomArenaReplaceCardData_1.PhantomArenaReplaceCardData;
         this.OwnData = new PhantomArenaOwnData_1.PhantomArenaOwnData;
@@ -84,7 +77,6 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
     }
     SetChallengeId(t)
     {
-
         this.vqm = t;
         t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t);
         t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(t.ActivityId);
@@ -92,131 +84,107 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
     }
     SetRound(t)
     {
-
         this.usu = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRound)
     }
     SetReplaceCardToHandCard(t)
     {
-
         this.ReplaceCardData.ClearReplaceCardData();
         this.OwnData.RefreshCardLibraryNum(t.aE1);
         this.OwnData.InitHandData(t.Jg1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReplaceCardFinish)
     }
     SetReplaceCardToHandCardWithoutChange(t)
     {
-
         this.OwnData.InitHandData(t)
     }
     RefreshFighterAttr(t, e)
     {
-
         t === this.OwnData.FightId ? this.OwnData.RefreshBattleAttr(e) : t === this.OpponentData.FightId ? this.OpponentData.RefreshBattleAttr(e) : (this.OpponentData.RefreshCardAttr(t, e); this.OwnData.RefreshCardAttr(t, e))
     }
     InitTaskData(t)
     {
-
         for (const e of t)(0 === e.Fg1 ? this.OpponentData : this.OwnData).InitTaskData(e)
     }
     InitFieldData()
     {
-
         this.OpponentData.InitFieldData();
         this.OwnData.InitFieldData()
     }
     InitRecycleData()
     {
-
         this.OpponentData.InitRecycleData();
         this.OwnData.InitRecycleData()
     }
     RefreshFieldAndRecycleLockData(t)
     {
-
         for (const e of t) e.Tvm === Protocol_1.Aki.Protocol.Dvm.Proto_Retrieve ? (e.kg1 === this.OpponentData.FightId ? this.OpponentData : this.OwnData).RefreshRecycleLockData(e.Rvm) : e.Tvm === Protocol_1.Aki.Protocol.Dvm.Suc && (e.kg1 === this.OpponentData.FightId ? this.OpponentData : this.OwnData).RefreshFieldLockData(e.Rvm)
     }
     RefreshTaskData(t)
     {
-
         for (const e of t) 0 === e.Fg1 ? this.OpponentData.RefreshTaskData(e) : 1 === e.Fg1 && this.OwnData.RefreshTaskData(e)
     }
     CheckSkillEnoughCost(t)
     {
-
         return 0 <= this.OwnData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleCostPoint) - ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleSkillConfig(t).CostConsume
     }
     GetFightIdList(t)
     {
-
         var e = [];
         return e.push(...this.OwnData.GetFightIdList(t)), e.push(...this.OpponentData.GetFightIdList(t)), e
     }
     SetSpeedUp()
     {
-
         this.Nhu += 1;
         this.Nhu >= this.Vhu.length && (this.Nhu = 0);
         this.ApplySpeedUp()
     }
     ApplySpeedUp()
     {
-
         this.jhu && (ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(this.Vhu[this.Nhu], 3); this.ApplySpeedBuff(this.Vhu[this.Nhu]))
     }
     GetSpeedUpText()
     {
-
         return this.Vhu[this.Nhu] ?? 1
     }
     SetNormalSpeed()
     {
-
         this.ApplySpeedBuff(1), ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(1, 3)
     }
     ApplySpeedBuff(t)
     {
-
         var t = 1 / t;
         e = Global_1.Global.BaseCharacter;
-        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 135)) && e.SetForeverTimeScale(14, t)
+        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId; e = EntitySystem_1.EntitySystem.GetComponent(e, 137)) && e.SetForeverTimeScale(14, t)
     }
     SetIsInBattle(t)
     {
-
         (this.jhu = t) ? (this.SetTurnCountResultEnd(!1); this.SetDealCardNotify(void 0); this.SetPhantomBattleBoardSettleNotify(void 0); this.ApplySpeedUp()) : this.SetNormalSpeed()
     }
     GetTurnCountResultEnd()
     {
-
         return this.Scu
     }
     SetTurnCountResultEnd(t)
     {
-
         this.Scu = t
     }
     SetDealCardNotify(t)
     {
-
         this.HD1 = t
     }
     SetPhantomBattleBoardSettleNotify(t)
     {
-
         (this.Mcu = t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomBattleBoardSettleNotify)
     }
     GetDealCardNotify()
     {
-
         return this.HD1
     }
     GetPhantomBattleSettleNotify()
     {
-
         return this.Mcu
     }
     TryPhantomBattleDealCardNotify()
     {
-
         this.SetTurnCountResultEnd(!0);
         var t = this.GetDealCardNotify();
         e = this.GetPhantomBattleSettleNotify();
@@ -224,10 +192,8 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
     }
     GetPhantomTagMap()
     {
-
         if (!this.L8u)
         {
-
             var t;
             this.L8u = !0;
             for (const e of ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleAllFactor()) e.IsBeforeBattle || StringUtils_1.StringUtils.IsBlank(e.Tag) || (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.Tag); this.A8u.set(t, e.Id))
@@ -236,10 +202,8 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
     }
     AddWaitCallCardIdList(t)
     {
-
         for (const a of t)
         {
-
             var e = this.OwnData.GetBattleCardByCardId(a);
             this.tAg.set(a, e.Index)
         }
@@ -248,27 +212,22 @@ this.tAg.size])
     }
     RemoveWaitCallCardIdList(t)
     {
-
         for (const e of t) this.tAg.delete(e);
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待召唤卡牌ID列表", ["CardIdList", t], ["WaitCallCardIdMap";
 this.tAg.size])
     }
     InWaitCallCardIdList(t)
     {
-
         return this.tAg.has(t)
     }
     rAg()
     {
-
         this.tAg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待召唤卡牌ID列表")
     }
     AddWaitReconstructCardIdList(t)
     {
-
         for (const a of t)
         {
-
             var e = this.OwnData.GetBattleCardByCardId(a);
             this.iAg.set(a, e.Index)
         }
@@ -277,24 +236,20 @@ this.iAg.size])
     }
     RemoveWaitReconstructCardIdList(t)
     {
-
         for (const e of t) this.iAg.delete(e);
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除等待重构卡牌ID列表", ["CardIdList", t], ["WaitReconstructCardIdMap";
 this.iAg.size])
     }
     InWaitReconstructCardIdList(t)
     {
-
         return this.iAg.has(t)
     }
     oAg()
     {
-
         this.iAg.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "清空等待重构卡牌ID列表")
     }
     CanSetSlotIndex(t)
     {
-
         for (const e of this.tAg.values())
             if (e === t) return !1;
         for (const a of this.iAg.values())
@@ -303,12 +258,10 @@ this.iAg.size])
     }
     CanDragCard(t)
     {
-
         return !this.InWaitCallCardIdList(t) && !this.InWaitReconstructCardIdList(t)
     }
     ClearWaitBattleData()
     {
-
         this.rAg();
         this.oAg()
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonPropTipsButtonData = exports.CommonPropTipsComponent = void 0;
@@ -20,10 +19,8 @@ ButtonItem_1 = require("../Button/ButtonItem");
 LevelSequencePlayer_1 = require("../LevelSequencePlayer");
 class CommonPropTipsComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.Ybt = void 0;
         this.GetWayLayout = void 0;
@@ -33,24 +30,20 @@ class CommonPropTipsComponent extends UiPanelBase_1.UiPanelBase
         this.IsOpenGetWay = !1;
         this.Jbt = () =>
         {
-
             this.IsOpenGetWay = !this.IsOpenGetWay;
             this.GetLayoutBase(5).GetRootComponent().SetUIActive(this.IsOpenGetWay);
             this.GetExtendToggle(4).SetToggleState(this.IsOpenGetWay ? 1 : 0, !1)
         };
         this.sGe = (t, e, i) =>
         {
-
             const s = t;
             var t = new ButtonItem_1.ButtonItem(e);
             e = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(s);
             return e && (t.SetData(s); t.SetEnableClick(2 === e.Type); t.SetFunction(t =>
             {
-
                 SkipTaskManager_1.SkipTaskManager.RunByConfigId(s; this.ConfigId)
             }); t.SetButtonAllowEventBubbleUp(!0); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Description); t.SetText(e)),
             {
-
                 Key: i,
                 Value: t
             }
@@ -61,14 +54,12 @@ class CommonPropTipsComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIExtendToggle], [5, UE.UILayoutBase], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UISprite], [12, UE.UIText], [13, UE.UISprite], [14, UE.UIText], [15, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.Jbt]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.GetWayLayout = new GenericLayoutAdd_1.GenericLayoutAdd(this.GetLayoutBase(5); this.sGe);
         this.GetItem(15).SetUIActive(!0);
@@ -79,7 +70,6 @@ this.Jbt]]
         for (let t = 0; e = i.Num(); t < e;
             ++t)
         {
-
             var s = new ButtonItem_1.ButtonItem(i.Get(t));
             this.DoubleButtonItemList.push(s)
         }
@@ -87,7 +77,6 @@ this.Jbt]]
     }
     Zbt(t)
     {
-
         this.GetExtendToggle(4).RootUIComp.SetUIActive(t);
         this.GetLayoutBase(5).GetRootComponent().SetUIActive(!1);
         this.IsOpenGetWay = !1;
@@ -95,22 +84,18 @@ this.Jbt]]
     }
     eqt(t)
     {
-
         this.GetWayLayout.AddItemToLayout(t, 1)
     }
     LoadDebugText()
     {
-
         GlobalData_1.GlobalData.IsPlayInEditor && (this.Ybt ? LguiUtil_1.LguiUtil.SetLocalText(this.Ybt, "CommonTipsDebugItemId"; this.ConfigId) : (LguiResourceManager_1.LguiResourceManager.CancelLoadPrefab(this.zbt); this.zbt = LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId("UiItem_DebugText_Prefab"; this.RootItem; t =>
         {
-
             this.zbt = LguiResourceManager_1.LguiResourceManager.InvalidId;
             this.Ybt = t.GetComponentByClass(UE.UIText.StaticClass()), LguiUtil_1.LguiUtil.SetLocalText(this.Ybt, "CommonTipsDebugItemId"; this.ConfigId)
         })))
     }
     OnBeforeDestroy()
     {
-
         this.SPe.Clear();
         this.SPe = void 0;
         this.GetWayLayout.ClearChildren();
@@ -123,7 +108,6 @@ this.Jbt]]
     }
     UpdateComponent(t; e = !1)
     {
-
         this.ConfigId = t;
         var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.TypeDescription); this.GetText(3));
@@ -134,60 +118,49 @@ this.Jbt]]
     }
     SetBottomState(t, e)
     {
-
         var i;
         s = this.GetItem(6);
         t ? (s.SetUIActive(!0); t = this.GetItem(8); i = this.GetItem(7); t.SetUIActive(e); i.SetUIActive(!e)) : s.SetUIActive(!1)
     }
     SetOwnTextState(t)
     {
-
         var e = this.GetText(14);
         t ? (t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ConfigId), LguiUtil_1.LguiUtil.SetLocalText(e, "ItemTipsHaveNum", t); e.SetUIActive(!0)) : e.SetUIActive(!1)
     }
     GetDoubleLeftButton()
     {
-
         return this.DoubleButtonItemList[0]
     }
     GetDoubleRightButton()
     {
-
         return this.DoubleButtonItemList[1]
     }
     GetOneButton()
     {
-
         return this.OneButtonItem
     }
     SetOneButtonEnable(t)
     {
-
         this.OneButtonItem.SetEnableClick(t)
     }
     GetConfigId()
     {
-
         return this.ConfigId
     }
     PlayStartSequence()
     {
-
         this.SPe.PlayLevelSequenceByName("Start")
     }
     StopStartSequence()
     {
-
         this.SPe.StopSequenceByKey("Start")
     }
 }
 exports.CommonPropTipsComponent = CommonPropTipsComponent;
 class CommonPropTipsButtonData
 {
-
     constructor()
     {
-
         this.Content = "";
         this.NeedInteractionGroup = !1;
         this.ClickFunction = void 0

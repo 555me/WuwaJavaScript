@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var n;
     s = arguments.length;
     r = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiModelDataComponent = void 0;
@@ -23,10 +21,8 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiModelDataComponent = class UiModelDataComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ModelConfigId = 0;
         this.ModelActorType = void 0;
@@ -40,36 +36,29 @@ let UiModelDataComponent = class UiModelDataComponent extends UiModelComponentBa
     }
     GetModelLoadState()
     {
-
         return this.Xwr
     }
     SetModelLoadState(e)
     {
-
         1 === (this.Xwr = e) ? EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart) : 2 === e && EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete)
     }
     GetVisible()
     {
-
         return this.yne
     }
     GetLoadingVisible()
     {
-
         return this.tSa
     }
     ClearLoadingVisible()
     {
-
         this.tSa = void 0
     }
     SetVisible(e)
     {
-
         if (1 === this.Xwr) this.tSa = e;
         else
         {
-
             if (this.yne === e) return !1;
             this.yne = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 58, "设置Ui模型显隐", ["ModelUseWay";
 this.Owner.UseWay], ["Visible", e]);
@@ -79,23 +68,19 @@ this.Owner.UseWay], ["Visible", e]);
     }
     GetDitherEffectValue()
     {
-
         return this.$wr
     }
     SetDitherEffect(e)
     {
-
         this.$wr = e;
         this.Owner.OnSetDitherEffect(e)
     }
     GetLoadingIconFollowState()
     {
-
         return this.kjs
     }
     SetLoadingIconFollowState(e)
     {
-
         this.kjs = e
     }
 };

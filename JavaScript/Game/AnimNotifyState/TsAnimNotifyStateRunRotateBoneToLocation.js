@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 Error.stackTraceLimit = 500;
@@ -9,10 +8,8 @@ const UE = require("ue");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TurnLimit = void 0;
         this.LookUpLimit = void 0;
@@ -25,12 +22,10 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(i, t, e)
     {
-
         i = i.GetOwner();
         if (i instanceof TsBaseCharacter_1.default)
         {
-
-            i = i.CharacterActorComponent.Entity?.GetComponent(190);
+            i = i.CharacterActorComponent.Entity?.GetComponent(192);
             if (!(i && i.MainAnimInstance && i.MainAnimInstance instanceof UE.KuroAnimInstance)) return !1;
             let t = 1;
             e = (this.TurnSpeed && (t = this.TurnSpeed.GetFloatValue(0)), 1);
@@ -40,13 +35,11 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, e)
     {
-
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-
             if (!t.CharacterActorComponent) return !1;
-            t = t.CharacterActorComponent.Entity?.GetComponent(190);
+            t = t.CharacterActorComponent.Entity?.GetComponent(192);
             if (!(t && t.MainAnimInstance && t.MainAnimInstance instanceof UE.KuroAnimInstance)) return !1;
             t.MainAnimInstance.SetBoneRotateToLocationInfoRunEnd()
         }
@@ -54,12 +47,10 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState
     }
     K2_NotifyTick(i, t, e)
     {
-
         i = i.GetOwner();
         if (i instanceof TsBaseCharacter_1.default)
         {
-
-            i = i.CharacterActorComponent.Entity?.GetComponent(190);
+            i = i.CharacterActorComponent.Entity?.GetComponent(192);
             if (!(i && i.MainAnimInstance && i.MainAnimInstance instanceof UE.KuroAnimInstance)) return !1;
             var s = this.GetCurrentTriggerOffsetInThisNotifyTick();
             let t = 1;
@@ -70,7 +61,6 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState
     }
     GetNotifyName()
     {
-
         return "控制一根骨骼朝向目标"
     }
 }

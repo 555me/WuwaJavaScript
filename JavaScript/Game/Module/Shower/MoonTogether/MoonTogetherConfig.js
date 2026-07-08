@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoonTogetherConfig = void 0;
@@ -11,20 +10,16 @@ VehicleRidingRolesById_1 = require("../../../../Core/Define/ConfigQuery/VehicleR
 ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 class MoonTogetherConfig extends ConfigBase_1.ConfigBase
 {
-
     GetRoleAreaList()
     {
-
         return MotorRoleCategoryAll_1.configMotorRoleCategoryAll.GetConfigList()
     }
     GetRoleAreaById(e)
     {
-
         return MotorRoleCategoryById_1.configMotorRoleCategoryById.GetConfig(e)
     }
     GetVehicleRidingRolesById(e)
     {
-
         return VehicleRidingRolesById_1.configVehicleRidingRolesById.GetConfig(e)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonExchangeView = void 0;
@@ -16,45 +15,37 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 ItemExchangeDefine_1 = require("../ItemExchangeDefine");
 class CommonExchangeView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.WGe = void 0;
         this.fqt = void 0;
         this.FXs = void 0;
         this.KGe = e =>
         {
-
             var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ExChangeCount");
             return new LguiUtil_1.TableTextArgNew(t, e)
         };
         this.QGe = e =>
         {
-
             this.bl(e)
         };
         this.Pgi = () =>
         {
-
             this.CloseMe()
         };
         this.SetMaxValue = () =>
         {
-
             this.WGe.SelectMax()
         };
         this.m8t = () =>
         {
-
             var e;
             t = this.xgi();
             t?.ConfirmCallBack && (e = this.WGe.GetSelectNumber(), t?.ConfirmCallBack(t.GetDestItemId(), e)), t.ConfirmNoClose || this.CloseMe()
         };
         this.wgi = () =>
         {
-
             var e = this.xgi()?.CancelCallBack;
             e && e();
             this.CloseMe()
@@ -62,17 +53,14 @@ class CommonExchangeView extends UiTickViewBase_1.UiTickViewBase
     }
     xgi()
     {
-
         return this.OpenParam.ExchangeData
     }
     Bgi()
     {
-
         return this.xgi().GetDestItemId()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [6, UE.UIText], [5, UE.UITexture], [7, UE.UIButtonComponent], [8, UE.UIButtonComponent], [9, UE.UIInteractionGroup], [10, UE.UIInteractionGroup], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIItem]];
         this.BtnBindInfo = [[7;
 this.wgi], [8;
@@ -80,13 +68,11 @@ this.m8t]]
     }
     async OnBeforeStartAsync()
     {
-
         this.FXs = this.OpenParam;
         this.xgi().ShowPayGold && (this.fqt = new CommonCurrencyItem_1.CommonCurrencyItem, await this.fqt.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem"))
     }
     OnStart()
     {
-
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.wgi);
         var e = this.xgi();
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), ItemExchangeDefine_1.EXCHANGE_TITLE; e.GetDestName());
@@ -98,19 +84,16 @@ this.m8t]]
     }
     OnBeforeShow()
     {
-
         var e;
         this.xgi().ShowPayGold && (this.fqt?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()); e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerMoney(ItemDefines_1.EItemId.PayGold); this.fqt.RefreshTemp(ItemDefines_1.EItemId.PayGold, e.toString()); this.fqt.RefreshAddButtonActive(); this.fqt.SetBeforeButtonFunction(this.Pgi); this.fqt.SetToPayShopFunction());
         this.ChildPopView?.PopItem.SetCurrencyItemList(this.FXs.ShowCurrencyList)
     }
     rNe()
     {
-
         this.WGe = new NumberSelectComponent_1.NumberSelectComponent(this.GetItem(13));
         this.WGe.SetLimitMaxValueForce(ItemExchangeDefine_1.EXCHANGE_MAX_COUNT);
         var e = this.FXs.MaxExchangeTime;
         t = {
-
             MaxNumber: e,
             GetExchangeTableText: this.KGe,
             ValueChangeFunction: this.QGe
@@ -122,13 +105,11 @@ this.m8t]]
     }
     bgi()
     {
-
         var e = this.FXs.MaxExchangeTime;
         this.GetInteractionGroup(10).SetInteractable(0 < e)
     }
     bl(e)
     {
-
         var t = this.xgi();
         i = this.Bgi();
         s = this.FXs.GetConsumeCount(i, e);
@@ -141,7 +122,6 @@ this.m8t]]
     }
     OnBeforeDestroy()
     {
-
         this.fqt?.Destroy()
     }
 }

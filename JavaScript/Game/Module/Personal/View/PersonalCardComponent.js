@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalCardComponent = void 0;
@@ -16,10 +15,8 @@ PersonalController_1 = require("../Controller/PersonalController");
 PersonalCardItem_1 = require("./PersonalCardItem");
 class PersonalCardComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t, r)
     {
-
         super();
         this.xqe = void 0;
         this.L0 = !1;
@@ -27,39 +24,32 @@ class PersonalCardComponent extends UiPanelBase_1.UiPanelBase
         this.P7e = void 0;
         this.uHt = () =>
         {
-
             var e;
             this.L0 || (this.uGe(this.bha); e = this.fwd(); this.xqe.RefreshByData(e); this.xqe.SelectGridProxy(0); this.xqe.ScrollToGridIndex(0), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.xqe.GetGridByDisplayIndex(0), !0))
         };
         this.OnClickConfirm = () =>
         {
-
             PersonalController_1.PersonalController.SendChangeCardRequest(this.bha.CardId)
         };
         this.qha = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.bha.CardId)
         };
         this.Y5i = () =>
         {
-
             var e = new PersonalCardItem_1.PersonalCardItem;
             return e.SetToggleCallBack(this.J5i), e
         };
         this.J5i = (e, t) =>
         {
-
             this.bha = t;
             var r = this.p5i.CardDataList;
             i = r.length;
             for (let e = 0; e < i; e++)
             {
-
                 var s = r[e];
                 if (s.CardId === t.CardId && s.IsUnLock && !s.IsRead)
                 {
-
                     PersonalController_1.PersonalController.SendReadCardRequest(t.CardId);
                     break
                 }
@@ -73,20 +63,17 @@ class PersonalCardComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIButtonComponent]];
         this.L0 || (this.BtnBindInfo = [[7;
 this.qha]])
     }
     OnStart()
     {
-
         this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.Y5i);
         this.AddEventListener()
     }
     async OnBeforeShowAsyncImplement()
     {
-
         var e = this.fwd();
         await this.xqe.RefreshByDataAsync(e), 0 < e.length && (this.bha = e[0]; this.xqe.SelectGridProxy(0); this.xqe.ScrollToGridIndex(0); this.RefreshCardInfo(this.bha); this.uGe(this.bha));
         this.GetItem(6).SetUIActive(0 < e.length)
@@ -95,12 +82,10 @@ this.qha]])
     {}
     fwd()
     {
-
         var t = [...this.p5i.GetCardList(!0)];
         r = t.findIndex(e => e.CardId === this.p5i.CurCardId);
         if (!(r <= 0 || t.length <= r))
         {
-
             var e = t[r];
             for (let e = r; 0 < e; e--) t[e] = t[e - 1];
             t[0] = e
@@ -109,22 +94,18 @@ this.qha]])
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCardChange; this.uHt)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCardChange; this.uHt)
     }
     SetRefreshConfirmBtn(e)
     {
-
         this.P7e = e
     }
     RefreshCardInfo(e)
     {
-
         e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e.CardId);
         this.SetTextureByPath(e.CardPath; this.GetTexture(2));
         this.GetText(3).ShowTextNew(e.Title);
@@ -133,7 +114,6 @@ this.qha]])
     }
     uGe(e)
     {
-
         var t = this.p5i.CurCardId;
         r = e.IsUnLock;
         r = t !== e.CardId && r;
@@ -141,7 +121,6 @@ this.qha]])
     }
     OnBeforeDestroy()
     {
-
         this.RemoveEventListener()
     }
 }

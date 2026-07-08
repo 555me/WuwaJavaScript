@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemManipulableBoomerangCastState = void 0;
@@ -13,10 +12,8 @@ IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent");
 SceneItemManipulableCastState_1 = require("./SceneItemManipulableCastState");
 class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastState_1.SceneItemManipulableCastState
 {
-
     constructor(t, i, s)
     {
-
         super(t, i, s);
         this.Anr = -0;
         this.XWe = void 0;
@@ -35,11 +32,9 @@ class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastSta
         this.Anr = this.wnr.Velocity;
         this.Pnr = this.wnr.AngularVelocity, StringUtils_1.StringUtils.IsEmpty(this.wnr.AngularVelocityCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(this.wnr.AngularVelocityCurve, UE.CurveFloat; t =>
         {
-
             this.sKo = t
         }), StringUtils_1.StringUtils.IsEmpty(this.wnr.VelocityCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(this.wnr.VelocityCurve, UE.CurveFloat; t =>
         {
-
             this.$We = t
         });
         this.XWe = Vector_1.Vector.Create();
@@ -48,7 +43,6 @@ class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastSta
     }
     OnEnter()
     {
-
         super.OnEnter();
         this.Bnr = 0;
         this.Gnr.DeepCopy(this.Nnr);
@@ -57,19 +51,16 @@ class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastSta
     }
     SetVelocityDirection(t)
     {
-
         this.XWe.DeepCopy(t)
     }
     OnTick(t)
     {
-
         for (this.Onr += t; this.Onr > this.qnr;) this.UpdateLocation(this.qnr);
         this.Onr -= this.qnr;
         return this.UpdateRotationAccordingToVelocity(), !0
     }
     UpdateLocation(t)
     {
-
         this.Bnr += t;
         t = this.knr(this.Gnr; this.XWe; this.xnr, t);
         this.SceneItem.ActorComp.SetActorLocation(t.ToUeVector(), "[ManipulableCastState.UpdateSlalomLocation]");
@@ -77,7 +68,6 @@ class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastSta
     }
     knr(t, i, s, e)
     {
-
         let h = this.Pnr * e;
         this.sKo?.IsValid() && (h *= this.sKo.GetFloatValue(this.Bnr)), h *= this.wnr.Direction === IComponent_1.EDirection.Right ? 1 : -1;
         h = Math.floor(100 * h) / 100, i.RotateAngleAxis(h, s, i);
@@ -88,7 +78,6 @@ class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastSta
     }
     GetCastPath(i, t)
     {
-
         var s = [];
         this.XWe.DeepCopy(i);
         this.Nnr = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocationProxy);
@@ -97,7 +86,6 @@ class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastSta
         r = (h.CrossProduct(this.XWe, h), h.Normalize(); this.xnr.DeepCopy(h); this.XWe.CrossProduct(this.xnr; this.xnr); this.xnr.Normalize(); this.Bnr = 0, s.push(e), t ?? this.bnr);
         for (let t = 0; t < r; t += this.qnr)
         {
-
             this.Bnr += this.qnr;
             var o = this.knr(e, i; this.xnr; this.qnr);
             e = o, s.push(o)
@@ -106,7 +94,6 @@ class SceneItemManipulableBoomerangCastState extends SceneItemManipulableCastSta
     }
     IsNoLockCasting()
     {
-
         return !0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityCorniceMeetingRewardItem = void 0;
@@ -13,10 +12,8 @@ GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"
 ActivityCorniceMeetingController_1 = require("./ActivityCorniceMeetingController");
 class ActivityCorniceMeetingRewardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -26,12 +23,10 @@ class ActivityCorniceMeetingRewardItem extends UiPanelBase_1.UiPanelBase
         this.Stm = void 0;
         this.JGe = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.s3e = () =>
         {
-
             this.Stm?.()
         }
     }
@@ -39,14 +34,12 @@ class ActivityCorniceMeetingRewardItem extends UiPanelBase_1.UiPanelBase
     {}
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIButtonComponent], [5, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.s3e]]
     }
     OnStart()
     {
-
         var e = this.GetScrollViewWithScrollbar(1);
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(e, () => this.JGe())
     }
@@ -56,7 +49,6 @@ this.s3e]]
     {}
     Refresh(e, i, t)
     {
-
         this.HFe = e.RewardId;
         this.Stm = e.OnClickFinishBtnCb;
         this.mGe();
@@ -67,19 +59,16 @@ this.s3e]]
     {}
     mGe()
     {
-
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), ActivityCorniceMeetingController_1.ActivityCorniceMeetingController.GetCurrentActivityData().TaskTitleTextId; this.HFe.toString())
     }
     jqe()
     {
-
         var e = ActivityCorniceMeetingController_1.ActivityCorniceMeetingController.GetCurrentActivityData();
         e = e.GetScoreIndexPreviewItem(e.CurrentSelectLevelPlayId; this.HFe);
         this.bOe.RefreshByData(e)
     }
     n3e()
     {
-
         var e = ActivityCorniceMeetingController_1.ActivityCorniceMeetingController.GetCurrentActivityData();
         e = e.GetRewardState(e.CurrentSelectLevelPlayId; this.GridIndex);
         this.GetText(2).SetUIActive(!1);

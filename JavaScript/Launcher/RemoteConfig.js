@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RemoteInfo = exports.RemoteVersionConfig = exports.ResVersion = exports.RemoteConfig = exports.VersionItem = void 0;
 class VersionItem
 {
-
     constructor(t)
     {
-
         this.Name = "";
         this.Version = "";
         this.IndexSha1 = void 0;
@@ -18,7 +15,6 @@ class VersionItem
         this.Version = t.Version;
         this.IndexSha1 = new Map, Object.entries(t.IndexSha1).forEach(t =>
         {
-
             var s = t[0];
             t = t[1];
             this.IndexSha1.set(s, t)
@@ -28,10 +24,8 @@ class VersionItem
 exports.VersionItem = VersionItem;
 class RemoteConfig
 {
-
     constructor(t)
     {
-
         this.PackageVersion = "";
         this.LauncherVersion = "";
         this.ResourceVersion = "";
@@ -47,14 +41,12 @@ class RemoteConfig
         this.ChangeList = t.ChangeList;
         this.LauncherIndexSha1 = new Map, Object.entries(t.LauncherIndexSha1).forEach(t =>
         {
-
             var s = t[0];
             t = t[1];
             this.LauncherIndexSha1.set(s, t)
         });
         this.ResourceIndexSha1 = new Map, Object.entries(t.ResourceIndexSha1).forEach(t =>
         {
-
             var s = t[0];
             t = t[1];
             this.ResourceIndexSha1.set(s, t)
@@ -66,10 +58,8 @@ class RemoteConfig
 exports.RemoteConfig = RemoteConfig;
 class ResVersion
 {
-
     constructor()
     {
-
         this.Name = "";
         this.Version = "";
         this.IndexSha1 = ""
@@ -78,10 +68,8 @@ class ResVersion
 exports.ResVersion = ResVersion;
 class RemoteVersionConfig
 {
-
     constructor(t)
     {
-
         this.PackageVersion = "";
         this.ChangeList = "";
         this.UpdateTime = 0;
@@ -91,7 +79,6 @@ class RemoteVersionConfig
         this.ChangeList = t.ChangeList;
         this.ResVersions = new Map, t.ResVersions && Object.entries(t.ResVersions).forEach(t =>
         {
-
             var s = t[0];
             this.ResVersions.set(s, new VersionItem(t[1]))
         })
@@ -100,15 +87,12 @@ class RemoteVersionConfig
 exports.RemoteVersionConfig = RemoteVersionConfig;
 class RemoteInfo
 {
-
     static get NewConfig()
     {
-
         return RemoteInfo.Xgc
     }
     static set NewConfig(t)
     {
-
         RemoteInfo.Xgc = t
     }
 }(exports.RemoteInfo = RemoteInfo).Xgc = void 0;

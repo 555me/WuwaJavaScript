@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaBattleDialog = void 0;
@@ -10,7 +9,6 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 CommonFlowTextLogic_1 = require("../../../Common/CommonFlowTextLogic");
 typeMap = {
-
     DungeonBegin: 1,
     PlayerBattleWin: 2,
     PlayerWin: 3,
@@ -19,10 +17,8 @@ typeMap = {
 };
 class PhantomArenaBattleDialog
 {
-
     constructor()
     {
-
         this.OpponentDialogItem = void 0;
         this.OwnDialogItem = void 0;
         this.Logic = new CommonFlowTextLogic_1.CommonFlowTextLogic;
@@ -35,19 +31,16 @@ this.OwnSpeakId], ["对方说话人ID";
 this.OpponentSpeakId]));
         this.TZ1 = t =>
         {
-
             t.WhoId === this.OwnSpeakId ? this.OwnDialogItem?.SetDialogActive(!0) : t.WhoId === this.OpponentSpeakId && this.OpponentDialogItem?.SetDialogActive(!0)
         };
         this.bZ1 = t =>
         {
-
             t.WhoId === this.OwnSpeakId ? this.OwnDialogItem?.SetDialogActive(!1) : t.WhoId === this.OpponentSpeakId && this.OpponentDialogItem?.SetDialogActive(!1);
             this.TalkIndex++;
             this.TalkIndex >= this.TalkData.length || this.Logic.PlayFlowText(this.TalkData[this.TalkIndex]; this.TalkIndex)
         };
         this.DBi = () =>
         {
-
             this.OwnDialogItem?.SetActive(!1);
             this.OpponentDialogItem?.SetActive(!1)
         };
@@ -56,9 +49,7 @@ this.OpponentSpeakId]));
     }
     InitLogic()
     {
-
         var t = {
-
             GetTextComp: this.IZ1,
             TextAnimStartDelegate: this.TZ1,
             TextAnimFinishDelegate: this.bZ1,
@@ -68,35 +59,29 @@ this.OpponentSpeakId]));
     }
     InitSpeakerId()
     {
-
         this.OwnSpeakId = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomArenaOwnSpeakerId();
         this.OpponentSpeakId = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomArenaOpponentSpeakerId()
     }
     SetOpponentDialogItem(t)
     {
-
         this.OpponentDialogItem = t
     }
     SetOwnDialogItem(t)
     {
-
         this.OwnDialogItem = t
     }
     NotifyDialogType(t)
     {
-
         this.TalkData = [];
         this.TalkIndex = 0;
         var i = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId;
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(i).DialogMap.get(typeMap[t]);
         if (e)
         {
-
             var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleDialog(e);
             o = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e.PlotName, e.FlowId, e.StateId);
             if (o)
             {
-
                 for (const s of o)
                     if ("ShowTalk" === s.Name)
                         for (const a of s.Params.TalkItems) this.TalkData.push(a);
@@ -108,7 +93,6 @@ this.OpponentSpeakId]));
     }
     Clear()
     {
-
         this.Logic.Clear()
     }
 }

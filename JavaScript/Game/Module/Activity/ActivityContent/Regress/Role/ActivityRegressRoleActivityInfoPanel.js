@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressRoleActivityInfoPanel = void 0;
@@ -14,28 +13,23 @@ ActivityFunctionalTypeA_1 = require("../../UniversalComponents/Functional/Activi
 ActivityRegressHelper_1 = require("../Misc/ActivityRegressHelper");
 class ActivityRegressRoleActivityInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.Bda = void 0;
         this.ema = () =>
         {
-
             var e = this.Lo.GachaId;
             ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e) || ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RecallActivity_Tips_01"), ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024(2), ControllerHolder_1.ControllerHolder.GachaController.OpenGachaView(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.GetItem(0).SetUIActive(!1);
         this.GetItem(1).SetUIActive(!1);
         this.GetItem(2).SetUIActive(!1);
@@ -44,13 +38,11 @@ class ActivityRegressRoleActivityInfoPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-
         this.Bda.FunctionButton.SetFunction(this.ema);
         this.Bda.FunctionButton.SetLocalTextNew("RecallActivity_Go")
     }
     RefreshData(e)
     {
-
         this.Lo = e
     }
 }

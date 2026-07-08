@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityVersionPreheatSubView = void 0;
@@ -23,10 +22,8 @@ VersionPreheatDefine_1 = require("../VersionPreheatDefine");
 preheatItemIndexList = [0, 1, 2, 3, 4, 5];
 class ActivityVersionPreheatSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wno = [];
         this.B_l = void 0;
@@ -34,16 +31,13 @@ class ActivityVersionPreheatSubView extends ActivitySubViewBase_1.ActivitySubVie
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         for (const s of preheatItemIndexList)
         {
-
             var t = new VersionPreheatQuestItem;
             i = this.GetItem(s);
             e.push(t.CreateThenShowByActorAsync(i.GetOwner()));
@@ -54,31 +48,26 @@ class ActivityVersionPreheatSubView extends ActivitySubViewBase_1.ActivitySubVie
     }
     OnBeforeDestroy()
     {
-
         this.wno.length = 0
     }
     OnStart()
     {}
     OnRefreshView()
     {
-
         this.q_l();
         this.G_l();
         this.e4i()
     }
     OnTimer(e)
     {
-
         var [t, i] = this.GetTimeVisibleAndRemainTime();
         this.b_l.RefreshSubTitleExternal(t, i)
     }
     q_l()
     {
-
         var e = ModelManager_1.ModelManager.VersionPreheatModel.BuildQuestDataList();
         if (this.wno.length !== e.length)
         {
-
             Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 64, "任务数据个数与任务ui个数不匹配，隐藏全部任务面板", ["item count";
 this.wno.length], ["data count", e.length]);
             for (const s of this.wno) s.SetUiActive(!1)
@@ -88,13 +77,11 @@ this.wno.length], ["data count", e.length]);
     }
     G_l()
     {
-
         var e = ModelManager_1.ModelManager.VersionPreheatModel.BuildActivityInfoData();
         this.b_l.RefreshExternal(e)
     }
     e4i()
     {
-
         var e = ModelManager_1.ModelManager.VersionPreheatModel;
         t = e.IsBonusAvailable;
         this.B_l.SetUiActive(t), t && (t = e.BuildBonusQuestData(); this.B_l.RefreshExternalAsync(t))
@@ -103,86 +90,71 @@ this.wno.length], ["data count", e.length]);
 exports.ActivityVersionPreheatSubView = ActivityVersionPreheatSubView;
 class VersionPreheatQuestItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this._9a = void 0;
         this.ujr = void 0;
         this.p9a = () =>
         {
-
             this.k_l()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.p9a]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.ujr = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem().GetParentAsUIItem()), Promise.resolve()
     }
     async RefreshExternalAsync(e)
     {
-
         var t;
         0 === (this._9a = e).State ? (this.GetItem(1)?.SetUIActive(!0); this.GetItem(2)?.SetUIActive(!1); this.GetItem(6)?.SetUIActive(!1)) : 0 === (t = ModelManager_1.ModelManager.VersionPreheatModel).GetQuestStateById(e.Id) || t.IsQuestPlayedById(e.Id) || t.IsQuestClickedById(e.Id) ? (this.GetItem(1)?.SetUIActive(!1); this.jCl(e)) : (this.GetItem(1)?.SetUIActive(!0); this.GetItem(2)?.SetUIActive(!1); this.GetItem(6)?.SetUIActive(!1), await TimerSystem_1.GameplayTimerSystem.Wait(VersionPreheatDefine_1.UNLOCK_PLAY_DELAY); this.jCl(e), await this.ujr.LitePlayAsync("Unlock"); t.SetQuestPlayedById(e.Id))
     }
     jCl(e)
     {
-
         this.GetItem(6)?.SetUIActive(!ModelManager_1.ModelManager.VersionPreheatModel.IsQuestClickedById(e.Id));
         this.GetItem(2)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.NumberTextId, e.NumberTextArg), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.TitleTextId);
         this.GetItem(5)?.SetUIActive(3 === e.State)
     }
     async k_l()
     {
-
         var e, t;
         0 !== this._9a.State ? (t = this._9a.Id, (e = ModelManager_1.ModelManager.VersionPreheatModel).SetQuestClickedById(t), 2 <= this._9a.State && await ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.RequestPreheatSignSurveyInfoRequest(t), await ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.OpenTargetViewAsyncById(t, !1); e.CurrentUsingVersionPreheatId = t, ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.SendDetailClickLogData(t)) : (e = TimeUtil_1.TimeUtil.GetServerTimeStamp(); this._9a.UnlockTimestamp > e ? (t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(TimeUtil_1.TimeUtil.SetTimeSecond(this._9a.UnlockTimestamp - e)), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Preheating_NoJoinTips02", t.CountDownText)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Preheating_NoJoinTips01"))
     }
 }
 class VersionPreheatBonusItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ujr = void 0;
         this.p9a = () =>
         {
-
             ModelManager_1.ModelManager.VersionPreheatModel.SetBonusClicked(), ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.OpenTargetViewAsyncById(void 0, !1), ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.SendDetailClickLogData(void 0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.p9a]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.ujr = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem().GetParentAsUIItem()), Promise.resolve()
     }
     async RefreshExternalAsync(e)
     {
-
         var t = ModelManager_1.ModelManager.VersionPreheatModel;
         t.IsBonusPlayed() || t.IsBonusClicked() ? (this.WCl(); this.GetItem(1)?.SetUIActive(!1)) : (this.GetRootItem().SetUIActive(!1), await TimerSystem_1.GameplayTimerSystem.Wait(VersionPreheatDefine_1.UNLOCK_PLAY_DELAY); this.WCl(), await this.ujr.LitePlayAsync("Unlock"); t.SetBonusPlayed())
     }
     WCl()
     {
-
         this.GetRootItem().SetUIActive(!0);
         this.GetItem(2)?.SetUIActive(!0);
         this.GetText(3)?.SetUIActive(!1);
@@ -193,10 +165,8 @@ this.p9a]]
 }
 class VersionPreheatActivityItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.O_l = void 0;
         this.N_l = void 0;
@@ -205,12 +175,10 @@ class VersionPreheatActivityItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.O_l = new ActivityTitleTypeA_1.ActivityTitleTypeA;
         this.N_l = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA;
         this.uFo = new ActivityRewardList_1.ActivityRewardList;
@@ -221,24 +189,20 @@ this.F_l.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())])
     }
     OnStart()
     {
-
         this.uFo.SetUiActive(!1);
         this.F_l.SetUiActive(!1)
     }
     RefreshExternal(e)
     {
-
         this.mGe(e.TitleData);
         this.ufo(e.DescriptionData)
     }
     RefreshSubTitleExternal(e, t)
     {
-
         this.O_l.SetTimeTextVisible(e), e && this.O_l.SetTimeTextByText(t)
     }
     mGe(e)
     {
-
         this.O_l.SetTitleByTextId(e.TitleTextId);
         this.O_l.SetSubTitleByTextId(e.SubTitleTextId);
         this.O_l.SetSubTitleVisible(!0);
@@ -246,7 +210,6 @@ this.F_l.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())])
     }
     ufo(e)
     {
-
         this.N_l.SetContentByTextId(e.ContentTextId)
     }
 }

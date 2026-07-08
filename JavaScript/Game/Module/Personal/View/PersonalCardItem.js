@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalCardItem = void 0;
@@ -10,22 +9,18 @@ PersonalController_1 = require("../Controller/PersonalController");
 PersonalCardBaseItem_1 = require("./PersonalCardBaseItem");
 class PersonalCardItem extends PersonalCardBaseItem_1.PersonalCardBaseItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hvm = !1
     }
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos.push([3, UE.UIItem], [4, UE.UIItem])
     }
     Refresh(e, r, s)
     {
-
         super.Refresh(e, r, s);
         var r = this.GetItem(3);
         s = this.GetItem(4);
@@ -35,7 +30,6 @@ class PersonalCardItem extends PersonalCardBaseItem_1.PersonalCardBaseItem
     }
     SetIsOtherCardItem(e)
     {
-
         this.Hvm = e
     }
 }

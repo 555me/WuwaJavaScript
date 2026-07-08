@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssPluginItemSort = void 0;
@@ -9,66 +8,54 @@ const ModelManager_1 = require("../../../../../../Manager/ModelManager");
 CommonSort_1 = require("./CommonSort");
 class DangoAbyssPluginItemSort extends CommonSort_1.CommonSort
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cB1 = (t, s, r, ...e) =>
         {
-
             e = e[0] ?? 0;
             return (t.GetRoleId() === e ? -1 : 1) - (s.GetRoleId() === e ? -1 : 1)
         };
         this.dB1 = (t, s, r, ...e) =>
         {
-
             e = e[0] ?? 0;
             return (t.GetRoleId() !== e ? 1 : -1) - (s.GetRoleId() !== e ? 1 : -1)
         };
         this.Rr1 = (t, s, r) =>
         {
-
             t = t.GetRoleId() - s.GetRoleId();
             return r ? t : -t
         };
         this.KDt = (t, s, r) =>
         {
-
             t = t.GetQuality() - s.GetQuality();
             return r ? t : -t
         };
         this.tRt = (t, s, r) =>
         {
-
             t = t.GetItemId() - s.GetItemId();
             return r ? t : -t
         };
         this.mB1 = (t, s, r) =>
         {
-
             return (t.GetIsLock() ? 1 : -1) - (s.GetIsLock() ? 1 : -1)
         };
         this.Z$a = (t, s, r) =>
         {
-
             return (t.GetIsDeprecated() ? -1 : 1) - (s.GetIsDeprecated() ? -1 : 1)
         };
         this.fB1 = (t, s, r, ...e) =>
         {
-
             e = e[0] ?? 0;
             return (ModelManager_1.ModelManager.DangoAbyssModel.IsPluginHasValidTag(e, t) ? -1 : 1) - (ModelManager_1.ModelManager.DangoAbyssModel.IsPluginHasValidTag(e, s) ? -1 : 1)
         };
         this.wZ1 = (t, s, r) =>
         {
-
             return t.GetRoleId() - s.GetRoleId()
         }
     }
     OnInitSortMap()
     {
-
         this.SortMap.set(1; this.cB1);
         this.SortMap.set(2; this.dB1);
         this.SortMap.set(3; this.Rr1);

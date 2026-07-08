@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleScoreProgressActivityPanel = void 0;
@@ -15,42 +14,34 @@ MoraleAreaProgressPointItem_1 = require("./MoraleAreaProgressPointItem");
 MoraleScoreProgressPercentItem_1 = require("./MoraleScoreProgressPercentItem");
 class MoraleScoreProgressActivityPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PercentLayout = void 0;
         this.PointLayout = void 0;
         this.UpdatePercentHandle = () =>
         {
-
             this.PercentLayout?.GetLayoutItemList().forEach(e =>
             {
-
                 e.UpdatePercentHandle()
             })
         };
         this.Q$1 = () => new MoraleScoreProgressPercentItem_1.MoraleScoreProgressPercentItem;
         this.l_u = () =>
         {
-
             return new MoraleAreaProgressPointItem_1.MoraleAreaProgressPointItem
         }
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UILayoutBase], [3, UE.UIItem], [4, UE.UILayoutBase], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(2);
         r = this.GetItem(3)?.GetOwner();
@@ -60,11 +51,9 @@ class MoraleScoreProgressActivityPanel extends UiPanelBase_1.UiPanelBase
     }
     UpdateData()
     {
-
         var e = ModelManager_1.ModelManager.MoraleModel;
         r = (this.PercentLayout?.RefreshByData(e.ProgressRewardList; this.UpdatePercentHandle); this.PointLayout?.RefreshByData(e.ProgressRewardList); this.PercentLayout?.BindLateUpdate(() =>
         {
-
             TimerSystem_1.TimerSystem.Next(this.UpdatePercentHandle);
             this.PercentLayout?.UnBindLateUpdate()
         }); e.GetCurrentProgressScore());

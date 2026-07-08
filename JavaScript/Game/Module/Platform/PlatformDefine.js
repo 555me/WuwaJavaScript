@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.deviceIdMap = void 0;
@@ -9,7 +8,6 @@ const dualSenseWirelessController = "1356_3302";
 dualSenseEdgeWirelessController = "1356_3570";
 dualShock4_Cuhzct1x = "1356_1476";
 dualShock4_Cuhzct2x = "1356_2508";
-razer_dualShock4 = "5426_4103";
 xboxController = "1118_2834";
 xboxEliteSeriersController = "1118_2835";
 xboxEliteSeries2Controller = "1118_2816";
@@ -21,7 +19,8 @@ XboxOneSController = "1118_765";
 xboxWirelessAdapterForWindows = "1118_766";
 backboneOne = "13706_*";
 nsPro = "1406_8201";
+razerDefault = "5426_*";
+razer_dualShock4 = "5426_4103";
 razerWolverineV2Pro = "5426_4112";
-razerRaijuTournament = "5426_4103";
-exports.deviceIdMap = new Map([[dualSenseWirelessController, 3], [dualSenseEdgeWirelessController, 3], [dualShock4_Cuhzct1x, 3], [dualShock4_Cuhzct2x, 3], [razer_dualShock4, 3], [xboxController, 2], [xboxEliteSeriersController, 2], [xboxEliteSeries2Controller, 2], [xboxOneController2015, 2], [xboxOneWirelessController, 2], [xboxOneEliteController, 2], [xboxOneController, 2], [XboxOneSController, 2], [xboxWirelessAdapterForWindows, 2], [backboneOne, 6], [nsPro, 7], [razerWolverineV2Pro, 4], [razerRaijuTournament, 4]]);
+exports.deviceIdMap = new Map([[dualSenseWirelessController, 3], [dualSenseEdgeWirelessController, 3], [dualShock4_Cuhzct1x, 3], [dualShock4_Cuhzct2x, 3], [xboxController, 2], [xboxEliteSeriersController, 2], [xboxEliteSeries2Controller, 2], [xboxOneController2015, 2], [xboxOneWirelessController, 2], [xboxOneEliteController, 2], [xboxOneController, 2], [XboxOneSController, 2], [xboxWirelessAdapterForWindows, 2], [backboneOne, 6], [nsPro, 7], [razerDefault, 2], [razer_dualShock4, 3], [razerWolverineV2Pro, 4]]);
 //# sourceMappingURL=PlatformDefine.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventPlayBubble = void 0;
@@ -13,19 +12,15 @@ DynamicFlowController_1 = require("../../NewWorld/Character/Common/Component/Flo
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(t, o, e)
     {
-
         if (t)
         {
-
             let r = void 0;
             if (t.EntityId) 6 === o?.Type && ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(o.TreeIncId)?.AddDynamicFlowNpc(t.EntityId);
             r = this.gig(t.EntityId, t.Flow);
             else
             {
-
                 let e = 0;
                 1 === o?.Type ? e = o.EntityId ?? 0 : 5 === o?.Type && (e = o.TriggerEntityId ?? 0);
                 var l = (EntitySystem_1.EntitySystem.Get(e ?? 0)?.GetComponent(1))?.CreatureData.GetCreatureDataId();
@@ -37,10 +32,8 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase
     }
     gig(e, r)
     {
-
         var t = new DynamicFlowController_1.CharacterDynamicFlowData;
         r = {
-
             EntityIds: [e],
             Flow: r,
             WaitTime: 0
@@ -52,16 +45,13 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase
         t.Type = 2;
         t.Callback = () =>
         {
-
             ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(o)
         }, t
     }
     Cig(e, r)
     {
-
         var t = new DynamicFlowController_1.CharacterDynamicFlowData;
         r = {
-
             EntityIds: [],
             Flow: r,
             WaitTime: 0
@@ -73,7 +63,6 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase
         t.Type = 2;
         t.Callback = () =>
         {
-
             ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(o)
         }, t
     }

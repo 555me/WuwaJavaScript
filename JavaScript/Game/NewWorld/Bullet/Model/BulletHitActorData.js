@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletHitTempResult = exports.BulletHitResult = exports.BulletHitActorData = void 0;
 const Vector_1 = require("../../../../Core/Utils/Math/Vector");
 class BulletHitActorData
 {
-
     constructor()
     {
-
         this.Type = 0;
         this.EntityHandle = void 0;
         this.BulletEntityId = 0;
@@ -27,35 +24,29 @@ class BulletHitActorData
     }
     get Entity()
     {
-
         return this.EntityHandle?.Entity
     }
     AddComponent(t)
     {
-
         this.Components || (this.Components = []);
         this.Components.push(t)
     }
     AddHitResult(t, s)
     {
-
         this.HitResult || (this.HitResult = new BulletHitResult);
         this.HitResult.AppendHitResult(t, s)
     }
     AddHitTempResult(t, s)
     {
-
         this.HitResult || (this.HitResult = new BulletHitResult);
         this.HitResult.AppendHitTempResult(t, s)
     }
     HasComponent(t)
     {
-
         return !!this.Components && this.Components.includes(t)
     }
     Clear()
     {
-
         this.Type = 0;
         this.EntityHandle = void 0;
         this.Components && (this.Components.length = 0);
@@ -73,10 +64,8 @@ class BulletHitActorData
 exports.BulletHitActorData = BulletHitActorData;
 class BulletHitResult
 {
-
     constructor()
     {
-
         this.HitCount = 0;
         this.BoneNameArray = new Array;
         this.ImpactPointX = new Array;
@@ -85,7 +74,6 @@ class BulletHitResult
     }
     AppendHitResult(t, s)
     {
-
         this.HitCount++;
         this.BoneNameArray.push(t.BoneNameArray.Get(s));
         this.ImpactPointX.push(t.ImpactPointX_Array.Get(s));
@@ -94,7 +82,6 @@ class BulletHitResult
     }
     AppendHitTempResult(t, s)
     {
-
         this.HitCount++;
         this.BoneNameArray.push(s);
         this.ImpactPointX.push(t.ImpactPoint.X);
@@ -105,10 +92,8 @@ class BulletHitResult
 exports.BulletHitResult = BulletHitResult;
 class BulletHitTempResult
 {
-
     constructor()
     {
-
         this.Index = 0;
         this.DistSquared = 0;
         this.ImpactPoint = Vector_1.Vector.Create();

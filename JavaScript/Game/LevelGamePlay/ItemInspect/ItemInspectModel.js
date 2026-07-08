@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemInspectModel = void 0;
@@ -15,10 +14,8 @@ ItemInspectEffectCenter_1 = require("./Effect/ItemInspectEffectCenter");
 GAME_PAD_SENSITIVITY = 20;
 class ItemInspectModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.c0d = !1;
         this.d0d = 0;
@@ -68,13 +65,11 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.hQu.set(0, "AstrologyItemInspectView");
         this.lQu.Init(), !0
     }
     InitGlobalConfig(t)
     {
-
         this.d0d = t.输入速度限制;
         this.m0d = t.平滑插值旋转速度;
         this.f0d = t.重置旋转速度;
@@ -88,57 +83,46 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     }
     IsInitGlobalConfig()
     {
-
         return this.c0d
     }
     GetInputSeedLimit()
     {
-
         return this.d0d
     }
     GetRotateInterpSpeed()
     {
-
         return this.m0d
     }
     GetResetItemRotationSpeed()
     {
-
         return this.f0d
     }
     GetDarkStageMeshPath()
     {
-
         return this.g0d
     }
     GetDarkStageMaterialPath()
     {
-
         return this.C0d
     }
     GetDarkStageScreenDepth()
     {
-
         return this.p0d
     }
     GetDarkStageAlpha()
     {
-
         return this.v0d
     }
     GetDarkStageBlendTime()
     {
-
         return this.y0d
     }
     GetDarkStageBlendInterval()
     {
-
         return this.S0d
     }
     InitData(t, i, e, s, h, r, o)
     {
-
         this.dQu = this.hQu.get(t);
         this.lmd = i;
         this._md = i * GAME_PAD_SENSITIVITY;
@@ -150,7 +134,6 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     }
     ClearData()
     {
-
         this.CurItemId = 0;
         this.InputDirect.Reset();
         this.lQu.ClearEffects();
@@ -181,72 +164,58 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     }
     LoadPrefabReady()
     {
-
         this._Qu = !0
     }
     OpenViewReady()
     {
-
         this.uQu = !0
     }
     IsInspectReady()
     {
-
         return this._Qu && this.uQu
     }
     GetViewName()
     {
-
         return this.dQu
     }
     GetRangeChecker()
     {
-
         return this.cQu
     }
     GetPointManager()
     {
-
         return this.mQu
     }
     GetEffectCenter()
     {
-
         return this.lQu
     }
     GetDragSensitivity()
     {
-
         return this.lmd
     }
     GetGamePadSensitivity()
     {
-
         return this._md
     }
     GetMaxValidPointCount()
     {
-
         return this.mQu?.GetMaxValidCount() ?? 0
     }
     GetCheckedValidPointCount()
     {
-
         return this.mQu?.GetCheckedValidCount() ?? 0
     }
     GetFinishEffect()
     {
-
         return this.FMd
     }
     GetLineElement()
     {
-
         return this.Mon
     }
     GetFinishCallback()
     {
-
         return this.lzu
     }
 }

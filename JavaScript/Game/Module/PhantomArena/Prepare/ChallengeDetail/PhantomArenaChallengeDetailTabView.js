@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaChallengeDetailTabView = void 0;
@@ -20,10 +19,8 @@ PhantomArenaChallengeDetailDeckItem_1 = require("./PhantomArenaChallengeDetailDe
 PhantomArenaRoleOverviewItem_1 = require("./PhantomArenaRoleOverviewItem");
 class PhantomArenaChallengeDetailTabView extends PhantomArenaChildViewBase_1.PhantomArenaChildViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.y81 = void 0;
         this.x3_ = void 0;
@@ -35,37 +32,30 @@ class PhantomArenaChallengeDetailTabView extends PhantomArenaChildViewBase_1.Pha
         this.pct = !1;
         this.rOe = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.tWt = () =>
         {
-
             var e, i, t;
             this.pct || (t = this.ViewModel.GetUsedDeck(), (e = this.ViewModel.SelectedCardRoleId) <= 0 || !t || !t.CanDeckBeUsed() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhantomBattleGym_Not_Ready") : (i = this.ViewModel.GetChallengeId(); t = t.GetDeckServerId(); this.pct = !0, ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestEnterPhantomArenaBattleAsync(i, e, t).finally(() =>
             {
-
                 this.pct = !1
             })))
         };
         this.T81 = () =>
         {
-
             this.OpenChildView("PhantomArenaRoleSelectTabView")
         };
         this.b81 = () =>
         {
-
             this.ViewModel.SelectedDeckIndex = 0 <= this.ViewModel.UsedDeckIndex ? this.ViewModel.UsedDeckIndex : 0;
             this.OpenChildView("PhantomArenaDeckOverviewTabView")
         };
         this.R81 = () =>
         {
-
             var e;
             i = this.E81;
             i && (i = {
-
                 DeckInfo: i,
                 ShowLocked: !1,
                 ActivityId: this.ActivityId
@@ -74,14 +64,12 @@ class PhantomArenaChallengeDetailTabView extends PhantomArenaChildViewBase_1.Pha
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UITexture], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIScrollViewWithScrollbarComponent], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIText], [12, UE.UISprite], [13, UE.UISprite]];
         this.BtnBindInfo = [[10;
 this.tWt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.x3_ = new PhantomArenaRoleOverviewItem_1.PhantomArenaRoleOverviewItem;
         this.M81 = new PhantomArenaChallengeDetailDeckItem_1.PhantomArenaChallengeDetailDeckItem;
         this.I81 = new PhantomArenaChallengeDetailDeckItem_1.PhantomArenaChallengeDetailDeckItem, await Promise.all([this.x3_.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
@@ -97,13 +85,11 @@ this.I81.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]);
     }
     OnStart()
     {
-
         super.OnStart();
         this.RewardLayout = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8); this.rOe; this.GetItem(9).GetOwner())
     }
     OnBeforeShow()
     {
-
         this.ViewModel.SetViewTitle?.("PhantomArenaEntranceLevelTabView_Name");
         this.ViewModel.SetViewHelpBtnActive?.(!1);
         this.ViewModel.SetViewIcon?.("SP_IconSoundRemnantArena4");
@@ -114,11 +100,9 @@ this.I81.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]);
     }
     RefreshView()
     {
-
         var e = this.ViewModel.GetChallengeId();
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e);
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.ChallengeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.NpcName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.NpcTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.PassConditionDesc); this.SetTextureByPath(e.NpcChallengeIcon; this.GetTexture(3)); this.SetSpriteByPath(e.NpcLevelBgIcon; this.GetSprite(12), !1); this.SetSpriteByPath(e.NpcLevelIcon; this.GetSprite(13), !1); this.y81 = {
-
             CardRoleId: this.ViewModel.SelectedCardRoleId
         }; this.x3_.Refresh(this.y81); this.S81 = this.ViewModel.GetUsedDeck(); this.S81 ? this.M81.Refresh(this.S81) : this.M81.Refresh(void 0); this.E81 = ModelManager_1.ModelManager.PhantomArenaModel.CreateDeckInfoFromDeckConfigId(this.ViewModel.NpcDeckConfigId); this.E81 ? this.I81.Refresh(this.E81) : this.I81.Refresh(void 0), e.IsReChallenge);
         t = i ? "PhantomBattle_1087" : "PhantomBattle_1088";
@@ -126,17 +110,14 @@ this.I81.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]);
         let h = void 0;
         if (i)
         {
-
             h = [];
             for (var [s, r] of e.PassDropId)
             {
-
                 s = [
                 {
-
                     ItemId: s,
                     IncId: 0
-}, r];
+                }, r];
                 h.push(s)
             }
         }
@@ -145,12 +126,10 @@ this.I81.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]);
     }
     D7c()
     {
-
         this.ViewModel.RoleSelectedConfirmFlag && (this.x3_?.PlaySelectAnim(); this.ViewModel.RoleSelectedConfirmFlag = !1)
     }
     B7c()
     {
-
         this.ViewModel.DeckSelectedConfirmFlag && (this.M81?.PlaySelectAnim(); this.ViewModel.DeckSelectedConfirmFlag = !1)
     }
 }

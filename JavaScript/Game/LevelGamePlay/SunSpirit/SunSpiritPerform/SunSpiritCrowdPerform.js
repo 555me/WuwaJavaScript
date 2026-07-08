@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SunSpiritCrowdPerform = void 0;
@@ -19,10 +18,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 SunSpiritBasePerform_1 = require("./SunSpiritBasePerform");
 class SunSpiritCrowdPerform extends SunSpiritBasePerform_1.SunSpiritBasePerform
 {
-
     constructor(r, i; o = !0; t = !1)
     {
-
         super(r);
         this.kvf = o;
         this.y3g = t;
@@ -35,62 +32,51 @@ class SunSpiritCrowdPerform extends SunSpiritBasePerform_1.SunSpiritBasePerform
     }
     GetCrowdAiBoidId()
     {
-
         return this.BQm
     }
     OnInit()
     {
-
         return this.kQm()
     }
     OnDestroy()
     {
-
         this.qQm()
     }
     GetTransform(r)
     {
-
         var i;
         return !(!ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable() || !ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) || !(i = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem) || (r.FromUeTransform(i.GetBoidTransform(this.BQm)), 0))
     }
     GetTransformData(r, i, o)
     {
-
         return !!this.GetTransform(this.Mme) && (r?.DeepCopy(this.Mme.GetLocation()), i instanceof Quat_1.Quat ? i.DeepCopy(this.Mme.GetRotation()) : i instanceof Rotator_1.Rotator && this.Mme.GetRotation().Rotator(i), o?.DeepCopy(this.Mme.GetScale3D()), !0)
     }
     SetTransform(r)
     {
-
         return !1
     }
     SetTransformData(r, i, o)
     {
-
         return !1
     }
     UpdateForceSpawn(r)
     {
-
         this.y3g !== r && (this.y3g = r; this.GetTransform(this.Mme) ? this.pMn.Set(this.Mme.GetLocation(); this.Mme.GetRotation(); this.Mme.GetScale3D()) : this.pMn.Reset(); this.qQm(); this.kQm())
     }
     UpdateCtrlByCrowdAi(r)
     {
-
         this.kvf = r;
         var i;
         r = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem;
-        ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && r?.IsValid() && (r.WasBoidControlledByCrowdAi(this.BQm) !== this.kvf && r.SetBoidControlledByCrowdAi(this.BQm; this.kvf); this.kvf) && Global_1.Global.BaseCharacter?.IsValid() && (i = (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(342))?.BoidComponent?.BoidId ?? 0) && r.SetWatchingBoidAndJoinGroup(this.BQm, i)
+        ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && r?.IsValid() && (r.WasBoidControlledByCrowdAi(this.BQm) !== this.kvf && r.SetBoidControlledByCrowdAi(this.BQm; this.kvf); this.kvf) && Global_1.Global.BaseCharacter?.IsValid() && (i = (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(347))?.BoidComponent?.BoidId ?? 0) && r.SetWatchingBoidAndJoinGroup(this.BQm, i)
     }
     GetCtrlByCrowdAi(r = !1)
     {
-
         return r && (r = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem, ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm)) && r?.IsValid() && (this.kvf = r.WasBoidControlledByCrowdAi(this.BQm));
         this.kvf
     }
     kQm()
     {
-
         var r, i;
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid"), ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable() ? (i = ModelManager_1.ModelManager.SunSpiritModel.GetSunSpiritConfig(), (r = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem)?.IsValid() ? (ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && ControllerHolder_1.ControllerHolder.CrowdAiController.DestroyCrowdAiBoid(this.BQm); this.pMn.GetLocation().IsZero() && Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid时，初始位置为0，生成的日灵可能不显示", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]); this.BQm = ControllerHolder_1.ControllerHolder.CrowdAiController.SpawnCrowdAiBoid(i.CrowdAiSystemIndex; this.pMn; this.y3g); 0 === this.BQm ? (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 内部错误"), !1) : (i = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritAppearanceInfoByConfigId(this.SunSpiritData.InstId; this.SunSpiritData.ConfigId), r && i ? (r.SetBoidAppearanceInfo(this.BQm, (0, puerts_1.$ref)(i)); r.SetBoidControlledByCrowdAi(this.BQm; this.kvf), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid完成", ["CrowdAiBoidId";
@@ -100,7 +86,6 @@ this.SunSpiritData.ConfigId]), !1)
     }
     Vag()
     {
-
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid"), !ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable()) return Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: SunSpiritCrowdPerform生成CrowdAiBoid失败, 日灵未启用"), !1;
         var r = ModelManager_1.ModelManager.SunSpiritModel.GetSunSpiritConfig();
         i = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem;
@@ -116,14 +101,12 @@ this.BQm]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "�
     }
     qQm()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: SunSpiritCrowdPerform销毁CrowdAiBoid", ["CrowdAiBoidId";
 this.BQm]), ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && ControllerHolder_1.ControllerHolder.CrowdAiController.DestroyCrowdAiBoid(this.BQm);
         this.BQm = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: SunSpiritCrowdPerform销毁CrowdAiBoid完成")
     }
     OnBattleStateChanged(r)
     {
-
         this.FightWithPlayer ? ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem?.EnableBoidIdlePerform(this.BQm, !r) : r && this.BQm ? this.qQm() : r || this.BQm || this.Vag()
     }
 }

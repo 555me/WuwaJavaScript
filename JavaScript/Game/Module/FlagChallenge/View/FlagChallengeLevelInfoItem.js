@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengeLevelInfoItem = void 0;
@@ -12,15 +11,12 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class FlagChallengeLevelInfoItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.LOe = void 0;
         this.dpt = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelHelpId();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         };
@@ -28,20 +24,17 @@ class FlagChallengeLevelInfoItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UIText], [2, UE.UISprite], [3, UE.UIButtonComponent], [4, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.dpt]]
     }
     OnStart()
     {
-
         var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelHelpId();
         this.GetButton(3).RootUIComp.SetUIActive(0 < e)
     }
     RefreshView()
     {
-
         var e = ModelManager_1.ModelManager.FlagChallengeModel;
         r = e.GetTotalLevel(this.LOe);
         a = e.GetTotalLevelExp(this.LOe);

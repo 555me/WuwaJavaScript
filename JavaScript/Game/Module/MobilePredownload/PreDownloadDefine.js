@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BinPatchData = exports.UpdateDownData = exports.SPEEDMODE_TXT = exports.NORMALMODE_TXT = exports.COMPLETE_TXT = exports.PAUSING_TXT = exports.DOWNLOADING_TXT = exports.PREVIEW_BGID = void 0;
@@ -13,10 +12,8 @@ exports.NORMALMODE_TXT = "PreDownload_NoramlMode";
 exports.SPEEDMODE_TXT = "PreDownload_SpeedMode";
 class UpdateDownData
 {
-
     constructor()
     {
-
         this.NeedWait = !1;
         this.Rate = 0;
         this.FileName = "";
@@ -28,10 +25,8 @@ class UpdateDownData
 exports.UpdateDownData = UpdateDownData;
 class BinPatchData
 {
-
     constructor()
     {
-
         this.NeedWait = !1;
         this.Rate = 0;
         this.TextId = "";

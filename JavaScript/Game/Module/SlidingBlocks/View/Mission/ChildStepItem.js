@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChildStepItem = void 0;
@@ -13,10 +12,8 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class ChildStepItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super();
         this.SPe = void 0;
         this.XJC = void 0;
@@ -29,12 +26,10 @@ class ChildStepItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.GetText(1)?.SetUIActive(!1);
@@ -43,48 +38,39 @@ class ChildStepItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-
         var e = this.GetText(0);
         !this.XJC || StringUtils_1.StringUtils.IsBlank(this.XJC) ? e.SetUIActive(!1) : (e.SetUIActive(!0); e.ShowTextNew(this.XJC))
     }
     OnAfterShow()
     {
-
         "Endless" === ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode && 0 <= ModelManager_1.ModelManager.SlidingBlocksModel.GameData.ServerData.HistoryReceivedRewardIds.indexOf(this.Jkt) && this.JJC()
     }
     OnTick(e)
     {
-
         this.ZJC()
     }
     InitByOpenParam(e)
     {
-
         e && (this.SetTextKey(e.DescribeTextKey); this.rvo = e.Score; this.Jkt = e.RewardId)
     }
     SetTextKey(e)
     {
-
         this.XJC = e
     }
     async JJC()
     {
-
         var e;
         s = this.GetText(0);
         !this.XJC || StringUtils_1.StringUtils.IsBlank(this.XJC) ? s.SetUIActive(!1) : (e = new CustomPromise_1.CustomPromise; this.GetSprite(2)?.SetUIActive(!0), await this.SPe.PlaySequenceAsync("Success", e); s.SetColor(this.Fct); this.QSa = !0)
     }
     ZJC()
     {
-
         var e = this.SPe.GetCurrentStopPromise("Success");
         if (!this.QSa && !e?.IsPending())
         {
-
             var s = ModelManager_1.ModelManager.SlidingBlocksModel.GameData;
             switch (s.PlayMode)
             {
-
                 case "Normal":
                     s.Time <= 0 && this.JJC();
                     break;

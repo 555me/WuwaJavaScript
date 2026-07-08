@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCheckTargetTypeConfig = exports.unionToUnionCheckTargetTypeConfig = exports.UnionCheckTargetTypeConfig = void 0;
@@ -10,10 +9,8 @@ var UnionCheckTargetTypeConfig;
 
 function unionToUnionCheckTargetTypeConfig(e, n)
 {
-
     switch (UnionCheckTargetTypeConfig[e])
     {
-
         case "NONE":
             return;
         case "AllPlayerType":
@@ -25,10 +22,8 @@ function unionToUnionCheckTargetTypeConfig(e, n)
 
 function unionListToUnionCheckTargetTypeConfig(e, n, o)
 {
-
     switch (UnionCheckTargetTypeConfig[e])
     {
-
         case "NONE":
             return;
         case "AllPlayerType":
@@ -38,7 +33,6 @@ function unionListToUnionCheckTargetTypeConfig(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AllPlayerType = 1] = "AllPlayerType"
 }(UnionCheckTargetTypeConfig = exports.UnionCheckTargetTypeConfig || (exports.UnionCheckTargetTypeConfig = {}));

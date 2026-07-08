@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DockyardItemBlockGrid = void 0;
@@ -9,10 +8,8 @@ const UE = require("ue");
 GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 class DockyardItemBlockGrid extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.H_t = void 0;
         this.sit = void 0;
@@ -20,13 +17,11 @@ class DockyardItemBlockGrid extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.sit = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIDraggableComponent]]
     }
     uYl()
     {
-
         this.H_t = this.GetDraggable(1);
         this.H_t.OnPointerDownCallBack.Bind(this.sit.OnPointerDown);
         this.H_t.OnPointerCancelCallBack.Bind(this.sit.OnPointerUp);
@@ -37,19 +32,16 @@ class DockyardItemBlockGrid extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-
         this.uYl();
         this.GetSprite(0).SetUIActive(!1)
     }
     Refresh(t, s, i)
     {
-
         this.Xe = this.sit.GetValueByPanelPos(t);
         this.RefreshDragItemActive(!1)
     }
     RefreshDragItemActive(t)
     {
-
         this.H_t.RootUIComp.SetUIActive(0 !== this.Xe || t)
     }
 }

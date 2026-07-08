@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleArrowHpPlayerItem = void 0;
@@ -20,10 +19,8 @@ SCROLL_DURATION = 500;
 HURT_EVENT_NAME = "play_ui_moto_battle_hurt_start";
 class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.HpText = void 0;
         this.VNd = void 0;
@@ -34,23 +31,19 @@ class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase
         this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer;
         this.VZf = () =>
         {
-
             this.InitPlayerData()
         };
         this.IHd = () =>
         {
-
             this.RefreshHpInfo()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIArtText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.HpText = this.GetArtText(1);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.Eah.InitTweenAnim(2; this.GetItem(2));
@@ -61,42 +54,35 @@ class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-
         this.OnAddEventListener();
         this.InitPlayerData();
         this.$pt.PlaySequencePurely("Start")
     }
     OnBeforeHide()
     {
-
         this.OnRemoveEventListener()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerHpChanged; this.IHd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate; this.VZf)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerHpChanged; this.IHd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerCreate; this.VZf)
     }
     InitPlayerData()
     {
-
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity;
         e && (e = e.GetSkillComp()?.AttrSet_?.Attrs_) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 85, "[摩托战斗]UI初始化角色生命值成功"); this.VNd = e; this.RefreshHpInfo())
     }
     RefreshHpInfo()
     {
-
         let e = 0;
         this.VNd && (e = this.VNd.Get(3) ?? 0);
         this.zna !== e && (this.Lpi ? (this.hOg.Reset(e); this.HpText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(e))) : (this.hOg.SetTarget(e); this.$pt.StopPlayingSequence(), e > this.zna ? (this.Eah.PlayTweenAnim(5); this.Eah.PlayTweenAnim(3)) : (this.Eah.PlayTweenAnim(4); this.Eah.PlayTweenAnim(2), AudioSystem_1.AudioSystem.PostEvent(HURT_EVENT_NAME))); this.Lpi = !1; this.zna = e)
     }
     OnTick(e)
     {
-
         this.hOg.IsFinished() || (e = this.hOg.Tick(e); this.HpText?.SetText(MotorcycleUtil_1.MotorcycleUtil.CompactNumberFormat(Math.floor(e))))
     }
 }

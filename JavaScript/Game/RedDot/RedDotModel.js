@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotModel = void 0;
@@ -25,7 +24,20 @@ RedDotActivityEntrance_1 = require("../Module/Activity/RedDotActivityEntrance");
 RedDotCommonActivityPage_1 = require("../Module/Activity/RedDotCommonActivityPage");
 RedDotItemHandBook_1 = require("../Module/HandBook/RedDotItemHandBook");
 RedDotPhantomHandBook_1 = require("../Module/HandBook/RedDotPhantomHandBook");
+RedDotSheriff_1 = require("../Module/Sheriff/RedDotSheriff");
+RedDotCyberPunkBoss_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkBoss");
+RedDotCyberPunkReward_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkReward");
+RedDotCyberPunkTask_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkTask");
+RedDotCyberPunkTaskTab_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkTaskTab");
+RedDotCyberPunkTrialRole_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkTrialRole");
 RedDotDirectTrain_1 = require("./RedDots/Activity/DirectTrain/RedDotDirectTrain");
+RedDotKurotatoLimitRewardBtn_1 = require("./RedDots/Activity/Kurotato/RedDotKurotatoLimitRewardBtn");
+RedDotKurotatoLimitRewardTabItem_1 = require("./RedDots/Activity/Kurotato/RedDotKurotatoLimitRewardTabItem");
+RedDotKurotatoNormalRewardBtn_1 = require("./RedDots/Activity/Kurotato/RedDotKurotatoNormalRewardBtn");
+RedDotKurotatoProp_1 = require("./RedDots/Activity/Kurotato/RedDotKurotatoProp");
+RedDotKurotatoRole_1 = require("./RedDots/Activity/Kurotato/RedDotKurotatoRole");
+RedDotKurotatoWeapon_1 = require("./RedDots/Activity/Kurotato/RedDotKurotatoWeapon");
+RedDotKurotatoWeaponAndProp_1 = require("./RedDots/Activity/Kurotato/RedDotKurotatoWeaponAndProp");
 RedDotPinballRole_1 = require("./RedDots/Activity/Pinball/RedDotPinballRole");
 RedDotPinballRoleFunction_1 = require("./RedDots/Activity/Pinball/RedDotPinballRoleFunction");
 RedDotActivityRecallSignEntryButton_1 = require("./RedDots/Activity/Recall/RedDotActivityRecallSignEntryButton");
@@ -40,6 +52,7 @@ RedDotActivityRegressDisposableReward_1 = require("./RedDots/Activity/Recall/Red
 RedDotActivityRegressDoubleDrop_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressDoubleDrop");
 RedDotActivityRegressQuestionnaire_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressQuestionnaire");
 RedDotActivityRegressRecommend_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressRecommend");
+RedDotActivityRegressRewardBtn_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressRewardBtn");
 RedDotActivityRegressShopDiscount_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressShopDiscount");
 RedDotActivityRegressTrialRole_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressTrialRole");
 AdventurePeriodicityTab_1 = require("./RedDots/AdventureGuideSystem/AdventurePeriodicityTab");
@@ -68,11 +81,6 @@ RedDotBattleViewGachaButton_1 = require("./RedDots/BattleUiSystem/RedDotBattleVi
 RedDotBattleViewResonanceButton_1 = require("./RedDots/BattleUiSystem/RedDotBattleViewResonanceButton");
 RedDotBattleViewShopButton_1 = require("./RedDots/BattleUiSystem/RedDotBattleViewShopButton");
 BeginnerCarnivalTaskTabRedDot_1 = require("./RedDots/BeginnerCarnival/BeginnerCarnivalTaskTabRedDot");
-RedDotCyberPunkBoss_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkBoss");
-RedDotCyberPunkReward_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkReward");
-RedDotCyberPunkTask_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkTask");
-RedDotCyberPunkTaskTab_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkTaskTab");
-RedDotCyberPunkTrialRole_1 = require("./RedDots/Activity/CyberPunk/RedDotCyberPunkTrialRole");
 RedDotBossPilingReward_1 = require("./RedDots/BossPiling/RedDotBossPilingReward");
 BossRushRewardRedDot_1 = require("./RedDots/BossRush/BossRushRewardRedDot");
 RedDotCalabash_1 = require("./RedDots/CalabashSystem/RedDotCalabash");
@@ -238,6 +246,7 @@ RedDotRogueResShop_1 = require("./RedDots/RogueRes/RedDotRogueResShop");
 RedDotRogueResSkillTree_1 = require("./RedDots/RogueRes/RedDotRogueResSkillTree");
 RedDotRogueResTask_1 = require("./RedDots/RogueRes/RedDotRogueResTask");
 RedDotRoleHandBook_1 = require("./RedDots/RoleHandBook/RedDotRoleHandBook");
+RedDotRoleFavorTab_1 = require("./RedDots/RoleSystem/RedDotRoleFavorTab");
 RedDotRoleSelectionList_1 = require("./RedDots/RoleSystem/RedDotRoleSelectionList");
 RedDotRoleSystemRoleList_1 = require("./RedDots/RoleSystem/RedDotRoleSystemRoleList");
 RedDotAttributeTab_1 = require("./RedDots/RoleSystem/RoleAttribute/RedDotAttributeTab");
@@ -293,16 +302,13 @@ RedDotWeaponResonanceTab_1 = require("./RedDots/Weapon/RedDotWeaponResonanceTab"
 RedDotWeatherCentral_1 = require("./RedDots/WeatherCentral/RedDotWeatherCentral");
 class RedDotModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jar = new Map
     }
     OnInit()
     {
-
         return this.qp("Test", new RedDotTest_1.RedDotTest);
         this.qp("BattleViewMenu", new RedDotBattleViewMenu_1.RedDotBattleViewMenu);
         this.qp("BattleViewResonanceButton", new RedDotBattleViewResonanceButton_1.RedDotBattleViewResonanceButton);
@@ -322,6 +328,7 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("RoleOrnamentTab", new RedDotRoleOrnamentTab_1.RedDotRoleOrnamentTab);
         this.qp("RoleAttributeTabBreakUp", new RedDotRoleBreakUp_1.RedDotRoleBreakUp);
         this.qp("RoleWeaponTabBreakUp", new RedDotRoleWeaponBreakUp_1.RedDotRoleWeaponBreakUp);
+        this.qp("RoleFavorTab", new RedDotRoleFavorTab_1.RedDotRoleFavorTab);
         this.qp("RoleResonanceTab", new RedDotResonanceTab_1.RedDotResonanceTab);
         this.qp("FunctionRole", new RedDotFunctionRole_1.RedDotFunctionRole);
         this.qp("FunctionPhantom", new RedDotFunctionPhantom_1.RedDotFunctionPhantom);
@@ -434,6 +441,7 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("ActivityRegressBp", new RedDotActivityRegressBp_1.RedDotActivityRegressBp);
         this.qp("ActivityRegressBpTask", new RedDotActivityRegressBpTask_1.RedDotActivityRegressBpTask);
         this.qp("ActivityRegressBpReward", new RedDotActivityRegressBpReward_1.RedDotActivityRegressBpReward);
+        this.qp("ActivityRegressRewardBtn", new RedDotActivityRegressRewardBtn_1.RedDotActivityRegressRewardBtn);
         this.qp("VisionLevelUpSetting", new VisionLevelUpSettingRedDot_1.VisionLevelUpSettingRedDot);
         this.qp("MoonChasingAllQuest", new RedDotMoonChasingAllQuest_1.RedDotMoonChasingAllQuest);
         this.qp("MoonChasingBranchTab", new RedDotMoonChasingBranchTab_1.RedDotMoonChasingBranchTab);
@@ -456,6 +464,7 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("ActivityDirectTrainPro", new RedDotDirectTrain_1.RedDotDirectTrainPro);
         this.qp("ActivityDirectTrainProEntry", new RedDotDirectTrain_1.RedDotDirectTrainProEntry);
         this.qp("FunctionMap", new RedDotFunctionMap_1.RedDotFunctionMap);
+        this.qp("SheriffMap", new RedDotSheriff_1.RedDotSheriff);
         this.qp("MapAreaExplore", new RedDotMapAreaExplore_1.RedDotMapAreaExplore);
         this.qp("MapAreaBoxReward", new RedDotMapAreaBoxReward_1.RedDotMapAreaBoxReward);
         this.qp("FarmGoldReward", new FarmGoldRewardRedDot_1.FarmGoldRewardRedDot);
@@ -594,91 +603,85 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("FeedbackReward", new FeedbackRewardRedDot_1.FeedbackRedDot);
         this.qp("RedDotPinballRole", new RedDotPinballRole_1.RedDotPinballRole);
         this.qp("RedDotPinballRoleFunction", new RedDotPinballRoleFunction_1.RedDotPinballRoleFunction);
+        this.qp("RedDotKurotatoRole", new RedDotKurotatoRole_1.RedDotKurotatoRole);
+        this.qp("RedDotKurotatoWeaponAndProp", new RedDotKurotatoWeaponAndProp_1.RedDotKurotatoWeaponAndProp);
+        this.qp("RedDotKurotatoWeapon", new RedDotKurotatoWeapon_1.RedDotKurotatoWeapon);
+        this.qp("RedDotKurotatoProp", new RedDotKurotatoProp_1.RedDotKurotatoProp);
+        this.qp("RedDotKurotatoNormalRewardBtn", new RedDotKurotatoNormalRewardBtn_1.RedDotKurotatoNormalRewardBtn);
+        this.qp("RedDotKurotatoLimitRewardBtn", new RedDotKurotatoLimitRewardBtn_1.RedDotKurotatoLimitRewardBtn);
+        this.qp("RedDotKurotatoLimitRewardTabItem", new RedDotKurotatoLimitRewardTabItem_1.RedDotKurotatoLimitRewardTabItem);
         this.War(), !0
     }
     qp(e, t)
     {
-
         t.Init(e);
         this.Kar(e, t)
     }
     War()
     {
-
         var e, t;
         o = ConfigManager_1.ConfigManager.RedDotConfig.GetRelativeNameMap();
         for ([e, t] of this.jar)
         {
-
-            var n = t.Element.GetParentName() ?? o.get(e);
-            void 0 === n || StringUtils_1.StringUtils.IsEmpty(n) || (n = this.jar.get(n)) && n.AddChild(t)
+            var i = t.Element.GetParentName() ?? o.get(e);
+            void 0 === i || StringUtils_1.StringUtils.IsEmpty(i) || (i = this.jar.get(i)) && i.AddChild(t)
         }
     }
     Kar(e, t)
     {
-
         let o = this.jar.get(e);
         return o || (o = new Tree_1.Tree(t); this.jar.set(e, o)), o
     }
     GetRedDotTree(e)
     {
-
         var t = this.jar.get(e);
         if (t) return t;
         Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "获取红点树失败，当前红点未注册！", ["红点名称", e])
     }
     GetRedDot(e)
     {
-
         var t = this.jar.get(e)?.Element;
         if (t) return t;
         Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "获取红点失败，当前红点未注册！", ["红点名称", e])
     }
     Qar(e, t)
     {
-
         var o;
         t.add(e);
         for ([o] of this.GetRedDotTree(e.Name).ChildMap) this.Qar(o, t)
     }
     LogAllRedDotTree(e)
     {
-
         e = this.GetRedDot(e);
         if (e)
         {
-
             var t = new Set;
             o = (this.Qar(e, t), new StringBuilder_1.StringBuilder);
-            for (const n of t) o.Append(n.ToRedDotString());
+            for (const i of t) o.Append(i.ToRedDotString());
             Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 10, o.ToString())
         }
     }
     LogAllRedDotState(e)
     {
-
         var t = this.GetRedDot(e);
         if (t)
         {
-
             var o = new Set;
             this.Qar(t, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "===========开始打印红点状态===========", ["Name", e]);
-            for (const n of o) n.PrintStateDebugString();
+            for (const i of o) i.PrintStateDebugString();
             Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "===========结束打印红点状态===========", ["Name", e])
         }
     }
     SwitchAllRedDot(e)
     {
-
         RedDotBase_1.RedDotData.StateByGm = e;
         var t = new Set;
-        for (const n of this.jar.values())
+        for (const i of this.jar.values())
         {
-
-            var o = n.Element;
+            var o = i.Element;
             t.add(o)
         }
-        for (const i of t) i.SetRedDotActiveByGm(e)
+        for (const r of t) r.SetRedDotActiveByGm(e)
     }
 }
 exports.RedDotModel = RedDotModel;

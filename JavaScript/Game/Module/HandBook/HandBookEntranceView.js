@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandBookEntranceView = void 0;
@@ -16,10 +15,8 @@ HandBookController_1 = require("./HandBookController");
 HandBookEntranceItem_1 = require("./HandBookEntranceItem");
 class HandBookEntranceView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bei = [];
         this.xqe = void 0;
@@ -27,19 +24,16 @@ class HandBookEntranceView extends UiViewBase_1.UiViewBase
         this.lqe = void 0;
         this.OnHandBookDataInit = () =>
         {
-
             this.InitVerticalLayout();
             this.GetText(1)?.SetUIActive(!1)
         };
         this.OnHandBookRedDotUpdate = () =>
         {
-
             var i = this.qei.length;
             for (let e = 0; e < i; e++) this.qei[e].RefreshRedDot()
         };
         this.InitVerticalLayout = () =>
         {
-
             var e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetHandBookEntranceConfigList());
             e.sort(this.aei);
             this.bei = e;
@@ -50,48 +44,40 @@ class HandBookEntranceView extends UiViewBase_1.UiViewBase
         };
         this.sGe = () =>
         {
-
             var e = new HandBookEntranceItem_1.HandBookEntranceItem;
             return this.qei.push(e), e
         };
         this.aei = (e, i) => e.SortId - i.SortId;
         this.lyt = () =>
         {
-
             UiManager_1.UiManager.CloseView("HandBookEntranceView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         i = (e.push(0), e.push(1), e.push(2), e.push(3), e.push(4), e.push(5), e.push(6), e.push(7), e.push(11), []);
         i.push(HandBookController_1.HandBookController.SendIllustratedInfoRequest(e)), i.push(HandBookController_1.HandBookController.SendIllustratedRedDotRequest()), i.push(HandBookController_1.HandBookController.RoleIllustratedInfoRequest()), await Promise.all(i)
     }
     OnStart()
     {
-
         this.InitCommonTabTitle();
         this.OnHandBookRedDotUpdate();
         this.OnHandBookDataInit()
     }
     OnBeforeShow()
     {
-
         HandBookController_1.HandBookController.SendIllustratedRedDotRequest().then(() =>
         {
-
             this.OnHandBookRedDotUpdate()
         })
     }
     InitCommonTabTitle()
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("HandBookEntrance");
         i = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("HandBookEntrance");
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
@@ -101,7 +87,6 @@ class HandBookEntranceView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         this.bei = [];
         this.qei = []
     }

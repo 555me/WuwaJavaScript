@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleArrowGenerate = exports.GenerateGroup = void 0;
@@ -22,10 +21,8 @@ KscUtil_1 = require("../KscUtil");
 MotorcycleArrowSubModel_1 = require("./MotorcycleArrowSubModel");
 class GenerateGroup
 {
-
     constructor()
     {
-
         this.GenerateList = [];
         this.CurGenerateIndex = 0;
         this.GroupStartDistance = 0;
@@ -37,23 +34,19 @@ class GenerateGroup
     }
     IsGenerateFinish()
     {
-
         return this.CurGenerateIndex >= this.GenerateList.length
     }
     IsFinish()
     {
-
         return this.IsGenerateFinish() && 0 === this.AliveEntityMap.size
     }
     OnEntityRemove(t)
     {
-
         var s;
         return this.AliveEntityMap.has(t) && (s = this.AliveEntityMap.get(t); this.AliveEntityMap.delete(t); t = this.GenerateList[s]) ? [t.GenerateType, t.RefreshId, t.BuffGateBornGroup] : [0, 0, 0]
     }
     GetEndDistance()
     {
-
         var t = this.GenerateList[this.GenerateList.length - 1]?.BornDistance ?? 0;
         return this.GroupStartDistance + t
     }
@@ -61,10 +54,8 @@ class GenerateGroup
 exports.GenerateGroup = GenerateGroup;
 class MotorcycleArrowGenerate
 {
-
     constructor()
     {
-
         this.GenerateGroupList = [];
         this.CurGenerateGroupIndex = 0;
         this.BornPos = Vector_1.Vector.Create(0, 0, 0);
@@ -84,7 +75,6 @@ class MotorcycleArrowGenerate
         this._A = 1;
         this.OnSceneMoveThreshold = () =>
         {
-
             var t = KscEnv_1.KscEnv.KscWorld.SceneMovement;
             s = t.MoveDistance;
             this.GenerateByDistance(s);
@@ -92,7 +82,6 @@ class MotorcycleArrowGenerate
         };
         this.OnSceneMoveEnd = () =>
         {
-
             KscEnv_1.KscEnv.KscWorld?.SceneMovement?.OnSceneMoveThreshold.Unbind();
             this.WaitToNextSubLevel = !1, 0 !== this.WaitCollectionSelect.size ? KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]等待藏品选择完毕再进入下一个子关卡", ["Wait";
 this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
@@ -100,20 +89,17 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     SetBornRotation(t, s, e)
     {
-
         this.BornRotation.Set(t, s, e);
         this.BornRotation.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy; this.ForwardDirection);
         this.BornRotation.Quaternion().RotateVector(Vector_1.Vector.RightVectorProxy; this.RightDirection)
     }
     GetSpawnUid()
     {
-
         return this._A += 2;
         this._A
     }
     Clear()
     {
-
         this.GenerateGroupList.length = 0;
         this.CurGenerateGroupIndex = 0;
         this.EntityMap.clear();
@@ -127,73 +113,59 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     IsGenerateFinish()
     {
-
         return this.CurGenerateGroupIndex >= this.GenerateGroupList.length
     }
     IsFinish()
     {
-
         return this.IsGenerateFinish() && 0 === this.EntityMap.size
     }
     GetLastGenerateGroup()
     {
-
         return this.GenerateGroupList[this.GenerateGroupList.length - 1]
     }
     GetStartDistance()
     {
-
         return this.GenerateGroupList[0]?.GroupStartDistance
     }
     CreateGenerateGroup()
     {
-
         var t = new GenerateGroup;
         return this.GenerateGroupList.push(t), t
     }
     get SubController()
     {
-
         return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController
     }
     get SubModel()
     {
-
         return this.SubController.GetModel()
     }
     zOf(t)
     {
-
         var s = this.GenerateGroupList[this.CurGenerateGroupIndex];
         s = s.GenerateList[s.CurGenerateIndex].BornDistance + s.GroupStartDistance;
         t.MoveDistanceThreshold = s
     }
     StartGenerate()
     {
-
         var t;
         this.IsStartGenerate || this.IsGenerateFinish() || (this.IsStartGenerate = !0, (t = KscEnv_1.KscEnv.KscWorld?.SceneMovement) ? (t.OnSceneMoveThreshold.Bind(this.OnSceneMoveThreshold); this.zOf(t); this.NotifyFightRefreshNextWaveGroup()) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]场景移动组件为空"))
     }
     StopGenerate()
     {
-
         this.IsStartGenerate && (this.IsStartGenerate = !1, KscEnv_1.KscEnv.KscWorld?.SceneMovement?.OnSceneMoveThreshold.Unbind())
     }
     GenerateByDistance(e)
     {
-
         if (!this.IsGenerateFinish())
         {
-
             var r = this.GenerateGroupList[this.CurGenerateGroupIndex];
             for (let s = r.CurGenerateIndex; s < r.GenerateList.length; s++)
             {
-
                 var i = r.GenerateList[s];
                 o = i.BornDistance + r.GroupStartDistance;
                 if (!(o <= e)) break;
                 {
-
                     let t = 0;
                     var n = MathUtils_1.MathUtils.CommonTempVector;
                     o = (this.ForwardDirection.Multiply(e - o, n); 2 === i.BornTrack ? 0 : 1 === i.BornTrack ? -1 : 1);
@@ -208,19 +180,16 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     SpawnMonster(t, s, e; r = !1)
     {
-
         var i = this.GetSpawnUid();
         let o = void 0;
         return (o = r ? ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBossRefreshById(t.RefreshId) : ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMonsterRefreshById(t.RefreshId)) ? this.SpawnMonsterByMonsterId(i, o.MonsterId, s, e) ? i : 0 : (KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]怪物刷新配置不存在", ["Id", t.RefreshId], ["isElite", r]), 0)
     }
     SpawnMonsterByMonsterId(t, s, e, r)
     {
-
         var i, o, n, h;
         a = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMonsterConfigById(s);
         return a ? (i = a.MonsterTemptId; o = a.AttrConfig, (n = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetEntityPathById(i)) ? ((h = MathUtils_1.MathUtils.CommonTempVector).Set(0, 0, a.Height), e.AddToTranslation(h.ToUeVector()); h = this.SubController.GetMonsterExtraBuffs(), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
-
             CreatureId: t,
             SimpleCombatId: i,
             AssetPath: n,
@@ -232,7 +201,6 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     SpawnMonsterBoss(t, s, e)
     {
-
         var r = this.GetSpawnUid();
         i = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBossRefreshById(t.RefreshId);
         if (!i) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]Boss刷新配置不存在", ["Id", t.RefreshId]), 0;
@@ -248,7 +216,6 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
         a = (a.Set(0, 0, t.Height), s.AddToTranslation(a.ToUeVector()); this.SubController.GetMonsterExtraBuffs());
         return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
-
             CreatureId: r,
             SimpleCombatId: i,
             AssetPath: n,
@@ -259,7 +226,6 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
             Spline: h,
             FinishCallback: t =>
             {
-
                 var s = t.GetMoveComponent();
                 this.SubController.Model?.KscPlayerEntity ? s && s.IsA(UE.KSC_Move_MultiStage.StaticClass()) ? s.SetTargetEntity(this.SubController.Model.KscPlayerEntity) : KscLog_1.KscLog.Error("Load", 20, t, "Boss移动组件不是MultiStage") : KscLog_1.KscLog.Error("Load", 20, t, "Boss设置玩家为目标时玩家还未创建???")
             }
@@ -268,7 +234,6 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     SpawnBuffGate(t, r, s)
     {
-
         var e = this.GetSpawnUid();
         i = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffRefreshByRefreshId(t);
         if (!i) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门刷新配置不存在", ["Id", t]), 0;
@@ -283,7 +248,6 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
         a = h.MoveDistance;
         return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
-
             CreatureId: e,
             SimpleCombatId: i,
             AssetPath: o,
@@ -292,20 +256,17 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
             Buffs: KscUtil_1.KscUtil.ToBuffParam(t.BornBuff),
             FinishCallback: t =>
             {
-
                 var s;
                 e = t.GetMoveComponent();
                 e && e.IsA(UE.KSC_Move_Approach.StaticClass()) && (s = this.SubController.Model?.KscPlayerEntity) && e.SetTargetEntity(s), !h.IsValid() || (e = h.MoveDistance) - a <= 0 || (s = MathUtils_1.MathUtils.CommonTempVector; this.ForwardDirection.Multiply(e - a, s), r.AddToTranslation(s.ToUeVector()); t.SetTransformByWorld(r))
             }
         }), 0 !== t.AffectedByRate && s ? (n = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightWaveGroupById(s); i = this.MultiplyStringValues(t.DescArgs, n.Amplify); this.BuffGateDescInfoMap.set(e,
         {
-
             Desc: [t.Desc, i],
             BuffGateId: t.Id,
             IsDropBuffGate: void 0 === s
         })) : this.BuffGateDescInfoMap.set(e,
         {
-
             Desc: [t.Desc, t.DescArgs],
             BuffGateId: t.Id,
             IsDropBuffGate: void 0 === s
@@ -313,16 +274,13 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     SendBossBornNotify(t)
     {
-
         var s;
         2 !== t.GenerateType && 4 !== t.GenerateType || ((s = Protocol_1.Aki.Protocol.PHg.create()).vjf = this.CurGenerateGroupIndex; s.THg = t.RefreshId; s.yjf = this.SubController.GetModel().SubLevelIndex, Net_1.Net.Send(29146, s))
     }
     MultiplyStringValues(t, e)
     {
-
         return 1 === (e *= KscSubControllerBase_1.DIVIDED_TEN_THOUSAND) ? t : t.map(t =>
         {
-
             var s = t.includes("%");
             t = s ? t.split("%")[0] : t;
             t = parseInt(t);
@@ -332,29 +290,23 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     NotifyFightRefreshNextWaveGroup()
     {
-
         if (!this.IsGenerateFinish())
         {
-
             const s = Protocol_1.Aki.Protocol.djf.create();
             s.vjf = this.CurGenerateGroupIndex, Net_1.Net.Call(26098, s; t =>
             {
-
                 t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端刷新下一波次组失败", ["ErrCode", t.G9n], ["GroupIndex", s.vjf])
             })
         }
     }
     OnEntityRemove(t, s, e)
     {
-
         if (this.OnBuffDropGateRemove(t); this.EntityMap.has(t))
         {
-
             var r = this.EntityMap.get(t),
                 [i, o, n] = (this.EntityMap.delete(t), r.OnEntityRemove(t));
             if (this.UpdateCurrentGroupWaveIndex(r); 2 === i)
             {
-
                 this.SubController.OnBossRemove();
                 this.RequestMotorFightKill(r, o, !0, s !== KscData_1.KscEntityRemoveReason.Destroy, e);
                 var h = this.CreatureIdToSplineId.get(t);
@@ -371,55 +323,45 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     RequestMotorFightKill(t, s, e, r, i)
     {
-
         var o = Protocol_1.Aki.Protocol._Pf.create();
         r = (o.F4n = s; o.vjf = t.WaveGroupIndex; o.Xsg = e; o.Ysg = r; this.SubController.GetModel().SubLevelIndex);
         r = this.GenerateUniqueId(r, t.WaveGroupIndex, s);
         this.EntityDeadLocationMap.set(r, Vector_1.Vector.Create(i)), e && this.WaitCollectionSelect.add(r), Net_1.Net.Call(25656, o; t =>
         {
-
             t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端怪物死亡失败", ["ErrCode", t.G9n])
         })
     }
     AddBuffByBuffGate(s, t, e, r, i; o = 0)
     {
-
         if (r === KscData_1.KscEntityRemoveReason.Dead)
         {
-
             r = KscEnv_1.KscEnv.KscWorld.GetWorldAttr(5);
             if (0 !== o && r <= 0)
             {
-
                 if (this.BuffGateBornGroup.has(o)) return;
                 this.BuffGateBornGroup.add(o)
             }
             var r = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateByRefreshId(e);
             r ? (KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门", ["buffGateId", e]); o = r.buffEffect, (r = Protocol_1.Aki.Protocol.kZf.create()).vjf = t, r.$As = o; r.FZf = e; r.yjf = i, Net_1.Net.Call(25941, r; t =>
             {
-
                 t && (t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门失败", ["ErrCode", t.G9n], ["buffGateId", e]) : (KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门成功", ["buffGateId", e]); this.SubModel?.HeadStateManager.CreateMotorcycleBuffItem(s)))
             })) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门刷新配置不存在", ["BuffGateId", e])
         }
     }
     UpdateCurrentGroupWaveIndex(t)
     {
-
         t.IsFinish() && this.GetLastGenerateGroup() !== t && (this.SubController.GetModel().CurrentGroupWaveIndex = t.WaveGroupIndex + 1; this.SubController.EffectManager.OnEnterNextWaveGroup())
     }
     GenerateUniqueId(t, s, e)
     {
-
         return 1e6 * e + 1e3 * t + s
     }
     CreateBuffDropGate(s, e, r, i)
     {
-
         var t = this.GenerateUniqueId(s, e, r);
         o = this.EntityDeadLocationMap.get(t);
         if (o)
         {
-
             var n = this.SubController.GetModel();
             h = n.PlayerBornPos;
             a = this.SubController.GetModel().PlayerDirect;
@@ -432,7 +374,6 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
             n = this.SpawnBuffGate(i, a);
             this.DropBuffGateMap.set(n,
             {
-
                 SubLevelIndex: s,
                 WaveGroupIndex: e,
                 MonsterId: r,
@@ -443,13 +384,11 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     }
     OnBuffDropGateRemove(t)
     {
-
         var s;
         this.DropBuffGateMap.has(t) && (s = this.DropBuffGateMap.get(t); this.AddBuffByBuffGate(this.BuffGateDescInfoMap.get(t), s.WaveGroupIndex, s.BuffGateId, KscData_1.KscEntityRemoveReason.Dead, s.SubLevelIndex); this.DropBuffGateMap.delete(t))
     }
     GetCurGenerateGroup()
     {
-
         return this.GenerateGroupList[this.CurGenerateGroupIndex]
     }
 }

@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AbstractGameplayShopExchangePopViewProxy = void 0;
 const GameplayShopTextData_1 = require("./GameplayShopTextData");
 class AbstractGameplayShopExchangePopViewProxy
 {
-
     constructor()
     {
-
         this.CurrencyId = 0;
         this.CurrencyIdList = [];
         this.CurrencyItemResourceId = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TaskMarkItem = void 0;
@@ -24,10 +23,8 @@ ServerMarkItem_1 = require("./ServerMarkItem");
 ONE_HUNDRED = 100;
 class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
 {
-
     constructor(t, e, i, r)
     {
-
         super(t, e, i, r);
         this.MarkRange = 0;
         this.RangeMarkShowDisUp = 0;
@@ -48,37 +45,30 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     }
     get MarkType()
     {
-
         return 12
     }
     get CanShowInDistance()
     {
-
         return this.sRi
     }
     set CanShowInDistance(t)
     {
-
         this.sRi !== t && (this.sRi = t) && 1 === this.MapType && (this.aRi = !1)
     }
     IsMultiMap()
     {
-
         return 0 !== this.GetMultiMapId()
     }
     GetMultiMapId()
     {
-
         return ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(this.TrackAreaId)?.Id ?? 0
     }
     LocateInGround()
     {
-
         return 0 === this.GetMultiMapId()
     }
     get InstanceDungeonId()
     {
-
         var t = this.ServerMarkInfo.InstanceDungeonId;
         e = ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(t);
         i = ModelManager_1.ModelManager.MapModel.CurrentInWorld;
@@ -87,17 +77,14 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     }
     get TrackAreaId()
     {
-
         return this.ServerMarkInfo.AreaId ?? 0
     }
     OnInitialize()
     {
-
         super.OnInitialize();
         var e = this.ServerMarkInfo;
         if (this.SetTrackData(e.TrackTarget); this.EnableCachePosition = !1; this.rRi = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId).IconDistant; this.NodeId = e.NodeId; this.NodeId)
         {
-
             if (this.TreeIncId = e.TreeId; this.Tree = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId); this.Ywg = e.IsBoundToParentQuest, !this.Tree) return;
             this.BtType = this.Tree.BtType;
             this.TreeConfigId = this.Tree.TreeConfigId;
@@ -111,7 +98,6 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
         i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId);
         if (i)
         {
-
             let t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.TreeConfigId : 0;
             0 === t && (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId); t = e?.RelatedQuestId ?? 0);
             e = 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t);
@@ -119,7 +105,6 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
             this.TrackFxScale = i.FxScale;
             this.OnAfterSetConfigId(
             {
-
                 ShowRange: i.ShowRange,
                 MarkPic: e,
                 ShowPriority: i.ShowPriority,
@@ -128,44 +113,47 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
         }
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && (i = e.Entity.GetComponent(3)) && (e = i.ActorLocationProxy; this.UpdateItemIsInDistance(e));
-        this.UpdateVisibleRelativeState()
+        this.UpdateVisibleRelativeState();
+        this.UpdateMultiMapFloorSelectedState()
     }
     OnDestroy()
     {
-
         1 === this.MapType && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterDailyQuestNotifyRange; this.TreeConfigId; this.NodeId, 1)
     }
     GetMarkItemViewType()
     {
-
         return 23
     }
     CreateView()
     {
-
         return new TaskMarkItemView_1.TaskMarkItemView(this)
     }
     OnUpdate(t)
     {
-
         this.UpdateItemIsInDistance(t);
-        this.UpdateVisibleRelativeState();
-        this.hRi(t)
+        this.hRi(t);
+        1 === this.MapType && this.UpdateMultiMapFloorSelectedState()
+    }
+    UpdateMultiMapFloorSelectedState()
+    {
+        var t = this.IsSelectThisFloor;
+        this.IsSelectThisFloor = this.GetIsSelectThisFloor(), t !== this.IsSelectThisFloor && this._il()
+    }
+    _il()
+    {
+        this.InnerView && !this.IsDestroy && this.InnerView.UpdateIcon()
     }
     GetTitleText()
     {
-
         var t = ModelManager_1.ModelManager.QuestNewModel;
         if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest)
         {
-
             var e = t.GetQuestName(this.TreeConfigId);
             if (!StringUtils_1.StringUtils.IsEmpty(e)) return e
         }
         e = this.ServerMarkInfo.InstanceDungeonId;
         if (e)
         {
-
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
             e = t.GetQuestConfig(e?.RelatedQuestId ?? 0);
             if (e?.TidName) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.TidName) ?? void 0
@@ -174,21 +162,17 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     }
     lRi(t)
     {
-
         this.nRi || (this.nRi = Vector_1.Vector.DistSquared2D(t; this.WorldPosition))
     }
     _Ri(t)
     {
-
         var e, i;
         this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (e = this.TreeConfigId; i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e)) && 4 === i.Type && (this.lRi(t); this.ServerMarkInfo.InstanceDungeonId === ModelManager_1.ModelManager.CreatureModel.GetInstanceId()) && (!this.oRi && this.nRi && this.nRi <= this.iRi && (this.oRi = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterDailyQuestNotifyRange, e; this.NodeId, 0)); this.oRi) && this.nRi && this.nRi > this.iRi && (this.oRi = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterDailyQuestNotifyRange, e; this.NodeId, 1))
     }
     UpdateItemIsInDistance(t)
     {
-
         if (0 === this.NodeId)
         {
-
             var e = 1 === this.MapType ? BattleUiDefine_1.CLAMP_RANGE : this.rRi;
             if (!e) return;
             this.lRi(t);
@@ -199,12 +183,10 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     }
     CheckCanShowView()
     {
-
         return this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst ? 1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.InstanceDungeonId)?.DungeonMapTrackSwitch : 1 === this.MapType) : !(!this.Ywg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked)
     }
     IsTracking()
     {
-
         var t = this.TreeConfigId;
         e = this.NodeId;
         let i = !1;
@@ -212,19 +194,16 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     }
     hRi(t)
     {
-
         var e, i;
         1 === this.MapType && this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && 0 === this.NodeId && this.IsCanShowView && !this.aRi && ((e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)) ? ((i = new LogReportDefine_1.QuestDiscoverLogData).i_quest_id = this.TreeConfigId; i.i_quest_type = e.Type ?? 0; i.i_icon_distance = BattleUiDefine_1.CLAMP_RANGE; i.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId; i.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father; i.f_pos_x = t.X; i.f_pos_y = t.Y; i.f_pos_z = t.Z, LogReportController_1.LogReportController.LogReport(i); this.aRi = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LogReport", 18, "发送任务日志时,找不到任务对象", ["questId";
 this.TreeConfigId]))
     }
     IsBtTypeQuest()
     {
-
         return this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest
     }
     GetInteractiveFlag()
     {
-
         return (this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay || this.InstanceDungeonId !== HonamiStoryDefine_1.HONAMI_DUNGEON_ID) && super.GetInteractiveFlag()
     }
 }

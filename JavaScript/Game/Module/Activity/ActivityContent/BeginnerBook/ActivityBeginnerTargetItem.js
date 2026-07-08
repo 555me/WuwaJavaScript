@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityBeginnerTargetItem = void 0;
@@ -20,10 +19,8 @@ ActivityController_1 = require("../../ActivityController");
 RoleController_1 = require("../../../RoleUi/RoleController");
 class ActivityBeginnerTargetItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.aNe = [-1, ""];
         this.hNe = !1;
@@ -32,18 +29,15 @@ class ActivityBeginnerTargetItem extends GridProxyAbstract_1.GridProxyAbstract
         this._Ne = void 0;
         this.uNe = () =>
         {
-
             var e;
             if (this.hNe) switch (this.aNe[0] - 1)
             {
-
                 case 0:
                     UiManager_1.UiManager.OpenView("QuestView"; this.aNe[1]);
                     break;
                 case 1:
                     var r = ConfigManager_1.ConfigManager.MapConfig?.GetConfigMark(Number(this.aNe[1]));
                     r ? (r = {
-
                         MarkType: r.ObjectType,
                         MarkId: r.MarkId,
                         OpenFogId: 0
@@ -60,7 +54,6 @@ this.aNe[1]]);
                     break;
                 case 4:
                     r = {
-
                         TabViewName: this.aNe[1],
                         Param: void 0
                     };
@@ -85,20 +78,17 @@ this.aNe[1]])
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UIText]];
         this.BtnBindInfo = [[4;
 this.uNe]]
     }
     OnStart()
     {
-
         this._Ne = new SmallItemGrid_1.SmallItemGrid;
         this._Ne.Initialize(this.GetItem(2).GetOwner())
     }
     Refresh(e, r, i)
     {
-
         this.DataId = e;
         e = ConfigManager_1.ConfigManager.ActivityBeginnerBookConfig?.GetActivityBeginnerConfig(e);
         if (this.cNe(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.SourceTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.SourceDesc); this.lNe = e.ConditionId, !(e.JumpTo.size <= 0))
@@ -107,13 +97,10 @@ this.uNe]]
     }
     cNe(r)
     {
-
         switch (r.SourceType)
         {
-
             case 1:
                 var e = {
-
                     Data: void 0,
                     Type: 4,
                     ItemConfigId: (ConfigManager_1.ConfigManager.WeaponConfig?.GetTrialWeaponConfig(r.SourceId))?.WeaponId
@@ -121,11 +108,9 @@ this.uNe]]
                 this._Ne?.Apply(e);
                 this._Ne?.BindOnExtendToggleClicked(() =>
                 {
-
                     var e = new WeaponTrialData_1.WeaponTrialData;
                     e = (e.SetTrialId(r.SourceId),
                     {
-
                         WeaponDataList: [e],
                         SelectedIndex: 0
                     });
@@ -134,7 +119,6 @@ this.uNe]]
                 break;
             case 3:
                 e = {
-
                     Data: void 0,
                     Type: 4,
                     ItemConfigId: r.SourceId
@@ -142,13 +126,11 @@ this.uNe]]
                 this._Ne?.Apply(e);
                 this._Ne?.BindOnExtendToggleClicked(() =>
                 {
-
                     ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r.SourceId)
                 });
                 break;
             case 0:
                 e = {
-
                     Data: void 0,
                     Type: 2,
                     ItemConfigId: r.SourceId
@@ -156,14 +138,12 @@ this.uNe]]
                 this._Ne?.Apply(e);
                 this._Ne?.BindOnExtendToggleClicked(() =>
                 {
-
                     var e = [r.SourceId];
                     RoleController_1.RoleController.OpenRoleMainView(1, 0, e)
                 });
                 break;
             case 2:
                 e = {
-
                     Data: void 0,
                     Type: 3,
                     ItemConfigId: r.SourceId
@@ -171,19 +151,16 @@ this.uNe]]
                 this._Ne?.Apply(e);
                 this._Ne?.BindOnExtendToggleClicked(() =>
                 {
-
                     ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r.SourceId)
                 })
         }
     }
     SetEnableJump(e)
     {
-
         this.hNe = e
     }
     SetFinish(e)
     {
-
         this.GetItem(0)?.SetUIActive(!e);
         this.GetItem(1)?.SetUIActive(e);
         this.GetItem(3)?.SetUIActive(e);

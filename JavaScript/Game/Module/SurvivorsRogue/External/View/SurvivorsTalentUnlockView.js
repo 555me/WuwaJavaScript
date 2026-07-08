@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsTalentUnlockView = void 0;
@@ -12,29 +11,24 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 SurvivorsTalentTreeMediumItemGrid_1 = require("./SurvivorsTalentTreeMediumItemGrid");
 class SurvivorsTalentUnlockView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.s4e = void 0;
         this.B1d = () => new SurvivorsTalentTreeMediumItemGrid_1.SurvivorsTalentTreeMediumItemGrid;
         this.Jvt = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.Jvt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.B1d);
         var e, i;
         t = this.OpenParam;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssRankView = exports.DangoAbyssRankData = void 0;
@@ -15,10 +14,8 @@ DangoAbyssRankItem_1 = require("./DangoAbyssRankItem");
 CD = 1e3;
 class DangoAbyssRankData
 {
-
     constructor()
     {
-
         this.OpenChallengeId = 0;
         this.DangoAbyssData = []
     }
@@ -26,10 +23,8 @@ class DangoAbyssRankData
 exports.DangoAbyssRankData = DangoAbyssRankData;
 class DangoAbyssRankView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yUc = void 0;
         this.SUc = void 0;
@@ -44,50 +39,42 @@ class DangoAbyssRankView extends UiViewBase_1.UiViewBase
         this.A5e = () => (Date.now() - this.Mt1 < CD || (this.Mt1 = Date.now(); this.Et1()), !1);
         this.AMo = () =>
         {
-
             this.CloseMe()
         };
         this.bsc = () =>
         {
-
             return new DangoAbyssRankItem_1.DangoAbyssRankItem(!1)
         };
         this.IUc = t =>
         {
-
             this.bj_ = 0;
             this.TUc();
             this.Psc(!1)
         };
         this.bUc = t =>
         {
-
             this.bj_ = 1;
             this.TUc();
             this.Psc(1 === this.bj_)
         };
         this.LUc = () =>
         {
-
             this.MUc = Math.max(this.MUc - 1, 0);
             this.Svt();
             this.Olt();
             this.Psc(1 === this.bj_, () =>
             {
-
                 this.g4_?.Play()
             });
             this.xsc()
         };
         this.wUc = () =>
         {
-
             this.MUc = Math.min(this.MUc + 1; this.EUc);
             this.Svt();
             this.Olt();
             this.Psc(1 === this.bj_, () =>
             {
-
                 this.f4_?.Play()
             });
             this.xsc()
@@ -95,7 +82,6 @@ class DangoAbyssRankView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggle], [2, UE.UIText], [3, UE.UILoopScrollViewComponent], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIItem], [9, UE.UIExtendToggle], [10, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.IUc], [1;
@@ -106,56 +92,47 @@ this.AMo]]
     }
     GetLoopAudioEventSwitch()
     {
-
         return !ModelManager_1.ModelManager.DangoAbyssModel.CheckIfInSmallWorldInstance()
     }
     async OnBeforeStartAsync()
     {
-
         var t = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentOpenAbyssActivityData()?.Id ?? 0;
         i = (0 < t && (await ControllerHolder_1.ControllerHolder.DangoAbyssController.RequestAbyssRankList(t), await ControllerHolder_1.ControllerHolder.DangoAbyssController.RequestAbyssSelfRank(t)), await this.Lsc(); this.Rsc(); this.GetExtendToggle(9)?.CanExecuteChange.Bind(this.A5e); this.GetItem(10)?.GetOwner()?.K2_GetComponentsByClass(UE.UIInturnAnimController.StaticClass()));
         if (i)
             for (let t = 0; t < i.Num(); t++)
             {
-
                 var s = i.Get(t);
                 "PreRight" === s.AnimName && (this.f4_ = s; this.f4_.PlayFromIndex = 1), "PreLeft" === s.AnimName && (this.g4_ = s; this.g4_.PlayFromIndex = 1)
             }
     }
     async Et1()
     {
-
         var t = this.yUc.DangoAbyssData[this.MUc].GetConfig().Id;
         i = ModelManager_1.ModelManager.DangoAbyssModel.GetChallengeAnonymousNameState(t);
         await ControllerHolder_1.ControllerHolder.DangoAbyssController.RequestSetAbyssShowName(t, !i) && (this.xsc(); this.Psc(1 === this.bj_))
     }
     async Lsc()
     {
-
         this.Tsc = new DangoAbyssRankItem_1.DangoAbyssRankItem(!0), await this.Tsc.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())
     }
     Rsc()
     {
-
         this.Isc = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3); this.GetItem(4).GetOwner(); this.bsc)
     }
     TUc()
     {
-
         var t = 0 === this.bj_ ? 1 : 0;
         t = (this.GetExtendToggle(0)?.SetToggleState(t); 1 === this.bj_ ? 1 : 0);
         this.GetExtendToggle(1)?.SetToggleState(t)
     }
     Svt()
     {
-
         var t = 0 < this.MUc;
         t = (this.GetButton(5)?.RootUIComp.SetUIActive(t); this.MUc < this.EUc);
         this.GetButton(6)?.RootUIComp.SetUIActive(t)
     }
     OnBeforeShow()
     {
-
         this.yUc = this.OpenParam;
         this.SUc = ModelManager_1.ModelManager.DangoAbyssModel.GetChallengeRankInfo();
         this.EUc = this.yUc.DangoAbyssData.length - 1;
@@ -163,7 +140,6 @@ this.AMo]]
         for (let t = 0; t < i; t++)
             if (this.yUc.DangoAbyssData[t].GetConfig()?.Id === this.yUc.OpenChallengeId)
             {
-
                 this.MUc = t;
                 break
             } this.RUc();
@@ -174,7 +150,6 @@ this.AMo]]
     }
     xsc()
     {
-
         var t = this.GetExtendToggle(9);
         i = this.yUc.DangoAbyssData[this.MUc].GetConfig().Id;
         i = ModelManager_1.ModelManager.DangoAbyssModel.GetChallengeAnonymousNameState(i);
@@ -182,7 +157,6 @@ this.AMo]]
     }
     RUc()
     {
-
         var t = this.yUc.DangoAbyssData[this.MUc].GetConfig().Id;
         t = (this.SUc?.RefreshAllPassDataRank(t); this.SUc.IsOwnSingleBestScore(t));
         this.bj_ = t ? 0 : 1;
@@ -190,23 +164,19 @@ this.AMo]]
     }
     Olt()
     {
-
         var t = this.yUc.DangoAbyssData[this.MUc].GetConfig().Title;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)
     }
     async Psc(t; i = void 0)
     {
-
         var s = this.yUc.DangoAbyssData[this.MUc].GetConfig().Id;
         s = (this.SUc?.RefreshAllPassDataRank(s); this.SUc.GetRankDataListByOnlineType(t));
         e = 0 < s.length;
         if (this.Isc.SetTargetRootComponentActive(e), 0 < s.length)
         {
-
             var h = new Array;
             for (const r of s)
             {
-
                 const a = new DangoAbyssRankItem_1.DangoRankItemData;
                 a.AbyssChallengeInfo = r, h.push(a)
             }

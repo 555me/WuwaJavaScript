@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionExecBattleOption = exports.unionToUnionExecBattleOption = exports.UnionExecBattleOption = void 0;
@@ -11,10 +10,8 @@ var UnionExecBattleOption;
 
 function unionToUnionExecBattleOption(t, e)
 {
-
     switch (UnionExecBattleOption[t])
     {
-
         case "NONE":
             return;
         case "SetBattleTags":
@@ -28,10 +25,8 @@ function unionToUnionExecBattleOption(t, e)
 
 function unionListToUnionExecBattleOption(t, e, n)
 {
-
     switch (UnionExecBattleOption[t])
     {
-
         case "NONE":
             return;
         case "SetBattleTags":
@@ -43,7 +38,6 @@ function unionListToUnionExecBattleOption(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.SetBattleTags = 1] = "SetBattleTags";
     t[t.SetMonsterMoveTarget = 2] = "SetMonsterMoveTarget"

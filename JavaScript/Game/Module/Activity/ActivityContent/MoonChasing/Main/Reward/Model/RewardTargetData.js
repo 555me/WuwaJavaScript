@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardTargetData = void 0;
@@ -10,17 +9,14 @@ ConfigManager_1 = require("../../../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../../../Manager/ControllerHolder");
 TaskData_1 = require("../../../../Common/TaskItem/TaskData");
 taskStateResolver = {
-
-[Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetRunning]: 1,
+    [Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetRunning]: 1,
     [Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetFinish]: 0,
     [Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetTaken]: 2
 };
 class RewardTargetData
 {
-
     constructor(t)
     {
-
         this.Id = t;
         this.Status = Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetRunning;
         this.sOn = new TaskData_1.TaskData;
@@ -29,31 +25,26 @@ class RewardTargetData
     }
     IsFinished()
     {
-
         return this.Status === Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetFinish
     }
     IsTaken()
     {
-
         return this.Status === Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetTaken
     }
     GetRewardList()
     {
-
         var t, r;
         e = ConfigManager_1.ConfigManager.MoonChasingRewardConfig.GetRewardTargetById(this.Id);
         o = [];
         for ([t, r] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.TargetReward).DropPreview) o.push([
         {
-
             ItemId: t,
             IncId: 0
-}, r]);
+        }, r]);
         return o
     }
     ConvertToTaskData()
     {
-
         var t = ConfigManager_1.ConfigManager.MoonChasingRewardConfig.GetRewardTargetById(this.Id);
         return this.sOn.TaskId = this.Id;
         this.sOn.IsFinished = this.IsFinished();

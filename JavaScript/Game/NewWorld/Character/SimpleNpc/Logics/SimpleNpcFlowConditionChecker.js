@@ -1,20 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SimpleNpcFlowConditionChecker = void 0;
 const ModelManager_1 = require("../../../../Manager/ModelManager");
 class SimpleNpcFlowConditionChecker
 {
-
     static GetFlowActorIndex(e)
     {
-
         switch (e)
         {
-
             case 140:
                 return 0;
             case 141:
@@ -40,10 +36,8 @@ class SimpleNpcFlowConditionChecker
     }
     static CheckCondition(e)
     {
-
         switch (e.CheckType)
         {
-
             case 1:
                 return this.eor(e.CheckValue);
             case 2:
@@ -65,37 +59,30 @@ class SimpleNpcFlowConditionChecker
     }
     static eor(e)
     {
-
         return !0
     }
     static tor(e)
     {
-
         return !0
     }
     static ior(e)
     {
-
         return ModelManager_1.ModelManager.TimeOfDayModel.GameTime.DayState === e
     }
     static oor(e)
     {
-
         return 0 === e || 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)
     }
     static ror(e)
     {
-
         return 0 === e || ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e)
     }
     static CheckFirstEnter(e)
     {
-
         return !this.nor.has(e)
     }
     static SetFirstEnter(e)
     {
-
         this.nor.add(e)
     }
 }(exports.SimpleNpcFlowConditionChecker = SimpleNpcFlowConditionChecker).nor = new Set;

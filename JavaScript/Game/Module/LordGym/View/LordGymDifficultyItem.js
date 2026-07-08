@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymDifficultyItem = void 0;
@@ -12,10 +11,8 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class LordGymDifficultyItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.syi = -1;
         this.OnToggleClick = void 0;
@@ -23,23 +20,19 @@ class LordGymDifficultyItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]];
         this.OnToggleClick && (this.BtnBindInfo = [[0, () =>
         {
-
             this.OnToggleClick?.(this.GridIndex)
-}]])
+        }]])
     }
     OnStart()
     {
-
         this.CanExecuteChangeCallBack && this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => this.CanExecuteChangeCallBack?.(this.GridIndex) ?? !0);
         this.GetItem(4).SetUIActive(!1)
     }
     Refresh(t, e, i)
     {
-
         this.syi = t;
         var r;
         t = !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.syi) || !ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.syi);
@@ -48,17 +41,14 @@ class LordGymDifficultyItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     SetLevelText(t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.GymTitle)
     }
     OnSelected(t)
     {
-
         this.GetExtendToggle(0).SetToggleState(1, t)
     }
     OnDeselected(t)
     {
-
         this.GetExtendToggle(0).SetToggleState(0, t)
     }
 }

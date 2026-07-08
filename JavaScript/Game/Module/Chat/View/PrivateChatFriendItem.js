@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChatRoomItem = void 0;
@@ -18,10 +17,8 @@ TeamChatRoom_1 = require("../TeamChatRoom");
 WorldTeamChatRoom_1 = require("../WorldTeamChatRoom");
 class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Eyt = void 0;
         this.fye = 0;
@@ -30,26 +27,22 @@ class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract
         this.oft = void 0;
         this.Syt = t =>
         {
-
             1 === t && this.oft && this.oft(this.Eyt; this.fye)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.Syt]]
     }
     OnStart()
     {
-
         var t = this.GetItem(4);
         this.oSt = new PlayerHeadItem_1.PlayerHeadItem(t.GetOwner())
     }
     OnBeforeDestroy()
     {
-
         this.pSt = void 0;
         this.Eyt = void 0;
         this.fye = 0
@@ -58,10 +51,8 @@ this.Syt]]
     {}
     Refresh(t, i, e)
     {
-
         if (this.GetItem(6).SetUIActive(!1); this.GetItem(7).SetUIActive(!1); this.GetSprite(5).SetIsGray(!1), t instanceof PrivateChatRoom_1.PrivateChatRoom)
         {
-
             var s = t.GetTargetPlayerId();
             if (this.pSt = ModelManager_1.ModelManager.FriendModel.GetFriendById(s), !this.pSt) return;
             this.Eyt = 1;
@@ -74,35 +65,30 @@ this.Syt]]
         this.RefreshPlayerTexture();
         this.K7e();
         this.RefreshMuteItem();
-        this.Or0();
+        this.wA0();
         this.sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
     }
-    Or0()
+    wA0()
     {
-
         var t;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(); this.GetTexture(8)?.SetUIActive(t); t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"); this.SetTextureByPath(t; this.GetTexture(8))) : this.GetTexture(8)?.SetUIActive(!1)
     }
     sPa()
     {
-
         var t;
         void 0 !== this.Eyt && 1 === this.Eyt && ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(); this.GetItem(9)?.SetUIActive(!t)) : this.GetItem(9)?.SetUIActive(!1)
     }
     OnSelected(t)
     {
-
         this.SetToggleState(1);
         this.GetItem(2)?.SetUIActive(!1)
     }
     OnDeselected(t)
     {
-
         this.SetToggleState(0)
     }
     RefreshIsOnline(t)
     {
-
         var i = this.GetItem(6);
         t = t.IsOnline();
         i.SetUIActive(!t);
@@ -112,33 +98,28 @@ this.Syt]]
     }
     RefreshPlayerTexture()
     {
-
         var t;
         i = this.GetSprite(5);
         2 === this.Eyt || 3 === this.Eyt ? (i.SetUIActive(!0); this.oSt.SetActive(!1)) : (i?.SetUIActive(!1), (i = this.pSt?.PlayerId ?? ModelManager_1.ModelManager.PlayerInfoModel.GetId()) ? (t = ModelManager_1.ModelManager.ChatModel.GetChatPlayerData(i)?.GetPlayerIcon()) ? this.oSt.RefreshByRoleIdUseCard(t) : this.oSt.RefreshByPlayerId(i, !0) : this.oSt.SetActive(!1))
     }
     K7e()
     {
-
         var t, i;
         e = this.GetText(1);
         2 === this.Eyt || 3 === this.Eyt ? LguiUtil_1.LguiUtil.SetLocalText(e, "CurrentTeam") : (t = this.pSt.FriendRemark, StringUtils_1.StringUtils.IsEmpty(t) ? (i = this.pSt.PlayerName; e.SetText(i)) : e.SetText(t))
     }
     RefreshMuteItem()
     {
-
         var t;
         i = this.GetItem(3);
         this.pSt ? (t = ModelManager_1.ModelManager.ChatModel.IsInMute(this.pSt.PlayerId); i.SetUIActive(t)) : i.SetUIActive(!1)
     }
     BindOnClicked(t)
     {
-
         this.oft = t
     }
     SetToggleState(t)
     {
-
         var i = this.GetExtendToggle(0);
         i && i.GetToggleState() !== t && i.SetToggleState(t, !1)
     }

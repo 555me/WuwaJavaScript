@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityFlagChallengeSubView = void 0;
@@ -17,10 +16,8 @@ ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGenera
 RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.t4f = void 0;
         this.isC = void 0;
@@ -28,24 +25,20 @@ class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubView
         this.i0C = "";
         this.osC = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
         };
         this.KSC = () =>
         {
-
             this.asC();
             this.GOl()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIArtText], [8, UE.UIItem], [9, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.ActivityBaseData.Id;
         this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.t4f.SetData(this.ActivityBaseData);
@@ -61,7 +54,6 @@ class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubView
     }
     OnRefreshView()
     {
-
         this.GetText(2).ShowTextNew("Morale_32_Activity_DifficultTip");
         this.nsC();
         this.ssC();
@@ -71,22 +63,18 @@ class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubView
     }
     OnTimer(e)
     {
-
         this.VG_()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeLevelNewlyUnlock; this.KSC)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeLevelNewlyUnlock; this.KSC)
     }
     ssC()
     {
-
         var e = this.ActivityBaseData.Id;
         t = ModelManager_1.ModelManager.FlagChallengeModel.GetFixedLevel(e);
         t = (this.GetArtText(7).SetText(t.toString()), ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e));
@@ -96,37 +84,31 @@ class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubView
     }
     nsC()
     {
-
         var e;
         t = this.t4f.GetFunctional();
         this.ActivityBaseData.IsUnLock() ? (e = this.ActivityBaseData.GetPreGuideQuestFinishState(), t?.SetPanelConditionVisible(!1), e ? this.t4f.SetBtnText("Morale_32_Activity_EnterButt") : (this.t4f.SetBtnText("Morale_title_36"); e = this.ActivityBaseData.GetPreShowGuideQuestName(), t?.FunctionButton?.SetUiActive(!0), t?.SetPanelConditionVisible(!0), t?.SetLockSpriteVisible(!1), t?.SetLockConditionButtonVisible(!1), t?.SetLockTextByTextId("Morale_title_35", e))) : (t.FunctionButton?.SetUiActive(!1); t.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id))
     }
     asC()
     {
-
         var e = this.hsC();
         this.rsC.SetActive(e)
     }
     hsC()
     {
-
         var e = this.ActivityBaseData;
         return !!e.IsUnLock() && !!e.GetPreGuideQuestFinishState() && ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e.Id).HasLevelNewlyUnlocked()
     }
     VG_()
     {
-
         var e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.EndShowTime; this.i0C);
         this.GetText(9)?.SetText(e)
     }
     GOl()
     {
-
         (this.t4f?.GetFunctional())?.SetFunctionRedDotVisible(this.hsC())
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         return "Chaqi_ConfirmBtn" === e[0] && (e = this.t4f.GetFunctionalButtonItem()) ? [e, e] : void 0
     }
 }

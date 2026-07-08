@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRogueGridSelectBase = void 0;
@@ -10,10 +9,8 @@ UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
 class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.InteractAnimationPlayer = void 0;
         this.StateAnimationPlayer = void 0;
@@ -21,34 +18,28 @@ class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.InteractAnimationPlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.StateAnimationPlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     SetSelected(e)
     {
-
         this.vIl = e
     }
     SetState(e)
     {
-
         this.GetItem(0).SetUIActive(e);
         this.GetItem(1).SetUIActive(!e)
     }
     SetSequenceToStart(e)
     {
-
         this.uBd(this.RootItem.GetOwner(), e)
     }
     ResetAllSequence()
     {
-
         this.SetSequenceToStart("Float");
         var e = this.InteractAnimationPlayer.GetCurrentSequence();
         e && (this.uBd(this.RootItem.GetOwner(), e); this.InteractAnimationPlayer.StopPlayingSequence());
@@ -57,10 +48,8 @@ class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase
     }
     PlaySequence(e; t = !1)
     {
-
         switch (e)
         {
-
             case "Float":
             case "Move":
             case "Pre":
@@ -74,7 +63,6 @@ class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase
                 s = this.StateAnimationPlayer.GetCurrentSequence();
                 if (s)
                 {
-
                     if (t && e === s) return;
                     this.uBd(this.RootItem.GetOwner(), s);
                     this.StateAnimationPlayer.StopPlayingSequence()
@@ -84,7 +72,6 @@ class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase
     }
     uBd(e, t)
     {
-
         e.SequenceJumpToSecondByKey(t, new UE.FrameTime)
     }
 }

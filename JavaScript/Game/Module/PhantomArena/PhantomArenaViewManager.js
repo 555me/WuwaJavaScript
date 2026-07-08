@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.roleStateInPhantomArenaMainViewTabView = exports.phantomArenaChildViewCreateInfo = void 0;
@@ -14,7 +13,6 @@ PhantomArenaEntranceGymTabView_1 = require("./Prepare/Entrance/PhantomArenaEntra
 PhantomArenaEntranceRepeatTabView_1 = require("./Prepare/Entrance/PhantomArenaEntranceRepeatTabView");
 PhantomArenaRoleSelectTabView_1 = require("./Prepare/RoleSelect/PhantomArenaRoleSelectTabView");
 exports.phantomArenaChildViewCreateInfo = {
-
     PhantomArenaRoleSelectTabView: [PhantomArenaRoleSelectTabView_1.PhantomArenaRoleSelectTabView, "UiItem_OutsideSelectRole"],
     PhantomArenaChallengeDetailTabView: [PhantomArenaChallengeDetailTabView_1.PhantomArenaChallengeDetailTabView, "UiItem_OutsideBattleDetail"],
     PhantomArenaChallengeDetailTabViewNew: [PhantomArenaChallengeDetailTabViewNew_1.PhantomArenaChallengeDetailTabViewNew, "UiItem_OutsideBattleDetailNew"],
@@ -25,7 +23,6 @@ exports.phantomArenaChildViewCreateInfo = {
     PhantomArenaEntranceGymTabView: [PhantomArenaEntranceGymTabView_1.PhantomArenaEntranceGymTabView, "UiItem_SoundRemnantArenaLevel"]
 };
 exports.roleStateInPhantomArenaMainViewTabView = {
-
     PhantomArenaRoleSelectTabView: !0,
     PhantomArenaChallengeDetailTabView: !0,
     PhantomArenaDeckOverviewTabView: !1,

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRogueOpSelectView = void 0;
@@ -10,10 +9,8 @@ UiManager_1 = require("../../../Ui/UiManager");
 MapRogueOp_1 = require("./MapRogueOp");
 class MapRogueOpSelectView extends MapRogueOp_1.MapRogueOp
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CloseViewFunc = void 0;
         this.UpdateViewFunc = void 0;
@@ -25,29 +22,14 @@ class MapRogueOpSelectView extends MapRogueOp_1.MapRogueOp
     }
     get IsMax()
     {
-
         return this.CurrentSelectCount >= this.MaxSelectCount
     }
     ToString()
     {
-
-        return `[SelectView] IncId:${
-
-this.IncId
-} Type:${
-
-this.Data.GEc?.QEc?.hIc
-} Cur:${
-
-this.CurrentSelectCount
-} Max:${
-
-this.MaxSelectCount
-} Lock:` + this.Ujt
+        return `[SelectView] IncId:${this.IncId} Type:${this.Data.GEc?.QEc?.hIc} Cur:${this.CurrentSelectCount} Max:${this.MaxSelectCount} Lock:` + this.Ujt
     }
     OnUpdate()
     {
-
         var e = this.Data.GEc.QEc;
         this.MaxSelectCount = e.po1;
         this.CurrentSelectCount = e.vo1;
@@ -57,34 +39,27 @@ this.MaxSelectCount
     }
     GetGainDataList()
     {
-
         return this.Data.GEc?.QEc?.fIc ?? []
     }
     Select(e)
     {
-
         this.Ujt || (this.Ujt = !0; this.OpExecuteClientId = e; this.ExecuteOp(e =>
         {
-
             e || (this.Ujt = !1)
         }))
     }
     SelectAll(e)
     {
-
         this.Ujt || (this.Ujt = !0; this.ExecuteOpMultiSelect(e; e =>
         {
-
             e || (this.Ujt = !1)
         }))
     }
     OnStartExecute(e)
     {
-
         var t = this.Data.GEc.QEc;
         if (t) switch (t.hIc)
         {
-
             case Protocol_1.Aki.Protocol.hIc.Proto_Complex:
                 UiManager_1.UiManager.OpenView("MapRogueRewardView"; this.IncId);
                 break;
@@ -104,7 +79,6 @@ this.MaxSelectCount
     {}
     OnDelete(e)
     {
-
         this.CloseViewFunc?.()
     }
 }

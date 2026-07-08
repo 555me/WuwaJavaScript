@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionFadeInScreen = void 0;
@@ -11,20 +10,16 @@ LevelLoadingController_1 = require("../../LevelLoading/LevelLoadingController");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionFadeInScreen extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yDe = () =>
         {
-
             this.FinishExecute(!0)
         }
     }
     OnExecute()
     {
-
         ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1);
         var e = this.ActionInfo.Params;
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0;
@@ -33,13 +28,11 @@ class FlowActionFadeInScreen extends FlowActionBase_1.FlowActionBase
     }
     OnBackgroundExecute()
     {
-
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0;
         this.FinishExecute(!0)
     }
     OnRollback(e, o)
     {
-
         LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "FlowActionFadeInScreen_Rollback")
     }
 }

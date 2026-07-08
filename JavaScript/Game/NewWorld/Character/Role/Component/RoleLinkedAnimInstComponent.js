@@ -2,7 +2,6 @@
 var RoleLinkedAnimInstComponent_1;
 __decorate = this && this.__decorate || function (e, t, n, i)
 {
-
     var o;
     s = arguments.length;
     r = s < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, n) : i;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, n, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleLinkedAnimInstComponent = void 0;
@@ -29,10 +27,8 @@ CharacterNameDefines_1 = require("../../Common/CharacterNameDefines");
 CharacterLinkedAnimInstComponent_1 = require("../../Common/Component/CharacterLinkedAnimInstComponent");
 let RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = class RoleLinkedAnimInstComponent extends CharacterLinkedAnimInstComponent_1.CharacterLinkedAnimInstComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TagComp = void 0;
         this.MorphComp = void 0;
@@ -41,19 +37,15 @@ let RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = class RoleLink
         this.Hpg = void 0;
         this.OnPrevTagChanged = (e, t) =>
         {
-
             if (t)
             {
-
                 const n = RoleLinkedAnimInstComponent_1.PreloadMap.get(e);
                 if (0 === this.CurrentActivate && this.fLm !== n)
                 {
-
                     const i = this.GetGameplayABPAssetPath(n);
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 6, "LinkedAnim: OnPrevTagChanged", ["tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["Path", i], ["Actor";
 this.AnimComp?.Actor?.GetName() ?? "None"]), "" !== i && (this.gLm = n, ResourceSystem_1.ResourceSystem.LoadAsync(i, ue_1.Class; e =>
                     {
-
                         var t;
                         e ? 0 === this.CurrentActivate && this.gLm === n && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 6, "LinkedAnim", ["Class", e?.GetName()], ["Actor";
 this.AnimComp?.Actor?.GetName() ?? "None"]); this.Hpg = e; this.fLm = n; t = this.AnimComp?.Actor?.Mesh) && (t.LinkAnimGraphByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY, e), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged; t.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 57, "Invalid LinkedAnim", ["path", i], ["Actor";
@@ -67,7 +59,6 @@ this.AnimComp?.Actor?.GetName() ?? "None"])
         };
         this.OnActivateTagChanged = (e, t) =>
         {
-
             var n;
             t ? (t = RoleLinkedAnimInstComponent_1.ActivateMap.get(e); this.CurrentActivate !== t && (this.fLm === t ? this.CurrentActivate = t : (0 !== this.fLm && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Role", 6, "LinkedAnim: OnActivateTagChanged 没有预加载就使用", ["CurrentPreload";
 this.fLm], ["name", t], ["Actor";
@@ -76,22 +67,18 @@ this.AnimComp?.Actor?.GetName() ?? "None"]); e = this.AnimComp?.Actor?.Mesh) && 
         };
         this._7_ = (e, t, n) =>
         {
-
             var i = this.AnimComp?.Actor?.Mesh;
             i && this.Hpg && this.MorphComp?.Valid && 0 === this.MorphComp.GetMorphType() && i.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY)?.GetClass() !== this.Hpg && i.LinkAnimGraphByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY; this.Hpg)
         }
     }
     static get Dependencies()
     {
-
-        return [3, 220, 190]
+        return [3, 222, 192]
     }
     OnStart()
     {
-
-        if (super.OnStart(); this.TagComp = this.Entity.GetComponent(220); this.MorphComp = this.Entity.GetComponent(314), !RoleLinkedAnimInstComponent_1.cXm)
+        if (super.OnStart(); this.TagComp = this.Entity.GetComponent(222); this.MorphComp = this.Entity.GetComponent(318), !RoleLinkedAnimInstComponent_1.cXm)
         {
-
             RoleLinkedAnimInstComponent_1.cXm = !0;
             RoleLinkedAnimInstComponent_1.PreloadMap = new Map;
             RoleLinkedAnimInstComponent_1.ActivateMap = new Map;
@@ -101,7 +88,6 @@ this.AnimComp?.Actor?.GetName() ?? "None"]); e = this.AnimComp?.Actor?.Mesh) && 
         }
         if (this.TagComp)
         {
-
             for (var [t] of RoleLinkedAnimInstComponent_1.PreloadMap) this.TagComp.AddTagAddOrRemoveListener(t; this.OnPrevTagChanged);
             for (var [n] of RoleLinkedAnimInstComponent_1.ActivateMap) this.TagComp.AddTagAddOrRemoveListener(n; this.OnActivateTagChanged)
         }
@@ -109,10 +95,8 @@ this.AnimComp?.Actor?.GetName() ?? "None"]); e = this.AnimComp?.Actor?.Mesh) && 
     }
     OnEnd()
     {
-
         if (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_); this.TagComp)
         {
-
             for (var [e] of RoleLinkedAnimInstComponent_1.PreloadMap) this.TagComp.RemoveTagAddOrRemoveListener(e; this.OnPrevTagChanged);
             for (var [t] of RoleLinkedAnimInstComponent_1.ActivateMap) this.TagComp.RemoveTagAddOrRemoveListener(t; this.OnActivateTagChanged)
         }
@@ -120,13 +104,12 @@ this.AnimComp?.Actor?.GetName() ?? "None"]); e = this.AnimComp?.Actor?.Mesh) && 
     }
     SyncLinkGameplayAnimBlueprint(e)
     {
-
         return !!super.SyncLinkGameplayAnimBlueprint(e) && (e = this.AnimComp.Actor.Mesh, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged; e.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY)), !0)
     }
 };
 RoleLinkedAnimInstComponent.cXm = !1;
 RoleLinkedAnimInstComponent.PreloadMap = void 0;
 RoleLinkedAnimInstComponent.ActivateMap = void 0;
-RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(111)], RoleLinkedAnimInstComponent);
+RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(113)], RoleLinkedAnimInstComponent);
 exports.RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent;
 //# sourceMappingURL=RoleLinkedAnimInstComponent.js.map

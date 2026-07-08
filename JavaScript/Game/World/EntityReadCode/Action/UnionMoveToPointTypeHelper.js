@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionMoveToPointTypeHelper = void 0;
@@ -10,13 +9,10 @@ FbUniformMotion_1 = require("./FbUniformMotion");
 FbVariableMotion_1 = require("./FbVariableMotion");
 class UnionMoveToPointTypeHelper
 {
-
     static GetUnionMoveToPointTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionMoveToPointType.UniformMotion:
                 return new fb_action_1.UniformMotion;
             case fb_action_1.UnionMoveToPointType.VariableMotion:
@@ -27,10 +23,8 @@ class UnionMoveToPointTypeHelper
     }
     static ReadUnionMoveToPointType(e, o)
     {
-
         if (void 0 !== o) switch (e)
         {
-
             case fb_action_1.UnionMoveToPointType.UniformMotion:
                 return FbUniformMotion_1.FbUniformMotion.Create(o);
             case fb_action_1.UnionMoveToPointType.VariableMotion:

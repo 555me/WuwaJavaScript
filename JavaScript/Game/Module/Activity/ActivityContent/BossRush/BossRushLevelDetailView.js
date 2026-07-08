@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BuffEntry = exports.BossRushTeamRoleItem = exports.TeamItem = exports.BossRushLevelDetailView = void 0;
@@ -27,10 +26,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 BossRushController_1 = require("./BossRushController");
 class BossRushLevelDetailView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.aSn = void 0;
         this.d8t = void 0;
@@ -40,44 +37,36 @@ class BossRushLevelDetailView extends UiTabViewBase_1.UiTabViewBase
         this.HSn = [];
         this.pcr = () =>
         {
-
             ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = this.aSn.GetCurrentSelectLevel().GetInstanceDungeonId(), UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView"; this.aSn?.GetCurrentSelectLevel()?.GetInstanceDungeonId())
         };
         this.sOt = () =>
         {
-
             var t = this.aSn.LevelInfo.GetInstanceDungeonFormationNumb();
             let i = 0;
             if (this.aSn?.GetCurrentTeamMembers().forEach(e =>
                 {
-
                     0 !== e && i++
                 }); 0 === i) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushAtlestOneRole");
             else
             {
-
                 let e = 0;
                 for (const s of this.HSn) s.HaveBuff() && e++;
                 e < 2 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushBuffCountTips") : t > i ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(188)).FunctionMap.set(2, () =>
                 {
-
                     BossRushController_1.BossRushController.RequestStartBossRushByTeamData(this.aSn)
                 }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : BossRushController_1.BossRushController.RequestStartBossRushByTeamData(this.aSn)
             }
         };
         this.Xho = () =>
         {
-
             this.QSn()
         };
         this.Ylo = () =>
         {
-
             var t = ModelManager_1.ModelManager.RoleModel;
             i = this.aSn.GetCurrentTeamMembers();
             for (let e = 0; e < i.length; e++)
             {
-
                 var s = i[e];
                 s = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s)?.GetRoleId() ?? 0;
                 t.IsMainRole(s) && this.aSn.SetIndexTeamMembers(e, 0)
@@ -86,14 +75,12 @@ class BossRushLevelDetailView extends UiTabViewBase_1.UiTabViewBase
         };
         this.XSn = () =>
         {
-
             this.$Sn();
             this.YSn()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.pcr], [7;
@@ -101,11 +88,9 @@ this.sOt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.d8t = new TeamItem;
         this.d8t.BindOnSelectRoleCall(() =>
         {
-
             this.XSn()
         }), await this.d8t.CreateByActorAsync(this.GetItem(5).GetOwner());
         this.d8t.SetActive(!0);
@@ -119,7 +104,6 @@ this.sOt]]
     }
     ROn()
     {
-
         let e = "Start";
         ModelManager_1.ModelManager.BossRushModel.PlayBackAnimation && (e = "ShowView");
         this.SPe?.PlaySequencePurely(e);
@@ -127,22 +111,18 @@ this.sOt]]
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeBossRushBuff; this.Xho), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeBossRushBuff; this.Xho), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo)
     }
     OnBeforeShow()
     {
-
         this.aSn = ModelManager_1.ModelManager.BossRushModel.CurrentTeamInfo;
         for (const e of this.aSn.GetCurrentTeamMembers())
             if (ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && !ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e))
             {
-
                 this.aSn.ClearTeamInfo();
                 break
             } this.ROn();
@@ -155,42 +135,35 @@ this.sOt]]
     }
     $Sn()
     {
-
         var e = this.aSn.GetIfLevelTooLow();
         this.GetText(6).SetUIActive(e)
     }
     zSn()
     {
-
         var e = this.aSn.GetCurrentSelectLevel();
         this.SetTextureByPath(e.GetBigMonsterTexturePath(); this.GetTexture(0), "BossRushMainView")
     }
     eyn()
     {
-
         var e = this.aSn?.GetCurrentSelectLevel()?.GetConfig()?.BossCount;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "BossRushNumTips", e)
     }
     l3e()
     {
-
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ModelManager_1.ModelManager.BossRushModel.CurrentSelectActivityId).GetBossRushLevelDetailInfoById(this.aSn.GetCurrentSelectLevel().GetInstanceDungeonId())?.GetScore();
         t = this.GetText(8);
         e && 0 < e ? (t?.SetUIActive(!0), t?.SetText("" + e); this.GetItem(9)?.SetUIActive(!1)) : (t?.SetUIActive(!1); this.GetItem(9)?.SetUIActive(!0))
     }
     G8t()
     {
-
         this.d8t.Refresh(this.aSn)
     }
     YSn()
     {
-
         this.d8t.RefreshTeamRole(this.aSn)
     }
     QSn()
     {
-
         var t = 0 === ModelManager_1.ModelManager.BossRushModel.CurrentSelectBuffTabName ? this.aSn.GetPrepareSelectBuff() : this.aSn.GetPrepareSelectScoreBuff();
         for (let e = 0; e < t.length; e++) e < this.HSn.length && this.HSn[e].Refresh(t[e])
     }
@@ -198,10 +171,8 @@ this.sOt]]
 exports.BossRushLevelDetailView = BossRushLevelDetailView;
 class TeamItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NSn = void 0;
         this.OSn = void 0;
@@ -212,24 +183,19 @@ class TeamItem extends UiPanelBase_1.UiPanelBase
         this.jSn = void 0;
         this.nqe = () =>
         {
-
             UiManager_1.UiManager.OpenView("MultiTeamRoleSelectView"; this.RB_())
         };
         this.nG_ = (e, i) =>
         {
-
             if (!i.includes(e))
             {
-
                 var s = this.CurrentTeamData.LevelInfo?.GetInstanceDungeonConfig().FightFormationId;
                 let t = e;
                 for (const h of ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(s).TrialRole)
                 {
-
                     var r = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(h);
                     if (r?.Id === e)
                     {
-
                         t = r.ParentId;
                         break
                     }
@@ -237,7 +203,6 @@ class TeamItem extends UiPanelBase_1.UiPanelBase
                 if (t !== e && i.includes(t)) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushSameFormation"), !1;
                 for (const a of i)
                 {
-
                     let e = a;
                     var o = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(a);
                     if ((e = o ? o.ParentId : e) === t) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushSameFormation"), !1
@@ -248,20 +213,17 @@ class TeamItem extends UiPanelBase_1.UiPanelBase
         this.KSn = () => new BossRushTeamRoleItem;
         this.XSn = () =>
         {
-
             this.wB_()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.nqe]]
     }
     RB_()
     {
-
         var e;
         t = [];
         for (const a of ModelManager_1.ModelManager.RoleModel.GetRoleList()) 0 !== a.GetRoleId() && (e = MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(a, !1, !1), t.push(e));
@@ -269,7 +231,6 @@ this.nqe]]
         s = this.CurrentTeamData.LevelInfo?.GetInstanceDungeonConfig().FightFormationId;
         for (const n of ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(s).TrialRole)
         {
-
             var r = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(n);
             r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r.Id);
             r && i.push(MultiTeamRoleSelectView_1.MultiTeamRoleGridData.Phrase(r, !1, !1))
@@ -278,10 +239,8 @@ this.nqe]]
         o = new Array;
         h = (0 < i.length && (h = MultiTeamRoleSelectView_1.MultiTeamRoleData.Phrase("BossRushTrailRole", i), o.push(h)), o.push(s), MultiTeamRoleSelectView_1.MultiTeamRoleSelectData.Phrase(5, 3; this.CurrentTeamData.GetCurrentTeamMembers(), void 0, void 0, (t, e) =>
         {
-
             for (let e = 0; e < t.length; e++)
             {
-
                 var i = t[e];
                 this.CurrentTeamData.SetIndexTeamMembers(e, i)
             }
@@ -293,12 +252,10 @@ this.nqe]]
     }
     BindOnSelectRoleCall(e)
     {
-
         this.wB_ = e
     }
     async OnBeforeStartAsync()
     {
-
         this.NSn = new CommonSelectItem_1.CommonElementItem;
         this.OSn = new CommonSelectItem_1.CommonElementItem, await this.NSn.CreateByActorAsync(this.GetItem(3).GetOwner());
         this.NSn.SetActive(!0), await this.OSn.CreateByActorAsync(this.GetItem(4).GetOwner());
@@ -309,7 +266,6 @@ this.nqe]]
     }
     Refresh(e)
     {
-
         this.CurrentTeamData = e;
         this.ZSn(e);
         this.JSn(e);
@@ -318,21 +274,17 @@ this.nqe]]
     }
     sDn(e)
     {
-
         e = 0 < e.GetCurrentSelectLevel().GetRecommendElementIdArray().length ? "BossRushRecommendElement" : "BossRushRecommendElementNone";
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e)
     }
     ZSn(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BossRushRecommendLevel"; e.GetRecommendLevel().toString())
     }
     JSn(e)
     {
-
         this.kSn.forEach(e =>
         {
-
             e.SetActive(!1)
         });
         var t = e.GetCurrentSelectLevel().GetRecommendElementIdArray();
@@ -340,18 +292,15 @@ this.nqe]]
     }
     RefreshTeamRole(t)
     {
-
         var e = t.GetCurrentTeamMembers();
         i = [];
         for (i.push(...e.map(e => (
             {
-
                 RoleId: e,
                 TeamInfo: t,
                 OnSelectRole: this.XSn
             }))); i.length < 3;) i.push(
         {
-
             RoleId: 0,
             TeamInfo: t,
             OnSelectRole: this.XSn
@@ -362,10 +311,8 @@ this.nqe]]
 exports.TeamItem = TeamItem;
 class BossRushTeamData
 {
-
     constructor()
     {
-
         this.RoleId = 0;
         this.TeamInfo = void 0;
         this.OnSelectRole = void 0
@@ -373,20 +320,16 @@ class BossRushTeamData
 }
 class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ayn = new BossRushTeamData;
         this.OnClickButton = () =>
         {
-
             UiManager_1.UiManager.IsViewShow("TeamRoleSelectView") || UiManager_1.UiManager.OpenView("TeamRoleSelectView"; this.D5t())
         };
         this.Q4t = t =>
         {
-
             var e, i;
             if (t) return e = this.ayn.TeamInfo.GetCurrentTeamMembers()[this.GridIndex];
             i = this.ayn.TeamInfo.GetCurrentTeamMembers().findIndex(e => e === t);
@@ -395,7 +338,6 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
         this.v4t = t => -1 === this.ayn.TeamInfo.GetCurrentTeamMembers().findIndex(e => e === t);
         this.aDn = t =>
         {
-
             if (this.ayn.TeamInfo.GetCurrentTeamMembers()[this.GridIndex] === t) return !0;
             var e = this.ayn.TeamInfo.GetCurrentTeamMembers().findIndex(e => e === t);
             if (-1 !== e && e !== this.GridIndex) return !0;
@@ -405,11 +347,9 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
             s = !0;
             for (const a of e.TrialRole)
             {
-
                 var r = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(a);
                 if (r?.Id === t)
                 {
-
                     i = r.ParentId;
                     break
                 }
@@ -417,16 +357,13 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
             var o = this.ayn.TeamInfo.GetCurrentTeamMembers();
             for (let e = 0; e < o.length; e++)
             {
-
                 var h = o[e];
                 if (0 !== h && e !== this.GridIndex)
                 {
-
                     let e = h;
                     h = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(h);
                     if ((e = h ? h.ParentId : e) === i)
                     {
-
                         s = !1, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushSameFormation");
                         break
                     }
@@ -436,7 +373,6 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.X4t = t =>
         {
-
             var e = this.ayn.TeamInfo.GetCurrentTeamMembers()[this.GridIndex];
             i = this.ayn.TeamInfo.GetCurrentTeamMembers().findIndex(e => e === t);
             0 === e && -1 === i ? this.ayn.TeamInfo.SetIndexTeamMembers(this.GridIndex, t) : e === t ? this.ayn.TeamInfo.SetIndexTeamMembers(this.GridIndex, 0) : (this.ayn.TeamInfo.SetIndexTeamMembers(i, e); this.ayn.TeamInfo.SetIndexTeamMembers(this.GridIndex, t));
@@ -446,19 +382,16 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture]]
     }
     D5t()
     {
-
         var e = this.ayn.TeamInfo.LevelInfo?.GetInstanceDungeonConfig().FightFormationId;
         e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e);
         t = [];
         for (const o of ModelManager_1.ModelManager.RoleModel.GetRoleList()) 0 !== o.GetRoleId() && t.push(o);
         for (const h of e.TrialRole)
         {
-
             var i = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(h);
             i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.Id);
             t.push(i)
@@ -472,13 +405,11 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(e, t, i)
     {
-
         this.ayn = e;
         this.Zke()
     }
     Zke()
     {
-
         var e;
         0 === this.ayn.RoleId ? this.GetTexture(2).SetUIActive(!1) : (this.GetTexture(2).SetUIActive(!0); e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ayn.RoleId); this.SetRoleIcon(e.RoleHeadIconCircle; this.GetTexture(2); this.ayn.RoleId))
     }
@@ -486,22 +417,18 @@ class BossRushTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
 exports.BossRushTeamRoleItem = BossRushTeamRoleItem;
 class BuffEntry extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SlotIndex = 0;
         this.tyn = void 0;
         this.iyn = () =>
         {
-
             this.tyn?.State === Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushLock") : this.tyn?.State !== Protocol_1.Aki.Protocol.Iks.Proto_BuffInactive && (ModelManager_1.ModelManager.BossRushModel.CurrentChangeBuffSlot = this.SlotIndex, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RequestChangeBossRushView, "BossRushBuffSelectView"))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.iyn], [7;
@@ -509,7 +436,6 @@ this.iyn]]
     }
     Refresh(e)
     {
-
         (this.tyn = e).State === Protocol_1.Aki.Protocol.Iks.Proto_BuffInactive ? this.GetButton(0)?.SetSelfInteractive(!1) : (this.GetButton(0)?.SetSelectionState(0); this.GetButton(0)?.SetSelfInteractive(!0));
         this.oyn();
         this.ryn();
@@ -519,45 +445,37 @@ this.iyn]]
     }
     Kqn()
     {
-
         let e = "";
         e = this.tyn.State === Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked ? "BossRushLock" : this.tyn.State === Protocol_1.Aki.Protocol.Iks.Proto_BuffInactive ? "BossRushBuffDisableTips" : "BossRushBuffSelectTips", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)
     }
     bbn()
     {
-
         this.GetItem(8).SetUIActive(this.tyn.State === Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked)
     }
     qfo()
     {
-
         this.GetItem(7).SetUIActive(0 !== this.tyn.BuffId && this.tyn.State !== Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked)
     }
     oyn()
     {
-
         this.GetItem(1).SetUIActive(0 === this.tyn.BuffId);
         this.GetItem(2).SetUIActive(0 !== this.tyn.BuffId)
     }
     ryn()
     {
-
         0 !== this.tyn.BuffId && (this.nyn(); this.syn(); this.gSn())
     }
     gSn()
     {
-
         var e = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushBuffConfigById(this.tyn.BuffId).Texture;
         this.SetTextureByPath(e; this.GetTexture(4))
     }
     syn()
     {
-
         var e = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushBuffConfigById(this.tyn.BuffId);
         t = [];
         for (const s of e.DescriptionParam)
         {
-
             var i = RegExp(/\[(.*?)\]/g).exec(s);
             i && 1 < i.length && t.push(...i[1].split(","))
         }
@@ -565,13 +483,11 @@ this.iyn]]
     }
     nyn()
     {
-
         var e = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushBuffConfigById(this.tyn.BuffId);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Name)
     }
     HaveBuff()
     {
-
         return 0 < (this.tyn?.BuffId ?? 0)
     }
 }

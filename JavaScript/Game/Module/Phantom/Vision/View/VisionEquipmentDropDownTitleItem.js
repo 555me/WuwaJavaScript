@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionEquipmentDropDownTitleItem = void 0;
@@ -12,21 +11,17 @@ TitleItemBase_1 = require("../../../Common/DropDown/Item/TitleItemBase");
 VisionFetterSuitItem_1 = require("./VisionFetterSuitItem");
 class VisionEquipmentDropDownTitleItem extends TitleItemBase_1.TitleItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bxt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem]]
     }
     ShowTemp(e, t)
     {
-
         this.bxt || (this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(1)); this.bxt.Init().finally(() =>
         {}));
         var i = e;
@@ -39,7 +34,6 @@ class VisionEquipmentDropDownTitleItem extends TitleItemBase_1.TitleItemBase
     }
     OnBeforeDestroy()
     {
-
         this.bxt?.Destroy()
     }
 }

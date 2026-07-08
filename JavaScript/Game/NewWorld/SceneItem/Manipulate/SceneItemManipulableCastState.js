@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemManipulableCastState = void 0;
@@ -21,10 +20,8 @@ GameplayCueController_1 = require("../../Character/Common/Component/Abilities/Ga
 SceneItemManipulableBaseState_1 = require("./SceneItemManipulableBaseState");
 class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.SceneItemManipulableBaseState
 {
-
     constructor(t, i, e)
     {
-
         super(t);
         this.pYi = void 0;
         this.ZCg = void 0;
@@ -46,7 +43,6 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
         this.aeu = void 0;
         this.Ynr = () =>
         {
-
             this.AfterHit = !0
         };
         this.pYi = i;
@@ -54,35 +50,28 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
     }
     SetFinishCallback(t)
     {
-
         this.FinishCallback = t
     }
     SetHitCallback(t)
     {
-
         this.HitCallback = t
     }
     SetEnterCallback(t)
     {
-
         this.EnterCallback = t
     }
     OnEnter()
     {
-
-        if (this.StartCameraShake(this.pYi); this.StartGamepadShake(this.ZCg); this.Timer = 0; this.AfterHit = !1; this.SceneItem.ActorComp.Owner.OnActorHit.Clear(); this.HitCallback && (this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.HitCallback); this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.Ynr)); this.SceneItem.NeedRemoveControllerId = !0; this.SceneItem.OnCastItem(); this.SceneItem.TryAddTagById(1488763518), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设); this.SceneItem.ManipulateBaseConfig.投掷状态CueId && 0 < this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Num() && (this.aeu = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(241), void 0 !== this.aeu))
+        if (this.StartCameraShake(this.pYi); this.StartGamepadShake(this.ZCg); this.Timer = 0; this.AfterHit = !1; this.SceneItem.ActorComp.Owner.OnActorHit.Clear(); this.HitCallback && (this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.HitCallback); this.SceneItem.ActorComp.Owner.OnActorHit.Add(this.Ynr)); this.SceneItem.NeedRemoveControllerId = !0; this.SceneItem.OnCastItem(); this.SceneItem.TryAddTagById(1488763518), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.投掷状态碰撞预设); this.SceneItem.ManipulateBaseConfig.投掷状态CueId && 0 < this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Num() && (this.aeu = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(243), void 0 !== this.aeu))
             for (let t = 0; t < this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Num(); t++)
             {
-
                 var i = this.SceneItem.ManipulateBaseConfig.投掷状态CueId.GetKey(t);
                 e = this.SceneItem.ManipulateBaseConfig.投掷状态CueId.Get(i);
                 if (!(void 0 === e || e <= 0))
                 {
-
                     const s = this.aeu.AddCue(i);
                     s !== GameplayCueController_1.INVALID_CUE_HANDLE && (void 0 === (e = TimerSystem_1.TimerSystem.Delay(() =>
                     {
-
                         this.JAc.delete(s);
                         this.aeu?.RemoveCueByHandle(s)
                     }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "创建TimerHandle失败", ["CueId", i]); this.aeu.RemoveCueByHandle(s)) : this.JAc.set(s, e))
@@ -91,15 +80,12 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
     }
     OnTick(t)
     {
-
         return !0
     }
     OnExit()
     {
-
         if (this.StopCameraShake(); this.StopGamepadShake(this.ZCg); this.SceneItem.TryRemoveTagById(1488763518); this.NeedResetPhysicsMode = !0; this.NeedNotifyServer = !0; this.HitCallback && this.SceneItem.ActorComp.Owner.OnActorHit.Clear(); this.JAc && 0 < this.JAc.size)
         {
-
             for (var [t, i] of this.JAc) TimerSystem_1.TimerSystem.Remove(i);
             this.aeu?.RemoveCueByHandle(t);
             this.JAc.clear()
@@ -108,7 +94,6 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
     }
     StartCast()
     {
-
         var t = Vector_1.Vector.Dist(this.SceneItem.ActorComp.ActorLocationProxy; this.SceneItem.TargetActorComponent.ActorLocationProxy);
         let i = 1;
         var e = this.SceneItem.Config.ThrowCfg.MotionConfig;
@@ -121,7 +106,6 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
     }
     CalcDirection()
     {
-
         this.SceneItem.CalcCastTargetPoint();
         var t = Vector_1.Vector.Create(this.SceneItem.CastTargetLocation);
         t = (t.SubtractionEqual(this.StartLoc); this.SceneItem.ManipulateBaseConfig.投掷运动轨迹曲线?.IsValid() && (this.IsUsePath = t.Size() > ConfigManager_1.ConfigManager.ManipulateConfig.DontUseLineDistance); this.PathScaleFactor = t.Size(), t.Normalize(); this.CastDirection = Vector_1.Vector.Create(t), Vector_1.Vector.Create());
@@ -134,24 +118,20 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
     }
     UpdateRotationAccordingToVelocity()
     {
-
         var t;
         this.SceneItem.ManipulateBaseConfig.随速度调整朝向 && !this.AfterHit && ((t = this.SceneItem.ActorComp.GetPrimitiveComponent().GetComponentVelocity()).Normalize(MathCommon_1.MathCommon.SmallNumber); t = UE.KismetMathLibrary.Conv_VectorToVectorDouble(t); t = UE.KismetMathLibrary.D_FindLookAtRotation(this.SceneItem.ActorComp.ActorLocation; this.SceneItem.ActorComp.ActorLocation.op_Addition(t)); this.SceneItem.ActorComp.SetActorRotation(t, "[ManipulableCastState.UpdateRotationAccordingToVelocity]", !1))
     }
     UpdateLocation(t)
     {
-
         var i, e, s, h, o;
         this.SceneItem.PlayingMatchSequence || (i = Vector_1.Vector.Create(); this.IsUsePath ? ((o = Vector_1.Vector.Create(this.SceneItem.ManipulateBaseConfig.投掷运动轨迹曲线.GetVectorValue(t))).MultiplyEqual(this.PathScaleFactor); e = Vector_1.Vector.Create(); s = Vector_1.Vector.Create(); h = Vector_1.Vector.Create(); this.CastDirection.Multiply(o.X, e); this.Xnr.Multiply(o.Y, s); this.$nr.Multiply(o.Z, h), i.AdditionEqual(e).AdditionEqual(s).AdditionEqual(h), i.AdditionEqual(this.StartLoc)) : (o = UE.KismetMathLibrary.Ease(0, 1, t, 6, 3), Vector_1.Vector.Lerp(this.StartLoc; this.SceneItem.CastTargetLocation, o, i)); this.SceneItem.ActorComp.SetActorLocation(i.ToUeVector(), "[ManipulableCastState.UpdateLocation]", void 0 !== this.HitCallback))
     }
     HasHitCallback()
     {
-
         return void 0 !== this.HitCallback
     }
     CallHitCallback(t, i)
     {
-
         this.HitCallback && this.HitCallback(t, i)
     }
 }

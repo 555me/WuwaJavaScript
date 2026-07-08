@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -14,10 +13,8 @@ PostProcessTriggerStateOutside_1 = require("./PostProcessTriggerStateOutside");
 PostProcessTriggerStateOutsideToInside_1 = require("./PostProcessTriggerStateOutsideToInside");
 class PostProcessTrigger
 {
-
     constructor()
     {
-
         this.D1r = void 0;
         this.R1r = void 0;
         this.U1r = void 0;
@@ -28,18 +25,15 @@ class PostProcessTrigger
         this.x1r = "";
         this.w1r = (t, s, e) =>
         {
-
             this.B1r(s) && (this.A1r = 0)
         };
         this.b1r = (t, s, e, i) =>
         {
-
             this.B1r(s) && (this.A1r = 1)
         }
     }
     Init(t, s, e, i, r, o)
     {
-
         this.x1r = o;
         this.P1r = r;
         this.Lle = new StateMachine_1.StateMachine(this);
@@ -64,33 +58,27 @@ class PostProcessTrigger
     }
     GetWuYinQuBattleKey()
     {
-
         return this.x1r
     }
     GetWuYinQuBattleState()
     {
-
         return this.P1r
     }
     GetPostProcessComponent()
     {
-
         return this.U1r
     }
     B1r(t)
     {
-
         return !!UE.KismetSystemLibrary.IsValid(t) && t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()
     }
     Tick(t)
     {
-
         this.Lle.CurrentState !== this.A1r && (0 === this.Lle.CurrentState ? this.Lle.Switch(2) : 1 === this.Lle.CurrentState && this.Lle.Switch(3));
         this.Lle.Update(t)
     }
     Dispose()
     {
-
         this.D1r.OnComponentBeginOverlapNoGcAlloc.Remove(this.w1r);
         this.R1r.OnComponentEndOverlap.Remove(this.b1r)
     }

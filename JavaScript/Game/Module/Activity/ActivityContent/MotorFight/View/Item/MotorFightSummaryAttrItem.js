@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorFightSummaryAttrItem = void 0;
@@ -17,15 +16,12 @@ MotorFightDefine_1 = require("../../MotorFightDefine");
 WINGMAN_ATTACK_SPEED_ID = 1019;
 class MotorFightSummaryAttrItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText]]
     }
     Refresh(e, r, t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), MotorFightDefine_1.motorFightAttrShowTypeToName[e]);
         let o = void 0;
         var i, l, s;
@@ -33,7 +29,6 @@ class MotorFightSummaryAttrItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     KLg(e)
     {
-
         var r = e.Get(7) ?? 1;
         t = e.Get(11) ?? 0;
         r = Math.ceil(r * (1 + t * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND));

@@ -1,23 +1,19 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MathCommon = void 0;
 class MathCommon
 {
-
     constructor()
     {}
     static Clamp(t, o, a)
     {
-
         return t < o ? o : t < a ? t : a
     }
     static UnwindDegrees(t)
     {
-
         let o = t;
         for (; o > this.FlatAngle;) o -= this.RoundAngle;
         for (; o < -this.FlatAngle;) o += this.RoundAngle;
@@ -25,33 +21,27 @@ class MathCommon
     }
     static FloatSelect(t, o, a)
     {
-
         return 0 <= t ? o : a
     }
     static DegreeToRadian(t)
     {
-
         return this.DegToRad * t
     }
     static RadianToDegree(t)
     {
-
         return this.RadToDeg * t
     }
     static Lerp(t, o, a)
     {
-
         return t * (1 - a) + o * a
     }
     static LerpSin(t, o, a)
     {
-
         a = Math.sin(a * Math.PI / 2);
         return t * (1 - a) + o * a
     }
     static VectorNormalizeRotator(t)
     {
-
         var o = t.Pitch;
         a = t.Yaw;
         m = t.Roll;
@@ -64,12 +54,10 @@ class MathCommon
     }
     static WrapAngle(t)
     {
-
         return (t % this.RoundAngle + this.RoundAngle + this.FlatAngle) % this.RoundAngle - this.FlatAngle
     }
     static Warp(t, o, a)
     {
-
         a < o && ([o, a] = [a, o]);
         a -= o;
         return a < MathCommon.SmallNumber ? o : (t % a + a - o) % a + o

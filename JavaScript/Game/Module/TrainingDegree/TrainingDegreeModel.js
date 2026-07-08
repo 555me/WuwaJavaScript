@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrainingDegreeModel = exports.TrainingData = void 0;
@@ -16,10 +15,8 @@ MAX_ROLE_SIZE = 3;
 MIN_PROCESS = .2;
 class TrainingData
 {
-
     constructor()
     {
-
         this.NameId = "";
         this.FillAmount = -0;
         this.TipsId = "";
@@ -31,10 +28,8 @@ class TrainingData
 exports.TrainingData = TrainingData;
 class TrainingDegreeModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yRo = -0;
         this.IRo = void 0;
@@ -42,7 +37,6 @@ class TrainingDegreeModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         this.yRo = CommonParamById_1.configCommonParamById.GetFloatConfig("RoleTrainingDegreeNormal");
         this.IRo = CommonParamById_1.configCommonParamById.GetIntArrayConfig("TrainingDegreeSkillTypes");
         for (const e of QualityInfoAll_1.configQualityInfoAll.GetConfigList()) this.TRo.set(e.Id, e.TrainingWeight);
@@ -50,33 +44,27 @@ class TrainingDegreeModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.IRo = void 0;
         this.TRo.clear(), !0
     }
     GetTrainingDataList()
     {
-
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti)
         {
-
             var r = this.LRo();
             r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleTrainingDegreeConfig(r);
             if (r)
             {
-
                 let e = !0;
                 var a = new Array;
                 for (const D of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems())
                 {
-
                     var n = D.GetConfigId;
                     n = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(n);
                     n && (a.push(n), n.IsTrialRole() || (e = !1))
                 }
                 if (!e)
                 {
-
                     var o = [];
                     i = [];
                     t = [];
@@ -84,7 +72,6 @@ class TrainingDegreeModel extends ModelBase_1.ModelBase
                     s = this.IRo.length;
                     for (const R of a)
                     {
-
                         var g = this.TRo.get(R.GetRoleConfig().QualityId) ?? 1;
                         o.push(R.GetLevelData().GetLevel() * g);
                         let e = 0;
@@ -107,7 +94,6 @@ class TrainingDegreeModel extends ModelBase_1.ModelBase
                     for ([f, v, d, h, C] of [["ReviveTrainingItemRoleLevel", o, I, "SP_IconDeathLevel", 0], ["ReviveTrainingItemWeaponLevel", t, m, "SP_IconDeathWeapon", 1], ["ReviveTrainingItemEquipLevel", l, r, "SP_IconDeathVision", 2], ["ReviveTrainingItemSkillLevel", i, u, "SP_IconDeathTree", 3]])
                         if (!(d <= 0))
                         {
-
                             var T = v.length;
                             T > MAX_ROLE_SIZE && (v.sort((e, r) => r - e), v.splice(MAX_ROLE_SIZE, T - MAX_ROLE_SIZE));
                             let e = 0;
@@ -119,7 +105,6 @@ class TrainingDegreeModel extends ModelBase_1.ModelBase
                             T.TrainingType = C, c.push(T)
                         } if (!(c.length <= 0))
                     {
-
                         let e = c[0];
                         for (const L of c) L.FillAmount < e.FillAmount && (e = L);
                         e.FillAmount < this.yRo && (e.TipsId = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ReviveTrainingItemBad"); e.BgColor = "6a2e2b");
@@ -132,7 +117,6 @@ class TrainingDegreeModel extends ModelBase_1.ModelBase
     }
     LRo()
     {
-
         var e;
         r = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
         a = ConfigManager_1.ConfigManager.WorldLevelConfig.GetWorldLevelConfig(r);

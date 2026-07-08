@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HotFixNetworkDetectionView = void 0;
@@ -24,10 +23,8 @@ HotFixNetworkDetectionTips_1 = require("./HotFixNetworkDetectionTips");
 HotFixNetworkDetectSelectView_1 = require("./SelectServer/HotFixNetworkDetectSelectView");
 class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponentsAction
 {
-
     constructor()
     {
-
         super(...arguments);
         this.hrc = void 0;
         this.lrc = [];
@@ -40,32 +37,26 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
         this.crc = void 0;
         this.OnBackBtnClick = () =>
         {
-
             1 === this.qic ? this.crc.ShowTip("NetworkDetection_Ing") : this.urc()
         };
         this.Vic = () =>
         {
-
             1 === this.qic || 3 === this.qic ? this.crc.ShowTip("NetworkDetection_Ing") : this.drc(!0)
         };
         this.jic = () =>
         {
-
             var t = HotFixNetworkDetectionModel_1.HotFixNetworkDetectionModel.CurrentSelectServerData;
             void 0 === t ? this.GetText(4).SetText("") : (this.GetText(4).SetText(t.name), LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.SetDetectionConfig(t));
             this.l_i()
         };
         this.OnLeftBtnClick = () =>
         {
-
             1 === this.qic ? this.crc.ShowTip("NetworkDetection_Ing") : this.urc()
         };
         this.fwn = () =>
         {
-
             switch (this.qic)
             {
-
                 case 0:
                     this.Hic();
                     break;
@@ -85,26 +76,22 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
         };
         this.$ic = () =>
         {
-
             this.qic = 4;
             this.mrc(!1), LauncherLog_1.LauncherLog.Debug("网络检测->上传日志完成，热更阶段不打开客服界面");
             this.urc()
         };
         this.frc = () =>
         {
-
             var t = HotFixNetworkDetectionModel_1.HotFixNetworkDetectionModel.CurrentUiSelectSeverData;
             void 0 !== t && (LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.SetDetectionConfig(t) ? (HotFixNetworkDetectionModel_1.HotFixNetworkDetectionModel.CurrentSelectServerData = t; this.jic()) : (HotFixNetworkDetectionModel_1.HotFixNetworkDetectionModel.CurrentSelectServerData = void 0; this.crc.ShowTip("NetworkDetection_Error")))
         };
         this.$ct = (t, e) =>
         {
-
             0 !== t && HotPatchInputDefine_1.axisMappings.手柄右摇杆垂直方向 === e && this.GetUiScrollViewWithScrollBar(6).SetVelocity(t * HotPatchInputDefine_1.SCROLLBAR_INTERVAL)
         }
     }
     async LoadAsync(t)
     {
-
         await this.AttachElementAsyncFromPath(101, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_ServerSelection.UiView_ServerSelection", HotFixNetworkDetectSelectView_1.HotFixNetworkDetectSelectView);
         this.drc(!1);
         this.GetElement(101).OnSelectServerCallBack = this.frc;
@@ -117,7 +104,6 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
     }
     OnStart()
     {
-
         this.GetButton(1).OnClickCallBack.Bind(this.OnBackBtnClick);
         this.GetButton(5).OnClickCallBack.Bind(this.Vic), HotFixManager_1.HotFixManager.SetLocalText(this.GetText(2), "NetworkDetection_Title");
         this.E9i = this.AttachElement(9, HotFixButtonItem_1.HotFixButtonItem);
@@ -127,14 +113,12 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
         e = this.GetItem(7).GetOwner();
         this.hrc = new HotFixLayout_1.HotFixLayout(t, () =>
         {
-
             var t = new HotFixNetworkDetectionEntryItem_1.HotFixNetworkDetectionEntryItem;
             return this.lrc.push(t), t
         }, e), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAxis(HotPatchInputDefine_1.axisMappings.手柄右摇杆垂直方向; this.$ct)
     }
     OnShow()
     {
-
         this.qic = 0;
         var t = HotFixNetworkDetectionModel_1.HotFixNetworkDetectionModel.GetNetworkDetectionLayoutItemData();
         this.hrc.RefreshByData(t);
@@ -145,17 +129,14 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
     }
     OnHide()
     {
-
         HotFixNetworkDetectionModel_1.HotFixNetworkDetectionModel.ResetInterruptDetectionCheckTime()
     }
     OnBeforeDestroy()
     {
-
         this.kic?.InterruptUploadLog(), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAxis(HotPatchInputDefine_1.axisMappings.手柄右摇杆垂直方向; this.$ct)
     }
     Wic()
     {
-
         var t = LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.IsGlobalPlayer();
         e = t;
         this.GetItem(3).SetUIActive(e);
@@ -163,21 +144,17 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
     }
     drc(t)
     {
-
         this.GetElement(101).SetActive(t)
     }
     mrc(t)
     {
-
         this.GetElement(102).SetActive(t)
     }
     l_i()
     {
-
         var t = HotFixNetworkDetectionModel_1.HotFixNetworkDetectionModel.CurrentSelectServerData;
         switch (this.GetButton(9).SetSelfInteractive(void 0 !== t && 1 !== this.qic); this.qic)
         {
-
             case 0:
                 HotFixManager_1.HotFixManager.SetLocalText(this.GetText(11), "NetworkDetection_Start_Tips");
                 this.E9i.SetLocalText("NetworkDetection_Start");
@@ -200,7 +177,6 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
     }
     urc()
     {
-
         this.SetActive(!1);
         this.mrc(!1);
         this.crc.SetActive(!1);
@@ -208,27 +184,23 @@ class HotFixNetworkDetectionView extends LaunchComponentsAction_1.LaunchComponen
     }
     async Hic()
     {
-
         this.qic = 1;
         this.l_i(), LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.ReportDetectionLog(new HotPatchLogReport_1.LauncherNetworkDetectionBaseLog);
         var e = (new Date).getTime();
         for (const t of this.lrc)
         {
-
             if (this.IsClear) return;
             await t.Proceed()
         }
         var i = (new Date).getTime();
         if (!this.IsClear)
         {
-
             this.qic = 2;
             this.l_i();
             let t = -1;
             for (const n of this.hrc.GetDataList())
                 if (!1 === n.Result?.Success)
                 {
-
                     t = n.EntryData.Type;
                     break
                 } var o = new HotPatchLogReport_1.LauncherNetworkDetectionResultLog;

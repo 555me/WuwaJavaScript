@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemViewData = void 0;
@@ -11,122 +10,98 @@ ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 class ItemViewData
 {
-
     constructor(e)
     {
-
         this.Lmi = e
     }
     SetItemViewInfo(e)
     {
-
         this.Lmi = e
     }
     GetItemViewInfo()
     {
-
         return this.Lmi
     }
     Dmi(e)
     {
-
         this.Lmi.IsNewItem = e
     }
     SetIsLock(e)
     {
-
         this.Lmi.IsLock = e
     }
     SetIsDeprecate(e)
     {
-
         this.Lmi.IsDeprecate = e
     }
     SetHasRedDot(e)
     {
-
         this.Lmi.HasRedDot = e
     }
     GetRedDotDisableRule()
     {
-
         var e = this.GetConfigId();
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
         return e ? e.RedDotDisableRule : 0
     }
     GetConfigId()
     {
-
         return this.Lmi.ConfigId
     }
     GetUniqueId()
     {
-
         return this.GetItemDataBase()?.GetUniqueId()
     }
     GetQuality()
     {
-
         return this.GetItemDataBase()?.GetQuality()
     }
     SetCount(e)
     {
-
         this.Lmi.Count = e
     }
     GetCount()
     {
-
         return this.Lmi.Count
     }
     SetStackId(e)
     {
-
         this.Lmi.StackId = e
     }
     GetStackId()
     {
-
         return this.Lmi.StackId
     }
     SetSelectOn(e)
     {
-
         this.Lmi.IsSelectOn = e
     }
     GetSelectOn()
     {
-
         return this.Lmi.IsSelectOn
     }
     SetSelectNum(e)
     {
-
         this.Lmi.SelectOnNum = e
     }
     GetSelectNum()
     {
-
         return this.Lmi.SelectOnNum
     }
     GetItemDataBase()
     {
-
         return this.Lmi.ItemDataBase
     }
     GetItemDataType()
     {
-
         return this.Lmi.ItemDataType
     }
     GetSortIndex()
     {
-
         return this.GetItemDataBase().GetSortIndex()
     }
     RemoveNewItem()
     {
-
         var e = ModelManager_1.ModelManager.InventoryModel;
         t = this.GetItemDataType();
         r = this.GetConfigId();
@@ -136,7 +111,6 @@ class ItemViewData
     }
     RemoveRedDotItem()
     {
-
         var e = ModelManager_1.ModelManager.InventoryModel;
         t = this.GetItemDataType();
         r = this.GetConfigId();
@@ -146,28 +120,23 @@ class ItemViewData
     }
     IsBuffItem()
     {
-
         return ConfigManager_1.ConfigManager.BuffItemConfig.IsBuffItem(this.GetConfigId())
     }
     IsTeamBuffItem()
     {
-
         return ConfigManager_1.ConfigManager.BuffItemConfig.IsTeamBuffItem(this.GetConfigId())
     }
     GetUiPlayItem()
     {
-
         var e = this.GetConfigId();
         return UiPlayItemById_1.configUiPlayItemById.GetConfig(e)
     }
     GetItemType()
     {
-
         return this.GetItemDataBase()?.GetType()
     }
     GetAttributeLevel()
     {
-
         var e;
         t = this.GetItemDataType();
         r = this.GetUniqueId();
@@ -175,15 +144,12 @@ class ItemViewData
     }
     GetItemOperationType()
     {
-
         return this.Lmi.ItemOperationMode
     }
     IsItemCanDestroy()
     {
-
         switch (this.GetItemDataType())
         {
-
             case 0:
                 return this.GetItemDataBase().GetConfig().Destructible;
             case 2:
@@ -207,7 +173,6 @@ class ItemViewData
     }
     IsEqual(e, t)
     {
-
         var r = this.GetConfigId() === e.GetConfigId();
         i = this.GetUniqueId() === e.GetUniqueId();
         e = this.GetStackId() === e.GetStackId();

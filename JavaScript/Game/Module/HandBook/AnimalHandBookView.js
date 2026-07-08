@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AnimalHandBookView = void 0;
@@ -20,24 +19,20 @@ HandBookController_1 = require("./HandBookController");
 HandBookDefine_1 = require("./HandBookDefine");
 class AnimalHandBookView extends HandBookBaseView_1.HandBookBaseView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wZt = [];
         this.BZt = [];
         this.bZt = void 0;
         this.InitHandBookCommonItem = () =>
         {
-
             var e = new HandBookCommonItem_1.HandBookCommonItem;
             return e.BindOnExtendToggleStateChanged(this.OnToggleClick);
             this.BZt.push(e), e
         };
         this.OnToggleClick = e =>
         {
-
             var n;
             t = e.Data;
             e = e.MediumItemGrid.GridIndex;
@@ -47,13 +42,11 @@ class AnimalHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.Refresh = () =>
         {
-
             this.wZt = ConfigManager_1.ConfigManager.HandBookConfig.GetAnimalHandBookConfigList();
             var n = [];
             t = this.wZt.length;
             for (let e = 0; e < t; e++)
             {
-
                 var o = this.wZt[e];
                 i = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(4, o.Id);
                 a = void 0 === i;
@@ -72,14 +65,11 @@ class AnimalHandBookView extends HandBookBaseView_1.HandBookBaseView
         };
         this.OnHandBookRead = (e, n) =>
         {
-
             if (4 === e)
             {
-
                 var t = this.BZt.length;
                 for (let e = 0; e < t; e++)
                 {
-
                     var o = this.BZt[e];
                     if (o.GetData().Config.Id === n) return void o.SetNewFlagVisible(!1)
                 }
@@ -89,34 +79,28 @@ class AnimalHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     OnStart()
     {
-
         this.SetDefaultState();
         this.Refresh();
         this.RefreshLockText()
     }
     OnAfterShow()
     {
-
         this.bZt = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName("1062")
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate; this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead; this.OnHandBookRead)
     }
     GetTabItemData(e)
     {
-
         var n = new Array;
         t = this.TabList.length;
         for (let e = 0; e < t; e++)
         {
-
             var o = new CommonTabItemBase_1.CommonTabItemData;
             o.Index = e;
             o.Data = this.TabList[e], n.push(o)
@@ -125,37 +109,31 @@ class AnimalHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     RefreshCollectText()
     {
-
         var e = HandBookController_1.HandBookController.GetCollectProgress(4);
         this.SetCollectText(e[0], e[1])
     }
     RefreshLockText()
     {
-
         var e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("AnimalHandBookLock");
         this.SetLockText(e)
     }
     RefreshDropItem(e)
     {
-
         var n = [];
         t = e.DropItemId;
         o = t.length;
         for (let e = 0; e < o; e++)
         {
-
             var i = t[e];
             n.push([
             {
-
                 IncId: 0,
                 ItemId: i
-}, 0])
+            }, 0])
         }
     }
     RefreshInfoItemLayout(e)
     {
-
         var n = [];
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.TypeDescrtption);
         n.push(e);
@@ -163,18 +141,15 @@ class AnimalHandBookView extends HandBookBaseView_1.HandBookBaseView
     }
     OnBeforePlayCloseSequence()
     {
-
         UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.bZt)
     }
     OnBeforeCreate()
     {
-
         UiSceneManager_1.UiSceneManager.InitHandBookObserver();
         this.qZt = UiSceneManager_1.UiSceneManager.GetHandBookObserver()
     }
     OnBeforeDestroy()
     {
-
         UiSceneManager_1.UiSceneManager.DestroyHandBookObserver();
         this.qZt = void 0, HandBookController_1.HandBookController.ClearEffect();
         this.wZt = [];

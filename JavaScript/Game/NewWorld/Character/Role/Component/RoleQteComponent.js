@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, r)
 {
-
     var o;
     s = arguments.length;
     a = s < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleQteComponent = exports.MAX_MULTI_QTE_DISTANCE = void 0;
@@ -44,10 +42,8 @@ normalQteTag = -658311908;
 exports.MAX_MULTI_QTE_DISTANCE = 5e3;
 let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.n$t = void 0;
         this.bkr = void 0;
@@ -67,63 +63,53 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
         this.GoBattleActor = void 0;
         this.Son = (t, e) =>
         {
-
             EventSystem_1.EventSystem.Emit(e ? EventDefine_1.EEventName.CharQteActive : EventDefine_1.EEventName.CharQteConsume; this.Entity.Id)
         };
         this.yon = t =>
         {
-
             this.Entity.Id !== t && this.Eon.delete(t)
         };
         this.pze = () =>
         {
-
             this.Eon.clear()
         };
         this.Ion = (t, e) =>
         {
-
             e ? this.IsInQte = !0 : (this.IsInQte = !1; this.m1t.RemoveBuffByTag(-52094810, "QTE结束移除"), ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(this.Entity.Id,
             {
-
                 ParamType: 1
             })?.IsControl() || this.gon.DisableRoleWithEffect()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInQteChanged; this.Entity.Id; this.IsInQte)
         };
         this.iGn = (t, e) =>
         {
-
             e ? (this.eGn.set(t, ConfigManager_1.ConfigManager.WorldConfig.GetQteTagDataMap().get(t)); this.rGn()) : (e = this.eGn.get(t); this.eGn.delete(t); this.tGn === e && this.rGn())
         }
     }
     OnStart()
     {
-
         return this.n$t = this.Entity.GetComponent(3);
         this.bkr = this.Entity.CheckGetComponent(20);
-        this.Xte = this.Entity.CheckGetComponent(220);
-        this.m1t = this.Entity.CheckGetComponent(187);
-        this.gon = this.Entity.CheckGetComponent(103);
+        this.Xte = this.Entity.CheckGetComponent(222);
+        this.m1t = this.Entity.CheckGetComponent(189);
+        this.gon = this.Entity.CheckGetComponent(104);
         this.tRr = this.Entity.CheckGetComponent(45);
-        this.gFe = this.Entity.CheckGetComponent(101);
+        this.gFe = this.Entity.CheckGetComponent(102);
         this.Zqn.push(this.Xte.ListenForTagAddOrRemove(166024319; this.Son));
         this.Zqn.push(this.Xte.ListenForTagAddOrRemove(1674960297; this.Ion)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOnlineWorld; this.pze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharQteConsume; this.yon);
         this.oGn(), !0
     }
     OnEnd()
     {
-
         for (const t of this.Zqn) t.EndTask();
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld; this.pze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharQteConsume; this.yon), !0
     }
     oGn()
     {
-
         this.Xte.AddTag(normalQteTag);
         var t = ConfigManager_1.ConfigManager.WorldConfig.GetQteTagDataMap().values();
         e = ConfigManager_1.ConfigManager.WorldConfig.GetQteTagDataTable();
         for (const r of t)
         {
-
             var i = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, r).QteTag.TagId;
             this.Zqn.push(this.Xte.ListenForTagAddOrRemove(i; this.iGn));
             this.Xte.HasTag(i) && this.eGn.set(i, r)
@@ -132,7 +118,6 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
     }
     IsQteReady(e)
     {
-
         if (this.IsInQte) return !1;
         if (!FormationDataController_1.FormationDataController.GlobalIsInFight) return !1;
         if (this.Xte.HasTag(1008164187)) return !1;
@@ -140,13 +125,12 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
         var t = this.GetQteTagData();
         if (!t) return !1;
         if (this.Xte.HasTag(t.NoTag.TagId)) return !1;
-        t = e.Entity.GetComponent(220);
+        t = e.Entity.GetComponent(222);
         if (!t.HasTag(166024319) || t.HasTag(1008164187)) return !1;
         if (!t.HasTag(2014048239) && this.Eon.has(e.Id)) return !1;
         t = e.Entity.GetComponent(3);
         if ((0, FormationDataController_1.isBattleMulti)())
         {
-
             if (t.IsAutonomousProxy) return !1;
             if (!ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsInRange(this.n$t.ActorLocationProxy, exports.MAX_MULTI_QTE_DISTANCE).some(t => t.EntityHandle === e)) return !1
         }
@@ -154,13 +138,11 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
     }
     UseExitSkill(t)
     {
-
-        var e = t.Entity.GetComponent(108).GetQteTagData();
+        var e = t.Entity.GetComponent(109).GetQteTagData();
         e && "None" !== e.ExitSkillTrigger.TagName && (this.GoBattleActor = t.Entity.GetComponent(3).Actor, (t = new UE.GameplayEventData).Instigator = this.n$t.Actor; t.Target = this.GoBattleActor; this.bkr.SendGameplayEventToActor(e.ExitSkillTrigger, t); this.GoBattleActor = void 0)
     }
     ExecuteQte(t)
     {
-
         var e = this.GetQteTagData();
         if (!e || "None" === e.QteTrigger.TagName) return !1;
         var i = this.R7a(t);
@@ -171,36 +153,32 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
         this.bkr.SendGameplayEventToActor(e.QteTrigger);
         for (let t = 0; t < e.QteBuffs.Num(); t++) this.m1t.AddBuff(Number(e.QteBuffs.Get(t)),
         {
-
             InstigatorId: this.m1t.CreatureDataId,
             PreMessageId: i,
             Reason: "ExecuteQte"
         });
-        var r = t.Entity.GetComponent(101);
-        o = t.Entity.GetComponent(220);
+        var r = t.Entity.GetComponent(102);
+        o = t.Entity.GetComponent(222);
         if (r.TriggerEvents(this.Entity), !o.HasTag(2014048239))
             for (let t = 0; t < e.ConsumeBuffs.Num(); t++) r.ClearElementEnergy(this.Entity, Number(e.ConsumeBuffs.Get(t)));
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharExecuteQte; this.Entity.Id, t.Id), !0
     }
     ExecuteMultiQte(t)
     {
-
         var e = this.GetQteTagData();
         if (!e || "None" === e.QteTrigger.TagName) return !1;
         var i = this.R7a(t);
         this.bkr.SendGameplayEventToActor(e.QteTrigger);
         for (let t = 0; t < e.QteBuffs.Num(); t++) this.m1t.AddBuff(Number(e.QteBuffs.Get(t)),
         {
-
             InstigatorId: this.m1t.CreatureDataId,
             PreMessageId: i,
             Reason: "ExecuteQte"
         });
-        var r = t.Entity.GetComponent(101);
-        o = t.Entity.GetComponent(220);
+        var r = t.Entity.GetComponent(102);
+        o = t.Entity.GetComponent(222);
         if (r.TriggerEvents(this.Entity), !o.HasTag(2014048239))
         {
-
             if (2 < ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerSize()) r.ClearElementEnergy(this.Entity, CharacterBuffIds_1.buffId.ConsumeQte);
             else
                 for (let t = 0; t < e.ConsumeBuffs.Num(); t++) r.ClearElementEnergy(this.Entity, Number(e.ConsumeBuffs.Get(t)));
@@ -210,29 +188,24 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
     }
     Don()
     {
-
         this.von || (this.von = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.von.WorldContextObject = GlobalData_1.GlobalData.World; this.von.Radius = this.n$t.ScaledRadius; this.von.bIsSingle = !0; this.von.bIgnoreSelf = !0; this.von.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround))
     }
     Ron()
     {
-
         this.Mon || (this.Mon = UE.NewObject(UE.TraceLineElement.StaticClass()); this.Mon.WorldContextObject = GlobalData_1.GlobalData.World; this.Mon.bIsSingle = !0; this.Mon.bIgnoreSelf = !0; this.Mon.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic); this.Mon.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet))
     }
     Uon(e, t, i)
     {
-
         e.HitResult?.Clear(), e.ActorsToIgnore.Empty(), e.ActorsToIgnore.Add(t.Owner), e.ActorsToIgnore.Add(i.Actor);
-        var r = i.Entity.GetComponent(63)?.GetAttributeSharerActors();
+        var r = i.Entity.GetComponent(64)?.GetAttributeSharerActors();
         if (r)
             for (let t = 0; t < r.Num(); t++) e.ActorsToIgnore.Add(r.Get(t))
     }
     SetQtePosition(s)
     {
-
         var a = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (a)
         {
-
             let t = a;
             var n = Vector_1.Vector.Create();
             n.DeepCopy(t.ActorLocationProxy), s.ReferenceTarget && (h = this.tRr.SkillTarget)?.Valid && (t = h.Entity.GetComponent(1); h = this.tRr.GetTargetTransform(), n.DeepCopy(h.GetLocation())), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 48, "Qte设置位置开始", ["targetName", t.Owner?.GetName()], ["currentLocation";
@@ -243,9 +216,8 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
             this.Uon(this.Mon, t, a);
             let e = 0;
             i = 0;
-            (0, RegisterComponent_1.isComponentInstance)(t, 3) ? (e = t.ScaledRadius; i = t.HalfHeight) : (0, RegisterComponent_1.isComponentInstance)(t, 217) && (h = t.GetRadius(); e = h; i = h);
+            (0, RegisterComponent_1.isComponentInstance)(t, 3) ? (e = t.ScaledRadius; i = t.HalfHeight) : (0, RegisterComponent_1.isComponentInstance)(t, 219) && (h = t.GetRadius(); e = h; i = h);
             var h = {
-
                 Location: n,
                 Radius: e,
                 HalfHeight: i
@@ -269,7 +241,6 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
     }
     Aon(t, e, i)
     {
-
         let r = e.Length;
         var o = Vector_1.Vector.Create();
         s = (t.ActorLocationProxy.Subtraction(i.Location, o), o.IsNearlyZero() ? o.DeepCopy(t.ActorForwardProxy) : r += i.Radius, GravityUtils_1.GravityUtils.SetZnInGravityForActor(t, o, 0), o.RotateAngleAxis(e.Rotate, t.MoveComp.GravityUp, o), o.Normalize(), o.Multiply(r, o), Vector_1.Vector.Create());
@@ -280,7 +251,6 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
     }
     Pon(t, e, i)
     {
-
         var r = Vector_1.Vector.Create();
         o = (r.DeepCopy(i.Location), i.HalfHeight - SUB_SIZE);
         s = (GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, r, o), Vector_1.Vector.Create());
@@ -292,7 +262,6 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
     }
     xon(t, e, i, r, o)
     {
-
         var s = this.n$t.Actor.CapsuleComponent;
         a = (e.Multiply(i, e), Vector_1.Vector.Create());
         t = (a.DeepCopy(t), Vector_1.Vector.Create());
@@ -302,7 +271,6 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
         _ = Vector_1.Vector.Create();
         if (a.DeepCopy(t), e && n.bBlockingHit)
         {
-
             if (TraceElementCommon_1.TraceElementCommon.GetHitLocation(n, 0, h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置地面位置，延输入方向检测结果", ["障碍数量", n.Actors.Num()], ["障碍物", n.Actors.Get(0)?.GetName()], ["碰撞位置", h]), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, 0, _), o < MathUtils_1.MathUtils.GetAngleByVectorDot(_; this.n$t.MoveComp.GravityUp)) return;
             a.DeepCopy(h)
         }
@@ -311,51 +279,44 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
     }
     QZr(t)
     {
-
         var t = t.Entity;
-        e = t.GetComponent(72)?.IsManipulating();
+        e = t.GetComponent(73)?.IsManipulating();
         i = t.GetComponent(45);
         r = i.SkillTarget;
-        !e && r?.Valid && r.Entity?.Active && !r.Entity.GetComponent(220)?.HasTag(1008164187) ? (this.tRr.SkillTarget = r; this.tRr.SkillTargetSocket = i.SkillTargetSocket) : ((e = t.GetComponent(36)).DetectSoftLockTarget(
+        !e && r?.Valid && r.Entity?.Active && !r.Entity.GetComponent(222)?.HasTag(1008164187) ? (this.tRr.SkillTarget = r; this.tRr.SkillTargetSocket = i.SkillTargetSocket) : ((e = t.GetComponent(36)).DetectSoftLockTarget(
         {
-
             LockOnConfigId: QTE_LOCKON_CONFIG_ID
         }); this.tRr.SkillTarget = e.GetCurrentTarget(); this.tRr.SkillTargetSocket = e.GetCurrentTargetSocketName())
     }
     rGn()
     {
-
         const i = ConfigManager_1.ConfigManager.WorldConfig.GetQteTagDataTable();
         let r = 0;
         this.eGn.forEach(t =>
         {
-
             var e = DataTableUtil_1.DataTableUtil.GetDataTableRow(i, t);
             e.Priority >= r && (this.tGn = t; this.gFe.TriggerEnergy = e.Energy; r = e.Priority)
         }), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharQteTagRowNameChanged)
     }
     GetQteTagData()
     {
-
         var t;
         if (this.tGn) return t = ConfigManager_1.ConfigManager.WorldConfig.GetQteTagDataTable(), DataTableUtil_1.DataTableUtil.GetDataTableRow(t; this.tGn)
     }
     R7a(t)
     {
-
         var e = Protocol_1.Aki.Protocol.$e_.create();
         t = (e.CUs = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t.Entity.Id)); e.mUs = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)); e.U7a = UE.GASBPLibrary.FnvHash(this.tGn), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
         return CombatMessage_1.CombatNet.Send(17883; this.Entity, e, void 0, t), t
     }
     static ExecuteQteNotify(t, e)
     {
-
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntityId(MathUtils_1.MathUtils.LongToNumber(e.mUs));
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityId(MathUtils_1.MathUtils.LongToNumber(e.CUs));
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharExecuteMultiQte, i, e)
     }
 };
 __decorate([CombatMessage_1.CombatNet.Listen("Xsh", !0)], RoleQteComponent, "ExecuteQteNotify", null);
-RoleQteComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(108)], RoleQteComponent);
+RoleQteComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(109)], RoleQteComponent);
 exports.RoleQteComponent = RoleQteComponent;
 //# sourceMappingURL=RoleQteComponent.js.map

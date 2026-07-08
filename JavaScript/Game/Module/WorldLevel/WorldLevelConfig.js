@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldLevelConfig = void 0;
@@ -11,17 +10,14 @@ WorldLevelById_1 = require("../../../Core/Define/ConfigQuery/WorldLevelById");
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class WorldLevelConfig extends ConfigBase_1.ConfigBase
 {
-
     GetWorldLevelConfig(e)
     {
-
         var o = WorldLevelById_1.configWorldLevelById.GetConfig(e);
         if (o) return o;
         Log_1.Log.CheckError() && Log_1.Log.Error("WorldLevel", 18, "找不到worldLevel = 的配置", ["worldLevel", e])
     }
     GetCommonValue(e)
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig(e)
     }
 }

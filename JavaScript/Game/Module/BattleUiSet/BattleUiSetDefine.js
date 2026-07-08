@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MAX_HIERACHY_INDEX = exports.PANEL_MAX_INDEX = exports.PANEL_MIN_INDEX = void 0;

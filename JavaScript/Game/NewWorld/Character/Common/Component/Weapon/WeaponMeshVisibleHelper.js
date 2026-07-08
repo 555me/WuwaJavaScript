@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponMeshVisibleHelper = void 0;
 const WeaponVisibleTagHelper_1 = require("./WeaponVisibleTagHelper");
 class WeaponVisibleState
 {
-
     constructor(e = !1; i = !0; t = 0)
     {
-
         this.IsHidden = e;
         this.Active = i;
         this.Priority = t
@@ -19,10 +16,8 @@ class WeaponVisibleState
 }
 class WeaponMeshVisibleHelper
 {
-
     constructor(e)
     {
-
         this.Owner = e;
         this.WeaponVisibleTable = new Map;
         this.DefaultVisibleType = 0;
@@ -32,7 +27,6 @@ class WeaponMeshVisibleHelper
     }
     InitBaseTable(e)
     {
-
         this.DefaultVisibleType = e;
         e = new WeaponVisibleState(!1, !1, 0);
         this.WeaponVisibleTable.set(0, e);
@@ -43,23 +37,19 @@ class WeaponMeshVisibleHelper
     }
     InitTagHelper(e, i, t, s, a)
     {
-
         this.WeaponVisibleTag.Init(this.Owner, e, i?.split("#"), t);
         this.WeaponHiddenTag.Init(this.Owner, e, s?.split("#"), a)
     }
     ClearTagHelper()
     {
-
         this.WeaponVisibleTag.Clear();
         this.WeaponHiddenTag.Clear()
     }
     RequestAndUpdateHiddenInGame(e; i = !0; t = 0)
     {
-
         let s = !1;
         switch (this.DefaultVisibleType)
         {
-
             case 0:
                 s = e, i && (this.DefaultVisibleState.IsHidden = e);
                 break;
@@ -72,13 +62,11 @@ class WeaponMeshVisibleHelper
     }
     EnableHiddenInGameByExtraVisibleType(e, i)
     {
-
         e = this.WeaponVisibleTable.get(e);
         e && (e.Active = i)
     }
     uer()
     {
-
         let e = -1;
         i = void 0;
         for (var [, t] of this.WeaponVisibleTable) t.Active && t.Priority > e && (e = t.Priority; i = t);

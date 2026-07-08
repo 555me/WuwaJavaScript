@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FarmGoldSubView = void 0;
@@ -16,55 +15,45 @@ ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase");
 ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGeneralInfo");
 class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jwl = void 0;
         this.Q6a = void 0;
         this.Dsc = void 0;
         this.wBg = () =>
         {
-
             this.R2e()
         };
         this.R2e = () =>
         {
-
             UiManager_1.UiManager.OpenView("ActivityRewardPopUpView"; this.jwl.GetRewardPopUpViewData(), (e, t) =>
             {
-
                 UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(t)
             })
         };
         this.DFe = e =>
         {
-
             var t = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
             0 < t ? UiManager_1.UiManager.OpenView("QuestView", t) : 0 < (t = ConfigManager_1.ConfigManager.FarmGoldConfig.GetFarmGoldMarkByActivityId(this.ActivityBaseData.Id).EntranceId) && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(t)
         };
         this.BNe = () =>
         {
-
             var e = this.jwl.EntranceRedDot();
             t = this.jwl.GetPreGuideQuestFinishState();
             this.Q6a.SetFunctionRedDotVisible(t && e)
         };
         this.m7s = e =>
         {
-
             this.jwl && this.PBg()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.Q6a.SetData(this.ActivityBaseData);
         this.Q6a.SetClickFunc(this.DFe);
@@ -74,46 +63,38 @@ class FarmGoldSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnAddEventListener()
     {
-
         super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot; this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.m7s)
     }
     OnRemoveEventListener()
     {
-
         super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FarmGoldRefreshRewardRedDot; this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.m7s)
     }
     OnStart()
     {
-
         this.jwl = this.ActivityBaseData
     }
     OnBeforeShow()
     {
-
         0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("FarmGoldEnterText") : this.Q6a.SetBtnText("PrefabTextItem_2701983798_Text");
         this.Zl_();
         this.Dsc?.BindRedDot("FarmGoldReward"; this.ActivityBaseData?.Id ?? 0)
     }
     OnRefreshView()
     {
-
         this.PBg();
         this.BNe()
     }
     PBg()
     {
-
         var e = this.jwl?.GetAllRewardClaimedAndTotalNum();
         e && this.Dsc?.SetText(e.ClaimedNum + "/" + e.TotalNum)
     }
     OnBeforeHide()
     {
-
         this.Zl_()
     }
     Zl_()
     {
-
         this.Dsc?.UnBindRedDot()
     }
 }

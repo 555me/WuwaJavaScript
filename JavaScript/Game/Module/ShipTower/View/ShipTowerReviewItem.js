@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerReviewItem = void 0;
@@ -14,27 +13,22 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 ShipTowerDefine_1 = require("../ShipTowerDefine");
 class ShipTowerReviewItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0;
         this.ClickCallBack = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIItem], [5, UE.UISprite]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync()
     }
     Refresh(e)
     {
-
         this.fGt = e;
         this.GetText(0)?.SetText(this.fGt.Title);
         var e = ShipTowerDefine_1.shipTowerTextKey.ScorePointNoColor;

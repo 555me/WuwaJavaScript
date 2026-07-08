@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbVehicleComponent = void 0;
@@ -11,10 +10,8 @@ FbVehiclePassengerConfig_1 = require("./FbVehiclePassengerConfig");
 UnionVehicleFeatureHelper_1 = require("./UnionVehicleFeatureHelper");
 class FbVehicleComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -39,27 +36,22 @@ class FbVehicleComponent
     }
     static Create(t)
     {
-
         if (t) return new FbVehicleComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get Config()
     {
-
         return this.bSh || (this.bSh = !0; this.TAe = this.FbDataInternal.config());
         this.TAe
     }
     get VehicleBornTag()
     {
-
         if (!this.ijl)
         {
-
             this.ijl = !0;
             this.rjl = new Array;
             var i = this.FbDataInternal.vehicleBornTagLength();
@@ -71,10 +63,8 @@ class FbVehicleComponent
     }
     get VehicleRiddenTag()
     {
-
         if (!this.ojl)
         {
-
             this.ojl = !0;
             this.njl = new Array;
             var i = this.FbDataInternal.vehicleRiddenTagLength();
@@ -86,10 +76,8 @@ class FbVehicleComponent
     }
     get RoleRiddingTag()
     {
-
         if (!this.sjl)
         {
-
             this.sjl = !0;
             this.ajl = new Array;
             var i = this.FbDataInternal.roleRiddingTagLength();
@@ -101,16 +89,13 @@ class FbVehicleComponent
     }
     get TeleportPlayersWhenDestroyed()
     {
-
         return this.SCc || (this.SCc = !0; this.MCc = FbPassengerTeleportConfig_1.FbPassengerTeleportConfig.Create(this.FbDataInternal.teleportPlayersWhenDestroyed()));
         this.MCc
     }
     get VehicleFeatures()
     {
-
         if (!this.Z8l)
         {
-
             this.Z8l = !0;
             this.eHl = new Array;
             var i = this.FbDataInternal.vehicleFeaturesLength();
@@ -118,7 +103,6 @@ class FbVehicleComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.vehicleFeaturesType(t);
                     s = UnionVehicleFeatureHelper_1.UnionVehicleFeatureHelper.GetUnionVehicleFeatureObject(e);
                     s && void 0 !== (e = UnionVehicleFeatureHelper_1.UnionVehicleFeatureHelper.ReadUnionVehicleFeature(e; this.FbDataInternal.vehicleFeatures(t, s))) && this.eHl.push(e)
@@ -128,22 +112,18 @@ class FbVehicleComponent
     }
     get SeatCount()
     {
-
         return this.RXh || (this.RXh = !0; this.wXh = this.FbDataInternal.seatCount());
         this.wXh
     }
     get DriverSeat()
     {
-
         return this.PXh || (this.PXh = !0; this.UXh = this.FbDataInternal.driverSeat());
         this.UXh
     }
     get DefaultPassengers()
     {
-
         if (!this.hjl)
         {
-
             this.hjl = !0;
             this.ljl = new Array;
             var i = this.FbDataInternal.defaultPassengersLength();
@@ -151,7 +131,6 @@ class FbVehicleComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.defaultPassengers(t, new fb_component_1.VehiclePassengerConfig);
                     this.ljl.push(FbVehiclePassengerConfig_1.FbVehiclePassengerConfig.Create(e))
                 }

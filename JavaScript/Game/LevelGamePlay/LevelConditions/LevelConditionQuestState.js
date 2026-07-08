@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionQuestState = void 0;
@@ -9,17 +8,15 @@ const ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionQuestState extends LevelGeneralBase_1.LevelConditionBase
 {
-
     CheckNew(e, a)
     {
-
         var r = e;
         if (!r) return !1;
-        var s = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(r.QuestId);
+        var e = ModelManager_1.ModelManager.RecallQuestModel.TryGetRecallQuestIdByQuestId(r.QuestId);
+        s = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e);
         let t = !1;
         switch (r.Compare)
         {
-
             case "Eq":
                 t = s === r.State;
                 break;

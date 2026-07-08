@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeAchieveTokenPanel = void 0;
@@ -14,23 +13,19 @@ RoguelikeAchieveDefine_1 = require("./RoguelikeAchieveDefine");
 RoguelikeAchieveSmallTokenGrid_1 = require("./RoguelikeAchieveSmallTokenGrid");
 class RoguelikeAchieveTokenPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
-        this.xZp = void 0;
-        this.dZp = void 0;
+        this.xg0 = void 0;
+        this.dg0 = void 0;
         this.HLn = void 0;
-        this.LZp = () =>
+        this.Lg0 = () =>
         {
-
-            this.dZp?.RoguelikeInfo && ControllerHolder_1.ControllerHolder.RoguelikeController.OpenRogueInfoView(this.dZp.RoguelikeInfo, !1, !1, 1)
+            this.dg0?.RoguelikeInfo && ControllerHolder_1.ControllerHolder.RoguelikeController.OpenRogueInfoView(this.dg0.RoguelikeInfo, !1, !1, 1)
         };
-        this.BZp = () => new RoguelikeAchieveSmallTokenGrid_1.RoguelikeAchieveSmallTokenGrid;
+        this.Bg0 = () => new RoguelikeAchieveSmallTokenGrid_1.RoguelikeAchieveSmallTokenGrid;
         this.Iap = (e, i) =>
         {
-
             e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(e.ConfigId)?.Quality;
             i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(i.ConfigId)?.Quality;
             return void 0 === e || void 0 === i ? 0 : i - e
@@ -38,45 +33,38 @@ class RoguelikeAchieveTokenPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.LZp]]
+this.Lg0]]
     }
     OnStart()
     {
-
-        this.xZp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.BZp; this.GetItem(4).GetOwner());
+        this.xg0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.Bg0; this.GetItem(4).GetOwner());
         this.SetUiActive(!1);
         this.GetButton(0)?.SetSelfInteractive(!1);
-        this.kZp([])
+        this.kg0([])
     }
     OnBeforeDestroy()
     {
-
-        this.xZp = void 0;
-        this.dZp = void 0;
+        this.xg0 = void 0;
+        this.dg0 = void 0;
         this.HLn = void 0
     }
     SetViewModel(e)
     {
-
         this.HLn = e;
-        this.GetButton(0)?.SetSelfInteractive(void 0 !== this.dZp)
+        this.GetButton(0)?.SetSelfInteractive(void 0 !== this.dg0)
     }
     Refresh(e)
     {
-
-        (this.dZp = e)?.HasData ? (e = e.RoguelikeInfo; e = this.qZp(e.BuffEntryList); this.GetButton(0)?.SetSelfInteractive(void 0 !== this.HLn); this.GetText(2).SetText(e.length.toString()); this.GetItem(5).SetUIActive(e.length > RoguelikeAchieveDefine_1.ROGUELIKE_ACHIEVE_TOKEN_PANEL_MORE_THRESHOLD); this.kZp(e); this.SetUiActive(!0)) : this.SetUiActive(!1)
+        (this.dg0 = e)?.HasData ? (e = e.RoguelikeInfo; e = this.qg0(e.BuffEntryList); this.GetButton(0)?.SetSelfInteractive(void 0 !== this.HLn); this.GetText(2).SetText(e.length.toString()); this.GetItem(5).SetUIActive(e.length > RoguelikeAchieveDefine_1.ROGUELIKE_ACHIEVE_TOKEN_PANEL_MORE_THRESHOLD); this.kg0(e); this.SetUiActive(!0)) : this.SetUiActive(!1)
     }
-    kZp(e)
+    kg0(e)
     {
-
-        this.xZp?.RefreshByData(e)
+        this.xg0?.RefreshByData(e)
     }
-    qZp(e)
+    qg0(e)
     {
-
         return [...e].sort(this.Iap)
     }
 }

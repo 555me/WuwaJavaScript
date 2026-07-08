@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EffectModelTrailSpec = void 0;
@@ -15,10 +14,8 @@ SkeletalMeshEffectContext_1 = require("../EffectContext/SkeletalMeshEffectContex
 EffectSpec_1 = require("./EffectSpec");
 class EffectModelTrailSpec extends EffectSpec_1.EffectSpec
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ParentActor = void 0;
         this.AttachCount = 0;
@@ -44,30 +41,24 @@ class EffectModelTrailSpec extends EffectSpec_1.EffectSpec
     }
     OnCanStop()
     {
-
         return !0
     }
     OnInit()
     {
-
         return this.ParentActor = this.Handle.GetSureEffectActor(), !0
     }
     Setup(t)
     {
-
         if (this.SkeletalMeshComp = t; this.SkeletalMeshComp)
         {
-
             if (this.EffectModel.AttachToBones)
             {
-
                 if (this.UseBones = !0; this.AttachCount = this.EffectModel.AttachBoneNames.Num(); this.AttachCount < 2) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效绑定点数量不足", ["DA文件";
 this.EffectModel.GetName()]));
                 this.AttachBoneNames = new Array;
                 this.AttachLocations = new Array;
                 for (let i = 0; i < this.AttachCount; i++)
                 {
-
                     var s = this.EffectModel.AttachBoneNames.Get(i);
                     let t = Vector_1.Vector.Create(0, 0, 0);
                     if (this.EffectModel.RelativeLocations.Num() > i && (t = Vector_1.Vector.Create(this.EffectModel.RelativeLocations.Get(i))), !this.SkeletalMeshComp.DoesSocketExist(s)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效找不到插槽", ["DA文件";
@@ -79,13 +70,11 @@ this.SkeletalMeshComp.GetName()], ["插槽名", s]));
             }
             else
             {
-
                 if (this.UseBones = !1; this.AttachCount = this.EffectModel.RelativeLocations.Num(); this.AttachCount < 2) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效绑定点数量不足", ["DA文件";
 this.EffectModel.GetName()]));
                 this.AttachLocations = new Array;
                 for (let t = 0; t < this.AttachCount; t++)
                 {
-
                     var i = Vector_1.Vector.Create(this.EffectModel.RelativeLocations.Get(t));
                     this.AttachLocations.push(i)
                 }
@@ -101,7 +90,6 @@ this.EffectModel.GetName()]));
             this.LocationsFromCurve = new Array;
             for (let t = 0; t < this.AttachCount; t++)
             {
-
                 var e = Vector_1.Vector.Create(0, 0, 0);
                 this.LocationsFromCurve.push(e)
             }
@@ -115,15 +103,12 @@ this.EffectModel.GetName()])
     }
     OnTick()
     {
-
         if (this.BezierMeshComp)
         {
-
             this.IsDead || this.SkeletalMeshComp?.IsValid() || this.Stop("[EffectModelTrailSpec.OnTick]", !1);
             var s = this.LocationsCurve.Num();
             for (let t = 0; t < s; t++)
             {
-
                 var e = this.LocationsCurve.GetKey(t);
                 h = this.LocationsCurve.Get(e);
                 h = UE.KuroCurveLibrary.GetValue_Vector(h; this.LifeTime.TotalPassTime);
@@ -132,10 +117,8 @@ this.EffectModel.GetName()])
             if (this.BezierMeshComp.GetLayerNum() > this.MaxLayerNum && (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效太长", ["特效名";
 this.EffectModel.GetName()]); this.SetDead()), !this.IsDead)
             {
-
                 for (let t = 0; t < this.AttachCount; t++)
                 {
-
                     var r = this.GetAttachLocation(t);
                     this.BezierMeshComp.SetKeyPoint(t, r.X, r.Y, r.Z)
                 }
@@ -155,22 +138,18 @@ this.EffectModel.GetName()]); this.SetDead()), !this.IsDead)
     }
     OnEnd()
     {
-
         return this.BezierMeshComp?.GetOwner() && (this.BezierMeshComp.GetOwner().K2_DestroyComponent(this.BezierMeshComp); this.BezierMeshComp = void 0; this.DyMaterial = void 0), !0
     }
     SetDead()
     {
-
         this.IsDead = !0
     }
     ShouldDestroy()
     {
-
         return !this.BezierMeshComp || !(!this.IsDead || !this.EffectModel.DestroyAtOnce && 0 !== this.BezierMeshComp.GetMeshHeight())
     }
     GetAttachLocation(t)
     {
-
         let i = void 0;
         s = void 0;
         return this.AttachLocations[t].Addition(this.LocationsFromCurve[t]; this.cz);
@@ -178,7 +157,6 @@ this.EffectModel.GetName()]); this.SetDead()), !this.IsDead)
     }
     OnStop(t, i)
     {
-
         this.BezierMeshComp?.ClearData();
         this.BezierMeshComp?.SetVisibility(!1);
         this.BezierMeshComp?.SetComponentTickEnabled(!1);
@@ -186,28 +164,23 @@ this.EffectModel.GetName()]); this.SetDead()), !this.IsDead)
     }
     OnPlay(t)
     {
-
         var i = this.Handle?.GetContext();
         i && i instanceof SkeletalMeshEffectContext_1.SkeletalMeshEffectContext && i.SkeletalMeshComp && (this.Setup(i.SkeletalMeshComp); this.BezierMeshComp?.SetComponentTickEnabled(!0))
     }
     HasMaterialParameters()
     {
-
         return !0
     }
     GetMaterialParameters()
     {
-
         return this.MaterialParameters
     }
     IsOverrideTick()
     {
-
         return !0
     }
     RegisterToKuroEffectSystem()
     {
-
         var t, i;
         this.Handle && this.BezierMeshComp && this.EffectModel && this.DyMaterial && (t = this.Handle?.GetContext()) && t instanceof SkeletalMeshEffectContext_1.SkeletalMeshEffectContext && t.SkeletalMeshComp && (i = this.Handle.GetSureEffectActor()) && (this.HasInitTickOptimize = !0, cpp_1.FKuroEffectSystemInterface.RegisterEffectTrailHandle(this.Handle.Id; this.Handle.Parent?.Id ?? 0; this.EffectModel, i; this.BezierMeshComp, t.SkeletalMeshComp; this.DyMaterial))
     }

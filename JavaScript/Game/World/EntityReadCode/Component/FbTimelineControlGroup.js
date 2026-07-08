@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbTimelineControlGroup = void 0;
@@ -11,10 +10,8 @@ UnionTimelineTrackControlConfigHelper_1 = require("./UnionTimelineTrackControlCo
 FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbTimelineControlGroup
 {
-
     constructor(i)
     {
-
         this.FbDataInternal = i;
         this.f_h = !1;
         this.X6o = void 0;
@@ -31,33 +28,27 @@ class FbTimelineControlGroup
     }
     static Create(i)
     {
-
         if (i) return new FbTimelineControlGroup(i)
     }
     get Condition()
     {
-
         return this.f_h || (this.f_h = !0; this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition()));
         this.X6o
     }
     get TidContent()
     {
-
         return this.C_h || (this.C_h = !0; this.g_h = this.FbDataInternal.tidContent());
         this.g_h
     }
     get SegmentTime()
     {
-
         return this.eHh || (this.eHh = !0; this.tHh = this.FbDataInternal.segmentTime());
         this.tHh
     }
     get ControlConfigs()
     {
-
         if (!this.iHh)
         {
-
             this.iHh = !0;
             this.rHh = new Array;
             var t = this.FbDataInternal.controlConfigsLength();
@@ -65,7 +56,6 @@ class FbTimelineControlGroup
                 for (let i = 0; i < t;
                     ++i)
                 {
-
                     var o = this.FbDataInternal.controlConfigsType(i);
                     n = UnionTimelineTrackControlConfigHelper_1.UnionTimelineTrackControlConfigHelper.GetUnionTimelineTrackControlConfigObject(o);
                     n && void 0 !== (o = UnionTimelineTrackControlConfigHelper_1.UnionTimelineTrackControlConfigHelper.ReadUnionTimelineTrackControlConfig(o; this.FbDataInternal.controlConfigs(i, n))) && this.rHh.push(o)
@@ -75,10 +65,8 @@ class FbTimelineControlGroup
     }
     get ControlPointEvents()
     {
-
         if (!this.oHh)
         {
-
             this.oHh = !0;
             this.nHh = new Array;
             var t = this.FbDataInternal.controlPointEventsLength();
@@ -86,7 +74,6 @@ class FbTimelineControlGroup
                 for (let i = 0; i < t;
                     ++i)
                 {
-
                     var o = this.FbDataInternal.controlPointEvents(i, new fb_component_1.ControlPointEventConfig);
                     this.nHh.push(FbControlPointEventConfig_1.FbControlPointEventConfig.Create(o))
                 }
@@ -95,7 +82,6 @@ class FbTimelineControlGroup
     }
     get Description()
     {
-
         return this.sHh || (this.sHh = !0; this.aHh = this.FbDataInternal.description());
         this.aHh
     }

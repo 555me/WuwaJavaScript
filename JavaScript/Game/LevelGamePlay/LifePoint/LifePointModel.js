@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LifePointModel = exports.COLUMN_SIZE = exports.LINE_SIZE = void 0;
@@ -40,10 +39,8 @@ SELF_EVENT_NAME = "LifePointPaint";
 VAR_NAME = "染色次数";
 class AnimParam
 {
-
     constructor()
     {
-
         this.MaxTime = 0;
         this.AccelerationRes = 0;
         this.MinInterval = 0;
@@ -54,10 +51,8 @@ class AnimParam
 }
 class LifePointModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsDataInit = !1;
         this.Config = void 0;
@@ -80,22 +75,18 @@ class LifePointModel extends ModelBase_1.ModelBase
     }
     GetText(e)
     {
-
         return this.dUl.get(e)[4]
     }
     GetColorHex(e)
     {
-
         return this.dUl.get(e)[0]
     }
     GetFramePath(e)
     {
-
         return this.dUl.get(e)[1]
     }
     OnInit()
     {
-
         return this.dUl.set(IAction_1.EPieceColorType.Blue, [BLUE, BLUE_FRAME, BLUE_GRID, BLUE_HIT_GRID, BLUE_TEXT]);
         this.dUl.set(IAction_1.EPieceColorType.Red, [RED, RED_FRAME, RED_GRID, RED_HIT_GRID, RED_TEXT]);
         this.dUl.set(IAction_1.EPieceColorType.Yellow, [YELLOW, YELLOW_FRAME, YELLOW_GRID, YELLOW_HIT_GRID, YELLOW_TEXT]);
@@ -114,7 +105,6 @@ class LifePointModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.dUl.clear();
         this.GridTextureMap.clear();
         this.HitGridTextureMap.clear();
@@ -122,17 +112,14 @@ class LifePointModel extends ModelBase_1.ModelBase
     }
     CalcCountDownTime(e)
     {
-
         return this.AnimParam.MaxTime * (1 - Math.exp(-e * this.AnimParam.AccelerationRes)) + this.AnimParam.MinInterval * e
     }
     CalPlayRate(e)
     {
-
         return MathUtils_1.MathUtils.Clamp((this.AnimParam.GridMinRate + (this.AnimParam.GridMaxRate - this.AnimParam.GridMinRate) * e) / this.AnimParam.GridAccelerationTime; this.AnimParam.GridMinRate; this.AnimParam.GridMaxRate)
     }
     BlendDirectionParam(e, i)
     {
-
         if (e < 0) return e;
         i = this.DirectionParam.get(i);
         if (.5 === Math.abs(e - i)) return e;
@@ -141,32 +128,25 @@ class LifePointModel extends ModelBase_1.ModelBase
     }
     async LoadDataAsync(i, e)
     {
-
         if (!this.IsDataInit)
         {
-
             this.Config = i;
             this.Jh = EntitySystem_1.EntitySystem.Get(e);
             this.Config.MaxStepRewardRule && (this.kFl = [...this.Config.MaxStepRewardRule]; this.kFl.sort((e, i) => i.PaintCount - e.PaintCount)), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 26, "生命点资源开始加载");
             var t = new Array;
             for (const [o, i] of this.dUl)
             {
-
                 {
-
                     const s = new CustomPromise_1.CustomPromise;
                     t.push(s.Promise), ResourceSystem_1.ResourceSystem.LoadAsync(i[2], UE.Texture2D; e =>
                     {
-
                         ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.GridTextureMap.set(o, e); s.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "生命点资源加载错误", ["path", i[2]])
                     })
                 }
                 {
-
                     const r = new CustomPromise_1.CustomPromise;
                     t.push(r.Promise), ResourceSystem_1.ResourceSystem.LoadAsync(i[3], UE.Texture2D; e =>
                     {
-
                         ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.HitGridTextureMap.set(o, e); r.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "生命点资源加载错误", ["path", i[2]])
                     })
                 }
@@ -177,7 +157,6 @@ class LifePointModel extends ModelBase_1.ModelBase
     }
     UnloadData()
     {
-
         this.Jh = void 0;
         this.Config = void 0;
         this.GridTextureMap.clear();
@@ -188,20 +167,16 @@ class LifePointModel extends ModelBase_1.ModelBase
     }
     AddStep()
     {
-
         var e = this.Jh.GetComponent(0).GetCreatureDataId();
         LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(e, SELF_EVENT_NAME)
     }
     GetStepBonus()
     {
-
         if (this.kFl)
         {
-
             var e = this.Jh.GetComponent(0).GetEntityVar(VAR_NAME)?.oTs;
             if (void 0 !== e)
             {
-
                 var i = MathUtils_1.MathUtils.LongToNumber(e);
                 for (const t of this.kFl)
                     if (i >= t.PaintCount) return t.AddStep

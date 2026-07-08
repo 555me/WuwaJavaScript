@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleAreaFlagData = void 0;
@@ -9,10 +8,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 class MoraleAreaFlagData
 {
-
     constructor(t)
     {
-
         this.Id = 0;
         this.AreaId = 0;
         this.AreaPlotDataList = [];
@@ -34,28 +31,22 @@ class MoraleAreaFlagData
     }
     get IsGetBox()
     {
-
         return !(this.BoxTotalCount <= 0) && this.BoxReceivedCount >= this.BoxTotalCount
     }
     static Create(t)
     {
-
         t = new MoraleAreaFlagData(t);
         return t.AU(), t
     }
     AU()
     {
-
         this.B$1()
     }
     B$1()
     {
-
         this.TypeConfig.ShowUiMap && this.Config.FlagPlotList.forEach(t =>
         {
-
             var e = {
-
                 Id: t,
                 FlagId: this.Id,
                 AreaId: this.AreaId
@@ -66,43 +57,35 @@ class MoraleAreaFlagData
     }
     SetActiveState(t)
     {
-
         this.IsActive = t
     }
     SetBoxReceivedCount(t)
     {
-
         this.BoxReceivedCount = t
     }
     HasBoxCanGet()
     {
-
         return !!this.HasBox && !!this.IsActive && !this.IsGetBox && 0 < this.BoxTotalCount
     }
     SetSelectState(t)
     {
-
         this.IsSelect = t
     }
     IsFlagType(t)
     {
-
         return this.TypeConfig.TypeId === t
     }
     IsHighDifficultyChallenge()
     {
-
         return this.IsFlagType(2)
     }
     GetMapMoraleLvItemData()
     {
-
         var t = this.Config.MaxMonsterLv;
         let e = "";
         a = "";
         switch (ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevelDiffType(t))
         {
-
             case 0:
                 e = "#494A4AFF";
                 a = "#A1A0A0FF";
@@ -116,7 +99,6 @@ class MoraleAreaFlagData
                 a = "#C38484FF"
         }
         return {
-
             TitleId: "Morale_title_13",
             Lv: t,
             LvColor: e,
@@ -125,13 +107,11 @@ class MoraleAreaFlagData
     }
     IsLowMoraleLv()
     {
-
         var t;
         return !ModelManager_1.ModelManager.MoraleModel.IsRichTargetMoraleLv(this.Config.MaxMonsterLv) && (t = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleMaxLevel(), ModelManager_1.ModelManager.MoraleModel.GetSumMoraleLv() < t)
     }
     SetNewUnlockState(t)
     {
-
         this.IsNewUnlock = t
     }
 }

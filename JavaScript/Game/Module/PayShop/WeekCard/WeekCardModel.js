@@ -1,116 +1,57 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeekCardModel = void 0;
-const ModelBase_1 = require("../../../../Core/Framework/ModelBase");
-MathUtils_1 = require("../../../../Core/Utils/MathUtils");
+const Log_1 = require("../../../../Core/Common/Log");
+ModelBase_1 = require("../../../../Core/Framework/ModelBase");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
-TimeUtil_1 = require("../../../Common/TimeUtil");
-ModelManager_1 = require("../../../Manager/ModelManager");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+WeekCardData_1 = require("./WeekCardData");
+WeekCardViewModel_1 = require("./WeekCardViewModel");
 class WeekCardModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
-        this.pLg = 0;
-        this.vLg = 0;
-        this.yLg = 0;
-        this.SLg = 0;
-        this.MLg = []
+        this.R60 = new Map;
+        this.L60 = new Map
     }
-    get WeekCardId()
+    SetWeekCardInfos(e)
     {
-
-        return this.pLg
+        for (const r of e) this.R60.set(r.ukf, new WeekCardData_1.WeekCardData(r));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周卡] WeekCardModel 数据更新完成", ["当前持有卡片数";
+this.R60.size], ["WeekCardIds", Array.from(this.R60.keys()).join(",")]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveWeekCardDataEvent)
     }
-    get Days()
+    GetById(e)
     {
-
-        return this.vLg
+        return this.R60.get(e)
     }
-    get BuyTimeStamp()
+    GetAll()
     {
-
-        return this.yLg
+        return this.R60
     }
-    get EndTimeStamp()
+    AnyOpen()
     {
-
-        return this.SLg
+        for (const e of this.R60.values())
+            if (e.GetWeekCardIsOpen()) return !0;
+        return !1
     }
-    GetWeekCardContentInfo(e)
+    Classify(e)
     {
-
-        return this.MLg[e]
+        return 2 === ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e)?.ShowType ? 1 : 0
     }
-    GetAllWeekCardContentInfos()
+    GetDefaultByKind(e)
     {
-
-        return this.MLg
+        for (const r of this.R60.values())
+            if (this.Classify(r.WeekCardId) === e) return r
     }
-    SetWeekCardInfo(e)
+    GetViewModel(e)
     {
-
-        this.pLg = e.ukf;
-        this.vLg = e.Pbs;
-        this.yLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.ckf));
-        this.SLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.EndTimeStamp));
-        this.MLg = e.dkf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveWeekCardDataEvent)
-    }
-    GetIsWeekCardBuyOpen()
-    {
-
-        var e = TimeUtil_1.TimeUtil.GetServerTime();
-        return this.GetActivityEndTime() > e && e >= this.GetActivityBeginTime()
-    }
-    GetWeekCardGiftData()
-    {
-
-        var e = ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataByType(7);
-        if (0 < e.length) return e[0]
-    }
-    GetActivityEndTime()
-    {
-
-        var e = this.GetWeekCardGiftData();
-        return e ? e.EndTime : 0
-    }
-    GetActivityBeginTime()
-    {
-
-        var e = this.GetWeekCardGiftData();
-        return e ? e.BeginTime : 0
-    }
-    GetHasBuyWeekCard()
-    {
-
-        return 0 < this.SLg
-    }
-    HasRewardUnReceive()
-    {
-
-        return this.GetIsWeekCardInRewardStage() && this.MLg.some(e => 1 === e.H6n)
-    }
-    GetWeekCardRedDotState()
-    {
-
-        return this.HasRewardUnReceive() || (this.GetWeekCardGiftData()?.GetPayShopGoods()?.GetIfNeedRemind() ?? !1)
-    }
-    GetIsWeekCardInRewardStage()
-    {
-
-        return this.GetHasBuyWeekCard() && TimeUtil_1.TimeUtil.SetTimeSecond(this.EndTimeStamp) > TimeUtil_1.TimeUtil.GetServerTime()
-    }
-    GetWeekCardIsOpen()
-    {
-
-        return this.GetHasBuyWeekCard() ? this.GetIsWeekCardInRewardStage() : this.GetIsWeekCardBuyOpen()
+        let r = this.L60.get(e);
+        return r || (r = new WeekCardViewModel_1.WeekCardViewModel(e); this.L60.set(e, r)), r
     }
 }
 exports.WeekCardModel = WeekCardModel;

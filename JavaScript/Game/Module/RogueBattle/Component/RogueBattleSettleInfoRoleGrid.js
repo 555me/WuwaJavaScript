@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleSettleInfoRoleGrid = void 0;
@@ -12,13 +11,10 @@ LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMedi
 MediumItemGridComponent_1 = require("../../Common/MediumItemGrid/MediumItemGridComponent/MediumItemGridComponent");
 class RogueBattleSettleInfoRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnRefresh(e, o, t)
     {
-
         var i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.mIc.if1);
         i ? (i = {
-
             Type: 2,
             ItemConfigId: e.mIc.if1,
             SkinId: i.GetRoleSkinId(),
@@ -31,20 +27,16 @@ class RogueBattleSettleInfoRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrol
 exports.RogueBattleSettleInfoRoleGrid = RogueBattleSettleInfoRoleGrid;
 class RogueBattleSettleInfoRoleGridLevelComponent extends MediumItemGridComponent_1.MediumItemGridComponent
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]]
     }
     GetResourceId()
     {
-
         return "UiItem_ItemRoleInfo"
     }
     OnRefresh(e)
     {
-
         this.GetText(0)?.SetText("");
         this.GetText(3)?.SetText(e.mIc.F6n.toString())
     }

@@ -2,7 +2,6 @@
 var SceneItemProceduralMaterialComponent_1;
 __decorate = this && this.__decorate || function (e, t, o, i)
 {
-
     var r;
     n = arguments.length;
     a = n < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, o) : i;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, t, o, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemProceduralMaterialComponent = void 0;
@@ -25,10 +23,8 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 class CustomPrimitiveDataConfig
 {
-
     constructor(e)
     {
-
         this.Type = "Chair";
         this.IndexList = [];
         this.ReferenceActors = [];
@@ -37,10 +33,8 @@ class CustomPrimitiveDataConfig
 }
 let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = class SceneItemProceduralMaterialComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIe = void 0;
         this.Hte = void 0;
@@ -48,11 +42,9 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
         this.wyC = new Map;
         this.Rnn = () =>
         {
-
             var e = this.Hte.GetInteractionMainActor();
             if (e)
             {
-
                 var t = e.GetAllActor();
                 if (t && 0 !== t.Num())
                     for (const o of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === o.Type && this.PyC(o, t)
@@ -61,7 +53,6 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
     }
     OnInitData(e)
     {
-
         this.EIe = this.Entity.GetComponent(0);
         e = e.GetParam(SceneItemProceduralMaterialComponent_1)[0];
         return e ? (this.Lo = e, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[ProceduralMaterialComp] 组件配置缺失", ["PbDataId";
@@ -69,26 +60,21 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
     {
-
-        return this.Hte = this.Entity.GetComponent(217);
+        return this.Hte = this.Entity.GetComponent(219);
         this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn), !0
     }
     PyC(e, t)
     {
-
         for (const r of e.PrimitiveConfigs)
         {
-
             let e = void 0;
             if (e = "Chair" === r.KeyPrefix ? r.KeyPrefix : e)
             {
-
                 this.wyC.has(e) || this.wyC.set(e, new CustomPrimitiveDataConfig(e));
                 var o = this.wyC.get(e);
                 o.IndexList.includes(r.Index) || o.IndexList.push(r.Index);
                 for (let e = 0; e < t.Num(); e++)
                 {
-
                     var i = t.GetKey(e);
                     i.startsWith(r.KeyPrefix) && (i = t.Get(i)) && !o.ReferenceActors.includes(i) && o.ReferenceActors.push(i)
                 }
@@ -99,20 +85,16 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
     }
     SetCustomPrimitiveData(e, t)
     {
-
         var o = this.wyC.get(e);
         if (o)
         {
-
             for (const n of o.ReferenceActors)
                 if (n && n.IsValid())
                 {
-
                     var i = n.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
                     if (0 !== i.Num())
                         for (let e = 0; e < i.Num(); e++)
                         {
-
                             var r = i.Get(e);
                             if (r)
                                 for (const a of o.IndexList) r.SetDefaultCustomPrimitiveDataFloat(a, t)
@@ -122,6 +104,6 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 93, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", ["type", e])
     }
 };
-SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(359)], SceneItemProceduralMaterialComponent);
+SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], SceneItemProceduralMaterialComponent);
 exports.SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent;
 //# sourceMappingURL=SceneItemProceduralMaterialComponent.js.map

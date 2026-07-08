@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ControllerHolder = void 0;
@@ -146,6 +145,7 @@ ControllerHolder.ScreenShotController = void 0;
 ControllerHolder.BattleUiSetController = void 0;
 ControllerHolder.WaitEntityTaskController = void 0;
 ControllerHolder.AchievementController = void 0;
+ControllerHolder.ActivityRecommendController = void 0;
 ControllerHolder.LanguageController = void 0;
 ControllerHolder.MainRoleController = void 0;
 ControllerHolder.ComboTeachingController = void 0;
@@ -194,10 +194,12 @@ ControllerHolder.ItemDeliverController = void 0;
 ControllerHolder.DynamicFlowController = void 0;
 ControllerHolder.NpcPerformController = void 0;
 ControllerHolder.PerformController = void 0;
+ControllerHolder.CharacterEmotionBubbleController = void 0;
 ControllerHolder.GamepadController = void 0;
 ControllerHolder.FastJsObjectController = void 0;
 ControllerHolder.SoundAreaPlayTipsController = void 0;
 ControllerHolder.KuroSdkController = void 0;
+ControllerHolder.OpenHarmonySdkController = void 0;
 ControllerHolder.KuroPushController = void 0;
 ControllerHolder.FragmentMemoryController = void 0;
 ControllerHolder.PayGiftController = void 0;
@@ -226,6 +228,7 @@ ControllerHolder.BattleLinkController = void 0;
 ControllerHolder.MoraleBattleController = void 0;
 ControllerHolder.VehicleController = void 0;
 ControllerHolder.MonsterGroupPatrolController = void 0;
+ControllerHolder.MonsterGroupEcologyController = void 0;
 ControllerHolder.BigStuffedDollController = void 0;
 ControllerHolder.LevelPlayReportController = void 0;
 ControllerHolder.FishingController = void 0;
@@ -259,6 +262,7 @@ ControllerHolder.BirthdayController = void 0;
 ControllerHolder.PhantomArenaBattleController = void 0;
 ControllerHolder.SlashGameplayController = void 0;
 ControllerHolder.ChargeSlashGameplayController = void 0;
+ControllerHolder.RecallQuestController = void 0;
 ControllerHolder.QuestReviewController = void 0;
 ControllerHolder.UpdateRateOptimizeController = void 0;
 ControllerHolder.MechanismTimelineController = void 0;
@@ -336,4 +340,14 @@ ControllerHolder.LoginGatewayController = void 0;
 ControllerHolder.TetrisController = void 0;
 ControllerHolder.QuickHackController = void 0;
 ControllerHolder.IosAuditController = void 0;
+ControllerHolder.SplineConstrainedDragController = void 0;
+ControllerHolder.CapabilityController = void 0;
+ControllerHolder.DollGrabMachineController = void 0;
+ControllerHolder.WuWaGoController = void 0;
+ControllerHolder.SeasonController = void 0;
+ControllerHolder.QuestMultiLineController = void 0;
+ControllerHolder.DollGrabShowcaseController = void 0;
+ControllerHolder.WriteLetterController = void 0;
+ControllerHolder.FirstPersonTurretController = void 0;
+ControllerHolder.HudOnlyPopupController = void 0;
 //# sourceMappingURL=ControllerHolder.js.map

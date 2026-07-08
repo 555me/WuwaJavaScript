@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.INTERACT_GUIDE_MAX_TEXT_WIDTH = exports.BASE_QUALITY_COLOR = exports.autoPickUpTag = exports.AUTO_PICKUP_TIME_INTERVAL = exports.LERP_TIME = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, n, o)
 {
-
     var i;
     r = arguments.length;
     s = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BaseKuroFastCollisionComponent = void 0;
@@ -24,26 +22,21 @@ EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 BulletPatternComponent_1 = require("./BulletPatternComponent");
 let BaseKuroFastCollisionComponent = class BaseKuroFastCollisionComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.z4g = [];
         this.J4g = t =>
         {
-
             t ? this.PHC() : this.AHC()
         }
     }
     OnStart()
     {
-
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BulletPatternEnvironmentChanged; this.J4g), BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm() && this.PHC(), !0
     }
     OnEnd()
     {
-
         return this.AHC(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BulletPatternEnvironmentChanged; this.J4g), !0
     }
     OnStartKuroFastCollision()
@@ -52,30 +45,25 @@ let BaseKuroFastCollisionComponent = class BaseKuroFastCollisionComponent extend
     {}
     PHC()
     {
-
         this.Z4g();
         this.OnStartKuroFastCollision()
     }
     AHC()
     {
-
-        this.Z4g();
+        this.e5g();
         this.OnStopKuroFastCollision()
     }
     Z4g()
     {
-
         this.e5g();
         var e = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
         if (e)
         {
-
             var n = (this.Entity.GetComponent(2)?.Actor)?.K2_GetComponentsByClass(UE.ShapeComponent.StaticClass());
             o = n?.Num() ?? 0;
             for (let t = 0; t < o;
                 ++t)
             {
-
                 var i = n.Get(t);
                 e.Add(i);
                 this.z4g.push(i)
@@ -84,7 +72,6 @@ let BaseKuroFastCollisionComponent = class BaseKuroFastCollisionComponent extend
     }
     e5g()
     {
-
         var t = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
         if (t)
             for (const e of this.z4g) t.Remove(e);

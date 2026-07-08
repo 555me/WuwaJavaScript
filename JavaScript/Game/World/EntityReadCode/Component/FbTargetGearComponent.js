@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbTargetGearComponent = void 0;
@@ -13,10 +12,8 @@ UnionHitBulletTypeHelper_1 = require("./UnionHitBulletTypeHelper");
 UnionHitLogicTypeHelper_1 = require("./UnionHitLogicTypeHelper");
 class FbTargetGearComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -45,40 +42,33 @@ class FbTargetGearComponent
     }
     static Create(t)
     {
-
         if (t) return new FbTargetGearComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get HitBullet()
     {
-
         var t, i;
         return !this.jGh && (this.jGh = !0; t = this.FbDataInternal.hitBulletType(); i = UnionHitBulletTypeHelper_1.UnionHitBulletTypeHelper.GetUnionHitBulletTypeObject(t)) && (this.HGh = UnionHitBulletTypeHelper_1.UnionHitBulletTypeHelper.ReadUnionHitBulletType(t; this.FbDataInternal.hitBullet(i)));
         this.HGh
     }
     get AttackerHitTimeScaleRatio()
     {
-
         return this.WGh || (this.WGh = !0; this.QGh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this.FbDataInternal.attackerHitTimeScaleRatio()));
         this.QGh
     }
     get VictimHitTimeScaleRatio()
     {
-
         return this.KGh || (this.KGh = !0; this.$Gh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this.FbDataInternal.victimHitTimeScaleRatio()));
         this.$Gh
     }
     get AimParts()
     {
-
         if (!this.XGh)
         {
-
             this.XGh = !0;
             this.YGh = new Array;
             var i = this.FbDataInternal.aimPartsLength();
@@ -86,7 +76,6 @@ class FbTargetGearComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.aimParts(t, new fb_component_1.AimPart);
                     this.YGh.push(FbAimPart_1.FbAimPart.Create(e))
                 }
@@ -95,28 +84,23 @@ class FbTargetGearComponent
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get IsCycle()
     {
-
         return this.zGh || (this.zGh = !0; this.JGh = this.FbDataInternal.isCycle());
         this.JGh
     }
     get CycleInterval()
     {
-
         return this.ZGh || (this.ZGh = !0; this.eOh = this.FbDataInternal.cycleInterval());
         this.eOh
     }
     get CycleStates()
     {
-
         if (!this.VUh)
         {
-
             this.VUh = !0;
             this.jUh = new Array;
             var i = this.FbDataInternal.cycleStatesLength();
@@ -128,20 +112,17 @@ class FbTargetGearComponent
     }
     get HitLogicType()
     {
-
         var t, i;
         return !this.tOh && (this.tOh = !0; t = this.FbDataInternal.hitLogicTypeType(); i = UnionHitLogicTypeHelper_1.UnionHitLogicTypeHelper.GetUnionHitLogicTypeObject(t)) && (this.iOh = UnionHitLogicTypeHelper_1.UnionHitLogicTypeHelper.ReadUnionHitLogicType(t; this.FbDataInternal.hitLogicType(i)));
         this.iOh
     }
     get Patrol()
     {
-
         return this.qRh || (this.qRh = !0; this.kRh = FbSplineMove_1.FbSplineMove.Create(this.FbDataInternal.patrol()));
         this.kRh
     }
     get HitCd()
     {
-
         return this.FLh || (this.FLh = !0; this.NLh = this.FbDataInternal.hitCd());
         this.NLh
     }

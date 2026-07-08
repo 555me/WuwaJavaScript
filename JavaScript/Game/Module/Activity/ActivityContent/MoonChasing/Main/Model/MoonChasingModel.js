@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoonChasingModel = void 0;
@@ -20,10 +19,8 @@ ActivityMoonChasingController_1 = require("../../Activity/ActivityMoonChasingCon
 HandbookDefine_1 = require("../Handbook/HandbookDefine");
 class MoonChasingModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MainQuestIdList = [];
         this.BranchQuestIdList = [];
@@ -37,41 +34,34 @@ class MoonChasingModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.InitHandbookReward();
         this.InitQuestInfo(), !0
     }
     OnClear()
     {
-
         return !0
     }
     GetPopularityValue()
     {
-
         var e = ConfigManager_1.ConfigManager.BusinessConfig.GetPopularityItemId();
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e)
     }
     GetWishValue()
     {
-
         var e = ConfigManager_1.ConfigManager.BusinessConfig.GetWishItemId();
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e)
     }
     GetCoinValue()
     {
-
         var e = ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId();
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e)
     }
     GetRewardTabList()
     {
-
         return ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RewardMainView")
     }
     InitQuestInfo()
     {
-
         this.MainQuestIdList.length = 0;
         for (const e of ConfigManager_1.ConfigManager.TaskConfig.GetAllMainLineTask()) this.MainQuestIdList.push(e.TaskId);
         this.BranchQuestIdList.length = 0;
@@ -79,25 +69,20 @@ class MoonChasingModel extends ModelBase_1.ModelBase
     }
     GetHandbookGridList()
     {
-
         return this.GetBuildingHandbookDataList()
     }
     GetHandbookUnlockCount()
     {
-
         let e = 0;
         for (const t of ModelManager_1.ModelManager.MoonChasingBuildingModel.GetAllBuildingData()) t.IsBuild && e++;
         return e
     }
     GetBuildingHandbookDataList()
     {
-
         var e = [];
         for (const o of ModelManager_1.ModelManager.MoonChasingBuildingModel.GetAllBuildingData())
         {
-
             var t = {
-
                 Id: o.Id,
                 IsUnlock: o.IsBuild
             };
@@ -107,10 +92,8 @@ class MoonChasingModel extends ModelBase_1.ModelBase
     }
     InitHandbookReward()
     {
-
         for (const t of ConfigManager_1.ConfigManager.MoonChasingHandbookConfig.GetHandbookRewardList())
         {
-
             var e = new HandbookDefine_1.HandbookRewardData;
             e.Id = t.Id;
             e.Goal = t.Goal;
@@ -122,12 +105,10 @@ class MoonChasingModel extends ModelBase_1.ModelBase
     }
     GetHandbookRewardDataById(e)
     {
-
         return this.E7s.get(e)
     }
     HasHandbookRewardRedDot()
     {
-
         var e = this.GetHandbookUnlockCount();
         for (const t of this.E7s.values())
             if (1 === t.GetState(e)) return !0;
@@ -135,13 +116,10 @@ class MoonChasingModel extends ModelBase_1.ModelBase
     }
     GetMemoryInfo(t)
     {
-
         var e = [];
         for (const _ of ConfigManager_1.ConfigManager.MoonChasingMemoryConfig.GetAllMemoryInfo())
         {
-
             var o = {
-
                 Type: _.Id,
                 Classify: _.Classify,
                 Title: _.Title,
@@ -152,7 +130,6 @@ class MoonChasingModel extends ModelBase_1.ModelBase
             };
             switch (o.Type)
             {
-
                 case 1:
                     o.Content = t.j7s.toString();
                     break;
@@ -174,7 +151,6 @@ class MoonChasingModel extends ModelBase_1.ModelBase
                     break;
                 case 7:
                 {
-
                     var a = t.X7s;
                     r = void 0 !== a?.s5n && 0 !== a.s5n;
                     let e = 0;
@@ -187,7 +163,6 @@ class MoonChasingModel extends ModelBase_1.ModelBase
                 }
                 case 8:
                 {
-
                     var r = t.J7s;
                     i = void 0 !== r?.s5n && 0 !== r.s5n;
                     let e = 0;
@@ -199,7 +174,6 @@ class MoonChasingModel extends ModelBase_1.ModelBase
                 }
                 case 9:
                 {
-
                     var i = t.Y7s;
                     l = void 0 !== i?.s5n && 0 !== i.s5n;
                     let e = 0;
@@ -216,69 +190,57 @@ class MoonChasingModel extends ModelBase_1.ModelBase
     }
     GetFirstUnlockData()
     {
-
         var e = ModelManager_1.ModelManager.MoonChasingTaskModel.GetFirstReadyBranchTask();
         return 0 !== e ? [0, e] : void 0 !== (e = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetFirstUnLockBuildingData()) ? [1, e.Id] : void 0
     }
     get pfa()
     {
-
         var e;
         return void 0 === this.vfa && (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingDelegation, 0); this.vfa = e);
         this.vfa
     }
     set pfa(e)
     {
-
         this.vfa !== e && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingDelegation, e); this.vfa = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonChasingRefreshDelegationRedDot))
     }
     CheckDelegationRedDotState()
     {
-
         return !this.pfa || TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp() !== this.pfa
     }
     RemoveDelegationRedDot()
     {
-
         this.pfa = TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp()
     }
     CheckRoleRedDotState()
     {
-
         return this.CheckRoleUnlockRedDotState() || this.CheckRoleFosterTipsRedDotState()
     }
     CheckRoleUnlockRedDotState()
     {
-
         for (const e of ModelManager_1.ModelManager.MoonChasingBusinessModel.GetHelpEditTeamDataList())
             if (this.CheckRoleIdRedDotState(e.Id)) return !0;
         return !1
     }
     CheckRoleIdRedDotState(e)
     {
-
         return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingRoleUnlock, e)
     }
     ReadRoleIdUnlockFlag(e)
     {
-
         ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingRoleUnlock, e);
         this.SaveRoleRedDot()
     }
     SaveRoleIdUnlockFlag(e)
     {
-
         ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingRoleUnlock, e);
         this.SaveRoleRedDot()
     }
     SaveRoleRedDot()
     {
-
         ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingRoleUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonChasingRefreshRoleRedDot)
     }
     CheckRoleFosterTipsRedDotState()
     {
-
         let e = !1;
         var t;
         for (const o of ModelManager_1.ModelManager.MoonChasingBusinessModel.GetHelpEditTeamDataList()) o.IsOwn && (e = !0);
@@ -286,59 +248,49 @@ class MoonChasingModel extends ModelBase_1.ModelBase
     }
     CheckQuestRedDotState()
     {
-
         return this.CheckMainlineRedDot() || this.CheckBranchRedDot()
     }
     CheckMainlineRedDot()
     {
-
         for (const e of ConfigManager_1.ConfigManager.TaskConfig.GetAllMainLineTask())
             if (this.CheckQuestIdRedDotState(e.TaskId)) return !0;
         return !1
     }
     CheckBranchRedDot()
     {
-
         for (const e of ConfigManager_1.ConfigManager.TaskConfig.GetAllBranchLineTask())
             if (this.CheckQuestIdRedDotState(e.TaskId)) return !0;
         return !1
     }
     CheckQuestIdRedDotState(e)
     {
-
         var t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e);
         return 0 !== t && 3 !== t && !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingQuestUnlock, e)
     }
     ReadQuestIdUnlockFlag(e)
     {
-
         return !!this.CheckQuestIdRedDotState(e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingQuestUnlock, e); this.SaveQuestRedDot(), !0)
     }
     SaveQuestRedDot()
     {
-
         ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingQuestUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonChasingRefreshQuestRedDot)
     }
     get wwa()
     {
-
         var e;
         return void 0 === this.Pwa && (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingMemoryChecked, !1); this.Pwa = e ?? !1);
         this.Pwa
     }
     set wwa(e)
     {
-
         this.Pwa !== e && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingMemoryChecked, e); this.Pwa = e, ActivityMoonChasingController_1.ActivityMoonChasingController.RefreshActivityRedDot())
     }
     CheckMemoryRedDotState()
     {
-
         return !this.wwa
     }
     RemoveMemoryRedDot()
     {
-
         this.wwa = !0
     }
 }

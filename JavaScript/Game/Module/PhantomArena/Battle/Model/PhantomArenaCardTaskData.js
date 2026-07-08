@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaCardTaskData = void 0;
@@ -9,10 +8,8 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 class PhantomArenaCardTaskData
 {
-
     constructor(t)
     {
-
         this.IsOwn = t;
         this.aG1 = [];
         this.iEu = !1;
@@ -22,17 +19,14 @@ class PhantomArenaCardTaskData
     }
     get IsAllFinish()
     {
-
         return this.iEu
     }
     get AllTaskNum()
     {
-
         return this.aG1.length
     }
     SetTaskData(t)
     {
-
         this.aG1 = t.nG1;
         this.iEu = t.CM_;
         this.TaskCardConfigId = t.Wg1;
@@ -42,7 +36,6 @@ class PhantomArenaCardTaskData
     }
     GetConditionDescCurrentProgress(t)
     {
-
         let e = 0;
         for (const s of this.aG1) s.dLs === t && (e = s.tvs);
         return e

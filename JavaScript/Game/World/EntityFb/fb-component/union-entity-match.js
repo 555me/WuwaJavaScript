@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionEntityMatch = exports.unionToUnionEntityMatch = exports.UnionEntityMatch = void 0;
@@ -12,10 +11,8 @@ var UnionEntityMatch;
 
 function unionToUnionEntityMatch(t, n)
 {
-
     switch (UnionEntityMatch[t])
     {
-
         case "NONE":
             return;
         case "EntityMatchAllCharacter":
@@ -31,10 +28,8 @@ function unionToUnionEntityMatch(t, n)
 
 function unionListToUnionEntityMatch(t, n, e)
 {
-
     switch (UnionEntityMatch[t])
     {
-
         case "NONE":
             return;
         case "EntityMatchAllCharacter":
@@ -48,7 +43,6 @@ function unionListToUnionEntityMatch(t, n, e)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.EntityMatchAllCharacter = 1] = "EntityMatchAllCharacter";
     t[t.EntityMatchDynamic = 2] = "EntityMatchDynamic";

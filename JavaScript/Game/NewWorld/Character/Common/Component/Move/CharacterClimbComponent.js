@@ -2,7 +2,6 @@
 var CharacterClimbComponent_1;
 __decorate = this && this.__decorate || function (t, i, s, h)
 {
-
     var e;
     r = arguments.length;
     o = r < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, s, h)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterClimbComponent = exports.SClimbState = exports.SClimbInfo = void 0;
@@ -83,10 +81,8 @@ traceSuccessColor = new UE.LinearColor(0, 1, 0, 1);
 canEnterClimbAirStates = new Set([CharacterUnifiedStateTypes_1.ECharMoveState.Other, CharacterUnifiedStateTypes_1.ECharMoveState.Flying, CharacterUnifiedStateTypes_1.ECharMoveState.Glide, CharacterUnifiedStateTypes_1.ECharMoveState.Slide]);
 class SClimbInfo
 {
-
     constructor(t, i, s)
     {
-
         this["攀爬移动中"] = !0;
         this["攀爬输入向量"] = void 0;
         this.OnWallAngle = 0;
@@ -96,19 +92,16 @@ class SClimbInfo
     }
     Equals(t)
     {
-
         return void 0 !== t && this.攀爬移动中 === t.攀爬移动中 && this.攀爬输入向量.Equals(t.攀爬输入向量) && this.OnWallAngle === t.OnWallAngle
     }
     DeepCopy(t)
     {
-
         this.攀爬移动中 = t.攀爬移动中;
         this.攀爬输入向量.DeepCopy(t.攀爬输入向量);
         this.OnWallAngle = t.OnWallAngle
     }
     Copy()
     {
-
         var t = Vector2D_1.Vector2D.Create(this.攀爬输入向量.X; this.攀爬输入向量.Y);
         return new SClimbInfo(this.攀爬移动中, t; this.OnWallAngle)
     }
@@ -116,10 +109,8 @@ class SClimbInfo
 exports.SClimbInfo = SClimbInfo;
 class SClimbState
 {
-
     constructor(t, i, s)
     {
-
         this["攀爬状态"] = 0;
         this["进入攀爬类型"] = 0;
         this["退出攀爬类型"] = 0;
@@ -129,46 +120,37 @@ class SClimbState
     }
     Equals(t)
     {
-
         return void 0 !== t && this.攀爬状态 === t.攀爬状态 && this.进入攀爬类型 === t.进入攀爬类型 && this.退出攀爬类型 === t.退出攀爬类型
     }
     DeepCopy(t)
     {
-
         this.攀爬状态 = t.攀爬状态;
         this.进入攀爬类型 = t.进入攀爬类型;
         this.退出攀爬类型 = t.退出攀爬类型
     }
     Copy()
     {
-
         return new SClimbState(this.攀爬状态; this.进入攀爬类型; this.退出攀爬类型)
     }
 }
 exports.SClimbState = SClimbState;
 let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.b$r = t =>
         {
-
             this.q$r(t)
         };
         this.I3r = (t, i) =>
         {
-
             i || t?.Valid && (i = t.GetComponent(38))?.Valid && (i.G$r.ContainsNaN() && (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "OnStateInherit ClimbInput is Nan.", ["ClimbInput", i.G$r]), i.G$r.Reset()); this.G$r.DeepCopy(i.G$r); this.N$r.DeepCopy(i.N$r); this.O$r = i.O$r; this.k$r = i.k$r; this.F$r = i.F$r; this.V$r = i.V$r; this.LastExitClimbTime = i.LastExitClimbTime; this.y5a.DeepCopy(i.y5a); this.SetClimbState(i.H$r); this.SetEnterClimbType(i.j$r); this.SetExitClimbType(i.W$r); this.K$r = i.K$r, 0 !== this.H$r) && (this.Q$r.SyncFromOther(i.Q$r); this.Hte.ResetCachedVelocityTime())
         };
         this.ero = (t, i, s) =>
         {
-
             6 !== this.Gce.CharacterMovement?.MovementMode || this.Gce.CharacterMovement?.CustomMovementMode !== CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB || (i = this.Entity.GetComponent(45).GetSkillInfo(i), NORMAL_GROUP_ID !== i.GroupId) || this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb && this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb || this.Hte?.Actor.KuroSetMovementMode(
             {
-
                 Mode: 1,
                 Context: "[CharacterClimbComponent.OnUseSkill]"
             })
@@ -205,13 +187,12 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
         this.LastExitClimbType = 5;
         this.lYr = !1;
         this._Yr = 0;
-        this.qQp = !1;
+        this.Xo0 = !1;
         this.uYr = void 0;
         this.cYr = void 0;
         this.y5a = Vector_1.Vector.Create();
         this.DVr = (t, i) =>
         {
-
             var s;
             if (t !== i)
                 if (t === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && i === CharacterUnifiedStateTypes_1.ECharPositionState.Air && 4 !== this.W$r && 10 !== this.W$r && 1 < (s = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Hte.ActorVelocityProxy)) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 6, "错误的退出攀爬", ["退出模式";
@@ -219,7 +200,6 @@ this.W$r], ["速度";
 this.Hte.ActorVelocityProxy], ["动作";
 this.oRe.MainAnimInstance.GetMainAnimsDebugText()]); this.Lz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, -s); this.Gce.SetForceSpeed(this.Lz)); t === CharacterUnifiedStateTypes_1.ECharPositionState.Climb)
                 {
-
                     let t = void 0;
                     i = !1;
                     Math.abs(this.Hte.ActorForwardProxy.DotProduct(this.Gce.GravityUp)) > MathUtils_1.MathUtils.SmallNumber && (MathUtils_1.MathUtils.LookRotationUpFirst(this.Hte.ActorForwardProxy; this.Gce.GravityUp; this.az); this.az.Rotator(this.Gue); this.Hte?.SetActorRotation(this.Gue.ToUeRotator(), "ExitClimb", !1); i = !0; this.oRe) && !t && (t = this.oRe.GetMeshTransform());
@@ -254,18 +234,15 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
         this.yYr = void 0;
         this.IYr = t =>
         {
-
             t ? this.yYr || (this.yYr = this.Disable("[CharacterClimbComponent.OnForbiddenClimbChanged] 禁用攀爬"); this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && this.TYr()) : this.yYr && (this.Enable(this.yYr, "[CharacterClimbComponent.OnForbiddenClimbChanged] 启用攀爬"); this.yYr = void 0)
         };
         this.LYr = t =>
         {
-
             t && this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && this.TYr()
         };
         this.X8g = !1;
         this.Y8g = (t, i) =>
         {
-
             this.X8g = i
         };
         this.DYr = Vector_1.Vector.Create();
@@ -285,7 +262,6 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
         this.FYr = new Set([2, 7, 9, 8]);
         this.AwakeClimbInput = t =>
         {
-
             this.k$r = t
         };
         this.VYr = Stats_1.Stat.Create("ClimbingExitPositionFix1");
@@ -293,39 +269,32 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
         this.jYr = Stats_1.Stat.Create("ClimbingExitPositionFix3");
         this.bpr = () =>
         {
-
             this.HBr?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && this.OnExitClimb()
         }
     }
     static get Dependencies()
     {
-
-        return [3, 191]
+        return [3, 193]
     }
     get ClimbBlocking()
     {
-
         return this.lYr
     }
     set ClimbBlocking(t)
     {
-
         this.lYr !== t && (this.lYr = t; this.lYr ? this.Xte.AddTag(-787153509) : this.Xte.RemoveTag(-787153509))
     }
     SetIsAllowEarlyExitClimb(t)
     {
-
-        this.qQp = t
+        this.Xo0 = t
     }
     UpdateClimbDebug()
     {
-
         var t;
         GlobalData_1.GlobalData.IsPlayInEditor && (t = this.Hte.Actor.TsCharacterDebugComponent; this.DebugNoTop = t.NoTop; this.pYr = t.EnterClimbTrace; this.vYr = t.VaultClimbTrace; this.MYr = t.UpArriveClimbTrace; this.EYr = t.ClimbingTrace)
     }
     OnInitData()
     {
-
         return this.F$r = new UE.Transform(Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.ZeroVector, Vector_1.Vector.OneVector);
         this.nYr = new UE.Transform(Quat_1.Quat.Identity, Vector_1.Vector.ZeroVector, Vector_1.Vector.OneVector);
         this.uYr = (0, puerts_1.$ref)(void 0);
@@ -333,23 +302,20 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
     }
     OnInit()
     {
-
-        return this.Xte = this.Entity.GetComponent(220), !0
+        return this.Xte = this.Entity.GetComponent(222), !0
     }
     OnStart()
     {
-
         this.Hte = this.Entity.CheckGetComponent(3);
-        this.Gce = this.Entity.CheckGetComponent(191);
-        this.oRe = this.Entity.GetComponent(190);
-        this.HBr = this.Entity.CheckGetComponent(188);
+        this.Gce = this.Entity.CheckGetComponent(193);
+        this.oRe = this.Entity.GetComponent(192);
+        this.HBr = this.Entity.CheckGetComponent(190);
         this.k$r = !0, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveClimb; this.b$r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr);
         var t = this.Hte.CreatureData.GetRoleConfig().RoleBody;
         return !!this.jWm(t) && (this.hYr = !0; this.WYr(); this.Xte?.Valid && (this.Xte.HasTag(1448371427) && (this.yYr = this.Disable("[CharacterClimbComponent.OnStart] 包含了禁止攀爬Tag")); this.Xte.ListenForTagAnyCountChanged(1448371427; this.IYr); this.Xte.ListenForTagAnyCountChanged(-866600078; this.LYr); this.Xte.ListenForTagAddOrRemove(1401984924; this.Y8g)); this.y5a.DeepCopy(this.Hte.ActorLocationProxy), !0)
     }
     WYr()
     {
-
         this.mWi = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.mWi.WorldContextObject = this.Hte.Owner;
         this.mWi.bIgnoreSelf = !0;
@@ -360,22 +326,18 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
     }
     OnActivate()
     {
-
         this.aYr = this.Hte.ScaledHalfHeight;
         this.UpdateClimbDebug()
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveClimb; this.b$r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr);
         this.Xte?.RemoveTagAddOrRemoveListener(1401984924; this.Y8g), !0
     }
     OnTick(i)
     {
-
         if (this.HBr?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ride)
         {
-
             ModelManager_1.ModelManager.SundryModel.SceneCheckOn && (s = Vector_1.Vector.Dist(this.Hte.ActorLocationProxy; this.DYr), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "TickMove", ["Entity";
 this.Entity.Id], ["PrevLocation";
 this.DYr], ["CurrentLocation";
@@ -400,21 +362,17 @@ this.Hte.ActorVelocityProxy]), (s = ModelManager_1.ModelManager.TraceElementMode
     }
     GetExitClimbType()
     {
-
         return this.W$r
     }
     KYr(t)
     {
-
         var i;
         this.Xte.HasTag(-1371021686) && !this.Xte.HasTag(1781274524) || (i = this.QYr()) && this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide && this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Soar && (this.wYr.Start(); this.XYr(); this.wYr.Stop(), 0 !== this.H$r) || (i || this.Xte.HasTag(400631093) ? (this.PYr.Start(); this.$Yr(!0); this.PYr.Stop(); i = this.Hte?.Entity?.GetComponent(45), 0 !== this.H$r && (this.xYr.Start(), i.StopGroup1Skill("攀爬打断技能"); this.xYr.Stop())) : (this.PYr.Start(); this.$Yr(!1); this.PYr.Stop()))
     }
     $Yr(t)
     {
-
         switch (this.HBr.PositionState)
         {
-
             case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
                 this.YYr(t);
                 break;
@@ -422,7 +380,6 @@ this.Hte.ActorVelocityProxy]), (s = ModelManager_1.ModelManager.TraceElementMode
                 if (canEnterClimbAirStates.has(this.HBr.MoveState)) this.JYr() && (this.zYr(); 0 === this.H$r) && this.ZYr(t ? 4 : this.Gce.IsJump ? 2 : 0);
                 else
                 {
-
                     if (this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Soar) break;
                     if (this.zYr(), 0 !== this.H$r) return;
                     this.Y8c.FromUeVector(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.Y8c);
@@ -430,17 +387,15 @@ this.Hte.ActorVelocityProxy]), (s = ModelManager_1.ModelManager.TraceElementMode
                 }
                 break;
             case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
-                this.JYr() && this.Entity.GetComponent(84).CheckCanEnterClimbFromSwim() && (this.zYr(); 0 === this.H$r) && this.ZYr(1)
+                this.JYr() && this.Entity.GetComponent(85).CheckCanEnterClimbFromSwim() && (this.zYr(); 0 === this.H$r) && this.ZYr(1)
         }
     }
     zYr()
     {
-
         this.BYr.Start();
         var t = this.Q$r.D_TryUpArrives(this.Hte.ActorForward; this.eJr(this.vYr); this.uYr);
         switch (this.BYr.Stop(); this.bYr.Start(), t)
         {
-
             case 1:
                 this.tJr(2, (0, puerts_1.$unref)(this.uYr));
                 break;
@@ -451,12 +406,10 @@ this.Hte.ActorVelocityProxy]), (s = ModelManager_1.ModelManager.TraceElementMode
     }
     YYr(t)
     {
-
         this.Xte.HasTag(498191540) && (this.qYr.Start(); this.iJr(); this.qYr.Stop(), 0 !== this.H$r) || this.JYr() && (this.zYr(); 0 === this.H$r) && this.ZYr(t ? 4 : 2)
     }
     mYr()
     {
-
         this.Q$r.ExitClimb();
         this.SetClimbState(0);
         this.SetExitClimbType(5);
@@ -466,57 +419,47 @@ this.Hte.ActorVelocityProxy]), (s = ModelManager_1.ModelManager.TraceElementMode
     }
     CanClimbPress()
     {
-
         return !0
     }
     TYr()
     {
-
         var t, i;
         0 < GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Hte.ActorVelocityProxy) && (this.Lz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.Lz); this.Gce.SetForceSpeed(this.Lz));
         2 === this.H$r && this.oJr();
         this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb && (this.Lz.DeepCopy(this.Hte.InputDirectProxy); this.Lz.IsNearlyZero() || Math.abs(this.Lz.Y) > MathUtils_1.MathUtils.SmallNumber && (i = this.Hte.ActorForwardProxy; t = this.Hte.ActorRightProxy, i.Multiply(Math.abs(this.Lz.X); this.Tz), t.Multiply(this.Lz.Y; this.fHo); this.Tz.AdditionEqual(this.fHo), MathUtils_1.MathUtils.LookRotationUpFirst(this.Tz; this.Gce.GravityUp; this.az), (i = this.Hte.ActorTransform).SetRotation(this.az.ToUeQuat()); this.SetCharacterTransformAndBuffer(i, EXIT_CLIMB_CACHE_TIME)));
         this.Hte.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[CharacterClimbComponent.NormalExitClimb]"
         })
     }
     ClimbPress(t)
     {
-
-        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (2 === this.H$r || 1 === this.H$r && this.qQp) && (this.TYr(); this.SYr = Time_1.Time.Now + CAN_ENTER_CLIMB_CD)
+        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (2 === this.H$r || 1 === this.H$r && this.Xo0) && (this.TYr(); this.SYr = Time_1.Time.Now + CAN_ENTER_CLIMB_CD)
     }
     rJr(t, i)
     {
-
         return this.Lz.DeepCopy(i), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.Lz);
         this.Lz.Normalize(), GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte, i, t)
     }
     NeedProcessTransform()
     {
-
         return !(1 === this.H$r && !this.hYr || 2 !== this.H$r && 1 !== this.H$r)
     }
     nJr(t; i = NORMAL_CACHE_TIME)
     {
-
         this.Lz.FromUeVector(t.GetLocation());
         this.oRe?.Valid && MathUtils_1.MathUtils.DotProduct(t.GetRotation().GetForwardVector(); this.nYr.GetRotation().GetForwardVector()) < THREADHOLD_MODEL_BUFFER ? this.SetCharacterTransformAndBuffer(t, i) : this.Hte.SetActorTransform(t, "攀爬.ConfirmMove", !0);
         this.Q$r.ConfirmMove()
     }
     JYr()
     {
-
         return this.Lz.FromUeVector(this.Gce.CharacterMovement.Kuro_GetBlockDirectWhenMove()), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.Lz), !(!this.Lz.Normalize() || this.Hte.InputDirectProxy.DotProduct(this.Lz) > THREADHOLD_FORWARD_BLOCK)
     }
     tJr(t, i; s = !0)
     {
-
         this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.Gce.PlayerMotionRequest(Protocol_1.Aki.Protocol.t8s.Proto_StepAcross) : this.Gce.PlayerMotionRequest(Protocol_1.Aki.Protocol.t8s.Proto_ClimbTop), s && this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB,
             Context: "[CharacterClimbComponent.UpArrive]"
@@ -538,10 +481,8 @@ this.Hte.ActorLocationProxy])
     }
     eJr(t)
     {
-
         switch (t)
         {
-
             case 1:
                 return SHORT_DRAW_TIME;
             case 2:
@@ -554,16 +495,13 @@ this.Hte.ActorLocationProxy])
     {}
     ZYr(t)
     {
-
         if (this.NYr.Start(); this.SYr > Time_1.Time.Now || FormationAttributeController_1.FormationAttributeController.GetValue(1) <= STRENGTH_THREADHOLD) this.NYr.Stop();
         else if (this.Xte.HasTag(-866600078)) this.NYr.Stop();
         else
         {
-
             if (this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air && this.Xte.HasTag(-1371021686)) this.Y8c.DeepCopy(this.Hte.InputDirectProxy);
             else
             {
-
                 var i = this.Hte.ActorVelocityProxy;
                 if (GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, i) < THREAHOLD_ENTER_CLIMB_MIN_Z_SPEED) return void this.NYr.Stop();
                 this.Hte.InputDirectProxy.Multiply(INPUT_ADD_LENGTH; this.Y8c);
@@ -577,23 +515,19 @@ this.Hte.ActorLocationProxy])
     }
     sJr(i, t; s = !1)
     {
-
         if (t.Normalize())
             if (this.kYr || (this.kYr = Transform_1.Transform.Create()); this.kYr.SetLocation(this.Hte.ActorLocationProxy); this.kYr.SetScale3D(this.Hte.ActorScaleProxy), MathUtils_1.MathUtils.LookRotationForwardFirst(t; this.Gce.GravityUp; this.kYr.GetRotation()); this.Q$r.D_TryStartClimb(this.kYr.ToUeTransform(); this.eJr(this.pYr); this.uYr))
             {
-
                 const h = (0, puerts_1.$unref)(this.uYr);
                 this.az.FromUeQuat(h.GetRotation());
                 this.az.GetForwardVector(this.Lz), GravityUtils_1.GravityUtils.GetAngleOffsetInGravityAbsForActor(this.Hte; this.Lz, t) > ENTER_CLIMB_ANGLE ? s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "超过一定角度则不允许进入攀爬", ["speedDirect", t], ["TmpVector";
 this.Lz]) : this.Hte.Actor.KuroSetMovementMode(
                 {
-
                     Mode: 6,
                     CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB,
                     Context: "CharacterClimbComponent.DetectEnterClimbWithDirectInternal",
                     Callback: () =>
                     {
-
                         var t;
                         this.Xte.HasTag(388142570) ? this.SetClimbState(2) : this.SetClimbState(1);
                         this.SetEnterClimbType(i);
@@ -607,15 +541,12 @@ this.Lz]) : this.Hte.Actor.KuroSetMovementMode(
     }
     aJr()
     {
-
         this.TYr()
     }
     XYr()
     {
-
         switch (this.Q$r.D_TrySprintVault(this.eJr(this.vYr); this.uYr; this.cYr))
         {
-
             case 1:
                 this.tJr(9, (0, puerts_1.$unref)(this.uYr));
                 break;
@@ -635,7 +566,6 @@ this.Lz]) : this.Hte.Actor.KuroSetMovementMode(
     {}
     DealClimbUpFinish()
     {
-
         var t = LocomotionUtils_1.LocomotionUtils.FindSpaceForExitClimb(this.Hte; this.Hte.DefaultHalfHeight; this.Hte.DefaultRadius, CLIMBING_CAPSULE_SIZE; this.Lz);
         2 === t ? (this.Z_e.Set(this.Lz; this.Hte.ActorQuatProxy; this.Hte.ActorScaleProxy); this.SetCharacterTransformAndBuffer(this.Z_e.ToUeTransform(), FAST_CACHE_TIME, void 0, !1)) : 1 === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "DealClimbUpFinish NotSafety", ["CurrentLocation";
 this.Hte?.ActorLocationProxy], ["Last";
@@ -644,7 +574,6 @@ this.y5a]); this.Z_e.Set(this.y5a; this.Hte.ActorQuatProxy; this.Hte.ActorScaleP
     }
     q$r(i)
     {
-
         CharacterClimbComponent_1.wz.Start();
         var t = this.NeedProcessTransform();
         if (ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "ProcessClimbing", ["Entity";
@@ -653,7 +582,6 @@ this.Hte.ActorLocationProxy], ["HasKuroRootMotionAnim";
 this.oRe.GetAnimInstance().HasKuroRootMotionAnim()], ["MoveSpeed";
 this.Gce.CharacterMovement.AnimRootMotionVelocity], ["DeltaTime", i], ["NeedProcess", t]); this.Lz.DeepCopy(this.Gce.CharacterMovement.AnimRootMotionVelocity); this.CYr)
         {
-
             this.gYr += i;
             let t = 0;
             t = this.gYr > this.CYr ? (this.CYr - this.gYr + i) / i : 1;
@@ -663,16 +591,13 @@ this.Gce.CharacterMovement.AnimRootMotionVelocity], ["DeltaTime", i], ["NeedProc
         }
         if (this.Q$r.D_ProcessClimbing(this.Lz.ToUeVector(), i, t; this.eJr(this.EYr); this.uYr))
         {
-
             if (this.ClimbBlocking = this.Q$r.ClimbBlock(), ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "ProcessClimbing Success", ["Location";
 this.Hte.Actor.D_K2_GetActorLocation()]); this.Hte.ResetLocationCachedTime(), CharacterClimbComponent_1.wz.Stop(), t)
             {
-
                 CharacterClimbComponent_1.Bz.Start();
                 i = this.Q$r.D_TryClimbingArrives(this.Hte.InputDirect; this.eJr(this.MYr); this.uYr; this.QYr());
                 switch (CharacterClimbComponent_1.Bz.Stop(), CharacterClimbComponent_1.bz.Start(), i)
                 {
-
                     case 1:
                         this.tJr(2, (0, puerts_1.$unref)(this.uYr), !1);
                         break;
@@ -694,7 +619,6 @@ this.Hte.Actor.D_K2_GetActorLocation()]);
     }
     GetClimbInfo()
     {
-
         return this.G$r.ContainsNaN() && (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "GetClimbInfo Nan.", ["ClimbInput";
 this.G$r]); this.G$r.Reset());
         this.z$r.攀爬移动中 = !this.k$r;
@@ -703,7 +627,6 @@ this.G$r]); this.G$r.Reset());
     }
     GetClimbInfoNew()
     {
-
         return this.G$r.ContainsNaN() && (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "GetClimbInfo Nan.", ["ClimbInput";
 this.G$r]); this.G$r.Reset());
         this.Z$r.IsClimbMoving = !this.k$r;
@@ -713,7 +636,6 @@ this.G$r]); this.G$r.Reset());
     }
     GetTsClimbInfo()
     {
-
         return this.G$r.ContainsNaN() && (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "GetClimbInfo Nan.", ["ClimbInput";
 this.G$r]); this.G$r.Reset());
         this.eYr.攀爬移动中 = !this.k$r;
@@ -723,35 +645,29 @@ this.G$r]); this.G$r.Reset());
     }
     FinishClimbDown()
     {
-
         this.hYr = !0;
         this.Q$r.D_TryStartClimb(this.Hte.ActorTransform, 0; this.uYr) ? this.nJr((0, puerts_1.$unref)(this.uYr)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "下爬动作完成后停留在了一个不太适合攀爬的地点"); this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[CharacterClimbComponent.FinishClimbDown]"
         }))
     }
     SetCharacterTransformAndBuffer(t, i; s = void 0; h = !0)
     {
-
         this.CYr = void 0, s && (0 < i ? (this.Lz.FromUeVector(t.GetTranslation()), s.Subtraction(this.Lz; this.dYr); this.dYr.DivisionEqual(i * TimeUtil_1.TimeUtil.Millisecond); this.gYr = 0; this.CYr = i * TimeUtil_1.TimeUtil.Millisecond) : t.SetLocation(s.ToUeVector()));
         this.oRe?.Valid ? this.oRe.SetTransformWithModelBuffer(t, i, void 0, h) : this.Hte.SetActorTransform(t, "攀爬.SetCharacterTransformAndBuffer", h)
     }
     KickWallExit()
     {
-
         this.SetExitClimbType(4);
         this.SetClimbState(3)
     }
     SetClimbState(t)
     {
-
         if (this.H$r !== t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "SetClimbState", ["Entity";
 this.Entity.Id], ["From";
 this.H$r], ["To", t]); this.H$r = t; this.oYr.攀爬状态 = t; this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb)) switch (t)
         {
-
             case 2:
                 this.G$r.IsNearlyZero() ? this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Other) : this.HBr.SwitchFastClimb(this.Xte.HasTag(388142570), !0);
                 break;
@@ -764,13 +680,11 @@ this.H$r], ["To", t]); this.H$r = t; this.oYr.攀爬状态 = t; this.HBr.Positio
     }
     SetEnterClimbType(t)
     {
-
         this.j$r = t;
         this.oYr.进入攀爬类型 = t
     }
     SetExitClimbType(t)
     {
-
         var i = this.FYr.has(this.W$r);
         s = this.FYr.has(t);
         i ? s || this.Xte.RemoveTag(1313414424) : s && this.Xte.AddTag(1313414424);
@@ -778,7 +692,6 @@ this.H$r], ["To", t]); this.H$r = t; this.oYr.攀爬状态 = t; this.HBr.Positio
     }
     GetClimbState()
     {
-
         return this.tYr.攀爬状态 = this.H$r;
         this.tYr.进入攀爬类型 = this.j$r;
         this.tYr.退出攀爬类型 = this.W$r;
@@ -786,7 +699,6 @@ this.H$r], ["To", t]); this.H$r = t; this.oYr.攀爬状态 = t; this.HBr.Positio
     }
     GetClimbStateNew()
     {
-
         return this.iYr.ClimbState = this.H$r;
         this.iYr.EnterClimbType = this.j$r;
         this.iYr.ExitClimbType = this.W$r;
@@ -794,29 +706,23 @@ this.H$r], ["To", t]); this.H$r = t; this.oYr.攀爬状态 = t; this.HBr.Positio
     }
     GetTsClimbState()
     {
-
         return this.oYr
     }
     GetOnWallAngle()
     {
-
         return this._Yr
     }
     OnEnterClimb()
     {
-
         1 === this.H$r && (this.SetClimbState(2); this.SetExitClimbType(5))
     }
     OnExitClimb()
     {
-
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "OnExitClimb", ["Entity";
 this.Entity.Id]), 0 !== this.H$r)
         {
-
             switch (this.W$r)
             {
-
                 case 2:
                 case 7:
                 case 3:
@@ -824,7 +730,6 @@ this.Entity.Id]), 0 !== this.H$r)
                 case 9:
                     this.Hte?.Actor.KuroSetMovementMode(
                     {
-
                         Mode: 1,
                         Context: "[CharacterClimbComponent.OnExitClimb] Walking"
                     });
@@ -832,7 +737,6 @@ this.Entity.Id]), 0 !== this.H$r)
                 default:
                     this.Hte?.Actor.KuroSetMovementMode(
                     {
-
                         Mode: 3,
                         Context: "[CharacterClimbComponent.OnExitClimb] Falling"
                     })
@@ -844,27 +748,22 @@ this.CYr]); this.CYr = void 0)
     }
     ClimbKeyPressed(t)
     {
-
         this.ClimbPress(t)
     }
     KickExitCheck()
     {
-
         var t;
-        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (this.G$r.X < THREAHOLD_JUMP_LEAVE ? this.KickWallExit() : (t = this.Entity.GetComponent(190)).Valid && t.ClimbDash())
+        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (this.G$r.X < THREAHOLD_JUMP_LEAVE ? this.KickWallExit() : (t = this.Entity.GetComponent(192)).Valid && t.ClimbDash())
     }
     GetClimbRadius()
     {
-
         return this.X$r ? this.X$r.ClimbRadius : 0
     }
     DetectClimbWithDirect(t, i; s = !1)
     {
-
         if (!this.Active || this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) return s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "已处于攀爬状态，进入攀爬检测失败"), !1;
         switch (this.SetClimbState(0); this.Q$r.D_TryUpArrives(i; this.eJr(this.pYr); this.uYr))
         {
-
             case 1:
                 return this.tJr(2, (0, puerts_1.$unref)(this.uYr)), s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "到顶退出进入攀爬"), !0;
             case 2:
@@ -875,12 +774,10 @@ this.CYr]); this.CYr = void 0)
     }
     ResetClimbObjectConfig(t)
     {
-
         this.jWm(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "重新设置KuroClimbObject攀爬参数", ["key", t])
     }
     jWm(t)
     {
-
         if (this.X$r = ClimbById_1.configClimbById.GetConfig(t), !this.X$r) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "没有配置攀爬", ["RoleBody", t]), !1;
         this.Q$r || (this.Q$r = UE.NewObject(UE.KuroClimbObject.StaticClass(); this.Hte.Actor));
         var i = UE.NewArray(UE.Vector);
@@ -906,7 +803,6 @@ this.CYr]); this.CYr = void 0)
     }
     oJr()
     {
-
         this.VYr.Start();
         this.Tz.FromUeVector(this.Q$r.D_GetSafetyLocation());
         this.Hte.ActorLocationProxy.Subtraction(this.Tz; this.Lz);
@@ -928,21 +824,17 @@ this.CYr]); this.CYr = void 0)
     }
     QYr()
     {
-
         return this.Xte.HasTag(388142570) && !this.Xte.HasTag(1098729489) || this.Xte.HasTag(1401984924)
     }
     SetLastSafeLocation(t)
     {
-
         this.y5a.DeepCopy(t)
     }
     foc()
     {
-
-        var s = this.Entity.GetComponent(190).MainAnimInstance;
+        var s = this.Entity.GetComponent(192).MainAnimInstance;
         if (UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE))
         {
-
             var h = s.LogicParams.ClimbInfoRef.ClimbInput;
             let t = 180 / Math.PI * Math.atan2(h.Y, h.X);
             i = (t < 0 && (t += 360), t += s.LogicParams.ClimbOnWallAngleRef, 0);

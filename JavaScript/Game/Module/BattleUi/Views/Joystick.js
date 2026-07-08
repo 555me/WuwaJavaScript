@@ -63,7 +63,6 @@ class Joystick extends BattleChildView_1.BattleChildView
         this.DTa = !1;
         this.JoystickVisible = !1;
         this.Luc = WALK_TO_RUN_RATE;
-        this.u3i = !1;
         this.hut = t =>
         {
             this.lut(t) && this.IsDynamicJoystick && this.tut && InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "动态摇杆开始拖动立即响应输入", ["Position";
@@ -147,8 +146,8 @@ this.Y_t]);
     }
     Ore()
     {
-        var t;
-        this.u3i || (this.u3i = !0, (t = this.H_t).OnPointerDownCallBack.Bind(t =>
+        var t = this.H_t;
+        t.OnPointerDownCallBack.Bind(t =>
         {
             this.cut(t)
         }), t.OnPointerBeginDragCallBack.Bind(t =>
@@ -163,12 +162,12 @@ this.Y_t]);
         }), t.OnPointerUpCallBack.Bind(t =>
         {
             this.mut()
-        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(12; this.UTa))
+        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(12; this.UTa)
     }
     kre()
     {
-        var t;
-        this.u3i && (this.u3i = !1, (t = this.H_t).OnPointerDownCallBack.Unbind(), t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(12; this.UTa))
+        var t = this.H_t;
+        t.OnPointerDownCallBack.Unbind(), t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(12; this.UTa)
     }
     Tick(t)
     {

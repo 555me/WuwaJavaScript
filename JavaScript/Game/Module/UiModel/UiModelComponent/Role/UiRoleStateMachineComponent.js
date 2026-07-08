@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, n)
 {
-
     var o;
     s = arguments.length;
     h = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiRoleStateMachineComponent = void 0;
@@ -23,10 +21,8 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ywr = void 0;
         this.n$t = void 0;
@@ -36,30 +32,25 @@ let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiMo
         this.EBr = !1;
         this.OnRoleMeshLoadComplete = () =>
         {
-
             this.SBr();
             this.m8()
         }
     }
     OnInit()
     {
-
         this.ywr = this.Owner.CheckGetComponent(0);
         this.n$t = this.Owner.CheckGetComponent(1)
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnRoleMeshLoadComplete)
     }
     OnEnd()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnRoleMeshLoadComplete)
     }
     SetState(e; t = !1; i = !1; n = !1)
     {
-
         this.Ndo = e;
         this.vBr = t;
         this.EBr = i;
@@ -68,13 +59,11 @@ let UiRoleStateMachineComponent = class UiRoleStateMachineComponent extends UiMo
     }
     m8()
     {
-
         var e;
         2 === this.ywr.GetModelLoadState() && (e = this.n$t.MainMeshComponent; this.n$t.GetAnimInstanceFromSkeletalMesh(e)?.SetState(this.Ndo; this.vBr; this.EBr; this.MBr))
     }
     SBr()
     {
-
         var e = this.n$t.MainMeshComponent;
         e = this.n$t.GetAnimInstanceFromSkeletalMesh(e);
         t = ConfigManager_1.ConfigManager.RoleConfig.GetRolePerformanceDelayTime();

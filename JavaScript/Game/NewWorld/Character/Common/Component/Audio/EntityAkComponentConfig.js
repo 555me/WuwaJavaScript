@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EntityAkComponentConfig = exports.FoleySynthModel2Config = exports.FoleySynthModel1Config = exports.FoleySynthModelConfig = exports.FoleySynthAllConfig = void 0;
@@ -18,10 +17,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 DEFAULT_DB_ID = 0;
 class FoleySynthAllConfig
 {
-
     constructor()
     {
-
         this.FoleySynthModel1Configs = new Array;
         this.FoleySynthModel2Configs = new Array;
         this.Model2AccelerationMaxCount = 0;
@@ -30,27 +27,22 @@ class FoleySynthAllConfig
     }
     IsLoadSuccess()
     {
-
         return 0 === this.CurLoadCount
     }
 }
 exports.FoleySynthAllConfig = FoleySynthAllConfig;
 class FoleySynthModelConfig
 {
-
     constructor()
     {
-
         this.BoneName = void 0;
         this.Model = 0
     }
 }
 class FoleySynthModel1Config extends(exports.FoleySynthModelConfig = FoleySynthModelConfig)
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ceil = 0;
         this.CeilEvent = "";
@@ -64,10 +56,8 @@ class FoleySynthModel1Config extends(exports.FoleySynthModelConfig = FoleySynthM
 exports.FoleySynthModel1Config = FoleySynthModel1Config;
 class FoleySynthModel2Config extends FoleySynthModelConfig
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ceil = 0;
         this.CeilEvent = "";
@@ -84,37 +74,29 @@ class FoleySynthModel2Config extends FoleySynthModelConfig
 exports.FoleySynthModel2Config = FoleySynthModel2Config;
 class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
 {
-
     GetEntityAkComponentConfig(o)
     {
-
         var o = o.GetComponent(0);
         if (o) return o = o.EntityPbModelConfigId, EntityAudioConfigByIdWithZero_1.configEntityAudioConfigByIdWithZero.GetConfig(o, o, o)
     }
     GetEntityFoleySynthConfig(o)
     {
-
         o = o.GetComponent(0);
         if (o)
         {
-
             var e = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(o.GetPbDataId());
             e = e?.IsTrialRole() ? e.GetRoleId() : o.GetPbDataId();
             o = FoleySynthConfigByIdWithDefaultId_1.configFoleySynthConfigByIdWithDefaultId.GetConfig(DEFAULT_DB_ID, e, e, e);
             if (o)
             {
-
                 if (o.Id !== DEFAULT_DB_ID)
                 {
-
                     const i = new FoleySynthAllConfig;
                     for (const t of o.Model1Config)
                     {
-
                         const n = FoleySynthBoneConfigById_1.configFoleySynthBoneConfigById.GetConfig(t);
                         if (n)
                         {
-
                             const r = new FoleySynthModel1Config;
                             r.BoneName = FNameUtil_1.FNameUtil.GetDynamicFName(n.BoneName);
                             r.Ceil = n.Model1Ceil;
@@ -122,7 +104,6 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
                             r.Floor = n.Model1Floor;
                             r.FloorEvent = n.Model1FloorEventPath, i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(n.Model1RtpcPath, UE.AkRtpc; o =>
                             {
-
                                 r.Rtpc = o, i.CurLoadCount--, r.Rtpc || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", n.Id], ["Path", n.Model1RtpcPath])
                             });
                             r.CeilInterpolation = n.Model1CeilInterpolation;
@@ -132,11 +113,9 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
                     }
                     for (const s of o.Model2Config)
                     {
-
                         const y = FoleySynthBoneConfigById_1.configFoleySynthBoneConfigById.GetConfig(s);
                         if (y)
                         {
-
                             const d = new FoleySynthModel2Config;
                             d.BoneName = FNameUtil_1.FNameUtil.GetDynamicFName(y.BoneName);
                             d.Ceil = y.Model2Ceil;
@@ -145,15 +124,12 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
                             d.FloorEvent = y.Model2FloorPath;
                             d.FloorPrecent = y.Model2FloorPrecent, i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(y.Model2RptcVelocityMax, UE.AkRtpc; o =>
                             {
-
                                 d.RtpcVelMax = o, i.CurLoadCount--, d.RtpcVelMax || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcVelocityMax])
                             }), i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(y.Model2RptcAccelerationMax, UE.AkRtpc; o =>
                             {
-
                                 d.RtpcAccMax = o, i.CurLoadCount--, d.RtpcAccMax || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcAccelerationMax])
                             }), i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(y.Model2RptcVelocityDuring, UE.AkRtpc; o =>
                             {
-
                                 d.RtpcVelDur = o, i.CurLoadCount--, d.RtpcVelDur || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcVelocityDuring])
                             });
                             d.CeilInterpolation = y.Model2CeilInterpolation;
@@ -171,7 +147,6 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
     }
     GetCharacterAudioConfigByEntity(o)
     {
-
         var e;
         o = o.GetComponent(0);
         if (o) return e = (e = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(o.GetPbDataId()))?.IsTrialRole() ? e.GetRoleId() : o.GetPbDataId();
@@ -179,11 +154,9 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
     }
     GetCharacterAudioConfigByConfigId(o)
     {
-
         var e = CharacterAudioConfigByIdWithDefaultId_1.configCharacterAudioConfigByIdWithDefaultId.GetConfig(DEFAULT_DB_ID, o, o, o);
         if (e)
         {
-
             if (e.Id !== DEFAULT_DB_ID) return e;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "该角色未在角色音频配置表中配置 /Config/y.音频组件配置表/角色音频配置 ", ["Id", o], ["现替换Id", DEFAULT_DB_ID])
         }

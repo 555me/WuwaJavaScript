@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcPerformMonsterNearbyState = void 0;
@@ -12,10 +11,8 @@ NpcPerformBaseState_1 = require("./NpcPerformBaseState");
 BUBBLE_TIME = 3;
 class NpcPerformMonsterNearbyState extends NpcPerformBaseState_1.NpcPerformBaseState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bTe = 0;
         this.wtr = !1;
@@ -26,39 +23,32 @@ class NpcPerformMonsterNearbyState extends NpcPerformBaseState_1.NpcPerformBaseS
     }
     CanChangeFrom(e)
     {
-
-        var t = this.Owner.Entity.GetComponent(202);
+        var t = this.Owner.Entity.GetComponent(204);
         return this.wtr && 1 === e && !t.IsInPlot
     }
     OnCreate(e)
     {
-
         super.OnCreate(e), e?.NpcMonsterClosePerform ? (this.wtr = !0; this.Btr = e.NpcMonsterClosePerform.Montage; this.btr = e.NpcMonsterClosePerform.BubbleRate; this.qtr = e.NpcMonsterClosePerform.Bubble) : this.wtr = !1
     }
     OnEnter(e)
     {
-
         this.Gtr = e;
-        e = this.Owner.Entity.GetComponent(202), e?.HasBrain && this.Owner.Entity.GetComponent(50)?.StopMove(!1);
+        e = this.Owner.Entity.GetComponent(204), e?.HasBrain && this.Owner.Entity.GetComponent(50)?.StopMove(!1);
         e = e?.GetMontagePath(this.Btr);
         this.PlayMontage(
         {
-
             MontagePath: e,
             IsLoop: !0
         });
         this.bTe < 0 && TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.StateMachine.Switch(this.Gtr)
         }, BUBBLE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND), NpcPerceptionReactionUtil_1.NpcPerceptionReactionUtil.ShowHeadDialog(this.Owner.Entity; this.btr; this.qtr)
     }
     OnExit(e)
     {
-
         this.StopMontage(
         {
-
             Method: 0
         })
     }

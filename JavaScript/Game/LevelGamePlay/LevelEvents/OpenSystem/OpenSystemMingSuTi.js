@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpenSystemMingSuTi = void 0;
@@ -11,25 +10,20 @@ MingSuDefine_1 = require("../../../Module/MingSu/MingSuDefine");
 OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemMingSuTi extends OpenSystemBase_1.OpenSystemBase
 {
-
     async ExecuteOpenView(e, i)
     {
-
         e = e.BoardId;
         if (!e) return !1;
         const n = new CustomPromise_1.CustomPromise;
         return !!ControllerHolder_1.ControllerHolder.MingSuController.OpenView(e; e =>
         {
-
             n.SetResult(e)
         }) && n.Promise
     }
     GetViewName(e)
     {
-
         switch (e.BoardId)
         {
-
             case MingSuDefine_1.MING_SU_POOL_CONFIG_ID:
                 return "MingSuView";
             case MingSuDefine_1.CHENG_XIAO_SHAN_POOL_CONFIG_ID:
@@ -43,6 +37,8 @@ class OpenSystemMingSuTi extends OpenSystemBase_1.OpenSystemBase
             case MingSuDefine_1.LAHAILUOSHENGXIA_POOL_CONFIG_ID:
             case MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID:
                 return "LaHaiLuoCollectView";
+            case MingSuDefine_1.MENGZHOU_POOL_CONFIG_ID:
+                return "MengZhouCollectView";
             default:
                 return "MingSuView"
         }

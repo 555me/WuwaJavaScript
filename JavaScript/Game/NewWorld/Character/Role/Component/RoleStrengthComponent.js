@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var r;
     n = arguments.length;
     h = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleStrengthComponent = exports.STRENGTH_TOLERANCE = void 0;
@@ -27,10 +25,8 @@ CharacterUnifiedStateTypes_1 = require("../../Common/Component/Abilities/Charact
 exports.STRENGTH_TOLERANCE = .01;
 let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.$zo = void 0;
@@ -41,10 +37,8 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
         this.Crn = -0;
         this.grn = (t, e) =>
         {
-
             if (this.u1t?.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && e) switch (this.HBr.PositionState)
             {
-
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
                     return this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run), void this.EmptyStrengthPunish();
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Floating:
@@ -52,42 +46,35 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
                     return void this.EmptyStrengthPunish();
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
                     var i;
-                    return this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Glide && (i = this.Entity.GetComponent(66)).Valid && i.ExitGlideState("Strength"), void this.EmptyStrengthPunish();
+                    return this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Glide && (i = this.Entity.GetComponent(67)).Valid && i.ExitGlideState("Strength"), void this.EmptyStrengthPunish();
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
                     this.Qhc()
             }
         };
         this.Qhc = () =>
         {
-
-            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(206)?.Drowning()
+            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(208)?.Drowning()
         };
         this.QTl = (t, e) =>
         {
-
-            this.u1t?.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && e && this.HBr?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && this.Entity.GetComponent(66)?.ExitSoarState(3, "Strength")
+            this.u1t?.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && e && this.HBr?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && this.Entity.GetComponent(67)?.ExitSoarState(3, "Strength")
         };
         this.Wqr = (t, e) =>
         {
-
             this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water && this.Hte.IsMoveAutonomousProxy && this.NewMoveStateStrengthDecrease(e)
         };
         this.frn = t =>
         {
-
             this.$zo.RemoveBuffByHandle(this.drn), 0 !== t && this.UpdateStrengthDecrease(t)
         };
         this.Kqr = (t, e) =>
         {
-
             var i = FormationAttributeController_1.FormationAttributeController.GetValue(1);
             switch (t === CharacterUnifiedStateTypes_1.ECharPositionState.Water && this.$zo.RemoveBuffByHandle(this.drn); e === CharacterUnifiedStateTypes_1.ECharPositionState.Water && i < exports.STRENGTH_TOLERANCE && this.Qhc(); this.prn(), e)
             {
-
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
                     this.$zo?.HasBuffAuthority() && this.$zo.AddBuff(CharacterBuffIds_1.buffId.AirStrengthDecreaseRetain,
                     {
-
                         InstigatorId: this.$zo.CreatureDataId,
                         Reason: "进入空中状态"
                     });
@@ -106,11 +93,10 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     }
     OnStart()
     {
-
         return this.Hte = this.Entity.CheckGetComponent(3);
-        this.$zo = this.Entity.CheckGetComponent(187);
-        this.Xte = this.Entity.CheckGetComponent(220);
-        this.HBr = this.Entity.CheckGetComponent(188);
+        this.$zo = this.Entity.CheckGetComponent(189);
+        this.Xte = this.Entity.CheckGetComponent(222);
+        this.HBr = this.Entity.CheckGetComponent(190);
         this.u1t = this.Entity.CheckGetComponent(0);
         this.Crn = -1;
         this.vrn(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.Wqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwimStrengthChanged; this.frn), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(1; this.grn, 0, 0, "Strength.RoleStrengthComponent"), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(10; this.QTl, 0, 0, "Strength.RoleStrengthComponent");
@@ -118,7 +104,6 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.Wqr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.Kqr), FormationAttributeController_1.FormationAttributeController.RemoveThresholdListener(1; this.grn), FormationAttributeController_1.FormationAttributeController.RemoveThresholdListener(10; this.QTl);
         this.Xte?.RemoveTagAddOrRemoveListener(400631093; this.Qhc), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.Nkr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharSwimStrengthChanged; this.frn), !0
     }
@@ -126,10 +111,8 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     {}
     EmptyStrengthPunish()
     {
-
         this.$zo.HasBuffAuthority() && this.$zo.GetBuffTotalStackById(CharacterBuffIds_1.buffId.EmptyStrengthPunish) < 1 && this.$zo.AddBuff(CharacterBuffIds_1.buffId.EmptyStrengthPunish,
         {
-
             InstigatorId: this.$zo.CreatureDataId,
             Reason: "体力耗尽"
         });
@@ -137,35 +120,28 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     }
     UpdateStrengthDecrease(t)
     {
-
         this.drn = this.$zo.AddBuffLocal(t,
         {
-
             InstigatorId: this.$zo.CreatureDataId,
             Reason: "RoleStrengthComponent.UpdateStrengthDecrease"
         })
     }
     gd_(t)
     {
-
         this.Crn = this.$zo.AddBuffLocal(t,
         {
-
             InstigatorId: this.$zo.CreatureDataId,
             Reason: "RoleStrengthComponent.ToggleStrengthForbiddenGe"
         })
     }
     prn()
     {
-
         this.$zo.RemoveBuffByHandle(this.Crn, -1)
     }
     NewMoveStateStrengthDecrease(t)
     {
-
         switch (this.$zo.RemoveBuffByHandle(this.drn), t)
         {
-
             case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
                 return void this.UpdateStrengthDecrease(CharacterBuffIds_1.buffId.SprintCost);
             case CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb:
@@ -174,7 +150,6 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
             case CharacterUnifiedStateTypes_1.ECharMoveState.Glide:
                 this.$zo.AddBuff(CharacterBuffIds_1.buffId.GlideCoolDown,
                 {
-
                     InstigatorId: this.$zo.CreatureDataId,
                     Reason: "进入滑翔状态"
                 });
@@ -183,6 +158,6 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
     }
 };
 RoleStrengthComponent.ForbidStrengthRecoveryTimeExtra = .5;
-RoleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(110)], RoleStrengthComponent);
+RoleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(112)], RoleStrengthComponent);
 exports.RoleStrengthComponent = RoleStrengthComponent;
 //# sourceMappingURL=RoleStrengthComponent.js.map

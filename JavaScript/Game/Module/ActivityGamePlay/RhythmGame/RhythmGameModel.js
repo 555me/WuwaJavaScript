@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RHYTHM_GAME_START_EVENT_NAME = exports.RHYTHM_GAME_END_TIP_NORMAL_EVENT_NAME = exports.RHYTHM_GAME_END_TIP_SSS_EVENT_NAME = exports.RHYTHM_GAME_FIREWORKS_EVENT_NAME = exports.RHYTHM_GAME_SPEED_DOWN_EVENT_NAME = exports.RHYTHM_GAME_SPEED_UP_EVENT_NAME = exports.RHYTHM_GAME_FEVER_END_EVENT_NAME = exports.RHYTHM_GAME_FEVER_LOOP_EVENT_NAME = exports.RHYTHM_GAME_FLICK_EVENT_NAME = exports.RHYTHM_GAME_LINE_HIT_EVENT_NAME = exports.RHYTHM_GAME_LINE_HOLD_EVENT_NAME = exports.RHYTHM_GAME_LINE_EVENT_NAME = exports.RHYTHM_GAME_HIT_EVENT_NAME = exports.RHYTHM_GAME_START_TRAIL_EFFECT = exports.RHYTHM_GAME_FIREWORKS_EFFECT = exports.RHYTHM_GAME_SPARKS_LINE_EFFECT = exports.RHYTHM_GAME_START_EFFECT = exports.rhythmGameFeverEffect = exports.rhythmGameHighSpeedEffect = exports.rhythmGameLockIconEffect = exports.rhythmGameHitResultExternalEffect = exports.rhythmGameHitResultEffect = exports.RHYTHM_GAME_TUNNEL_LINE_HIT_EFFECT = exports.rhythmGameHitResultTexture = exports.RhythmGameModel = void 0;
@@ -11,10 +10,8 @@ EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 class RhythmGameModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ForceTargetActor = void 0;
         this.CurSplineComponent = void 0;
@@ -27,57 +24,47 @@ class RhythmGameModel extends ModelBase_1.ModelBase
     }
     get CurSpeedLevelConfigIndex()
     {
-
         return this.tvC
     }
     set CurSpeedLevelConfigIndex(e)
     {
-
         this.tvC !== e && (this.tvC = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, e))
     }
     JV()
     {
-
         this.ForceTargetActor = void 0;
         this.CurSplineComponent = void 0;
         this.RhythmGameConfig = void 0
     }
     OnLeaveLevel()
     {
-
         return this.JV(), !0
     }
     OnChangeMode()
     {
-
         return this.JV(), !0
     }
     GetCurrentSpeedLevelConfig()
     {
-
         return this.RhythmGameConfig.SpeedLevelConfig.Get(this.CurSpeedLevelConfigIndex)
     }
     GetSpeedLevelConfigByIndex(e)
     {
-
         if (!(e < 0)) return this.RhythmGameConfig.SpeedLevelConfig.Get(e)
     }
     GetScoreMultiplierByLevel(e)
     {
-
         return this.ivC[e] ?? 1
     }
     InitializeScoreMultipliers()
     {
-
         var e = this.RhythmGameConfig?.Config;
         e ? (e = e.HiddenScore; this.ivC = e ? [e.Level1ScoreMultiplier, e.Level2ScoreMultiplier, e.Level3ScoreMultiplier, e.Level4ScoreMultiplier, e.Level5ScoreMultiplier] : [1, 1, 1, 1, 1]) : this.ivC = [1, 1, 1, 1, 1]
     }
 }
 exports.RhythmGameModel = RhythmGameModel;
 exports.rhythmGameHitResultTexture = {
-
-[0]: "T_RhythmGamePerfect",
+    [0]: "T_RhythmGamePerfect",
     1: "T_RhythmGameGreat",
     2: "T_RhythmGameGood",
     3: "T_RhythmGameBad",
@@ -86,7 +73,6 @@ exports.rhythmGameHitResultTexture = {
 };
 exports.RHYTHM_GAME_TUNNEL_LINE_HIT_EFFECT = "/Game/Aki/Effect/DataAsset/Niagara/Scene/3_2/3_2YinYou/DA_FX_Yinyou_Rectangle_Sparks_02.DA_FX_Yinyou_Rectangle_Sparks_02";
 const rhythmGameHitEffectPath = {
-
     IconBurstSparks01: "/Game/Aki/Effect/EffectGroup/Scenes/3_2/3_2YinYou/DA_Fx_Group_Yinyou_Icon_Burst_Sparks_01.DA_Fx_Group_Yinyou_Icon_Burst_Sparks_01",
     IconBurstSparks02: "/Game/Aki/Effect/EffectGroup/Scenes/3_2/3_2YinYou/DA_Fx_Group_Yinyou_Icon_Burst_Sparks_02.DA_Fx_Group_Yinyou_Icon_Burst_Sparks_02",
     IconBurstSparks03: "/Game/Aki/Effect/EffectGroup/Scenes/3_2/3_2YinYou/DA_Fx_Group_Yinyou_Icon_Burst_Sparks_03.DA_Fx_Group_Yinyou_Icon_Burst_Sparks_03",
@@ -105,8 +91,7 @@ effectGroupC = [rhythmGameHitEffectPath.IconBurstSparks03, rhythmGameHitEffectPa
 effectGroupLine = [rhythmGameHitEffectPath.RectangleSparks];
 effectGroupHit = [rhythmGameHitEffectPath.ChuanYue];
 exports.rhythmGameHitResultEffect = {
-
-[0]: [],
+    [0]: [],
     1: effectGroupA,
     2: effectGroupB,
     3: effectGroupC,
@@ -122,8 +107,7 @@ exports.rhythmGameHitResultEffect = {
     13: []
 };
 exports.rhythmGameHitResultExternalEffect = {
-
-[0]: "",
+    [0]: "",
     1: rhythmGameHitEffectPath.BurstSparksG,
     2: rhythmGameHitEffectPath.BurstSparksB,
     3: rhythmGameHitEffectPath.BurstSparksW,

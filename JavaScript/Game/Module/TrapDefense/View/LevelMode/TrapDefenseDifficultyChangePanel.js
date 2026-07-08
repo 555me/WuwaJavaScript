@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseDifficultyChangePanel = void 0;
@@ -12,10 +11,8 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class TrapDefenseDifficultyChangePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DataList = [];
         this.SelectIndex = 0;
@@ -24,25 +21,21 @@ class TrapDefenseDifficultyChangePanel extends UiPanelBase_1.UiPanelBase
         this.OnSelectDifficultyCallback = void 0;
         this.OnClickBtnLeft = () =>
         {
-
             this.ChangeDifficultyAdd(-1)
         };
         this.OnClickBtnRight = () =>
         {
-
             this.ChangeDifficultyAdd(1)
         }
     }
     async Init(e)
     {
-
         await this.CreateByActorAsync(e.GetOwner())
     }
     OnBeforeCreate()
     {}
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.OnClickBtnLeft], [4;
@@ -50,7 +43,6 @@ this.OnClickBtnRight]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync()
     }
     OnStart()
@@ -61,24 +53,20 @@ this.OnClickBtnRight]]
     {}
     SetRedDotLeftVisible(e)
     {
-
         this.GetItem(3)?.SetUIActive(e)
     }
     SetRedDotRightVisible(e)
     {
-
         this.GetItem(5)?.SetUIActive(e)
     }
     UpdateDataList(e; t = 0)
     {
-
         this.DataList = e;
         this.SelectIndex = t;
         this.SJc()
     }
     SJc()
     {
-
         var e = this.DataList[this.SelectIndex];
         t = (this.GetText(1).ShowTextNew(e.NameKey); this.GetSprite(0));
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.NameBgKey);
@@ -89,13 +77,11 @@ this.OnClickBtnRight]]
     }
     ChangeDifficultyAdd(e)
     {
-
         this.SelectIndex = this.GetAddAfterIndex(this.SelectIndex, e);
         this.SJc(), ModelManager_1.ModelManager.GuideModel.FinishFocusGuideGroupOnView("TrapDefenseMainLevelView")
     }
     GetAddAfterIndex(e, t)
     {
-
         return MathCommon_1.MathCommon.Warp(e + t, 0; this.DataList.length)
     }
 }

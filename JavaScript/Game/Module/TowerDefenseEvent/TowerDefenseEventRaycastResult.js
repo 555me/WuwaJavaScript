@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseEventRaycastResult = void 0;
@@ -16,10 +15,8 @@ TowerDefenseEventUtility_1 = require("./TowerDefenseEventUtility");
 RAYCAST_DISTANCE = 1e4;
 class TowerDefenseEventRaycastResult
 {
-
     constructor()
     {
-
         this.dku = new UE.KuroBuildingGridRaycastResult;
         this.Start = Vector_1.Vector.Create();
         this.End = Vector_1.Vector.Create();
@@ -42,8 +39,7 @@ class TowerDefenseEventRaycastResult
     }
     Raycast(t, i, s, e)
     {
-
-        this.Start.DeepCopy(ModelManager_1.ModelManager.CameraModel.CameraLocation), ModelManager_1.ModelManager.CameraModel.CameraRotator.Vector(this.End);
+        this.Start.DeepCopy(ModelManager_1.ModelManager.CameraModel.MainModel.CameraLocation), ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator.Vector(this.End);
         this.End.MultiplyEqual(RAYCAST_DISTANCE);
         this.End.AdditionEqual(this.Start);
         this.PlacementType = i;
@@ -55,7 +51,6 @@ class TowerDefenseEventRaycastResult
     }
     Reset()
     {
-
         this.dku.Target = void 0;
         this.dku.RaycastTarget = void 0;
         this.Target = void 0;
@@ -70,14 +65,12 @@ class TowerDefenseEventRaycastResult
     }
     Z$u(t, i)
     {
-
         t = this.tKc(t);
         i = this.iKc(i);
         return t || i
     }
     tKc(t)
     {
-
         let i = !1;
         s = !1;
         e = !1;
@@ -91,7 +84,6 @@ class TowerDefenseEventRaycastResult
     }
     iKc(t)
     {
-
         var t = t && !!this.RaycastTarget;
         i = this.IsCanRecycle !== t;
         return this.IsCanRecycle = t, i

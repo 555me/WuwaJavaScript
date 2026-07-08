@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityVersionPreheatController = void 0;
@@ -27,54 +26,44 @@ LogReportController_1 = require("../../../../LogReport/LogReportController");
 LogReportDefine_1 = require("../../../../LogReport/LogReportDefine");
 class ActivityVersionPreheatController extends ActivityControllerBase_1.ActivityControllerBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OCl = void 0;
         this.HandleQuestDetailClickInReward = e =>
         {
-
             ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) < Protocol_1.Aki.Protocol.hTs.a3_ && UiManager_1.UiManager.OpenView("QuestView", e)
         };
         this.HandleVoteClickAsync = async (e, r) =>
         {
-
             this.OCl = new CustomPromise_1.CustomPromise, await TimerSystem_1.GameplayTimerSystem.Wait(VersionPreheatDefine_1.VOTE_CLICK_DELAY), await this.RequestPreheatSignRewardRequest(e, r), await this.OCl.Promise;
             this.OCl = void 0, await this.OpenTargetViewAsyncById(e, !1)
         };
         this.NCl = () =>
         {
-
             this.OCl?.SetResult()
         }
     }
     static get Instance()
     {
-
         return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_PreheatSign)
     }
     OnOpenView(e)
     {}
     OnGetActivityResource(e)
     {
-
         return "UiItem_ActivityPreheatMain"
     }
     OnCreateSubPageComponent(e)
     {
-
         return new ActivityVersionPreheatSubView_1.ActivityVersionPreheatSubView
     }
     OnCreateActivityData(e)
     {
-
         return ModelManager_1.ModelManager.VersionPreheatModel.ActivityData
     }
     OnGetIsOpeningActivityRelativeView()
     {
-
         return !1
     }
     OnRegisterNetEvent()
@@ -83,17 +72,14 @@ class ActivityVersionPreheatController extends ActivityControllerBase_1.Activity
     {}
     OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseRewardView; this.NCl)
     }
     OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseRewardView; this.NCl)
     }
     async RequestPreheatSignRewardRequest(e, r)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("VersionPreheat", 64, "RequestPreheatSignRewardRequest:" + e);
         var t = Proto_PreheatSignRewardRequest.create();
         r = (t.M_l = e; t.S_l = r, await Net_1.Net.CallAsync(25980, t));
@@ -101,7 +87,6 @@ class ActivityVersionPreheatController extends ActivityControllerBase_1.Activity
     }
     async RequestPreheatSignSurveyInfoRequest(e)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("VersionPreheat", 64, "RequestPreheatSignSurveyInfoRequest:" + e);
         var r = Proto_PreheatSignSurveyInfoRequest.create();
         r = (r.M_l = e, await Net_1.Net.CallAsync(20266, r));
@@ -109,7 +94,6 @@ class ActivityVersionPreheatController extends ActivityControllerBase_1.Activity
     }
     SendDetailClickLogData(e)
     {
-
         var r = new LogReportDefine_1.ActivityPreheatLogData;
         t = ModelManager_1.ModelManager.VersionPreheatModel.ActivityData;
         o = TimeUtil_1.TimeUtil.GetServerTime();
@@ -121,7 +105,6 @@ class ActivityVersionPreheatController extends ActivityControllerBase_1.Activity
     }
     async OpenTargetViewAsyncById(e, r)
     {
-
         var t;
         o = ModelManager_1.ModelManager.VersionPreheatModel;
         let i = void 0;
@@ -129,15 +112,12 @@ class ActivityVersionPreheatController extends ActivityControllerBase_1.Activity
     }
     OpenShareView(e, r, t)
     {
-
         e = {
-
             ScreenShot: !1,
             PrepareFullScreenShot: !1,
             IsHiddenBattleView: !1,
             VersionPreheat:
             {
-
                 PhotoPath: e,
                 NameTextId: r,
                 ThemeTextId: t
@@ -151,26 +131,22 @@ class ActivityVersionPreheatController extends ActivityControllerBase_1.Activity
     }
     IsQuestFinishedById(e)
     {
-
         e = ModelManager_1.ModelManager.VersionPreheatModel.GetQuestIdById(e);
         return ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e)
     }
     IsQuestAvailableButNotFinishedById(e)
     {
-
         e = ModelManager_1.ModelManager.VersionPreheatModel.GetQuestIdById(e);
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e);
         return 1 === e || 2 === e
     }
     Cml(e)
     {
-
         e = ModelManager_1.ModelManager.VersionPreheatModel.GetQuestIdById(e);
         return 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)
     }
     get SelfPlayerId()
     {
-
         return ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0
     }
 }

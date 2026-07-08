@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletActionInitHit = exports.PLAYER_GROUP_NUMBER = exports.ENEMY_NUMBER = exports.TEAM_NUMBER = exports.FRIEND_NUMBER = exports.SELF_NUMBER = void 0;
@@ -13,10 +12,8 @@ campNumbers = (exports.SELF_NUMBER = 1; exports.FRIEND_NUMBER = 2; exports.TEAM_
 collisionChannelToObjectTypeQueryMap = new Map([[QueryTypeDefine_1.KuroCollisionChannel.Pawn, QueryTypeDefine_1.KuroObjectTypeQuery.Pawn], [QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, QueryTypeDefine_1.KuroObjectTypeQuery.PawnPlayer], [QueryTypeDefine_1.KuroCollisionChannel.PawnMonster, QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster]]);
 class BulletActionInitHit extends BulletActionBase_1.BulletActionBase
 {
-
     OnExecute()
     {
-
         var e;
         t = this.BulletInfo.BulletDataMain;
         this.BulletInfo.CountByParent = t.Base.ShareCounter;
@@ -27,14 +24,12 @@ this.BulletInfo.BulletRowName])), t.Base.DaHitTypePreset ? this.BulletInfo.Bulle
     }
     Y5o()
     {
-
         var e, t;
         r = this.J5o();
         r !== QueryTypeDefine_1.KuroCollisionChannel.Pawn && (e = this.BulletInfo.CollisionInfo; this.BulletInfo.BulletCamp & exports.ENEMY_NUMBER || (t = QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer + QueryTypeDefine_1.KuroCollisionChannel.PawnMonster - r, e.IgnoreChannels.add(t), e.IgnoreQueries.add(collisionChannelToObjectTypeQueryMap.get(t))); this.BulletInfo.BulletCamp & exports.TEAM_NUMBER || (e.IgnoreChannels.add(r), e.IgnoreQueries.add(collisionChannelToObjectTypeQueryMap.get(r))); this.BulletInfo.BulletCamp === exports.SELF_NUMBER) && (t = QueryTypeDefine_1.KuroCollisionChannel.Pawn, e.IgnoreChannels.add(t), e.IgnoreQueries.add(collisionChannelToObjectTypeQueryMap.get(t)))
     }
     J5o()
     {
-
         return 0 === this.BulletInfo.AttackerCamp ? QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer : 1 === this.BulletInfo.AttackerCamp ? QueryTypeDefine_1.KuroCollisionChannel.PawnMonster : QueryTypeDefine_1.KuroCollisionChannel.Pawn
     }
 }

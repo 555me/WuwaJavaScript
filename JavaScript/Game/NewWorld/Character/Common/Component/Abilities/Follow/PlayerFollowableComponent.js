@@ -2,7 +2,6 @@
 var PlayerFollowableComponent_1;
 __decorate = this && this.__decorate || function (e, o, l, t)
 {
-
     var r;
     a = arguments.length;
     n = a < 3 ? o : null === t ? t = Object.getOwnPropertyDescriptor(o, l) : t;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (e, o, l, t)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlayerFollowableComponent = void 0;
@@ -31,10 +29,8 @@ getHandlerTypeChain = new PlayerFollowerFollowShooterHandler_1.RegardAsFollowSho
 getHandlerTypeChain.SetNext(new PlayerFollowerVehicleHandler_1.RegardAsVehicleHandler);
 let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollowableComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.qHa = void 0;
         this.tzf = void 0;
@@ -43,11 +39,9 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
     }
     GetOrCreateHandlerByCreatureDataId(e)
     {
-
         var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
         if (o)
         {
-
             o = new IFollow_1.EntityHandleParameterContext(o);
             if (getHandlerTypeChain.Handle(o), void 0 !== o.OutPlayerFollowerHandlerType) return this.GetOrCreateHandler(o.OutPlayerFollowerHandlerType);
             Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 72, "[PlayerFollowableComponent] UpdatePlayerFollowers 无handler类型", ["CreatureDataId", e])
@@ -56,12 +50,10 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
     }
     GetOrCreateHandler(e)
     {
-
         if (this.tzf?.has(e)) return this.tzf.get(e);
         var o = PlayerFollowableComponent_1.rzf.get(e);
         if (o)
         {
-
             o = o.Create(this.j8);
             if (o) return this.tzf?.set(e, o), o
         }
@@ -69,7 +61,6 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
     }
     OnInitData()
     {
-
         super.OnInitData();
         this.qHa = new Map;
         this.tzf = new Map;
@@ -82,7 +73,6 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
     }
     OnClear()
     {
-
         if (this.qHa?.clear(); this.qHa = void 0; this.tzf)
             for (const e of this.tzf.values()) e.OnClear();
         return this.CommandInvoker?.ClearAllCommand();
@@ -92,21 +82,16 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
     }
     UpdatePlayerFollowers(e)
     {
-
         if (this.qHa && this.tzf)
         {
-
             this.CommandInvoker?.ClearAllCommand();
             for (const s of e)
             {
-
                 var o = MathUtils_1.MathUtils.LongToNumber(s.F4n);
                 if (o <= 0)
                 {
-
                     if (this.qHa.has(s.h5n))
                     {
-
                         var l = this.qHa.get(s.h5n);
                         t = (this.qHa.delete(s.h5n), GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers(l));
                         for (const h of this.tzf.values()) t.AddReceiver(h.RemoveFollowerReceiver());
@@ -117,7 +102,6 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
             }
             for (var [r, a] of this.qHa)
             {
-
                 var r = IFollow_1.playerFollowerPriority.get(r);
                 n = GameCommand_1.GameCommandFactory.CreateGameCommandWithReceivers(new IFollow_1.PlayerFollowerInfo(a, r));
                 for (const w of this.tzf.values()) n.AddReceiver(w.AddFollowerReceiver());
@@ -131,26 +115,22 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
     }
     GetFollowerCreatureDataId(e)
     {
-
         return this.qHa?.get(e) ?? 0
     }
     GetFollower()
     {
-
         return FollowUtils_1.FollowUtils.GetPlayerFollowShooter(this.j8)
     }
     IsFollowerEnable()
     {
-
         return FollowUtils_1.FollowUtils.IsFollowShooterEnable(this.j8)
     }
     SetFollowerEnable(e)
     {
-
         FollowUtils_1.FollowUtils.SetPlayerFollowShooterEnable(this.j8, e)
     }
 };
 PlayerFollowableComponent.rzf = new Map([[IFollow_1.EPlayerFollowerHandlerType.FollowShooter, PlayerFollowerFollowShooterHandler_1.playerFollowerFollowShooterHandlerFactory], [IFollow_1.EPlayerFollowerHandlerType.Vehicle, PlayerFollowerVehicleHandler_1.playerFollowerVehicleHandlerFactory]]);
-PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(240)], PlayerFollowableComponent);
+PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(242)], PlayerFollowableComponent);
 exports.PlayerFollowableComponent = PlayerFollowableComponent;
 //# sourceMappingURL=PlayerFollowableComponent.js.map

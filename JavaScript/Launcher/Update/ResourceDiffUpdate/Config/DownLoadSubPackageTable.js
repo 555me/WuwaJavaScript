@@ -1,32 +1,26 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DownLoadSubPackageRow = exports.DownLoadSubPackageTable = void 0;
 const LauncherTable_1 = require("../../../Define/SimpleTabel/LauncherTable");
 class DownLoadSubPackageTable extends LauncherTable_1.TableReader
 {
-
     GetTableName()
     {
-
         return "DownLoadSubPackage"
     }
     GetDbFile()
     {
-
         return "db_download.db"
     }
     GetIdString()
     {
-
         return "Id"
     }
     Parse(e)
     {
-
         var a = new DownLoadSubPackageRow;
         t = e.readInt32(e.position()) + e.position();
         r = e.__offset(t, 4);
@@ -47,10 +41,8 @@ class DownLoadSubPackageTable extends LauncherTable_1.TableReader
 exports.DownLoadSubPackageTable = DownLoadSubPackageTable;
 class DownLoadSubPackageRow extends LauncherTable_1.TableBaseRow
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Id = 0;
         this.Version = 0;
@@ -62,7 +54,6 @@ class DownLoadSubPackageRow extends LauncherTable_1.TableBaseRow
     }
     GetId()
     {
-
         return this.Id
     }
 }

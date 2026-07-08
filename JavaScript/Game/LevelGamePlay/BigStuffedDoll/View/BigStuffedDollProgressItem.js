@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BigStuffedDollProgressItem = void 0;
@@ -25,10 +24,8 @@ QTE_EVENTKEY_PROGRESS4 = .6;
 QTE_EVENTKEY_PROGRESS5 = .8;
 class BigStuffedDollProgressItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Afl = 0;
         this.IDl = 0;
@@ -39,12 +36,10 @@ class BigStuffedDollProgressItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem]]
     }
     OnStart()
     {
-
         super.OnStart();
         var e = this.GetItem(1);
         this.Afl = e.GetWidth();
@@ -56,7 +51,6 @@ class BigStuffedDollProgressItem extends UiPanelBase_1.UiPanelBase
     }
     Init(e)
     {
-
         this.ScoreMax = e.ScoreMax ?? 100;
         this.AutoIncreaseScore = e.ScoreUp, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(ModelManager_1.ModelManager.BigStuffedDollModel.BrokenRockEntityCreatureDataId, QTE_EVENTKEY1);
         this.Yqe();
@@ -65,12 +59,10 @@ class BigStuffedDollProgressItem extends UiPanelBase_1.UiPanelBase
     }
     OnTick(e)
     {
-
         2 === ModelManager_1.ModelManager.BigStuffedDollModel.GetGameStage() && (e = e / 1e3; this.AutoIncreaseScore && this.AddScore(e * this.AutoIncreaseScore, !1); this.TDl(e); this.bAl())
     }
     AddScore(e; t = !0)
     {
-
         var E;
         s = ModelManager_1.ModelManager.BigStuffedDollModel;
         s = (t && (this.IDl = s.CurrentScore); s.CurrentScore = MathCommon_1.MathCommon.Clamp(s.CurrentScore + e, 0; this.ScoreMax); this.Yqe());
@@ -78,7 +70,6 @@ class BigStuffedDollProgressItem extends UiPanelBase_1.UiPanelBase
     }
     TDl(e)
     {
-
         var t = this.GetCurrentProgress();
         e = (this.IDl = MathCommon_1.MathCommon.Clamp(this.IDl + 10 * e, 0, ModelManager_1.ModelManager.BigStuffedDollModel.CurrentScore); this.pje(this.IDl));
         E = (this.GetSprite(0).SetFillAmount(e); this.GetItem(1));
@@ -88,7 +79,6 @@ class BigStuffedDollProgressItem extends UiPanelBase_1.UiPanelBase
     }
     bAl()
     {
-
         var e = ModelManager_1.ModelManager.BigStuffedDollModel;
         t = this.GetCurrentProgress();
         t > QTE_EVENTKEY_PROGRESS2 && this.BAl <= QTE_EVENTKEY_PROGRESS2 ? LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(e.BrokenRockEntityCreatureDataId, QTE_EVENTKEY2) : t > QTE_EVENTKEY_PROGRESS3 && this.BAl <= QTE_EVENTKEY_PROGRESS3 ? LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(e.BrokenRockEntityCreatureDataId, QTE_EVENTKEY3) : t > QTE_EVENTKEY_PROGRESS4 && this.BAl <= QTE_EVENTKEY_PROGRESS4 ? LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(e.BrokenRockEntityCreatureDataId, QTE_EVENTKEY4) : t > QTE_EVENTKEY_PROGRESS5 && this.BAl <= QTE_EVENTKEY_PROGRESS5 && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(e.BrokenRockEntityCreatureDataId, QTE_EVENTKEY5), 1 <= t && (e.GameResult = !0, e.EnterNextGameStage());
@@ -96,29 +86,22 @@ class BigStuffedDollProgressItem extends UiPanelBase_1.UiPanelBase
     }
     Yqe()
     {
-
         var e = this.GetText(2);
         t = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, "TeddyBear_Progress"); e.GetText());
         E = this.GetCurrentProgress();
         s = this.GetCurrentProgressPercent();
-        return e.SetText(t + `:${
-
-s
-}%`), E
+        return e.SetText(t + `:${s}%`), E
     }
     GetCurrentProgress()
     {
-
         return 0 === this.ScoreMax ? 1 : this.pje(ModelManager_1.ModelManager.BigStuffedDollModel.CurrentScore)
     }
     GetCurrentProgressPercent()
     {
-
         return 0 === this.ScoreMax ? 100 : Math.min(100, Math.floor(100 * this.GetCurrentProgress()))
     }
     pje(e)
     {
-
         return 0 === this.ScoreMax ? 1 : e / this.ScoreMax
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionInteractPlayerDiractionOption = exports.unionToUnionInteractPlayerDiractionOption = exports.UnionInteractPlayerDiractionOption = void 0;
@@ -11,10 +10,8 @@ var UnionInteractPlayerDiractionOption;
 
 function unionToUnionInteractPlayerDiractionOption(t, n)
 {
-
     switch (UnionInteractPlayerDiractionOption[t])
     {
-
         case "NONE":
             return;
         case "InteractPlayerDiractionToLeisure":
@@ -28,10 +25,8 @@ function unionToUnionInteractPlayerDiractionOption(t, n)
 
 function unionListToUnionInteractPlayerDiractionOption(t, n, r)
 {
-
     switch (UnionInteractPlayerDiractionOption[t])
     {
-
         case "NONE":
             return;
         case "InteractPlayerDiractionToLeisure":
@@ -43,7 +38,6 @@ function unionListToUnionInteractPlayerDiractionOption(t, n, r)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.InteractPlayerDiractionToLeisure = 1] = "InteractPlayerDiractionToLeisure";
     t[t.InteractPlayerDiractionToNpc = 2] = "InteractPlayerDiractionToNpc"

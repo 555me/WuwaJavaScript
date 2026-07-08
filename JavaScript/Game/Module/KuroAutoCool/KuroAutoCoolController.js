@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KuroAutoCoolController = void 0;
@@ -20,38 +19,31 @@ KuroPerformanceController_1 = require("../KuroPerformance/KuroPerformanceControl
 ModelManager_1 = require("../../Manager/ModelManager");
 class KuroAutoCoolController extends ControllerBase_1.ControllerBase
 {
-
     static SetMaxFrameRate(t)
     {
-
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "t.MaxFPS " + t)
     }
     static GetMaxFrameRate()
     {
-
         return UE.KismetSystemLibrary.GetConsoleVariableFloatValue("t.MaxFPS")
     }
     static GetCurrentValue(t)
     {
-
         return GameSettingsManager_1.GameSettingsManager.GetCurrentValue(t)
     }
     static ApplyNiagaraQuality(t)
     {
-
         var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsIosAndAndroidHighDevice();
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DisableDistortion " + (0 < t && e ? 0 : 1)), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.QualityLevel " + (0 < t ? 1 : 0))
     }
     static ApplyMobileResolution(t)
     {
-
         let e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetMobileResolutionByIndex(t);
         t = UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.SecondaryScreenPercentage.GameViewport");
         GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultScreenResolution().Y < 750 && t < 70 && (e = Math.min(1.5 * e, 100)), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage " + e)
     }
     static ReduceImageQualityAndFrameRate(t)
     {
-
         let e = this.GetCurrentValue(GameSettingsDefine_1.EFunction.MOBILERESOLUTION);
         i = this.GetCurrentValue(GameSettingsDefine_1.EFunction.NIAGARAQUALITY);
         o = this.GetCurrentValue(GameSettingsDefine_1.EFunction.VOLUMELIGHT);
@@ -63,7 +55,6 @@ class KuroAutoCoolController extends ControllerBase_1.ControllerBase
     }
     static RestoreImageQualityAndFrameRate(t)
     {
-
         var e;
         i = this.GetCurrentValue(GameSettingsDefine_1.EFunction.MOBILERESOLUTION);
         o = this.GetCurrentValue(GameSettingsDefine_1.EFunction.NIAGARAQUALITY);
@@ -79,22 +70,18 @@ class KuroAutoCoolController extends ControllerBase_1.ControllerBase
     }
     static ltl()
     {
-
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCpuTemperature();
         e = (this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "当前CPU温度", ["CpuTemperature", t]); this.$Xr = 0, UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMaxFps());
         this.cZa && t < this.a_l ? this.RestoreImageQualityAndFrameRate(e) : t >= this.a_l && this.ReduceImageQualityAndFrameRate(e)
     }
     static uim(e)
     {
-
         if (!(e <= 0))
         {
-
             var i = 1e3 / e;
             o = (this.cim.push(i); this.mim.push(e), 3 < this.mim.length && this.mim.shift(); 3 === this.mim.length && (r = (this.mim[0] + this.mim[1] + this.mim[2]) / 3; this.fim.push((o = 2 * r < e && 84 < e) ? 1 : 0), o) && this.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "检测到Jank帧", ["CurrentFrameTime", e], ["AvgLast3FrameTime", r]), Date.now());
             if (o - this.gim >= this.Cim)
             {
-
                 var r = this.fim.reduce((t, e) => t + e, 0);
                 s = 0 < this.cim.length ? this.cim.reduce((t, e) => t + e, 0) / this.cim.length : 0;
                 this.gim = o;
@@ -110,17 +97,14 @@ class KuroAutoCoolController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-
         return this.TemperatureDelegate = (0, puerts_1.toManualReleaseDelegate)(this.htl), !(this.cZa = !1)
     }
     static OnClear()
     {
-
         return (0, puerts_1.releaseManualReleaseDelegate)(this.htl), !0
     }
     static OnTick(t)
     {
-
         0 < UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCVarFloat("r.Kuro.AutoCoolEnable") && 0 < UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCVarFloat("r.Kuro.AutoCoolUIEnable") && (this.$Xr += t; this.$Xr < this.uZa || (Platform_1.Platform.IsMobilePlatform() ? KuroPerformanceController_1.KuroPerformanceController.IsEnable ? UE.KuroPerformanceBPLibrary.GetCurrentTemperatureData(this.TemperatureDelegate) : this.ltl() : Platform_1.Platform.IsPcPlatform() && this.uim(t); this.$Xr = 0))
     }
 }
@@ -138,7 +122,6 @@ KuroAutoCoolController._Ml = 1;
 KuroAutoCoolController.TemperatureDelegate = void 0;
 KuroAutoCoolController.htl = (t, e, i) =>
 {
-
     _a.RKo && Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "KuroAutoCoolController.temperature", ["bResult", t], ["currentTemperature", e], ["tempBudget", i]);
     e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMaxFps();
     !t || i <= 5 ? _a.ReduceImageQualityAndFrameRate(e) : _a.cZa && _a.RestoreImageQualityAndFrameRate(e)

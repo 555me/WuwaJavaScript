@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsMatchItem = void 0;
@@ -15,37 +14,31 @@ RacingBetsDefine_1 = require("../../../RacingBetsDefine");
 RacingBetsMatchItemBase_1 = require("./RacingBetsMatchItemBase");
 RacingBetsMatchTableDangoItem_1 = require("./RacingBetsMatchTableDangoItem");
 typeToBgPath = {
-
-[0]: "/Game/Aki/UI/UIResources/UiActivity/Image/ActivityRacehorse/T_MatchTableBgA.T_MatchTableBgA",
+    [0]: "/Game/Aki/UI/UIResources/UiActivity/Image/ActivityRacehorse/T_MatchTableBgA.T_MatchTableBgA",
     1: "/Game/Aki/UI/UIResources/UiActivity/Image/ActivityRacehorse/T_MatchTableBgD.T_MatchTableBgD",
     2: "/Game/Aki/UI/UIResources/UiActivity/Image/ActivityRacehorse/T_MatchTableBgC.T_MatchTableBgC"
 };
 typeToEmojiPath = {
-
-[0]: "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityRacehorse/SP_StateIconA.SP_StateIconA",
+    [0]: "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityRacehorse/SP_StateIconA.SP_StateIconA",
     1: "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityRacehorse/SP_StateIconD.SP_StateIconD",
     2: "/Game/Aki/UI/UIResources/UiActivity/Atlas/ActivityRacehorse/SP_StateIconC.SP_StateIconC"
 };
 class RacingBetsMatchItem extends RacingBetsMatchItemBase_1.RacingBetsMatchItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GroupMatchId = 0;
         this.MatchType = 0;
         this.OkC = void 0;
         this.FkC = () =>
         {
-
             var t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
             e = this.OkC.GetLegMatchList()[0];
             RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(t.Id, e.Id)
         };
         this.NkC = () =>
         {
-
             var t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
             e = this.OkC.GetLegMatchList()[1];
             e && RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(t.Id, e.Id)
@@ -53,7 +46,6 @@ class RacingBetsMatchItem extends RacingBetsMatchItemBase_1.RacingBetsMatchItemB
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIButtonComponent], [14, UE.UIText], [15, UE.UIText], [16, UE.UIButtonComponent], [17, UE.UIText], [18, UE.UIText]];
         this.BtnBindInfo = [[13;
 this.FkC], [16;
@@ -62,7 +54,6 @@ this.FkC]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DangoLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), () => new RacingBetsMatchTableDangoItem_1.RacingBetsMatchTableDangoItem);
         var e = this.OkC.GetInGameDangoList();
         i = this.OkC.GetPromoteDangoList();
@@ -73,10 +64,8 @@ this.FkC]]
         r = [];
         for (let t = 0; t < RacingBetsDefine_1.RACING_BETS_SIX_DANGO; t++)
         {
-
             var o = e[t] ?? 0;
             o = {
-
                 DangoId: o,
                 IsNeedCheer: s && h,
                 IsMatchFinished: s && !h,
@@ -90,7 +79,6 @@ this.FkC]]
     }
     OnBeforeShow()
     {
-
         super.OnBeforeShow();
         var t = typeToBgPath[this.MatchType];
         t = (this.SetTextureByPath(t; this.GetTexture(0)), typeToEmojiPath[this.MatchType]);
@@ -105,7 +93,6 @@ this.FkC]]
     }
     RefreshStatus()
     {
-
         var t = this.OkC.GetLegMatchList();
         e = t[0];
         t = t[1];
@@ -117,7 +104,6 @@ this.FkC]]
     }
     SetMatchId(t)
     {
-
         this.GroupMatchId = t;
         this.OkC = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(this.GroupMatchId)
     }

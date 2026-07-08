@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FindSunSpiritLevelFloor = void 0;
@@ -15,10 +14,8 @@ ILevelPlay_1 = require("../../../../../UniverseEditor/Interface/ILevelPlay");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 class FindSunSpiritLevelFloor
 {
-
     constructor()
     {
-
         this.eYf = void 0;
         this.nfn = void 0;
         this.eVm = UE.NewArray(UE.BuiltinInt);
@@ -26,16 +23,13 @@ class FindSunSpiritLevelFloor
     }
     async SpawnFloorAsync(e, i)
     {
-
         var t = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble);
         if (t?.IsValid())
         {
-
             this.eYf = t;
             const s = new CustomPromise_1.CustomPromise;
             ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.NiagaraSystem; e =>
             {
-
                 var t;
                 r = this.eYf;
                 e?.IsValid() && r?.IsValid() && (t = r.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1))?.IsValid() && ((this.nfn = t).SetAsset(e); this.yfn(t), r.D_K2_SetActorTransform(i.ToUeTransform(), !1, void 0, !0));
@@ -45,7 +39,6 @@ class FindSunSpiritLevelFloor
     }
     yfn(e)
     {
-
         var t = ModelManager_1.ModelManager.FindSunSpiritModel;
         r = t.LevelConfig;
         t = t.LevelPlay;
@@ -55,7 +48,6 @@ class FindSunSpiritLevelFloor
         o = s.length;
         for (let e = 0; e < o; e++)
         {
-
             var a = s[e];
             this.eVm.Add(this.iYf(a.Type, a.IsBlock));
             this.tYf.Add(a.IsMutable && i.has(e) ? 1 : 0)
@@ -64,15 +56,12 @@ class FindSunSpiritLevelFloor
     }
     RefreshFloor()
     {
-
         if (this.nfn?.IsValid())
         {
-
             var t = ModelManager_1.ModelManager.FindSunSpiritModel.LevelPlay.GridList;
             r = t.length;
             for (let e = 0; e < r; e++)
             {
-
                 var i = t[e];
                 this.eVm.Set(e; this.iYf(i.Type, i.IsBlock))
             }
@@ -81,10 +70,8 @@ class FindSunSpiritLevelFloor
     }
     RefreshOutline()
     {
-
         if (this.nfn?.IsValid())
         {
-
             var e = ModelManager_1.ModelManager.FindSunSpiritModel;
             t = e.LevelConfig;
             e = e.LevelPlay;
@@ -93,7 +80,6 @@ class FindSunSpiritLevelFloor
             s = i.length;
             for (let e = 0; e < s; e++)
             {
-
                 var o = i[e];
                 this.tYf.Set(e, o.IsMutable && r.has(e) ? 1 : 0)
             }
@@ -102,17 +88,14 @@ class FindSunSpiritLevelFloor
     }
     ClearFloor()
     {
-
         this.nfn = void 0;
         this.eYf?.IsValid() && ActorSystem_1.ActorSystem.Put("FindSunSpiritLevelFloor.ClearFloor"; this.eYf);
         this.eYf = void 0
     }
     iYf(e, t)
     {
-
         switch (e)
         {
-
             case ILevelPlay_1.EFindSunSpiritGridType.NormalFloor:
                 return 1;
             case ILevelPlay_1.EFindSunSpiritGridType.MutableFloor:

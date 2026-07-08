@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityMotorLinkageConfig = void 0;
@@ -13,30 +12,24 @@ MotorLinkageQuestByQuestId_1 = require("../../../../../Core/Define/ConfigQuery/M
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class ActivityMotorLinkageConfig extends ConfigBase_1.ConfigBase
 {
-
     GetIpConfig(e)
     {
-
         return MotorLinkageIpById_1.configMotorLinkageIpById.GetConfig(e)
     }
     GetIpConfigAll()
     {
-
         return MotorLinkageIpAll_1.configMotorLinkageIpAll.GetConfigList()
     }
     GetQuestConfig(e)
     {
-
         return MotorLinkageQuestByQuestId_1.configMotorLinkageQuestByQuestId.GetConfig(e)
     }
     GetQuestConfigListByIpId(e)
     {
-
         return MotorLinkageQuestByIp_1.configMotorLinkageQuestByIp.GetConfigList(e)
     }
     GetQuestConfigAll()
     {
-
         return MotorLinkageQuestAll_1.configMotorLinkageQuestAll.GetConfigList()
     }
 }

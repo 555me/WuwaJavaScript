@@ -1,32 +1,26 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RefResourceQuestListRow = exports.RefResourceQuestListTable = exports.QuestRefVideoConfigRow = exports.QuestRefVideoConfigTable = void 0;
 const LauncherTable_1 = require("../../../Define/SimpleTabel/LauncherTable");
 class QuestRefVideoConfigTable extends LauncherTable_1.TableReader
 {
-
     GetTableName()
     {
-
         return "QuestRefVideoConfig"
     }
     GetDbFile()
     {
-
         return "db_questrefvideo.db"
     }
     GetIdString()
     {
-
         return "Id"
     }
     Parse(e)
     {
-
         var t = new QuestRefVideoConfigRow;
         s = e.readInt32(e.position()) + e.position();
         r = e.__offset(s, 4);
@@ -42,10 +36,8 @@ class QuestRefVideoConfigTable extends LauncherTable_1.TableReader
 exports.QuestRefVideoConfigTable = QuestRefVideoConfigTable;
 class QuestRefVideoConfigRow extends LauncherTable_1.TableBaseRow
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Id = 0;
         this.QuestId = 0;
@@ -54,32 +46,26 @@ class QuestRefVideoConfigRow extends LauncherTable_1.TableBaseRow
     }
     GetId()
     {
-
         return this.Id
     }
 }
 exports.QuestRefVideoConfigRow = QuestRefVideoConfigRow;
 class RefResourceQuestListTable extends LauncherTable_1.TableReader
 {
-
     GetTableName()
     {
-
         return "RefResourceQuestList"
     }
     GetDbFile()
     {
-
         return "db_refresourcequestlist.db"
     }
     GetIdString()
     {
-
         return "BitId"
     }
     Parse(e)
     {
-
         var t = new RefResourceQuestListRow;
         s = e.readInt32(e.position()) + e.position();
         r = e.__offset(s, 4);
@@ -93,10 +79,8 @@ class RefResourceQuestListTable extends LauncherTable_1.TableReader
 exports.RefResourceQuestListTable = RefResourceQuestListTable;
 class RefResourceQuestListRow extends LauncherTable_1.TableBaseRow
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BitId = 0;
         this.QuestId = 0;
@@ -104,7 +88,6 @@ class RefResourceQuestListRow extends LauncherTable_1.TableBaseRow
     }
     GetId()
     {
-
         return this.BitId
     }
 }

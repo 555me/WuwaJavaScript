@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NiagaraComponentHandle = void 0;
 const UE = require("ue");
 class EmitterFloatParam
 {
-
     constructor()
     {
-
         this.EmitterName = "";
         this.VariableName = "";
         this.FloatValue = 0
@@ -19,10 +16,8 @@ class EmitterFloatParam
 }
 class EmitterVector4Param
 {
-
     constructor()
     {
-
         this.EmitterName = "";
         this.VariableName = "";
         this.Vector4Value = void 0
@@ -30,10 +25,8 @@ class EmitterVector4Param
 }
 class EmitterCustomTextureParam
 {
-
     constructor()
     {
-
         this.EmitterName = "";
         this.VariableName = "";
         this.TextureValue = void 0
@@ -41,10 +34,8 @@ class EmitterCustomTextureParam
 }
 class NiagaraComponentHandle
 {
-
     constructor()
     {
-
         this.Upe = void 0;
         this.Ape = void 0;
         this.Ppe = void 0;
@@ -63,54 +54,45 @@ class NiagaraComponentHandle
     }
     IsValid()
     {
-
         return !0
     }
     SetNiagaraVariableFloat(t, i)
     {
-
         this.Upe || (this.Upe = new Map);
         this.Upe.set(t, i)
     }
     SetNiagaraVariableVec3(t, i)
     {
-
         this.Ape || (this.Ape = new Map);
         this.Ape.set(t, i)
     }
     SetIntParameter(t, i)
     {
-
         this.Ppe || (this.Ppe = new Map);
         this.Ppe.set(t, i)
     }
     SetFloatParameter(t, i)
     {
-
         this.xpe || (this.xpe = new Map);
         this.xpe.set(t, i)
     }
     SetColorParameter(t, i)
     {
-
         this.wpe || (this.wpe = new Map);
         this.wpe.set(t, i)
     }
     SetVectorParameter(t, i)
     {
-
         this.nvl || (this.nvl = new Map);
         this.nvl.set(t, i)
     }
     SetVectorArrayParameter(t, i)
     {
-
         this.vN1 || (this.vN1 = new Map);
         this.vN1.set(t, i)
     }
     SetKuroNiagaraEmitterFloatParam(t, i, s)
     {
-
         this.svl || (this.svl = new Array);
         var a = new EmitterFloatParam;
         a.EmitterName = t;
@@ -120,7 +102,6 @@ class NiagaraComponentHandle
     }
     SetKuroNiagaraEmitterVectorParam(t, i, s)
     {
-
         this.avl || (this.avl = new Array);
         var a = new EmitterVector4Param;
         a.EmitterName = t;
@@ -130,23 +111,19 @@ class NiagaraComponentHandle
     }
     SetNiagaraVariableLinearColor(t, i)
     {
-
         this.gAl || (this.gAl = new Map);
         this.gAl.set(t, i)
     }
     SetCastShadow(t)
     {
-
         this._Kl = t
     }
     SetEnviInteractionComp(t)
     {
-
         this.lF_ = t
     }
     SetKuroNiagaraEmitterCustomTexture(t, i, s)
     {
-
         this.CAl || (this.CAl = new Array);
         var a = new EmitterCustomTextureParam;
         a.EmitterName = t;
@@ -156,15 +133,12 @@ class NiagaraComponentHandle
     }
     SetEmitterQualityLevelBias(t)
     {
-
         this.gUc = t
     }
     InitNiagaraComponent(t)
     {
-
         if (t)
         {
-
             if (this.Upe)
                 for (var [i, s] of this.Upe) t.SetNiagaraVariableFloat(i, s);
             if (this.Ape)

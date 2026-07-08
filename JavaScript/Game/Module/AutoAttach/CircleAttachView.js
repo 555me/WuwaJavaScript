@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CircleAttachView = void 0;
@@ -10,24 +9,19 @@ LguiUtil_1 = require("../Util/LguiUtil");
 AutoAttachBaseView_1 = require("./AutoAttachBaseView");
 class CircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView
 {
-
     FindAutoAttachItem()
     {
-
         return this.FindNearestMiddleItem()
     }
     RecalculateMoveOffset(t)
     {
-
         return t
     }
     ReloadItems(t, i; e = 0)
     {
-
         if (t < this.ShowItemNum) Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "组件数据长度需要大于等于展示长度");
         else
         {
-
             var s;
             h = this.Items.length;
             for (let t = 0; t < h; t++) this.Items[t].SetUiActive(!1);
@@ -43,12 +37,10 @@ class CircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView
     }
     FindNextDirectionItem(t)
     {
-
         var s = this.FindNearestMiddleItem();
         h = this.GetItems();
         if (void 0 !== h && void 0 !== s)
         {
-
             let i = s;
             var r = s.GetCurrentPosition();
             o = h.length;
@@ -56,14 +48,12 @@ class CircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView
             if (0 < t)
                 for (let t = 0; t < o; t++)
                 {
-
                     var l = h[t].GetCurrentPosition();
                     r < l && l - r < e && (i = h[t]; e = l - r)
                 }
             else
                 for (let t = 0; t < o; t++)
                 {
-
                     var a = h[t].GetCurrentPosition();
                     a < r && r - a < e && (i = h[t]; e = r - a)
                 }
@@ -72,15 +62,12 @@ class CircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView
     }
     GetIfCircle()
     {
-
         return !0
     }
     MoveToNextItem(i)
     {
-
         if (!this.MovingState())
         {
-
             this.ForceUnSelectItems();
             let t = this.GetCurrentSelectIndex() + i;
             t < 0 ? t = this.DataLength - 1 : t >= this.DataLength && (t = 0);

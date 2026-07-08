@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapMarkContainer = void 0;
@@ -20,10 +19,8 @@ MapLogger_1 = require("../../../Misc/MapLogger");
 MapMarkPreemptiveFrameQueue_1 = require("./MapFrameTaskQueue/MapMarkPreemptiveFrameQueue");
 class MapMarkContainer
 {
-
     constructor()
     {
-
         this.vlh = new MapMarkPreemptiveFrameQueue_1.MapMarkPreemptiveFrameQueue(50);
         this.rUi = new Map;
         this.Mlh = new Map;
@@ -35,19 +32,15 @@ class MapMarkContainer
     }
     Tick()
     {
-
         this.vlh.Process()
     }
     ClearMarkItems(e, t)
     {
-
         if (e)
         {
-
             var r = this.rUi.get(e);
             if (r)
             {
-
                 for (var [, a] of r) this.hUi.delete(a.MarkId), a.Destroy(t);
                 this.LUi(a);
                 r.clear()
@@ -55,7 +48,6 @@ class MapMarkContainer
             r = this.Mlh.get(e);
             if (r)
             {
-
                 for (var [, i] of r) i.Destroy(t);
                 r.clear()
             }
@@ -71,11 +63,9 @@ class MapMarkContainer
     }
     AddMarkItem(t, r)
     {
-
         var e;
         if (r)
             if (r.IsTracked && 12 !== r.MarkType && (e = {
-
                     MarkType: r.MarkType,
                     MarkId: r.MarkId,
                     Track: !0
@@ -83,97 +73,80 @@ class MapMarkContainer
         this.Slh(t, r);
         else
         {
-
             let e = this.GetMarkItemsByType(t, !1);
             e || (e = new Map; this.rUi.set(t, e)), e.has(r.MarkId) ? ModelManager_1.ModelManager.WorldMapModel.EnableDebug && MapLogger_1.MapLogger.ErrorOnce(r.MarkId, 63, "重复添加标记_MarkMgr", ["MarkId", r.MarkId]) : (e.set(r.MarkId, r); this.TUi(r), MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.AddMarkItem", ["markType", t], ["markId", r.MarkId], ["MapType", r.MapType]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddMapMark, r))
         }
     }
     Slh(t, r)
     {
-
         if (r)
         {
-
             let e = this.GetDifferMapMarkItemsByType(t);
             e || (e = new Map; this.Mlh.set(t, e)), e.set(r.MarkId, r)
         }
     }
     RemoveMarkItem(e, t)
     {
-
         this.vlh.CancelMapTask(e, t);
         var r = this.GetMarkItemsByType(e);
         if (r && 0 !== r.size)
         {
-
             var a = r.get(t);
             if (r.delete(t); this.hUi.delete(t), a) return this.LUi(a), MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.RemoveMarkItem", ["markType", e], ["markId", t]), a
         }
     }
     nIl(e, t)
     {
-
         for (var [, r] of e)
             for (var [, a] of r) this.hUi.delete(a.MarkId), a.Destroy(t)
     }
     TUi(e)
     {
-
         var t;
         r = e.WorldPosition;
         r && (r = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(r), (t = this.nUi.get(r)) ? this.DO_(t, e) : (t = (new Set).add(e); this.nUi.set(r, t)); e.GridId = r)
     }
     DO_(e, t)
     {
-
         e.has(t) ? MapLogger_1.MapLogger.ErrorOnce(t.MarkId, 63, "重复添加标记到格子集合中_MarkMarkContainer", ["MarkId", t.MarkId]) : e.add(t)
     }
     LUi(e)
     {
-
         var t = e.GridId;
         t = this.nUi.get(t);
         t && t.delete(e)
     }
     ExistMarkItem(e, t)
     {
-
         return void 0 !== this.GetMarkItemPurely(e, t)
     }
     ExistMarkItemTask(e, t)
     {
-
         return this.vlh.HasTask(e, t)
     }
     GetMarkItem(e, t)
     {
-
         return this.vlh.ForceExecuteTask(e, t);
         this.GetMarkItemPurely(e, t)
     }
     GetMarkItemPurely(e, t)
     {
-
         if (0 === e)
         {
-
             const a = this.GetMarkItemById(t);
             return a
         }
         var r = this.GetMarkItemsByType(e);
         if (r)
         {
-
             const a = r.get(t);
             return a || this.GetDifferMapMarkItem(e, t)
         }
     }
     GetMarkItemById(a; e = !1)
     {
-
         var t = e =>
         {
-
             let t = void 0;
             for (var [, r] of e)
                 if (t = r.get(a)) break;
@@ -184,63 +157,53 @@ class MapMarkContainer
     }
     GetDifferMapMarkItem(e, t)
     {
-
         e = this.GetDifferMapMarkItemsByType(e);
         if (e) return e.get(t) || void 0
     }
     GetMarkItemsByType(e; t = !0)
     {
-
         var r = this.rUi.get(e);
         return (!r || r.size <= 0) && t ? this.GetDifferMapMarkItemsByType(e) : r
     }
     GetDifferMapMarkItemsByType(e)
     {
-
         return this.Mlh.get(e)
     }
     GetAllMarkItems()
     {
-
         return this.rUi
     }
     GetAllDiffMapMarkItems()
     {
-
         return this.Mlh
     }
-    GetMarkItemsByClickPosition(e)
+    GetMarkItemsByClickPosition(e; t = 1)
     {
-
         var e = MapUtil_1.MapUtil.UiPosition2WorldPosition(e);
         e = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(e);
-        t = [];
-        for (const a of MapUtil_1.MapUtil.GetAroundIndex(e))
+        r = [];
+        for (const i of MapUtil_1.MapUtil.GetAroundIndexByCellRadius(e, t))
         {
-
-            var r = this.nUi.get(a);
-            r && t.push(...r)
+            var a = this.nUi.get(i);
+            a && r.push(...a)
         }
-        return t
+        return r
     }
     UpdateNearbyMarkItem(e, t, r)
     {
-
         this.vlh.Flush();
         var a;
         e = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(e);
         i = MapUtil_1.MapUtil.GetUpdateAroundIndex(e);
-        for (const o of i)
+        for (const M of i)
         {
-
-            var s = this.nUi.get(o);
+            var s = this.nUi.get(M);
             if (s)
                 for (const h of s) this.hUi.has(h.MarkId) || 11 === h.MarkType || this.hUi.set(h.MarkId, h)
         }
         this.GDl();
         for ([, a] of this.hUi)
         {
-
             t(a);
             var n = a.GridId;
             this.qDl.has(a.MarkId) || a.IsCanShowView && i.has(n) || (this.aUi.add(a); this.hUi.delete(a.MarkId))
@@ -248,25 +211,21 @@ class MapMarkContainer
         for (const k of this.sUi) t(k);
         if (0 !== this.aUi.size)
         {
-
             for (const f of this.aUi) f.IsDestroy || r(f);
             this.aUi.clear()
         }
         for (const _ of i)
         {
-
-            var M = this.nUi.get(_);
-            if (M)
-                for (const p of M) t(p)
+            var o = this.nUi.get(_);
+            if (o)
+                for (const p of o) t(p)
         }
     }
     GDl()
     {
-
         this.qDl.clear();
         for (const r of MarkDefine_1.permanentUpdateTypeSet)
         {
-
             var e = this.GetMarkItemsByType(r);
             if (e)
                 for (var [, t] of e) this.hUi.set(t.MarkId, t);
@@ -275,47 +234,52 @@ class MapMarkContainer
     }
     FindNearbyMarkItems(r, e, a)
     {
-
         this.vlh.Flush();
         var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r.WorldPosition, e);
         const i = [];
         s = e * e;
         for (const n of t) this.nUi.get(n)?.forEach(e =>
         {
-
             var t;
             (a?.(e) ?? !0) && (t = 9 !== r.MarkType && 22 !== r.MarkType || !MathUtils_1.MathUtils.IsNearlyZero(r.WorldPosition.Z) ? Vector_1.Vector.DistSquared(e.WorldPosition, r.WorldPosition) : Vector2D_1.Vector2D.DistSquared(Vector2D_1.Vector2D.Create(e.WorldPosition.X, e.WorldPosition.Y), Vector2D_1.Vector2D.Create(r.WorldPosition.X, r.WorldPosition.Y))) <= s && i.push([e, t])
         });
         return 0 < i.length && i.sort((e, t) => e[1] - t[1]), i
     }
+    FindNearbyMarkItemsByPosition(r, e, a)
+    {
+        this.vlh.Flush();
+        var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r, e);
+        const i = [];
+        s = e * e;
+        for (const n of t) this.nUi.get(n)?.forEach(e =>
+        {
+            var t;
+            (a?.(e) ?? !0) && (t = Vector_1.Vector.DistSquared(e.WorldPosition, r)) <= s && i.push([e, t])
+        });
+        return 0 < i.length && i.sort((e, t) => e[1] - t[1]), i
+    }
     RemoveDynamicMark(e, t)
     {
-
         var r = this.GetMarkItem(e, t);
         r && (this.TrackMapMark(e, r.MarkId, !1); this.hUi.has(t) && this.hUi.delete(t), void 0 !== (r = this.RemoveMarkItem(e, t))) && r.Destroy()
     }
     TrackMapMark(t, r, a; i = !1)
     {
-
         var s = ModelManager_1.ModelManager.TrackModel.GetTrackData(1, r);
         n = this.GetMarkItem(t, r);
         if (n || s)
         {
-
             let e = 0;
             s && (e = s.TrackSource; s.IconPath = n?.IconPath ?? s.IconPath), n && (e = n.TrackSource);
             s = ModelManager_1.ModelManager.TrackModel.IsTracking(e, r);
             if (i || s !== a)
                 if (a)
                 {
-
                     if (n)
                     {
-
                         let e = n.MarkItemEntity.GetComponent(15)?.Config;
                         40 === n.MarkType && (i = n; e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i.ConfigId)), TrackController_1.TrackController.StartTrack(
                         {
-
                             TrackSource: n.TrackSource,
                             Id: r,
                             MarkType: t,
@@ -334,56 +298,46 @@ class MapMarkContainer
     }
     TrackMark(e)
     {
-
         e = this.GetMarkItem(e.MarkType ?? 0, e.Id);
         e && !e.IsTracked && e.LogicUpdate(GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()), ((e && e.View) ?? e?.IsTracked) && this.sUi.add(e)
     }
     UnTrackMark(e)
     {
-
         e = this.GetMarkItem(e.MarkType ?? 0, e.Id);
         e && (this.sUi.delete(e); this.aUi.add(e))
     }
     ClearTrackMark()
     {
-
         for (const e of this.sUi) e && e.View && this.aUi.add(e);
         this.sUi.clear()
     }
     GetTrackMenuMarkList()
     {
-
         const t = [];
         return this.GetMarkItemsByType(11, !1)?.forEach(e =>
         {
-
             t.push(e)
         });
         this.GetMarkItemsByType(12, !1)?.forEach(e =>
         {
-
             e.IsTracked && t.push(e)
         });
         this.sUi.forEach(e =>
         {
-
             e.IsTracked && !e.IsInConsistentDistrict() && t.push(e)
         }), t
     }
     GetNavigateMarkList()
     {
-
         const r = [];
         a = ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId;
         this.GetMarkItemsByType(11, !1)?.forEach(e =>
         {
-
             var t = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(e.InstanceDungeonOrMapConfigId);
             a === t && r.push(e)
         });
         this.GetDifferMapMarkItemsByType(11)?.forEach(e =>
         {
-
             var t = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(e.InstanceDungeonOrMapConfigId);
             ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(t ?? e.MapId) && r.push(e)
         });
@@ -395,15 +349,12 @@ class MapMarkContainer
     }
     RemoveNeedUpdateMark(e)
     {
-
         this.hUi.has(e) && this.hUi.delete(e)
     }
     AddCreateMarkTask(e, t, r, a)
     {
-
         this.vlh.AddTask(
         {
-
             Priority: e ? 0 : 1,
             MarkType: t,
             MarkId: r,

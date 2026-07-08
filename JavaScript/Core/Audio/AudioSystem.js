@@ -167,8 +167,8 @@ d = {}] = t;
     {
         var o;
         t = this._8.get(t);
-        if (t) return -1 === (o = UE.AkGameplayStatics.GetSourcePlayPosition(t)) && e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t], ["position", o]), -1 === o ? void 0 : o;
-        e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPositionWithExtrapolation", ["playingId", t])
+        if (t) return -1 === (o = UE.AkGameplayStatics.GetSourcePlayPosition(t)) && e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t], ["position", o]), -1 === o ? void 0 : o;
+        e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 31, "[Core.AudioSystem] GetSourcePlayPositionWithExtrapolation", ["playingId", t])
     }
     static SetSwitch(t, e, o)
     {

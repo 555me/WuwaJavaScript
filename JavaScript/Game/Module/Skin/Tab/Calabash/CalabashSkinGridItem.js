@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CalabashSkinGridItem = void 0;
@@ -10,24 +9,19 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 LoopScrollSmallItemGrid_1 = require("../../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
 class CalabashSkinGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
 {
-
     OnSelected(e)
     {
-
         e && this.SetSelected(!0, !0);
         e = this.Data;
         e.IsNew && (ModelManager_1.ModelManager.CalabashSkinModel.RemoveCalabashSkinRedDot(e.SkinId); this.SetNewFlagVisible(!1))
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, !0)
     }
     OnRefresh(e, i, a)
     {
-
         var t = {
-
             Type: 4,
             Data: this.Data = e,
             IconPath: e.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultCalabashSkinIconPath() : void 0,
@@ -42,7 +36,6 @@ class CalabashSkinGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItem
     }
     RefreshVisible()
     {
-
         var e = this.Data;
         this.SetSelectVisible(e.IsCurrentEquipSkinId())
     }

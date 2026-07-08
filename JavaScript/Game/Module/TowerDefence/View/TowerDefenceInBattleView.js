@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefensePhantomSkillInBattleItem = exports.TowerDefenseInBattleView = void 0;
@@ -20,52 +19,43 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 TowerDefenceController_1 = require("../TowerDefenceController");
 class TowerDefenseInBattleView extends BattleVisibleChildView_1.BattleVisibleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EZs = void 0;
         this.Hea = void 0;
         this.qbi = 1;
         this.eTt = e =>
         {
-
             this.EZs?.SetActive(e), e && this.EZs?.Refresh()
         };
         this.Cke = () =>
         {
-
             var e = this.GetExtendToggle(0);
             e && (1 === e.GetToggleState() ? e.SetToggleState(0, !0) : e.SetToggleState(1, !0))
         };
         this.yZs = () =>
         {
-
             var e = this.GetExtendToggle(0);
             e && 1 === e.GetToggleState() && e.SetToggleState(0, !0)
         };
         this.Cqc = () =>
         {
-
             this.GetVisible() && this.IZs()
         };
         this.IZs = () =>
         {
-
             0 !== ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.Id && (this.TZs(); this.EZs?.Refresh(); this.jea())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UISprite], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.eTt]]
     }
     Initialize(e)
     {
-
         super.Initialize(e);
         this.InitChildType(4);
         this.SetVisible(1, !1);
@@ -73,13 +63,11 @@ this.eTt]]
     }
     Reset()
     {
-
         super.Reset();
         this.DZs()
     }
     async OnBeforeStartAsync()
     {
-
         var e = new TowerDefenseInBattlePanel;
         t = this.GetItem(3);
         await e.GetOrCreateAsync(t, "UiItem_HoverTipsD");
@@ -88,47 +76,39 @@ this.eTt]]
     }
     OnStart()
     {
-
         this.GetSprite(2).SetUIActive(!0);
         this.Hea.PlayLevelSequenceByName("Start");
         this.Hea.StopCurrentSequence(!1, !0)
     }
     OnAfterDestroy()
     {
-
         ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData?.SetEnvironmentKeyVisible(5, !1)
     }
     StartShow()
     {
-
         this.SetVisible(1, !0);
         this.IZs(), ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData?.SetEnvironmentKeyVisible(5, !0)
     }
     EndShow()
     {
-
         this.SetVisible(1, !1), ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData?.SetEnvironmentKeyVisible(5, !1)
     }
     LZs()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiToggleTowerDefenseInfoView; this.Cke), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify; this.IZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.yZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseDataInit; this.Cqc)
     }
     DZs()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiToggleTowerDefenseInfoView; this.Cke), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify; this.IZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.yZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseDataInit; this.Cqc)
     }
     TZs()
     {
-
         var e = TowerDefenceController_1.TowerDefenseController.GetLevelContentInBattle();
         this.GetText(1).SetText(e);
         this.GetSprite(2).SetFillAmount(TowerDefenceController_1.TowerDefenseController.GetProgressInBattle())
     }
     jea()
     {
-
         var e = TowerDefenceController_1.TowerDefenseController.GetLevelInBattle();
         e !== this.qbi && (this.qbi = e; this.Hea.PlayLevelSequenceByName("Start"))
     }
@@ -136,22 +116,18 @@ this.eTt]]
 exports.TowerDefenseInBattleView = TowerDefenseInBattleView;
 class TowerDefenseInBattlePanel extends BattleChildView_1.BattleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hmt = !1;
         this.xKt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.GetItem(1);
         t = new TowerDefenseInBattleInfoItem;
         await t.CreateThenShowByActorAsync(e.GetOwner());
@@ -159,34 +135,28 @@ class TowerDefenseInBattlePanel extends BattleChildView_1.BattleChildView
     }
     async GetOrCreateAsync(e, t)
     {
-
         this.Hmt || (await this.NewByResourceId(e, t); this.Hmt = !0);
         this.SetActive(!1)
     }
     Refresh()
     {
-
         this.xKt?.Refresh()
     }
 }
 class TowerDefenseInBattleInfoItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DOt = void 0;
         this.AZs = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIVerticalLayout], [3, UE.UIItem], [4, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = new SmallItemGrid_1.SmallItemGrid;
         await e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.DOt = e;
@@ -194,7 +164,6 @@ class TowerDefenseInBattleInfoItem extends UiPanelBase_1.UiPanelBase
     }
     Refresh()
     {
-
         var e = TowerDefenceController_1.TowerDefenseController.BuildPhantomIconInBattleData();
         e = (this.DOt?.Apply(e); this.DOt?.SetToggleInteractive(!1), TowerDefenceController_1.TowerDefenseController.BuildPhantomSkillInBattleLayoutData());
         e = (this.AZs.RefreshByData(e), TowerDefenceController_1.TowerDefenseController.GetExpDataInBattle());
@@ -205,20 +174,16 @@ class TowerDefenseInBattleInfoItem extends UiPanelBase_1.UiPanelBase
 }
 class TowerDefensePhantomSkillInBattleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         this.GetItem(4)?.SetUIActive(!1)
     }
     Refresh(e, t, i)
     {
-
         var s = UE.Color.FromHex(e.IsUnlock ? "adfb5aff" : "adadadff");
         s = (this.GetText(1)?.SetColor(s); this.GetSprite(0).SetUIActive(e.IsUnlock); this.GetSprite(3).SetUIActive(!e.IsUnlock), ModelManager_1.ModelManager.TowerDefenseModel.GetCurrentActivityConfig());
         r = this.GetText(2);

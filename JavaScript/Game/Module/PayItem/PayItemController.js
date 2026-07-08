@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PayItemController = void 0;
@@ -26,15 +25,11 @@ ReconnectDefine_1 = require("../ReConnect/ReconnectDefine");
 SdkViewData_1 = require("../SdkUI/SdkViewData");
 class PayItemController extends UiControllerBase_1.UiControllerBase
 {
-
     static OnRegisterNetEvent()
     {
-
         Net_1.Net.Register(27308; e =>
         {
-
             e = {
-
                 PayItemId: e.s5n,
                 OrderId: e.CBs,
                 ItemId: e.L8n,
@@ -45,49 +40,40 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
     }
     static OnUnRegisterNetEvent()
     {
-
         Net_1.Net.UnRegister(15507), Net_1.Net.UnRegister(27308)
     }
     static OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.gSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.gSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe)
     }
     static OnClear()
     {
-
         return this.KOi(), !0
     }
     static _Fa(o)
     {
-
         var e = Protocol_1.Aki.Protocol.Whs.create();
         e.s5n = o;
         e.K7n = ModelManager_1.ModelManager.PayItemModel.Version, ModelManager_1.ModelManager.PayItemModel.UpdatePayingItemName(o), Net_1.Net.Call(26819, e; e =>
         {
-
             var r, t;
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16416) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 充值请求成功,调用SDK接口", ["Id", o]); r = ModelManager_1.ModelManager.PayItemModel.CreateSdkPayment(o, e.CBs, e.gBs), (t = new LogReportDefine_1.SdkPayGetServerBillEvent).s_sdk_pay_order = e.CBs, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), ControllerHolder_1.ControllerHolder.KuroSdkController.SdkPay(r))
         })
     }
     static KOi()
     {
-
         ControllerHolder_1.ControllerHolder.KuroSdkController.CancelCurrentWaitPayItemTimer()
     }
     static async QueryPayItemInfoAsync()
     {
-
         var e = ModelManager_1.ModelManager.PayItemModel.GetDataList();
         r = new Array;
         for (const o of e)
         {
-
             var t = ConfigManager_1.ConfigManager.PayItemConfig.GetProductIdByPayItemId(o.PayItemId);
             t && r.push(t)
         }
@@ -95,23 +81,19 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
     }
     static async SendPayItemInfoRequestAsync()
     {
-
         var e = Protocol_1.Aki.Protocol.Hhs.create();
         e = (e.K7n = ModelManager_1.ModelManager.PayItemModel.Version, await Net_1.Net.CallAsync(26729, e));
         return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16182), !e.K7n) || !e.OUs || (ModelManager_1.ModelManager.PayItemModel.Version = e.K7n, ModelManager_1.ModelManager.PayItemModel.InitDataListByServer(e.OUs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, 100), 0))
     }
     static async QueryProductInfoAsync(e)
     {
-
         if (0 === e.length) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pay", 16, "QueryProductInfoAsync failed, productIds is null"), !1;
         if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn)
         {
-
             var r;
             t = await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().QueryProductInfo(e);
             if (!t.DataList) return t.NeedReLogin ? ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(42)).SetTextArgs(t.FailReason); r.SetCloseFunction(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.SdkRenewAccessTokenFailed)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Pay", 16, "QueryProductInfoAsync failed, data is null"), !1;
             ModelManager_1.ModelManager.PayItemModel.UpdateProductInfoMap(t.DataList)
@@ -121,14 +103,11 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
     }
     static SdkPayNew(e)
     {
-
         var r, t;
         this.uFa ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Pay", 16, "SdkPayNew failed, duplicate pay request") : (r = ModelManager_1.ModelManager.PayItemModel.GetProductLabelByGoodsId(e)) ? (t = ModelManager_1.ModelManager.PayItemModel.GetProductChannelGoodsIdByGoodsId(e), (e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenCheckoutDialog(r, e, t ?? "")) ? this.uFa = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-
             switch (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().PollCheckoutDialogResult())
             {
-
                 case 2:
                     this.RequestSdkCheckout(1), TimerSystem_1.GameplayTimerSystem.Remove(this.uFa);
                     this.uFa = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPayEnd, 2);
@@ -143,27 +122,22 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
     }
     static SdkPay(e)
     {
-
         var r, t;
         if (this.CurrentBlockBetaState && FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check()) return r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(165), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r);
         if (this.CurrentBlockIosPayState && 1 === Info_1.Info.PlatformType) return r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(134), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r);
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? (r = ConfigManager_1.ConfigManager.PayItemConfig.GetProductIdByPayItemId(e)) ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowSdkProductInfoBeforePay() ? (t = ModelManager_1.ModelManager.PayItemModel.GetProductInfoByGoodsId(r); t = SdkViewData_1.SdkPayProductInformationViewData.Create(t.Name, t.Desc, r, function (e)
         {
-
             PayItemController.SdkPayNew(e)
         }), UiManager_1.UiManager.OpenView("SdkPayProductInformationView", t)) : this.SdkPayNew(r) : Log_1.Log.CheckError() && Log_1.Log.Error("Pay", 16, "SdkPay failed, productId is null") : this._Fa(e)
     }
     static ISe()
     {
-
         return ModelManager_1.ModelManager.PlayerInfoModel.GetId() ? ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString() : ModelManager_1.ModelManager.LoginModel.GetCreatePlayerId() ? ModelManager_1.ModelManager.LoginModel.GetCreatePlayerId().toString() : ""
     }
     static RequestSdkCheckout(e)
     {
-
         var r;
         PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && "" !== ModelManager_1.ModelManager.LoginModel.SdkAccessToken && "" !== (r = this.ISe().toString()) && (r = {
-
             AccessToken: ModelManager_1.ModelManager.LoginModel.SdkAccessToken,
             ServerId: ModelManager_1.ModelManager.LoginModel.GetServerId(),
             ServerName: ModelManager_1.ModelManager.LoginModel.GetServerName(),
@@ -171,10 +145,8 @@ class PayItemController extends UiControllerBase_1.UiControllerBase
             RoleName: ModelManager_1.ModelManager.FunctionModel.GetPlayerName()
         }, Log_1.Log.CheckInfo() && Log_1.Log.Info("Pay", 16, "RequestSdkCheckout SDK销单", ["param", r]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().RequestCheckoutProduct(r, (e, r, t) =>
         {
-
             t || (r ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(42)).SetTextArgs(e); t.SetCloseFunction(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.SdkRenewAccessTokenFailed)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Pay", 16, "RequestSdkCheckout SDK销单", ["msg", e]))
         }, e))
@@ -184,23 +156,19 @@ exports.PayItemController = PayItemController, (_a = PayItemController).CurrentB
 PayItemController.CurrentBlockBetaState = !0;
 PayItemController.gSe = () =>
 {
-
     _a.RequestSdkCheckout(0)
 };
 PayItemController.QOi = e =>
 {
-
     ModelManager_1.ModelManager.PayItemModel.ResetSpecialBonus(e.BVn)
 };
 PayItemController.uFa = void 0;
 PayItemController.nye = () =>
 {
-
     ModelManager_1.ModelManager.FunctionModel.IsOpen(10010) && _a.SendPayItemInfoRequestAsync()
 };
 PayItemController.RQe = (e, r) =>
 {
-
     10010 === e && r && _a.SendPayItemInfoRequestAsync()
 };
 //# sourceMappingURL=PayItemController.js.map

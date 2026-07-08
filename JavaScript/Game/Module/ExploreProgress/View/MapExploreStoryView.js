@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapExploreStoryView = void 0;
@@ -13,10 +12,8 @@ MapAreaOnlyShowItem_1 = require("./MapAreaOnlyShowItem");
 MapExploreStoryItem_1 = require("./MapExploreStoryItem");
 class MapExploreStoryView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DNl = void 0;
         this.zJa = void 0;
@@ -26,18 +23,15 @@ class MapExploreStoryView extends UiViewBase_1.UiViewBase
         this.U8l = [];
         this.hNl = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DNl = this.OpenParam;
         this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.zJa.SetCloseCallBack(this.hNl);
@@ -52,7 +46,6 @@ class MapExploreStoryView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         var i = this.DNl.AreaData;
         t = i.GetStoryViewTitle();
         t = (this.GetText(5)?.SetText(t); i.GetProgress());
@@ -61,13 +54,11 @@ class MapExploreStoryView extends UiViewBase_1.UiViewBase
     }
     OnAfterPlayStartSequence()
     {
-
         if (0 <= this.xnl)
             for (let i = this.xnl; i < this.U8l.length; i++) this.U8l[i].IsNewOpen && this.xqe.GetScrollItemByIndex(i)?.PlayNewOpenAnim()
     }
     OnBeforeDestroy()
     {
-
         this.DNl?.AreaData.SaveLocalAreaStoryProgress();
         this.DNl?.AreaData.SaveLocalIconPercentAreaStory();
         this.zJa = void 0;

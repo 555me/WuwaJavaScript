@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DockyardItemListItem = void 0;
@@ -21,42 +20,34 @@ GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout");
 DockyardPanelUtil_1 = require("../DockyardPanelUtil");
 class ListItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsActive = !1;
         this.PYl = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     OnStart()
     {
-
         this.PYl = this.GetSprite(0)
     }
     Refresh(t, i, s)
     {
-
         this.IsActive = 1 === t;
         this.PYl.SetAlpha(t)
     }
     SetSpriteByQuality(t)
     {
-
         this.IsActive && this.PYl.SetColor(UE.Color.FromHex(t))
     }
 }
 class ListLayout extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Layout = void 0;
         this.GridWidth = 0;
@@ -64,18 +55,15 @@ class ListLayout extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILayoutBase], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0); this.sGe; this.GetItem(1).GetOwner());
         this.GridWidth = this.GetItem(1).GetWidth()
     }
     async RefreshAsync(t, i)
     {
-
         this.Layout.GetRootUiItem().SetWidth(t[0].length * this.GridWidth);
         this.Layout.GetRootUiItem().SetHeight(t.length * this.GridWidth);
         var t = t.flat();
@@ -86,10 +74,8 @@ class ListLayout extends UiPanelBase_1.UiPanelBase
 const MOVE_DISTANCE = 50;
 class DockyardItemListItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ItemData = void 0;
         this.ParentModel = void 0;
@@ -103,90 +89,75 @@ class DockyardItemListItem extends GridProxyAbstract_1.GridProxyAbstract
         this.NeedInteract = !0;
         this.QD_ = () =>
         {
-
             this.ParentModel?.DragClick(this.ItemData)
         };
         this.Ngo = () =>
         {
-
             var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0);
             t && (this.U1e = 0; this.BKs.DeepCopy(t.pointerPosition); this.WD_ = !0)
         };
         this.Lke = () => !this.ParentModel || this.ParentModel.InSelectedBlockId !== this.ItemData.IncId;
         this.Pgt = t =>
         {
-
             this.n5t.DeepCopy(t.pointerPosition);
             t = MathUtils_1.MathUtils.GetAngleByVector2D(this.n5t.SubtractionEqual(this.BKs));
             return !(Math.abs(t) < 45 || 135 < Math.abs(t) || (this.WD_ = !1))
         };
         this.Vv1 = () =>
         {
-
             this.ItemData && this.Mk_(this.ItemData.ItemId)
         };
         this.Agt = t =>
         {
-
             return this.WD_ && (this.n5t.DeepCopy(t.pointerPosition); t = this.n5t.X - this.BKs.X; this.U1e += t; this.BKs.DeepCopy(this.n5t), Math.abs(this.U1e) > MOVE_DISTANCE) && (this.ParentModel?.DragBegin(this.ItemData); this.WD_ = !1), !0
         }
     }
     OnRegisterComponent()
     {
-
         this.ParentModel = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UIItem]]
     }
     uYl()
     {
-
         this.$Ve = this.GetExtendToggle(0);
         this.NeedInteract ? (this.$Ve.OnPointDownCallBack.Bind(this.Ngo); this.$Ve.CanExecuteChange.Bind(this.Lke); this.$Ve.OnStateChange.Add(this.QD_); this.$Ve.OnPointerBeginDragCallBack.Bind(this.Pgt); this.$Ve.OnPointerDragCallBack.Bind(this.Agt)) : (this.$Ve.SetSelfInteractive(!1); this.$Ve.SetCanClickWhenDisable(!1))
     }
     async wYl(t, i)
     {
-
         var s = new ListLayout;
         await s.CreateThenShowByActorAsync(i.GetOwner());
         this.ListLayoutMap.set(t, s)
     }
     Mk_(t)
     {
-
         t = ModelManager_1.ModelManager.FishingQuestModel.IsUnDeliverableByItemId(t);
         this.GetItem(8).SetUIActive(t)
     }
     EUt(t)
     {
-
         t = t ? 1 : 0;
         this.GetExtendToggle(0).SetToggleStateForce(t)
     }
     async OnBeforeStartAsync()
     {
-
         this.uYl(), await Promise.all([this.wYl(3; this.GetItem(4));
 this.wYl(4; this.GetItem(5));
 this.wYl(5; this.GetItem(6))])
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingBackpackDeliverableRefresh; this.Vv1)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingBackpackDeliverableRefresh; this.Vv1)
     }
     UYl()
     {
-
         for (const t of this.ListLayoutMap.values()) t.GetRootItem().SetUIActive(!1)
     }
     async Aqe(t)
     {
-
         var i = this.GetTexture(7);
         t = (i.SetWidth(this.ut_.Width); i.SetHeight(this.ut_.Height); i.SetUIActive(!1), ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(t));
         await this.SetTextureAsync(t.Pic, i);
@@ -194,7 +165,6 @@ this.wYl(5; this.GetItem(6))])
     }
     DYl(t, i)
     {
-
         var s = t[0].length;
         s = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Dockyard", 10, "列表格子显示长度", ["tag", s]), Math.max(s, 3));
         s = this.ListLayoutMap.get(s);
@@ -203,7 +173,6 @@ this.wYl(5; this.GetItem(6))])
     }
     BYl(t, i)
     {
-
         var i = 1 === ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(i).Type;
         s = this.GetTexture(1);
         t = DockyardPanelUtil_1.DockyardPanelUtil.GetTexturePathByCup(t);
@@ -212,12 +181,10 @@ this.wYl(5; this.GetItem(6))])
     }
     iFi(t)
     {
-
         this.GetText(2).SetText(t.toString())
     }
     Refresh(t, i, s)
     {
-
         this.UYl();
         this.ItemData = t;
         this.RefreshRedDot();
@@ -230,19 +197,16 @@ this.wYl(5; this.GetItem(6))])
     }
     RefreshRedDot()
     {
-
         var t = ModelManager_1.ModelManager.DockyardModel.CheckListItemReadFlag(this.ItemData.ItemId);
         this.GetItem(3).SetUIActive(!t)
     }
     RefreshToggleState()
     {
-
         var t;
         this.ParentModel ? (t = this.ParentModel.InSelectedBlockId === this.ItemData.IncId; this.EUt(t)) : this.EUt(!1)
     }
     GetKey(t, i)
     {
-
         return this.ItemData
     }
 }

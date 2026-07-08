@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionNpcUiInteractOptionHelper = void 0;
@@ -13,13 +12,10 @@ FbNpcUiInteractOnHandInItem_1 = require("./FbNpcUiInteractOnHandInItem");
 FbNpcUiInteractOnShop_1 = require("./FbNpcUiInteractOnShop");
 class UnionNpcUiInteractOptionHelper
 {
-
     static GetUnionNpcUiInteractOptionObject(n)
     {
-
         switch (n)
         {
-
             case fb_component_1.UnionNpcUiInteractOption.NpcUiInteractOnAntiqueShop:
                 return new fb_component_1.NpcUiInteractOnAntiqueShop;
             case fb_component_1.UnionNpcUiInteractOption.NpcUiInteractOnChengXiaoShanShop:
@@ -36,10 +32,8 @@ class UnionNpcUiInteractOptionHelper
     }
     static ReadUnionNpcUiInteractOption(n, e)
     {
-
         if (void 0 !== e) switch (n)
         {
-
             case fb_component_1.UnionNpcUiInteractOption.NpcUiInteractOnAntiqueShop:
                 return FbNpcUiInteractOnAntiqueShop_1.FbNpcUiInteractOnAntiqueShop.Create(e);
             case fb_component_1.UnionNpcUiInteractOption.NpcUiInteractOnChengXiaoShanShop:

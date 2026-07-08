@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AutoAttachItem = void 0;
 const UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 class AutoAttachItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.CurrentShowItemIndex = 0;
         this.DKe = 0;
@@ -26,43 +23,35 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     SetData(t)
     {
-
         this.AllData = t
     }
     SetIfNeedShowFakeItem(t)
     {
-
         this.AKe = t
     }
     SetSourceView(t)
     {
-
         this.SourceView = t;
         this.CurrentMoveDirection = this.SourceView.GetCurrentMoveDirection()
     }
     SetItemIndex(t)
     {
-
         this.DKe = t
     }
     GetItemIndex()
     {
-
         return this.DKe
     }
     InitItem()
     {
-
         this.RKe = this.SourceView.GetDataLength();
         this.DKe < this.RKe || !this.SourceView.GetIfCircle() ? this.CurrentShowItemIndex = this.DKe : this.CurrentShowItemIndex = this.DKe - this.SourceView.GetShowItemNum();
         this.PKe()
     }
     PKe()
     {
-
         if (this.xKe(); this.SourceView)
         {
-
             var i = Math.floor(this.SourceView.GetShowItemNum() / 2);
             s = this.SourceView.GetItemSize();
             h = this.SourceView.GetGap();
@@ -73,13 +62,11 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     xKe()
     {
-
         this.RootItem.SetAnchorOffsetX(0);
         this.RootItem.SetAnchorOffsetY(0)
     }
     MoveItem(t)
     {
-
         var i = this.CurrentShowItemIndex;
         t = this.wKe(t);
         this.CurrentShowItemIndex = t[1];
@@ -89,19 +76,16 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     GetCurrentMovePercentage()
     {
-
         var t = this.SourceView.GetViewSize();
         return (this.GetCurrentPosition() + t / 2) / t
     }
     wKe(t)
     {
-
         t = this.GetCurrentPosition() + t;
         return this.SourceView.GetIfCircle() ? this.BKe(t) : this.bKe(t)
     }
     BKe(t)
     {
-
         let i = t;
         s = this.CurrentShowItemIndex;
         var h = this.SourceView.GetItemSize();
@@ -109,17 +93,14 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
         r = this.SourceView.GetShowItemNum();
         if (this.qKe(i))
         {
-
             if (!this.GKe(i))
             {
-
                 for (; !this.GKe(i);) i += (h + e) * Math.ceil(r + 1), s += r + 1;
                 for (; s >= this.RKe;) s -= this.RKe
             }
         }
         else
         {
-
             for (; !this.qKe(i);) i -= (h + e) * Math.ceil(r + 1), s -= r + 1;
             for (; s < 0;) s = this.RKe + s
         }
@@ -127,7 +108,6 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     bKe(t)
     {
-
         let i = t;
         s = this.CurrentShowItemIndex;
         var h = this.SourceView.GetItemSize();
@@ -135,7 +115,6 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
         r = this.SourceView.GetShowItemNum();
         if (this.qKe(i))
         {
-
             if (!this.GKe(i))
                 for (; !this.GKe(i);) i += (h + e) * Math.ceil(r + 1);
             0 === this.CurrentMoveDirection ? s += r + 1 : s -= r + 1
@@ -147,54 +126,44 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     GetCurrentShowItemIndex()
     {
-
         return this.CurrentShowItemIndex
     }
     GetCurrentSelectedState()
     {
-
         return this.SourceView.GetCurrentSelectIndex() === this.GetCurrentShowItemIndex()
     }
     GetSelectedState()
     {
-
         return this.SelectState
     }
     Select()
     {
-
         this.SelectState || (this.SelectState = !0; this.OnSelect())
     }
     OnControllerDragStart()
     {
-
         this.DragState = !0
     }
     OnControllerDragEnd()
     {
-
         this.DragState = !1
     }
     ForceUnSelectItem()
     {
-
         this.SelectState = !1;
         this.OnUnSelect()
     }
     GetCurrentPosition()
     {
-
         return 0 === this.CurrentMoveDirection ? this.RootItem.GetAnchorOffsetX() : this.RootItem.GetAnchorOffsetY()
     }
     RefreshItem()
     {
-
         var t = this.AllData[this.CurrentShowItemIndex];
         this.UKe || void 0 !== t ? this.OnRefreshItem(t) : this.AKe && this.OnRefreshItem(void 0)
     }
     qKe(t)
     {
-
         var i = this.SourceView.GetItemSize();
         s = this.SourceView.GetGap();
         h = this.SourceView.GetShowItemNum();
@@ -202,7 +171,6 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase
     }
     GKe(t)
     {
-
         var i = this.SourceView.GetItemSize();
         s = this.SourceView.GetGap();
         h = this.SourceView.GetShowItemNum();

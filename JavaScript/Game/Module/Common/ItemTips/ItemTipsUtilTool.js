@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemTipsComponentUtilTool = void 0;
@@ -11,23 +10,19 @@ ItemDefine_1 = require("../../Item/ItemDefine");
 ItemTipsDefine_1 = require("./ItemTipsDefine");
 class ItemTipsComponentUtilTool
 {
-
     static GetItemItemType(e)
     {
-
         var t = ItemTipsComponentUtilTool.OXs.get(e);
         if (t) return t;
         t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e);
         if (void 0 !== t)
         {
-
             let e = ItemTipsComponentUtilTool.fxt.get(t);
             return e = e || 0
         }
     }
     static GetTipsDataById(e, t, i)
     {
-
         var n;
         o = this.GetItemItemType(e);
         o = ItemTipsComponentUtilTool.pxt[o];
@@ -37,19 +32,16 @@ class ItemTipsComponentUtilTool
     }
     static GetTipsDataByPram(e)
     {
-
         var t = this.GetItemItemType(e.ItemId);
         t = ItemTipsComponentUtilTool.pxt[t];
         if (t) return new t(e)
     }
     static GetTipsUiType(e)
     {
-
         return ItemTipsComponentUtilTool.UDl[e]
     }
 }(exports.ItemTipsComponentUtilTool = ItemTipsComponentUtilTool).pxt = {
-
-[0]: ItemTipsDefine_1.TipsMaterialData,
+    [0]: ItemTipsDefine_1.TipsMaterialData,
     1: ItemTipsDefine_1.TipsWeaponData,
     2: ItemTipsDefine_1.TipsVisionData,
     3: ItemTipsDefine_1.TipsCharacterData,
@@ -62,8 +54,7 @@ class ItemTipsComponentUtilTool
     10: ItemTipsDefine_1.TipsPinballItemData
 };
 ItemTipsComponentUtilTool.UDl = {
-
-[0]: "ItemTipsComponent",
+    [0]: "ItemTipsComponent",
     1: "ItemTipsComponent",
     2: "ItemTipsComponent",
     3: "ItemTipsComponent",

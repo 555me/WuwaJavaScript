@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseLevelTargetPanel = void 0;
@@ -14,10 +13,8 @@ TrapDefenseLevelTargetItem_1 = require("./TrapDefenseLevelTargetItem");
 TrapDefenseLevelWavePanel_1 = require("./TrapDefenseLevelWavePanel");
 class TrapDefenseLevelTargetPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LevelData = void 0;
         this.LayoutTarget = void 0;
@@ -28,19 +25,16 @@ class TrapDefenseLevelTargetPanel extends UiPanelBase_1.UiPanelBase
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnBeforeCreate()
     {}
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILayoutBase], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(0);
         a = this.GetItem(1)?.GetOwner();
@@ -57,7 +51,6 @@ class TrapDefenseLevelTargetPanel extends UiPanelBase_1.UiPanelBase
     {}
     UpdateData(e)
     {
-
         this.LevelData = e;
         this.LayoutTarget.RefreshByData(e.GetTargetInfoList());
         this.PanelRewardInfo.UpdateData(e);

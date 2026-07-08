@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionHideRangeConfig = exports.unionToUnionHideRangeConfig = exports.UnionHideRangeConfig = void 0;
@@ -11,10 +10,8 @@ var UnionHideRangeConfig;
 
 function unionToUnionHideRangeConfig(e, n)
 {
-
     switch (UnionHideRangeConfig[e])
     {
-
         case "NONE":
             return;
         case "HideWorldEntityAndLevelPlay":
@@ -28,10 +25,8 @@ function unionToUnionHideRangeConfig(e, n)
 
 function unionListToUnionHideRangeConfig(e, n, r)
 {
-
     switch (UnionHideRangeConfig[e])
     {
-
         case "NONE":
             return;
         case "HideWorldEntityAndLevelPlay":
@@ -43,7 +38,6 @@ function unionListToUnionHideRangeConfig(e, n, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.HideWorldEntityAndLevelPlay = 1] = "HideWorldEntityAndLevelPlay";
     e[e.HideWorldMonsterAndMonsterTreasure = 2] = "HideWorldMonsterAndMonsterTreasure"

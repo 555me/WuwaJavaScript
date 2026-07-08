@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LuPaAimUnit = void 0;
@@ -12,10 +11,8 @@ HudUnitBase_1 = require("../HudUnitBase");
 CLOSE_ANIM_TIME = 100;
 class LuPaAimUnit extends HudUnitBase_1.HudUnitBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lti = !1;
         this.d7c = !1;
@@ -24,7 +21,6 @@ class LuPaAimUnit extends HudUnitBase_1.HudUnitBase
         this.uat = void 0;
         this.dat = () =>
         {
-
             this._at = void 0;
             this.uat.SetResult();
             this.uat = void 0
@@ -32,25 +28,21 @@ class LuPaAimUnit extends HudUnitBase_1.HudUnitBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.InitTweenAnim(3);
         this.InitTweenAnim(4);
         this.InitTweenAnim(5)
     }
     OnBeforeShow()
     {
-
         this.StopTweenAnim(4);
         this.PlayTweenAnim(3)
     }
     async OnBeforeHideAsync()
     {
-
         this.StopTweenAnim(5);
         this.StopTweenAnim(3);
         this.PlayTweenAnim(4);
@@ -59,33 +51,27 @@ class LuPaAimUnit extends HudUnitBase_1.HudUnitBase
     }
     OnBeforeDestroy()
     {
-
         this._at && (TimerSystem_1.TimerSystem.Remove(this._at); this._at = void 0; this.uat.SetResult(); this.uat = void 0)
     }
     SetTargetVisible(t)
     {
-
         this.Lti = t;
         this.SetVisible(t)
     }
     GetTargetVisible()
     {
-
         return this.Lti
     }
     SetActive(t)
     {
-
         t && !this.Lti || super.SetActive(t)
     }
     SetProgress(t)
     {
-
         this.GetSprite(0)?.SetFillAmount(t)
     }
     SetLockState(t)
     {
-
         this.Dxt === t && this.d7c || (this.Dxt = t; this.GetItem(1).SetUIActive(!t); this.GetItem(2).SetUIActive(t); this.d7c || (this.d7c = !0); this.IsShowOrShowing && this.PlayTweenAnim(5))
     }
 }

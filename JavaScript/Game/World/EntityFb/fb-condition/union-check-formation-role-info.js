@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCheckFormationRoleInfo = exports.unionToUnionCheckFormationRoleInfo = exports.UnionCheckFormationRoleInfo = void 0;
@@ -14,10 +13,8 @@ var UnionCheckFormationRoleInfo;
 
 function unionToUnionCheckFormationRoleInfo(e, o)
 {
-
     switch (UnionCheckFormationRoleInfo[e])
     {
-
         case "NONE":
             return;
         case "FeatureCollectionLevel":
@@ -37,10 +34,8 @@ function unionToUnionCheckFormationRoleInfo(e, o)
 
 function unionListToUnionCheckFormationRoleInfo(e, o, n)
 {
-
     switch (UnionCheckFormationRoleInfo[e])
     {
-
         case "NONE":
             return;
         case "FeatureCollectionLevel":
@@ -58,7 +53,6 @@ function unionListToUnionCheckFormationRoleInfo(e, o, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.FeatureCollectionLevel = 1] = "FeatureCollectionLevel";
     e[e.HasEquippedVision = 2] = "HasEquippedVision";

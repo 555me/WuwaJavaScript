@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionItemFoundationHelper = void 0;
@@ -12,13 +11,10 @@ FbPulseDeviceFoundation_1 = require("./FbPulseDeviceFoundation");
 FbRangeAdsorptionFoundation_1 = require("./FbRangeAdsorptionFoundation");
 class UnionItemFoundationHelper
 {
-
     static GetUnionItemFoundationObject(n)
     {
-
         switch (n)
         {
-
             case fb_component_1.UnionItemFoundation.BuildingBlockFoundation:
                 return new fb_component_1.BuildingBlockFoundation;
             case fb_component_1.UnionItemFoundation.CategoryMatchingFoundation:
@@ -33,10 +29,8 @@ class UnionItemFoundationHelper
     }
     static ReadUnionItemFoundation(n, o)
     {
-
         if (void 0 !== o) switch (n)
         {
-
             case fb_component_1.UnionItemFoundation.BuildingBlockFoundation:
                 return FbBuildingBlockFoundation_1.FbBuildingBlockFoundation.Create(o);
             case fb_component_1.UnionItemFoundation.CategoryMatchingFoundation:

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerRoleItem = void 0;
@@ -12,28 +11,23 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class ShipTowerRoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0;
         this.ClickCallBack = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.GetButton(0).SetSelfInteractive(!1)
     }
     Refresh(e)
     {
-
         var r, t, i;
         this.fGt = e;
         this.va_(!1);
@@ -42,13 +36,11 @@ this.fGt]); i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInC
     }
     va_(e)
     {
-
         this.GetTexture(2).SetUIActive(e);
         this.GetSprite(1).SetUIActive(!e)
     }
     gBC(e)
     {
-
         e = UE.Rotator.MakeFromEuler(new UE.Vector(0, 180 * e, 0));
         this.GetItem(3).SetUIRelativeRotation(e)
     }

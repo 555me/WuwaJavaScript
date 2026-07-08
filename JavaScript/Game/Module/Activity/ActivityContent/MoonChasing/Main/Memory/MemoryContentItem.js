@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MemoryContentItemB = exports.MemoryContentItemA = void 0;
@@ -9,15 +8,12 @@ const UE = require("ue");
 GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 class MemoryContentItemA extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite]]
     }
     Refresh(t, e, s)
     {
-
         var r = this.GetSprite(2);
         this.SetSpriteByPath(t.IconPath, r, !1);
         this.GetText(1).ShowTextNew(t.Title);
@@ -27,15 +23,12 @@ class MemoryContentItemA extends GridProxyAbstract_1.GridProxyAbstract
 exports.MemoryContentItemA = MemoryContentItemA;
 class MemoryContentItemB extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIText], [5, UE.UITexture]]
     }
     Refresh(t, e, s)
     {
-
         var r = this.GetTexture(2);
         i = !t.IsDelegate && t.HasData;
         r.SetUIActive(i), i && this.SetTextureByPath(t.IconPath, r);

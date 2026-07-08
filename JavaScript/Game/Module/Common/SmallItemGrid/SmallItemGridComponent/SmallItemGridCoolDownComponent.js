@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SmallItemGridCoolDownComponent = void 0;
@@ -12,15 +11,12 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 SmallItemGridComponent_1 = require("./SmallItemGridComponent");
 class SmallItemGridCoolDownComponent extends SmallItemGridComponent_1.SmallItemGridComponent
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText]]
     }
     OnRefresh(e)
     {
-
         var t;
         i = e.CoolDown;
         e = e.TotalCdTime;
@@ -28,12 +24,10 @@ class SmallItemGridCoolDownComponent extends SmallItemGridComponent_1.SmallItemG
     }
     GetResourceId()
     {
-
         return "UiItem_ItemBCD"
     }
     GetLayoutLevel()
     {
-
         return 1
     }
 }

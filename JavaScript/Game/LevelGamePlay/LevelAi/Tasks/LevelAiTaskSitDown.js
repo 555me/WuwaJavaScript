@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiTaskSitDown = void 0;
@@ -19,10 +18,8 @@ MOVE_TO_NEARBY_CHAIR_SPEED = 100;
 MOVE_TO_CHAIR_SPEED = 70;
 class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CanRecordPlanProgress = !1;
         this.Cost = 0;
@@ -31,21 +28,17 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
     }
     MakePlanExpansions(e, i)
     {
-
         this.PrintDescription("Sit Down Task Make Plan Expansions", ["LevelIndex", e.CurrentLevelIndex], ["StepIndex", e.CurrentStepIndex]);
         this.gU || this.Init();
         this.CreatePlanSteps(e, i.MakeCopy())
     }
     Init()
     {
-
         if (!this.gU)
         {
-
             var e = this.Params;
             if (e) switch (e.Option.Type)
             {
-
                 case IAction_1.ENpcLeisureInteract.SitDown:
                     this.I0m(e.Option);
                     break;
@@ -59,25 +52,20 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
     }
     T0m(e)
     {
-
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(334)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(338)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
     }
     b0m(e)
     {
-
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(334)?.ExitLoopSwing()
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(338)?.ExitLoopSwing()
     }
     I0m(e)
     {
-
         var i = e.PosEntityId;
         if (this.jTe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i); this.jTe)
         {
-
-            var t = this.jTe.Entity.GetComponent(212);
+            var t = this.jTe.Entity.GetComponent(214);
             if (t)
             {
-
                 var t = t.GetSubEntityInteractLogicController();
                 s = this.CreatureDataComponent.Entity.GetComponent(1);
                 o = this.CreatureDataComponent.GetPbDataId();
@@ -95,7 +83,6 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
                 s = Vector_1.Vector.Create();
                 l = (r.Multiply(200, s), h.Addition(s, _),
                 {
-
                     EntityId: o,
                     Pos: _,
                     MontageId: e.MontageId.MontageId,
@@ -107,17 +94,13 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
                 A = (s.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Move Back To Nearby Chair Location: " + h.ToString()); s.Target = Vector_1.Vector.Create(), s.Target.DeepCopy(h); s.MoveState = 1; s.MoveSpeed = MOVE_TO_CHAIR_SPEED, r.NextNodes.push(s), new LevelAiTaskSetItemCollision_1.LevelAiTaskSetItemCollision);
                 if (A.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " Reset Actor Collision"); A.ItemEntity = this.jTe; A.IsIgnore = !1, s.NextNodes.push(A); this.NextNodes.length)
                 {
-
                     for (const v of this.NextNodes) A.NextNodes.push(v);
                     this.NextNodes.length = 0
                 }
                 this.NextNodes.push(a);
                 this.gU = !0
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, `[LevelAiTaskSitDown] Item Entity ${
-
-i
-} has no PawnInteractNewComponent`)
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, `[LevelAiTaskSitDown] Item Entity ${i} has no PawnInteractNewComponent`)
         }
         else Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 50, "[LevelAiTaskSitDown] Cannot Find Corresponding Item Entity for: " + i)
     }

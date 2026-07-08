@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryEquipItemInfoItem = void 0;
@@ -12,15 +11,12 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class HonamiStoryEquipItemInfoItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIText]]
     }
     Refresh(e, i, t)
     {
-
         var r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBuffTemp(e.BuffId);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "HonamiStory_EquipEffect", new LguiUtil_1.TableTextArgNew(r.Name));
         this.GetText(0).SetChangeColor(!0; this.GetText(0).changeColor);

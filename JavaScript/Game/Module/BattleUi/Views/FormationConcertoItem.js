@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FormationConcertoItem = void 0;
@@ -9,22 +8,18 @@ const UE = require("ue");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class FormationConcertoItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.pat = "";
         this.CreateThenShowByActor(e)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture]]
     }
     RefreshConcertoInfoView(e, s, t)
     {
-
         var o = this.GetTexture(1);
         o.SetColor(t);
         this.GetSprite(0).SetColor(t);
@@ -32,7 +27,6 @@ class FormationConcertoItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshConcertoProgress(e)
     {
-
         this.GetSprite(0).SetFillAmount(e)
     }
 }

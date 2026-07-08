@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengeBuffData = void 0;
@@ -9,10 +8,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 class FlagChallengeBuffData
 {
-
     constructor(e)
     {
-
         this.Id = void 0;
         this.Config = void 0;
         this.Ayu = 0;
@@ -25,17 +22,14 @@ class FlagChallengeBuffData
     }
     set IsSelected(e)
     {
-
         this.SaC = e
     }
     get IsSelected()
     {
-
         return this.SaC
     }
     GetBuffStatus()
     {
-
         var e = this.Config.ActivityId;
         t = this.Config.Level;
         s = ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevel(e);
@@ -43,47 +37,38 @@ class FlagChallengeBuffData
     }
     IsNotActive()
     {
-
         return 0 === this.GetBuffStatus()
     }
     IsActive()
     {
-
         return 1 === this.GetBuffStatus()
     }
     IsTempActive()
     {
-
         return 2 === this.GetBuffStatus()
     }
     IsActiveOrTempActive()
     {
-
         return this.IsActive() || this.IsTempActive()
     }
     SetStartLevel(e)
     {
-
         this.Ayu = e
     }
     GetStartLevel()
     {
-
         return this.Ayu
     }
     GetEndLevel()
     {
-
         return this.Pyu
     }
     SetIndex(e)
     {
-
         this.Xy = e
     }
     GetIndex()
     {
-
         return this.Xy
     }
 }

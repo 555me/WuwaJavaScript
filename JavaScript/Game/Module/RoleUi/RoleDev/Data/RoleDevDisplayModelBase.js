@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDisplayModelBase = void 0;
 class RoleDisplayModelBase
 {
-
     constructor()
     {
-
         this.FFe = 0;
         this.FGi = "";
         this.bVi = -1;
@@ -23,52 +20,42 @@ class RoleDisplayModelBase
     }
     get Id()
     {
-
         return this.FFe
     }
     get Name()
     {
-
         return this.FGi
     }
     get SkinId()
     {
-
         return this.bVi
     }
     get ElementId()
     {
-
         return this.Zpd
     }
     get Level()
     {
-
         return this.jGi
     }
     get IsInTeam()
     {
-
         return this.evd
     }
     get IsTrial()
     {
-
         return this.tvd
     }
     get IsNew()
     {
-
         return this.ivd
     }
     get TypeTag()
     {
-
         return this.rvd
     }
     InitBase(t)
     {
-
         this.FFe = t.Id;
         this.FGi = t.Name;
         this.bVi = t.SkinId;

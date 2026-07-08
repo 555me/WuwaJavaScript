@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleTechTreeNodeListItem = void 0;
@@ -11,10 +10,8 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 MotorcycleTechTreeNodeItem_1 = require("./MotorcycleTechTreeNodeItem");
 class MotorcycleTechTreeNodeListItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Nig = [];
         this.Mmf = void 0;
@@ -23,23 +20,19 @@ class MotorcycleTechTreeNodeListItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.GetItem(0).SetUIActive(!1);
         this.Mmf = new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem, await this.Mmf.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode"; this.GetRootItem())
     }
     Refresh(e, t, r)
     {
-
         this.Emf(e)
     }
     async Emf(e)
     {
-
         this.GetItem(1).SetUIActive(0 < e.TopIds.length);
         this.GetItem(2).SetUIActive(0 < e.BottomIds.length);
         var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(e.MiddleId);
@@ -50,7 +43,6 @@ class MotorcycleTechTreeNodeListItem extends GridProxyAbstract_1.GridProxyAbstra
         if (o.length > t)
             for (let e = t; e < o.length; e++)
             {
-
                 var s = new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem;
                 this.Nig.push(s), r.push(s.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode"; this.GetItem(3)))
             }
@@ -60,14 +52,12 @@ class MotorcycleTechTreeNodeListItem extends GridProxyAbstract_1.GridProxyAbstra
         if (i.length > t)
             for (let e = t; e < i.length; e++)
             {
-
                 var c = new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem;
                 this.Vig.push(c), r.push(c.CreateThenShowByResourceIdAsync("UiItem_MotorcycleTechTreeNode"; this.GetItem(4)))
             }
         await Promise.all(r);
         for (let e = 0; e < o.length; e++)
         {
-
             var h = this.Nig[e];
             a = o[e];
             a = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(a);
@@ -75,7 +65,6 @@ class MotorcycleTechTreeNodeListItem extends GridProxyAbstract_1.GridProxyAbstra
         }
         for (let e = 0; e < i.length; e++)
         {
-
             var d = this.Vig[e];
             l = i[e];
             l = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(l);

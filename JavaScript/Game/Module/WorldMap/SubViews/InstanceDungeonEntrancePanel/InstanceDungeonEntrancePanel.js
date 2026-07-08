@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InstanceDungeonEntrancePanel = void 0;
@@ -27,10 +26,8 @@ POWER_COST_KEY = "power";
 COUNT_LIMMIT_KEY = "countLimit";
 class InstanceDungeonEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tli = 0;
         this.rli = [];
@@ -39,83 +36,69 @@ class InstanceDungeonEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMap
         this.A2o = void 0;
         this.OnInstanceRefresh = (e, t, i, r) =>
         {
-
             var n = new TipsListView_1.InstanceDungeonCostTip;
             return n.SetRootActor(t.GetOwner(), !0),
             {
-
                 Key: e,
                 Value: n
             }
         };
         this.mji = () =>
         {
-
             HelpController_1.HelpController.OpenHelpById(HELP_ID)
         };
         this.sGe = () =>
         {
-
             return new InstanceTipGrid_1.InstanceTipGrid
         }
     }
     get P2o()
     {
-
         return this.tli ? ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(this.tli) : void 0
     }
     GetResourceId()
     {
-
         return "UiView_InstanceEntranceTip_Prefab"
     }
     OnStart()
     {
-
         this.GetVerticalLayout(5)?.RootUIComp.SetUIActive(!0);
         this.U2o = new GenericLayoutAdd_1.GenericLayoutAdd(this.GetVerticalLayout(5); this.OnInstanceRefresh);
         this.A2o = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7); this.sGe), super.OnStart()
     }
     OnBeforeDestroy()
     {
-
         this.U2o.ClearChildren(), super.OnBeforeDestroy()
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         super.SetupWorldMapSecondaryUiLayout();
         this.GetItem(32).SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e)
     {
-
         this.u2o = e;
         var t = (this.LayoutContext.MarkItem = e).MarkConfig.RelativeId;
         e = e.MarkConfigId;
         this.tli = 0 !== t ? t : ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetEntranceIdByMarkId(e);
         this.tli ? (this.SHe(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.InstEntranceDetailRequest(this.tli).finally(() =>
         {
-
             this.x2o();
             this.w2o()
         }), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), (t = this.P2o.UnLockCondition) && !ModelManager_1.ModelManager.FunctionModel.IsOpen(t) && (t = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(t); t = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(t.OpenConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.HintText))) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "副本入口弹窗打开错误，副本入口表中找不到对应的地图标记Id！", ["MarkId", e])
     }
     GetMaxUnlockInstanceList()
     {
-
         let e = new Array;
         t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.rli[0], ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
         for (const n of this.rli)
         {
-
             var i;
             !ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(n) || (i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(n, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)) < t || (i > t && (e = []; t = i), e.push(n))
         }
         if (0 === e.length)
             for (const a of this.rli)
             {
-
                 var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(a, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
                 r > t || (r < t && (e = []; t = r), e.push(a))
             }
@@ -123,13 +106,11 @@ class InstanceDungeonEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMap
     }
     SHe()
     {
-
         var e = this.P2o;
         e && (this.GetText(4).ShowTextNew(e.Description), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIcon(this.LayoutContext); this.GetText(1).ShowTextNew(e.Name), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext); this.GetItem(9).SetUIActive(!this.u2o.IsFogUnlock); this.GetText(10).ShowTextNew("Instance_Dungeon_Rcommand_Text"); e = this.UpdateQuickGoto(); this.LayoutContext?.SetConfirmBtnActive(!e))
     }
     x2o()
     {
-
         this.rli.length = 0;
         var e;
         t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetSortedByTitleEntranceInstanceIdList(this.tli);
@@ -140,41 +121,26 @@ class InstanceDungeonEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMap
         _ = (r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), o, n, a), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(42), s); this.GetText(42).SetUIActive(r)); this.GetItem(19).SetUIActive(r || void 0 !== i), []);
         for (const l of this.rli) _.push(
         {
-
             InstanceId: l,
             IsDouble: r
         });
         this.A2o.RefreshByData(_);
         var o = t.RewardId;
         n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardConfig(o)?.SharedId;
-        n && (this.U2o.AddItemToLayout([COUNT_LIMMIT_KEY]), (a = this.U2o.GetLayoutItemByKey(COUNT_LIMMIT_KEY)).SetIconVisible(!1); a.SetStarVisible(!1); s = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_CanReceivedCount_Text") ?? "", ""); a.SetLeftText(s); i = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareConfig(n); t = ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(n); s = (o = i.MaxCount) - t; a.SetRightText(StringUtils_1.StringUtils.Format("{
-
-                    0
-                }
-                /{
-
-                1
-            }
-            ","
-            "+s,"
-            "+o));
-            a.SetHelpButtonVisible(!1))
+        n && (this.U2o.AddItemToLayout([COUNT_LIMMIT_KEY]), (a = this.U2o.GetLayoutItemByKey(COUNT_LIMMIT_KEY)).SetIconVisible(!1); a.SetStarVisible(!1); s = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_CanReceivedCount_Text") ?? "", ""); a.SetLeftText(s); i = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareConfig(n); t = ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(n); s = (o = i.MaxCount) - t; a.SetRightText(StringUtils_1.StringUtils.Format("{0}/{1}", "" + s, "" + o)); a.SetHelpButtonVisible(!1))
     }
     w2o()
     {
-
         var e, t;
         i = ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeNormalConsume(this.rli[0]);
         i && i[0] && (this.U2o.AddItemToLayout([POWER_COST_KEY]), (e = this.U2o.GetLayoutItemByKey(POWER_COST_KEY)).SetStarVisible(!1); t = i[0][0].ItemId; e.SetIconByItemId(t); e.SetLeftText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CostStamina") ?? ""); e.SetHelpButtonVisible(!0); e.SetRightText(i[0][1].toString()); e.SetClickHelpFunc(this.mji))
     }
     OnCloseWorldMapSecondaryUi()
     {
-
         this?.U2o?.ClearChildren()
     }
     GetGuideFocusUiItem()
     {
-
         return this.GetButton(11).GetOwner().GetComponentByClass(UE.UIItem.StaticClass())
     }
 }

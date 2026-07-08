@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionPortalConfigHelper = void 0;
@@ -10,13 +9,10 @@ FbDynamicPortal_1 = require("./FbDynamicPortal");
 FbStaticPortal_1 = require("./FbStaticPortal");
 class UnionPortalConfigHelper
 {
-
     static GetUnionPortalConfigObject(t)
     {
-
         switch (t)
         {
-
             case fb_component_1.UnionPortalConfig.DynamicPortal:
                 return new fb_component_1.DynamicPortal;
             case fb_component_1.UnionPortalConfig.StaticPortal:
@@ -27,10 +23,8 @@ class UnionPortalConfigHelper
     }
     static ReadUnionPortalConfig(t, e)
     {
-
         if (void 0 !== e) switch (t)
         {
-
             case fb_component_1.UnionPortalConfig.DynamicPortal:
                 return FbDynamicPortal_1.FbDynamicPortal.Create(e);
             case fb_component_1.UnionPortalConfig.StaticPortal:

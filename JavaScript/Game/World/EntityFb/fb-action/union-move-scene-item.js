@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionMoveSceneItem = exports.unionToUnionMoveSceneItem = exports.UnionMoveSceneItem = void 0;
@@ -12,10 +11,8 @@ var UnionMoveSceneItem;
 
 function unionToUnionMoveSceneItem(e, o)
 {
-
     switch (UnionMoveSceneItem[e])
     {
-
         case "NONE":
             return;
         case "CycleMoveToPoints":
@@ -31,10 +28,8 @@ function unionToUnionMoveSceneItem(e, o)
 
 function unionListToUnionMoveSceneItem(e, o, t)
 {
-
     switch (UnionMoveSceneItem[e])
     {
-
         case "NONE":
             return;
         case "CycleMoveToPoints":
@@ -48,7 +43,6 @@ function unionListToUnionMoveSceneItem(e, o, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CycleMoveToPoints = 1] = "CycleMoveToPoints";
     e[e.MoveToPoint = 2] = "MoveToPoint";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiCameraHandleData = void 0;
@@ -14,22 +13,21 @@ Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
-CameraController_1 = require("../../../Camera/CameraController");
 CameraUtility_1 = require("../../../Camera/CameraUtility");
 GlobalData_1 = require("../../../GlobalData");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 RenderModuleController_1 = require("../../../Render/Manager/RenderModuleController");
 UiLayer_1 = require("../../../Ui/UiLayer");
 UiCameraAnimationManager_1 = require("../UiCameraAnimationManager");
 class UiCameraHandleData
 {
-
     constructor()
     {
-
         this.DPo = void 0;
         this.RPo = void 0;
+        this.hAv = void 0;
         this.UPo = void 0;
         this.XAo = void 0;
         this.APo = void 0;
@@ -50,18 +48,10 @@ class UiCameraHandleData
     }
     ToString()
     {
-
-        return `UniqueId:${
-
-this.DPo
-},HandleName:${
-
-this.PPo
-},ViewName:` + this.RPo
+        return `UniqueId:${this.DPo},HandleName:${this.PPo},ViewName:` + this.RPo
     }
     static NewByHandleName(t, i)
     {
-
         var e = UiCameraAnimationManager_1.UiCameraAnimationManager.GenerateHandleDataUniqueId();
         r = new UiCameraHandleData;
         return r.UniqueId = e;
@@ -69,7 +59,6 @@ this.PPo
     }
     static NewByView(t, i, e)
     {
-
         var r;
         a = UiCameraAnimationManager_1.UiCameraAnimationManager.GetCameraMappingData(t);
         if (a) return (r = new UiCameraHandleData).UniqueId = i || UiCameraAnimationManager_1.UiCameraAnimationManager.GenerateHandleDataUniqueId();
@@ -80,9 +69,9 @@ this.PPo
     }
     Reset()
     {
-
         this.DPo = void 0;
         this.RPo = void 0;
+        this.hAv = void 0;
         this.UPo = void 0;
         this.PPo = void 0;
         this.xPo = void 0;
@@ -96,84 +85,76 @@ this.PPo
     }
     Refresh()
     {
-
         var t;
         this.XAo = ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraAnimationConfig(this.HandleName);
         this.XAo && (t = this.XAo.TargetType; this.IsEmptyState = this.XAo.IsEmptyState; this.FPo = UiCameraAnimationManager_1.UiCameraAnimationManager.GetTargetActor(t; this.XAo); this.VPo = UiCameraAnimationManager_1.UiCameraAnimationManager.GetTargetActorSkeletalMesh(t; this.XAo); this.ReplaceCameraTag = this.XAo.ReplaceCameraTag; this.bPo = this.vDc(this.ReplaceCameraTag); this.qPo = this.bPo?.GetCineCameraComponent())
     }
     set UniqueId(t)
     {
-
         this.DPo = t
     }
     get UniqueId()
     {
-
         return this.DPo
     }
     set HandleName(t)
     {
-
         this.PPo = t
     }
     get HandleName()
     {
-
         return this.PPo
     }
     set ViewName(t)
     {
-
         this.RPo = t
     }
     get ViewName()
     {
-
         return this.RPo
+    }
+    set OwnerViewName(t)
+    {
+        this.hAv = t
+    }
+    get OwnerViewName()
+    {
+        return this.hAv ?? this.RPo
     }
     set UiCameraMappingConfig(t)
     {
-
         this.UPo = t
     }
     get UiCameraMappingConfig()
     {
-
         return this.UPo
     }
     get ExternalTransform()
     {
-
         return this.APo
     }
     GetHandleName()
     {
-
         return this.PPo
     }
     IsEqual(t)
     {
-
         return this.HandleName === t.HandleName && this.ReplaceCameraTag === t.ReplaceCameraTag && this.ViewName === t.ViewName && this.UniqueId === t.UniqueId
     }
     GetUiCameraAnimationConfig()
     {
-
         return this.XAo
     }
     GetTargetActor()
     {
-
         return this.FPo
     }
     GetTargetSkeletalMesh()
     {
-
         return this.VPo
     }
     GetTargetSkeletalMeshTransform()
     {
-
         var t = this.GetTargetSkeletalMesh();
         if (t) return this.GPo.SetLocation(t.D_K2_GetComponentLocation());
         this.GPo.SetRotation(t.K2_GetComponentQuaternion());
@@ -182,7 +163,6 @@ this.PPo
     }
     GetTargetSkeletalMeshSocketTransform()
     {
-
         var t = this.GetUiCameraAnimationConfig();
         t = FNameUtil_1.FNameUtil.GetDynamicFName(t.SocketName);
         i = this.GetTargetSkeletalMesh();
@@ -190,23 +170,19 @@ this.PPo
     }
     GetTargetArmLength()
     {
-
         var t, i;
-        return ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() ? 0 : this.bPo?.IsValid() ? (t = this.GetTargetActor())?.IsValid() && this.XAo.bTargetActorAsCenter ? (t = Vector_1.Vector.Create(t.D_K2_GetActorLocation()); i = Vector_1.Vector.Create(this.bPo.D_K2_GetActorLocation()), Vector_1.Vector.Dist2D(t, i)) : 0 : this.GetUiCameraAnimationConfig().ArmLength
+        return ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() ? 0 : this.bPo?.IsValid() ? (t = this.GetTargetActor())?.IsValid() && this.XAo.bTargetActorAsCenter ? (t = Vector_1.Vector.Create(t.D_K2_GetActorLocation()); i = Vector_1.Vector.Create(this.bPo.D_K2_GetActorLocation()), Vector_1.Vector.Dist2D(t, i)) : 0 : this.GetUiCameraAnimationConfig().ArmLength
     }
     GetTargetArmOffsetLocation()
     {
-
         var t;
-        return ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() || this.qPo?.IsValid() ? Vector_1.Vector.ZeroVectorDouble : (t = this.GetUiCameraAnimationConfig(), new UE.VectorDouble(t.ArmOffsetLocation))
+        return ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() || this.qPo?.IsValid() ? Vector_1.Vector.ZeroVectorDouble : (t = this.GetUiCameraAnimationConfig(), new UE.VectorDouble(t.ArmOffsetLocation))
     }
     GetTargetArmOffsetRotation()
     {
-
-        if (ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings()) return Rotator_1.Rotator.ZeroRotator;
+        if (ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings()) return Rotator_1.Rotator.ZeroRotator;
         if (this.bPo && this.XAo.bTargetActorAsCenter)
         {
-
             var t = this.GetTargetActor();
             if (t) return t = this.HPo(t.D_K2_GetActorLocation(); this.bPo.D_K2_GetActorLocation(); this.bPo.K2_GetActorRotation()), UE.KismetMathLibrary.D_FindLookAtRotation(this.bPo.D_K2_GetActorLocation(), t)
         }
@@ -214,18 +190,15 @@ this.PPo
     }
     GetTargetArmCollisionTest()
     {
-
-        return !ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() && !this.bPo?.IsValid() && this.GetUiCameraAnimationConfig().ArmCollisionTest
+        return !ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() && !this.bPo?.IsValid() && this.GetUiCameraAnimationConfig().ArmCollisionTest
     }
     GetTargetFieldOfView()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         return t ? t.FieldOfView : this.qPo?.IsValid() ? this.XAo.IsDynamicFov ? this.yDc(this.qPo.FieldOfView; this.qPo.AspectRatio) : this.qPo.FieldOfView : this.GetUiCameraAnimationConfig().CameraFieldOfView
     }
     yDc(t, i)
     {
-
         var e = UiLayer_1.UiLayer.GetViewportSize();
         t = MathCommon_1.MathCommon.DegreeToRadian(t);
         e = e.X / e.Y;
@@ -234,33 +207,27 @@ this.PPo
     }
     GetTargetFocalDistance()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         return t ? t.FocusSettings.ManualFocusDistance : this.qPo?.IsValid() ? this.qPo.FocusSettings.ManualFocusDistance : this.GetUiCameraAnimationConfig().FocalDistance
     }
     GetTargetAperture()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         return t ? t.CurrentAperture : this.qPo?.IsValid() ? this.qPo.CurrentAperture : this.GetUiCameraAnimationConfig().Aperture
     }
     GetTargetFocalRegion()
     {
-
-        return ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() ? 0 : this.qPo?.IsValid() ? this.qPo.CurrentFocalRegion : this.GetUiCameraAnimationConfig().FocalRegion
+        return ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() ? 0 : this.qPo?.IsValid() ? this.qPo.CurrentFocalRegion : this.GetUiCameraAnimationConfig().FocalRegion
     }
     GetDefaultLocation()
     {
-
         if (this.ExternalTransform) return this.ExternalTransform.GetLocation();
         var t = this.GetUiCameraAnimationConfig();
         if (t)
         {
-
             var i = t.TargetType;
             if (3 !== i && 4 !== i && 5 !== i)
             {
-
                 const e = UE.KismetMathLibrary.Conv_VectorToVectorDouble(t.Location);
                 return e
             }
@@ -273,7 +240,6 @@ this.PPo
     }
     HPo(t, i, e)
     {
-
         this.NPo.DeepCopy(t);
         this.OPo.DeepCopy(i);
         t = Vector_1.Vector.Dist2D(this.NPo; this.OPo);
@@ -286,8 +252,7 @@ this.PPo
     }
     GetTargetLocation()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         if (t) return t.CameraLocation;
         if (this.ExternalTransform) return this.ExternalTransform.GetLocation();
         var t = this.XAo.LocationType;
@@ -296,7 +261,6 @@ this.PPo
         var e = this.GetDefaultLocation();
         switch (t)
         {
-
             case 0:
                 return e;
             case 1:
@@ -310,19 +274,16 @@ this.PPo
     }
     GetDefaultRotation()
     {
-
         var t = this.ExternalTransform;
         if (t) return t.GetRotation().Rotator();
         t = this.GetUiCameraAnimationConfig();
         if (t)
         {
-
             if (this.bPo?.IsValid()) return this.bPo.K2_GetActorRotation();
             if (!t.IsTrack) return t.Rotation;
-            var i = CameraController_1.CameraController.CameraLocation;
+            var i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation;
             if (t.IsTrackWorldLocation)
             {
-
                 var e = t.TrackLocation;
                 const a = UE.KismetMathLibrary.FindLookAtRotation(i.ToUeVectorOld(), e);
                 return t.bOverrideTrackPitch && (a.Pitch = t.TrackPitchOverride), a
@@ -331,7 +292,6 @@ this.PPo
             if (!e) return t.Rotation;
             if (this.xPo)
             {
-
                 var r = t.TrackLocation;
                 e = e.D_K2_GetActorLocation();
                 this.xPo.X = e.X + r.X;
@@ -344,8 +304,7 @@ this.PPo
     }
     GetTargetRotation()
     {
-
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         if (t) return t.CameraRotation;
         t = this.ExternalTransform;
         if (t) return t.GetRotation().Rotator();
@@ -354,14 +313,13 @@ this.PPo
         var i = this.GetDefaultRotation();
         switch (this.XAo.RotationType)
         {
-
             case 0:
                 return i;
             case 2:
                 var e = this.GetTargetActor();
                 return e ? (e = e.D_GetTransform(); r = Rotator_1.Rotator.Create(0, i.Yaw, 0), UE.KismetMathLibrary.D_TransformRotation(e, r.ToUeRotator())) : i;
             case 1:
-                var e = CameraController_1.CameraController.FightCamera.GetComponent(5).CameraRotationInGravity.Yaw;
+                var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.GetComponent(5).CameraRotationInGravity.Yaw;
                 r = Rotator_1.Rotator.Create(0, e, 0);
                 return CameraUtility_1.CameraUtility.GetRotatorInNormal(r, r), r.ToUeRotator();
             case 3:
@@ -371,15 +329,12 @@ this.PPo
     }
     GetTargetPostProcessBlendWeight()
     {
-
         return (this.qPo?.IsValid() ? this.qPo : this.GetUiCameraAnimationConfig()).PostProcessBlendWeight
     }
     vDc(t)
     {
-
         if (!StringUtils_1.StringUtils.IsEmpty(t))
         {
-
             var t = FNameUtil_1.FNameUtil.GetDynamicFName(this.ReplaceCameraTag);
             i = (0, puerts_1.$ref)(this.BPo);
             t = (UE.GameplayStatics.GetAllActorsOfClassWithTag(GlobalData_1.GlobalData.World, UE.CineCameraActor.StaticClass(), t, i), (0, puerts_1.$unref)(i));
@@ -388,17 +343,14 @@ this.PPo
     }
     GetReplaceCameraActor()
     {
-
         return this.bPo
     }
     GetReplaceCameraComponent()
     {
-
         return this.qPo
     }
     CanApplyAnimationHandle()
     {
-
         var t = this.GetUiCameraAnimationConfig();
         if (!t) return !1;
         var i = t.TargetType;
@@ -406,11 +358,9 @@ this.PPo
         t = 2 === t.LocationType;
         if (2 === i || 1 === i)
         {
-
             if (!this.VPo) return !1;
             if (t)
             {
-
                 if (FNameUtil_1.FNameUtil.IsEmpty(e)) return !1;
                 if (!this.VPo.DoesSocketExist(e)) return !1
             }

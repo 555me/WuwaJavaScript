@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionResetPlayerFocusType = exports.unionToUnionResetPlayerFocusType = exports.UnionResetPlayerFocusType = void 0;
@@ -11,10 +10,8 @@ var UnionResetPlayerFocusType;
 
 function unionToUnionResetPlayerFocusType(e, o)
 {
-
     switch (UnionResetPlayerFocusType[e])
     {
-
         case "NONE":
             return;
         case "ResetPlayerFocusToDefaultDirection":
@@ -28,10 +25,8 @@ function unionToUnionResetPlayerFocusType(e, o)
 
 function unionListToUnionResetPlayerFocusType(e, o, t)
 {
-
     switch (UnionResetPlayerFocusType[e])
     {
-
         case "NONE":
             return;
         case "ResetPlayerFocusToDefaultDirection":
@@ -43,7 +38,6 @@ function unionListToUnionResetPlayerFocusType(e, o, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ResetPlayerFocusToDefaultDirection = 1] = "ResetPlayerFocusToDefaultDirection";
     e[e.ResetPlayerFocusToFixedDirection = 2] = "ResetPlayerFocusToFixedDirection"

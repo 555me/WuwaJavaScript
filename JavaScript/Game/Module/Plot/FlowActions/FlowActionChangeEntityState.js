@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionChangeEntityState = void 0;
@@ -14,16 +13,13 @@ WaitEntityTask_1 = require("../../../World/Define/WaitEntityTask");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionChangeEntityState extends FlowActionBase_1.FlowActionBase
 {
-
     OnExecute()
     {
-
         var e = this.ActionInfo.Params;
         let a = void 0;
         o = [];
         switch (e.Type)
         {
-
             case IAction_1.EChangeEntityState.Directly:
                 a = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.State);
                 o = [e.EntityId];
@@ -37,7 +33,6 @@ class FlowActionChangeEntityState extends FlowActionBase_1.FlowActionBase
         }
         void 0 !== a ? WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionChangeEntityState.OnExecute", o; e =>
         {
-
             for (const t of o) ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.IsInit && LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(t, a, "ShowInPlotSequence");
             this.FinishExecute(!0)
         }) : this.FinishExecute(!0)

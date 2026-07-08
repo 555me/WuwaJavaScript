@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaChallengeDetailDeckItem = void 0;
@@ -13,10 +12,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 CardElementItem_1 = require("../../Common/CardItem/Item/CardElementItem");
 class PhantomArenaChallengeDetailDeckItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DeckInfo = void 0;
         this.SequencePlayer = void 0;
@@ -24,24 +21,20 @@ class PhantomArenaChallengeDetailDeckItem extends GridProxyAbstract_1.GridProxyA
         this.OnButtonClick = void 0;
         this.v81 = () =>
         {
-
             this.OnButtonClick?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [3, UE.UIText], [2, UE.UITexture], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIText], [8, UE.UISprite], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText], [13, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.v81]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         for (let t = 9; t <= 10; t++)
         {
-
             var i = new CardElementItem_1.CardElementItem;
             this.ElementList.push(i), e.push(i.CreateByActorAsync(this.GetItem(t).GetOwner()))
         }
@@ -49,19 +42,16 @@ this.v81]]
     }
     OnStart()
     {
-
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(t)
     {
-
         this.DeckInfo = t;
         var e = this.GetText(5);
         i = this.GetText(7);
         r = this.GetTexture(2);
         if (t)
         {
-
             this.GetItem(6).SetUIActive(!1);
             this.GetItem(1).SetUIActive(!0);
             this.GetText(3).SetText("1");
@@ -91,7 +81,6 @@ this.v81]]
     }
     PlaySelectAnim()
     {
-
         this.SequencePlayer?.PlayLevelSequenceByName("In")
     }
 }

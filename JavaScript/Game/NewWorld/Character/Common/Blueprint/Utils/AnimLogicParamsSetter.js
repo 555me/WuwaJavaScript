@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AnimLogicParamsSetter = void 0;
@@ -14,10 +13,8 @@ CharacterUnifiedStateTypes_1 = require("../../Component/Abilities/CharacterUnifi
 CharacterClimbComponent_1 = require("../../Component/Move/CharacterClimbComponent");
 class AnimLogicParamsSetter
 {
-
     constructor()
     {
-
         this.AcceptedNewBeHit = !1;
         this.BeHitAnim = 0;
         this.EnterFk = !1;

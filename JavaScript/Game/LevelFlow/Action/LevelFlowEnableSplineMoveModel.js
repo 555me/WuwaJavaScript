@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowEnableSplineMoveModel = void 0;
@@ -14,29 +13,24 @@ LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 CHECK_BASE_CHARACTER_INTERVAL = 500;
 class LevelFlowEnableSplineMoveModel extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jwu = void 0;
         this.nx = void 0;
         this.dea = void 0;
         this.gea = () =>
         {
-
             Global_1.Global.BaseCharacter?.IsValid() && (TimerSystem_1.GameplayTimerSystem.Remove(this.dea); this.Execute())
         }
     }
     Init(e, t)
     {
-
         return this.jwu = e;
         this.nx = t, this
     }
     OnExecute()
     {
-
         var e;
         t = this.jwu.Config;
         i = this.nx;
@@ -44,11 +38,9 @@ class LevelFlowEnableSplineMoveModel extends LevelFlowActionBase_1.LevelFlowActi
         let o = void 0;
         switch (t.Target.Type)
         {
-
             case "Triggered":
                 if (i instanceof LevelGeneralContextDefine_1.TriggerContext)
                 {
-
                     if ((o = EntitySystem_1.EntitySystem.Get(i.OtherEntityId))?.Valid) break;
                     Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel: 未找到合法的触发者实体", ["Type", t.Target.Type], ["ContextType", i.Type])
                 }
@@ -61,7 +53,7 @@ class LevelFlowEnableSplineMoveModel extends LevelFlowActionBase_1.LevelFlowActi
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel不接受此对象类型", ["Type", t.Target.Type]), void this.FinishExecute(!1)
         }
-        var l = o?.GetComponent(119);
+        var l = o?.GetComponent(121);
         l?.Valid ? ("Open" === t.Type ? l.StartSplineMove(t.SplineEntityId, t.Pattern) : l.EndSplineMove(t.SplineEntityId); this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
 }

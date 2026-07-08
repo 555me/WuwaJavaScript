@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FunctionItemViewTool = exports.MenuTool = void 0;
@@ -9,20 +8,16 @@ const LanguageSystem_1 = require("../../../Core/Common/LanguageSystem");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 class MenuTool
 {
-
     static GetLanguageDefineData()
     {
-
         return LanguageSystem_1.LanguageSystem.GetAllLanguageDefines()
     }
 }
 exports.MenuTool = MenuTool;
 class FunctionItemViewTool
 {
-
     static GetSliderPosition(t, e; a = 0)
     {
-
         var s = t[0];
         t = t[1];
         s = MathUtils_1.MathUtils.GetRangePct(s, t, e);
@@ -30,7 +25,6 @@ class FunctionItemViewTool
     }
     static GetSliderDisplayValue(t, e)
     {
-
         var a = t.SliderRange;
         s = a[0];
         a = a[1];
@@ -42,7 +36,6 @@ class FunctionItemViewTool
     }
     static GetActualSliderStep(t, e)
     {
-
         var a = t.SliderRange;
         s = a[0];
         a = a[1];

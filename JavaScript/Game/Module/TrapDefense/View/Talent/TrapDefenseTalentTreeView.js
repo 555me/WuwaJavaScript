@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseTalentTreeView = void 0;
@@ -27,10 +26,8 @@ TrapDefenseTalentUnlockItem_1 = require("./TrapDefenseTalentUnlockItem");
 GRID_START_POS = -162;
 class TrapDefenseTalentTreeView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0;
         this.m8t = void 0;
@@ -43,19 +40,16 @@ class TrapDefenseTalentTreeView extends UiTickViewBase_1.UiTickViewBase
         this.Qjd = !1;
         this.h$c = () =>
         {
-
             var e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.SelectedNode;
             e && ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestTrapDefenseTechUnlock(e.Id)
         };
         this.l$c = (e, t) =>
         {
-
             this.Clo();
             this._$c(), t && (this.Qjd = !0)
         };
         this.AOe = () =>
         {
-
             this.c$c();
             this.Clo();
             this._$c(!1);
@@ -64,22 +58,18 @@ class TrapDefenseTalentTreeView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIScrollViewWithScrollbarComponent], [9, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.RefreshLineTypeMap();
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem;
         this.Qyi.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.Qyi.SetHelpCallBack(() =>
         {
-
             var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdTalentTree();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         });
@@ -98,61 +88,51 @@ class TrapDefenseTalentTreeView extends UiTickViewBase_1.UiTickViewBase
     }
     Tick(e)
     {
-
         var t;
         this.Qjd && (t = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.SelectedNode) && this.Kjd(t) && (this.Qjd = !1; this.u$c(t))
     }
     OnStart()
     {
-
         ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.AddDelegateOnNodeSelect(this.l$c);
         var e = this.Xjd();
         ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.SelectNode(e, !0)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrapDefenseTalentTreeUpdate; this.AOe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrapDefenseTalentTreeUpdate; this.AOe)
     }
     OnBeforeDestroy()
     {
-
         ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.RemoveDelegateOnNodeSelect(this.l$c), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.OnViewClose()
     }
     async c$c()
     {
-
         var e = ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.RowDataList;
         await this.a$c.RefreshByDataAsync(e)
     }
     Clo()
     {
-
         var e, t, i;
         r = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.SelectedNode;
         r ? (e = ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.CanNodeUnlock(r); t = ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.CanNodeAfford(r); this.GetItem(4).SetUIActive(!e && !r.IsUnlock); this.GetItem(5).SetUIActive(r.IsUnlock); i = r.GetCostData(); this.m8t.SetEnableClick(t); this.m8t.SetActive(!r.IsUnlock && e), 0 < i.length && this.GetText(2).SetText(i[0].Cost.toString()), (r = this.GetText(2)).SetChangeColor(!t, r.changeColor)) : (this.m8t.SetActive(!1); this.GetItem(4).SetUIActive(!1); this.GetItem(5).SetUIActive(!1))
     }
     _$c(e = !0)
     {
-
         this.Hea.StopSequenceByKey("Switch"), e && this.Hea.PlayLevelSequenceByName("Switch");
         this.s$c.Refresh()
     }
     ITt()
     {
-
         var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTalentTreeCurrencyItemId();
         t = ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.RemainPoints;
         this.Fhd.RefreshTemp(e, t.toString())
     }
     async u$c(e; t = !1)
     {
-
         await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MIN_TIME);
         var i = (0, puerts_1.$ref)(new UE.Vector2D(this.a$c.ContentItem.RelativeLocation));
         e = this.a$c.GetItemByKey(Math.max(e.Row - 1, 1));
@@ -160,7 +140,6 @@ class TrapDefenseTalentTreeView extends UiTickViewBase_1.UiTickViewBase
     }
     Xjd()
     {
-
         var e = this.OpenParam;
         let t = void 0;
         return e && e.TalentFuncType && (t = ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.GetDefaultSelectNodeByFuncType(e.TalentFuncType));
@@ -168,7 +147,6 @@ class TrapDefenseTalentTreeView extends UiTickViewBase_1.UiTickViewBase
     }
     Kjd(e)
     {
-
         var e = Math.max(e.Row - 1, 1);
         t = this.a$c.GetItemByKey(e);
         return !(!t || !t.IsValid()) && (e <= 1 || t.RelativeLocation.Y < GRID_START_POS)

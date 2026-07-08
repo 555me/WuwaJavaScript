@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionModifySceneItemAttributeTag = exports.unionToUnionModifySceneItemAttributeTag = exports.UnionModifySceneItemAttributeTag = void 0;
@@ -11,10 +10,8 @@ var UnionModifySceneItemAttributeTag;
 
 function unionToUnionModifySceneItemAttributeTag(e, t)
 {
-
     switch (UnionModifySceneItemAttributeTag[e])
     {
-
         case "NONE":
             return;
         case "ModifySelfSceneItemAttributeTag":
@@ -28,10 +25,8 @@ function unionToUnionModifySceneItemAttributeTag(e, t)
 
 function unionListToUnionModifySceneItemAttributeTag(e, t, i)
 {
-
     switch (UnionModifySceneItemAttributeTag[e])
     {
-
         case "NONE":
             return;
         case "ModifySelfSceneItemAttributeTag":
@@ -43,7 +38,6 @@ function unionListToUnionModifySceneItemAttributeTag(e, t, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ModifySelfSceneItemAttributeTag = 1] = "ModifySelfSceneItemAttributeTag";
     e[e.ModifyTargetSceneItemAttributeTag = 2] = "ModifyTargetSceneItemAttributeTag"

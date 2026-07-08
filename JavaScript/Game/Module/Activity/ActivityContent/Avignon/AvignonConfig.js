@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AvignonConfig = void 0;
@@ -12,25 +11,20 @@ AvignonTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/AvignonT
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class AvignonConfig extends ConfigBase_1.ConfigBase
 {
-
     GetStageConfigAll()
     {
-
         return AvignonStageAll_1.configAvignonStageAll.GetConfigList() ?? []
     }
     GetStageConfigById(e)
     {
-
         return AvignonStageById_1.configAvignonStageById.GetConfig(e)
     }
     GetAvignonTaskConfigByStageId(e)
     {
-
         return AvignonTaskByStageId_1.configAvignonTaskByStageId.GetConfigList(e)
     }
     GetAvignonTaskConfigByTaskId(e)
     {
-
         return AvignonTaskByTaskId_1.configAvignonTaskByTaskId.GetConfig(e)
     }
 }

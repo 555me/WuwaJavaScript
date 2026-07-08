@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CombatMessageModel = void 0;
@@ -29,10 +28,8 @@ RECORD_UDP_MESSAGE_INTERNAL = .2;
 MESSAGE_ID_MASK = 60n;
 class CombatMessageBuffer
 {
-
     constructor(e)
     {
-
         this.CreatureDataId = e;
         this.TimelineOffsetBase = 0;
         this.DesiredBuffer = 0;
@@ -43,26 +40,22 @@ class CombatMessageBuffer
     }
     get TimelineOffset()
     {
-
         return this.TimelineOffsetBase + this.Buffer
     }
     get RemainBufferTime()
     {
-
         return this.LastNotifyExecuteTime - Time_1.Time.NowSeconds
     }
     AddToQueue(e, t, i, s)
     {
-
         var r, o, a;
-        t ? (r = t?.GetComponent(58)) ? e ? (o = i.J8n) ? (a = t?.GetComponent(0); this.RecordMessageTime(o; a.GetPbDataId()); a = o + this.TimelineOffset, r.AddToQueue(e, i, s, a)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, messageTime非法", ["CreatureDataId";
+        t ? (r = t?.GetComponent(59)) ? e ? (o = i.J8n) ? (a = t?.GetComponent(0); this.RecordMessageTime(o; a.GetPbDataId()); a = o + this.TimelineOffset, r.AddToQueue(e, i, s, a)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, messageTime非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e], ["messageTime", o]), CombatMessageController_1.CombatMessageController.Process(e, t, s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, id非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e]) : CombatMessageController_1.CombatMessageController.Process(e, t, s, i) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "[CombatMessageModel.Push]失败, entity非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e])
     }
     RecordMessageTime(e, t; i = !1)
     {
-
         var s = Time_1.Time.NowSeconds;
         r = ((!i || s - this.lwl > RECORD_UDP_MESSAGE_INTERNAL) && (this.yIt.Push([e, s]); this.yIt.Size >= TIME_BUFFER_SIZE && this.yIt.Pop(); this.lwl = s); this.IIt(), e + this.TimelineOffset);
         r > this.LastNotifyExecuteTime && (this.LastNotifyExecuteTime = r);
@@ -70,10 +63,8 @@ this.CreatureDataId], ["id", e])
     }
     IIt()
     {
-
         if (0 !== this.yIt.Size)
         {
-
             let e = this.yIt.Size - 1;
             var r = this.yIt.Get(e);
             let t = r[1] - r[0];
@@ -82,7 +73,6 @@ this.CreatureDataId], ["id", e])
             let s = 0;
             for (; 0 < e; e--)
             {
-
                 s++;
                 var [a, h] = this.yIt.Get(e);
                 if (s > TIME_BUFFER_CHECK_TIME_MAX && o - a > TIME_BUFFER_CHECK_COUNT_MIN) break;
@@ -97,19 +87,15 @@ this.CreatureDataId], ["id", e])
     }
     TIt(e = 0)
     {
-
         this.DesiredBuffer < this.Buffer ? this.Buffer = Math.max(this.DesiredBuffer; this.Buffer - e) : this.RemainBufferTime > e ? this.Buffer = Math.min(this.DesiredBuffer; this.Buffer + e) : this.Buffer = this.DesiredBuffer
     }
     OnTick(e)
     {
-
         this.TIt(e * TIME_OFFSET_LERP_RATE)
     }
     ReportMoveDataReceiveInfo(e, t, i)
     {
-
         t = {
-
             udp_mode: ModelManager_1.ModelManager.CombatMessageModel.MoveSyncUdpMode,
             creature_id: this.CreatureDataId,
             pb_data_id: t,
@@ -127,10 +113,8 @@ this.CreatureDataId], ["id", e])
 const COUNT_CONTEXT_REMOVE_DELAY = 500;
 class CombatMessageModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MoveSyncUdpMode = !0;
         this.MoveSyncUdpSendInterval = .03;
@@ -161,103 +145,83 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-
         return !(this.AnyEntityInFight = !1)
     }
     OnChangeMode()
     {
-
         return !(this.AnyEntityInFight = !1)
     }
     AddMoveSync(e)
     {
-
         return !this.MoveSyncSet.has(e) && (this.MoveSyncSet.add(e), !0)
     }
     DeleteMoveSync(e)
     {
-
         return !!this.MoveSyncSet.delete(e)
     }
     SetCombatMessageSwitch(e)
     {
-
         this.Gul = e
     }
     GenMessageId()
     {
-
         var e = ++this.LIt | BigInt(this.zoh) << MESSAGE_ID_MASK;
         return this.Gul && Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 35, "[GenMessageId]Debug", ["messageId", e]), e
     }
     SetLastPrefix(e)
     {
-
         this.zoh = e
     }
     SetLastMessageId(e)
     {
-
         this.LIt = e
     }
     GetMessageBuffer(t)
     {
-
         if (0 !== t)
         {
-
             let e = this.CombatMessageBufferMap.get(t);
             return e || (e = new CombatMessageBuffer(t); this.CombatMessageBufferMap.set(t, e)), e
         }
     }
     GetMessageBufferByEntityId(e)
     {
-
         return this.CombatMessageBufferMapByEntity.get(e)
     }
     SetEntityMap(e, t)
     {
-
         t = this.CombatMessageBufferMap.get(t);
         this.CombatMessageBufferMapByEntity.set(e, t)
     }
     TryClearSkillCount(e)
     {
-
         0 === (this.go_.get(e) ?? 0) && (this.go_.delete(e); this.po_.delete(e); this.Mep.delete(e); this.fo_.delete(e); this.Eep.delete(e))
     }
     AddSkillRefCount(e)
     {
-
         var t;
         e && 0 < e && (t = this.go_.get(e) ?? 0; this.go_.set(e, t + 1); 0 === t) && (this.po_.set(e, 0); this.Mep.set(e, new Map); this.fo_.set(e, 0); this.Eep.set(e, new Map))
     }
     RemoveSkillRefCount(e)
     {
-
         var t;
         e && 0 < e && void 0 !== (t = this.go_.get(e)) && (this.go_.set(e, --t), t <= 0) && this.SkillDirtySet.add(e)
     }
     OnBulletAdded(e, t, i)
     {
-
         this.AddSkillRefCount(e), t && 0 < t && this.vo_.set(t, 0)
     }
     OnBulletRemoved(e, t)
     {
-
         this.RemoveSkillRefCount(e), t && 0 < t && TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.vo_.delete(t)
         }, COUNT_CONTEXT_REMOVE_DELAY)
     }
     AddSkillHitCount(e)
     {
-
         if (e && !(e <= 0))
         {
-
             var t = this.po_.get(e);
             if (void 0 !== t) return this.po_.set(e, t + 1), t + 1;
             CombatLog_1.CombatLog.Warn("Message", void 0, "技能命中计数器不存在", ["skillContextId", e])
@@ -265,10 +229,8 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     }
     AddSkillHitCountByVictim(e, t)
     {
-
         if (e && !(e <= 0))
         {
-
             var i;
             s = this.Mep.get(e);
             if (void 0 !== s) return i = s.get(t) ?? 0, s.set(t, i + 1), i + 1;
@@ -277,10 +239,8 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     }
     AddSkillDamageCount(e)
     {
-
         if (e && !(e <= 0))
         {
-
             var t = this.fo_.get(e);
             if (void 0 !== t) return this.fo_.set(e, t + 1), t + 1;
             CombatLog_1.CombatLog.Warn("Message", void 0, "技能伤害计数器不存在", ["skillContextId", e])
@@ -288,10 +248,8 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     }
     AddSkillDamageCountByVictim(e, t)
     {
-
         if (e && !(e <= 0))
         {
-
             var i;
             s = this.Eep.get(e);
             if (void 0 !== s) return i = s.get(t) ?? 0, s.set(t, i + 1), i + 1;
@@ -300,10 +258,8 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     }
     AddBulletDamageCount(e)
     {
-
         if (e && !(e <= 0))
         {
-
             var t = this.vo_.get(e);
             if (void 0 !== t) return this.vo_.set(e, t + 1), t + 1;
             CombatLog_1.CombatLog.Warn("Message", void 0, "子弹命中计数器不存在", ["bulletContextId", e])

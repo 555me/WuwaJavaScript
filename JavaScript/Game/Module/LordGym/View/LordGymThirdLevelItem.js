@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymThirdLevelItem = void 0;
@@ -11,16 +10,13 @@ LordGymDefine_1 = require("../LordGymDefine");
 LordGymDifficultyItem_1 = require("./LordGymDifficultyItem");
 class LordGymThirdLevelItem extends LordGymDifficultyItem_1.LordGymDifficultyItem
 {
-
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos[1] = [1, UE.UISprite]
     }
     SetLevelText(e)
     {
-
         e = e.Difficulty.toString();
         this.SetSpriteByPath(StringUtils_1.StringUtils.Format(LordGymDefine_1.ROME_ICON_PATH, e, e); this.GetSprite(1), !0)
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRoguePanelRole = void 0;
@@ -17,10 +16,8 @@ MALE_R_SPINE_ATLAS = "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_H
 MALE_R_SPINE_SKELETON = "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroR/Avatar_HeroR.Avatar_HeroR-data";
 class MapRoguePanelRole extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.GameInfo = e;
         this.ListSliderControl = void 0;
@@ -29,30 +26,25 @@ class MapRoguePanelRole extends UiPanelBase_1.UiPanelBase
         this.DirectionRight = !0;
         this.Vld = () =>
         {
-
             return new RogueGetListItem_1.RogueGetListItem
         };
         this.r0i = () => !this.GameInfo.IsGetItemDataEmpty()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [3, UE.SpineSkeletonAnimationComponent], [4, UE.UIItem], [5, UE.SpineSkeletonAnimationComponent], [6, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await this.OKs();
         this.WE1()
     }
     OnTick(e)
     {
-
         this.IsShow && this.ListSliderControl?.Tick(e)
     }
     async OKs()
     {
-
         var e = this.GetSpine(3);
         t = this.GetSpine(5);
         1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && await Promise.all([this.SetSpineAssetByPath(MALE_L_SPINE_ATLAS, MALE_L_SPINE_SKELETON, e);
@@ -65,22 +57,18 @@ this.SetSpineAssetByPath(MALE_R_SPINE_ATLAS, MALE_R_SPINE_SKELETON, t)]);
     }
     SetRoleDirection(e)
     {
-
         this.DirectionRight = e;
         this.GetItem(4).SetUIActive(!e);
         this.GetItem(6).SetUIActive(e)
     }
     SetRoleAnim(e; t = !0)
     {
-
         const i = this.GetSpine(3).SetAnimation(0, e, t);
         o = this.GetSpine(5).SetAnimation(0, e, t);
         if (!t)
         {
-
             const a = () =>
             {
-
                 this.GetSpine(3).SetAnimation(0, "Idle", !0);
                 this.GetSpine(5).SetAnimation(0, "Idle", !0), i.AnimationComplete.Remove(a), o.AnimationComplete.Remove(a)
             };
@@ -89,20 +77,16 @@ this.SetSpineAssetByPath(MALE_R_SPINE_ATLAS, MALE_R_SPINE_SKELETON, t)]);
     }
     SetRolePosItemVisible(e)
     {
-
         this.GetItem(0).SetUIActive(e)
     }
     SetListRootItem(e)
     {
-
         this.GetVerticalLayout(1).RootUIComp.SetUIItemScale(e.ToUeVectorOld())
     }
     WE1()
     {
-
         this.ListSliderControl = new ListSliderControl_1.ListSliderControl(
         {
-
             CreateProxyFunction: this.Vld,
             ParentUi: this.GetItem(2).GetParentAsUIItem(),
             CheckNext: this.r0i,

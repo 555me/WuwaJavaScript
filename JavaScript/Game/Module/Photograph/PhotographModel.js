@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhotographModel = void 0;
@@ -13,8 +12,6 @@ CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById")
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 FNameUtil_1 = require("../../../Core/Utils/FNameUtil");
 Transform_1 = require("../../../Core/Utils/Math/Transform");
-EventDefine_1 = require("../../Common/Event/EventDefine");
-EventSystem_1 = require("../../Common/Event/EventSystem");
 GlobalData_1 = require("../../GlobalData");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 UiCameraPostEffectComponent_1 = require("../UiCamera/UiCameraComponent/UiCameraPostEffectComponent");
@@ -24,10 +21,8 @@ PhotographController_1 = require("./PhotographController");
 PhotographDefine_1 = require("./PhotographDefine");
 class PhotographModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OWi = void 0;
         this.PlayMontageEntity = void 0;
@@ -46,7 +41,6 @@ class PhotographModel extends ModelBase_1.ModelBase
         this.SavePath = "";
         this.IsSaveButtonVisible = !1;
         this.IsFilterToggleOpen = !0;
-        this.SelectedFightPhotoOptionId = 0;
         this.CameraTransformProxy = Transform_1.Transform.Create();
         this.SequenceInValidSectionSet = new Set;
         this.MontageTagSet = new Map;
@@ -56,22 +50,18 @@ class PhotographModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.SavePath = CommonParamById_1.configCommonParamById.GetStringConfig("ScreenShotSavePath"), !0
     }
     OnClear()
     {
-
         return this.DestroyUiCamera(), !0
     }
     OnLeaveLevel()
     {
-
         return this.DestroyUiCamera(), !0
     }
     SpawnPhotographerStructure(t, e, r, o)
     {
-
         this.FWi.SetLocation(t);
         this.FWi.SetRotation(e);
         this.FWi.SetScale3D(r);
@@ -83,78 +73,64 @@ class PhotographModel extends ModelBase_1.ModelBase
     }
     DestroyUiCamera()
     {
-
         UiCameraManager_1.UiCameraManager.Destroy(PhotographDefine_1.PHOTOGRAPH_CAMERA_BLEND_OUT);
         this.OWi = void 0
     }
     GetPhotographerStructure()
     {
-
         return this.OWi
     }
     SetPhotographOption(t, e)
     {
-
         this.kWi.set(t, e)
     }
     ClearPhotographOption()
     {
-
         this.kWi.clear()
     }
     GetPhotographOption(t)
     {
-
         return this.kWi.get(t)
     }
     GetAllPhotographOption()
     {
-
         return this.kWi
     }
     SetEntityEnable(t, e)
     {
-
         t?.Valid && t.Entity?.Valid && t.Entity.Active !== e && (e ? this.HWi && t.Id === this.HWi.Id ? (t.Entity.Enable(this.VWi, "PhotographModel.SetEntityEnable"); this.VWi = void 0; this.HWi = void 0) : this.ResetEntityEnable() : (this.HWi && this.ResetEntityEnable(); this.MontageId = 0; this.HWi = t; this.VWi = t.Entity.Disable("[PhotographModel.SetEntityEnable] bEnable为false")))
     }
     ResetEntityEnable()
     {
-
         this.HWi && this.HWi.Entity?.Enable(this.VWi, "PhotographModel.ResetEntityEnable");
         this.VWi = void 0;
         this.HWi = void 0
     }
     SetPhotographFilter(t)
     {
-
         this.FilterId = t
     }
     ClearPhotographFilter()
     {
-
         this.ClearSelectedPhotographFilter();
         this.H2_.clear();
         this.IsFilterToggleOpen = !0
     }
     ClearSelectedPhotographFilter()
     {
-
         this.FilterId = 0, PhotographController_1.PhotographController.InitPostProcessVolBlendWeight()
     }
     GetPhotographFilter()
     {
-
         return this.FilterId
     }
     InitFilterPostProcessVolume()
     {
-
         var e = UE.NewArray(UE.Actor);
         t = (0, puerts_1.$ref)(e);
         if (UE.GameplayStatics.GetAllActorsOfClassWithTag(GlobalData_1.GlobalData.World, UE.PostProcessVolume.StaticClass(), FNameUtil_1.FNameUtil.GetDynamicFName("Filter"), t); e = (0, puerts_1.$unref)(t))
             for (let t = 0; t < e.Num(); t++)
             {
-
                 var r;
                 o = e.Get(t);
                 o.BlendWeight = 0, o.Tags.Num() < 2 || (r = o.Tags.Get(1).toString(); this.j2_.set(r, o))
@@ -162,39 +138,28 @@ class PhotographModel extends ModelBase_1.ModelBase
     }
     GetFilterPostProcessVolumeMap()
     {
-
         return this.j2_
     }
     GetFilterStrengthByFilterId(t)
     {
-
         t = this.H2_.get(t);
         return void 0 === t ? PhotographDefine_1.FILTER_DEFAULT_STRENGTH / PhotographDefine_1.FILTER_MAX_STREGNTH : t
     }
     SetFilterStrength(t, e)
     {
-
         this.H2_.set(t, e)
     }
     SetFilterToggleState(t)
     {
-
         this.IsFilterToggleOpen = t
     }
     GetFilterToggleState()
     {
-
         return this.IsFilterToggleOpen
     }
     SetPhotographTimeDilation(t)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 57, "SetPhotographTimeDilation", ["timeDilation", t]), 1 !== t && (AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "slow"), AudioSystem_1.AudioSystem.PostEvent("play_ui_battlephoto_timestop")), ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(t, 4)
-    }
-    SetFightPhotoOption(t)
-    {
-
-        this.SelectedFightPhotoOptionId = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeFightPhotoOption)
     }
 }
 exports.PhotographModel = PhotographModel;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AutoAttachBaseView = void 0;
@@ -20,10 +19,8 @@ DISTANCETOMIDDLE = .5;
 DEFALTAUDIO = "ui_common_picker_tick";
 class AutoAttachBaseView
 {
-
     constructor(t; i = !1)
     {
-
         this.SourceActor = void 0;
         this.SourceItem = void 0;
         this.SourceItemHeight = 0;
@@ -74,24 +71,19 @@ class AutoAttachBaseView
         this.RCf = void 0;
         this.v9e = () =>
         {
-
             this.Clear()
         };
         this.Tick = t =>
         {
-
             var i = UE.LGUIManagerActor.GetSequencerManager(GlobalData_1.GlobalData.World);
             t = t * (i ? i.GetGlobalPlayRate() : 1);
             if (void 0 !== this.Kj_ && (this.Xj_(this.Kj_); this.Kj_ = void 0); this.jD_ && (this.HD_(this.jD_); this.jD_ = void 0); this.cKe && (this.mKe += 1, 1 <= this.mKe) && (this.cKe = !1; this.dKe(this.CKe)); this.DragState || !this.InertiaState && !this.VelocityMoveState)
             {
-
                 if (this.jWe && (this.jWe = !1; this.CurrentRunningElasticTime = 0, !this.CurrentSelectState) && 1 === this.nKe)
                 {
-
                     var s = this.Items.length;
                     for (let t = 0; t < s; t++)
                     {
-
                         var h = this.Items[t];
                         h.GetCurrentShowItemIndex() !== this.CurrentSelectItemIndex || h.GetSelectedState() || (h.Select(); this.CurrentSelectState = !0)
                     }
@@ -104,7 +96,6 @@ class AutoAttachBaseView
         this.Kj_ = void 0;
         this.pKe = t =>
         {
-
             this.DragState = !0;
             this.InertiaState = !1;
             this.jWe = !1;
@@ -117,7 +108,6 @@ class AutoAttachBaseView
         };
         this.N8i = t =>
         {
-
             0 !== t.scrollAxisValue && this.AttachToNextItem(-t.scrollAxisValue)
         };
         this.mKe = 0;
@@ -125,7 +115,6 @@ class AutoAttachBaseView
         this.CKe = void 0;
         this.vKe = t =>
         {
-
             this.mKe = 0;
             this.cKe = !0;
             var t = (this.CKe = t).GetWorldPointInPlane();
@@ -134,19 +123,16 @@ class AutoAttachBaseView
         };
         this.SKe = i =>
         {
-
             var s = this.Items.length;
             for (let t = 0; t < s; t++) this.Items[t].OnControllerDragEnd();
             if (this.DragState = !1; this.CurrentRunningElasticTime = 0; this.eKe = 0; this.ZWe = 0; this.QWe)
             {
-
                 var i = i.GetWorldPointInPlane();
                 let t = 0;
                 this.KWe && (t = (this.MKe(i) - this.MKe(this.KWe)) * this.aKe), Math.abs(t) < this.tKe ? (i = this.FindAutoAttachItem(); this.AttachToIndex(i.GetCurrentShowItemIndex())) : this.uR1 && Math.abs(t) > this.GetItemGapSize() ? (i = 0 < t ? -1 : 1; this.AttachToNextItem(i)) : (this.VelocityMoveState = !0; this.SetMoveTypeOffset(0, t); this.XWe = 0 < t ? 1 : -1; this.CurrentVelocityRunningTime = 0)
             }
             else
             {
-
                 i = this.FindAutoAttachItem();
                 this.AttachToIndex(i.GetCurrentShowItemIndex())
             }
@@ -169,47 +155,38 @@ class AutoAttachBaseView
     }
     GetTrueBoundary()
     {
-
         return 0
     }
     SetItemSelectMode(t)
     {
-
         this.nKe = t
     }
     SetPageLimitState(t)
     {
-
         this.uR1 = t
     }
     SetMoveMultiFactor(t)
     {
-
         this.aKe = t
     }
     SetDragBeginCallback(t)
     {
-
         this.uKe = t
     }
     SetMoveItemsCallback(t)
     {
-
         this.RCf = t
     }
     SetAudioEvent(t)
     {
-
         this.hKe = t
     }
     IsVelocityMoveState()
     {
-
         return this.VelocityMoveState
     }
     CreateItems(t, i, s; h = 0)
     {
-
         this.EnableDragEvent();
         this.CreateItemFunction = s;
         this.SourceActor = t;
@@ -224,32 +201,26 @@ class AutoAttachBaseView
     }
     SetMoveBoundary(t)
     {
-
         this.MoveBoundary = t
     }
     GetCurrentMoveDirection()
     {
-
         return this.AttachDirection
     }
     IKe()
     {
-
         this.MoveBoundary = this.GetItemSize()
     }
     SetBoundDistance(t)
     {
-
         this.MoveBoundary = t
     }
     GetItemGapSize()
     {
-
         return this.GetItemSize() + this.Gap
     }
     yKe()
     {
-
         let t = 0;
         t = 0 === this.AttachDirection ? this.ControllerWidth : this.ControllerHeight;
         var i = this.GetItemGapSize();
@@ -258,56 +229,45 @@ class AutoAttachBaseView
     }
     EnableDragEvent()
     {
-
         var t;
         this.ControllerActor && (t = this.ControllerActor.GetComponentByClass(UE.UIDraggableComponent.StaticClass())) && (t.OnPointerBeginDragCallBack.Bind(t =>
         {
-
             this.pKe(t)
         }), t.OnPointerDragCallBack.Bind(t =>
         {
-
             this.vKe(t)
         }), t.OnPointerEndDragCallBack.Bind(t =>
         {
-
             this.SKe(t)
         }), t.NavigateToPrevDelegate.Bind(() =>
         {
-
             this.AttachToNextItem(-1)
         }), t.NavigateToNextDelegate.Bind(() =>
         {
-
             this.AttachToNextItem(1)
         }); this.cW1) && t.OnPointerScrollCallBack.Bind(this.N8i)
     }
     DisableDragEvent()
     {
-
         var t;
         this.ControllerActor && (t = this.ControllerActor.GetComponentByClass(UE.UIDraggableComponent.StaticClass())) && (t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.NavigateToPrevDelegate.Unbind(), t.NavigateToNextDelegate.Unbind())
     }
     GetGap()
     {
-
         return this.Gap
     }
     GetItemSize()
     {
-
         let t = 0;
         return t = 0 === this.AttachDirection ? this.SourceItemWidth : this.SourceItemHeight
     }
     GetViewSize()
     {
-
         let t = 0;
         return t = 0 === this.AttachDirection ? this.ControllerWidth : this.ControllerHeight
     }
     gKe(t)
     {
-
         var i = this.GetMoveTypeOffset(0);
         s = i / this.JWe;
         h = (this.CurrentVelocityRunningTime = this.CurrentVelocityRunningTime + t; this.CurrentVelocityRunningTime / this.JWe);
@@ -321,7 +281,6 @@ class AutoAttachBaseView
     }
     fKe(t)
     {
-
         var i = this.GetMoveTypeOffset(1);
         s = i / this.zWe;
         h = (this.CurrentRunningElasticTime = this.CurrentRunningElasticTime + t; this.CurrentRunningElasticTime / this.zWe);
@@ -333,12 +292,10 @@ class AutoAttachBaseView
     }
     GetCurveValue(t, i)
     {
-
         return t.GetFloatValue(i)
     }
     TKe()
     {
-
         this.VelocityMoveState = !1;
         this.InertiaState = !1;
         var t = this.FindAutoAttachItem();
@@ -346,39 +303,32 @@ class AutoAttachBaseView
     }
     ReloadView(t, i; s = 0)
     {
-
         this.DataLength = t;
         this.ReloadItems(t, i, s)
     }
     GetShowItemNum()
     {
-
         return this.ShowItemNum
     }
     GetDataLength()
     {
-
         return this.DataLength
     }
     RefreshItems()
     {
-
         var i = this.Items.length;
         for (let t = 0; t < i; t++) this.Items[t].RefreshItem()
     }
     FindNearestMiddleItem()
     {
-
         let s = this.Items[0];
         if (s)
         {
-
             let i = 0;
             i = Math.abs(this.Items[0].GetCurrentPosition());
             var h = this.Items.length;
             for (let t = 0; t < h; t++)
             {
-
                 var e;
                 (e = Math.abs(this.Items[t].GetCurrentPosition())) < i && (s = this.Items[t]; i = e)
             }
@@ -388,50 +338,42 @@ class AutoAttachBaseView
     }
     GetItems()
     {
-
         return this.Items
     }
     GetShowIndexItem(i)
     {
-
         let s = void 0;
         var h = this.Items.length;
         for (let t = 0; t < h; t++)
             if (this.Items[t].GetCurrentShowItemIndex() === i)
             {
-
                 s = this.Items[t];
                 break
             } return s
     }
     GetItemByShowIndex(t)
     {
-
         for (const i of this.Items)
             if (i.GetCurrentShowItemIndex() === t) return i
     }
     ForceUnSelectItems()
     {
-
         var i = this.Items.length;
         for (let t = 0; t < i; t++) this.Items[t].ForceUnSelectItem();
         this.CurrentSelectState = !1
     }
     ScrollToItem(t; i = !1)
     {
-
         var s;
         this.InertiaState && !i || (s = t.GetCurrentPosition(); this.SetMoveTypeOffset(1, -s); this.ForceUnSelectItems(); this.CurrentSelectItemIndex = t.GetCurrentShowItemIndex(), i ? this.jD_ = t : (this.CurrentRunningElasticTime = 0; this.InertiaState = !0))
     }
     Xj_(t)
     {
-
         var i = this.FindNearestMiddleItem();
         i && (t = t - i.GetCurrentShowItemIndex(); t = this.GetAutoAttachMoveMinusOffsetDirection() * this.GetItemGapSize() * t + i.GetCurrentPosition(); this.SetMoveTypeOffset(1, -t); i = this.RecalculateMoveOffset(-t); this.EKe(i, !0); this.InertiaState = !1; this.VelocityMoveState = !1)
     }
     HD_(t)
     {
-
         t = t.GetCurrentPosition();
         this.SetMoveTypeOffset(1, -t);
         t = this.RecalculateMoveOffset(-t);
@@ -441,7 +383,6 @@ class AutoAttachBaseView
     }
     AttachToNextItem(t)
     {
-
         var i;
         t = this.FindNextDirectionItem(t);
         if (!t) return (i = this.FindNearestMiddleItem()) ? void this.AttachToIndex(i.GetCurrentShowItemIndex()) : void 0;
@@ -449,15 +390,12 @@ class AutoAttachBaseView
     }
     AttachToIndex(t; i = !1)
     {
-
         if (!this.InertiaState || i)
         {
-
             var s = this.GetShowIndexItem(t);
             if (s) this.ScrollToItem(s, i);
             else
             {
-
                 this.ForceUnSelectItems();
                 this.CurrentSelectItemIndex = t;
                 s = this.FindNearestMiddleItem();
@@ -469,68 +407,57 @@ class AutoAttachBaseView
     }
     GetAutoAttachMoveMinusOffsetDirection()
     {
-
         return 0 === this.AttachDirection ? 1 : -1
     }
     GetCurrentSelectIndex()
     {
-
         return this.CurrentSelectItemIndex
     }
     GetCurrentSelectItem()
     {
-
         return this.Items[this.CurrentSelectItemIndex]
     }
     MovingState()
     {
-
         return this.DragState || this.InertiaState
     }
     dKe(t)
     {
-
         this.KWe = t.GetWorldPointInPlane()
     }
     MKe(t)
     {
-
         return 0 === this.AttachDirection ? t.X : t.Z
     }
     GetMoveTypeOffset(t)
     {
-
         return this.iKe.get(t)
     }
     SetMoveTypeOffset(t, i)
     {
-
         this.iKe.set(t, i);
         1 === t && (this.ZWe = 0)
     }
     EKe(i; s = !1)
     {
-
         let h = VERYBIGDISTANCE;
         e = void 0;
-        var r = this.Items.length;
+        var t;
+        r = this.Items.length;
         for (let t = 0; t < r; t++)
         {
-
             var o = this.Items[t];
             a = (o.MoveItem(i), (this.CurrentSelectState || 0 !== this.nKe) && !s || o.GetCurrentShowItemIndex() !== this.CurrentSelectItemIndex || o.GetSelectedState() || (o.Select(); this.CurrentSelectState = !0); o.GetCurrentMovePercentage());
             a = Math.abs(a - DISTANCETOMIDDLE);
             a < h && (h = a; e = o.GetItemIndex())
         }
-        this.lKe !== e && (this.lKe = e, s || AudioSystem_1.AudioSystem.PostEvent(this.hKe));
+        this.lKe !== e && (this.lKe = e, s || AudioSystem_1.AudioSystem.PostEvent(this.hKe)), 2 !== this.nKe || s || (t = this.FindAutoAttachItem()) && !t.GetSelectedState() && (this.ForceUnSelectItems(); this.CurrentSelectItemIndex = t.GetCurrentShowItemIndex(), t.Select(); this.CurrentSelectState = !0);
         this.RCf?.()
     }
     Clear()
     {
-
         this.Items.forEach(t =>
         {
-
             t.Destroy()
         });
         this.Items = [];

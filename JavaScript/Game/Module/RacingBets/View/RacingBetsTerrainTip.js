@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsTerrainTip = void 0;
@@ -12,21 +11,17 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 DangoManager_1 = require("../../Dango/DangoLogic/DangoManager");
 class RacingBetsTerrainTip extends UiViewBase_1.UiViewBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText]]
     }
     OnBeforeShow()
     {
-
         var e = this.OpenParam;
         i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetOrganConfig(e[0]);
         e = DangoManager_1.DangoManager.GetDangoData(e[1]);
         e = (this.SetTextureShowUntilLoaded(e.IconAttack; this.GetTexture(0), () =>
         {
-
             this.GetTexture(0)?.SetSizeFromTexture()
         }), ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i.Name));
         i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i.ActivateDesc);
@@ -35,10 +30,8 @@ class RacingBetsTerrainTip extends UiViewBase_1.UiViewBase
     }
     OnAfterPlayStartSequence()
     {
-
         TimerSystem_1.TimerSystem.Next(() =>
         {
-
             var e = this.OpenParam;
             this.CloseMe(), e[2].SetResult(void 0)
         })

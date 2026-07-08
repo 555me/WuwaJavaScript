@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonConsumeNavigationNext = void 0;
@@ -10,19 +9,15 @@ UiNavigationNewController_1 = require("../New/UiNavigationNewController");
 HotKeyComponent_1 = require("./HotKeyComponent");
 class CommonConsumeNavigationNext extends HotKeyComponent_1.HotKeyComponent
 {
-
     OnRelease(e)
     {
-
         UiNavigationNewController_1.UiNavigationNewController.HandleCommonConsumeNavigation(e.BindButtonTag)
     }
     OnRefreshSelfHotKeyState(t)
     {
-
         var o = t.GetFocusListener();
         if (o)
         {
-
             var o = o.GetNavigationGroup();
             i = this.GetBindButtonTag();
             let e = void 0;

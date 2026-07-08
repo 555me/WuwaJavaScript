@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LockReasonItem = void 0;
@@ -16,10 +15,8 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiManager_1 = require("../../../Ui/UiManager");
 class LockReasonItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.hno = "";
         this.lno = "";
@@ -27,7 +24,6 @@ class LockReasonItem extends UiPanelBase_1.UiPanelBase
         this.$mt = BigInt(0);
         this.YP = () =>
         {
-
             var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.$mt);
             e && (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.OverrideLockReasonGoto ? (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SetOverrideLockReasonGoto(!1), ControllerHolder_1.ControllerHolder.QuestTreeController.JumpToQuest(e.TreeConfigId)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNavigationQuest, e.TreeConfigId), UiManager_1.UiManager.CloseView("QuestLockPreview"))
         };
@@ -38,19 +34,16 @@ class LockReasonItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIButtonComponent]];
         this.BtnBindInfo = [[2;
 this.YP]]
     }
     OnStart()
     {
-
         this.UpdateItem()
     }
     UpdateItem()
     {
-
         this.GetText(0)?.SetText(this.hno);
         let e = "";
         var t = (e = "Area" === this.KMa ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_OccupiedArea") ?? "" : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_OccupiedRole") ?? "") + ":" + this.lno;

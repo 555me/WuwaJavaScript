@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleAttrListScrollItem = void 0;
@@ -13,17 +12,14 @@ LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 RoleDefine_1 = require("../RoleDefine");
 class RoleAttrListScrollItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, i)
     {
-
         super();
         this.SPe = void 0;
         this.Pe = void 0;
         this.pHe = () => !!this.Pe?.GetDesc();
         this.ToggleEvent = e =>
         {
-
             e = 1 === e;
             this.GetText(8).SetUIActive(e);
             this.GetItem(7).SetUIActive(e);
@@ -35,14 +31,12 @@ class RoleAttrListScrollItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.ToggleEvent]]
     }
     OnStart()
     {
-
         var e = this.GetExtendToggle(0);
         e.RootUIComp.SetUIActive(!0), e.CanExecuteChange.Unbind(), e.CanExecuteChange.Bind(this.pHe);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
@@ -50,12 +44,10 @@ this.ToggleEvent]]
     }
     OnBeforeDestroy()
     {
-
         this.SPe && (this.SPe.Clear(); this.SPe = void 0)
     }
     ShowTemp(e, i)
     {
-
         this.GetSprite(1).SetUIActive(i % 2 == 1);
         this.GetItem(9).SetUIActive(i % 2 == 0);
         i = e;
@@ -68,7 +60,6 @@ this.ToggleEvent]]
     }
     SetAttrValue(e)
     {
-
         let i = void 0;
         t = void 0;
         var s, r;

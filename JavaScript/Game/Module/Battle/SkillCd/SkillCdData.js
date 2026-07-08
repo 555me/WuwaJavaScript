@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldSkillCdData = exports.SkillCdData = void 0;
@@ -15,10 +14,8 @@ GroupSkillCdInfo_1 = require("./GroupSkillCdInfo");
 MIN_SHARE_GROUP_ID = 1e3;
 class SkillCdData
 {
-
     constructor()
     {
-
         this.SkillId2GroupIdMap = new Map;
         this.GroupSkillCdInfoMap = new Map;
         this.sQe = 0;
@@ -28,12 +25,10 @@ class SkillCdData
     }
     GenerateCdShareGroupId(t)
     {
-
         return 0 === t ? (this.sQe++; this.sQe) : t
     }
     Clear()
     {
-
         this.SkillId2GroupIdMap.clear();
         this.GroupSkillCdInfoMap.clear();
         this.sQe = 0
@@ -42,10 +37,8 @@ class SkillCdData
 exports.SkillCdData = SkillCdData;
 class WorldSkillCdData
 {
-
     constructor()
     {
-
         this.EntitySkillCdMap = new Map;
         this.AllShareSkillCdData = new SkillCdData;
         this.OffRoleSkillCdMap = new Map;
@@ -53,7 +46,6 @@ class WorldSkillCdData
     }
     Clear()
     {
-
         this.EntitySkillCdMap.clear();
         this.AllShareSkillCdData.Clear();
         this.OffRoleSkillCdMap.clear();
@@ -61,20 +53,17 @@ class WorldSkillCdData
     }
     InitSkillCd(t, i, e)
     {
-
         e = e.CooldownConfig;
         return this.InitSkillCdCommon(t, i, e.CdTime, e.CdDelay, e.MaxCount, e.ShareGroupId, e.IsShareAllCdSkill, e.CdTags)
     }
     InitSkillCdCommon(t, i, e, r, l, o, s, a)
     {
-
         let n = void 0;
         s ? n = this.AllShareSkillCdData : (h = t.Id; _ = void 0, (n = this.EntitySkillCdMap.get(h)) || ((n = t.GetComponent(0).IsRole() && (d = t.GetComponent(0).GetPbDataId(); _ = this.OffRoleSkillCdMap.get(d)) ? (this.OffRoleSkillCdMap.delete(d), _) : new SkillCdData).NeedTick = !0; this.EntitySkillCdMap.set(h, n)));
         var h, _;
         d = n.SkillId2GroupIdMap.get(i);
         if (d)
         {
-
             const f = n.GroupSkillCdInfoMap.get(d);
             C = f.SkillCdInfoMap.get(i);
             return C.SkillCd = e, f.EntityIds.add(t.Id), f
@@ -84,7 +73,6 @@ class WorldSkillCdData
         let f = n.GroupSkillCdInfoMap.get(d);
         if (!f)
         {
-
             (f = new GroupSkillCdInfo_1.GroupSkillCdInfo).GroupId = d;
             f.CurMaxCd = 0;
             f.ConfigMaxCount = l;
@@ -103,14 +91,11 @@ class WorldSkillCdData
     }
     aQe(t, i, e, r)
     {
-
         var l = t.get(i);
         if (l)
         {
-
             if (0 < l.length)
             {
-
                 var o = Time_1.Time.ServerTimeStamp;
                 let t = 0;
                 i = 0;
@@ -122,18 +107,15 @@ class WorldSkillCdData
     }
     InitMultiSkill(t)
     {
-
         var i = this.MultiSkillMap.get(t);
         return i ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "重复初始化多段技能", ["entityId", t]) : (i = new MultiSkillData_1.MultiSkillData; this.MultiSkillMap.set(t, i)), i
     }
     RemoveEntity(t)
     {
-
         var i = t.Id;
         e = this.EntitySkillCdMap.get(i);
         if (e && (this.EntitySkillCdMap.delete(i); t.GetComponent(0).IsRole()))
         {
-
             t = t.GetComponent(0).GetPbDataId();
             for (const r of e.GroupSkillCdInfoMap.values()) r.EntityIds.clear();
             this.OffRoleSkillCdMap.set(t, e)
@@ -143,21 +125,17 @@ class WorldSkillCdData
     }
     RemoveMultiSkill(t)
     {
-
         this.MultiSkillMap.has(t) && this.MultiSkillMap.delete(t)
     }
     HandlePlayerSkillInfoPbNotify(t)
     {
-
         if (t.Gqs)
         {
-
             var i = t.Gqs.Bqs;
             i && this.hQe(this.AllShareSkillCdData, i);
             for (const e of t.Gqs.qqs)
                 if (e.bqs)
                 {
-
                     let t = this.nQe(e.xqs);
                     t || (t = new SkillCdData; this.OffRoleSkillCdMap.set(e.xqs, t));
                     this.hQe(t, e.bqs)
@@ -166,31 +144,26 @@ class WorldSkillCdData
     }
     hQe(t, i)
     {
-
         var e = Time_1.Time.ServerTimeStamp;
         for (const l of i.Uqs) this.lQe(l, e, t.ServerSkillCd, MathUtils_1.MathUtils.LongToNumber(l.r5n));
         this._Qe(t, l, 0);
         for (const o of i.wqs)
         {
-
             var r = o.Pqs;
             r && (this.lQe(r, e, t.ServerGroupSkillCd, o.Aqs); this._Qe(t, r, o.Aqs))
         }
     }
     _Qe(t, i; e = 0)
     {
-
         var i = MathUtils_1.MathUtils.LongToNumber(i.r5n);
         r = t.SkillId2GroupIdMap.get(i);
         return !!r && !!(r = t.GroupSkillCdInfoMap.get(r)) && (0 !== e ? this.aQe(t.ServerSkillCd, e, r, i) : this.aQe(t.ServerSkillCd, i, r, i), !0)
     }
     lQe(t, i, e, r)
     {
-
         var l = [];
         for (const s of t.Dqs)
         {
-
             var o = MathUtils_1.MathUtils.LongToNumber(s);
             i < o && l.push(o)
         }
@@ -198,16 +171,13 @@ class WorldSkillCdData
     }
     nQe(t)
     {
-
         const i = this.OffRoleSkillCdMap.get(t);
         if (i) return i;
         for (const [r, i] of this.EntitySkillCdMap)
         {
-
             var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r);
             if (e?.Valid)
             {
-
                 e = e.Entity;
                 if (!i)
                     if (e.GetComponent(0).IsRole())

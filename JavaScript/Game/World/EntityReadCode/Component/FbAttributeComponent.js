@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbAttributeComponent = void 0;
@@ -9,10 +8,8 @@ const UnionFightMusicsSwitchTypeHelper_1 = require("./UnionFightMusicsSwitchType
 UnionWorldLevelBonusHelper_1 = require("./UnionWorldLevelBonusHelper");
 class FbAttributeComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -43,82 +40,68 @@ class FbAttributeComponent
     }
     static Create(t)
     {
-
         if (t) return new FbAttributeComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get PropertyId()
     {
-
         return this.owh || (this.owh = !0; this.nwh = this.FbDataInternal.propertyId());
         this.nwh
     }
     get MonsterPropExtraRateId()
     {
-
         return this.swh || (this.swh = !0; this.awh = this.FbDataInternal.monsterPropExtraRateId());
         this.awh
     }
     get MonsterPropGrowthId()
     {
-
         return this.hwh || (this.hwh = !0; this.lwh = this.FbDataInternal.monsterPropGrowthId());
         this.lwh
     }
     get Level()
     {
-
         return this.Muh || (this.Muh = !0; this.jGi = this.FbDataInternal.level());
         this.jGi
     }
     get MoraleLevel()
     {
-
         return this.Kb1 || (this.Kb1 = !0; this.Xb1 = this.FbDataInternal.moraleLevel());
         this.Xb1
     }
     get RageModeId()
     {
-
         return this._wh || (this._wh = !0; this.cwh = this.FbDataInternal.rageModeId());
         this.cwh
     }
     get HardnessModeId()
     {
-
         return this.uwh || (this.uwh = !0; this.dwh = this.FbDataInternal.hardnessModeId());
         this.dwh
     }
     get WorldLevelBonusId()
     {
-
         return this.mwh || (this.mwh = !0; this.Cwh = this.FbDataInternal.worldLevelBonusId());
         this.Cwh
     }
     get FightMusics()
     {
-
         var t, i;
         return !this.gwh && (this.gwh = !0; t = this.FbDataInternal.fightMusicsType(); i = UnionFightMusicsSwitchTypeHelper_1.UnionFightMusicsSwitchTypeHelper.GetUnionFightMusicsSwitchTypeObject(t)) && (this.fwh = UnionFightMusicsSwitchTypeHelper_1.UnionFightMusicsSwitchTypeHelper.ReadUnionFightMusicsSwitchType(t; this.FbDataInternal.fightMusics(i)));
         this.fwh
     }
     get FightMusic()
     {
-
         return this.pwh || (this.pwh = !0; this.vwh = this.FbDataInternal.fightMusic());
         this.vwh
     }
     get AppendBuffIds()
     {
-
         if (!this.pbh)
         {
-
             this.pbh = !0;
             this.vbh = new Array;
             var i = this.FbDataInternal.appendBuffIdsLength();
@@ -130,7 +113,6 @@ class FbAttributeComponent
     }
     get WorldLevelBonusType()
     {
-
         var t, i;
         return !this.ywh && (this.ywh = !0; t = this.FbDataInternal.worldLevelBonusTypeType(); i = UnionWorldLevelBonusHelper_1.UnionWorldLevelBonusHelper.GetUnionWorldLevelBonusObject(t)) && (this.Swh = UnionWorldLevelBonusHelper_1.UnionWorldLevelBonusHelper.ReadUnionWorldLevelBonus(t; this.FbDataInternal.worldLevelBonusType(i)));
         this.Swh

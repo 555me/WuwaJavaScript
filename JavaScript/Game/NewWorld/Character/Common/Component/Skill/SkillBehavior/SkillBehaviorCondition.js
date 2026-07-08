@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkillBehaviorCondition = void 0;
@@ -19,10 +18,8 @@ SkillBehaviorMisc_1 = require("./SkillBehaviorMisc");
 SkillConditionParser_1 = require("./SkillConditionParser");
 class SkillBehaviorCondition
 {
-
     static SatisfyGroup(i, e, r)
     {
-
         var a;
         o = [];
         for (let t = 0; t < i.Num(); t++)
@@ -30,25 +27,21 @@ class SkillBehaviorCondition
             else if (!a) return !1;
         if (o.length) try
         {
-
             var t = new SkillConditionParser_1.Parser(e).Parse();
             return new SkillConditionParser_1.ConditionArray(o, t).Evaluate()
         }
         catch (t)
         {
-
             return CombatLog_1.CombatLog.ErrorWithStack("Skill", r.Entity, "SkillBehaviorCondition.SatisfyGroup技能行为条件公式解析异常", t, ["技能Id", r.Skill?.SkillId ?? 0], ["技能名", r.Skill?.SkillName ?? ""], ["formula", e]), !1
         }
         return !0
     }
     static Satisfy(t, i)
     {
-
         let e = !1;
         r = "未知条件类型";
         switch (t.ConditionType)
         {
-
             case 0:
                 r = "是否有技能目标";
                 e = this.uZo(t, i);
@@ -89,35 +82,30 @@ class SkillBehaviorCondition
     }
     static uZo(t, i)
     {
-
         let e = !1;
         return i.SkillComponent?.SkillTarget && (e = !0), t.Reverse ? !e : e
     }
     static cZo(t, i)
     {
-
         let e = !1;
         var r;
         return i.SkillComponent?.SkillTarget && (r = i.Entity.GetComponent(1).ActorLocationProxy; i = Vector_1.Vector.Create(i.SkillComponent.GetTargetTransform().GetLocation()); r = t.IgnoreZ ? Vector_1.Vector.Dist2D(r, i) : Vector_1.Vector.Distance(r, i); e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, r, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
     }
     static mZo(t, i)
     {
-
         let e = !1;
         var r, a;
         return i.SkillComponent?.SkillTarget && (a = (r = i.Entity.GetComponent(1)).ActorLocation; i = i.SkillComponent.GetTargetTransform().GetLocation().op_Subtraction(a), t.IgnoreZ && (i.Z = 0), i.Normalize(MathCommon_1.MathCommon.SmallNumber); a = t.Sign ? MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(r.ActorForwardProxy, i, Vector_1.Vector.UpVectorDouble) : MathUtils_1.MathUtils.GetAngleByVectorDot(r.ActorForwardProxy, i); e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, a, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
     }
     static dZo(t, i)
     {
-
-        i = i.Entity.GetComponent(220);
+        i = i.Entity.GetComponent(222);
         i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !i : i
     }
     static CZo(t, i)
     {
-
-        var i = i.Entity.GetComponent(185);
+        var i = i.Entity.GetComponent(187);
         e = i.GetCurrentValue(t.AttributeId1);
         i = 0 < t.AttributeId2 ? i.GetCurrentValue(t.AttributeId2) : 0;
         e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, e, t.Value + i * t.AttributeRate * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, t.RangeL, t.RangeR);
@@ -125,27 +113,23 @@ class SkillBehaviorCondition
     }
     static $Bd(t, i)
     {
-
-        i = i.Entity.GetComponent(191).GetHeightAboveGround();
+        i = i.Entity.GetComponent(193).GetHeightAboveGround();
         i = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, i, t.Value, t.RangeL, t.RangeR);
         return t.Reverse ? !i : i
     }
     static gZo(t, i)
     {
-
         let e = !1;
         var r;
         return i.SkillComponent?.SkillTarget && (r = i.Entity.GetComponent(1).ActorLocationProxy; i = Vector_1.Vector.Create(i.SkillComponent.GetTargetTransform().GetLocation()); r = r.Z - i.Z; e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, r, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
     }
     static G0m(t, i)
     {
-
         let e = !1;
         return SkillUtils_1.SkillUtils.IsTsActor(i.SkillComponent?.SkillTarget) && (e = !0), t.Reverse ? !e : e
     }
     static Hxm(t, i)
     {
-
         let e = !1;
         var r = ModelManager_1.ModelManager.InputModel?.GetAxisValues();
         return r && (r.get(InputEnums_1.EInputAxis.MoveForward) || r.get(InputEnums_1.EInputAxis.MoveRight)) && (e = !0), t.Reverse ? !e : e

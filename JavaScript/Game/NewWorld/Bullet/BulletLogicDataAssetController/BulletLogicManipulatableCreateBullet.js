@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletLogicManipulatableCreateBullet = void 0;
@@ -12,23 +11,18 @@ BulletHitActorData_1 = require("../Model/BulletHitActorData");
 BulletLogicController_1 = require("./BulletLogicController");
 class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.BulletLogicController
 {
-
     constructor(t, e)
     {
-
         super(t, e);
         this.h7o = t
     }
     BulletLogicActionOnHitObstacles(t = void 0)
     {
-
         if (t && t instanceof BulletHitActorData_1.BulletHitActorData && t.Entity && t.Entity.GetComponent(0).IsSceneItem())
         {
-
             var e = t.Entity;
-            if (e?.GetComponent(169) && this.CheckCondition(e))
+            if (e?.GetComponent(171) && this.CheckCondition(e))
             {
-
                 var l = this.Bullet.GetBulletInfo();
                 r = l.Attacker;
                 i = e.GetComponent(1)?.ActorTransform ?? MathUtils_1.MathUtils.DefaultTransformDouble;
@@ -36,11 +30,9 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
                 a = l.ContextId;
                 for (let t = 0; t < o; t++)
                 {
-
                     var u = this.h7o.CreateBulletRowName.Get(t);
                     BulletController_1.BulletController.CreateBulletCustomTarget(r, u, i,
                     {
-
                         SkillId: l.BulletInitParams.SkillId,
                         SkillContextId: l.BulletInitParams.SkillContextId,
                         ParentVictimId: e?.Id,
@@ -56,15 +48,13 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
     }
     CheckCondition(t)
     {
-
         var e = this.h7o;
-        l = t?.GetComponent(211);
+        l = t?.GetComponent(213);
         if (!l) return !1;
         var r = e.ExistTagsCondition.GameplayTags;
         i = r.Num();
         for (let t = 0; t < i; t++)
         {
-
             var o = r.Get(t).TagId;
             if (!l.HasTag(o)) return !1
         }
@@ -72,7 +62,6 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
         u = a.Num();
         for (let t = 0; t < u; t++)
         {
-
             var n = a.Get(t).TagId;
             if (l.HasTag(n)) return !1
         }

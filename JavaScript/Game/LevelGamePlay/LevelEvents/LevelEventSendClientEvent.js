@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventSendClientEvent = void 0;
@@ -12,15 +11,12 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventSendClientEvent extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, t, n)
     {
-
         var a = e.Target.Type;
         let r = 0;
         if ("Self" === a) switch (t.Type)
         {
-
             case 1:
                 if (!t || !t.EntityId) return;
                 r = t.EntityId;

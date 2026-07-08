@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AutoPilotUtil = void 0;
@@ -14,16 +13,13 @@ ModelManager_1 = require("../../Manager/ModelManager");
 MapUtil_1 = require("../Map/MapUtil");
 class AutoPilotUtil
 {
-
     static GenerateAllSplinePoints(i, e, o, r, a)
     {
-
         e.Empty();
         let s = 0;
         var l = i.length;
         for (let t = 0; t < l; t++)
         {
-
             var n = i[t];
             h = n.RoadSpline;
             h && (s += this.J8m(h, t, l, e, o, r, a?.get(n.Id)))
@@ -32,13 +28,11 @@ class AutoPilotUtil
     }
     static GenerateSingleSplinePoints(t, i)
     {
-
         i.Empty();
         this.GenerateSplinePoints(t, 0; t.GetSplineLength(), i, !0, !0)
     }
     static J8m(t, i, e, o, r, a, s)
     {
-
         this.V_g.Start();
         var l = t.GetSplineLength();
         let n = 0;
@@ -52,7 +46,6 @@ class AutoPilotUtil
     }
     static GetDistanceAlongSplineAtWorldLocation(t, i)
     {
-
         this._gg.Start();
         i = t.D_FindInputKeyClosestToWorldLocation(i.ToUeVector(!0));
         t = t.GetDistanceAlongSplineAtSplineInputKey(i);
@@ -60,17 +53,14 @@ class AutoPilotUtil
     }
     static GenerateSplinePoints(i, e, t, o, r, a, s)
     {
-
         var l = t - e;
         n = ModelManager_1.ModelManager.AutoPilotModel.HighLightSampleDist;
         if (!(l < n))
         {
-
             this.G_g.Start(), r && (o.Add(this.d0n(e, i)), s?.push(e));
             var h = Math.floor(l / n);
             for (let t = 1; t <= h; t++)
             {
-
                 var c = e + t * n;
                 o.Add(this.d0n(c, i)), s?.push(c)
             }
@@ -80,7 +70,6 @@ class AutoPilotUtil
     }
     static d0n(t, i)
     {
-
         i = i.D_GetLocationAtDistanceAlongSpline(t, 1);
         this.CTn.Set(i.X, i.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn; this.Q8m);
         t = this.Q8m.ToUeVector2D(!0);
@@ -88,10 +77,8 @@ class AutoPilotUtil
     }
     static ProcessSplinePointsForAutoPilotRoute(t, i, o, r)
     {
-
         if (r.has(t.Id))
         {
-
             this.ugg.Start();
             var a, s;
             l = this.GetDistanceAlongSplineAtWorldLocation(t.RoadSpline, o);
@@ -99,15 +86,12 @@ class AutoPilotUtil
             this.gz.length = 0;
             for ([a, s] of r)
             {
-
                 if (a === t.Id)
                 {
-
                     let i = 0;
                     for (let t = 0; t < s.length; t++)
                         if (l - s[t] >= ModelManager_1.ModelManager.AutoPilotModel.HighLightSampleDist)
                         {
-
                             i = t + 1;
                             break
                         } 0 < i && (s.splice(0, i), e += i);
@@ -123,7 +107,6 @@ class AutoPilotUtil
     }
     static CheckReachEnd(t, i, e; o = 1e3)
     {
-
         this.N_g.Start();
         i = this.GetDistanceAlongSplineAtWorldLocation(t, i);
         t = this.GetDistanceAlongSplineAtWorldLocation(t, e) - i;
@@ -131,7 +114,6 @@ class AutoPilotUtil
     }
     static IsNearRoadWay(t, i)
     {
-
         if (!t.RoadSpline) return !1;
         this.F_g.Start();
         var e = t.RoadSpline.D_FindInputKeyClosestToWorldLocation(i.ToUeVector(!0));

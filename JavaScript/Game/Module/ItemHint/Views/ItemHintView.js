@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemHintView = void 0;
@@ -15,10 +14,8 @@ ItemPriorHintItem_1 = require("./ItemPriorHintItem");
 ListSliderControl_1 = require("./ListSliderControl");
 class ItemHintView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.e0i = void 0;
         this.t0i = void 0;
@@ -31,28 +28,23 @@ class ItemHintView extends UiTickViewBase_1.UiTickViewBase
         this.s0i = () => ConfigManager_1.ConfigManager.RewardConfig.GetNextItemTime();
         this.HDe = () =>
         {
-
             this.t0i.IsFinish && this.e0i.IsFinish && this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIItem], [0, UE.UIItem]]
     }
     OnBeforeDestroy()
     {
-
         this.e0i && (this.e0i.DestroyMe(); this.e0i = void 0);
         this.t0i && (this.t0i.DestroyMe(); this.t0i = void 0)
     }
     OnStart()
     {
-
         var i, e;
         this.r0i() || this.n0i() ? (i = this.GetItem(1); e = this.GetItem(0); i.SetUIActive(!1); e.SetUIActive(!1); this.e0i = new ListSliderControl_1.ListSliderControl(
         {
-
             CreateProxyFunction: this.Qld,
             ParentUi: i.GetParentAsUIItem(),
             CheckNext: this.r0i,
@@ -65,7 +57,6 @@ class ItemHintView extends UiTickViewBase_1.UiTickViewBase
             ChildResourceId: "UiItem_ItemListB"
         }); this.e0i.DisEnableParentLayout(); this.t0i = new ListSliderControl_1.ListSliderControl(
         {
-
             CreateProxyFunction: this.Kld,
             ParentUi: e.GetParentAsUIItem(),
             CheckNext: this.n0i,
@@ -80,7 +71,6 @@ class ItemHintView extends UiTickViewBase_1.UiTickViewBase
     }
     OnTick(i)
     {
-
         this.t0i && this.t0i.Tick(i);
         this.e0i && this.e0i.Tick(i)
     }

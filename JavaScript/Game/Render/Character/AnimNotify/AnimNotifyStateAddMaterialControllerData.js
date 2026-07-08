@@ -95,7 +95,7 @@ class AnimNotifyStateAddMaterialControllerData extends UE.KuroAnimNotifyState
     }
     GameplayTagsCheck(e)
     {
-        const t = e.CharacterActorComponent?.Entity?.GetComponent(220);
+        const t = e.CharacterActorComponent?.Entity?.GetComponent(222);
         return !t || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; e => t.HasTag(e))
     }
 }

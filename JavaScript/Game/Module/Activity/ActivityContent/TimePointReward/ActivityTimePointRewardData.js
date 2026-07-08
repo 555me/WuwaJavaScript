@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityTimePointRewardData = exports.TimePointRewardData = exports.CLICKKEY = void 0;
@@ -13,10 +12,8 @@ ActivityData_1 = require("../../ActivityData");
 exports.CLICKKEY = 100;
 class TimePointRewardData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.RewardTime = 0;
         this.HasClaimed = !1;
@@ -24,31 +21,25 @@ class TimePointRewardData
     }
     get RewardState()
     {
-
         return this.HasClaimed ? 2 : this.HasUnlock ? 1 : 0
     }
 }
 exports.TimePointRewardData = TimePointRewardData;
 class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.nJs = new Map
     }
     PhraseEx(t)
     {
-
         this.nJs.clear();
         const e = t.xYs;
         if (e)
         {
-
             for (const i of e.nBs)
             {
-
                 const e = new TimePointRewardData;
                 e.Id = i.s5n;
                 e.RewardTime = Number(MathUtils_1.MathUtils.LongToBigInt(i.bYs));
@@ -61,22 +52,18 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData
     }
     GetClickRedDotState()
     {
-
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, exports.CLICKKEY, 0, 0)
     }
     SaveClickRedDotState()
     {
-
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKKEY, 0, 0, 1)
     }
     GetExDataRedPointShowState()
     {
-
         return this.wWC() || this.GetClickRedDotState()
     }
     GetExDataFinishShowState()
     {
-
         if (this.nJs.size <= 0) return !1;
         for (const t of this.nJs.values())
             if (2 !== t.RewardState) return !1;
@@ -84,18 +71,15 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData
     }
     wWC()
     {
-
         for (const t of this.nJs.values())
             if (1 === t.RewardState) return !0;
         return !1
     }
     SetRewardToGotState(t)
     {
-
         const e = this.nJs.get(t);
         if (e)
         {
-
             e.HasClaimed = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id);
             for (const e of this.nJs.values())
                 if (2 !== e.RewardState) return
@@ -103,7 +87,6 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData
     }
     GetRewardDataList()
     {
-
         return Array.from(this.nJs.values()).sort((t, e) => t.Id - e.Id)
     }
 }

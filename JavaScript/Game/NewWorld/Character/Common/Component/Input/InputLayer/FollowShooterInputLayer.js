@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FollowShooterInputLayer = void 0;
@@ -13,10 +12,8 @@ InputLayer_1 = require("../../../../../../Input/InputLayer");
 blockInputTagToActionMap = new Map([[-542518289, InputEnums_1.EInputAction.攻击], [-541178966, InputEnums_1.EInputAction.技能1], [-732810197, InputEnums_1.EInputAction.大招], [-1802431900, InputEnums_1.EInputAction.幻象1], [-1752099043, InputEnums_1.EInputAction.幻象2]]);
 class FollowShooterInputLayer extends InputLayer_1.InputLayer
 {
-
     constructor()
     {
-
         super(...arguments);
         this.orl = void 0;
         this.Aia = void 0;
@@ -25,27 +22,23 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
         this.zY_ = new Set;
         this.JY_ = (t, s) =>
         {
-
             t = blockInputTagToActionMap.get(t);
             t && (s ? this.zY_.add(t) : this.zY_.delete(t))
         }
     }
     Start(t)
     {
-
         t = (this.orl = t).Entity;
         const s = t.GetComponent(3)?.Actor;
         s && s.InputComponentClass && ResourceSystem_1.ResourceSystem.LoadAsync(s.InputComponentClass.AssetPathName?.toString(), UE.Class; t =>
         {
-
             this.Aia = s.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.Aia.OwnerActor = s
         });
-        var e = t.GetComponent(220);
+        var e = t.GetComponent(222);
         if (e)
             for (var [n, u] of blockInputTagToActionMap)
             {
-
                 e.HasTag(n) && this.zY_.add(u);
                 u = e.ListenForTagAddOrRemove(n; this.JY_);
                 u && this.YY_.push(u)
@@ -53,36 +46,29 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     }
     RegisterInputAction(t)
     {
-
         this.nrl.add(t)
     }
     ClearInputActions()
     {
-
         this.nrl.clear()
     }
     Clear()
     {
-
         this.orl = void 0;
         this.Aia = void 0;
         this.nrl.clear()
     }
     GetLayerType()
     {
-
         return 5
     }
     HandlePress(s, e)
     {
-
         if (this.srl(s, 1))
         {
-
             let t = void 0;
             switch (s)
             {
-
                 case InputEnums_1.EInputAction.攻击:
                     t = this.Aia.攻击按下(e);
                     break;
@@ -104,14 +90,11 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     }
     HandleHold(s, e)
     {
-
         if (this.srl(s, 3))
         {
-
             let t = void 0;
             switch (s)
             {
-
                 case InputEnums_1.EInputAction.攻击:
                     t = this.Aia.攻击长按(e);
                     break;
@@ -133,14 +116,11 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     }
     HandleRelease(s, e)
     {
-
         if (this.srl(s, 2))
         {
-
             let t = void 0;
             switch (s)
             {
-
                 case InputEnums_1.EInputAction.攻击:
                     t = this.Aia.攻击抬起(e);
                     break;
@@ -162,7 +142,6 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     }
     srl(t, s)
     {
-
         if (this.Aia && this.orl?.Active && !this.zY_.has(t))
             for (var [e, n] of this.nrl)
                 if (e === t && n === s) return !0;

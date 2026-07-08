@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotComposeLevel = void 0;
@@ -10,15 +9,12 @@ ComposeController_1 = require("../../../Module/Manufacture/Compose/ComposeContro
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotComposeLevel extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.UpdateComposeInfo, EventDefine_1.EEventName.GetComposeData, EventDefine_1.EEventName.ComposeSuccess, EventDefine_1.EEventName.UpgradeComposeLevel]
     }
     OnCheck()
     {
-
         return ComposeController_1.ComposeController.CheckCanGetComposeLevel()
     }
 }

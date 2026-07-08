@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionOpenQteConfigHelper = void 0;
@@ -10,13 +9,10 @@ FbOpenLevelQte_1 = require("./FbOpenLevelQte");
 FbOpenPanelQteQte_1 = require("./FbOpenPanelQteQte");
 class UnionOpenQteConfigHelper
 {
-
     static GetUnionOpenQteConfigObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionOpenQteConfig.OpenLevelQte:
                 return new fb_action_1.OpenLevelQte;
             case fb_action_1.UnionOpenQteConfig.OpenPanelQteQte:
@@ -27,10 +23,8 @@ class UnionOpenQteConfigHelper
     }
     static ReadUnionOpenQteConfig(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionOpenQteConfig.OpenLevelQte:
                 return FbOpenLevelQte_1.FbOpenLevelQte.Create(t);
             case fb_action_1.UnionOpenQteConfig.OpenPanelQteQte:

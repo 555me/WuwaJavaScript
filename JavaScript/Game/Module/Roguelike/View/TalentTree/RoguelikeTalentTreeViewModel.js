@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeTalentTreeViewModel = void 0;
@@ -12,10 +11,8 @@ RoguelikeTalentTreeNodeRowData_1 = require("../../Data/RoguelikeTalentTreeNodeRo
 RogueTalentTreeDefine_1 = require("../../Define/RogueTalentTreeDefine");
 class RoguelikeTalentTreeViewModel
 {
-
     constructor()
     {
-
         this.SeasonId = 0;
         this.MaxRow = 0;
         this.NodeRowMap = new Map;
@@ -28,15 +25,12 @@ class RoguelikeTalentTreeViewModel
     }
     Init(t)
     {
-
         this.SeasonId = t;
         let e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeConfig());
         if (e)
         {
-
             for (const a of e = e.filter(e => e.SeasonId === t))
             {
-
                 var o = new RoguelikeTalentTreeNodeData_1.RoguelikeTalentTreeNodeData(a.Id);
                 let e = this.NodeRowMap.get(o.Row);
                 (e = e || []).push(o);
@@ -52,11 +46,9 @@ class RoguelikeTalentTreeViewModel
     }
     x2C(e)
     {
-
         var t = [];
         for (const i of e.Config.PostId)
         {
-
             var o = this.NodeIdMap.get(i);
             o && t.push(o)
         }
@@ -64,7 +56,6 @@ class RoguelikeTalentTreeViewModel
     }
     GetDefaultSelectNode()
     {
-
         let t = void 0;
         o = void 0;
         var e = this.NodeRowMap.get(this.MaxRow);
@@ -75,7 +66,6 @@ class RoguelikeTalentTreeViewModel
     }
     IsDotVisible(e, t)
     {
-
         for (const o of this.NodeRowMap.get(e) ?? [])
             if (o.Index === t) return !0;
         for (const i of this.NodeRowMap.get(e + 1) ?? [])
@@ -84,7 +74,6 @@ class RoguelikeTalentTreeViewModel
     }
     gT(t, o)
     {
-
         var i = [];
         for (let e = t.Row + 1; e < o.Row; e++) i.push([e, o.Index + RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_MID_LINE_OFFSET]);
         i.push([t.Row, t.Index + RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_BOTTOM_LINE_OFFSET]), i.push([o.Row, o.Index + RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_TOP_LINE_OFFSET]);
@@ -94,22 +83,18 @@ class RoguelikeTalentTreeViewModel
     }
     B2C(e, t)
     {
-
         return 1 === e.State && 1 === t.State
     }
     RefreshLineTypeMap()
     {
-
         this.LineActiveMap.forEach(e =>
         {
-
             e.clear()
         });
         for (const o of this.NodeRowMap.keys())
             for (const i of this.NodeRowMap.get(o) ?? [])
                 for (const r of this.x2C(i))
                 {
-
                     var e = this.gT(i, r);
                     t = this.B2C(i, r);
                     for (const a of e) this.LineActiveMap[a[0]] || (this.LineActiveMap[a[0]] = new Map);
@@ -118,7 +103,6 @@ class RoguelikeTalentTreeViewModel
     }
     SelectNode(e)
     {
-
         !e || this.CurSelectNode && this.CurSelectNode.Id === e.Id || (this.CurSelectNode = e)
     }
 }

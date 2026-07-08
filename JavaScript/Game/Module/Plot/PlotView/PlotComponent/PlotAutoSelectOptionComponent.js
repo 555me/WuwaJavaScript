@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotAutoSelectOptionComponent = void 0;
@@ -10,230 +9,234 @@ CommonDefine_1 = require("../../../../../Core/Define/CommonDefine");
 MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang");
 TalkOptionIconById_1 = require("../../../../../Core/Define/ConfigQuery/TalkOptionIconById");
 StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
+PublicUtil_1 = require("../../../../Common/PublicUtil");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 InputManager_1 = require("../../../../Ui/Input/InputManager");
 INVALID_OPTION_INDEX = -1;
-MIN_AUTO_SELECT_CHAR_COUNT = 1;
-DEFAULT_IMPORTANT_TEXT_KEY = "Tmp_ImportantText";
+MIN_AUTO_SELECT_WAIT_TIME = 3e3;
+DEFAULT_IMPORTANT_TEXT_KEY = "ImportantSelectionDefault";
 DEFAULT_IMPORTANT_ICON_PATH = "/Game/Aki/UI/UIResources/Common/Image/InteractionIcon/T_InteractionExclamation.T_InteractionExclamation";
+LOCKED_OPTION_TIPS_TEXT_ID = "LockedOptionPauseAutoSelection";
 class PlotAutoSelectOptionComponent
 {
-
     constructor()
     {
-
         this.Bxm = void 0;
-        this.ml0 = void 0;
-        this.ba0 = void 0;
-        this.Pa0 = void 0;
-        this.Aa0 = void 0;
-        this.Ua0 = void 0;
-        this.Da0 = void 0;
-        this.xa0 = void 0;
-        this.Ba0 = void 0;
-        this.ka0 = void 0;
-        this.qa0 = 0;
+        this.Y70 = void 0;
+        this.t40 = void 0;
+        this.i40 = void 0;
+        this.r40 = void 0;
+        this.o40 = void 0;
+        this.n40 = void 0;
+        this.s40 = void 0;
+        this.a40 = void 0;
+        this.h40 = void 0;
+        this.WSv = void 0;
+        this.l40 = 0;
         this.vxm = 0;
         this.yxm = 0;
-        this.Ga0 = INVALID_OPTION_INDEX;
-        this.Oa0 = !1;
-        this.Fa0 = !1
+        this._40 = INVALID_OPTION_INDEX;
+        this.u40 = !1;
+        this.c40 = !1
     }
     Init(t)
     {
-
         this.Bxm = t.OptionLimitBar;
-        this.ml0 = t.AutoSelectTimeBar;
-        this.ba0 = t.ImportantList;
-        this.Pa0 = t.ImportantOptionTipsIcon;
-        this.Aa0 = t.ImportantOptionTipsText;
-        this.Ua0 = t.GetCurrentContentDelegate;
-        this.Da0 = t.GetSelectedOptionDelegate;
-        this.xa0 = t.GetOptionItemsDelegate;
-        this.Ba0 = t.SelectOptionByIndexDelegate;
-        this.ka0 = t.SetTextureByPathDelegate;
+        this.Y70 = t.AutoSelectTimeBar;
+        this.t40 = t.ImportantList;
+        this.i40 = t.ImportantOptionTipsIcon;
+        this.r40 = t.ImportantOptionTipsText;
+        this.o40 = t.GetCurrentContentDelegate;
+        this.n40 = t.GetSelectedOptionDelegate;
+        this.s40 = t.GetOptionItemsDelegate;
+        this.a40 = t.SelectOptionByIndexDelegate;
+        this.h40 = t.SetTextureByPathDelegate;
+        this.WSv = t.RefreshAutoPlayButtonDelegate;
         this.Clear()
+    }
+    static GetDefaultSelectedOptionItem(t, i)
+    {
+        t = t?.filter(t => t.GetActive());
+        if (t?.length)
+        {
+            var e = t.find(t => !t.CheckToggleGray());
+            if (e) return e;
+            e = [...t].sort((t, i) => t.OptionIndex - i.OptionIndex);
+            const o = i ? Math.max(0, ControllerHolder_1.ControllerHolder.FlowController.GetRecommendedOption(i)) : e[0].OptionIndex;
+            return e.find(t => t.OptionIndex >= o) ?? e[0]
+        }
     }
     Clear()
     {
-
-        this.Oa0 = !1;
-        this.Na0(!0);
-        this.Va0()
+        this.u40 = !1;
+        this.d40(!0);
+        this.m40()
     }
     OnOptionsShow()
     {
-
-        this.Oa0 = !0;
-        this.Na0(!0);
-        this.Va0();
-        var t = this.Ua0?.();
-        !t?.Options || 0 === t.Options.length || this.Ha0(t) || this.ja0(t) || this.$a0(t)
+        this.u40 = !0;
+        this.d40(!0);
+        this.m40();
+        var t = this.o40?.();
+        !t?.Options || 0 === t.Options.length || this.g40(t) || this.f40(t) || this.C40(t)
     }
     OnOptionSelected()
     {
-
-        this.Oa0 = !1;
-        this.Wa0(!1);
-        this.Ka0()
+        this.u40 = !1;
+        this.p40(!1);
+        this.v40()
     }
     OnAutoPlayStateChanged()
     {
-
         var t;
-        this.Oa0 && (this.Ka0(), 1 !== this.qa0) && (this.Na0(!0); this.Va0(); t = this.Ua0?.()) && !t.TimeLimitOptionGroup && !this.ja0(t) && this.$a0(t)
+        this.u40 && (this.v40(), 1 !== this.l40) && (this.d40(!0); this.m40(); t = this.o40?.()) && !t.TimeLimitOptionGroup && !this.f40(t) && this.C40(t)
     }
     OnImmersiveInputStateChange()
     {
-
-        this.Ka0()
+        this.v40()
     }
     OnSelectedOptionChanged()
     {
-
         var t;
-        2 === this.qa0 && (t = this.Ua0?.()) && this.gl0(t)
+        2 === this.l40 && (t = this.o40?.()) && this.z70(t)
     }
     OnTick(t, i)
     {
-
-        0 === this.qa0 || i || (this.yxm += t; this.fl0()?.SetValue(Math.max(0, 1 - this.yxm / this.vxm)); this.yxm >= this.vxm && this.Wa0(!0))
+        0 === this.l40 || i || (this.yxm += t; this.J70()?.SetValue(Math.max(0, 1 - this.yxm / this.vxm)); this.yxm >= this.vxm && this.p40(!0))
     }
-    Ha0(t)
+    g40(t)
     {
-
         var i;
         return !!t.TimeLimitOptionGroup && "Default" === t.TimeLimitOptionGroup.Style.Type && ((i = t.TimeLimitOptionGroup.Style).TimeLimit <= 0 || i.TimeoutOptionIndex >= t.Options.length || i.TimeoutOptionIndex < 0 ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("限时选项配置错误"), Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[PlotAutoSelectOption] 限时选项配置错误", ["id", t.Id], ["timeoutOptionIndex", i.TimeoutOptionIndex], ["timeLimit", i.TimeLimit]), !1) : (this.Wmt(1, i.TimeoutOptionIndex, i.TimeLimit * CommonDefine_1.MILLIONSECOND_PER_SECOND), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 开启限时选项倒计时", ["id", t.Id], ["optionIndex", i.TimeoutOptionIndex], ["time", i.TimeLimit]), !0))
     }
-    ja0(t)
+    f40(t)
     {
-
-        var i;
-        return !!this.Qa0(t) && !!(i = this.Xa0(t)) && (this.Ya0(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 选项组禁止自动选择", ["id", t.Id]), !0)
+        var i = this.S40(t);
+        return !!i && (this.M40(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 选项组禁止自动选择", ["id", t.Id]), !0)
     }
-    $a0(t)
+    C40(t)
     {
-
         var i, e, o;
-        return !(!this.Qa0(t) || ((i = this.za0()) ? (o = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AutoSelectOptionCharPerSec) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[PlotAutoSelectOption] 自动选择选项速度配置错误", ["AutoSelectOptionCharPerSec", o]), 1) : (o = (e = Math.max(this.Ja0(), MIN_AUTO_SELECT_CHAR_COUNT)) / o * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.Wmt(2, i.OptionIndex, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 开启自动选择选项倒计时", ["id", t.Id], ["lockedOptionIndex", i.OptionIndex], ["charCount", e], ["waitTime", o]), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotAutoSelectOption] 找不到可自动选择的选项", ["id", t.Id]), 1)))
+        return !(!this.y40(t) || ((i = this.E40(t)) ? (o = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AutoSelectOptionCharPerSec) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[PlotAutoSelectOption] 自动选择选项速度配置错误", ["AutoSelectOptionCharPerSec", o]), 1) : (e = this.I40(); o = Math.max(e / o * CommonDefine_1.MILLIONSECOND_PER_SECOND, MIN_AUTO_SELECT_WAIT_TIME); this.Wmt(2, i.OptionIndex, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 开启自动选择选项倒计时", ["id", t.Id], ["targetOptionIndex", i.OptionIndex], ["charCount", e], ["waitTime", o]), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotAutoSelectOption] 找不到可自动选择的选项", ["id", t.Id]), 1)))
     }
-    gl0(t)
+    z70(t)
     {
-
         var i;
-        return !!this.Qa0(t) && ((i = this.za0()) ? (this.Ga0 = i.OptionIndex, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 刷新自动选择选项锁定目标", ["id", t.Id], ["lockedOptionIndex", i.OptionIndex]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotAutoSelectOption] 找不到可自动选择的选项", ["id", t.Id]), !1))
+        return !!this.y40(t) && ((i = this.E40(t)) ? (this._40 = i.OptionIndex, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 刷新自动选择选项目标", ["id", t.Id], ["targetOptionIndex", i.OptionIndex]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotAutoSelectOption] 找不到可自动选择的选项", ["id", t.Id]), !1))
     }
     Wmt(t, i, e)
     {
-
-        this.Va0();
-        this.Cl0();
-        this.qa0 = t;
-        this.Ga0 = i;
+        this.m40();
+        this.Z70();
+        this.l40 = t;
+        this._40 = i;
         this.vxm = e;
         this.yxm = 0;
-        i = this.pl0(t);
+        i = this.e90(t);
         i?.GetRootComponent().SetUIActive(!0), i?.SetValue(1);
-        this.Ka0()
+        this.v40()
     }
-    Wa0(t)
+    p40(i)
     {
-
-        if (0 !== this.qa0)
+        if (0 !== this.l40)
         {
-
-            var i = this.qa0;
-            const s = this.Ga0;
-            var e;
-            o = this.Ua0?.();
-            this.Na0(!0), t && (2 === i ? (e = this.xa0?.()?.find(t => t.OptionIndex === s)) ? e.OptionClick() : this.Ba0?.(s) : this.Za0(s); this.Oa0 = !1; this.Ka0()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 选项倒计时完成", ["id", o?.Id], ["mode", i], ["optionIndex", s], ["bSelected", t])
+            var e = this.l40;
+            const n = this._40;
+            var o;
+            s = this.o40?.();
+            this.d40(!0);
+            let t = !1;
+            i && (2 === e ? (o = this.s40?.()?.find(t => t.OptionIndex === n)) ? o.IsOptionConditionSatisfied() ? (o.OptionClick(); t = !0) : this.KSv(s, n) : this.QSv(s, n) ? this.KSv(s, n) : (this.a40?.(n); t = !0) : (this.T40(n); t = !0), t) && (this.u40 = !1; this.v40()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 选项倒计时完成", ["id", s?.Id], ["mode", e], ["optionIndex", n], ["bSelected", i])
         }
     }
-    Za0(i)
+    T40(i)
     {
-
-        var t = this.xa0?.()?.find(t => t.OptionIndex === i);
-        t ? t.OptionClick() : (t = this.Ua0?.()) && (ModelManager_1.ModelManager.PlotModel.MarkGrayOption(t.Id, i); this.Ba0?.(i))
+        var t = this.s40?.()?.find(t => t.OptionIndex === i);
+        t ? t.OptionClick() : (t = this.o40?.()) && (ModelManager_1.ModelManager.PlotModel.MarkGrayOption(t.Id, i); this.a40?.(i))
     }
-    Na0(t)
+    d40(t)
     {
-
-        this.qa0 = 0;
+        this.l40 = 0;
         this.vxm = 0;
         this.yxm = 0;
-        this.Ga0 = INVALID_OPTION_INDEX, t && this.Cl0();
-        this.Ka0()
+        this._40 = INVALID_OPTION_INDEX, t && this.Z70();
+        this.v40()
     }
-    fl0()
+    J70()
     {
-
-        return this.pl0(this.qa0)
+        return this.e90(this.l40)
     }
-    pl0(t)
+    e90(t)
     {
-
-        return 2 === t ? this.ml0 ?? this.Bxm : this.Bxm
+        return 2 === t ? this.Y70 ?? this.Bxm : this.Bxm
     }
-    Cl0()
+    Z70()
     {
-
         this.Bxm?.GetRootComponent().SetUIActive(!1);
-        this.ml0?.GetRootComponent().SetUIActive(!1)
+        this.Y70?.GetRootComponent().SetUIActive(!1)
     }
-    Ka0()
+    v40()
     {
-
-        var t = this.eh0();
-        this.Fa0 !== t && ((this.Fa0 = t) ? InputManager_1.InputManager.PauseImmersiveMouseMode("PlotAutoSelectOptionHover", !0, !0, !0) : InputManager_1.InputManager.ResumeImmersiveMouseMode("PlotAutoSelectOptionHover"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 更新沉浸鼠标暂停状态", ["bPause", t])
+        var t = this.R40();
+        this.c40 !== t && ((this.c40 = t) ? InputManager_1.InputManager.PauseImmersiveMouseMode("PlotAutoSelectOptionHover", !0, !0, !0) : InputManager_1.InputManager.ResumeImmersiveMouseMode("PlotAutoSelectOptionHover"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 更新沉浸鼠标暂停状态", ["bPause", t])
     }
-    eh0()
+    R40()
     {
-
-        return this.Oa0 && 2 === ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && InputManager_1.InputManager.GetImmersiveInputWakeState() && this.th0()
+        return this.u40 && 2 === ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && InputManager_1.InputManager.GetImmersiveInputWakeState() && this.L40()
     }
-    th0()
+    L40()
     {
-
-        return this.xa0?.()?.some(t => t.GetActive()) ?? !1
+        return this.s40?.()?.some(t => t.GetActive()) ?? !1
     }
-    Ja0()
+    I40()
     {
-
-        var t = this.xa0?.();
+        var t = this.s40?.();
         if (!t?.length) return 0;
         let i = 0;
         for (const e of t) e.GetActive() && (i += e.GetDisplayCharLength());
         return i
     }
-    za0()
+    E40(t)
     {
-
-        var t = this.Da0?.();
-        return t?.GetActive() ? t : this.xa0?.()?.find(t => t.GetActive() && t.OptionIndex === ControllerHolder_1.ControllerHolder.FlowController.GetRecommendedOption(this.Ua0?.()))
+        var i = this.n40?.();
+        return i?.GetActive() && !i.CheckToggleGray() ? i : PlotAutoSelectOptionComponent.GetDefaultSelectedOptionItem(this.s40?.(), t)
     }
-    Qa0(t)
+    QSv(t, i)
     {
-
+        var e = t?.Options?.[i];
+        return !(!t || !e || ModelManager_1.ModelManager.PlotModel.CheckOptionCondition(e, i, t))
+    }
+    KSv(t, i)
+    {
+        var e = ModelManager_1.ModelManager.PlotModel.PlotConfig;
+        e.AutoPlayState = 0;
+        e.AutoPlayStateCache = 0;
+        this.d40(!0);
+        this.m40();
+        this.WSv?.();
+        let o = "";
+        e = t?.Options?.[i];
+        o = e?.OptionLockTip?.TidHintText ? PublicUtil_1.PublicUtil.GetConfigTextByKey(e.OptionLockTip.TidHintText) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(LOCKED_OPTION_TIPS_TEXT_ID) ?? LOCKED_OPTION_TIPS_TEXT_ID, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 锁定选项暂停自动选择", ["id", t?.Id], ["optionIndex", i])
+    }
+    y40(t)
+    {
         return 2 === ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && "SystemOption" !== t.Type
     }
-    Xa0(t)
+    S40(t)
     {
-
         return t.AutoPlayConfig?.DisableAutoSelectOptionGroup
     }
-    Ya0(t)
+    M40(t)
     {
-
         var i = StringUtils_1.StringUtils.IsEmpty(t.TextKey) ? DEFAULT_IMPORTANT_TEXT_KEY : t.TextKey;
-        i = (this.Aa0?.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i) ?? i), t.IconId ? TalkOptionIconById_1.configTalkOptionIconById.GetConfig(t.IconId).Icon : DEFAULT_IMPORTANT_ICON_PATH);
-        this.Pa0 && this.ka0?.(i; this.Pa0);
-        this.ba0?.SetUIActive(!0)
+        i = (this.r40?.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i) ?? i), t.IconId ? TalkOptionIconById_1.configTalkOptionIconById.GetConfig(t.IconId).Icon : DEFAULT_IMPORTANT_ICON_PATH);
+        this.i40 && this.h40?.(i; this.i40);
+        this.t40?.SetUIActive(!0)
     }
-    Va0()
+    m40()
     {
-
-        this.ba0?.SetUIActive(!1)
+        this.t40?.SetUIActive(!1)
     }
 }
 exports.PlotAutoSelectOptionComponent = PlotAutoSelectOptionComponent;

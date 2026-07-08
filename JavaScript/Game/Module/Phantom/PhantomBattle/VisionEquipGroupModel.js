@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionEquipGroupModel = exports.VisionAssembleAttrData = exports.VisionEquipGroupData = void 0;
@@ -18,32 +17,26 @@ CommonComponentDefine_1 = require("../../Common/CommonComponentDefine");
 PhantomDataBase_1 = require("./Data/PhantomDataBase");
 class VisionEquipGroupData
 {
-
     constructor()
     {
-
         this.Xy = 0;
         this.he = "";
         this.Zh_ = new Array
     }
     GetIndex()
     {
-
         return this.Xy
     }
     GetName()
     {
-
         return this.he
     }
     GetVisionUniqueIdList()
     {
-
         return this.Zh_
     }
     Phrase(e, r)
     {
-
         this.Xy = e;
         this.he = r.H8n;
         this.Zh_ = r.w5n
@@ -52,10 +45,8 @@ class VisionEquipGroupData
 exports.VisionEquipGroupData = VisionEquipGroupData;
 class VisionAssembleAttrData
 {
-
     constructor()
     {
-
         this.CompareMode = !1;
         this.AttrId = 0;
         this.IfPercentage = !1;
@@ -64,13 +55,11 @@ class VisionAssembleAttrData
     }
     GetPriority()
     {
-
         var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionAttrSortArray().findIndex(e => e === this.AttrId);
         return -1 === e ? 0 : 999 - e
     }
     GetId()
     {
-
         var e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(this.AttrId);
         return e ? e.Id : 0
     }
@@ -78,16 +67,13 @@ class VisionAssembleAttrData
 exports.VisionAssembleAttrData = VisionAssembleAttrData;
 class VisionEquipGroupModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.el_ = new Array;
         this.FilterDataLength = 0;
         this.dP_ = (e, r) =>
         {
-
             var t = r.GetPriority();
             o = e.GetPriority();
             a = 0 !== t;
@@ -97,12 +83,10 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
     }
     RefreshVisionEquipGroupData(r)
     {
-
         this.el_ = new Array;
         var t = r.length;
         for (let e = 0; e < t; e++)
         {
-
             var o = new VisionEquipGroupData;
             o.Phrase(e, r[e]);
             this.el_.push(o)
@@ -111,17 +95,14 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
     }
     CheckVisionListIfInGroup(t)
     {
-
         var e = this.el_.length;
         for (let r = 0; r < e; r++)
         {
-
             var o = this.el_[r];
             let e = !0;
             for (const a of t)
                 if (!o.GetVisionUniqueIdList().includes(a))
                 {
-
                     e = !1;
                     break
                 } if (e) return !0
@@ -130,22 +111,18 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
     }
     GetVisionEquipGroupList()
     {
-
         return this.el_
     }
     GetVisionEquipGroupDataByIndex(r)
     {
-
         return this.el_.find(e => e.GetIndex() === r)
     }
     GetVisionFetterDataByIncIdList(r)
     {
-
         var t = new Array;
         o = r.length;
         for (let e = 0; e < o; e++)
         {
-
             var a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r[e]);
             a && t.push(a)
         }
@@ -154,10 +131,8 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
         const i = new Array;
         return e.forEach((e, o) =>
         {
-
             e.forEach((e, r) =>
             {
-
                 var t = new PhantomDataBase_1.VisionFetterData;
                 t.FetterGroupId = o;
                 t.FetterId = r;
@@ -169,17 +144,14 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
     }
     GetVisionAssembleViewAttrData(e, r, t)
     {
-
         let o = [];
         if (-1 === e)
         {
-
             var a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t);
             o = Array.from(a.GetPhantomData().GetIncrIdList())
         }
         else
         {
-
             a = this.GetVisionEquipGroupDataByIndex(e);
             if (!a) return [];
             o = a.GetVisionUniqueIdList()
@@ -189,18 +161,15 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
     }
     rl_(t, o)
     {
-
         var e = o.length;
         for (let r = 0; r < e; r++)
         {
-
             var a;
             i = o[r];
             let e = !1;
             for (const n of t)
                 if (n.AttrId === i.AttrId && n.IfPercentage === i.IfPercentage)
                 {
-
                     n.CompareValue = i.CurrentValue;
                     e = !0;
                     break
@@ -209,25 +178,20 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
     }
     il_(e, r)
     {
-
         e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e).GetPhantomData().GetIncrIdList();
         return this.tl_(Array.from(e), r)
     }
     tl_(r, t)
     {
-
         var o = new Array;
         a = r.length;
         for (let e = 0; e < a; e++)
         {
-
             var i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r[e]);
             if (i)
             {
-
                 for (const p of i.GetPhantomMainProp())
                 {
-
                     var n;
                     s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(p.Yws);
                     l = s.AddType === CommonComponentDefine_1.RATIO;
@@ -235,7 +199,6 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
                     for (const c of o)
                         if (c.AttrId === s.PropId && c.IfPercentage === l)
                         {
-
                             c.CurrentValue += p.e5n;
                             e = !0;
                             break
@@ -243,7 +206,6 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
                 }
                 for (const g of i.GetPhantomSubProp())
                 {
-
                     var u;
                     f = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(g.Yws);
                     _ = f.AddType === CommonComponentDefine_1.RATIO;
@@ -251,7 +213,6 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
                     for (const h of o)
                         if (h.AttrId === f.PropId && h.IfPercentage === _)
                         {
-
                             h.CurrentValue += g.e5n;
                             e = !0;
                             break
@@ -263,24 +224,20 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
     }
     SaveLocalTopTipState(e)
     {
-
         e = e ? 1 : 0;
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionTopTipsState, e)
     }
     GetLocalTipsState()
     {
-
         return 1 === LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionTopTipsState)
     }
     GetVisionGroupFirstOpenState()
     {
-
         var e = ModelManager_1.ModelManager.FunctionModel.IsOpen(10075);
         return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenVisionGroup, Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenVisionGroup), (ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenVisionGroup).Get() ?? !0) && e
     }
     SaveVisionGroupFirstOpenState(e)
     {
-
         ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenVisionGroup).Set(e)
     }
 }

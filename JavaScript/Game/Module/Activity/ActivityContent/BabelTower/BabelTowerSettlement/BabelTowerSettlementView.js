@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BabelTowerSettlementView = void 0;
@@ -32,10 +31,8 @@ BabelTowerSettlementDeTermLayoutItem_1 = require("./BabelTowerSettlementDeTermLa
 BabelTowerSettlementRoleItem_1 = require("./BabelTowerSettlementRoleItem");
 class BabelTowerSettlementView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Roc = void 0;
@@ -48,37 +45,33 @@ class BabelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.CCc = void 0;
         this.avc = 0;
         this.Sai = 0;
+        this.xDv = () =>
+        {
+            var e;
+            this.Pe && (e = BabelTowerController_1.BabelTowerController.GetBabelTowerData().IsRankImproved(this.Pe.LevelId); this.GetButton(22)?.RootUIComp.SetUIActive(e))
+        };
         this.PRc = () =>
         {
-
             var e = new BabelTowerSettlementDeTermLayoutItem_1.BabelTowerSettlementDeTermLayoutItem;
             return e.TemplateActor = this.GetItem(12).GetOwner(), e
         };
         this.uyi = () => new BabelTowerSettlementRoleItem_1.BabelTowerSettlementRoleItem;
         this.T_c = () =>
         {
-
             this.b_c()
         };
         this.xco = () =>
         {
-
-            this.CloseMe(() =>
+            UiManager_1.UiManager.OpenView("BabelTowerHardLevelChoseView",
             {
-
-                UiManager_1.UiManager.OpenView("BabelTowerHardLevelChoseView",
-                {
-
-                    IfReturnToBabelTowerMainView: !0,
-                    IfLeaveInstanceDungeonWhenMainViewClose: !0
-                })
-            })
+                IfReturnToBabelTowerMainView: !0,
+                IfLeaveInstanceDungeonWhenMainViewClose: !0
+            });
+            this.CloseMe()
         };
         this.HQ1 = () =>
         {
-
             var e = {
-
                 IsDeTerm: !1,
                 ConfigId: this.Pe?.BuffIdList?.[0] ?? 0,
                 ShowWays: !1
@@ -87,40 +80,39 @@ class BabelTowerSettlementView extends UiViewBase_1.UiViewBase
         };
         this.$Q1 = () =>
         {
-
             var e = {
-
                 IsDeTerm: !1,
                 ConfigId: this.Pe?.BuffIdList?.[1] ?? 0,
                 ShowWays: !1
             };
             UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e)
         };
+        this.Nnv = () =>
+        {
+            UiManager_1.UiManager.OpenView("BabelTowerRankView", BabelTowerController_1.BabelTowerController.ActivityId)
+        };
         this.tv1 = () =>
         {
-
             this.iv1()
         }
     }
     OnRegisterComponent()
     {
-
-        this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIArtText], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UITexture], [9, UE.UIVerticalLayout], [10, UE.UIHorizontalLayout], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIVerticalLayout], [17, UE.UIButtonComponent], [18, UE.UIItem], [19, UE.UIButtonComponent], [20, UE.UIButtonComponent]];
+        this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIArtText], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UITexture], [9, UE.UIVerticalLayout], [10, UE.UIHorizontalLayout], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIVerticalLayout], [17, UE.UIButtonComponent], [18, UE.UIItem], [19, UE.UIButtonComponent], [20, UE.UIButtonComponent], [21, UE.UIItem], [22, UE.UIButtonComponent], [23, UE.UIText]];
         this.BtnBindInfo = [[14;
 this.T_c], [17;
 this.xco], [19;
 this.HQ1], [20;
-this.$Q1]]
+this.$Q1], [22;
+this.Nnv]]
     }
     OnBeforeCreate()
     {
-
         this.FQc = new UiBehaviorGachaSequence_1.UiBehaviorGachaSequence;
         this.AddUiBehavior(this.FQc)
     }
     async OnBeforeStartAsync()
     {
-
         var e, i;
         this.Roc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.PRc);
         this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(16); this.uyi);
@@ -129,7 +121,6 @@ this.$Q1]]
     }
     OnHandleLoadScene()
     {
-
         this.Qma = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("SceneCamera1"), 0);
         this.FQc.BindSceneSequenceCamera(this.Qma);
         this.Hha = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("UpdateInteractBP"), 0);
@@ -138,52 +129,41 @@ this.$Q1]]
     }
     OnBeforeShow()
     {
-
         this.TryPlayRoleSequence()
     }
     OnAddEventListener()
     {
-
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.tv1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.tv1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo; this.xDv)
     }
     OnRemoveEventListener()
     {
-
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.tv1)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.tv1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo; this.xDv)
     }
     b_c()
     {
-
         var e = new UiAsyncTask_1.UiAsyncTask("OpenShareView", async () =>
         {
-
             await this.L_c()
         });
         this.RunAsyncTask(e)
     }
     async c2a()
     {
-
         return new Promise(e =>
         {
-
             TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-
                 e()
             })
         })
     }
     async L_c()
     {
-
         this.SetShareState(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
         try
         {
-
             await this.c2a();
             var e = {
-
                 ScreenShot: !1,
                 IsHiddenBattleView: !1,
                 HandBookPhotoData: void 0,
@@ -201,19 +181,16 @@ this.$Q1]]
         }
         catch (e)
         {
-
             e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 43, "打开分享界面异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 43, "打开分享界面异常", ["error", e])
         }
         finally
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
             this.SetShareState(!0)
         }
     }
     async RefreshAsync()
     {
-
         var e;
         i = this.Pe;
         t = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(i.LevelId);
@@ -230,20 +207,17 @@ this.$Q1]]
         a = this.GetTexture(8);
         s = (r.SetUIActive(1 <= o); a.SetUIActive(2 <= o), 1 <= o && (e = BabelTowerBuffById_1.configBabelTowerBuffById.GetConfig(t[0]); this.SetTextureByPath(e.Texture, r)), 2 <= o && (e = BabelTowerBuffById_1.configBabelTowerBuffById.GetConfig(t[1]); this.SetTextureByPath(e.Texture, a)), i.DeTermIdList);
         n = s?.length ?? 0;
-        if (s && 0 !== n)
+        if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(23), "Babel_fuhe_jiesuan", n), s && 0 !== n)
         {
-
             this.GetVerticalLayout(9).RootUIComp.SetUIActive(!0);
             let e = Math.floor(n / BabelTowerDefine_1.BABEL_TOWER_SETTLEMENT_DETERM_LINE_COUNT);
             0 < n % BabelTowerDefine_1.BABEL_TOWER_SETTLEMENT_DETERM_LINE_COUNT && e++;
             var h = new Array(e);
             for (let i = 0; i < h.length; i++)
             {
-
                 var l = [];
                 for (let e = 0; e < BabelTowerDefine_1.BABEL_TOWER_SETTLEMENT_DETERM_LINE_COUNT; e++)
                 {
-
                     var _ = i * BabelTowerDefine_1.BABEL_TOWER_SETTLEMENT_DETERM_LINE_COUNT + e;
                     if (n <= _) break;
                     l.push(s[_])
@@ -254,29 +228,27 @@ this.$Q1]]
             var w = this.Roc.GetLayoutItemList();
             for (let e = 0; e < w.length; e++)
             {
-
                 var B = e % 2 == 0 ? this.gCc : this.CCc;
                 w[e].SetLayoutPadding(B)
             }
         }
         else this.GetVerticalLayout(9).RootUIComp.SetUIActive(!1);
-        await this.tFe.RefreshByDataAsync(i.TeamRoleIdList)
+        await this.tFe.RefreshByDataAsync(i.TeamRoleIdList);
+        r = BabelTowerController_1.BabelTowerController.GetBabelTowerData().IsRankImproved(i.LevelId);
+        this.GetButton(22)?.RootUIComp.SetUIActive(r)
     }
     iv1()
     {
-
         var e, i;
         this.Sai <= 0 || (e = ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.Sai); this.GetItem(18).SetUIActive(e), e && (i = (e = [...ShareRewardById_1.configShareRewardById.GetConfig(this.Sai).Reward][0])[0]; e = e[1]; i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(i).IconSmall, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "BabelTowerResultShare_Text", i, e)))
     }
     SetShareState(e)
     {
-
         this.GetButton(17)?.RootUIComp.SetUIActive(e);
         this.GetItem(13)?.SetUIActive(e)
     }
     TryPlayRoleSequence()
     {
-
         this.M_c || (this.M_c = !0; this.FQc.PlayRoleSequence(this.avc))
     }
 }

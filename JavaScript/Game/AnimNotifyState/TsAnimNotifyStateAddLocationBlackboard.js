@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,10 +10,8 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 class AddLocationBlackboardParams
 {
-
     constructor()
     {
-
         this.TotalDuration = -0;
         this.AddOffset = Vector_1.Vector.Create();
         this.RunTime = -0
@@ -25,10 +22,8 @@ paramsMaps = new Map;
 tmpVector = Vector_1.Vector.Create();
 class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AddLocationKey = "";
         this.Curve = void 0;
@@ -39,7 +34,6 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(t, r, e)
     {
-
         var a = t.GetOwner();
         if (!(a instanceof TsBaseCharacter_1.default)) return !1;
         var s = a.CharacterActorComponent.Entity.Id;
@@ -49,7 +43,6 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
         var i = 0 < paramsPool.length ? paramsPool.pop() : new AddLocationBlackboardParams;
         switch (i.TotalDuration = e; i.RunTime = 0; this.黑板类型)
         {
-
             case 0:
                 var n = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s; this.AddLocationKey);
                 if (!n) return !1;
@@ -63,7 +56,6 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
             case 2:
             case 3:
             {
-
                 let t = void 0;
                 if (!(t = 2 === this.黑板类型 ? ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(s; this.AddLocationKey) : ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(s; this.AddLocationKey))) return !1;
                 n = EntitySystem_1.EntitySystem.Get(t);
@@ -78,14 +70,12 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
         return o.set(s, i);
         this.NeedChangeToFlying && a.KuroSetMovementMode(
         {
-
             Mode: 5,
             Context: "[TsAnimNotifyStateAddLocationBlackboard.K2_NotifyBegin]"
         }), !0
     }
     K2_NotifyTick(r, t, e)
     {
-
         r = r.GetOwner();
         if (!(r instanceof TsBaseCharacter_1.default)) return !1;
         var r = r.CharacterActorComponent.Entity;
@@ -96,11 +86,10 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
         if (!s) return !1;
         if (!(s.RunTime >= s.TotalDuration))
         {
-
             a = Math.min(s.TotalDuration, s.RunTime + e);
             let t = 0;
             t = this.Curve ? this.Curve.GetFloatValue(a / s.TotalDuration) - this.Curve.GetFloatValue(s.RunTime / s.TotalDuration) : (a - s.RunTime) / s.TotalDuration;
-            r = r.GetComponent(191);
+            r = r.GetComponent(193);
             s.AddOffset.Multiply(t, tmpVector), r.MoveCharacter(tmpVector, e);
             s.RunTime = a
         }
@@ -108,14 +97,12 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, r)
     {
-
         var e, a;
         t = t.GetOwner();
         return t instanceof TsBaseCharacter_1.default && !!(e = paramsMaps.get(this.AddLocationKey)) && (t = t.CharacterActorComponent.Entity.Id, (a = e.get(t)) && (paramsPool.push(a), e.delete(t)), !0)
     }
     GetNotifyName()
     {
-
         return "黑板位置设置角色位置偏移"
     }
 }

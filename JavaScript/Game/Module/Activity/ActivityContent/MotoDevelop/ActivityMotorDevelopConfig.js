@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityMotorDevelopConfig = void 0;
@@ -10,15 +9,12 @@ MotorDevelopTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/Mot
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class ActivityMotorDevelopConfig extends ConfigBase_1.ConfigBase
 {
-
     GetActivityDataById(e)
     {
-
         return MotorDevelopActivityByActivityId_1.configMotorDevelopActivityByActivityId.GetConfig(e)
     }
     GetMotorDevelopTaskById(e)
     {
-
         return MotorDevelopTaskByTaskId_1.configMotorDevelopTaskByTaskId.GetConfig(e)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewCollection = void 0;
@@ -28,10 +27,8 @@ ActivityFunctionalArea_1 = require("../UniversalComponents/Functional/ActivityFu
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityBaseData = void 0;
         this.LNe = void 0;
@@ -43,35 +40,27 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
         this.xNe = 0;
         this.wNe = t =>
         {
-
             t === this.ActivityBaseData.Id && this.BNe()
         };
         this.DSe = t =>
         {
-
             this.ActivityBaseData.QuestStateMap.get(t) && (this.bNe(); this.qNe(); this.GNe())
         };
         this.NNe = () =>
         {
-
             var t = this.ActivityBaseData.GetAllRewardQuestDataList();
             UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", t)
         };
         this.ONe = () =>
         {
-
             switch (this.ActivityBaseData.GetProgressState())
             {
-
                 case 0:
                 {
-
                     const e = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
                     var t = () =>
                     {
-
                         var t = {
-
                             MarkId: ModelManager_1.ModelManager.QuestNewModel.TryGetMapMarkIdByQuestId(e),
                             MarkType: 12,
                             OpenFogId: 0
@@ -80,7 +69,6 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
                     };
                     if (!ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e))
                     {
-
                         QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 2, 0, t);
                         break
                     }
@@ -90,7 +78,6 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
                 case 1:
                     var [t] = this.ActivityBaseData.GetCurrentProgress();
                     t = {
-
                         MarkId: ConfigManager_1.ConfigManager.ActivityCollectionConfig.GetActivityCollectionConfig(t + 1).MarkId,
                         MarkType: 0,
                         OpenFogId: 0
@@ -106,14 +93,12 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnSetData()
     {}
     async OnBeforeStartAsync()
     {
-
         var t = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(t.GetOwner()); this.GetItem(1));
         t = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(t.GetOwner()); this.GetItem(2));
@@ -124,7 +109,6 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnStart()
     {
-
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
         this.DNe.SetUiActive(!1);
@@ -133,17 +117,14 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     OnRefreshView()
     {
-
         this.bNe();
         this.FNe();
         this.qNe();
@@ -153,30 +134,25 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     GNe()
     {
-
         var t;
         this.ActivityBaseData.IsHasNewQuestRedDot() && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectionAtivity_NewQuest"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t))
     }
     OnTimer(t)
     {
-
         this.FNe()
     }
     bNe()
     {
-
         this.ActivityBaseData.RefreshRewardData()
     }
     FNe()
     {
-
         var [t, e] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e);
         this.PNe && this.RNe?.SetDescriptionByTextId("CollectionAtivity_AcceptQuestTime"; this.HNe(this.xNe))
     }
     qNe()
     {
-
         var [t] = this.ActivityBaseData.GetCurrentProgress();
         e = this.ActivityBaseData.GetTotalProgress();
         i = this.ActivityBaseData.GetCurrentProgressQuestId();
@@ -185,7 +161,6 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
         s = (this.RNe?.SetProgressPercent(t / e), MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemShow_Text"));
         switch (this.RNe?.SetProgressTextByText(StringUtils_1.StringUtils.Format(s, t.toString(), e.toString())); this.RNe?.SetTitleByTextId("CollectActivity_schedule"); this.ActivityBaseData.GetProgressState())
         {
-
             case 0:
                 var n = this.ActivityBaseData.GetPreShowGuideQuestName();
                 this.RNe?.SetDescriptionByText(n);
@@ -201,7 +176,6 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     HNe(t)
     {
-
         var e = TimeUtil_1.TimeUtil.GetServerTime();
         t = Math.max(t - e, TimeUtil_1.TimeUtil.Minute);
         e = this.jNe(t);
@@ -209,12 +183,10 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     jNe(t)
     {
-
         return t > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : t > CommonDefine_1.SECOND_PER_HOUR ? [2, 2] : [1, 1]
     }
     kNe()
     {
-
         var t = this.ActivityBaseData.GetPreviewReward();
         this.UNe.SetTitleByTextId("CollectActivity_reward");
         this.UNe.InitGridLayout(this.UNe.InitCommonGridItem);
@@ -222,7 +194,6 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     VNe()
     {
-
         var t = this.ActivityBaseData.IsUnLock();
         this.ANe.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id);
         this.ANe.SetRewardButtonVisible(t), t && this.ANe.SetRewardButtonFunction(this.NNe);
@@ -230,19 +201,16 @@ class ActivitySubViewCollection extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     BNe()
     {
-
         var t = this.ActivityBaseData.IsHasRewardRedPoint();
         t = (this.ANe.SetRewardRedDotVisible(t); this.ActivityBaseData.IsHasNewQuestRedDot());
         this.ANe.FunctionButton.SetRedDotVisible(t)
     }
     PlaySubViewSequence(t)
     {
-
         this.WNe()
     }
     WNe()
     {
-
         var [t] = this.ActivityBaseData.GetCurrentProgress();
         t = "Shape0" + t;
         this.LevelSequencePlayer.GetCurrentSequence() === t ? this.LevelSequencePlayer.ReplaySequenceByKey(t) : this.LevelSequencePlayer.PlayLevelSequenceByName(t, !1)

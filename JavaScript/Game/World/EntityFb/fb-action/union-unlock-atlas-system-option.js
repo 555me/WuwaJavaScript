@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionUnlockAtlasSystemOption = exports.unionToUnionUnlockAtlasSystemOption = exports.UnionUnlockAtlasSystemOption = void 0;
@@ -12,10 +11,8 @@ var UnionUnlockAtlasSystemOption;
 
 function unionToUnionUnlockAtlasSystemOption(o, n)
 {
-
     switch (UnionUnlockAtlasSystemOption[o])
     {
-
         case "NONE":
             return;
         case "UnlockGeographicalAtlas":
@@ -31,10 +28,8 @@ function unionToUnionUnlockAtlasSystemOption(o, n)
 
 function unionListToUnionUnlockAtlasSystemOption(o, n, t)
 {
-
     switch (UnionUnlockAtlasSystemOption[o])
     {
-
         case "NONE":
             return;
         case "UnlockGeographicalAtlas":
@@ -48,7 +43,6 @@ function unionListToUnionUnlockAtlasSystemOption(o, n, t)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.UnlockGeographicalAtlas = 1] = "UnlockGeographicalAtlas";
     o[o.UnlockNounAtlas = 2] = "UnlockNounAtlas";

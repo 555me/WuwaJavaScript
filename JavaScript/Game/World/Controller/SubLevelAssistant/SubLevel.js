@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SubLevel = void 0;
@@ -15,10 +14,8 @@ GameModePromise_1 = require("../../Define/GameModePromise");
 LoadLevelDefine_1 = require("../../Define/LoadLevelDefine");
 class SubLevel
 {
-
     constructor(e, i)
     {
-
         this.Path = e;
         this.VisibleAfterLoad = i;
         this.LoadState = 0;
@@ -33,7 +30,6 @@ class SubLevel
         this.xd1 = void 0;
         this.Ud1 = e =>
         {
-
             e === this.LinkId && this.Pd1?.SetResult(!0)
         };
         this.xd1 = (0, puerts_1.toManualReleaseDelegate)(this.Ud1);
@@ -41,23 +37,19 @@ class SubLevel
     }
     get LoadVisibleParam()
     {
-
         return !this.DependOnBeginPlayLogic || this.VisibleAfterLoad
     }
     get IsVisible()
     {
-
         return this.DependOnBeginPlayLogic ? this.Level?.IsLevelVisible() ?? !1 : this.Yz1
     }
     Dispose()
     {
-
         this.Pd1?.IsPending() && this.Pd1?.SetResult(!1);
         this.Pd1 = void 0, UE.KuroSubLevelVisibleSubsystem.GetSubSystem(GlobalData_1.GlobalData.GameInstance).RemoveLevel(this.LinkId), (this.Level = void 0, puerts_1.releaseManualReleaseDelegate)(this.Ud1)
     }
     async OnLevelLoad(e)
     {
-
         var i;
         e ? (this.Level = e; this.Yz1 = this.LoadVisibleParam; this.DependOnBeginPlayLogic || (e = e.GetLoadedLevel(), (i = UE.KuroSubLevelVisibleSubsystem.GetSubSystem(GlobalData_1.GlobalData.GameInstance)).AddLevel(this.LinkId, e); i.SetOneFrameExecuteCount(Platform_1.Platform.IsPcPlatform() ? LoadLevelDefine_1.PC_ONEFRAME_MAXSET_COUNT : LoadLevelDefine_1.MOBILE_ONEFRAME_MAXSET_COUNT), await this.SetLevelVisible(this.VisibleAfterLoad, "OnLevelLoad", !1)); this.LoadState = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 3, "SubLevelController:加载的子关卡不存在", ["LinkId";
 this.LinkId], ["Level";
@@ -66,25 +58,21 @@ this.Path]);
     }
     async SetLevelVisible(e, i; t = !0)
     {
-
         this.Level && this.Level.IsLevelLoaded() ? (t && 1 === this.LoadState && await this.LoadPromise.Promise; this.DependOnBeginPlayLogic ? await this.zz1(this.Level, e, i) : await this.Jz1(e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 18, "SetLevelVisible:失败,Level未加载完毕", ["path";
 this.Path], ["LinkId";
 this.LinkId], ["bVisible", e], ["reason", i])
     }
     async zz1(e, i, t)
     {
-
         var s = e.IsLevelVisible();
         if (s !== i)
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 18, "SetLevelVisibleWithBeginPlay:开始", ["path";
 this.Path], ["LinkId";
 this.LinkId], ["bVisible", i], ["reason", t]);
             const a = new CustomPromise_1.CustomPromise;
             var s = () =>
             {
-
                 a.SetResult(!0)
             };
             o = i ? e.OnLevelShown : e.OnLevelHidden;
@@ -97,7 +85,6 @@ this.LinkId], ["bVisible", i], ["reason", t])
     }
     async Jz1(e, i)
     {
-
         var t;
         this.Yz1 !== e && (this.Yz1 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 18, "SetLevelVisibleNoBeginPlay:开始", ["path";
 this.Path], ["LinkId";

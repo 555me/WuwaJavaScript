@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkillCdModel = void 0;
@@ -12,10 +11,8 @@ PassiveSkillCdData_1 = require("./SkillCd/PassiveSkillCdData");
 SkillCdData_1 = require("./SkillCd/SkillCdData");
 class SkillCdModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dQe = new SkillCdData_1.WorldSkillCdData;
         this.CQe = new PassiveSkillCdData_1.WorldPassiveSkillCdData;
@@ -25,18 +22,15 @@ class SkillCdModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return !0
     }
     OnLeaveLevel()
     {
-
         return this.gQe.Clear();
         this.fQe.Clear(), !0
     }
     OnClear()
     {
-
         return this.dQe.Clear();
         this.CQe.Clear();
         this.gQe.Clear();
@@ -44,34 +38,28 @@ class SkillCdModel extends ModelBase_1.ModelBase
     }
     GetCurWorldSkillCdData()
     {
-
         return this.pQe() ? this.dQe : this.gQe
     }
     GetCurWorldPassiveSkillCdData()
     {
-
         return this.pQe() ? this.CQe : this.fQe
     }
     HandlePlayerSkillInfoPbNotify(e)
     {
-
         this.dQe.HandlePlayerSkillInfoPbNotify(e)
     }
     HandlePassiveSkillNotify(e)
     {
-
         this.CQe.HandlePassiveSkillNotify(e)
     }
     pQe()
     {
-
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
         if (0 !== e && 0 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).ShareAttri) return !1;
         return !0
     }
     GetGroupSkillCdInfoBySkillId(e, i)
     {
-
         var a = this.GetCurWorldSkillCdData();
         let t = a.AllShareSkillCdData;
         var l = t.SkillId2GroupIdMap.get(i);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleElementGrid = void 0;
@@ -10,27 +9,22 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 class RoleElementGrid extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.ZIt = 0;
         this.CreateThenShowByActor(e)
     }
     get Lo()
     {
-
         return this.ZIt ? ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(this.ZIt) : void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UISprite]]
     }
     gbt()
     {
-
         var e, t;
         i = this.GetTexture(0);
         s = this.GetSprite(1);
@@ -38,7 +32,6 @@ class RoleElementGrid extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e)
     {
-
         this.ZIt = e;
         this.gbt()
     }

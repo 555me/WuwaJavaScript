@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsRogueBossTrackedMarker = void 0;
@@ -25,10 +24,8 @@ MARGIN_B = 495;
 RAD_2_DEG = 180 / Math.PI;
 class SurvivorsRogueBossTrackedMarker extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.DirectionArrow = void 0;
         this.MarkerActor = void 0;
@@ -53,81 +50,68 @@ class SurvivorsRogueBossTrackedMarker extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem]]
     }
     OnStart()
     {
-
         this.DirectionArrow = this.GetItem(0);
         this.AnimSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
         this.AnimSequencePlayer.BindSequenceCloseEvent(e =>
         {
-
             "Close" === e && this.Recycle()
         })
     }
     OnAfterShow()
     {
-
         super.OnAfterShow();
         this.AnimSequencePlayer.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close");
         this.AnimSequencePlayer.PlayOrReplaySequenceByName("Start")
     }
     OnBeforeShow()
     {
-
         this.TickEnabled = !0
     }
     OnBeforeHide()
     {
-
         this.TickEnabled = !1
     }
     async CreateByPoolResourceIdAsync(e, t)
     {
-
         await this.Bh_(e, t);
         this.IsDestroyOrDestroying || this.WaitToDestroy || await this.CreateByActorAsync(this.MarkerActor.Actor, t)
     }
     async Bh_(e, t)
     {
-
         this.ResourceId = e;
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         this.MarkerActor = await UiActorPool_1.UiActorPool.GetAsync(e), void 0 !== t && this.MarkerActor.UiItem.SetUIParent(t)
     }
     Recycle()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "SurvivorsRogueBossTrackedMarker.Recycle"), UiActorPool_1.UiActorPool.RecycleAsync(this.MarkerActor; this.ResourceId)
     }
     DelayRecycle()
     {
-
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "SurvivorsRogueBossTrackedMarker.DelayRecycle"); this.AnimSequencePlayer.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
         else if (this.AnimSequencePlayer.IsPlayingSequence("Close")) return;
         this.AnimSequencePlayer.PlayOrReplaySequenceByName("Close")
     }
     OnTick(e)
     {
-
         var t;
         this.TickEnabled && Global_1.Global.CharacterController && this.TrackedEntity && (t = this.TrackedEntity.KscEntity) && this.UpdateTargetPosition(t.D_K2_GetActorLocation())
     }
     UpdateTargetPosition(e)
     {
-
         var t;
         i = Global_1.Global.CharacterController;
         s = UE.GameplayStatics.D_ProjectWorldToScreen(i, e; this.ScreenPositionRef);
-        e = (s || ((e = (t = ModelManager_1.ModelManager.CameraModel.CameraTransform).InverseTransformPositionNoScale(e)).X = -e.X; t = t.TransformPositionNoScale(e), UE.GameplayStatics.D_ProjectWorldToScreen(i, t; this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
+        e = (s || ((e = (t = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(e)).X = -e.X; t = t.TransformPositionNoScale(e), UE.GameplayStatics.D_ProjectWorldToScreen(i, t; this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
         this.ScreenPosition.Set(e.X, e.Y);
         this.LastScreenPosition.Equals(this.ScreenPosition, 1) || (this.LastScreenPosition.DeepCopy(this.ScreenPosition); i = ModelManager_1.ModelManager.BattleUiModel; this.ScreenPosition.MultiplyEqual(i.ScreenPositionScale).AdditionEqual(i.ScreenPositionOffset).MultiplyEqual(this.PointTransport); this.InRange = this.ClampToEllipse(this.ScreenPosition, s); this.RootItem.SetAnchorOffset(this.ScreenPosition.ToUeVector2D()); this.InRange ? this.SetUiActive(!1) : (this.TempRotator.Reset(); this.TempRotator.Yaw = Math.atan2(this.ScreenPosition.Y; this.ScreenPosition.X) * RAD_2_DEG; this.DirectionArrow.SetUIRelativeRotation(this.TempRotator.ToUeRotator()); this.SetUiActive(!0)))
     }
     ClampToEllipse(e, t)
     {
-
         var i = e.X;
         s = e.Y;
         r = this.LimitA;

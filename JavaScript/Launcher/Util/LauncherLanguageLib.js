@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LauncherLanguageLib = exports.languageCultureMap = exports.LaunchLangDefine = exports.KOREAN_ISO639_1 = exports.ENGLISH_ISO639_1 = void 0;
@@ -12,11 +11,9 @@ LauncherStorageLib_1 = require("./LauncherStorageLib");
 
 function objToMap(e)
 {
-
     var a = new Map;
     for (const L in e)
     {
-
         var n = Number(L);
         isNaN(n) || a.set(n, e[L])
     }
@@ -41,10 +38,8 @@ CHS_AUDIO = CHINESE_ISO639_1;
 PUBLICATION_TYPE = "Publication";
 class LaunchLangDefine
 {
-
     constructor(e, a, n)
     {
-
         this.LanguageType = e;
         this.LanguageCode = a;
         this.AudioCode = n
@@ -56,27 +51,22 @@ languageCodeMap = new Map;
 for (const h of languageList) languageTypeMap.set(h.LanguageType, h), languageCodeMap.set(h.LanguageCode, h);
 class LauncherLanguageLib
 {
-
     static set HIr(e)
     {
-
         LauncherLanguageLib.T8 = e, UE.LGUIFontData.SetAllFontCurrentCulture(exports.languageCultureMap.get(e))
     }
     static GetDefaultCulture(e)
     {
-
         return e.includes(CHINESE_ISO639_1) ? CHS : exports.ENGLISH_ISO639_1
     }
     static Mnh()
     {
-
         var e = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.TextLanguage);
         a = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.VoiceLanguage);
         if (void 0 !== e && void 0 !== a) return new Map([[TEXTLANGUAGE, e], [VOICELANGUAGE, a]]);
         e = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.MenuData);
         if (void 0 === e)
         {
-
             a = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.PlayMenuInfo, "");
             if (a && "" !== a) return objToMap(JSON.parse(a))
         }
@@ -84,16 +74,13 @@ class LauncherLanguageLib
     }
     static Initialize(a)
     {
-
         if (!this.gU)
         {
-
             this.gU = !0;
             var n = LauncherLanguageLib.Mnh();
             L = void 0 !== n;
             if (L || a || UE.KuroLauncherLibrary.GetAppInternalUseType() === PUBLICATION_TYPE)
             {
-
                 let e = void 0;
                 L ? e = n : (e = new Map; a = LauncherConfigLib_1.LauncherConfigLib.GetMenuConfigByFunctionId(TEXTLANGUAGE), e.set(TEXTLANGUAGE, a ? a.OptionsDefault : 0); L = LauncherConfigLib_1.LauncherConfigLib.GetMenuConfigByFunctionId(VOICELANGUAGE), e.set(VOICELANGUAGE, L ? L.OptionsDefault : 0));
                 n = e.get(TEXTLANGUAGE);
@@ -104,11 +91,10 @@ class LauncherLanguageLib
             }
             else
             {
-
                 var a = UE.KismetSystemLibrary.GetDefaultLanguage();
                 L = this.GetDefaultCulture(a);
                 e = UE.NewArray(UE.BuiltinString);
-                for (const r of AVAILABLE_LANGUAGES) e.Add(r);
+                for (const t of AVAILABLE_LANGUAGES) e.Add(t);
                 n = UE.KismetInternationalizationLibrary.GetSuitableCulture(e, a, L);
                 L = LauncherConfigLib_1.LauncherConfigLib.IsLanguageValid(n);
                 n = L ? n : this.GetDefaultCulture(n);
@@ -119,33 +105,37 @@ class LauncherLanguageLib
     }
     static GetPackageLanguage()
     {
-
         return this.T8
     }
     static SetPackageLanguage(e)
     {
-
         this.T8 = e
     }
     static GetPackageAudioLanguage()
     {
-
         return this.jIr
     }
     static GetAllLanguageDefines()
     {
-
         return languageList
     }
     static GetLanguageDefineByType(e)
     {
-
         return languageTypeMap.get(e)
     }
     static GetLanguageDefineByCode(e)
     {
-
         return languageCodeMap.get(e)
+    }
+    static GetUsedAudioCodes()
+    {
+        var e;
+        a = new Set;
+        n = this.GetPackageAudioLanguage();
+        L = (n && a.add(n), new Set);
+        for (const t of languageList) L.has(t.AudioCode) || (L.add(t.AudioCode); e = "UseLanguage_" + t.AudioCode, (e = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(e, "")) && 0 < e.trim().length && a.add(t.AudioCode));
+        n = [...a];
+        return LauncherLog_1.LauncherLog.Info("GetUsedAudioCodes", ["usedAudioCodes", n.join(",")]), n
     }
 }(exports.LauncherLanguageLib = LauncherLanguageLib).T8 = void 0;
 LauncherLanguageLib.jIr = void 0;

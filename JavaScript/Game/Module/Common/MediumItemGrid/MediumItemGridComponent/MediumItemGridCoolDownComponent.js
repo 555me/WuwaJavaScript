@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MediumItemGridCoolDownComponent = void 0;
@@ -12,15 +11,12 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 MediumItemGridComponent_1 = require("./MediumItemGridComponent");
 class MediumItemGridCoolDownComponent extends MediumItemGridComponent_1.MediumItemGridComponent
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText]]
     }
     OnRefresh(e)
     {
-
         var i;
         t = e.CoolDown;
         e = e.TotalCdTime;
@@ -28,12 +24,10 @@ class MediumItemGridCoolDownComponent extends MediumItemGridComponent_1.MediumIt
     }
     GetResourceId()
     {
-
         return "UiItem_ItemCD"
     }
     GetLayoutLevel()
     {
-
         return 1
     }
 }

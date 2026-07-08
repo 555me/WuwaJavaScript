@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiTaskEntityTurnTo = void 0;
@@ -15,10 +14,8 @@ TURN_SPEED = 200;
 TOLERANCE = 10;
 class LevelAiTaskEntityTurnTo extends LevelAiTask_1.LevelAiTask
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Tae = void 0;
         this.WTe = 0;
@@ -26,7 +23,6 @@ class LevelAiTaskEntityTurnTo extends LevelAiTask_1.LevelAiTask
     }
     ExecuteTask()
     {
-
         var e = this.Params;
         if (!e) return 1;
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId);
@@ -37,26 +33,21 @@ class LevelAiTaskEntityTurnTo extends LevelAiTask_1.LevelAiTask
     }
     TickTask(e)
     {
-
         this.Tae.InputRotatorProxy.Equals(this.Tae.ActorRotationProxy, TOLERANCE) && (this.Tae.Entity.GetComponent(50).CharacterMovement.MovementMode = this.WTe; this.FinishLatentTask(0))
     }
     AbortTask()
     {
-
         return this.Tae?.ClearInput(), 2
     }
     OnTaskFinished(e)
     {
-
         this.Tae = void 0;
         this.WTe = 0
     }
     qJa(e, r)
     {
-
         switch (r.Target.Type)
         {
-
             case 2:
                 var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(r.EntityId);
                 if (!t?.Valid) return !1;

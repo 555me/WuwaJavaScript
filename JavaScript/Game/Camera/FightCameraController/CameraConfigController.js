@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CameraConfigController = exports.CameraConfig = void 0;
@@ -25,10 +24,8 @@ DEFAULT_MAX_FADE_TIME = 10;
 noAimGameplayTag = -1036349300;
 class CameraConfig
 {
-
     constructor(t)
     {
-
         this.Type = 0;
         this.Tag = void 0;
         this.PcValid = !1;
@@ -43,6 +40,7 @@ class CameraConfig
         this.FadeInTime = -0;
         this.FadeOutTime = -0;
         this.IsOpenMainLoop = !1;
+        this.GravityCurveConfig = new Map;
         this.IsResetDefaultConfig = !1;
         this.IsResetCameraLock = !1;
         this.IsUniqueFade = !1;
@@ -88,6 +86,7 @@ class CameraConfig
         this.CurveSidestepConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.移动自动镜头曲线配置);
         this.VehicleConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.载具镜头);
         this.VehicleCurveConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToCurveMap(t.载具镜头曲线配置);
+        this.GravityConfig = FightCameraLogicComponent_1.FightCameraLogicComponent.TMapToMap(t.镜头重力);
         this.IsOpenMainLoop = t.是否开启主镜头缓入缓出;
         this.IsResetDefaultConfig = t.是否重置默认配置;
         this.IsResetCameraLock = t.是否重置镜头锁定;
@@ -99,10 +98,8 @@ class CameraConfig
 exports.CameraConfig = CameraConfig;
 class DtCameraConfig
 {
-
     constructor(t)
     {
-
         this.DataTable = t;
         this.ReferenceCount = 0;
         this.SubValidKeys = new Set;
@@ -112,12 +109,10 @@ class DtCameraConfig
     }
     SetToConfigs(i, s, h, e)
     {
-
         var o = CameraController_1.CameraController.GetCameraConfigList(this.DataTable);
         a = o.Num();
         for (let t = 0; t < a; t++)
         {
-
             var r;
             n = new CameraConfig(o.Get(t));
             n[e] && (n.Tag && "None" !== n.Tag.TagName ? (r = n.Tag.TagId; 2 === n.Type ? i.has(r) ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[子镜头]独有镜头配置不允许重复的Tag", ["DT";
@@ -129,7 +124,6 @@ this.DataTable.GetOuter().GetName()]))
     }
     RemoveFromConfigs(t, i, s)
     {
-
         for (const h of this.SubValidKeys) t.delete(h);
         for (const e of this.FocusValidKeys) i.delete(e);
         for (const o of this.AccompanyValidKeys) s.delete(o);
@@ -140,10 +134,8 @@ this.DataTable.GetOuter().GetName()]))
 }
 class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
 {
-
     constructor(t)
     {
-
         super(t);
         this.Rle = void 0;
         this.Ule = void 0;
@@ -164,40 +156,33 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
         this.cDn = void 0;
         this.OXa = (t, i) =>
         {
-
             i ? this.wle.has(t) || (i = this.Ple.get(t)) && (this.qle.Insert(i); this.wle.add(t); this.Fle(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, "SelfTagChanged Insert", ["tag", i.Tag.TagName]) : (i = this.Ple.get(t)) && this.wle.has(t) && !this.Camera.ContainsTag(t) && (this.qle.Remove(i); this.wle.delete(t); this.Vle(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, "SelfTagChanged Remove", ["tag", i.Tag.TagName])
         };
         this.Rtc = (t, i) =>
         {
-
             i ? this.wtc.has(t) || (i = this.Ltc.get(t)) && (this.qle.Insert(i); this.wtc.add(t); this.Fle(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, "AccompanyTagChanged Insert", ["tag", i.Tag.TagName]) : (i = this.Ltc.get(t)) && this.wtc.has(t) && !this.Camera.AccompanyContainsTag(t) && (this.qle.Remove(i); this.wtc.delete(t); this.Vle(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, "AccompanyTagChanged Remove", ["tag", i.Tag.TagName])
         };
         this.Hle = void 0;
         this.jle = "";
         this.Wle = (t, i) =>
         {
-
             i ? this.Ble.has(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 57, "Got config before Tag", ["Tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]) : (i = this.xle.get(t)) && 0 === i.LockOnParts.length && (this.qle.Insert(i); this.Ble.add(t); this.Fle(i)) : this.Ble.has(t) && (i = this.xle.get(t)) && (this.qle.Remove(i); this.Vle(i); this.Ble.delete(t))
         };
         this.OnChangeRole = (t, i) =>
         {
-
             if (!(this.AdjustCameraTagMap.size <= 0))
                 for (var [s, h] of this.AdjustCameraTagMap) this.EnableHookConfig(s, h)
         };
-        this.JJs = t =>
+        this.JJs = (t, i) =>
         {
-
-            this.SelfCharacterEntity = t
+            i === this.CameraModel?.CameraName && (this.SelfCharacterEntity = t)
         };
         this.Wzm = t =>
         {
-
             this.FloatCharacterEntity = t
         };
         this.Qzm = () =>
         {
-
             this.FloatCharacterEntity = void 0
         };
         this.Kle = !1;
@@ -220,32 +205,26 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     }
     GetDefaultConfig()
     {
-
         return this.Ule
     }
     get SelfCharacterEntity()
     {
-
         return this.Ole
     }
     set SelfCharacterEntity(t)
     {
-
         if (this.Ole !== t)
         {
-
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "CharacterChange", ["old";
 this.Ole?.Id], ["new", t?.Id]); this.Ole?.Valid)
             {
-
-                var i = this.Ole.Entity.GetComponent(220);
+                var i = this.Ole.Entity.GetComponent(222);
                 if (i?.Valid)
                     for (var [, s] of this.Ple) i.RemoveTagAddOrRemoveListener(s.Tag.TagId; this.OXa)
             }
             if (t?.Valid)
             {
-
-                var h = t.Entity.GetComponent(220);
+                var h = t.Entity.GetComponent(222);
                 if (h?.Valid)
                     for (var [, e] of this.Ple) h.AddTagAddOrRemoveListener(e.Tag.TagId; this.OXa)
             }
@@ -255,27 +234,22 @@ this.Ole?.Id], ["new", t?.Id]); this.Ole?.Valid)
     }
     get FloatCharacterEntity()
     {
-
         return this.cDn
     }
     set FloatCharacterEntity(t)
     {
-
         if (this.cDn !== t)
         {
-
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "FloatCharacterChange", ["old";
 this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
             {
-
-                var i = this.cDn.Entity.GetComponent(220);
+                var i = this.cDn.Entity.GetComponent(222);
                 if (i?.Valid)
                     for (var [, s] of this.Ltc) i.RemoveTagAddOrRemoveListener(s.Tag.TagId; this.Rtc)
             }
             if (t?.Valid)
             {
-
-                var h = t.Entity.GetComponent(220);
+                var h = t.Entity.GetComponent(222);
                 if (h?.Valid)
                     for (var [, e] of this.Ltc) h.AddTagAddOrRemoveListener(e.Tag.TagId; this.Rtc)
             }
@@ -285,23 +259,19 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
     }
     UpdateFocusTargetAndSocket(t, i)
     {
-
         let s = !1;
         if (this.Hle === t) this.jle !== i && (s = !0);
         else
         {
-
             if (this.Hle?.Valid)
             {
-
-                var h = this.Hle.GetComponent(220);
+                var h = this.Hle.GetComponent(222);
                 if (h?.Valid)
                     for (var [, e] of this.xle) h.RemoveTagAddOrRemoveListener(e.Tag.TagId; this.Wle)
             }
             if (t?.Valid)
             {
-
-                var o = t.GetComponent(220);
+                var o = t.GetComponent(222);
                 if (o?.Valid)
                     for (var [, a] of this.xle) o.AddTagAddOrRemoveListener(a.Tag.TagId; this.Wle)
             }
@@ -312,42 +282,34 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
     }
     Name()
     {
-
         return "ConfigController"
     }
     OnStart()
     {
-
         super.OnStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraCharacterChanged; this.JJs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerPossessed; this.Wzm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed; this.Qzm)
     }
     UpdateInternal(t)
     {
-
         this.UpdateConfig()
     }
     EnableHookConfig(t; i = void 0)
     {
-
         var s;
         h = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t);
-        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(220)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h), CameraController_1.CameraController.FightCamera.LogicComponent.CameraConfigController.AdjustCameraEntityHandleSet.add(e));
+        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(222)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h); this.AdjustCameraEntityHandleSet.add(e));
         this.AdjustCameraTagMap.set(t, i)
     }
     DisableHookConfig(i = void 0)
     {
-
         void 0 !== i && Object.values(IAction_1.EAdjustPlayerCamera).forEach(t =>
         {
-
             this.o1e(t, i)
         });
         for (const t of this.AdjustCameraEntityHandleSet)
         {
-
-            const s = t?.Entity?.GetComponent(220);
+            const s = t?.Entity?.GetComponent(222);
             s && (Object.values(IAction_1.EAdjustPlayerCamera).forEach(t =>
             {
-
                 s.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))
             }), s.RemoveTag(noAimGameplayTag))
         }
@@ -356,23 +318,19 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
     }
     DisableHookConfigByType(t)
     {
-
         for (const s of this.AdjustCameraEntityHandleSet)
         {
-
-            var i = s?.Entity?.GetComponent(220);
+            var i = s?.Entity?.GetComponent(222);
             i && (i.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)), i.RemoveTag(noAimGameplayTag))
         }
         this.AdjustCameraTagMap.delete(t)
     }
     GetCameraConfigByTag(t)
     {
-
         return this.Ple.get(t)
     }
     LoadConfig()
     {
-
         this.Rle = CameraController_1.CameraController.GetCameraConfigList();
         this.Ple.clear();
         this.xle.clear();
@@ -384,7 +342,6 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
         s = this.Rle.Num();
         for (let t = 0; t < s; t++)
         {
-
             var h = new CameraConfig(this.Rle.Get(t));
             h[this.e1e] && (0 === h.Type ? this.Ule = h : 1 === h.Type ? this.Ale = h : 2 === h.Type ? h.Tag && "None" !== h.Tag.TagName ? this.Ple.set(h.Tag.TagId, h) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "初始化镜头配置[DT_CameraConfigs]失败，子镜头没有正确配置Tag") : 3 === h.Type ? "None" === h.Tag.TagName ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "初始化镜头配置[DT_CameraConfigs]失败，锁定目标镜头没有正确配置Tag") : this.xle.set(h.Tag.TagId, h) : 4 === h.Type && ("None" === h.Tag.TagName ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "初始化镜头配置[DT_CameraConfigs]失败，伴随目标镜头没有正确配置Tag") : this.Ltc.set(h.Tag.TagId, h)))
         }
@@ -399,53 +356,44 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
     }
     LoadCharacterConfig(i)
     {
-
         if (i)
         {
-
             let t = this.Gle.get(i);
             if (!t)
             {
-
                 if ((t = new DtCameraConfig(i)).SetToConfigs(this.Ple; this.xle; this.Ltc; this.e1e); this.Gle.set(i, t); this.Ole?.Valid)
                 {
-
-                    var s = this.Ole.Entity.GetComponent(220);
+                    var s = this.Ole.Entity.GetComponent(222);
                     if (s?.Valid)
                         for (const n of t.SubValidKeys) s.AddTagAddOrRemoveListener(n; this.OXa)
                 }
                 if (this.Hle?.Valid)
                 {
-
-                    var h = this.Hle.GetComponent(220);
+                    var h = this.Hle.GetComponent(222);
                     if (h?.Valid)
                         for (const g of t.FocusValidKeys) h.AddTagAddOrRemoveListener(g; this.Wle)
                 }
                 if (this.FloatCharacterEntity?.Valid)
                 {
-
-                    var e = this.cDn.Entity.GetComponent(220);
+                    var e = this.cDn.Entity.GetComponent(222);
                     if (e?.Valid)
                         for (const C of t.AccompanyValidKeys) e.AddTagAddOrRemoveListener(C; this.Rtc)
                 }
                 if (this.SelfCharacterEntity)
                     for (const f of t.SubValidKeys)
                     {
-
                         var o;
                         this.Camera.ContainsTag(f) && (o = this.Ple.get(f); this.qle.Insert(o); this.wle.add(f); this.Fle(o))
                     }
                 if (this.Hle)
                     for (const _ of t.FocusValidKeys)
                     {
-
                         var a;
                         this.Camera.TargetContainsTag(_) && (a = this.xle.get(_); this.qle.Insert(a); this.Ble.add(_); this.Fle(a))
                     }
                 if (this.FloatCharacterEntity)
                     for (const m of t.AccompanyValidKeys)
                     {
-
                         var r;
                         this.Camera.AccompanyContainsTag(m) && (r = this.Ltc.get(m); this.qle.Insert(r); this.wtc.add(m); this.Fle(r))
                     }
@@ -454,36 +402,29 @@ this.cDn?.Id], ["new", t?.Id]); this.cDn?.Valid)
     }
     UnloadCharacterConfig(t)
     {
-
         if (t)
         {
-
             var i, s, h;
             e = this.Gle.get(t);
             if (e)
             {
-
                 if (--e.ReferenceCount; 0 === e.ReferenceCount)
                 {
-
                     if (this.Ole?.Valid)
                     {
-
-                        var o = this.Ole.Entity.GetComponent(220);
+                        var o = this.Ole.Entity.GetComponent(222);
                         if (o?.Valid)
                             for (const n of e.SubValidKeys) o.RemoveTagAddOrRemoveListener(n; this.OXa)
                     }
                     if (this.Hle?.Valid)
                     {
-
-                        var a = this.Hle.GetComponent(220);
+                        var a = this.Hle.GetComponent(222);
                         if (a?.Valid)
                             for (const g of e.FocusValidKeys) a.RemoveTagAddOrRemoveListener(g; this.Wle)
                     }
                     if (this.cDn?.Valid)
                     {
-
-                        var r = this.cDn.Entity.GetComponent(220);
+                        var r = this.cDn.Entity.GetComponent(222);
                         if (r?.Valid)
                             for (const C of e.AccompanyValidKeys) r.RemoveTagAddOrRemoveListener(C; this.Rtc)
                     }
@@ -503,10 +444,8 @@ t.GetOuter().GetName()])
     }
     UpdateConfig()
     {
-
         if (this.Camera.Character)
         {
-
             let t = !1;
             this.r1e() && (t = !0);
             this.SelfCharacterEntity = this.Camera.CharacterEntityHandle;
@@ -517,17 +456,14 @@ t.GetOuter().GetName()])
     }
     r1e()
     {
-
         var t, i;
         s = this.Camera.ContainsTag(1996802261);
         return s !== this.Nle && (t = this.Nle ? this.Ale : this.Ule; i = s ? this.Ale : this.Ule; this.qle.Remove(t); this.qle.Insert(i); this.Vle(t); this.Fle(i); this.Nle = s, !0)
     }
     i1e()
     {
-
         for (const h of this.Ble)
         {
-
             var t = this.xle.get(h);
             this.Camera.TargetContainsTag(h) && t.LockOnParts.includes(this.jle) || (this.qle.Remove(t); this.Ble.delete(h); this.Vle(t))
         }
@@ -535,10 +471,8 @@ t.GetOuter().GetName()])
     }
     CDn()
     {
-
         for (const h of this.wle)
         {
-
             var t = this.Ple.get(h);
             this.Camera.ContainsTag(h) || (this.qle.Remove(t); this.wle.delete(h); this.Vle(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "UpdateSelfConfig Remove", ["tag", t.Tag.TagName]))
         }
@@ -546,10 +480,8 @@ t.GetOuter().GetName()])
     }
     Atc()
     {
-
         for (const h of this.wtc)
         {
-
             var t = this.Ltc.get(h);
             this.Camera.AccompanyContainsTag(h) || (this.qle.Remove(t); this.wtc.delete(h); this.Vle(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "UpdateAccompanyConfig Remove", ["tag", t.Tag.TagName]))
         }
@@ -557,24 +489,20 @@ t.GetOuter().GetName()])
     }
     Fle(t)
     {
-
         var i = Math.min(t.FadeInTime, DEFAULT_MAX_FADE_TIME);
         i > this.Xle || (this.Kle || this.Camera.Fading && this.Camera.IsUniqueFade) && !t.IsUniqueFade || (this.Qle = !0; this.Zle = !0; this.Kle = t.IsUniqueFade; this.Xle = i; this.$le = t.FadeInCurve)
     }
     Vle(t)
     {
-
         var i = Math.min(t.FadeOutTime, DEFAULT_MAX_FADE_TIME);
         i > this.Jle || (this.Kle || this.Camera.Fading && this.Camera.IsUniqueFade) && !t.IsUniqueFade || (this.Yle = !0; this.Zle = !0; this.Kle = t.IsUniqueFade; this.Jle = i; this.zle = t.FadeOutCurve)
     }
     a1e()
     {
-
         return this.Qle && this.Yle ? this.Xle <= this.Jle : this.Qle
     }
     s1e()
     {
-
         var t;
         this.h1e();
         this.l1e();
@@ -589,19 +517,16 @@ t.GetOuter().GetName()])
     }
     o1e(t, i)
     {
-
         t = this.GetCameraConfigByTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t));
         t && (t.FadeOutTime = i)
     }
     GetCameraConfigTagsContent()
     {
-
         let i = "";
         return this.qle.ForEach(t => (i += "|" + (t.Tag?.TagName ?? "None"), !0)), i
     }
     h1e()
     {
-
         this.AutoCamera || this.Camera.CameraAutoController.Unlock(this);
         this.ModifyCamera || this.Camera.CameraModifyController.Unlock(this);
         this.AdjustCamera || this.Camera.CameraAdjustController.Unlock(this);
@@ -618,8 +543,7 @@ t.GetOuter().GetName()])
     }
     _1e(t)
     {
-
-        t.IsResetDefaultConfig && (this.Camera.ResetDefaultConfig(); this.Camera.CameraFocusController.ResetDefaultConfig(); this.Camera.CameraInputController.ResetDefaultConfig(); this.Camera.CameraModifyController.ResetDefaultConfig(); this.Camera.CameraAdjustController.ResetDefaultConfig(); this.Camera.CameraSidestepController.ResetDefaultConfig(); this.Camera.CameraAutoController.ResetDefaultConfig(); this.Camera.CameraGuideController.ResetDefaultConfig(); this.Camera.CameraRunningController.ResetDefaultConfig(); this.Camera.CameraDialogueController.ResetDefaultConfig(); this.Camera.CameraClimbController.ResetDefaultConfig());
+        t.IsResetDefaultConfig && (this.Camera.ResetDefaultConfig(); this.Camera.CameraFocusController.ResetDefaultConfig(); this.Camera.CameraInputController.ResetDefaultConfig(); this.Camera.CameraModifyController.ResetDefaultConfig(); this.Camera.CameraAdjustController.ResetDefaultConfig(); this.Camera.CameraSidestepController.ResetDefaultConfig(); this.Camera.CameraAutoController.ResetDefaultConfig(); this.Camera.CameraGuideController.ResetDefaultConfig(); this.Camera.CameraRunningController.ResetDefaultConfig(); this.Camera.CameraDialogueController.ResetDefaultConfig(); this.Camera.CameraClimbController.ResetDefaultConfig(); this.Camera.CameraGravityController.ResetDefaultConfig());
         this.Camera.SetConfigs(t.DefaultConfig, t.DefaultCurveConfig, t.VehicleConfig, t.VehicleCurveConfig, t.Tag?.TagName ?? "None", t.CameraArmLocationSocketName, t.CameraArmLocationSocketOverrideType, !1);
         this.Camera.CameraFocusController.SetConfigs(t.FocusConfig, t.CurveFocusConfig);
         this.Camera.CameraInputController.SetConfigs(t.InputConfig, t.CurveInputConfig);
@@ -630,12 +554,12 @@ t.GetOuter().GetName()])
         this.Camera.CameraGuideController.SetConfigs(t.GuideConfig, t.CurveGuideConfig);
         this.Camera.CameraRunningController.SetConfigs(t.ExploreConfig, t.CurveExploreConfig);
         this.Camera.CameraDialogueController.SetConfigs(t.DialogueConfig, t.CurveDialogueConfig);
-        this.Camera.CameraClimbController.SetConfigs(t.ClimbConfig, t.CurveClimbConfig), t.IsResetCameraLock && this.h1e(), t.EnableAutoCamera || (this.Camera.CameraAutoController.Lock(this); this.AutoCamera = !1), t.EnableModifyCamera || (this.Camera.CameraModifyController.Lock(this); this.ModifyCamera = !1), t.EnableAdjustCamera || (this.Camera.CameraAdjustController.Lock(this); this.AdjustCamera = !1), t.EnableFocusCamera || (this.Camera.CameraFocusController.Lock(this); this.FocusCamera = !1), t.EnableSidestepCamera || (this.Camera.CameraSidestepController.Lock(this); this.SidestepCamera = !1), t.EnableClimbCamera || (this.Camera.CameraClimbController.Lock(this); this.ClimbCamera = !1);
+        this.Camera.CameraClimbController.SetConfigs(t.ClimbConfig, t.CurveClimbConfig);
+        this.Camera.CameraGravityController.SetConfigs(t.GravityConfig, t.GravityCurveConfig), t.IsResetCameraLock && this.h1e(), t.EnableAutoCamera || (this.Camera.CameraAutoController.Lock(this); this.AutoCamera = !1), t.EnableModifyCamera || (this.Camera.CameraModifyController.Lock(this); this.ModifyCamera = !1), t.EnableAdjustCamera || (this.Camera.CameraAdjustController.Lock(this); this.AdjustCamera = !1), t.EnableFocusCamera || (this.Camera.CameraFocusController.Lock(this); this.FocusCamera = !1), t.EnableSidestepCamera || (this.Camera.CameraSidestepController.Lock(this); this.SidestepCamera = !1), t.EnableClimbCamera || (this.Camera.CameraClimbController.Lock(this); this.ClimbCamera = !1);
         this.Camera.CameraCollision.IsOpenBlend = t.IsOpenMainLoop
     }
     l1e()
     {
-
         this.Camera.ResetDefaultConfig();
         this.Camera.CameraFocusController.ResetDefaultConfig();
         this.Camera.CameraInputController.ResetDefaultConfig();
@@ -646,16 +570,15 @@ t.GetOuter().GetName()])
         this.Camera.CameraGuideController.ResetDefaultConfig();
         this.Camera.CameraRunningController.ResetDefaultConfig();
         this.Camera.CameraDialogueController.ResetDefaultConfig();
-        this.Camera.CameraClimbController.ResetDefaultConfig()
+        this.Camera.CameraClimbController.ResetDefaultConfig();
+        this.Camera.CameraGravityController.ResetDefaultConfig()
     }
     CheckIfInAdjustCamera()
     {
-
         return !(this.AdjustCameraTagMap.size <= 0) && this.AdjustCameraTagMap.has(IAction_1.EAdjustPlayerCamera.Fixed)
     }
     OnEnd()
     {
-
         super.OnEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraCharacterChanged; this.JJs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed; this.Wzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed; this.Qzm)
     }
 }

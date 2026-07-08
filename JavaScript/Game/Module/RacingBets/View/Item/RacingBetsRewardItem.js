@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsRewardItem = void 0;
@@ -11,10 +10,8 @@ CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallIte
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RacingBetsRewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$Tt = void 0;
         this.TTc = void 0;
@@ -22,25 +19,21 @@ class RacingBetsRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         {};
         this.qOe = () =>
         {
-
             this.Itp?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UISprite], [7, UE.UIText], [8, UE.UIText], [9, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.qOe]]
     }
     async OnBeforeShowAsyncImplement()
     {
-
         this.TTc = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, await this.TTc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     Refresh(t, e, i)
     {
-
         this.$Tt = t;
         t = this.$Tt.GetRewardList(), 0 < t.length && this.TTc.Refresh(t[0]);
         this.GetText(1).ShowTextNew(this.$Tt.GetRewardName());
@@ -53,7 +46,6 @@ this.qOe]]
     }
     _Oe(t)
     {
-
         this.GetButton(4).RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish);
         this.GetButton(3).RootUIComp.SetUIActive(!1);
         this.GetText(5).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Undone);
@@ -62,7 +54,6 @@ this.qOe]]
     }
     BindClickGetButtonCallBack(t)
     {
-
         this.Itp = t
     }
 }

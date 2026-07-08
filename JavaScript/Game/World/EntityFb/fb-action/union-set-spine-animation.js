@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSetSpineAnimation = exports.unionToUnionSetSpineAnimation = exports.UnionSetSpineAnimation = void 0;
@@ -10,10 +9,8 @@ var UnionSetSpineAnimation;
 
 function unionToUnionSetSpineAnimation(n, i)
 {
-
     switch (UnionSetSpineAnimation[n])
     {
-
         case "NONE":
             return;
         case "PlaySpineAnimation":
@@ -25,10 +22,8 @@ function unionToUnionSetSpineAnimation(n, i)
 
 function unionListToUnionSetSpineAnimation(n, i, e)
 {
-
     switch (UnionSetSpineAnimation[n])
     {
-
         case "NONE":
             return;
         case "PlaySpineAnimation":
@@ -38,7 +33,6 @@ function unionListToUnionSetSpineAnimation(n, i, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.PlaySpineAnimation = 1] = "PlaySpineAnimation"
 }(UnionSetSpineAnimation = exports.UnionSetSpineAnimation || (exports.UnionSetSpineAnimation = {}));

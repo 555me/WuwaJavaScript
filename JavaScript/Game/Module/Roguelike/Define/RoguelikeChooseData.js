@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeChooseData = void 0;
 const RogueGainEntry_1 = require("./RogueGainEntry");
 class RoguelikeChooseData
 {
-
     constructor(t)
     {
-
         this.CostCurrency = [];
         this.CallBack = void 0;
         this.Index = t.c5n ?? void 0;

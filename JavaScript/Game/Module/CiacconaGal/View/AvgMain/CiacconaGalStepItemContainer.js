@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CiacconaGalStepItemContainer = void 0;
@@ -15,10 +14,8 @@ CiacconaGalStepSubEndingItem_1 = require("./CiacconaGalStepSubEndingItem");
 CiacconaGalStepTextItem_1 = require("./CiacconaGalStepTextItem");
 class CiacconaGalStepItemContainer extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.oLc = void 0;
         this.nLc = void 0;
@@ -28,12 +25,10 @@ class CiacconaGalStepItemContainer extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         this.oLc = new CiacconaGalStepChosenItem_1.CiacconaGalStepChosenItem, t.push(this.oLc.CreateByActorAsync(this.GetItem(0).GetOwner()));
         this.nLc = new CiacconaGalStepTextItem_1.CiacconaGalStepTextItem, t.push(this.nLc.CreateByActorAsync(this.GetItem(1).GetOwner()));
@@ -42,7 +37,6 @@ class CiacconaGalStepItemContainer extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t, e, i)
     {
-
         var r;
         this.hLc = t;
         this.oLc.SetActive(this.lLc());
@@ -56,31 +50,25 @@ class CiacconaGalStepItemContainer extends GridProxyAbstract_1.GridProxyAbstract
     }
     lLc()
     {
-
         return 2 === this.hLc.Type && this.hLc.Id !== ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.CurHandlingStepId
     }
     _Lc()
     {
-
         return this.hLc.HasText
     }
     cLc()
     {
-
         return 3 === this.hLc.Type
     }
     uLc()
     {
-
         var t = ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.GetCurState();
         return 2 === this.hLc.Type && this.hLc.Id === ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.CurHandlingStepId && (4 === t || 8 === t)
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         if (0 !== t.length)
         {
-
             var e;
             i = t[0];
             if ("ChoicesSelect" === i && 1 < this.hLc.ChoiceIds.length)

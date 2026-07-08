@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiTextTranslationUtils = void 0;
@@ -14,36 +13,29 @@ PrefabTextItemByItemId_1 = require("../Define/ConfigQuery/PrefabTextItemByItemId
 Macro_1 = require("../Preprocessor/Macro");
 class UiTextTranslationUtils
 {
-
     static Kz(t)
     {
-
         1 === t.overflowType && (t.bBestFit = t.verticalOverflowBestFitSwitch)
     }
     static Xlc(t, e)
     {
-
         e.SetGameRichText(!0);
         e.SetRichText(!0)
     }
     static Initialize()
     {
-
         UE.UIText.SetTextTranslateDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.TranslateText)), UE.UIText.SetLocalTextNewDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.Ylc))
     }
     static Destroy()
     {
-
         UE.UIText.SetTextTranslateDelegate(void 0), UE.UIText.SetLocalTextDelegate(void 0), UE.UIText.SetLocalTextNewDelegate(void 0), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.TranslateText), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.Ylc)
     }
 }
 exports.UiTextTranslationUtils = UiTextTranslationUtils, (_a = UiTextTranslationUtils).AkiFontData = void 0;
 UiTextTranslationUtils.TranslateText = e =>
 {
-
     if (e.TranslateId)
     {
-
         let t = void 0;
         (t = 0 !== e.TranslateId ? PrefabTextItemByItemId_1.configPrefabTextItemByItemId.GetConfig(BigInt(e.TranslateId)) : t) && (UiTextTranslationUtils.Kz(e); e.ShowTextNew(t.Text))
     }
@@ -52,7 +44,6 @@ UiTextTranslationUtils.TranslateText = e =>
 UiTextTranslationUtils.TextShowTranslateId = !1;
 UiTextTranslationUtils.Ylc = (t, e, i) =>
 {
-
     if (_a.TextShowTranslateId) return e.TranslateId.toString();
     _a.Xlc(t, e);
     let a = void 0;
@@ -60,7 +51,6 @@ UiTextTranslationUtils.Ylc = (t, e, i) =>
 };
 UiTextTranslationUtils.GmReplaceText = t =>
 {
-
     _a.AkiFontData && t.SetFont(_a.AkiFontData)
 };
 //# sourceMappingURL=UiTextTranslationUtils.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSwitchSubLevels = exports.unionToUnionSwitchSubLevels = exports.UnionSwitchSubLevels = void 0;
@@ -12,10 +11,8 @@ var UnionSwitchSubLevels;
 
 function unionToUnionSwitchSubLevels(e, s)
 {
-
     switch (UnionSwitchSubLevels[e])
     {
-
         case "NONE":
             return;
         case "PreloadSubLevels":
@@ -31,10 +28,8 @@ function unionToUnionSwitchSubLevels(e, s)
 
 function unionListToUnionSwitchSubLevels(e, s, i)
 {
-
     switch (UnionSwitchSubLevels[e])
     {
-
         case "NONE":
             return;
         case "PreloadSubLevels":
@@ -48,7 +43,6 @@ function unionListToUnionSwitchSubLevels(e, s, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.PreloadSubLevels = 1] = "PreloadSubLevels";
     e[e.SwitchPermission = 2] = "SwitchPermission";

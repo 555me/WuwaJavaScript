@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingQteView = void 0;
@@ -34,10 +33,8 @@ ANIM_QTE_PERFECT = "PerfectQte";
 ANIM_QTE_FAIL = "QteFail";
 class FishingQteView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GameInfo = void 0;
         this.GameConfig = void 0;
@@ -55,20 +52,16 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
         this.HDe = void 0;
         this.dO_ = () =>
         {
-
             return new FishingRoundItem_1.FishingRoundItem
         };
         this.At_ = i =>
         {
-
             this.aHl.OnArrowStayAreaUpdate(i)
         };
         this.gfl = i =>
         {
-
             switch (i)
             {
-
                 case 2:
                     break;
                 case 3:
@@ -78,7 +71,6 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
                     var e = ModelManager_1.ModelManager.FishingQteModel.GetTempGetDataList();
                     FishingQteController_1.FishingQteController.OpenFishingSuccessView(e; i =>
                     {
-
                         i && (ModelManager_1.ModelManager.FishingQteModel.GameInfo.SetGameStage(6); this.CloseMe())
                     });
                     break;
@@ -88,34 +80,28 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
         };
         this.OnExit = () =>
         {
-
             this.CloseMe()
         };
         this.Rt_ = () =>
         {
-
             2 === this.GameInfo.GetGameStage() && this.GameInfo.SetGameStage(3), ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardWareHouseView(!0)
         };
         this._5e = () =>
         {
-
             2 === this.GameInfo.GetGameStage() && this.GameInfo.SetGameStage(3), UiManager_1.UiManager.OpenView("FishingQtePauseView")
         };
         this.xt_ = () =>
         {
-
             var i, e, t;
             this.GameInfo.IsGamePause() && !this.GameInfo.IsGameEnd() ? this.v7_() : (e = (i = this.GameInfo.GetRingInfo()).CurrentArrowStayCellIndex, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] QteButton OnClick", ["CellIndex", e]), (t = i.CheckInArea(i.GetPerfectAreas(), e)) ? this.Ufl(2, t) : (t = i.CheckInArea(i.GetQteAreas(), e)) ? this.Ufl(1, t) : this.Ufl(0, void 0))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var i, e;
         this.GameConfig = ModelManager_1.ModelManager.FishingQteModel.GameConfig;
         this.GameInfo = ModelManager_1.ModelManager.FishingQteModel.GameInfo;
@@ -123,13 +109,11 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFishingQteStageUpdate; this.gfl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFishingQteAreaChange; this.At_);
         this.AU()
     }
     AU()
     {
-
         this.GameInfo.SetGameStage(1);
         this.It_.Refresh(ModelManager_1.ModelManager.FishingQteModel.CurrentFishingPointConfigId);
         this.Dt_();
@@ -139,32 +123,27 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
         this.uO_.RefreshByData(new Array(this.GameInfo.MaxRound).fill(0));
         this.UiViewSequence.AddSequenceFinishEvent("Start", () =>
         {
-
             this.mO_()
         })
     }
     OnBeforeShow()
     {
-
         this.Tt_.RefreshCabin()
     }
     OnAfterShow()
     {}
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFishingQteStageUpdate; this.gfl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFishingQteAreaChange; this.At_);
         this.SPe?.Clear();
         this.SPe = void 0
     }
     OnAfterDestroy()
     {
-
         this.HDe && this.HDe()
     }
     OnTick(i)
     {
-
         this.hfl.OnTick(i);
         this.aHl.OnTick(i);
         this.p4e.OnTick(i);
@@ -173,7 +152,6 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
     }
     Bt_()
     {
-
         ModelManager_1.ModelManager.FishingQteModel.EnterNextRound();
         this.Gti(ANIM_FISHING_SUCCESS);
         this.hfl.EnterNextRound();
@@ -181,85 +159,70 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
         var i = ModelManager_1.ModelManager.FishingQteModel.CurrentFishingPointCreatureDataId;
         FishingQteController_1.FishingQteController.FishingGetRequest(i, (i, e) =>
         {
-
             i ? this.GameInfo.CurrentRound === this.GameInfo.MaxRound ? this.fO_(e) : this.bt_.ShowTip(3, e.toString()) : (this.GameInfo.SetGameStage(3); this.CloseMe())
         })
     }
     async Pt_()
     {
-
         var i = this.GetItem(10);
         this.bt_ = new FishingQteTipsItem_1.FishingQteTipsItem, await this.bt_.CreateByActorAsync(i.GetOwner())
     }
     async wt_()
     {
-
         this.Lt_ = new FishingGetScrollItem_1.FishingGetScrollItem;
         var i = this.GetItem(8);
         await this.Lt_.CreateThenShowByResourceIdAsync("UiItem_NavigationTipReward", i)
     }
     async Ut_()
     {
-
         var i = this.GetItem(3);
         this.aHl = new FishingQteRingItem_1.FishingQteRingItem;
         this.aHl.Init(this.GameConfig; this.GameInfo), await this.aHl.CreateThenShowByActorAsync(i.GetOwner())
     }
     async yfl()
     {
-
         var i = this.GetItem(4);
         this.hfl = new FishingProgressItem_1.FishingProgressItem;
         this.hfl.Init(this.GameConfig; this.GameInfo), await this.hfl.CreateThenShowByActorAsync(i.GetOwner())
     }
     async AP_()
     {
-
         this.wP_ = new FishingFullTipItem_1.FishingFullTipItem, await this.wP_.CreateByResourceIdAsync("UiItem_NavigationFullTip"; this.RootItem)
     }
     mO_()
     {
-
         this.wP_.SetTxtInfo("Fishing_QTE_Start");
         this.wP_.PlayTipSequence(() =>
         {
-
             this.GameInfo.SetGameStage(2)
         }, "Start", !0)
     }
     v7_()
     {
-
         this.p4e.SetPause(!1);
         this.wP_.SetTxtInfo("Fishing_QTE_Start");
         this.wP_.PlayTipSequence(() =>
         {
-
             this.GameInfo.SetGameStage(2)
         }, "Start", !0)
     }
     fO_(i)
     {
-
         const e = () =>
         {
-
             this.GameInfo.SetGameStage(5), UiLayer_1.UiLayer.SetShowMaskLayer("FishingQteAnimEnd.Start", !1)
         };
         UiLayer_1.UiLayer.SetShowMaskLayer("FishingQteAnimEnd.Start", !0);
         this.bt_.ShowTip(3, i.toString(), () =>
         {
-
             this.wP_.SetTxtInfo("Fishing_QTE_Finish");
             this.wP_.PlayTipSequence(e)
         })
     }
     Ufl(i, e)
     {
-
         switch (this.p4e.SetForbiddenStart(this.GameConfig.HitColdTime); this.aHl.OnAreaClick(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] OnAreaClick", ["Type", i], ["Index", e?.ContinuousIndex ?? -1]), i)
         {
-
             case 2:
                 this.hfl.StartAnimProgress();
                 this.Gti(ANIM_QTE_PERFECT), ModelManager_1.ModelManager.FishingQteModel.OnPerfectOn();
@@ -280,12 +243,10 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
     }
     Gti(i)
     {
-
         this.SPe.GetCurrentSequence() === i ? this.SPe.ReplaySequenceByKey(i) : (this.SPe.StopPlayingSequence(!1, !0); this.SPe.PlayLevelSequenceByName(i, !1))
     }
     Dt_()
     {
-
         var i = this.GameInfo.CurrentRound;
         e = this.GameInfo.MaxRound;
         this.uO_.GetLayoutItemByIndex(e - i)?.ShowIcon(ModelManager_1.ModelManager.FishingQteModel.CurrentFishingIconType)

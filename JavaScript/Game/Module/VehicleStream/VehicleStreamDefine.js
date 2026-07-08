@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.checkObstacleDetectionTypeMatch = exports.MoveCheckInfo = exports.ObstructionCheckInfo = exports.COLLISION_AUDIO_ENABLE_RANGE = exports.HORN_AUDIO_PLAY_INTERVAL_TIME = exports.CHANGE_VEHICLE_SPEED_TOLERENCE = exports.WAIT_ENTITY_TIMEOUT = exports.METER_TO_CENTIMETER = exports.CENTIMETER_TO_METER = exports.MIN_BRAKING_DISTANCE = exports.INTERSECTION_CEHCKDISTANCE = exports.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION = exports.DISTANCE_BETWEEN_PLAYER = exports.DISTANCE_BE_TO_NEXTVEHICLE = exports.DISTANCE_BE_TO_OBSTRUCTION = void 0;
@@ -21,10 +20,8 @@ exports.HORN_AUDIO_PLAY_INTERVAL_TIME = 1e4;
 exports.COLLISION_AUDIO_ENABLE_RANGE = 5e3;
 class ObstructionCheckInfo
 {
-
     constructor()
     {
-
         this.HitChanged = !1;
         this.CheckResultType = "None";
         this.HitDistance = 0;
@@ -36,7 +33,6 @@ class ObstructionCheckInfo
     }
     Reset()
     {
-
         this.HitChanged = !1;
         this.CheckResultType = "None";
         this.HitDistance = Number.MAX_SAFE_INTEGER;
@@ -48,7 +44,6 @@ class ObstructionCheckInfo
     }
     DeepCopy(t)
     {
-
         this.CheckResultType = t.CheckResultType;
         this.HitDistance = t.HitDistance;
         this.HitChanged = t.HitChanged;
@@ -60,15 +55,12 @@ class ObstructionCheckInfo
     }
     IsHitTargetChanged(t)
     {
-
         return this.CheckResultType !== t.CheckResultType || this.HitEntityCreatureDataId !== t.HitEntityCreatureDataId
     }
     TryUpdateHitDistance(t, e, o, s; r = !1)
     {
-
         if (!(s >= this.HitDistance)) switch (this.CheckResultType = t; this.HitEntityCreatureDataId = e; this.HitEntityType = o; this.HitDistance = s; this.IsPlayer = r, t)
         {
-
             case "TraceBlock":
                 this.DistanceToKeep = r ? exports.DISTANCE_BETWEEN_PLAYER : exports.DISTANCE_BE_TO_OBSTRUCTION;
                 break;
@@ -86,14 +78,11 @@ class ObstructionCheckInfo
 exports.ObstructionCheckInfo = ObstructionCheckInfo;
 class MoveCheckInfo
 {
-
     constructor()
     {
-
         this.BeforeMoveCheckResult = "None";
         this.AfterMoveCheckResult = "None";
         this.AfterMoveCheckInfo = {
-
             Result: "None",
             AfterAdjustDistance: Number.MAX_SAFE_INTEGER
         };
@@ -101,7 +90,6 @@ class MoveCheckInfo
     }
     Reset()
     {
-
         this.BeforeMoveCheckResult = "None";
         this.AfterMoveCheckResult = "None";
         this.AfterMoveCheckInfo.Result = "None";
@@ -109,24 +97,20 @@ class MoveCheckInfo
     }
     TryUpdateAdjustDistance(t, e)
     {
-
         e < this.AfterMoveCheckInfo.AfterAdjustDistance && (this.AfterMoveCheckInfo.Result = t; this.AfterMoveCheckInfo.AfterAdjustDistance = e)
     }
 }
 
 function checkObstacleDetectionTypeMatch(t, e)
 {
-
     if (e === Protocol_1.Aki.Protocol.kks.Proto_Player) return t.MatchPlayer;
     t = t.MatchTargetType;
     if (!t || !t.EntityLogicTypes.length) return !0;
     for (const o of t.EntityLogicTypes)
     {
-
         let t = !1;
         switch (o)
         {
-
             case ICommon_1.EEntityLogic.Npc:
                 t = e === Protocol_1.Aki.Protocol.kks.Proto_Npc;
                 break;

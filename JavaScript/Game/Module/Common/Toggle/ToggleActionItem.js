@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ToggleActionItem = void 0;
@@ -19,10 +18,8 @@ FONT_SIZE = 38;
 TRACKING_ICON_SIZE = 1.2;
 class ToggleActionItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Toggle = void 0;
         this.S1a = void 0;
@@ -40,13 +37,11 @@ class ToggleActionItem extends UiPanelBase_1.UiPanelBase
         this.IsPlayingReleaseSequence = !1;
         this.J_ = () =>
         {
-
             var t = this.dua();
             this.hMa?.X === t.X && this.hMa?.Y === t.Y || (this.hMa = t; this.y1a())
         };
         this.dua = () =>
         {
-
             var t = Global_1.Global.CharacterController;
             e = (0, puerts_1.$ref)(0);
             i = (0, puerts_1.$ref)(0);
@@ -56,30 +51,25 @@ class ToggleActionItem extends UiPanelBase_1.UiPanelBase
         };
         this.ToggleClick = t =>
         {
-
             this.IsPlayingReleaseSequence || this.j5e && this.j5e(t)
         }
     }
     get ToggleIndex()
     {
-
         return this.ToggleIndexInline
     }
     set ToggleIndex(t)
     {
-
         this.ToggleIndexInline = t
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIExtendToggle], [2, UE.UITexture], [3, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.ToggleClick]]
     }
     OnStart()
     {
-
         this.Toggle = this.GetExtendToggle(1);
         var t = this.Toggle.GetOwner();
         t = (this.S1a = t.GetUIItem(); this.eZi = this.GetText(0); this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); this.Toggle.SetToggleStateForce(0, !1, !0); this.Qoa = this.GetRootActor().GetComponentByClass(UE.UISizeControlByOther.StaticClass()); this.GetText(0));
@@ -90,7 +80,6 @@ this.ToggleClick]]
     }
     OnBeforeDestroy()
     {
-
         this.Toggle = void 0;
         this.Text = void 0;
         this.eZi = void 0;
@@ -104,12 +93,10 @@ this.ToggleClick]]
     }
     ShowSequenceOnBegin()
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName("show")
     }
     async PlayReleaseSequence()
     {
-
         this.IsPlayingReleaseSequence = !0;
         this.SetRaycastTarget(!1), await this.LevelSequencePlayer.PlaySequenceAsync("Select", new CustomPromise_1.CustomPromise);
         this.SetRaycastTarget(!0);
@@ -117,49 +104,40 @@ this.ToggleClick]]
     }
     SetRaycastTarget(t)
     {
-
         this.GetRootItem().SetRaycastTarget(t)
     }
     PlayAppearSequence()
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
     }
     SetPanelAlpha(t)
     {
-
         this.GetItem(3)?.SetAlpha(t)
     }
     async PlayDisappearSequence()
     {
-
         await this.LevelSequencePlayer.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
     SetFunction(t)
     {
-
         this.j5e = t
     }
     GetToggleItem()
     {
-
         return this.Toggle
     }
     SetToggleText(t)
     {
-
         this.Text = t;
         this.GetText(0).SetText(t);
         this.eZi && (this.eZi.SetText(t); this.lMa || (this.lMa = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             this.y1a();
             this.lMa = void 0
         }, DELAY_REFRESH_TIME)))
     }
     y1a()
     {
-
         var t;
         this.eZi && this.S1a ? (this.eZi.SetFontSize(this.$Js); this.eZi.GetRealSize(); t = this.eZi.GetRenderLineNum() < 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 26, "[RefreshTextHeight] IsSingleRow", ["isSingleRow", t], ["text";
 this.Text]), t ? (this.Qoa?.SetControlHeight(!1); this.S1a?.SetHeight(this.DefaultToggleItemHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 26, "[RefreshTextHeight] Single height set", ["text";
@@ -170,17 +148,14 @@ this.Text])
     }
     SetToggleTexture(e; i = !1)
     {
-
         const s = this.GetTexture(2);
         if (s)
         {
-
             s.SetUIItemScale(new UE.Vector(i ? TRACKING_ICON_SIZE : 1));
             const h = this.GetTexture(2).GetOwner()?.GetComponentByClass(UE.UIExtendToggleTextureTransition.StaticClass());
             let t = void 0;
             h && (t = () =>
             {
-
                 h?.SetAllTransitionStateTexture(s.GetTexture())
             });
             this.SetTextureByPath(e, s, void 0, t)
@@ -188,12 +163,10 @@ this.Text])
     }
     SetToggleTextGray(t)
     {
-
         this.GetText(0).SetIsGray(t)
     }
     GetToggleText()
     {
-
         return this.GetText(0)
     }
 }

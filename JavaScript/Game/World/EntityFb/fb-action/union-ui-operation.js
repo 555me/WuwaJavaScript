@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionUiOperation = exports.unionToUnionUiOperation = exports.UnionUiOperation = void 0;
@@ -12,10 +11,8 @@ var UnionUiOperation;
 
 function unionToUnionUiOperation(e, n)
 {
-
     switch (UnionUiOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableUiOperation":
@@ -31,10 +28,8 @@ function unionToUnionUiOperation(e, n)
 
 function unionListToUnionUiOperation(e, n, i)
 {
-
     switch (UnionUiOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableUiOperation":
@@ -48,7 +43,6 @@ function unionListToUnionUiOperation(e, n, i)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DisableUiOperation = 1] = "DisableUiOperation";
     e[e.EnableSectionalUi = 2] = "EnableSectionalUi";

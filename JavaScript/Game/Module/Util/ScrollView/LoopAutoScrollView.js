@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LoopAutoScrollView = void 0;
@@ -9,10 +8,8 @@ const TickSystem_1 = require("../../../../Core/Tick/TickSystem");
 LguiUtil_1 = require("../LguiUtil");
 class LoopAutoScrollView
 {
-
     constructor(t, i, s, h; o = !0)
     {
-
         this.Horizontal = !0;
         this.HG = void 0;
         this.SAu = void 0;
@@ -31,20 +28,16 @@ class LoopAutoScrollView
         this.QDa = void 0;
         this.J_ = t =>
         {
-
             if (this.cp && 0 !== this.Ist && !(this.jjC.length <= 0))
             {
-
                 var i = -(this.Ist * t);
                 for (const e of this.jjC)
                 {
-
                     var s = e.GetRootItem();
                     this.Horizontal ? s.SetAnchorOffsetX(s.GetAnchorOffsetX() + i) : s.SetAnchorOffsetY(s.GetAnchorOffsetY() + i)
                 }
                 if (this.KjC += i, Math.abs(this.KjC) >= this.ItemLength)
                 {
-
                     var h = Math.floor(Math.abs(this.KjC) / this.ItemLength);
                     o = this.KjC < 0;
                     for (let t = 0; t < h; t++) this.VuC(o);
@@ -62,7 +55,6 @@ class LoopAutoScrollView
     }
     async ReloadItems(i)
     {
-
         this.Pe = i;
         this.ItemLength = this.Horizontal ? this.SAu.GetWidth() : this.SAu.GetHeight();
         var s = this.SAu.GetPivot();
@@ -71,7 +63,6 @@ class LoopAutoScrollView
         o = (this.WjC = 0; this.KjC = 0; this.jjC.length = 0, []);
         for (let t = i; t < this.QjC; t++)
         {
-
             var e = LguiUtil_1.LguiUtil.CopyItem(this.SAu; this.QDa);
             r = this.QGo();
             o.push(r.CreateByActorAsync(e.GetOwner())), h.push(r)
@@ -79,7 +70,6 @@ class LoopAutoScrollView
         0 < o.length && await Promise.all(o);
         for (let t = 0; t < this.QjC; t++)
         {
-
             var l;
             c = h[t];
             a = c.GetRootItem();
@@ -92,7 +82,6 @@ class LoopAutoScrollView
     }
     StartAutoScroll(t)
     {
-
         this.Ist = t;
         this.StopAutoScroll();
         this.cp = !0;
@@ -100,22 +89,18 @@ class LoopAutoScrollView
     }
     StopAutoScroll()
     {
-
         this.cp = !1;
         this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe); this.sKe = TickSystem_1.TickSystem.InvalidId)
     }
     XjC()
     {
-
         var t = this.Horizontal ? this.HG.GetWidth() : this.HG.GetHeight();
         return Math.ceil(t / this.ItemLength) + this.$jC
     }
     VuC(s)
     {
-
         if (!(this.QjC <= 0 || this.jjC.length <= 0 || this.Pe.length <= 0))
         {
-
             var h;
             o = this.Pe.length;
             let t = void 0;

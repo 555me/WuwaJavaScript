@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletLogicShieldController = void 0;
@@ -16,10 +15,8 @@ BulletLogicController_1 = require("./BulletLogicController");
 campTypeBitMask = [0, BulletActionInitHit_1.SELF_NUMBER, BulletActionInitHit_1.ENEMY_NUMBER, BulletActionInitHit_1.FRIEND_NUMBER, BulletActionInitHit_1.TEAM_NUMBER, BulletActionInitHit_1.SELF_NUMBER | BulletActionInitHit_1.ENEMY_NUMBER];
 class BulletLogicShieldController extends BulletLogicController_1.BulletLogicController
 {
-
     constructor(t, i)
     {
-
         super(t, i);
         this.a7o = void 0;
         this.ohc = void 0;
@@ -32,7 +29,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         var e = t.NotDefenseBulletIdList;
         if (e && 0 < e.Num())
         {
-
             this.ohc = new Array;
             for (let t = 0; t < e.Num();
                 ++t) this.ohc.push(e.Get(t))
@@ -40,7 +36,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         var l = t.DefenseBulletIdList;
         if (l && 0 < l.Num())
         {
-
             this.nhc = new Array;
             for (let t = 0; t < l.Num();
                 ++t) this.nhc.push(l.Get(t))
@@ -48,7 +43,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         var r = t.AddBuffToEnemy;
         if (r && 0 < r.Num())
         {
-
             this.shc = new Array;
             for (let t = 0; t < r.Num();
                 ++t) this.shc.push(r.Get(t))
@@ -56,7 +50,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         var s = t.AddBuffToSelf;
         if (s && 0 < s.Num())
         {
-
             this.ahc = new Array;
             for (let t = 0; t < s.Num();
                 ++t) this.ahc.push(s.Get(t))
@@ -65,7 +58,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         h = o?.Num() ?? 0;
         if (0 < h)
         {
-
             this.Mq1 = new Array;
             for (let t = 0; t < h;
                 ++t) this.Mq1.push(o.Get(t))
@@ -74,7 +66,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         u = n?.Num() ?? 0;
         if (0 < u)
         {
-
             this.Eq1 = new Array;
             for (let t = 0; t < u;
                 ++t) this.Eq1.push(n.Get(t))
@@ -83,7 +74,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         f = a?.Num() ?? 0;
         if (0 < f)
         {
-
             this.Iq1 = new Array;
             for (let t = 0; t < f;
                 ++t) this.Iq1.push(a.Get(t))
@@ -91,25 +81,20 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
     }
     OnInit()
     {
-
         this.a7o = this.Bullet.GetBulletInfo();
         this.a7o.IsShield = !0
     }
     BulletLogicAction(i)
     {
-
         if (this.CheckCanDefense(i))
         {
-
             if (this.shc)
             {
-
                 var t = i.AttackerBuffComp;
                 e = this.a7o.AttackerBuffComp;
                 if (t && e)
                     for (const o of this.shc) t.AddBuff(Number(o),
                     {
-
                         InstigatorId: e.CreatureDataId,
                         Level: this.a7o.SkillLevel,
                         Reason: "ShieldDefense-AddBuffToEnemy",
@@ -118,12 +103,10 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
             }
             if (this.ahc)
             {
-
                 var l = this.a7o.AttackerBuffComp;
                 if (l)
                     for (const h of this.ahc) l.AddBuff(Number(h),
                     {
-
                         InstigatorId: l.CreatureDataId,
                         Level: this.a7o.SkillLevel,
                         Reason: "ShieldDefense-AddBuffToSelf",
@@ -133,7 +116,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
             var r = this.LogicController.DecreaseBulletHitCount;
             if (0 < r)
             {
-
                 var s = this.a7o.Attacker;
                 for (let t = 0; t < r; t++) BulletHitCountUtil_1.BulletHitCountUtil.AddHitCount(i, s)
             }
@@ -142,7 +124,6 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
     }
     CheckCanDefense(t)
     {
-
         if (this.LogicController.DefenseCanDodgeBullet && !t.BulletDataMain?.Logic.CanDodge) return !1;
         var i = this.LogicController.DefenseCaughtTrigger && t.HasTagId(1481010069);
         e = t.BulletRowName;
@@ -153,37 +134,31 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
         let l = -1;
         if (e && (l = e.CalculateType); t.AttackerId === this.a7o.AttackerId)
         {
-
             if (!this.hhc(this.LogicController.SelfCampType, t.BulletCamp) || !i && !this.Tq1(this.Mq1, l)) return !1
         }
         else
         {
-
             var e = this.a7o.AttackerCamp;
             r = t.AttackerCamp;
             e = CampUtils_1.CampUtils.GetCampRelationship(e, r);
             if (1 === e)
             {
-
                 if (!this.hhc(this.LogicController.FriendCampType, t.BulletCamp) || !i && !this.Tq1(this.Eq1, l)) return !1
             }
             else
             {
-
                 if (2 !== e) return !1;
                 if (!this.hhc(this.LogicController.EnemyCampType, t.BulletCamp) || !i && !this.Tq1(this.Iq1, l)) return !1
             }
         }
         if (0 < this.LogicController.DefenseAngle)
         {
-
             r = this.a7o.GetActorLocation();
             e = t.GetActorLocation();
             i = BulletPool_1.BulletPool.CreateVector();
             if (e.Subtraction(r, i); i.Z = 0, i.IsZero()) BulletPool_1.BulletPool.RecycleVector(i);
             else
             {
-
                 i.Normalize();
                 t = BulletPool_1.BulletPool.CreateVector();
                 e = (this.a7o.GetActorForward(t), t.DotProduct(i));
@@ -196,17 +171,14 @@ this.a7o?.BulletRowName], ["cosTwoBullet", e], ["ConfCos", r]), !1
     }
     hhc(t, i)
     {
-
         return 6 === t || 0 !== t && 0 != (i & campTypeBitMask[t])
     }
     Tq1(i, e)
     {
-
         if (!i) return !0;
         var l = i.length;
         for (let t = 0; t < l; t++)
         {
-
             var r = i[t];
             if (MathUtils_1.MathUtils.IsNearlyEqual(e, r)) return !0
         }

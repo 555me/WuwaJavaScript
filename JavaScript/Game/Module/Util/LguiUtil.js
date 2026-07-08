@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LguiUtil = exports.TableTextArgNew = void 0;
@@ -19,6 +18,7 @@ Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
 StringBuilder_1 = require("../../../Core/Utils/StringBuilder");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 IAction_1 = require("../../../UniverseEditor/Interface/IAction");
+Global_1 = require("../../Global");
 GlobalData_1 = require("../../GlobalData");
 InputKeyUtils_1 = require("../../InputSettings/InputKeyUtils");
 InputSettingsManager_1 = require("../../InputSettings/InputSettingsManager");
@@ -41,77 +41,14 @@ ROLE_ID_MATCH = ROLE_ID_KEY + "[0-9]+";
 EXPLORE_ID_MATCH = EXPLORE_ID_KEY + "[0-9]+";
 PHANTOM_ID_MATCH = PHANTOM_ID_KEY + "[0-9]+";
 ICON_ID_MATCH = ICON_ID_KEY + "[0-9]+";
-pcKeyFormatRegex = new RegExp(`{
-
-<${
-
-PC_KEY_ID_MATCH
-}>
-}`, "g");
-gamepadFormatRegex = new RegExp(`{
-
-<${
-
-GAMEPAD_KEY_ID_MATCH
-}>
-}`, "g");
-actionFormatRegex = new RegExp(`{
-
-<${
-
-ACTION_ID_MATCH
-}>
-}`, "g");
-skillFormatRegex = new RegExp(`{
-
-<${
-
-ACTION_ID_MATCH
-}><${
-
-SKILL_ID_MATCH
-}>
-}`, "g");
-dtSkillFormatRegex = new RegExp(`{
-
-<${
-
-ACTION_ID_MATCH
-}><${
-
-ROLE_ID_MATCH
-}><${
-
-SKILL_ID_MATCH
-}>
-}`, "g");
-exploreFormatRegex = new RegExp(`{
-
-<${
-
-ACTION_ID_MATCH
-}><${
-
-EXPLORE_ID_MATCH
-}>
-}`, "g");
-phantomFormatRegex = new RegExp(`{
-
-<${
-
-ACTION_ID_MATCH
-}><${
-
-PHANTOM_ID_MATCH
-}>
-}`, "g");
-iconFormatRegex = new RegExp(`{
-
-<${
-
-ICON_ID_MATCH
-}>
-}`, "g");
+pcKeyFormatRegex = new RegExp(`{<${PC_KEY_ID_MATCH}>}`, "g");
+gamepadFormatRegex = new RegExp(`{<${GAMEPAD_KEY_ID_MATCH}>}`, "g");
+actionFormatRegex = new RegExp(`{<${ACTION_ID_MATCH}>}`, "g");
+skillFormatRegex = new RegExp(`{<${ACTION_ID_MATCH}><${SKILL_ID_MATCH}>}`, "g");
+dtSkillFormatRegex = new RegExp(`{<${ACTION_ID_MATCH}><${ROLE_ID_MATCH}><${SKILL_ID_MATCH}>}`, "g");
+exploreFormatRegex = new RegExp(`{<${ACTION_ID_MATCH}><${EXPLORE_ID_MATCH}>}`, "g");
+phantomFormatRegex = new RegExp(`{<${ACTION_ID_MATCH}><${PHANTOM_ID_MATCH}>}`, "g");
+iconFormatRegex = new RegExp(`{<${ICON_ID_MATCH}>}`, "g");
 pcKeyIdFormatRegex = new RegExp("" + PC_KEY_ID_MATCH, "g");
 gamepadIdFormatRegex = new RegExp("" + GAMEPAD_KEY_ID_MATCH, "g");
 actionIdFormatRegex = new RegExp("" + ACTION_ID_MATCH, "g");
@@ -121,10 +58,8 @@ phantomIdFormatRegex = new RegExp("" + PHANTOM_ID_MATCH, "g");
 iconIdFormatRegex = new RegExp("" + ICON_ID_MATCH, "g");
 class TableTextArgNew
 {
-
     constructor(t, ...e)
     {
-
         this.TextKey = t;
         this.Params = e
     }
@@ -132,21 +67,17 @@ class TableTextArgNew
 exports.TableTextArgNew = TableTextArgNew;
 class LguiUtil
 {
-
     static async LoadPrefabByResourceIdAsync(t, e; r = GlobalData_1.GlobalData.World; i = 100; o = "js_undefined")
     {
-
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         return LguiUtil.LoadPrefabByAsync(t, e, r, i, o)
     }
     static async LoadPrefabByAsync(t, r; i = GlobalData_1.GlobalData.World; e = 100; o = "js_undefined")
     {
-
         const a = LguiUtil.GetRootActorMemoryTag(r, o);
         n = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PrefabAsset, (t, e) =>
         {
-
             t = UE.LGUIBPLibrary.LoadPrefabWithAsset(i, t, r);
             LguiUtil.SetRootActorMemoryTag(t, a);
             n.SetResult(t)
@@ -154,51 +85,42 @@ class LguiUtil
     }
     static CopyItem(t, e)
     {
-
         return this.DuplicateActor(t.GetOwner(), e).GetComponentByClass(UE.UIItem.StaticClass())
     }
     static DuplicateActor(t, e)
     {
-
         var r, i;
         return Stats_1.Stat.Enable ? ((r = Stats_1.Stat.CreateNoFlameGraph("LGUI DuplicateActor " + LguiUtil.GetActorFullPath(t))).Start(); i = UE.LGUIBPLibrary.DuplicateActor(t, e), r.Stop(), i) : UE.LGUIBPLibrary.DuplicateActor(t, e)
     }
     static SetLocalText(t, e, ...r)
     {
-
         e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(e);
         this.SetLocalTextNew(t, e, ...r)
     }
     static SetLocalTextNew(e, t, ...r)
     {
-
         e && (e.Clear(), r.forEach(t =>
         {
-
             "number" == typeof t ? Number.isInteger(t) ? e.AddIntArgs(t) : e.AddFloatArgs(t) : t instanceof TableTextArgNew ? e.AddFormatTableInfoNew(t.TextKey) : e.AddStringArgs(t)
         }); e.ShowTextNew(t))
     }
     static TrySetLocalTextNew(t, e, ...r)
     {
-
         StringUtils_1.StringUtils.IsEmpty(e) ? t?.SetUIActive(!1) : (t?.SetUIActive(!0); this.SetLocalTextNew(t, e, ...r))
     }
     static ReplaceWildCard(t)
     {
-
         var e;
         t?.IsValid() ? t.GetRichText() ? (e = t.GetText(); e = LguiUtil.ConvertToPcKeyIconRichText(e); e = LguiUtil.ConvertToGamepadKeyIconRichText(e); e = LguiUtil.ConvertToActionIconRichText(e); e = LguiUtil.ConvertToDataTableSkillIconRichText(e); e = LguiUtil.ConvertToSkillIconRichText(e); e = LguiUtil.ConvertToToExploreIconRichText(e); e = LguiUtil.ConvertToToPhantomIconRichText(e); e = LguiUtil.ConvertToToPlatformIconRichText(e); t.SetText(e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "替换富文本图标失败，因为此文本不是富文本", ["uiText";
 t.GetText()]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "替换富文本时，UiText已经失效")
     }
     static ConvertToPcKeyIconRichText(t)
     {
-
         var e = t.match(pcKeyFormatRegex);
         if (!e) return t;
         let r = t;
         for (const o of e)
         {
-
             var i = this.qGo(o, pcKeyIdFormatRegex);
             r = this.GGo(r, o, i)
         }
@@ -206,13 +128,11 @@ t.GetText()]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "替换�
     }
     static ConvertToGamepadKeyIconRichText(t)
     {
-
         var e = t.match(gamepadFormatRegex);
         if (!e) return t;
         let r = t;
         for (const o of e)
         {
-
             var i = this.qGo(o, gamepadIdFormatRegex);
             r = this.NGo(t, o, i)
         }
@@ -220,38 +140,25 @@ t.GetText()]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "替换�
     }
     static ConvertToActionIconRichText(t)
     {
-
         var e = t.match(actionFormatRegex);
         if (!e) return t;
         let r = t;
         for (const a of e)
         {
-
             var i = this.qGo(a, actionIdFormatRegex);
-            o = `{
-
-<${
-
-ACTION_ID_KEY
-}${
-
-i
-}>
-}`;
+            o = `{<${ACTION_ID_KEY}${i}>}`;
             r = this.OGo(r, o, i)
         }
         return r
     }
     static ConvertToDataTableSkillIconRichText(t)
     {
-
         var e = t.match(dtSkillFormatRegex);
         if (!e) return t;
         var r = Info_1.Info.IsInTouch();
         let i = t;
         for (const a of e)
         {
-
             var o = this.qGo(a, actionIdFormatRegex);
             r || (i = this.OGo(i, a, o))
         }
@@ -259,14 +166,12 @@ i
     }
     static ConvertToSkillIconRichText(t)
     {
-
         var e = t.match(skillFormatRegex);
         if (!e) return t;
         var r = Info_1.Info.IsInTouch();
         let i = t;
         for (const n of e)
         {
-
             var o = this.qGo(n, actionIdFormatRegex);
             a = this.qGo(n, skillIdFormatRegex);
             i = r ? this.kGo(i, n, a) : this.OGo(i, n, o)
@@ -275,14 +180,12 @@ i
     }
     static ConvertToToExploreIconRichText(t)
     {
-
         var e = t.match(exploreFormatRegex);
         if (!e) return t;
         var r = Info_1.Info.IsInTouch();
         let i = t;
         for (const n of e)
         {
-
             var o = this.qGo(n, actionIdFormatRegex);
             a = this.qGo(n, exploreIdFormatRegex);
             i = r ? this.FGo(i, n, a) : this.OGo(i, n, o)
@@ -291,14 +194,12 @@ i
     }
     static ConvertToToPhantomIconRichText(t)
     {
-
         var e = t.match(phantomFormatRegex);
         if (!e) return t;
         var r = Info_1.Info.IsInTouch();
         let i = t;
         for (const n of e)
         {
-
             var o = this.qGo(n, actionIdFormatRegex);
             a = this.qGo(n, phantomIdFormatRegex);
             i = r ? this.VGo(i, n, a) : this.OGo(i, n, o)
@@ -307,13 +208,11 @@ i
     }
     static ConvertToToPlatformIconRichText(t)
     {
-
         var e = t.match(iconFormatRegex);
         if (!e) return t;
         let r = t;
         for (const o of e)
         {
-
             var i = this.qGo(o, iconIdFormatRegex);
             r = this.HGo(r, o, i)
         }
@@ -321,48 +220,33 @@ i
     }
     static GGo(t, e, r)
     {
-
         var i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetPcKeyConfigById(r);
         if (i)
         {
-
             i = InputKeyUtils_1.InputKeyUtils.GetPcKeyIconPathByCurrentPlatform(i.KeyName);
-            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${
-
-i
-}>`);
+            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${i}>`);
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "按键配置了空的图标路径", ["pcKeyId", r])
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "找不到对应Pc按键配置", ["pcKeyId", r])
     }
     static NGo(t, e, r)
     {
-
         var i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetGamepadKeyConfigById(r);
         if (i)
         {
-
             i = i.KeyIconPath;
-            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${
-
-i
-}>`);
+            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${i}>`);
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "按键配置了空的图标路径", ["gamepadKeyId", r])
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "找不到对应Gamepad按键配置", ["pcKeyId", r])
     }
     static kGo(t, e, r)
     {
-
         var i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(r);
         if (i)
         {
-
             var i = i.Icon;
-            o = `<texture=${
-
-i
-}>`;
+            o = `<texture=${i}>`;
             if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, o);
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "技能配置了空的图标路径", ["skillId", r])
         }
@@ -370,52 +254,36 @@ i
     }
     static OGo(t, e, r)
     {
-
         var i = InputSettingsManager_1.InputSettingsManager.GetActionBindingByConfigId(r);
         if (i)
         {
-
             i = InputSettingsManager_1.InputSettingsManager.CheckGetActionKeyIconPath(i);
-            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${
-
-i
-}>`);
+            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${i}>`);
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "Action配置了空的图标路径", ["actionId", r])
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "找不到对应ActionBinding", ["actionId", r])
     }
     static FGo(t, e, r)
     {
-
         var i = ModelManager_1.ModelManager.RouletteModel.GetExploreDataBySkillId(r);
         if (i)
         {
-
             i = i.BattleViewIcon;
-            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${
-
-i
-}>`);
+            if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${i}>`);
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "探索幻象图标路径为空", ["phantomId", r])
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "找不到对应探索幻象", ["phantomId", r])
     }
     static VGo(t, e, r)
     {
-
         var i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(r);
         if (i)
         {
-
             i = i.GetPhantomSkillInfoByLevel();
             if (i)
             {
-
                 i = i.BattleViewIcon;
-                if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${
-
-i
-}>`);
+                if (!StringUtils_1.StringUtils.IsEmpty(i)) return t.replace(e, `<texture=${i}>`);
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "战斗幻象图标路径为空", ["phantomId", r])
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "找不到对应战斗幻象技能", ["phantomId", r])
@@ -424,61 +292,48 @@ i
     }
     static HGo(e, r, i)
     {
-
         var o = ConfigManager_1.ConfigManager.InputSettingsConfig.GetPlatformIconConfig(i);
         if (o)
         {
-
             let t = o.IconPath;
-            if (Info_1.Info.IsInTouch() && (t = o.MobileIconPath), !StringUtils_1.StringUtils.IsEmpty(t)) return o = `<texture=${
-
-t
-}>`, e.replace(r, o);
+            if (Info_1.Info.IsInTouch() && (t = o.MobileIconPath), !StringUtils_1.StringUtils.IsEmpty(t)) return o = `<texture=${t}>`, e.replace(r, o);
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "多端图标路径为空", ["iconId", i])
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "找不到对应多端平台图标配置", ["iconId", i])
     }
     static qGo(t, e)
     {
-
         t = t.match(e)[0];
         if (t) return e = t.split("=")[1], Number(e)
     }
     static GetActorFullPath(t)
     {
-
         var e = (0, puerts_1.$ref)("");
         return UE.LGUIBPLibrary.GetFullPathOfActor(GlobalData_1.GlobalData.World, t, e), (0, puerts_1.$unref)(e)
     }
     static ScreenShot(t, e)
     {
-
         return UE.BlueprintPathsLibrary.ProjectUserDir() + t
     }
     static ResetShot()
     {}
     static ClearAttachChildren(e)
     {
-
         for (let t = e.AttachChildren.Num() - 1; 0 <= t; t--) UE.LGUIBPLibrary.DeleteActor(e.AttachChildren.Get(t).GetOwner())
     }
     static LoadAndSetText(o, a, n, _; e = "js_undefined")
     {
-
         LguiUtil.ClearAttachChildren(o);
         const g = new Array(n.length);
         s = new Array(n.length);
-        let c = 0;
+        let l = 0;
         n.forEach((t, r) =>
         {
-
             const i = LguiUtil.GetRootActorMemoryTag(o, e);
             ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PrefabAsset, (t, e) =>
             {
-
-                s[r] = t, (++c >= n.length || c >= n.length) && (s.forEach((t, e) =>
+                s[r] = t, (++l >= n.length || l >= n.length) && (s.forEach((t, e) =>
                 {
-
                     var t = UE.LGUIBPLibrary.LoadPrefabWithAsset(GlobalData_1.GlobalData.World, t, o);
                     r = (LguiUtil.SetRootActorMemoryTag(t, i); t.GetComponentByClass(UE.UIItem.StaticClass()));
                     r && (r.SetPivot(Vector2D_1.Vector2D.ZeroVector), g[e] = t)
@@ -488,49 +343,47 @@ t
     }
     static SetActorIsPermanent(t, e, r)
     {
-
         t ? t.IsValid() ? UE.KuroStaticLibrary.SetActorPermanent(t, e, r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "无缝切换传入Actor异常,Actor IsValid") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "无缝切换传入Actor异常,Actor为空")
     }
     static GetChildActorByHierarchyIndex(t; e = 0)
     {
-
         t = t.GetUIItem();
         if (t) return t.GetAttachUIChild(e)?.GetOwner()
     }
     static GetComponentsRegistry(t)
     {
-
         return t?.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass())
     }
     static GetRootActorMemoryTag(t; e = "js_undefined")
     {
-
         let r = e;
         var i;
         return ResourceSystem_1.ResourceSystem.IsMemoryTagOpen() && t && (t = UE.LGUIBPLibrary.GetRootActorMemoryTag(t).toString(), StringUtils_1.StringUtils.IsBlank(t) || (i = t.split("."); r = 0 < i.length && i[i.length - 1] === e ? t : (this.__m.Clear(); this.__m.Append(t); this.__m.Append("."); this.__m.Append(e); this.__m.ToString()))), r
     }
     static SetRootActorMemoryTag(t, e)
     {
-
         t && ResourceSystem_1.ResourceSystem.IsMemoryTagOpen() && t.IsA(UE.UIBaseActor.StaticClass()) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(e); t = t, UE.LGUIBPLibrary.SetRootActorMemoryTag(t.GetUIItem(), e))
     }
     static ConvertPointerPositionToLguiCenterPosition(t, e)
     {
-
         var r, i;
         o = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler();
         o && (r = UiLayer_1.UiLayer.UiRootItem.GetWidth(); i = UiLayer_1.UiLayer.UiRootItem.GetHeight(); e.Set(t.X, t.Y); t = o.ConvertPositionFromViewportToLGUICanvas(e.ToUeVector2D()), e.FromUeVector2D(t); e.X = MathCommon_1.MathCommon.Clamp(e.X, 0, r); e.Y = MathCommon_1.MathCommon.Clamp(e.Y, 0, i), e.X -= r / 2, e.Y -= i / 2)
     }
     static ConvertPointerPositionToLguiPosition(t, e)
     {
-
         var r, i;
         o = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler();
         o && (r = UiLayer_1.UiLayer.UiRootItem.GetWidth(); i = UiLayer_1.UiLayer.UiRootItem.GetHeight(); e.Set(t.X, t.Y); t = o.ConvertPositionFromViewportToLGUICanvas(e.ToUeVector2D()), e.FromUeVector2D(t); e.X = MathCommon_1.MathCommon.Clamp(e.X, 0, r); e.Y = MathCommon_1.MathCommon.Clamp(e.Y, 0, i))
     }
+    static ConvertSceneActorPositionToLguiPosition(t, e)
+    {
+        var r, i;
+        o = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler();
+        o && (i = (0, puerts_1.$ref)(void 0); r = Global_1.Global.CharacterController, UE.GameplayStatics.D_ProjectWorldToScreen(r, t.D_K2_GetActorLocation(), i, !1)) && (r = (0, puerts_1.$unref)(i); t = o.ConvertPositionFromViewportToLGUICanvas(r); i = UiLayer_1.UiLayer.UiRootItem.GetWidth(); o = UiLayer_1.UiLayer.UiRootItem.GetHeight(), t.X -= i / 2, t.Y -= o / 2; e.Set(t.X, 0, t.Y))
+    }
     static GetAdaptiveTipsPosition(t, e; r = 0)
     {
-
         var i = t.GetUIWorldPosition();
         o = e.GetUIWorldPosition();
         r = 0 === r ? e.Width : r;
@@ -542,16 +395,14 @@ t
         n = i.X + t.Width / 2;
         g = i.Z;
         let s = 0;
-        c = 0;
+        l = 0;
         return s = n + r < _ / 2 ? n + r / 2 : i.X - t.Width / 2 - r / 2;
-        c = 10 - a < g - e ? g : -a + e, Vector_1.Vector.Create(s, o.Y, c)
+        l = 10 - a < g - e ? g : -a + e, Vector_1.Vector.Create(s, o.Y, l)
     }
     static CoverEaseTypeToTweenEase(t)
     {
-
         switch (t)
         {
-
             case IAction_1.EEaseType.Linear:
                 return 0;
             case IAction_1.EEaseType.InOutCubic:
@@ -562,6 +413,14 @@ t
                 return 8
         }
         return 0
+    }
+    static AdaptFieldOfViewByViewport(t, e)
+    {
+        var r = UiLayer_1.UiLayer.GetViewportSize();
+        t = MathCommon_1.MathCommon.DegreeToRadian(t);
+        r = r.X / r.Y;
+        e = 2 * Math.atan(e / r * Math.tan(t / 2));
+        return MathCommon_1.MathCommon.RadianToDegree(e)
     }
 }(exports.LguiUtil = LguiUtil).__m = new StringBuilder_1.StringBuilder;
 //# sourceMappingURL=LguiUtil.js.map

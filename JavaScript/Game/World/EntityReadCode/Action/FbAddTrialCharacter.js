@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbAddTrialCharacter = void 0;
@@ -10,10 +9,8 @@ FbActiveRange_1 = require("./FbActiveRange");
 FbCharacterGroupNew_1 = require("./FbCharacterGroupNew");
 class FbAddTrialCharacter
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.USh = !1;
         this.DSh = 0;
@@ -36,21 +33,17 @@ class FbAddTrialCharacter
     }
     static Create(t)
     {
-
         if (t) return new FbAddTrialCharacter(t)
     }
     get CharacterId()
     {
-
         return this.USh || (this.USh = !0; this.DSh = this.FbDataInternal.characterId());
         this.DSh
     }
     get CharacterGroup()
     {
-
         if (!this.NSh)
         {
-
             this.NSh = !0;
             this.VSh = new Array;
             var i = this.FbDataInternal.characterGroupLength();
@@ -62,10 +55,8 @@ class FbAddTrialCharacter
     }
     get CharacterGroupNew()
     {
-
         if (!this.wSh)
         {
-
             this.wSh = !0;
             this.PSh = new Array;
             var i = this.FbDataInternal.characterGroupNewLength();
@@ -73,7 +64,6 @@ class FbAddTrialCharacter
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.characterGroupNew(t, new fb_action_1.CharacterGroupNew);
                     this.PSh.push(FbCharacterGroupNew_1.FbCharacterGroupNew.Create(s))
                 }
@@ -82,40 +72,33 @@ class FbAddTrialCharacter
     }
     get AutoChange()
     {
-
         return this._Eh || (this._Eh = !0; this.cEh = this.FbDataInternal.autoChange());
         this.cEh
     }
     get CreateTempTeam()
     {
-
         return this.uEh || (this.uEh = !0; this.dEh = this.FbDataInternal.createTempTeam());
         this.dEh
     }
     get CreateAiCharacter()
     {
-
         return this.mEh || (this.mEh = !0; this.CEh = this.FbDataInternal.createAiCharacter());
         this.CEh
     }
     get ActiveRange()
     {
-
         return this.gEh || (this.gEh = !0; this.fEh = FbActiveRange_1.FbActiveRange.Create(this.FbDataInternal.activeRange()));
         this.fEh
     }
     get EnableMapAndTeleport()
     {
-
         return this.pEh || (this.pEh = !0; this.vEh = this.FbDataInternal.enableMapAndTeleport());
         this.vEh
     }
     get DungeonList()
     {
-
         if (!this.Zch)
         {
-
             this.Zch = !0;
             this.euh = new Array;
             var i = this.FbDataInternal.dungeonListLength();

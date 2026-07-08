@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpenSystemPhotographView = void 0;
@@ -10,15 +9,12 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemPhotographView extends OpenSystemBase_1.OpenSystemBase
 {
-
     async ExecuteOpenView(e, o)
     {
-
         return e && e.PhotographConfig ? await ControllerHolder_1.ControllerHolder.PhotographController.TryOpenTogetherPhotograph(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 45, "打开系统界面：拍照 但找不到对应的目标"), !1)
     }
     GetViewName(e)
     {
-
         return "PhotographView"
     }
 }

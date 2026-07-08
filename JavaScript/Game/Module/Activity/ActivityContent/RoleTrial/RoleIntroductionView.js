@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleIntroductionView = void 0;
@@ -19,10 +18,8 @@ RoleSkinTrialController_1 = require("../RoleSkinTrail/RoleSkinTrialController");
 ActivityRoleTrialController_1 = require("./ActivityRoleTrialController");
 class RoleIntroductionView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dFe = 0;
         this.Nmo = void 0;
@@ -32,31 +29,26 @@ class RoleIntroductionView extends UiViewBase_1.UiViewBase
         this.DDd = 0;
         this.pFe = () =>
         {
-
             this.CloseMe()
         };
         this.wrh = () =>
         {
-
             0 === this.DDd ? this.DDd = 1 : this.DDd = 0;
             this.zao()
         };
         this.UDd = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIHorizontalLayout], [3, UE.UIText], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.pFe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.dFe = this.OpenParam;
         this.DDd = 0;
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2));
@@ -72,19 +64,16 @@ this.ADd.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
     }
     async RefreshAsync()
     {
-
         var i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillInputConfigById(this.dFe);
         t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe);
         if (i && t)
         {
-
             i = 0 < i.SkillDescList.length;
             i || (this.DDd = 1);
             const r = this.GetTexture(1);
             r.SetUIActive(!1);
             this.SetRoleIcon(t.FormationRoleCard, r; this.dFe, void 0, () =>
             {
-
                 r.SetUIActive(!0)
             });
             this.GetText(3).ShowTextNew(t.Name);
@@ -100,7 +89,6 @@ this.ADd.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
     }
     zao()
     {
-
         var i = 0 === this.DDd ? "RoleTrialButton2" : "RoleTrialButton1";
         this.ADd.SetActive(1 === this.DDd);
         this.PDd.SetLocalTextNew(i);
@@ -110,19 +98,15 @@ this.ADd.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
     }
     C4e()
     {
-
         let i = "";
         if (!RoleSkinTrialController_1.RoleSkinTrialController.CheckIfInRoleSkinTrialInstance())
         {
-
             var t = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
             for (const s of ActivityRoleTrialController_1.ActivityRoleTrialController.GetCurrentActivityDataList())
             {
-
                 var e = s.GetConfigByRoleAndInstance(this.dFe, t);
                 if (e)
                 {
-
                     i = e.InstanceText;
                     break
                 }
@@ -132,17 +116,14 @@ this.ADd.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]);
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleIntroductionViewHide)
     }
     OnBeforeDestroy()
     {
-
         this.A7l()
     }
     A7l()
     {
-
         RoleSkinTrialController_1.RoleSkinTrialController.CheckIfInRoleSkinTrialInstance() ? RoleSkinTrialController_1.RoleSkinTrialController.RequestRoleSkinTrialUiEndPush() : ActivityRoleTrialController_1.ActivityRoleTrialController.PushRoleIntroductionViewDone()
     }
 }

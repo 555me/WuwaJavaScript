@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevWeaponRecommendItem = void 0;
@@ -19,10 +18,8 @@ RoleDevUtils_1 = require("../RoleDevUtils");
 RoleDevRecommendItem_1 = require("./RoleDevRecommendItem");
 class RoleDevWeaponRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sft = void 0;
         this.pnd = void 0;
@@ -32,35 +29,29 @@ class RoleDevWeaponRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Pe = void 0;
         this.hJs = () =>
         {
-
             var t, e;
             this.Pe && (t = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Pe.RoleId)?.GetIncId() ?? 0; e = this.Pe?.WeaponConfigId, 0 < t ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(t, e) : 0 < e && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
         };
         this.vnd = () =>
         {
-
             return new RoleDevRecommendItem_1.RoleDevRecommendItem
         };
         this.oad = () =>
         {
-
             this.OnClickBtnSwitch && this.OnClickBtnSwitch()
         };
         this.IOe = () =>
         {
-
             var t = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Pe.RoleId).GetIncId();
             RoleDevUtils_1.RoleDevUtils.OpenWeaponReplaceView(this.Pe.RoleId, t), ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe.RoleId, 2, 6)
         };
         this.y8i = () =>
         {
-
             UiManager_1.UiManager.OpenView("GachaMainView"; this.Pe.GachaId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIVerticalLayout], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.oad], [12;
@@ -68,7 +59,6 @@ this.y8i]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         this.sft = new SmallItemGrid_1.SmallItemGrid;
         this.sft.Initialize(this.GetItem(3).GetOwner());
@@ -83,7 +73,6 @@ this.y8i]]
     }
     Refresh(t)
     {
-
         this.Pe = t;
         this.fGd(t);
         this.RefreshWeaponViewItem(t);
@@ -91,16 +80,13 @@ this.y8i]]
     }
     fGd(t)
     {
-
         t = !t.IsRoleObtained || t.IsWeaponHighQuality;
         this.GetItem(11).SetUIActive(t)
     }
     RefreshWeaponViewItem(t)
     {
-
         var e;
         t.IsRoleObtained ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.WeaponName), t.IsWeaponHighQuality ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Tips01") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Tips08"); e = {
-
             Type: 4,
             ItemConfigId: ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(t.WeaponConfigId).ItemId,
             BottomTextId: "Text_LevelShow_Text",
@@ -112,7 +98,6 @@ this.y8i]]
     }
     SetSwitchBtnVisible(t)
     {
-
         this.GetItem(11)?.SetUIActive(t)
     }
 }

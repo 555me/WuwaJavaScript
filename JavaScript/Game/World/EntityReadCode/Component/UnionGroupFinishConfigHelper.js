@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionGroupFinishConfigHelper = void 0;
@@ -10,13 +9,10 @@ FbGroupFinishDestroy_1 = require("./FbGroupFinishDestroy");
 FbGroupFinishSilence_1 = require("./FbGroupFinishSilence");
 class UnionGroupFinishConfigHelper
 {
-
     static GetUnionGroupFinishConfigObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionGroupFinishConfig.GroupFinishDestroy:
                 return new fb_component_1.GroupFinishDestroy;
             case fb_component_1.UnionGroupFinishConfig.GroupFinishSilence:
@@ -27,10 +23,8 @@ class UnionGroupFinishConfigHelper
     }
     static ReadUnionGroupFinishConfig(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_component_1.UnionGroupFinishConfig.GroupFinishDestroy:
                 return FbGroupFinishDestroy_1.FbGroupFinishDestroy.Create(n);
             case fb_component_1.UnionGroupFinishConfig.GroupFinishSilence:

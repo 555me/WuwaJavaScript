@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionServerAction = void 0;
@@ -10,16 +9,13 @@ FlowNetworks_1 = require("../Flow/FlowNetworks");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionServerAction extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.X$i = !1
     }
     Execute(t, o, e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 17, "===>服务器剧情行为开始", ["", t.Name], ["actionId", t.ActionId], ["background", o.IsBackground]);
         this.Context = o;
         this.ActionInfo = t;
@@ -28,22 +24,18 @@ class FlowActionServerAction extends FlowActionBase_1.FlowActionBase
     }
     OnExecute()
     {
-
         this.RequestServerAction(!this.X$i)
     }
     OnBackgroundExecute()
     {
-
         this.OnExecute()
     }
     RequestServerAction(t = !1)
     {
-
         var o = this.Context?.FlowIncId;
         e = this.ActionInfo?.ActionId;
         o && e ? FlowNetworks_1.FlowNetworks.RequestAction(o, e, () =>
         {
-
             t && this.FinishExecute(!0)
         }) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 79, "服务器行为请求参数异常！", ["Context";
 this.Context], ["ActionInfo";

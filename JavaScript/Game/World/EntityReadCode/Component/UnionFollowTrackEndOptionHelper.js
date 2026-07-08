@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionFollowTrackEndOptionHelper = void 0;
@@ -11,13 +10,10 @@ FbFollowTrackToSplineDestination_1 = require("./FbFollowTrackToSplineDestination
 FbFollowTrackToStart_1 = require("./FbFollowTrackToStart");
 class UnionFollowTrackEndOptionHelper
 {
-
     static GetUnionFollowTrackEndOptionObject(o)
     {
-
         switch (o)
         {
-
             case fb_component_1.UnionFollowTrackEndOption.FollowTrackToFoundation:
                 return new fb_component_1.FollowTrackToFoundation;
             case fb_component_1.UnionFollowTrackEndOption.FollowTrackToSplineDestination:
@@ -30,10 +26,8 @@ class UnionFollowTrackEndOptionHelper
     }
     static ReadUnionFollowTrackEndOption(o, n)
     {
-
         if (void 0 !== n) switch (o)
         {
-
             case fb_component_1.UnionFollowTrackEndOption.FollowTrackToFoundation:
                 return FbFollowTrackToFoundation_1.FbFollowTrackToFoundation.Create(n);
             case fb_component_1.UnionFollowTrackEndOption.FollowTrackToSplineDestination:

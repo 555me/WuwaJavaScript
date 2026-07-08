@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStorySellConfirmBoxView = void 0;
@@ -17,10 +16,8 @@ LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 HonamiStoryController_1 = require("../HonamiStoryController");
 class HonamiStorySellConfirmBoxView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ZIm = [];
         this.LDu = () =>
@@ -30,33 +27,27 @@ class HonamiStorySellConfirmBoxView extends UiViewBase_1.UiViewBase
         this.vVt = void 0;
         this.sOt = () =>
         {
-
             HonamiStoryController_1.HonamiStoryController.RequestHonamiStorySellItem(this.ZIm).then(t =>
             {
-
                 this.LDu();
                 this.CloseMe()
             })
         };
         this.eDo = () =>
         {
-
             this.CloseMe()
         };
         this.cHe = () =>
         {
-
             return new HonamiStorySellConfirmBoxItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UILoopScrollViewComponent], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.hRa = new ButtonItem_1.ButtonItem;
         this.ZAt = new ButtonItem_1.ButtonItem, await Promise.all([this.hRa.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
 this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]);
@@ -69,32 +60,27 @@ this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]);
     }
     OnStart()
     {
-
         var t = this.OpenParam;
         this.ZIm = t.SellItemList;
         this.LDu = t.SellCallback
     }
     OnBeforeShow()
     {
-
         this.Og()
     }
     Og()
     {
-
         var t = [];
         let i = 0;
         var e, r;
         o = new Map;
         for (const n of this.ZIm)
         {
-
             var s = n.ItemData;
             o.has(s) ? o.set(s, o.get(s) + 1) : o.set(s, 1)
         }
         for ([e, r] of o.entries()) t.push(
         {
-
             ItemData: e,
             Number: r
         }), i += e.GetSellPrice() * r;
@@ -105,15 +91,12 @@ this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]);
 exports.HonamiStorySellConfirmBoxView = HonamiStorySellConfirmBoxView;
 class HonamiStorySellConfirmBoxItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UITexture]]
     }
     Refresh(t)
     {
-
         var i = t.ItemData;
         e = i.GetName();
         let r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? e;

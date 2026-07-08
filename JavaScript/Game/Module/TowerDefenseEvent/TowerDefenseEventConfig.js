@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseEventConfig = void 0;
@@ -18,15 +17,12 @@ ModelManager_1 = require("../../Manager/ModelManager");
 TowerDefenseEventEntityModel_1 = require("./Model/TowerDefenseEventEntityModel");
 class TowerDefenseEventConfig
 {
-
     static FillUpModelInfo(e; r = !1)
     {
-
         var n = e;
         i = (0, TowerDefenseEventEntityModel_1.isTypeOfSpecialCellBaseInfo)(n);
         if (i)
         {
-
             var t = TrapDefenseSpecialCellById_1.configTrapDefenseSpecialCellById.GetConfig(n.ConfigId);
             if (!t) return "特殊地块配置不存在";
             n.CellType = t.CellType;
@@ -38,12 +34,10 @@ class TowerDefenseEventConfig
         o = (0, TowerDefenseEventEntityModel_1.isTypeOfTrapBaseInfo)(t);
         if (o)
         {
-
             var f = TrapDefenseBuildingById_1.configTrapDefenseBuildingById.GetConfig(t.ConfigId);
             if (!f) return "陷阱配置不存在";
             if (t.TrapId = f.BuildingType; t.BranchId = f.Branch; t.DefaultCost = f.ConstructDefaultCost, !e.IsValid() || r)
             {
-
                 r = f.SimpleCombatSubtypeIds;
                 if (t.Level < 1 || t.Level > r.length) return "陷阱等级不合法";
                 t.SubTypeId = r[t.Level - 1]
@@ -57,12 +51,10 @@ class TowerDefenseEventConfig
         r = e;
         if ((0, TowerDefenseEventEntityModel_1.isTypeOfMonsterInfo)(r))
         {
-
             f = TrapDefenseMonsterById_1.configTrapDefenseMonsterById.GetConfig(r.ConfigId);
             if (!f) return "怪物配置不存在";
             if (r.DeathType = f.Deathrattle, 0 !== r.DeathType)
             {
-
                 var a = TrapDefenseDeathrattleById_1.configTrapDefenseDeathrattleById.GetConfig(r.DeathType);
                 if (!a) return "死亡回响配置不存在";
                 r.BuffRadius = a.NearbyMonsterRadius;
@@ -78,14 +70,12 @@ class TowerDefenseEventConfig
         if (!f) return "实体模板不存在";
         if (o)
         {
-
             r = (0, IComponent_1.getComponent)(f.ComponentsData, "GridObjectComponent");
             if (!r) return "网格对象组件不存在";
             t.GridSize.Set(r.CellSize.X, r.CellSize.Y)
         }
         if (i)
         {
-
             a = (0, IComponent_1.getComponent)(f.ComponentsData, "GridObjectComponent");
             if (!a) return "网格对象组件不存在";
             n.GridSize.Set(a.CellSize.X, a.CellSize.Y)

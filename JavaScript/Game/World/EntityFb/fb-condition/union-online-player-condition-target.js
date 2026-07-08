@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionOnlinePlayerConditionTarget = exports.unionToUnionOnlinePlayerConditionTarget = exports.UnionOnlinePlayerConditionTarget = void 0;
@@ -11,10 +10,8 @@ var UnionOnlinePlayerConditionTarget;
 
 function unionToUnionOnlinePlayerConditionTarget(n, i)
 {
-
     switch (UnionOnlinePlayerConditionTarget[n])
     {
-
         case "NONE":
             return;
         case "OnlinePlayerConditionTargetHost":
@@ -28,10 +25,8 @@ function unionToUnionOnlinePlayerConditionTarget(n, i)
 
 function unionListToUnionOnlinePlayerConditionTarget(n, i, t)
 {
-
     switch (UnionOnlinePlayerConditionTarget[n])
     {
-
         case "NONE":
             return;
         case "OnlinePlayerConditionTargetHost":
@@ -43,7 +38,6 @@ function unionListToUnionOnlinePlayerConditionTarget(n, i, t)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.OnlinePlayerConditionTargetHost = 1] = "OnlinePlayerConditionTargetHost";
     n[n.OnlinePlayerConditionTargetParticipator = 2] = "OnlinePlayerConditionTargetParticipator"

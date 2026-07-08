@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PakKeyLog = void 0;
 class PakKeyLog
 {
-
     constructor()
     {
-
         this.event_id = "15";
         this.s_client_version = "";
         this.event_time = "";

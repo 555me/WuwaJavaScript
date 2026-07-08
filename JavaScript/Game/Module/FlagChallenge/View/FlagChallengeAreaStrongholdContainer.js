@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengeAreaStrongholdContainer = void 0;
@@ -14,10 +13,8 @@ FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 FlagChallengeAreaStrongholdItem_1 = require("./FlagChallengeAreaStrongholdItem");
 class FlagChallengeAreaStrongholdContainer extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t, a)
     {
-
         super();
         this.LOe = void 0;
         this.yq = void 0;
@@ -27,7 +24,6 @@ class FlagChallengeAreaStrongholdContainer extends UiPanelBase_1.UiPanelBase
         this.ehC = void 0;
         this.thC = e =>
         {
-
             this.ehC && this.ehC !== e && this.zaC.get(this.ehC).SetSelected(!1);
             this.ehC = e;
             this.ZaC?.(e)
@@ -38,32 +34,27 @@ class FlagChallengeAreaStrongholdContainer extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         for (const t of ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetAreaStrongholdDataList(this.L9e)) e.push(this.ihC(t));
         await Promise.all(e)
     }
     OnStart()
     {
-
         var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq).UiStyle;
         t = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetAreaConfig(this.L9e).UiPos;
         e = FlagChallengeUtils_1.FlagChallengeUtils.GetDynamicRes(e, "AreaDetailItemBg", t);
         const a = this.GetTexture(0);
         this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), a, void 0, () =>
         {
-
             a.SetSizeFromTexture()
         })
     }
     async ihC(e)
     {
-
         var t = this.GetItem(1);
         a = e.IsBossStronghold() ? "UiItem_UnoccupiedFlagBoss" : "UiItem_UnoccupiedFlagLarger";
         i = new FlagChallengeAreaStrongholdItem_1.FlagChallengeAreaStrongholdItem(e);
@@ -75,17 +66,14 @@ class FlagChallengeAreaStrongholdContainer extends UiPanelBase_1.UiPanelBase
     }
     SetItemSelectChangeCallback(e)
     {
-
         this.ZaC = e
     }
     SetItemSelect(e)
     {
-
         this.zaC.get(e)?.SetSelected(!0, !0)
     }
     GetBossStrongholdItem()
     {
-
         for (const e of this.zaC.values())
             if (e.GetIsBoss()) return e
     }

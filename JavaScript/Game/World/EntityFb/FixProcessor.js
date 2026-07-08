@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbVar = exports.FbShape = exports.FbFixProcessor = exports.FbCondition = exports.FbCommon = exports.FbActor = exports.FbAction = void 0;

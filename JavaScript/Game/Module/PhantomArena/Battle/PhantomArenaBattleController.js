@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaBattleController = void 0;
@@ -29,87 +28,70 @@ PhantomArenaAssetManager_1 = require("./PhantomArenaAssetManager");
 PhantomArenaDefine_2 = require("./PhantomArenaDefine");
 class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
 {
-
     static OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PhantomArenaBattleController.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PhantomArenaBattleController.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.Ecu)
     }
     static OnRegisterNetEvent()
     {
-
         Net_1.Net.Register(27549, PhantomArenaBattleController.OD1), Net_1.Net.Register(16322, PhantomArenaBattleController.qD1), Net_1.Net.Register(23003, PhantomArenaBattleController.GD1), Net_1.Net.Register(29772, PhantomArenaBattleController.FD1), Net_1.Net.Register(15578, PhantomArenaBattleController.ND1), Net_1.Net.Register(28072, PhantomArenaBattleController.VD1), Net_1.Net.Register(18094, PhantomArenaBattleController.jD1), Net_1.Net.Register(28785, PhantomArenaBattleController.PhantomBattleDealCardNotify), Net_1.Net.Register(20319, PhantomArenaBattleController.$D1), Net_1.Net.Register(26777, PhantomArenaBattleController.WD1), Net_1.Net.Register(23422, PhantomArenaBattleController.q31), Net_1.Net.Register(27764, PhantomArenaBattleController.G31), Net_1.Net.Register(16084, PhantomArenaBattleController.KD1), Net_1.Net.Register(24738, PhantomArenaBattleController.XD1), Net_1.Net.Register(23923, PhantomArenaBattleController.YD1), Net_1.Net.Register(24175, PhantomArenaBattleController.zD1), Net_1.Net.Register(19442, PhantomArenaBattleController._G1), Net_1.Net.Register(16340, PhantomArenaBattleController.uG1), Net_1.Net.Register(28525, PhantomArenaBattleController.cG1), Net_1.Net.Register(26840, PhantomArenaBattleController.a41), Net_1.Net.Register(18271, PhantomArenaBattleController.uY1), Net_1.Net.Register(29780, PhantomArenaBattleController.vhu), Net_1.Net.Register(15454, PhantomArenaBattleController.Hhu), Net_1.Net.Register(22495, PhantomArenaBattleController.PBm), Net_1.Net.Register(25148, PhantomArenaBattleController.FNm), Net_1.Net.Register(22838, PhantomArenaBattleController.inf), Net_1.Net.Register(25549, PhantomArenaBattleController.RVf)
     }
     static OnUnRegisterNetEvent()
     {
-
         Net_1.Net.UnRegister(27549), Net_1.Net.UnRegister(16322), Net_1.Net.UnRegister(23003), Net_1.Net.UnRegister(29772), Net_1.Net.UnRegister(15578), Net_1.Net.UnRegister(28072), Net_1.Net.UnRegister(18094), Net_1.Net.UnRegister(28785), Net_1.Net.UnRegister(20319), Net_1.Net.UnRegister(26777), Net_1.Net.UnRegister(23422), Net_1.Net.UnRegister(27764), Net_1.Net.UnRegister(16084), Net_1.Net.UnRegister(24738), Net_1.Net.UnRegister(23923), Net_1.Net.UnRegister(24175), Net_1.Net.UnRegister(19442), Net_1.Net.UnRegister(16340), Net_1.Net.UnRegister(28525), Net_1.Net.UnRegister(26840), Net_1.Net.UnRegister(18271), Net_1.Net.UnRegister(29780), Net_1.Net.UnRegister(15454), Net_1.Net.UnRegister(22495), Net_1.Net.UnRegister(25148)
     }
     static OnLeaveLevel()
     {
-
         return PhantomArenaAssetManager_1.PhantomArenaAssetManager.Clear(), !0
     }
     static OnClear()
     {
-
         return !0
     }
     static s2u()
     {
-
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
         if (e)
         {
-
-            for (const t of [39, 84, 20, 203, 190, 88, 36, 72, 64, 235, 127]) e.GetComponent(t)?.Disable(PhantomArenaDefine_2.ENTITY_COMPONENT_DISABLE_KEY);
+            for (const t of [39, 85, 20, 205, 192, 89, 36, 73, 65, 237, 129]) e.GetComponent(t)?.Disable(PhantomArenaDefine_2.ENTITY_COMPONENT_DISABLE_KEY);
             var o = Global_1.Global.BaseCharacter.CharacterActorComponent.Actor;
             o.CapsuleComponent.SetCollisionResponseToAllChannels(0), o.Mesh.SetCollisionResponseToAllChannels(0), o.CapsuleComponent.SetCollisionResponseToChannel(0, 2), o.Mesh.SetCollisionResponseToChannel(0, 2)
         }
     }
     static TestBattleSettleResultForGm(e)
     {
-
         ModelManager_1.ModelManager.PhantomArenaBattleModel.SetTurnCountResultEnd(!0);
         this.zD1(e)
     }
     static TriggerPhantomBattleBoardSettle()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.GetPhantomBattleSettleNotify();
         e && (ModelManager_1.ModelManager.PhantomArenaBattleModel.SetTurnCountResultEnd(!0); this.zD1(e))
     }
     static TriggerPhantomBattleResultShow(o)
     {
-
         const e = () =>
         {
-
             ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.qnu(o)
         };
         t = () =>
         {
-
             ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.length <= 0 ? e() : UiManager_1.UiManager.OpenView("PhantomArenaRoleUnlockView", e)
         };
         o.DS_ && 0 !== o.DS_.b51 ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.Gnu(o, () =>
         {
-
             var e = ModelManager_1.ModelManager.PhantomArenaModel.GetCardItemIdInBattleResult(o.DS_);
             e.length <= 0 ? t() : ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.PhantomBattleResultShowCards(e, t)
         }) : t()
     }
     static PhantomBattleResultShowCards(e, o)
     {
-
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e[0]).ActivityId;
         e = {
-
             CardIdList: e,
             CallbackOnClose: o,
             IsNewPhantomArenaActivity: ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(t)
@@ -118,25 +100,20 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
     }
     static G3u(e, o)
     {
-
         return 0 === o && 2 === e || 1 === o && 1 === e
     }
     static F3u(e)
     {
-
         var o = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(e);
         t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         if (!this.G3u(o.Type, t))
         {
-
             o = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomArenaActivityData(o.ActivityId);
             if (o)
             {
-
                 o = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleActivityConfig(o.Id).MainRoleSexChange.get(e);
                 if (void 0 !== o)
                 {
-
                     var a = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(o);
                     if (this.G3u(a.Type, t)) return o
                 }
@@ -146,14 +123,11 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
     }
     static async RequestEnterPhantomArenaBattleAsync(o, t, a)
     {
-
         var r = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(o);
         if (r)
         {
-
             let e = t;
             t = {
-
                 e8n: o,
                 Ng1: e = 0 < r.CardGroupId ? this.F3u(r.CardRoleId) : e,
                 wC1: a
@@ -168,12 +142,10 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
     }
     static OpenPhantomArenaChangeCardView()
     {
-
         UiManager_1.UiManager.OpenView("PhantomArenaChangeCardView")
     }
     static OpenPhantomArenaBattleLoading()
     {
-
         UiManager_1.UiManager.OpenView("PhantomArenaBattleLoading");
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.InstId;
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
@@ -183,54 +155,44 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
     }
     static OpenPhantomArenaCoreCardView(e)
     {
-
         e = {
-
             Callback: e
         };
         UiManager_1.UiManager.OpenView("PhantomArenaCoreCardView", e)
     }
     static OpenPhantomArenaStartView(e)
     {
-
         UiManager_1.UiManager.OpenView("PhantomArenaStartView", e)
     }
     static SwitchPhantomArenaBattleViewState(e)
     {
-
         var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
         o && o.OpenParam.ProcessManager.SetState(e)
     }
     static ShowTimeEndConfirm(e)
     {
-
         var o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(323);
         e = (o.ToggleTextKey = "PhantomBattle_1113"; o.HasToggle = !0, o.FunctionMap.set(2, e); o.SetToggleFunction(this.E_u), !ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb);
         PhantomArenaController_1.PhantomArenaController.OpenPhantomArenaConfirmBoxView(o, e)
     }
     static RequestPhantomBattleStart()
     {
-
         var e = Protocol_1.Aki.Protocol.zx1.create();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场开始对局"), Net_1.Net.Call(20998, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21523) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场开始对局返回成功"))
         })
     }
     static RequestPhantomBattleDealCardReplace(e)
     {
-
         var o = Protocol_1.Aki.Protocol.$f1.create();
         o.RC1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌替换选择", ["卡牌id", e]), Net_1.Net.Call(20910, o; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26282) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.SetReplaceCardToHandCard(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌替换选择返回成功")))
         })
     }
     static async RequestPhantomBattleEnterSlot(e, o)
     {
-
         var t = Protocol_1.Aki.Protocol.Qf1.create();
         a = (t.$g1 = e; t.Qg1 = o, ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData);
         a.RequestCardId = e;
@@ -238,39 +200,33 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
         n = (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌上阵", ["卡牌id", e], ["位置", o]), new CustomPromise_1.CustomPromise);
         return Net_1.Net.Call(15534, t; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21347); n.SetResult(!1)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.HandCardToFightCard(r, e.cC1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌上阵返回成功"); n.SetResult(!0)) : n.SetResult(!1)
         }), n.Promise
     }
     static async RequestPhantomBattleLeaveSlot(e)
     {
-
         var o = Protocol_1.Aki.Protocol.FM1.create();
         o.Qg1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌下阵", ["位置", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(17019, o; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29849) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FightCardToHandCard(e.tC1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌下阵返回成功")));
             t.SetResult()
         }), t.Promise
     }
     static async RequestPhantomBattleSlotInstead(e, o)
     {
-
         var t = Protocol_1.Aki.Protocol.og1.create();
         t.lE1 = e;
         t._E1 = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场卡牌替换交换", ["位置A", e], ["位置B", o]);
         const a = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(20081, t; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20082); a.SetResult(!1)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.ExchangeBattleCardData(e._E1, e.lE1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场卡牌替换交换返回成功"); a.SetResult(!0)) : a.SetResult(!1)
         }), a.Promise
     }
     static async RequestPhantomBattleEvolve(e, o)
     {
-
         var t = Protocol_1.Aki.Protocol.Xf1.create();
         a = (t.$g1 = e; t.Qg1 = o, ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData);
         a.RequestCardId = e;
@@ -278,205 +234,172 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
         n = (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌进化", ["卡牌id", e], ["位置", o]), new CustomPromise_1.CustomPromise);
         return Net_1.Net.Call(23855, t; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19594); n.SetResult(!1)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.EvolveBattleCardData(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌进化返回成功"); n.SetResult(!0)) : n.SetResult(!1)
         }), n.Promise
     }
     static async RequestPhantomBattleSelectTarget(e)
     {
-
         var o = Protocol_1.Aki.Protocol.jM1.create();
         o.uE1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场选择目标", ["目标id", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(20203, o; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21503); t.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场选择目标返回成功"); t.SetResult(!0)) : t.SetResult(!1)
         }), t.Promise
     }
     static async RequestPhantomBattleBackLibrary(e)
     {
-
         var o = Protocol_1.Aki.Protocol.zf1.create();
         o.$g1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌放回牌库", ["卡牌id", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(25326, o; e =>
         {
-
             var o;
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23096); t.SetResult(!1)) : ((o = ModelManager_1.ModelManager.PhantomArenaBattleModel).OwnData.RefreshCardLibraryNum(e.aE1), o.OwnData.HandCardToRecycle(e.$g1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场手牌放回牌库返回成功"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshHandCardState); t.SetResult(!0)) : t.SetResult(!1)
         }), t.Promise
     }
     static async RequestPhantomBattleBackSlotCardLibrary(e)
     {
-
         var o = Protocol_1.Aki.Protocol.jou.create();
         o.$g1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场上阵卡牌放回牌库", ["卡牌id", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(24932, o; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23663); t.SetResult(!1)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FightCardToRecycle(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场上阵卡牌放回牌库返回成功"); t.SetResult(!0)) : t.SetResult(!1)
         }), t.Promise
     }
     static async RequestPhantomBattleRoundOver()
     {
-
         var e = Protocol_1.Aki.Protocol.ig1.create();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场结束回合请求");
         const o = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(21569, e; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24022); o.SetResult(!1)) : ((e = ModelManager_1.ModelManager.PhantomArenaBattleModel).IsBattleLoading = !0; e.CurrentLoading = 0, e.OwnData.ClearHandData(), e.OpponentData.ClearHandData(), e.BattleData.CreatePrepareLoadingPromise(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场结束回合请求返回成功"); o.SetResult(!0)) : o.SetResult(!1)
         }), o.Promise
     }
     static async RequestPhantomBattleNpcShowOverRequest()
     {
-
         var e = Protocol_1.Aki.Protocol.Hx1.create();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场Npc战报播放完成请求");
         const o = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(17111, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28120) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场Npc战报播放完成请求返回成功"));
             o.SetResult()
         }), o.Promise
     }
     static RequestBvbLoadingFinish()
     {
-
         var e = Protocol_1.Aki.Protocol.Qx1.create();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场Bvb战斗请求"), Net_1.Net.Call(23062, e; e =>
         {
-
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18160) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场Bvb战斗请求返回成功"))
         })
     }
     static async RequestBattleCardRoleSkill(e, o)
     {
-
         var t = Protocol_1.Aki.Protocol.lI1.create();
         t.r5n = e;
         t.hC1 = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "使用角色技能请求", ["技能id", e], ["目标id", o]);
         const a = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(16188, t; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23596); a.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "使用角色技能请求返回成功"), ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.PushBuffEffectDataBySkill(e.eE1); a.SetResult(!0)) : a.SetResult(!1)
         }), a.Promise
     }
     static NNm(e)
     {
-
         ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FieldData?.CardData?.CardId === e && (e = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView")) && e.OpenParam.ServerActionQueue.PushFieldSkillEffectAction()
     }
     static async RequestBattleCardSkill(o, e)
     {
-
         var t = Protocol_1.Aki.Protocol.uI1.create();
         t.uC1 = o;
         t.hC1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "卡牌技能效果选择对象", ["卡牌id", o], ["目标id", e]);
         const a = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(17043, t; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16026); a.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "卡牌技能效果选择对象返回成功"), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.HandleFunctionalAreaCard(e), PhantomArenaBattleController.NNm(o), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.RefreshCardLibraryNum(e.ztu), ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.PushBuffEffectDataBySkill(e.eE1); a.SetResult(!0)) : a.SetResult(!1)
         }), a.Promise
     }
     static async RequestPhantomBattleDiscardCard(e)
     {
-
         var o = Protocol_1.Aki.Protocol.Q21.create();
         o.rG1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场弃牌请求", ["卡牌id", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(23423, o; e =>
         {
-
             var o;
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23594); t.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场弃牌请求返回成功"), (o = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData).RefreshCardLibraryNum(e.aE1), o.RemoveHandDataList(e.rG1); t.SetResult(!0)) : t.SetResult(!1)
         }), t.Promise
     }
     static async RequestPhantomBattleCallCard(e, o, t)
     {
-
         var a = Protocol_1.Aki.Protocol.Qxm.create();
         a.dBm = e;
         a.CBm = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场召唤卡牌请求", ["效果id", e], ["卡牌id", o]);
         const r = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(23312, a; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27349); r.SetResult([])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场召唤卡牌请求返回成功"), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.CallCardListToFight(e.cC1, t), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.RefreshCardLibraryNum(e.rBm); r.SetResult(e.cC1)) : r.SetResult([])
         }), r.Promise
     }
     static async RequestPhantomBattleReconstructCard(e, o)
     {
-
         var t = Protocol_1.Aki.Protocol.Qof.create();
         t.dBm = e;
         t.CBm = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场重构卡牌请求", ["效果id", e], ["卡牌id", o]);
         const a = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(16015, t; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27349); a.SetResult([])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场重构卡牌请求返回成功"), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.RemoveHandCardListToRecycle(e.CBm); a.SetResult(e.CBm)) : a.SetResult([])
         }), a.Promise
     }
     static async RequestPhantomBattleCardTargetInfo(e, o, t, a)
     {
-
         var r = Protocol_1.Aki.Protocol.KG1.create();
         r.uC1 = e;
         r.r5n = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "获取技能目标信息", ["卡牌id", e], ["技能id", o]);
         const n = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(26604, r; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19198); n.SetResult(!1)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.SetCardSkillTriggerInfo(e.eF1, e.uE1, e.D8n, e.uC1, t, o, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "获取技能目标信息返回成功"); n.SetResult(!0)) : n.SetResult(!1)
         }), n.Promise
     }
     static async RequestPhantomBattleCardRoleTargetInfo(e)
     {
-
         var o = Protocol_1.Aki.Protocol.YG1.create();
         o.r5n = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "获取角色技能目标信息", ["技能id", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(16328, o; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23420); t.SetResult(!1)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.SetRoleSkillTriggerInfo(e.eF1, e.uE1, e.D8n, e.r5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "获取角色技能目标信息返回成功"); t.SetResult(!0)) : t.SetResult(!1)
         }), t.Promise
     }
     static async RequestPhantomBattleCardSelect(e)
     {
-
         var o = Protocol_1.Aki.Protocol.SG1.create();
         o.$g1 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "选择卡牌请求", ["卡牌id", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(21937, o; e =>
         {
-
             var o;
             e ? e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 29489); t.SetResult(!1)) : ((o = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData).RefreshCardLibraryNum(e.aE1), o.AddHandDataList(e.Jg1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "选择卡牌请求返回成功"); t.SetResult(!0)) : t.SetResult(!1)
         }), t.Promise
     }
     static async RequestPhantomBattleSelectReserveCard(e)
     {
-
         var o = Protocol_1.Aki.Protocol.Qau.create();
         o.Jau = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "选择保留卡牌请求", ["卡牌id", e]);
         const t = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(27219, o; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19557); t.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "选择保留卡牌请求返回成功"); t.SetResult(!0)) : t.SetResult(!1)
         }), t.Promise
     }
     static async RequestPhantomBattleSlotCardSkill(o, e, t, a)
     {
-
         var r = Protocol_1.Aki.Protocol.Dhu.create();
         r.uC1 = o;
         r.hC1 = e;
@@ -484,25 +407,20 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
         const n = new CustomPromise_1.CustomPromise;
         return Net_1.Net.Call(29615, r; e =>
         {
-
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23250); n.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "卡牌主动使用技能效果选择对象返回成功"), a || (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.FightCardToFunctional(o), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.RefreshCardLibraryNum(e.ztu)), ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.PushBuffEffectDataBySkill(e.eE1); n.SetResult(!0)) : n.SetResult(!1)
         }), n.Promise
     }
     static OpenPhantomArenaMapEntrance(e, o)
     {
-
         let t = void 0;
         (t = e ?
         {
-
             ChallengeId: e,
             MarkId: ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e).MarkId
         } : ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentDefaultChallengeIdAndMarkId()) ? 0 === t.MarkId ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "打开声骇竞技场地图入口失败, 对应Challenge没有配置markId") : (e = {
-
             ChallengeId: t.ChallengeId,
             IsNeedSelect: o
         }; o = {
-
             MarkId: t.MarkId,
             MarkType: 45,
             IsNotFocal: !0,
@@ -513,36 +431,30 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase
     }
     static TryTeleportChallenge(e, o)
     {
-
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e);
         t ? 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(e) ? this.EPf(t.TeleporterId, t.ReChallengeQuestId, o) : this.a9f(t.TeleporterId, t.QuestId, o) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntranceDetailPanel:获取挑战信息失败", ["ChallengeId", e])
     }
     static a9f(e, o, t)
     {
-
         var a = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(o);
         1 !== a && 2 !== a || (ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(o, !0, 2); a = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, a.Tree.BtType, a.Tree.TreeIncId)), ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e, t)
     }
     static EPf(e, o, t)
     {
-
         var o = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(o);
         1 === o || 2 === o ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(423)).FunctionMap.set(2, () =>
         {
-
             ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e, t)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(e, t)
     }
 }
 exports.PhantomArenaBattleController = PhantomArenaBattleController, (_a = PhantomArenaBattleController).FWe = () =>
 {
-
     var e;
     ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && 36 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.InstSubType && ((e = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView")) && e.OpenParam.RefreshByWorldDone(), _a.s2u(), ModelManager_1.ModelManager.PhantomArenaBattleModel.SetPhantomBattleBoardSettleNotify(void 0))
 };
 PhantomArenaBattleController.OD1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "游戏开始,通知棋盘数据", ["ChallengeId", e.e8n]);
     var o;
     t = ModelManager_1.ModelManager.PhantomArenaBattleModel;
@@ -552,7 +464,6 @@ PhantomArenaBattleController.OD1 = e =>
 };
 PhantomArenaBattleController.qD1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "回合切换,通知玩家数据");
     var o;
     t = ModelManager_1.ModelManager.PhantomArenaBattleModel;
@@ -562,27 +473,22 @@ PhantomArenaBattleController.qD1 = e =>
 };
 PhantomArenaBattleController.GD1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "手牌更新,同步手牌状态"), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.AddHandDataList(e.tC1)
 };
 PhantomArenaBattleController.FD1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Npc战斗信息通知", ["操作数量", e.bC1.length]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.InitNpcAiOperationData(e.bC1)
 };
 PhantomArenaBattleController.ND1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "玩家进入部署")
 };
 PhantomArenaBattleController.VD1 = e =>
 {
-
     0 === e.Fg1 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Npc战斗资源变化通知"), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.RefreshBattleStatus(e.Vg1)) : 1 === e.Fg1 && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "玩家战斗资源变化通知"), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.RefreshBattleStatus(e.Vg1))
 };
 PhantomArenaBattleController.jD1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "卡牌战斗属性变化通知"), ModelManager_1.ModelManager.PhantomArenaBattleModel.RefreshFighterAttr(e.gC1, e.Vg1);
     var o;
     e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetCardDataByFightId(e.gC1);
@@ -590,17 +496,14 @@ PhantomArenaBattleController.jD1 = e =>
 };
 PhantomArenaBattleController.PhantomBattleDealCardNotify = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场发牌");
     var o = ModelManager_1.ModelManager.PhantomArenaBattleModel;
     o.GetTurnCountResultEnd() ? (o.OwnData.RefreshCardLibraryNum(e.aE1), o.OwnData.InitHandData(e.Jg1), AudioSystem_1.AudioSystem.SetState("arena_battle", "none"), UiManager_1.UiManager.CloseView("PhantomArenaBattleDetailsView", () =>
     {
-
         PhantomArenaBattleController.SwitchPhantomArenaBattleViewState(1)
     })) : o.SetDealCardNotify(e)
 }, PhantomArenaBattleController.$D1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场发牌替换通知");
     var o = ModelManager_1.ModelManager.PhantomArenaBattleModel;
     o.ReplaceCardData.ReplaceNum = e.hE1;
@@ -608,24 +511,20 @@ PhantomArenaBattleController.PhantomBattleDealCardNotify = e =>
 };
 PhantomArenaBattleController.WD1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场目标选择通知");
     var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
     o && o.OpenParam.ServerActionQueue.PushTriggerPassiveSkillInteractAction(e)
 };
 PhantomArenaBattleController.q31 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场被动技能触发通知"), ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.PushBuffEffectDataBySkillList(e.dE1, 23422)
 };
 PhantomArenaBattleController.G31 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场卡牌buff触发通知"), ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.PushBuffEffectDataByEffectList(e.pC1, 27764)
 };
 PhantomArenaBattleController.KD1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "BVB部署完成 通知loading");
     var o = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData;
     o.Clear();
@@ -634,32 +533,26 @@ PhantomArenaBattleController.KD1 = e =>
 };
 PhantomArenaBattleController.XD1 = () =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "唤醒实体AI"), UiManager_1.UiManager.OpenView("PhantomArenaBattleFloatTips"), ModelManager_1.ModelManager.PhantomArenaBattleModel.SetIsInBattle(!0);
     for (const t of ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetAllEntityIdList())
     {
-
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
         o = e?.Entity;
-        e?.Valid && o?.IsStart && (o.GetComponent(52)?.EnableAi("PhantomArenaBattle") || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 77, "唤醒实体AI失败"))
+        e?.Valid && o?.IsStart && (o.GetComponent(53)?.EnableAi("PhantomArenaBattle") || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 77, "唤醒实体AI失败"))
     }
 };
 PhantomArenaBattleController.YD1 = e =>
 {
-
     ModelManager_1.ModelManager.PhantomArenaBattleModel.SetIsInBattle(!1), UiManager_1.UiManager.CloseView("PhantomArenaBattleFloatTips"), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "BVB结算"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomArenaStartTurnResult, e)
 };
 PhantomArenaBattleController.zD1 = e =>
 {
-
     var o;
     ModelManager_1.ModelManager.PhantomArenaBattleModel.SetIsInBattle(!1), ModelManager_1.ModelManager.PhantomArenaBattleModel.GetTurnCountResultEnd() ? (o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView")) && o.IsShowOrShowing ? o.OpenParam.ServerActionQueue.PushBattleResultAction(e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "BVB结算同步"), ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.TriggerPhantomBattleResultShow(e)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "BVB结算同步, 未到显示时机"), ModelManager_1.ModelManager.PhantomArenaBattleModel.SetPhantomBattleBoardSettleNotify(e))
 };
 PhantomArenaBattleController.Gnu = (e, o) =>
 {
-
     o = {
-
         Result: e,
         CallbackOnClose: o
     };
@@ -669,21 +562,17 @@ PhantomArenaBattleController.Gnu = (e, o) =>
 };
 PhantomArenaBattleController.qnu = e =>
 {
-
     var o = {
-
         ButtonTextId: "Text_Confirm_Text",
         DescriptionTextId: void 0,
         IsTimeDownCloseView: !1,
         IsClickedCloseView: !0,
         OnClickedCallback: () =>
         {
-
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon(), ModelManager_1.ModelManager.PhantomArenaBattleModel.OnClickExitButtonConfirm()
         }
     };
     o = {
-
         ConfigId: e.nD1 ? PhantomArenaDefine_1.INSTANCE_SUCCESS : PhantomArenaDefine_1.INSTANCE_FAIL,
         IsSuccess: e.nD1,
         ButtonInfoList: [o],
@@ -694,24 +583,20 @@ PhantomArenaBattleController.qnu = e =>
 };
 PhantomArenaBattleController._G1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场弃牌通知");
     var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
     o && o.OpenParam.ServerActionQueue.PushDiscardCardAction(e)
 };
 PhantomArenaBattleController.uG1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "任务更新"), ModelManager_1.ModelManager.PhantomArenaBattleModel.RefreshTaskData(e.z21)
 };
 PhantomArenaBattleController.cG1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "任务卡牌发牌");
     var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
     if (o)
     {
-
         o = o.OpenParam;
         if (o.ProcessManager.IsInOwnPlaying) return void o.ServerActionQueue.PushFourTaskAction(e.tC1)
     }
@@ -719,7 +604,6 @@ PhantomArenaBattleController.cG1 = e =>
 };
 PhantomArenaBattleController.a41 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "卡牌数据更新通知");
     var o = ModelManager_1.ModelManager.PhantomArenaBattleModel;
     t = o.OpponentData.GetCardDataByFightId(e.uC1);
@@ -727,58 +611,49 @@ PhantomArenaBattleController.a41 = e =>
 };
 PhantomArenaBattleController.uY1 = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "卡牌位置交换");
     var o = ModelManager_1.ModelManager.PhantomArenaBattleModel;
     (0 === e.Fg1 ? o.OpponentData : o.OwnData).NotifyExchangeBattleCard(e.cX1)
 };
 PhantomArenaBattleController.vhu = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场选择卡牌保留");
     var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
     o && o.OpenParam.ServerActionQueue.PushReserveCardAction(e)
 };
 PhantomArenaBattleController.Hhu = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场开始燃血buff"), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(PhantomArenaDefine_1.BVB_SPEEDUP_TIPS)
 };
 PhantomArenaBattleController.PBm = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场召唤卡通知");
     var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
     o && o.OpenParam.ServerActionQueue.PushBattleCallCardAction(e)
 };
 PhantomArenaBattleController.FNm = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场卡牌耐久空通知");
     var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
     o && o.OpenParam.ServerActionQueue.PushCardDurableEmptyAction(e)
 };
 PhantomArenaBattleController.inf = e =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场重构卡牌通知");
     var o = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView");
     o && o.OpenParam.ServerActionQueue.PushReconstructCardAction(e)
 };
 PhantomArenaBattleController.RVf = e =>
 {
-
     e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "声骸竞技场技能效果失败通知"), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25549))
 };
 PhantomArenaBattleController.E_u = e =>
 {
-
     ModelManager_1.ModelManager.PhantomArenaBattleModel.IsNeedShowTimeEndConfirm = !e
 };
 PhantomArenaBattleController.Ecu = (e, o, t) =>
 {
-
     var a;
-    ModelManager_1.ModelManager.PhantomArenaBattleModel.IsBattleLoading && (ModelManager_1.ModelManager.PhantomArenaBattleModel.CurrentLoading++; a = o.Entity, o?.Valid && a?.IsStart ? (o = a.GetComponent(52)) && (o.SetAllAiSenseEnableWithoutForbidAllSense(!1), o.AddOrRemoveAiScene(PhantomArenaDefine_2.AI_SENSE_ID, !0); o.SetAiHateConfig(PhantomArenaDefine_2.AI_HATE_ID), o.DisableAi("PhantomArenaBattle")) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "找不到实体,无法设置仇恨以及感知信息"))
+    ModelManager_1.ModelManager.PhantomArenaBattleModel.IsBattleLoading && (ModelManager_1.ModelManager.PhantomArenaBattleModel.CurrentLoading++; a = o.Entity, o?.Valid && a?.IsStart ? (o = a.GetComponent(53)) && (o.SetAllAiSenseEnableWithoutForbidAllSense(!1), o.AddOrRemoveAiScene(PhantomArenaDefine_2.AI_SENSE_ID, !0); o.SetAiHateConfig(PhantomArenaDefine_2.AI_HATE_ID), o.DisableAi("PhantomArenaBattle")) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "找不到实体,无法设置仇恨以及感知信息"))
 };
 //# sourceMappingURL=PhantomArenaBattleController.js.map

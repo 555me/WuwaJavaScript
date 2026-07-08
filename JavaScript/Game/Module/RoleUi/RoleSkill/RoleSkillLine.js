@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSkillLine = void 0;
@@ -9,10 +8,8 @@ const UE = require("ue");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class RoleSkillLine extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(s, i, t, e)
     {
-
         super();
         this.CreateThenShowByActor(e.GetOwner());
         this.Rmo = e.GetAttachUIChild(0);
@@ -24,16 +21,13 @@ class RoleSkillLine extends UiPanelBase_1.UiPanelBase
     }
     SetColor(s)
     {
-
         this.Amo && this.Amo.SetColor(UE.Color.FromHex(s));
         this.Umo && this.Umo.SetColor(UE.Color.FromHex(s))
     }
     SetLineActive(s)
     {
-
         switch (s)
         {
-
             case 1:
                 this.RootItem.SetUIActive(!1);
                 this.Amo.SetUIActive(!1);
@@ -53,7 +47,6 @@ class RoleSkillLine extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.StartPosId = void 0;
         this.EndPosId = void 0;
         this.Rmo = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueTaskItem = void 0;
@@ -14,35 +13,29 @@ GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 ActivityPermanentRogueController_1 = require("../ActivityPermanentRogueController");
 class RogueTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bOe = void 0;
         this.sOn = void 0;
         this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.qOe = () =>
         {
-
             ActivityPermanentRogueController_1.ActivityPermanentRogueController.RequestTaskAward(this.sOn.Id)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent]];
         this.BtnBindInfo = [[1;
 this.qOe]]
     }
     OnStart()
     {
-
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.JGe)
     }
     Refresh(e, t, i)
     {
-
         this.sOn = e;
         this.bOe.RefreshByData(e.GetRewardList());
         this.GetButton(1).RootUIComp.SetUIActive(e.IsFinished() && !e.IsTaken());

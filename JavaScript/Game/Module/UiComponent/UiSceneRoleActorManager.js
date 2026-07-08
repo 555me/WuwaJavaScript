@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiSceneRoleActorManager = void 0;
@@ -10,10 +9,8 @@ ActorSystem_1 = require("../../../Core/Actor/ActorSystem");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 class UiSceneRoleActorManager
 {
-
     static CreateUiSceneRoleActor(e)
     {
-
         this.DKe++;
         var t = ActorSystem_1.ActorSystem.Spawn(UE.TsUiSceneRoleActor_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0);
         return t.Init(this.DKe, e);
@@ -21,13 +18,11 @@ class UiSceneRoleActorManager
     }
     static DestroyUiSceneRoleActor(e)
     {
-
         var t = this.Dxo.get(e);
         return !t || (t.Destroy(); this.Dxo.delete(e))
     }
     static ClearAllUiSceneRoleActor()
     {
-
         for (const e of this.Dxo.values()) e.Destroy();
         this.Dxo.clear()
     }

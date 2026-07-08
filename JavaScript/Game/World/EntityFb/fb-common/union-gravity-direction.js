@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionGravityDirection = exports.unionToUnionGravityDirection = exports.UnionGravityDirection = void 0;
@@ -13,10 +12,8 @@ var UnionGravityDirection;
 
 function unionToUnionGravityDirection(i, t)
 {
-
     switch (UnionGravityDirection[i])
     {
-
         case "NONE":
             return;
         case "GravityDirectionByEntityGravity":
@@ -34,10 +31,8 @@ function unionToUnionGravityDirection(i, t)
 
 function unionListToUnionGravityDirection(i, t, r)
 {
-
     switch (UnionGravityDirection[i])
     {
-
         case "NONE":
             return;
         case "GravityDirectionByEntityGravity":
@@ -53,7 +48,6 @@ function unionListToUnionGravityDirection(i, t, r)
     }
 }! function (i)
 {
-
     i[i.NONE = 0] = "NONE";
     i[i.GravityDirectionByEntityGravity = 1] = "GravityDirectionByEntityGravity";
     i[i.GravityDirectionSelfRotation = 2] = "GravityDirectionSelfRotation";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuessJokerSkillExecuteTask = void 0;
@@ -18,10 +17,8 @@ GuessJokerPlotAction_1 = require("../Action/GuessJokerPlotAction");
 GuessJokerTaskBase_1 = require("./GuessJokerTaskBase");
 class GuessJokerSkillExecuteTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
 {
-
     constructor(e)
     {
-
         super();
         this.Pe = void 0;
         this.SkillId = 0;
@@ -35,26 +32,16 @@ class GuessJokerSkillExecuteTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
     }
     OnExecute()
     {
-
         if (this.Pe)
         {
-
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `技能执行：玩家类型${
-
-this.PlayerType
-} 技能ID${
-
-this.SkillId
-} 是否使用` + this.IsUseSkill);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `技能执行：玩家类型${this.PlayerType} 技能ID${this.SkillId} 是否使用` + this.IsUseSkill);
             let e = !1;
             if (this.Pe.BXm && this.Pe.BXm.Yru)
             {
-
                 ModelManager_1.ModelManager.GuessJokerGamePlayModel?.UpdateCardBelongPlayerType(this.Pe.BXm.Yru, 0);
                 for (const s of this.Pe.BXm.Yru)
                     if (1 === (ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetCardDataById(s))?.Type)
                     {
-
                         e = !0;
                         break
                     }
@@ -65,19 +52,16 @@ this.SkillId
     }
     e9g(e)
     {
-
         var s;
         t = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();
         t && (t.UpdateSkill(this.PlayerType), ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShouldPlaySkillEffect(this.SkillId) ? ((s = []).push(new GuessJokerPlotAction_1.GuessJokerPlotAction(this.PlayerType, 9; this.SkillId)), s.push(new GuessJokerPlotAction_1.GuessJokerPlotAction(GuessJokerUtils_1.GuessJokerUtils.GetOtherPlayerType(this.PlayerType), 9; this.SkillId)), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions(s), t.PlaySkillEffect(this.SkillId, () =>
         {
-
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "GuessJokerJokerReturn");
             this.FinishTask()
         })) : (e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "GuessJokerJokerReturn"); this.FinishTask()))
     }
     t9g()
     {
-
         var e;
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowPlayGiveUpSkillTip(this.SkillId) && (e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerSkill(this.SkillId)?.SkillName) && (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? e, GuessJokerController_1.GuessJokerController.OpenGuessJokerFloatTipsView("GuessJoker_NotUseSkill", [e]));
         this.FinishTask()

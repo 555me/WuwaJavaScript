@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var i;
     r = arguments.length;
     a = r < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchUiTerrainComponent = void 0;
@@ -22,38 +20,31 @@ FloroRanchComponentDefine_1 = require("../FloroRanchComponentDefine");
 FloroRanchUiItemBaseComponent_1 = require("./FloroRanchUiItemBaseComponent");
 let FloroRanchUiTerrainComponent = class FloroRanchUiTerrainComponent extends FloroRanchUiItemBaseComponent_1.FloroRanchUiItemBaseComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Apu = void 0
     }
     async PlayShowAnim()
     {
-
         if (this.Apu = await this.CreateUiItem(); this.Apu) return await this.Apu.PlayShowAnim();
         this.Apu
     }
     async CreateUiItem()
     {
-
         var e = UiManager_1.UiManager.GetViewByName("FloroRanchGamePlayView");
         if (e) return e.BindTerrainItem(this.OwnerEntity)
     }
     async PlayHideAnim()
     {
-
         this.Apu && (await this.Apu.PlayHideAnim(); this.Apu.UnbindData(); this.Apu = void 0)
     }
     async PlayNormalAnim()
     {
-
         this.Apu && await this.Apu.PlayNormalAnim()
     }
     GetUiItem()
     {
-
         return this.Apu || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchUiTerrainComponent GetUiItem 实体不存在", ["entityId";
 this.OwnerEntity.EntityId]);
         this.Apu

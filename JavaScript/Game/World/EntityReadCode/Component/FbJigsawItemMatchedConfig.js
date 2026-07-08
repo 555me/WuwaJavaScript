@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbJigsawItemMatchedConfig = void 0;
@@ -12,10 +11,8 @@ FbPieceIndex_1 = require("../Action/FbPieceIndex");
 FbConditionAction_1 = require("./FbConditionAction");
 class FbJigsawItemMatchedConfig
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.qNh = !1;
         this.kNh = void 0;
@@ -30,21 +27,17 @@ class FbJigsawItemMatchedConfig
     }
     static Create(t)
     {
-
         if (t) return new FbJigsawItemMatchedConfig(t)
     }
     get TargetIndex()
     {
-
         return this.qNh || (this.qNh = !0; this.kNh = FbPieceIndex_1.FbPieceIndex.Create(this.FbDataInternal.targetIndex()));
         this.kNh
     }
     get JigsawItemIds()
     {
-
         if (!this.GNh)
         {
-
             this.GNh = !0;
             this.ONh = new Array;
             var i = this.FbDataInternal.jigsawItemIdsLength();
@@ -56,10 +49,8 @@ class FbJigsawItemMatchedConfig
     }
     get Actions()
     {
-
         if (!this.L_h)
         {
-
             this.L_h = !0;
             this.A_h = new Array;
             var i = this.FbDataInternal.actionsLength();
@@ -67,7 +58,6 @@ class FbJigsawItemMatchedConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.actions(t, new fb_action_1.ActionInfo);
                     this.A_h.push(FbActionInfo_1.FbActionInfo.Create(e))
                 }
@@ -76,10 +66,8 @@ class FbJigsawItemMatchedConfig
     }
     get ConditionActions()
     {
-
         if (!this.FNh)
         {
-
             this.FNh = !0;
             this.NNh = new Array;
             var i = this.FbDataInternal.conditionActionsLength();
@@ -87,7 +75,6 @@ class FbJigsawItemMatchedConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.conditionActions(t, new fb_component_1.ConditionAction);
                     this.NNh.push(FbConditionAction_1.FbConditionAction.Create(e))
                 }
@@ -96,10 +83,8 @@ class FbJigsawItemMatchedConfig
     }
     get UnmatchedActions()
     {
-
         if (!this.VNh)
         {
-
             this.VNh = !0;
             this.jNh = new Array;
             var i = this.FbDataInternal.unmatchedActionsLength();
@@ -107,7 +92,6 @@ class FbJigsawItemMatchedConfig
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.unmatchedActions(t, new fb_action_1.ActionInfo);
                     this.jNh.push(FbActionInfo_1.FbActionInfo.Create(e))
                 }

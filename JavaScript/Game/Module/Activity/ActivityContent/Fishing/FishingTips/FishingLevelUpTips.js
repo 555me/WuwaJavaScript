@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingLevelUpTips = void 0;
@@ -14,10 +13,8 @@ FishingDefine_1 = require("../FishingDefine");
 TICK_TIME = 2e3;
 class FishingLevelUpTips extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ExpData = void 0;
         this.Level = 0;
@@ -30,19 +27,16 @@ class FishingLevelUpTips extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ExpData = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite], [3, UE.UIText], [4, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.TIPS_ICON);
         await this.SetTextureAsync(i; this.GetTexture(4))
     }
     OnStart()
     {
-
         this.AddText = this.GetText(1);
         this.SpriteBar = this.GetSprite(2);
         this.Level = this.ExpData.LastLevel;
@@ -52,12 +46,10 @@ class FishingLevelUpTips extends UiTickViewBase_1.UiTickViewBase
     }
     OnTick(i)
     {
-
         this.IsTick && (this.DeltaAddExp >= this.ExpData.AddExp ? (this.CloseMe(); this.IsTick = !1) : this.oEt(this.ExpData.AddExp / TICK_TIME * i))
     }
     oEt(i)
     {
-
         this.DeltaAddExp += i;
         this.CurrentExp = MathUtils_1.MathUtils.Clamp(this.CurrentExp + i; this.CurrentExp; this.CurrentMaxExp);
         this.SpriteBar.SetFillAmount(this.CurrentExp / this.CurrentMaxExp);

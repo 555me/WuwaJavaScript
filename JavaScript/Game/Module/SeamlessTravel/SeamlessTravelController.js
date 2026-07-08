@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SeamlessTravelController = void 0;
@@ -32,32 +31,26 @@ SeamlessTravelScreenEffect_1 = require("./SeamlessTravelScreenEffect");
 SeamlessTravelTreadmill_1 = require("./SeamlessTravelTreadmill");
 class SeamlessTravelController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterTransitionMap; this.qea), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EndTravelMap; this.Gea);
         this.PauseTick(), !0
     }
     static OnClear()
     {
-
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterTransitionMap; this.qea), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndTravelMap; this.Gea), !0
     }
     static OnTick(e)
     {
-
         ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelTreadmill && ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelTreadmill.Tick(e), ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelKeepKite && ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelKeepKite.Tick(e), ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelKeepMovementMode && ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelKeepMovementMode.Tick(e), ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelPostProcess && ModelManager_1.ModelManager.SeamlessTravelModel?.SeamlessTravelPostProcess.Tick(e)
     }
     static StartTravel(e)
     {
-
         var a;
         return ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel ? (a = ModelManager_1.ModelManager.SeamlessTravelModel.SeamlessTravelController)?.IsValid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 29, "[无缝加载:开始]"), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("ForceInGame", "SeamlessTravel"); ModelManager_1.ModelManager.SeamlessTravelModel.InSeamlessTraveling = !0, ModelManager_1.ModelManager.SeamlessTravelModel.SeamlessEndHandle && (TimerSystem_1.TimerSystem.Remove(ModelManager_1.ModelManager.SeamlessTravelModel.SeamlessEndHandle); ModelManager_1.ModelManager.SeamlessTravelModel.SeamlessEndHandle = void 0), WorldGlobal_1.WorldGlobal.PlayerClientTravel(a, e), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[无缝加载:失败]PlayerController无效"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SeamlessTravel", 29, "[无缝加载:失败]未开启无缝加载模式"), !1)
     }
     static async EnableSeamlessTravel(e; a = !1)
     {
-
         var r = Global_1.Global.CharacterController;
         if (!r?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[开启无缝加载:失败]PlayerController无效"), !1;
         ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待当前正在加载的编队(开始)]"), await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待当前正在加载的编队(完成)]");
@@ -69,24 +62,21 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
         l.SeamlessTravelPlayerEntityHandle = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         for (const i of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities())
         {
-
             this.HMl(i);
             var o = i.Entity.GetComponent(0);
             s = (o.VisionServerEntityIds.forEach(e =>
             {
-
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
                 e && this.HMl(e)
             }), o.CustomServerEntityIds);
             0 < s.length && s.forEach(e =>
             {
-
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
                 e && this.HMl(e)
             }), o.VisionControlCreatureDataId && (s = ModelManager_1.ModelManager.CreatureModel.GetEntity(o.VisionControlCreatureDataId)) && this.HMl(s)
         }
         l.SeamlessTravelController = r;
-        var a = CameraController_1.CameraController.FightCamera.LogicComponent.CameraActor;
+        var a = CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.CameraActor;
         r = (r.bUseSeamlessCameraActor = !0; r.SeamlessCameraActor = a, SeamlessTravelController.AddSeamlessTravelActor(a); l.SeamlessTravelCamera = a; l.SeamlessTravelInputDistributeTags.length = 0, ModelManager_1.ModelManager.InputDistributeModel?.IsAllowFightMoveInput());
         a = ModelManager_1.ModelManager.InputDistributeModel?.IsAllowFightCameraRotationInput();
         t = ModelManager_1.ModelManager.InputDistributeModel?.IsAllowFightCameraZoomInput();
@@ -96,17 +86,14 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
         l.UseKeepMovementMode = !1;
         let _ = void 0;
         n = void 0;
-        return r?.Valid && (e.KeepMovementStateFeatures?.KeepKite && (a = r?.GetComponent(109))?.GetIsHooking() && "KiteHook" === a.GetCurrentTarget()?.GetHookInteractType() && (l.UseKeepKite = !0), l.UseKeepKite ? (l.UseKeepMovementMode = !0; _ = 6; n = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE) : e.KeepMovementStateFeatures && (t = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(e)) && (l.UseKeepMovementMode = !0; _ = t[0]; n = t[1]), l.UseKeepMovementMode ? l.UseTreadmill = !1 : l.UseTreadmill = !0), l.UseTreadmill && (l.SeamlessTravelTreadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, l.SeamlessTravelTreadmill.Init(e; e =>
+        return r?.Valid && (e.KeepMovementStateFeatures?.KeepKite && (a = r?.GetComponent(111))?.GetIsHooking() && "KiteHook" === a.GetCurrentTarget()?.GetHookInteractType() && (l.UseKeepKite = !0), l.UseKeepKite ? (l.UseKeepMovementMode = !0; _ = 6; n = CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE) : e.KeepMovementStateFeatures && (t = SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode.GetCurrentKeepableMovementMode(e)) && (l.UseKeepMovementMode = !0; _ = t[0]; n = t[1]), l.UseKeepMovementMode ? l.UseTreadmill = !1 : l.UseTreadmill = !0), l.UseTreadmill && (l.SeamlessTravelTreadmill = new SeamlessTravelTreadmill_1.SeamlessTravelTreadmill, l.SeamlessTravelTreadmill.Init(e; e =>
         {
-
             l.MeshAssetLoadedPromise?.SetResult(e)
         })), l.UseKeepMovementMode && (l.SeamlessTravelKeepMovementMode = new SeamlessTravelKeepMovementMode_1.SeamlessTravelKeepMovementMode, l.SeamlessTravelKeepMovementMode.SetInitDataWithTargetMode(_, n), l.SeamlessTravelKeepMovementMode?.Init(e; e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:保持运动状态开始]"), l.SeamlessTravelKeepMovementMode?.AppearEffect()
-        })), l.UseKeepKite && ((a = (r?.GetComponent(109))?.GetCurrentTargetEntity()?.Entity)?.Valid && r?.Valid ? (l.SeamlessTravelKeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, l.SeamlessTravelKeepKite.SetInitData(a, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:风筝资产加载(开始)]"), l.SeamlessTravelKeepKite.Init(e; e =>
+        })), l.UseKeepKite && ((a = (r?.GetComponent(111))?.GetCurrentTargetEntity()?.Entity)?.Valid && r?.Valid ? (l.SeamlessTravelKeepKite = new SeamlessTravelKeepKite_1.SeamlessTravelKeepKite, l.SeamlessTravelKeepKite.SetInitData(a, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:风筝资产加载(开始)]"), l.SeamlessTravelKeepKite.Init(e; e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:风筝资产加载(完成)]");
             var a = [];
             l.SeamlessTravelKeepKite.GetSeamlessTravelActors(a);
@@ -114,11 +101,9 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载]伪风筝显形"), l.SeamlessTravelKeepKite?.AppearEffect(), l.SeamlessTravelKeepMovementMode?.CheckAndKeepMoveState(), l.KiteInitPromise?.SetResult(e)
         })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "风筝表现失败，关联实体出错", ["HookTargetEntityValid", !!a?.Valid], ["TargetEntityValid", !!r?.Valid]); l.UseKeepKite = !1)), e?.EffectPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:屏幕特效资产加载(开始)]"); l.SeamlessTravelScreenEffect = new SeamlessTravelScreenEffect_1.SeamlessTravelScreenEffect, l.SeamlessTravelScreenEffect.Init(e; e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:屏幕特效资产加载(完成)]"), l.EffectAssetLoadedPromise?.SetResult(e)
         })), l.Config?.TransitionWeatherDaPath && (l.SeamlessTravelPostProcess = new SeamlessTravelPostProcess_1.SeamlessTravelPostProcess, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:后处理资产加载(开始)]"), l.SeamlessTravelPostProcess.Init(l.Config; e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:后处理资产加载(完成)]");
             var a = [];
             l.SeamlessTravelPostProcess.GetSeamlessTravelActors(a);
@@ -126,74 +111,60 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
             l.PostProcessAssetLoadedPromise?.SetResult(e)
         })), l.Config?.SceneEffectDaPath && (l.SeamlessTravelSceneEffect = new SeamlessTravelSceneEffect_1.SeamlessTravelSceneEffect, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效资产加载(开始)]"), l.SeamlessTravelSceneEffect.Init(l.Config; e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效资产加载(完成)]"), l.SceneEffectAssetLoadedPromise?.SetResult(e)
         })), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(4, [12, 24]);
         this.ResumeTick(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 29, "[无缝加载:开启无缝加载模式]"), !0
     }
     static HMl(e)
     {
-
         var a = ModelManager_1.ModelManager.SeamlessTravelModel;
         r = e.Entity.GetComponent(1);
         if (r?.Owner && !ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravelActor(r.Owner))
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "[无缝加载:添加保留实体", ["EntityId", e.Id]), SeamlessTravelController.AddSeamlessTravelActor(r.Owner), a.SeamlessTravelPlayerTeamHandles.push(e);
             var l = r.Owner.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
             o = l.Num();
             for (let e = 0; e < o;
                 ++e)
             {
-
                 var s = l.Get(e);
                 s instanceof UE.SkeletalMeshComponent && (s.PrimaryComponentTick.bStartWithTickEnabled = !1)
             }
             var r = r?.CreatureData.GetEntityType();
-            r !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem && (r === Protocol_1.Aki.Protocol.kks.Proto_Monster ? (r = e.Entity.GetComponent(52), a.SeamlessTravelTeamDefaultController.push(r.TsAiController), SeamlessTravelController.AddSeamlessTravelActor(r.TsAiController)) : (r = e.Entity.GetComponent(3), a.SeamlessTravelTeamDefaultController.push(r.DefaultController), SeamlessTravelController.AddSeamlessTravelActor(r.DefaultController)))
+            r !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem && (r === Protocol_1.Aki.Protocol.kks.Proto_Monster ? (r = e.Entity.GetComponent(53), a.SeamlessTravelTeamDefaultController.push(r.TsAiController), SeamlessTravelController.AddSeamlessTravelActor(r.TsAiController)) : (r = e.Entity.GetComponent(3), a.SeamlessTravelTeamDefaultController.push(r.DefaultController), SeamlessTravelController.AddSeamlessTravelActor(r.DefaultController)))
         }
     }
     static AddSeamlessTravelActor(e)
     {
-
         ModelManager_1.ModelManager.SeamlessTravelModel.AddSeamlessTravelActor(e)
     }
     static async PreLeaveLevel()
     {
-
         const a = ModelManager_1.ModelManager.SeamlessTravelModel;
         var e, r;
         a?.IsSeamlessTravel && (a.Config?.EffectPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待屏幕特效资产加载(开始)]"), await a.EffectAssetLoadedPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待屏幕特效资产加载(完成)]"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:屏幕特效展开(开始)]"), a.SeamlessTravelScreenEffect?.AppearEffect(e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:屏幕特效展开(完成)]"), a.ScreenEffectStartedPromise?.SetResult(e)
         })), a.Config?.TransitionWeatherDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待后处理资产加载(开始)]"), await a.PostProcessAssetLoadedPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待后处理资产加载(完成)]"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:后处理混入(开始)]"), a.SeamlessTravelPostProcess?.AppearEffect(e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:后处理混入(完成)]"), a.PostProcessBlendedInPromise?.SetResult(e)
-        })), a.UseTreadmill && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待地板资产加载(开始)]"), await a.MeshAssetLoadedPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待地板资产加载(完成)]"), SeamlessTravelController.AddSeamlessTravelActor(a.SeamlessTravelTreadmill.GetFloorActor()); e = a.SeamlessTravelPlayerEntityHandle.Entity.GetComponent(3), (r = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(e.ActorLocationProxy), a.Config?.IsTeleportInPlace || (r.Z += SeamlessTravelTreadmill_1.DEFAULT_SEAMLESS_TRANSITION_HEIGHT), a.SeamlessTravelTreadmill.ResetLockOnLocation(r), e.TeleportAndFindStandLocation(r), CameraController_1.CameraController.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:地板显形(开始)]"), a.SeamlessTravelTreadmill.AppearEffect(() =>
+        })), a.UseTreadmill && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待地板资产加载(开始)]"), await a.MeshAssetLoadedPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待地板资产加载(完成)]"), SeamlessTravelController.AddSeamlessTravelActor(a.SeamlessTravelTreadmill.GetFloorActor()); e = a.SeamlessTravelPlayerEntityHandle.Entity.GetComponent(3), (r = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(e.ActorLocationProxy), a.Config?.IsTeleportInPlace || (r.Z += SeamlessTravelTreadmill_1.DEFAULT_SEAMLESS_TRANSITION_HEIGHT), a.SeamlessTravelTreadmill.ResetLockOnLocation(r), e.TeleportAndFindStandLocation(r), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:地板显形(开始)]"), a.SeamlessTravelTreadmill.AppearEffect(() =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:地板显形(完成)]"), a.TransitionFloorLoadedPromise.SetResult(!0)
         })), a.UseKeepKite && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待风筝初始化(开始)]"), await a.KiteInitPromise.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待风筝初始化(完成)]"), a.Config?.SceneEffectDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待场景特效资产加载(开始)]"), await a.SceneEffectAssetLoadedPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待场景特效资产加载(完成)]"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效Start(开始)]"), a.SeamlessTravelSceneEffect?.AppearEffect(e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效Start(完成)]"), a.SceneEffectStartedPromise?.SetResult(e)
         })), await this.PreLeaveLevelWaitEnd(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SeamlessTravel", 29, "[无缝加载:PreLeaveLevel完成]")
     }
     static async PreLeaveLevelWaitEnd()
     {
-
         if (ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel)
         {
-
             var e = ModelManager_1.ModelManager.SeamlessTravelModel;
             if (e?.IsSeamlessTravel)
             {
-
                 if (e.Config?.EffectPath)
                 {
-
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待屏幕特效展开(开始)]"), await e.ScreenEffectStartedPromise.Promise;
                     var a = [];
                     e.SeamlessTravelScreenEffect.GetSeamlessTravelActors(a);
@@ -202,7 +173,6 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
                 }
                 if (e.Config?.TransitionWeatherDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待后处理混入(开始)]"), await e.PostProcessBlendedInPromise.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:等待后处理混入(完成)]"), e.UseTreadmill && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待地板显形(开始)]"), await e.TransitionFloorLoadedPromise.Promise, Log_1.Log.CheckInfo()) && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待地板显形(完成)]"), e.Config?.SceneEffectDaPath)
                 {
-
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:等待场景特效Start(开始)]"), await e.SceneEffectStartedPromise?.Promise;
                     a = [];
                     e.SeamlessTravelSceneEffect.GetSeamlessTravelActors(a);
@@ -214,75 +184,60 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
     }
     static PostLeaveLevel()
     {
-
         ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel && Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 29, "[无缝加载:PostLeaveLevel完成]")
     }
     static PreOpenLevel()
     {
-
         return !0
     }
     static async PostOpenLevel()
     {
-
         var e = ModelManager_1.ModelManager.SeamlessTravelModel;
         return !!e.IsSeamlessTravel && (0 < e.Config.LeastTime && GlobalData_1.GlobalData.World.SetSeamlessTravelMidpointPause(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:进入过渡场景(开始)]"), await e.EnterTransitionMapPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:进入过渡场景(完成)]"), 0 < e.Config.LeastTime && TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             GlobalData_1.GlobalData.World.SetSeamlessTravelMidpointPause(!1)
         }, e.Config.LeastTime * MathUtils_1.MathUtils.SecondToMillisecond), !0)
     }
     static PostLoadedLevel()
     {
-
         ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel && Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 29, "[无缝加载:PostLoadedLevel完成]")
     }
     static SetCurrentEntityAction(e)
     {
-
         var a, r, l;
-        return !!ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel && !!Global_1.Global.BaseCharacter?.CharacterActorComponent && (r = Global_1.Global.BaseCharacter.CharacterActorComponent, (l = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(r.CreatureData.GetLocation()); a = (e = Rotator_1.Rotator.Create(e.BornRotation[0], e.BornRotation[2], e.BornRotation[1])).Yaw - r.ActorRotationProxy.Yaw; r.SetInputRotator(e), ModelManager_1.ModelManager.SeamlessTravelModel?.UseKeepMovementMode ? r.TeleportTo(l.ToUeVector(), e.ToUeRotator(), "[无缝加载SetCurrentEntityAction:传送玩家(不贴地修正)]") : (r.TeleportAndFindStandLocation(l); r.SetActorRotation(e.ToUeRotator(), "[无缝加载SetCurrentEntityAction:修正朝向]", !1)); l = Vector_1.Vector.Create(), Rotator_1.Rotator.Create(0, a, 0).Quaternion().RotateVector(r.ActorVelocityProxy, l), r.MoveComp.SetForceSpeed(l); e = CameraController_1.CameraController.FightCamera.LogicComponent.CameraRotation; r = MathUtils_1.MathUtils.WrapAngle(e.Yaw + a); l = new UE.Rotator(e.Pitch, r, e.Roll), CameraController_1.CameraController.FightCamera.LogicComponent.SetRotation(l), CameraController_1.CameraController.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:修正到目标位置和朝向]"), !0)
+        return !!ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel && !!Global_1.Global.BaseCharacter?.CharacterActorComponent && (r = Global_1.Global.BaseCharacter.CharacterActorComponent, (l = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(r.CreatureData.GetLocation()); a = (e = Rotator_1.Rotator.Create(e.BornRotation[0], e.BornRotation[2], e.BornRotation[1])).Yaw - r.ActorRotationProxy.Yaw; r.SetInputRotator(e), ModelManager_1.ModelManager.SeamlessTravelModel?.UseKeepMovementMode ? r.TeleportTo(l.ToUeVector(), e.ToUeRotator(), "[无缝加载SetCurrentEntityAction:传送玩家(不贴地修正)]") : (r.TeleportAndFindStandLocation(l); r.SetActorRotation(e.ToUeRotator(), "[无缝加载SetCurrentEntityAction:修正朝向]", !1)); l = Vector_1.Vector.Create(), Rotator_1.Rotator.Create(0, a, 0).Quaternion().RotateVector(r.ActorVelocityProxy, l), r.MoveComp.SetForceSpeed(l); e = CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.CameraRotation; r = MathUtils_1.MathUtils.WrapAngle(e.Yaw + a); l = new UE.Rotator(e.Pitch, r, e.Roll), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(l), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:修正到目标位置和朝向]"), !0)
     }
     static async EndSeamlessTravel()
     {
-
         const a = ModelManager_1.ModelManager.SeamlessTravelModel;
         a?.SeamlessTravelPlayerTeamHandles?.length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:开始结束]"), LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("SeamlessTravel"), a.Config?.EffectPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载]屏幕特效结束(开始)"), a.SeamlessTravelScreenEffect?.DisappearEffect(e =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SeamlessTravel", 50, "[无缝加载]屏幕特效结束(完成)"), a.ScreenEffectEndedPromise?.SetResult(!0)
         })), a.Config?.TransitionWeatherDaPath && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SeamlessTravel", 39, "[无缝加载:后处理混出(开始)]"), a.SeamlessTravelPostProcess?.DisappearEffect(e =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SeamlessTravel", 39, "[无缝加载:后处理混出(完成)]"), a.PostProcessBlendedOutPromise?.SetResult(e)
         })), a.Config?.SceneEffectDaPath && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效End(开始)]"), a.SeamlessTravelSceneEffect?.DisappearEffect(e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效End(完成)]"), a.SceneEffectEndedPromise?.SetResult(e)
         })), await this.EndSeamlessTravelWaitEnd(), a.UseKeepKite && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SeamlessTravel", 39, "[无缝加载:关闭风筝表现]"), a.SeamlessTravelKeepKite?.DisappearEffect()), a.UseKeepMovementMode && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SeamlessTravel", 39, "[无缝加载:关闭运动模式保持]"), a.SeamlessTravelKeepMovementMode?.DisappearEffect()); this.FinishSeamlessTravel()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("WorldLevel", 50, "[无缝加载]Finish找不到PlayerActor")
     }
     static async EndSeamlessTravelWaitEnd()
     {
-
         var e = ModelManager_1.ModelManager.SeamlessTravelModel;
         e.Config?.EffectPath && await e.ScreenEffectEndedPromise?.Promise, e.Config?.TransitionWeatherDaPath && await e.PostProcessBlendedOutPromise?.Promise, e.Config?.SceneEffectDaPath && await e.SceneEffectEndedPromise?.Promise
     }
     static FinishSeamlessTravel()
     {
-
         var e = ModelManager_1.ModelManager.SeamlessTravelModel;
         if (e?.SeamlessTravelPlayerTeamHandles?.length)
         {
-
             for (const o of e.SeamlessTravelPlayerTeamHandles)
             {
-
                 var a = (o.Entity?.GetComponent(3).Actor).K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
                 r = a.Num();
                 for (let e = 0; e < r;
                     ++e)
                 {
-
                     var l = a.Get(e);
                     l instanceof UE.SkeletalMeshComponent && (l.PrimaryComponentTick.bStartWithTickEnabled = !0)
                 }
@@ -311,18 +266,15 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
     }
     static WasRoleEntityInSeamlessTraveling(e)
     {
-
         return !!e && !!ModelManager_1.ModelManager.SeamlessTravelModel?.IsSeamlessTravel && !!(e = e.GetComponent(0)) && this.WasRoleInSeamlessTraveling(e.GetCreatureDataId())
     }
     static WasRoleInSeamlessTraveling(e)
     {
-
         var a = ModelManager_1.ModelManager.SeamlessTravelModel;
         if (a?.IsSeamlessTravel)
             for (const r of a.SeamlessTravelPlayerTeamHandles)
                 if (r.Valid)
                 {
-
                     if (r.Entity.GetComponent(0).GetCreatureDataId() === e) return !0
                 }
         else Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 4, "[无缝加载:需要保留的实体被删除！]", ["EntityId", r.Id]);
@@ -330,24 +282,20 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase
     }
     static SeamlessTravelingRefreshData(e)
     {
-
-        e.GetComponent(185)?.SeamlessTravelingRefresh();
-        e.GetComponent(225)?.SeamlessTravelingRefresh()
+        e.GetComponent(187)?.SeamlessTravelingRefresh();
+        e.GetComponent(227)?.SeamlessTravelingRefresh()
     }
 }(exports.SeamlessTravelController = SeamlessTravelController).qea = () =>
 {
-
     var e = ModelManager_1.ModelManager.SeamlessTravelModel;
     e.IsSeamlessTravel && e.EnterTransitionMapPromise?.SetResult(!0)
 };
 SeamlessTravelController.Gea = () =>
 {
-
     const e = ModelManager_1.ModelManager.SeamlessTravelModel;
     var a, r;
-    e.IsSeamlessTravel && (e.EnterDestinationMapPromise?.SetResult(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载]进入目标地图并重新设置位置"); a = Global_1.Global.BaseCharacter?.CharacterActorComponent) && e.UseTreadmill && ((r = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(a.CreatureData.GetLocation()), e.Config?.IsTeleportInPlace || (r.Z += SeamlessTravelTreadmill_1.DEFAULT_SEAMLESS_TRANSITION_HEIGHT), e.SeamlessTravelTreadmill.ResetLockOnLocation(r), a.TeleportAndFindStandLocation(MathUtils_1.MathUtils.CommonTempVector), CameraController_1.CameraController.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:地板隐形(开始)]"), e.SeamlessTravelTreadmill.DisappearEffect(() =>
+    e.IsSeamlessTravel && (e.EnterDestinationMapPromise?.SetResult(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载]进入目标地图并重新设置位置"); a = Global_1.Global.BaseCharacter?.CharacterActorComponent) && e.UseTreadmill && ((r = MathUtils_1.MathUtils.CommonTempVector).DeepCopy(a.CreatureData.GetLocation()), e.Config?.IsTeleportInPlace || (r.Z += SeamlessTravelTreadmill_1.DEFAULT_SEAMLESS_TRANSITION_HEIGHT), e.SeamlessTravelTreadmill.ResetLockOnLocation(r), a.TeleportAndFindStandLocation(MathUtils_1.MathUtils.CommonTempVector), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(!1, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:地板隐形(开始)]"), e.SeamlessTravelTreadmill.DisappearEffect(() =>
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 50, "[无缝加载:地板隐形(完成)]"), e.TransitionFloorUnloadedPromise.SetResult(!0)
     }))
 };

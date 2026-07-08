@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InviteNewbieSubView = void 0;
@@ -17,45 +16,37 @@ InviteNewbieBgItem_1 = require("./InviteNewbieBgItem");
 InviteNewbieRewardItem_1 = require("./InviteNewbieRewardItem");
 class InviteNewbieSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.C5c = void 0;
         this.qsi = void 0;
         this.iJs = void 0;
         this.jWu = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController.HandleOnCopyInviteCodeClick()
         };
         this.Xk1 = e =>
         {
-
             this.GetText(3)?.SetText(e ?? "")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.jWu]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged; this.Xk1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged; this.Xk1)
     }
     async OnBeforeStartAsync()
     {
-
         this.C5c = new InviteNewbieActivityItem_1.InviteNewbieActivityItem;
         this.qsi = new InviteNewbieRewardItem_1.InviteNewbieRewardItem;
         var e = this.ActivityBaseData;
@@ -67,7 +58,6 @@ this.iJs.CreateThenShowByResourceIdAsync(e; this.GetItem(4))]);
     }
     OnRefreshView()
     {
-
         var e = ModelManager_1.ModelManager.InviteNewbieModel;
         this.sSt();
         this.GetText(3)?.SetText(e.InviteCode);
@@ -75,18 +65,15 @@ this.iJs.CreateThenShowByResourceIdAsync(e; this.GetItem(4))]);
     }
     OnTimer(e)
     {
-
         this.sSt()
     }
     sSt()
     {
-
         var [e, t] = this.GetTimeVisibleAndRemainTime();
         this.C5c?.RefreshTimerTextByData(e, t)
     }
     HWu()
     {
-
         var e = ModelManager_1.ModelManager.InviteNewbieModel.InviteCode;
         t = this.GetItem(5);
         t && t.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(e))

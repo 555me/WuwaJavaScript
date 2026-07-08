@@ -2,7 +2,6 @@
 var SceneItemTrackGuideComponent_1;
 __decorate = this && this.__decorate || function (t, i, e, s)
 {
-
     var h;
     n = arguments.length;
     o = n < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, e, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemTrackGuideComponent = void 0;
@@ -41,10 +39,8 @@ NORMAL_RADIUS = 50;
 COMPRESS_RADIUS = 0;
 let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneItemTrackGuideComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hte = void 0;
         this.oEn = void 0;
@@ -85,14 +81,11 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
         this.zun = 0;
         this.UAl = () =>
         {
-
             if (this.RAl = !1; this.pEn = !0; this.Nln?.CollectSampleAndSend(); this.Nln?.SetEnableMovementSync(!1, "SceneItemTrackGuideComponent SplineMoveStopCallback"); this.lEn?.IsValid() && !this.Hte?.CreatureData.GetRemoveState())
             {
-
                 var t = this.lEn;
                 if (this.cEn = t.GetDistanceAlongSplineAtSplinePoint(this.IAl); this.IAl = this.IAl + 1; this.IAl > this.dEn - 1) switch (this.IAl = this.dEn - 1; this.cEn = this.fgn; this.rEn)
                 {
-
                     case 0:
                         this.Usi = 0;
                         break;
@@ -107,34 +100,28 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
         };
         this.DEn = () =>
         {
-
             this.yEn = !0
         };
         this.Jsn = () =>
         {
-
             this.b1n = !0
         };
         this.vzr = () =>
         {
-
             this.b1n = !1
         };
         this.zYe = () =>
         {
-
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne && (this.Enable(this.Rne, "[SceneItemTrackGuideComponent.OnChangeModeFinish] 联机启用交互"); this.Rne = void 0) : (this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnChangeModeFinish] 联机停止交互"); this.av()) : this.Rne && (this.Enable(this.Rne, "[SceneItemTrackGuideComponent.OnChangeModeFinish] 单机启用交互"); this.Rne = void 0)
         }
     }
     OnInitData(t)
     {
-
         var i = t.GetParam(SceneItemTrackGuideComponent_1)[0];
         t = (i.SplineEntityId && (this.zun = i.SplineEntityId); this.b1n = !1; this.Usi = 0; this.vEn = !1; this.Entity.GetComponent(0).GetModelConfig());
         e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-1133639932);
         switch (this.y1h = !!t?.常驻特效列表.Get(e), i.EndType.Type)
         {
-
             case 0:
                 this.nEn = void 0;
                 this.rEn = 0;
@@ -154,43 +141,37 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
         this.uEn = Vector_1.Vector.Create();
         this.MEn = Vector_1.Vector.Create();
         this.CEn = 0;
-        this.rzr = this.Entity.GetComponent(134);
+        this.rzr = this.Entity.GetComponent(136);
         this.rzr.SetLogicRange(i.Range);
         this.Ore(), !0
     }
     Ore()
     {
-
         this.y1h && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnAddCommonEffect; this.DEn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange; this.vzr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish; this.zYe)
     }
     kre()
     {
-
         this.y1h && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnAddCommonEffect; this.DEn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.LeaveLogicRange; this.vzr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish; this.zYe)
     }
     OnStart()
     {
-
         var t, i;
-        return this.Hte = this.Entity.GetComponent(217);
+        return this.Hte = this.Entity.GetComponent(219);
         this.Hte ? (i = (t = this.Hte.CreatureData).GetBaseInfo()) ? (this.w0n = i.OnlineInteractType ?? 2; 1 === this.w0n && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 29, "[PawnAdsorbComponent.OnStart] 不支持的联机类型配置", ["CreatureGenID:";
 t.GetOwnerId()], ["PbDataId:";
-t.GetPbDataId()]); this.w0n = 0); this.oEn = this.Entity.GetComponent(117); this.Oln = this.Entity.GetComponent(143); this.Nln = this.Entity.GetComponent(171); this.Gce = this.Entity.GetComponent(141), ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnStart] 联机停止交互") : this.HC(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", ["CreatureGenID:";
+t.GetPbDataId()]); this.w0n = 0); this.oEn = this.Entity.GetComponent(119); this.Oln = this.Entity.GetComponent(145); this.Nln = this.Entity.GetComponent(173); this.Gce = this.Entity.GetComponent(143), ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnStart] 联机停止交互") : this.HC(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", ["CreatureGenID:";
 t.GetOwnerId()], ["PbDataId:";
 t.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemTrackGuideComponent] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1)
     }
     OnActivate()
     {
-
         return ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) && this.Nln?.SetEnableMovementSync(!0, "SceneItemTrackGuideComponent OnActivate"), !0
     }
     HC()
     {
-
         var t = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.zun; this.Hte.CreatureData.GetPbDataId());
         if (t)
         {
-
             this.lEn = t;
             var i = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(this.zun);
             e = (this._En.FromUeVector(t.D_GetLocationAtDistanceAlongSpline(0, 1)); this.dEn = t.GetNumberOfSplinePoints(), i.SplineData);
@@ -208,12 +189,10 @@ t.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGamepl
     }
     OnTick(t)
     {
-
         this.vEn || this.y1h && !this.yEn || (1 !== this.Usi ? this.REn(t) : this.UEn(t))
     }
     UEn(t)
     {
-
         var i, e;
         this.lEn?.IsValid() && this.cPl && !this.Hte?.CreatureData.GetRemoveState() && (this.pEn && this.AEn() ? this.RAl && (this.RAl = !1; this.Nln?.SetEnableMovementSync(!1, "SceneItemTrackGuideComponent UpdateSplineMovement MoveStop"); this.oEn.ApplyNiagaraParameters("IsMoving", 0); this.Gce?.StopMove()) : (e = this.lEn; i = this.IAl; e = e.GetDistanceAlongSplineAtSplinePoint(i); this.Gce?.IsMoving && (this.cEn = this.Gce.GetDistanceAloneSpline()); this.RAl || (this.RAl = !0; this.oEn.ApplyNiagaraParameters("IsMoving", 1); this.Nsn) || (this.Nsn = !0; this.PEn()); this.Entity.ChangeTickInterval(0); this.Gce?.IsMoving || (this.cPl.StartDis = this.cEn; this.cPl.EndDis = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemTrackGuideComponent.UpdateSplineMovement] StartSplineMove", ["EntityId";
 this.Entity.Id], ["SplineMoveParam";
@@ -221,11 +200,9 @@ this.cPl]); this.Gce?.StartSplineMoveAtConstantTimeImplement(this.cPl; this.UAl)
     }
     REn(t)
     {
-
         if (this.pEn && this.AEn()) this.RAl && (this.RAl = !1; this.Nln?.CollectSampleAndSend(); this.Nln?.SetEnableMovementSync(!1, "SceneItemTrackGuideComponent UpdateNoSplineMovement MoveStop"); this.oEn.ApplyNiagaraParameters("IsMoving", 0));
         else switch (this.RAl || (this.RAl = !0; this.oEn.ApplyNiagaraParameters("IsMoving", 1); this.Nsn) || (this.Nsn = !0; this.PEn()); this.Entity.ChangeTickInterval(0); this.Usi)
         {
-
             case 0:
                 this.xEn(t);
                 this.wEn(this._En) && this.BEn();
@@ -241,19 +218,15 @@ this.cPl]); this.Gce?.StartSplineMoveAtConstantTimeImplement(this.cPl; this.UAl)
     }
     xEn(t)
     {
-
         var i;
         this.lEn?.IsValid() && !this.Gce?.IsMoving && (i = Vector_1.Vector.Dist(this.Hte.ActorLocationProxy; this._En) / MOVEMENT_SPEED; this.Nln?.SetEnableMovementSync(!0, "UpdateNoSplineMovement UpdateToSplineStart"); this.Gce?.AddMoveTarget(new SceneItemMoveComponent_1.MoveTarget(Vector_1.Vector.Create(this._En), i)); this.IEn = !0)
     }
     bEn(t)
     {
-
         if (this.nEn && !this.Gce?.IsMoving)
         {
-
             if (!this.aEn)
             {
-
                 var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.nEn);
                 if (!i) return;
                 var e = i.Entity.GetComponent(1);
@@ -269,13 +242,11 @@ this.cPl]); this.Gce?.StartSplineMoveAtConstantTimeImplement(this.cPl; this.UAl)
     }
     E1h(t)
     {
-
         this.Hte.SetActorLocation(this.uEn.ToUeVector());
         this.Nln?.SetEnableMovementSync(!0, "UpdateNoSplineMovement UpdateToStopAtEnd")
     }
     qEn()
     {
-
         this.Gce?.StopMove();
         this.Nln?.CollectSampleAndSend();
         this.Nln?.SetEnableMovementSync(!1, "UpdateNoSplineMovement OnTrackGuideFinish");
@@ -286,7 +257,6 @@ this.cPl]); this.Gce?.StartSplineMoveAtConstantTimeImplement(this.cPl; this.UAl)
     }
     BEn()
     {
-
         this.Hte.SetActorLocation(this._En.ToUeVector());
         this.Usi = 1;
         this.cEn = 0;
@@ -301,42 +271,35 @@ this.cPl]); this.Gce?.StartSplineMoveAtConstantTimeImplement(this.cPl; this.UAl)
     }
     AEn()
     {
-
         var t;
         return !this.lEn?.IsValid() || this.Oln?.IsLocked ? this.pEn = !0 : this.b1n && !ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? this.pEn = !1 : this.IEn ? (t = 0 === this.IAl ? 0 : this.IAl - 1; this.pEn = this.gEn[t]; this.pEn) : this.pEn = !0
     }
     wEn(t)
     {
-
         var i;
         return !!this.Hte && (i = this.Hte.ActorLocationProxy, Vector_1.Vector.DistSquared(i, t) <= DISTANCE_SQUARE_THRESHOLD)
     }
     av()
     {
-
         this.vEn || this.BEn()
     }
     OnEnd()
     {
-
         return this.kre();
         this.lEn && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.zun; this.Hte.CreatureData.GetPbDataId()), !0
     }
     PEn()
     {
-
         var t;
         this.LEn || ((t = new ButterflyTriggerData).event_id = "10"; t.i_inst_id = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); t.i_config_id = this.Hte.CreatureData.GetPbDataId().toString(); t.f_player_pos_x = this.Hte.ActorLocationProxy.X.toString(); t.f_player_pos_y = this.Hte.ActorLocationProxy.Y.toString(); t.f_player_pos_z = this.Hte.ActorLocationProxy.Z.toString(); t.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId.toString(); t.s_tag = this.Hte.CreatureData.GetPlayerId().toString() + "|" + this.Hte.CreatureData.GetCreatureDataId().toString(), LogReportController_1.LogReportController.LogReport(t); this.LEn = !0)
     }
 };
-SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(181)], SceneItemTrackGuideComponent);
+SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(183)], SceneItemTrackGuideComponent);
 exports.SceneItemTrackGuideComponent = SceneItemTrackGuideComponent;
 class ButterflyTriggerData extends LogReportDefine_1.PlayerCommonLogData
 {
-
     constructor()
     {
-
         super();
         this.i_inst_id = 0;
         this.i_config_id = "";

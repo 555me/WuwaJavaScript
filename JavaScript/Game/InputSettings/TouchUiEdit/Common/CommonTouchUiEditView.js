@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonTouchUiEditView = void 0;
@@ -16,10 +15,8 @@ TouchUiEditProxy_1 = require("../TouchUiEditProxy");
 TouchUiEditViewModel_1 = require("../TouchUiEditViewModel");
 class CommonTouchUiEditView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.q$u = void 0;
         this.pgt = void 0;
@@ -27,97 +24,78 @@ class CommonTouchUiEditView extends UiTickViewBase_1.UiTickViewBase
         this.EQu = void 0;
         this.Ogt = () =>
         {
-
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(105);
             i.FunctionMap.set(2, () =>
             {
-
                 this.q$u.Reset()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
         };
         this.Fgt = () =>
         {
-
             this.q$u.Save()
         };
         this.Vgt = () =>
         {
-
             var i;
             this.q$u.IsEdited() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(104)).FunctionMap.set(1, () =>
             {
-
                 this.q$u.ResetEditData();
                 this.CloseMe()
             }), i.FunctionMap.set(2, () =>
             {
-
                 this.q$u.Save(!1);
                 this.CloseMe()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : (this.q$u.ResetEditData(); this.CloseMe())
         };
         this.qgt = i =>
         {
-
             this.q$u.SetScale(i)
         };
         this.Ngt = i =>
         {
-
             this.q$u.SetAlpha(i)
         };
         this.Sgt = () =>
         {
-
             this.q$u.SetOffsetDeltaY(-1)
         };
         this.ygt = () =>
         {
-
             this.q$u.SetOffsetDeltaY(0)
         };
         this.Igt = () =>
         {
-
             this.q$u.SetOffsetDeltaY(1)
         };
         this.Tgt = () =>
         {
-
             this.q$u.SetOffsetDeltaY(0)
         };
         this.Lgt = () =>
         {
-
             this.q$u.SetOffsetDeltaX(-1)
         };
         this.Dgt = () =>
         {
-
             this.q$u.SetOffsetDeltaX(0)
         };
         this.Rgt = () =>
         {
-
             this.q$u.SetOffsetDeltaX(1)
         };
         this.Ugt = () =>
         {
-
             this.q$u.SetOffsetDeltaX(0)
         };
         this.Agt = i =>
         {
-
             var t = i.GetLocalPointInPlane();
             s = i.dragComponent.GetOwner().GetUIItem().GetDisplayName();
             h = this.GetItem(11);
             if (s === h.GetDisplayName())
             {
-
                 if (this.pgt)
                 {
-
                     s = i.dragComponent.GetOwner().D_GetActorScale3D();
                     h = t.X - this.pgt.X;
                     i = t.Y - this.pgt.Y;
@@ -131,17 +109,14 @@ class CommonTouchUiEditView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Pgt = () =>
         {
-
             this.pgt = void 0
         };
         this.xgt = () =>
         {
-
             this.pgt = void 0
         };
         this.TQu = i =>
         {
-
             var t;
             this.GetSlider(2).SetValue(i.Data.Scale);
             this.GetSlider(1).SetValue(i.Data.Alpha);
@@ -150,7 +125,6 @@ class CommonTouchUiEditView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISliderComponent], [2, UE.UISliderComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.UIDraggableComponent], [11, UE.UIItem], [12, UE.UIItem]];
         this.BtnBindInfo = [[7;
 this.Ogt], [8;
@@ -159,31 +133,26 @@ this.Vgt]]
     }
     GetEditProxyFromOpenParam(i)
     {
-
         if (i) return i instanceof TouchUiEditProxy_1.TouchUiEditProxy ? i : ([i] = i, i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "通过Menu打开CommonTouchUiEditView", ["functionId", i.FunctionId]), TouchUiEditController_1.TouchUiEditController.CreateProxyForFunction(i.FunctionId)) : void 0);
         Log_1.Log.CheckError() && Log_1.Log.Error("TouchUiEdit", 74, "打开CommonTouchUiEditView时未指定OpenParam")
     }
     async OnBeforeStartAsync()
     {
-
         var i = this.GetEditProxyFromOpenParam(this.OpenParam);
         i && (this.q$u = i; this.q$u.SetView(this), await this.q$u.OnBeforeStartAsync())
     }
     OnStart()
     {
-
         this.vgt = this.GetItem(11).RelativeLocation;
         this.q$u.OnStart();
         this.GetItem(12).SetUIActive(!1)
     }
     OnTick(i)
     {
-
         this.q$u.OnTick(i)
     }
     OnAddEventListener()
     {
-
         this.GetSlider(2).OnValueChangeCb.Bind(this.qgt);
         this.GetSlider(1).OnValueChangeCb.Bind(this.Ngt);
         var i = this.GetButton(3);
@@ -196,7 +165,6 @@ this.Vgt]]
     }
     OnRemoveEventListener()
     {
-
         this.GetSlider(2).OnValueChangeCb.Unbind();
         this.GetSlider(1).OnValueChangeCb.Unbind();
         var i = this.GetButton(3);
@@ -208,22 +176,18 @@ this.Vgt]]
     }
     OnBeforeDestroy()
     {
-
         this.q$u.OnBeforeDestroy()
     }
     GetAttachRoot()
     {
-
         return this.GetItem(0)
     }
     GetScaleSlider()
     {
-
         return this.GetSlider(2)
     }
     t0t(i)
     {
-
         var t = this.GetItem(11);
         s = t.GetOwner().D_GetActorScale3D().X;
         h = t.GetPivot();
@@ -239,7 +203,6 @@ this.Vgt]]
     }
     IQu(i)
     {
-
         var t = this.GetItem(11);
         this.t0t(i);
         t.SetUIRelativeLocation(i)

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, o)
 {
-
     var i;
     s = arguments.length;
     r = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterRollComponent = void 0;
@@ -25,10 +23,8 @@ EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 CustomMovementDefine_1 = require("./CustomMovementDefine");
 let CharacterRollComponent = class CharacterRollComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Gce = void 0;
         this.Ixa = (0, puerts_1.$ref)(void 0);
@@ -40,33 +36,27 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
         this.nun = 4e3;
         this.Uxa = e =>
         {
-
             UE.KuroMovementBPLibrary.KuroRoll(e; this.Gce.CharacterMovement; this.Txa; this.Lxa; this.Dxa; this.Ixa; this.Axa; this.Rxa; this.nun)
         }
     }
     static get Dependencies()
     {
-
-        return [191]
+        return [193]
     }
     OnInit(e)
     {
-
         return !0
     }
     OnStart()
     {
-
-        return this.Gce = this.Entity.GetComponent(191), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll; this.Uxa), !0
+        return this.Gce = this.Entity.GetComponent(193), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll; this.Uxa), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll; this.Uxa), !0
     }
     EnterRoll(e, t, n, o, i, s)
     {
-
         this.Txa = e;
         this.Lxa = t;
         this.Dxa = n;
@@ -75,7 +65,6 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
         this.nun = s;
         this.Gce?.ActorComp?.Actor.KuroSetMovementMode(
         {
-
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_ROLL,
             Context: "[CharacterRollComponent.EnterRoll]"
@@ -83,10 +72,8 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
     }
     LeaveRoll()
     {
-
         this.Gce?.ActorComp?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[CharacterRollComponent.LeaveRoll]"
         })

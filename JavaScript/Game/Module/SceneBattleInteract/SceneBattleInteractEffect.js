@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneBattleInteractEffect = void 0;
@@ -21,10 +20,8 @@ SceneBattleInteractPool_1 = require("./SceneBattleInteractPool");
 PROFILE_BATLLE_INTERACT_WATER_TRACE = "BattleInteractWaterTrace";
 class SceneBattleInteractEffect
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.WI = !1;
         this.E0 = 0;
@@ -57,27 +54,22 @@ class SceneBattleInteractEffect
         this.iwu = !1;
         this.u$l = (t, s, e, h) =>
         {
-
             if (this.wqc && !(e < this.l$l) && !(e === this.l$l && h < this._$l) && 0 === this.Lqc && !this.r$t && t)
             {
-
                 var a = s.HitResult;
                 let i = !1;
                 var o = this.cz;
                 if (a?.bBlockingHit)
                 {
-
                     var r = a.GetHitCount();
                     n = a.ItemArray;
                     for (let t = 0; t < r; t++)
                     {
-
                         var c = a.Components.Get(t);
                         l = n.Get(t);
                         c = UE.KuroCollisionLibrary.GetCollisionProfileName(c, l);
                         if (RenderConfig_1.RenderConfig.WaterCollisionProfileName.op_Equality(c))
                         {
-
                             o.X = a.ImpactPointX_Array.Get(t);
                             o.Y = a.ImpactPointY_Array.Get(t);
                             o.Z = a.ImpactPointZ_Array.Get(t);
@@ -92,7 +84,6 @@ class SceneBattleInteractEffect
     }
     Init(t; i = 0; s = 0)
     {
-
         this.wqc = t;
         this.Znl = 0 < this.wqc.CollisionRadius ? this.wqc.CollisionRadius : i;
         this.SIa = 0 < this.wqc.CollisionHalfHeight ? this.wqc.CollisionHalfHeight : s;
@@ -103,49 +94,40 @@ class SceneBattleInteractEffect
     }
     SetDispatchWeaponEventEnable(t)
     {
-
         this.wqc?.SendWeaponEvent || (this.LQ1 = t)
     }
     BindEntityId(t)
     {
-
         this.E0 = t
     }
     SetUpdateLocationFunc(t)
     {
-
         this.Rqc = 0;
         this.xqc = t
     }
     SetUpdateLocationActor(t)
     {
-
         this.Rqc = 1;
         this.OC = t
     }
     SetUpdateLocationSocket(t, i)
     {
-
         this.Rqc = 2;
         this.yen = t;
         this.g1t = i ?? FNameUtil_1.FNameUtil.EMPTY
     }
     SetDownVector(t)
     {
-
         this.Ks1.FromUeVector(t)
     }
     SetIsCommonWeapon(t)
     {
-
         this.iwu = t
     }
     koe()
     {
-
         switch (this.Aqc = this.wqc.ShapeType; this.Xs1 = !0; this.Ys1 = !0; this.Aqc)
         {
-
             case 0:
                 this.mWi = SceneBattleInteractPool_1.SceneBattleInteractPool.GetTraceSphereElement(QueryTypeDefine_1.KuroTraceTypeQuery.Water);
                 this.mWi.Radius = this.Znl;
@@ -167,19 +149,15 @@ class SceneBattleInteractEffect
     }
     OnTick(t)
     {
-
         if (!this.r$t && this.WI && !(this.iwu && ModelManager_1.ModelManager.SceneBattleInteractModel.IgnoreCommonWeapon || 0 < this.E0 && this.E0 !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint()))
             if (0 < this.TFc && (this.TFc -= t; this.TFc <= 0)) this.WI = !1;
             else if (this.wVs(this.Vln), !(-1 === this.Lqc && (this.Wnr.FromUeVector(this.Vln); this.Lqc = 0; this.Ys1) || (this.Lqc -= t, 0 < this.Lqc)))
         {
-
             if (this.Lqc = 0; this.LQ1 && GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Broadcast(this.Vln.ToUeVector(); this.wqc; this.Id), !this.Xs1) return this.Wnr.Equals(this.Vln) ? void 0 : (GlobalData_1.GlobalData.BpEventManager.子弹撞到水面时.Broadcast(Vector_1.Vector.ZeroVectorDouble; this.wqc; this.Vln.ToUeVector(); this.Id); this.PT1(this.Vln); this.Lqc = this.MW, void this.Wnr.FromUeVector(this.Vln));
             if (this.c$l && this.mWi)
             {
-
                 switch (this.Aqc)
                 {
-
                     case -1:
                         break;
                     case 0:
@@ -200,10 +178,8 @@ class SceneBattleInteractEffect
     }
     wVs(t)
     {
-
         switch (this.Rqc)
         {
-
             case 0:
                 this.Pqc ? this.xqc?.(t) : this.xqc?.(t; this.wqc.CollisionOffset);
                 break;
@@ -217,40 +193,32 @@ class SceneBattleInteractEffect
     }
     SetEnable(t; i = 0)
     {
-
         this.TFc = i;
         this.WI !== t && (this.WI = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "SceneBattleInteractEffect SetEnable", ["", t], ["Id";
 this.Id]); this.Lqc = -1)
     }
     SetIgnoreCommonWeapon(t)
     {
-
         this.twu !== t && (this.twu = t, ModelManager_1.ModelManager.SceneBattleInteractModel.RefreshIgnoreCommonWeapon(t))
     }
     GetIgnoreCommonWeapon()
     {
-
         return this.twu
     }
     SetDebug(t)
     {
-
         this.mWi && (0 === t ? this.mWi.SetDrawDebugTrace(0) : 1 === t ? (this.mWi.SetTraceColor(0, 1, 0, 0); this.mWi.SetTraceHitColor(1, 0, 0, 0); this.mWi.SetDrawDebugTrace(1)) : 2 === t && (this.mWi.DrawTime = 3; this.mWi.SetTraceColor(0, 1, 0, 0); this.mWi.SetTraceHitColor(1, 0, 0, 0); this.mWi.SetDrawDebugTrace(2)))
     }
     PT1(t, i)
     {
-
         ModelManager_1.ModelManager.SceneBattleInteractModel.Debug <= 0 || UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.GameInstance, t.ToUeVector(), 5, void 0, i ?? ColorUtils_1.ColorUtils.LinearRed, 1)
     }
     Destroy()
     {
-
         if (this.SetIgnoreCommonWeapon(!1); this.wqc = void 0; this.xqc = void 0; this.OC = void 0; this.yen = void 0; this.c$l && ((0, puerts_1.releaseManualReleaseDelegate)(this.u$l); this.c$l = void 0); this.mWi)
         {
-
             switch (this.Aqc)
             {
-
                 case -1:
                     break;
                 case 0:

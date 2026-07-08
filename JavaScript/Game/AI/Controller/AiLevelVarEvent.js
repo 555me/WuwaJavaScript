@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiLevelVarEvent = void 0;
@@ -13,10 +12,8 @@ EventSystem_1 = require("../../Common/Event/EventSystem");
 ModelManager_1 = require("../../Manager/ModelManager");
 class LevelVarEventPair
 {
-
     constructor()
     {
-
         this.LevelVar = void 0;
         this.EventBinder = void 0;
         this.CurrentValueInternal = !1;
@@ -24,29 +21,24 @@ class LevelVarEventPair
     }
     set CurrentValue(e)
     {
-
         this.CurrentValueInternal !== e && (this.CurrentValueInternal = e; this.EventBinder instanceof UE.KuroBooleanEventBinder || this.EventBinder instanceof UE.KuroIntEventBinder) && this.EventBinder.Callback.Broadcast(e)
     }
     get CurrentValue()
     {
-
         return this.CurrentValueInternal
     }
     Init(e, t)
     {
-
         return this.LevelVar = e;
         this.EventBinder = t, !0
     }
     Clear()
     {
-
         this.LevelVar = void 0;
         this.EventBinder = void 0
     }
     ParseValue(e; t = !0)
     {
-
         return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量未找到", ["Key";
 this.LevelVar.VarName], ["QuestId";
 this.LevelVar.Id]), !1) : this.EventBinder instanceof UE.KuroBooleanEventBinder ? void 0 === e.rTs ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量类型不正确", ["Key";
@@ -58,21 +50,17 @@ this.LevelVar.Id]), !1) : (t ? this.CurrentValueInternal = MathUtils_1.MathUtils
 }
 class EntityVarEventPair extends LevelVarEventPair
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jh = void 0;
         this.z_c = (e, t) =>
         {
-
             e === this.LevelVar.VarName && this.ParseValue(t, !1)
         }
     }
     Init(e, t)
     {
-
         super.Init(e, t);
         var s;
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Id);
@@ -80,28 +68,23 @@ class EntityVarEventPair extends LevelVarEventPair
     }
     Clear()
     {
-
         super.Clear();
         this.Jh && EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.EntityVarUpdate; this.z_c) && EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.EntityVarUpdate; this.z_c)
     }
 }
 class TreeVarEventPair extends LevelVarEventPair
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TreeIncId = void 0
     }
     Init(e, t)
     {
-
         super.Init(e, t);
         var s = e.VarSource;
         switch (s)
         {
-
             case 4:
                 if (this.J_c()) break;
                 return !1;
@@ -115,14 +98,11 @@ class TreeVarEventPair extends LevelVarEventPair
     }
     OnReceiveTreeVar()
     {
-
         if (this.IsInit)
         {
-
             var e = this.LevelVar.VarSource;
             switch (e)
             {
-
                 case 4:
                     this.J_c(!1);
                     break;
@@ -137,7 +117,6 @@ this.LevelVar.VarName], ["Source", e])
     }
     Z_c(e = !0)
     {
-
         var t;
         s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.LevelVar.Id)?.Tree;
         return s ? (t = s.GetTreeVarByKey(this.LevelVar.VarName); this.TreeIncId = s.TreeIncId; this.ParseValue(t, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量来源树未找到", ["Key";
@@ -146,7 +125,6 @@ this.LevelVar.Id]), !1)
     }
     J_c(e = !0)
     {
-
         var t;
         s = this.LevelVar.Id;
         let i = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(s)?.Tree;
@@ -157,46 +135,37 @@ this.LevelVar.Id]), !1)
 }
 class PlayerVarEventPair extends LevelVarEventPair
 {
-
     Init(e, t)
     {
-
         super.Init(e, t);
         t = ModelManager_1.ModelManager.WorldModel.GetWorldState(e.VarName);
         return void 0 === t || "string" == typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的玩家变量类型不正确或未找到", ["Key", e.VarName], ["Value", t]), !1) : (this.CurrentValue = t; this.IsInit = !0)
     }
     OnReceivePlayerVar()
     {
-
         this.IsInit && (this.CurrentValue = ModelManager_1.ModelManager.WorldModel.GetWorldState(this.LevelVar.VarName))
     }
 }
 class AiLevelVarEvent
 {
-
     constructor()
     {
-
         this.ecc = new Array;
         this.tcc = new Array;
         this.icc = new Array;
         this.rcc = e =>
         {
-
             for (const t of this.tcc) t.TreeIncId === e && t.OnReceiveTreeVar()
         };
         this.bir = () =>
         {
-
             for (const e of this.icc) e.OnReceivePlayerVar()
         }
     }
     AddLevelVarEvent(e, t)
     {
-
         switch (e.VarSource)
         {
-
             case 1:
             case 2:
                 var s = new EntityVarEventPair;
@@ -215,14 +184,11 @@ class AiLevelVarEvent
     }
     RemoveLevelVarEvent(e)
     {
-
         let t = 0;
         for (const s of this.ecc)
         {
-
             if (s.EventBinder === e)
             {
-
                 s.Clear();
                 break
             }
@@ -232,10 +198,8 @@ class AiLevelVarEvent
         t = 0;
         for (const i of this.tcc)
         {
-
             if (i.EventBinder === e)
             {
-
                 i.Clear();
                 break
             }
@@ -246,10 +210,8 @@ class AiLevelVarEvent
         t = 0;
         for (const r of this.icc)
         {
-
             if (r.EventBinder === e)
             {
-
                 r.Clear();
                 break
             }
@@ -259,7 +221,6 @@ class AiLevelVarEvent
     }
     Clear()
     {
-
         for (const e of this.ecc) e.Clear();
         this.ecc.length = 0;
         for (const t of this.tcc) t.Clear();

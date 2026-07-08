@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BUFF_END_REMAINING_TIME = exports.DELAY_REFRESH_ELEMENT_BALL = exports.bossStateViewResourceIdMap = exports.hideInputTagMap = exports.elementTagToElementType = exports.elementTypeToElementTag = exports.AREAL_BOX_WIETH_C = exports.AREAL_BOX_WIETH_B = exports.AREAL_BOX_WIETH_A = exports.SPECIAL_ENERGY_BAR_WIDTH = exports.INPUT_SKILL_ACTION_NUM = exports.CLAMP_RANGE = exports.REFRESH_POSITION_INTERVAL = exports.DAMAGE_VIEW_OFFSET_MIN_RATIO = exports.DAMAGE_VIEW_OFFSET_MAX_DISTANCE = exports.BE_HIT_DELAY = exports.CHANGE_COOLDOWN_LOOP_INTERVAL = exports.CHANGE_COOLDOWN_DELAY = exports.CHANGE_COOLDOWN_INTERVAL = exports.HEAD_STATE_RANGE = exports.SECOND_TO_MILLISECOND = exports.SKILL_COOLDOWN_LOOP_INTERVAL = exports.SKILL_COOLDOWN_DELAY = exports.SKILL_COOLDOWN_INTERVAL = exports.IMMUNITY_DAMAGE_TEXT = exports.ATK_DAMAGE_TEXT = exports.IMMUNITY_DAMAGE_TEXT_ID = exports.CURE_DAMAGE_TEXT = exports.DAMAGE_ANIMATION_MAX_LENGTH = exports.DAMAGE_RIGHT_RATIO = exports.DAMAGE_MIDDLE_RATIO = exports.DAMAGE_LEFT_RATIO = void 0;

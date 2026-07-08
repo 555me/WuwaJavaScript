@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SeamlessTravelModel = void 0;
@@ -12,10 +11,8 @@ Global_1 = require("../../Global");
 GameModePromise_1 = require("../../World/Define/GameModePromise");
 class SeamlessTravelModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.svo = !1;
         this.InSeamlessTraveling = !1;
@@ -57,45 +54,37 @@ class SeamlessTravelModel extends ModelBase_1.ModelBase
     }
     get IsSeamlessTravel()
     {
-
         return this.svo
     }
     set IsSeamlessTravel(e)
     {
-
         this.InSeamlessTraveling && Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "无缝加载中，禁止修改是否无缝加载");
         this.svo = e
     }
     OnClear()
     {
-
         return this.ClearSeamlessTravelActor(), !0
     }
     AddSeamlessTravelActor(e)
     {
-
         return e?.IsValid() ? (this.cvo.push(e), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[AddSeamlessTravelActor] Actor Invalid"), !1)
     }
     RemoveSeamlessTravelActor(e)
     {
-
         var i;
         return e?.IsValid() ? (0 <= (i = this.cvo.indexOf(e)) && this.cvo.splice(i, 1), UE.KuroStaticLibrary.SetActorPermanent(e, !1, !0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[RemoveSeamlessTravelActor] Actor Invalid"), !1)
     }
     IsSeamlessTravelActor(e)
     {
-
         return e?.IsValid() ? 0 <= this.cvo.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[IsSeamlessTravelActor] Actor Invalid"), !1)
     }
     GetSeamlessTravelRoleEntityHandle(e)
     {
-
         for (const i of this.SeamlessTravelPlayerTeamHandles)
             if (i.Entity.GetComponent(0).GetCreatureDataId() === e) return i
     }
     CreatePromise()
     {
-
         this.MeshAssetLoadedPromise = new GameModePromise_1.GameModePromise;
         this.ScreenEffectStartedPromise = new GameModePromise_1.GameModePromise;
         this.ScreenEffectEndedPromise = new GameModePromise_1.GameModePromise;
@@ -114,7 +103,6 @@ class SeamlessTravelModel extends ModelBase_1.ModelBase
     }
     ClearPromise()
     {
-
         this.MeshAssetLoadedPromise = void 0;
         this.ScreenEffectStartedPromise = void 0;
         this.ScreenEffectEndedPromise = void 0;
@@ -133,13 +121,11 @@ class SeamlessTravelModel extends ModelBase_1.ModelBase
     }
     ClearSeamlessTravelActor()
     {
-
         for (const e of this.cvo) e?.IsValid() && UE.KuroStaticLibrary.SetActorPermanent(e, !1, !1);
         this.cvo.length = 0
     }
     GetIsKeepingCurrentMovementMode()
     {
-
         var e, i;
         return !(!this.IsSeamlessTravel || !this.SeamlessTravelKeepMovementMode?.IsActive) && (e = (i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.MoveComp?.CharacterMovement)?.MovementMode; i = i?.CustomMovementMode, void 0 !== e) && void 0 !== i && this.SeamlessTravelKeepMovementMode.TargetMovementMode === e && this.SeamlessTravelKeepMovementMode.TargetCustomMode === i
     }

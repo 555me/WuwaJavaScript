@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Blackboard = void 0;
@@ -24,10 +23,8 @@ GeneralLogicTreeUtil_1 = require("../GeneralLogicTreeUtil");
 BehaviorTreeTagComponent_1 = require("./BehaviorTreeTagComponent");
 class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gQt = 0;
         this.fQt = 0;
@@ -62,7 +59,6 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer
         this.TrackViewModel = "All";
         this.GetNodeConfig = e =>
         {
-
             var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetNodeConfig(this.BtType; this.TreeConfigId, e);
             return t || Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到节点配置", ["行为树类型", GeneralLogicTreeDefine_1.btTypeLogString[this.BtType]], ["行为树Id";
 this.TreeConfigId], ["节点Id", e]), t
@@ -70,30 +66,24 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     get TaskMarkTableId()
     {
-
         if (this.IsTrackBoundToParent)
         {
-
             var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.BoundParentTreeId);
             if (e) return e.GetBlackBoard().TaskMarkTableId
         }
-        return !this.UseInnerTrackIconId && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.IsChallengeUi() ? GeneralLogicTreeDefine_1.CHALLENGELEVELPLAY_TRACKICONID : this.fQt
+        return !this.UseInnerTrackIconId && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall && this.IsChallengeUi() ? GeneralLogicTreeDefine_1.CHALLENGELEVELPLAY_TRACKICONID : this.fQt
     }
     get IsTrackBoundToParent()
     {
-
         return void 0 !== this.BoundParentTreeId
     }
     get BoundTrackLevelPlayConfig()
     {
-
         if (this.IsTrackBoundToParent)
         {
-
             var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.BoundParentTreeId);
             if (e)
             {
-
                 e = e.GetBlackBoard().GetNode(this.BoundParentNodeId);
                 if (e) return e.TrackTarget?.TrackType
             }
@@ -101,41 +91,34 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     get IsBindingLevelPlayTrack()
     {
-
         return ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId)?.BindingExpressionHolder?.IsValid() ?? !1
     }
     get DungeonId()
     {
-
         return this.CurrentDungeonId
     }
     set DungeonId(e)
     {
-
         this.CurrentDungeonId = e ?? this.gQt
     }
     get ChangeDungeonIdNodeId()
     {
-
         return this.ChangeCurrentDungeonIdNodeId
     }
     set ChangeDungeonIdNodeId(e)
     {
-
         this.ChangeCurrentDungeonIdNodeId = e
     }
     get IsOccupied()
     {
-
         var e = ModelManager_1.ModelManager.GeneralLogicTreeModel;
         return !!e.IsExpressionInOccupying() && !e.IsExpressionOccupyingByTree(this.TreeIncId)
     }
     Init(e, t, i, r, s, o, n, a)
     {
-
         switch (this.BtType = e; this.TreeIncId = t; this.TreeConfigId = i; this.gQt = r; this.CurrentDungeonId = r; this.OnlineType = o; this.ZU_ = n; this.NoExpression = a; this.fQt = s; this.BtType)
         {
-
+            case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
                 this.TrackSource = 5;
                 break;
@@ -148,7 +131,6 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     Dispose()
     {
-
         this.EQt();
         this.vQt.clear();
         this.G7u.clear();
@@ -159,37 +141,31 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     AddNode(e, t)
     {
-
         this.fZ.set(e, t)
     }
     SQt(e)
     {
-
         var t = new Map;
         return this.pQt.set(e, t), t
     }
     AddNodeToStatusGroup(e, t)
     {
-
         t = this.GetGroupIdByStatus(t);
         let i = this.GetNodesByGroupId(t);
         (i = i || this.SQt(t)).set(e.NodeId, e)
     }
     AddTreeVarUpdateDelegate(e, t)
     {
-
         let i = this.G7u.get(e);
         i || (i = new Set; this.G7u.set(e, i)), i.add(t)
     }
     RemoveTreeVarUpdateDelegate(e, t)
     {
-
         e = this.G7u.get(e);
         e && e.delete(t)
     }
     UpdateTreeVar(e, t)
     {
-
         var i = this.vQt.get(e);
         e = (this.vQt.set(e, t); this.G7u.get(e));
         if (e)
@@ -197,36 +173,29 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     GetTreeVar(e)
     {
-
         return this.vQt.get(e)
     }
     UpdateNodeInStatusGroup(e, t, i)
     {
-
         t !== i && (t = this.GetGroupIdByStatus(t), (t = this.GetNodesByGroupId(t)) && t.delete(e.NodeId); this.AddNodeToStatusGroup(e, i))
     }
     GetAllNodes()
     {
-
         return this.fZ
     }
     GetNode(e)
     {
-
         return this.fZ.get(e)
     }
     GetNodesByGroupId(e)
     {
-
         return this.pQt.get(e)
     }
     GetCurrentActiveChildQuestNode(t = !0)
     {
-
         var i = this.GetNodesByGroupId(1);
         if (i)
         {
-
             let e = void 0;
             for (var [, r] of i) "ChildQuest" !== r.NodeType || r.ContainTag(1) && t || (e = r);
             return e
@@ -234,11 +203,9 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     GetActiveChildQuestNodesId()
     {
-
         var e = this.GetNodesByGroupId(1);
         if (e)
         {
-
             var t;
             i = [];
             for ([, t] of e) "ChildQuest" === t.NodeType && i.push(t.NodeId);
@@ -247,11 +214,9 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     GetActiveChildQuestNodes()
     {
-
         var e = this.GetNodesByGroupId(1);
         if (e)
         {
-
             var t;
             i = [];
             for ([, t] of e) "ChildQuest" === t.NodeType && i.push(t);
@@ -260,18 +225,15 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     EQt()
     {
-
         for (var [, e] of this.fZ) e.Destroy();
         this.fZ.clear();
         this.pQt.clear()
     }
     GetGroupIdByStatus(e)
     {
-
         let t = 0;
         switch (e)
         {
-
             case Protocol_1.Aki.Protocol.BNs.Proto_NotActive:
                 break;
             case Protocol_1.Aki.Protocol.BNs._5n:
@@ -292,50 +254,41 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     SetMapMarkResident(e)
     {
-
         this.MapMarkResident = e
     }
     GetMapMarkResident()
     {
-
         return this.MapMarkResident
     }
     SetUseInnerTrackIconId(e)
     {
-
         this.UseInnerTrackIconId = e
     }
     IsSuspend()
     {
-
         return this.ContainTag(9)
     }
     GetCurrentCommunicateId()
     {
-
         var e = this.GetCurrentActiveChildQuestNode();
         if ("ChildQuest" === e.NodeType && e.ChildQuestType === IQuest_1.EChildQuest.ReceiveTelecom) return e?.CommunicateId
     }
     IsChallengeUi()
     {
-
         return this.ContainTag(12)
     }
     IsCustomUi()
     {
-
         return this.ContainTag(11)
     }
     CreateShowData(e = !0)
     {
-
         var t;
         return this.ContainTag(17) && (t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId))?.BindingExpressionHolder?.IsValid() ? t.BindingExpressionHolder.GetShowData(e) : this.CreateOriginalShowData(e)
     }
     CreateOriginalShowData(e = !0)
     {
-
-        var t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)?.NameKey : void 0;
+        var t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)?.NameKey : void 0;
         if (!e) return MissionViewDefine_1.BehaviorTreeViewShowData.Create(this.BtType; this.TreeIncId; this.TreeConfigId; this.IsChallengeUi(); this.TaskMarkTableId; this.ZU_, t; this.UiTrackTextInfo.MainTitle; this.UiTrackTextInfo.SubTitles; this.BoundParentTreeId);
         let i = void 0;
         var r;
@@ -344,24 +297,19 @@ this.TreeConfigId], ["节点Id", e]), t
         let s = void 0;
         if (0 < this.UiTrackTextInfo.SubTitles.length)
         {
-
             s = [];
             for (const a of this.UiTrackTextInfo.SubTitles)
                 if (a && !this.pCc(a))
                 {
-
                     var o = PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TidTitle);
                     if (StringUtils_1.StringUtils.IsBlank(o))
                     {
-
                         if (a.ConditionText)
                             for (const h of a.ConditionText)
                             {
-
                                 var n = PublicUtil_1.PublicUtil.GetConfigTextByKey(h.TidTitle);
                                 if (!StringUtils_1.StringUtils.IsBlank(n))
                                 {
-
                                     s.push(a);
                                     break
                                 }
@@ -374,78 +322,64 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     pCc(e)
     {
-
         return e.QuestScheduleType?.Type === IQuest_1.EQuestScheduleType.ChildQuestCompleted && !!(e = this.GetNode(e.QuestScheduleType.ChildQuestId)) && e.ContainTag(1)
     }
     GetSilentAreaShowInfo()
     {
-
         if (0 !== this.SilentAreaShowInfo.length) return this.SilentAreaShowInfo[0]
     }
     AddTag(e, t)
     {
-
         super.AddTag(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeAddTag, e)
     }
     RemoveTag(e, t)
     {
-
         super.RemoveTag(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeRemoveTag, e)
     }
     AddSilentShowInfo(i, e)
     {
-
         var t = this.SilentAreaShowInfo.findIndex((e, t) => e.SourceOfAdd === i);
         t < 0 ? this.SilentAreaShowInfo.push(new GeneralLogicTreeDefine_1.SilentAreaShowInfo(i, e)) : this.SilentAreaShowInfo[t].ShowInfo = e
     }
     RemoveSilentShowInfo(i)
     {
-
         var e = this.SilentAreaShowInfo.findIndex((e, t) => e.SourceOfAdd === i);
         e < 0 || this.SilentAreaShowInfo.splice(e, 1)
     }
     AddModifyTrackAreaConfig(i, e)
     {
-
         var t = this.ModifyTrackAreaConfig.findIndex((e, t) => e.SourceOfAdd === i);
         t < 0 ? this.ModifyTrackAreaConfig.push(new GeneralLogicTreeDefine_1.ModifyTrackAreaConfig(i, e)) : this.ModifyTrackAreaConfig[t].TrackConfig = e
     }
     RemoveModifyTrackAreaConfig(i)
     {
-
         var e = this.ModifyTrackAreaConfig.findIndex((e, t) => e.SourceOfAdd === i);
         e < 0 || this.ModifyTrackAreaConfig.splice(e, 1)
     }
     GetModifyTrackAreaConfig()
     {
-
         if (0 !== this.ModifyTrackAreaConfig.length) return this.ModifyTrackAreaConfig[this.ModifyTrackAreaConfig.length - 1]
     }
     IsNeedScaledTrackMark(e)
     {
-
         return this.ContainTag(11) && this.UiTrackTextInfo.IsSubTitle(e)
     }
     AddRefOccupationId(e, t)
     {
-
         let i = this.gKs.get(t);
         i || (i = []; this.gKs.set(t, i)), i.push(e)
     }
     RemoveRefOccupationId(t, e)
     {
-
         var i;
         r = this.gKs.get(e);
         !r || (i = r.findIndex(e => e === t)) < 0 || (r.splice(i, 1); 0 === r.length && this.gKs.delete(e))
     }
     HasRefOccupiedEntity()
     {
-
         if (this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst)
             for (var [e] of this.gKs)
             {
-
                 var t = ModelManager_1.ModelManager.GeneralLogicTreeModel.IsOccupationExist(e);
                 if (t)
                     if (ModelManager_1.ModelManager.GeneralLogicTreeModel.GetOccupationTreeId(e) !== this.TreeIncId) return !0
@@ -454,11 +388,9 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     GetRefOccupiedEntityText()
     {
-
         if (this.HasRefOccupiedEntity())
             for (var [e] of this.gKs)
             {
-
                 var t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetOccupationQuestName(e);
                 i = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestResourcesIsOccupied");
                 r = UE.NewArray(UE.BuiltinString);
@@ -468,10 +400,8 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     HasSpecRefOccupiedEntity(e)
     {
-
         for (const i of e)
         {
-
             var t = ModelManager_1.ModelManager.GeneralLogicTreeModel.IsOccupationExist(i);
             if (t)
                 if (ModelManager_1.ModelManager.GeneralLogicTreeModel.GetOccupationTreeId(i) !== this.TreeIncId) return !0
@@ -480,11 +410,9 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     GetSpecRefOccupiedEntityText(e)
     {
-
         if (this.HasSpecRefOccupiedEntity(e))
             for (const o of e)
             {
-
                 var t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetOccupationQuestName(o);
                 i = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestResourcesIsOccupiedInfo");
                 r = UE.NewArray(UE.BuiltinString);
@@ -494,10 +422,8 @@ this.TreeConfigId], ["节点Id", e]), t
     }
     AddGuaranteeActionInfo(t, i, r, e)
     {
-
         if (!this.NDa(r, e))
         {
-
             this.GDa.push(r);
             let e = this.ODa.get(i);
             e || (e = new Set; this.ODa.set(i, e)), e.add(this.GDa.length - 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "GeneralLogicTree:添加保底行为：" + r.Name, ["触发行为", t], ["ActionInfo", r], ["treeConfigId";
@@ -506,20 +432,16 @@ this.TreeConfigId])
     }
     NDa(t, i)
     {
-
         return 0 !== i && this.GDa.some(e => 1 === i ? e.Name === t.Name : e.Name === t.Name && (0, IUtil_1.deepEquals)(e, t))
     }
     PopGuaranteeActionInfo(t, i; r = 2)
     {
-
         if (0 !== r)
             for (let e = this.GDa.length - 1; 0 <= e; e--)
             {
-
                 var s = this.GDa[e];
                 if (s.Name === i.Name && (2 !== r || (0, IUtil_1.deepEquals)(s, i)))
                 {
-
                     this.GDa.splice(e, 1);
                     for (var [, o] of this.ODa) o.delete(e);
                     return Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "GeneralLogicTree:移除保底行为：" + i.Name, ["触发行为", t], ["ActionInfo", i], ["treeConfigId";
@@ -529,20 +451,16 @@ this.TreeConfigId]), s
     }
     Hed(e)
     {
-
         for (const i of e)
         {
-
             var t = GuaranteeActionCenter_1.GuaranteeActionCenter.GetGuaranteeAction(i.Name);
             t && t.Clear(i.Params, LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(this.BtType; this.TreeIncId; this.TreeConfigId, void 0, void 0))
         }
     }
     ClearGuaranteeActions(e)
     {
-
         if (e)
         {
-
             var t = this.ODa.get(e);
             if (t)
                 for (let e = this.GDa.length - 1; 0 <= e; e--) t.has(e) && (this.Hed(this.GDa.splice(e, 1)), t.delete(e))
@@ -551,22 +469,18 @@ this.TreeConfigId]), s
     }
     GetGuaranteeActions()
     {
-
         return this.GDa
     }
     AddCurrentExecuteActions(e)
     {
-
         this.kDa.add(e)
     }
     RemoveCurrentExecuteActions(e)
     {
-
         this.kDa.delete(e)
     }
     GetCurrentExecuteActions()
     {
-
         return this.kDa
     }
 }

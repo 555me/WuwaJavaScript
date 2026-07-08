@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,24 +10,20 @@ CharacterBuffIds_1 = require("../NewWorld/Character/Common/Component/Abilities/C
 CombatLog_1 = require("../Utils/CombatLog");
 class TsAnimNotifyEndSkill extends TsAnimNotifyBase_1.default
 {
-
     Constructor()
     {
-
         super.Constructor()
     }
     K2_Notify(e, r)
     {
-
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default)
         {
-
             e = e.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
-            var t = e.GetComponent(220);
+            var t = e.GetComponent(222);
             i = e.GetComponent(45);
-            s = e.GetComponent(187);
+            s = e.GetComponent(189);
             if (!t?.Valid || !i?.Valid || !s?.Valid || i.IsSkillMontageInvalid(r.GetName())) return !1;
             r = UE.KismetSystemLibrary.GetPathName(r);
             if (t.HasTag(-1221493771) && (r.includes("Move_F") || r.includes("Move_B"))) return !1;
@@ -40,7 +35,6 @@ class TsAnimNotifyEndSkill extends TsAnimNotifyBase_1.default
     }
     GetNotifyName()
     {
-
         return "结束技能"
     }
 }

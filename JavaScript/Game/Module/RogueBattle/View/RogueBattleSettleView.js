@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleSettleView = void 0;
@@ -18,10 +17,8 @@ RogueBattleSettleChallengeInfoPanel_1 = require("../Component/RogueBattleSettleC
 RogueBattleSettleDataInfoPanel_1 = require("../Component/RogueBattleSettleDataInfoPanel");
 class RogueBattleSettleView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ChallengeInfoPanelComponent = void 0;
         this.DataInfoPanelComponent = void 0;
@@ -29,28 +26,24 @@ class RogueBattleSettleView extends UiViewBase_1.UiViewBase
         this.LevelSequencePlayer = void 0;
         this.Ko1 = () =>
         {
-
             this.PageIndex--;
             this.RefreshPanel();
             this.LevelSequencePlayer?.PlayLevelSequenceByName("SwitchL")
         };
         this.Xo1 = () =>
         {
-
             this.PageIndex++;
             this.RefreshPanel();
             this.LevelSequencePlayer?.PlayLevelSequenceByName("SwitchR")
         };
         this.hJt = () =>
         {
-
             var e;
             0 === this.PageIndex ? this.Xo1() : ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance() ? (e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, ActivityPermanentRogueController_1.ActivityPermanentRogueController.SetReturnToWorld(e), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()) : this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [4, UE.UIItem], [3, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText], [11, UE.UIText], [12, UE.UIItem], [13, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.Ko1], [1;
@@ -60,7 +53,6 @@ this.hJt]]
     }
     async OnBeforeStartAsync()
     {
-
         this.ChallengeInfoPanelComponent = new RogueBattleSettleChallengeInfoPanel_1.RogueBattleSettleChallengeInfoPanel;
         this.ChallengeInfoPanelComponent.ResultView = this.OpenParam;
         this.DataInfoPanelComponent = new RogueBattleSettleDataInfoPanel_1.RogueBattleSettleDataInfoPanel;
@@ -74,11 +66,9 @@ this.DataInfoPanelComponent.CreateThenShowByActorAsync(this.GetItem(5).GetOwner(
     }
     RefreshDetail()
     {
-
         var t = this.OpenParam;
         if (t)
         {
-
             var i = t.co1;
             s = t.fUs.length;
             o = t.ql1.filter(e => 0 !== e.F6n).length;
@@ -94,14 +84,11 @@ this.DataInfoPanelComponent.CreateThenShowByActorAsync(this.GetItem(5).GetOwner(
             r = ConfigManager_1.ConfigManager.MapRogueConfig.GetExploreByInstId(t.r6n);
             if (r)
             {
-
                 let e = 0;
                 for (var [l, a] of r.RankMap)
                 {
-
                     if (t.SMs < a)
                     {
-
                         e = l - 1;
                         break
                     }
@@ -109,7 +96,6 @@ this.DataInfoPanelComponent.CreateThenShowByActorAsync(this.GetItem(5).GetOwner(
                 }
                 switch (e)
                 {
-
                     case 4:
                         AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_s");
                         break;
@@ -130,7 +116,6 @@ this.DataInfoPanelComponent.CreateThenShowByActorAsync(this.GetItem(5).GetOwner(
     }
     RefreshPanel()
     {
-
         this.ChallengeInfoPanelComponent?.GetRootItem().SetUIActive(0 === this.PageIndex);
         this.DataInfoPanelComponent?.GetRootItem().SetUIActive(1 === this.PageIndex);
         this.GetButton(0).RootUIComp.SetUIActive(0 < this.PageIndex);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiSpecialEnergyBarData = exports.SpecialEnergyBarInfo = exports.SpecialEnergyBarKeyInfo = void 0;
@@ -15,10 +14,8 @@ StringUtils_1 = require("../../../Core/Utils/StringUtils");
 GlobalData_1 = require("../../GlobalData");
 class SpecialEnergyBarKeyInfo
 {
-
     constructor()
     {
-
         this.Action = 0;
         this.ActionType = 0
     }
@@ -26,10 +23,8 @@ class SpecialEnergyBarKeyInfo
 exports.SpecialEnergyBarKeyInfo = SpecialEnergyBarKeyInfo;
 class SpecialEnergyBarInfo
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.PrefabType = 0;
         this.ExtraType = 0;
@@ -56,7 +51,6 @@ class SpecialEnergyBarInfo
     }
     Init(t, i)
     {
-
         this.Id = t;
         this.PrefabType = i.PrefabType;
         this.ExtraType = i.ExtraType;
@@ -81,11 +75,9 @@ this.NiagaraPathList.length]);
     }
     f$e(i)
     {
-
         var s = i.Num();
         for (let t = 0; t < s; t++)
         {
-
             var e = i.Get(t);
             r = new SpecialEnergyBarKeyInfo;
             r.Action = e.Action;
@@ -95,13 +87,11 @@ this.NiagaraPathList.length]);
     }
     g$e(i)
     {
-
         var s = new Map;
         e = i.Num();
         if (!(e <= 0))
             for (let t = 0; t < e; t++)
             {
-
                 var r = i.GetKey(t);
                 a = i.Get(r);
                 s.set(r.TagId, a)
@@ -110,24 +100,20 @@ this.NiagaraPathList.length]);
     }
     C$e(i, s)
     {
-
         var e = i.Num();
         if (!(e <= 0))
             for (let t = 0; t < e; t++)
             {
-
                 var r = i.Get(t);
                 s.push(r)
             }
     }
     ANn(i, s)
     {
-
         var e = i.Num();
         if (!(e <= 0))
             for (let t = 0; t < e; t++)
             {
-
                 var r = i.Get(t);
                 s.push(r.ToAssetPathName())
             }
@@ -136,10 +122,8 @@ this.NiagaraPathList.length]);
 exports.SpecialEnergyBarInfo = SpecialEnergyBarInfo;
 class BattleUiSpecialEnergyBarData
 {
-
     constructor()
     {
-
         this.IsOpenLog = !1;
         this.IsSpecialEnergyBarEditorModeOpen = !1;
         this.p$e = void 0;
@@ -152,19 +136,16 @@ class BattleUiSpecialEnergyBarData
     {}
     async Preload()
     {
-
         this.v$e = !0;
         const i = new CustomPromise_1.CustomPromise;
         var t = CommonParamById_1.configCommonParamById.GetStringConfig("SpecialEnergyBarInfoPath");
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.DataTable; t =>
         {
-
             this.v$e && (this.p$e = t) && (this.gU = !0; i.SetResult(!0))
         }), i.Promise
     }
     OnLeaveLevel()
     {
-
         this.gU = !1;
         this.v$e = !1;
         this.p$e = void 0;
@@ -175,10 +156,8 @@ class BattleUiSpecialEnergyBarData
     {}
     GetSpecialEnergyBarInfo(i)
     {
-
         if (this.gU)
         {
-
             let t = this.SpecialEnergyBarInfoMap.get(i);
             var s;
             return t || (s = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.p$e, i.toString()), (t = new SpecialEnergyBarInfo).Init(i, s), GlobalData_1.GlobalData.IsPlayInEditor) || this.SpecialEnergyBarInfoMap.set(i, t), t

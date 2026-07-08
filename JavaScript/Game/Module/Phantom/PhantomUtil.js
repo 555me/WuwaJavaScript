@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomUtil = void 0;
@@ -24,18 +23,14 @@ VISION_MORPH_SKILL_ID = 200001;
 VISION_MORPH_MULTI_SKILL_ID = 200003;
 class PhantomUtil
 {
-
     static GetEntityVisionSkillId(e, t)
     {
-
         t = this.GetSkillGroupId(t);
         if (t === VISION_MORPH_SKILL_ID)
         {
-
             e = this.GetSummonedEntityByOwnerId(e, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
             if (e?.Valid)
             {
-
                 e = e.Entity.GetComponent(47);
                 if (e?.IsInMultiSkill()) return e?.CanSummonerStartNextMultiSkill() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "幻象可以使用下一段技能,SkillId返回200003"), VISION_MORPH_MULTI_SKILL_ID) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "幻象还不能使用下一段技能,但是已经进入多段技能状态,SkillId返回0"), 0)
             }
@@ -44,37 +39,30 @@ class PhantomUtil
     }
     static GetSkillGroupId(e)
     {
-
         return e >= PHANTOMSKILLIDSTART ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e).SkillGroupId : (e = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(e)) ? e.SkillGroupId : 0
     }
     static GetSkillCd(e)
     {
-
         return !(e < PHANTOMSKILLIDSTART) && (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e)) ? e.SkillCD : -1
     }
     static GetSkillBuffIds(e)
     {
-
         return !(e < PHANTOMSKILLIDSTART) && (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e)) ? e.BuffIds : []
     }
     static GetSkillSettleIds(e)
     {
-
         return !(e < PHANTOMSKILLIDSTART) && (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e)) ? e.SettleIds : []
     }
     static GetVisionData(e)
     {
-
         return DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(18, e.toString())
     }
     static GetSummonedEntity(e, t; r = 1)
     {
-
         var o = e.GetComponent(0);
         let n = 0;
         switch (t)
         {
-
             case ESummonType.Proto_ESummonTypeConcomitantCustom:
                 var a = o.CustomServerEntityIds;
                 if (0 === a.length) return;
@@ -98,27 +86,22 @@ class PhantomUtil
     }
     static GetSummonedEntityByOwnerId(e, t; r = 1)
     {
-
         e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e);
         if (e?.Valid)
         {
-
             e = PhantomUtil.GetSummonedEntity(e.Entity, t, r);
             if (e?.Valid) return e
         }
     }
     static SetVisionEnable(e, t, r; o = !0)
     {
-
         var n = e.GetComponent(0);
         e = e.GetComponent(48);
         n && e && (e = e.GetCurrentPosition(); n = n.VisionServerEntityIds[e]) && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(n)) && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, t, r, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomEnableStateChange, t))
     }
     static OpenVisionEquipmentView(e; t = -1, r)
     {
-
         e = {
-
             RoleId: e,
             SelectIndex: t,
             Source: r
@@ -127,9 +110,7 @@ class PhantomUtil
     }
     static CloseAndOpenVisionEquipmentView(e, t; r = -1)
     {
-
         t = {
-
             RoleId: t,
             SelectIndex: r
         };
@@ -137,13 +118,11 @@ class PhantomUtil
     }
     static IsInVisionSkill()
     {
-
-        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(220);
+        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(222);
         return !!e && (e.HasTag(-2100129479) || e.HasTag(-1369542279))
     }
     static BeforeVisionSkillExecute(e, t)
     {
-
         var r = ModelManager_1.ModelManager.PhantomInteractModel;
         o = r.GetClosetVisionDisplayTargetPoint();
         n = {};

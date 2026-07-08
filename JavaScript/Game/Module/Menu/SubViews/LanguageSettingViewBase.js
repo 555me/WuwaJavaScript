@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LanguageToggleBase = exports.LanguageSettingViewBase = void 0;
@@ -20,55 +19,51 @@ MenuController_1 = require("../MenuController");
 MenuTool_1 = require("../MenuTool");
 class LanguageSettingViewBase extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MenuDataIns = void 0;
         this.CancelButton = void 0;
         this.ConfirmButton = void 0;
         this.ScrollView = void 0;
         this.SelectedToggle = void 0;
+        this.CoverRoleLangToggle = void 0;
+        this.CoverRoleTxt = void 0;
+        this.RoleLangDeleteHint = void 0;
+        this.RoleLangDeleteHintTxt = void 0;
         this.lBi = void 0;
         this.IsConfirm = !1;
         this.eNt = () =>
         {
-
             this.CloseMe()
         };
         this._Bi = () =>
         {
-
             this.IsConfirm = !0;
             this.eNt()
         };
         this.DoSelected = (e, t) =>
         {
-
             this.SelectedToggle !== e && 1 === t && this.SelectedToggle?.UnSelect();
             this.SelectedToggle = e;
             this.OnSelected(this.SelectedToggle, t)
         };
         this.DoRefreshScrollView = (e, t) =>
         {
-
             var i = GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(e);
             s = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(i);
             n = (s?.CalculateDownloadStatus("LanguageSettingViewBase DoRefreshScrollView"), MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE));
-            r = e === n && 2 === s?.Status;
-            n = (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] DoRefreshScrollView", ["index", e], ["targetIndex", n], ["languageCode", i], ["updaterStatus", s?.Status], ["isToggled", r]); this.CreateToggle(t, e, r));
-            n && (r ? this.SelectedToggle = n : n.UnSelect(); n.SetSelectedCallBack(this.DoSelected); this.OnRefreshView(n))
+            h = e === n && 2 === s?.Status;
+            n = (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] DoRefreshScrollView", ["index", e], ["targetIndex", n], ["languageCode", i], ["updaterStatus", s?.Status], ["isToggled", h]); this.CreateToggle(t, e, h));
+            n && (h ? this.SelectedToggle = n : n.UnSelect(); n.SetSelectedCallBack(this.DoSelected); this.OnRefreshView(n))
         }
     }
     OnRegisterComponent()
     {
-
-        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent]]
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIExtendToggle], [7, UE.UIText]]
     }
     OnStart()
     {
-
         this.lBi = this.OpenParam;
         this.MenuDataIns = this.lBi[0];
         this.lBi && this.lBi[1] && (LanguageSettingViewBase.xw1 = this.lBi[1]);
@@ -80,39 +75,37 @@ class LanguageSettingViewBase extends UiViewBase_1.UiViewBase
         this.InitScrollViewData();
         var e = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalTextNew(e; this.MenuDataIns.FunctionName ?? "");
+        this.CoverRoleLangToggle = this.GetExtendToggle(6);
+        this.CoverRoleTxt = this.GetText(7);
+        this.RoleLangDeleteHint = this.GetItem(4);
+        this.RoleLangDeleteHintTxt = this.GetText(5);
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(() =>
         {
-
             this.eNt()
         })
     }
     InitScrollViewData()
     {
-
         var e = [];
         for (const t of MenuTool_1.MenuTool.GetLanguageDefineData()) e.push(t.LanguageType);
         this.ScrollView.RefreshByData(e.sort((e, t) => e - t))
     }
     OnAfterHide()
     {
-
         var e = MenuController_1.MenuController.GetTargetConfig(this.MenuDataIns.FunctionId);
         this.IsConfirm && this.SelectedToggle.GetIndex() !== e && this.lBi && void 0 !== this.lBi[0] && void 0 !== LanguageSettingViewBase.xw1 && LanguageSettingViewBase.xw1(this.lBi[0].FunctionId; this.SelectedToggle.GetIndex());
         this.IsConfirm = !1
     }
     OnBeforeDestroyImplement()
     {
-
         this.ScrollView && (this.ScrollView.ClearChildren(); this.ScrollView = void 0)
     }
     CreateToggle(e, t, i)
     {
-
         Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 64, "必须重写CreateToggle")
     }
     OnRefreshView(e)
     {
-
         var t = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalTextNew(t; this.MenuDataIns.FunctionName ?? "")
     }
@@ -122,10 +115,8 @@ class LanguageSettingViewBase extends UiViewBase_1.UiViewBase
 LanguageSettingViewBase.BackToPrevLangSettingViewName = void 0;
 class LanguageToggleBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super();
         this.ProgressBuilder = new StringBuilder_1.StringBuilder;
         this.Index = 0;
@@ -134,60 +125,50 @@ class LanguageToggleBase extends UiPanelBase_1.UiPanelBase
         this.MainText = void 0;
         this.uBi = e =>
         {
-
             this.SelectedCallBack?.(this, e);
             this.OnSelected()
         }
     }
     Initialize(e, t, i)
     {
-
         this.Index = t;
         this.PreToggled = i;
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.uBi]]
     }
     OnStart()
     {
-
         this.PreToggled && this.GetExtendToggle(0).SetToggleState(1, !1);
         this.MainText = this.GetText(1)
     }
     OnBeforeDestroyImplement()
     {
-
         this.GetExtendToggle(0).CanExecuteChange.Unbind();
         this.ProgressBuilder.Clear()
     }
     SetSelectedCallBack(e)
     {
-
         this.SelectedCallBack = e
     }
     SetMainText(e)
     {
-
         this.MainText.ShowTextNew(e)
     }
     GetMainText()
     {
-
         return this.MainText.text
     }
     GetIndex()
     {
-
         return this.Index
     }
     UnSelect()
     {
-
         this.GetExtendToggle(0).SetToggleState(0, !1);
         this.OnUnSelected()
     }

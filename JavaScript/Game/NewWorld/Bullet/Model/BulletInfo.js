@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletAdditionInfo = exports.BulletInfo = void 0;
@@ -25,10 +24,8 @@ BulletMoveInfo_1 = require("./BulletMoveInfo");
 BulletRayInfo_1 = require("./BulletRayInfo");
 class BulletInfo
 {
-
     constructor()
     {
-
         this.xe = 0;
         this.Entity = void 0;
         this.EHo = !1;
@@ -71,6 +68,7 @@ class BulletInfo
         this.UHo = void 0;
         this.CloseCollision = !1;
         this.CollisionInfo = new BulletCollisionInfo_1.BulletCollisionInfo;
+        this.KuroFastCollisionInfo = void 0;
         this.AHo = Vector_1.Vector.Create();
         this.GetCollisionLocationFrame = 0;
         this.IsCollisionRelativeLocationZero = !1;
@@ -85,6 +83,7 @@ class BulletInfo
         this.bHo = void 0;
         this.qHo = void 0;
         this.GHo = void 0;
+        this.c70 = void 0;
         this.IsAutonomousProxy = !1;
         this.AttackerCamp = 0;
         this.AttackerPlayerId = 0;
@@ -115,7 +114,6 @@ class BulletInfo
         this.ContextId = void 0;
         this.jHo = () =>
         {
-
             this.ClearTarget()
         };
         this.BornLocationOffset = Vector_1.Vector.Create();
@@ -125,125 +123,102 @@ class BulletInfo
     }
     get BulletEntityId()
     {
-
         return this.xe
     }
     get HasCheckedPosition()
     {
-
         return this.EHo
     }
     CheckedPosition()
     {
-
         this.EHo = !0
     }
     get BulletInitParams()
     {
-
         return this.SHo
     }
     get TransformCreate()
     {
-
         return this.SHo.InitialTransform
     }
     get BulletRowName()
     {
-
         return this.SHo.BulletRowName
     }
     GetBaseVelocityTarget()
     {
-
         return EntitySystem_1.EntitySystem.Get(this.SHo.BaseVelocityId)?.GetComponent(1)
     }
     get BulletDataMain()
     {
-
         return this.Lo
     }
     get IsTensile()
     {
-
         return 2 === this.BulletDataMain.Move.FollowType
     }
     get BaseTransformEntity()
     {
-
         var t;
         return this.Fyn || this.yHo || ((t = ModelManager_1.ModelManager.CharacterModel.GetHandle(this.SHo.BaseTransformId))?.Valid && (this.yHo = t); this.Fyn = !0);
         this.yHo
     }
     SetActorLocation(t)
     {
-
         isNaN(t.X) || isNaN(t.Y) || isNaN(t.Z) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "设置子弹坐标为Nan,直接销毁", ["location", t], ["BulletEntityId";
 this.BulletEntityId], ["BulletRowName";
 this.BulletRowName]), BulletController_1.BulletController.DestroyBullet(this.BulletEntityId, !1)) : (this.LHo.FromUeVector(t); this.IHo = !0)
     }
     SetActorRotation(t)
     {
-
         isNaN(t.Pitch) || isNaN(t.Yaw) || isNaN(t.Roll) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "设置子弹朝向为Nan,直接销毁", ["rotation", t], ["BulletEntityId";
 this.BulletEntityId], ["BulletRowName";
 this.BulletRowName]), BulletController_1.BulletController.DestroyBullet(this.BulletEntityId, !1)) : (this.gii.FromUeRotator(t); this.THo = !0)
     }
     GetActorLocation()
     {
-
         return this.IHo ? this.LHo : this.ActorComponent.ActorLocationProxy
     }
     GetActorRotation()
     {
-
         return this.THo ? this.gii : this.ActorComponent.ActorRotationProxy
     }
     GetActorForward(t)
     {
-
         this.THo ? this.gii.Vector(t) : t.FromUeVector(this.ActorComponent.ActorForwardProxy)
     }
     ActorRotateVector(t, i)
     {
-
         (this.THo ? this.gii : this.ActorComponent.ActorRotationProxy).Quaternion().RotateVector(t, i)
     }
     AddBulletLocalRotator(t)
     {
-
         this.ApplyCacheLocationAndRotation();
         this.ActorComponent.AddBulletLocalRotator(t)
     }
     ApplyCacheLocationAndRotation()
     {
-
         this.IHo ? (this.THo ? (this.ActorComponent.SetActorLocationAndRotation(this.LHo.ToUeVector(); this.gii.ToUeRotator(); this.constructor.name, !1); this.IHo = !1; this.THo = !1) : (this.ActorComponent.SetActorLocation(this.LHo.ToUeVector(); this.constructor.name, !1); this.IHo = !1); this.GetCollisionLocationFrame = 0) : this.THo && (this.ActorComponent.SetActorRotation(this.gii.ToUeRotator(); this.constructor.name, !1); this.THo = !1; this.GetCollisionLocationFrame = 0)
     }
     ClearCacheLocationAndRotation()
     {
-
         this.IHo = !1;
         this.THo = !1
     }
     get Tags()
     {
-
         return this.DHo
     }
     AddTag(t)
     {
-
         this.DHo.push(t.TagId)
     }
     AddTagId(t)
     {
-
         this.DHo.push(t)
     }
     HasTag(t)
     {
-
         if (this.DHo && 0 < this.DHo.length)
             for (const i of this.DHo)
                 if (i === t.TagId) return !0;
@@ -251,30 +226,25 @@ this.BulletRowName]), BulletController_1.BulletController.DestroyBullet(this.Bul
     }
     HasTagId(t)
     {
-
         return !!this.DHo && this.DHo.includes(t)
     }
     get CenterLocation()
     {
-
         return this.ActorComponent.ActorQuatProxy.RotateVector(this.CollisionInfo.CenterLocalLocation; this.RHo);
         this.RHo.AdditionEqual(this.ActorComponent.ActorLocationProxy);
         this.RHo
     }
     get RayInfo()
     {
-
         return this.UHo || (this.UHo = new BulletRayInfo_1.BulletRayInfo);
         this.UHo
     }
     get CollisionRotator()
     {
-
         return this.CollisionInfo.CollisionComponent ? this.CollisionInfo.CollisionComponent.K2_GetComponentRotation() : this.ActorComponent.ActorRotation
     }
     GetCollisionLocation(t = !0)
     {
-
         return t && !BulletInfo.InAfterTick ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "GetCollisionLocation只能在AfterTick中使用", ["BulletEntityId";
 this.BulletEntityId], ["BulletRowName";
 this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (this.GetCollisionLocationFrame = Time_1.Time.Frame, !this.IsCollisionRelativeLocationZero && this.CollisionInfo.CollisionComponent ? this.AHo.FromUeVector(this.CollisionInfo.CollisionComponent.D_K2_GetComponentLocation()) : this.AHo.FromUeVector(this.ActorComponent.ActorLocationProxy));
@@ -282,80 +252,73 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerId()
     {
-
         return this.PHo
     }
     get AttackerHandle()
     {
-
         return this.xHo
     }
     get Attacker()
     {
-
         return this.xHo?.Entity
     }
     HNg()
     {
-
         this.xHo = void 0;
         this.wHo = void 0;
         this.eVo = void 0;
         this.BHo = void 0;
         this.bHo = void 0;
         this.qHo = void 0;
-        this.GHo = void 0
+        this.GHo = void 0;
+        this.c70 = void 0
     }
     get AttackerCreatureDataComp()
     {
-
         return this.wHo || (this.wHo = this.Attacker?.GetComponent(0));
         this.wHo
     }
     get AttackerActorComp()
     {
-
         return this.eVo || (this.eVo = this.Attacker?.GetComponent(1));
         this.eVo
     }
     get AttackerSkillComp()
     {
-
         return this.BHo || (this.BHo = this.Attacker?.GetComponent(44));
         this.BHo
     }
     get AttackerBuffComp()
     {
-
-        return this.bHo || (this.bHo = this.Attacker?.GetComponent(225));
+        return this.bHo || (this.bHo = this.Attacker?.GetComponent(227));
         this.bHo
     }
     get AttackerMoveComp()
     {
-
-        return this.qHo || (this.qHo = this.Attacker?.GetComponent(191));
+        return this.qHo || (this.qHo = this.Attacker?.GetComponent(193));
         this.qHo
     }
     get AttackerAudioComponent()
     {
-
-        return this.GHo || (this.GHo = this.Attacker?.GetComponent(56));
+        return this.GHo || (this.GHo = this.Attacker?.GetComponent(57));
         this.GHo
+    }
+    get AttackerTagComponent()
+    {
+        return this.c70 || (this.c70 = this.Attacker?.GetComponent(222));
+        this.c70
     }
     get Target()
     {
-
         return this.ZCm ? EntitySystem_1.EntitySystem.Get(this.TargetId) : this.NHo ? this.NHo?.Entity : void 0
     }
     SetTargetById(t)
     {
-
         var i = ModelManager_1.ModelManager.CharacterModel.GetHandle(t);
         i?.Valid ? (this.QHo(); this.TargetId = t; this.NHo = i; this.ZCm = !1; this.OHo = void 0; this.XHo()) : (this.ClearTarget(), EntitySystem_1.EntitySystem.Get(t)?.Valid && (this.TargetId = t; this.ZCm = !0))
     }
     ClearTarget()
     {
-
         this.QHo();
         this.NHo = void 0;
         this.TargetId = 0;
@@ -364,22 +327,18 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get TargetActorComp()
     {
-
         return this.ZCm ? EntitySystem_1.EntitySystem.GetComponent(this.TargetId, 1) : (this.OHo || (this.OHo = this.Target?.GetComponent(1)); this.OHo)
     }
     GetLockOnTargetDynamic()
     {
-
         return (this.xHo?.Entity?.GetComponent(36)?.GetCurrentTarget())?.Entity?.GetComponent(1)
     }
     get ParentEntityId()
     {
-
         return this.SHo.ParentId
     }
     Init(t, i)
     {
-
         this.SHo = t;
         this.Lo = i;
         this.ActionInfoList.length = 0;
@@ -398,13 +357,11 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     InitEntity(t)
     {
-
         this.Entity = t;
         this.xe = t.Id
     }
     Clear()
     {
-
         this.xe = 0;
         this.Entity = void 0;
         this.SHo = void 0;
@@ -474,6 +431,8 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
         this.SummonAttackerId = 0;
         this.SummonServerEntityId = 0;
         this.CollisionInfo.Clear();
+        this.KuroFastCollisionInfo?.Clear();
+        this.KuroFastCollisionInfo = void 0;
         this.MoveInfo.Clear(), BulletStaticFunction_1.BulletStaticFunction.DestroyEffect(this);
         this.EffectInfo.Clear();
         this.AdditionInfo?.Clear();
@@ -487,26 +446,21 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     SwapActionInfoList()
     {
-
         var t;
         (this.ActionInfoList.length = 0) < this.NextActionInfoList.length && (t = this.ActionInfoList; this.ActionInfoList = this.NextActionInfoList; this.NextActionInfoList = t)
     }
     XHo()
     {
-
         this.NHo && EventSystem_1.EventSystem.AddWithTarget(this.NHo, EventDefine_1.EEventName.RemoveEntity; this.jHo)
     }
     QHo()
     {
-
         this.NHo && EventSystem_1.EventSystem.RemoveWithTarget(this.NHo, EventDefine_1.EEventName.RemoveEntity; this.jHo)
     }
     static zHo(t)
     {
-
         for (const h in t)
         {
-
             var i = t[h];
             s = typeof i;
             void 0 === i || "function" == s || "number" == s && 0 === i || "boolean" == s && !1 === i || (i instanceof BulletCollisionInfo_1.BulletCollisionInfo || i instanceof BulletMoveInfo_1.BulletMoveInfo || i instanceof BulletEffectInfo_1.BulletEffectInfo ? this.zHo(i) : i instanceof Vector_1.Vector ? i.IsZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Vector没重置", ["key", h]) : i instanceof Rotator_1.Rotator ? i.IsNearlyZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Rotator没重置", ["key", h]) : i instanceof Transform_1.Transform ? i.GetLocation().IsZero() && i.GetScale3D().IsZero() && 0 === i.GetRotation().X && 0 === i.GetRotation().Y && 0 === i.GetRotation().Z && 1 === i.GetRotation().W || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Transform没重置", ["key", h]) : i instanceof Array ? 0 !== i.length && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Array没清空", ["key", h]) : i instanceof Map ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Map没清空", ["key", h]) : i instanceof Set ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Set没清空", ["key", h]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，该变量不为undefined", ["type", s], ["key", h]))
@@ -514,10 +468,8 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     OnTargetInValid()
     {
-
         switch (this.BulletDataMain.Move.TrackTarget)
         {
-
             case 6:
             case 2:
             case 11:
@@ -531,21 +483,17 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get Duration()
     {
-
         return this.y6o
     }
     set Duration(t)
     {
-
         this.y6o = t
     }
 }(exports.BulletInfo = BulletInfo).InAfterTick = !1;
 class BulletAdditionInfo
 {
-
     constructor()
     {
-
         this.SizeScale = Vector_1.Vector.Create();
         this.IntervalScale = 0;
         this.DurationAddition = 0;
@@ -553,12 +501,10 @@ class BulletAdditionInfo
     }
     get Valid()
     {
-
         return this.iMc
     }
     Clear()
     {
-
         this.iMc = !1;
         this.SizeScale.Reset();
         this.IntervalScale = 0;
@@ -566,7 +512,6 @@ class BulletAdditionInfo
     }
     Init()
     {
-
         this.iMc = !0
     }
 }

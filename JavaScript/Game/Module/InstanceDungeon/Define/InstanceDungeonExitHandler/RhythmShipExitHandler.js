@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RhythmShipExitHandler = void 0;
@@ -12,16 +11,13 @@ UiManager_1 = require("../../../../Ui/UiManager");
 InstanceDungeonExitHandlerBase_1 = require("./InstanceDungeonExitHandlerBase");
 class RhythmShipExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonExitHandlerBase
 {
-
     Checker()
     {
-
         var e;
         return !(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e))) || 53 !== e.InstSubType)
     }
     HandleExit(e)
     {
-
         UiManager_1.UiManager.OpenView("RhythmShipPauseView")
     }
 }

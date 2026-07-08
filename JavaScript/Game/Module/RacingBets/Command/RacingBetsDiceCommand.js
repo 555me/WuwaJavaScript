@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RacingBetsDiceCommand = void 0;
@@ -26,10 +25,8 @@ RacingBetsDefine_1 = require("../RacingBetsDefine");
 RacingBetsCommandBase_1 = require("./RacingBetsCommandBase");
 class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jv1 = 0;
         this.CommandType = 10;
@@ -47,7 +44,6 @@ class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBas
     }
     Init(e, i)
     {
-
         this.jv1 = e;
         this.$Fc = i;
         this.Hv1 = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DiceBp"), 1);
@@ -55,20 +51,17 @@ class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBas
     }
     async OnExecute()
     {
-
         this.WFc = await ModelManager_1.ModelManager.RacingBetsModel.LoadDiceMaterialParameterCollection();
         this.YFc(this.$Fc), await this.OG1(), await this.qG1(), await this.eb1()
     }
     YFc(e)
     {
-
         const i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetDangoIdByType(1)[0];
         var t = [...e.filter(e => e.Kz_ !== i), ...e.filter(e => e.Kz_ === i)];
         e = (this.KFc = FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Process"), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc; this.KFc, 0), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceNub"), t.length), Math.floor(Math.random() * RacingBetsDefine_1.racingBetsDiceIndexList.length));
         UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Num"), RacingBetsDefine_1.racingBetsDiceIndexList[e]);
         for (let e = 0; e < t.length; e++)
         {
-
             UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DicePoints_" + (e + 1)), t[e].D8n);
             var a = ConfigManager_1.ConfigManager.DangoConfig.GetDiceById(t[e].pJ_);
             r = this.hL1(a.DiceColor);
@@ -79,37 +72,31 @@ class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBas
     }
     async OG1()
     {
-
         var e;
         this.IsAborted || (e = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh; this.jv1; this.$Fc, e), await e.Promise)
     }
     async qG1()
     {
-
         var e, i;
-        this.IsAborted || (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"); e = 0 === Time_1.Time.TimeDilation ? 1 : Time_1.Time.TimeDilation; e = RacingBetsDefine_1.RACING_BETS_FREE_CAMERA_TO_DICE_CAMERA_TIME / e; this.Location.FromUeVector(this.$v1.D_K2_GetActorLocation()); this.Rotator.FromUeRotator(this.$v1.K2_GetActorRotation()); i = this.CU1(this.$v1.GetCineCameraComponent()), ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.LogicComponent.ApplyCameraBlend(this.Location; this.Rotator, 0, e, ModelManager_1.ModelManager.DangoGlobalModel.Config.BeforeMoveCameraCurve, i, void 0), await TimerSystem_1.FlowTimeTimerSystem.Wait(e * TimeUtil_1.TimeUtil.InverseMillisecond))
+        this.IsAborted || (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"); e = 0 === Time_1.Time.TimeDilation ? 1 : Time_1.Time.TimeDilation; e = RacingBetsDefine_1.RACING_BETS_FREE_CAMERA_TO_DICE_CAMERA_TIME / e; this.Location.FromUeVector(this.$v1.D_K2_GetActorLocation()); this.Rotator.FromUeRotator(this.$v1.K2_GetActorRotation()); i = this.CU1(this.$v1.GetCineCameraComponent()), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.LogicComponent.ApplyCameraBlend(this.Location; this.Rotator, 0, e, ModelManager_1.ModelManager.DangoGlobalModel.Config.BeforeMoveCameraCurve, i, void 0), await TimerSystem_1.FlowTimeTimerSystem.Wait(e * TimeUtil_1.TimeUtil.InverseMillisecond))
     }
     async eb1()
     {
-
         var e;
         this.IsAborted || (e = new CustomPromise_1.CustomPromise, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 0"); this.Hv1?.SetActorHiddenInGame(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDiceAnim; this.$Fc.length, e), await e.Promise; this.Hv1?.SetActorHiddenInGame(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure 1"))
     }
     LogInfo()
     {
-
         return "RacingBetsDiceCommand"
     }
     hL1(e)
     {
-
         var i, t, a;
         e = this.aL1.exec(e);
         if (e) return [, e, i, t, a] = e.map(Number), new UE.LinearColor(e, i, t, a)
     }
     CU1(e)
     {
-
         var i = e.Filmback.SensorAspectRatio;
         e = e.FieldOfView;
         t = UiLayer_1.UiLayer.GetViewportSize();
@@ -117,7 +104,6 @@ class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBas
     }
     pU1(e, i)
     {
-
         var t = UiLayer_1.UiLayer.GetViewportSize();
         e = MathCommon_1.MathCommon.DegreeToRadian(e);
         t = t.X / t.Y;

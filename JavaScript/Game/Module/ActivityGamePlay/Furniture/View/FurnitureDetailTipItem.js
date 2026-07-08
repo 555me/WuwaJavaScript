@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FurnitureDetailTipItem = void 0;
@@ -16,17 +15,14 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class FurnitureDetailTipItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.FurnitureId = 0;
         this.SPe = void 0;
         this.TipViewCloseDelegate = void 0;
         this.i9i = () =>
         {
-
             var e;
             i = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(this.FurnitureId);
             i && (1 === (e = i.SourceType) ? ControllerHolder_1.ControllerHolder.FurnitureController.OpenFurnitureShopViewAsync(i.GetWayId) : 2 === e && (UiManager_1.UiManager.IsViewOpen("Spring26QuestView") ? this.TipViewCloseDelegate?.() : ControllerHolder_1.ControllerHolder.FurnitureController.TryJumpToFurnitureGift(i)))
@@ -34,35 +30,29 @@ class FurnitureDetailTipItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIButtonComponent], [8, UE.UIItem], [9, UE.UITexture], [10, UE.UISprite], [11, UE.UIText], [12, UE.UISprite], [13, UE.UIItem], [14, UE.UIItem]];
         this.BtnBindInfo = [[7;
 this.i9i]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     async PlayCloseSequence()
     {
-
         var e = new CustomPromise_1.CustomPromise;
         await this.SPe.PlaySequenceAsync("Close", e)
     }
     Refresh(e)
     {
-
         e && this.RefreshByFurnitureId(e.ConfigId, !1)
     }
     RefreshByFurnitureId(a, n)
     {
-
         this.FurnitureId = a;
         var o = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(a);
         if (o)
         {
-
             this.SetTextureByPath(o.Icon; this.GetTexture(2));
             var a = o.TagId;
             a = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureTagConfig(a);
@@ -71,7 +61,6 @@ this.i9i]]
             u = ModelManager_1.ModelManager.FurnitureModel.GetIsFurnitureUnlockById(o.Id);
             if (this.GetButton(7).RootUIComp.SetUIActive(!u); this.GetItem(13).SetUIActive(!u); this.GetItem(14).SetUIActive(u && n); this.GetTexture(2).SetAlpha(u ? 1 : .5), !u)
             {
-
                 this.GetItem(8).SetUIActive(2 === a);
                 n = this.GetSprite(10);
                 let e = "";
@@ -81,7 +70,6 @@ this.i9i]]
                 s = !1;
                 switch (a)
                 {
-
                     case 2:
                         e = "DIY_Furniture_Obtain_PresentState";
                         this.SetTextureByPath(o.RoleIconPath; this.GetTexture(9));

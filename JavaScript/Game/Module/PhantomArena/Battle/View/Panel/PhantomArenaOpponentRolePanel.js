@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaOpponentRolePanel = void 0;
@@ -18,10 +17,8 @@ PhantomArenaRoleItem_1 = require("./PhantomArenaRoleItem");
 PhantomArenaSkillItem_1 = require("./PhantomArenaSkillItem");
 class PhantomArenaOpponentRolePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ParentArea = void 0;
         this.RoleItem = void 0;
@@ -31,23 +28,19 @@ class PhantomArenaOpponentRolePanel extends UiPanelBase_1.UiPanelBase
         this.RoleHpTween = void 0;
         this.nHm = (e, t) =>
         {
-
             this.ParentArea.ViewProxy.FieldPointerEnter(e, t, !0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async InitGamepadFieldItem()
     {
-
         ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || Info_1.Info.IsInTouch() ? this.GetItem(2).SetUIActive(!1) : (this.GamepadFieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem; this.GamepadFieldItem.SetPointerEnterCallback(this.nHm); this.GamepadFieldItem.SetPointerExitCallback(this.ParentArea.ViewProxy.FieldPointerExit), await this.GamepadFieldItem.CreateByActorAsync(this.GetItem(2).GetOwner()))
     }
     async CreateSkillItem(e)
     {
-
         this.SkillItem = new PhantomArenaSkillItem_1.PhantomArenaSkill;
         this.SkillItem.ViewProxy = this.ParentArea.ViewProxy;
         this.ParentArea.ViewProxy.CanvasManager.AddAreaCanvas(this.SkillItem), Info_1.Info.IsInGamepad() ? await this.SkillItem.CreateByActorAsync(this.GetItem(3).GetOwner()) : await this.SkillItem.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
@@ -55,20 +48,16 @@ class PhantomArenaOpponentRolePanel extends UiPanelBase_1.UiPanelBase
     }
     async CreateGamepadSkillItem(e)
     {
-
         Info_1.Info.IsInTouch() ? this.GetItem(1)?.SetUIActive(!1) : (this.GamepadSkillItem = new PhantomArenaSkillItem_1.PhantomArenaSkill; this.GamepadSkillItem.ViewProxy = this.ParentArea.ViewProxy; this.ParentArea.ViewProxy.CanvasManager.AddAreaCanvas(this.GamepadSkillItem), Info_1.Info.IsInGamepad() ? await this.GamepadSkillItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()) : await this.GamepadSkillItem.CreateByActorAsync(this.GetItem(1).GetOwner()); this.GamepadSkillItem.Refresh(e))
     }
     async InitSkillItem()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId;
         t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e);
         i = [];
         for (let e = 0; e < t.NpcChallengeSkillId.length; e++)
         {
-
             var a = {
-
                 IsOwn: !1,
                 SkillId: t.NpcChallengeSkillId[e],
                 IsPassive: !0,
@@ -85,7 +74,6 @@ this.CreateGamepadSkillItem(i[0])])
     }
     async nFe()
     {
-
         this.RoleItem = new PhantomArenaRoleItem_1.PhantomArenaRoleItem;
         this.RoleItem.IsOwn = !1;
         this.RoleItem.RegisterViewProxy(this.ParentArea.ViewProxy), await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
@@ -98,12 +86,10 @@ this.CreateGamepadSkillItem(i[0])])
     }
     async Avu()
     {
-
         this.RoleHpTween = new PhantomArenaRoleHpTween_1.PhantomArenaRoleHpTween, await this.RoleHpTween.InitCurveDamage()
     }
     async OnBeforeStartAsync()
     {
-
         await Promise.all([this.nFe();
 this.InitSkillItem();
 this.InitGamepadFieldItem();
@@ -111,18 +97,15 @@ this.Avu()])
     }
     OnStart()
     {
-
         this.RoleHpTween.SetRoleItem(this.RoleItem);
         this.RoleItem.SetBarActive(!0)
     }
     OnBeforeDestroy()
     {
-
         this.RoleHpTween.Clear()
     }
     R0u()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleLife);
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleMaxLife);
         ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.SetPrevShowLife(e);
@@ -130,13 +113,11 @@ this.Avu()])
     }
     RefreshAll(e)
     {
-
         e ? this.R0u() : (this.RefreshShieldNum(); this.TryDoLifeChangeShow());
         this.RefreshTask()
     }
     RefreshLifeNumWithEffect()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleLife);
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleMaxLife);
         ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.SetPrevShowLife(e);
@@ -145,23 +126,19 @@ this.Avu()])
     }
     TryDoLifeChangeShow()
     {
-
         const e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.PrevShowLife;
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleLife);
         if (e !== t)
         {
-
             const i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleMaxLife);
             ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.SetPrevShowLife(t), TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 this.RoleHpTween.PlayHpTween(e, t, i), e > t && this.RoleItem.PlayHitAnim()
             }, 300)
         }
     }
     PlayHpTween()
     {
-
         var e;
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.PrevShowLife;
         i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleLife);
@@ -169,45 +146,37 @@ this.Avu()])
     }
     RefreshShieldNum()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleBattleAttr(Protocol_1.Aki.Protocol.GC1.Proto_Defence);
         this.RoleItem.RefreshShieldNum(e)
     }
     RefreshTask()
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.TaskData;
         !e || e.IsAllFinish ? this.RoleItem.SetPhantomBtnActive(!1) : (this.RoleItem.SetPhantomBtnActive(!0); e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e.TaskCardConfigId); this.RoleItem.RefreshMonsterIcon(e.TaskBg))
     }
     async PlayBeHitEffect(e)
     {
-
         this.PlayHpTween(), await this.RoleItem.PlayBeHitEffect(e)
     }
     RegisterBattleArea(e)
     {
-
         this.ParentArea = e
     }
     SwitchFieldState(e)
     {
-
         this.GamepadFieldItem?.SetFieldItemActive(e)
     }
     RefreshSkillState()
     {
-
         this.SkillItem?.SetActive(!Info_1.Info.IsInGamepad());
         this.GamepadSkillItem?.SetActive(Info_1.Info.IsInGamepad())
     }
     RefreshField()
     {
-
         this.GamepadFieldItem?.Refresh(ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.FieldData)
     }
     GetRoleRootItem()
     {
-
         return this.RoleItem.GetRootItem()
     }
 }

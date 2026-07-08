@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleLevelUpSuccessController = void 0;
@@ -11,22 +10,18 @@ UiControllerBase_1 = require("../../../Ui/Base/UiControllerBase");
 UiManager_1 = require("../../../Ui/UiManager");
 class RoleLevelUpSuccessController extends UiControllerBase_1.UiControllerBase
 {
-
     static OpenSuccessAttributeView(e; r = void 0)
     {
-
         UiManager_1.UiManager.OpenView("RoleLevelUpSuccessAttributeView", e, r)
     }
     static OpenSuccessEffectView(e = void 0; r = void 0)
     {
-
         e = e ??
         {};
         UiManager_1.UiManager.OpenView("RoleLevelUpSuccessEffectView", e, r)
     }
     static ConvertsAttrListScrollDataToAttributeInfo(e)
     {
-
         var r = {};
         a = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e.Id);
         return r.Name = a.Name;

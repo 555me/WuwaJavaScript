@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerBossAttrItem = void 0;
@@ -14,27 +13,22 @@ LguiUtil_1 = require("../../../../../Util/LguiUtil");
 WheelTowerBossTagItem_1 = require("./WheelTowerBossTagItem");
 class WheelTowerBossAttrItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ESc = void 0;
         this.ySc = () => new WheelTowerBossTagItem_1.WheelTowerBossTagItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem]]
     }
     OnStart()
     {
-
         this.ESc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.ySc; this.GetItem(3).GetOwner())
     }
     Refresh(e)
     {
-
         var t = e.AttrName;
         i = e.AttrLevel;
         r = e.ElementId;

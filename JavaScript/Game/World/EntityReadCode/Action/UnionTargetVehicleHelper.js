@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTargetVehicleHelper = void 0;
@@ -11,13 +10,10 @@ FbCurrentVehicle_1 = require("./FbCurrentVehicle");
 FbFishingBoatVehicle_1 = require("./FbFishingBoatVehicle");
 class UnionTargetVehicleHelper
 {
-
     static GetUnionTargetVehicleObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionTargetVehicle.AppointedVehicle:
                 return new fb_action_1.AppointedVehicle;
             case fb_action_1.UnionTargetVehicle.CurrentVehicle:
@@ -30,10 +26,8 @@ class UnionTargetVehicleHelper
     }
     static ReadUnionTargetVehicle(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionTargetVehicle.AppointedVehicle:
                 return FbAppointedVehicle_1.FbAppointedVehicle.Create(t);
             case fb_action_1.UnionTargetVehicle.CurrentVehicle:

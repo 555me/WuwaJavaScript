@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymDifficultyStateItem = void 0;
@@ -10,19 +9,15 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class LordGymDifficultyStateItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture]]
     }
     Refresh(e, t, r)
     {
-
         let i = "";
         switch (e)
         {
-
             case 0:
                 i = "T_MapDifficultyLock";
                 break;

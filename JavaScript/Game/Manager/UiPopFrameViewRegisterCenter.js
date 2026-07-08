@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiPopFrameViewRegisterCenter = void 0;
@@ -15,8 +14,7 @@ PopupTypeRightItem_1 = require("../Ui/Common/PopupTypeRightItem");
 PopupTypeSmallItem_1 = require("../Ui/Common/PopupTypeSmallItem");
 UiPopFrameViewStorage_1 = require("../Ui/UiPopFrameViewStorage");
 uiPopFrameViewCtorMap = {
-
-[1]: ["UiView_PopupB", PopupTypeBigItem_1.PopupTypeBigItem],
+    [1]: ["UiView_PopupB", PopupTypeBigItem_1.PopupTypeBigItem],
     4: ["UiView_PopupL", PopupTypeLargeItem_1.PopupTypeLargeItem],
     3: ["UiView_PopupM", PopupTypeMiddleItem_1.PopupTypeMiddleItem],
     2: ["UiView_PopupS", PopupTypeSmallItem_1.PopupTypeSmallItem],
@@ -30,17 +28,15 @@ uiPopFrameViewCtorMap = {
     12: ["UiView_PopupR", PopupTypeRightItem_1.PopupTypeRightItem],
     13: ["UiView_CatapultStoryPopupB", PopupTypeBigItem_1.PopupTypeBigItem],
     14: ["UiView_CatapultStoryPopupM", PopupTypeMiddleItem_1.PopupTypeMiddleItem],
-    15: ["UiView_CatapultStoryPopupS", PopupTypeSmallItem_1.PopupTypeSmallItem]
+    15: ["UiView_CatapultStoryPopupS", PopupTypeSmallItem_1.PopupTypeSmallItem],
+    16: ["UiView_PopupB", PopupTypeBigItem_1.PopupTypeBigItem]
 };
 class UiPopFrameViewRegisterCenter
 {
-
     static Init()
     {
-
         for (const p in uiPopFrameViewCtorMap)
         {
-
             var e = Number(p);
             UiPopFrameViewStorage_1.UiPopFrameViewStorage.RegisterUiBehaviourPop(e, uiPopFrameViewCtorMap[e])
         }

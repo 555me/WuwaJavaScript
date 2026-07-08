@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarPointGraduate = void 0;
@@ -15,10 +14,8 @@ POINT_WIDTH = 9;
 TOTAL_WIDTH = 369;
 class SpecialEnergyBarPointGraduate extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SlotItem = void 0;
         this.PointItem = void 0;
@@ -31,40 +28,32 @@ class SpecialEnergyBarPointGraduate extends SpecialEnergyBarBase_1.SpecialEnergy
     }
     OnInitData()
     {
-
         this.LastPercent = this.PercentMachine.GetCurPercent()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         t.push(this.InitSlotItem(this.GetItem(0))), t.push(this.InitPointItem(this.GetItem(1))), t.push(this.InitNumItem(this.GetItem(3))), t.push(this.InitKeyItem(this.GetItem(3))), await Promise.all(t);
         this.NumItem && this.NumItem.GetRootItem().SetHierarchyIndex(0)
     }
     async InitSlotItem(t)
     {
-
         this.NeedInitSlot && (this.SlotItem = new SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem, await this.SlotItem.CreateThenShowByResourceIdAsync("UiItem_EnergyBarSlot", t))
     }
     async InitPointItem(t)
     {
-
         this.NeedInitPoint && (this.PointItem = new SpecialEnergyBarPointItem_1.SpecialEnergyBarPointItem; this.PointItem.InitPrefabInfo(POINT_NUM, POINT_WIDTH), await this.PointItem.CreateThenShowByResourceIdAsync("UiItem_EnergyBarPoint", t))
     }
     OnStart()
     {
-
         if (this.Config)
         {
-
             if (this.Config.EffectColor)
             {
-
                 var i = UE.Color.FromHex(this.Config.EffectColor);
                 e = new UE.LinearColor(i);
                 let t = i;
@@ -78,12 +67,10 @@ class SpecialEnergyBarPointGraduate extends SpecialEnergyBarBase_1.SpecialEnergy
             s = (this.GraduateItemList.push(i); this.Config.SlotNum - 1);
             if (1 < s)
             {
-
                 var h = i.GetOwner();
                 r = i.GetParentAsUIItem();
                 for (let t = 1; t < s; t++)
                 {
-
                     var a = LguiUtil_1.LguiUtil.DuplicateActor(h, r);
                     this.GraduateItemList.push(a.GetComponentByClass(UE.UIItem.StaticClass()))
                 }
@@ -96,13 +83,11 @@ class SpecialEnergyBarPointGraduate extends SpecialEnergyBarBase_1.SpecialEnergy
     }
     SetGraduateItemOffset(t, i)
     {
-
         t = this.GraduateItemList[t];
         t && t.SetAnchorOffsetX(TOTAL_WIDTH * (i - .5))
     }
     RefreshBarPercent(t = !1)
     {
-
         var i = this.PercentMachine.GetCurPercent();
         e = this.GetKeyEnable();
         let s = !1;
@@ -114,24 +99,20 @@ class SpecialEnergyBarPointGraduate extends SpecialEnergyBarBase_1.SpecialEnergy
     }
     OnBarPercentChanged()
     {
-
         this.RefreshBarPercent()
     }
     OnKeyEnableChanged()
     {
-
         this.RefreshBarPercent()
     }
     Tick(t)
     {
-
         super.Tick(t);
         this.PointItem?.Tick(t);
         this.SlotItem?.Tick(t)
     }
     ReplaceFullEffect(t)
     {
-
         this.PointItem.ReplaceFullEffect(t);
         this.SlotItem.ReplaceFullEffect(t)
     }

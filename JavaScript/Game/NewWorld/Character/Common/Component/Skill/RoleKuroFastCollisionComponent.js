@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, s)
 {
-
     var i;
     n = arguments.length;
     r = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, o) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleKuroFastCollisionComponent = void 0;
@@ -21,10 +19,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 BaseKuroFastCollisionComponent_1 = require("./BaseKuroFastCollisionComponent");
 let RoleKuroFastCollisionComponent = class RoleKuroFastCollisionComponent extends BaseKuroFastCollisionComponent_1.BaseKuroFastCollisionComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TagComp = void 0;
         this.THC = !1;
@@ -33,59 +29,49 @@ let RoleKuroFastCollisionComponent = class RoleKuroFastCollisionComponent extend
         this.Z4r = !1;
         this.LHC = (t, e) =>
         {
-
             this.THC = e;
             this.bHC()
         };
         this.wHC = (t, e) =>
         {
-
             this.RHC = e;
             this.bHC()
         }
     }
     CanDodge()
     {
-
         return this.THC && !this.RHC
     }
     OnStart()
     {
-
-        return this.TagComp = this.Entity.GetComponent(220), super.OnStart()
+        return this.TagComp = this.Entity.GetComponent(222), super.OnStart()
     }
     OnStartKuroFastCollision()
     {
-
         this.Z4r || (this.Z4r = !0; this.TagComp && (this.THC = this.TagComp.HasTag(-549410347); this.RHC = this.TagComp.HasTag(-1221493771); this.eyf(-549410347; this.LHC); this.eyf(-1221493771; this.wHC); this.CanDodge()) && this.bHC())
     }
     OnStopKuroFastCollision()
     {
-
         this.Z4r && (this.Z4r = !1; this.FYe())
     }
     eyf(t, e)
     {
-
         this.TagComp && (t = this.TagComp.ListenForTagAddOrRemove(t, e); this.ldt.push(t))
     }
     FYe()
     {
-
         if (this.ldt)
         {
-
             for (const t of this.ldt) t.EndTask();
             this.ldt.length = 0
         }
     }
     bHC()
     {
-
         var t = ModelManager_1.ModelManager.BulletModel.GetBulletHitWorldEntityManager();
         t && t.SetEntityCanDodge(this.Entity.Id; this.CanDodge())
     }
 };
-RoleKuroFastCollisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(361)], RoleKuroFastCollisionComponent);
+RoleKuroFastCollisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(367)], RoleKuroFastCollisionComponent);
 exports.RoleKuroFastCollisionComponent = RoleKuroFastCollisionComponent;
 //# sourceMappingURL=RoleKuroFastCollisionComponent.js.map

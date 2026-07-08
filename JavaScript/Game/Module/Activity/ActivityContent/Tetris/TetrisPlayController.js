@@ -36,13 +36,13 @@ class TetrisPlayController
         this.ApC = 0;
         this.DpC = void 0;
         this.hkC = 0;
-        this.Qhp = "";
+        this.Jlp = "";
         this.lkC = 0;
         this._kC = "";
         this.ukC = "";
         this.pQu = 0;
         this.KbC = !1;
-        this.xrp = !1;
+        this.krp = !1;
         this.OnDataUpdate = void 0;
         this.OnCombo = void 0;
         this.OnRefillHandShapes = void 0;
@@ -54,7 +54,7 @@ class TetrisPlayController
     InitLevel(t)
     {
         this.hkC = Date.now();
-        this.Xhp();
+        this.Zlp();
         this.lkC = 0;
         this._kC = "";
         this.ukC = "";
@@ -67,12 +67,12 @@ class TetrisPlayController
     }
     SetUseDialogWinOnly(t)
     {
-        this.xrp = t
+        this.krp = t
     }
     ResetLevel(t)
     {
         this.hkC = Date.now();
-        this.Xhp();
+        this.Zlp();
         this.lkC = 0;
         this._kC = "";
         this.ukC = "";
@@ -139,7 +139,7 @@ class TetrisPlayController
         var i = this.CheckAndClear();
         e = this.IsBoardEmpty();
         r = this.Calculate(i.Lines, e; this.CurrentRoundIndex);
-        0 !== r && this.Brp();
+        0 !== r && this.qrp();
         const s = new Map;
         if (0 < i.CollectedGems.length && i.CollectedGems.forEach(t =>
             {
@@ -231,7 +231,7 @@ class TetrisPlayController
     }
     SeC()
     {
-        if (this.CurrentLevelConfig && !this.xrp)
+        if (this.CurrentLevelConfig && !this.krp)
         {
             var t, i;
             e = this.GetGameMode();
@@ -332,7 +332,7 @@ class TetrisPlayController
     DoTakeBack()
     {
         var t;
-        this.DpC && (this.ApC++; t = this.GetCurrentScore(); this.meC.RestoreFromSnapshot(this.DpC.BoardCells); this.HandShapes = this.OpC(this.DpC.HandShapes); this.feC.RestoreFromSnapshot(this.DpC.ScoreSnapshot); this.geC.RestoreFromSnapshot(this.DpC.GemSnapshot); this.CurrentRoundIndex = this.DpC.CurrentRoundIndex; this.pQu = this.DpC.CurrentStageIndex ?? this.pQu; this.lkC = this.DpC.PlaceCount; this.IsGameOver = !1, t !== this.GetCurrentScore() && this.Brp(); this.NotifyUi(!1, !0))
+        this.DpC && (this.ApC++; t = this.GetCurrentScore(); this.meC.RestoreFromSnapshot(this.DpC.BoardCells); this.HandShapes = this.OpC(this.DpC.HandShapes); this.feC.RestoreFromSnapshot(this.DpC.ScoreSnapshot); this.geC.RestoreFromSnapshot(this.DpC.GemSnapshot); this.CurrentRoundIndex = this.DpC.CurrentRoundIndex; this.pQu = this.DpC.CurrentStageIndex ?? this.pQu; this.lkC = this.DpC.PlaceCount; this.IsGameOver = !1, t !== this.GetCurrentScore() && this.qrp(); this.NotifyUi(!1, !0))
     }
     OpC(t)
     {
@@ -568,7 +568,7 @@ class TetrisPlayController
     {
         return this.feC.GetScore()
     }
-    Brp()
+    qrp()
     {
         var t = this.CurrentLevelConfig?.Id;
         t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTetrisScoreChanged, t; this.GetCurrentScore())
@@ -740,15 +740,15 @@ class TetrisPlayController
     {
         return this.hkC <= 0 ? 0 : Math.round((Date.now() - this.hkC) / 1e3)
     }
-    Xhp()
+    Zlp()
     {
         var t = ModelManager_1.ModelManager.PlayerInfoModel?.GetId() ?? 0;
-        this.Qhp = t + "_" + Date.now()
+        this.Jlp = t + "_" + Date.now()
     }
-    Yhp()
+    e1p()
     {
-        return this.Qhp.length <= 0 && this.Xhp();
-        this.Qhp
+        return this.Jlp.length <= 0 && this.Zlp();
+        this.Jlp
     }
     ckC(t)
     {
@@ -769,14 +769,14 @@ class TetrisPlayController
         var t;
         i = new LogReportDefine_1.TetrisStartLogEvent;
         e = this.CurrentLevelConfig;
-        e && (t = e.Id; i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId; i.i_inst_id = t; i.i_type = e.Mode; i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(t) ? 1 : 0; i.s_trace_id = this.Yhp()), LogReportController_1.LogReportController.LogReport(i)
+        e && (t = e.Id; i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId; i.i_inst_id = t; i.i_type = e.Mode; i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(t) ? 1 : 0; i.s_trace_id = this.e1p()), LogReportController_1.LogReportController.LogReport(i)
     }
     SendResultLogData(t)
     {
         var i, e;
         r = new LogReportDefine_1.TetrisResultLogEvent;
         s = this.CurrentLevelConfig;
-        s && (i = s.Id; e = this.dkC(); r.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId; r.i_inst_id = i; r.i_type = s.Mode; r.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(i) ? 1 : 0; r.s_trace_id = this.Yhp(); r.i_if_back = 0 < this.ApC ? 1 : 0; r.i_inst_diff = this.CurrentDifficulty; r.i_result = t; r.i_display_mode = 2 === this.GetGameMode() ? 2 : 1; r.i_get_score = this.feC.GetScore(); r.i_combo_max = this.feC.GetMaxComboCount(); r.o_reward_items_new = this.gkC(); r.i_round = this.pQu; r.i_count = this.lkC; r.i_cost_time = this.mkC(); r.i_first_tab = this._kC; r.i_second_tab = this.ukC; r.o_line_end1 = e[0] ?? ""; r.o_line_end2 = e[1] ?? ""; r.o_line_end3 = e[2] ?? ""; r.o_line_end4 = e[3] ?? ""; r.o_line_end5 = e[4] ?? ""; r.o_line_end6 = e[5] ?? ""), LogReportController_1.LogReportController.LogReport(r)
+        s && (i = s.Id; e = this.dkC(); r.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId; r.i_inst_id = i; r.i_type = s.Mode; r.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(i) ? 1 : 0; r.s_trace_id = this.e1p(); r.i_if_back = 0 < this.ApC ? 1 : 0; r.i_inst_diff = this.CurrentDifficulty; r.i_result = t; r.i_display_mode = 2 === this.GetGameMode() ? 2 : 1; r.i_get_score = this.feC.GetScore(); r.i_combo_max = this.feC.GetMaxComboCount(); r.o_reward_items_new = this.gkC(); r.i_round = this.pQu; r.i_count = this.lkC; r.i_cost_time = this.mkC(); r.i_first_tab = this._kC; r.i_second_tab = this.ukC; r.o_line_end1 = e[0] ?? ""; r.o_line_end2 = e[1] ?? ""; r.o_line_end3 = e[2] ?? ""; r.o_line_end4 = e[3] ?? ""; r.o_line_end5 = e[4] ?? ""; r.o_line_end6 = e[5] ?? ""), LogReportController_1.LogReportController.LogReport(r)
     }
     fkC(t, i)
     {
@@ -802,7 +802,7 @@ class TetrisPlayController
         var t;
         i = new LogReportDefine_1.TetrisRoundLogEvent;
         e = this.CurrentLevelConfig;
-        e && (e = e.Id; t = this.dkC(); i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId; i.i_inst_id = e; i.i_type = this.GetGameMode(); i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(e) ? 1 : 0; i.s_trace_id = this.Yhp(); i.i_if_back = 0 < this.ApC ? 1 : 0; i.i_inst_diff = this.CurrentDifficulty; i.i_round = this.pQu; i.i_result = 0; i.i_display_mode = 2 === this.GetGameMode() ? 2 : 1; i.i_get_score = this.feC.GetScore(); i.if_con_combo = 0 < this.feC.GetComboCount() ? 1 : 0; i.i_combo_max = this.feC.GetComboCount(); i.o_reward_items_new = this.gkC(); i.i_first_tab = this.ukC; i.i_count = this.lkC; i.i_cost_time = this.mkC(); this.fkC(i, t)), LogReportController_1.LogReportController.LogReport(i)
+        e && (e = e.Id; t = this.dkC(); i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId; i.i_inst_id = e; i.i_type = this.GetGameMode(); i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(e) ? 1 : 0; i.s_trace_id = this.e1p(); i.i_if_back = 0 < this.ApC ? 1 : 0; i.i_inst_diff = this.CurrentDifficulty; i.i_round = this.pQu; i.i_result = 0; i.i_display_mode = 2 === this.GetGameMode() ? 2 : 1; i.i_get_score = this.feC.GetScore(); i.if_con_combo = 0 < this.feC.GetComboCount() ? 1 : 0; i.i_combo_max = this.feC.GetComboCount(); i.o_reward_items_new = this.gkC(); i.i_first_tab = this.ukC; i.i_count = this.lkC; i.i_cost_time = this.mkC(); this.fkC(i, t)), LogReportController_1.LogReportController.LogReport(i)
     }
 }
 exports.TetrisPlayController = TetrisPlayController;

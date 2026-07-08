@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AdvanceNoticeViewModel = void 0;
@@ -12,10 +11,8 @@ AdvanceNoticeDefine_1 = require("./AdvanceNoticeDefine");
 AdvanceNoticeThumbItemData_1 = require("./AdvanceNoticeThumbItemData");
 class AdvanceNoticeViewModel
 {
-
     constructor()
     {
-
         this.DefaultSelectedTabId = 0;
         this.TabIndex = 0;
         this.CurrentSubTabIndex = 0;
@@ -29,17 +26,14 @@ class AdvanceNoticeViewModel
     }
     get TabId()
     {
-
         return this.TabList[this.TabIndex]
     }
     get CurrentSubTabId()
     {
-
         return this.AdvanceNoticeThumbItemDataList[this.CurrentSubTabIndex].SubTabId
     }
     UpdateTabDataOnTabChange(e)
     {
-
         this.TabIndex = e;
         var e = this.TabList[e];
         t = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(e);
@@ -50,7 +44,6 @@ class AdvanceNoticeViewModel
         this.CurrentTabView = AdvanceNoticeDefine_1.advanceNoticeTabTypeToTabViewName[t.Type];
         for (const i of t.SubTabIdList)
         {
-
             var a = this.hPm(t.Type, i);
             this.AdvanceNoticeThumbItemDataList.push(a)
         }
@@ -58,12 +51,10 @@ class AdvanceNoticeViewModel
     }
     hPm(e, t)
     {
-
         var a = new AdvanceNoticeThumbItemData_1.AdvanceNoticeThumbItemData;
         let i = void 0;
         switch (e)
         {
-
             case 1:
                 i = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabCharacterById(t);
                 a.BgTexturePath = i.ThumbnailPic;
@@ -105,25 +96,21 @@ class AdvanceNoticeViewModel
     }
     msf()
     {
-
         let e = 0;
         var t = this.dsf?.size;
         for (const a of this.dsf)
         {
-
             if (++e === t) break;
             a[1].ShowLine = !0
         }
     }
     OnSwitchSubTab(e)
     {
-
         this.CurrentSubTabIndex = e;
         this.OnSwitchSubTabDelegate?.(e)
     }
     ClickTabLogEvent()
     {
-
         var e = new LogReportDefine_1.NextVersionContentLogEvent;
         e.i_activity_id = this.ActivityId;
         e.i_second_tab = this.TabId;

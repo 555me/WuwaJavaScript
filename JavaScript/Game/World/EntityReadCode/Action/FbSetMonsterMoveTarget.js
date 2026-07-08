@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSetMonsterMoveTarget = void 0;
 class FbSetMonsterMoveTarget
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -23,33 +20,27 @@ class FbSetMonsterMoveTarget
     }
     static Create(t)
     {
-
         if (t) return new FbSetMonsterMoveTarget(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get TargetEntityId()
     {
-
         return this.Vvh || (this.Vvh = !0; this.jvh = this.FbDataInternal.targetEntityId());
         this.jvh
     }
     get MoveEvent()
     {
-
         return this.Hvh || (this.Hvh = !0; this.Wvh = this.FbDataInternal.moveEvent());
         this.Wvh
     }
     get MonsterEntityIds()
     {
-
         if (!this.Qvh)
         {
-
             this.Qvh = !0;
             this.Kvh = new Array;
             var s = this.FbDataInternal.monsterEntityIdsLength();

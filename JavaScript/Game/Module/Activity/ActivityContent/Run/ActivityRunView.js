@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRunView = void 0;
@@ -30,10 +29,8 @@ ActivityRunItem_1 = require("./ActivityRunItem");
 TIMERGAP = 1e3;
 class ActivityRunView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GOe = void 0;
         this.c3e = void 0;
@@ -43,23 +40,19 @@ class ActivityRunView extends UiTickViewBase_1.UiTickViewBase
         this.lqe = void 0;
         this.g3e = e =>
         {
-
             var i;
             e.has(this.m3e.Id) && (e = () =>
             {
-
                 this.CloseMe()
             }, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115)).FunctionMap.set(1, e), i.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
         };
         this.VOe = () =>
         {
-
             return new ActivityRunItem_1.ActivityRunItem
         };
         this.f3e = () => new ActivityRunCycleItem_1.ActivityRunCycleItem;
         this.p3e = () =>
         {
-
             this.v3e();
             this.M3e();
             this.E3e();
@@ -69,20 +62,16 @@ class ActivityRunView extends UiTickViewBase_1.UiTickViewBase
         };
         this.T3e = e =>
         {
-
             this.C3e.ScrollToGridIndex(e.GridIndex, !0)
         };
         this.r3e = e =>
         {
-
             this.C3e?.RefreshAllGridProxies()
         };
         this.L3e = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId).GetIsShow() && (e = {
-
                 MarkId: ConfigManager_1.ConfigManager.ActivityRunConfig.GetActivityRunMarkId(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId),
                 MarkType: 13,
                 OpenFogId: 0
@@ -90,18 +79,15 @@ class ActivityRunView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Awe = () =>
         {
-
             this.CloseMe()
         };
         this.D3e = () =>
         {
-
             this.OpenHelpView()
         };
         this.R3e = !1;
         this.kOe = () =>
         {
-
             this.y3e();
             var e;
             i = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId);
@@ -110,14 +96,12 @@ class ActivityRunView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIVerticalLayout], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIText], [16, UE.UIText], [17, UE.UIText]];
         this.BtnBindInfo = [[6;
 this.L3e]]
     }
     U3e()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.Awe);
         this.lqe.SetHelpCallBack(this.D3e);
@@ -125,7 +109,6 @@ this.L3e]]
     }
     OnStart()
     {
-
         this.m3e = this.OpenParam;
         this.c3e = this.m3e.GetChallengeDataArray();
         this.U3e();
@@ -139,99 +122,80 @@ this.L3e]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectActivityRunChallengeItem; this.p3e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnClickActivityRunChallenge; this.T3e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetRunActivityReward; this.r3e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose; this.g3e)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectActivityRunChallengeItem; this.p3e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickActivityRunChallenge; this.T3e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetRunActivityReward; this.r3e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose; this.g3e)
     }
     S3e()
     {
-
         var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId).GetIsShow();
         this.GetItem(3)?.SetUIActive(e);
         this.GetItem(9).SetUIActive(!e)
     }
     M3e()
     {
-
         var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId);
         e && this.GetButton(6).RootUIComp.SetUIActive(e.GetIsShow())
     }
     I3e()
     {
-
         this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.UiViewSequence.ReplaySequence("Switch") : this.UiViewSequence.PlaySequence("Switch")
     }
     OpenHelpView()
     {
-
         var e = this.m3e.GetHelpId();
         HelpController_1.HelpController.OpenHelpById(e)
     }
     OnBeforeShow()
     {
-
         ActivityRunController_1.ActivityRunController.SelectDefaultChallengeId(this.m3e);
         this.A3e();
         this.P3e()
     }
     P3e()
     {
-
         this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.kOe, TIMERGAP)
     }
     y3e()
     {
-
         var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId);
         e.GetIsShow() || (e = this.x3e(e.BeginOpenTime, "ActiveToOpenTime"); this.GetText(10).SetText(e))
     }
     x3e(e, i)
     {
-
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         let r = Number(e) - t;
         n = (r <= 10 && (r = 10), TimeUtil_1.TimeUtil.GetCountDownData(r));
         r >= TimeOfDayDefine_1.TOD_SECOND_PER_DAY && (n = TimeUtil_1.TimeUtil.GetCountDownData(r, 3, 2));
         e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(i);
         let o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e);
-        return o = o.replace("{
-
-            0
-        }
-        ",n.CountDownText)
+        return o = o.replace("{0}", n.CountDownText)
     }
     A3e()
     {
-
         var i = this.c3e.length;
         t = new Array;
         for (let e = 0; e < i; e++) t.push(this.c3e[e].Id);
         this.C3e.RefreshByDataAsync(t).then(() =>
         {
-
             this.C3e.SelectGridProxy(ModelManager_1.ModelManager.ActivityRunModel.GetStartViewSelectIndex(), !0)
         })
     }
     v3e()
     {
-
         var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId);
         e && (e = e.GetScoreArray(); this.d3e.RefreshByData(e))
     }
     E3e()
     {
-
         var e;
         i = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId);
         i && (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(15), "ActiveRunMaxPoint"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(16), "ActiveRunMinTime"); 0 === i.GetMiniTime() ? (e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActivityRunNoPoint"); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e); this.GetText(4)?.SetText(e); this.GetText(5)?.SetText(e)) : (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(15), "ActiveRunMaxPoint"); this.GetText(4)?.SetText(i.GetMaxScore().toString()); e = TimeUtil_1.TimeUtil.GetTimeString(i.GetMiniTime()); this.GetText(5)?.SetText(e.toString())); this.GetText(17).ShowTextNew("ReadyToFightText"))
     }
     OnBeforeDestroy()
     {
-
         void 0 !== this.GOe && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0), RedDotController_1.RedDotController.UnBindRedDot("ActivityRun")
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionQuestStepState = void 0;
@@ -11,55 +10,52 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionQuestStepState extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Check(e, r)
     {
-
         if (0 === e.LimitParams.size) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1;
-        var o = Number(e.LimitParams.get("任务Id"));
-        a = Number(e.LimitParams.get("步骤Id"));
+        var a = Number(e.LimitParams.get("任务Id"));
+        o = Number(e.LimitParams.get("步骤Id"));
         n = Number(e.LimitParams.get("状态"));
-        if (isNaN(o) || isNaN(n) || isNaN(a)) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不合法", ["inConditionInfo.Id", e.Id]), !1;
+        if (isNaN(a) || isNaN(n) || isNaN(o)) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, "配置错误！条件的参数不合法", ["inConditionInfo.Id", e.Id]), !1;
+        var t = ModelManager_1.ModelManager.RecallQuestModel.TryGetRecallQuestIdByQuestId(a);
         switch (n)
         {
-
             case 0:
-                var t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(o);
-                return 3 === t ? !1 : t <= 2 || ((t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o)) ? !(t = t.GetNode(a)) || t.Status < Protocol_1.Aki.Protocol.BNs._5n : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务步骤条件检测：找不到进行中的任务"), !1));
+                var s = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t);
+                return 3 === s ? !1 : s <= 2 || ((s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t)) ? !(s = s.GetNode(o)) || s.Status < Protocol_1.Aki.Protocol.BNs._5n : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务步骤条件检测：找不到进行中的任务"), !1));
             case 1:
                 return !1;
             case 2:
-                var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o);
-                return t?.IsProgressing ? !!(t = t.GetNode(a)) && t.IsProcessing : !1;
+                var s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t);
+                return s?.IsProgressing ? !!(s = s.GetNode(o)) && s.IsProcessing : !1;
             case 3:
                 return !1;
             case 4:
-                return ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(o);
+                return ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(t);
             default:
                 return !1
         }
     }
     CheckNew(e, r)
     {
-
-        var o = e;
-        if (!o) return !1;
-        let a = !1;
-        switch (ModelManager_1.ModelManager.QuestNewModel.GetQuestState(o.QuestId))
+        var a = e;
+        if (!a) return !1;
+        var o = ModelManager_1.ModelManager.RecallQuestModel.TryGetRecallQuestIdByQuestId(a.QuestId);
+        let n = !1;
+        switch (ModelManager_1.ModelManager.QuestNewModel.GetQuestState(o))
         {
-
             case 0:
             case 1:
-                a = !1;
+                n = !1;
                 break;
             case 3:
-                a = !0;
+                n = !0;
                 break;
             case 2:
-                var n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o.QuestId)?.GetNode(o.ChildQuestId);
-                a = n?.IsSuccess ?? !1
+                var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o)?.GetNode(a.ChildQuestId);
+                n = t?.IsSuccess ?? !1
         }
-        return "Eq" === (o.Compare ?? "Eq") ? a : !a
+        return "Eq" === (a.Compare ?? "Eq") ? n : !n
     }
 }
 exports.LevelConditionQuestStepState = LevelConditionQuestStepState;

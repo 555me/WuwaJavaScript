@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CollectBadgeSkillItem = void 0;
@@ -12,15 +11,12 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class CollectBadgeSkillItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText]]
     }
     Refresh(e, r, t)
     {
-
         var i = e.GroupId;
         e = e.SkillId;
         i = ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeCollectCountByGroupId(i);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionExploreState = exports.unionToUnionExploreState = exports.UnionExploreState = void 0;
@@ -10,10 +9,8 @@ var UnionExploreState;
 
 function unionToUnionExploreState(o, e)
 {
-
     switch (UnionExploreState[o])
     {
-
         case "NONE":
             return;
         case "TeleControlConfig":
@@ -25,10 +22,8 @@ function unionToUnionExploreState(o, e)
 
 function unionListToUnionExploreState(o, e, t)
 {
-
     switch (UnionExploreState[o])
     {
-
         case "NONE":
             return;
         case "TeleControlConfig":
@@ -38,7 +33,6 @@ function unionListToUnionExploreState(o, e, t)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.TeleControlConfig = 1] = "TeleControlConfig"
 }(UnionExploreState = exports.UnionExploreState || (exports.UnionExploreState = {}));

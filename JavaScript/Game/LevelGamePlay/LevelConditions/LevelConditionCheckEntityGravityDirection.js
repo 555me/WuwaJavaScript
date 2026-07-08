@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckEntityGravityDirection = void 0;
@@ -13,13 +12,10 @@ LevelGamePlayUtils_1 = require("../LevelGamePlayUtils");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.LevelConditionBase
 {
-
     Hj_(e)
     {
-
         switch (e)
         {
-
             case "PositiveX":
                 return Vector_1.Vector.Create(1, 0, 0);
             case "PositiveY":
@@ -37,31 +33,26 @@ class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.Level
     }
     $j_(e)
     {
-
         var t;
-        i = e.Entity.GetComponent(191);
-        return (i = i || e.Entity.GetComponent(252)) ? MathUtils_1.MathUtils.RoundVector(i.GravityDirect, LevelConditionCheckEntityGravityDirection.L$C) : (i = e.Entity.GetComponent(1)) ? (t = Vector_1.Vector.Create(0, 0, 0), i.ActorQuatProxy.RotateVector(LevelConditionCheckEntityGravityDirection.Wj_, t), MathUtils_1.MathUtils.RoundVector(t, LevelConditionCheckEntityGravityDirection.L$C)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", ["entityHandle", e]))
+        i = e.Entity.GetComponent(193);
+        return (i = i || e.Entity.GetComponent(254)) ? MathUtils_1.MathUtils.RoundVector(i.GravityDirect, LevelConditionCheckEntityGravityDirection.L$C) : (i = e.Entity.GetComponent(1)) ? (t = Vector_1.Vector.Create(0, 0, 0), i.ActorQuatProxy.RotateVector(LevelConditionCheckEntityGravityDirection.Wj_, t), MathUtils_1.MathUtils.RoundVector(t, LevelConditionCheckEntityGravityDirection.L$C)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", ["entityHandle", e]))
     }
     rLd(t, i, r)
     {
-
         var e = LevelGamePlayUtils_1.LevelGamePlayUtils.GetCheckTargetConditionEntityHandles(t.Target, i, r);
         if (0 === e.length) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 72, "[CheckEntityGravityDirection] 没有符合条件的联机判断的玩家或者指定的实体", ["config", t], ["inTrigger", i], ["context", r]), !1;
         for (const a of e)
         {
-
             if (!a?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 联机条件判断的玩家或者指定的实体无效", ["entityHandle", a]), !1;
             var o = this.$j_(a);
             if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 联机条件判断的玩家或者指定的实体重力无效", ["entityHandle", a]), !1;
             let e = void 0;
             switch (t.GravityDirection.Type)
             {
-
                 case "SelfRotation":
                     var n = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(i, r);
                     if (n?.Valid)
                     {
-
                         if (e = this.$j_(n)) break;
                         Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 使用实体朝向计算，重力方向计算错误", ["selfHandle", n])
                     }
@@ -87,7 +78,6 @@ class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.Level
     }
     CheckNew(e, t, i)
     {
-
         t = this.rLd(e, t, i);
         return e.IsNotInTargetDirection ? !t : t
     }

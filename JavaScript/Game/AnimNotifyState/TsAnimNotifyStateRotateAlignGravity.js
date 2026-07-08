@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -14,10 +13,8 @@ GlobalData_1 = require("../GlobalData");
 ColorUtils_1 = require("../Utils/ColorUtils");
 class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TurnSpeed = 360;
         this.ModelBufferTime = 200;
@@ -32,7 +29,6 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
         this.TempVector = Vector_1.Vector.Create();
         this.TempVector2 = Vector_1.Vector.Create();
         this.TempVector3 = Vector_1.Vector.Create();
@@ -43,13 +39,11 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
     }
     K2_NotifyBegin(t, i, s)
     {
-
         t = t?.GetOwner();
         return !!(t && t instanceof TsBaseCharacter_1.default) && !!t.CharacterActorComponent
     }
     K2_NotifyTick(i, t, s)
     {
-
         if (s < MathUtils_1.MathUtils.KindaSmallNumber) return !1;
         i = i.GetOwner();
         if (!(i instanceof TsBaseCharacter_1.default)) return !1;
@@ -57,15 +51,13 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
         if (!i) return !1;
         var r = i.MoveComp;
         if (!r) return !1;
-        var h = i.Entity.GetComponent(245);
+        var h = i.Entity.GetComponent(247);
         if (!h?.IsOnVehicle)
         {
-
             h = r.GravityUp;
             r = MathUtils_1.MathUtils.GetAngleByVectorDot(h, i.ActorUpProxy);
             if (!(Math.abs(r) < 1))
             {
-
                 this.DrawAllow(i.ActorLocationProxy, h, ColorUtils_1.ColorUtils.LinearBlue);
                 this.TempVector.DeepCopy(i.ActorForwardProxy);
                 this.DrawAllow(i.ActorLocationProxy, i.ActorForwardProxy, ColorUtils_1.ColorUtils.LinearWhite);
@@ -82,19 +74,16 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, i)
     {
-
         var s, r;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent) && !!(r = t.MoveComp) && (t.Entity.GetComponent(245)?.IsOnVehicle || (r = r.GravityUp; s = MathUtils_1.MathUtils.GetAngleByVectorDot(r, t.ActorUpProxy), Math.abs(s) < 1) || (this.TempVector.DeepCopy(t.ActorForwardProxy); s = t.ActorRightProxy, Vector_1.Vector.VectorPlaneProject(this.TempVector, r; this.TempVector2); this.TempVector2.IsNearlyZero() && s.CrossProduct(r; this.TempVector2), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector2, r; this.TempRotator); r = (s = t.Entity.GetComponent(190))?.GetMeshTransform(); t.SetActorRotation(this.TempRotator.ToUeRotator(), "TsAnimNotifyStateRotateAlignGravity.End", !1), s && r && s?.SetModelBuffer(r; this.ModelBufferTime)), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent) && !!(r = t.MoveComp) && (t.Entity.GetComponent(247)?.IsOnVehicle || (r = r.GravityUp; s = MathUtils_1.MathUtils.GetAngleByVectorDot(r, t.ActorUpProxy), Math.abs(s) < 1) || (this.TempVector.DeepCopy(t.ActorForwardProxy); s = t.ActorRightProxy, Vector_1.Vector.VectorPlaneProject(this.TempVector, r; this.TempVector2); this.TempVector2.IsNearlyZero() && s.CrossProduct(r; this.TempVector2), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector2, r; this.TempRotator); r = (s = t.Entity.GetComponent(192))?.GetMeshTransform(); t.SetActorRotation(this.TempRotator.ToUeRotator(), "TsAnimNotifyStateRotateAlignGravity.End", !1), s && r && s?.SetModelBuffer(r; this.ModelBufferTime)), !0)
     }
     GetNotifyName()
     {
-
         return "旋转对齐Up到重力反方向"
     }
     DrawAllow(t, i, s)
     {
-
         this.DebugDraw && (this.TempVector3.DeepCopy(i); this.TempVector3.MultiplyEqual(100); this.TempVector3.AdditionEqual(t), UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World, t.ToUeVector(); this.TempVector3.ToUeVector(), 30, s))
     }
 }

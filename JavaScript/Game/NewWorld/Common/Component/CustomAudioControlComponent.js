@@ -2,7 +2,6 @@
 var CustomAudioControlComponent_1;
 __decorate = this && this.__decorate || function (t, e, o, n)
 {
-
     var i;
     s = arguments.length;
     r = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, o) : n;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CustomAudioControlComponent = void 0;
@@ -26,10 +24,8 @@ EventSystem_1 = require("../../../Common/Event/EventSystem");
 PhonographController_1 = require("../../../Module/Phonograph/PhonographController");
 let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAudioControlComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ji_ = void 0;
         this.G1n = IComponent_1.EAudioRangeType.AOI;
@@ -38,13 +34,11 @@ let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAu
         this.Wi_ = !1;
         this.Q1n = t =>
         {
-
             t !== this.Wi_ && (this.Wi_ = t, "Gramophone" === this.ji_?.Type) && this.Qi_(t)
         }
     }
     OnInitData(t)
     {
-
         t = t.GetParam(CustomAudioControlComponent_1)[0];
         return this.G1n = t.AudioRangeType;
         this.ji_ = t.AudioControlType;
@@ -52,12 +46,10 @@ let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAu
     }
     OnStart()
     {
-
         switch (this.G1n)
         {
-
             case IComponent_1.EAudioRangeType.RangeComp:
-                if (!this.Entity.GetComponent(93)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "RangeComponent不存在", ["ConfigId";
+                if (!this.Entity.GetComponent(94)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "RangeComponent不存在", ["ConfigId";
 this.EIe?.GetPbDataId()]), !1;
                 EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n);
                 break;
@@ -65,7 +57,7 @@ this.EIe?.GetPbDataId()]), !1;
                 this.Q1n(!0);
                 break;
             case IComponent_1.EAudioRangeType.SceneActorRefComp:
-                if (this.Hi_ = this.Entity.GetComponent(176), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["ConfigId";
+                if (this.Hi_ = this.Entity.GetComponent(178), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["ConfigId";
 this.EIe?.GetPbDataId()]), !1;
                 this.Hi_.AddOnPlayerOverlapCallback(this.Q1n)
         }
@@ -73,10 +65,8 @@ this.EIe?.GetPbDataId()]), !1;
     }
     OnEnd()
     {
-
         switch (this.G1n)
         {
-
             case IComponent_1.EAudioRangeType.RangeComp:
                 EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this; this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n);
                 break;
@@ -91,35 +81,29 @@ this.EIe?.GetPbDataId()]), !1;
     }
     OnDisable(t)
     {
-
         "Gramophone" === this.ji_?.Type && this.Ki_(t)
     }
     OnEnable()
     {
-
         "Gramophone" === this.ji_?.Type && this.$i_()
     }
     GetAudioControlConfig()
     {
-
         return this.ji_
     }
     Qi_(t)
     {
-
         t ? PhonographController_1.PhonographController.PlayMusicByEntityId(this.Entity.Id) : PhonographController_1.PhonographController.StopMusicByEntityId(this.Entity.Id)
     }
     Ki_(t)
     {
-
         this.Wi_ && this.Qi_(!1)
     }
     $i_()
     {
-
         this.Wi_ && this.Qi_(!0)
     }
 };
-CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], CustomAudioControlComponent);
+CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(147)], CustomAudioControlComponent);
 exports.CustomAudioControlComponent = CustomAudioControlComponent;
 //# sourceMappingURL=CustomAudioControlComponent.js.map

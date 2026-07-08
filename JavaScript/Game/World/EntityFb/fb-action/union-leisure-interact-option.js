@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionLeisureInteractOption = exports.unionToUnionLeisureInteractOption = exports.UnionLeisureInteractOption = void 0;
@@ -26,10 +25,8 @@ var UnionLeisureInteractOption;
 
 function unionToUnionLeisureInteractOption(e, t)
 {
-
     switch (UnionLeisureInteractOption[e])
     {
-
         case "NONE":
             return;
         case "Bounce":
@@ -73,10 +70,8 @@ function unionToUnionLeisureInteractOption(e, t)
 
 function unionListToUnionLeisureInteractOption(e, t, n)
 {
-
     switch (UnionLeisureInteractOption[e])
     {
-
         case "NONE":
             return;
         case "Bounce":
@@ -118,7 +113,6 @@ function unionListToUnionLeisureInteractOption(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.Bounce = 1] = "Bounce";
     e[e.Catapult = 2] = "Catapult";

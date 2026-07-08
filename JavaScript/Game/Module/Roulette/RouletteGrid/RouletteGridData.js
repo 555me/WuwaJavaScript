@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.rouletteGridGenerator = exports.RouletteData = void 0;
@@ -10,10 +9,8 @@ RouletteGridExplore_1 = require("./RouletteGridExplore");
 RouletteGridFunction_1 = require("./RouletteGridFunction");
 class RouletteData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.ShowIndex = !1;
         this.GridIndex = 0;
@@ -28,7 +25,6 @@ class RouletteData
     }
     DeepCopy()
     {
-
         var t = new RouletteData;
         return t.DataIndex = this.DataIndex;
         t.GridIndex = this.GridIndex;
@@ -43,8 +39,7 @@ class RouletteData
 }
 exports.RouletteData = RouletteData;
 exports.rouletteGridGenerator = {
-
-[0]: RouletteGridExplore_1.RouletteGridExplore,
+    [0]: RouletteGridExplore_1.RouletteGridExplore,
     1: RouletteGridFunction_1.RouletteGridFunction,
     2: RouletteGridEquipItem_1.RouletteGridEquipItem
 };

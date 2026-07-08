@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ConfirmBoxView = void 0;
@@ -19,10 +18,8 @@ GenericScrollView_1 = require("../../Util/ScrollView/GenericScrollView");
 ConfirmBoxButton_1 = require("./ConfirmBoxButton");
 class ConfirmBoxView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ButtonList = [];
         this.PropScrollView = void 0;
@@ -34,17 +31,14 @@ class ConfirmBoxView extends UiViewBase_1.UiViewBase
         this.fea = void 0;
         this.OnClose = () =>
         {
-
             this.SelectedIndex = -1;
             this.ConfirmBoxButtonClick()
         };
         this.JGe = (t, i, e) =>
         {
-
             var s = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return s.Initialize(i.GetOwner()), s.RefreshByConfigId(t[0], t[1]),
             {
-
                 Key: e,
                 Value: s
             }
@@ -52,47 +46,39 @@ class ConfirmBoxView extends UiViewBase_1.UiViewBase
         this.ToggleFunction = void 0;
         this.Bke = t =>
         {
-
             this.ToggleFunction && this.ToggleFunction(t)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIExtendToggle], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIText], [10, UE.UISprite]];
         this.BtnBindInfo = [[6;
 this.Bke]]
     }
     GetExtraPopFrameType(t)
     {
-
         if (t) return t.CustomPopType
     }
     GetExtraResourceId(t)
     {
-
         return t?.CustomResourceId ?? ""
     }
     ConfirmBoxButtonClick()
     {
-
         var t = this.ConfirmBoxData?.CanExecuteCloseFunc;
         t && !t(this.SelectedIndex) ? (t = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex)) && t() : this.CloseMe(this.ConfirmBoxData.GetCloseFunction())
     }
     vqt()
     {
-
         -1 === this.SelectedIndex && (1 === this.Config.ButtonText.length || this.ConfirmBoxData.IsEscViewTriggerCallBack ? this.SelectedIndex = 1 : this.SelectedIndex = 0)
     }
     OnGetTimeDilation()
     {
-
         var t = this.OpenParam;
         return ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(t.ConfigId).TimeDilation
     }
     async OnBeforeStartAsync()
     {
-
         this.ButtonComponentList.push(this.GetButton(4));
         this.ButtonComponentList.push(this.GetButton(5));
         this.PropScrollView = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(3); this.JGe);
@@ -108,49 +94,40 @@ this.Bke]]
     }
     OnStart()
     {
-
         var t = this.OpenParam.AttachView?.GetRootItem();
         t && this.ChildPopView.GetPopViewOriginalActor().GetComponentByClass(UE.UIItem.StaticClass()).SetUIParent(t)
     }
     OnBeforeShow()
     {
-
         this.ChildPopView?.SetBackBtnShowState(this.Config.NeedClose);
         this.ChildPopView?.PopItem.SetMaskResponsibleState(this.Config.NeedMaskClose);
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.OnClose);
         this.ConfirmBoxData.ShowPowerItem && (this.fea?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()); this.NXs?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()); this.NXs.ShowWithoutText(ItemDefines_1.EItemId.Power); this.NXs?.SetButtonFunction(() =>
         {
-
             PowerController_1.PowerController.OpenPowerView()
         }))
     }
     OnAfterShow()
     {
-
         this.ConfirmBoxData.GetAfterShowFunction()?.()
     }
     OnBeforeHide()
     {
-
         this.LastHide && this.ConfirmBoxData?.BeforePlayCloseFunction?.()
     }
     async InitButton()
     {
-
         var t = this.GetItem(2);
         i = this.Config.ButtonText.length;
         if (t.SetUIActive(0 < i), 0 !== i)
         {
-
             var e = [];
             for (let t = 0; i = this.ButtonComponentList.length; t < i;
                 ++t)
             {
-
                 var s = this.ButtonComponentList[t];
                 e.push(this.i3e(s.RootUIComp, t, () =>
                 {
-
                     this.SelectedIndex = t + 1;
                     this.ConfirmBoxButtonClick()
                 }))
@@ -160,7 +137,6 @@ this.Bke]]
     }
     async i3e(t, i, e)
     {
-
         var s = new ConfirmBoxButton_1.ConfirmBoxButton;
         return await s.CreateByActorAsync(t.GetOwner());
         this.Config.ButtonText.length > i && (s.SetClickFunction(e), i + 1 === this.Config.DelayButtonIndex && 0 < this.Config.DelayTime ? s.SetTimer(this.Config.ButtonText[i]; this.Config.DelayTime; this.ConfirmBoxData.CanClickDuringTimer) : (t = this.ConfirmBoxData.GetBtnText(i), StringUtils_1.StringUtils.IsBlank(t) ? s.SetTextById(this.Config.ButtonText[i]) : s.SetText(t)));
@@ -169,23 +145,19 @@ this.Bke]]
     }
     dbt()
     {
-
         for (let t = 0; i = this.ButtonList.length; t < i;
             ++t) this.ButtonList[t].Destroy();
         this.ButtonList = []
     }
     InitPropItem()
     {
-
         var t = this.GetScrollViewWithScrollbar(3);
         i = this.ConfirmBoxData.ItemIdMap.size;
         if (t.RootUIComp.SetUIActive(0 < i), 0 !== i)
         {
-
             const e = [];
             this.ConfirmBoxData.ItemIdMap.forEach((t, i) =>
             {
-
                 e.push([i, t])
             });
             this.PropScrollView.RefreshByData(e)
@@ -193,7 +165,6 @@ this.Bke]]
     }
     Mqt()
     {
-
         var t = this.OpenParam;
         i = this.GetExtendToggle(6);
         e = this.GetText(7);
@@ -202,7 +173,6 @@ this.Bke]]
     }
     OnBeforeDestroy()
     {
-
         this.dbt();
         this.PropScrollView?.ClearChildren();
         this.vqt();

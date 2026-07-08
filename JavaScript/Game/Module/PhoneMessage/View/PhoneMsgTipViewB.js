@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhoneMsgTipViewB = void 0;
@@ -15,10 +14,8 @@ PhoneSystemDefine_1 = require("../PhoneSystemDefine");
 CLOSE_TIME = 4e3;
 class PhoneMsgTipViewB extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wlf = void 0;
         this.Ybe = CLOSE_TIME;
@@ -30,7 +27,6 @@ class PhoneMsgTipViewB extends UiTickViewBase_1.UiTickViewBase
         this.PBf = void 0;
         this.Wpu = (i, e) =>
         {
-
             var t;
             "Close_UI" === e && this.CloseMe(), "Particle_In" === e && (e = void 0; t = UiManager_1.UiManager.GetViewByName("BattleView").OpenParam) && (e = t.GetTopPanelPhoneMsgButtonItem()) && this.ABf(e)
         };
@@ -38,38 +34,32 @@ class PhoneMsgTipViewB extends UiTickViewBase_1.UiTickViewBase
         this.VOf = !1;
         this.$lf = () =>
         {
-
             this.VOf = !0;
             this.CloseMe()
         };
         this.OnAfterDestroyImplement = () =>
         {
-
             this.VOf && UiManager_1.UiManager.OpenView("PhoneMsgPanelViewBig"; this.wlf)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.$lf]]
     }
     OnStart()
     {
-
         this.wlf = this.OpenParam;
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), void 0 === this.wlf && this.CloseMe();
         this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)
     }
     OnTick(i)
     {
-
         this.vNi || (this.Ybe -= i; i = this.Ybe / CLOSE_TIME; this.GetSprite(1).SetFillAmount(i); this.Ybe <= 0 && (this.vNi = !0; this.Hea?.StopSequenceByKey("Out"); this.Hea?.PlayLevelSequenceByName("Out")))
     }
     OnBeforeDestroy()
     {
-
         this.Hea?.Clear();
         this.Hea = void 0;
         this.RBf?.Destroy();
@@ -77,23 +67,19 @@ this.$lf]]
     }
     GetMessageDataId()
     {
-
         return this.wlf?.Id
     }
     ABf(i)
     {
-
         this.RBf = new LguiFloatTween_1.LguiFloatTween;
         this.RBf.BindUpdateTween(i =>
         {
-
             this.TipsWorldPos.X = i;
             this.RootItem.SetUIWorldLocation(this.TipsWorldPos.ToUeVectorOld())
         });
         this.LBf = new LguiFloatTween_1.LguiFloatTween;
         this.LBf.BindUpdateTween(i =>
         {
-
             this.TipsWorldPos.Z = i;
             this.RootItem.SetUIWorldLocation(this.TipsWorldPos.ToUeVectorOld())
         });

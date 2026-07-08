@@ -1,25 +1,20 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballItemWeaponGridView = void 0;
 const PinballItemGridView_1 = require("./PinballItemGridView");
 class PinballItemWeaponGridView extends PinballItemGridView_1.PinballItemGridView
 {
-
     OnStart()
     {
-
         super.OnStart();
         this.GetItemToggle().bLockStateOnSelect = !0
     }
     async RefreshAsync(e, i, s)
     {
-
         var t = {
-
             Type: 0,
             Id: (this.Data = e).Id,
             IncId: e.IncId,
@@ -33,7 +28,6 @@ class PinballItemWeaponGridView extends PinballItemGridView_1.PinballItemGridVie
     }
     Refresh(e, i, s)
     {
-
         this.RefreshAsync(e, i, s)
     }
 }

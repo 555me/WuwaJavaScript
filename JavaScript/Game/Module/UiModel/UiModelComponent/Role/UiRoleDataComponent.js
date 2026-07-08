@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, o)
 {
-
     var i;
     r = arguments.length;
     s = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiRoleDataComponent = void 0;
@@ -24,10 +22,8 @@ UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiRoleDataComponent = class UiRoleDataComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ywr = void 0;
         this._Br = 0;
@@ -36,27 +32,22 @@ let UiRoleDataComponent = class UiRoleDataComponent extends UiModelComponentBase
     }
     get RoleDataId()
     {
-
         return this._Br
     }
     get RoleConfigId()
     {
-
         return this.uBr
     }
     get RoleSkinId()
     {
-
         return this.aTl
     }
     OnInit()
     {
-
         this.ywr = this.Owner.CheckGetComponent(0)
     }
     SetRoleConfigId(e; t = -1)
     {
-
         this.uBr = e;
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         this.aTl = -1 === t ? e.SkinId : t;
@@ -64,7 +55,6 @@ let UiRoleDataComponent = class UiRoleDataComponent extends UiModelComponentBase
     }
     SetRoleDataId(e; t = -1)
     {
-
         this._Br = e;
         e = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e);
         e && (this.SetRoleConfigId(e.GetRoleId(), t), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleDataIdChange))

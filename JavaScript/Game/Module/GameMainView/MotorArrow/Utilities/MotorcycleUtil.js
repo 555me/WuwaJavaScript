@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleUtil = void 0;
@@ -12,15 +11,12 @@ SECOND_PER_MINUTE = 60;
 SECOND_PER_HOUR = 3600;
 class MotorcycleUtil
 {
-
     static CompactNumberFormat(t)
     {
-
         return (t = Math.floor(t)) >= HP_LEVEL2 ? Math.floor(t / 1e6) + "M" : t >= HP_LEVEL1 ? Math.floor(t / 1e3) + "K" : t.toString()
     }
     static TimeFormat(t)
     {
-
         var t = t * MathUtils_1.MathUtils.MillisecondToSecond;
         E = Math.floor(t / SECOND_PER_HOUR);
         e = Math.floor(t % SECOND_PER_HOUR / SECOND_PER_MINUTE);

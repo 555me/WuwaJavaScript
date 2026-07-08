@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssAttributeParentItem = void 0;
@@ -10,10 +9,8 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 DangoAbyssAttributeItems_1 = require("./DangoAbyssAttributeItems");
 class DangoAbyssAttributeParentItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.ItemTitle = void 0;
@@ -22,26 +19,21 @@ class DangoAbyssAttributeParentItem extends UiPanelBase_1.UiPanelBase
     }
     async Init(t)
     {
-
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     GetUsingItem(t)
     {
-
         if (t.Attribute)
         {
-
             const s = this.GetItem(1);
             return s.GetOwner()
         }
         if (t.Tag)
         {
-
             const s = this.GetItem(2);
             return s.GetOwner()
         }
@@ -50,7 +42,6 @@ class DangoAbyssAttributeParentItem extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-
         this.ItemTitle = new DangoAbyssAttributeItems_1.DangoAbyssAttributeTitleItem;
         this.ItemTitle.Initialize(this.GetItem(0));
         this.ItemAttribute = new DangoAbyssAttributeItems_1.DangoAbyssAttributeItem;
@@ -60,7 +51,6 @@ class DangoAbyssAttributeParentItem extends UiPanelBase_1.UiPanelBase
     }
     Update(t, s)
     {
-
         this.Data = t;
         this.ItemAttribute.SetUiActive(!1);
         this.ItemTag.SetUiActive(!1);
@@ -68,7 +58,6 @@ class DangoAbyssAttributeParentItem extends UiPanelBase_1.UiPanelBase
     }
     ClearItem()
     {
-
         this.Data = void 0;
         this.ItemTitle?.Destroy();
         this.ItemTitle = void 0;

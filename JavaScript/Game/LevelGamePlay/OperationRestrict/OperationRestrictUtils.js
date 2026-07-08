@@ -181,7 +181,7 @@ class OperationRestrictUtils
         }
         else
         {
-            (t.ShowRoleFormation ? (e.add(7), e) : (i.add(7), i)).add(8), (t.ShowRoleStatus ? e : i).add(11), (t.ShowBossStatus ? e : i).add(13), (t.ShowMonsterHpBar ? e : i).add(14), (t.ShowDamageText ? e : i).add(16), (t.ShowGuideLayer ? e : i).add(27);
+            (t.ShowRoleFormation ? (e.add(7), e) : (i.add(7), i)).add(8), (t.ShowRoleStatus ? e : i).add(11), (t.ShowBossStatus ? e : i).add(13), (t.ShowMonsterHpBar ? (e.add(14), e) : (i.add(14), i)).add(15), (t.ShowDamageText ? e : i).add(16), (t.ShowGuideLayer ? e : i).add(27);
             for (const s of this.sYc) i.has(s) || e.has(s) || i.add(s)
         }
         if (t.AlwaysShowUiSections)
@@ -197,7 +197,7 @@ class OperationRestrictUtils
         if (!this.aYc)
         {
             this.aYc = [];
-            for (let t = 0; t < 45; t++) 12 !== t && 18 !== t && 19 !== t && 9 !== t && 10 !== t && 39 !== t && 40 !== t && 20 !== t && 21 !== t && this.aYc.push(t)
+            for (let t = 0; t < 46; t++) 12 !== t && 18 !== t && 19 !== t && 9 !== t && 10 !== t && 39 !== t && 40 !== t && 20 !== t && 21 !== t && this.aYc.push(t)
         }
         return this.aYc
     }

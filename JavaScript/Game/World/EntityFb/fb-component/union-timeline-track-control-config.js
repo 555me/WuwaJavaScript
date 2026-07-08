@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTimelineTrackControlConfig = exports.unionToUnionTimelineTrackControlConfig = exports.UnionTimelineTrackControlConfig = void 0;
@@ -11,10 +10,8 @@ var UnionTimelineTrackControlConfig;
 
 function unionToUnionTimelineTrackControlConfig(n, o)
 {
-
     switch (UnionTimelineTrackControlConfig[n])
     {
-
         case "NONE":
             return;
         case "EntityTrackControl":
@@ -28,10 +25,8 @@ function unionToUnionTimelineTrackControlConfig(n, o)
 
 function unionListToUnionTimelineTrackControlConfig(n, o, e)
 {
-
     switch (UnionTimelineTrackControlConfig[n])
     {
-
         case "NONE":
             return;
         case "EntityTrackControl":
@@ -43,7 +38,6 @@ function unionListToUnionTimelineTrackControlConfig(n, o, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.EntityTrackControl = 1] = "EntityTrackControl";
     n[n.SequenceTrackControl = 2] = "SequenceTrackControl"

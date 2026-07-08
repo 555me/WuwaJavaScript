@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiViewStackContainer = void 0;
@@ -22,10 +21,8 @@ UiModel_1 = require("../UiModel");
 UiViewContainer_1 = require("./UiViewContainer");
 class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
 {
-
     constructor(e)
     {
-
         super();
         this.v9 = void 0;
         this.Ncr = new Map;
@@ -39,25 +36,21 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
     }
     get Rjt()
     {
-
         return this.pjt
     }
     Ujt()
     {
-
         this.pjt = !0;
         this.QRl = new CustomPromise_1.CustomPromise
     }
     Jft(e = !0)
     {
-
         this.pjt = !1;
         this.QRl?.SetResult(void 0);
         this.QRl = void 0, e && this.Vcr()
     }
     Hcr(e)
     {
-
         this.v9.Push(e);
         var i = e.Info.Name;
         let t = this.Ncr.get(i);
@@ -65,7 +58,6 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
     }
     jcr()
     {
-
         var e, i;
         t = this.v9.Pop();
         if (void 0 !== t) return e = t.Info.Name, (i = this.Ncr.get(e)) && (i.delete(t), i.size <= 0) && this.Ncr.delete(e), t;
@@ -73,7 +65,6 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
     }
     Mcr(e)
     {
-
         var i = e.Info.Name;
         t = this.Ncr.get(i);
         t = (t && (t.delete(e), t.size <= 0) && this.Ncr.delete(i); this.v9.Delete(e));
@@ -81,14 +72,11 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
     }
     async Vcr()
     {
-
         if (this.Ocr.length)
         {
-
             var e = this.Ocr.shift();
             switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[ProcessViewPending]执行已缓存的界面操作", ["界面", e.View.Info.Name], ["操作类型", e.PendingType]), e.PendingType)
             {
-
                 case 0:
                     await this.OpenViewAfterPreOpenedAsync(e.View);
                     break;
@@ -106,22 +94,22 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
                     await this.ResetToViewAsync(e.View);
                     break;
                 case 6:
-                    await this.CloseAndOpenNewAsync(e.View, e.NextView)
+                    await this.CloseAndOpenNewAsync(e.View, e.NextView);
+                    break;
+                case 7:
+                    await this.HideViewByPlot()
             }
             e.ExecutePromise?.SetResult(!0)
         }
     }
     async OpenViewAsync(e)
     {
-
         if (this.Rjt || !this.rWg(e)) this.Wcr(e, 1);
         else
         {
-
             var i = this.v9.Peek();
             if (e.IsQueueView)
             {
-
                 if (i?.IsQueueView) return this.Kcr(e), void this.Vcr();
                 if (UiModel_1.UiModel.InNormalQueue) return this.Kcr(e), void this.Vcr()
             }
@@ -134,20 +122,16 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
     }
     async PreOpenViewAsync(e)
     {
-
         await e.CreateAsync() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "[PreOpenViewAsync] CreateAsync failed", ["ViewName", e.Info.Name]), e.WaitToDestroy && e.Destroy()
     }
     async OpenViewAfterPreOpenedAsync(e)
     {
-
         if (this.Rjt || !this.rWg(e)) this.Wcr(e, 0);
         else
         {
-
             var i = this.v9.Peek();
             if (e.IsQueueView)
             {
-
                 if (i?.IsQueueView) return void this.Kcr(e);
                 if (UiModel_1.UiModel.InNormalQueue) return void this.Kcr(e)
             }
@@ -160,7 +144,6 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
     }
     async Qcr(e, i)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "OpenViewImplement 界面打开开始", ["ViewName", e.Info?.Name], ["path", e.Info.UiPath]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, e.Info.Name; e.GetViewId());
         var t = i?.Info.ScenePath;
         t = (t && e.Info.ScenePath === t && (e.SkipLoadScene = !0; e.SceneLoaded = !0; i.SkipReleaseScene = !0), e.WillLoadScene());
@@ -170,18 +153,15 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     async CloseViewAsync(i)
     {
-
         if (this.Rjt) this.Wcr(i, 2);
         else if (UiModel_1.UiModel.InNormalQueue)
         {
-
             this.Ujt();
             const i = this.v9.Peek();
             this.jcr();
             let e = this.v9.Peek();
             if (0 < this.Fcr.size)
             {
-
                 var t = this.kcr.GetHeadNode().Next;
                 if (e = t.Element; this.Hcr(e); this.$cr(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, e.Info.Name; e.GetViewId()), !await e.CreateAsync()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 10, "[CloseViewAsync] CreateAsync failed", ["ViewName", e.Info.Name]), void this.Jft();
                 await e.StartAsync()
@@ -194,14 +174,11 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     async CloseAndOpenNewAsync(e, i)
     {
-
         if (this.Rjt || !this.rWg(i)) this.Wcr(e, 6, i);
         else
         {
-
             if (this.Ujt(); e === this.v9.Peek())
             {
-
                 this.jcr();
                 this.Hcr(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseAndOpenNewAsync 入栈", ["ViewName", i.Info.Name]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, i.Info.Name; i.GetViewId());
                 var t = e?.Info.ScenePath;
@@ -215,30 +192,25 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     async ResetToViewAsync(e)
     {
-
         if (this.Rjt) await this.Wcr(e, 4)?.ExecutePromise?.Promise;
         else
         {
-
             var i = new Array;
             for (const a of this.Ocr) UiModel_1.UiModel.ResetToViewWhiteSet.has(a.View.Info.Name) || 5 === a.PendingType ? i.push(a) : (1 === a.PendingType && a.View.Destroy(); 6 === a.PendingType && a.NextView.Destroy());
             if (this.Ocr = i, UiModel_1.UiModel.InNormalQueue) this.Wcr(e, 4);
             else if (!this.v9.Empty)
             {
-
                 this.Ujt();
                 this.tza = new CustomPromise_1.CustomPromise;
                 var t = e.Info.Name;
                 const s = this.v9.Peek();
                 if (s.Info.Name !== t)
                 {
-
                     this.jcr();
                     let e = void 0;
                     for (var o = new Stack_1.Stack; 0 < this.v9.Size && t !== (e = this.v9.Peek()).Info.Name;) UiModel_1.UiModel.ResetToViewWhiteSet.has(e.Info.Name) ? (o.Push(e); this.jcr()) : (this.jcr(), await this.gpi(e, void 0));
                     for (; 0 < o.Size;)
                     {
-
                         const s = o.Pop();
                         this.Hcr(s)
                     }(e = this.v9.Peek()).Info.Name === UiModel_1.UiModel.MainViewName && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ResetModuleByResetToBattleView), await this.gpi(s, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "重置回到界面成功", ["ViewName", e.Info.Name]);
@@ -246,7 +218,6 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
                 }
                 else
                 {
-
                     e = this.v9.Peek();
                     e.Info.Name === UiModel_1.UiModel.MainViewName && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ResetModuleByResetToBattleView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ResetModuleAfterResetToBattleView)), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "重置回到界面成功", ["ViewName", e.Info.Name])
                 }
@@ -258,12 +229,10 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     async gpi(i, e; t = !1)
     {
-
         var o = this.Fcr.get(i);
         o = (o && this.$cr(o); this.Ocr.findIndex(e => e.View === i && 1 === e.PendingType));
         if (0 <= o && this.Ocr.splice(o, 1), void 0 !== e)
         {
-
             o = e?.Info.ScenePath;
             o && i.Info.ScenePath === o && (i.SkipReleaseScene = !0; e.SkipLoadScene = !0);
             const s = ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(i.Info.Name);
@@ -272,33 +241,27 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
             _ = s.CloseBlackScreen && !StringUtils_1.StringUtils.IsBlank(s.CloseBlackScreen.ShowAnimName);
             const h = async () =>
             {
-
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面Destroy", ["ViewName", i.Info?.Name]), await i.DestroyAsync()
             };
             w = async () =>
             {
-
                 i.IsShowOrShowing && (i.LastHide = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面Hide", ["ViewName", i.Info?.Name]), await i.HideAsync())
             };
             var o = async () =>
             {
-
                 await w(), await h()
             };
             a = async () =>
             {
-
                 e.IsShowOrShowing || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 下个界面Show", ["NextViewName", e.Info?.Name]), await e.ShowAsync())
             };
             r || n || _ ? (await Promise.all([(async () =>
             {
-
                 _ ? await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(s.CloseBlackScreen.ShowAnimName, i.Info.Name) : n ? await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", i.Info.Name) : r && await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", e.Info.Name)
             })(), o()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######黑屏+销毁", ["ViewName", i.Info.Name]), t ? (this.wDc(i, void 0); this.LDc(e, !1)) : this.wDc(i, void 0), e && (e.ShowPromise = new CustomPromise_1.CustomPromise, r && (e.LoadScenePromise = new CustomPromise_1.CustomPromise; e.SkipRemoveBlackScreen = !0), a(), await e?.LoadScenePromise?.Promise; e.SkipRemoveBlackScreen = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######加载场景", ["ViewName", i.Info.Name]), _ ? BlackScreenController_1.BlackScreenController.RemoveBlackScreen(s.CloseBlackScreen.HideAnimName, i.Info.Name) : n ? BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", i.Info.Name) : r && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######黑屏移除", ["ViewName", i.Info.Name]), await e.ShowPromise?.Promise; e.ShowPromise = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiCore", 16, "#######界面显示", ["ViewName", e?.Info.Name])) : (t ? (this.wDc(i, e?.Info); this.LDc(e)) : this.wDc(i, e?.Info), await Promise.all([o(), a()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面关闭完成", ["ViewName", i.Info?.Name], ["path", i.Info.UiPath], ["NextViewName", e.Info?.Name])
         }
         else
         {
-
             t = this.v9.Size <= 0;
             this.wDc(i, void 0, t), i.IsShowOrShowing && (i.LastHide = !0, await i.HideAsync(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面Hide", ["ViewName", i.Info?.Name]), await i.DestroyAsync(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面Destroy", ["ViewName", i.Info?.Name]), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseViewImplement 界面关闭完成", ["ViewName", i.Info?.Name], ["path", i.Info.UiPath])
         }
@@ -306,10 +269,8 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     async CloseHistoryRingViewAsync(e)
     {
-
         if (this.Ycr(e))
         {
-
             var i = new Array;
             let e = 0;
             var t = [];
@@ -320,27 +281,22 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     LDc(e; i = !0)
     {
-
         this.ExecuteInterfaceMethod(e, "PushCameraHandle", e.Info.Name; e.GetViewId(), i) || UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(e.Info.Name; e.GetViewId(), i)
     }
     wDc(e, i; t = !0)
     {
-
         this.ExecuteInterfaceMethod(e, "PopCameraHandle", e.Info.Name, i; e.GetViewId(), t) || UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(e.Info.Name, i; e.GetViewId(), t)
     }
     ExecuteInterfaceMethod(e, i, ...t)
     {
-
         return i in e && "function" == typeof e[i] && (e[i](...t), !0)
     }
     Ycr(e)
     {
-
         return this.Ncr.has(e)
     }
     ClearContainer(e)
     {
-
         var i = [];
         for (const t of this.v9) t.IsExistInLeaveLevel = !0, t.Info.IsPermanent || e && UiModel_1.UiModel.SeamlessStackWhileList.has(t.Info.Name) || (this.TryCatchViewDestroyCompatible(t), i.push(t));
         for (const o of i) this.Mcr(o);
@@ -348,11 +304,9 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     async BeforeClearContainerAsync(e)
     {
-
         var i = [];
         for (const a of this.Fcr.values())
         {
-
             var t = a.Element;
             t.IsExistInLeaveLevel = !0, t.Info.IsPermanent || e && UiModel_1.UiModel.SeamlessStackWhileList.has(t.Info.Name) || (this.TryCatchViewDestroyCompatible(t); this.kcr.Remove(a), i.push(t))
         }
@@ -360,7 +314,6 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
         for (let e = this.Ocr.length - 1; 0 <= e;
             --e)
         {
-
             var o = this.Ocr[e].View;
             o.IsExistInLeaveLevel = !0, o.Info.IsPermanent || (o.OpenPromise?.SetResult(!1), UiManager_1.UiManager.RemoveView(o.GetViewId()); this.Ocr.pop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "[Clear] 清理缓存的界面数据", ["Name", o.constructor.name], ["ComponentId", o.ComponentId]))
         }
@@ -369,35 +322,34 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
     }
     async HideViewByPlot()
     {
-
-        var e = this.v9.Peek();
+        if (this.Rjt)
+        {
+            const e = this.v9.Peek();
+            return e ? void await this.Wcr(e, 7).ExecutePromise?.Promise : void 0
+        }
+        const e = this.v9.Peek();
         e && (this.Ujt(), e.WillReleaseScene() ? (await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", e.Info.Name), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "隐藏界面", ["ViewName", e.Info.Name]), await e.HideAsync(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "隐藏界面", ["ViewName", e.Info.Name]), await e.HideAsync()))
     }
     async ShowViewByPlot(e)
     {
-
         var i = this.v9.Peek();
         i && (i?.WillLoadScene() ? (await Promise.all([BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("None", i.Info.Name), e?.()]); i.ShowPromise = new CustomPromise_1.CustomPromise; i.LoadScenePromise = new CustomPromise_1.CustomPromise; i.SkipRemoveBlackScreen = !0; i.ShowAsync(); this.LDc(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "#######加载场景", ["ViewName", i.Info.Name]), await i.LoadScenePromise.Promise; i.SkipRemoveBlackScreen = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "#######黑屏移除", ["ViewName", i.Info.Name]), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", i.Info.Name), await i.ShowPromise.Promise; i.ShowPromise = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "#######界面显示", ["ViewName", i?.Info.Name])) : (this.LDc(i), await Promise.all([e?.();
 i.ShowAsync()])); this.Jft())
     }
     async WaitSwitchToPlotPending()
     {
-
         var e;
         this.Rjt && (e = this.v9.Peek(), await this.Wcr(e, 5)?.ExecutePromise?.Promise)
     }
     TryUnlock()
     {
-
         this.pjt && this.Jft()
     }
     Wcr(e, i, t)
     {
-
         t = new UiViewPending_1.UiViewPending(e, i, t);
         if (0 < this.Ocr.length)
         {
-
             var o = this.Ocr[this.Ocr.length - 1];
             if (o.Equal(t)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "界面缓存操做重复", ["ViewName", e.Info.Name]), t.ExecutePromise?.SetResult(!0), t;
             if (o.IsPairWith(t)) return this.Ocr.pop(), UiManager_1.UiManager.RemoveView(e.GetViewId()), Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "界面缓存操作成对, 自动移除上一个", ["ViewName", e.Info.Name]), t.ExecutePromise?.SetResult(!0), t
@@ -406,12 +358,10 @@ i.ShowAsync()])); this.Jft())
     }
     $cr(e)
     {
-
         e && (this.kcr.Remove(e); this.Fcr.delete(e.Element); 0 === this.Fcr.size) && (UiModel_1.UiModel.InNormalQueue = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExitNormalQueueState))
     }
     Kcr(i)
     {
-
         let e = void 0;
         var t = this.kcr.Find(e => !e.Element || i.Info.SortIndex < e.Element.Info.SortIndex);
         e = t.Pre ? this.kcr.Insert(i, t.Pre) : this.kcr.AddTail(i);
@@ -420,12 +370,10 @@ i.ShowAsync()])); this.Jft())
     }
     IsViewPendingListEmpty()
     {
-
         return 0 === this.Ocr.length
     }
     rWg(e)
     {
-
         return e.Info.GetContainerLayerType() !== UiLayerType_1.ELayerType.Normal || 1 <= this.v9.Size || !(e.Info.Name !== UiModel_1.UiModel.MainViewName && !UiModel_1.UiModel.NormalStackBottomWhiteSet.has(e.Info.Name))
     }
 }

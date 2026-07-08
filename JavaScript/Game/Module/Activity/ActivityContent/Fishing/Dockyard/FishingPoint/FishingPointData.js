@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TempFishingPointData = exports.FishingPointData = void 0;
@@ -11,10 +10,8 @@ EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../../../../Common/TimeUtil");
 class FishingPointData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.PbEntityId = 0;
         this.SceneId = 0;
@@ -27,7 +24,6 @@ class FishingPointData
     }
     Refresh(t)
     {
-
         this.Id = t.s5n;
         this.PbEntityId = t.A5n;
         this.GamePlayId = t.fDs;
@@ -40,17 +36,14 @@ class FishingPointData
     }
     IsValid()
     {
-
         return this.NextUpdateTime >= TimeUtil_1.TimeUtil.GetServerTimeStamp()
     }
 }
 exports.FishingPointData = FishingPointData;
 class TempFishingPointData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.CreatureDataId = 0;
         this.GamePlayId = 0;
@@ -60,7 +53,6 @@ class TempFishingPointData
     }
     Refresh(t)
     {
-
         this.Id = t.v9n;
         this.CreatureDataId = MathUtils_1.MathUtils.LongToNumber(t.F4n);
         this.GamePlayId = t.fDs;

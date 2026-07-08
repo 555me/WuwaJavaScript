@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DrinksModel = void 0;
@@ -22,10 +21,8 @@ DrinksSceneController_1 = require("./DrinksSceneController");
 DrinksSoftDrinkData_1 = require("./DrinksSoftDrinkData");
 class DrinksModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GamePlayData = new DrinksData_1.DrinksData;
         this.SoftDrinkBaseMap = new Map;
@@ -41,10 +38,8 @@ class DrinksModel extends ModelBase_1.ModelBase
         this.DrinksEntityRemaind = 0;
         this.zrC = () =>
         {
-
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode; this.zrC), TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 var e;
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.DrinksEntityRemaind);
                 t && t.Valid && t.Entity && (t.Entity.GetComponent(0).GetVisible() || (e = this.GetRoleId(), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !0, "[Drinks] 显示调饮料NPC"); this.FlowSpecialRotationByRoleId(e, !0)));
@@ -54,30 +49,25 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return !0
     }
     OnClear()
     {
-
         return !0
     }
     CheckLevelIsUnlock(e)
     {
-
         var t;
         e = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(e).UnlockLevelConfigId;
         return 0 === e || !!(e = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(e)) && (t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetDrinksProgressMap()).has(e.RoleId) && t.get(e.RoleId).FirstPass
     }
     SetUnlockConfig(e, t, r)
     {
-
         var i;
         n = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetDrinksProgressMap();
         if (n.has(e)) return (i = n.get(e)).MaxLike ? void 0 : (i.MaxLike = void 0 !== r && r || i.MaxLike; i.FirstPass = void 0 !== t && t || i.FirstPass, void n.set(e, i));
         n.set(e,
         {
-
             RoleId: e,
             FirstPass: t ?? !1,
             MaxLike: r ?? !1,
@@ -86,13 +76,11 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     SetRewardReceived(e)
     {
-
         var t = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetDrinksProgressMap();
         t.has(e) && (t.get(e).RewardGet = !0)
     }
     InitGame(e, t)
     {
-
         0 === this.SoftDrinkMap.size && this.InitSoftDrink();
         this.GamePlayData.Init(e, t);
         e = this.GetCurrentPlayData();
@@ -101,42 +89,34 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     GetCurrentPlayData()
     {
-
         return this.GamePlayData.GetCurData()
     }
     GetCurrentFlavorValue()
     {
-
         return this.GamePlayData.GetFlavorValue()
     }
     GetCurrentFlavorValueForce()
     {
-
         return this.GamePlayData.GetCurFlavor(!0)
     }
     GetCurrentFlavorValueOnStart()
     {
-
         return this.GamePlayData.UpdateFlavorValue()
     }
     RegisterProxy(e)
     {
-
         e ? (this.DrinksProxy && Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "Proxy has been created."); this.DrinksProxy = new DrinksGamePlayProxy_1.DrinksPlayProxy) : this.DrinksProxy = void 0
     }
     GetProxy()
     {
-
         return this.DrinksProxy
     }
     GetSceneController()
     {
-
         return this.SceneController
     }
     InitSoftDrink()
     {
-
         var e;
         this.SoftDrinkMap.clear();
         for (const t of ConfigManager_1.ConfigManager.DrinksConfig.GetAllDrinkBase()) this.SoftDrinkMap.has(t.DrinkId) || (e = new DrinksSoftDrinkData_1.DrinksSoftDrinkData(t.DrinkId); this.SoftDrinkMap.set(t.DrinkId, e));
@@ -145,31 +125,26 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     GetDrinksConfigById(e)
     {
-
         return 0 === this.SoftDrinkMap.size && this.InitSoftDrink();
         this.SoftDrinkMap.get(e)
     }
     GetDrinksFlavorRange(e)
     {
-
         return this.SoftDrinkMap.get(e).GetFlavorRange()
     }
     GetDrinksByBaseId(e)
     {
-
         e = this.SoftDrinkBaseMap.get(e);
         return this.SoftDrinkMap.get(e)
     }
     UpdateDrinkBase(e; t = !1)
     {
-
         var r = this.GetCurStep();
         this.GamePlayData.UpdateBase(r, e);
         this.DrinksProxy?.OnDrinkBaseSelected(e, t), t ? (this.GamePlayData.UpdateStepEnd(r, !0); this.DrinksProxy?.OnEnterDrinkBaseQTE()) : (this.GamePlayData.UpdateStepEnd(r, !1), (t = this.GamePlayData.GetDialogBubbleInfo(e)) && this.DrinksProxy?.ActivateDialogBubble(t.ConfigId, t.IsLike))
     }
     OnDrinkBaseQTEEnd(e)
     {
-
         var t = this.GetCurStep();
         this.GamePlayData.UpdateBase(t, e);
         this.DrinksProxy?.OnLevelSequenceBegin();
@@ -177,14 +152,12 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     UpdateBatching(e; t = !1)
     {
-
         var r;
         i = this.GetCurrentPlayData().Batching;
         if (this.GamePlayData.UpdateBatching(e); this.DrinksProxy?.OnBatchingSelected(e, t), t) this.GamePlayData.UpdateStepEnd(2, !0);
         this.DrinksProxy?.UpdateRoleRequire();
         0 === e.size ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(432)).FunctionMap.set(2, () =>
         {
-
             this.DrinksProxy?.OnNoBatchingConfirm();
             this.DrinksProxy?.OnLevelSequenceBegin()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.DrinksProxy?.OnLevelSequenceBegin();
@@ -194,36 +167,30 @@ class DrinksModel extends ModelBase_1.ModelBase
             else
                 for (const o of e)
                 {
-
                     var n = this.GamePlayData.GetDialogBubbleInfo(o);
                     return void(n && this.DrinksProxy?.ActivateDialogBubble(n.ConfigId, n.IsLike))
                 }
     }
     UpdateOrnament(e; t = !1)
     {
-
         this.GamePlayData.UpdateOrnament(e);
         this.DrinksProxy?.OnOrnamentSelected(t), t ? (this.GamePlayData.UpdateStepEnd(4, !0); this.FinishMixing()) : (this.GamePlayData.UpdateStepEnd(4, !1), (t = this.GamePlayData.GetDialogBubbleInfo(e)) && this.DrinksProxy?.ActivateDialogBubble(t.ConfigId, t.IsLike))
     }
     FinishMixing()
     {
-
         this.GetSceneController().PlayShowDrinks();
         this.DrinksProxy?.OnFinishMixing()
     }
     GetCurStep()
     {
-
         return this.GamePlayData.GetCurStep()
     }
     GetRoleId()
     {
-
         return this.GamePlayData.RoleId
     }
     EnterNextStep()
     {
-
         var e;
         this.GamePlayData.EnterNextStep();
         this.DrinksProxy?.UpdateGameStep(!0);
@@ -231,31 +198,26 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     BackToPrevStep()
     {
-
         var e = this.GetCurStep();
         e = (this.GamePlayData.BackToPrevStep(); this.DrinksProxy.BackToPrev(e));
         TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.DrinksProxy?.UpdateRoleRequire();
             this.DrinksProxy?.UpdateGameStep(!0)
         }, e)
     }
     RestartGame()
     {
-
         this.GamePlayData.RestartGame();
         var e = this.DrinksProxy.BackToPrev(0);
         TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.DrinksProxy?.UpdateRoleRequire();
             this.DrinksProxy?.UpdateGameStep(!0)
         }, e)
     }
     GetRoleState()
     {
-
         var e = this.GamePlayData.GetRequireConfig();
         t = this.GamePlayData.GetCurData();
         let r = this.gXf(e.RoleLikeSetting);
@@ -264,17 +226,14 @@ class DrinksModel extends ModelBase_1.ModelBase
         s = (r += s; this.GetCurStep(), new Set);
         return this.GamePlayData.SelectedEndMap.get(0) && 0 !== t.DrinkBase[0] && s.add(this.SoftDrinkBaseMap.get(t.DrinkBase[0]));
         this.GamePlayData.SelectedEndMap.get(1) && 0 !== t.DrinkBase[1] && s.add(this.SoftDrinkBaseMap.get(t.DrinkBase[1])), 0 !== e.DrinkNeedV2 && (i = {
-
             RequireId: n,
             Type: 1,
             Completed: !1
         }, s.has(e.DrinkNeedV2) && (i.Completed = !0, r += e.DrinkLikePoint), o.push(i); this.GamePlayData.SelectedEndMap.get(1)), 0 !== e.BatchingNeedV2 && (s = {
-
             RequireId: n,
             Type: 2,
             Completed: !1
         }; this.GamePlayData.SelectedEndMap.get(2) && t.Batching && t.Batching.includes(e.BatchingNeedV2) && (r += e.BatchingLikePoint; s.Completed = !0), o.push(s); this.GamePlayData.SelectedEndMap.get(2)), 0 !== e.OrnamentNeedV2 && (i = {
-
             RequireId: n,
             Type: 3,
             Completed: !1
@@ -282,7 +241,6 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     CXf()
     {
-
         let e = 0;
         var t = [];
         r = this.GamePlayData.GetRequireConfig();
@@ -291,12 +249,10 @@ class DrinksModel extends ModelBase_1.ModelBase
         n = this.GamePlayData.GetCurFlavor();
         for (const h of r)
         {
-
             var s = h.FlavorValues[0];
             o = h.FlavorValues[1];
             a = n[h.FlavorTypeRef];
             s = {
-
                 RequireId: i,
                 Type: 0,
                 FlavorRangeId: h.Id,
@@ -308,7 +264,6 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     gXf(e)
     {
-
         let t = 0;
         var r;
         i = this.GamePlayData.GetCurData();
@@ -317,13 +272,11 @@ class DrinksModel extends ModelBase_1.ModelBase
         this.GamePlayData.SelectedEndMap.get(1) && 0 !== i.DrinkBase[1] && (r = this.SoftDrinkBaseMap.get(i.DrinkBase[1]), n.set(r, n.has(r) ? n.get(r) + 1 : 1));
         for (const v of e)
         {
-
             var s = ConfigManager_1.ConfigManager.DrinksConfig.GetRoleLikeDrink(v);
             o = s.LikeStatus ? 1 : -1;
             let e = !0;
             if (0 < s.LinkDrinkBase.length)
             {
-
                 var a, h;
                 l = new Map;
                 e = !0;
@@ -334,14 +287,12 @@ class DrinksModel extends ModelBase_1.ModelBase
             var f = new Set;
             if (0 < s.LinkBatching.length && i.Batching && this.GamePlayData.SelectedEndMap.get(2))
             {
-
                 f.clear();
                 e = !0;
                 for (const _ of s.LinkBatching) f.add(_);
                 for (const g of f)
                     if (!i.Batching.includes(g))
                     {
-
                         e = !1;
                         break
                     } e && (t += s.BatchingLikePoint * o)
@@ -352,7 +303,6 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     GetMixConfig(e)
     {
-
         if (0 === this.SoftDrinkMap.size && this.InitSoftDrink(); 0 === this.MixMap.size)
             for (const o of ConfigManager_1.ConfigManager.DrinksConfig.GetAllMix()) this.MixMap.set(o.Id, o.MixArray);
         var t, r;
@@ -365,31 +315,26 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     GetCameraNameByLevelId(e)
     {
-
         var e = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(e);
         if (void 0 !== e) return e = e.CameraId, ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraMappingConfigById(e)?.ViewName
     }
     GetCameraSettingNameByLevelId(e)
     {
-
         var e = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfig(e);
         if (void 0 !== e) return e = e.CameraId, ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraMappingConfigById(e)?.DefaultUiCameraSettingsName
     }
     GetLikenessMax()
     {
-
         var e = this.GetCurrentPlayData().RequireId;
         return ConfigManager_1.ConfigManager.DrinksConfig.GetRequireList(e).ScoreMax
     }
     GetSelectedEndMap()
     {
-
         var e = this.GetCurStep();
         return this.GamePlayData.SelectedEndMap.get(e) ?? !1
     }
     GmTestCode(e, t)
     {
-
         for (var [r] of this.GamePlayData.SelectedEndMap) this.GamePlayData.SelectedEndMap.set(r, !0);
         0 === this.SoftDrinkMap.size && this.InitSoftDrink();
         this.GamePlayData.CurStep = 4;
@@ -400,18 +345,15 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     GetCurPreferenceLevel()
     {
-
         var [e] = this.GetRoleState();
         t = this.GetLikenessMax();
         return e <= 0 ? 0 : e < t ? 1 : 2
     }
     CheckRedDot()
     {
-
         var e = ModelManager_1.ModelManager.SpringManorModel.ActivityData;
         if (e && e.IsFunctionUnlocked(2))
         {
-
             var t;
             r = e.GetDrinksProgressMap();
             e = ConfigManager_1.ConfigManager.DrinksConfig.GetAllInvite();
@@ -419,7 +361,6 @@ class DrinksModel extends ModelBase_1.ModelBase
                 if (t.FirstPass && !t.RewardGet) return !0;
             if (e.length !== r.size)
             {
-
                 var i = new Set;
                 for (const s of e) r.has(s.RoleId) || this.CheckLevelIsUnlock(s.Id) && i.add(s.Id);
                 var n = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DrinksUnlockLevelClicked);
@@ -432,7 +373,6 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     CheckIsDrinksEntity(e)
     {
-
         this.InitDrinksEntity();
         for (var [, t] of this.DrinksEntity)
             if (t === e) return !0;
@@ -440,59 +380,49 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     HideNpcByEntityId(e)
     {
-
         var t;
         this.CheckIsDrinksEntity(e) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid && t.Entity && this.DrinksEntityRemaind !== e && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1, "[Drinks] 隐藏调饮料NPC")
     }
     HideMainQuestNpcByEntityId()
     {
-
         var e;
         this.CheckIsDrinksEntity(this.DrinksEntityRemaind) && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.DrinksEntityRemaind))?.Valid && e.Entity && (this.DrinksEntityRemaind = 0, ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "[Drinks] 隐藏主线调饮料NPC"))
     }
     InitDrinksEntity()
     {
-
         if (0 === this.DrinksEntity.size)
             for (const e of ConfigManager_1.ConfigManager.DrinksConfig.GetAllInvite()) this.DrinksEntity.set(e.RoleId, e.EntityId)
     }
     DoEntityLogicOnInvited()
     {
-
         var e, t;
         r = this.GetRoleId();
         this.InitDrinksEntity();
         for ([e, t] of this.DrinksEntity)
         {
-
             var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
             i?.Valid && i.Entity && (e === r ? (this.DrinksEntityRemaind = t; this.DoLogicOnInvitePlotFadeIn()) : ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, !1, "[Drinks] 隐藏调饮料NPC"))
         }
     }
     DoLogicOnInvitePlotFadeIn()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode; this.zrC)
     }
     EntityShowOnOpenInviteView()
     {
-
         this.InitDrinksEntity();
         for (var [e, t] of this.DrinksEntity)
         {
-
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
             t?.Valid && t.Entity && (this.FlowSpecialRotationByRoleId(e, !0), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !0, "[Drinks] 显示调饮料NPC"))
         }
     }
     EntityHideOnCloseInviteView()
     {
-
         for (var [, e] of this.DrinksEntity) this.DrinksEntityRemaind !== e && ((e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid && e.Entity) && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "[Drinks] 隐藏调饮料NPC")
     }
     FlowSpecialRotationByRoleId(e, t)
     {
-
         this.InitDrinksEntity();
         var r = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfigByRole(e);
         2 === r.FlowRotation.length && (e = this.DrinksEntity.get(e); e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e); r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.FlowRotation[1]), e && e.Valid && e.Entity && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, t, "[Drinks] 卡特殊处理"), r) && r.Valid && r.Entity && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, !t, "[Drinks] 卡特殊处理")

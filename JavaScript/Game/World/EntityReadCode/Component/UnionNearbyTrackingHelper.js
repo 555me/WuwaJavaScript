@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionNearbyTrackingHelper = void 0;
@@ -11,13 +10,10 @@ FbCompassTracking_1 = require("./FbCompassTracking");
 FbIconNearbyTracking_1 = require("./FbIconNearbyTracking");
 class UnionNearbyTrackingHelper
 {
-
     static GetUnionNearbyTrackingObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionNearbyTracking.AudioPointNearbyTracking:
                 return new fb_component_1.AudioPointNearbyTracking;
             case fb_component_1.UnionNearbyTracking.CompassTracking:
@@ -30,10 +26,8 @@ class UnionNearbyTrackingHelper
     }
     static ReadUnionNearbyTracking(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_component_1.UnionNearbyTracking.AudioPointNearbyTracking:
                 return FbAudioPointNearbyTracking_1.FbAudioPointNearbyTracking.Create(n);
             case fb_component_1.UnionNearbyTracking.CompassTracking:

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleArrowCollectionSelectView = void 0;
@@ -20,10 +19,8 @@ MotorcycleArrowCollectionItem_1 = require("./ChildItem/MotorcycleArrowCollection
 MotorcycleArrowCollectionTypeItem_1 = require("./ChildItem/MotorcycleArrowCollectionTypeItem");
 class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ViewModel = void 0;
         this.PopupCaption = void 0;
@@ -38,31 +35,25 @@ class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
         this.Scg = [];
         this.OnBtnClose = () =>
         {
-
             this.ViewModel.CollectionList.length <= 0 && this.CloseMeWithCallBack()
         };
         this.Bco = (t, e) =>
         {
-
             e.SetToggleState(!1), UiManager_1.UiManager.OpenView("MotorcycleArrowCollectionTipsView", t)
         };
         this.OnClickRefreshBuff = () =>
         {
-
             this.ViewModel.RequestUpdateCollectionList().then(t =>
             {
-
                 t && (this.ViewModel.RemainRefreshCount = this.ViewModel.RemainRefreshCount - 1; this.UpdateData(!0), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty())
             })
         };
         this.OnClickBtnSure = () =>
         {
-
             this.ViewModel.CollectionList.length <= 0 ? this.CloseMeWithCallBack() : this.SureBuffSelect()
         };
         this.OnSelectCollection = t =>
         {
-
             this.ViewModel.SetSelectCollectionItem(t);
             this.UpdateCollectionPanelSelectState();
             this.UpdateSureBtnEnable()
@@ -70,12 +61,10 @@ class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIMultiTemplateScrollViewComponent], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.ViewModel = this.OpenParam, await super.OnBeforeStartAsync();
         this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.PopupCaption.SetCloseCallBack(this.OnBtnClose);
@@ -85,7 +74,6 @@ class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
         const t = [];
         this.ViewModel.CollectionList.forEach(() =>
         {
-
             t.push(this.tlg())
         }), await Promise.all(t);
         this.CollectionItem.SetUIActive(!1);
@@ -98,28 +86,23 @@ class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         this.$pt.PlaySequencePurely("Start");
         this.UpdateData(!1)
     }
     OnAfterDestroy()
     {
-
         this.ViewModel.OnViewClose()
     }
     Ecg()
     {
-
         for (const o of this.ViewModel.GetSortedMotorFightItemTypeList())
         {
-
             var t = new MotorcycleArrowCollectionTypeItem_1.CollectionTypeItemData;
             e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionTypeConfigById(o);
             e = (t.Data = e; this.Scg.push(t); this.ViewModel.GetMotorFightItemDataListByType(o));
             if (e)
                 for (const s of e)
                 {
-
                     var i = new MotorcycleArrowCollectionGridItem_1.CollectionGridItemData;
                     i.Data = s;
                     i.OnClickCb = this.Bco;
@@ -129,7 +112,6 @@ class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
     }
     async tlg()
     {
-
         var t = new MotorcycleArrowCollectionItem_1.MotorcycleArrowCollectionItem;
         e = LguiUtil_1.LguiUtil.CopyItem(this.CollectionItem; this.CollectionListParent);
         this.CollectionItemList.push(t), await t.CreateThenShowByActorAsync(e.GetOwner());
@@ -137,18 +119,15 @@ class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
     }
     async SureBuffSelect()
     {
-
         await this.ViewModel.RequestCollectionSelect();
         this.CloseMeWithCallBack()
     }
     UpdateData(i)
     {
-
         const o = this.ViewModel.CollectionList;
         this.ViewModel.SetSelectCollectionItem();
         this.CollectionItemList.forEach((t, e) =>
         {
-
             e = o[e];
             t.SetActive(!!e), e && (t.UpdateData(e, i); t.SetSelect(!1))
         });
@@ -157,38 +136,31 @@ class MotorcycleArrowCollectionSelectView extends UiViewBase_1.UiViewBase
     }
     UpdateSureBtnEnable()
     {
-
         var t = !!this.ViewModel.CurSelectCollectionItem || this.ViewModel.CollectionList.length <= 0;
         this.ConfirmButton?.SetEnableClick(t)
     }
     UpdateRefreshBtn()
     {
-
         var t = 0 < this.ViewModel.RemainRefreshCount;
         this.RefreshButton?.SetLocalTextNew("PrefabTextItem_1210882995_Text"; this.ViewModel.RemainRefreshCount; this.ViewModel.MaxRefreshCount);
         this.RefreshButton?.SetEnableClick(t)
     }
     UpdateCollectionPanelSelectState()
     {
-
         const e = this.ViewModel.CurSelectCollectionItem;
         this.CollectionItemList.forEach(t =>
         {
-
             t.SetSelect(e === t.CollectionData)
         })
     }
     UpdateCollectionEmptyState()
     {
-
         this.CollectionEmpty.SetUIActive(this.ViewModel.IsMotorFightItemEmpty())
     }
     CloseMeWithCallBack()
     {
-
         this.CloseMe(t =>
         {
-
             t && this.ViewModel.OnViewClose()
         })
     }

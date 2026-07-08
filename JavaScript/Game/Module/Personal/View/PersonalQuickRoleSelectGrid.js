@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalQuickRoleSelectGrid = void 0;
@@ -10,17 +9,14 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 TeamRoleGrid_1 = require("../../RoleSelect/TeamRoleGrid");
 class PersonalQuickRoleSelectGrid extends TeamRoleGrid_1.TeamRoleGrid
 {
-
     OnRefresh(e, o, a)
     {
-
         var r = e.GetLevelData();
         t = e.GetDataId();
         l = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(t);
         i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleOriginalSkinData(t);
         d = this.IsHighlightIndex?.(l);
         i = {
-
             Type: 2,
             ItemConfigId: t,
             SkinId: i.GetItemId(),

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingTechAreaItem = void 0;
@@ -11,28 +10,23 @@ FishingTechNodeItem_1 = require("./FishingTechNodeItem");
 FishingTechSecondaryNodeItem_1 = require("./FishingTechSecondaryNodeItem");
 class FishingTechAreaItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lh_ = [];
         this._h_ = [];
         this.OnClickToggleBack = void 0;
         this.kqe = (e, i) =>
         {
-
             this.OnClickToggleBack?.(e, i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [13, UE.UISprite]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         i = new FishingTechNodeItem_1.FishingTechNodeItem;
         s = (e.push(i.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), new FishingTechNodeItem_1.FishingTechNodeItem);
@@ -50,7 +44,6 @@ class FishingTechAreaItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshNodeList(e)
     {
-
         let i = 0;
         s = 0;
         for (const t of e) 3 === t.NodeType ? this._h_[s++].RefreshNode(t) : this.lh_[i++].RefreshNode(t);
@@ -59,7 +52,6 @@ class FishingTechAreaItem extends UiPanelBase_1.UiPanelBase
     }
     FindAndSelectNode(e)
     {
-
         for (const i of this.lh_)
             if (i.CurrentNode === e) return void i.SelectNode();
         for (const s of this._h_)

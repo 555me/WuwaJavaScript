@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowTiTanData = void 0;
@@ -55,10 +54,8 @@ LevelFlowNode_1 = require("./Node/LevelFlowNode");
 LevelFlowData_1 = require("./Section/LevelFlowData");
 LevelFlowSection_1 = require("./Section/LevelFlowSection");
 cameraLookAtParam1 = {
-
     Pos:
     {
-
         X: 301980.875,
         Y: -619950.687,
         Z: 23157.529
@@ -69,10 +66,8 @@ cameraLookAtParam1 = {
     LockCamera: !0
 };
 cameraLookAtParam2 = {
-
     Pos:
     {
-
         X: 307895.09375,
         Y: -635732.5625,
         Z: 25132.84375
@@ -83,10 +78,8 @@ cameraLookAtParam2 = {
     LockCamera: !0
 };
 cameraLookAtParam3 = {
-
     Pos:
     {
-
         X: 300985.8125,
         Y: -656275.3125,
         Z: 32615
@@ -97,10 +90,8 @@ cameraLookAtParam3 = {
     LockCamera: !0
 };
 cameraLookAtParam4 = {
-
     Pos:
     {
-
         X: 256901.75,
         Y: -656384.8125,
         Z: 56099.011719
@@ -111,10 +102,8 @@ cameraLookAtParam4 = {
     LockCamera: !0
 };
 cameraLookAtParam5 = {
-
     Pos:
     {
-
         X: 252670.125,
         Y: -660398.6875,
         Z: 55644.839844
@@ -125,10 +114,8 @@ cameraLookAtParam5 = {
     LockCamera: !0
 };
 cameraLookAtParam6 = {
-
     Pos:
     {
-
         X: 252670.125,
         Y: -660398.6875,
         Z: 55644.839844
@@ -139,10 +126,8 @@ cameraLookAtParam6 = {
     LockCamera: !0
 };
 cameraLookAtParam7 = {
-
     Pos:
     {
-
         X: 242521.890625,
         Y: -710218.0625,
         Z: 90375.992188
@@ -155,10 +140,8 @@ cameraLookAtParam7 = {
     HideUi: !0
 };
 cameraLookAtParam8 = {
-
     Pos:
     {
-
         X: 249233.984375,
         Y: -699254.4375,
         Z: 77474.765625
@@ -169,10 +152,8 @@ cameraLookAtParam8 = {
     LockCamera: !0
 };
 cameraLookAtParam9 = {
-
     Pos:
     {
-
         X: 330346.21875,
         Y: -494219.59375,
         Z: 18735.507812
@@ -206,70 +187,57 @@ FOLLOWER_RELOAD_CONFIG_PATH = "/Game/Aki/Data/Fight/FollowShooter/DA_Floater_Dro
 FOLLOWER_WICK_CONFIG_PATH = "/Game/Aki/Data/Fight/FollowShooter/DA_Floater_Drone_Wick.DA_Floater_Drone_Wick";
 DEAD_EYE_START_AUDIO = "play_sfx_motorcycle_dead_eye_slow_motion_start";
 fadeInScreenParam = {
-
     Ease:
     {
-
         Duration: .5,
         Type: IAction_1.EEaseType.Linear
     },
     ScreenType: IAction_1.EFadeInScreenShowType.Black
 };
 fadeOutScreenParam = {
-
     Ease:
     {
-
         Duration: .5,
         Type: IAction_1.EEaseType.Linear
     }
 };
 deadEyeModeParams = {
-
     FollowShooterConfig:
     {
-
         DeadeyeShooterDa: "/Game/Aki/Data/Fight/FollowShooter/DeadEye/DA_DeadEye_luxin.DA_DeadEye_luxin"
     },
     FocusPositions: [
     {
-
         X: 298120.84375,
         Y: -661810.5,
         Z: 34890.566406
-},
+    },
     {
-
         X: 305734.34375,
         Y: -663636.125,
         Z: 40420.519531
-},
+    },
     {
-
         X: 312826.09375,
         Y: -662803.6875,
         Z: 33626.492188
-}],
+    }],
     FocusRadius: 6e4,
     TimeScale: .01,
     FadeOutConfig:
     {
-
         TransitionTime: .3
     },
     EnergyConfig:
     {
-
         MaxEnergy: 60,
         BulletConsumption: 20,
         TimeConsumption: 1
     },
     DefaultLookAt:
     {
-
         LookAtPosition:
         {
-
             X: 307080,
             Y: -660870,
             Z: 39290
@@ -282,20 +250,16 @@ VEHICLE_PB_DATA_ID = 961700002;
 vehicleSprintCueIdList = [7200000012, 7200000013, 7200000014, 7200000015, 7200000018, 7200000021, 7200000022, 7200000023, 7200000024, 7200000025, 7200000026, 7200000027];
 class LevelFlowTiTanData extends LevelFlowData_1.LevelFlowData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bTf = () => new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([new LevelFlowWaitLoadingDone_1.LevelFlowWaitLoadingDone, (new LevelFlowFadeInScreen_1.LevelFlowFadeInScreen).Init(fadeInScreenParam), (new LevelFlowTeleportAction_1.LevelFlowTeleportAction).Init(188000055), new LevelFlowWaitTeleportEnd_1.LevelFlowWaitTeleportEnd, (new LevelFlowEnterVehicleNpc_1.LevelFlowEnterVehicleNpc).Init(
         {
-
             Target: VEHICLE_PB_DATA_ID,
             Seat: 0
         }), (new LevelFlowSwitchDataLayers_1.LevelFlowSwitchDataLayers).Init(this.tWf([700061], []))])])], []);
         this.RTf = () =>
         {
-
             var e = this.wpm();
             l = this.Lpm();
             return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(e, [640025050]), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!0, !0)), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用", "角色.Common.载具驾驶.摩托.护盾.免疫受击", "角色.Common.载具驾驶.摩托.炉心跑酷主界面按钮", "角色.Common.载具驾驶.摩托.功能开关.禁用摩托HUD界面", "功能.功能制作.隐藏按钮功能.隐藏瞄准按键", "功能.功能制作.隐藏按钮功能.隐藏锁定目标按键"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["载具.摩托.炉心跑酷"]), (new LevelFlowAddCueAction_1.LevelFlowAddCueAction).Init(e, [7000000003]), (new LevelFlowAddCueAction_1.LevelFlowAddCueAction).Init(l, vehicleSprintCueIdList);
@@ -310,7 +274,6 @@ this.Mnm(SEQUENCE_PATH_4, "C"), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlo
 this.Mnm(SEQUENCE_PATH_22), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 200)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 8.9);
 this.Mnm(SEQUENCE_PATH_23), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 9.4), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 150)), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init(
                 {
-
                     EntityIds: [188000072],
                     Visible: !1
                 })])]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, .2), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([1, 2, 3], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 1.5), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([4, 5, 6], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 4.8), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([8, 9, 10], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 7.05), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([7, 20, 21], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 8.1), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([14], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 9.3), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([17, 18], !1, l)])]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 10);
@@ -320,7 +283,6 @@ this.iWf(SEQUENCE_PATH_19), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSp
 this.Mnm(SEQUENCE_PATH_5);
 this.Mnm(SEQUENCE_PATH_6), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 11.5), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011017), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700012, !0, !1, !1), !1), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700012, 1.95), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init(
                 {
-
                     EntityIds: [188000072],
                     Visible: !0
                 }), (new LevelFlowParallelAction_1.LevelFlowParallelAction).Init([(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([new LevelFlowWaitQteStart_1.LevelFlowWaitQteStart, (new LevelFlowSetTimeDilation_1.LevelFlowSetTimeDilation).Init(l, .02)]), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900070, (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowSetTimeDilation_1.LevelFlowSetTimeDilation).Init(l, 1), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000072));
@@ -334,7 +296,6 @@ this.p8f(SEQUENCE_PATH_18), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeActi
         };
         this.wTf = () =>
         {
-
             var e = this.wpm();
             l = this.Lpm();
             return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_6), (new LevelFlowFadeOutScreen_1.LevelFlowFadeOutScreen).Init(fadeOutScreenParam), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用", "角色.Common.载具驾驶.摩托.护盾.免疫受击"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["载具.摩托.炉心跑酷", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark).Init(!1), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!0)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000057, 300));
@@ -353,12 +314,10 @@ this.Mnm(SEQUENCE_PATH_10), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpaw
 this.Mnm(SEQUENCE_PATH_18, "C");
 this.Mnm(SEQUENCE_PATH_9, "D"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700001, 2.9), (new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init(
                 {
-
                     EntityIds: [188000030],
                     Visible: !0
                 }), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam3, !0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.3), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000075)), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900076, (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000030)), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000030))), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam6, !0), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700002, !0, !1, !1), !1), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init(
                 {
-
                     EntityIds: [188000031],
                     Visible: !0
                 }), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000031)), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700003, !0, !1, !1), !1), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900073, void 0, void 0), (new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100010011), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700018, !1, !1, !1), !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700018, .25), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([19], !1, l);
@@ -369,7 +328,6 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
         };
         this.V2f = () =>
         {
-
             var e = this.wpm();
             l = this.Lpm();
             return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowVehicleForceStopPathLineMove_1.LevelFlowVehicleForceStopPathLineMove).Init("Current"), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["载具.摩托.炉心跑酷", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用", "关卡.Common.镜头.炉心跑酷专用.加速", "载具.摩托.炉心跑酷.浮游炮技能结束", "角色.Common.载具驾驶.摩托.炉心跑酷主界面按钮", "角色.Common.载具驾驶.摩托.护盾.免疫受击", "角色.Common.载具驾驶.摩托.功能开关.禁用摩托HUD界面", "关卡.Common.镜头.炉心跑酷专用.子镜头1", "关卡.Common.镜头.炉心跑酷专用.子镜头2", "关卡.Common.镜头.炉心跑酷专用.子镜头3", "关卡.Common.镜头.炉心跑酷专用.子镜头4", "关卡.Common.镜头.炉心跑酷专用.子镜头5", "角色.Common.载具驾驶.摩托.浮游炮二档"]), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.iHf()), (new LevelFlowRemoveBuffAction_1.LevelFlowRemoveBuffAction).Init(e, [640025050]), (new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark).Init(!0), (new LevelFlowSwitchDataLayers_1.LevelFlowSwitchDataLayers).Init(this.tWf([], [700061])), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(e, [7000000003, 640025031]), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(l, vehicleSprintCueIdList), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(2)])])], [])
@@ -377,7 +335,6 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     Init()
     {
-
         this.Register(this.bTf);
         this.Register(this.RTf);
         this.Register(this.wTf);
@@ -385,10 +342,8 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     Mnm(e; l = "B"; o = "direct")
     {
-
         return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence).Init(
         {
-
             LevelSequencePath: e,
             Mark: l,
             IsEnableCenterOffset: !0,
@@ -398,10 +353,8 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     iWf(e; l = "B"; o = "direct")
     {
-
         return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence).Init(
         {
-
             LevelSequencePath: e,
             Mark: l,
             IsEnableCenterOffset: !0,
@@ -409,13 +362,11 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
             KeepUI: !0,
             Intro:
             {
-
                 Type: 0,
                 Duration: .3
             },
             Outro:
             {
-
                 Type: 0,
                 Duration: .5
             }
@@ -423,10 +374,8 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     p8f(e)
     {
-
         return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence).Init(
         {
-
             LevelSequencePath: e,
             Mark: "A",
             PlayMode: "instant"
@@ -434,23 +383,18 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     wpm()
     {
-
         return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.Id
     }
     Lpm()
     {
-
-        var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245);
+        var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(247);
         return e && e.VehicleEntity ? e.VehicleEntity.Id : ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(VEHICLE_PB_DATA_ID)
     }
     Inm(e, l, o, i)
     {
-
         return {
-
             MoveTarget:
             {
-
                 Type: "Entity",
                 EntityId: this.Lpm()
             },
@@ -462,13 +406,10 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     $bm(e = !1; l = !1)
     {
-
         return {
-
             Type: IAction_1.EPlayerOperationType.DisableModule,
             MoveOption:
             {
-
                 Type: IAction_1.EMoveOperationType.Disable,
                 Forward: !0,
                 Back: !1,
@@ -478,17 +419,14 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
             },
             SkillOption:
             {
-
                 Type: IAction_1.ESkillOperationType.DisableSection,
                 DisplayMode: IAction_1.EDisplayModeInSkillOp.Disable,
                 DisableSkillWheel: !0,
                 DisableBattleSkill:
                 {
-
                     IsDisablePhantomSkill: !0,
                     IsDisableCharacterSectionalSkill:
                     {
-
                         IsDisableCharacterSectionalSkill: !0,
                         DisableSkill1: e,
                         DisableUltimateSkill: !0,
@@ -504,13 +442,11 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
                 },
                 DisableExploreSkill:
                 {
-
                     ExploreSkillList: [IAction_1.EExploreSkillType.Hook, IAction_1.EExploreSkillType.MotorcycleCruise, IAction_1.EExploreSkillType.MotorcycleHook]
                 }
             },
             UiOption:
             {
-
                 Type: IAction_1.EUiOperationType.EnableSectionalUi,
                 ShowQuestTrack: !0,
                 ShowScreenEffect: !0,
@@ -518,45 +454,36 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
             },
             SceneInteractionOption:
             {
-
                 Type: IAction_1.ESceneInteractionOperationType.Disable
             }
         }
     }
     iHf(e = 0)
     {
-
         return {
-
             Type: IAction_1.EPlayerOperationType.EnableAll
         }
     }
     S1m(e, l; o = 15; i = 2e3)
     {
-
         return {
-
             TargetVehicle:
             {
-
                 Type: "Appointed",
                 VehicleId: this.Lpm()
             },
             SplineEntityId: e,
             ControlType:
             {
-
                 Type: "EnterPathMoving",
                 ControlParams:
                 {
-
                     ForwardSpeed: 2500,
                     ForwardAcceleration: 2e3,
                     DisableSprint: !0
                 },
                 Pattern:
                 {
-
                     Type: "MotorcycleTrack",
                     MaxOffsetDistance: l,
                     IsOneWay: !0,
@@ -573,30 +500,23 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     M1m(e)
     {
-
         return {
-
             TargetVehicle:
             {
-
                 Type: "Current"
             },
             SplineEntityId: e,
             ControlType:
             {
-
                 Type: "ExitPathMoving"
             }
         }
     }
     ZXm(e)
     {
-
         return {
-
             ClientBattleOption:
             {
-
                 Type: "TriggerHookPointSkill",
                 HookEntityId: e
             }
@@ -604,16 +524,12 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     C6f(e, l)
     {
-
         return {
-
             PreloadObjectType:
             {
-
                 Type: "PreloadFlows",
                 FlowData:
                 {
-
                     FlowListName: FLOW_LIST_NAME,
                     FlowId: e,
                     StateId: l
@@ -623,18 +539,14 @@ this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowW
     }
     tWf(e, l)
     {
-
         return {
-
             LoadDataLayers: e,
             UnloadDataLayers: l
         }
     }
     Gvg()
     {
-
         return {
-
             BorderAnimDuration: 2,
             AutoExitInFlow: !0
         }

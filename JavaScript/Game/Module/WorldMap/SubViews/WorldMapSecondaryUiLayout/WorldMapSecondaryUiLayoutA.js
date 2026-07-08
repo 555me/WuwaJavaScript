@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldMapSecondaryUiLayoutA = void 0;
@@ -26,10 +25,8 @@ WorldMapSecondaryUiContext_1 = require("./WorldMapSecondaryUiContext");
 WorldMapSecondaryUiLayoutHelper_1 = require("./WorldMapSecondaryUiLayoutHelper");
 class WorldMapSecondaryUiLayoutA extends WorldMapSecondaryUi_1.WorldMapSecondaryUi
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ZAt = void 0;
         this.TrackBtn = void 0;
@@ -41,17 +38,14 @@ class WorldMapSecondaryUiLayoutA extends WorldMapSecondaryUi_1.WorldMapSecondary
         this.OQu = this.UpdateTopRightIconActive.bind(this);
         this.OnConfirmBtnClick = () =>
         {
-
             this.HandleTeleportAndTrack()
         };
         this.OnTrackBtnClick = () =>
         {
-
             this.HandleTrack()
         };
         this.OnGotoBtnClick = () =>
         {
-
             this.HandleQuickGoto()
         };
         this.OnDetailBtnClick = () =>
@@ -62,13 +56,11 @@ class WorldMapSecondaryUiLayoutA extends WorldMapSecondaryUi_1.WorldMapSecondary
         {};
         this.PKt = () =>
         {
-
             this.OnRefreshPanel()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = WorldMapDefine_1.secondaryUiPanelComponentsRegisterInfoA;
         this.BtnBindInfo = [[15;
 this.OnDetailBtnClick], [18;
@@ -77,7 +69,6 @@ this.OnDelBtnClick]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.ZAt = new ButtonItem_1.ButtonItem(this.GetButton(11).RootUIComp);
         this.ZAt.SetActive(!0);
@@ -95,16 +86,13 @@ this.OnDelBtnClick]]
     }
     OnStart()
     {
-
         this.RootItem.SetRaycastTarget(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkTopRightIconUpdate; this.OQu)
     }
     oaa()
     {
-
         this.LayoutContext = new WorldMapSecondaryUiContext_1.WorldMapSecondaryUiContext;
         this.LayoutContext.SetSpriteByPathAction = (t, i, e; s = void 0; r = void 0) =>
         {
-
             this.SetSpriteByPath(t, i, e, s, r)
         };
         this.LayoutContext.Icon = this.GetSprite(0);
@@ -127,7 +115,6 @@ this.OnDelBtnClick]]
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkTopRightIconUpdate; this.OQu);
         this.ZAt.Destroy();
         this.TrackBtn.Destroy();
@@ -136,7 +123,6 @@ this.OnDelBtnClick]]
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         this.GetItem(14).SetUIActive(!0);
         this.GetItem(26).SetUIActive(!1);
         this.GetVerticalLayout(5).RootUIComp.SetUIActive(!0);
@@ -156,26 +142,26 @@ this.OnDelBtnClick]]
     }
     UpdateQuickGoto()
     {
-
         var t = this.LayoutContext.MarkItem;
         t = MarkUiUtils_1.MarkUiUtils.IsShowGoto(t);
         return this.UpdateQuickGotoActive(t), t
     }
     UpdateQuickGotoActive(t)
     {
-
         var i, e;
         s = this.LayoutContext.MarkItem;
-        this.GetItem(32).SetUIActive(t), !t || (t = this.GetButton(29); i = ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi; e = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(this.Map, s); t.SetSelfInteractive(i && void 0 !== e); t = s.MarkItemEntity.GamePlay.IsHide; this.MapTipsActivateTipPanel.SetUiActive((!i || void 0 === e || t) && !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon()), t) ? this.UpdateHidePlayMapTipPanel() : this.MapTipsActivateTipPanel.SetDistanceTips()
+        this.GetItem(32).SetUIActive(t), !t || (t = this.GetButton(29); i = ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi; e = void 0 !== MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(this.Map, s) || this.IsFastReturnAvailable(); t.SetSelfInteractive(i && e); t = s.MarkItemEntity.GamePlay.IsHide; this.MapTipsActivateTipPanel.SetUiActive((!i || !e || t) && !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon()), t) ? this.UpdateHidePlayMapTipPanel() : this.MapTipsActivateTipPanel.SetDistanceTips()
+    }
+    IsFastReturnAvailable()
+    {
+        return !1
     }
     UpdateHidePlayMapTipPanel()
     {
-
         var i = this.LayoutContext.MarkItem;
         e = i.MarkItemEntity.GamePlay.IsHide;
         if (this.MapTipsActivateTipPanel.SetUiActive(e), e)
         {
-
             let t = void 0;
             var e = i.MarkItemEntity.GetComponent(14);
             s = e?.GetRelativeDungeonId();
@@ -185,7 +171,6 @@ this.OnDelBtnClick]]
     }
     UpdateEnableFastMoveLayout()
     {
-
         var t = this.LayoutContext.MarkItem;
         i = ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(t.MarkId).ShowFlag !== Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable;
         e = !t.IsLocked;
@@ -196,69 +181,57 @@ this.OnDelBtnClick]]
     }
     UpdateMarkItemRelativeLayout()
     {
-
         this.UpdateMultiMap();
         this.UpdateTopRightIconActive()
     }
     UpdateMultiMap()
     {
-
         var t = this.LayoutContext.MarkItem.ShowSecondaryUiMultiMapIcon();
         this.GetSprite(23).SetUIActive(t), t && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.MULTI_MAP_SELECT_ICON_PATH); this.SetSpriteByPath(t; this.GetSprite(23), !1))
     }
     UpdateTopRightIconActive()
     {
-
         var t;
         i = this.LayoutContext.MarkItem;
         void 0 !== i && (t = i.MarkItemEntity.ViewLifeCircle.IsChildViewVisible(1); i = i.MarkItemEntity.Resource.TopRightIconPath; this.UpdateTopRightIcon(t, i))
     }
     UpdateTopRightIconByTeleportState()
     {
-
         var t;
         !this.LayoutContext.MarkItem.MarkItemEntity.GamePlay.IsDisable ? this.UpdateTopRightIcon(!1) : (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.BLOCK_MARK_ICON_PATH); this.UpdateTopRightIcon(!0, t))
     }
     UpdateTopRightIcon(t, i)
     {
-
         this.GetSprite(24).SetUIActive(t), t && !StringUtils_1.StringUtils.IsEmpty(i) && this.SetSpriteByPath(i; this.GetSprite(24), !1)
     }
     UpdateRightDownIconActive()
     {
-
         this.UpdateMultiMapIconActive()
     }
     UpdateMultiMapIconActive()
     {
-
         var t;
         i = this.LayoutContext.MarkItem.ShowSecondaryUiMultiMapIcon();
         i ? (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.MULTI_MAP_SELECT_ICON_PATH); this.UpdateDownStateIcon(i, t)) : this.UpdateDownStateIcon(i)
     }
     UpdateDownStateIcon(t, i)
     {
-
         this.GetSprite(23).SetUIActive(t), t && !StringUtils_1.StringUtils.IsEmpty(i) && this.SetSpriteByPath(i; this.GetSprite(23), !1)
     }
     UpdateDeliveryPropLayout()
     {
-
         var t = this.LayoutContext.MarkItem.MarkConfig;
         let i = void 0;
         if (t?.DeliveryProp)
         {
-
             i = [];
             for (var [e, s] of t.DeliveryProp)
             {
-
                 e = [
                 {
-
                     IncId: 0,
                     ItemId: e
-}, s];
+                }, s];
                 i.push(e)
             }
         }
@@ -266,37 +239,30 @@ this.OnDelBtnClick]]
     }
     UpdateRewardLayout(t, i)
     {
-
         this.UpdateRewardLayoutByList(this.GetItemListByDropId(t), i)
     }
     GetItemListByDropId(t)
     {
-
         const e = [];
         return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t)?.DropPreview.forEach((t, i) =>
         {
-
             e.push([
             {
-
                 ItemId: i,
                 IncId: 0
-}, t])
+            }, t])
         }), e
     }
     UpdateRewardLayoutByList(t, i)
     {
-
         t.length && (this.GetVerticalLayout(40).RootUIComp.SetUIActive(!0); this.DeliveryPropView.SetTitleNewTxt(i); this.DeliveryPropView.Refresh(t))
     }
     HandleTeleportAndTrack()
     {
-
         this.HandleTeleport() || this.HandleTrack()
     }
     HandleFastMoveAndTrack()
     {
-
         var t = this.LayoutContext.MarkItem;
         i = !t.IsLocked;
         t = 1 === t.MarkConfig.EnableQuickTransfer;
@@ -304,17 +270,14 @@ this.OnDelBtnClick]]
     }
     HandleTeleport()
     {
-
         var t = this.LayoutContext.MarkItem;
         return !!t && !t.IsLocked && (MapLogger_1.MapLogger.Debug(86, "[地图系统]->传送", ["markId", t.MarkId], ["IsTracked", t.IsTracked]), 0 !== t.MarkConfig?.InstanceDungeonId ? WorldMapController_1.WorldMapController.TryEntityTeleport(t.MarkConfigId) : WorldMapController_1.WorldMapController.TryTeleport(t.MarkConfigId), !0)
     }
     HandleTrack()
     {
-
         var t = this.LayoutContext.MarkItem;
         t && (this.CheckAndShowCrossMapTips(t), MapLogger_1.MapLogger.Debug(63, "[地图系统]->追踪", ["markId", t.MarkId], ["IsTracked", t.IsTracked]), MapController_1.MapController.RequestTrackMapMark(
         {
-
             MarkType: t.MarkType,
             MarkId: t.MarkId,
             Track: !t.IsTracked
@@ -322,23 +285,19 @@ this.OnDelBtnClick]]
     }
     HandleQuickGoto()
     {
-
         var t = this.LayoutContext.MarkItem;
         i = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(this.Map, t);
         i && MarkUiUtils_1.MarkUiUtils.QuickGotoTeleport(t, i, () =>
         {
-
             this.Close()
         })
     }
     OnAfterShowWorldMapSecondaryUi()
     {
-
         this.AutoPilotContext?.UpdateAutoPilotState()
     }
     OnRefreshPanel()
     {
-
         WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext)
     }
 }

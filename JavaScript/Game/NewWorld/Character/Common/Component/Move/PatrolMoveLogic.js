@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PatrolMoveLogic = void 0;
@@ -21,10 +20,8 @@ WHILE_UPDATE_MOVE_POINT_COUNT = 2;
 RESET_LOCATION_TOLERANCE = 10;
 class PatrolMoveLogic
 {
-
     constructor()
     {
-
         this.Entity = void 0;
         this.Hte = void 0;
         this.oRe = void 0;
@@ -46,20 +43,17 @@ class PatrolMoveLogic
     }
     Init(t)
     {
-
         this.Entity = t;
         this.Hte = t.CheckGetComponent(3);
-        this.oRe = t.CheckGetComponent(190);
-        this.mBe = t.GetComponent(113)
+        this.oRe = t.CheckGetComponent(192);
+        this.mBe = t.GetComponent(115)
     }
     GetMovePoint(t)
     {
-
         if (0 <= t && t < this.YJo.length) return this.YJo[t]
     }
     UpdateMovePath(t, i, s, h)
     {
-
         this.YJo.length = 0;
         this.YJo.push(...t);
         this.nJo = h;
@@ -70,21 +64,18 @@ class PatrolMoveLogic
     }
     StopMove()
     {
-
         this.YJo.length = 0;
         this.XJo = 0;
         this.NOe = 0
     }
     UpdateMove(t)
     {
-
         if (!this.GetMovePoint(this.NOe)) return this.StopMove(), !1;
         GlobalData_1.GlobalData.IsPlayInEditor && MoveToLocationController_1.MoveToLocationController.DebugDraw && this.IJo();
         this.ezo();
         let i = 0;
         for (; this.tzo() && i < WHILE_UPDATE_MOVE_POINT_COUNT;)
         {
-
             if (i++; this.NOe === this.YJo.length - 1) return !1;
             this.ZJo(this.NOe + 1)
         }
@@ -94,7 +85,6 @@ class PatrolMoveLogic
     }
     ZJo(t)
     {
-
         this.XJo = this.NOe;
         this.NOe = t;
         this.$Jo = this.YJo[this.NOe];
@@ -106,7 +96,6 @@ this.$Jo])
     }
     ezo()
     {
-
         var t;
         this.WJo.DeepCopy(this.$Jo);
         this.WJo.SubtractionEqual(this.Hte.ActorLocationProxy);
@@ -116,7 +105,6 @@ this.$Jo])
     }
     tzo()
     {
-
         if (this.XJo === this.NOe || this.nRi <= this.nJo) return this.ozo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "到达目标位置", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["distance";
@@ -133,7 +121,6 @@ this.NOe], ["dotProduct", t]), t < 0 || this.nRi < this.nJo
     }
     ozo()
     {
-
         this.KJo.DeepCopy(this.$Jo), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "经过目标位置，更新拉回点记录", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["LastPatrolPoint";
@@ -142,12 +129,10 @@ this.Hte.ActorLocationProxy])
     }
     ResetLastPointCondition()
     {
-
         return !(this.KJo.Size() < 1 || Vector_1.Vector.Dist2D(this.KJo; this.Hte.ActorLocationProxy) < this.nJo + RESET_LOCATION_TOLERANCE && (this.KJo.Set(0, 0, 0), 1))
     }
     ResetLastPatrolPoint(t)
     {
-
         var i;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置", ["EntityId";
 this.Entity.Id], ["PbDataId";
@@ -164,7 +149,6 @@ this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this
     }
     rzo()
     {
-
         this.sJo ? this.Hte.SetActorLocation(this.KJo.ToUeVector(), "拉回目标点设置坐标", !1) : this.Hte.FixBornLocation("拉回目标点地面修正", !0; this.KJo, !1, !0) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未能检测到地面，没设置拉回目标点", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["LastPatrolPoint";
@@ -173,19 +157,16 @@ this.Hte.ActorLocationProxy])
     }
     IJo()
     {
-
         if (0 !== this.YJo.length && GlobalData_1.GlobalData.IsPlayInEditor)
             for (let t = this.YJo.length - 1; -
                 1 < t; t--)
             {
-
                 var i = this.YJo[t];
                 UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, i.ToUeVector(), 35, 10; t === this.NOe ? ColorUtils_1.ColorUtils.LinearRed : ColorUtils_1.ColorUtils.LinearGreen, 1)
             }
     }
     ForceSetToLastPatrolPoint(t, i)
     {
-
         this.KJo.DeepCopy(t);
         this.oRe?.MainAnimInstance?.ConsumeExtractedRootMotion(1);
         this.Hte.ClearInput();

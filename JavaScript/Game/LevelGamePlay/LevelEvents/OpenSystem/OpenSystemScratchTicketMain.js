@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpenSystemScratchTicketMain = void 0;
@@ -10,10 +9,8 @@ ActivityScratchTicketController_1 = require("../../../Module/Activity/ActivityCo
 OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemScratchTicketMain extends OpenSystemBase_1.OpenSystemBase
 {
-
     async ExecuteOpenView(e, t)
     {
-
         var r = ModelManager_1.ModelManager.ActivityScratchTicketModel.GetScratchTicketData();
         if (void 0 === r) return !1;
         if (!r.IsInit() && !await ActivityScratchTicketController_1.ActivityScratchTicketController.SendScratchCardActivityInfoRequest()) return !1;
@@ -21,7 +18,6 @@ class OpenSystemScratchTicketMain extends OpenSystemBase_1.OpenSystemBase
     }
     GetViewName()
     {
-
         return "ScratchTicketMainView"
     }
 }

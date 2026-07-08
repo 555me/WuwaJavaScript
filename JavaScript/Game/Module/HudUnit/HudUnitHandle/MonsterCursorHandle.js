@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MonsterCursorHandle = void 0;
@@ -20,10 +19,8 @@ MonsterCursorUnit_1 = require("../HudUnit/MonsterCursorUnit");
 HudUnitHandleBase_1 = require("./HudUnitHandleBase");
 class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pri = [];
         this.xri = new Map;
@@ -35,9 +32,9 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.CurrentEntity = void 0;
         this.dri = void 0;
         this.f7e = void 0;
-        this.Ztp = void 0;
+        this.eip = void 0;
         this.p7e = !1;
-        this.eip = !1;
+        this.tip = !1;
         this.Nri = new Set;
         this.Ori = 0;
         this.kri = 0;
@@ -48,51 +45,43 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.gri = void 0;
         this.GUe = (t, s, i) =>
         {
-
             this.jri(s.Entity) && (this.Wri(s.Entity); this.Kri(), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, s, EventDefine_1.EEventName.RemoveEntity; this.zpe))
         };
         this.zpe = (t, s) =>
         {
-
             var i;
             this.jri(s.Entity) && (EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, s, EventDefine_1.EEventName.RemoveEntity; this.zpe), (i = this.HudEntitySet.GetByEntity(s.Entity)) && (this.Qri(i); this.Xri(s.Entity)); this.HudEntitySet.Num() <= 0) && this.$ri()
         };
         this.fHe = (t, s) =>
         {
-
             this.CurrentEntity = t;
             this.dri = this.CurrentEntity.Entity.GetComponent(1);
-            var i = this.p7e && !this.eip;
-            t = (this.tip(t); this.iip(t); this.p7e && !this.eip);
-            i !== t && this.rip()
+            var i = this.p7e && !this.tip;
+            t = (this.iip(t); this.rip(t); this.p7e && !this.tip);
+            i !== t && this.oip()
         };
         this.Yri = (t, s) =>
         {
-
             s ? this.wri.add(t) : this.wri.delete(t)
         };
         this.v7e = (t, s) =>
         {
-
             this.p7e = s;
-            this.rip()
+            this.oip()
         };
-        this.oip = (t, s) =>
+        this.nip = (t, s) =>
         {
-
-            this.eip = s;
-            this.rip()
+            this.tip = s;
+            this.oip()
         };
         this.zri = () =>
         {
-
             this.CurrentEntity?.Valid && (MonsterCursorHandle.Zri.Start(); this.Nri.clear(); this.HudEntitySet.Num() <= this.bri ? this.eni() : this.tni() || this.ini() || this.oni(), MonsterCursorHandle.Zri.Stop())
         };
         this.wal = []
     }
     OnInitialize()
     {
-
         var t;
         this.InitCursorAxis();
         this.bri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxCount");
@@ -103,13 +92,12 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.kri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScale");
         this.Fri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScaleDistance");
         this.Vri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScaleDistance");
-        this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5);
+        this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
         this.CurrentEntity = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1); t = this.CurrentEntity.Entity.GetComponent(220); this.p7e = t.HasTag(1996802261); this.eip = t.HasTag(-92344892); this.NewHudEntitySet(); this.rni(); this.nni(); this.tip(this.CurrentEntity); this.iip(this.CurrentEntity); this.Kri() || this.$ri())
+        this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1); t = this.CurrentEntity.Entity.GetComponent(222); this.p7e = t.HasTag(1996802261); this.tip = t.HasTag(-92344892); this.NewHudEntitySet(); this.rni(); this.nni(); this.iip(this.CurrentEntity); this.rip(this.CurrentEntity); this.Kri() || this.$ri())
     }
     OnDestroyed()
     {
-
         this.CurrentEntity = void 0;
         this.dri = void 0;
         this.wri.clear();
@@ -120,21 +108,17 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     OnShowHud()
     {
-
         super.OnShowHud();
         for (const t of this.Pri) t.SetActive(!1)
     }
     OnHideHud()
     {
-
         super.OnHideHud()
     }
     OnTick(t)
     {
-
-        if (this.IsHudVisible && (this.p7e && !this.eip && ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Valid))
+        if (this.IsHudVisible && (this.p7e && !this.tip && ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Valid))
         {
-
             var s, i;
             e = this.j$e();
             for (const r of this.xri.values()) r.IsValid() && (i = r.GetHudEntityData()).IsValid() && (s = i.GetLocation(); s = this.GetInEllipsePosition(e, s)[0]; i = i.GetDistanceSquaredTo(e); i = MathUtils_1.MathUtils.RangeClamp(i; this.Vri; this.Fri; this.Ori; this.kri), r.Refresh(i / CommonDefine_1.PERCENTAGE_FACTOR, s); r.GetActive() || r.SetActive(!0))
@@ -142,39 +126,32 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe)
     }
     OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity; this.GUe), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.fHe)
     }
     rni()
     {
-
         var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (t)
             for (const s of t) s.IsInit && this.jri(s.Entity) && this.Wri(s.Entity)
     }
     nni()
     {
-
         for (let t = 0; t < this.bri; t++) this.ani()
     }
     sni()
     {
-
         this.DestroyAllHudUnit();
         this.Pri.length = 0;
         this.xri.clear()
     }
     ani()
     {
-
         this.NewHudUnit(MonsterCursorUnit_1.MonsterCursorUnit, "UiItem_MonCursor_Prefab").then(t =>
         {
-
             t.SetActive(!1);
             this.Pri.push(t)
         }, () =>
@@ -182,82 +159,69 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     Wri(t)
     {
-
         var t = this.HudEntitySet.Add(t);
-        s = (t.SetComponent(0); t.SetComponent(1); t.SetComponent(220), t.ListenForTagCountChanged(-1371021686; this.Yri); t.GetMonsterMatchType());
+        s = (t.SetComponent(0); t.SetComponent(1); t.SetComponent(222), t.ListenForTagCountChanged(-1371021686; this.Yri); t.GetMonsterMatchType());
         let i = this.Bri.get(s);
         i || (i = new Set; this.Bri.set(s, i)), i.add(t)
     }
     Xri(t)
     {
-
         var s;
         i = this.HudEntitySet.GetByEntity(t);
         i && (s = i.GetMonsterMatchTypeNumber(); this.HudEntitySet.Remove(t); this.wri.delete(i); t = this.Bri.get(s)) && t.delete(i)
     }
-    tip(t)
-    {
-
-        t = t.Entity.GetComponent(220);
-        this.p7e = t.HasTag(1996802261);
-        this.eip = t.HasTag(-92344892)
-    }
     iip(t)
     {
-
+        t = t.Entity.GetComponent(222);
+        this.p7e = t.HasTag(1996802261);
+        this.tip = t.HasTag(-92344892)
+    }
+    rip(t)
+    {
         this.qng();
-        t = t.Entity.GetComponent(220);
+        t = t.Entity.GetComponent(222);
         this.f7e = t.ListenForTagAddOrRemove(1996802261; this.v7e, MonsterCursorHandle.SYe);
-        this.Ztp = t.ListenForTagAddOrRemove(-92344892; this.oip, MonsterCursorHandle.SYe)
+        this.eip = t.ListenForTagAddOrRemove(-92344892; this.nip, MonsterCursorHandle.SYe)
     }
     qng()
     {
-
         this.f7e?.EndTask();
         this.f7e = void 0;
-        this.Ztp?.EndTask();
-        this.Ztp = void 0
+        this.eip?.EndTask();
+        this.eip = void 0
     }
-    rip()
+    oip()
     {
-
-        this.p7e && !this.eip ? this.Kri() : (this.Jri(); this.$ri())
+        this.p7e && !this.tip ? this.Kri() : (this.Jri(); this.$ri())
     }
     Kri()
     {
-
-        return !(this.HudEntitySet.Num() <= 0 || !this.p7e || this.eip || (this.hni(), 0))
+        return !(this.HudEntitySet.Num() <= 0 || !this.p7e || this.tip || (this.hni(), 0))
     }
     hni()
     {
-
         TimerSystem_1.TimerSystem.Has(this.Gri) || (this.Gri = TimerSystem_1.TimerSystem.Forever(this.zri; this.qri))
     }
     $ri()
     {
-
         TimerSystem_1.TimerSystem.Has(this.Gri) && (TimerSystem_1.TimerSystem.Remove(this.Gri); this.Gri = void 0)
     }
     eni()
     {
-
         for (const t of this.HudEntitySet.GetAll())
             if (this.lni(t); this.Nri.size >= this.bri) break;
         this._ni(this.Nri)
     }
     tni()
     {
-
         for (const t of this.wri)
             if (this.lni(t); this.Nri.size >= this.bri) return this._ni(this.Nri), !0;
         return !1
     }
     ini()
     {
-
         for (let t = 2; 1 <= t; t--)
         {
-
             var s = this.Bri.get(t);
             if (s && !(s.size <= 0))
                 for (const i of s)
@@ -267,11 +231,9 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     oni()
     {
-
         ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.PVs, 192; this.wal);
         for (const s of this.wal)
         {
-
             var t = this.HudEntitySet.GetByEntityId(s.Id);
             if (t && (this.lni(t, !1) && this.Nri.size >= this.bri)) break
         }
@@ -279,29 +241,24 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     lni(t; s = !0)
     {
-
         return !!t.IsValid() && !(s && t.GetEntity().DistanceWithCamera > this.PVs || !this.cni(t) || this.mni(t.GetLocationProxy()) || (this.Nri.add(t.GetId()), 0))
     }
     cni(t)
     {
-
         return MonsterCursorHandle.dni.Start(), !t.ContainsTagById(1996802261) || t.ContainsTagById(1963731483) ? (MonsterCursorHandle.dni.Stop(), !1) : (MonsterCursorHandle.dni.Stop(), !0)
     }
     mni(t)
     {
-
         MonsterCursorHandle.Cni.Start();
         t = this.gri.CheckPositionInScreen(t; this.gri.CameraAdjustController.CheckInScreenMinX; this.gri.CameraAdjustController.CheckInScreenMaxX; this.gri.CameraAdjustController.CheckInScreenMinY; this.gri.CameraAdjustController.CheckInScreenMaxY);
         return MonsterCursorHandle.Cni.Stop(), t
     }
     _ni(t)
     {
-
         var s, i;
         e = [];
         for (const h of this.xri.values())
         {
-
             var r = h.GetEntityId();
             t.has(r) || (h.Deactivate(); h.SetActive(!1), e.push(r); this.Pri.push(h))
         }
@@ -310,40 +267,33 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     }
     pni(t, s)
     {
-
         var i;
         s && (i = t.GetId(); s.GetEntityId() !== i) && (s.Activate(t); this.xri.set(i, s))
     }
     Qri(t)
     {
-
         var s;
         t?.IsValid() && (t = t.GetId(); s = this.gni(t)) && s.IsValid() && (s.Deactivate(); s.SetActive(!1); this.xri.delete(t); this.Pri.push(s))
     }
     Jri()
     {
-
         for (const t of this.xri.values()) t.IsValid() && (t.Deactivate(); t.SetActive(!1); this.Pri.push(t));
         this.xri.clear()
     }
     gni(t)
     {
-
         return this.xri.get(t)
     }
     fni()
     {
-
         return this.Pri.pop()
     }
     j$e()
     {
-
         return this.dri.ActorLocationProxy
     }
     jri(t)
     {
-
         var s;
         return !!ObjectSystem_1.ObjectSystem.IsValid(t) && !!(t = t.GetComponent(0)) && "Monster" === t.GetBaseInfo()?.Category?.MainType && (s = t.GetEntityCamp(); 2 === CampUtils_1.CampUtils.GetCampRelationship(s, 0)) && void 0 !== (s = t.GetMonsterMatchType()) && 3 !== s
     }

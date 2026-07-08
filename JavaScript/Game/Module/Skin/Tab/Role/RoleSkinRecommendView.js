@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSkinRecommendView = void 0;
@@ -15,27 +14,22 @@ UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence")
 RoleSkinRecommendItem_1 = require("./RoleSkinRecommendItem");
 class RoleSkinRecommendView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CFl = void 0;
         this.A6i = void 0;
         this.t3i = (e, i, t) =>
         {
-
             this.A6i.RecommendId === e && this.Og()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.ExtraParams;
         i = (this.A6i = ModelManager_1.ModelManager.PayShopModel.GetRecommendDataById(e), ModelManager_1.ModelManager.PayShopModel.GetPayShopGoods(this.A6i.RecommendId));
         i = (i || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 27, "PayShopData is null", ["id", e]); this.A6i.PrefabPath);
@@ -46,22 +40,18 @@ class RoleSkinRecommendView extends UiTabViewBase_1.UiTabViewBase
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.t3i)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.t3i)
     }
     OnBeforeShow()
     {
-
         this.Og(), (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer()).PlayLevelSequenceByName("Start")
     }
     Og()
     {
-
         this.CFl.Refresh(this.A6i.Id)
     }
 }

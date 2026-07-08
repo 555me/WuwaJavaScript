@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarAoGuSiTaSlot = void 0;
@@ -11,10 +10,8 @@ SpecialEnergyBarKeyItem_1 = require("../SpecialEnergyBarKeyItem");
 SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 class SpecialEnergyBarAoGuSiTaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wUd = [];
         this.dJs = [];
@@ -22,21 +19,17 @@ class SpecialEnergyBarAoGuSiTaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     }
     OnInitData()
     {
-
         this.wUd.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(130601));
         this.wUd.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(130602))
     }
     async InitKeyItem(e)
     {
-
         if (await super.InitKeyItem(e), !Info_1.Info.IsInTouch())
         {
-
             this.dJs.push(this.KeyItem);
             var t = [];
             for (const a of this.wUd)
             {
-
                 var r = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem;
                 r.SetConfig(a);
                 this.dJs.push(r);
@@ -47,15 +40,12 @@ class SpecialEnergyBarAoGuSiTaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     }
     SetKeyItemEnable(e, t; r = !1)
     {
-
         this.dJs[e].RefreshKeyEnable(t, r)
     }
     SetKeyItemType(t)
     {
-
         if (this.LUd !== t)
         {
-
             this.LUd = t;
             for (let e = 0; e < this.dJs.length; e++) this.dJs[e].SetUiActive(t === e)
         }

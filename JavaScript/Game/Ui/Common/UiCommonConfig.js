@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiCommonConfig = void 0;
@@ -10,15 +9,12 @@ NpcSystemBackgroundByViewName_1 = require("../../../Core/Define/ConfigQuery/NpcS
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class UiCommonConfig extends ConfigBase_1.ConfigBase
 {
-
     GetNpcSystemBackgroundByViewName(e)
     {
-
         return NpcSystemBackgroundByViewName_1.configNpcSystemBackgroundByViewName.GetConfig(e)
     }
     GetInteractBackgroundByViewName(e)
     {
-
         return InteractBackGroundByViewName_1.configInteractBackGroundByViewName.GetConfig(e)
     }
 }

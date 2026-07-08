@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MarkItemTopRightIconHandle = void 0;
@@ -12,17 +11,14 @@ MarkItemDataUtil_1 = require("../../MarkItemDataUtil");
 MarkItemComponentHandle_1 = require("./MarkItemComponentHandle");
 class MarkItemTopRightIconHandle extends MarkItemComponentHandle_1.MarkItemComponentHandle
 {
-
     OnInit()
     {
-
         this.Context.MarkItemEntity.Resource.TopRightIconPath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish");
         this.Update();
         this.ApplyModified()
     }
     OnUpdate()
     {
-
         var e = this.Context.MarkItemEntity.GamePlay.MarkId;
         t = this.Context.MarkItemEntity.GamePlay.MarkType;
         n = this.Context.MarkItemEntity;
@@ -33,12 +29,10 @@ class MarkItemTopRightIconHandle extends MarkItemComponentHandle_1.MarkItemCompo
     }
     OnSetVisible(e)
     {
-
         this.Context.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(1, e)
     }
     OnApplyModified()
     {
-
         var e;
         t = this.Context.MarkItemEntity.ViewLifeCircle;
         t.IsChildViewStateDirty(1) && (e = t.IsChildViewVisible(1); t.SetChildViewVisibleClean(1); this.Context.TopRightIconSprite.SetUIActive(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkTopRightIconUpdate))

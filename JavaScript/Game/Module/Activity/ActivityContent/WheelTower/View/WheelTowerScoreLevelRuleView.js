@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerScoreLevelRuleView = void 0;
@@ -14,27 +13,22 @@ LoopScrollView_1 = require("../../../../Util/ScrollView/LoopScrollView");
 WheelTowerScoreLevelTargetItem_1 = require("../Component/RoundSelect/WheelTowerScoreLevelTargetItem");
 class WheelTowerScoreLevelRuleView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.F_C = void 0;
         this.AMo = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UILoopScrollViewComponent], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
         this.F_C = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(3).GetOwner(), () => new WheelTowerScoreLevelTargetItem_1.WheelTowerScoreLevelTargetItem);

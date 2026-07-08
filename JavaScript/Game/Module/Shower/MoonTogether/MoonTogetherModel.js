@@ -16,7 +16,7 @@ class MoonTogetherModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.IsInMoonTogether = !1;
-        this.cTp = 0;
+        this._Lp = 0;
         this.slo = 0;
         this.HandleEntityId = 0
     }
@@ -31,11 +31,11 @@ class MoonTogetherModel extends ModelBase_1.ModelBase
     SendAndSave()
     {
         this.IsInMoonTogether = !0;
-        this.cTp !== this.slo && (this.cTp && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger; this.cTp, 1); this.slo && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger; this.slo, 1); this.cTp = this.slo)
+        this._Lp !== this.slo && (this._Lp && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger; this._Lp, 1); this.slo && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger; this.slo, 1); this._Lp = this.slo)
     }
     get CurInviteRoleId()
     {
-        return this.cTp
+        return this._Lp
     }
     IsLinkageRole(e)
     {
@@ -47,7 +47,7 @@ class MoonTogetherModel extends ModelBase_1.ModelBase
     }
     ClearCurInviteRole()
     {
-        this.cTp = 0;
+        this._Lp = 0;
         this.slo = 0
     }
 }

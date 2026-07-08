@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ConfigCommon = exports.toNumberTemp = exports.ConfigBase = exports.dataIntRef = exports.dataRef = void 0;
@@ -17,55 +16,44 @@ exports.dataRef = (0, puerts_1.$ref)(void 0);
 exports.dataIntRef = (0, puerts_1.$ref)(0);
 class ConfigBase
 {
-
     constructor()
     {
-
         this.RowId = 0
     }
 }
 
 function toNumberTemp(o)
 {
-
     return Number(o)
 }
 exports.ConfigBase = ConfigBase;
 exports.toNumberTemp = toNumberTemp;
 class ConfigCommon
 {
-
     static SetLruCapacity(o)
     {
-
         this.G9.Capacity = o
     }
     static SetDynamicConnectDb(o)
     {
-
         this.P7d = o
     }
     static GetDynamicConnectDb()
     {
-
         return this.P7d
     }
     static SaveConfig(o, n; t = 1)
     {
-
         this.G9.Put(o, n, t)
     }
     static GetConfig(o)
     {
-
         return this.G9.Get(o)
     }
     static ToList(n)
     {
-
         if (n)
         {
-
             var t = n.length;
             e = new Array(t);
             for (let o = 0; o < t; o++) e[o] = n[o];
@@ -74,12 +62,10 @@ class ConfigCommon
     }
     static GetProjectContentDir()
     {
-
         return ConfigCommon.N9 || (ConfigCommon.N9 = "" + UE.BlueprintPathsLibrary.ProjectContentDir()), ConfigCommon.N9
     }
     static InitDataStatement(o, n, t)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.InitDataStatement(o, n, t);
         if (ConfigCommon.O9.Start(), 0 !== o) return ConfigCommon.O9.Stop(), o;
         n.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
@@ -87,7 +73,6 @@ class ConfigCommon
         o = ConfigStatementLibSync_1.ConfigStatementLibSync.CreateStatement(e, t);
         switch (o)
         {
-
             case -1:
                 Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "找不到Db连接", ["path", e]);
                 break;
@@ -98,7 +83,6 @@ class ConfigCommon
     }
     static GetLangStatementId(o, n, t; e = "")
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.GetLangStatementId(o, n, t, e);
         ConfigCommon.k9.Start(), n.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
         e = e && 0 !== e.length ? e : LanguageSystem_1.LanguageSystem.PackageLanguage;
@@ -107,14 +91,9 @@ class ConfigCommon
         i = (C || (C = new Map, ConfigCommon.F9.set(o, C)), C.get(e));
         if (!i)
         {
-
-            var m = ConfigCommon.GetProjectContentDir() + `Aki/ConfigDB/${
-
-e
-}/` + n;
+            var m = ConfigCommon.GetProjectContentDir() + `Aki/ConfigDB/${e}/` + n;
             switch (i = ConfigStatementLibSync_1.ConfigStatementLibSync.CreateStatement(m, t))
             {
-
                 case -1:
                     Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "找不到语言表Db连接", ["path", m]);
                     break;
@@ -127,11 +106,9 @@ e
     }
     static ClearLangAllStatementId(o, n)
     {
-
         if (ConfigCommon.P7d) CommonDbConnectManager_1.CommonDbConnectManager.ClearLangAllStatementId(o, n);
         else
         {
-
             n = n + o;
             for (const t of ConfigCommon.F9.get(n)?.values() ?? []) UE.KuroPrepareStatementLib.DestroyStatement(t);
             ConfigCommon.F9.delete(n)
@@ -139,13 +116,11 @@ e
     }
     static CheckStatement(o, ...n)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.CheckStatement(o, ...n);
         let t = !0;
         e = "";
         switch (o)
         {
-
             case 0:
                 e = "语句未初始化！";
                 break;
@@ -159,12 +134,10 @@ e
     }
     static BindBigInt(o, n, t, ...e)
     {
-
         return ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.BindBigInt(o, n, t, ...e) : (ConfigCommon.V9.Start(), "bigint" != typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 int64 失败", ["handleId", o], ["bindingIndex", n], ["value", t], ...e), ConfigCommon.V9.Stop(), !1) : ((t = UE.KuroPrepareStatementLib.SetBindingValueBigInt(o, n, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 int64 失败", ["handleId", o], ["bindingIndex", n], ...e), ConfigCommon.V9.Stop(), t))
     }
     static BindInt(o, n, t, ...e)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindInt(o, n, t, ...e);
         ConfigCommon.H9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueInt(o, n, t);
@@ -172,7 +145,6 @@ e
     }
     static BindFloat(o, n, t, ...e)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindFloat(o, n, t, ...e);
         ConfigCommon.j9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueFloat(o, n, t);
@@ -180,7 +152,6 @@ e
     }
     static BindFloat64(o, n, t, ...e)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindFloat64(o, n, t, ...e);
         ConfigCommon.mtl.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueFloat64(o, n, t);
@@ -188,7 +159,6 @@ e
     }
     static BindBool(o, n, t, ...e)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindBool(o, n, t, ...e);
         ConfigCommon.W9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueBool(o, n, t);
@@ -196,7 +166,6 @@ e
     }
     static BindString(o, n, t, ...e)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindString(o, n, t, ...e);
         ConfigCommon.K9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueString(o, n, t);
@@ -204,24 +173,20 @@ e
     }
     static ClearBind(o)
     {
-
         ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.ClearBind(o) : UE.KuroPrepareStatementLib.ClearBindings(o)
     }
     static Reset(o, ...n)
     {
-
         var t;
         return ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.Reset(o, ...n) : ((t = UE.KuroPrepareStatementLib.Reset(o)) || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "重置语句失败！", ["handleId", o], ...n), t)
     }
     static Step(o; n = !1, ...t)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.Step(o, n, ...t);
         var e = UE.KuroPrepareStatementLib.Step(o);
         let C = "";
         switch (e)
         {
-
             case 0:
                 C = n ? "配置表中没有该数据，请确认该问题，或修改为合理的查询！" : void 0;
                 break;
@@ -241,7 +206,6 @@ e
     }
     static GetValue(o, n, ...t)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.GetValue(o, n, ...t);
         ConfigCommon.Q9.Start();
         n = UE.KuroPrepareStatementLib.GetColumnValueBytes(o, n, exports.dataRef), n || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "获取配置表字段数值出错", ["handleId", o], ...t);
@@ -250,7 +214,6 @@ e
     }
     static GetValueInt(o, n, ...t)
     {
-
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.GetValueInt(o, n, ...t);
         ConfigCommon.$um.Start();
         n = UE.KuroPrepareStatementLib.GetColumnValueInt32(o, n, exports.dataIntRef), n || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 62, "获取配置表int字段数值出错", ["handleId", o], ...t);
@@ -259,7 +222,6 @@ e
     }
     static CloseAllConnection()
     {
-
         (ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager : ConfigStatementLibSync_1.ConfigStatementLibSync).CloseAllConnection()
     }
 }(exports.ConfigCommon = ConfigCommon).N9 = void 0;

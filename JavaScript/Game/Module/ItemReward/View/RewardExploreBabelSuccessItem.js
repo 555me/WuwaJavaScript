@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardExploreBabelSuccessItem = void 0;
@@ -15,45 +14,36 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class RewardExploreBabelSuccessItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.U_c = void 0;
         this.gDo = () =>
         {
-
             return new BabelTowerUnlockBuffItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIHorizontalLayout]]
     }
     OnStart()
     {
-
         this.U_c = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.gDo)
     }
     Refresh(e)
     {
-
         var i = e.StarTextParam;
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TextKey, ...i.Params), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TipTextId), e.NewBabelBuffIds);
         e = e.NewBabelDeTermIds;
         if (this.GetText(1).SetUIActive(0 !== i.length || 0 !== e.length); 0 === i.length && 0 === e.length) this.GetItem(2).SetUIActive(!1);
         else
         {
-
             this.GetItem(2).SetUIActive(!0);
             var r = [];
             for (const t of i)
             {
-
                 const e = {
-
                     Id: t,
                     IsDeTerm: !1,
                     CanClick: !1
@@ -62,9 +52,7 @@ class RewardExploreBabelSuccessItem extends UiPanelBase_1.UiPanelBase
             }
             for (const s of e)
             {
-
                 const e = {
-
                     Id: s,
                     IsDeTerm: !0,
                     CanClick: !1
@@ -79,17 +67,13 @@ class RewardExploreBabelSuccessItem extends UiPanelBase_1.UiPanelBase
 exports.RewardExploreBabelSuccessItem = RewardExploreBabelSuccessItem;
 class BabelTowerUnlockBuffItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.aFi = () =>
         {
-
             var e = {
-
                 IsDeTerm: this.Pe.IsDeTerm,
                 ConfigId: this.Pe.Id,
                 ShowWays: !1
@@ -99,14 +83,12 @@ class BabelTowerUnlockBuffItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.aFi]]
     }
     Refresh(e, i, r)
     {
-
         let t = void 0;
         s = void 0;
         var o = (this.Pe = e).IsDeTerm;

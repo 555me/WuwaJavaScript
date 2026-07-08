@@ -20,14 +20,14 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
         this.Proxy = t;
         this.Layout = void 0;
         this.NeedTick = !1;
-        this.Xup = () =>
+        this.Zcp = () =>
         {
             var t = new GolemHackingMatrixVerticalPanel_1.GolemHackingMatrixVerticalPanel(this.Proxy);
-            return t.OnHoverCallback = this.Yup;
-            t.OnUnHoverCallback = this.zup;
+            return t.OnHoverCallback = this.edp;
+            t.OnUnHoverCallback = this.tdp;
             t.OnClickedCallback = this.hJs, t
         };
-        this.Yup = t =>
+        this.edp = t =>
         {
             var [i, s] = this.Proxy.GetIndexPos(t);
             this.OnHoverFakeVisible(t);
@@ -36,7 +36,7 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
             this.UpdateBtnActiveState();
             this.Proxy.OnHoveredMatrixGrid(t)
         };
-        this.zup = t =>
+        this.tdp = t =>
         {
             var [, i] = this.Proxy.GetIndexPos(t);
             this.OnUnHoverFakeHide(t), (i ? this.GetTexture(5) : this.GetTexture(4)).SetUIActive(!1);
@@ -53,7 +53,7 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
             s.SetChangeColor(!i, h);
             e.SetChangeColor(i, r), i ? s.SetAnchorOffsetY(-1 * (1 + GRID_WIDTH * t)) : e.SetAnchorOffsetX(1 + GRID_WIDTH * t)
         };
-        this.Jup = () =>
+        this.idp = () =>
         {
             this.SetNeedTick(!1);
             var t = this.GetTexture(4);
@@ -67,17 +67,17 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
             });
             this.OnUnHoverFakeHide(0, !0);
             this.GetSprite(3)?.SetFillAmount(1);
-            this.Zup(this.Proxy.GetMaxTime())
+            this.rdp(this.Proxy.GetMaxTime())
         };
-        this.ecp = t =>
+        this.odp = t =>
         {
             for (const i of this.Layout.GetLayoutItemList()) i.OnCodeHover(t)
         };
-        this.tcp = () =>
+        this.ndp = () =>
         {
             for (const t of this.Layout.GetLayoutItemList()) t.OnCodeUnHover()
         };
-        this.vdp = () =>
+        this.Tmp = () =>
         {
             var i = new Map;
             for (const t of this.Layout.GetLayoutItemList())
@@ -109,14 +109,14 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.Xup);
+        this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.Zcp);
         this.InitCallback();
         this.InitGamePlay();
         this.GetTexture(5).SetUIActive(!1)
     }
     InitCallback()
     {
-        this.Proxy.ResetMatrixCallback = this.Jup;
+        this.Proxy.ResetMatrixCallback = this.idp;
         this.Proxy.StartMatrixTickCallback = () =>
         {
             this.SetNeedTick(!0)
@@ -125,14 +125,14 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
         {
             this.SetNeedTick(!1)
         };
-        this.Proxy.HoverCodeCallback = this.ecp;
-        this.Proxy.UnHoverCodeCallback = this.tcp;
-        this.Proxy.OnGetHelpTips = this.vdp
+        this.Proxy.HoverCodeCallback = this.odp;
+        this.Proxy.UnHoverCodeCallback = this.ndp;
+        this.Proxy.OnGetHelpTips = this.Tmp
     }
     InitGamePlay()
     {
         var t = this.Proxy.GetNeedTick();
-        t = (this.GetItem(0)?.SetUIActive(!t); this.GetItem(1)?.SetUIActive(t), t && (this.GetSprite(3)?.SetFillAmount(1); this.Zup(this.Proxy.GetMaxTime())); this.Proxy.GetGridInfoMatrix());
+        t = (this.GetItem(0)?.SetUIActive(!t); this.GetItem(1)?.SetUIActive(t), t && (this.GetSprite(3)?.SetFillAmount(1); this.rdp(this.Proxy.GetMaxTime())); this.Proxy.GetGridInfoMatrix());
         this.Layout.RefreshByData(t, () =>
         {
             this.UpdateBtnActiveState()
@@ -150,7 +150,7 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
     {
         for (const i of this.Layout.GetLayoutItemList()) i.OnHoverFakeVisible(t)
     }
-    Zup(t)
+    rdp(t)
     {
         var i = Math.floor(Math.floor(t) / 60);
         s = Math.floor(t) % 60;
@@ -186,7 +186,7 @@ class GolemHackingMatrixPanel extends UiPanelBase_1.UiPanelBase
     OnTick(t)
     {
         var i;
-        this.NeedTick && ([t, i] = this.Proxy.AddCurrentTime(t), i <= 0 || (this.Zup(t); this.GetSprite(3)?.SetFillAmount(t / i), t <= 0 && this.SetNeedTick(!1)))
+        this.NeedTick && ([t, i] = this.Proxy.AddCurrentTime(t), i <= 0 || (this.rdp(t); this.GetSprite(3)?.SetFillAmount(t / i), t <= 0 && this.SetNeedTick(!1)))
     }
 }
 exports.GolemHackingMatrixPanel = GolemHackingMatrixPanel;

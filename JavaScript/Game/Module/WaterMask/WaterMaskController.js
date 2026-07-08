@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WaterMaskView = void 0;
@@ -17,20 +16,16 @@ UiLayerType_1 = require("../../Ui/Define/UiLayerType");
 UiLayer_1 = require("../../Ui/UiLayer");
 class WaterMaskView extends UiControllerBase_1.UiControllerBase
 {
-
     static CanOpenView()
     {
-
         return !1
     }
     static OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.vOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetResolution; this.MOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BackLoginView; this.EOo)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo; this.vOo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetResolution; this.MOo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BackLoginView; this.EOo)
     }
 }
@@ -42,7 +37,6 @@ WaterMaskView.LOo = .09;
 WaterMaskView.vFt = 40;
 WaterMaskView.vOo = () =>
 {
-
     void 0 !== _a.SOo && _a.EOo();
     var e = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.WaterMask);
     t = (_a.SOo = UE.KuroActorManager.D_SpawnActor(Info_1.Info.World, UE.UIContainerActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0), _a.SOo.RootComponent);
@@ -57,7 +51,6 @@ WaterMaskView.vOo = () =>
     for (let a = 0; a < s; a++)
         for (let e = 0; e < o; e++)
         {
-
             var E = UE.KuroActorManager.D_SpawnActor(Info_1.Info.World, UE.UITextActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0);
             U = E.RootComponent;
             U = (E.K2_AttachRootComponentTo(t); U.SetDisplayName("WaterMaskText"); E.GetComponentByClass(UE.UIText.StaticClass()));
@@ -72,12 +65,10 @@ WaterMaskView.vOo = () =>
 };
 WaterMaskView.EOo = () =>
 {
-
     void 0 !== _a.SOo && (_a.SOo.K2_DestroyActor(); _a.SOo = void 0)
 };
 WaterMaskView.MOo = () =>
 {
-
     _a.EOo(), _a.vOo()
 };
 //# sourceMappingURL=WaterMaskController.js.map

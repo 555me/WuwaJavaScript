@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonItemData = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 ItemDataBase_1 = require("./ItemDataBase");
 class CommonItemData extends ItemDataBase_1.ItemDataBase
 {
-
     constructor(t, e, i, s, r)
     {
-
         super(t, i, s);
         this.UniqueId = 0;
         this.EndTime = 0;
@@ -44,108 +41,87 @@ class CommonItemData extends ItemDataBase_1.ItemDataBase
     }
     GetConfig()
     {
-
         return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(this.ConfigId)
     }
     GetUniqueId()
     {
-
         return this.UniqueId
     }
     GetMainType()
     {
-
         return this.MainTypeId
     }
     GetType()
     {
-
         return this.Type
     }
     GetMaxStackCount()
     {
-
         return this.MaxStackCount
     }
     GetQuality()
     {
-
         return this.QualityId
     }
     GetSortIndex()
     {
-
         return this.SortIndex
     }
     GetItemAccess()
     {
-
         return this.ItemAccess
     }
     GetShowTypeList()
     {
-
         return this.ShowTypes
     }
     GetUseCountLimit()
     {
-
         return this.UseCountLimit
     }
     GetRedDotDisableRule()
     {
-
         return this.RedDotDisableRule
     }
     HasRedDot()
     {
-
         var t = this.GetConfigId();
         return ModelManager_1.ModelManager.InventoryModel.IsCommonItemHasRedDot(t)
     }
     SetEndTime(t)
     {
-
         this.EndTime = t
     }
     IsLimitTimeItem()
     {
-
         return 0 < this.EndTime && !this.IsOverTime()
     }
     GetEndTime()
     {
-
         return this.EndTime
     }
     IsOverTime()
     {
-
         return !(this.EndTime <= 0) && this.EndTime <= TimeUtil_1.TimeUtil.GetServerTimeStamp()
     }
     IsValid()
     {
-
         return !this.IsOverTime()
     }
     IsBuffEquipItem()
     {
-
         return ConfigManager_1.ConfigManager.BuffItemConfig.IsEquipBuffItem(this.ConfigId)
     }
     IsBuffEquippedItem()
     {
-
         return !!this.IsBuffEquipItem() && ModelManager_1.ModelManager.BuffItemModel.IsEquippedBuffItem(this.ConfigId)
     }
     IsBuffItem()
     {
-
         return ConfigManager_1.ConfigManager.BuffItemConfig.IsBuffItem(this.ConfigId)
     }
     GetIsShowUseButton()
     {
-
         return this.ShowUseButton
     }
     GetItemViewDataInfo(t)

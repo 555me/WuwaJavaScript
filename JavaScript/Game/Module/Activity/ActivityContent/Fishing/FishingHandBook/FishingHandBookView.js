@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingHandBookView = void 0;
@@ -26,10 +25,8 @@ FishingHandBookItem_1 = require("./FishingHandBookItem");
 FishingHandBookTagItem_1 = require("./FishingHandBookTagItem");
 class FishingHandBookView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ETt = 0;
         this.qGe = [];
@@ -45,23 +42,19 @@ class FishingHandBookView extends UiViewBase_1.UiViewBase
         this.SPe = void 0;
         this.iP_ = () =>
         {
-
             var i = new FishingHandBookItem_1.FishingHandBookItem;
             return i.OnClickToggleCallBack = this.rP_, i
         };
         this.oP_ = () =>
         {
-
             return new FishingHandBookTagItem_1.FishingHandBookTagItem
         };
         this.nP_ = () =>
         {
-
             return new FishingHandBookDesItem_1.FishingHandBookDesItem
         };
         this.sP_ = () =>
         {
-
             var i = !ModelManager_1.ModelManager.FishingModel.FishingItemHandBookDataMap.get(this.ETt);
             if (i && !ModelManager_1.ModelManager.FishingModel.FishingItemHandBookUnlockTraceList.includes(this.ETt)) return void(0 < this.tP_ ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Fishing_VariationItemCannotTrace") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Fishing_NormalItemCannotTrace"));
             for (const e of ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(this.ETt).Tech)
@@ -72,7 +65,6 @@ class FishingHandBookView extends UiViewBase_1.UiViewBase
         };
         this.rP_ = (i, e, t) =>
         {
-
             this.zji?.SetToggleState(0, !1);
             this.zji = e;
             this.Og(i);
@@ -81,11 +73,9 @@ class FishingHandBookView extends UiViewBase_1.UiViewBase
         };
         this.aP_ = (i, e) =>
         {
-
             let t = 0;
             for (const s of this.qGe)
             {
-
                 if (s.Id === i) break;
                 t++
             }
@@ -94,19 +84,16 @@ class FishingHandBookView extends UiViewBase_1.UiViewBase
         };
         this.Z6e = i =>
         {
-
             const e = new Array;
             this.qGe = [];
             for (const s of i)
             {
-
                 var t = s;
                 e.push(t.Id);
                 this.qGe.push(t)
             }
             0 < e.length ? (this.YA_?.RefreshByData(e, !1, () =>
             {
-
                 this.YA_?.SelectGridProxy(0, !0);
                 this.Og(e[0])
             }); this.GetItem(4).SetUIActive(!1); this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!0); this.GetItem(19).SetUIActive(!0)) : (this.GetItem(4).SetUIActive(!0); this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!1); this.GetItem(19).SetUIActive(!1))
@@ -114,18 +101,15 @@ class FishingHandBookView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIText], [10, UE.UIItem], [9, UE.UIItem], [11, UE.UIText], [12, UE.UIItem], [13, UE.UIText], [15, UE.UIVerticalLayout], [14, UE.UIHorizontalLayout], [16, UE.UIButtonComponent], [17, UE.UIItem], [18, UE.UIText], [19, UE.UIItem], [20, UE.UIText]];
         this.BtnBindInfo = [[16;
 this.sP_]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.lqe.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.lqe.SetHelpBtnActive(!1);
@@ -140,14 +124,12 @@ this.sP_]]
     }
     OnStart()
     {
-
         var i = ModelManager_1.ModelManager.FishingModel.GetFishingItemList();
         this.eP_?.UpdateData(37, i);
         this.GetText(3).SetText(ModelManager_1.ModelManager.FishingModel.UnLockFishingItemCount + "/" + ModelManager_1.ModelManager.FishingModel.AllFishingItemCount)
     }
     Og(i)
     {
-
         this.ETt = i;
         var e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(i);
         t = (0 < e.Tech?.length ? (this.zA_?.RefreshByData(e.Tech); this.GetItem(12).SetUIActive(!0)) : this.GetItem(12).SetUIActive(!1), (this.tP_ = 0) < e.Relation ? (this.tP_ = e.Relation, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "FishingRelationText"); this.ZA_?.Refresh(this.tP_, !1, 0)) : 0 < e.ChildRelation && (this.tP_ = e.ChildRelation, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "FishingChildRelationText"); this.ZA_?.Refresh(this.tP_, !1, 0)); this.GetItem(10).SetUIActive(0 < this.tP_), !ModelManager_1.ModelManager.FishingModel.FishingItemHandBookDataMap.get(i));
@@ -159,41 +141,33 @@ this.sP_]]
     }
     hP_(i)
     {
-
         var e, t, s;
         n = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(i);
         a = [];
         0 < n.Area?.length && (t = n.Area[0]; t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(t); t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(t.Title), a.push(
         {
-
             DesText: "Fishing_Area",
             DataText: t
         })), 0 < n.Time && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FishingDefine_1.fishingItemTimeText[n.Time]) ?? "", a.push(
         {
-
             DesText: "Fishing_Time",
             DataText: t
         })), 0 < n.SizeWeight.length && (!(t = ModelManager_1.ModelManager.FishingModel.FishingItemHandBookDataMap.get(i)) ? (e = {
-
             DesText: "Fishing_MaxSize",
             DataText: s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FishingLockItemName") ?? ""
         }, a.push(
         {
-
             DesText: "Fishing_MinSize",
             DataText: s
         }), a.push(e)) : (s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Fishing_SizeDes") ?? ""; i = {
-
             DesText: "Fishing_MinSize",
             DataText: t.MinSize + s,
             IsSliver: (e = ModelManager_1.ModelManager.FishingModel.GetSizeIsGoldSize(i)).includes(0)
         }; t = {
-
             DesText: "Fishing_MaxSize",
             DataText: t.MaxSize + s,
             IsGolden: e.includes(2)
         }, a.push(i), a.push(t))), 0 < n.Reputation && (s = {
-
             DesText: "Fishing_AddCount",
             DataText: "+" + n.Reputation
         }, a.push(s));
@@ -202,10 +176,8 @@ this.sP_]]
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-
         if (0 !== i.length && "FishingHandBookItem" === i[0])
         {
-
             if (2 !== i.length) return;
             var i = Number(i[1]);
             if (0 <= i && i < this.qGe.length) return (i = this.YA_?.GetGridByDisplayIndex(i)) ? [i, i] : void 0
@@ -213,7 +185,6 @@ this.sP_]]
     }
     dH_()
     {
-
         ModelManager_1.ModelManager.FishingModel.FishingItemHandBookDataMap.get(this.ETt) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FishingHandBookItemRecord; this.ETt), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.FishingHandBookItemRecord))
     }
 }

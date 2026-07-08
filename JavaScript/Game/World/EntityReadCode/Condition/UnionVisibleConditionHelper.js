@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionVisibleConditionHelper = void 0;
@@ -14,13 +13,10 @@ FbTimePeriod_1 = require("./FbTimePeriod");
 FbWeather_1 = require("./FbWeather");
 class UnionVisibleConditionHelper
 {
-
     static GetUnionVisibleConditionObject(e)
     {
-
         switch (e)
         {
-
             case fb_condition_1.UnionVisibleCondition.Clock:
                 return new fb_condition_1.Clock;
             case fb_condition_1.UnionVisibleCondition.CompareVar:
@@ -39,10 +35,8 @@ class UnionVisibleConditionHelper
     }
     static ReadUnionVisibleCondition(e, i)
     {
-
         if (void 0 !== i) switch (e)
         {
-
             case fb_condition_1.UnionVisibleCondition.Clock:
                 return FbClock_1.FbClock.Create(i);
             case fb_condition_1.UnionVisibleCondition.CompareVar:

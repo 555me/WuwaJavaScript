@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbActiveRenjuPiece = void 0;
@@ -10,10 +9,8 @@ FbJigsawItemMatchedConfig_1 = require("./FbJigsawItemMatchedConfig");
 FbRenjuConfig_1 = require("./FbRenjuConfig");
 class FbActiveRenjuPiece
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -24,21 +21,17 @@ class FbActiveRenjuPiece
     }
     static Create(t)
     {
-
         if (t) return new FbActiveRenjuPiece(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get RenjuConfig()
     {
-
         if (!this.INh)
         {
-
             this.INh = !0;
             this.TNh = new Array;
             var e = this.FbDataInternal.renjuConfigLength();
@@ -46,7 +39,6 @@ class FbActiveRenjuPiece
                 for (let t = 0; t < e;
                     ++t)
                 {
-
                     var i = this.FbDataInternal.renjuConfig(t, new fb_component_1.RenjuConfig);
                     this.TNh.push(FbRenjuConfig_1.FbRenjuConfig.Create(i))
                 }
@@ -55,10 +47,8 @@ class FbActiveRenjuPiece
     }
     get ExitMatchedConfig()
     {
-
         if (!this.Y6l)
         {
-
             this.Y6l = !0;
             this.z6l = new Array;
             var e = this.FbDataInternal.exitMatchedConfigLength();
@@ -66,7 +56,6 @@ class FbActiveRenjuPiece
                 for (let t = 0; t < e;
                     ++t)
                 {
-
                     var i = this.FbDataInternal.exitMatchedConfig(t, new fb_component_1.JigsawItemMatchedConfig);
                     this.z6l.push(FbJigsawItemMatchedConfig_1.FbJigsawItemMatchedConfig.Create(i))
                 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCommonTipOption = exports.unionToUnionCommonTipOption = exports.UnionCommonTipOption = void 0;
@@ -27,10 +26,8 @@ var UnionCommonTipOption;
 
 function unionToUnionCommonTipOption(n, e)
 {
-
     switch (UnionCommonTipOption[n])
     {
-
         case "NONE":
             return;
         case "BadBuKingChallengeTip":
@@ -76,10 +73,8 @@ function unionToUnionCommonTipOption(n, e)
 
 function unionListToUnionCommonTipOption(n, e, o)
 {
-
     switch (UnionCommonTipOption[n])
     {
-
         case "NONE":
             return;
         case "BadBuKingChallengeTip":
@@ -123,7 +118,6 @@ function unionListToUnionCommonTipOption(n, e, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.BadBuKingChallengeTip = 1] = "BadBuKingChallengeTip";
     n[n.BlackCatWarning = 2] = "BlackCatWarning";

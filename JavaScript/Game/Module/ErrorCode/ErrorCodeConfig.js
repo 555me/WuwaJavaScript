@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ErrorCodeConfig = void 0;
@@ -15,39 +14,32 @@ StringUtils_1 = require("../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 class ErrorCodeConfig extends ConfigBase_1.ConfigBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Q5t = 1
     }
     SetForceShowDebugErrorType(r)
     {
-
         this.Q5t = r
     }
     GetConfigByCode(r)
     {
-
         var e = ErrorCodeById_1.configErrorCodeById.GetConfig(r);
         return e || Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 8, "没有错误码配置", ["code", r]), e
     }
     GetTextByErrorId(r)
     {
-
         r = this.GetConfigByCode(r);
         return r ? StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("UnknownErrorCodeText") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Text) ?? "" : ""
     }
     GetTextKeyByErrorId(r)
     {
-
         r = this.GetConfigByCode(r);
         return r ? StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("UnknownErrorCodeText") : r.Text : ""
     }
     IsTipsOnly(r)
     {
-
         return this.GetConfigByCode(r)?.IsTip ?? !1
     }
 }

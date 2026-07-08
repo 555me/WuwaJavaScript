@@ -66,14 +66,25 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
     }
     PlayScreenEffect(e, t, i)
     {
-        let s = this.PathToHandleMap.get(e);
-        s || ((s = this.GetHandle()).Path = e; this.PathToHandleMap.set(e, s));
-        var r = this.HandleIdGenerator++;
-        return s.HandleIds.add(r);
-        this.HandleMap.set(r, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "调用播放镜头特效接口", ["handleId", r], ["path", e]), i && (s.EffectData && !s.WaitingRootInit ? i.SetResult(void 0) : s.PlayedPromises.push(i));
-        1 === s.HandleIds.size && (s.LoadResId = this.uTa(e, t)), r
+        let r = this.PathToHandleMap.get(e);
+        r || ((r = this.GetHandle()).Path = e; this.PathToHandleMap.set(e, r));
+        var s = this.HandleIdGenerator++;
+        return r.HandleIds.add(s);
+        this.HandleMap.set(s, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "调用播放镜头特效接口", ["handleId", s], ["path", e]), i && (r.EffectData && !r.WaitingRootInit ? i.SetResult(void 0) : r.PlayedPromises.push(i));
+        1 === r.HandleIds.size && (r.LoadResId = this.uTa(e, t)), s
     }
-    t_0(e)
+    PlayScreenEffectForce(e, t)
+    {
+        var i = this.PathToHandleMap.get(e);
+        if (void 0 !== i?.EffectData)
+        {
+            i = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()?.Effects.Get(i.EffectData);
+            if (!(void 0 === i || !i.IsValid() || 3 === i.State)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 100, "屏幕特效强制播放: 上次特效未结束", ["path", e], ["playerState", i.State]));
+            this.EndScreenEffectByPath(e)
+        }
+        this.PlayScreenEffect(e, t)
+    }
+    qrv(e)
     {
         if (0 !== e.PlayedPromises.length)
         {
@@ -103,7 +114,7 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
                         return void(t.WaitingRootInit = !0)
                 }
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", i]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(e);
-                this.t_0(t)
+                this.qrv(t)
             }
         }, 102, e)
     }
@@ -117,7 +128,12 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "调用停止镜头特效接口", ["handleId", e]);
         var t = this.HandleMap.get(e);
-        t && t.HandleIds.has(e) && (t.HandleIds.delete(e); 0 === t.HandleIds.size) && (this.PathToHandleMap.delete(t.Path); this.cTa(t))
+        t && t.HandleIds.has(e) && (t.HandleIds.delete(e); this.HandleMap.delete(e); 0 === t.HandleIds.size) && (this.PathToHandleMap.delete(t.Path); this.cTa(t))
+    }
+    TrySetScreenEffectAlpha(e, t)
+    {
+        var i = this.HandleMap.get(e);
+        return !!i && !!i.HandleIds.has(e) && (i.EffectData && (e = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()?.Effects.Get(i.EffectData))?.IsValid() && (e.Alpha = t, e.UpdateComponentsAlpha(), e.BeforeStart()), !0)
     }
     OnClear()
     {
@@ -133,8 +149,9 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
     }
     cTa(e)
     {
+        for (const t of e.HandleIds) this.HandleMap.delete(t);
         e.HandleIds.clear();
-        this.t_0(e), e.EffectData && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "停止镜头特效", ["path", e.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(e.EffectData); e.EffectData = void 0), -1 !== e.LoadResId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.LoadResId); e.LoadResId = -1);
+        this.qrv(e), e.EffectData && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "停止镜头特效", ["path", e.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(e.EffectData); e.EffectData = void 0), -1 !== e.LoadResId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.LoadResId); e.LoadResId = -1);
         e.Path = void 0;
         e.RootType = 0;
         e.WaitingRootInit = !1;
@@ -143,17 +160,17 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
     SetFightRootInited(e)
     {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "设置战斗镜头特效根节点", ["isInit", e]); this.FightRootInited !== e && (this.FightRootInited = e))
-            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 0 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.t_0(t))
+            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 0 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.qrv(t))
     }
     SetGeneralRootInited(e)
     {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 39, "设置通用镜头特效根节点", ["isInit", e]); this.GeneralRootInited !== e && (this.GeneralRootInited = e))
-            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 2 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.t_0(t))
+            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 2 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.qrv(t))
     }
     SetCoverLoadingRootInited(e)
     {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 39, "设置通用镜头特效根节点", ["isInit", e]); this.CoverLoadingRootInited !== e && (this.CoverLoadingRootInited = e))
-            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 3 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.t_0(t))
+            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 3 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.qrv(t))
     }
     GetHandle()
     {

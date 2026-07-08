@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymBossCardItem = void 0;
@@ -15,10 +14,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class LordGymBossCardItem extends AutoAttachItem_1.AutoAttachItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$be = void 0;
         this.hhd = [];
@@ -27,17 +24,14 @@ class LordGymBossCardItem extends AutoAttachItem_1.AutoAttachItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem]]
     }
     BindOnSelected(e)
     {
-
         this.q6e = e
     }
     OnSelect()
     {
-
         this.q6e && this.q6e(this.GetCurrentShowItemIndex())
     }
     OnUnSelect()
@@ -46,23 +40,18 @@ class LordGymBossCardItem extends AutoAttachItem_1.AutoAttachItem
     {}
     OnRefreshItem(e)
     {
-
         e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(e);
         if (e)
         {
-
             var t = e.LordGymList;
             if (t && 0 !== t.length)
             {
-
                 e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(t[0]);
                 if (e)
                 {
-
                     e = e.MonsterList;
                     if (e && 0 !== e.length)
                     {
-
                         e = MonsterInfoById_1.configMonsterInfoById.GetConfig(e[0]);
                         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name);
                         this.SetTextureByPath(e.BigIcon; this.GetTexture(1));

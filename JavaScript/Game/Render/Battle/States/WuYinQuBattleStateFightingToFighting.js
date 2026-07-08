@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ WuYinQuBattleNameDefines_1 = require("../WuYinQuBattleNameDefines");
 WuYinQuBattleStateBase_1 = require("./WuYinQuBattleStateBase");
 class WuYinQuBattleStateFightingToFighting extends WuYinQuBattleStateBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Timer = 0;
         this.LastUseFlowmapSky = !1;
@@ -25,11 +22,9 @@ class WuYinQuBattleStateFightingToFighting extends WuYinQuBattleStateBase_1.defa
     }
     OnEnter(e)
     {
-
         const t = this.Owner.GetKuroLevelSequenceActor();
         t && UE.KismetSystemLibrary.IsValid(t) && UE.KismetSystemLibrary.IsValid(t.SequencePlayer) ? (this.Jar = t?.GetSequence(), UE.KismetSystemLibrary.IsValid(this.Jar) ? (t.SetSequence(this.Jar); this.Zar()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 38, "进入战斗过渡状态时没有Sequence资源，开始资源加载。"); this.zar = ResourceSystem_1.ResourceSystem.LoadAsync(t.LevelSequence.AssetPathName.toString(), UE.LevelSequence; e =>
         {
-
             this.zar = ResourceSystem_1.ResourceSystem.InvalidId, UE.KismetSystemLibrary.IsValid(e) ? (this.Jar = e; t.SetSequence(this.Jar); this.Zar()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderBattle", 38, "进入战斗过渡状态时没有Sequence资源，资源加载失败。", ["WuYinQuBattleActor";
 this.Owner?.GetName()])
         }))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderBattle", 38, "进入战斗过渡状态时没有SequencePlayer", ["WuYinQuBattleActor";
@@ -37,7 +32,6 @@ this.Owner?.GetName()])
     }
     Zar()
     {
-
         this.Timer = 0;
         var e = this.Owner.GetLastBattleState();
         t = this.Owner.GetCurrentBattleState();
@@ -54,11 +48,9 @@ this.Owner?.GetName()])
     }
     OnUpdate(e)
     {
-
         var t = this.Owner.GetCurrentBattleState();
         if (this.Timer > this.Owner.WuYinQuFightingData.FightingTransitionTime)
         {
-
             if (2 === t) return void this.StateMachine.Switch(2);
             if (3 === t) return void this.StateMachine.Switch(3);
             Log_1.Log.CheckError() && Log_1.Log.Error("RenderBattle", 11, "战斗过度状态错误!!!!")
@@ -67,7 +59,6 @@ this.Owner?.GetName()])
     }
     OnExit(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "退出战斗过度阶段");
         this.Jar = void 0;
         this.zar !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.zar); this.zar = ResourceSystem_1.ResourceSystem.InvalidId, Log_1.Log.CheckError()) && Log_1.Log.Error("RenderBattle", 38, "退出战斗过渡状态时还在加载资源，取消资源加载")

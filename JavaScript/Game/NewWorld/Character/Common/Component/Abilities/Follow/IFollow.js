@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FollowShooterAimTarget = exports.EntityHandleParameterContext = exports.PlayerFollowerSwallowHandler = exports.EPlayerFollowerHandlerType = exports.PlayerFollowerInfo = exports.WAIT_FOLLOWER_TIME = exports.PRIORITY_VEHICLE = exports.playerFollowerPriority = void 0;
@@ -12,10 +11,8 @@ exports.PRIORITY_VEHICLE = 103;
 exports.WAIT_FOLLOWER_TIME = 9e4;
 class PlayerFollowerInfo
 {
-
     constructor(e; o = 0)
     {
-
         this.CreatureDataId = e;
         this.Priority = o
     }
@@ -24,48 +21,38 @@ var EPlayerFollowerHandlerType;
 (exports.PlayerFollowerInfo = PlayerFollowerInfo).Compare = (e, o) => e.Priority - o.Priority,
     function (e)
     {
-
         e[e.FollowShooter = 0] = "FollowShooter";
         e[e.Vehicle = 1] = "Vehicle"
     }(EPlayerFollowerHandlerType = exports.EPlayerFollowerHandlerType || (exports.EPlayerFollowerHandlerType = {}));
 class PlayerFollowerSwallowHandler
 {
-
     constructor()
     {
-
         this.CommandInvoker = new GameCommand_1.CommandSwallowInvoker
     }
     AddFollowerReceiver()
     {
-
         return {
-
             ReceiveExecute: e =>
             {}
         }
     }
     RemoveFollowerReceiver()
     {
-
         return {
-
             ReceiveExecute: e =>
             {}
         }
     }
     FlushFollowerReceiver()
     {
-
         return {
-
             ReceiveExecute: () =>
             {}
         }
     }
     HasFollower(e)
     {
-
         return !1
     }
     OnClear()
@@ -74,26 +61,21 @@ class PlayerFollowerSwallowHandler
 exports.PlayerFollowerSwallowHandler = PlayerFollowerSwallowHandler;
 class EntityHandleParameterContext
 {
-
     constructor(e)
     {
-
         this.EntityHandle = e;
         this.OutPlayerFollowerHandlerType = void 0
     }
     IsValid()
     {
-
         return this.EntityHandle.Valid
     }
 }
 exports.EntityHandleParameterContext = EntityHandleParameterContext;
 class FollowShooterAimTarget
 {
-
     ComputeTargetWorldRotator(e, o)
     {
-
         return this.ComputeBaseRotator(e).Quaternion().op_Multiply(o.Quaternion()).Rotator()
     }
 }

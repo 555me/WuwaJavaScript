@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SeekTraceGridStateView = void 0;
@@ -9,10 +8,8 @@ const UE = require("ue");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class SeekTraceGridStateView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -20,17 +17,14 @@ class SeekTraceGridStateView extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     Refresh(e, s, t)
     {
-
         var r = this.GetItem(0);
         a = this.GetItem(1);
         switch (e)
         {
-
             case 0:
                 r.SetUIActive(!1);
                 a.SetUIActive(!1);
@@ -58,7 +52,6 @@ class SeekTraceGridStateView extends UiPanelBase_1.UiPanelBase
     {}
     GetKey(e, s)
     {
-
         return this.GridIndex
     }
 }

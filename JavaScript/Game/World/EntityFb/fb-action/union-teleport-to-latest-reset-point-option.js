@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTeleportToLatestResetPointOption = exports.unionToUnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption = void 0;
@@ -10,10 +9,8 @@ var UnionTeleportToLatestResetPointOption;
 
 function unionToUnionTeleportToLatestResetPointOption(t, e)
 {
-
     switch (UnionTeleportToLatestResetPointOption[t])
     {
-
         case "NONE":
             return;
         case "TeleportToLatestResetPointDirectly":
@@ -25,10 +22,8 @@ function unionToUnionTeleportToLatestResetPointOption(t, e)
 
 function unionListToUnionTeleportToLatestResetPointOption(t, e, o)
 {
-
     switch (UnionTeleportToLatestResetPointOption[t])
     {
-
         case "NONE":
             return;
         case "TeleportToLatestResetPointDirectly":
@@ -38,7 +33,6 @@ function unionListToUnionTeleportToLatestResetPointOption(t, e, o)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.TeleportToLatestResetPointDirectly = 1] = "TeleportToLatestResetPointDirectly"
 }(UnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption || (exports.UnionTeleportToLatestResetPointOption = {}));

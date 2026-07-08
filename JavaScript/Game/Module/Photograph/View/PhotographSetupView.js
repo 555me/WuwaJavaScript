@@ -118,7 +118,7 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [9, UE.UIExtendToggle], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [10, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UIItem], [11, UE.UIItem], [12, UE.UIScrollViewWithScrollbarComponent], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [9, UE.UIExtendToggle], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [10, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UIItem], [11, UE.UIItem], [12, UE.UIScrollViewWithScrollbarComponent], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.HKi], [1;
 this.oHe], [2;
@@ -136,7 +136,8 @@ this.Vgt]]
         this.Xva = this.GetItem(3).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass());
         this.nQi(this.Ifm, !0, !0);
         this.eQi();
-        this.UiScrollView = this.GetScrollViewWithScrollbar(12)
+        this.UiScrollView = this.GetScrollViewWithScrollbar(12);
+        this.GetItem(16).SetUIActive(!1)
     }
     OnBeforeDestroy()
     {
@@ -163,7 +164,8 @@ this.Vgt]]
     }
     SetPanelVisible(t)
     {
-        this.GetItem(11).SetUIActive(t)
+        this.GetItem(11).SetUIActive(t);
+        this.GetItem(16).SetUIActive(!t)
     }
     tQi()
     {

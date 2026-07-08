@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityWheelTowerRewardView = void 0;
@@ -19,10 +18,8 @@ ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 wheelTowerDiffList = [0, 1];
 class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0;
         this.ruf = void 0;
@@ -30,29 +27,24 @@ class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase
         this.ouf = !1;
         this.Hwn = () =>
         {
-
             var e = new RewardTabItem;
             return e.SetToggleClickCallback(this.pqe), e
         };
         this.pqe = e =>
         {
-
             this.ruf?.SelectGridProxy(e);
             this.ouf = 1 === e;
             this.nuf()
         };
         this.rOe = () =>
         {
-
             var e = new RewardItem;
             return e.SetOnClickReceiveCallback(this.suf), e
         };
         this.suf = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this.ouf).then(() =>
             {
-
                 this.ruf?.GetGenericLayout()?.RefreshWithoutDataSync();
                 this.nuf()
             })
@@ -60,42 +52,34 @@ class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.ruf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Hwn, void 0);
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.rOe, void 0)
     }
     OnStart()
     {
-
         this.ruf?.RefreshByData(wheelTowerDiffList, () =>
         {
-
             this.ruf?.GetScrollItemByIndex(0)?.SetToggleStateForce(!0, !0)
         }, !0);
         this.Qyi?.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         })
     }
     nuf()
     {
-
         const t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData;
         var e = t.GetLevelRecord(this.ouf);
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRewardConfigListByLevelId(e.gG_);
         const s = e =>
         {
-
             switch (t.GetTaskState(e))
             {
-
                 case 0:
                     return 0;
                 case 2:
@@ -106,7 +90,6 @@ class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase
         };
         e = [...e].sort((e, t) =>
         {
-
             var i = s(e.Id);
             r = s(t.Id);
             return i !== r ? i - r : e.Id - t.Id
@@ -117,35 +100,29 @@ class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase
 exports.ActivityWheelTowerRewardView = ActivityWheelTowerRewardView;
 class RewardTabItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.auf = -1;
         this.Erf = void 0;
         this.kqe = () =>
         {
-
             this.Erf?.(this.auf)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         const e = this.GetExtendToggle(0);
         e.CanExecuteChange.Bind(() => 1 !== e.ToggleState), ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.RecordReadReward()
     }
     Refresh(e, t, i)
     {
-
         var e = 1 === (this.auf = e);
         r = e ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal";
         r = (this.GetText(2)?.ShowTextNew(r), ModelManager_1.ModelManager.WheelTowerModel.ActivityData);
@@ -157,50 +134,41 @@ this.kqe]]
     }
     SetToggleClickCallback(e)
     {
-
         this.Erf = e
     }
     SetToggleStateForce(e, t)
     {
-
         this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, t)
     }
     OnDeselected(e)
     {
-
         this.SetToggleStateForce(!1, !1)
     }
 }
 class RewardItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.H3e = void 0;
         this.huf = void 0;
         this.FVc = () =>
         {
-
             this.huf?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.FVc]]
     }
     OnStart()
     {
-
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, void 0)
     }
     Refresh(e, t, i)
     {
-
         var r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRewardConfigById(e);
         r = (this.GetText(0)?.ShowTextNew(r.Desc), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(r.DropId));
         r = (this.H3e?.RefreshByData(r), ModelManager_1.ModelManager.WheelTowerModel.ActivityData);
@@ -211,7 +179,6 @@ this.FVc]]
     }
     SetOnClickReceiveCallback(e)
     {
-
         this.huf = e
     }
 }

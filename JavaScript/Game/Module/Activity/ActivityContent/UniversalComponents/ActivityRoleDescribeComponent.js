@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRoleDescribeComponent = void 0;
@@ -12,10 +11,8 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 SimpleGenericLayout_1 = require("../../../Util/Layout/SimpleGenericLayout");
 class ActivityRoleDescribeComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dFe = 0;
         this.SPe = void 0;
@@ -23,12 +20,10 @@ class ActivityRoleDescribeComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [3, UE.UITexture], [4, UE.UISprite], [2, UE.UIHorizontalLayout], [5, UE.UISprite]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.PlayLevelSequenceByName("Start");
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2));
@@ -38,7 +33,6 @@ class ActivityRoleDescribeComponent extends UiPanelBase_1.UiPanelBase
     }
     Update(e)
     {
-
         this.dFe = e;
         var i, t, s;
         e = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(this.dFe);
@@ -46,7 +40,6 @@ class ActivityRoleDescribeComponent extends UiPanelBase_1.UiPanelBase
     }
     n4e(e)
     {
-
         this.$be.RebuildLayout(e)
     }
 }

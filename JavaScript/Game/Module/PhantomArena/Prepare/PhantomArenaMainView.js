@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaMainView = void 0;
@@ -21,10 +20,8 @@ PhantomArenaMainViewSwitchItem_1 = require("./PhantomArenaMainViewSwitchItem");
 PhantomArenaRootViewBase_1 = require("./PhantomArenaRootViewBase");
 class PhantomArenaMainView extends PhantomArenaRootViewBase_1.PhantomArenaRootViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.R61 = void 0;
         this.CaptionItem = void 0;
@@ -33,54 +30,44 @@ class PhantomArenaMainView extends PhantomArenaRootViewBase_1.PhantomArenaRootVi
         this.CurShowRoleSpine = void 0;
         this.k7c = (i, t) =>
         {
-
             this.ViewModel.TextureCardRoleId !== i && (this.ViewModel.TextureCardRoleId = i; this.RefreshRoleTexture(t))
         };
         this.ShowRoleTexture = i =>
         {
-
             this.ViewModel.RoleTextureActive || this.ViewModel.TextureCardRoleId <= 0 || (this.ViewModel.RoleTextureActive = !0; this.SetRoleTextureUiActive(!0), i && (this.SequencePlayer.CheckSeqActorIsSeqPlaying(i = "RoleShow") ? this.SequencePlayer.ReplaySequenceByKey(i) : this.SequencePlayer.PlaySequencePurely(i)))
         };
         this.PlayRoleTextureChangeAnim = () =>
         {
-
             var i = "RoleShow";
             this.SequencePlayer.CheckSeqActorIsSeqPlaying(i) ? this.SequencePlayer.ReplaySequenceByKey(i) : this.SequencePlayer.PlaySequencePurely(i)
         };
         this.PlayRoleTextureShowAnim = () =>
         {
-
             var i = "RoleShow";
             this.SequencePlayer.CheckSeqActorIsSeqPlaying(i) ? this.SequencePlayer.ReplaySequenceByKey(i) : this.SequencePlayer.PlaySequencePurely(i)
         };
         this.HideRoleTexture = i =>
         {
-
             this.ViewModel.RoleTextureActive && (this.ViewModel.RoleTextureActive = !1, i) && (this.SequencePlayer.CheckSeqActorIsSeqPlaying(i = "RoleHide") ? this.SequencePlayer.ReplaySequenceByKey(i) : this.SequencePlayer.PlaySequencePurely(i))
         };
         this.RefreshRoleTexture = (i = !1) =>
         {
-
             var t = new UiAsyncTask_1.UiAsyncTask("PhantomArenaMainView", async () =>
             {
-
                 await this.RefreshRoleTextureAsync(), i && this.PlayRoleTextureChangeAnim()
             });
             this.RunAsyncTask(t)
         };
         this.RefreshRoleTextureAsync = async () =>
         {
-
             var t = this.ViewModel.TextureCardRoleId;
             if (!(t <= 0))
             {
-
                 var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(t);
                 e.LightTextureColor && this.GetTexture(2).SetColor(UE.Color.FromHex(e.LightTextureColor));
                 let i = this.RoleSpineMap.get(t);
                 if (!i)
                 {
-
                     e = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(e.RoleSpinePrefabPath; this.GetItem(6));
                     if (!e || !e.IsValid()) return;
                     (i = this.RoleSpineMap.get(t)) || (i = new PhantomArenaMainViewRoleSpineItem_1.PhantomArenaMainViewRoleSpineItem; this.RoleSpineMap.set(t, i); e.GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(!1), await i.CreateByActorAsync(e), await TimerSystem_1.GameplayTimerSystem.Wait(100))
@@ -90,7 +77,6 @@ class PhantomArenaMainView extends PhantomArenaRootViewBase_1.PhantomArenaRootVi
         };
         this.yUu = i =>
         {
-
             this.CurShowRoleSpine && this.CurShowRoleSpine.GetRootItem().SetUIActive(!1);
             i = this.RoleSpineMap.get(i);
             i && (i.GetRootItem().SetUIActive(!0); this.CurShowRoleSpine = i)
@@ -99,55 +85,45 @@ class PhantomArenaMainView extends PhantomArenaRootViewBase_1.PhantomArenaRootVi
         {};
         this.Dlu = i =>
         {
-
             "RoleHide" === i && this.SetRoleTextureUiActive(!1)
         };
         this.B6e = () =>
         {
-
             var i = this.ViewModel.GetOverrideCloseFunc();
             i ? i() : this.Back()
         };
         this.GetSwitchItem = () => this.R61;
         this.SetViewTitle = i =>
         {
-
             this.CaptionItem.SetTitleLocalText(i)
         };
         this.SetViewIcon = i =>
         {
-
             this.CaptionItem.SetTitleIconByResourceId(i)
         };
         this.SetViewHelpId = i =>
         {
-
             this.CaptionItem.SetHelpCallBack(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(i)
             })
         };
         this.SetViewHelpBtnActive = i =>
         {
-
             this.CaptionItem.SetHelpBtnActive(i)
         };
         this.Wbt = (i, t) =>
         {
-
             var e = this.GetCurChildView();
             e.ViewName === t.DynamicTabName && i.ViewData.SetAttachedView(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UIItem]]
     }
     OnRegisterViewData()
     {
-
         var i = this.OpenParam;
         this.ViewModel = new PhantomArenaMainViewModel_1.PhantomArenaMainViewModel;
         this.ActivityId = i.ActivityId;
@@ -167,28 +143,23 @@ class PhantomArenaMainView extends PhantomArenaRootViewBase_1.PhantomArenaRootVi
     }
     OnAddEventListener()
     {
-
         super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideFocusNeedUiTabView; this.Wbt)
     }
     OnRemoveEventListener()
     {
-
         super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideFocusNeedUiTabView; this.Wbt)
     }
     OnRegisterDefaultChildView()
     {
-
         var i = this.OpenParam;
         this.DefaultChildViewName = i.OpenView
     }
     OnRegisterContentItem()
     {
-
         this.ContentItem = this.GetItem(1)
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.R61 = new PhantomArenaMainViewSwitchItem_1.PhantomArenaMainViewSwitchItem;
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem;
@@ -200,13 +171,11 @@ this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])
     }
     SetRoleTextureUiActive(i)
     {
-
         this.GetTexture(2).SetUIActive(i);
         this.GetItem(6).SetUIActive(i)
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-
         if (i && !(i.length <= 0)) return "SwitchItem" === i[0] ? this.GetSwitchItem()?.GetGuideUiItemAndUiItemForShowEx(i) : this.GetCurChildView().GetGuideUiItemAndUiItemForShowEx(i)
     }
 }

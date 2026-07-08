@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -10,10 +9,8 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 class TsTaskChangePatrol extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PatrolIndex = 0;
         this.PatrolIdBlackboardKey = "";
@@ -23,7 +20,6 @@ class TsTaskChangePatrol extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsPatrolIndex = 0;
@@ -31,12 +27,10 @@ class TsTaskChangePatrol extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsPatrolIndex = this.PatrolIndex; this.TsPatrolIdBlackboardKey = this.PatrolIdBlackboardKey)
     }
     ReceiveExecuteAI(e, s)
     {
-
         this.InitTsVariables();
         var t;
         r = e.AiController;

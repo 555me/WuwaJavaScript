@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var r;
     s = arguments.length;
     i = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RbBaseComponent = void 0;
@@ -21,10 +19,8 @@ RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 let RbBaseComponent = class RbBaseComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IncId = void 0;
         this.OriginForward = void 0;
@@ -34,19 +30,17 @@ let RbBaseComponent = class RbBaseComponent extends EntityComponent_1.EntityComp
     }
     RegisterToGameplay(e)
     {
-
         this.IncId = e;
         this.OriginForward = ControllerHolder_1.ControllerHolder.RollBlockController.GetForwardVector(this.IncId);
         this.OriginRight = ControllerHolder_1.ControllerHolder.RollBlockController.GetRightVector(this.IncId)
     }
     IsMoving()
     {
-
         return !1
     }
     OnActualShow()
     {}
 };
-RbBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(337)], RbBaseComponent);
+RbBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(341)], RbBaseComponent);
 exports.RbBaseComponent = RbBaseComponent;
 //# sourceMappingURL=RbBaseComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityPhantomCollectConfig = void 0;
@@ -10,15 +9,12 @@ PhantomCollectTaskDescById_1 = require("../../../../../Core/Define/ConfigQuery/P
 ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class ActivityPhantomCollectConfig extends ConfigBase_1.ConfigBase
 {
-
     GetPhantomCollectConfig(e)
     {
-
         return PhantomCollectActivityById_1.configPhantomCollectActivityById.GetConfig(e)
     }
     GetPhantomCollectTaskDesc(e)
     {
-
         return PhantomCollectTaskDescById_1.configPhantomCollectTaskDescById.GetConfig(e)
     }
 }

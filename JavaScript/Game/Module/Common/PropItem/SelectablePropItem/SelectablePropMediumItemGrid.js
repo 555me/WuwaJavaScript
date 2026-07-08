@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SelectablePropMediumItemGrid = void 0;
@@ -12,60 +11,49 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../MediumItemGrid/LoopScrollMediumItemGrid");
 class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SelectablePropData = void 0;
         this.zBt = void 0;
         this.ZBt = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd; this.SelectablePropData.ItemId; this.SelectablePropData.IncId)
         }
     }
     OnSelected(e)
     {
-
         e && (e = {
-
             IsVisible: !0,
             LongPressConfigId: 1
         }; this.SetSelected(!0, !0); this.SetReduceButton(e))
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, !0)
     }
     SetSelected(e; t = !1)
     {
-
         this.RefreshUi(this.SelectablePropData);
         super.SetSelected(e, t)
     }
     OnStart()
     {
-
         this.GetItemGridExtendToggle().FocusListenerDelegate.Bind(this.ZBt)
     }
     OnBeforeDestroy()
     {
-
         this.GetItemGridExtendToggle().FocusListenerDelegate.Unbind();
         this.zBt = void 0
     }
     OnRefresh(e, t, i)
     {
-
         this.SelectablePropData = e;
         this.SetSelected(0 < e.SelectedCount, !0);
         this.zBt && this.zBt(this)
     }
     RefreshUi(e)
     {
-
         this.SelectablePropData = e;
         var t = ModelManager_1.ModelManager.InventoryModel;
         i = e.IncId;
@@ -75,18 +63,15 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
         let n = void 0;
         if (n = 0 < i ? t.GetAttributeItemData(i) : t.GetCommonItemData(s))
         {
-
             var a = this.SelectablePropData.SelectedCount;
             h = this.SelectablePropData.Count;
             d = {
-
                 Type: 4,
                 Data: e,
                 ItemConfigId: s,
                 StarLevel: o.QualityId,
                 ReduceButtonInfo:
                 {
-
                     IsVisible: 0 < a,
                     LongPressConfigId: 1
                 },
@@ -95,7 +80,6 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
             };
             switch (r)
             {
-
                 case 0:
                     d.BuffIconType = o.ItemBuffType;
                     d.IsOmitBottomText = !1, 0 < a ? (d.BottomTextId = "Text_ItemEnoughText_Text"; d.BottomTextParameter = [a, h]) : d.BottomText = h.toString();
@@ -126,16 +110,13 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
     }
     RefreshCostCount()
     {
-
         if (this.SelectablePropData)
         {
-
             var e = this.SelectablePropData.ItemDataType;
             t = this.SelectablePropData.SelectedCount;
             i = this.SelectablePropData.Count;
             switch (e)
             {
-
                 case 0:
                     0 < t ? this.SetBottomTextId("Text_ItemEnoughText_Text", [t, i]) : this.SetBottomText(this.SelectablePropData.Count.toString());
                     break;
@@ -149,7 +130,6 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
     }
     BindAfterApply(e)
     {
-
         this.zBt = e
     }
 }

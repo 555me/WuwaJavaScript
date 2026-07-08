@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerPassBuffShowItem = void 0;
@@ -11,21 +10,17 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class ShipTowerPassBuffShowItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText]]
     }
     Refresh(e)
     {
-
         this.fGt = e;
         var e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.fGt[0].ItemId);
         r = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e.QualityId);

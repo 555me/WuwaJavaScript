@@ -32,7 +32,8 @@ class AdventureGuideViewOpenData
     {
         this.OpenTabViewName = void 0;
         this.OpenParam = void 0;
-        this.NewSoundDetectTracingIdList = []
+        this.NewSoundDetectTracingIdList = [];
+        this.SkipAdventureManualRequest = !1
     }
 }
 exports.AdventureGuideViewOpenData = AdventureGuideViewOpenData;
@@ -64,7 +65,7 @@ class AdventureGuideView extends UiViewBase_1.UiViewBase
             var o = this.TabComponent.GetTabItemByIndex(e);
             this.TabViewComponent.ToggleCallBack(t, i, o; this.T6e);
             this.I6e = e;
-            this.f_0()
+            this.Vnv()
         };
         this.yqe = e =>
         {
@@ -101,7 +102,7 @@ class AdventureGuideView extends UiViewBase_1.UiViewBase
         {
             UiManager_1.UiManager.CloseView("AdventureGuideView")
         };
-        this.wOp = () =>
+        this.S5p = () =>
         {
             var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             0 === e || RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(e) ? ControllerHolder_1.ControllerHolder.ChannelController.OpenGameIntroduction() : ControllerHolder_1.ControllerHolder.ChannelController.OpenGameIntroductionByRoleId(e)
@@ -121,7 +122,7 @@ class AdventureGuideView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.B6e], [6;
-this.wOp]]
+this.S5p]]
     }
     OnAddEventListener()
     {
@@ -135,19 +136,20 @@ this.wOp]]
     {
         var e, t, i, o, n;
         r = [];
-        a = (this.y6e = this.GetButton(3), r.push(ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForAdventureManual()), r.push(this.InitTabComponent()); this.T6e = this.OpenParam; this.T6e.OpenTabViewName);
-        a ? this.I6e = this.x6e(a) : (a = ModelManager_1.ModelManager.DailyActivityModel.CheckIsRewardWaitTake(); e = ModelManager_1.ModelManager.DailyActivityModel.CheckIsFinish(); t = ModelManager_1.ModelManager.WeeklyChallengeModel.CheckIsRewardWaitTake(); i = ModelManager_1.ModelManager.WeeklyChallengeModel.CheckIsFinish(); o = ControllerHolder_1.ControllerHolder.AdventureGuideController.CheckCanGetTaskAward(); n = ModelManager_1.ModelManager.AdventureGuideModel.GetAllTaskFinish(), a ? this.I6e = this.x6e("DailyActivityTabView") : t ? (this.I6e = this.x6e("DailyActivityTabView"); this.T6e.OpenParam = 2) : o ? this.I6e = this.x6e("AdventureTargetView") : e ? i ? this.I6e = n ? this.x6e("NewSoundAreaView") : this.x6e("AdventureTargetView") : (this.I6e = this.x6e("DailyActivityTabView"); this.T6e.OpenParam = 2) : this.I6e = this.x6e("DailyActivityTabView"));
-        let s = void 0;
-        s = ModelManager_1.ModelManager.FunctionModel.IsOpen(10066) ? [ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.Power] : [ItemDefines_1.EItemId.Power], r.push(this.TabComponent.SetCurrencyItemList(s));
+        s = (this.y6e = this.GetButton(3); this.OpenParam);
+        s = (s?.SkipAdventureManualRequest || r.push(ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForAdventureManual()), r.push(this.InitTabComponent()); this.T6e = s; this.T6e.OpenTabViewName);
+        s ? this.I6e = this.x6e(s) : (s = ModelManager_1.ModelManager.DailyActivityModel.CheckIsRewardWaitTake(); e = ModelManager_1.ModelManager.DailyActivityModel.CheckIsFinish(); t = ModelManager_1.ModelManager.WeeklyChallengeModel.CheckIsRewardWaitTake(); i = ModelManager_1.ModelManager.WeeklyChallengeModel.CheckIsFinish(); o = ControllerHolder_1.ControllerHolder.AdventureGuideController.CheckCanGetTaskAward(); n = ModelManager_1.ModelManager.AdventureGuideModel.GetAllTaskFinish(), s ? this.I6e = this.x6e("DailyActivityTabView") : t ? (this.I6e = this.x6e("DailyActivityTabView"); this.T6e.OpenParam = 2) : o ? this.I6e = this.x6e("AdventureTargetView") : e ? i ? this.I6e = n ? this.x6e("NewSoundAreaView") : this.x6e("AdventureTargetView") : (this.I6e = this.x6e("DailyActivityTabView"); this.T6e.OpenParam = 2) : this.I6e = this.x6e("DailyActivityTabView"));
+        let a = void 0;
+        a = ModelManager_1.ModelManager.FunctionModel.IsOpen(10066) ? [ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.Power] : [ItemDefines_1.EItemId.Power], r.push(this.TabComponent.SetCurrencyItemList(a));
         for (const l of this.TabComponent.GetCurrencyItemList()) l.SetButtonFunction(() =>
         {
             PowerController_1.PowerController.OpenPowerView()
         });
         l.SetUiActive(!1);
         ModelManager_1.ModelManager.AdventureGuideModel.CurrentGuideTabName = this.TabDataList[this.I6e].ChildViewName;
-        var h, m, [, a] = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(63);
-        a.push(...ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(64)[1]);
-        for (const _ of a) _.SilentAreaDetectionRecord && (h = _.SilentAreaDetectionRecord.Conf.MapId; m = _.SilentAreaDetectionRecord.Conf.LevelPlayList[0], ModelManager_1.ModelManager.AdventureGuideModel.IsNightMareHaveConfig(h, m)) && r.push(ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestLevelPlayVarAsync(h, m));
+        var h, m, [, s] = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(63);
+        s.push(...ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(64)[1]);
+        for (const _ of s) _.SilentAreaDetectionRecord && (h = _.SilentAreaDetectionRecord.Conf.MapId; m = _.SilentAreaDetectionRecord.Conf.LevelPlayList[0], ModelManager_1.ModelManager.AdventureGuideModel.IsNightMareHaveConfig(h, m)) && r.push(ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestLevelPlayVarAsync(h, m));
         await Promise.all(r)
     }
     OnBeforeShow()
@@ -169,7 +171,7 @@ this.wOp]]
         this.TabComponent.SetCanChange(this.CanToggleChange);
         this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(2)), await this.RebuildTabItem()
     }
-    f_0()
+    Vnv()
     {
         var e = this.TabDataList[this.I6e].ChildViewName;
         this.GetButton(6)?.RootUIComp.SetUIActive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10097) && "NewSoundAreaView" === e)

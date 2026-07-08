@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, i)
 {
-
     var r;
     s = arguments.length;
     n = s < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActorDebugMovementComponent = void 0;
@@ -26,10 +24,8 @@ MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 WARNING_THRESHOLD_SQUARED = 25e6;
 let ActorDebugMovementComponent = class ActorDebugMovementComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorComp = void 0;
         this.UeDebugComp = void 0;
@@ -40,19 +36,16 @@ let ActorDebugMovementComponent = class ActorDebugMovementComponent extends Enti
     }
     OnStart()
     {
-
         return this.ActorComp = this.Entity.GetComponent(1);
         this.IsDebug = !1;
         this.ActorComp && (this.WLa = this.QLa.includes(this.ActorComp.CreatureData.GetEntityType()); this.LastRecordLocation.DeepCopy(this.ActorComp.ActorLocationProxy)), !0
     }
     SetDebug(t)
     {
-
         this.IsDebug !== t && (this.IsDebug = t; this.IsDebug) && (this.ActorComp?.Owner && (this.UeDebugComp = this.ActorComp.Owner.AddComponentByClass(UE.KuroDebugMovementComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)); this.UeDebugComp.Resigter())
     }
     MarkDebugRecord(t; e = 15; o = !1)
     {
-
         this.WLa && this.ActorComp && (!o && Vector_1.Vector.DistSquared(this.LastRecordLocation; this.ActorComp.ActorLocationProxy) > WARNING_THRESHOLD_SQUARED && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 6, "MarkDebugRecord 移动距离超五十米", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["EntityId";
 this.ActorComp.Entity.Id], ["Context", t], ["From";
@@ -63,7 +56,6 @@ this.ActorComp.Owner.GetName()]); this.LastRecordLocation.DeepCopy(this.ActorCom
     }
     static StaticMarkDebugRecord(t, e; o = 15; i = Vector_1.Vector.ZeroVector)
     {
-
         t.GetComponent(33).MarkDebugRecord(e, o)
     }
 };

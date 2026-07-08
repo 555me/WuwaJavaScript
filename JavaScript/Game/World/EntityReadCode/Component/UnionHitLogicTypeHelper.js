@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionHitLogicTypeHelper = void 0;
@@ -13,13 +12,10 @@ FbHitLogicChangeNextState_1 = require("./FbHitLogicChangeNextState");
 FbHitLogicChangeTargetState_1 = require("./FbHitLogicChangeTargetState");
 class UnionHitLogicTypeHelper
 {
-
     static GetUnionHitLogicTypeObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionHitLogicType.HitLogicChangeCountDownState:
                 return new fb_component_1.HitLogicChangeCountDownState;
             case fb_component_1.UnionHitLogicType.HitLogicChangeLockState:
@@ -36,10 +32,8 @@ class UnionHitLogicTypeHelper
     }
     static ReadUnionHitLogicType(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionHitLogicType.HitLogicChangeCountDownState:
                 return FbHitLogicChangeCountDownState_1.FbHitLogicChangeCountDownState.Create(t);
             case fb_component_1.UnionHitLogicType.HitLogicChangeLockState:

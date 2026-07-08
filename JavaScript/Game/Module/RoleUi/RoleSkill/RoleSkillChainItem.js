@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSkillChainItem = void 0;
@@ -11,10 +10,8 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 RoleSkillTreeSkillItemBase_1 = require("./RoleSkillTreeSkillItemBase");
 class RoleSkillChainItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SkillNodeItemList = [];
         this.LineItemList = [];
@@ -22,7 +19,6 @@ class RoleSkillChainItem extends UiPanelBase_1.UiPanelBase
     }
     Update(i, e)
     {
-
         this.SkillNodeItemList[0].Update(i, e);
         let r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(e).NodeIndex;
         t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i);
@@ -31,7 +27,6 @@ class RoleSkillChainItem extends UiPanelBase_1.UiPanelBase
             for (const l of a)
                 if (1 === l.ParentNodes.length && l.ParentNodes[0] === r)
                 {
-
                     this.SkillNodeItemList[e].Update(i, l.Id);
                     r = l.NodeIndex;
                     break
@@ -39,10 +34,8 @@ class RoleSkillChainItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshLine()
     {
-
         for (let e = 0; e < this.LineItemList.length; e++)
         {
-
             var i = e + 1;
             if (i >= this.SkillNodeItemList.length) return;
             var i = this.SkillNodeItemList[i];
@@ -55,28 +48,23 @@ class RoleSkillChainItem extends UiPanelBase_1.UiPanelBase
     }
     OnNodeLevelChange(e)
     {
-
         for (const i of this.SkillNodeItemList) i.OnNodeLevelChange(e);
         this.RefreshLine()
     }
     GetSkillNodeItems()
     {
-
         return this.SkillNodeItemList
     }
     SetSkillBranchEnable(e)
     {
-
         this.IsSkillBranchEnable = e
     }
     OnSkillBranchChanged()
     {
-
         for (const e of this.SkillNodeItemList) e.OnSkillBranchChanged()
     }
     FindDoubleTagSkillTog()
     {
-
         for (const e of this.SkillNodeItemList)
             if (e instanceof RoleSkillTreeSkillItemBase_1.RoleSkillTreeSkillItemBase && e.HasActiveBranchItem()) return e.GetRootItem()
     }

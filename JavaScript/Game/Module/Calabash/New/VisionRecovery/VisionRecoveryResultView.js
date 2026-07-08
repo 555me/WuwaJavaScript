@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionRecoveryResultView = void 0;
@@ -17,71 +16,59 @@ VisionRecoverySlotItem_1 = require("./VisionRecoverySlotItem");
 VisionRecoverySlotPanel_1 = require("./VisionRecoverySlotPanel");
 class VisionRecoveryResultView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xvt = void 0;
         this.$vt = void 0;
         this.Yvt = [];
         this.Jvt = () =>
         {
-
             this.CloseMe()
         };
         this.zvt = (e, i) =>
         {
-
             void 0 !== i && ItemController_1.ItemController.OpenItemTipsByItemUid(i.GetUniqueId(); i.GetConfigId())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent]];
         this.BtnBindInfo = [[5;
 this.Jvt]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.OpenParam;
         void 0 === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 58, "VisionRecoveryResultView responseData为空") : (this.Xvt = new VisionRecoverySlotPanel_1.VisionRecoverySlotPanel(void 0, !1), await this.Xvt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()); this.$vt = new VisionRecoverySlotItem_1.VisionRecoverySlotItem(this.zvt, !1), await this.$vt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()); this.Zvt(e.OBs); this.eMt(e.bMs), e instanceof Protocol_1.Aki.Protocol.Ols ? (await this.tMt(e.GBs); this.iMt(e.GBs)) : this.GetItem(2).SetUIActive(!1))
     }
     Zvt(e)
     {
-
         e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByPhantomItem(e);
         this.Xvt.RefreshUi(e)
     }
     eMt(e)
     {
-
         e = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByAddCountItemInfo(e);
         e.length <= 0 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 58, "VisionRecoveryResultView 主奖励为空") : this.$vt.RefreshUi(e[0])
     }
     async tMt(e)
     {
-
         var i = this.GetItem(2);
         if (e.length <= 0) i.SetUIActive(!1);
         else
         {
-
             const t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataListByAddCountItemInfo(e);
             if (t.length <= 0) Log_1.Log.CheckInfo() && Log_1.Log.Info("Calabash", 58, "VisionRecoveryResultView 次奖励转换失败，返回空");
             i.SetUIActive(!1);
             else
             {
-
                 i.SetUIActive(!0);
                 const o = this.GetItem(3);
                 r = this.GetItem(4);
                 s = new Array;
                 t.forEach(() =>
                 {
-
                     var e = new VisionRecoverySlotItem_1.VisionRecoverySlotItem(this.zvt, !1);
                     i = LguiUtil_1.LguiUtil.CopyItem(r, o);
                     s.push(e.CreateThenShowByActorAsync(i.GetOwner()));
@@ -89,7 +76,6 @@ this.Jvt]]
                 }), await Promise.all(s);
                 this.Yvt.forEach((e, i) =>
                 {
-
                     e.RefreshUi(t[i])
                 });
                 r.SetUIActive(!1)
@@ -98,13 +84,10 @@ this.Jvt]]
     }
     iMt(e)
     {
-
         e.length <= 0 || this.UiViewSequence.AddSequenceFinishEvent("Start", () =>
         {
-
             switch (ControllerHolder_1.ControllerHolder.UiNavigationNewController.RepeatCursorMove(), e.length)
             {
-
                 case 1:
                     this.UiViewSequence.PlaySequence("RewardA");
                     break;

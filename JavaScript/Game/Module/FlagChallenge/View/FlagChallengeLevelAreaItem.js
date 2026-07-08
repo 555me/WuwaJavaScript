@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlagChallengeLevelAreaItem = void 0;
@@ -13,10 +12,8 @@ FlagChallengeDefine_1 = require("../FlagChallengeDefine");
 FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 class FlagChallengeLevelAreaItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Xy = void 0;
@@ -24,35 +21,29 @@ class FlagChallengeLevelAreaItem extends UiPanelBase_1.UiPanelBase
         this.uhC = void 0;
         this.nqe = () =>
         {
-
             this.uhC?.(this.Pe.Id)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UIArtText], [5, UE.UITexture], [6, UE.UISprite], [7, UE.UIText], [8, UE.UIItem], [9, UE.UITexture]];
         this.BtnBindInfo = [[0;
 this.nqe]]
     }
     SetResIndex(e)
     {
-
         this._hC = e
     }
     Refresh(e, i)
     {
-
         this.Pe = e;
         this.Xy = i;
         this.RefreshView()
     }
     RefreshView()
     {
-
         if (this.Pe && this.Xy)
         {
-
             var i = this.Pe;
             s = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(i.ActivityId);
             t = s.GetLevelData(i.GetLevelId()).GetUiStyle();
@@ -67,7 +58,6 @@ this.nqe]]
             a = i.GetStrongholds();
             for (const r of a)
             {
-
                 var l = s.GetStrongholdData(r);
                 l && l.IsPass && e++
             }
@@ -76,7 +66,6 @@ this.nqe]]
     }
     SetButtonClickCallback(e)
     {
-
         this.uhC = e
     }
 }

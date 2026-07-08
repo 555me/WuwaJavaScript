@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionActorTurnToDataHelper = void 0;
@@ -13,13 +12,10 @@ FbActorTurnToPositionData_1 = require("./FbActorTurnToPositionData");
 FbActorTurnToTalkerData_1 = require("./FbActorTurnToTalkerData");
 class UnionActorTurnToDataHelper
 {
-
     static GetUnionActorTurnToDataObject(t)
     {
-
         switch (t)
         {
-
             case fb_action_1.UnionActorTurnToData.ActorTurnToEmptyData:
                 return new fb_action_1.ActorTurnToEmptyData;
             case fb_action_1.UnionActorTurnToData.ActorTurnToEntityData:
@@ -36,10 +32,8 @@ class UnionActorTurnToDataHelper
     }
     static ReadUnionActorTurnToData(t, r)
     {
-
         if (void 0 !== r) switch (t)
         {
-
             case fb_action_1.UnionActorTurnToData.ActorTurnToEmptyData:
                 return FbActorTurnToEmptyData_1.FbActorTurnToEmptyData.Create(r);
             case fb_action_1.UnionActorTurnToData.ActorTurnToEntityData:

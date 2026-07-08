@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MediumItemGridDangoPluginIconComponent = void 0;
@@ -12,30 +11,24 @@ DangoAbyssDefine_1 = require("../../../Dango/DangoAbyss/DangoAbyssDefine");
 MediumItemGridComponent_1 = require("./MediumItemGridComponent");
 class MediumItemGridDangoPluginIconComponent extends MediumItemGridComponent_1.MediumItemGridComponent
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture]]
     }
     GetLayoutLevel()
     {
-
         return 2
     }
     GetResourceId()
     {
-
         return "UiItem_ItemChipIcon"
     }
     RefreshByInfo(e)
     {
-
         this.OnRefresh(e)
     }
     OnRefresh(e)
     {
-
         var n, o;
         e = e.PluginItemId;
         i = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoItemById(e);

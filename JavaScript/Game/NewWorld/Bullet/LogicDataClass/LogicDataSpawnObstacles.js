@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const LogicDataBase_1 = require("./LogicDataBase");
 class LogicDataSpawnObstacles extends LogicDataBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Model = 0;
         this.Mesh = void 0;
@@ -23,7 +20,6 @@ class LogicDataSpawnObstacles extends LogicDataBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
 }

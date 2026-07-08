@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbUndergroundComponent = void 0;
@@ -9,10 +8,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
 FbUndergroundStateInfo_1 = require("./FbUndergroundStateInfo");
 class FbUndergroundComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -27,33 +24,27 @@ class FbUndergroundComponent
     }
     static Create(t)
     {
-
         if (t) return new FbUndergroundComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get TestState()
     {
-
         return this.Ekh || (this.Ekh = !0; this.Ikh = this.FbDataInternal.testState());
         this.Ikh
     }
     get IsRestartPlayer()
     {
-
         return this.Tkh || (this.Tkh = !0; this.bkh = this.FbDataInternal.isRestartPlayer());
         this.bkh
     }
     get DestroyTag()
     {
-
         if (!this.Lkh)
         {
-
             this.Lkh = !0;
             this.Akh = new Array;
             var s = this.FbDataInternal.destroyTagLength();
@@ -65,10 +56,8 @@ class FbUndergroundComponent
     }
     get StateInfo()
     {
-
         if (!this.xkh)
         {
-
             this.xkh = !0;
             this.Rkh = new Array;
             var s = this.FbDataInternal.stateInfoLength();
@@ -76,7 +65,6 @@ class FbUndergroundComponent
                 for (let t = 0; t < s;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.stateInfo(t, new fb_component_1.UndergroundStateInfo);
                     this.Rkh.push(FbUndergroundStateInfo_1.FbUndergroundStateInfo.Create(e))
                 }

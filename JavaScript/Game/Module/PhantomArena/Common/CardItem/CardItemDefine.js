@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.cardItemCreatorMap = void 0;
@@ -19,8 +18,7 @@ CardSpineComponent_1 = require("./Component/CardSpineComponent");
 CommonBaseCardComponent_1 = require("./Component/CommonBaseCardComponent");
 NewCommonBaseCardComponent_1 = require("./Component/NewCommonBaseCardComponent");
 exports.cardItemCreatorMap = {
-
-[0]: CommonBaseCardComponent_1.CommonBaseCardComponent,
+    [0]: CommonBaseCardComponent_1.CommonBaseCardComponent,
     1: NewCommonBaseCardComponent_1.NewCommonBaseCardComponent,
     2: CardLockComponent_1.CardLockComponent,
     3: BattleCardComponent_1.BattleCardComponent,

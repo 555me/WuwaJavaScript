@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AchievementDetailView = void 0;
@@ -25,10 +24,8 @@ AchievementGroupTitleItem_1 = require("./AchievementGroupTitleItem");
 AchievementSearchItem_1 = require("./AchievementSearchItem");
 class AchievementDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this._qe = void 0;
@@ -40,17 +37,14 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
         this.gqe = void 0;
         this.fqe = (e, t) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.pqe = e =>
         {
-
             var e = this.Cqe[e];
             t = (ModelManager_1.ModelManager.AchievementModel.CurrentSelectCategory = e; ModelManager_1.ModelManager.AchievementModel.AchievementSearchState = !1, ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryGroups(e.GetId()));
             if (!(t.length <= 0))
             {
-
                 const n = ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup;
                 var i = t.findIndex(e => e === n);
                 i = 0 <= i ? t[i] : t[0];
@@ -64,24 +58,20 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
         };
         this.yqe = e =>
         {
-
             e = this.Cqe[e];
             return new CommonTabData_1.CommonTabData(e.GetSprite(), new CommonTabTitleData_1.CommonTabTitleData(e.GetOrignalTitle()))
         };
         this.Iqe = () =>
         {
-
             this.Mqe()
         };
         this.Hbe = () =>
         {
-
             ModelManager_1.ModelManager.AchievementModel.RefreshSearchResult();
             this.Mqe()
         };
         this.Mbe = e =>
         {
-
             ModelManager_1.ModelManager.AchievementModel.CurrentSearchText = e, ModelManager_1.ModelManager.AchievementModel.RefreshSearchResult();
             ModelManager_1.ModelManager.AchievementModel.AchievementSearchState = !StringUtils_1.StringUtils.IsEmpty(e);
             this.Mqe();
@@ -89,7 +79,6 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
         };
         this.Tqe = () =>
         {
-
             var e = ModelManager_1.ModelManager.AchievementModel.AchievementSearchState;
             ModelManager_1.ModelManager.AchievementModel.AchievementSearchState = !1;
             ModelManager_1.ModelManager.AchievementModel.CurrentSearchText = StringUtils_1.EMPTY_STRING, e !== ModelManager_1.ModelManager.AchievementModel.AchievementSearchState && (this.Mqe(); this.Eqe());
@@ -97,23 +86,19 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
         };
         this.Lqe = (e, t, i) =>
         {
-
             return new AchievementGroupSmallItem_1.AchievementGroupSmallItem
         };
         this.Awe = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIDynScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.mqe = new AchievementGroupSmallDynItem_1.AchievementGroupSmallDynItem;
         this.gqe = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(1); this.GetItem(6); this.mqe; this.Lqe), await this.gqe.Init();
         this.uqe = new AchievementGroupDataItem_1.AchievementGroupDataItem(this.GetItem(4)), await this.uqe.Init();
@@ -124,7 +109,6 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
     }
     async Dqe()
     {
-
         var t = this.Cqe;
         i = this.lqe.CreateTabItemDataByLength(t.length);
         for (let e = 0; e < t.length; e++) i[e].RedDotName = "AchievementCategory", i[e].RedDotUid = t[e].GetId();
@@ -132,30 +116,25 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         var e = ModelManager_1.ModelManager.AchievementModel.CurrentSelectCategory;
         void 0 === e || (e = ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryIndex(e)) < 0 || this.lqe?.SelectToggleByIndex(e, !0)
     }
     OnStart()
     {
-
         this.cqe = new AchievementGroupTitleItem_1.AchievementGroupTitleItem;
         this.cqe.Initialize(this.GetItem(3));
         this.dqe = new CommonSearchComponent_1.CommonSearchComponent(this.GetItem(7); this.Mbe; this.Tqe)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementGroupChange; this.Iqe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementDataNotify; this.Hbe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementGroupChange; this.Iqe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementDataNotify; this.Hbe)
     }
     OnBeforeDestroy()
     {
-
         this.lqe && (this.lqe.Destroy(); this.lqe = void 0);
         this.cqe && (this.cqe.Destroy(); this.cqe = void 0);
         this.uqe && (this.uqe.Destroy(); this.uqe = void 0);
@@ -166,26 +145,22 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
     }
     vqe()
     {
-
         this.dqe?.ResetSearch(!0)
     }
     Eqe()
     {
-
         var e = ModelManager_1.ModelManager.AchievementModel;
         e = e.GetAchievementCategoryGroups(e.CurrentSelectCategory.GetId());
         this.gqe.RefreshByData(e)
     }
     Sqe()
     {
-
         var e = ModelManager_1.ModelManager.AchievementModel.AchievementSearchState;
         t = ModelManager_1.ModelManager.AchievementModel.GetSearchResultIfNull();
         this.GetItem(2).SetUIActive(e && !t)
     }
     Mqe()
     {
-
         var e = ModelManager_1.ModelManager.AchievementModel.AchievementSearchState;
         this.cqe.SetActive(!e);
         this.uqe.SetActive(!e);

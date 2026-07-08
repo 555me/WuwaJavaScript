@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbBatchBulletCasterComponent = void 0;
@@ -11,10 +10,8 @@ FbPosRot_1 = require("../Action/FbPosRot");
 FbBatchBulletItem_1 = require("./FbBatchBulletItem");
 class FbBatchBulletCasterComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -29,33 +26,27 @@ class FbBatchBulletCasterComponent
     }
     static Create(t)
     {
-
         if (t) return new FbBatchBulletCasterComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get WarningEffect()
     {
-
         return this.hXh || (this.hXh = !0; this.lXh = this.FbDataInternal.warningEffect());
         this.lXh
     }
     get MovementType()
     {
-
         return this.QY_ || (this.QY_ = !0; this.KY_ = this.FbDataInternal.movementType());
         this.KY_
     }
     get BulletList()
     {
-
         if (!this._Xh)
         {
-
             this._Xh = !0;
             this.cXh = new Array;
             var i = this.FbDataInternal.bulletListLength();
@@ -63,7 +54,6 @@ class FbBatchBulletCasterComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.bulletList(t, new fb_action_1.PosRot);
                     this.cXh.push(FbPosRot_1.FbPosRot.Create(e))
                 }
@@ -72,10 +62,8 @@ class FbBatchBulletCasterComponent
     }
     get BatchList()
     {
-
         if (!this.uXh)
         {
-
             this.uXh = !0;
             this.dXh = new Array;
             var i = this.FbDataInternal.batchListLength();
@@ -83,7 +71,6 @@ class FbBatchBulletCasterComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.batchList(t, new fb_component_1.BatchBulletItem);
                     this.dXh.push(FbBatchBulletItem_1.FbBatchBulletItem.Create(e))
                 }

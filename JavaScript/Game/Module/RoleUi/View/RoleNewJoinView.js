@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleNewJoinView = void 0;
@@ -21,10 +20,8 @@ SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout");
 RoleController_1 = require("../RoleController");
 class RoleNewJoinView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dFe = 0;
         this.UiCameraHandleData = void 0;
@@ -40,10 +37,8 @@ class RoleNewJoinView extends UiViewBase_1.UiViewBase
         this.l0o = !1;
         this.OnSequenceEventByStringParam = i =>
         {
-
             switch (i)
             {
-
                 case "Flash1":
                     this.eKt.NiagaraComponent.ReinitializeSystem();
                     break;
@@ -53,33 +48,27 @@ class RoleNewJoinView extends UiViewBase_1.UiViewBase
         };
         this.CloseViewEvent = () =>
         {
-
             this.wKt()
         };
         this.wKt = () =>
         {
-
             this.BKt(!0)
         };
         this.BKt = i =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 27, "GachaScene被关闭"), i && (UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AfterCloseGachaScene))
         };
         this._0o = () =>
         {
-
             this.$ne()
         };
         this.Cho = () =>
         {
-
             this.l0o || (this.l0o = !0; this.u0o())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UIHorizontalLayout], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[6;
 this.Cho], [7;
@@ -87,7 +76,6 @@ this._0o]]
     }
     OnBeforeCreate()
     {
-
         this.dFe = this.OpenParam;
         this.lKt = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(this.dFe).QualityId;
         this.FQc = new UiBehaviorGachaSequence_1.UiBehaviorGachaSequence;
@@ -95,27 +83,22 @@ this._0o]]
     }
     async OnCreateAsync()
     {
-
         await Promise.all([BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "RoleNewJoinView")])
     }
     async OnBeforeStartAsync()
     {
-
         await this.FQc.PreLoadLevelSequence(this.dFe)
     }
     OnStart()
     {
-
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(4))
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.OnSequenceEventByStringParam), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseGachaSceneView; this.CloseViewEvent)
     }
     OnHandleLoadScene()
     {
-
         this.exe = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("SceneCamera1"), 0);
         this.FQc.BindSceneSequenceCamera(this.exe);
         this.eKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Flash1"), 0);
@@ -144,23 +127,19 @@ this._0o]]
     }
     OnAfterShow()
     {
-
         this.l0o = !1;
         this.bl()
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.OnSequenceEventByStringParam), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseGachaSceneView; this.CloseViewEvent)
     }
     OnBeforeDestroy()
     {
-
         UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.UiCameraHandleData, GachaDefine_1.GACHA_BLEND_CAMERA)
     }
     bl()
     {
-
         this.yKt();
         this.Og();
         this.PlayGachaSequence();
@@ -169,7 +148,6 @@ this._0o]]
     }
     Og()
     {
-
         var i;
         e = this.dFe;
         e = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(e);
@@ -181,7 +159,6 @@ this._0o]]
     }
     PlayGachaSequence()
     {
-
         var i = new UE.MovieSceneSequencePlaybackSettings;
         i.bRestoreState = !0;
         i.bPauseAtEnd = !0;
@@ -191,13 +168,11 @@ this._0o]]
     }
     RKt()
     {
-
         var i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(this.dFe);
         1302 === i.Id ? this.hKt?.Yinlin() : 1404 === i.Id ? this.hKt?.Jiyan() : 1203 === i.Id ? this.hKt?.Anke() : 1503 === i.Id ? this.hKt?.Jueyuan() : 1301 === i.Id ? this.hKt?.Kakaluo() : 1603 === i.Id ? this.hKt?.Chun() : 1104 === i.Id ? this.hKt?.Awu() : 5 === i.QualityId ? this.hKt?.CharacterGolden() : 4 === i.QualityId && this.hKt?.CharacterPurple()
     }
     yKt()
     {
-
         this.tKt.SetActorHiddenInGame(!0);
         this.iKt.SetActorHiddenInGame(!0);
         this.oKt.SetActorHiddenInGame(!0);
@@ -207,17 +182,14 @@ this._0o]]
     }
     $ne()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseGachaSceneView)
     }
     async u0o()
     {
-
         await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "RoleNewJoinView");
         var i = [this.dFe];
         RoleController_1.RoleController.CloseAndOpenRoleMainView(this.Info.Name, 0; this.dFe, i, void 0, () =>
         {
-
             BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "RoleNewJoinView");
             this.$ne()
         })

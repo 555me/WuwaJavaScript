@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoMonopolyTaskItem = void 0;
@@ -15,34 +14,28 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 DangoMonopolyDefine_1 = require("./DangoMonopolyDefine");
 class DangoMonopolyTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0;
         this.ClickCallBack = void 0;
         this.qsi = void 0;
         this.hoc = () =>
         {
-
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.fGt.RewardItemId)
         };
         this.FVc = () =>
         {
-
             this.ClickCallBack?.(this.fGt)
         };
         this.IOe = () =>
         {
-
             UiManager_1.UiManager.CloseView("DangoMonopolyTaskView");
             this.fGt.JumpSource()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIText], [2, UE.UIText], [0, UE.UIItem], [4, UE.UIButtonComponent], [3, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UISprite], [7, UE.UIText], [8, UE.UIText], [9, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.FVc], [3;
@@ -50,7 +43,6 @@ this.IOe]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.qsi = new SmallItemGrid_1.SmallItemGrid;
         this.qsi.Initialize(this.GetItem(0).GetOwner());
@@ -62,12 +54,10 @@ this.IOe]]
     }
     OnStart()
     {
-
         this.GetText(5).ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.InProgress)
     }
     Refresh(t)
     {
-
         this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["";
 this.fGt]);
         this.GetText(1).ShowTextNew(this.fGt.TaskDesc);
@@ -77,23 +67,14 @@ this.fGt]);
     }
     NVc()
     {
-
         var t = this.GetText(2);
         o = 0 < this.fGt.TotalProgress;
-        t.SetUIActive(o), o && (o = `(${
-
-this.fGt.Progress
-}/${
-
-this.fGt.TotalProgress
-})`; t.SetText(o))
+        t.SetUIActive(o), o && (o = `(${this.fGt.Progress}/${this.fGt.TotalProgress})`; t.SetText(o))
     }
     K2o()
     {
-
         var t = this.fGt.RewardItemCount;
         t = {
-
             Data: this.fGt,
             Type: 4,
             ItemConfigId: this.fGt.RewardItemId,
@@ -104,7 +85,6 @@ this.fGt.TotalProgress
     }
     Usi()
     {
-
         var t = this.GetText(5);
         o = this.GetSprite(6);
         e = this.GetButton(4);
@@ -113,7 +93,6 @@ this.fGt.TotalProgress
         r = !!this.fGt.Source;
         switch (o.SetUIActive(!1); t.SetUIActive(!1), i.RootUIComp.SetUIActive(!1), e.RootUIComp.SetUIActive(!1); s.SetUIActive(!1); this.fGt.TaskState)
         {
-
             case Protocol_1.Aki.Protocol.IPc.Proto_NotCompleted:
                 t.SetUIActive(!r), i.RootUIComp.SetUIActive(r);
                 break;

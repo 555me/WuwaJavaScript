@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPatrolCycleOption = exports.unionToUnionPatrolCycleOption = exports.UnionPatrolCycleOption = void 0;
@@ -11,10 +10,8 @@ var UnionPatrolCycleOption;
 
 function unionToUnionPatrolCycleOption(o, e)
 {
-
     switch (UnionPatrolCycleOption[o])
     {
-
         case "NONE":
             return;
         case "PatrolCycleLooply":
@@ -28,10 +25,8 @@ function unionToUnionPatrolCycleOption(o, e)
 
 function unionListToUnionPatrolCycleOption(o, e, l)
 {
-
     switch (UnionPatrolCycleOption[o])
     {
-
         case "NONE":
             return;
         case "PatrolCycleLooply":
@@ -43,7 +38,6 @@ function unionListToUnionPatrolCycleOption(o, e, l)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.PatrolCycleLooply = 1] = "PatrolCycleLooply";
     o[o.PatrolCycleOncely = 2] = "PatrolCycleOncely"

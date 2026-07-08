@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SettingSliderReduceReverseInsideComponent = exports.SettingSliderIncreaseReverseInsideComponent = exports.SettingSliderReduceInsideComponent = exports.SettingSliderIncreaseInsideComponent = exports.SliderReduceInsideComponent = exports.SliderIncreaseInsideComponent = exports.SliderInsideComponent = void 0;
@@ -12,45 +11,36 @@ INTERVAL = .05;
 SLIDER_DEAD_AREA = .4;
 class SliderInsideComponent extends SliderComponent_1.SliderComponent
 {
-
     SetValue(e)
     {
-
         UiNavigationNewController_1.UiNavigationNewController.SliderInsideComponentSetValue(this.GetBindButtonTag(), e)
     }
     OnRefreshSelfHotKeyState(e)
     {
-
         var n = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(n) || ((e = e.GetFocusListener()) && (e = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(e, n)) ? this.SetVisibleMode(2, e.IsListenerActive()) : this.SetVisibleMode(2, !1))
+        StringUtils_1.StringUtils.IsEmpty(n) || ((e = e.GetFocusListener()) && this.IsLinkListener(e.GetOwner()) && (e = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(e, n)) ? this.SetVisibleMode(2, e.IsListenerActive()) : this.SetVisibleMode(2, !1))
     }
 }
 class SliderIncreaseInsideComponent extends(exports.SliderInsideComponent = SliderInsideComponent)
 {
-
     OnRelease(e)
     {
-
         this.SetValue(INTERVAL)
     }
     OnInputAxis(e, n)
     {
-
         n <= SLIDER_DEAD_AREA || this.SetValue(n * INTERVAL)
     }
 }
 exports.SliderIncreaseInsideComponent = SliderIncreaseInsideComponent;
 class SliderReduceInsideComponent extends SliderInsideComponent
 {
-
     OnRelease(e)
     {
-
         this.SetValue(-INTERVAL)
     }
     OnInputAxis(e, n)
     {
-
         n >= -SLIDER_DEAD_AREA || this.SetValue(n * INTERVAL)
     }
 }
@@ -59,40 +49,32 @@ const DEAD_AREA = .073;
 SETTING_INTERVAL = .01;
 class SettingSliderIncreaseInsideComponent extends SliderIncreaseInsideComponent
 {
-
     OnInputAxis(e, n)
     {
-
         n <= DEAD_AREA || this.SetValue(n * SETTING_INTERVAL)
     }
 }
 exports.SettingSliderIncreaseInsideComponent = SettingSliderIncreaseInsideComponent;
 class SettingSliderReduceInsideComponent extends SliderReduceInsideComponent
 {
-
     OnInputAxis(e, n)
     {
-
         n >= -DEAD_AREA || this.SetValue(n * SETTING_INTERVAL)
     }
 }
 exports.SettingSliderReduceInsideComponent = SettingSliderReduceInsideComponent;
 class SettingSliderIncreaseReverseInsideComponent extends SliderIncreaseInsideComponent
 {
-
     OnInputAxis(e, n)
     {
-
         n >= -DEAD_AREA || this.SetValue(-n * SETTING_INTERVAL)
     }
 }
 exports.SettingSliderIncreaseReverseInsideComponent = SettingSliderIncreaseReverseInsideComponent;
 class SettingSliderReduceReverseInsideComponent extends SliderReduceInsideComponent
 {
-
     OnInputAxis(e, n)
     {
-
         n <= DEAD_AREA || this.SetValue(-n * SETTING_INTERVAL)
     }
 }

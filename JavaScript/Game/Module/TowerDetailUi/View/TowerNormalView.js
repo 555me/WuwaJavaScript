@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerNormalView = void 0;
@@ -24,10 +23,8 @@ TowerAreaItem_1 = require("./TowerAreaItem");
 TowerTitleItem_1 = require("./TowerTitleItem");
 class TowerNormalView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.zji = void 0;
         this.HDo = void 0;
@@ -40,46 +37,37 @@ class TowerNormalView extends UiViewBase_1.UiViewBase
         this.KDo = 1;
         this.sGe = () =>
         {
-
             return new TowerAreaItem_1.TowerAreaItem
         };
         this.QDo = e =>
         {
-
             1 === e && (this.zji?.SetToggleState(0); this.zji = this.GetExtendToggle(4); this.SPe.StopCurrentSequence(); this.SPe.PlaySequencePurely("Switch"); this.XDo(TowerData_1.LOW_RISK_DIFFICULTY))
         };
         this.$Do = e =>
         {
-
             1 === e && (this.zji?.SetToggleState(0); this.zji = this.GetExtendToggle(5); this.SPe.StopCurrentSequence(); this.SPe.PlaySequencePurely("Switch"); this.XDo(TowerData_1.HIGH_RISK_DIFFICULTY))
         };
         this.Vcl = e =>
         {
-
             1 === e && (this.zji?.SetToggleState(0); this.zji = this.GetExtendToggle(18); this.SPe.StopCurrentSequence(); this.SPe.PlaySequencePurely("Switch"); this.XDo(TowerData_1.OVERLOCK_RISK_DIFFICULTY))
         };
         this.YDo = () =>
         {
-
             1 === ModelManager_1.ModelManager.TowerModel?.GetDifficultyRewardProgress(ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("HaveAllReward"), UiManager_1.UiManager.OpenView("TowerRewardView", void 0, (e, t) =>
             {
-
                 this.AddChildViewById(t)
             })
         };
         this.JDo = () =>
         {
-
             UiManager_1.UiManager.GetViewByName("TowerVariationView") ? this.CloseMe() : UiManager_1.UiManager.OpenViewAsync("TowerVariationView")
         };
         this.zDo = () =>
         {
-
             ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, 0)
         };
         this.ZDo = () =>
         {
-
             var e = ModelManager_1.ModelManager.TowerModel?.GetDifficultyRewardProgress(ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties);
             this.GetSprite(9)?.SetFillAmount(e);
             1 === e ? (this.GetItem(15)?.SetUIActive(!0); this.GetItem(16)?.SetUIActive(!0)) : (this.GetItem(15)?.SetUIActive(!1); this.GetItem(16)?.SetUIActive(!1))
@@ -87,7 +75,6 @@ class TowerNormalView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIExtendToggle], [5, UE.UIExtendToggle], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UISprite], [10, UE.UIButtonComponent], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIExtendToggle], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.YDo], [3;
@@ -99,27 +86,22 @@ this.Vcl]]
     }
     async eRo()
     {
-
         UiManager_1.UiManager.GetViewByName("TowerVariationView") && await UiManager_1.UiManager.CloseViewAsync("TowerVariationView");
         this.CloseMe()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTowerRewardReceived; this.ZDo)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTowerRewardReceived; this.ZDo)
     }
     OnStart()
     {
-
         var e = this.OpenParam;
         if (ModelManager_1.ModelManager.TowerModel.CheckInTower() && TowerController_1.TowerController.ClearAllHatredInTower(); this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); this.HDo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.sGe; this.GetItem(19).GetOwner()); this.Ncl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.sGe; this.GetItem(17).GetOwner()); this.jDo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.LOW_RISK_DIFFICULTY); this.dRo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY); this.Fcl = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.VARIATION_RISK_DIFFICULTY), e) switch (this.XDo(e), e)
         {
-
             case TowerData_1.LOW_RISK_DIFFICULTY:
                 this.zji = this.GetExtendToggle(4);
                 break;
@@ -136,11 +118,9 @@ this.Vcl]]
         this.GetItem(20).SetUIActive(ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.OVERLOCK_RISK_DIFFICULTY));
         this.gLt = new TowerTitleItem_1.TowerTitleItem(this.GetItem(0), () =>
         {
-
             var e;
             ModelManager_1.ModelManager.TowerModel.CheckInTower() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(137)).FunctionMap.set(2, () =>
             {
-
                 TowerController_1.TowerController.LeaveTower()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.eRo()
         });
@@ -150,22 +130,18 @@ this.Vcl]]
     }
     _rm()
     {
-
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {
-
             ModelManager_1.ModelManager.TowerModel.CheckInTower() && await TowerController_1.TowerController.LeaveTower()
         })
     }
     OnBeforeShow()
     {
-
         RedDotController_1.RedDotController.BindRedDot("TowerReward"; this.GetItem(6)), RedDotController_1.RedDotController.BindRedDot("TowerRewardByDifficulties"; this.GetItem(11), void 0, 1), RedDotController_1.RedDotController.BindRedDot("TowerRewardByDifficulties"; this.GetItem(12), void 0, 2), RedDotController_1.RedDotController.BindRedDot("TowerRewardByDifficulties"; this.GetItem(13), void 0, 3), RedDotController_1.RedDotController.BindRedDot("TowerRewardByDifficulties"; this.GetItem(22), void 0, 4);
         ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = this.KDo, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 3), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 4)
     }
     OnBeforeDestroy()
     {
-
         InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity();
         this.HDo && (this.HDo = void 0);
         this.zji = void 0;
@@ -175,12 +151,10 @@ this.Vcl]]
     }
     OnAfterHide()
     {
-
         RedDotController_1.RedDotController.UnBindGivenUi("TowerReward"; this.GetItem(6)), RedDotController_1.RedDotController.UnBindGivenUi("TowerRewardByDifficulties"; this.GetItem(11), 1), RedDotController_1.RedDotController.UnBindGivenUi("TowerRewardByDifficulties"; this.GetItem(12), 2), RedDotController_1.RedDotController.UnBindGivenUi("TowerRewardByDifficulties"; this.GetItem(13), 3), RedDotController_1.RedDotController.UnBindGivenUi("TowerRewardByDifficulties"; this.GetItem(22), 4)
     }
     XDo(e)
     {
-
         ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties = e;
         this.KDo = e;
         this.Hcl();
@@ -190,10 +164,8 @@ this.Vcl]]
     }
     Hcl()
     {
-
         switch (this.KDo)
         {
-
             case TowerData_1.LOW_RISK_DIFFICULTY:
                 ModelManager_1.ModelManager.TowerModel.CurrentTowerLock = !1;
                 this.GetItem(21).SetUIActive(!1);

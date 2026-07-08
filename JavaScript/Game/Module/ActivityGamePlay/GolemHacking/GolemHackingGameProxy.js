@@ -146,12 +146,12 @@ class GolemHackingGameProxy
             var r = this.InfoList[s];
             e.push(r.Code)
         }
-        return this.Dup(e), [this.CurGridGroup = i;
+        return this.qcp(e), [this.CurGridGroup = i;
 this.IsCurRow]
     }
-    Dup(t)
+    qcp(t)
     {
-        t = this.xup(t);
+        t = this.Gcp(t);
         let i = 0;
         e = 0;
         for (const h of t) i += 1 === h.State ? 1 : 0, e += 2 === h.State ? 1 : 0;
@@ -189,7 +189,7 @@ this.IsCurRow]
     }
     InitCodePanelInfo()
     {
-        this.Dup([])
+        this.qcp([])
     }
     NeedHelpBtn()
     {
@@ -207,13 +207,13 @@ this.IsCurRow]
         i = (t.Get(this.ConfigId) ?? 0) + 1;
         return t.Set(this.ConfigId, i), i
     }
-    xup(t)
+    Gcp(t)
     {
         var i = [];
-        for (const e of this.TargetCode) i.push(this.Bup(e, t));
+        for (const e of this.TargetCode) i.push(this.Ocp(e, t));
         return i
     }
-    Bup(e, r)
+    Ocp(e, r)
     {
         var i = {
             Code: [],
@@ -319,7 +319,7 @@ this.MaxTime]
     LogReport(t, i)
     {
         var e, r;
-        ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen && ((e = new LogReportDefine_1.GolemHackingEndEvent).i_id = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheLevelId; e.i_result = t; e.s_trace_id = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime.toString(); t = TimeUtil_1.TimeUtil.GetServerTime() - ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime; e.i_total_duration = t; r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingActivityLevelTime) ?? new Map, i ? !(i = r.get(e.i_id)) || t < i ? (e.i_pass_time = t, r.set(e.i_id, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingActivityLevelTime, r)) : e.i_pass_time = i : e.i_pass_time = r.get(e.i_id) ?? 0; t = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().GetLevelInfo(e.i_id).State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished; e.i_first_pass = t ? 0 : 1; e.i_recount = this.ResetCount; e.i_false_count = this.FailCount; e.i_count = this.CurAnswerIndexList.length; e.o_path = [...this.CurAnswerIndexList], ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
+        ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen && ((e = new LogReportDefine_1.GolemHackingEndEvent).i_id = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheLevelId; e.i_result = t; e.s_trace_id = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime.toString(); t = TimeUtil_1.TimeUtil.GetServerTime() - ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime; e.i_total_duration = t; r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingActivityLevelTime) ?? new Map, i ? !(i = r.get(e.i_id)) || t < i ? (e.i_pass_time = t, r.set(e.i_id, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingActivityLevelTime, r)) : e.i_pass_time = i : e.i_pass_time = r.get(e.i_id) ?? 0; t = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().GetLevelInfo(e.i_id).State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished; e.i_first_pass = t ? 0 : 1; e.i_recount = this.ResetCount; e.i_false_count = this.FailCount; e.i_count = this.CurAnswerIndexList.length; e.o_path = [...this.CurAnswerIndexList], ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
     }
 }
 exports.GolemHackingGameProxy = GolemHackingGameProxy;

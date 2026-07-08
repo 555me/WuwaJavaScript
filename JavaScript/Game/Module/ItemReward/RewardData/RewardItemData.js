@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardItemData = void 0;
@@ -9,10 +8,8 @@ const Log_1 = require("../../../../Core/Common/Log");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 class RewardItemData
 {
-
     constructor(t, e, i; s = 0)
     {
-
         this.ConfigId = 0;
         this.UniqueId = 0;
         this.Count = 0;
@@ -21,7 +18,7 @@ class RewardItemData
         this.F0i = 0;
         this.jPt = 0;
         this.Mal = 0;
-        this.Y8p = void 0;
+        this.yQp = void 0;
         this.ConfigId = t;
         this.Count = e;
         this.UniqueId = i;
@@ -32,33 +29,27 @@ class RewardItemData
     }
     GetConfig()
     {
-
         return this.Lo
     }
     GetTypeSortIndex()
     {
-
         return this.F0i
     }
     GetQualityId()
     {
-
         return this.jPt
     }
     GetDropItemType()
     {
-
         return this.Mal
     }
     SetRoleDevelopStateTagType(t)
     {
-
-        this.Y8p = t
+        this.yQp = t
     }
     GetRoleDevelopStateTagType()
     {
-
-        return this.Y8p
+        return this.yQp
     }
 }
 exports.RewardItemData = RewardItemData;

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbSetEntityVisible = void 0;
 class FbSetEntityVisible
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.V1h = !1;
         this.j1h = void 0;
@@ -19,15 +16,12 @@ class FbSetEntityVisible
     }
     static Create(t)
     {
-
         if (t) return new FbSetEntityVisible(t)
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var i = this.FbDataInternal.entityIdsLength();
@@ -39,7 +33,6 @@ class FbSetEntityVisible
     }
     get Visible()
     {
-
         return this.Amh || (this.Amh = !0; this.xmh = this.FbDataInternal.visible());
         this.xmh
     }

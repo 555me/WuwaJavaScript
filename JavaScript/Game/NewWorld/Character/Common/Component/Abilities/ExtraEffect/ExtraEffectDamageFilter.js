@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DamageFilter = void 0;
@@ -11,32 +10,26 @@ ExtraEffectBaseTypes_1 = require("./ExtraEffectBaseTypes");
 ExtraEffectSnapModifier_1 = require("./ExtraEffectSnapModifier");
 class DamageFilter extends ExtraEffectBase_1.BuffEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lNe = !1
     }
     InitParameters(e)
     {
-
         e = e.ExtraEffectParameters;
         this.lNe = Boolean(Number(e[0]))
     }
     OnExecute()
     {
-
         return !this.lNe
     }
     static ApplyEffects(e, r, t, a, s, f, i)
     {
-
-        var E = e.GetComponent(225);
-        r = r.GetComponent(225);
+        var E = e.GetComponent(227);
+        r = r.GetComponent(227);
         if (E && r)
         {
-
             var c = e.GetComponent(44);
             o = new ExtraEffectBaseTypes_1.RequirementPayload;
             s = (s && (o.SkillId = s; c = c.GetSkillInfo(s); o.SkillGenre = c?.SkillGenre ?? -1), f ? ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(f) : void 0);
@@ -44,7 +37,7 @@ class DamageFilter extends ExtraEffectBase_1.BuffEffect
             o.BulletId = BigInt(t);
             o.BulletTags = a ?? [];
             o.BattleFlags = i ?? [];
-            o.WeaponType = e.GetComponent(105)?.GetWeaponType() ?? ExtraEffectBaseTypes_1.DEFAULT_WEAPON_TYPE_NOT_PASS;
+            o.WeaponType = e.GetComponent(106)?.GetWeaponType() ?? ExtraEffectBaseTypes_1.DEFAULT_WEAPON_TYPE_NOT_PASS;
             for (const n of r.BuffEffectManager.FilterById(22))
                 if (n.Check(o, E) === n.Execute()) return !0
         }

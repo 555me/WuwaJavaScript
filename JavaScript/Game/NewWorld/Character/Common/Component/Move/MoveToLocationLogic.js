@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoveToPointConfig = exports.MoveToLocation = void 0;
@@ -27,10 +26,8 @@ RESET_LOCATION_TOLERANCE = 10;
 PER_TICK_MIN_MOVE_SPEED = 30;
 class MoveToLocation
 {
-
     constructor()
     {
-
         this.Jh = void 0;
         this.Hte = void 0;
         this.oRe = void 0;
@@ -50,26 +47,21 @@ class MoveToLocation
     }
     GetCurrentMoveToLocation()
     {
-
         return this.hqn?.Position ?? void 0
     }
     UpdateConfigMoveState(t)
     {
-
         this.hqn && (this.hqn.MoveState = t)
     }
     GetLastMoveToLocation()
     {
-
         let t = this.hqn?.Position;
         return (t = this.hqn?.NextMovePointConfig?.Empty ? t : this.hqn?.NextMovePointConfig?.Get(this.hqn.NextMovePointConfig.Size - 1)) ?? void 0
     }
     GetCurrentDistance()
     {
-
         if (this.hqn?.HasNextPoint())
         {
-
             var t = this.GetLastMoveToLocation();
             if (t) return this.hqn.IsFly ? Vector_1.Vector.Dist(this.Hte.ActorLocationProxy, t) : Vector_1.Vector.Dist2D(this.Hte.ActorLocationProxy, t)
         }
@@ -77,16 +69,14 @@ class MoveToLocation
     }
     Init(t)
     {
-
         this.Jh = t;
         this.Hte = this.Jh.GetComponent(3);
-        this.mBe = this.Jh.GetComponent(113);
-        this.oRe = this.Jh.GetComponent(190);
+        this.mBe = this.Jh.GetComponent(115);
+        this.oRe = this.Jh.GetComponent(192);
         this.wDe = this.Hte.CreatureData.GetPbDataId()
     }
     SetMoveToLocation(t)
     {
-
         return !!t && (this.ht(); this.uqn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "开始移动。", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["EntityId";
 this.Hte.Entity.Id], ["Config", t], ["CollisionEnable";
@@ -94,28 +84,23 @@ this.Hte.DisableCollisionHandle?.Empty]), !0)
     }
     UpdateMove(t)
     {
-
         var i;
-        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(); this.mie += t; this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0; this.yJo()), !(i = this.UpdateMoveToDirection()) && 0 === this.B$a && this.wXp(t) ? this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !0, () =>
+        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(); this.mie += t; this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0; this.yJo()), !(i = this.UpdateMoveToDirection()) && 0 === this.B$a && this.fh0(t) ? this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !0, () =>
         {
-
             this.B$a = 0;
             this.ResetPullbackLocation()
         }) : i ? (!this.cqn() || this.hqn.ResetCondition && !this.hqn.ResetCondition() || this.mqn(t); this.MoveEnd(1)) : this.hqn.ReturnTimeoutFailed && t > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(t))
     }
     ResetPullbackLocation()
     {
-
         this.B$a || (this.hqn.UpdateTargetPosition(); this.KJo.DeepCopy(this.hqn.Position); this.mqn(.001 * Time_1.Time.DeltaTime); this.MoveEnd(1))
     }
     Dispose()
     {
-
         this.StopMove()
     }
     UJo(t)
     {
-
         Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation)) / t > PER_TICK_MIN_MOVE_SPEED ? this.dJo = this.hqn.ReturnTimeoutFailed : (this.dJo -= t; this.dJo <= 0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["超时时限";
@@ -123,20 +108,17 @@ this.hqn.ReturnTimeoutFailed]); this.MoveEnd(2)))
     }
     UpdateMoveToDirection()
     {
-
         var t;
         return this.ezo(), !!this.tzo() || (this.WJo.Normalize(); this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (MoveToLocation.jJo.DeepCopy(this.Hte.ActorQuatProxy), MoveToLocation.jJo.Inverse(MoveToLocation.jJo), MoveToLocation.jJo.RotateVector(this.WJo; this.WJo); t = this.WJo.X; this.WJo.X = this.WJo.Z; this.WJo.Z = t; this.Hte.SetInputDirect(this.WJo)) : (t = this.hqn.TurnSpeed * (this.Jh?.GetTickInterval() ?? 1); this.Hte.SetOverrideTurnSpeed(t), !this.mBe || this.mBe.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk || this.hqn?.IsForward ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.WJo, t; this.hqn.IsFly); this.Hte.SetInputDirect(this.Hte.ActorForwardProxy)) : (this.hqn.FaceToPosition && (MoveToLocation.sqn.DeepCopy(this.hqn.FaceToPosition), MoveToLocation.sqn.SubtractionEqual(this.Hte.ActorLocationProxy)), AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(this.Hte; this.WJo, MoveToLocation.jJo, MoveToLocation.RTe; this.hqn.TurnSpeed; this.hqn.UseNearestDirection; this.hqn.FaceToPosition ? MoveToLocation.sqn : void 0))), !1)
     }
     StopMove(t)
     {
-
         this.hqn && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "StopMove ClearInput", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["Context", t]); this.ht(); this.Hte.ClearInput(); this.hqn?.Clear(); this.hqn = void 0)
     }
     MoveEnd(t)
     {
-
         var i = this.hqn?.HasNextPoint() ?? !1;
         o = this.hqn?.UpdateNextPoint();
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "MoveEnd", ["PbDataId";
@@ -148,20 +130,17 @@ this.Hte?.ActorLocationProxy]);
     }
     uqn(t)
     {
-
         this.aqn.DeepCopy(this.Hte.ActorLocationProxy), t instanceof MoveToPointConfig ? this.hqn = t : this.hqn ? this.hqn.DeepCopy(t) : this.hqn = new MoveToPointConfig(t; this.lqn);
         this.dJo = this.hqn.ReturnTimeoutFailed
     }
     ht()
     {
-
         this.dJo = 0;
         this.aqn.Reset();
         this.KJo.Reset()
     }
     ezo()
     {
-
         var t;
         this.hqn.UpdateTargetPosition() && this.aqn.DeepCopy(this.Hte.ActorLocationProxy);
         this.WJo.DeepCopy(this.hqn.Position);
@@ -172,7 +151,6 @@ this.Hte?.ActorLocationProxy]);
     }
     tzo()
     {
-
         if (this.nRi <= this.hqn.Distance) return !0;
         this.hqn.Position.Subtraction(this.aqn, MoveToLocation.jye), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte, MoveToLocation.jye, 0), MoveToLocation.RTe.DeepCopy(this.c6a), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte, MoveToLocation.RTe, 0);
         var t = MoveToLocation.RTe.DotProduct(MoveToLocation.jye);
@@ -183,19 +161,16 @@ this.nRi], ["dotProduct", t]), t < 0
     }
     yJo()
     {
-
         var t;
         i = this.Jh.GetComponent(50);
         i && (t = this.hqn.MoveSpeed; this.hqn.IsFly ? (this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 5,
             Context: "[MoveToLocation.UpdateMoveStateAndSpeed]"
         }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.hqn.MoveState) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.mBe.PositionState).has(i) && this.mBe.SetMoveState(i)))
     }
     dqn()
     {
-
         this.hqn.UpdateTargetPosition();
         this.KJo.DeepCopy(this.hqn.Position), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "经过目标位置，更新拉回点记录", ["PbDataId";
 this.wDe], ["EntityId";
@@ -205,7 +180,6 @@ this.Hte.ActorLocationProxy])
     }
     mqn(t)
     {
-
         var i;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置", ["PbDataId";
 this.wDe], ["EntityId";
@@ -222,7 +196,6 @@ this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this
     }
     rzo()
     {
-
         this.hqn.IsFly ? this.Hte.SetActorLocation(this.KJo.ToUeVector(), "拉回目标点设置坐标", !1) : this.Hte.FixBornLocation("拉回目标点地面修正", !0; this.KJo, !1, !0) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未能检测到地面，没设置拉回目标点", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["LastPatrolPoint";
@@ -231,12 +204,10 @@ this.Hte.ActorLocationProxy])
     }
     cqn()
     {
-
         return !(this.KJo.Size() < 1 || GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.KJo; this.Hte.ActorLocationProxy) < MathUtils_1.MathUtils.Square(this.hqn.Distance + RESET_LOCATION_TOLERANCE) && (this.KJo.Set(0, 0, 0), 1))
     }
     HAl()
     {
-
         MoveToLocation.jye.DeepCopy(this.hqn.Position), MoveToLocation.jye.SubtractionEqual(this.Hte.ActorLocationProxy);
         this.hqn?.IsFly || GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte, MoveToLocation.jye, 0), MoveToLocation.jye.Normalize();
         this.Hte?.ClearInput();
@@ -245,9 +216,8 @@ this.Hte.ActorLocationProxy])
         MoveToLocation.jye.MultiplyEqual(t);
         this.Hte.ActorVelocityProxy.Set(MoveToLocation.jye.X, MoveToLocation.jye.Y, MoveToLocation.jye.Z)
     }
-    wXp(t)
+    fh0(t)
     {
-
         var i, o;
         s = this.hqn;
         return !(!s?.ForceResetOnLargeDelta || !s.ReferencePosition || 1 <= this.KJo.Size() || this.nRi <= s.Distance + RESET_LOCATION_TOLERANCE || (i = this.Jh?.GetTickInterval() ?? 1) <= 1 && t < .18 || (o = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation))) < s.LargeDeltaResetMinMove || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[MoveToLocation] ForceResetForLargeDelta", ["PbDataId";
@@ -259,10 +229,8 @@ this.Hte.LastActorLocation]), 0))
     }
     IJo()
     {
-
         if (this.hqn && GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             this._qn || (this._qn = new UE.LinearColor(.5 < Math.random() ? 0 : 1, .5 < Math.random() ? 0 : 1, .5 < Math.random() ? 0 : 1, 0));
             var i = this.hqn;
             if (UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World; this.Hte.ActorLocation, 30, 10; this._qn), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World; this.hqn.Position.ToUeVector(), 30, 10; this._qn), i.NextMovePointConfig)
@@ -275,10 +243,8 @@ MoveToLocation.sqn = Vector_1.Vector.Create();
 MoveToLocation.jJo = Quat_1.Quat.Create();
 class MoveToPointConfig
 {
-
     constructor(t, i)
     {
-
         this.Cqn = void 0;
         this.ReferencePosition = void 0;
         this.IsFly = !1;
@@ -313,17 +279,14 @@ class MoveToPointConfig
     }
     get Position()
     {
-
         return this.Cqn
     }
     UpdateTargetPosition()
     {
-
         return !(!this.ReferencePosition || this.HasNextPoint() || (this.Cqn.DeepCopy(this.ReferencePosition()), 0))
     }
     DeepCopy(t)
     {
-
         this.Cqn.DeepCopy(t.Position);
         this.Distance = t.Distance ?? MoveToPointConfig.DefaultDistance;
         this.TurnSpeed = t.TurnSpeed ?? MoveToPointConfig.DefaultTurnSpeed;
@@ -343,26 +306,22 @@ class MoveToPointConfig
     }
     RunCallbackList(t)
     {
-
         if (this.CallbackList && 0 !== this.CallbackList.length)
             for (const i of this.CallbackList) i && i(t)
     }
     Clear()
     {
-
         this.CallbackList && (this.CallbackList.length = 0);
         this.ResetCondition = void 0;
         this.NextMovePointConfig = void 0
     }
     UpdateNextPoint()
     {
-
         var t;
         return !(!this.NextMovePointConfig || this.NextMovePointConfig.Empty || (t = this.NextMovePointConfig.Pop(); this.Cqn.DeepCopy(t), 0))
     }
     HasNextPoint()
     {
-
         return (this.NextMovePointConfig && !this.NextMovePointConfig.Empty) ?? !1
     }
 }(exports.MoveToPointConfig = MoveToPointConfig).DefaultDistance = END_DISTANCE;

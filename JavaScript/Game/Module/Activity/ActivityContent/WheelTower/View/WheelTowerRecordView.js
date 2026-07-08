@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerRecordView = void 0;
@@ -22,10 +21,8 @@ WheelTowerRecordTeamItem_1 = require("../Component/Record/WheelTowerRecordTeamIt
 WheelTowerTitleItem_1 = require("../Component/WheelTowerTitleItem");
 class WheelTowerRecordView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EXg = 0;
         this.lqe = void 0;
@@ -35,34 +32,28 @@ class WheelTowerRecordView extends UiViewBase_1.UiViewBase
         this.nV_ = void 0;
         this.RXg = e =>
         {
-
             this.Ea_?.SelectGridProxy(e), ModelManager_1.ModelManager.WheelTowerModel.UpdateSelectRound(e);
             this.PlayOrReplaySequence("Switch");
             this.RefreshView()
         };
         this.Grf = () =>
         {
-
             var e = new WheelTowerRecordTeamItem_1.WheelTowerRecordTeamItem;
             return e.OnToggleClickCallback = this.RXg, e
         };
         this.AMo = () =>
         {
-
             ModelManager_1.ModelManager.WheelTowerModel.UpdateSelectRound(this.EXg);
             this.CloseMe()
         };
         this.vXg = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.WheelTowerModel.HasChallengeAnyRound() && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(409)).FunctionMap.set(2, () =>
             {
-
                 var e = ModelManager_1.ModelManager.WheelTowerModel.GetCurrentLevelRecord();
                 ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestResetLevelRecord(e.gG_).then(() =>
                 {
-
                     this.CloseMe()
                 })
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
@@ -70,14 +61,12 @@ class WheelTowerRecordView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIGridLayout], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[7;
 this.vXg]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
         this.IXg = new GenericLayout_1.GenericLayout(this.GetGridLayout(6), () => new WheelTowerRecordBossItem_1.WheelTowerRecordBossItem);
@@ -94,23 +83,19 @@ this.vXg]]
     }
     RefreshView()
     {
-
         this.TXg?.Refresh();
         this.nV_?.Refresh();
         this.RefreshBossList()
     }
     RefreshBossList()
     {
-
         var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound;
         e = ModelManager_1.ModelManager.WheelTowerModel.GetTeamKillBossInfo(e);
         const o = [];
         e.forEach((e, r) =>
         {
-
             o.push(
             {
-
                 BossInfo: e,
                 StartPercent: 0
             })

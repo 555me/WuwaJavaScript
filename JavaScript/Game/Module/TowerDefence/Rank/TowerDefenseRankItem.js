@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseRankItem = void 0;
@@ -20,10 +19,8 @@ THIRDPLAYER_ICON = "FormationOnline3PIcon";
 getPosTexture = i => 0 === i ? FIRSTPLAYER_ICON : 1 === i ? SECONDPLAYER_ICON : THIRDPLAYER_ICON;
 class RankGridItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.sft = void 0;
@@ -31,28 +28,23 @@ class RankGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.sft = new SmallItemGrid_1.SmallItemGrid, await this.sft.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     osc()
     {
-
         var i;
         t = this.GetTexture(2);
         this.Pe ? (t.SetUIActive(this.Pe.IsOnline); this.Pe.IsOnline && (i = getPosTexture(this.Pe.Pos); i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i); this.SetTextureByPath(i, t))) : t.SetUIActive(!1)
     }
     ssc()
     {
-
         var i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.Pe.RoleSkinId);
         t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i.RoleId);
         this.rsc || (this.rsc = {
-
             Type: 2,
             Data: void 0
         });
@@ -65,14 +57,12 @@ class RankGridItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Odc()
     {
-
         var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefensePhantomById(this.Pe.PhantomId);
         i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(i.PhantomItemId);
         this.SetTextureByPath(i.IconMiddle; this.GetTexture(1))
     }
     Refresh(i, t, s)
     {
-
         i = !(this.Pe = i).IsEmpty;
         this.GetItem(3)?.SetUIActive(i);
         this.GetItem(4)?.SetUIActive(!i), i && (this.osc(); this.ssc(); this.Odc())
@@ -80,10 +70,8 @@ class RankGridItem extends GridProxyAbstract_1.GridProxyAbstract
 }
 class OnlineItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(i)
     {
-
         super();
         this.B9e = void 0;
         this.asc = !1;
@@ -91,19 +79,16 @@ class OnlineItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText]]
     }
     P5e()
     {
-
         var i = ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this.B9e.PlayerId;
         t = this.GetText(1);
         this.asc && i ? (i = ModelManager_1.ModelManager.PlayerInfoModel.GetAccountName() ?? ""; t.SetText(i)) : (i = this.B9e.PlayerName, StringUtils_1.StringUtils.IsBlank(i) ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, "OnlineGymnasium_AnonymityName") : t.SetText(i))
     }
     osc()
     {
-
         var i = this.GetTexture(0);
         t = getPosTexture(this.GridIndex);
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
@@ -111,7 +96,6 @@ class OnlineItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(i, t, s)
     {
-
         this.B9e = i;
         this.P5e();
         this.osc()
@@ -119,10 +103,8 @@ class OnlineItem extends GridProxyAbstract_1.GridProxyAbstract
 }
 class TowerDefenseRankItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(i)
     {
-
         super();
         this.ParentModel = void 0;
         this.asc = !1;
@@ -135,29 +117,24 @@ class TowerDefenseRankItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ParentModel = this.OpenParam;
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UILayoutBase], [6, UE.UIItem], [7, UE.UIText], [8, UE.UILayoutBase], [9, UE.UIItem], [10, UE.UIItem]]
     }
     OnStart()
     {
-
         this.dsc();
         this.msc()
     }
     dsc()
     {
-
         this.hsc = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5); this.csc; this.GetItem(6).GetOwner())
     }
     msc()
     {
-
         this.lsc = new GenericLayout_1.GenericLayout(this.GetLayoutBase(8); this.usc; this.GetItem(9).GetOwner())
     }
     Oxt()
     {
-
         this.GetText(1).SetUIActive(!1);
         this.GetText(2).SetUIActive(!1);
         this.GetItem(3).SetUIActive(!0);
@@ -172,13 +149,11 @@ class TowerDefenseRankItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     fsc()
     {
-
         var i = !this.asc || this._sc.IsTopThree;
         this.GetTexture(0).SetUIActive(i), i && (i = this._sc.RankBg; i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i); this.SetTextureByPath(i; this.GetTexture(0)))
     }
     gsc()
     {
-
         var i = this._sc.IsTopThree;
         t = this.GetText(1);
         s = this.GetText(2);
@@ -188,7 +163,6 @@ class TowerDefenseRankItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     async RefreshPlayerName()
     {
-
         var i = this._sc.IsOnline;
         t = this.GetText(4);
         t.SetUIActive(!i);
@@ -196,25 +170,21 @@ class TowerDefenseRankItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Csc()
     {
-
         this.GetText(7).SetUIActive(!0);
         var i = this._sc.IsDifficult ? TimeUtil_1.TimeUtil.GetTimeDataFormat(this._sc.PassScore) : this._sc.PassScore.toString();
         this.GetText(7).SetText(i)
     }
     async psc()
     {
-
         this.GetItem(10).SetUIActive(!1);
         this.lsc.GetRootUiItem()?.SetUIActive(!0), await this.lsc.RefreshByDataAsync(this._sc.RoleDataList)
     }
     Refresh(i)
     {
-
         (this._sc = i).IsEmpty ? this.Oxt() : (this.fsc(); this.gsc(); this.RefreshPlayerName(); this.Csc(); this.psc())
     }
     IsSelfItem()
     {
-
         return this._sc.IsSelfInData
     }
 }

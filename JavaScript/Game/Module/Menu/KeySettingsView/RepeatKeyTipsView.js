@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RepeatKeyTipsView = void 0;
@@ -11,10 +10,8 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class RepeatKeyTipsView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qxi = void 0;
         this.Xxi = void 0;
@@ -23,19 +20,16 @@ class RepeatKeyTipsView extends UiViewBase_1.UiViewBase
         this.Yxi = !1;
         this.CPi = () =>
         {
-
             this.Yxi = !0;
             this.CloseMe()
         };
         this.gPi = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[6;
 this.CPi], [7;
@@ -43,7 +37,6 @@ this.gPi]]
     }
     OnStart()
     {
-
         var i = this.OpenParam;
         i = (this.Qxi = i.CurrentKeySettingRowData; this.Xxi = i.RepeatKeySettingRowData; this.oxi = i.InputControllerType; this.$xi = i.OnCloseCallback; this.Qxi.GetSettingName());
         t = this.Qxi.GetCurrentKeyNameRichText(this.oxi);
@@ -55,7 +48,6 @@ this.gPi]]
     }
     OnBeforeDestroy()
     {
-
         this.$xi && this.$xi(this.Yxi);
         this.Qxi = void 0;
         this.Xxi = void 0;

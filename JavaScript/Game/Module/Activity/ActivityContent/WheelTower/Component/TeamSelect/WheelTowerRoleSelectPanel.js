@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerRoleSelectPanel = void 0;
@@ -14,10 +13,8 @@ GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollVi
 WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OnRoleSelect = void 0;
         this.Urf = void 0;
@@ -25,24 +22,20 @@ class WheelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
         this.Syf = 0;
         this.xrf = () =>
         {
-
             var e = new WheelTowerRoleGridItem_1.WheelTowerRoleGridItem;
             return e.SetToggleClickCallback(this.N8e), e
         };
         this.N8e = e =>
         {
-
             this.OnRoleSelect?.(e);
             this.OnlyRefreshScroll()
         };
         this.Hlo = (e, r) =>
         {
-
             var i = new Array;
             t = ModelManager_1.ModelManager.WheelTowerModel.TmpSelectedRoleMap;
             for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++)
             {
-
                 var o = t.get(e);
                 o && i.push(o)
             }
@@ -57,41 +50,34 @@ class WheelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Urf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.xrf);
         var e = this.GetItem(1);
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(e; this.Hlo)
     }
     Refresh()
     {
-
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleIdList().map(e => ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e));
         this.adi?.UpdateData(5, e)
     }
     GetFirstRoleId()
     {
-
         return this.Syf
     }
     OnBeforeDestroy()
     {
-
         this.adi?.Destroy();
         this.adi = void 0
     }
     OnlyRefreshScroll()
     {
-
         this.Urf.GetGenericLayout()?.RefreshWithoutDataSync()
     }
     RefreshRoleSkillBranch(r)
     {
-
         var e, i;
         t = this.Urf?.GetGenericLayout()?.GetDatas();
         !t || (e = t.findIndex(e => e.RoleId === r)) < 0 || (t = t[e]; i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(t.RoleId); t.SkillBranchId = i; t.SkillBranchIndex = 0 < t.RoleId && 0 < i ? ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(t.RoleId, i) : -1; this.Urf?.GetScrollItemByIndex(e)?.Refresh(t, !1, e))

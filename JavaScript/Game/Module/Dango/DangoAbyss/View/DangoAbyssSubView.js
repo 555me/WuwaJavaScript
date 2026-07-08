@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssSubView = void 0;
@@ -21,10 +20,8 @@ ActivityTitleTypeA_1 = require("../../../Activity/ActivityContent/UniversalCompo
 ActivitySubViewBase_1 = require("../../../Activity/View/SubView/ActivitySubViewBase");
 class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ms1 = void 0;
         this.LNe = void 0;
@@ -35,7 +32,6 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.s6e = void 0;
         this.DFe = () =>
         {
-
             var t;
             ModelManager_1.ModelManager.DangoAbyssModel.SetAbyssDangoEnterNew(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
             this.ActivityBaseData.GetPreGuideQuestFinishState() ? ControllerHolder_1.ControllerHolder.DangoAbyssController.OpenCurrentActivityAbyssEntrance() : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
@@ -43,12 +39,10 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIItem], [10, UE.SpineSkeletonAnimationComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, t.push(this.LNe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
         this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, t.push(this.DNe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
@@ -57,13 +51,11 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.fs1 = new ActivityButtonItem_1.ActivityButtonItem, t.push(this.fs1.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()));
         this.fs1.SetFunction(() =>
         {
-
             ControllerHolder_1.ControllerHolder.DangoAbyssController.OpenAbyssLimitRewardView(!1)
         });
         this.s6e = new ActivityButtonItem_1.ActivityButtonItem, t.push(this.s6e.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()));
         this.s6e.SetFunction(() =>
         {
-
             ControllerHolder_1.ControllerHolder.DangoAbyssController.OpenAbyssRewardView(!1)
         }), await Promise.all(t);
         this.ANe.SetRewardButtonVisible(!1);
@@ -72,52 +64,43 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnStart()
     {
-
         this.ms1 = this.ActivityBaseData
     }
     OnBeforeShow()
     {
-
         this.K8e();
         this.GetSpine(10).SetAnimation(0, "start", !1).AnimationComplete.Add(() =>
         {
-
             this.GetSpine(10).SetAnimation(0, "idle", !0)
         })
     }
     OnBeforeHide()
     {
-
         this._Dn();
         this.GetSpine(10).ClearTracks()
     }
     K8e()
     {
-
         this.fs1?.BindRedDot("RedDotDangoLimitReward"; this.ActivityBaseData.Id);
         this.s6e?.BindRedDot("RedDotDangoCommonReward"; this.ActivityBaseData.Id)
     }
     _Dn()
     {
-
         this.fs1?.UnBindGivenUid(this.ActivityBaseData.Id);
         this.s6e?.UnBindGivenUid(this.ActivityBaseData.Id)
     }
     OnRefreshView()
     {
-
         this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this.VNe(); this._Oe(); this.Qbe())
     }
     Qbe()
     {
-
         var t = this.ms1.CheckInLimitTime();
         t = (this.fs1?.SetActive(t), t && (t = this.ms1.GetRemainTimeText(); this.fs1?.SetText(t)); this.ms1.GetRewardFinishProgressText());
         this.s6e.SetText(t)
     }
     Pqe()
     {
-
         var t = this.ActivityBaseData.LocalConfig;
         i = t.DescTheme;
         e = t.Desc;
@@ -127,7 +110,6 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     mGe()
     {
-
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
         var [t, i] = this.GetTimeVisibleAndRemainTime();
@@ -136,21 +118,18 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     jqe()
     {
-
         var t = this.ActivityBaseData.GetPreviewReward();
         this.UNe.SetTitleByTextId("BossRushCollectReward");
         this.UNe.RefreshItemLayout(t)
     }
     _Oe()
     {
-
         var t = this.ActivityBaseData.IsUnLock();
         this.ANe.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id);
         this.ANe.FunctionButton.SetUiActive(t)
     }
     VNe()
     {
-
         var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DangoAbyssEnterText");
         t = (this.ANe.FunctionButton.SetText(t); this.ActivityBaseData.IsUnLock());
         t = t && ModelManager_1.ModelManager.DangoAbyssModel.GetAbyssDangoEnterNew();
@@ -158,7 +137,6 @@ class DangoAbyssSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnTimer(t)
     {
-
         super.OnTimer(t);
         this.mGe()
     }

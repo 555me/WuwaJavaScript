@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UidView = void 0;
@@ -15,36 +14,29 @@ FeatureRestrictionTemplate_1 = require("../Common/FeatureRestrictionTemplate");
 LguiUtil_1 = require("../Util/LguiUtil");
 class UidView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.k4_ = e =>
         {
-
             var t = this.GetText(0);
             t && t.SetUIActive(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreparePhotoScreenShot; this.k4_)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreparePhotoScreenShot; this.k4_)
     }
     OnStart()
     {
-
         let e = "";
         FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() && (e = " " + ConfigManager_1.ConfigManager.TextConfig.GetTextById("BetaVersionTip")), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "FriendMyUid", "" + ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() + e)
     }

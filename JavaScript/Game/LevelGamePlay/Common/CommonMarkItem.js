@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonMarkItem = void 0;
@@ -15,10 +14,8 @@ UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 UiLayer_1 = require("../../Ui/UiLayer");
 class CommonMarkItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t; e = Vector2D_1.Vector2D.Create(0, 0))
     {
-
         super();
         this.TargetPosition = t;
         this.Center = e;
@@ -37,12 +34,10 @@ class CommonMarkItem extends UiPanelBase_1.UiPanelBase
     }
     GetScreenPositionWithoutClamp(t = void 0)
     {
-
         return t ? (t.DeepCopy(this.bZd), t) : this.bZd
     }
     IsInRange()
     {
-
         return this.InRange
     }
     InRangeStateChanged(t)
@@ -51,18 +46,15 @@ class CommonMarkItem extends UiPanelBase_1.UiPanelBase
     {}
     OnTick(t)
     {
-
         this.UpdatePositionAndRotation()
     }
     UpdatePositionAndRotation()
     {
-
         var t, e, i, s;
-        this.TargetPosition && (i = Global_1.Global.CharacterController) && ((t = UE.GameplayStatics.D_ProjectWorldToScreen(i; this.TargetPosition; this.ScreenPositionRef)) || ((e = (s = ModelManager_1.ModelManager.CameraModel.CameraTransform).InverseTransformPositionNoScale(this.TargetPosition)).X = -e.X; s = s.TransformPositionNoScale(e), UE.GameplayStatics.D_ProjectWorldToScreen(i, s; this.ScreenPositionRef)); e = (0, puerts_1.$unref)(this.ScreenPositionRef); this.ScreenPosition.Set(e.X, e.Y); this.LastScreenPosition.Equals(this.ScreenPosition, 1) || (this.LastScreenPosition.DeepCopy(this.ScreenPosition); i = ModelManager_1.ModelManager.BattleUiModel; this.ScreenPosition.MultiplyEqual(i.ScreenPositionScale).AdditionEqual(i.ScreenPositionOffset).MultiplyEqual(this.PointTransport); this.bZd.DeepCopy(this.ScreenPosition); this.InRange = this.ClampToEllipse(this.ScreenPosition, t); this.InRange !== this.jYm && this.InRangeStateChanged(this.InRange); this.jYm = this.InRange; s = this.ScreenPosition.AdditionEqual(this.Center); this.RootItem.SetAnchorOffset(s.ToUeVector2D()); this.OnScreenPositionChanged(this.InRange)))
+        this.TargetPosition && (i = Global_1.Global.CharacterController) && ((t = UE.GameplayStatics.D_ProjectWorldToScreen(i; this.TargetPosition; this.ScreenPositionRef)) || ((e = (s = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(this.TargetPosition)).X = -e.X; s = s.TransformPositionNoScale(e), UE.GameplayStatics.D_ProjectWorldToScreen(i, s; this.ScreenPositionRef)); e = (0, puerts_1.$unref)(this.ScreenPositionRef); this.ScreenPosition.Set(e.X, e.Y); this.LastScreenPosition.Equals(this.ScreenPosition, 1) || (this.LastScreenPosition.DeepCopy(this.ScreenPosition); i = ModelManager_1.ModelManager.BattleUiModel; this.ScreenPosition.MultiplyEqual(i.ScreenPositionScale).AdditionEqual(i.ScreenPositionOffset).MultiplyEqual(this.PointTransport); this.bZd.DeepCopy(this.ScreenPosition); this.InRange = this.ClampToEllipse(this.ScreenPosition, t); this.InRange !== this.jYm && this.InRangeStateChanged(this.InRange); this.jYm = this.InRange; s = this.ScreenPosition.AdditionEqual(this.Center); this.RootItem.SetAnchorOffset(s.ToUeVector2D()); this.OnScreenPositionChanged(this.InRange)))
     }
     ClampToEllipse(t, e)
     {
-
         var i = t.X;
         s = t.Y;
         r = this.y$e;

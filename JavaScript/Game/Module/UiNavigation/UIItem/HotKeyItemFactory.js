@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HotKeyItemFactory = void 0;
@@ -19,6 +18,7 @@ ClickBtnInsideReleaseComponent_1 = require("../UIComponent/ClickBtnInsideRelease
 ClickBtnReleaseComponent_1 = require("../UIComponent/ClickBtnReleaseComponent");
 CloseBtnComponent_1 = require("../UIComponent/CloseBtnComponent");
 CommonConsumeNavigationInsideNext_1 = require("../UIComponent/CommonConsumeNavigationInsideNext");
+CommonConsumeNavigationLatest_1 = require("../UIComponent/CommonConsumeNavigationLatest");
 CommonConsumeNavigationNext_1 = require("../UIComponent/CommonConsumeNavigationNext");
 CommonFilterResetComponent_1 = require("../UIComponent/CommonFilterResetComponent");
 DraggableComponent_1 = require("../UIComponent/DraggableComponent");
@@ -88,13 +88,10 @@ MultipleHotKeyItem_1 = require("./MultipleHotKeyItem");
 SingleHotKeyItem_1 = require("./SingleHotKeyItem");
 class HotKeyItemFactory
 {
-
     static async CreateHotKeyItem(o, e, n)
     {
-
         switch (e)
         {
-
             case "SingleHotKey":
                 return HotKeyItemFactory.Bqe(o, SingleHotKeyItem_1.SingleHotKeyItem, n);
             case "MultipleHotKey":
@@ -105,17 +102,14 @@ class HotKeyItemFactory
     }
     static async Bqe(o, e, n)
     {
-
         e = new e;
         return await e.CreateThenShowByActorAsync(o, n), e
     }
     static async CreateHotKeyComponent(o, e, n)
     {
-
         var t = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyMapConfig(e);
         if (t)
         {
-
             var a = this.Aqo.get(t.Type);
             if (a) return (a = this.Pqo(a, e)).SetHotKeyFunctionType(t.Type), await a.CreateThenShowByActorAsync(o);
             a.SetHotKeyType(n), a.InitHotKeyLogicMode(), a;
@@ -125,11 +119,10 @@ class HotKeyItemFactory
     }
     static Pqo(o, e)
     {
-
         return new o(e)
     }
 }(exports.HotKeyItemFactory = HotKeyItemFactory).Aqo = new Map([["MarkBookNext", MarkBookComponent_1.MarkBookNextComponent], ["MarkBookPrev", MarkBookComponent_1.MarkBookPrevComponent], ["NavigationNext", NavigationGroupComponent_1.NavigationGroupNextComponent], ["NavigationUpNext", NavigationGroupComponent_1.NavigationGroupUpNextComponent], ["NavigationDownNext", NavigationGroupComponent_1.NavigationGroupDownNextComponent], ["NavigationLeftNext", NavigationGroupComponent_1.NavigationGroupLeftNextComponent], ["NavigationPrev", NavigationGroupComponent_1.NavigationGroupPrevComponent], ["NavigationRightPrev", NavigationGroupComponent_1.NavigationGroupRightPrevComponent], ["NavigationRightPrevLink", NavigationGroupComponent_1.NavigationGroupRightPrevLinkComponent], ["NavigationInside", NavigationGroupComponent_1.NavigationGroupInsideComponent], ["Back", BackComponent_1.BackComponent], ["Interact", InteractComponent_1.InteractComponent], ["ClickButton", ClickBtnComponent_1.ClickBtnComponent], ["ClickButtonInScroll", ClickBtnInScrollComponent_1.ClickBtnInScrollComponent], ["ClickButtonInside", ClickBtnInsideComponent_1.ClickBtnInsideComponent], ["ScrollBar", ScrollBarComponent_1.ScrollBarComponent], ["ScrollBarInside", ScrollBarInsideComponent_1.ScrollBarInsideComponent], ["ScrollSwitch", ScrollSwitchComponent_1.ScrollSwitchComponent], ["HorizontalScrollBar", ScrollBarComponent_1.HorizontalScrollBarComponent], ["VerticalScrollBar", ScrollBarComponent_1.VerticalScrollBarComponent], ["InteractRelease", InteractReleaseComponent_1.InteractReleaseComponent], ["InteractReleaseWithoutInterrupt", InteractReleaseComponent_1.InteractReleaseWithoutInterruptComponent], ["ClickButtonRelease", ClickBtnReleaseComponent_1.ClickBtnReleaseComponent], ["ClickButtonInsideRelease", ClickBtnInsideReleaseComponent_1.ClickBtnInsideReleaseComponent], ["MarkBookNextRelease", MarkBookComponent_1.MarkBookNextReleaseComponent], ["MarkBookPrevRelease", MarkBookComponent_1.MarkBookPrevReleaseComponent], ["LongPress", LongPressComponent_1.LongPressComponent], ["LongPressInside", LongPressInsideComponent_1.LongPressInsideComponent], ["InteractWheel", InteractWheelComponent_1.InteractWheelComponent], ["SliderIncrease", SliderComponent_1.SliderIncreaseComponent], ["SliderReduce", SliderComponent_1.SliderReduceComponent], ["SliderIncreaseInside", SliderInsideComponent_1.SliderIncreaseInsideComponent], ["SliderReduceInside", SliderInsideComponent_1.SliderReduceInsideComponent], ["SliderIncreaseReverse", SliderComponent_1.SliderIncreaseReverseComponent], ["SliderReduceReverse", SliderComponent_1.SliderReduceReverseComponent], ["LongTimeToTrigger", LongTimeToTriggerComponent_1.LongTimeToTriggerComponent], ["TextInput", TextInputComponent_1.TextInputComponent], ["TextInputInside", TextInputInsideComponent_1.TextInputInsideComponent], ["DraggablePrev", DraggableComponent_1.DraggablePrevComponent], ["DraggableNext", DraggableComponent_1.DraggableNextComponent], ["DraggablePrevInside", DraggableInsideComponent_1.DraggablePrevInsideComponent], ["DraggableNextInside", DraggableInsideComponent_1.DraggableNextInsideComponent], ["StaticJoyStickLeft", StaticJoyStickComponent_1.StaticJoyStickLeftComponent], ["StaticJoyStickRight", StaticJoyStickComponent_1.StaticJoyStickRightComponent], ["Mask", MaskComponent_1.MaskComponent], ["ShowOnly";
-ShowOnlyComponent_1.ShowOnlyComponent], ["WorldMapShowOnly", WorldMapShowOnlyComponent_1.WorldMapShowOnlyComponent], ["FollowItem", FollowItemComponent_1.FollowItemComponent], ["BagTagNavigationNext", BagTagNavigationNextComponent_1.BagTagNavigationNextComponent], ["CommonConsumeNavigationNext", CommonConsumeNavigationNext_1.CommonConsumeNavigationNext], ["CommonConsumeNavigationInsideNext", CommonConsumeNavigationInsideNext_1.CommonConsumeNavigationInsideNext], ["BattleViewCamera", BattleViewCameraComponent_1.BattleViewCameraComponent], ["RouletteNavigation", RouletteNavigationComponent_1.RouletteNavigationComponent], ["SettingSliderIncreaseInside";
+ShowOnlyComponent_1.ShowOnlyComponent], ["WorldMapShowOnly", WorldMapShowOnlyComponent_1.WorldMapShowOnlyComponent], ["FollowItem", FollowItemComponent_1.FollowItemComponent], ["BagTagNavigationNext", BagTagNavigationNextComponent_1.BagTagNavigationNextComponent], ["CommonConsumeNavigationNext", CommonConsumeNavigationNext_1.CommonConsumeNavigationNext], ["CommonConsumeNavigationLatest", CommonConsumeNavigationLatest_1.CommonConsumeNavigationLatest], ["CommonConsumeNavigationInsideNext", CommonConsumeNavigationInsideNext_1.CommonConsumeNavigationInsideNext], ["BattleViewCamera", BattleViewCameraComponent_1.BattleViewCameraComponent], ["RouletteNavigation", RouletteNavigationComponent_1.RouletteNavigationComponent], ["SettingSliderIncreaseInside";
 SliderInsideComponent_1.SettingSliderIncreaseInsideComponent], ["SettingSliderReduceInside";
 SliderInsideComponent_1.SettingSliderReduceInsideComponent], ["SettingSliderIncreaseReverseInside";
 SliderInsideComponent_1.SettingSliderIncreaseReverseInsideComponent], ["SettingSliderReduceReverseInside";

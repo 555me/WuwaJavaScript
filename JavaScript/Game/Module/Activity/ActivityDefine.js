@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityLogReportInfo = exports.captionDecorationResourceIdMap = exports.captionDecorationFuncMap = exports.ACTIVITY_BUBBLE_CACHE_KEY = exports.NORMAL_MEMORY_CACHE_VIEW_COUNT = exports.LOW_MEMORY_CACHE_VIEW_COUNT = void 0;
@@ -13,10 +12,8 @@ exports.captionDecorationFuncMap = new Map([[1, () => new AnniversaryCelebration
 exports.captionDecorationResourceIdMap = new Map([[1, "UiItem_AnniversaryCelebrationTitleIcon"]]);
 class ActivityLogReportInfo
 {
-
     constructor(e, t)
     {
-
         this.Id = 0;
         this.Type = 0;
         this.Id = e;

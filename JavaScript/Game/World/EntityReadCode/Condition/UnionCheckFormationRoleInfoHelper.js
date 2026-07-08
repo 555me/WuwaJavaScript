@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionCheckFormationRoleInfoHelper = void 0;
@@ -13,13 +12,10 @@ FbRoleLevel_1 = require("./FbRoleLevel");
 FbWeaponLevel_1 = require("./FbWeaponLevel");
 class UnionCheckFormationRoleInfoHelper
 {
-
     static GetUnionCheckFormationRoleInfoObject(e)
     {
-
         switch (e)
         {
-
             case fb_condition_1.UnionCheckFormationRoleInfo.FeatureCollectionLevel:
                 return new fb_condition_1.FeatureCollectionLevel;
             case fb_condition_1.UnionCheckFormationRoleInfo.HasEquippedVision:
@@ -36,10 +32,8 @@ class UnionCheckFormationRoleInfoHelper
     }
     static ReadUnionCheckFormationRoleInfo(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_condition_1.UnionCheckFormationRoleInfo.FeatureCollectionLevel:
                 return FbFeatureCollectionLevel_1.FbFeatureCollectionLevel.Create(n);
             case fb_condition_1.UnionCheckFormationRoleInfo.HasEquippedVision:

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSkillTreeAttributeItem = void 0;
@@ -10,27 +9,22 @@ CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamByI
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class RoleSkillTreeAttributeItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.r1a = 0;
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.r1a = this.GetItem(5)?.GetWidth() ?? 0
     }
     Refresh(e, t)
     {
-
         var i = this.GetText(0);
         s = this.GetText(1);
         r = (i.SetWidth(this.r1a); s.SetWidth(this.r1a), e.AttrBaseValue && s.SetText(e.AttrBaseValue), e.AttrNameText && i.SetText(e.AttrNameText); i.GetTextRenderSize().X);
@@ -42,7 +36,6 @@ class RoleSkillTreeAttributeItem extends UiPanelBase_1.UiPanelBase
     }
     SetNextLevelItem(e)
     {
-
         this.GetItem(2).SetUIActive(e)
     }
 }

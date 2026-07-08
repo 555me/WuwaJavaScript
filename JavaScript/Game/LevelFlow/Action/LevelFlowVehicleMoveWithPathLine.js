@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowVehicleMoveWithPathLine = void 0;
@@ -15,25 +14,20 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowVehicleMoveWithPathLine extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jh = void 0;
         this.OPt = void 0
     }
     Init(e)
     {
-
         return this.OPt = e, this
     }
     OnExecute()
     {
-
         if (this.OPt) switch (this.OPt.TargetVehicle.Type)
         {
-
             case "Current":
                 this.Jh = this.guc();
                 this.Cuc();
@@ -49,16 +43,13 @@ this.OPt.TargetVehicle.Type])
     }
     ExecuteWhenEntitiesReady()
     {
-
         this.puc(this.OPt.TargetVehicle);
         this.Cuc()
     }
     puc(e)
     {
-
         switch (e.Type)
         {
-
             case "Current":
                 this.Jh = this.guc();
                 break;
@@ -71,27 +62,23 @@ this.OPt.TargetVehicle.Type])
     }
     guc()
     {
-
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245)?.VehicleEntity;
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(247)?.VehicleEntity;
         Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
     }
     Cuc()
     {
-
         if (this.Jh)
         {
-
             switch (this.OPt.ControlType.Type)
             {
-
                 case "EnterPathMoving":
                     var e = this.OPt.SplineEntityId;
-                    t = this.Jh.GetComponent(121);
+                    t = this.Jh.GetComponent(123);
                     t?.SetExtraMoveParams(this.OPt.ControlType.ControlParams), t?.StartSplineMove(e; this.OPt.ControlType.Pattern), ModelManager_1.ModelManager.LevelFlowModel.IsDebug && (t = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e; this.Jh.Id, 1); this.OPm(t; this.OPt.ControlType.Pattern.MaxOffsetDistance ?? 0));
                     break;
                 case "ExitPathMoving":
                     e = this.OPt.SplineEntityId;
-                    t = this.Jh.GetComponent(121);
+                    t = this.Jh.GetComponent(123);
                     t?.ResetExtraMoveParams(), t?.EndSplineMove(e)
             }
             this.FinishExecute(!0)
@@ -101,7 +88,6 @@ this.OPt.TargetVehicle.Type])
     }
     LogExecuteInfo()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["ControlType";
@@ -110,11 +96,9 @@ this.OPt.SplineEntityId])
     }
     OPm(t, i)
     {
-
         var o = t.GetSplineLength();
         for (let e = 0; e <= o; e += 100)
         {
-
             var a = t?.D_GetLocationAtDistanceAlongSpline(e, 1);
             s = t?.D_GetDirectionAtDistanceAlongSpline(e, 1);
             r = (s.Normalize(MathCommon_1.MathCommon.SmallNumber), a);

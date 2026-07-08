@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PayShopInfoData = void 0;
 const MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 class PayShopInfoData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.UpdateTime = 0n;
         this.LastUpdateTime = 0n;
@@ -24,7 +21,6 @@ class PayShopInfoData
     }
     Phrase(t)
     {
-
         this.Id = t.s5n;
         this.UpdateTime = MathUtils_1.MathUtils.LongToBigInt(t.Lxs);
         this.LastUpdateTime = MathUtils_1.MathUtils.LongToBigInt(t.JT_);
@@ -33,7 +29,7 @@ class PayShopInfoData
         this.Sort = t.cBs;
         this.Money = t.Bkd;
         this.SortRule = t.kkd;
-        this.TabContentPath = t.UAp
+        this.TabContentPath = t.VBp
     }
 }
 exports.PayShopInfoData = PayShopInfoData;

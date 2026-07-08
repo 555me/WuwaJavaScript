@@ -2,10 +2,8 @@
 
 function parseGameCommand(e)
 {
-
     try
     {
-
         return JSON.parse(e)
     }
     catch (e)
@@ -14,10 +12,8 @@ function parseGameCommand(e)
 
 function parseEditorCommand(e)
 {
-
     try
     {
-
         return JSON.parse(e)
     }
     catch (e)
@@ -25,7 +21,6 @@ function parseEditorCommand(e)
 }
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.parseEditorCommand = exports.parseGameCommand = void 0;

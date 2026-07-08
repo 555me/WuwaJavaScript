@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShopPanelData = void 0;
 class ShopPanelData
 {
-
     constructor()
     {
-
         this.ItemId = 0;
         this.CurrencyId = 0;
         this.SingleBuyCount = 0;
@@ -24,12 +21,10 @@ class ShopPanelData
     }
     IsSoldOut()
     {
-
         return 0 < this.BuyLimit && this.BoughtCount === this.BuyLimit
     }
     IsInteractive()
     {
-
         return !this.IsSoldOut() && this.InSellTime && !this.IsLock
     }
 }

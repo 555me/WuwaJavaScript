@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../Core/Common/Log");
@@ -14,10 +13,8 @@ TsTaskAbortImmediatelyBase_1 = require("./TsTaskAbortImmediatelyBase");
 CURRENT_PLAYER = "_currentPlayer";
 class TsTaskTurnToTarget extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BlackboardKeyActor = "";
         this.TurnSpeed = 0;
@@ -27,7 +24,6 @@ class TsTaskTurnToTarget extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsBlackboardKeyActor = "";
@@ -35,22 +31,18 @@ class TsTaskTurnToTarget extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsBlackboardKeyActor = this.BlackboardKeyActor; this.TsTurnSpeed = this.TurnSpeed)
     }
     ReceiveTickAI(e, r, t)
     {
-
         this.InitTsVariables();
         var s = e.AiController;
         if (s)
         {
-
             var i = s.CharActorComp;
             let e = s.AiHateList.GetCurrentTarget()?.Entity?.GetComponent(3);
             if (this.TsBlackboardKeyActor === CURRENT_PLAYER)
             {
-
                 var o = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(3);
                 if (!o) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 6, "不存在玩家"));
                 e = o

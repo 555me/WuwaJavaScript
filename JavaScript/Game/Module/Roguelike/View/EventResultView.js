@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EventResultViewAll = exports.EventResultViewOneByOne = void 0;
@@ -13,10 +12,8 @@ CommonSelectItem_1 = require("./CommonSelectItem");
 RogueSelectResultBaseView_1 = require("./RogueSelectResultBaseView");
 class EventResultViewOneByOne extends RogueSelectResultBaseView_1.RogueSelectResultBaseView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.oho = void 0;
         this.Kei = 0;
@@ -24,30 +21,25 @@ class EventResultViewOneByOne extends RogueSelectResultBaseView_1.RogueSelectRes
         this.CommonSelectItemLayout = void 0;
         this.CloseBtn = () =>
         {
-
             this.Kei + 1 >= this.oho.RogueGainEntryArray.length ? this.CloseMe(this.oho?.Callback) : (this.PlaySequence("Start"); this.Kei += 1; this.Refresh())
         };
         this.CreateCommonSelectItem = () =>
         {
-
             return new CommonSelectItem_1.CommonSelectItem
         };
         this.OnDescModelChange = () =>
         {
-
             this.Refresh()
         }
     }
     async OnBeforeStartAsync()
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoguelikeDefine_1.COMMON_SELECT_ITEM);
         this.Wao = await UiActorPool_1.UiActorPool.GetAsync(e);
         this.CommonSelectItemLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.CreateCommonSelectItem; this.Wao?.UiItem.GetOwner())
     }
     OnStart()
     {
-
         super.OnStart();
         this.oho = this.OpenParam;
         var e = this.GetHorizontalLayout(3).GetRootComponent();
@@ -56,19 +48,15 @@ class EventResultViewOneByOne extends RogueSelectResultBaseView_1.RogueSelectRes
     }
     OnBeforeDestroy()
     {
-
         this.CommonSelectItemLayout?.ClearChildren();
         this.Wao && UiActorPool_1.UiActorPool.RecycleAsync(this.Wao, RoguelikeDefine_1.COMMON_SELECT_ITEM)
     }
     Refresh()
     {
-
         this.CommonSelectItemLayout.RefreshByDataAsync([this.oho.RogueGainEntryArray[this.Kei]]).then(() =>
         {
-
             this.CommonSelectItemLayout.GetLayoutItemList().forEach(e =>
             {
-
                 e.SetToggleUnDetermined()
             })
         }, () =>
@@ -77,47 +65,39 @@ class EventResultViewOneByOne extends RogueSelectResultBaseView_1.RogueSelectRes
     }
     RefreshTitleText()
     {
-
         this.GetText(4).ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_20_TEXT)
     }
 }
 exports.EventResultViewOneByOne = EventResultViewOneByOne;
 class EventResultViewAll extends RogueSelectResultBaseView_1.RogueSelectResultBaseView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.oho = void 0;
         this.Wao = void 0;
         this.CommonSelectItemLayout = void 0;
         this.CloseBtn = () =>
         {
-
             this.CloseMe(this.oho?.Callback)
         };
         this.CreateCommonSelectItem = () =>
         {
-
             return new CommonSelectItem_1.CommonSelectItem
         };
         this.OnDescModelChange = () =>
         {
-
             this.Refresh()
         }
     }
     async OnBeforeStartAsync()
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoguelikeDefine_1.COMMON_SELECT_ITEM);
         this.Wao = await UiActorPool_1.UiActorPool.GetAsync(e);
         this.CommonSelectItemLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.CreateCommonSelectItem; this.Wao?.UiItem.GetOwner())
     }
     OnStart()
     {
-
         super.OnStart();
         this.oho = this.OpenParam;
         var e = this.GetHorizontalLayout(3).GetRootComponent();
@@ -126,19 +106,15 @@ class EventResultViewAll extends RogueSelectResultBaseView_1.RogueSelectResultBa
     }
     OnBeforeDestroy()
     {
-
         this.CommonSelectItemLayout?.ClearChildren();
         this.Wao && UiActorPool_1.UiActorPool.RecycleAsync(this.Wao, RoguelikeDefine_1.COMMON_SELECT_ITEM)
     }
     Refresh()
     {
-
         this.CommonSelectItemLayout.RefreshByDataAsync(this.oho.RogueGainEntryArray).then(() =>
         {
-
             this.CommonSelectItemLayout.GetLayoutItemList().forEach(e =>
             {
-
                 e.SetToggleUnDetermined()
             })
         }, () =>
@@ -147,7 +123,6 @@ class EventResultViewAll extends RogueSelectResultBaseView_1.RogueSelectResultBa
     }
     RefreshTitleText()
     {
-
         this.GetText(4).ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_20_TEXT)
     }
 }

@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SubPackageHttpData = exports.HttpSubPackageResult = exports.ResourcePackagePositionData = void 0;
 const LauncherJson_1 = require("../../Json/LauncherJson");
 class ResourcePackagePositionData
 {
-
     constructor()
     {
-
         this.instanceId = 0;
         this.x = 0;
         this.y = 0;
@@ -21,10 +18,8 @@ class ResourcePackagePositionData
 exports.ResourcePackagePositionData = ResourcePackagePositionData;
 class HttpSubPackageResult extends LauncherJson_1.LauncherJsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.code = 0;
         this.userId = 0;
@@ -39,10 +34,8 @@ class HttpSubPackageResult extends LauncherJson_1.LauncherJsonObjBase
 exports.HttpSubPackageResult = HttpSubPackageResult;
 class SubPackageHttpData
 {
-
     constructor()
     {
-
         this.UserId = 0;
         this.NeedConfirmQuestIdSet = void 0;
         this.FinishQuestIdSet = void 0;

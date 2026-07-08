@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoraleBuffActiveTips = void 0;
@@ -12,10 +11,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase");
 class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TipCountDown = 0;
         this.ShowBuffList = [];
@@ -23,12 +20,10 @@ class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem]]
     }
     OnStart()
     {
-
         this.ShowBuffList = ModelManager_1.ModelManager.MoraleModel.BuffActiveTipsList;
         this.GetItem(3)?.SetUIActive(!0);
         this.GetItem(5)?.SetUIActive(!0);
@@ -36,12 +31,10 @@ class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase
     }
     OnBeforeShow()
     {
-
         this.UpdateData()
     }
     UpdateData()
     {
-
         var t;
         this.CurShowInfo = this.ShowBuffList.shift();
         this.CurShowInfo ? (this.TipCountDown = ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleBuffShowTime(), (t = ModelManager_1.ModelManager.MoraleModel.BuffMap.get(this.CurShowInfo.BuffId)) ? (this.GetText(1).ShowTextNew(t.Config.BuffName); this.GetText(2).ShowTextNew(t.Config.BuffDescDetail); this.UpdateState()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "buffData is not find", ["buffId";
@@ -49,10 +42,8 @@ this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale"
     }
     UpdateState()
     {
-
         switch (this.CurShowInfo.State)
         {
-
             case 1:
                 this.SetStateActive();
                 break;
@@ -65,7 +56,6 @@ this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale"
     }
     SetStateActive()
     {
-
         this.rWi(!1);
         this._iu("Morale_title_24");
         this.uiu("SP_ItemNewBg");
@@ -75,7 +65,6 @@ this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale"
     }
     SetStateTempActive()
     {
-
         this.rWi(!0);
         this._iu("Morale_title_25");
         this.uiu("SP_ItemNewBg");
@@ -85,7 +74,6 @@ this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale"
     }
     SetStateNotActive()
     {
-
         this.rWi(!1);
         this._iu("Morale_title_26");
         this.uiu("SP_InvalidationBg");
@@ -95,50 +83,41 @@ this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale"
     }
     rWi(t)
     {
-
         this.GetItem(7).SetUIActive(t)
     }
     _iu(t)
     {
-
         this.GetText(8)?.ShowTextNew(t)
     }
     uiu(t)
     {
-
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         i = this.GetSprite(6);
         this.SetSpriteByPath(t, i, !1)
     }
     ciu(t)
     {
-
         for (const i of [9, 10]) this.GetItem(i).SetUIActive(i === t)
     }
     diu(t)
     {
-
         this.GetItem(11).SetUIActive(t)
     }
     miu(t)
     {
-
         var i = this.GetText(1);
         i?.SetChangeColor(t, i.changeColor)
     }
     OnTick(t)
     {
-
         this.TipCountDown <= 0 || (this.TipCountDown -= t; this.TipCountDown <= 0 && this.fiu())
     }
     fiu()
     {
-
         0 < this.ShowBuffList.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "刷新下个Buff数据"); this.s9_()) : this.CloseMe()
     }
     async s9_()
     {
-
         await this.PlaySequenceAsync("Close");
         this.PlaySequence("Start");
         this.UpdateData()

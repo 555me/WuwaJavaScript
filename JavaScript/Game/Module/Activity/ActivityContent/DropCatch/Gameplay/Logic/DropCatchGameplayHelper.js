@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchGameplayHelper = void 0;
 class DropCatchGameplayHelper
 {
-
     static BuildAliasTable(r)
     {
-
         var a, e;
         t = [];
         l = [];
@@ -27,7 +24,6 @@ class DropCatchGameplayHelper
         for (let r = 0; r < s; r++) i[r] < 1 ? c[++u] = r : c[--f] = r;
         for (; 0 <= u && f < s;)
         {
-
             var v = c[u--];
             h = c[f++];
             i[p[v] = h] = i[h] + i[v] - 1, i[h] < 1 ? c[++u] = h : c[--f] = h
@@ -35,7 +31,6 @@ class DropCatchGameplayHelper
         for (; f < s;) i[c[f++]] = 1;
         for (; 0 <= u;) i[c[u--]] = 1;
         return {
-
             Prob: i,
             Alias: p,
             Items: t,
@@ -44,14 +39,12 @@ class DropCatchGameplayHelper
     }
     static SampleFromAliasTable(r)
     {
-
         var a = r.Items.length;
         a = Math.floor(Math.random() * a);
         return Math.random() < r.Prob[a] ? r.Items[a] : r.Items[r.Alias[a]]
     }
     static CalculateBounds(r, a, e)
     {
-
         e.Left = r.X - a.X / 2;
         e.Right = r.X + a.X / 2;
         e.Top = r.Y + a.Y / 2;

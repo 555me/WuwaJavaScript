@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchActionDataBase = void 0;
@@ -10,10 +9,8 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 FloroRanchAsyncActionBase_1 = require("./FloroRanchAsyncActionBase");
 class FloroRanchActionDataBase extends FloroRanchAsyncActionBase_1.FloroRanchAsyncActionBase
 {
-
     constructor(e)
     {
-
         super();
         this.ActionType = Protocol_1.Aki.Protocol.kSu.Proto_OpBuff;
         this.IsIgnoreCasterAnim = !1;
@@ -23,12 +20,10 @@ class FloroRanchActionDataBase extends FloroRanchAsyncActionBase_1.FloroRanchAsy
     }
     SetIgnoreCasterEntityAnim(e)
     {
-
         this.IsIgnoreCasterAnim = e === this.CasterEntity.EntityId
     }
     get CasterEntity()
     {
-
         return ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(this.gFu)
     }
 }

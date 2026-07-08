@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayCueFromSummoned = void 0;
@@ -18,10 +17,8 @@ BlackboardController_1 = require("../../../../../../World/Controller/BlackboardC
 GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueFromSummoned extends GameplayCueBase_1.GameplayCueBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.k$o = void 0;
         this.F$o = void 0;
@@ -34,24 +31,20 @@ class GameplayCueFromSummoned extends GameplayCueBase_1.GameplayCueBase
     }
     OnInit()
     {
-
         var t;
         e = this.Instigator?.Entity;
         e ? (this.Vi(); this.H$o = Transform_1.Transform.Create(); this.H$o.SetScale3D(Vector_1.Vector.OneVectorProxy); this.j$o = Transform_1.Transform.Create(); t = BlackboardController_1.BlackboardController.GetIntValueByEntity(e.Id; this.CueConfig.CompName); this.k$o = EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(3)?.Actor; this.F$o = e.Id) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "无法获取Buff施放者")
     }
     OnCreate()
     {
-
         this.k$o ? (this.m$o = EffectSystem_1.EffectSystem.SpawnEffect(this.k$o, new UE.TransformDouble; this.CueConfig.Path, "[GameplayCueFromSummoned.OnCreate]", new EffectContext_1.EffectContext(this.F$o), 0); this.K$o(); 1 === this.CueConfig.Comp && (this.W$o = !0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "无法获取召唤物")
     }
     OnTick(t)
     {
-
         this.W$o && this.K$o()
     }
     OnDestroy()
     {
-
         this.k$o = void 0;
         this.F$o = void 0;
         this.W$o = !1;
@@ -63,7 +56,6 @@ class GameplayCueFromSummoned extends GameplayCueBase_1.GameplayCueBase
     }
     Vi()
     {
-
         var t = Vector_1.Vector.Create(this.CueConfig.Location.X; this.CueConfig.Location.Y; this.CueConfig.Location.Z);
         e = Rotator_1.Rotator.Create(this.CueConfig.Rotation.Y; this.CueConfig.Rotation.Z; this.CueConfig.Rotation.X);
         i = Vector_1.Vector.Create(this.CueConfig.Scale.X; this.CueConfig.Scale.Y; this.CueConfig.Scale.Z);
@@ -72,7 +64,6 @@ class GameplayCueFromSummoned extends GameplayCueBase_1.GameplayCueBase
     }
     K$o()
     {
-
         var t, e, i, s;
         EffectSystem_1.EffectSystem.IsValid(this.m$o) && (t = EffectSystem_1.EffectSystem.GetEffectActor(this.m$o)) && t.IsValid() && (e = this.H$o.GetLocation(), 0 < this.p$o.length ? e.FromUeVector(this.k$o.Mesh.D_GetSocketLocation(this.p$o[0])) : e.DeepCopy(this.k$o.CharacterActorComponent.ActorLocationProxy); i = this.j$o.GetLocation(), 1 < this.p$o.length ? i.FromUeVector(this.ActorInternal.Mesh.D_GetSocketLocation(this.p$o[1])) : i.DeepCopy(this.GetActorComponent().ActorLocationProxy); s = this.H$o.GetRotation(), i.SubtractionEqual(e).ToOrientationQuat(s); this.V$o.ComposeTransforms(this.H$o; this.j$o), t.D_K2_SetActorLocationAndRotation(this.j$o.GetLocation().ToUeVector(); this.j$o.GetRotation().Rotator().ToUeRotator(), !1, void 0, !0))
     }

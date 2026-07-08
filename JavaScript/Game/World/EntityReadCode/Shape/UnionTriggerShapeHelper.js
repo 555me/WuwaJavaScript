@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionTriggerShapeHelper = void 0;
@@ -18,13 +17,10 @@ FbSphereTriggerShape_1 = require("./FbSphereTriggerShape");
 FbVolumeTriggerShape_1 = require("./FbVolumeTriggerShape");
 class UnionTriggerShapeHelper
 {
-
     static GetUnionTriggerShapeObject(e)
     {
-
         switch (e)
         {
-
             case fb_shape_1.UnionTriggerShape.ActorCollisionTriggerShape:
                 return new fb_shape_1.ActorCollisionTriggerShape;
             case fb_shape_1.UnionTriggerShape.ActorRefVolume:
@@ -51,10 +47,8 @@ class UnionTriggerShapeHelper
     }
     static ReadUnionTriggerShape(e, r)
     {
-
         if (void 0 !== r) switch (e)
         {
-
             case fb_shape_1.UnionTriggerShape.ActorCollisionTriggerShape:
                 return FbActorCollisionTriggerShape_1.FbActorCollisionTriggerShape.Create(r);
             case fb_shape_1.UnionTriggerShape.ActorRefVolume:

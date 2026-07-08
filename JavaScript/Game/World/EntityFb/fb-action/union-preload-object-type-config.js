@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPreloadObjectTypeConfig = exports.unionToUnionPreloadObjectTypeConfig = exports.UnionPreloadObjectTypeConfig = void 0;
@@ -12,10 +11,8 @@ var UnionPreloadObjectTypeConfig;
 
 function unionToUnionPreloadObjectTypeConfig(r, e)
 {
-
     switch (UnionPreloadObjectTypeConfig[r])
     {
-
         case "NONE":
             return;
         case "PreloadFlows":
@@ -31,10 +28,8 @@ function unionToUnionPreloadObjectTypeConfig(r, e)
 
 function unionListToUnionPreloadObjectTypeConfig(r, e, o)
 {
-
     switch (UnionPreloadObjectTypeConfig[r])
     {
-
         case "NONE":
             return;
         case "PreloadFlows":
@@ -48,7 +43,6 @@ function unionListToUnionPreloadObjectTypeConfig(r, e, o)
     }
 }! function (r)
 {
-
     r[r.NONE = 0] = "NONE";
     r[r.PreloadFlows = 1] = "PreloadFlows";
     r[r.PreloadPhantomCharacterForSkill = 2] = "PreloadPhantomCharacterForSkill";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -16,10 +15,8 @@ PLAYER_TOKEN_ID = -2;
 DEFAULT_TOLERANCE = 20;
 class TsDecoratorDistanceCheck extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CheckType = 0;
         this.SourcePbDataId = 0;
@@ -38,7 +35,6 @@ class TsDecoratorDistanceCheck extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.IsInitTsVariables = !1;
         this.TsCheckType = 0;
         this.TsSourcePbDataId = 0;
@@ -50,12 +46,10 @@ class TsDecoratorDistanceCheck extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCheckType = this.CheckType; this.TsSourcePbDataId = this.SourcePbDataId; this.TsTargetPbDataId = this.TargetPbDataId; this.TsDistance = this.Distance; this.TsIgnoreZ = this.IgnoreZ; this.TsTolerance = this.Tolerance)
     }
     PerformConditionCheckAI(t, s)
     {
-
         var i = t.AiController;
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]), !1;
@@ -68,7 +62,6 @@ t.GetClass().GetName()]), !1;
         let h = !1;
         switch (this.TsCheckType)
         {
-
             case 0:
                 h = Math.abs(this.TsDistance - r) <= e;
                 break;
@@ -91,10 +84,8 @@ t.GetClass().GetName()]), !1;
     }
     GetActorCompByConfig(t, s)
     {
-
         switch (t)
         {
-
             case 0:
                 return;
             case SELF_TOKEN_ID:

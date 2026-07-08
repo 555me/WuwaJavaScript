@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchDebugInfoPanel = void 0;
@@ -14,25 +13,20 @@ LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
 FloroRanchDebugInfoItem_1 = require("./FloroRanchDebugInfoItem");
 class FloroRanchDebugInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LoopScrollView = void 0;
         this.OnClickCloseButton = () =>
         {
-
             this.Hide()
         };
         this.InitItem = () =>
         {
-
             return new FloroRanchDebugInfoItem_1.FloroRanchDebugInfoItem
         };
         this.OnDebugInfoRefresh = () =>
         {
-
             var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActionInfoList;
             this.LoopScrollView.RefreshByData(e);
             this.LoopScrollView.ScrollToGridIndex(e.length - 1)
@@ -40,31 +34,26 @@ class FloroRanchDebugInfoPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.OnClickCloseButton]]
     }
     OnStart()
     {
-
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.InitItem)
     }
     async OnBeforeShowAsyncImplement()
     {
-
         var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActionInfoList;
         await this.LoopScrollView.RefreshByDataAsync(e);
         this.LoopScrollView.ScrollToGridIndex(e.length - 1)
     }
     OnBeforeShow()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh; this.OnDebugInfoRefresh)
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh; this.OnDebugInfoRefresh)
     }
 }

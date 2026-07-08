@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LIMIT_WALL_ROUND2 = exports.LIMIT_WALL_ROUND1 = exports.ENCIRCLE_REDPOINT_KEY = void 0;

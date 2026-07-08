@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExitSkillItem = exports.ExitSkillItemData = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 EditFormationDefine_1 = require("../../EditFormationDefine");
 class ExitSkillItemData
 {
-
     constructor()
     {
-
         this.RoleId = void 0;
         this.OnlineIndex = void 0;
         this.PlayerId = void 0
@@ -29,10 +26,8 @@ class ExitSkillItemData
 exports.ExitSkillItemData = ExitSkillItemData;
 class ExitSkillItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(i)
     {
-
         super();
         this.dFe = void 0;
         this.j8 = void 0;
@@ -42,15 +37,12 @@ class ExitSkillItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [4, UE.UITexture], [3, UE.UITexture], [5, UE.UISprite], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIHorizontalLayout], [14, UE.UIItem], [15, UE.UIText]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var i = {
-
             UiText: this.GetText(10),
             ViewType: 0,
             Group: 2,
@@ -60,7 +52,6 @@ class ExitSkillItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.dFe = void 0;
         this.j8 = void 0;
         this.R5t = !1;
@@ -69,7 +60,6 @@ class ExitSkillItem extends UiPanelBase_1.UiPanelBase
     }
     Refresh(i, e)
     {
-
         var t = i?.RoleId;
         r = i?.PlayerId;
         t ? this.U5t(t, i.OnlineIndex, r, e) : this.A5t(!1);
@@ -81,11 +71,9 @@ class ExitSkillItem extends UiPanelBase_1.UiPanelBase
     }
     U5t(e, t, r, s)
     {
-
         var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         if (o)
         {
-
             this.A5t(!0);
             var a = o.FormationRoleCard;
             a = (this.SetRoleIcon(a; this.GetTexture(2), e); this.SetRoleIcon(a; this.GetTexture(3), e); this.SetRoleIcon(a; this.GetTexture(4), e), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(o.SkillId));
@@ -93,12 +81,10 @@ class ExitSkillItem extends UiPanelBase_1.UiPanelBase
             for (const l of a)
                 if (l.SkillType === EditFormationDefine_1.EXIT_SKILL_TYPE)
                 {
-
                     i = l;
                     break
                 } if (i && (this.SetSpriteByPath(i.Icon; this.GetSprite(7), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.SkillName), s ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.MultiSkillDescribe, ...i.MultiSkillDetailNum) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.SkillDescribe, ...i.SkillDetailNum)), t)
             {
-
                 this.GetSprite(5).SetUIActive(!0);
                 let i = void 0;
                 i = r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
@@ -112,7 +98,6 @@ class ExitSkillItem extends UiPanelBase_1.UiPanelBase
     }
     A5t(i)
     {
-
         this.GetItem(0).SetUIActive(i);
         this.GetItem(1).SetUIActive(i);
         this.GetItem(6).SetUIActive(!i);

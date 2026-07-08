@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPasserbyNpcMove = exports.unionToUnionPasserbyNpcMove = exports.UnionPasserbyNpcMove = void 0;
@@ -10,10 +9,8 @@ var UnionPasserbyNpcMove;
 
 function unionToUnionPasserbyNpcMove(e, s)
 {
-
     switch (UnionPasserbyNpcMove[e])
     {
-
         case "NONE":
             return;
         case "PasserbyNpcSplineMove":
@@ -25,10 +22,8 @@ function unionToUnionPasserbyNpcMove(e, s)
 
 function unionListToUnionPasserbyNpcMove(e, s, n)
 {
-
     switch (UnionPasserbyNpcMove[e])
     {
-
         case "NONE":
             return;
         case "PasserbyNpcSplineMove":
@@ -38,7 +33,6 @@ function unionListToUnionPasserbyNpcMove(e, s, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.PasserbyNpcSplineMove = 1] = "PasserbyNpcSplineMove"
 }(UnionPasserbyNpcMove = exports.UnionPasserbyNpcMove || (exports.UnionPasserbyNpcMove = {}));

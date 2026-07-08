@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NetworkDetectionItem = void 0;
@@ -13,33 +12,27 @@ LevelSequencePlayer_1 = require("../Common/LevelSequencePlayer");
 GridProxyAbstract_1 = require("../Util/Grid/GridProxyAbstract");
 class NetworkDetectionItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Aic = void 0;
         this.SPe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIText]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e, t, r)
     {
-
         this.Aic = e;
         this.FTt()
     }
     FTt()
     {
-
         var e = this.Aic.EntryData;
         t = this.Aic.Result;
         r = (this.GetText(0).ShowTextNew(e.NameLocalKey); this.GetSprite(1).SetUIActive(void 0 !== t && !t?.Success); this.GetSprite(2).SetUIActive(void 0 !== t && t?.Success); this.GetSprite(3).SetUIActive(this.Aic.Proceed), !1 === t?.Success && void 0 !== t?.Code);
@@ -48,12 +41,10 @@ class NetworkDetectionItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnBeforeDestroy()
     {
-
         4 === this.Aic.EntryData.Type && (LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.GetGateWayUdpCheckState() ? UE.KuroNetworkDetection.AbortGatewayUdpReachable() : UE.KuroNetworkDetection.DetectionFinish(this.Aic.Result?.Success ?? !1))
     }
     async Proceed()
     {
-
         if (this.Aic.Proceed) return !1;
         this.Aic.Proceed = !0;
         this.GetSprite(3).SetUIActive(!0);

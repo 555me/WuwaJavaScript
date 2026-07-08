@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ManufactureMaterialItem = void 0;
@@ -12,31 +11,24 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class ManufactureMaterialItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0;
         this.BIi = 0
     }
     OnRefresh(e, t, i)
     {
-
         if ((this.fGt = e).IsEmpty)
         {
-
             const r = {
-
                 Type: 1
             };
             this.Apply(r), void this.SetSelected(!1)
         }
         else
         {
-
             const r = {
-
                 Type: 4,
                 Data: e,
                 BottomText: this.bIi()
@@ -49,11 +41,9 @@ class ManufactureMaterialItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
     }
     bIi(t)
     {
-
         if (!this.fGt) return "";
         if (this.fGt.K6n)
         {
-
             var t = t ?? this.fGt.UVn * this.BIi;
             i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.fGt.L8n);
             let e = "";
@@ -63,23 +53,19 @@ class ManufactureMaterialItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
     }
     SetTimes(e)
     {
-
         this.BIi = e;
         this.SetBottomText(this.bIi())
     }
     SetNeedNum(e)
     {
-
         this.SetBottomText(this.bIi(e))
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
 }

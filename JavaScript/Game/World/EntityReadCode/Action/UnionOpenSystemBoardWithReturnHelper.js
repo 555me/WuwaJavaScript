@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionOpenSystemBoardWithReturnHelper = void 0;
@@ -11,13 +10,10 @@ FbOpenFishingItemDeliveryWithReturn_1 = require("./FbOpenFishingItemDeliveryWith
 FbOpenSoaringChallengeResultWithReturn_1 = require("./FbOpenSoaringChallengeResultWithReturn");
 class UnionOpenSystemBoardWithReturnHelper
 {
-
     static GetUnionOpenSystemBoardWithReturnObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionOpenSystemBoardWithReturn.OpenConfirmBoxWithReturn:
                 return new fb_action_1.OpenConfirmBoxWithReturn;
             case fb_action_1.UnionOpenSystemBoardWithReturn.OpenFishingItemDeliveryWithReturn:
@@ -30,10 +26,8 @@ class UnionOpenSystemBoardWithReturnHelper
     }
     static ReadUnionOpenSystemBoardWithReturn(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionOpenSystemBoardWithReturn.OpenConfirmBoxWithReturn:
                 return FbOpenConfirmBoxWithReturn_1.FbOpenConfirmBoxWithReturn.Create(t);
             case fb_action_1.UnionOpenSystemBoardWithReturn.OpenFishingItemDeliveryWithReturn:

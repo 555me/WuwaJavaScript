@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChatTeamTipsContent = void 0;
@@ -13,24 +12,19 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ChatTeamTipsContent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yOd = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText]]
     }
     Refresh(e)
     {
-
         switch (this.yOd = e; this.yOd.NoticeType)
         {
-
             case Protocol_1.Aki.Protocol.GFs.Proto_EnterTeam:
                 var i = this.GetItem(1);
                 t = this.GetItem(3);
@@ -51,7 +45,6 @@ class ChatTeamTipsContent extends UiPanelBase_1.UiPanelBase
     }
     sSt()
     {
-
         var e = this.GetText(0);
         i = this.yOd.TimeStamp;
         t = this.yOd.LastTimeStamp;

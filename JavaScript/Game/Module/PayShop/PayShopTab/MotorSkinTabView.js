@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorSkinTabView = void 0;
@@ -21,10 +20,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 class MotorSkinTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this._3i = 0;
         this.bD = 0;
@@ -33,29 +30,24 @@ class MotorSkinTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIItem]]
     }
     OnStart()
     {
-
         this._3i = this.ExtraParams;
         this.bD = this.Params;
         this.eGe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.oWi)
     }
     OnBeforeShow()
     {
-
         this.v4e()
     }
     v4e()
     {
-
         var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this._3i; this.bD);
         i = new Array;
         for (const s of t)
         {
-
             var e = new SkinItemContentData;
             r = ShopMotorSkinData_1.ShopMotorSkinData.Create(s);
             e.ShopMotorSkinData = r;
@@ -69,37 +61,30 @@ class MotorSkinTabView extends UiTabViewBase_1.UiTabViewBase
 exports.MotorSkinTabView = MotorSkinTabView;
 class SkinItemContentData
 {
-
     constructor()
     {
-
         this.ShopMotorSkinData = void 0;
         this.AllData = []
     }
 }
 class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.H3e = void 0;
         this.x7f = void 0;
         this.D3g = void 0;
         this.NOe = 0;
-        this.cHp = void 0;
+        this.uYp = void 0;
         this.d2t = () => new RewardItemGrid;
         this.zSl = () =>
         {
-
             if (this.x7f)
             {
-
                 var t = new Array;
                 for (const o of this.x7f.AllData)
                 {
-
                     var i = ShopMotorSkinData_1.ShopMotorSkinData.Create(o);
                     t.push(i)
                 }
@@ -114,33 +99,27 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UIText], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UITexture], [11, UE.UIText], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.zSl]]
     }
     OnStart()
     {
-
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.d2t);
         this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem;
         this.D3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag"; this.GetItem(17)).then(() =>
         {
-
-            void 0 !== this.cHp && this.D3g?.RefreshByGoodsId(this.cHp)
+            void 0 !== this.uYp && this.D3g?.RefreshByGoodsId(this.uYp)
         })
     }
     Refresh(t, i, e)
     {
-
         var r = t.ShopMotorSkinData;
         if (this.x7f = t; this.NOe = e, r)
         {
-
             e = r?.GetMotorSkinData()?.GetMotorSkinShow();
             if (e)
             {
-
                 this.P5e(e);
                 this.Kbe(e);
                 this.BGt(e);
@@ -152,33 +131,28 @@ this.zSl]]
                 const s = [];
                 e.ItemCount.forEach((t, i) =>
                 {
-
                     s.push(
                     {
-
                         IconPath: i,
                         Count: t
                     })
                 });
                 this.H3e?.RefreshByData(s);
-                this.cHp = t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0;
-                this.D3g?.InAsyncLoading() || this.D3g?.RefreshByGoodsId(this.cHp)
+                this.uYp = t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0;
+                this.D3g?.InAsyncLoading() || this.D3g?.RefreshByGoodsId(this.uYp)
             }
         }
     }
     P5e(t)
     {
-
         this.GetText(7)?.ShowTextNew(t.Name)
     }
     Kbe(t)
     {
-
         this.SetTextureByPath(t.Icon; this.GetTexture(3))
     }
     BGt(t)
     {
-
         var t = t.QualityId;
         i = ConfigManager_1.ConfigManager.SkinConfig.GetMotorSkinGiftQualityConfig(t);
         this.SetTextureByPath(i.BgA; this.GetTexture(1));
@@ -190,46 +164,38 @@ this.zSl]]
     }
     iFi(t)
     {
-
         var i = t.GetPriceData();
         t.GetCurrentGoodsData().IsDirect() ? this.GetText(11)?.SetText(t.GetDirectPriceText()) : i && this.GetText(11)?.SetText(i.NowPrice.toString())
     }
     u3e(t)
     {
-
         var i;
         t ? (i = (t = t.GetCurrentGoodsData().GetCountDownData())[1]; 0 === t[2] ? this.GetItem(12).SetUIActive(!1) : (this.GetItem(12).SetUIActive(!0); t = this.GetText(13), "string" == typeof i ? t.SetText(i) : LguiUtil_1.LguiUtil.SetLocalText(t, i.TextId, i.TimeValue))) : this.GetItem(13).SetUIActive(!1)
     }
     B7f(t)
     {
-
         var i = this.GetText(14);
         t.GetIfCanBuy() ? (t = t.GetCurrentGoodsData().GetShopTipsText(), i?.SetText(t), i?.SetUIActive(!0)) : i?.SetUIActive(!1)
     }
     k7f(t)
     {
-
         t = !t.GetIfCanBuy();
         this.GetItem(15)?.SetUIActive(t)
     }
     HEl(t)
     {
-
         t = t.GetCurrentGoodsData().GetIfNeedRemind();
         this.GetItem(16).SetUIActive(t)
     }
 }
 class RewardItemGrid extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIText]]
     }
     Refresh(t)
     {
-
         this.SetTextureByPath(t.IconPath; this.GetTexture(1));
         var i = ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey("MotorShop_Xicon", "x");
         this.GetText(2)?.SetText("" + i + t.Count)

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionToggleScanSplineEffect = exports.unionToUnionToggleScanSplineEffect = exports.UnionToggleScanSplineEffect = void 0;
@@ -11,10 +10,8 @@ var UnionToggleScanSplineEffect;
 
 function unionToUnionToggleScanSplineEffect(e, n)
 {
-
     switch (UnionToggleScanSplineEffect[e])
     {
-
         case "NONE":
             return;
         case "CloseTraceSpline":
@@ -28,10 +25,8 @@ function unionToUnionToggleScanSplineEffect(e, n)
 
 function unionListToUnionToggleScanSplineEffect(e, n, o)
 {
-
     switch (UnionToggleScanSplineEffect[e])
     {
-
         case "NONE":
             return;
         case "CloseTraceSpline":
@@ -43,7 +38,6 @@ function unionListToUnionToggleScanSplineEffect(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CloseTraceSpline = 1] = "CloseTraceSpline";
     e[e.OpenTraceSpline = 2] = "OpenTraceSpline"

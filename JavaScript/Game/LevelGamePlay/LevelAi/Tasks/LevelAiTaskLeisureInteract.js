@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiTaskLeisureInteract = void 0;
@@ -11,10 +10,8 @@ LevelAiTask_1 = require("../LevelAiTask");
 LevelAiTaskSitDown_1 = require("./LevelAiTaskSitDown");
 class LevelAiTaskLeisureInteract extends LevelAiTask_1.LevelAiTask
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CanRecordPlanProgress = !1;
         this.Cost = 0;
@@ -22,25 +19,20 @@ class LevelAiTaskLeisureInteract extends LevelAiTask_1.LevelAiTask
     }
     MakePlanExpansions(e, i)
     {
-
         this.PrintDescription("Leisure Interact Task Make Plan Expansions", ["LevelIndex", e.CurrentLevelIndex], ["StepIndex", e.CurrentStepIndex]);
         this.gU || this.Init();
         this.CreatePlanSteps(e, i.MakeCopy())
     }
     Init()
     {
-
         if (!this.gU)
         {
-
             var i = this.Params;
             if (i)
             {
-
                 let e = void 0;
                 switch (i.Option.Type)
                 {
-
                     case IAction_1.ENpcLeisureInteract.SitDown:
                     case IAction_1.ENpcLeisureInteract.Swing:
                     case IAction_1.ENpcLeisureInteract.SwingGetUp:
@@ -52,10 +44,8 @@ this.CreatureDataComponent.GetPbDataId()])
                 }
                 if (e)
                 {
-
                     if (this.NextNodes.length)
                     {
-
                         for (const s of this.NextNodes) e.NextNodes.push(s);
                         this.NextNodes.length = 0
                     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MultiMotorConfig = void 0;
@@ -19,55 +18,44 @@ ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 DEFAULT_EXIT_HANDLE_TIME = 300;
 class MultiMotorConfig extends ConfigBase_1.ConfigBase
 {
-
     GetAllMotorMultiParkourLevel()
     {
-
         return OnlineMotorLevelAll_1.configOnlineMotorLevelAll.GetConfigList()
     }
     GetMotorMultiParkourLevelById(e)
     {
-
         return OnlineMotorLevelById_1.configOnlineMotorLevelById.GetConfig(e)
     }
     GetMotorMultiParkourLevelByInstId(e)
     {
-
         return OnlineMotorLevelByInstId_1.configOnlineMotorLevelByInstId.GetConfig(e)
     }
     GetMotorLevelTaskByTaskId(e)
     {
-
         return OnlineMotorLevelTaskById_1.configOnlineMotorLevelTaskById.GetConfig(e)
     }
     GetMotorGlobalTaskByTaskId(e)
     {
-
         return OnlineMotorGlobalTaskById_1.configOnlineMotorGlobalTaskById.GetConfig(e)
     }
     GetMotorBroadcastById(e)
     {
-
         return OnlineMotorBroadcastById_1.configOnlineMotorBroadcastById.GetConfig(e)
     }
     GetMotorBroadcastByGroup(e)
     {
-
         return OnlineMotorBroadcastByBroadcastGroup_1.configOnlineMotorBroadcastByBroadcastGroup.GetConfigList(e)
     }
     GetMotorBuffById(e)
     {
-
         return MotorOnlineBuffById_1.configMotorOnlineBuffById.GetConfig(e)
     }
     GetMotorOnlineRoleSkinBySkinId(e)
     {
-
         return MotorOnlineRoleSkinByRoleSkinId_1.configMotorOnlineRoleSkinByRoleSkinId.GetConfig(e)
     }
     GetHostExitProtectTime()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("MultiMotorHostExitProtectTime") ?? DEFAULT_EXIT_HANDLE_TIME
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KscRemoveContext = exports.kscEntityRemoveReasonList = exports.KscEntityRemoveReason = exports.landFireRemoveReason = void 0;
@@ -19,10 +18,8 @@ KscEntityRemoveReason.Destroy = FNameUtil_1.FNameUtil.GetDynamicFName("Destroy")
 exports.kscEntityRemoveReasonList = [KscEntityRemoveReason.Dead, KscEntityRemoveReason.WorldKill, KscEntityRemoveReason.Coin, KscEntityRemoveReason.CombatDirty, KscEntityRemoveReason.Destroy];
 class KscRemoveContext
 {
-
     constructor()
     {
-
         this.CreatureDataId = 0;
         this.KillerId = 0;
         this.KillerType = void 0;
@@ -36,7 +33,6 @@ class KscRemoveContext
     }
     InitFromRemoveContext(t, e)
     {
-
         this.CreatureDataId = e.get(t.EntityId)?.CreatureDataId ?? 0;
         this.KillerId = e.get(t.EntityIdKillBy)?.CreatureDataId ?? 0;
         this.KillerType = FNameUtil_1.FNameUtil.GetDynamicFName(t.EntityTypeKillBy.toString());
@@ -50,7 +46,6 @@ class KscRemoveContext
     }
     InitFromLandFireContext(t, e)
     {
-
         this.CreatureDataId = e.get(t.SpawnerEntityId)?.CreatureDataId ?? 0;
         this.KillerId = this.CreatureDataId;
         this.KillerType = void 0;

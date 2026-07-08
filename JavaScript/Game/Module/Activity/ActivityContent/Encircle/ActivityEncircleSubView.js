@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityEncircleSubView = void 0;
@@ -16,42 +15,34 @@ ActivitySubViewGeneralInfo_1 = require("../../View/SubView/ActivitySubViewGenera
 ActivityEncircleController_1 = require("./ActivityEncircleController");
 class ActivityEncircleSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CommonInfoPanel = void 0;
         this.GTg = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("EncircleSelectLevelView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
         };
         this.FTg = e =>
         {
-
             this.Nqe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EncircleDataUpdate; this.FTg)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EncircleDataUpdate; this.FTg)
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.CommonInfoPanel.SetData(this.ActivityBaseData), e.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e);
@@ -60,22 +51,18 @@ class ActivityEncircleSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRefreshView()
     {
-
         this.BNe()
     }
     BNe()
     {
-
         this.CommonInfoPanel.SetFunctionRedDotVisible(ActivityEncircleController_1.ActivityEncircleController.GetRedPointShow())
     }
     OnStart()
     {
-
         this.Nqe()
     }
     Nqe()
     {
-
         var e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
         this.GetText(2)?.SetText(e.GetCompleteChallengeCount().toString() + "/" + e.GetCurrentChallengeCount().toString())
     }

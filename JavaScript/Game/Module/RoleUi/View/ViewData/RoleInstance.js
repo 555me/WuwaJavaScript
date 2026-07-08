@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleInstance = void 0;
@@ -19,53 +18,43 @@ RoleDataBase_1 = require("../../RoleData/RoleDataBase");
 var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 class RoleInstance extends RoleDataBase_1.RoleDataBase
 {
-
     constructor(e)
     {
-
         super(e);
         this.CreateTime = 0
     }
     IsTrialRole()
     {
-
         return !1
     }
     SetRoleName(e)
     {
-
         var t;
         StringUtils_1.StringUtils.IsEmpty(e) ? (t = this.GetRoleConfig(); this.Name = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(t.Name)) : this.Name = e
     }
     GetName(e)
     {
-
         return ModelManager_1.ModelManager.PlayerInfoModel.IsPlayerId(this.Id, e) ? ModelManager_1.ModelManager.FunctionModel.GetPlayerName() : this.GetRoleRealName()
     }
     GetRoleRealName()
     {
-
         var e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.GetRoleSkinId());
         return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.GetName())
     }
     GetSkillInfoLevel(e)
     {
-
         return this.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.SkillInfo)
     }
     GetRoleId()
     {
-
         return this.Id
     }
     GetRoleCreateTime()
     {
-
         return this.CreateTime
     }
     RefreshSkillInfo(e, t)
     {
-
         var a = this.GetSkillData();
         a = (a.SetSkillLevel(e, t); a.SetSkillReferenceMapBySkillId(e), new Protocol_1.Aki.Protocol.e5s);
         a.Z4n = e;
@@ -73,7 +62,6 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase
     }
     RefreshRoleAttr(e, t)
     {
-
         var a = this.GetAttributeData();
         o = a.GetOldRoleBaseAttr();
         a.ClearRoleBaseAttr();
@@ -86,7 +74,6 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase
     }
     RefreshRoleInfo(t)
     {
-
         this.SetRoleName(t.H8n);
         this.CreateTime = t.aws;
         var e = this.GetLevelData();
@@ -99,7 +86,6 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase
         n = new Map;
         for (let e = 0; e < r; e++)
         {
-
             var i = t.dxs[e];
             l = i.qHn;
             i = new SkillNodeDataInfo_1.SkillNodeDataInfo(l, i.WHn, i.r5n);
@@ -114,29 +100,24 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase
     }
     RefreshResonance(e)
     {
-
         var t = this.GetResonanceData();
         e = new ResonanceDataInfo_1.ResonanceDataInfo(e.nxs, e.Sps, e.sxs);
         t.SetResonance(e)
     }
     CanChangeName()
     {
-
         return !ModelManager_1.ModelManager.PlayerInfoModel.IsPlayerId(this.Id) || !ConfigManager_1.ConfigManager.PlayerInfoConfig.GetIsUseAccountName()
     }
     IsOnlineRole()
     {
-
         return !1
     }
     GetIsNew()
     {
-
         return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem; this.Id)
     }
     TryRemoveNewFlag()
     {
-
         return !!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem; this.Id) && (ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem; this.Id), !0)
     }
 }

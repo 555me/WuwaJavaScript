@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotCommonActivityPage = void 0;
@@ -10,25 +9,20 @@ ModelManager_1 = require("../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDot/RedDotBase");
 class RedDotCommonActivityPage extends RedDotBase_1.RedDotBase
 {
-
     OnGetParentName()
     {
-
         return "ActivityEntrance"
     }
     IsMultiple()
     {
-
         return !0
     }
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RefreshCommonActivityRedDot]
     }
     OnCheck(e)
     {
-
         return ModelManager_1.ModelManager.ActivityModel.GetActivityRedDotState(e)
     }
 }

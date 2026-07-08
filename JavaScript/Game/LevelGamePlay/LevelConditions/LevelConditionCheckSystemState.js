@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckSystemState = void 0;
@@ -13,15 +12,12 @@ ActivityManager_1 = require("../../Module/Activity/ActivityManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckSystemState extends LevelGeneralBase_1.LevelConditionBase
 {
-
     CheckNew(e, r)
     {
-
         if (!e) return !1;
         var t = e.Config;
         switch (t.Type)
         {
-
             case ICondition_1.ECheckSystemStateType.TrackMoonBuilding:
                 var i = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(t.BuildingId);
                 return t.IsBuilt === i.IsBuild;

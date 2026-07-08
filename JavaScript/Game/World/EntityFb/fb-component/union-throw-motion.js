@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionThrowMotion = exports.unionToUnionThrowMotion = exports.UnionThrowMotion = void 0;
@@ -13,10 +12,8 @@ var UnionThrowMotion;
 
 function unionToUnionThrowMotion(o, t)
 {
-
     switch (UnionThrowMotion[o])
     {
-
         case "NONE":
             return;
         case "Circumnutation":
@@ -34,10 +31,8 @@ function unionToUnionThrowMotion(o, t)
 
 function unionListToUnionThrowMotion(o, t, n)
 {
-
     switch (UnionThrowMotion[o])
     {
-
         case "NONE":
             return;
         case "Circumnutation":
@@ -53,7 +48,6 @@ function unionListToUnionThrowMotion(o, t, n)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.Circumnutation = 1] = "Circumnutation";
     o[o.ProjectileMotion = 2] = "ProjectileMotion";

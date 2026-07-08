@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseLevelNamePanel = void 0;
@@ -10,28 +9,23 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class TrapDefenseLevelNamePanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LevelData = void 0
     }
     async Init(e)
     {
-
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnBeforeCreate()
     {}
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UISprite], [3, UE.UIArtText], [4, UE.UIText], [5, UE.UIArtText], [6, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync()
     }
     OnStart()
@@ -42,7 +36,6 @@ class TrapDefenseLevelNamePanel extends UiPanelBase_1.UiPanelBase
     {}
     UpdateData(e)
     {
-
         var a = (this.LevelData = e).GetPositionFormat();
         this.GetArtText(3)?.SetText(a);
         this.GetArtText(5)?.SetText(a);
@@ -51,7 +44,6 @@ class TrapDefenseLevelNamePanel extends UiPanelBase_1.UiPanelBase
     }
     QCa()
     {
-
         var e = this.LevelData.GetDifficultyUiInfo();
         a = this.GetTexture(0);
         t = this.GetTexture(1);

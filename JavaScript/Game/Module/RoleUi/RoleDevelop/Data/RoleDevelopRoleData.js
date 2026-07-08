@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopRoleData = void 0;
@@ -12,181 +11,148 @@ RoleDevelopUtil_1 = require("../RoleDevelopUtil");
 RoleDevelopRoleBaseData_1 = require("./RoleDevelopRoleBaseData");
 class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseData
 {
-
     GetRoleType()
     {
-
         return 0
     }
     h9d()
     {
-
         return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.Id)
     }
-    aGp()
+    eVp()
     {
-
         return ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Id)
     }
     FUu()
     {
-
         return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Id)
     }
     GetCultivateProject()
     {
-
         return RoleDevelopUtil_1.RoleDevelopUtil.GetCultivateProject(this.Id)
     }
     GetName()
     {
-
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.FUu().Name)
     }
     GetElementId()
     {
-
         return this.FUu().ElementId
     }
     GetRoleIconPath()
     {
-
         if (RoleDevelopUtil_1.RoleDevelopUtil.IsHotRole(this.Id) && (2 === ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(this.Id).TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(this.Id))) return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id).RoleHeadIcon;
         var e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(this.Id);
         return (void 0 !== e ? e.GetRoleSkinConfig() : this.FUu()).RoleHeadIconLarge
     }
     GetRoleIllustrationPath()
     {
-
         if (RoleDevelopUtil_1.RoleDevelopUtil.IsHotRole(this.Id) && (2 === ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(this.Id).TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(this.Id))) return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id).FormationRoleCard;
         var e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(this.Id);
         return (void 0 !== e ? e.GetRoleSkinConfig() : this.FUu()).FormationRoleCard
     }
     GetRoleCircleIconPath()
     {
-
         if (RoleDevelopUtil_1.RoleDevelopUtil.IsHotRole(this.Id) && (2 === ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(this.Id).TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(this.Id))) return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id).RoleHeadIconSmall;
         var e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(this.Id);
         return (void 0 !== e ? e.GetRoleSkinConfig() : this.FUu()).RoleHeadIconCircle
     }
     GetRoleSmallIconPath()
     {
-
         if (RoleDevelopUtil_1.RoleDevelopUtil.IsHotRole(this.Id) && (2 === ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsListConfig(this.Id).TypeId && RoleDevelopUtil_1.RoleDevelopUtil.IsRoleInProspectTime(this.Id))) return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id).RoleHeadIconSmall;
         var e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(this.Id);
         return (void 0 !== e ? e.GetRoleSkinConfig() : this.FUu()).RoleHeadIcon
     }
     GetKeyProperty()
     {
-
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.Id).KeyProperty
     }
     GetRoleLevel()
     {
-
-        return this.aGp() ? this.h9d().GetLevelData().GetLevel() : 1
+        return this.eVp() ? this.h9d().GetLevelData().GetLevel() : 1
     }
     GetRoleBreachLevel()
     {
-
-        return this.aGp() ? this.h9d().GetLevelData().GetBreachLevel() : 0
+        return this.eVp() ? this.h9d().GetLevelData().GetBreachLevel() : 0
     }
     GetRoleExp()
     {
-
-        return this.aGp() ? this.h9d().GetLevelData().GetExp() : 0
+        return this.eVp() ? this.h9d().GetLevelData().GetExp() : 0
     }
     IsRoleMaxLevel()
     {
-
-        return !!this.aGp() && this.h9d().GetLevelData().GetRoleIsMaxLevel()
+        return !!this.eVp() && this.h9d().GetLevelData().GetRoleIsMaxLevel()
     }
     IsRoleNeedBreakUp()
     {
-
-        return !this.aGp() || this.h9d().GetLevelData().GetRoleNeedBreakUp()
+        return !this.eVp() || this.h9d().GetLevelData().GetRoleNeedBreakUp()
     }
     GetRoleTargetLevel()
     {
-
         return this.GetCultivateProject().RoleLevel
     }
     GetRoleTargetBreachLevel()
     {
-
         return this.GetCultivateProject().RoleBreachLevel
     }
     GetWeaponType()
     {
-
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.Id).WeaponType
     }
     GetWeaponInstance()
     {
-
-        if (this.aGp()) return ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Id)
+        if (this.eVp()) return ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Id)
     }
     GetWeaponName()
     {
-
         var e = this.GetWeaponInstance();
         return e ? ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e.GetItemId()).WeaponName : ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.GetWeaponType()).WeaponTypeDescribe
     }
     GetWeaponLevel()
     {
-
         var e = this.GetWeaponInstance();
         return e ? e.GetLevel() : 0
     }
     GetWeaponBreachLevel()
     {
-
         var e = this.GetWeaponInstance();
         return e ? e.GetBreachLevel() : 0
     }
     GetWeaponExp()
     {
-
         var e = this.GetWeaponInstance();
         return e ? e.GetExp() : 0
     }
     GetWeaponTargetLevel()
     {
-
         return this.GetCultivateProject().WeaponLevel
     }
     GetWeaponTargetBreachLevel()
     {
-
         let e = this.GetCultivateProject().WeaponBreachLevel;
         var t = this.GetWeaponInstance();
         return t && (t = t.GetWeaponConfig()) && (t = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(t.BreachId); e = Math.min(e, t)), e
     }
     IsWeaponMaxLevel()
     {
-
         var e = this.GetWeaponInstance();
         return !!e && e.GetLevel() >= e.GetMaxLevel()
     }
     IsWeaponNeedBreakUp()
     {
-
         var e = this.GetWeaponInstance();
         return !!e && e.GetBreachLevel() < this.GetWeaponTargetBreachLevel()
     }
     GetPhantomIdList()
     {
-
         return ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Id) ? ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.Id).GetIncrIdList() : []
     }
     CanDevelopPhantom()
     {
-
         return ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Id)
     }
     GetRecommendPhantomSuits(e)
     {
-
         var t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.Id);
         if (!t) return [];
         RoleDevelopUtil_1.RoleDevelopUtil.SortVisionFetterRecommendInfo(t);
@@ -195,7 +161,6 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
     }
     GetRecommendFetterGroupId()
     {
-
         return RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendFetterGroupId(this.Id)
     }
 }

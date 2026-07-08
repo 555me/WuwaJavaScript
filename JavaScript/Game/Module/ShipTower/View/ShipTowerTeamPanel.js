@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerTeamPanel = void 0;
@@ -23,10 +22,8 @@ ShipTowerRoleTeamItem_1 = require("./ShipTowerRoleTeamItem");
 ShipTowerTeamTabItem_1 = require("./ShipTowerTeamTabItem");
 class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ivt = void 0;
         this.I6e = 0;
@@ -44,15 +41,12 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
         this.RoleListUpdateCallback = void 0;
         this.fqe = () =>
         {
-
             return new ShipTowerTeamTabItem_1.ShipTowerTeamTabItem
         };
         this.KOl = e =>
         {
-
             if (!this.IsStartOrStarting) switch (this.I6e = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 69, "二级页签点击回调: " + this.I6e); this.I6e)
             {
-
                 case 0:
                     this.Hlo();
                     break;
@@ -62,7 +56,6 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
         };
         this.Gua = (e, i, t) =>
         {
-
             this.Vlo = e;
             this.Flo?.RefreshByData(this.Vlo);
             this.EmptyStateItem?.SetUIActive(this.Vlo.length <= 0);
@@ -70,20 +63,17 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
         };
         this.cHe = () =>
         {
-
             var e = new ShipTowerRoleGrid_1.ShipTowerRoleGrid;
             return e.BindOnExtendToggleStateChanged(this.ToggleFunction), e.BindOnCanExecuteChange(this.CanExecuteChangeFunction), e
         };
         this.ba_ = () =>
         {
-
             var e = new ShipTowerRoleTeamItem_1.ShipTowerRoleTeamItem;
             return e.OnClickCallback = this.TeamSelectCallBack;
             e.StageData = this.Ns_, e
         };
         this.ToggleFunction = e =>
         {
-
             var i = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             t = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
             r = e.Data;
@@ -91,11 +81,9 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
             if (e)
                 for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
                 {
-
                     const o = this.e7_.GetRoleIndexInAllTeam(e);
                     if (!i.has(o))
                     {
-
                         i.set(o, r), t.add(r.GetDataId());
                         break
                     }
@@ -104,7 +92,6 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
                 for (const s of i)
                     if (s[1] === r)
                     {
-
                         i.delete(s[0]), t.delete(r.GetDataId());
                         break
                     } const o = this.Vlo.indexOf(r);
@@ -114,30 +101,25 @@ this.Ns_.Id])
         };
         this.CanExecuteChangeFunction = (e, i, t) =>
         {
-
             return !!ModelManager_1.ModelManager.ShipTowerModel.IsOtherTeamRoleData(e.GetDataId()) || 0 !== t || !this.t7_() || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), !1)
         };
         this.bZc = () =>
         {
-
             EditFormationController_1.EditFormationController.OpenEditFormationView(!1)
         }
     }
     async Init(e, i)
     {
-
         this.Ns_ = i, await this.CreateByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4;
 this.bZc]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Ivt = new TabComponent_1.TabComponent(this.GetItem(0); this.fqe; this.KOl, void 0);
         this.Vlo = ModelManager_1.ModelManager.RoleModel.GetRoleList();
         this.vNt = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(3); this.Gua);
@@ -149,43 +131,36 @@ this.bZc]]
     }
     La_()
     {
-
         var e, i;
         for ([e, i] of this.Ivt.GetTabItemMap()) i.UpdateName(this.os_[e].Title);
         this.Ivt.SelectToggleByIndex(0, !0)
     }
     OnBeforeShow()
     {
-
         this.KOl(this.I6e)
     }
     OnAfterShow()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerTeamPanelShown)
     }
     UpdateViewAndShow(e)
     {
-
         this.e7_ = e;
         this.GetActive() ? this.KOl(this.I6e) : this.SetActive(!0)
     }
     OnBeforeDestroy()
     {
-
         this.Ivt = void 0;
         this.vNt = void 0
     }
     UpdateRoleListByMainRoleChange()
     {
-
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleList();
         this.vNt?.UpdateData(38, e);
         this.Ia_ && (this.Ia_ = ModelManager_1.ModelManager.ShipTowerModel.GetPlayerTeamList())
     }
     Hlo()
     {
-
         this.GetScrollViewWithScrollbar(2).RootUIComp.SetUIActive(!0);
         this.GetScrollViewWithScrollbar(1).RootUIComp.SetUIActive(!1);
         this.vNt?.SetActive(!0);
@@ -194,13 +169,11 @@ this.bZc]]
     }
     UpdateRoleListFilter()
     {
-
         var e = ConfigManager_1.ConfigManager.FilterConfig.GetFilterId(38);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFilterDataUpdate, e)
     }
     Ta_()
     {
-
         this.GetScrollViewWithScrollbar(2).RootUIComp.SetUIActive(!1);
         this.GetScrollViewWithScrollbar(1).RootUIComp.SetUIActive(!0);
         this.vNt?.SetActive(!1);
@@ -211,21 +184,17 @@ this.bZc]]
     }
     OnlyUpdateTeamList()
     {
-
         this.Ea_?.RefreshByData(this.Ia_);
         this.EmptyStateItem?.SetUIActive(!1)
     }
     UpdateTeamListByIndex(e)
     {
-
         this.Ea_?.GetScrollItemByIndex(e)?.Refresh(this.Ia_[e])
     }
     t7_()
     {
-
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
         {
-
             var i = this.e7_.GetRoleIndexInAllTeam(e);
             if (!ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.has(i)) return !1
         }
@@ -233,19 +202,16 @@ this.bZc]]
     }
     GetRoleIdList()
     {
-
         return this.Vlo.map(e => e.GetDataId())
     }
     RefreshRole(i)
     {
-
         var e;
         t = this.Vlo.findIndex(e => e.GetDataId() === i);
         t < 0 || (e = this.Flo.GetScrollItemByIndex(t)) && e.Refresh(this.Vlo[t], !1, t)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         var i = (this.Ivt?.GetTabItemByIndex(1))?.GetRootItem();
         return i ? [i, i] : void 0
     }

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, r, i)
 {
-
     var a;
     o = arguments.length;
     n = o < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, r) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, r, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterDamageComponent = void 0;
@@ -30,10 +28,8 @@ CharacterAttributeTypes_1 = require("./CharacterAttributeTypes");
 CharacterDamageCalculations_1 = require("./CharacterDamageCalculations");
 let CharacterDamageComponent = class CharacterDamageComponent extends BaseDamageComponent_1.BaseDamageComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorComponent = void 0;
         this.$br = void 0;
@@ -44,36 +40,30 @@ let CharacterDamageComponent = class CharacterDamageComponent extends BaseDamage
     }
     OnStart()
     {
-
-        return !!super.OnStart() && (this.ActorComponent = this.Entity.CheckGetComponent(3); this.$br = this.Entity.CheckGetComponent(68); this.HBr = this.Entity.GetComponent(188); this.o4o = this.Entity.GetComponent(191); this.eqr = this.oqr(), !0)
+        return !!super.OnStart() && (this.ActorComponent = this.Entity.CheckGetComponent(3); this.$br = this.Entity.CheckGetComponent(69); this.HBr = this.Entity.GetComponent(190); this.o4o = this.Entity.GetComponent(193); this.eqr = this.oqr(), !0)
     }
     OnTick(e)
     {
-
         (this.o4o?.GravityDirect ?? Vector_1.Vector.DownVectorProxy).DotProduct(this.ActorComponent.ActorVelocityProxy) >= this.eqr ? 0 === this.tqr && (this.tqr = Time_1.Time.WorldTimeSeconds) : this.tqr = 0
     }
     FallInjure()
     {
-
         var e, t, r, i;
-        this.TagComponent.HasTag(1918148596) || !this.HBr?.IsInGame || ModelManager_1.ModelManager.DeadReviveModel.SkipFallInjure || this.TagComponent.HasTag(560942831) || (e = (this.o4o?.GravityUp ?? Vector_1.Vector.UpVectorProxy).DotProduct(this.ActorComponent.ActorVelocityProxy); r = this.Pqr(), -e < this.eqr && (this.tqr = 0); t = this.tqr ? Time_1.Time.WorldTimeSeconds - this.tqr : 0; r = Math.ceil(this.xqr(-e, r, t)); this.Entity.GetComponent(126)?.DumpVelocityCacheInfo("跌落伤害处理"), r <= 0) || (i = this.CreatureDataComponent.GetCreatureDataId(); this.Entity.GetComponent(75).CollectSampleAndSend(), ControllerHolder_1.ControllerHolder.CreatureController.LandingDamageRequest(i, e, t * CommonDefine_1.MILLIONSECOND_PER_SECOND), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure, r, !1); this.BuffComponent?.RemoveBuffByEffectType(36, "跌落伤害移除冰冻buff"); this.$br.NeedCalculateFallInjure = !1)
+        this.TagComponent.HasTag(1918148596) || !this.HBr?.IsInGame || ModelManager_1.ModelManager.DeadReviveModel.SkipFallInjure || this.TagComponent.HasTag(560942831) || (e = (this.o4o?.GravityUp ?? Vector_1.Vector.UpVectorProxy).DotProduct(this.ActorComponent.ActorVelocityProxy); r = this.Pqr(), -e < this.eqr && (this.tqr = 0); t = this.tqr ? Time_1.Time.WorldTimeSeconds - this.tqr : 0; r = Math.ceil(this.xqr(-e, r, t)); this.Entity.GetComponent(128)?.DumpVelocityCacheInfo("跌落伤害处理"), r <= 0) || (i = this.CreatureDataComponent.GetCreatureDataId(); this.Entity.GetComponent(76).CollectSampleAndSend(), ControllerHolder_1.ControllerHolder.CreatureController.LandingDamageRequest(i, e, t * CommonDefine_1.MILLIONSECOND_PER_SECOND), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure, r, !1); this.BuffComponent?.RemoveBuffByEffectType(36, "跌落伤害移除冰冻buff"); this.$br.NeedCalculateFallInjure = !1)
     }
     xqr(e, t, r)
     {
-
         let i = 0;
         var a = this.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n);
         return (i = this.CreatureDataComponent.IsRealMonster() ? CharacterDamageCalculations_1.Calculation.LandingDamageCalculationMonster(t, a) : CharacterDamageCalculations_1.Calculation.LandingDamageCalculationRole(e, r, a)) <= 0 ? 0 : i
     }
     Pqr()
     {
-
         var e, t;
         return this.$br.NeedCalculateFallInjure && (e = this.$br.BeHitLocation.Z, (t = this.ActorComponent.ActorLocationProxy.Z) < e) ? e - t : 0
     }
     oqr()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("landing_damage_args_role")[1]
     }
 };

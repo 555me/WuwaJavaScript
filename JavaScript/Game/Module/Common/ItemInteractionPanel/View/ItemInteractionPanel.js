@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemInteractionPanel = void 0;
@@ -15,10 +14,8 @@ ItemInteractionMediumItemGrid_1 = require("./ItemInteractionMediumItemGrid");
 ItemInteractionPanelMainTypeItem_1 = require("./ItemInteractionPanelMainTypeItem");
 class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.KPt = void 0;
         this.QPt = new Map;
@@ -34,46 +31,38 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
         this.aMa = void 0;
         this.cHe = () =>
         {
-
             var t = new ItemInteractionMediumItemGrid_1.ItemInteractionMediumItemGrid;
             return t.BindOnExtendToggleStateChanged(this.txt), t.BindOnCanExecuteChange(this.gke), t.BindReduceLongPress(this.ixt), t
         };
         this.ixt = (t, i, e) =>
         {
-
             e && this.ZPt && this.ZPt(e)
         };
         this.txt = t =>
         {
-
             t = t.Data;
             this.SetItemGridSelected(!0, t);
             this.zPt && this.zPt(t)
         };
         this.gke = (t, i, e) =>
         {
-
             return !(this.aMa && this.aMa.IsSelected && t === this.aMa || this.$Pt.indexOf(t) < 0) && (!this.LPt || this.LPt(t))
         };
         this.oxt = t =>
         {
-
             this.SelectedMainType(t)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UILoopScrollViewComponent], [6, UE.UIItem]]
     }
     OnStart()
     {
-
         this.JPt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetItem(6).GetOwner(); this.cHe)
     }
     async Refresh(t)
     {
-
         this.KPt = t;
         this.rxt(), await this.nxt();
         t = this.XPt[0];
@@ -81,22 +70,18 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
     }
     BindOnReduceButtonTrigger(t)
     {
-
         this.ZPt = t
     }
     BindOnItemExtendToggleStateChanged(t)
     {
-
         this.zPt = t
     }
     BindOnCanExecuteChange(t)
     {
-
         this.LPt = t
     }
     OnBeforeDestroy()
     {
-
         this.XPt.length = 0;
         this.$Pt.length = 0;
         this.JPt = void 0;
@@ -109,7 +94,6 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
     }
     rxt()
     {
-
         this.QPt.clear();
         this.dgt.clear();
         this.XPt.length = 0;
@@ -117,7 +101,6 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
         var t = ConfigManager_1.ConfigManager.InventoryConfig;
         for (const n of this.KPt.ItemInfoList)
         {
-
             var i, e;
             s = n.ItemConfigId;
             h = t.GetItemConfig(s);
@@ -125,7 +108,6 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
         }
         for (const r of this.QPt.values()) r.sort((t, i) =>
         {
-
             var e = t.GetQualityId();
             s = i.GetQualityId();
             return e !== s ? e - s : (e = t.GetItemCount()) !== (s = i.GetItemCount()) ? s - e : t.ItemConfigId - i.ItemConfigId
@@ -133,14 +115,12 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
     }
     async nxt()
     {
-
         this.sxt();
         var t = this.GetItem(4);
         i = t.GetOwner();
         e = (t.SetUIActive(!0), []);
         for (const n of this.XPt)
         {
-
             var s = LguiUtil_1.LguiUtil.DuplicateActor(i; this.GetItem(3));
             h = new ItemInteractionPanelMainTypeItem_1.ItemInteractionPanelMainTypeItem;
             h.BindOnExtendToggleStateChanged(this.oxt), e.push(h.CreateByActorAsync(s, n));
@@ -151,7 +131,6 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
     }
     SelectedMainType(t)
     {
-
         this.RefreshItemPanel(this.QPt.get(t));
         this.ext?.SetSelected(!1);
         t = this.YPt.get(t);
@@ -159,52 +138,43 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase
     }
     SetMainTypeRedDotVisible(t, i)
     {
-
         this.YPt.get(t)?.SetRedDotVisible(i)
     }
     sxt()
     {
-
         for (const t of this.YPt.values()) t.Destroy();
         this.YPt.clear()
     }
     RefreshItemPanel(t)
     {
-
         this.JPt?.RefreshByData(t);
         this.$Pt = t;
         this.aMa = void 0
     }
     RefreshItemGrid(t)
     {
-
         t = this.$Pt.indexOf(t);
         t < 0 || this.JPt?.RefreshGridProxy(t)
     }
     SetItemGridSelected(t, i)
     {
-
         var e = this.$Pt.indexOf(i);
         e < 0 || (i.IsSelected = t; this.aMa = t ? i : void 0; this.JPt?.RefreshGridProxy(e))
     }
     GetCurrentItemDataList()
     {
-
         return this.$Pt
     }
     GetItemData(t)
     {
-
         return this.dgt.get(t)
     }
     GetItemDataMainTypeMap()
     {
-
         return this.QPt
     }
     GetMainTypeIdList()
     {
-
         return this.XPt
     }
 }

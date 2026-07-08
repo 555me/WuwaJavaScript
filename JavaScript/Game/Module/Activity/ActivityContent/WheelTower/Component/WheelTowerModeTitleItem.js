@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerModeSettlementTitleItem = exports.WheelTowerModeTitleItem = void 0;
@@ -10,15 +9,12 @@ UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 class WheelTowerModeTitleItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText]]
     }
     Refresh(e)
     {
-
         this.GetTexture(0).SetUIActive(!e);
         this.GetTexture(1).SetUIActive(e);
         var t = this.GetText(2);
@@ -29,15 +25,12 @@ class WheelTowerModeTitleItem extends UiPanelBase_1.UiPanelBase
 exports.WheelTowerModeTitleItem = WheelTowerModeTitleItem;
 class WheelTowerModeSettlementTitleItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UIText]]
     }
     Refresh(e)
     {
-
         this.GetTexture(0).SetUIActive(!e);
         this.GetTexture(1).SetUIActive(e);
         var t = this.GetTexture(2);

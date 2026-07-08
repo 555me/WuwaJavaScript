@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlatformSdkMacGlobal = void 0;
@@ -20,10 +19,8 @@ PlatformSdkBase_1 = require("./PlatformSdkBase");
 WEBVIEWCD = 5e3;
 class IQueryProduct extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.products = void 0;
         this.code = 0;
@@ -32,10 +29,8 @@ class IQueryProduct extends Json_1.JsonObjBase
 }
 class ISdkCustomerService extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cuid = "";
         this.isredot = 0
@@ -43,32 +38,26 @@ class ISdkCustomerService extends Json_1.JsonObjBase
 }
 class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.JSe = void 0;
         this.CustomerServiceResultCallBack = e =>
         {
-
             var r = Json_1.Json.Parse(e);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", e]), r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isredot]); this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
         }
     }
     OnInit()
     {
-
         this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo().DeviceId, ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && UE.KuroLauncherLibrary.IsFirstIntoLauncher() && ue_1.KuroSDKManager.PostSplashScreenEndSuccess(), cpp_1.FCrashSightProxy.SetCustomData("SdkDeviceId"; this.CurrentDid), cpp_1.FCrashSightProxy.SetCustomData("SdkChannelId"; this.GetChannelId())
     }
     BindSpecialEvent()
     {
-
         ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack)
     }
     OpenCustomerService(e)
     {
-
         var r = ModelManager_1.ModelManager.LoginModel;
         o = ModelManager_1.ModelManager.PlayerInfoModel;
         t = new KuroSdkData_1.OpenCustomerServiceParamMac;
@@ -77,26 +66,22 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     GetChannelId()
     {
-
         var e = this.zSe();
         return e?.channelId ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "channel_id", ["userInfo", e]), e?.channelId) : ""
     }
     zSe()
     {
-
         var e;
         return void 0 === this.JSe && (e = ue_1.KuroSDKManager.GetSdkParams(""); this.JSe = Json_1.Json.Parse(e));
         this.JSe
     }
     SetFont()
     {
-
         var e = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
         Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SetFont", ["fontPath", e]), ue_1.KuroSDKManager.SetFont(e)
     }
     QueryProduct(r, e)
     {
-
         let o = "";
         var t = r.length;
         for (let e = 0; e < t; e++) o += r[e], e !== t - 1 && (o += ",");
@@ -104,12 +89,10 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     OnQueryProduct(e)
     {
-
         var e = e.split("|");
         const o = new Array;
         return 0 < e?.length && ((e = Json_1.Json.Parse(e[1]))?.products?.forEach(e =>
         {
-
             var r = new PlatformSdkBase_1.QueryProductSt;
             r.Currency = e.currency;
             r.GoodId = e.goodsId;
@@ -120,18 +103,15 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     SdkPay(e)
     {
-
         var r = this.bSe();
         r = this.qSe(e, r);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AndroidPayment", ["json", r], ["paymentInfo", e]), ue_1.KuroSDKManager.KuroSDKEvent(8, r)
     }
     bSe()
     {
-
         var e = ModelManager_1.ModelManager.FunctionModel;
         r = ModelManager_1.ModelManager.LoginModel;
         return {
-
             roleId: this.GetRoleId(),
             roleName: e.GetPlayerName() ? e.GetPlayerName() : "",
             roleLevel: e.GetPlayerLevel() ? e.GetPlayerLevel().toString() : "1",
@@ -145,7 +125,6 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     qSe(e, r)
     {
-
         var o = new KuroSdkData_1.PayInfoMacIosGlobal;
         return o.RoleId = r.roleId.toString();
         o.RoleName = r.roleName.toString();
@@ -162,10 +141,8 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     SdkOpenUrlWnd(e, r, o, t; n = !0)
     {
-
         if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk())
         {
-
             if (0 !== this.LastOpenTime)
                 if (Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
             this.LastOpenTime = Time_1.Time.Now;
@@ -174,7 +151,6 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
     }
     SdkExit()
     {
-
         ue_1.KuroSDKManager.ShowExitGameDialog()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InfluenceRewardItem = void 0;
@@ -13,21 +12,17 @@ GenericLayoutNew_1 = require("../../../Util/Layout/GenericLayoutNew");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class InfluenceRewardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.eGe = void 0;
         this.aVt = !1;
         this.sGe = (e, i, t) =>
         {
-
             i = new CommonItemSimpleGridExFinish_1.CommonItemSimpleGridExFinish(i.GetOwner());
             return i.RefreshItem(e[0], e[1]);
             i.SetReceived(this.aVt),
             {
-
                 Key: t,
                 Value: i
             }
@@ -36,23 +31,19 @@ class InfluenceRewardItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UILayoutBase]]
     }
     OnStart()
     {
-
         this.eGe = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(1); this.sGe)
     }
     OnBeforeDestroy()
     {
-
         this.eGe.ClearChildren();
         this.eGe = void 0
     }
     UpdateItem(e, i)
     {
-
         this.aVt = i;
         this.Psi(e.Item1);
         i = ModelManager_1.ModelManager.InfluenceReputationModel.GetRewardList(e.Item2);
@@ -60,13 +51,11 @@ class InfluenceRewardItem extends UiPanelBase_1.UiPanelBase
     }
     Psi(e)
     {
-
         var i = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalText(i, "ReputationReceive", e)
     }
     SetAllReceivedTitle()
     {
-
         var e = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalText(e, "ReputationAllReceived")
     }

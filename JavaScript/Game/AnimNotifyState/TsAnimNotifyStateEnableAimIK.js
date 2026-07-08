@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -10,10 +9,8 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CharacterNameDefines_1 = require("../NewWorld/Character/Common/CharacterNameDefines");
 class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SkeletonChange = !1;
         this.SightBoneName = void 0;
@@ -27,19 +24,22 @@ class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState
         this.OldAssistLimit = -0
     }
     Constructor()
-    {}
-    K2_NotifyBegin(e, t, i)
     {
-
-        e = e.GetOwner();
-        if (e instanceof TsBaseCharacter_1.default)
+        this.OldSightBoneName = void 0;
+        this.OldBeginBoneName = void 0;
+        this.OldEndBoneName = void 0;
+        this.OldCameraMode = 0;
+        this.OldAssistLimit = -0
+    }
+    K2_NotifyBegin(t, e, i)
+    {
+        t = t.GetOwner();
+        if (t instanceof TsBaseCharacter_1.default)
         {
-
-            var s = e.CharacterActorComponent?.Entity;
+            var s = t.CharacterActorComponent?.Entity;
             if (s)
             {
-
-                var s = s.GetComponent(190).MainAnimInstance;
+                var s = s.GetComponent(192).MainAnimInstance;
                 if (UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_MONSTERCOMMON)) return this.OldSightBoneName = (s = s)["Sight Bone Name"];
                 this.OldBeginBoneName = s["Begin Bone Name"];
                 this.OldEndBoneName = s["End Bone Name"];
@@ -53,22 +53,19 @@ class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState
                 this.SkeletonChange && (s.Increment += 1), !0
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 57, "No Entity for TsBaseCharacter ", ["Name";
-e.GetName()], ["location", e.D_K2_GetActorLocation()])
+t.GetName()], ["location", t.D_K2_GetActorLocation()])
         }
         return !1
     }
-    K2_NotifyEnd(e, t)
+    K2_NotifyEnd(t, e)
     {
-
-        e = e.GetOwner();
-        if (e instanceof TsBaseCharacter_1.default)
+        t = t.GetOwner();
+        if (t instanceof TsBaseCharacter_1.default)
         {
-
-            var i = e.CharacterActorComponent?.Entity;
+            var i = t.CharacterActorComponent?.Entity;
             if (i)
             {
-
-                var i = i.GetComponent(190).MainAnimInstance;
+                var i = i.GetComponent(192).MainAnimInstance;
                 if (UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_MONSTERCOMMON)) return (i = i)["Sight Bone Name"] = this.OldSightBoneName;
                 i["Begin Bone Name"] = this.OldBeginBoneName;
                 i["End Bone Name"] = this.OldEndBoneName;
@@ -76,13 +73,12 @@ e.GetName()], ["location", e.D_K2_GetActorLocation()])
                 i["Assist Limit"] = this.OldAssistLimit, !0
             }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 57, "No Entity for TsBaseCharacter", ["Name";
-e.GetName()], ["location", e.D_K2_GetActorLocation()])
+t.GetName()], ["location", t.D_K2_GetActorLocation()])
         }
         return !1
     }
     GetNotifyName()
     {
-
         return "瞄准动作IK"
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.configRoguePopularEntrieArgBySeasonIdAndInstId = void 0;
@@ -20,56 +19,31 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configRoguePopularEntrieArgByS
 getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configRoguePopularEntrieArgBySeasonIdAndInstId.GetConfig");
 CONFIG_STAT_PREFIX = "configRoguePopularEntrieArgBySeasonIdAndInstId.GetConfig(";
 exports.configRoguePopularEntrieArgBySeasonIdAndInstId = {
-
     Init: () =>
     {
-
         initStat?.Start();
         handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfig: (o, n; e = !0) =>
     {
-
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${
-
-o
-}#${
-
-n
-})`);
+        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o}#${n})`);
         i = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (i)
         {
-
             if (e)
             {
-
-                var r = KEY_PREFIX + `#${
-
-o
-}#${
-
-n
-})`;
+                var r = KEY_PREFIX + `#${o}#${n})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(r);
                 if (g) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
             }
             if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["SeasonId", o], ["InstId", n]))
             {
-
                 r = void 0;
                 if ([i, r] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["SeasonId", o], ["InstId", n]), i)
                 {
-
                     const g = RoguePopularEntrieArg_1.RoguePopularEntrieArg.getRootAsRoguePopularEntrieArg(new byte_buffer_1.ByteBuffer(new Uint8Array(r.buffer)));
-                    return e && (i = KEY_PREFIX + `#${
-
-o
-}#${
-
-n
-})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                    return e && (i = KEY_PREFIX + `#${o}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

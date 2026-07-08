@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var r;
     s = arguments.length;
     n = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleSceneItemPerformComponent = void 0;
@@ -25,10 +23,8 @@ BaseVehiclePerformComponent_1 = require("./BaseVehiclePerformComponent");
 VehicleInfoDefines_1 = require("./VehicleInfoDefines");
 let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent extends BaseVehiclePerformComponent_1.BaseVehiclePerformComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorComp = void 0;
         this.AnimComp = void 0;
@@ -38,24 +34,21 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
     }
     OnStart()
     {
-
         if (!super.OnStart()) return !1;
         this.ActorComp = this.Entity.GetComponent(1);
-        this.AnimComp = this.Entity.GetComponent(251);
-        this.MoveComp = this.Entity.GetComponent(252);
-        this.TagComp = this.Entity.GetComponent(220);
+        this.AnimComp = this.Entity.GetComponent(253);
+        this.MoveComp = this.Entity.GetComponent(254);
+        this.TagComp = this.Entity.GetComponent(222);
         var e = this.CreatureData?.GetPbEntityInitData();
         return !!e?.ComponentsData && !(!(0, IComponent_1.getComponent)(e.ComponentsData, "VehicleComponent") || !this.InitVehicleConfig())
     }
     OnEnd()
     {
-
         for (const e of this.PassengerTagMap.keys()) this.RemoveAllTagsForPassenger(e);
         return super.OnEnd(), !0
     }
     OnInitData(e)
     {
-
         this.CreatureData = this.Entity.GetComponent(0);
         var t;
         i = this.CreatureData.GetPbEntityInitData();
@@ -63,7 +56,6 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
     }
     EnterVehiclePerform(e)
     {
-
         var t;
         e.PassengerEntity && (this.Rhu("EnterVehiclePerform"); this.PassengerTagMap.has(e.PassengerEntity) ? (t = e.PassengerEntity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 42, "上次离开载具时Tag未清理", ["VehiclePbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["PassengerId", t], ["Tags";
@@ -71,81 +63,68 @@ this.PassengerTagMap.get(e.PassengerEntity)]); this.RemoveAllTagsForPassenger(e.
     }
     LeaveVehiclePerform(e)
     {
-
         e.PassengerEntity && (this.Rhu("LeaveVehiclePerform"); this.RemoveAllTagsForPassenger(e.PassengerEntity); this.PassengerTagMap.size || this.RemoveEnterVehicleTagsForVehicle())
     }
     AddEnterVehicleTagsForVehicle()
     {
-
         if (this.Config && 1 === this.PassengerInfoMap.size)
             for (const e of this.Config.VehicleEnterTags) this.TagComp?.AddTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "乘坐场景载具添加Tag", ["VehiclePbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Tag", e])
     }
     RemoveEnterVehicleTagsForVehicle()
     {
-
         if (this.Config && 1 === this.PassengerInfoMap.size)
             for (const e of this.Config.VehicleEnterTags) this.TagComp?.RemoveTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "离开场景载具移除Tag", ["VehiclePbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Tag", e])
     }
     AddEnterVehicleTagsForPassenger(e)
     {
-
         if (this.Config)
             for (const t of this.Config.PassengerEnterTags) this.AddTagForPassenger(e, 1, t)
     }
     AddTagForPassenger(e, t, i)
     {
-
-        e && this.PassengerTagMap.has(e) && (e.GetComponent(220)?.TagContainer.AddExactTag(t, i); this.PassengerTagMap.get(e).add(i))
+        e && this.PassengerTagMap.has(e) && (e.GetComponent(222)?.TagContainer.AddExactTag(t, i); this.PassengerTagMap.get(e).add(i))
     }
     RemoveTagForPassenger(e, t, i)
     {
-
-        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(220)?.TagContainer.RemoveExactTag(t, i); this.PassengerTagMap.get(e).delete(i))
+        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(222)?.TagContainer.RemoveExactTag(t, i); this.PassengerTagMap.get(e).delete(i))
     }
     RemoveAllTagsForPassenger(e)
     {
-
         if (e)
         {
-
-            const i = e.GetComponent(220);
+            const i = e.GetComponent(222);
             var t = this.PassengerTagMap.get(e);
             t && i && (t.forEach(e =>
             {
-
                 i.RemoveTag(e)
             }); this.PassengerTagMap.delete(e))
         }
     }
     Lhu()
     {
-
         for (const e of this.PassengerInfoMap.values())
             if (e.IsRolePassenger(!0)) return !0;
         return !1
     }
     Rhu(e)
     {
-
         this.Lhu() ? this.whu(e) : this.Ahu(e)
     }
     whu(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 39, "提高载具Tick频率", ["ConfigId";
 this.EntityHandle?.PbDataId], ["Reason", e]);
         this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName; this.Entity.GameBudgetManagedToken, !0)
     }
     Ahu(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 39, "降低载具Tick频率", ["ConfigId";
 this.EntityHandle?.PbDataId], ["Reason", e]);
         this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName; this.Entity.GameBudgetManagedToken, !1)
     }
 };
-VehicleSceneItemPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(254)], VehicleSceneItemPerformComponent);
+VehicleSceneItemPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleSceneItemPerformComponent);
 exports.VehicleSceneItemPerformComponent = VehicleSceneItemPerformComponent;
 //# sourceMappingURL=VehicleSceneItemPerformComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiConfig = void 0;
@@ -15,10 +14,8 @@ ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 ModelManager_1 = require("../../Manager/ModelManager");
 class BattleUiConfig extends ConfigBase_1.ConfigBase
 {
-
     GetHardnessPercentList()
     {
-
         var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("HardnessPercentStage1");
         r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("HardnessPercentStage2");
         a = CommonParamById_1.configCommonParamById.GetIntArrayConfig("HardnessPercentStage3");
@@ -26,32 +23,26 @@ class BattleUiConfig extends ConfigBase_1.ConfigBase
     }
     GetElementConfig(e)
     {
-
         return ElementInfoById_1.configElementInfoById.GetConfig(e)
     }
     GetBufferAnimationSpeed()
     {
-
         return CommonParamById_1.configCommonParamById.GetIntConfig("BossHPAttenuateBufferSpeed")
     }
     GetPcKeyConfig(e)
     {
-
         return PcKeyByKeyName_1.configPcKeyByKeyName.GetConfig(e)
     }
     GetGamePadKeyConfig(e)
     {
-
         return GamepadKeyByKeyName_1.configGamepadKeyByKeyName.GetConfig(e)
     }
     GetPropertyType(e)
     {
-
         return BasePropertyById_1.configBasePropertyById.GetConfig(e).ElementPropertyType
     }
     GetThreadColor(e, r)
     {
-
         if (0 === r || 2 === r) return ModelManager_1.ModelManager.BattleUiModel.ThreatLevelColor3;
         var r = ModelManager_1.ModelManager.RoleModel.GetRoleListHighestLevel();
         a = ModelManager_1.ModelManager.BattleUiModel.ThreatLevel1;
@@ -62,7 +53,6 @@ class BattleUiConfig extends ConfigBase_1.ConfigBase
     }
     GetAllHeadIconEnergyBarConfig()
     {
-
         return HeadIconEnergyBarAll_1.configHeadIconEnergyBarAll.GetConfigList()
     }
 }

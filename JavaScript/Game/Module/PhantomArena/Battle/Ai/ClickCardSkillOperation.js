@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ClickCardSkillOperation = void 0;
@@ -11,16 +10,13 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 NpcAiOperation_1 = require("./NpcAiOperation");
 class ClickCardSkillOperation extends NpcAiOperation_1.NpcAiOperation
 {
-
     constructor(a)
     {
-
         super();
         this.Info = a
     }
     async ExecuteAiOperation(a)
     {
-
         var e;
         0 !== this.Info.hC1.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "点击卡牌技能", ["CardId";
 this.Info.uC1]); e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData; 3 === ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Info.Wg1).Type && await a.OpponentArea.FiledArea?.TriggerSkill(), e.RefreshCardLibraryNum(this.Info.aE1), e.HandCardNum !== this.Info.Hg1 && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "使用服务器数量", ["最终手牌数量";

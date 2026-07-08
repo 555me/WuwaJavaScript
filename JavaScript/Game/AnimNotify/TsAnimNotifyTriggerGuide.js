@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
@@ -12,44 +11,36 @@ LevelGeneralContextDefine_1 = require("../LevelGamePlay/LevelGeneralContextDefin
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 class TsAnimNotifyTriggerGuide extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EventGroupId = 0
     }
     Constructor()
     {
-
         super.Constructor()
     }
     K2_Notify(e, r)
     {
-
         var o = this.ParseEventGroupId2GuideGroupId(this.EventGroupId);
         t = [
         {
-
             Name: "GuideTrigger",
             Params:
             {
-
                 Type: IAction_1.EGuideTriggerType.BeginnerGuide,
                 GuideId: o
             }
-}];
+        }];
         return ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t, LevelGeneralContextDefine_1.EntityContext.Create()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 64, "由蒙太奇触发的引导", ["EventGroupId";
 this.EventGroupId], ["GuideGroupId", o]), !0
     }
     GetNotifyName()
     {
-
         return "执行行为组事件"
     }
     ParseEventGroupId2GuideGroupId(e)
     {
-
         return GuideFromMontageByEventGroupId_1.configGuideFromMontageByEventGroupId.GetConfig(e)?.GuideGroupId ?? 0
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var r;
     i = arguments.length;
     a = i < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RolePartyComponent = void 0;
@@ -22,12 +20,10 @@ RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 let RolePartyComponent = class RolePartyComponent extends EntityComponent_1.EntityComponent
 {
-
     OnStart()
     {
-
         var e = this.Entity.GetComponent(0);
-        t = this.Entity.CheckGetComponent(220);
+        t = this.Entity.CheckGetComponent(222);
         o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.GetRoleId());
         o = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(o.PartyId);
         if (o)
@@ -37,6 +33,6 @@ e.GetRoleId()]);
         return !0
     }
 };
-RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(303)], RolePartyComponent);
+RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(307)], RolePartyComponent);
 exports.RolePartyComponent = RolePartyComponent;
 //# sourceMappingURL=RolePartyComponent.js.map

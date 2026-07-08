@@ -2,13 +2,11 @@
 var EItemId, EPowerId, EItemFunctionType;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GACHAITEM = exports.CALABASH_ITEM_SHOW_TYPE = exports.EItemFunctionType = exports.EPowerId = exports.EItemId = void 0,
     function (e)
     {
-
         e[e.LevelExp = 1] = "LevelExp";
         e[e.Gold = 2] = "Gold";
         e[e.BlackCard = 3] = "BlackCard";
@@ -18,12 +16,10 @@ exports.GACHAITEM = exports.CALABASH_ITEM_SHOW_TYPE = exports.EItemFunctionType 
     }(EItemId = exports.EItemId || (exports.EItemId = {})),
     function (e)
     {
-
         e[e.MoonChasingPower = 14] = "MoonChasingPower"
     }(EPowerId = exports.EPowerId || (exports.EPowerId = {})),
     function (e)
     {
-
         e[e.ManualOpenGift = 2] = "ManualOpenGift";
         e[e.AutoOpenGift = 4] = "AutoOpenGift";
         e[e.EquipBuffItem = 5] = "EquipBuffItem";

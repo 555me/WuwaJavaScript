@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FurnitureModel = void 0;
@@ -22,10 +21,8 @@ FurnitureEntityVisibleManager_1 = require("./FurnitureEntityVisibleManager");
 FurnitureSceneItemManager_1 = require("./SceneItem/FurnitureSceneItemManager");
 class FurnitureModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cVn = 0;
         this.MapId = 0;
@@ -44,12 +41,10 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return !0
     }
     UpdateFurnitureInfo(t, e, r, n)
     {
-
         this.cVn = t;
         this.MapId = e;
         this.UnlockFurnitureIdSet.clear();
@@ -59,17 +54,14 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     ClearCurrentAreaData()
     {
-
         this.FurnitureAreaDataMap.clear()
     }
     AddUnlockAreaData(t)
     {
-
         var r = this.MapId;
         n = this.FurnitureAreaDataMap;
         for (const f of t)
         {
-
             var i = f.p6n;
             let e = n.get(i);
             e || (e = new FurnitureAreaData_1.FurnitureAreaData, n.set(i, e));
@@ -79,13 +71,11 @@ class FurnitureModel extends ModelBase_1.ModelBase
             var o = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfig(i);
             if (o)
             {
-
                 e.SetMaxAtmosphere(o.MaxAtmosphere);
                 for (const h of o.SlotEntityIds) e.CreateSceneSlotData(h)
             }
             for (const l of f.asf)
             {
-
                 var u = l.hsf;
                 a = l.lsf;
                 s = l._sf;
@@ -98,43 +88,35 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     KQg(t)
     {
-
         for (const e of ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfigListBySourceTypeAndGetWayId(0, t)) this.UnlockFurnitureIdSet.add(e.Id)
     }
     GetAreaData(t)
     {
-
         return this.FurnitureAreaDataMap.get(t)
     }
     GetFurnitureSceneItemType(t)
     {
-
         t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(t);
         return !t || t.EntityId <= 0 ? 0 : t.IsEntityGroup ? 2 : 1
     }
     GetFurnitureEntityTemplateData(t)
     {
-
         t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(t);
         if (!(t.EntityId <= 0)) return ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(t.EntityId)
     }
     GetSubSlotInfos(t)
     {
-
         t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(t);
         if (!(t.EntityId <= 0)) return t.IsEntityGroup ? this.GetEntityGroupSubSlotInfos(t.EntityId) : this.GetSingleEntitySubSlotInfos(t.EntityId)
     }
     GetEntityGroupSubSlotInfos(t)
     {
-
         t = this.GetFurnitureEntityGroupData(t);
         if (t)
         {
-
             var e = [];
             for (const n of t)
             {
-
                 var r = (0, IComponent_1.getComponent)(n.ComponentsData, "FurnitureSlotComponent");
                 r && e.push(...r.Slots)
             }
@@ -143,11 +125,9 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetSingleEntitySubSlotInfos(t)
     {
-
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(t);
         if (t)
         {
-
             t = t.ComponentsData;
             t = (0, IComponent_1.getComponent)(t, "FurnitureSlotComponent");
             if (t) return t.Slots
@@ -155,21 +135,17 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetFurnitureEntityGroupData(t)
     {
-
         t = PrefabConfigById_1.configPrefabConfigById.GetConfig(t);
         if (t)
         {
-
             var e = [];
             for (const i of JSON.parse(t.Entities))
             {
-
                 var r = i.EntityData;
                 n = TemplateConfigByBlueprintType_1.configTemplateConfigByBlueprintType.GetConfig(r.BlueprintType);
                 n = JSON.parse(n.ComponentsData);
                 e.push(
                 {
-
                     EntityData: r,
                     ComponentsData: n
                 })
@@ -179,28 +155,23 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetFurnitureSingleEntityPrefabPath(t)
     {
-
         t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(t);
         if (!(t.IsEntityGroup || t.EntityId <= 0))
         {
-
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(t.EntityId);
             if (t) return t = t.ComponentsData, (t = (0, IComponent_1.getComponent)(t, "ModelComponent")) && "LevelPrefab" === t.ModelType.Type ? t.ModelType.PrefabPath : void 0
         }
     }
     GetSceneSlotEntityData(t, e)
     {
-
         e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e, t);
         if (e) return e
     }
     GetSceneSlotEntitySlotComponentData(t, e)
     {
-
         t = this.GetSceneSlotEntityData(t, e);
         if (t)
         {
-
             e = t.ComponentsData;
             t = (0, IComponent_1.getComponent)(e, "FurnitureSlotComponent");
             if (t) return t
@@ -208,50 +179,41 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetSceneSlotEntitySlotInfo(t, e)
     {
-
         t = this.GetSceneSlotEntitySlotComponentData(t, e);
         if (t && 0 !== t.Slots.length) return t.Slots[0]
     }
     GetFurnitureSlotRelativeTransform(t, e)
     {
-
         t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(t);
         return t.IsEntityGroup ? this.GetEntityGroupFurnitureSlotRelativeTransform(t.EntityId, e) : this.GetSingleEntityFurnitureSlotRelativeTransform(t.EntityId, e)
     }
     GetSingleEntityFurnitureSlotRelativeTransform(t, e)
     {
-
         t = this.GetSingleEntitySubSlotInfos(t);
         if (t)
         {
-
             t = t[e];
             if (t) return e = t.SlotShape, PublicUtil_1.PublicUtil.CreateTransformFromConfig(e.Center, e.Rotator, Vector_1.Vector.OneVectorProxy)
         }
     }
     GetEntityGroupFurnitureSlotRelativeTransform(t, e)
     {
-
         t = this.GetEntityGroupFurnitureSlotTransforms(t);
         if (t) return t[e]
     }
     GetEntityGroupFurnitureSlotTransforms(t)
     {
-
         t = this.GetFurnitureEntityGroupData(t);
         if (t)
         {
-
             var e = [];
             for (const a of t)
             {
-
                 var r = a.EntityData;
                 n = (0, IComponent_1.getComponent)(a.ComponentsData, "FurnitureSlotComponent");
                 if (n)
                     for (const s of n.Slots)
                     {
-
                         var i = s.SlotShape;
                         i = PublicUtil_1.PublicUtil.CreateTransformFromConfig(i.Center, i.Rotator, Vector_1.Vector.OneVectorProxy);
                         o = Transform_1.Transform.Create();
@@ -264,13 +226,11 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetSceneSlotEntityTransform(t, e)
     {
-
         t = ModelManager_1.ModelManager.FurnitureModel.GetSceneSlotEntityData(t, e);
         if (t && t.Transform) return this.CoverTransform(t.Transform)
     }
     CoverTransform(t)
     {
-
         var e = t.Pos;
         e = Vector_1.Vector.Create(e.X ?? 0, e.Y ?? 0, e.Z ?? 0);
         r = t.Rot;
@@ -281,95 +241,78 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetSceneSlotEntityShapeTransform(t, e)
     {
-
         t = ModelManager_1.ModelManager.FurnitureModel.GetSceneSlotEntitySlotInfo(t, e);
         if (t) return e = t.SlotShape, PublicUtil_1.PublicUtil.CreateTransformFromConfig(e.Center, e.Rotator, Vector_1.Vector.OneVectorProxy)
     }
     GetRootFurnitureTransform(t, e)
     {
-
         var r = this.GetSceneSlotEntityTransform(t, e);
         if (r)
         {
-
             t = this.GetSceneSlotEntityShapeTransform(t, e);
             if (t) return e = Transform_1.Transform.Create(), r.ComposeTransforms(t, e), e
         }
     }
     GetSubFurnitureTransform(t, e, r, n)
     {
-
         t = this.GetRootFurnitureTransform(t, e);
         if (t)
         {
-
             e = this.GetFurnitureSlotRelativeTransform(r, n);
             if (e) return r = Transform_1.Transform.Create(), e.ComposeTransforms(t, r), r
         }
     }
     IsSingleEntityFurnitureCanInteract(t)
     {
-
         var t = t.EntityId;
         return !(t <= 0 || !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(t)) || (t = t.ComponentsData, !(0, IComponent_1.getComponent)(t, "InteractComponent")))
     }
     GetFurnitureFunctionIsOpen()
     {
-
         return !(this.cVn <= 0 || !this.GetFurnitureFunctionIsUnlockedDelegate) && this.GetFurnitureFunctionIsUnlockedDelegate()
     }
     GetIsFurnitureUnlockById(t)
     {
-
         return this.UnlockFurnitureIdSet.has(t)
     }
     GetFurnitureUseCount(t, e)
     {
-
         let r = 0;
         for (const n of this.FurnitureAreaDataMap.values()) e && !e(n) || (r += n.GetFurnitureUseCount(t));
         return r
     }
     GetAreaPlacedSceneSlotCount(t)
     {
-
         t = this.GetAreaData(t);
         return t ? t.GetPlacedSceneSlotCount() : 0
     }
     GetAreaPlacedSlotCount(t)
     {
-
         t = this.GetAreaData(t);
         return t ? t.GetPlacedSlotCount() : 0
     }
     GetAreaAtmosphere(t)
     {
-
         t = this.GetAreaData(t);
         return t ? t.GetAtmosphere() : 0
     }
     GetAreaIsUnlock(t)
     {
-
         return this.FurnitureAreaDataMap.has(t)
     }
     GetAtmosphereLevelData()
     {
-
         if (this.GetAtmosphereLevelDataDelegate) return this.GetAtmosphereLevelDataDelegate()
     }
     GetFurnitureConfigListBySlotInfo(t, e, r)
     {
-
         var n = t.GetSlotData(e, r);
         if (n)
         {
-
             t = n.GetSlotTagId();
             e = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfigListByTagId(t);
             if (e)
             {
-
                 var i = [];
                 for (const o of e) n.CheckCanPlaceByConfig(o) && i.push(o);
                 return i
@@ -378,7 +321,6 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetSlotEntityIdListByFurnitureConfigId(t)
     {
-
         var e = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(t);
         r = [];
         for (const n of this.FurnitureAreaDataMap.values())
@@ -387,54 +329,44 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     GetFurnitureShopFunctionIsUnlocked()
     {
-
         return !!this.GetShopFunctionUnlockedDelegate && this.GetShopFunctionUnlockedDelegate()
     }
     GetFurnitureHandBookFunctionIsUnlocked()
     {
-
         return !!this.GetHandBookFunctionUnlockedDelegate && this.GetHandBookFunctionUnlockedDelegate()
     }
     GetFurniturePresetFunctionIsUnlocked()
     {
-
         return !!this.GetPresetFunctionUnlockedDelegate && this.GetPresetFunctionUnlockedDelegate()
     }
     FindFurniturePlacedSlot(t, e)
     {
-
         let r = void 0;
         n = void 0;
         for (const o of e.values())
         {
-
             var i = this.FindFurniturePlacedSlotInArea(t, o);
             if (i)
             {
-
                 r = o;
                 n = i;
                 break
             }
         }
         if (r && n) return {
-
             AreaData: r,
             SlotContext: n
         }
     }
     FindFurniturePlacedSlotInArea(t, e)
     {
-
         var r, n;
         let i = 0;
         o = 0;
         for ([r, n] of e.GetSceneSlotDataMap())
         {
-
             if (n?.GetPlacedFurnitureConfigId() === t)
             {
-
                 i = r;
                 o = FurnitureDefine_1.FURNITURE_SCENE_SLOT_SUB_SLOT_INDEX;
                 break
@@ -442,39 +374,33 @@ class FurnitureModel extends ModelBase_1.ModelBase
             var u = this.FindFurnitureInSubSlots(n, t);
             if (-1 !== u)
             {
-
                 i = r;
                 o = u;
                 break
             }
         }
         if (0 !== i && 0 !== o) return {
-
             SlotEntityId: i,
             SubSlotIndex: o
         }
     }
     FindFurnitureInSubSlots(t, e)
     {
-
         for (const r of t.GetSubSlotDataList())
             if (r?.GetPlacedFurnitureConfigId() === e) return r.GetSlotIndex();
         return -1
     }
     GetFurnitureConfigByGoodsData(t)
     {
-
         t = t.GetItemData().ItemId;
         let e = 0;
         if (24 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t)) e = t;
         else
         {
-
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t).Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenGift);
             if (t)
                 for (const r of ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(t).Content.keys())
                 {
-
                     e = r;
                     break
                 }
@@ -483,34 +409,27 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     CheckFurnitureAreaRedDot(t)
     {
-
         return !!this.GetFurnitureFunctionIsOpen() && !!this.GetAreaIsUnlock(t) && !!this.GetLocalDataDelegate && 0 === this.GetLocalDataDelegate(this.cVn, 0, 0, t, FurnitureDefine_1.FURNITURE_AREA_RED_DOT_LOCAL_KEY3)
     }
     CheckFurnitureHandBookItemRedDot(t)
     {
-
         return !!this.GetFurnitureFunctionIsOpen() && !!this.GetIsFurnitureUnlockById(t) && !!this.GetLocalDataDelegate && 0 === this.GetLocalDataDelegate(this.cVn, 0, 0, t, FurnitureDefine_1.FURNITURE_HANDBOOK_ITEM_RED_DOT_LOCAL_KEY3)
     }
     CheckFurnitureShopItemRedDot(t)
     {
-
         return !!this.GetFurnitureFunctionIsOpen() && !!(t = ModelManager_1.ModelManager.PayShopModel.GetPayShopGoods(t)) && this.CheckFurnitureShopItemRedDotByData(t)
     }
     CheckFurnitureShopItemRedDotByData(t)
     {
-
         return !!this.GetFurnitureFunctionIsOpen() && !(t.IsLocked() || t.IsSoldOut() || !t.GetGoodsData().GetCanBuyValue() || !this.GetLocalDataDelegate || 0 !== this.GetLocalDataDelegate(this.cVn, 0, 0; t.GetGoodsId(), FurnitureDefine_1.FURNITURE_SHOP_ITEM_RED_DOT_LOCAL_KEY3))
     }
     CheckFurnitureShopRedDot()
     {
-
         if (this.GetFurnitureFunctionIsOpen() && this.GetFurnitureShopFunctionIsUnlocked())
         {
-
             var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetGameplayConfigById(this.cVn);
             if (t)
             {
-
                 t = t.ShopId;
                 t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(t, void 0, !1);
                 if (t)
@@ -522,20 +441,16 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     CheckFurnitureDesignItemRedDot(t)
     {
-
         return !!this.GetFurnitureFunctionIsOpen() && !!this.GetFurniturePresetFunctionIsUnlocked() && !!(t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(t)) && this.CheckFurnitureDesignItemRedDotByConfig(t)
     }
     CheckFurnitureDesignItemRedDotByConfig(t)
     {
-
         return !!this.GetFurnitureFunctionIsOpen() && !!this.GetIsFurnitureUnlockById(t.Id) && !!this.GetLocalDataDelegate && 0 === this.GetLocalDataDelegate(this.cVn, 0, 0, t.Id, FurnitureDefine_1.FURNITURE_DESIGN_ITEM_RED_DOT_LOCAL_KEY3)
     }
     CheckFurnitureFloorRedDot(t)
     {
-
         if (this.GetFurnitureFunctionIsOpen())
         {
-
             t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureAreaConfigListByFloorId(t);
             if (t)
                 for (const e of t)
@@ -545,10 +460,8 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     CheckFurnitureSlotRedDot(t, e, r)
     {
-
         if (this.GetFurnitureFunctionIsOpen())
         {
-
             t = this.GetFurnitureConfigListBySlotInfo(t, e, r);
             if (t)
                 for (const n of t)
@@ -558,7 +471,6 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     CheckFurnitureHandBookRedDot()
     {
-
         if (this.GetFurnitureFunctionIsOpen() && this.GetFurnitureHandBookFunctionIsUnlocked())
             for (const t of this.UnlockFurnitureIdSet)
                 if (this.CheckFurnitureHandBookItemRedDot(t)) return !0;
@@ -566,7 +478,6 @@ class FurnitureModel extends ModelBase_1.ModelBase
     }
     CheckFurnitureEntranceRedDot()
     {
-
         if (!this.GetFurnitureFunctionIsOpen()) return !1;
         for (const t of this.FurnitureAreaDataMap.keys())
             if (this.CheckFurnitureAreaRedDot(t)) return !0;

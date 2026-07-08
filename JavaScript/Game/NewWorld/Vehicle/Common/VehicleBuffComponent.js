@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, r, o)
 {
-
     var n;
     s = arguments.length;
     a = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, r) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, r, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleBuffComponent = void 0;
@@ -22,37 +20,31 @@ CharacterBuffComponent_1 = require("../../Character/Common/Component/Abilities/C
 CharacterBuffIds_1 = require("../../Character/Common/Component/Abilities/CharacterBuffIds");
 let VehicleBuffComponent = class VehicleBuffComponent extends CharacterBuffComponent_1.CharacterBuffComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.VehiclePerformComp = void 0;
         this.MotorContextId = 0n
     }
     OnStart()
     {
-
-        return this.VehiclePerformComp = this.Entity.GetComponent(249);
+        return this.VehiclePerformComp = this.Entity.GetComponent(251);
         this.MotorContextId = this.Entity.GetComponent(0)?.MotorContextId ?? 0n, super.OnStart()
     }
     HasBuffAuthority()
     {
-
         var e = this.CreatureDataComponent?.GetPlayerId();
         return ModelManager_1.ModelManager.PlayerInfoModel.GetId() === e
     }
     NeedBroadcastBuff(e; t = !1)
     {
-
         return (!e || !CharacterBuffIds_1.noBroadCastBuff.has(e.Id ?? 0)) && super.NeedBroadcastBuff(e, t)
     }
     AddBuff(e, t)
     {
-
         t.PreMessageId || 0n === this.MotorContextId || (t.PreMessageId = this.MotorContextId), super.AddBuff(e, t)
     }
 };
-VehicleBuffComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], VehicleBuffComponent);
+VehicleBuffComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(263)], VehicleBuffComponent);
 exports.VehicleBuffComponent = VehicleBuffComponent;
 //# sourceMappingURL=VehicleBuffComponent.js.map

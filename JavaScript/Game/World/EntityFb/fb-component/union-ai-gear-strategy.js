@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAiGearStrategy = exports.unionToUnionAiGearStrategy = exports.UnionAiGearStrategy = void 0;
@@ -11,10 +10,8 @@ var UnionAiGearStrategy;
 
 function unionToUnionAiGearStrategy(e, t)
 {
-
     switch (UnionAiGearStrategy[e])
     {
-
         case "NONE":
             return;
         case "RaceStrategy":
@@ -28,10 +25,8 @@ function unionToUnionAiGearStrategy(e, t)
 
 function unionListToUnionAiGearStrategy(e, t, r)
 {
-
     switch (UnionAiGearStrategy[e])
     {
-
         case "NONE":
             return;
         case "RaceStrategy":
@@ -43,7 +38,6 @@ function unionListToUnionAiGearStrategy(e, t, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.RaceStrategy = 1] = "RaceStrategy";
     e[e.RenjuStrategy = 2] = "RenjuStrategy"

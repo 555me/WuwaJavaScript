@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, r, o)
 {
-
     var n;
     a = arguments.length;
     i = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, r) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, r, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlayerAttributeComponent = void 0;
@@ -21,26 +19,22 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 BaseAttributeComponent_1 = require("../../Character/Common/Component/Abilities/BaseAttributeComponent");
 let PlayerAttributeComponent = class PlayerAttributeComponent extends BaseAttributeComponent_1.BaseAttributeComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PlayerId = 0
     }
     OnInitData()
     {
-
         var e = this.Entity.CheckGetComponent(0);
         return this.PlayerId = e?.GetPlayerId() ?? 0, !0
     }
     UpdateCurrentValue(e)
     {
-
         super.UpdateCurrentValue(e);
-        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) ModelManager_1.ModelManager.CreatureModel.GetEntity(t.GetCreatureDataId())?.Entity?.GetComponent(185)?.UpdateCurrentValue(e)
+        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) ModelManager_1.ModelManager.CreatureModel.GetEntity(t.GetCreatureDataId())?.Entity?.GetComponent(187)?.UpdateCurrentValue(e)
     }
 };
-PlayerAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(213)], PlayerAttributeComponent);
+PlayerAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(215)], PlayerAttributeComponent);
 exports.PlayerAttributeComponent = PlayerAttributeComponent;
 //# sourceMappingURL=PlayerAttributeComponent.js.map

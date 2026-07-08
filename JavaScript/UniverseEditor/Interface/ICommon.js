@@ -1,12 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
-exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
+exports.EOutAreaBorderType = exports.EOutAreaBorderEffectType = exports.EOutAreaBorderTipType = exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
 exports.npcPerformStateConfig = {
-
     "幽灵态": ["常态", "幽灵"],
     "禁锢态": ["常态", "禁锢"],
     "库洛洛异色态": ["常态", "异色"]
@@ -15,14 +13,11 @@ const npcPerformStatesMap = new Map;
 
 function getNpcPerformStateMap()
 {
-
     if (npcPerformStatesMap.size <= 0)
     {
-
         npcPerformStatesMap.clear();
         for (const t of Object.entries(exports.npcPerformStateConfig))
         {
-
             var e = new Set;
             npcPerformStatesMap.set(t[0], e);
             for (const r of t[1]) e.add(r)
@@ -33,21 +28,18 @@ function getNpcPerformStateMap()
 
 function getNpcPerformStateTypes()
 {
-
     return Array.from(getNpcPerformStateMap().keys())
 }
 
 function getNpcPerformStatesByType(e)
 {
-
     e = getNpcPerformStateMap().get(e);
     return e ? Array.from(e.keys()) : []
 }
-var EMotorParkourSystemVarType, ENightmareSettlementSystemVarType, EEntityLogic, EUnlockAtlasSystemTypeV2, EAreaFunctionType;
+var EMotorParkourSystemVarType, ENightmareSettlementSystemVarType, EEntityLogic, EUnlockAtlasSystemTypeV2, EAreaFunctionType, EOutAreaBorderTipType, EOutAreaBorderEffectType, EOutAreaBorderType;
 exports.getNpcPerformStateTypes = getNpcPerformStateTypes;
 exports.getNpcPerformStatesByType = getNpcPerformStatesByType;
 exports.vehicleTypeCnMap = {
-
         Gongduola: "通用贡多拉",
         AutoMoveGongduola: "玩家不可控贡多拉",
         NpcVehicle: "通用NPC载具",
@@ -60,7 +52,6 @@ exports.vehicleTypeCnMap = {
     },
     function (e)
     {
-
         e.CurLap = "CurLap";
         e.TotalTime = "TotalTime";
         e.ParkourFinished = "ParkourFinished";
@@ -69,13 +60,11 @@ exports.vehicleTypeCnMap = {
     }(EMotorParkourSystemVarType = exports.EMotorParkourSystemVarType || (exports.EMotorParkourSystemVarType = {})),
     function (e)
     {
-
         e.MonsterKilled = "MonsterKilled";
         e.TotalMonsterPerDay = "TotalMonsterPerDay"
     }(ENightmareSettlementSystemVarType = exports.ENightmareSettlementSystemVarType || (exports.ENightmareSettlementSystemVarType = {})),
     function (e)
     {
-
         e.Item = "Item";
         e.Npc = "Npc";
         e.Monster = "Monster";
@@ -89,7 +78,6 @@ exports.vehicleTypeCnMap = {
     }(EEntityLogic = exports.EEntityLogic || (exports.EEntityLogic = {})),
     function (e)
     {
-
         e.GeographicalAtlas = "GeographicalAtlas";
         e.PlotPhoto = "PlotPhoto";
         e.Noun = "Noun";
@@ -97,7 +85,6 @@ exports.vehicleTypeCnMap = {
     }(EUnlockAtlasSystemTypeV2 = exports.EUnlockAtlasSystemTypeV2 || (exports.EUnlockAtlasSystemTypeV2 = {})),
     function (e)
     {
-
         e[e.AirCurrent = 0] = "AirCurrent"
-    }(EAreaFunctionType = exports.EAreaFunctionType || (exports.EAreaFunctionType = {}));
+    }(EAreaFunctionType = exports.EAreaFunctionType || (exports.EAreaFunctionType = {})), (EOutAreaBorderTipType = exports.EOutAreaBorderTipType || (exports.EOutAreaBorderTipType = {})).DownTimeTextTip = "DownTimeTextTip", (EOutAreaBorderEffectType = exports.EOutAreaBorderEffectType || (exports.EOutAreaBorderEffectType = {})).BuffId = "BuffId", (EOutAreaBorderType = exports.EOutAreaBorderType || (exports.EOutAreaBorderType = {})).TeleportTimer = "TeleportTimer";
 //# sourceMappingURL=ICommon.js.map

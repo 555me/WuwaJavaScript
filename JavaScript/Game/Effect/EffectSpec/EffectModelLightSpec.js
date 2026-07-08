@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EffectModelLightSpec = void 0;
@@ -13,10 +12,8 @@ EffectModelHelper_1 = require("../../Render/Effect/Data/EffectModelHelper");
 EffectSpec_1 = require("./EffectSpec");
 class EffectModelLightSpec extends EffectSpec_1.EffectSpec
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LightModel = void 0;
         this.LightComponent = void 0;
@@ -29,12 +26,10 @@ class EffectModelLightSpec extends EffectSpec_1.EffectSpec
     }
     static SetMaxFightLightNumber(t)
     {
-
         this.MaxFightLightNumber = t
     }
     OnInit()
     {
-
         this.LightModel = this.EffectModel;
         var t = this.Handle.GetSureEffectActor();
         i = (Stats_1.Stat.Enable && !EffectEnvironment_1.EffectEnvironment.CloseEffectSubStat && (this.E0e = Stats_1.Stat.CreateNoFlameGraph("[EffectModelLightSpec.Tick] Path:" + this.Handle.Path); this.S0e = Stats_1.Stat.Create("[EffectModelLightSpec.Tick.UpdateParameter]")); this.Handle.Parent);
@@ -51,49 +46,40 @@ class EffectModelLightSpec extends EffectSpec_1.EffectSpec
     }
     OnTick(t)
     {
-
         this.E0e?.Start();
         this.LightComponent?.IsValid() && this.LightComponent.IsVisible() && (this.S0e?.Start(); this.r0e(this.GetPlayInEditor()); this.S0e?.Stop());
         this.E0e?.Stop()
     }
     r0e(t)
     {
-
         (this.HasTransformAnim || t) && UE.KuroRenderingRuntimeBPPluginBPLibrary.UpdateEffectTransformLocation(t; this.LightComponent; this.CachedLocationCurve; this.LifeTime.PassTime), UE.KuroEffectLibrary.UpdateEffectModelLightSpec(this.EffectModel; this.LightComponent, t; this.LifeTime.PassTime, EffectModelLightSpec.y0e)
     }
     OnStop()
     {
-
         this.LightComponent?.IsValid() && (this.LightComponent.SetVisibility(!1); this.LightComponent.SetComponentTickEnabled(!1))
     }
     OnEnd()
     {
-
         return this.LightComponent?.IsValid() && this.LightComponent.K2_DestroyComponent(this.LightComponent), !0
     }
     OnPlay()
     {
-
         this.LightComponent?.IsValid() && (this.LightComponent.SetVisibility(!0); this.LightComponent.SetComponentTickEnabled(this.t0e); this.r0e(!0))
     }
     MarkDestroy()
     {
-
         this.NeedDestroy = !0
     }
     OnEffectTypeChange()
     {
-
         this.LightComponent?.IsValid() && this.LightComponent.SetIsUIScenePrimitive(1 === this.GetEffectType())
     }
     IsOverrideTick()
     {
-
         return !0
     }
     RegisterToKuroEffectSystem()
     {
-
         var t;
         this.Handle && this.LightComponent && this.EffectModel && (t = this.Handle.GetSureEffectActor()) && (this.HasInitTickOptimize = !0, cpp_1.FKuroEffectSystemInterface.RegisterEffectCommonHandle(this.Handle.Id; this.Handle.Parent?.Id ?? 0; this.EffectModel, t; this.LightComponent))
     }

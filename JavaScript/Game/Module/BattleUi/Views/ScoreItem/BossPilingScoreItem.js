@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BossPilingScoreItem = void 0;
@@ -22,10 +21,8 @@ BaseScoreItem_1 = require("./BaseScoreItem");
 scoreSpritePathList = ["/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreBGrey.SP_BossPilingGameScoreBGrey", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreB.SP_BossPilingGameScoreB", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreA.SP_BossPilingGameScoreA", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreS.SP_BossPilingGameScoreS", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreSS.SP_BossPilingGameScoreSS"];
 class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MKC = -1;
         this.EKC = -1;
@@ -43,23 +40,20 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
         this.DKC = [];
         this.SPe = void 0;
         this.xKC = !1;
-        this.Xtp = void 0;
+        this.Ytp = void 0;
         this.FWe = () =>
         {
-
             this.dSe();
             this.xHe();
-            var [i] = this.Ytp();
+            var [i] = this.ztp();
             0 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: Loading结束时效评分数据已无效") : this.RootItem.IsUIActiveSelf() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: 已激活") : (this.ShowScore(); this.OnTick(0))
         };
         this.HIn = (e, t) =>
         {
-
             if (this.MKC !== e)
                 if (this.MKC = e; this.IKC !== t && (t && this.IKC && (this.SPe?.PlayLevelSequenceByName("GradeChange"); t.Level === this.bKC ? (this.xKC = !0; this.SPe?.PlayLevelSequenceByName("SS_In")) : this.xKC && (this.xKC = !1; this.SPe?.PlayLevelSequenceByName("SS_Out"))); this.IKC = t); this.FKC(e)) this.Fst(1);
                 else if (t)
             {
-
                 var s = t.LowerUpperLimits[0];
                 t = t.LowerUpperLimits[1];
                 let i = 0;
@@ -69,7 +63,6 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
         };
         this.AIf = (i, e) =>
         {
-
             "Sequence_Grade_Change" === e && this.BKC(this.TKC.Level)
         };
         this.yIn = () =>
@@ -83,30 +76,25 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UISprite], [4, UE.UIText]]
     }
     async OnCreateAsync()
     {
-
         var e = [];
         for (let i = 0; i < scoreSpritePathList.length; i++) e.push(this.FGC(scoreSpritePathList[i], i; this.DKC));
         await Promise.all(e)
     }
     async FGC(i, e, t)
     {
-
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUISpriteData_BaseObject; i =>
         {
-
             t[e] = i;
             s.SetResult()
         }, 103), s.Promise
     }
     OnStart()
     {
-
         super.OnStart();
         this.Pst = this.GetSprite(0);
         this.PKC = this.GetSprite(1);
@@ -121,7 +109,6 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
     }
     OnBeforeDestroy()
     {
-
         this.SPe.Clear();
         this.SPe = void 0;
         this.dSe();
@@ -129,17 +116,14 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
     }
     async OnShowAsyncImplementImplement()
     {
-
         await this.SPe.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise)
     }
     async OnHideAsyncImplementImplement()
     {
-
         await this.SPe.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
-    Ytp()
+    ztp()
     {
-
         for (var [i, e] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap())
             if (0 < e && this.IsValidScore(i)) return [i, e];
         for (var [t, s] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreEnableMap())
@@ -148,35 +132,29 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem
     }
     oDu()
     {
-
-        var [i, e] = this.Ytp();
+        var [i, e] = this.ztp();
         0 !== i && this.OnBattleScoreChanged(i, e);
-        0 === i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon20", "0") : ModelManager_1.ModelManager.GameModeModel.Loading ? this.ztp() : (this.ShowScore(); this.OnTick(0))
+        0 === i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon20", "0") : ModelManager_1.ModelManager.GameModeModel.Loading ? this.Jtp() : (this.ShowScore(); this.OnTick(0))
     }
     xHe()
     {
-
-        this.Xtp && (TimerSystem_1.TimerSystem.Remove(this.Xtp); this.Xtp = void 0)
+        this.Ytp && (TimerSystem_1.TimerSystem.Remove(this.Ytp); this.Ytp = void 0)
     }
-    ztp()
+    Jtp()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe);
-        this.Xtp = TimerSystem_1.TimerSystem.Delay(() =>
+        this.Ytp = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.xHe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: 超时尝试激活");
             this.FWe()
         }, 5e3)
     }
     dSe()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe)
     }
     OnBattleScoreChanged(i, e)
     {
-
         this.IsHideOrHiding && this.ShowScore();
         this.iUl(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分变化", ["id", i], ["score", e], ["nextLv";
 this.TKC?.Level]);
@@ -184,29 +162,24 @@ this.TKC?.Level]);
     }
     OKC(i, e)
     {
-
         this.wKC.UpdateTargetScore(i, e);
         this.FKC(i) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon20", i) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon19", i; this.NKC(e))
     }
     FKC(i)
     {
-
         return i >= this.LKC
     }
     NKC(i)
     {
-
         return i ? this.RKC[i.Level - 1] : 0
     }
     BKC(i)
     {
-
         i = this.DKC[i - 1];
         i && this.Dmt.SetSprite(i)
     }
     Fst(i)
     {
-
         this.Pst.SetFillAmount(i);
         this.PKC.SetFillAmount(i);
         this.kKC.A = MathUtils_1.MathUtils.Lerp(.25, -.75, i);
@@ -216,18 +189,15 @@ this.TKC?.Level]);
     }
     OnTick(i)
     {
-
         this.wKC.Tick(i)
     }
     IsValidScore(i)
     {
-
         i = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(i);
         return !(!i || 10 !== i.Type)
     }
     ShowScore()
     {
-
         super.ShowScore();
         this.BKC(1);
         this.Fst(0);
@@ -235,7 +205,6 @@ this.TKC?.Level]);
     }
     HideScore()
     {
-
         super.HideScore();
         this.Txl();
         this.wKC?.ResetScore();
@@ -243,20 +212,16 @@ this.TKC?.Level]);
     }
     OnShowFirstTime()
     {
-
         this.IsScoreEnable && 0 < this.MKC && this.ShowScore()
     }
     iUl(e, i)
     {
-
         e = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(e);
         if (e)
         {
-
             e = e.LevelGroupId;
             if (this.EKC !== e)
             {
-
                 this.EKC = e;
                 e = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(e);
                 if (!(this.SX1 = e) || 0 === e.length) return;
@@ -267,11 +232,9 @@ this.TKC?.Level]);
             }
             if (this.SX1)
             {
-
                 for (const s of this.SX1)
                     if (i >= s.LowerUpperLimits[0] && i < s.LowerUpperLimits[1])
                     {
-
                         this.TKC = s;
                         break
                     } this.GKC && i >= this.GKC.LowerUpperLimits[1] && (this.TKC = this.GKC)
@@ -280,7 +243,6 @@ this.TKC?.Level]);
     }
     Txl()
     {
-
         this.MKC = -1;
         this.EKC = -1;
         this.TKC = void 0;

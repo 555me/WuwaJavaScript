@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionDynamicSettlementConfig = exports.unionToUnionDynamicSettlementConfig = exports.UnionDynamicSettlementConfig = void 0;
@@ -11,10 +10,8 @@ var UnionDynamicSettlementConfig;
 
 function unionToUnionDynamicSettlementConfig(e, t)
 {
-
     switch (UnionDynamicSettlementConfig[e])
     {
-
         case "NONE":
             return;
         case "BattleSettlement":
@@ -28,10 +25,8 @@ function unionToUnionDynamicSettlementConfig(e, t)
 
 function unionListToUnionDynamicSettlementConfig(e, t, n)
 {
-
     switch (UnionDynamicSettlementConfig[e])
     {
-
         case "NONE":
             return;
         case "BattleSettlement":
@@ -43,7 +38,6 @@ function unionListToUnionDynamicSettlementConfig(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BattleSettlement = 1] = "BattleSettlement";
     e[e.SoaringChallengeSettlement = 2] = "SoaringChallengeSettlement"

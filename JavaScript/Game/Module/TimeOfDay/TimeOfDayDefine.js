@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DEFAULT_JUMP_HOUR = exports.TOD_ANIMATION_LAST_SECOND = exports.TOD_CAMERA_SETTING_NAME = exports.TOD_MAX_ADJUST_DAY = exports.TOD_MIN_ADJUST_MINUTE = exports.TOD_CIRCLE_ANGLE = exports.TOD_RATE_RATIO = exports.TOD_TICK_INTERVAL_MILLIONSECOND = exports.TOD_TICK_INTERVAL_SECOND = exports.TOD_SAVE_CD_SECONDS = exports.TOD_SAVE_CD_MINUTE = exports.TOD_MILLIONSECOND_PER_DAY = exports.TOD_SECOND_PER_DAY = exports.TOD_SECOND_PER_HOUR = exports.TOD_MINUTE_PER_DAY = exports.TOD_HOUR_PER_DAY = exports.TOD_MINUTE_PER_HOUR = exports.TOD_SECOND_PER_MINUTE = exports.TOD_MILLIONSECOND_PER_SECOND = void 0;

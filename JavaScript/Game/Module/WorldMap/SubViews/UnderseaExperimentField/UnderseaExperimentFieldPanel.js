@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnderseaExperimentFieldPanel = void 0;
@@ -12,10 +11,8 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 UnderseaExperimentToggleItem_1 = require("./UnderseaExperimentToggleItem");
 class UnderseaExperimentFieldPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.YUi = 0;
         this.DXu = new Map([[1, 0], [2, 1], [3, 2], [4, 3], [5, 4]]);
@@ -23,7 +20,6 @@ class UnderseaExperimentFieldPanel extends UiPanelBase_1.UiPanelBase
         this.nwu = void 0;
         this.aLn = e =>
         {
-
             this.YUi = e;
             e = ConfigManager_1.ConfigManager.WorldMapConfig?.GetCustomizedThumbnailConfig(e);
             this.nwu?.(e?.MarkId ?? 0);
@@ -32,7 +28,6 @@ class UnderseaExperimentFieldPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIExtendToggle], [2, UE.UIExtendToggle], [3, UE.UIExtendToggle], [4, UE.UIExtendToggle]];
         this.BtnBindInfo = [[0;
 this.aLn.bind(this, 1)], [1;
@@ -43,7 +38,6 @@ this.aLn.bind(this, 5)]]
     }
     async Initialize(e, i)
     {
-
         await this.CreateThenShowByResourceIdAsync("UiItem_MiniMapLayout", e);
         this.nwu = i;
         var t, s;
@@ -51,7 +45,6 @@ this.aLn.bind(this, 5)]]
         r = [];
         for ([t, s] of this.DXu)
         {
-
             var n = this.GetExtendToggle(s);
             n = (r.push(this.swu(t, n)), ConfigManager_1.ConfigManager.WorldMapConfig.GetCustomizedThumbnailConfig(t));
             n?.DefaultSelected && 0 === this.YUi && (this.YUi = t);
@@ -62,14 +55,12 @@ this.aLn.bind(this, 5)]]
     }
     async swu(e, i)
     {
-
         var t = new UnderseaExperimentToggleItem_1.UnderseaExperimentToggleItem;
         await t.Initialize(e, i);
         this.owu.set(e, t)
     }
     Oqe()
     {
-
         for (var [e, i] of this.DXu) this.GetExtendToggle(i).SetToggleState(this.YUi === e ? 1 : 0)
     }
 }

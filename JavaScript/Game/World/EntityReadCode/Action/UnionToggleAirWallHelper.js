@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionToggleAirWallHelper = void 0;
@@ -10,13 +9,10 @@ FbCloseAirWall_1 = require("./FbCloseAirWall");
 FbOpenAirWall_1 = require("./FbOpenAirWall");
 class UnionToggleAirWallHelper
 {
-
     static GetUnionToggleAirWallObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionToggleAirWall.CloseAirWall:
                 return new fb_action_1.CloseAirWall;
             case fb_action_1.UnionToggleAirWall.OpenAirWall:
@@ -27,10 +23,8 @@ class UnionToggleAirWallHelper
     }
     static ReadUnionToggleAirWall(e, l)
     {
-
         if (void 0 !== l) switch (e)
         {
-
             case fb_action_1.UnionToggleAirWall.CloseAirWall:
                 return FbCloseAirWall_1.FbCloseAirWall.Create(l);
             case fb_action_1.UnionToggleAirWall.OpenAirWall:

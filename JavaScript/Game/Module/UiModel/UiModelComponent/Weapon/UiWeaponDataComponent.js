@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var a;
     i = arguments.length;
     p = i < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiWeaponDataComponent = void 0;
@@ -20,29 +18,24 @@ const UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiWeaponDataComponent = class UiWeaponDataComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ABr = void 0
     }
     get WeaponConfigId()
     {
-
         return this.ABr?.GetItemId() ?? 0
     }
     get WeaponData()
     {
-
         return this.ABr
     }
     SetWeaponData(e)
     {
-
         this.ABr = e
     }
 };
-UiWeaponDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(25)], UiWeaponDataComponent);
+UiWeaponDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(26)], UiWeaponDataComponent);
 exports.UiWeaponDataComponent = UiWeaponDataComponent;
 //# sourceMappingURL=UiWeaponDataComponent.js.map

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, i)
 {
-
     var r;
     n = arguments.length;
     l = n < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, o) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleGrowComponent = void 0;
@@ -22,10 +20,8 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 RoleSkillData_1 = require("../../../../Module/RoleUi/RoleData/Module/RoleSkillData");
 let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xte = void 0;
         this.aCo = void 0;
@@ -33,8 +29,7 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
     }
     OnStart()
     {
-
-        this.Xte = this.Entity.CheckGetComponent(220);
+        this.Xte = this.Entity.CheckGetComponent(222);
         this.ron();
         var e = this.Entity.CheckGetComponent(0);
         t = e.GetPlayerId();
@@ -45,36 +40,30 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
     }
     OnEnd()
     {
-
         return !0
     }
     ron()
     {
-
         this.Xte.AddTag(-428665272);
         this.Xte.AddTag(815581005)
     }
     GetWeaponType()
     {
-
         return this.ion || 0
     }
     GetSkillLevelBySkillInfoId(e)
     {
-
         return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.SkillInfo; this.Entity) : 0
     }
     GetSkillLevelByBuffId(e)
     {
-
         return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.Buff; this.Entity) : 0
     }
     GetSkillLevelByDamageId(e)
     {
-
         return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.Damage; this.Entity) : 0
     }
 };
-RoleGrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(105)], RoleGrowComponent);
+RoleGrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(106)], RoleGrowComponent);
 exports.RoleGrowComponent = RoleGrowComponent;
 //# sourceMappingURL=RoleGrowComponent.js.map

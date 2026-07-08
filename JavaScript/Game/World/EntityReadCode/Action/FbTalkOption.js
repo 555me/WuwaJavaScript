@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbTalkOption = void 0;
@@ -12,10 +11,8 @@ UnionTalkOptionParamHelper_1 = require("./UnionTalkOptionParamHelper");
 UnionTalkOptionPreConditionHelper_1 = require("./UnionTalkOptionPreConditionHelper");
 class FbTalkOption
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.Ggh = !1;
         this.Ogh = void 0;
@@ -46,51 +43,42 @@ class FbTalkOption
     }
     static Create(t)
     {
-
         if (t) return new FbTalkOption(t)
     }
     get TidTalkOption()
     {
-
         return this.Ggh || (this.Ggh = !0; this.Ogh = this.FbDataInternal.tidTalkOption());
         this.Ogh
     }
     get TextId()
     {
-
         return this.CCh || (this.CCh = !0; this.gCh = this.FbDataInternal.textId());
         this.gCh
     }
     get PlotLineId()
     {
-
         return this.igh || (this.igh = !0; this.rgh = this.FbDataInternal.plotLineId());
         this.rgh
     }
     get PlotLineKey()
     {
-
         return this.vCh || (this.vCh = !0; this.yCh = this.FbDataInternal.plotLineKey());
         this.yCh
     }
     get Icon()
     {
-
         return this.d_h || (this.d_h = !0; this.m_h = this.FbDataInternal.icon());
         this.m_h
     }
     get ReadMarkEnabled()
     {
-
         return this.Fgh || (this.Fgh = !0; this.Ngh = this.FbDataInternal.readMarkEnabled());
         this.Ngh
     }
     get Actions()
     {
-
         if (!this.L_h)
         {
-
             this.L_h = !0;
             this.A_h = new Array;
             var i = this.FbDataInternal.actionsLength();
@@ -98,7 +86,6 @@ class FbTalkOption
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var s = this.FbDataInternal.actions(t, new fb_action_1.ActionInfo);
                     this.A_h.push(FbActionInfo_1.FbActionInfo.Create(s))
                 }
@@ -107,38 +94,32 @@ class FbTalkOption
     }
     get OptionStyle()
     {
-
         return this.Vgh || (this.Vgh = !0; this.jgh = this.FbDataInternal.optionStyle());
         this.jgh
     }
     get PreCondition()
     {
-
         var t, i;
         return !this.Hgh && (this.Hgh = !0; t = this.FbDataInternal.preConditionType(); i = UnionTalkOptionPreConditionHelper_1.UnionTalkOptionPreConditionHelper.GetUnionTalkOptionPreConditionObject(t)) && (this.Wgh = UnionTalkOptionPreConditionHelper_1.UnionTalkOptionPreConditionHelper.ReadUnionTalkOptionPreCondition(t; this.FbDataInternal.preCondition(i)));
         this.Wgh
     }
     get _folded()
     {
-
         return this.ogh || (this.ogh = !0; this.ngh = this.FbDataInternal.folded());
         this.ngh
     }
     get _editFlag()
     {
-
         return this.sgh || (this.sgh = !0; this.agh = this.FbDataInternal.editFlag());
         this.agh
     }
     get OptionLockTip()
     {
-
         return this.T_h || (this.T_h = !0; this.b_h = FbOptionLockTip_1.FbOptionLockTip.Create(this.FbDataInternal.optionLockTip()));
         this.b_h
     }
     get TypeParams()
     {
-
         var t, i;
         return !this.Qgh && (this.Qgh = !0; t = this.FbDataInternal.typeParamsType(); i = UnionTalkOptionParamHelper_1.UnionTalkOptionParamHelper.GetUnionTalkOptionParamObject(t)) && (this.Kgh = UnionTalkOptionParamHelper_1.UnionTalkOptionParamHelper.ReadUnionTalkOptionParam(t; this.FbDataInternal.typeParams(i)));
         this.Kgh

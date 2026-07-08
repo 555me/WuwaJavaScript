@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -23,10 +22,8 @@ NAVIGATION_COMPLETE_DISTANCE = 50;
 EDGE_Z = 100;
 class TsTaskFlee extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TargetKey = "";
         this.OverrideTurnSpeed = !1;
@@ -51,7 +48,6 @@ class TsTaskFlee extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsTargetKey = "";
@@ -70,48 +66,39 @@ class TsTaskFlee extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsTargetKey = this.TargetKey; this.TsOverrideTurnSpeed = this.OverrideTurnSpeed; this.TsTurnSpeed = this.TurnSpeed; this.TsForceNavigation = this.ForceNavigation; this.TsLeapMode = this.LeapMode; this.TsLeapDistance = this.LeapDistance)
     }
     ReceiveExecuteAI(e, t)
     {
-
         this.InitTsVariables();
         var s = e.AiController;
         if (s)
             if (s.AiFlee)
             {
-
                 let i = void 0;
                 if (this.TsTargetKey)
                 {
-
                     var r = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(s.CharActorComp.Entity.Id; this.TsTargetKey);
                     if (r)
                     {
-
                         const n = EntitySystem_1.EntitySystem.Get(r);
                         n && (i = n.GetComponent(3))
                     }
                 }
                 else
                 {
-
                     r = s.AiHateList.GetCurrentTarget();
                     i = r?.Entity?.GetComponent(3)
                 }
                 if (i)
                 {
-
                     r = s.CharActorComp;
                     if (r)
                     {
-
                         const n = r.Entity;
                         if (n)
-                            if (this.MoveComp = n.GetComponent(191); this.MoveComp)
+                            if (this.MoveComp = n.GetComponent(193); this.MoveComp)
                             {
-
                                 5 === this.MoveComp.CharacterMovement.MovementMode && (this.IsFlying = !0);
                                 var r = r.ActorLocationProxy;
                                 h = Vector_1.Vector.Create();
@@ -127,7 +114,7 @@ class TsTaskFlee extends TsTaskAbortImmediatelyBase_1.default
                                 this.IsFlying ? (l = Vector_1.Vector.Create(r); this.FoundPath = !0; this.NavigationPath.splice(0; this.NavigationPath.length); this.NavigationPath.push(l); this.NavigationPath.push(Vector_1.Vector.Create(h))) : this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r.ToUeVector(), h; this.NavigationPath);
                                 this.TsForceNavigation || this.FoundPath || (o = Vector_1.Vector.Create(r); this.FoundPath = !0; this.NavigationPath.splice(0; this.NavigationPath.length); this.NavigationPath.push(o); this.NavigationPath.push(Vector_1.Vector.Create(h)));
                                 this.FoundPath || (a = (0, puerts_1.$ref)(void 0), UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, h, a, void 0, void 0, new UE.VectorDouble(_, _, EDGE_Z)) && (this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r.ToUeVector(), (0, puerts_1.$unref)(a); this.NavigationPath)));
-                                this.FoundPath ? (this.CurrentNavigationIndex = 1; this.NavigationEndTime = Time_1.Time.WorldTime + s.AiFlee.TimeMilliseconds, (l = s.CharAiDesignComp.Entity.GetComponent(113))?.Valid && l.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)) : this.Finish(!0)
+                                this.FoundPath ? (this.CurrentNavigationIndex = 1; this.NavigationEndTime = Time_1.Time.WorldTime + s.AiFlee.TimeMilliseconds, (l = s.CharAiDesignComp.Entity.GetComponent(115))?.Valid && l.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)) : this.Finish(!0)
                             }
                         else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "CharacterMoveComponent Invalid", ["Type";
 e.GetClass().GetName()]);
@@ -146,14 +133,12 @@ e.GetClass().GetName()])
     }
     ReceiveTickAI(t, i, e)
     {
-
         var s, r, h;
         t = t.AiController;
         t ? Time_1.Time.WorldTime > this.NavigationEndTime || (s = t.CharActorComp; 5 === this.MoveComp.CharacterMovement.MovementMode ? this.IsFlying = !0 : this.IsFlying = !1, (r = Vector_1.Vector.Create(this.NavigationPath[this.CurrentNavigationIndex])).Subtraction(s.ActorLocationProxy, r); this.IsFlying || GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(s, r); h = r.Size(); this.CompleteDistance = this.TsLeapMode ? this.TsLeapDistance : NAVIGATION_COMPLETE_DISTANCE, h < this.CompleteDistance && (this.CurrentNavigationIndex++; this.CurrentNavigationIndex === this.NavigationPath.length)) ? this.Finish(!0) : (r.Z /= h, r.X /= h, r.Y /= h; s.SetInputDirect(r); this.TsOverrideTurnSpeed ? AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(s, r; this.TsTurnSpeed) : AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(s, r, t.AiWanderInfos?.AiWander ? t.AiWanderInfos.AiWander.TurnSpeed : 360)) : this.FinishExecute(!1)
     }
     OnClear()
     {
-
         this.AIOwner instanceof TsAiController_1.default && AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner);
         this.MoveComp = void 0;
         this.NavigationPath = void 0;

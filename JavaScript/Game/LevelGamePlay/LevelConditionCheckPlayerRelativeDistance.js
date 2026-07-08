@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckPlayerRelativeDistance = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 LevelGeneralBase_1 = require("./LevelGeneralBase");
 class LevelConditionCheckPlayerRelativeDistance extends LevelGeneralBase_1.LevelConditionBase
 {
-
     CheckNew(e, o)
     {
-
         if (!e) return !1;
         var r = e.TargetEntityId;
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r)?.Entity;
@@ -30,7 +27,6 @@ class LevelConditionCheckPlayerRelativeDistance extends LevelGeneralBase_1.Level
         n = Vector_1.Vector.Distance(t, r);
         for (const i of e.ValidDistanceRanges)
         {
-
             if (i.Min && n < i.Min) return !1;
             if (i.Max && n > i.Max) return !1
         }

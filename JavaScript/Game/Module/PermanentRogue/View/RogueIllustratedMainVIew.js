@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueIllustratedView = void 0;
@@ -17,10 +16,8 @@ UiManager_1 = require("../../../Ui/UiManager");
 RogueOutButtonItem_1 = require("./RogueOutButtonItem");
 class RogueIllustratedView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.x5c = void 0;
@@ -28,22 +25,18 @@ class RogueIllustratedView extends UiViewBase_1.UiViewBase
         this.U5c = void 0;
         this._5e = () =>
         {
-
             this.CloseMe()
         };
         this.B5c = () =>
         {
-
             UiManager_1.UiManager.OpenView("RogueTokenIllustratedView")
         };
         this.k5c = () =>
         {
-
             UiManager_1.UiManager.OpenView("RogueEventIllustratedView", !0)
         };
         this.O5c = () =>
         {
-
             UiManager_1.UiManager.OpenView("RogueEventIllustratedView", !1)
         };
         this.q5c = () =>
@@ -52,7 +45,6 @@ class RogueIllustratedView extends UiViewBase_1.UiViewBase
         {};
         this.G5c = () =>
         {
-
             this.UnbindRedDot();
             this.BindRedDot();
             this.RefreshBtn()
@@ -60,7 +52,6 @@ class RogueIllustratedView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4;
 this.q5c], [5;
@@ -68,7 +59,6 @@ this.QOe]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this._5e);
         this.lqe.SetHelpBtnActive(!1);
@@ -82,24 +72,20 @@ this.QOe]]
     }
     OnStart()
     {
-
         this.GetButton(4).RootUIComp.SetUIActive(!1);
         this.GetButton(5).RootUIComp.SetUIActive(!1)
     }
     OnBeforeShow()
     {
-
         this.RefreshBtn();
         this.BindRedDot()
     }
     OnBeforeHide()
     {
-
         this.UnbindRedDot()
     }
     OnBeforeDestroy()
     {
-
         this.lqe = void 0;
         this.x5c = void 0;
         this.D5c = void 0;
@@ -107,17 +93,14 @@ this.QOe]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.G5c)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.G5c)
     }
     RefreshBtn()
     {
-
         var t = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTypeIllustratedCountInfo();
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Rogue_Collection_Progress", "Rogue_Collection_Progress");
         i = t.get(0);
@@ -131,14 +114,12 @@ this.QOe]]
     }
     BindRedDot()
     {
-
         this.x5c?.BindRedDot("RogueResIllustratedTokenTab", 0);
         this.D5c?.BindRedDot("RogueResIllustratedNormalTab", 0);
         this.U5c?.BindRedDot("RogueResIllustratedMapTab", 0)
     }
     UnbindRedDot()
     {
-
         this.x5c.UnBindRedDot();
         this.D5c.UnBindRedDot();
         this.U5c.UnBindRedDot()

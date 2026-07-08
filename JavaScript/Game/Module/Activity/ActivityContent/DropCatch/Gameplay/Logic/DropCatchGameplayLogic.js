@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchGameplayLogic = void 0;
@@ -17,10 +16,8 @@ DropCatchGameplayRoleMgr_1 = require("./DropCatchGameplayRoleMgr");
 DropCatchGameplayTimeMgr_1 = require("./DropCatchGameplayTimeMgr");
 class DropCatchGameplayLogic
 {
-
     constructor()
     {
-
         this.sKe = TickSystem_1.TickSystem.InvalidId;
         this.Proxy = void 0;
         this.wKg = void 0;
@@ -46,28 +43,23 @@ class DropCatchGameplayLogic
         this.GetGameplayArea = () => this.BKg;
         this.Pause = () =>
         {
-
             2 !== this.OKg && (this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Pause(this.sKe); this.UYg = this.OKg; this.OKg = 2)
         };
         this.Resume = () =>
         {
-
             2 === this.OKg && (this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.sKe); this.OKg = this.UYg)
         };
         this.J_ = t =>
         {
-
             0 === this.OKg ? this.qEC(t) : 1 === this.OKg && this.OEC(t)
         }
     }
     Init(t)
     {
-
         this.Proxy = t;
         this.End();
         t = this.Proxy.GetGameplayConfig();
         this.BKg = {
-
             MinX: t?.Area[0] ?? 0,
             MinY: t?.Area[1] ?? 0,
             MaxX: t?.Area[2] ?? 0,
@@ -78,7 +70,6 @@ class DropCatchGameplayLogic
     }
     FKg()
     {
-
         this.xKg || (this.xKg = new DropCatchGameplayModifierMgr_1.DropCatchGameplayModifierMgr(this));
         this.xKg.Init?.();
         this.UKg || (this.UKg = new DropCatchGameplayCommandMgr_1.DropCatchGameplayCommandMgr(this));
@@ -96,26 +87,22 @@ class DropCatchGameplayLogic
     }
     NKg()
     {
-
         this.kKg = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("AddScoreRate", 1);
         this.qKg = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("EnergyGetRate", 1)
     }
     Ready()
     {
-
         this.sKe = TickSystem_1.TickSystem.Add(this.J_, "DropCatchGameplayLogic", 0, !0, void 0, !0).Id;
         this.OKg = 0
     }
     Play()
     {
-
         this.OKg = 1;
         var t = this.Proxy.GetGameplayView();
         t && UiAudioModel_1.UiAudioModel.SetLoopAudioEventShow(t.GetViewId(); t.GetRootActor(), "play_ui_music_coincatch")
     }
     End()
     {
-
         this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe); this.sKe = TickSystem_1.TickSystem.InvalidId);
         this.OKg = 3;
         var t = this.Proxy.GetGameplayView();
@@ -123,13 +110,11 @@ class DropCatchGameplayLogic
     }
     qEC(t)
     {
-
         this.GKg?.OnReadyTick?.(t);
         this.PKg?.OnReadyTick?.(t)
     }
     OEC(t)
     {
-
         this.wKg?.OnTick?.(t);
         this.xKg?.OnTick?.(t);
         this.AKg?.OnTick?.(t);
@@ -140,47 +125,38 @@ class DropCatchGameplayLogic
     }
     UseRoleSkill()
     {
-
         "Enable" === this.PKg?.GetRole()?.GetSkillState() && (this.PKg?.GetRole()?.UseSkill(); this.UKg?.ExecuteSkillCommand())
     }
     GetEnergyGetRate()
     {
-
         return this.qKg.GetFinalValue()
     }
     GetAddScoreRate()
     {
-
         return this.kKg.GetFinalValue()
     }
     GetRole()
     {
-
         return this.PKg?.GetRole()
     }
     GetRemainingTime()
     {
-
         return this.wKg?.GetRemainingTime() ?? 0
     }
     GetAddScoreRateAttr()
     {
-
         return this.kKg
     }
     GetEnergyGetRateAttr()
     {
-
         return this.qKg
     }
     GetGameplayState()
     {
-
         return this.OKg
     }
     Destroy()
     {
-
         this.End();
         this.wKg?.Destroy?.();
         this.PKg?.Destroy?.();

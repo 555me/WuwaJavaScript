@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleBuffItem = exports.MotorcycleBattleBuff = void 0;
@@ -20,10 +19,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 SHOW_DURATION = 2e3;
 class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ySn = void 0;
         this.qGg = void 0;
@@ -35,12 +32,10 @@ class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase
     }
     GetResourceId()
     {
-
         return "MotorcycleBattleBuff"
     }
     CreateHeadStateView(e, t)
     {
-
         var i = this.GetResourceId();
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
         i = (this.CreateByPathAsync(i, e, !0); this.ySn = t, CommonParamById_1.configCommonParamById.GetIntArrayConfig("MotorBuffItemOffset"));
@@ -48,30 +43,25 @@ class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase
     }
     UpdateBuffInfo(e)
     {
-
         this.ySn = e;
         this.qGg && this.qGg.SetDesc(this.ySn)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.qGg = new MotorcycleBuffItem, await this.qGg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.ySn && this.qGg.SetDesc(this.ySn)
     }
     OnStart()
     {
-
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow()
     {
-
         this.$pt.StopPlayingSequence();
         this.$pt.PlaySequencePurely("Start", !1);
         this.IsFree = !1;
@@ -81,28 +71,24 @@ class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase
     }
     SetUp()
     {
-
         this.IsUp = !0;
         this.$pt.StopPlayingSequence();
         this.$pt.PlaySequencePurely("Up", !1)
     }
     async OnBeforeHideAsync()
     {
-
         var e = this.IsUp ? "UpClose" : "Close";
         await this.$pt.PlaySequenceAsync(e, new CustomPromise_1.CustomPromise);
         this.IsFree = !0
     }
     Tick()
     {
-
         var e, t;
         this.IsFree || (Time_1.Time.WorldTime > this.CloseTime && this.SetActive(!1), (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && (e = e.Entity.GetComponent(3).ActorLocationProxy; t = MathUtils_1.MathUtils.CommonTempVector, e.Addition(this.yB, t); this.RootItem?.SetUIRelativeLocation(t.ToUeVectorOld())))
     }
     RefreshHeadStateRotation()
     {
-
-        var e = CameraController_1.CameraController.CameraRotator;
+        var e = CameraController_1.CameraController.MainModel.CameraRotator;
         t = MathUtils_1.MathUtils.CommonTempRotator;
         t.Yaw = e.Yaw + 90;
         t.Roll = e.Pitch - 90;
@@ -113,15 +99,12 @@ class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase
 exports.MotorcycleBattleBuff = MotorcycleBattleBuff;
 class MotorcycleBuffItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIText]]
     }
     SetDesc(e)
     {
-
         var t = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(e.BuffGateId);
         t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.DetailDesc, ...e.Desc[1]); e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightQuality(t.Quality); t = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionTypeConfigById(t.Type); this.SetTextureByPath(t.TextureIcon; this.GetTexture(2)); this.GetSprite(1)?.SetColor(UE.Color.FromHex(e.BgColor)))
     }

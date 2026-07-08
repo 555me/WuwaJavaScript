@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionRange = exports.unionToUnionRange = exports.UnionRange = void 0;
@@ -12,10 +11,8 @@ var UnionRange;
 
 function unionToUnionRange(e, n)
 {
-
     switch (UnionRange[e])
     {
-
         case "NONE":
             return;
         case "BoxRange":
@@ -31,10 +28,8 @@ function unionToUnionRange(e, n)
 
 function unionListToUnionRange(e, n, r)
 {
-
     switch (UnionRange[e])
     {
-
         case "NONE":
             return;
         case "BoxRange":
@@ -48,7 +43,6 @@ function unionListToUnionRange(e, n, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BoxRange = 1] = "BoxRange";
     e[e.CircleRange = 2] = "CircleRange";

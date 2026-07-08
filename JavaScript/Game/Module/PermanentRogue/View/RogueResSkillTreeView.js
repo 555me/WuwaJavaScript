@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueResSkillView = void 0;
@@ -22,10 +21,8 @@ RogueResSkillGridPanel_1 = require("./RogueResSkillGridPanel");
 ANIM_ENDCOUNT = 15;
 class RogueResSkillView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SkillTreeConfigList = new Array;
         this.SkillGridList = [];
@@ -38,20 +35,16 @@ class RogueResSkillView extends UiViewBase_1.UiViewBase
         this.ExecuteCount = 1;
         this.CreateGridPanel = () =>
         {
-
             return new RogueResSkillGridPanel_1.RogueResSkillGridPanel
         };
         this.OnSkillLevelUp = e =>
         {
-
             var i = this.OpenParam;
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueSeasonRedDotUpdate, i);
             this.ScrollView?.GetScrollItemList().forEach(e =>
             {
-
                 e.NodeMap.forEach(e =>
                 {
-
                     e.Refresh();
                     e = this.OpenParam;
                     e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
@@ -61,19 +54,16 @@ class RogueResSkillView extends UiViewBase_1.UiViewBase
         };
         this.OnBtnMaskClick = () =>
         {
-
             this.GetButton(6).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(!1);
             this.SkillDetailPanel.SetActive(!1);
             this.CurSelectNode.SetToggleState(0)
         };
         this.OnBtnSkillOverViewClick = () =>
         {
-
             UiManager_1.UiManager.OpenView("RogueResSkillOverView"; this.OpenParam)
         };
         this.OnSelectSkill = e =>
         {
-
             this.CurSelectNode && this.CurSelectNode.SetToggleState(0);
             ModelManager_1.ModelManager.ActivityPermanentRogueModel.SelectSkillId = e.Data.Id;
             this.CurSelectNode = e;
@@ -84,7 +74,6 @@ class RogueResSkillView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[2;
 this.OnBtnSkillOverViewClick], [6;
@@ -92,18 +81,15 @@ this.OnBtnMaskClick]]
     }
     async OnBeforeStartAsync()
     {
-
         this.SkillDetailPanel = new RogueResSkillDetail_1.RogueResSkillDetail, await this.SkillDetailPanel.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.CreateGridPanel; this.GetItem(5).GetOwner());
         this.BuildSkillTreeConfig(), await this.ScrollView.RefreshByDataAsync(this.SkillTreeConfigList)
     }
     OnStart()
     {
-
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(() =>
         {
-
             UiManager_1.UiManager.CloseView(this.Info.Name)
         });
         var e = this.OpenParam;
@@ -112,44 +98,36 @@ this.OnBtnMaskClick]]
     }
     OnBeforeShow()
     {
-
         0 < this.SelectColumn && 0 < this.giu && this.ScrollView.BindLateUpdate(e =>
         {
-
             this.ExecuteCount === ANIM_ENDCOUNT && (this.GetScrollViewWithScrollbar(3).SetScrollProgress(1 - (this.SelectColumn + 1) / (this.giu + 1)); this.SelectColumn = -1; this.giu = -1; this.ScrollView.UnBindLateUpdate());
             this.ExecuteCount++
         })
     }
     OnBeforeDestroy()
     {
-
         this.ScrollView?.UnBindLateUpdate()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResSelectSkill; this.OnSelectSkill), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResTalentLevelUp; this.OnSkillLevelUp)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResSelectSkill; this.OnSelectSkill), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResTalentLevelUp; this.OnSkillLevelUp)
     }
     BuildSkillTreeConfig()
     {
-
         const i = this.OpenParam;
         let e = ConfigCommon_1.ConfigCommon.ToList(RogueResTalentTreeAll_1.configRogueResTalentTreeAll.GetConfigList());
         (e = e?.filter(e => e.SeasonId === i))?.sort((e, i) =>
         {
-
             e = RogueResSortById_1.configRogueResSortById.GetConfig(e.Id);
             i = RogueResSortById_1.configRogueResSortById.GetConfig(i.Id);
             return e.Column - i.Column
         });
         for (const r of e)
         {
-
             var t = RogueResSortById_1.configRogueResSortById.GetConfig(r.Id);
             s = (this.SkillTreeConfigList[t.Column] || (this.SkillTreeConfigList[t.Column] = new Array), ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(r.Id));
             0 === s && t.Column > this.SelectColumn && (this.SelectColumn = t.Column), t.Column > this.giu && (this.giu = t.Column);
@@ -157,7 +135,6 @@ this.OnBtnMaskClick]]
         }
         for (const o of this.SkillTreeConfigList) o?.sort((e, i) =>
         {
-
             e = RogueResSortById_1.configRogueResSortById.GetConfig(e.Id);
             i = RogueResSortById_1.configRogueResSortById.GetConfig(i.Id);
             return e.Row - i.Row

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SeekTraceClawItem = void 0;
@@ -12,20 +11,16 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class SeekTraceClawItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UITexture]]
     }
     OnBeforeShow()
     {
-
         let e = "TraceClawType3Icon";
         a = "TraceClawType3Bg";
         switch (ModelManager_1.ModelManager.SeekTraceModel.IconType)
         {
-
             case IAction_1.ETraceTracingImageType.Type1:
                 e = "TraceClawType1Icon";
                 a = "TraceClawType1Bg";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionGuestOperateUiAnimationHelper = void 0;
@@ -10,13 +9,10 @@ FbPlayGuestUiAnimation_1 = require("./FbPlayGuestUiAnimation");
 FbStopGuestUiAnimation_1 = require("./FbStopGuestUiAnimation");
 class UnionGuestOperateUiAnimationHelper
 {
-
     static GetUnionGuestOperateUiAnimationObject(t)
     {
-
         switch (t)
         {
-
             case fb_action_1.UnionGuestOperateUiAnimation.PlayGuestUiAnimation:
                 return new fb_action_1.PlayGuestUiAnimation;
             case fb_action_1.UnionGuestOperateUiAnimation.StopGuestUiAnimation:
@@ -27,10 +23,8 @@ class UnionGuestOperateUiAnimationHelper
     }
     static ReadUnionGuestOperateUiAnimation(t, e)
     {
-
         if (void 0 !== e) switch (t)
         {
-
             case fb_action_1.UnionGuestOperateUiAnimation.PlayGuestUiAnimation:
                 return FbPlayGuestUiAnimation_1.FbPlayGuestUiAnimation.Create(e);
             case fb_action_1.UnionGuestOperateUiAnimation.StopGuestUiAnimation:

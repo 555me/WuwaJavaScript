@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionGroupAiOption = exports.unionToUnionGroupAiOption = exports.UnionGroupAiOption = void 0;
@@ -10,10 +9,8 @@ var UnionGroupAiOption;
 
 function unionToUnionGroupAiOption(o, n)
 {
-
     switch (UnionGroupAiOption[o])
     {
-
         case "NONE":
             return;
         case "GroupAiPatrol":
@@ -25,10 +22,8 @@ function unionToUnionGroupAiOption(o, n)
 
 function unionListToUnionGroupAiOption(o, n, r)
 {
-
     switch (UnionGroupAiOption[o])
     {
-
         case "NONE":
             return;
         case "GroupAiPatrol":
@@ -38,7 +33,6 @@ function unionListToUnionGroupAiOption(o, n, r)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.GroupAiPatrol = 1] = "GroupAiPatrol"
 }(UnionGroupAiOption = exports.UnionGroupAiOption || (exports.UnionGroupAiOption = {}));

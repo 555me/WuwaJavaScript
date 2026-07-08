@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FilterSeniorParamSliderItem = void 0;
@@ -14,33 +13,27 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 FilterSettingViewModel_1 = require("./FilterSettingViewModel");
 class FilterSeniorParamSliderItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ParentViewModel = void 0;
         this.DNd = void 0;
         this.$tu = (t; i = 0) =>
         {
-
             var e;
             this.ParentViewModel?.IsPropertyDirty(FilterSettingViewModel_1.FilterSettingViewModel.Flags.IsSeniorParamRefresh) || (e = (t = MathUtils_1.MathUtils.RangeClamp(t, 0, 1; this.DNd.RangeMin; this.DNd.RangeMax)) / this.DNd.Ratio; this.ParentViewModel?.OnSeniorSliderChanged?.(this.DNd.ParamIndex, e); this.GetText(0).SetText("" + Math.round(t) + this.DNd.Unit))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISliderComponent], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIItem], [7, UE.UIText]]
     }
     OnStart()
     {
-
         this.GetSlider(1).OnValueChangeCb.Bind(this.$tu)
     }
     Refresh(t, i, e)
     {
-
         this.DNd = t;
         this.GetSprite(4)?.SetUIActive(t.IsNeedSpecialBg);
         this.GetSprite(3)?.SetUIActive(!t.IsNeedSpecialBg);

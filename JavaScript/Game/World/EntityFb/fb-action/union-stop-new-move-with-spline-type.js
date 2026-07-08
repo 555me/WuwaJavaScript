@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionStopNewMoveWithSplineType = exports.unionToUnionStopNewMoveWithSplineType = exports.UnionStopNewMoveWithSplineType = void 0;
@@ -13,10 +12,8 @@ var UnionStopNewMoveWithSplineType;
 
 function unionToUnionStopNewMoveWithSplineType(t, e)
 {
-
     switch (UnionStopNewMoveWithSplineType[t])
     {
-
         case "NONE":
             return;
         case "StopNewMoveWithSplineAtCurrentPos":
@@ -34,10 +31,8 @@ function unionToUnionStopNewMoveWithSplineType(t, e)
 
 function unionListToUnionStopNewMoveWithSplineType(t, e, n)
 {
-
     switch (UnionStopNewMoveWithSplineType[t])
     {
-
         case "NONE":
             return;
         case "StopNewMoveWithSplineAtCurrentPos":
@@ -53,7 +48,6 @@ function unionListToUnionStopNewMoveWithSplineType(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.StopNewMoveWithSplineAtCurrentPos = 1] = "StopNewMoveWithSplineAtCurrentPos";
     t[t.StopNewMoveWithSplineAtEndPoint = 2] = "StopNewMoveWithSplineAtEndPoint";

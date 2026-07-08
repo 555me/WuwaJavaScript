@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.setPrefabText = exports.predefPrefabSetting = exports.NEW_TAG = void 0;
@@ -13,7 +12,6 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 
 function setPrefabText(e, r)
 {
-
     var t = new StringBuilder_1.StringBuilder;
     const o = [];
     let i = [];
@@ -21,11 +19,9 @@ function setPrefabText(e, r)
     let a = 0;
     for (let e = 0; e < r.length;)
     {
-
         var s = r.indexOf("[", e);
         if (-1 === s)
         {
-
             t.Append(r.substring(e, r.length));
             break
         }
@@ -33,7 +29,6 @@ function setPrefabText(e, r)
         var l = r.indexOf("]", s);
         if (!(s < l))
         {
-
             t.Append(r.substring(s + 1, r.length));
             break
         }
@@ -41,7 +36,6 @@ function setPrefabText(e, r)
         if (!(0 < s.length)) return;
         o.push(
         {
-
             PrefabKey: s[0],
             Args: s
         });
@@ -55,11 +49,9 @@ function setPrefabText(e, r)
     }
     LguiUtil_1.LguiUtil.LoadAndSetText(e, t.ToString(), i; i =>
     {
-
         let a = 0;
         o.forEach((e, r, t) =>
         {
-
             var o = exports.predefPrefabSetting.get(e.PrefabKey);
             o?.Callback && o.Callback(i.slice(a, a + n[r]), e.Args), a += n[r]
         })
@@ -68,30 +60,23 @@ function setPrefabText(e, r)
 exports.NEW_TAG = "New:";
 exports.predefPrefabSetting = new Map([["FightConcertoStateGuide",
 {
-
     GetPrefabPathFunc: () =>
     {
-
         const t = [];
         return ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0).forEach((e, r) =>
         {
-
             t.push("/Game/Aki/UI/UIResources/UiFight/Prefabs/FightConcertoState.FightConcertoState")
         }), t
     },
     Callback: (o, e) =>
     {
-
         ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0).forEach((e, r) =>
         {
-
             if (r < o.length)
             {
-
                 const t = new ConcertoResponseItem_1.ConcertoResponseItem;
                 t.CreateByActorAsync(o[r]).then(() =>
                 {
-
                     t.Refresh(ModelManager_1.ModelManager.BattleUiModel.GetRoleData(e.Id)), o[r].GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(!0)
                 })
             }

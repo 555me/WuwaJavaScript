@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EMPTY_REGION = exports.SetXboxRegionInfo = exports.XboxSetRegionData = exports.XboxRegionInfo = exports.XboxGetRegionData = exports.DEFAULTWEBVIEWIDENTIFIER = exports.USESDK = void 0;
@@ -10,10 +9,8 @@ exports.USESDK = "1";
 exports.DEFAULTWEBVIEWIDENTIFIER = "Default";
 class XboxGetRegionData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LoginType = 0;
         this.UserId = "";
@@ -24,10 +21,8 @@ class XboxGetRegionData extends Json_1.JsonObjBase
 exports.XboxGetRegionData = XboxGetRegionData;
 class XboxRegionInfo extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Code = 0;
         this.SdkLoginCode = 0;
@@ -37,10 +32,8 @@ class XboxRegionInfo extends Json_1.JsonObjBase
 exports.XboxRegionInfo = XboxRegionInfo;
 class XboxSetRegionData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LoginType = 0;
         this.Region = "";
@@ -52,10 +45,8 @@ class XboxSetRegionData extends Json_1.JsonObjBase
 exports.XboxSetRegionData = XboxSetRegionData;
 class SetXboxRegionInfo extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Code = 0;
         this.SdkLoginCode = 0

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, e, s)
 {
-
     var o;
     h = arguments.length;
     n = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, e, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GongduolaInputComponent = void 0;
@@ -29,10 +27,8 @@ VehicleInputComponent_1 = require("../Common/VehicleInputComponent");
 SKILL_ID_RIDER_SHARING = 100034;
 let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInputComponent_1.VehicleInputComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PerformComp = void 0;
         this.TurningForceInputFactor = 0;
@@ -50,7 +46,6 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     }
     UpdateVehicleInputDirectAndFacing()
     {
-
         this.UpdateMoveCache();
         this.InputAdjusted(this.TmpVector1);
         this.ActorComp.SetInputDirect(this.TmpVector1);
@@ -58,12 +53,10 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     }
     SetInputFacingFromInputDirect(t = !0)
     {
-
         this.MoveDirectionCache.X < 0 ? (this.MoveDirectionCache.UnaryNegation(this.TempVector); this.TempRotator.DeepCopy(this.ActorComp.ActorRotationProxy), GravityUtils_1.GravityUtils.GetQuatFromRotatorAndGravityForActor(this.ActorComp; this.TempRotator; this.TempQuat); this.TempQuat.RotateVector(this.TempVector; this.TmpVector1); this.ActorComp.SetInputFacing(this.TmpVector1)) : GravityUtils_1.GravityUtils.GetPlanarSizeSquared2dForActor(this.ActorComp; this.ActorComp.InputDirectProxy) > MathUtils_1.MathUtils.SmallNumber ? this.ActorComp.SetInputFacing(this.GetWorldMoveDirectionCache()) : t && this.ActorComp.SetInputFacing(this.ActorComp.ActorForwardProxy)
     }
     InputAdjusted(i)
     {
-
         i.DeepCopy(this.MoveVectorCache);
         var e = Math.abs(this.MoveVectorCache.X);
         t = this.MoveVectorCache.X < 0 ? -1 : 1;
@@ -71,7 +64,6 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
         o = this.MoveVectorCache.Y < 0 ? -1 : 1;
         if (this.TurningForceInputFactor && 0 !== s)
         {
-
             var h = this.ActorComp.ActorVelocityProxy.Size();
             n = Vector_1.Vector.DotProduct(this.ActorComp.ActorVelocityProxy; this.ActorComp.ActorForwardProxy);
             h = !!this.PerformComp?.IsBeingImpacted || h < 1 || 0 <= n;
@@ -86,18 +78,15 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     }
     ExecuteSprint(t)
     {
-
-        this.Entity.GetComponent(263)?.TryEnterSprint()
+        this.Entity.GetComponent(266)?.TryEnterSprint()
     }
     ExecuteSkill(t)
     {
-
         t = t.IntValue;
-        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(263)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(252)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
+        210012 === t ? PhotographController_1.PhotographController.PhotographFastScreenShot() : t === SKILL_ID_RIDER_SHARING && (this.Entity.GetComponent(266)?.CheckIfCanRiderSharing() ? this.Entity.GetComponent(254)?.IsMoving ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ShipTogetherViewCanNotOpenWhenMoving") : UiManager_1.UiManager.OpenView("ShipTogetherView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_GongDuoLaCarpoolingForbid_Text"))
     }
     AddBlockEvents()
     {
-
         super.AddBlockEvents();
         this.TagEventSprint = this.AddBlockActionEvent(-1347413397, InputEnums_1.EInputAction.闪避);
         this.TagEventChangeRoll1 = this.AddBlockActionEvent(-1216591977, InputEnums_1.EInputAction.切换角色1);
@@ -106,7 +95,6 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     }
     RemoveBlockActionEvents()
     {
-
         super.RemoveBlockActionEvents();
         this.TagEventSprint?.EndTask();
         this.TagEventChangeRoll1.EndTask();
@@ -115,13 +103,12 @@ let GongduolaInputComponent = class GongduolaInputComponent extends VehicleInput
     }
     InitPassengerInputForbidTagInfo()
     {
-
         super.InitPassengerInputForbidTagInfo();
         this.PassengerInputForbidTagArray.push(-1216591977);
         this.PassengerInputForbidTagArray.push(-1199814358);
         this.PassengerInputForbidTagArray.push(-1183036739)
     }
 };
-GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(264)], GongduolaInputComponent);
+GongduolaInputComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(267)], GongduolaInputComponent);
 exports.GongduolaInputComponent = GongduolaInputComponent;
 //# sourceMappingURL=GongduolaInputComponent.js.map

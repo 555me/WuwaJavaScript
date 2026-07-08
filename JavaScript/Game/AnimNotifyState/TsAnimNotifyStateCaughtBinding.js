@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -15,10 +14,8 @@ PROFILE_KEY = "FightCameraLogicComponent_CheckCollision_ExecutionAdjust";
 AIRWALL_PORFILENAME = "InvisibleWall";
 class TsAnimNotifyStateCaughtBinding extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CaughtIds = void 0;
         this.DetectionRadius = 500
@@ -27,17 +24,14 @@ class TsAnimNotifyStateCaughtBinding extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(e, t, r)
     {
-
         var i;
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(225)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex); i = e.GetComponent(45), !!(e = e.GetComponent(57))) && (0 < this.DetectionRadius && this.CheckPosition(e); e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, i?.CurrentSkill?.SkillId ?? 0), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(227)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex); i = e.GetComponent(45), !!(e = e.GetComponent(58))) && (0 < this.DetectionRadius && this.CheckPosition(e); e.SetCaughtBindingAnsInfo(t), e.BeginCaught(this.CaughtIds, i?.CurrentSkill?.SkillId ?? 0), !0)
     }
     CheckPosition(r)
     {
-
         for (let e = 0; e < this.CaughtIds.Num(); e++)
         {
-
             var i = this.CaughtIds.Get(e);
             o = r.Entity.GetComponent(3);
             i = r.PendingCaughtList.get(i);
@@ -51,11 +45,9 @@ class TsAnimNotifyStateCaughtBinding extends UE.KuroAnimNotifyState
             var c = n.HitResult.ItemArray;
             for (let e = 0; e < n.HitResult.GetHitCount(); e++)
             {
-
                 var u = c.Get(e);
                 if (UE.KuroCollisionLibrary.GetCollisionProfileName(n.HitResult?.Components.Get(e), u)?.toString().includes(AIRWALL_PORFILENAME))
                 {
-
                     t = !0;
                     break
                 }
@@ -68,7 +60,6 @@ class TsAnimNotifyStateCaughtBinding extends UE.KuroAnimNotifyState
     }
     static InitTrace()
     {
-
         this.SphereTrace = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.SphereTrace.bIsSingle = !1;
         this.SphereTrace.bIgnoreSelf = !0;
@@ -79,13 +70,11 @@ class TsAnimNotifyStateCaughtBinding extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(e, t)
     {
-
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !(!e.CharacterActorComponent || !(e = e.CharacterActorComponent.Entity) || !(e = e.GetComponent(57)) || (e.EndCaught(), 0))
+        return e instanceof TsBaseCharacter_1.default && !(!e.CharacterActorComponent || !(e = e.CharacterActorComponent.Entity) || !(e = e.GetComponent(58)) || (e.EndCaught(), 0))
     }
     GetNotifyName()
     {
-
         return "抓取绑定"
     }
 }

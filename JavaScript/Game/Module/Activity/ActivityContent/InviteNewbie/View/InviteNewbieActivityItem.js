@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InviteNewbieActivityItem = void 0;
@@ -16,10 +15,8 @@ ActivityTitleTypeA_1 = require("../../UniversalComponents/Title/ActivityTitleTyp
 InviteNewbieDefine_1 = require("../InviteNewbieDefine");
 class InviteNewbieActivityItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.gV_ = void 0;
         this.LNe = void 0;
@@ -28,19 +25,16 @@ class InviteNewbieActivityItem extends UiPanelBase_1.UiPanelBase
         this.ANe = void 0;
         this.VWu = () =>
         {
-
             var i = this.gV_;
             ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController.HandleOnEnterClick(i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.gV_ = this.OpenParam;
         var i = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));
@@ -53,7 +47,6 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())])
     }
     OnStart()
     {
-
         var i = this.gV_.LocalConfig;
         i = (this.LNe.SetActivityBaseData(this.gV_); this.LNe.SetTitleByText(this.gV_.GetTitle()); this.LNe.SetSubTitleVisible(!StringUtils_1.StringUtils.IsEmpty(i?.DescTheme)), i?.DescTheme && this.LNe.SetSubTitleByTextId(i.DescTheme); this.DNe.SetContentVisible(!StringUtils_1.StringUtils.IsEmpty(i?.Desc)), i?.Desc && this.DNe.SetContentByTextId(i.Desc); this.gV_.GetPreviewReward());
         this.UNe.InitGridLayout(this.UNe.InitCommonGridItem);
@@ -64,19 +57,16 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())])
     }
     OnBeforeShow()
     {
-
         super.OnBeforeShow();
         this.ANe.FunctionButton.BindRedDot("InviteNewbie")
     }
     OnAfterHide()
     {
-
         super.OnAfterHide();
         this.ANe.FunctionButton.UnBindGivenUid(0)
     }
     RefreshTimerTextByData(i, t)
     {
-
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
 }

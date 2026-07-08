@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AdvanceNoticeNewEnemyTabView = void 0;
@@ -15,43 +14,35 @@ AdvanceNoticeSuitItem_1 = require("./AdvanceNoticeSuitItem");
 AdvanceNoticeTabViewBase_1 = require("./AdvanceNoticeTabViewBase");
 class AdvanceNoticeNewEnemyTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoticeTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IFm = void 0;
         this.TFm = void 0;
         this.bFm = () =>
         {
-
             return new AdvanceNoticeSuitItem_1.AdvanceNoticeSuitItem
         };
         this.RFm = () =>
         {
-
             return new AdvanceNoticeFetterSuitDetailItem_1.AdvanceNoticeFetterSuitDetailItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UITexture], [8, UE.UITexture], [9, UE.UITexture], [10, UE.UINiagara], [11, UE.UIText], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIText], [15, UE.UILayoutBase], [16, UE.UIItem], [17, UE.UIText], [18, UE.UILayoutBase], [19, UE.UIText], [20, UE.UIScrollViewWithScrollbarComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         return this.GetText(19)?.ShowTextNew("Advertising_EnemyTips");
         this.IFm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(15); this.bFm);
         this.TFm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(18); this.RFm), super.OnBeforeStartAsync()
     }
     RefreshView()
     {
-
         var i = this.ViewModel.CurrentSubTabId;
         switch (ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabEnemyById(i).Type)
         {
-
             case 1:
                 this.RefreshEnemyView();
                 break;
@@ -65,7 +56,6 @@ class AdvanceNoticeNewEnemyTabView extends AdvanceNoticeTabViewBase_1.AdvanceNot
     }
     RefreshEnemyView()
     {
-
         this.GetItem(4).SetUIActive(!1);
         this.GetTexture(0).SetUIActive(!0);
         var i = this.ViewModel.CurrentSubTabId;
@@ -81,7 +71,6 @@ class AdvanceNoticeNewEnemyTabView extends AdvanceNoticeTabViewBase_1.AdvanceNot
     }
     RefreshVisionView()
     {
-
         this.GetItem(4).SetUIActive(!1);
         this.GetTexture(0).SetUIActive(!0);
         var i = this.ViewModel.CurrentSubTabId;
@@ -98,7 +87,6 @@ class AdvanceNoticeNewEnemyTabView extends AdvanceNoticeTabViewBase_1.AdvanceNot
     }
     RefreshFetterView()
     {
-
         this.GetItem(4).SetUIActive(!0);
         this.GetTexture(0).SetUIActive(!1);
         var i, t;
@@ -109,18 +97,14 @@ class AdvanceNoticeNewEnemyTabView extends AdvanceNoticeTabViewBase_1.AdvanceNot
         r = [];
         for ([i, t] of s)
         {
-
             var h = {
-
                 TitleTextData:
                 {
-
                     TextKey: "AdvertisingEnemy_FetterTitle",
                     Params: [i]
                 },
                 DescTextData:
                 {
-
                     TextKey: t,
                     Params: []
                 }
@@ -135,7 +119,6 @@ class AdvanceNoticeNewEnemyTabView extends AdvanceNoticeTabViewBase_1.AdvanceNot
     }
     Bym(i)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Title), StringUtils_1.StringUtils.IsEmpty(i.Description) ? this.GetText(3).SetUIActive(!1) : (this.GetText(3).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Description))
     }
 }

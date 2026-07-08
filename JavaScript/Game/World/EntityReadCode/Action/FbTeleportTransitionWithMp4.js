@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbTeleportTransitionWithMp4 = void 0;
 const FbMp4BackgroundColor_1 = require("./FbMp4BackgroundColor");
 class FbTeleportTransitionWithMp4
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -28,42 +25,35 @@ class FbTeleportTransitionWithMp4
     }
     static Create(t)
     {
-
         if (t) return new FbTeleportTransitionWithMp4(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get Mp4Path()
     {
-
         return this.ivh || (this.ivh = !0; this.rvh = this.FbDataInternal.mp4Path());
         this.rvh
     }
     get IsFadeInScreenAfterTeleport()
     {
-
         return this.ovh || (this.ovh = !0; this.nvh = this.FbDataInternal.isFadeInScreenAfterTeleport());
         this.nvh
     }
     get ReplayWhenReLogin()
     {
-
         return this.fd_ || (this.fd_ = !0; this.vd_ = this.FbDataInternal.replayWhenReLogin());
         this.vd_
     }
     get BackgroundColor()
     {
-
         return this.$qc || (this.$qc = !0; this.Wqc = FbMp4BackgroundColor_1.FbMp4BackgroundColor.Create(this.FbDataInternal.backgroundColor()));
         this.Wqc
     }
     get AfterTeleportScreenColor()
     {
-
         return this.Qqc || (this.Qqc = !0; this.Kqc = this.FbDataInternal.afterTeleportScreenColor());
         this.Kqc
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorSkinData = void 0;
@@ -10,10 +9,8 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 class MotorSkinData
 {
-
     constructor(e)
     {
-
         this.ItemId = void 0;
         this.q7f = void 0;
         this.ItemId = e;
@@ -21,37 +18,30 @@ class MotorSkinData
     }
     GetName()
     {
-
         return this.q7f?.Name ?? ""
     }
     GetItemId()
     {
-
         return this.ItemId
     }
     GetQualityA()
     {
-
         return 1
     }
     GetQualityB()
     {
-
         return 1
     }
     GetMotorSkinShow()
     {
-
         return this.q7f
     }
     GetPreviewTextureInPayShop()
     {
-
         return this.q7f?.Icon ?? ""
     }
     GetHasNewFlag()
     {
-
         return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot; this.GetItemId())
     }
 }

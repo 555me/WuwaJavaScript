@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCameraOperation = exports.unionToUnionCameraOperation = exports.UnionCameraOperation = void 0;
@@ -11,10 +10,8 @@ var UnionCameraOperation;
 
 function unionToUnionCameraOperation(e, a)
 {
-
     switch (UnionCameraOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableCameraOperation":
@@ -28,10 +25,8 @@ function unionToUnionCameraOperation(e, a)
 
 function unionListToUnionCameraOperation(e, a, n)
 {
-
     switch (UnionCameraOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableCameraOperation":
@@ -43,7 +38,6 @@ function unionListToUnionCameraOperation(e, a, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DisableCameraOperation = 1] = "DisableCameraOperation";
     e[e.EnableCameraOperation = 2] = "EnableCameraOperation"

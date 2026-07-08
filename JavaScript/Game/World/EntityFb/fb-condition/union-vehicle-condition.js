@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVehicleCondition = exports.unionToUnionVehicleCondition = exports.UnionVehicleCondition = void 0;
@@ -11,10 +10,8 @@ var UnionVehicleCondition;
 
 function unionToUnionVehicleCondition(e, i)
 {
-
     switch (UnionVehicleCondition[e])
     {
-
         case "NONE":
             return;
         case "CheckIsPlayerUsingVehicle":
@@ -28,10 +25,8 @@ function unionToUnionVehicleCondition(e, i)
 
 function unionListToUnionVehicleCondition(e, i, n)
 {
-
     switch (UnionVehicleCondition[e])
     {
-
         case "NONE":
             return;
         case "CheckIsPlayerUsingVehicle":
@@ -43,7 +38,6 @@ function unionListToUnionVehicleCondition(e, i, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.CheckIsPlayerUsingVehicle = 1] = "CheckIsPlayerUsingVehicle";
     e[e.CheckIsUsingVehicle = 2] = "CheckIsUsingVehicle"

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FragmentMemorySubView = void 0;
@@ -29,10 +28,8 @@ FRAGMENTMEMORYMASK = "FragmentMemoryMask";
 START01 = "Start01";
 class FragmentMemorySubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNe = void 0;
         this.DNe = void 0;
@@ -41,16 +38,13 @@ class FragmentMemorySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.JPn = void 0;
         this.OnFragmentMemoryButtonClick = () =>
         {
-
             var e;
             if (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeActivityViewNeedBlurState, !1), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData); this.ActivityBaseData.GetPreGuideQuestFinishState())
             {
-
                 const t = ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryActivityById(this.ActivityBaseData.Id);
                 i = ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicDataById(t.TopicId);
                 i ? (this.LevelSequencePlayer?.PlaySequencePurely("HideView01"), UiLayer_1.UiLayer.SetShowMaskLayer(FRAGMENTMEMORYMASK, !0), TimerSystem_1.GameplayTimerSystem.Delay(() =>
                 {
-
                     ModelManager_1.ModelManager.FragmentMemoryModel.SaveTopicOpened(t.TopicId);
                     ModelManager_1.ModelManager.FragmentMemoryModel.MemoryFragmentMainViewTryPlayAnimation = "Start02";
                     var e = new FragmentMemoryData_1.FragmentMemoryMainViewOpenData;
@@ -61,24 +55,20 @@ class FragmentMemorySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.ZPn = () =>
         {
-
             ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData);
             const e = ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryActivityById(this.ActivityBaseData.Id);
             this.LevelSequencePlayer?.PlaySequencePurely("HideView02"), UiLayer_1.UiLayer.SetShowMaskLayer(FRAGMENTMEMORYMASK, !0), TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 UiManager_1.UiManager.OpenView("MemoryDetailView", e?.TopicId), UiLayer_1.UiLayer.SetShowMaskLayer(FRAGMENTMEMORYMASK, !1)
             }, HIDEVIEWDELAY)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));
         i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA; this.GetItem(2));
@@ -99,50 +89,41 @@ this.LNn()]);
     {}
     OnBeforeShow()
     {
-
         this.XGn()
     }
     OnBeforeHide()
     {
-
         ModelManager_1.ModelManager.FragmentMemoryModel.ActivitySubViewTryPlayAnimation = "";
         this._Dn()
     }
     OnRefreshView()
     {
-
         this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this.VNe(); this._Oe(); this.ZGe(); this.QGn(); this.XGn(); this.K8e(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id))
     }
     XGn()
     {
-
         StringUtils_1.StringUtils.IsEmpty(ModelManager_1.ModelManager.FragmentMemoryModel.ActivitySubViewTryPlayAnimation) ? this.LevelSequencePlayer?.GetCurrentSequence() === START01 ? (this.LevelSequencePlayer?.StopSequenceByKey(START01); this.LevelSequencePlayer?.ReplaySequenceByKey(START01)) : this.LevelSequencePlayer?.PlaySequencePurely(START01) : (this.LevelSequencePlayer?.PlaySequencePurely(ModelManager_1.ModelManager.FragmentMemoryModel.ActivitySubViewTryPlayAnimation); ModelManager_1.ModelManager.FragmentMemoryModel.ActivitySubViewTryPlayAnimation = "")
     }
     K8e()
     {
-
         this.JPn?.BindRedDot("FragmentMemoryEntrance")
     }
     _Dn()
     {
-
         this.JPn?.UnBindRedDot()
     }
     _Oe()
     {
-
         var e = this.ActivityBaseData.IsUnLock();
         this.ANe.SetPanelConditionVisible(!e), e || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id)
     }
     ZGe()
     {
-
         var e = this.ActivityBaseData.IsUnLock();
         this.JPn.SetActive(e)
     }
     mGe()
     {
-
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
         var [e, t] = this.GetTimeVisibleAndRemainTime();
@@ -150,12 +131,10 @@ this.LNn()]);
     }
     OnTimer(e)
     {
-
         this.mGe()
     }
     Pqe()
     {
-
         var e = this.ActivityBaseData.LocalConfig;
         t = e.DescTheme;
         e = e.Desc;
@@ -165,27 +144,23 @@ this.LNn()]);
     }
     jqe()
     {
-
         var e = this.ActivityBaseData.GetPreviewReward();
         this.UNe.SetTitleByTextId("FragmentMemoryCollectReward");
         this.UNe.RefreshItemLayout(e)
     }
     VNe()
     {
-
         var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FragmentMemoryEnterText");
         this.ANe.FunctionButton.SetText(e)
     }
     QGn()
     {
-
         var e = this.ActivityBaseData.GetPreGuideQuestFinishState();
         t = this.ActivityBaseData.IsUnLock();
         this.JPn?.SetActive(t && e)
     }
     async LNn()
     {
-
         var e = ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryActivityById(this.ActivityBaseData.Id);
         e = ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryTopicById(e.TopicId).TopicTexture;
         await this.SetTextureAsync(e; this.GetTexture(6))

@@ -27,7 +27,7 @@ class TsAnimNotifyStateHideBattleUi extends UE.KuroAnimNotifyState
             t = t.CharacterActorComponent;
             if (!t?.Valid || !t.IsAutonomousProxy) return !1;
             this.IsHiding = !0;
-            var r = t.Entity?.GetComponent(220);
+            var r = t.Entity?.GetComponent(222);
             i = [];
             if (this.需要额外显示的ui类型)
             {
@@ -47,7 +47,7 @@ class TsAnimNotifyStateHideBattleUi extends UE.KuroAnimNotifyState
             t = t.CharacterActorComponent;
             if (!t?.Valid || !t.IsAutonomousProxy) return !1;
             this.IsHiding = !1;
-            var a = t.Entity?.GetComponent(220);
+            var a = t.Entity?.GetComponent(222);
             for (const r of disableInputTagIds) a?.RemoveTag(r);
             ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(14), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 35, "[TsAnimNotifyStateHideBattleUi]结束隐藏战斗UI")
         }

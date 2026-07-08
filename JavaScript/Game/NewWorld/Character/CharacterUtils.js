@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterUtils = void 0;
@@ -16,40 +15,33 @@ ModelManager_1 = require("../../Manager/ModelManager");
 CustomMovementDefine_1 = require("./Common/Component/Move/CustomMovementDefine");
 class CharacterUtils
 {
-
     static IsCharacterMonsterOrSummoned(e)
     {
-
         return !!e?.Valid && !(!(e = e.Entity.GetComponent(0))?.Valid || !e.IsCharacterMonster() && !e.IsSummonByCharacterMonster())
     }
     static CanCharacterMonsterOrSummonedDisplayEffect(e)
     {
-
         var r;
         return !!e?.Valid && !!(r = e.Entity.GetComponent(0))?.Valid && (r.IsCharacterMonster() ? this.Jil(e) : !r.IsSummonByCharacterMonster() || (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r.GetSummonerId()); this.Jil(e)))
     }
     static Jil(r)
     {
-
         if (r?.Valid)
         {
-
             var t = r.Entity.GetComponent(0);
             n = r.Entity.GetComponent(45);
-            M = r.Entity.GetComponent(220);
+            M = r.Entity.GetComponent(222);
             let e = void 0;
             r = t.GetMonsterComponent()?.FightConfigId;
             r = (r && (e = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(r)); t.GetRoleId());
             t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r);
             if (e = t ? MonsterBattleConfByRoleId_1.configMonsterBattleConfByRoleId.GetConfig(t) : e)
             {
-
                 var r = MonsterPerformanceConfById_1.configMonsterPerformanceConfById.GetConfigList(e.MonsterPerformanceId);
                 o = n.CurrentSkill?.SkillId ?? 0;
                 for (const s of r ?? [])
                     if (s.SkillIds.includes(o))
                     {
-
                         var a = s.Tag;
                         if (!a) return !0;
                         a = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
@@ -61,16 +53,13 @@ class CharacterUtils
     }
     static GetHuluModelId(e)
     {
-
         var r = CalabashMeshById_1.configCalabashMeshById.GetConfig(e);
         return r ? r.MeshId : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "势力.xlsx里没有配葫芦模型ID", ["partyId", e]), 0)
     }
     static GetMovementModeName(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return "MOVE_None";
             case 1:
@@ -93,10 +82,8 @@ class CharacterUtils
     }
     static GetCustomMovementModeName(e)
     {
-
         switch (e)
         {
-
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB:
                 return "CUSTOM_MOVEMENTMODE_CLIMB";
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM:
@@ -131,6 +118,24 @@ class CharacterUtils
                 return "CUSTOM_MOVEMENTMODE_FLOATING";
             default:
                 return "请补充自定义运动模式定义"
+        }
+    }
+    static GetVehicleMovementModeName(e)
+    {
+        switch (e)
+        {
+            case 0:
+                return "KURO_VEHICLE_MOVE_None";
+            case 1:
+                return "KURO_VEHICLE_MOVE_Falling";
+            case 2:
+                return "KURO_VEHICLE_MOVE_Shipping";
+            case 3:
+                return "KURO_VEHICLE_MOVE_Motorcycling";
+            case 4:
+                return "KURO_VEHICLE_MOVE_Custom";
+            default:
+                return "请补充载具运动模式定义"
         }
     }
 }

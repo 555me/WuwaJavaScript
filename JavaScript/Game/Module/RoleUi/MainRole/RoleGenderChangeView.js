@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleGenderChangeView = void 0;
@@ -24,36 +23,29 @@ MALE_CONFIGID = 1501;
 FEMALE_CONFIGID = 1502;
 class RoleGenderChangeView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ylo = () =>
         {
-
             ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("GenderTransferSuccess");
             this.CloseMe()
         };
         this.OnClickCancel = () =>
         {
-
             this.CloseMe()
         };
         this.OnClickConfirm = () =>
         {
-
             var e;
-            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(220)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")); this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"); this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () =>
+            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(222)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")); this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"); this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () =>
             {
-
                 this.Tkl()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIInteractionGroup]];
         this.BtnBindInfo = [[2;
 this.OnClickCancel], [3;
@@ -61,11 +53,9 @@ this.OnClickConfirm]]
     }
     OnStart()
     {
-
         var e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
         if (e)
         {
-
             var n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
             o = ModelManager_1.ModelManager.WorldLevelModel.Sex;
             t = n.ElementId;
@@ -76,12 +66,10 @@ this.OnClickConfirm]]
             i = void 0;
             for (let e = 0; e < l; e++)
             {
-
                 var _ = a[e];
                 s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(_.Id);
                 if (t === s.ElementId)
                 {
-
                     i = _.Id;
                     r = s;
                     break
@@ -92,26 +80,21 @@ this.OnClickConfirm]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo)
     }
     Tkl()
     {
-
         var e = ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Boy ? LoginDefine_1.ELoginSex.Girl : LoginDefine_1.ELoginSex.Boy;
         MainRoleController_1.MainRoleController.SendRoleSexChangeRequest(e)
     }
     PSg(e, r)
     {
-
         var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Id);
         if (!i) return {
-
             FromPath: e.RoleHeadIconBig,
             TargetPath: r.RoleHeadIconBig
         };
@@ -120,14 +103,12 @@ this.OnClickConfirm]]
         n = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         o = ConfigManager_1.ConfigManager.SkinConfig.GetSkinGroupList(i.GetRoleSkinConfig().GroupId);
         if (!o) return {
-
             FromPath: e.RoleHeadIconBig,
             TargetPath: r.RoleHeadIconBig
         };
         let t = void 0;
         for (const a of o) n ? a.RoleId === MALE_CONFIGID && (t = a.RoleHeadIconBig) : a.RoleId === FEMALE_CONFIGID && (t = a.RoleHeadIconBig);
         return {
-
             FromPath: i.GetRoleSkinConfig().RoleHeadIconBig,
             TargetPath: t
         }

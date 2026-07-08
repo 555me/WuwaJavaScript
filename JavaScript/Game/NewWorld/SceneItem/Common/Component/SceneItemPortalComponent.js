@@ -2,7 +2,6 @@
 var SceneItemPortalComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, r)
 {
-
     var a;
     s = arguments.length;
     o = s < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemPortalComponent = void 0;
@@ -77,10 +75,8 @@ PORTAL_TELEPORT_OFFSET = 200;
 showFlagTypeToName = new Map([["Fog", "Fog"], ["Atmosphere", "Atmosphere"], ["InstancedFoliage", "InstancedFoliage"], ["InstancedGrass", "InstancedGrass"]]);
 class PortalTeleportParam
 {
-
     constructor(t, e, i, r)
     {
-
         this.OtherActor = t;
         this.IsRole = e;
         this.InPortalComp = i;
@@ -96,10 +92,8 @@ class PortalTeleportParam
 }
 let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPortalComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.s1n = "A";
         this.Aga = INVALID_ENTITY;
@@ -128,45 +122,37 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
         this.vrl = void 0;
         this.y6a = t =>
         {
-
             this.IsPlayerInRange = t, 0 < SceneItemPortalComponent_1.P6a.size || (t ? (this.xka(); this.I6a()) : this.CanRegisterPortal() || this.T6a())
         };
         this.wAm = () =>
         {
-
             this.xka();
             this.I6a()
         };
         this.LAm = () =>
         {
-
             this.T6a();
             this.R6a()
         };
         this.L6a = t =>
         {
-
             t?.Valid && (t = t.Entity.GetComponent(0)?.GetPbDataId()) && this.Aga === t && (this.xka(); this.I6a())
         };
         this.A6a = t =>
         {
-
             t?.Valid && (t = t.Entity.GetComponent(0)?.GetPbDataId()) && this.Aga === t && this.PortalCapture?.IsValid() && this.T6a()
         };
         this.l1n = (t, e) =>
         {
-
             var i;
             e?.Valid && (i = e.Entity.GetComponent(0)?.GetPbDataId()) && this.Aga === i && this.PortalCapture?.IsValid() && (EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.l1n) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity; this.l1n); this.T6a())
         };
         this.J8a = () =>
         {
-
             this.IsPortalRegistered && this.Ael()
         };
         this.Rel = t =>
         {
-
             this.IsPortalRegistered && (t = t?.toString()) && this.Lel.has(t) && this.Ael()
         };
         this.iWa = void 0;
@@ -174,66 +160,53 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
     }
     get IsPortalPrepared()
     {
-
         return this.mbm(2)
     }
     get IsPortalPrepareStarted()
     {
-
         return this.mbm(1)
     }
     get IsPortalRegistered()
     {
-
         return this.mbm(8)
     }
     mbm(t)
     {
-
         return !!(this.cbm & t)
     }
     fbm(t, e)
     {
-
         e ? this.cbm |= t : this.cbm &= ~t
     }
     GetPbDataId()
     {
-
         return this.wDe
     }
     GetCreatureDataId()
     {
-
         return this.Wpo
     }
     GetPortalModel()
     {
-
         return this.s1n
     }
     GetPairCreatureDataId()
     {
-
         return this.qSa
     }
     SetPairCreatureDataId(t)
     {
-
         this.qSa = t
     }
     GetDynamicPortalCreatorCreatureDataId()
     {
-
         return this.kla ? this.Entity.GetComponent(0)?.GetOwnerIncId() ?? 0 : 0
     }
     OnInitData(t)
     {
-
         var e = t.GetParam(SceneItemPortalComponent_1)[0];
         switch ((this.R0n = e).Config.Type)
         {
-
             case "Dynamic":
                 this.kla = !0;
                 break;
@@ -246,19 +219,16 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
     }
     OnStart()
     {
-
-        return this.ActorComp = this.Entity.GetComponent(217);
-        this.vtn = this.Entity.GetComponent(93);
+        return this.ActorComp = this.Entity.GetComponent(219);
+        this.vtn = this.Entity.GetComponent(94);
         this.vtn && !EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.y6a) && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.y6a), !0
     }
     OnActivate()
     {
-
         return this.ActorComp?.Valid && ("A" === this.s1n && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPortalRegister; this.L6a) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPortalRegister; this.L6a), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPortalUnRegister; this.A6a) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPortalUnRegister; this.A6a)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.wAm) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.wAm), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted; this.LAm) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted; this.LAm); this.ActorComp?.GetIsSceneInteractionLoadCompleted() && this.wAm(); this.Lhh()), !0
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPortalRegister; this.L6a) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPortalRegister; this.L6a), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPortalUnRegister; this.A6a) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPortalUnRegister; this.A6a), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.y6a) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.y6a), SceneItemPortalComponent_1.nKa();
         this.GetPortalEffectActor()?.IsValid && this.D6a();
         this.PortalCapture?.IsValid() && this.T6a();
@@ -269,28 +239,23 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
     }
     OnDisable(t)
     {
-
         this.T6a();
         this.R6a()
     }
     OnEnable()
     {
-
         this.xka();
         this.I6a()
     }
     Lhh()
     {
-
         const i = this.GetDynamicPortalCreatorCreatureDataId();
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(i);
         if (!(t?.IsInit ?? this.Thh) && 0 !== i)
         {
-
             let e = !1;
             t = WaitEntityTask_1.WaitEntityTask.Create("SceneItemPortalComponent.WaitDynamicPortalCreatorInit", i; t =>
             {
-
                 this.Thh = void 0;
                 e = !0, t ? (this.xka(); this.I6a()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "传送门: 等待PortalCreator出错", ["CreatureDataId";
 this.Wpo], ["PbDataId";
@@ -301,16 +266,13 @@ this.wDe], ["DynamicPortalCreatorCreatureDataId", i])
     }
     U6a()
     {
-
         var t;
         return !!(4 & this.Entity.Flag) && !!(this.ActorComp && this.ActorComp?.GetIsSceneInteractionLoadCompleted() && this.GetPortalEffectActor()?.IsValid() && (t = this.ActorComp.CreatureData.GetEntityOnlineInteractType(), LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t, !1)))
     }
     xka()
     {
-
         if (this.U6a() && !this.IsPortalPrepared)
         {
-
             this.fbm(1, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "传送门: PreparePortal Started", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["PortalStateFlags";
@@ -318,10 +280,8 @@ this.cbm]);
             var t = this.GetPortalEffectActor();
             if (t?.IsValid())
             {
-
                 if (this.kla)
                 {
-
                     var e = this.GetDynamicPortalCreatorCreatureDataId();
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
                     if (0 !== e && !i?.IsInit) return void this.Lhh()
@@ -339,7 +299,6 @@ this.PortalCapture.Plane?.D_K2_GetComponentToWorld().ToString()])) : this.yrl())
     }
     R6a()
     {
-
         this.IsPortalPrepareStarted && (this.PortalCapture?.IsValid() && (this.PortalCapture.K2_DetachFromActor(), ActorSystem_1.ActorSystem.Put("SceneItemPortalComponent.UnPreparePortal"; this.PortalCapture); this.PortalCapture = void 0); this.Srl(); this.rQs && this.oQs?.IsValid() && this.yEr(); this.Uel !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Uel); this.Uel = ResourceSystem_1.ResourceSystem.InvalidId); this.GetKuroActorSubsystem()?.OnAddToSubsystem.Remove(this.Rel); this.kla && (this.Thh?.Cancel(); this.Thh = void 0, PortalController_1.PortalController.AfterDeleteDynamicPortal(this)); this.fbm(2, !1); this.fbm(1, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SceneItem", 39, "传送门: UnPreparePortal Success", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["PortalStateFlags";
@@ -349,24 +308,20 @@ this.PortalBounds])
     }
     CanRegisterPortal()
     {
-
         var t;
-        return !(!(4 & this.Entity.Flag) || !this.ActorComp?.GetIsSceneInteractionLoadCompleted() || !this.PortalCapture?.IsValid() || !this.GetPortalEffectActor()?.IsValid() || (t = this.ActorComp.CreatureData.GetEntityOnlineInteractType(), !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t, !1)) || (t = this.kla ? PortalController_1.PortalController.GetPairDynamicPortal(this) : ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.Aga)?.Entity?.GetComponent(231), !this.IsPortalPrepared) || !t?.IsPortalPrepared || this.vtn && t.vtn && !this.IsPlayerInRange && !t?.IsPlayerInRange)
+        return !(!(4 & this.Entity.Flag) || !this.ActorComp?.GetIsSceneInteractionLoadCompleted() || !this.PortalCapture?.IsValid() || !this.GetPortalEffectActor()?.IsValid() || (t = this.ActorComp.CreatureData.GetEntityOnlineInteractType(), !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t, !1)) || (t = this.kla ? PortalController_1.PortalController.GetPairDynamicPortal(this) : ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.Aga)?.Entity?.GetComponent(233), !this.IsPortalPrepared) || !t?.IsPortalPrepared || this.vtn && t.vtn && !this.IsPlayerInRange && !t?.IsPlayerInRange)
     }
     I6a()
     {
-
         var t, e;
-        this.CanRegisterPortal() && !this.IsPortalRegistered && (this.kla ? PortalController_1.PortalController.RegisterDynamicPortals() : (e = (t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.Aga))?.Entity?.GetComponent(231), t?.IsInit && e?.IsPortalPrepared && ("A" === this.s1n ? (this.SetPairCreatureDataId(e.GetCreatureDataId()); e.SetPairCreatureDataId(this.GetCreatureDataId()); e = new PortalController_1.PortalPairParams(this.PortalCapture.Plane.D_K2_GetComponentToWorld(), e.PortalCapture.Plane.D_K2_GetComponentToWorld(); this.ActorComp.Owner, e.ActorComp.Owner; this.PortalBounds, e.PortalBounds), PortalController_1.PortalController.RegisterPair(this.Wpo, e, !1, !0)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPortalRegister, ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Wpo)), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.l1n) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.l1n))))
+        this.CanRegisterPortal() && !this.IsPortalRegistered && (this.kla ? PortalController_1.PortalController.RegisterDynamicPortals() : (e = (t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.Aga))?.Entity?.GetComponent(233), t?.IsInit && e?.IsPortalPrepared && ("A" === this.s1n ? (this.SetPairCreatureDataId(e.GetCreatureDataId()); e.SetPairCreatureDataId(this.GetCreatureDataId()); e = new PortalController_1.PortalPairParams(this.PortalCapture.Plane.D_K2_GetComponentToWorld(), e.PortalCapture.Plane.D_K2_GetComponentToWorld(); this.ActorComp.Owner, e.ActorComp.Owner; this.PortalBounds, e.PortalBounds), PortalController_1.PortalController.RegisterPair(this.Wpo, e, !1, !0)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPortalRegister, ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Wpo)), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.l1n) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.l1n))))
     }
     T6a()
     {
-
         this.IsPortalRegistered && (this.kla ? PortalController_1.PortalController.UnRegisterDynamicPortals(!0) : (this.PortalCapture?.IsValid() && this.PortalCapture.SetPair(void 0), "A" === this.s1n ? PortalController_1.PortalController.UnRegisterPair(this.Wpo, !1, !0, !0) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPortalUnRegister, ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Wpo))))
     }
     AfterRegisterPair()
     {
-
         this.fbm(8, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "传送门: AfterRegisterPair", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["PortalStateFlags";
@@ -376,7 +331,6 @@ this.cbm]);
     }
     AfterUnRegisterPair()
     {
-
         this.fbm(8, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "传送门: AfterUnRegisterPair", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["PortalStateFlags";
@@ -386,25 +340,21 @@ this.cbm]);
     }
     Dhh()
     {
-
         var t = this.R0n?.Config.RenderConfig;
         this.Ahh(t)
     }
     Rhh()
     {
-
         var t = this.GetDynamicPortalCreatorCreatureDataId();
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
         let e = this.R0n?.Config.RenderConfig;
-        t?.IsInit && (t = t.Entity.GetComponent(244); e = t?.GetPortalRenderConfig() ?? e);
+        t?.IsInit && (t = t.Entity.GetComponent(246); e = t?.GetPortalRenderConfig() ?? e);
         this.Ahh(e)
     }
     Ahh(t)
     {
-
         switch (t?.ViewDistance.Type)
         {
-
             case "Custom":
                 this.Ihh = t.ViewDistance.Distance, Info_1.Info.IsBuildShipping || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "传送门画面可视距离使用了自定义配置，可能造成性能问题，请检查是否为正式配置", ["CreatureDataId";
 this.Wpo], ["PbDataId";
@@ -422,10 +372,8 @@ this.Ihh]);
         }
         if (t?.ForceRenderActors?.length)
         {
-
             for (const r of t.ForceRenderActors)
             {
-
                 var e;
                 r.Platform && !Platform_1.Platform.CheckAssetPlatformInclude(r.Platform.toString()) || ((e = r.PathName.split(".")).length < 3 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[PortalComp:InitRenderConfig] actor路径解析错误", ["PathName", r.PathName], ["CreatureDataId";
 this.Wpo], ["PbDataId";
@@ -437,38 +385,31 @@ this.wDe]) : this.Lel.add(e[1] + "." + e[2]))
         if (t?.SetRenderFlags?.length)
             for (const a of t.SetRenderFlags)
             {
-
                 var i = showFlagTypeToName.get(a.Type);
                 i && this.jul.set(i, a.Enable)
             }
     }
     Ael()
     {
-
         var t, e;
         this.IsPortalRegistered && (e = (t = "A" === this.s1n) ? this.GetCreatureDataId() : this.GetPairCreatureDataId(), (ModelManager_1.ModelManager.PortalModel?.GetPortal(e))?.SetCaptureShowingActors(!t, (0, puerts_1.$ref)(this.GetPairCaptureIgnoredActors()), (0, puerts_1.$ref)(this.GetPairCaptureForceShowActors())))
     }
     GetPairCaptureIgnoredActors()
     {
-
         var t, e;
         if (this.IsPortalPrepared) return t = this.ActorComp.GetAllActorsInSceneInteractionLevel() ?? UE.NewArray(UE.Actor), (e = this.GetPortalEffectActor())?.IsValid() && (e = e.EffectComponent, (e = EffectSystem_1.EffectSystem.GetSureEffectActor(e))?.IsValid()) && t.Add(e), t
     }
     GetPairCaptureForceShowActors()
     {
-
         if (this.IsPortalPrepared)
         {
-
             var t = UE.NewArray(UE.Actor);
             e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld())?.GetKuroGlobalGIActor();
             if (e && (t.Add(e), e.DynamicCloudsActor) && t.Add(e.DynamicCloudsActor); this.Lel.size)
             {
-
                 var i = this.GetKuroActorSubsystem();
                 for (const a of this.Lel)
                 {
-
                     var r = i?.GetActor(FNameUtil_1.FNameUtil.GetDynamicFName(a));
                     r?.IsValid() && t.Add(r)
                 }
@@ -478,15 +419,12 @@ this.wDe]) : this.Lel.add(e[1] + "." + e[2]))
     }
     GetPairCaptureMaxViewDistance()
     {
-
         return this.Ihh
     }
     GetPairCaptureShowFlags()
     {
-
         if (this.IsPortalPrepared)
         {
-
             var t, e;
             i = UE.NewMap(UE.BuiltinString, UE.BuiltinBool);
             for ([t, e] of this.jul) i.Add(t, e);
@@ -495,15 +433,12 @@ this.wDe]) : this.Lel.add(e[1] + "." + e[2]))
     }
     xel()
     {
-
         var t = this.GetPortalEffectActor();
         if (t && this.Uel === ResourceSystem_1.ResourceSystem.InvalidId)
         {
-
             let i = !1;
             t = ResourceSystem_1.ResourceSystem.LoadAsync(t.EffectData.AssetPathName.toString(), UE.EffectModelBase, (t, e) =>
             {
-
                 i = !0;
                 this.Uel !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Uel);
                 this.Uel = ResourceSystem_1.ResourceSystem.InvalidId, t?.IsValid() && (t instanceof EffectModelGroup_1.default || t instanceof EffectModelNiagara_1.default) && (this.Iel = t; this.xka(); this.I6a())
@@ -513,35 +448,28 @@ this.wDe]) : this.Lel.add(e[1] + "." + e[2]))
     }
     GetPortalEffectActor()
     {
-
         if (this.yel) return this.yel;
         var t = this.ActorComp?.GetInteractionMainActor();
         if (t)
         {
-
             t = t.GetActorByKey(PORTAL_EFFECT_REF);
             if (t?.RootComponent && t.IsA(UE.BP_EffectActor_C.StaticClass())) return this.yel = t
         }
     }
     Pel()
     {
-
         if (this.Iel?.IsValid()) return this.Iel
     }
     wel(e, i)
     {
-
         if (e instanceof EffectModelGroup_1.default)
         {
-
             var r = e.EffectData ? e.EffectData.Num() : 0;
             for (let t = 0; t < r; t++)
             {
-
                 var a = e.EffectData?.GetKey(t);
                 if (a?.IsValid() && a instanceof EffectModelNiagara_1.default)
                 {
-
                     a = a.FloatParameters.Get(FNameUtil_1.FNameUtil.GetDynamicFName(i));
                     if (!a?.bUseCurve) return a?.Constant
                 }
@@ -549,60 +477,51 @@ this.wDe]) : this.Lel.add(e[1] + "." + e[2]))
         }
         else if (e instanceof EffectModelNiagara_1.default)
         {
-
             var t = e.FloatParameters.Get(FNameUtil_1.FNameUtil.GetDynamicFName(i));
             if (!t?.bUseCurve) return t?.Constant
         }
     }
     x6a()
     {
-
         var t = this.GetPortalEffectActor();
         t && !t.EffectComponent && t.Play("SceneItemPortalComponent.PlayPortalEffect")
     }
     D6a(t = !1)
     {
-
         var e = this.GetPortalEffectActor();
         e && e.EffectComponent && e.Stop("SceneItemPortalComponent.StopPortalEffect", t)
     }
     EnablePortalRenderingTarget()
     {
-
         var t;
         e = this.GetPortalEffectActor();
         e?.IsValid() && (e = e.EffectComponent, (t = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], t.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName(PORTAL_EFFECT_RT_ENABLE_KEY), 1]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, t))
     }
     DisablePortalRenderingTarget()
     {
-
         var t;
         e = this.GetPortalEffectActor();
         e?.IsValid() && (e = e.EffectComponent, (t = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], t.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName(PORTAL_EFFECT_RT_ENABLE_KEY), 0]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, t))
     }
     EnablePortalRipple(t)
     {
-
         var e;
         i = this.GetPortalEffectActor();
         i?.IsValid() && (i = i.EffectComponent, (e = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], e.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName(PORTAL_EFFECT_RIPPLE_ENABLE_KEY), 1]); e.UserParameterColor = [], e.UserParameterColor.push([FNameUtil_1.FNameUtil.GetDynamicFName(PORTAL_EFFECT_RIPPLE_POS_KEY), new UE.LinearColor(t.X, t.Y, t.Z, 1)]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(i, e))
     }
     DisablePortalRipple()
     {
-
         var t;
         e = this.GetPortalEffectActor();
         e?.IsValid() && (e = e.EffectComponent, (t = new EffectParameterNiagara_1.EffectParameterNiagara).UserParameterFloat = [], t.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName(PORTAL_EFFECT_RIPPLE_ENABLE_KEY), 0]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, t))
     }
     GetKuroActorSubsystem()
     {
-
         return this.Tel?.IsValid() || (this.Tel = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()));
         this.Tel
     }
     nQs()
     {
-
         var t, e, i;
         this.rQs && ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && (this.oQs?.IsValid() || (t = this.ActorComp.ActorLocation; i = this.ActorComp.ActorRotation, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "传送门: CreateStreamingSource", ["CreatureDataId";
 this.Wpo], ["PbDataId";
@@ -610,20 +529,16 @@ this.wDe], ["Location", t], ["Rotation", i]), (e = new UE.TransformDouble).SetLo
     }
     yEr()
     {
-
         this.oQs?.IsValid() && ActorSystem_1.ActorSystem.Put("SceneItemPortalComponent.DestroyStreamingSource"; this.oQs);
         this.oQs = void 0
     }
     yrl()
     {
-
         if (this.rQs && ModelManager_1.ModelManager.GameModeModel.UseWorldPartition && this.oQs?.IsValid())
         {
-
             const e = this.oQs.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass());
             if (e?.IsStreamingSourceEnabled() && !this.vrl?.Valid())
             {
-
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 39, "传送门: 等待独立流送源Streaming", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]);
@@ -631,7 +546,6 @@ this.wDe]);
                 const i = this.Erl(t);
                 this.vrl = TimerSystem_1.TimerSystem.Forever(t =>
                 {
-
                     e.IsStreamingCompletedForLayers2(i, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 39, "传送门: 独立流送源Streaming完成", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]); this.Srl(); this.xka(); this.I6a())
@@ -641,21 +555,17 @@ this.wDe]); this.Srl(); this.xka(); this.I6a())
     }
     Srl()
     {
-
         this.vrl?.Valid() && TimerSystem_1.TimerSystem.Remove(this.vrl);
         this.vrl = void 0
     }
     Erl(t)
     {
-
         var e = UE.NewArray(UE.BuiltinName);
         let i = ModelManager_1.ModelManager.WorldModel.CurEnvironmentInfo.DataLayerType;
         if (ModelManager_1.ModelManager.WorldModel.IsEnableEnvironmentDetecting)
         {
-
             switch (VoxelUtils_1.VoxelUtils.GetVoxelInfo(GlobalData_1.GlobalData.World, t).EnvType)
             {
-
                 case 0:
                 case 2:
                     i = "DataLayerRuntime_EncloseSpace";
@@ -674,7 +584,6 @@ this.wDe], ["CurrentDataLayerType", ModelManager_1.ModelManager.WorldModel.CurEn
         if (FNameUtil_1.FNameUtil.IsEmpty(t))
             for (const a of WorldDefine_1.dataLayerRuntimeHLOD)
             {
-
                 var r = FNameUtil_1.FNameUtil.GetDynamicFName(a);
                 r && e.Add(r)
             }
@@ -683,49 +592,41 @@ this.wDe], ["CurrentDataLayerType", ModelManager_1.ModelManager.WorldModel.CurEn
     }
     Mrl()
     {
-
         var t, e;
         return !this.rQs || !ModelManager_1.ModelManager.GameModeModel.UseWorldPartition || !!this.oQs?.IsValid() && (t = this.oQs.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass()); e = this.oQs.D_K2_GetActorLocation(); e = this.Erl(e), t.IsStreamingCompletedForLayers2(e, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0))
     }
     GetTriggerActor()
     {
-
         if (this.Eel) return this.Eel;
         var t = this.ActorComp?.GetInteractionMainActor();
         if (t)
         {
-
             t = t.GetActorByKey(TELEPORT_TRIGGER_REF);
             if (t) return this.Eel = t
         }
     }
     GetTriggerComp()
     {
-
         var t = this.GetTriggerActor();
         if (t) return t.GetComponentByClass(UE.ShapeComponent.StaticClass())
     }
     Nla()
     {
-
         var t = this.GetTriggerActor();
         e = this.GetTriggerComp();
         t && e && (e.SetUseCCD(!0), t.OnActorBeginOverlap.Add((t, e) =>
         {
-
             this.Fla(e)
         }))
     }
     tTa()
     {
-
         var t = this.GetTriggerActor();
         e = this.GetTriggerComp();
         t?.OnActorBeginOverlap.Clear(), e?.SetUseCCD(!1)
     }
     Fla(t)
     {
-
         var e = Global_1.Global.BaseCharacter;
         if (e && (t === e || t instanceof UE.BP_BaseItem_C))
             if (SceneItemPortalComponent_1.P6a.has(t)) Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: actor正在传送中，不允许重复触发", ["CreatureDataId";
@@ -733,22 +634,18 @@ this.Wpo], ["PbDataId";
 this.wDe]);
             else
             {
-
-                var i = e.CharacterActorComponent?.Entity.GetComponent(72);
+                var i = e.CharacterActorComponent?.Entity.GetComponent(73);
                 if (!i?.GetHoldingEntity() || t !== i?.GetHoldingActor())
                 {
-
                     var i = ActorUtils_1.ActorUtils.GetEntityByActor(t);
                     r = i?.Entity?.GetComponent(1);
                     r = (r?.ResetAllCachedTime(), r ? this.Ull(r) : this.dIa(t));
                     if (r)
                         if (this.Dll(t; t === e))
                         {
-
                             if (i?.Valid)
                             {
-
-                                r = i.Entity.GetComponent(169);
+                                r = i.Entity.GetComponent(171);
                                 if (r && r.CurrentState instanceof SceneItemManipulableCastProjectileState_1.SceneItemManipulatableCastProjectileState) return
                             }
                             t !== this.ActorComp?.Owner && this.g4a(t; t === e)
@@ -756,7 +653,7 @@ this.wDe]);
                     else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: 无法安全通过传送门，忽略", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]);
-                    else(r = i?.Entity?.GetComponent(169)) && r.CurrentState instanceof SceneItemManipulableCastState_1.SceneItemManipulableCastState && (e = r.CurrentState).HasHitCallback() && e.CallHitCallback(t; this.ActorComp?.Owner), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: 不是从正面进入传送门，忽略", ["CreatureDataId";
+                    else(r = i?.Entity?.GetComponent(171)) && r.CurrentState instanceof SceneItemManipulableCastState_1.SceneItemManipulableCastState && (e = r.CurrentState).HasHitCallback() && e.CallHitCallback(t; this.ActorComp?.Owner), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: 不是从正面进入传送门，忽略", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe])
                 }
@@ -764,28 +661,24 @@ this.wDe])
     }
     g4a(i, r)
     {
-
         if (!SceneItemPortalComponent_1.P6a.has(i))
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: BeforeTeleport", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["ActorPos", Vector_1.Vector.Create(i?.D_GetTransform().GetLocation())], ["ActorRot", Rotator_1.Rotator.Create(i?.D_GetTransform().Rotator())]);
-            var a = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.qSa)?.Entity)?.GetComponent(231);
+            var a = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.qSa)?.Entity)?.GetComponent(233);
             s = a?.PortalCapture;
             o = "A" === this.s1n;
             _ = o ? this.GetCreatureDataId() : this.GetPairCreatureDataId();
             n = ModelManager_1.ModelManager.PortalModel?.GetPortal(_);
             if (s && n)
             {
-
                 const c = new PortalTeleportParam(i, r, this, a);
                 s = i.D_GetTransform();
                 a = i.D_GetTransform();
                 let t = Vector_1.Vector.ZeroVector;
                 if (r)
                 {
-
                     var h = i.GetComponentByClass(UE.CharacterMovementComponent.StaticClass());
                     if (!h) return;
                     t = h.Velocity
@@ -794,26 +687,23 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(i?.D_GetTransform().GetLocation()
                 h = t.ToOrientationRotator();
                 if (h.Roll = a.Rotator().Roll; a.SetRotation(h.Quaternion()); c.BeforeTeleportVelocityTransform = a, r)
                 {
-
                     h = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
                     if (h?.Valid)
                     {
-
                         this.EnablePortalRipple(s.GetLocation()), SceneItemPortalComponent_1.P6a.add(i);
-                        a = h.Entity?.GetComponent(74);
+                        a = h.Entity?.GetComponent(75);
                         r = (a && (r = a.GetEnableMovementSync(); c.OriginEnableMovementSync = r) && a.SetEnableMovementSync(!1, "传送门: 传送开始"), PortalUtils_1.PortalUtils.GetMappingOffsetTransformToOtherPortal(s, _, o; s.GetRotation().GetForwardVectorDouble(), PORTAL_TELEPORT_OFFSET));
-                        a = (c.AfterTeleportTransform = r, h.Entity.GetComponent(220));
+                        a = (c.AfterTeleportTransform = r, h.Entity.GetComponent(222));
                         if (a.HasTag(-1371021686))
                         {
-
-                            _ = h.Entity.GetComponent(109);
+                            _ = h.Entity.GetComponent(111);
                             if (a.HasTag(-1009010563) && !_?.GetIsInLastPathway()) return _?.OnRoleBeforeTeleportThroughPortal(), void this.p4a(c);
                             a.HasTag(400631093) || h.Entity.GetComponent(45).StopGroup1Skill("Portal Stop skill")
                         }
                         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRolePassPortalBeforeTeleport, h, c.InPortalComp, c.OutPortalComp);
                         var _ = h.Entity.GetComponent(3);
                         a = (_.InputDirectProxy.IsZero() ? c.AfterTeleportInputDirection = Vector_1.Vector.ZeroVectorProxy : (_.InputDirectProxy.ToOrientationQuat(MathUtils_1.MathUtils.CommonTempQuat); a = s.InverseTransformRotation(MathUtils_1.MathUtils.CommonTempQuat.ToUeQuat()); c.AfterTeleportInputDirection = Vector_1.Vector.Create(r.TransformRotation(a).GetForwardVector())), _.InputRotatorProxy.Quaternion(MathUtils_1.MathUtils.CommonTempQuat), s.InverseTransformRotation(MathUtils_1.MathUtils.CommonTempQuat.ToUeQuat()));
-                        _ = (c.AfterTeleportInputRotator = Rotator_1.Rotator.Create(r.TransformRotation(a).Rotator()), CameraController_1.CameraController.FightCamera?.LogicComponent);
+                        _ = (c.AfterTeleportInputRotator = Rotator_1.Rotator.Create(r.TransformRotation(a).Rotator()), CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent);
                         a = _?.CameraModifyController;
                         l = (_?.CameraConfigController)?.GetCameraConfigByTag(1827994262);
                         let t = !1;
@@ -825,9 +715,8 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(i?.D_GetTransform().GetLocation()
                         n = Vector_1.Vector.Create();
                         m = (MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(m.Rotator()), MathUtils_1.MathUtils.CommonTempRotator.Quaternion(MathUtils_1.MathUtils.CommonTempQuat).GetUpVector(n), Vector_1.Vector.Create());
                         o = (MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(o.Rotator()), MathUtils_1.MathUtils.CommonTempRotator.Quaternion(MathUtils_1.MathUtils.CommonTempQuat).GetUpVector(m), n.Equals(m));
-                        _ && a && (n = ModelManager_1.ModelManager.CameraModel.CameraTransform.GetRelativeTransform(s).op_Multiply(r), _.Tick(0); m = _.PlayerLocation; m = s.InverseTransformPosition(m.ToUeVector()); r = r.TransformPosition(m); m = Vector_1.Vector.Create(r); r = Vector_1.Vector.Create(n.GetLocation()); n = Vector_1.Vector.Create(), o && this.rWa(m, r, n) && !n.Equals(r) && (t = !0; o = Vector_1.Vector.Dist(m, n); c.BeforeTeleportCameraSettings = new UE.SCameraModifier_Settings; c.BeforeTeleportCameraSettings.Priority = E; c.BeforeTeleportCameraSettings.IsModifiedArmLength = !0; c.BeforeTeleportCameraSettings.ArmLength = o; c.BeforeTeleportCameraSettings.IsLockInput = !0, a.ApplyCameraModify(void 0, 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 0, 0, c.BeforeTeleportCameraSettings, void 0, l?.FadeInCurve, l?.FadeOutCurve, void 0, "", void 0), a.Update(0)), CameraUtility_1.CameraUtility.GetCameraCharacterRotation(MathUtils_1.MathUtils.CommonTempRotator); c.AfterTeleportCameraSettings = new UE.SCameraModifier_Settings, c.BeforeTeleportCameraSettings?.IsModifiedArmLength && (c.AfterTeleportCameraSettings.IsModifiedArmLength = !0; c.AfterTeleportCameraSettings.ArmLength = c.BeforeTeleportCameraSettings.ArmLength); c.AfterTeleportCameraSettings.Priority = E; c.AfterTeleportCameraSettings.IsModifiedArmRotation = !0; c.AfterTeleportCameraSettings.IsModifiedArmRotationPitch = !0; c.AfterTeleportCameraSettings.IsModifiedArmRotationYaw = !0; c.AfterTeleportCameraSettings.IsModifiedArmRotationRoll = !0; c.AfterTeleportCameraSettings.ArmRotation = new UE.Rotator(_.CameraRotation.Pitch - MathUtils_1.MathUtils.CommonTempRotator.Pitch, _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw, _.CameraRotation.Roll - MathUtils_1.MathUtils.CommonTempRotator.Roll); c.AfterTeleportCameraSettings.ResetFinalArmRotation = !0; c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificPitch = !0; c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificPitch = _.CameraRotation.Pitch; c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificYaw = !0; c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificYaw = _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw; c.AfterTeleportCameraSettings.IsLockInput = !0), SceneItemPortalComponent_1.sKa(Math.max(ROLE_TELEPORT_SCREEN_EFFECT_INTERVAL, e)), !t || e < TimerSystem_1.MIN_TIME ? this.p4a(c) : (h.Entity.GetComponent(192).SetTimeScale(1 / 0, 0, void 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 12), TimerSystem_1.TimerSystem.Delay(() =>
+                        _ && a && (n = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform.GetRelativeTransform(s).op_Multiply(r), _.Tick(0); m = _.PlayerLocation; m = s.InverseTransformPosition(m.ToUeVector()); r = r.TransformPosition(m); m = Vector_1.Vector.Create(r); r = Vector_1.Vector.Create(n.GetLocation()); n = Vector_1.Vector.Create(), o && this.rWa(m, r, n) && !n.Equals(r) && (t = !0; o = Vector_1.Vector.Dist(m, n); c.BeforeTeleportCameraSettings = new UE.SCameraModifier_Settings; c.BeforeTeleportCameraSettings.Priority = E; c.BeforeTeleportCameraSettings.IsModifiedArmLength = !0; c.BeforeTeleportCameraSettings.ArmLength = o; c.BeforeTeleportCameraSettings.IsLockInput = !0, a.ApplyCameraModify(void 0, 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 0, 0, c.BeforeTeleportCameraSettings, void 0, l?.FadeInCurve, l?.FadeOutCurve, void 0, "", void 0), a.Update(0)), CameraUtility_1.CameraUtility.GetCameraCharacterRotation(MathUtils_1.MathUtils.CommonTempRotator); c.AfterTeleportCameraSettings = new UE.SCameraModifier_Settings, c.BeforeTeleportCameraSettings?.IsModifiedArmLength && (c.AfterTeleportCameraSettings.IsModifiedArmLength = !0; c.AfterTeleportCameraSettings.ArmLength = c.BeforeTeleportCameraSettings.ArmLength); c.AfterTeleportCameraSettings.Priority = E; c.AfterTeleportCameraSettings.IsModifiedArmRotation = !0; c.AfterTeleportCameraSettings.IsModifiedArmRotationPitch = !0; c.AfterTeleportCameraSettings.IsModifiedArmRotationYaw = !0; c.AfterTeleportCameraSettings.IsModifiedArmRotationRoll = !0; c.AfterTeleportCameraSettings.ArmRotation = new UE.Rotator(_.CameraRotation.Pitch - MathUtils_1.MathUtils.CommonTempRotator.Pitch, _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw, _.CameraRotation.Roll - MathUtils_1.MathUtils.CommonTempRotator.Roll); c.AfterTeleportCameraSettings.ResetFinalArmRotation = !0; c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificPitch = !0; c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificPitch = _.CameraRotation.Pitch; c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificYaw = !0; c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificYaw = _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw; c.AfterTeleportCameraSettings.IsLockInput = !0), SceneItemPortalComponent_1.sKa(Math.max(ROLE_TELEPORT_SCREEN_EFFECT_INTERVAL, e)), !t || e < TimerSystem_1.MIN_TIME ? this.p4a(c) : (h.Entity.GetComponent(194).SetTimeScale(1 / 0, 0, void 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 12), TimerSystem_1.TimerSystem.Delay(() =>
                         {
-
                             this.p4a(c)
                         }, e))
                     }
@@ -841,7 +730,6 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(i?.D_GetTransform().GetLocation()
     }
     p4a(t)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: ExecTeleport", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["ActorPos", Vector_1.Vector.Create(t.OtherActor?.D_GetTransform().GetLocation())], ["ActorRot", Rotator_1.Rotator.Create(t.OtherActor?.D_GetTransform().Rotator())]), t.IsRole && this.v4a(t);
@@ -850,25 +738,21 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(t.OtherActor?.D_GetTransform().Ge
     }
     f4a(t)
     {
-
         var e, i, r, a, s;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: AfterTeleport", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["ActorPos", Vector_1.Vector.Create(t.OtherActor?.D_GetTransform().GetLocation())], ["ActorRot", Rotator_1.Rotator.Create(t.OtherActor?.D_GetTransform().Rotator())]);
-        this.DisablePortalRipple(), t.IsRole && (UE.NiagaraFunctionLibrary.MarkNiagaraScalabilityNeedUpdate(GlobalData_1.GlobalData.World), (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid ? ((i = e.Entity.GetComponent(3)).ResetAllCachedTime(); r = e.Entity.GetComponent(220); a = e.Entity.GetComponent(69); s = (CameraController_1.CameraController.FightCamera?.LogicComponent)?.CameraModifyController, t.AfterTeleportCameraSettings && s?.ApplyCameraModify(void 0, .1, 0, 0, 0, t.AfterTeleportCameraSettings, void 0, void 0, void 0, void 0, "", void 0), t.AfterTeleportInputDirection && t.AfterTeleportInputRotator ? (i.SetInputDirect(t.AfterTeleportInputDirection); i.SetInputRotator(t.AfterTeleportInputRotator)) : i.ClearInput(), a.ClearMoveVectorCache(), r.HasTag(-1371021686) && r.HasTag(-1009010563) && e.Entity.GetComponent(109)?.OnRoleTeleportThroughPortal(), r.HasTag(1491611589) && e.Entity.GetComponent(72)?.OnRoleTeleport(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRolePassPortalAfterTeleport, e, t.InPortalComp, t.OutPortalComp), t.OriginEnableMovementSync && (e?.Entity?.GetComponent(74))?.SetEnableMovementSync(!0, "传送门: 传送完成")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 7, "传送门:失败,找不到当前玩家角色")), TimerSystem_1.TimerSystem.Next(() =>
+        this.DisablePortalRipple(), t.IsRole && (UE.NiagaraFunctionLibrary.MarkNiagaraScalabilityNeedUpdate(GlobalData_1.GlobalData.World), (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid ? ((i = e.Entity.GetComponent(3)).ResetAllCachedTime(); r = e.Entity.GetComponent(222); a = e.Entity.GetComponent(70); s = (CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent)?.CameraModifyController, t.AfterTeleportCameraSettings && s?.ApplyCameraModify(void 0, .1, 0, 0, 0, t.AfterTeleportCameraSettings, void 0, void 0, void 0, void 0, "", void 0), t.AfterTeleportInputDirection && t.AfterTeleportInputRotator ? (i.SetInputDirect(t.AfterTeleportInputDirection); i.SetInputRotator(t.AfterTeleportInputRotator)) : i.ClearInput(), a.ClearMoveVectorCache(), r.HasTag(-1371021686) && r.HasTag(-1009010563) && e.Entity.GetComponent(111)?.OnRoleTeleportThroughPortal(), r.HasTag(1491611589) && e.Entity.GetComponent(73)?.OnRoleTeleport(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRolePassPortalAfterTeleport, e, t.InPortalComp, t.OutPortalComp), t.OriginEnableMovementSync && (e?.Entity?.GetComponent(75))?.SetEnableMovementSync(!0, "传送门: 传送完成")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 7, "传送门:失败,找不到当前玩家角色")), TimerSystem_1.TimerSystem.Next(() =>
         {
-
             SceneItemPortalComponent_1.P6a.delete(t.OtherActor)
         })
     }
     v4a(t)
     {
-
         var e;
         t = t.AfterTeleportTransform?.GetLocation();
         t ? ((e = Protocol_1.Aki.Protocol.Km_.create()).F4n = this.Wpo; e.P5n = Vector_1.Vector.Create(t), Net_1.Net.Call(24908, e; t =>
         {
-
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "PassPortalRequest返回错误", ["PortalEntityId";
 this.Wpo])
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "PassPortalRequest获取新位置出错", ["PortalEntityId";
@@ -876,34 +760,31 @@ this.Wpo])
     }
     dIa(t)
     {
-
         var e = Vector_1.Vector.Create(this.ActorComp.ActorLocationProxy);
         t = Vector_1.Vector.Create(t.D_K2_GetActorLocation());
         i = Vector_1.Vector.Create(this.ActorComp.ActorForwardProxy);
         r = Vector_1.Vector.Create();
-        t = (t.Subtraction(e, r); r.Z = 0, r.Normalize(), i.DotProduct(r));
+        t = (t.Subtraction(e, r), r.Normalize(), i.DotProduct(r));
         return t > -MathUtils_1.MathUtils.SmallNumber
     }
     Ull(t)
     {
-
         var e = Vector_1.Vector.Create(this.ActorComp.ActorLocationProxy);
         i = Vector_1.Vector.Create(t.ActorLocationProxy);
         t = Vector_1.Vector.Create(t.LastActorLocation);
         r = Vector_1.Vector.Create(this.ActorComp.ActorForwardProxy);
         a = Vector_1.Vector.Create();
-        e = (t.Subtraction(e, a); a.Z = 0, a.Normalize(), r.DotProduct(a) > -MathUtils_1.MathUtils.SmallNumber);
-        t = (t.Subtraction(i, a); a.Z = 0, a.Normalize(), r.DotProduct(a) > -MathUtils_1.MathUtils.SmallNumber);
+        e = (t.Subtraction(e, a), a.Normalize(), r.DotProduct(a) > -MathUtils_1.MathUtils.SmallNumber);
+        t = (t.Subtraction(i, a), a.Normalize(), r.DotProduct(a) > -MathUtils_1.MathUtils.SmallNumber);
         return e && t
     }
     Dll(t, e)
     {
-
         var i = "A" === this.s1n;
         r = i ? this.GetCreatureDataId() : this.GetPairCreatureDataId();
         a = ModelManager_1.ModelManager.PortalModel?.GetPortal(r);
         if (!a) return !1;
-        if (!ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.qSa)?.Entity?.GetComponent(231)) return !1;
+        if (!ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.qSa)?.Entity?.GetComponent(233)) return !1;
         a = i ? a.PortalWorldTransform1 : a.PortalWorldTransform2;
         a = t.D_GetTransform().GetRelativeTransform(a).GetLocation();
         if (Math.abs(a.Y) > Math.abs(this.PortalBounds.Y) || Math.abs(a.Z) > Math.abs(this.PortalBounds.Z)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "传送门: 检查到进门时中心不在门框范围内", ["CreatureDataId";
@@ -911,7 +792,6 @@ this.Wpo], ["PbDataId";
 this.wDe]), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(PORTAL_DEBUG_KEY) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText("传送门: 检查到进门时中心不在门框范围内"), !1;
         if (e)
         {
-
             if (!(t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent)) return !1;
             a = PortalUtils_1.PortalUtils.GetMappingOffsetTransformToOtherPortal(t.D_GetTransform(), r, i, t.D_GetActorForwardVector(), PORTAL_TELEPORT_OFFSET);
             if (!a) return !1;
@@ -923,20 +803,17 @@ this.wDe]), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(PORTAL_
     }
     static sKa(t = ROLE_TELEPORT_SCREEN_EFFECT_INTERVAL)
     {
-
         this.nKa();
         this.aKa = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(ROLE_TELEPORT_SCREEN_EFFECT_PATH);
         this.hKa = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Global_1.Global.BaseCharacter?.D_GetTransform(), ROLE_TELEPORT_SCREEN_POST_PROCESS_EFFECT_PATH, "[SceneItemPortalComponent.PlayPortalScreenEffect]", new EffectContext_1.EffectContext(Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint())), EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(this.hKa, !0);
         this.lKa?.Valid() && TimerSystem_1.TimerSystem.Remove(this.lKa);
         this.lKa = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.nKa()
         }, t)
     }
     static nKa()
     {
-
         this.aKa && ModelManager_1.ModelManager.ScreenEffectModel?.EndScreenEffect(this.aKa);
         this.aKa = void 0;
         this.hKa && EffectSystem_1.EffectSystem.IsValid(this.hKa) && EffectSystem_1.EffectSystem.StopEffectById(this.hKa, "[SceneItemPortalComponent.EndPortalScreenEffects]", !1);
@@ -946,13 +823,11 @@ this.wDe]), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(PORTAL_
     }
     rWa(t, e, i)
     {
-
         var r;
-        return !!CameraController_1.CameraController.FightCamera?.LogicComponent && !(!(r = CameraController_1.CameraController.FightCamera.LogicComponent.Character) || (this.iWa || (this.iWa = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.iWa.bIsSingle = !0; this.iWa.bIgnoreSelf = !0; this.iWa.bTraceComplex = !1; this.iWa.WorldContextObject = GlobalData_1.GlobalData.World; this.iWa.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Camera)); this.iWa.Radius = CameraController_1.CameraController.FightCamera.LogicComponent.CollisionProbeSize; this.iWa.ActorsToIgnore.Empty(); this.iWa.ActorsToIgnore.Add(r), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.iWa, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.iWa, e), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(PORTAL_DEBUG_KEY) ? (UE.KismetSystemLibrary.DrawDebugLine(GlobalData_1.GlobalData.World, new UE.Vector(t.X, t.Y, t.Z), new UE.Vector(e.X, e.Y, e.Z), new UE.LinearColor(0, 0, 1, 1), 5, 5); this.iWa.SetDrawDebugTrace(2); this.iWa.DrawTime = 5; this.iWa.SetTraceColor(0, 1, 0, 1); this.iWa.SetTraceHitColor(1, 0, 0, 1)) : this.iWa.SetDrawDebugTrace(0), !TraceElementCommon_1.TraceElementCommon.SphereTrace(this.iWa, "SceneItemPortalComponent.CameraTraceBlock")) || !this.iWa.HitResult?.bBlockingHit || (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.iWa.HitResult, 0, i), 0))
+        return !!CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent && !(!(r = CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.Character) || (this.iWa || (this.iWa = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.iWa.bIsSingle = !0; this.iWa.bIgnoreSelf = !0; this.iWa.bTraceComplex = !1; this.iWa.WorldContextObject = GlobalData_1.GlobalData.World; this.iWa.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Camera)); this.iWa.Radius = CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.CollisionProbeSize; this.iWa.ActorsToIgnore.Empty(); this.iWa.ActorsToIgnore.Add(r), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.iWa, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.iWa, e), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(PORTAL_DEBUG_KEY) ? (UE.KismetSystemLibrary.DrawDebugLine(GlobalData_1.GlobalData.World, new UE.Vector(t.X, t.Y, t.Z), new UE.Vector(e.X, e.Y, e.Z), new UE.LinearColor(0, 0, 1, 1), 5, 5); this.iWa.SetDrawDebugTrace(2); this.iWa.DrawTime = 5; this.iWa.SetTraceColor(0, 1, 0, 1); this.iWa.SetTraceHitColor(1, 0, 0, 1)) : this.iWa.SetDrawDebugTrace(0), !TraceElementCommon_1.TraceElementCommon.SphereTrace(this.iWa, "SceneItemPortalComponent.CameraTraceBlock")) || !this.iWa.HitResult?.bBlockingHit || (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.iWa.HitResult, 0, i), 0))
     }
     Rll(t, e, i, r)
     {
-
         return this.Lll || (this.Lll = UE.NewObject(UE.TraceCapsuleElement.StaticClass()); this.Lll.bIsSingle = !0; this.Lll.bIgnoreSelf = !0; this.Lll.bTraceComplex = !1; this.Lll.WorldContextObject = GlobalData_1.GlobalData.World; this.Lll.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround));
         this.Lll.Radius = r.ScaledRadius;
         this.Lll.HalfHeight = r.ScaledHalfHeight;
@@ -964,6 +839,6 @@ SceneItemPortalComponent.aKa = void 0;
 SceneItemPortalComponent.hKa = void 0;
 SceneItemPortalComponent.lKa = void 0;
 SceneItemPortalComponent.P6a = new Set;
-SceneItemPortalComponent = SceneItemPortalComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(231)], SceneItemPortalComponent);
+SceneItemPortalComponent = SceneItemPortalComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(233)], SceneItemPortalComponent);
 exports.SceneItemPortalComponent = SceneItemPortalComponent;
 //# sourceMappingURL=SceneItemPortalComponent.js.map

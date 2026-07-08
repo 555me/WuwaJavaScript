@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionCondition2Helper = void 0;
@@ -89,13 +88,10 @@ FbQuestStateEqualCondition_1 = require("./FbQuestStateEqualCondition");
 FbRangeSphere_1 = require("./FbRangeSphere");
 class UnionCondition2Helper
 {
-
     static GetUnionCondition2Object(e)
     {
-
         switch (e)
         {
-
             case fb_condition_1.UnionCondition2.CompareVarCondition:
                 return new fb_condition_1.CompareVarCondition;
             case fb_condition_1.UnionCondition2.QuestStateEqualCondition:
@@ -264,10 +260,8 @@ class UnionCondition2Helper
     }
     static ReadUnionCondition2(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_condition_1.UnionCondition2.CompareVarCondition:
                 return FbCompareVarCondition_1.FbCompareVarCondition.Create(n);
             case fb_condition_1.UnionCondition2.QuestStateEqualCondition:

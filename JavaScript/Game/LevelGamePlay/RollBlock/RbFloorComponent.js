@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, o, t, n)
 {
-
     var r;
     s = arguments.length;
     i = s < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, o, t, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RbFloorComponent = void 0;
@@ -22,16 +20,13 @@ SceneItemJigsawBaseComponent_1 = require("../../NewWorld/SceneItem/Jigsaw/SceneI
 RbBaseComponent_1 = require("./RbBaseComponent");
 let RbFloorComponent = class RbFloorComponent extends RbBaseComponent_1.RbBaseComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EIe = void 0
     }
     OnStart()
     {
-
         if (this.EIe = this.Entity.GetComponent(0), !this.EIe) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] CreatureDataComp is null"), !1;
         var e = this.EIe?.RbFloorInfo?.gff;
         if (e)
@@ -39,6 +34,6 @@ let RbFloorComponent = class RbFloorComponent extends RbBaseComponent_1.RbBaseCo
         return !0
     }
 };
-RbFloorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], RbFloorComponent);
+RbFloorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], RbFloorComponent);
 exports.RbFloorComponent = RbFloorComponent;
 //# sourceMappingURL=RbFloorComponent.js.map

@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PayShopRecommendData = void 0;
 class PayShopRecommendData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.RecommendType = 0;
         this.RecommendId = 0;
@@ -22,7 +19,6 @@ class PayShopRecommendData
     }
     Phrase(s)
     {
-
         this.Id = s.s5n;
         this.RecommendType = s.Fkd;
         this.RecommendId = s.Nkd;

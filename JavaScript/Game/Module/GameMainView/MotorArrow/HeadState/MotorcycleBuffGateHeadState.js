@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleBuffGateHeadState = void 0;
@@ -13,22 +12,18 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.t5g = void 0;
         this.UAe = void 0
     }
     GetResourceId()
     {
-
         return "UiItem_WorldPosBuff2"
     }
     CreateHeadStateView(e, t)
     {
-
         var a = this.GetResourceId();
         a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a);
         this.CreateThenShowByPathAsync(a, e, !0);
@@ -36,12 +31,10 @@ class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         var e;
         await super.OnBeforeStartAsync();
         this.RefreshHeadStateRotation();
@@ -49,19 +42,16 @@ class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase
     }
     UpdateByHeadInfo(e)
     {
-
         this.LCg(e.Location)
     }
     LCg(e)
     {
-
         var t;
         this.RootItem ? ((t = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(e); this.RootItem?.SetUIRelativeLocation(t.ToUeVectorOld())) : this.UAe = e
     }
     RefreshHeadStateRotation()
     {
-
-        var e = CameraController_1.CameraController.CameraRotator;
+        var e = CameraController_1.CameraController.MainModel.CameraRotator;
         t = MathUtils_1.MathUtils.CommonTempRotator;
         t.Yaw = e.Yaw + 90;
         t.Roll = e.Pitch - 90;

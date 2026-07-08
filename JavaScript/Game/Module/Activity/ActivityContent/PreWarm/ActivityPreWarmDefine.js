@@ -1,13 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SKIPTIMESPEED = exports.rightCollectItems = exports.leftCollectItems = exports.PREWARMTASKNUM = exports.titleNumIcons = void 0;
 exports.titleNumIcons = {
-
-[1]: "SP_TitleNum01",
+    [1]: "SP_TitleNum01",
     2: "SP_TitleNum02",
     3: "SP_TitleNum03",
     4: "SP_TitleNum04",

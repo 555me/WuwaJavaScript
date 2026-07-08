@@ -113,6 +113,11 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId;
         e && (e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetInstanceDungeonEntranceFlow(e)) && e.RevertStep()
     }
+    static RestartEntranceFlow()
+    {
+        var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId;
+        e && (e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetInstanceDungeonEntranceFlow(e)) && e.Start()
+    }
     static OnEditBattleViewClose()
     {
         ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.OnEditBattleViewClose()
@@ -210,19 +215,19 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
     static RestoreDungeonEntranceEntity()
     {
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceEntityId;
-        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))?.IsInit && e.Entity.GetComponent(91)?.Restore()
+        e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))?.IsInit && e.Entity.GetComponent(92)?.Restore()
     }
     static RegisterDungeonEntranceRestoreCb(e)
     {
         var n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceEntityId;
-        n && (n = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n))?.IsInit && (n = n.Entity.GetComponent(91)) ? n.RegisterRestoreCb(e) : e()
+        n && (n = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n))?.IsInit && (n = n.Entity.GetComponent(92)) ? n.RegisterRestoreCb(e) : e()
     }
     static async oYa(e; n = !1; o = !0)
     {
-        return 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")); this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限"), !1) : ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController_1.OnlineController.CheckPlatformCanopen() ? o && !ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "StartMatchRequest资源未下载"), !1) : ((o = new Protocol_1.Aki.Protocol.Eas).r6n = e; o.A9n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId; o.U9n = n, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(e), Net_1.Net.Call(15267, o; e =>
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(3) ? 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")); this.O3a(2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限"), !1) : ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController_1.OnlineController.CheckPlatformCanopen() ? o && !ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "StartMatchRequest资源未下载"), !1) : ((o = new Protocol_1.Aki.Protocol.Eas).r6n = e; o.A9n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId; o.U9n = n, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(e), Net_1.Net.Call(15267, o; e =>
         {
             e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10051" + Protocol_1.Aki.Protocol.yas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15970) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingBegin)))
-        }), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "AgreeJoinResultRequest未通过PS5平台会员检测"), !1)
+        }), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "AgreeJoinResultRequest未通过PS5平台会员检测"), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(3), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "多人在线权限不足，拒绝申请"); this.O3a(1), !1)
     }
     static StartMatchRequest(e; n = !1; o = !0)
     {
@@ -411,9 +416,9 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
             n.OnStopTimer ? n.OnStopTimer() ? (void 0 !== n.MatchingTimer && TimerSystem_1.GameplayTimerSystem.Remove(n.MatchingTimer); n.MatchingTimer = void 0, n.OnStopHandle && n.OnStopHandle()) : (n.MatchingTimeIncrease(), e && e()) : (void 0 !== n.MatchingTimer && TimerSystem_1.GameplayTimerSystem.Remove(n.MatchingTimer); n.OnStopTimer = void 0; n.OnStopHandle = void 0; n.MatchingTimer = void 0)
         }, ONE_SECONDS)
     }
-    static async O3a()
+    static async O3a(e)
     {
-        await ControllerHolder_1.ControllerHolder.KuroSdkController.OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 6, 2)
+        await ControllerHolder_1.ControllerHolder.KuroSdkController.OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 6, e)
     }
     static CreateInstanceSubViewByType(e)
     {
@@ -630,7 +635,7 @@ InstanceDungeonEntranceController.yhi = n =>
             default:
                 e = -421801185
         }
-        n = o.Entity.GetComponent(116);
+        n = o.Entity.GetComponent(118);
         n && n.ChangeLockTag(e)
     }
 };
@@ -676,7 +681,7 @@ InstanceDungeonEntranceController.OpenEditBattleView = () =>
 {
     const e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId();
     var n, o, t;
-    ModelManager_1.ModelManager.LoadingModel.IsLoading ? _a.HandleExitMatch = !0 : (n = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.P5n; o = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.g8n, n && o ? (n = Vector_1.Vector.Create(n); o = Rotator_1.Rotator.Create(o), (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(245)) && t.VehicleEntity?.Valid && t.VehicleEntity.GetComponent(249)?.TryLeaveAtOnce(t.Entity, 1, "InstanceDungeonEntranceController.OpenEditBattleView"), ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
+    ModelManager_1.ModelManager.LoadingModel.IsLoading ? _a.HandleExitMatch = !0 : (n = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.P5n; o = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.g8n, n && o ? (n = Vector_1.Vector.Create(n); o = Rotator_1.Rotator.Create(o), (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(247)) && t.VehicleEntity?.Valid && t.VehicleEntity.GetComponent(251)?.TryLeaveAtOnce(t.Entity, 1, "InstanceDungeonEntranceController.OpenEditBattleView"), ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer(
     {
         ClientReason: "InstanceDungeonEntranceController.OpenEditBattleView",
         TargetPosition: n.ToUeVector(),

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DurabilityDamageHeadState = void 0;
@@ -10,39 +9,32 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 HeadStateViewBase_1 = require("./HeadStateViewBase");
 class DurabilityDamageHeadState extends HeadStateViewBase_1.HeadStateViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Wlt = -0;
         this.Klt = !1;
         this.SPe = void 0;
         this.Qlt = t =>
         {
-
             this.Xlt(this.$lt(), !0)
         };
         this.Ylt = () =>
         {
-
             var t = this.GetUiNiagara(5);
             this.Klt && t && !t.NiagaraComponent?.IsActive() && (t.SetNiagaraUIActive(!0, !0), t.ActivateSystem(!0))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UINiagara], [6, UE.UINiagara]]
     }
     GetResourceId()
     {
-
         return "UiItem_BarSandBag"
     }
     ActiveBattleHeadState(t)
     {
-
         super.ActiveBattleHeadState(t);
         this.GetSprite(0).SetUIActive(!0);
         this.GetSprite(1).SetUIActive(!1);
@@ -56,45 +48,38 @@ class DurabilityDamageHeadState extends HeadStateViewBase_1.HeadStateViewBase
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     BindCallback()
     {
-
         super.BindCallback();
         this.HeadStateData.BindOnSceneItemDurabilityChange(this.Qlt);
         this.HeadStateData.BindOnSceneItemEntityHit(this.Ylt)
     }
     Xlt(t; e = !1)
     {
-
         var i;
         t <= 0 ? (i = 0 < this.CurrentBarPercent; this.Jlt(t); this.zlt(i)) : e ? (this.Zlt(t); this.PlayBarAnimation(t); this.SPe?.StopCurrentSequence(!0, !0); this.SPe?.PlayLevelSequenceByName("Increase")) : this.Jlt(t);
         this.HeadStateData?.SetOriginalHp(this.GetHp())
     }
     StopBarLerpAnimation()
     {
-
         super.StopBarLerpAnimation();
         this.GetSprite(1).SetUIActive(!1);
         this.SPe?.StopSequenceByKey("Increase", !0, !0)
     }
     OnLerpBarBufferPercent(t)
     {
-
         this.e1t(t)
     }
     Jlt(t)
     {
-
         this.Zlt(t);
         this.e1t(t);
         this.StopBarLerpAnimation()
     }
     Zlt(t)
     {
-
         var e = 1 - t;
         i = this.GetSprite(1);
         s = this.GetSprite(2);
@@ -103,7 +88,6 @@ class DurabilityDamageHeadState extends HeadStateViewBase_1.HeadStateViewBase
     }
     e1t(t)
     {
-
         var t = 1 - t;
         e = this.GetSprite(1);
         i = this.GetSprite(2);
@@ -113,22 +97,18 @@ class DurabilityDamageHeadState extends HeadStateViewBase_1.HeadStateViewBase
     }
     zlt(t)
     {
-
         7 === this.HeadStateType ? (t && this.GetUiNiagara(6).SetNiagaraUIActive(!0, !0); this.GetSprite(0).SetUIActive(!1); this.GetSprite(3).SetUIActive(!1); this.GetSprite(1).SetUIActive(!1); this.GetSprite(4).SetUIActive(!1)) : 8 === this.HeadStateType && ((t = this.GetSprite(4)).IsUIActiveSelf() || t.SetUIActive(!0); this.Klt = !0)
     }
     $lt()
     {
-
         return this.GetHp() / this.GetMaxHp()
     }
     GetMaxHp()
     {
-
         return this.HeadStateData.GetMaxDurable()
     }
     GetHp()
     {
-
         return this.HeadStateData.GetDurable()
     }
 }

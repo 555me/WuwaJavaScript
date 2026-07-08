@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WorldEntityHelper = exports.USE_ENTITY_POOL = void 0;
@@ -12,6 +11,7 @@ MonsterBattleConfById_1 = require("../../../Core/Define/ConfigQuery/MonsterBattl
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 IComponent_1 = require("../../../UniverseEditor/Interface/IComponent");
 IEntity_1 = require("../../../UniverseEditor/Interface/IEntity");
+EntityCapabilityHostComponent_1 = require("../../Capability/EntityCapabilityHostComponent");
 Global_1 = require("../../Global");
 GlobalData_1 = require("../../GlobalData");
 ProjectorComponent_1 = require("../../LevelGamePlay/ProjectorPuzzle/ProjectorComponent");
@@ -27,6 +27,7 @@ BaseActorComponent_1 = require("../Common/Component/BaseActorComponent");
 BaseSplineMoveComponent_1 = require("../Common/Component/BaseSplineMoveComponent");
 BaseTagComponent_1 = require("../Common/Component/BaseTagComponent");
 BaseUnifiedStateComponent_1 = require("../Common/Component/BaseUnifiedStateComponent");
+CharacterEmotionBubbleComponent_1 = require("../Common/Component/CharacterEmotionBubbleComponent");
 ClientConditionListenerComponent_1 = require("../Common/Component/ClientConditionListenerComponent");
 CommonConnectComponent_1 = require("../Common/Component/CommonConnectComponent");
 CustomAudioControlComponent_1 = require("../Common/Component/CustomAudioControlComponent");
@@ -88,13 +89,14 @@ SmartObjectComponent_1 = require("../SceneItem/Common/Component/SmartObjectCompo
 TemplateEntitySpawnerComponent_1 = require("../SceneItem/Common/Component/TemplateEntitySpawnerComponent");
 WindDirectionalSourceComponent_1 = require("../SceneItem/Common/Component/WindDirectionalSourceComponent");
 DynamicPortalCreatorComponent_1 = require("../SceneItem/DynamicPortalCreatorComponent");
-GamePlayElevatorComponent_1 = require("../SceneItem/GamePlayElevatorComponent");
+GamePlayElevatorComponent_1 = require("../SceneItem/Elevator/GamePlayElevatorComponent");
 GamePlayHitGearComponent_1 = require("../SceneItem/GamePlayHitGearComponent");
 GamePlayTreasureBoxComponent_1 = require("../SceneItem/GamePlayTreasureBoxComponent");
 GamePlayWalkingPatternComponent_1 = require("../SceneItem/GamePlayWalkingPatternComponent");
 SceneItemJigsawBaseComponent_1 = require("../SceneItem/Jigsaw/SceneItemJigsawBaseComponent");
 SceneItemJigsawItemComponent_1 = require("../SceneItem/Jigsaw/SceneItemJigsawItemComponent");
 LevelSequenceFrameEventComponent_1 = require("../SceneItem/LevelSequenceFrameEventComponent");
+PathDrivenActorSpawnerComponent_1 = require("../SceneItem/PathDrivenActorSpawner/PathDrivenActorSpawnerComponent");
 SceneBulletComponent_1 = require("../SceneItem/SceneBulletComponent");
 SceneItemActorComponent_1 = require("../SceneItem/SceneItemActorComponent");
 SceneItemAdviceComponent_1 = require("../SceneItem/SceneItemAdviceComponent");
@@ -108,6 +110,8 @@ SceneItemCaptureComponent_1 = require("../SceneItem/SceneItemCaptureComponent");
 SceneItemChessmanComponent_1 = require("../SceneItem/SceneItemChessmanComponent");
 SceneItemConveyorBeltComponent_1 = require("../SceneItem/SceneItemConveyorBeltComponent");
 SceneItemDamageComponent_1 = require("../SceneItem/SceneItemDamageComponent");
+SceneItemDollGrabMachineComponent_1 = require("../SceneItem/SceneItemDollGrabMachineComponent");
+SceneItemDollGrabShowcaseComponent_1 = require("../SceneItem/SceneItemDollGrabShowcaseComponent");
 SceneItemDropItemComponent_1 = require("../SceneItem/SceneItemDropItemComponent");
 SceneItemEventListenerComponent_1 = require("../SceneItem/SceneItemEventListenerComponent");
 SceneItemExhibitComponent_1 = require("../SceneItem/SceneItemExhibitComponent");
@@ -129,6 +133,7 @@ SceneItemOutletComponent_1 = require("../SceneItem/SceneItemOutletComponent");
 SceneItemPickInteractComponent_1 = require("../SceneItem/SceneItemPickInteractComponent");
 SceneItemProceduralMaterialComponent_1 = require("../SceneItem/SceneItemProceduralMaterialComponent");
 SceneItemQuantumDoorComponent_1 = require("../SceneItem/SceneItemQuantumDoorComponent");
+SceneItemQuickHackComponent_1 = require("../SceneItem/SceneItemQuickHackComponent");
 SceneItemReboundComponent_1 = require("../SceneItem/SceneItemReboundComponent");
 SceneItemReferenceComponent_1 = require("../SceneItem/SceneItemReferenceComponent");
 SceneItemResetPositionComponent_1 = require("../SceneItem/SceneItemResetPositionComponent");
@@ -141,6 +146,7 @@ SceneItemTimeStopMachineComponent_1 = require("../SceneItem/SceneItemTimeStopMac
 SceneItemTrackGuideComponent_1 = require("../SceneItem/SceneItemTrackGuideComponent");
 SceneItemVehicleComponent_1 = require("../SceneItem/SceneItemVehicleComponent");
 SceneItemWindPipelineComponent_1 = require("../SceneItem/SceneItemWindPipelineComponent");
+DragActorPlayComponent_1 = require("../SceneItem/SplineConstrainedDrag/DragActorPlayComponent");
 UeSceneItemMoveTickManagerComponent_1 = require("../SceneItem/UeSceneItemMoveTickManagerComponent");
 SceneItemGenericOutletComponent_1 = require("../SceneItemGenericOutletComponent");
 MotorAnimationSyncComponent_1 = require("../Vehicle/Common/MotorAnimationSyncComponent");
@@ -153,6 +159,7 @@ VehicleAudioComponent_1 = require("../Vehicle/Common/VehicleAudioComponent");
 VehicleBuffComponent_1 = require("../Vehicle/Common/VehicleBuffComponent");
 VehicleCatapultComponent_1 = require("../Vehicle/Common/VehicleCatapultComponent");
 VehicleFrozenComponent_1 = require("../Vehicle/Common/VehicleFrozenComponent");
+VehicleGravityComponent_1 = require("../Vehicle/Common/VehicleGravityComponent");
 VehicleHitComponent_1 = require("../Vehicle/Common/VehicleHitComponent");
 VehicleInputComponent_1 = require("../Vehicle/Common/VehicleInputComponent");
 VehicleLockOnComponent_1 = require("../Vehicle/Common/VehicleLockOnComponent");
@@ -213,7 +220,10 @@ VisionBuffComponent_1 = require("./Common/Component/Abilities/VisionBuffComponen
 CharacterActionComponent_1 = require("./Common/Component/Action/CharacterActionComponent");
 CharacterSwingComponent_1 = require("./Common/Component/Action/CharacterSwingComponent");
 BaseCrowdAiComponent_1 = require("./Common/Component/BaseCrowdAiComponent");
+BaseGravityComponent_1 = require("./Common/Component/BaseGravityComponent");
+BaseGroupAiComponent_1 = require("./Common/Component/BaseGroupAiComponent");
 BaseMoveComponent_1 = require("./Common/Component/BaseMoveComponent");
+BaseSceneInteractComponent_1 = require("./Common/Component/BaseSceneInteractComponent");
 CharacterActorComponent_1 = require("./Common/Component/CharacterActorComponent");
 CharacterAiComponent_1 = require("./Common/Component/CharacterAiComponent");
 CharacterAnimationComponent_1 = require("./Common/Component/CharacterAnimationComponent");
@@ -266,6 +276,7 @@ CharacterWeaponComponent_1 = require("./Common/Component/CharacterWeaponComponen
 CreatureDataComponent_1 = require("./Common/Component/CreatureDataComponent");
 DangoPerformComponent_1 = require("./Common/Component/DangoPerformComponent");
 ActorDebugMovementComponent_1 = require("./Common/Component/Debug/ActorDebugMovementComponent");
+BaseExploreComponent_1 = require("./Common/Component/Explore/BaseExploreComponent");
 CharacterExploreComponent_1 = require("./Common/Component/Explore/CharacterExploreComponent");
 MotorcycleExploreComponent_1 = require("./Common/Component/Explore/MotorcycleExploreComponent");
 CharacterFlowComponent_1 = require("./Common/Component/Flow/CharacterFlowComponent");
@@ -284,14 +295,14 @@ NpcMoveComponent_1 = require("./Common/Component/NpcMoveComponent");
 PawnHeadInfoComponent_1 = require("./Common/Component/PawnHeadInfoComponent");
 RolePreloadComponent_1 = require("./Common/Component/RolePreloadComponent");
 ScanComponent_1 = require("./Common/Component/ScanComponent");
+BaseKuroFastCollisionComponent_1 = require("./Common/Component/Skill/BaseKuroFastCollisionComponent");
 BaseSkillCdComponent_1 = require("./Common/Component/Skill/BaseSkillCdComponent");
 BulletPatternComponent_1 = require("./Common/Component/Skill/BulletPatternComponent");
-RoleKuroFastCollisionComponent_1 = require("./Common/Component/Skill/RoleKuroFastCollisionComponent");
 CharacterSkillCdComponent_1 = require("./Common/Component/Skill/CharacterSkillCdComponent");
 CharacterSkillComponent_1 = require("./Common/Component/Skill/CharacterSkillComponent");
 CharacterSkillTriggerComponent_1 = require("./Common/Component/Skill/CharacterSkillTriggerComponent");
 CharacterSpecialSkillComponent_1 = require("./Common/Component/Skill/CharacterSpecialSkillComponent");
-BaseKuroFastCollisionComponent_1 = require("./Common/Component/Skill/BaseKuroFastCollisionComponent");
+RoleKuroFastCollisionComponent_1 = require("./Common/Component/Skill/RoleKuroFastCollisionComponent");
 VisionSkillComponent_1 = require("./Common/Component/Skill/VisionSkillComponent");
 CharacterVisionComponent_1 = require("./Common/Component/Vision/CharacterVisionComponent");
 CreateEntityData_1 = require("./CreateEntityData");
@@ -341,7 +352,6 @@ RoleTagComponent_1 = require("./Role/Component/RoleTagComponent");
 RoleTeamComponent_1 = require("./Role/Component/RoleTeamComponent");
 SimpleNpcActorComponent_1 = require("./SimpleNpc/Component/SimpleNpcActorComponent");
 SimpleNpcAnimationComponent_1 = require("./SimpleNpc/Component/SimpleNpcAnimationComponent");
-SceneItemQuickHackComponent_1 = require("../SceneItem/SceneItemQuickHackComponent");
 ROLE_PRIORITY = 7;
 GLOBAL_PRIORITY = 7;
 VISION_PRIORITY = 11;
@@ -352,10 +362,8 @@ OTHER_PRIORITY = 8;
 exports.USE_ENTITY_POOL = !0;
 class WorldEntityHelper
 {
-
     static Initialize()
     {
-
         return this.Nor();
         this.Oor();
         this.xIc();
@@ -365,7 +373,6 @@ class WorldEntityHelper
     }
     static Clear()
     {
-
         return this.ComponentPriority.clear();
         this.For.clear();
         this.DIc.clear();
@@ -373,20 +380,17 @@ class WorldEntityHelper
     }
     static CreateWorldEntity(e)
     {
-
         var n = e.EntityData;
         let o = -1n;
         t = void 0;
         switch (n.zHn)
         {
-
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                 if (e.Priority = MONSTER_PRIORITY; this.GetMonsterComponentRecord(e)) break;
                 return;
             case Protocol_1.Aki.Protocol.kks.Proto_Player:
                 if (e.Priority = ROLE_PRIORITY, e.ComponentDataMap.get("oI_")?.oI_?.fI_)
                 {
-
                     if (this.GetAutoRoleComponentRecord(e)) break;
                     return
                 }
@@ -410,7 +414,6 @@ class WorldEntityHelper
             case Protocol_1.Aki.Protocol.kks.Proto_Npc:
                 switch (e.Priority = NPC_PRIORITY, n.oys || 0)
                 {
-
                     case 1:
                         this.Hor && (t = ControllerHolder_1.ControllerHolder.CharacterController.SpawnEntity(this.Hor); o = this.Hor);
                         break;
@@ -430,7 +433,6 @@ class WorldEntityHelper
                 this.Kor(e);
                 else
                 {
-
                     if (!this.GetNpcComponentRecord(e)) return;
                     o = e.ComponentsKey
                 }
@@ -444,7 +446,6 @@ class WorldEntityHelper
         }
         if (o = e.ComponentsKey; t = t || ControllerHolder_1.ControllerHolder.CharacterController.SpawnEntity(o))
         {
-
             if (!ControllerHolder_1.ControllerHolder.CharacterController.Respawn(t, t.Entity, e.Priority, e)) return
         }
         else t = ControllerHolder_1.ControllerHolder.CharacterController.CreateEntity(o, e);
@@ -452,14 +453,11 @@ class WorldEntityHelper
     }
     static Destroy(e)
     {
-
         if (exports.USE_ENTITY_POOL)
         {
-
             var n = e.Entity.GetComponent(0);
             if (n.IsNpc()) switch (n.GetSubEntityType())
             {
-
                 case 1:
                     this.Hor = n.GetComponentKey();
                     break;
@@ -481,10 +479,10 @@ class WorldEntityHelper
     }
     static GetMonsterComponentRecord(e)
     {
-
         if (!e.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         if (!e.AddComponent(CharacterActorComponent_1.CharacterActorComponent)) return !1;
         if (!e.AddComponent(CharacterLogicStateSyncComponent_1.CharacterLogicStateSyncComponent)) return !1;
+        if (!e.AddComponent(CharacterEmotionBubbleComponent_1.CharacterEmotionBubbleComponent)) return !1;
         if (!e.AddComponent(CharacterBirthTagComponent_1.CharacterBirthTagComponent)) return !1;
         if (!e.AddComponent(CharacterStateMachineNewComponent_1.CharacterStateMachineNewComponent)) return !1;
         if (!e.AddComponent(PawnSensoryInfoComponent_1.PawnSensoryInfoComponent)) return !1;
@@ -495,7 +493,6 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent)) return !1;
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
-
             if (!e.AddComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent)) return !1;
             if (!e.AddComponent(CharacterStatisticsComponent_1.CharacterStatisticsComponent)) return !1;
             if (!e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1
@@ -512,6 +509,7 @@ class WorldEntityHelper
         if (!e.AddComponent(MonsterDebugComponent_1.MonsterDebugComponent)) return !1;
         if (!e.AddComponent(CharacterAnimationComponent_1.CharacterAnimationComponent)) return !1;
         if (!e.AddComponent(CharacterMoveComponent_1.CharacterMoveComponent)) return !1;
+        if (!e.AddComponent(BaseGravityComponent_1.BaseGravityComponent)) return !1;
         if (!e.AddComponent(CharacterSelfCenterComponent_1.CharacterSelfCenterComponent)) return !1;
         if (!e.AddComponent(CharacterMovementSyncComponent_1.CharacterMovementSyncComponent)) return !1;
         if (!e.AddComponent(CharacterAnimationSyncComponent_1.CharacterAnimationSyncComponent)) return !1;
@@ -524,6 +522,7 @@ class WorldEntityHelper
         if (!e.AddComponent(BulletPatternComponent_1.BulletPatternComponent)) return !1;
         if (!e.AddComponent(BaseKuroFastCollisionComponent_1.BaseKuroFastCollisionComponent)) return !1;
         if (!e.AddComponent(CharacterAiComponent_1.CharacterAiComponent)) return !1;
+        if (!e.AddComponent(BaseGroupAiComponent_1.BaseGroupAiComponent)) return !1;
         if (!e.AddComponent(CharacterFollowComponent_1.CharacterFollowComponent)) return !1;
         if (!e.AddComponent(CharacterHitComponent_1.CharacterHitComponent)) return !1;
         if (!e.AddComponent(CharacterTimeScaleComponent_1.CharacterTimeScaleComponent)) return !1;
@@ -536,7 +535,6 @@ class WorldEntityHelper
         if (!e.AddComponent(UeActorTickManageComponent_1.UeActorTickManageComponent)) return !1;
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
             e.SetParam(UeComponentTickManageComponent_1.UeComponentTickManageComponent, UE.TsCharacterDebugComponent_C.StaticClass())
         }
@@ -549,7 +547,6 @@ class WorldEntityHelper
         var n = CreateEntityData_1.CreateEntityData.GetAnimalComponentConfig(e);
         if (n)
         {
-
             if (!e.AddComponent(AnimalStateMachineComponent_1.AnimalStateMachineComponent)) return !1;
             if (!e.AddComponent(AnimalPerformComponent_1.AnimalPerformComponent)) return !1;
             e.SetParam(AnimalPerformComponent_1.AnimalPerformComponent, n)
@@ -557,7 +554,6 @@ class WorldEntityHelper
         if (!e.AddComponent(PawnInteractNewComponent_1.PawnInteractNewComponent)) return !1;
         if (!e.AddComponent(InteractionSpotComponent_1.InteractionSpotComponent)) return !1;
         do {
-
             if (ModelManager_1.ModelManager.GameModeModel.IsMulti) break;
             var o = CreateEntityData_1.CreateEntityData.GetMonsterComponent(e)?.FightConfigId;
             if (!o) break;
@@ -575,12 +571,18 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterAttachComponent_1.CharacterAttachComponent)) return !1;
         if (!e.AddComponent(CharacterMorphComponent_1.CharacterMorphComponent)) return !1;
         if (!e.AddComponent(CharacterHoldingHandsComponent_1.CharacterHoldingHandsComponent)) return !1;
-        if (!e.AddComponent(BaseCrowdAiComponent_1.BaseCrowdAiComponent)) return !1;
+        if (CreateEntityData_1.CreateEntityData.IsMonsterInAiGroup(e) && !e.AddComponent(BaseCrowdAiComponent_1.BaseCrowdAiComponent)) return !1;
+        if (CreateEntityData_1.CreateEntityData.IsMonsterSpecialInteract(e, "Hook"))
+        {
+            if (!e.AddComponent(BaseExploreComponent_1.BaseExploreComponent)) return !1;
+            if (!e.AddComponent(BaseSceneInteractComponent_1.BaseSceneInteractComponent)) return !1;
+            if (!e.AddComponent(CharacterKiteComponent_1.CharacterKiteComponent)) return !1
+        }
+        if (CreateEntityData_1.CreateEntityData.IsMonsterSpecialInteract(e, "WallRun") && !e.AddComponent(CharacterSplineClimbComponent_1.CharacterSplineClimbComponent)) return !1;
         if (!e.AddComponent(CharacterTrailEffectComponent_1.CharacterTrailEffectComponent)) return !1;
         if (!e.AddComponent(CharacterCombatMessageComponent_1.CharacterCombatMessageComponent)) return !1;
         if (4 === CreateEntityData_1.CreateEntityData.GetBaseInfo(e)?.Category.MonsterMatchType)
         {
-
             if (!e.AddComponent(CharacterGaitComponent_1.CharacterGaitComponent)) return !1;
             if (!e.AddComponent(SubMeshComponent_1.SubMeshComponent)) return !1
         }
@@ -588,7 +590,6 @@ class WorldEntityHelper
     }
     static GetRoleComponentRecord(e)
     {
-
         if (!e.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         if (!e.AddComponent(CharacterActorComponent_1.CharacterActorComponent)) return !1;
         if (!e.AddComponent(CharacterLogicStateSyncComponent_1.CharacterLogicStateSyncComponent)) return !1;
@@ -603,7 +604,6 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent)) return !1;
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
-
             if (!e.AddComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent)) return !1;
             if (!e.AddComponent(CharacterStatisticsComponent_1.CharacterStatisticsComponent)) return !1;
             if (!e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1
@@ -632,6 +632,7 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterAnimationComponent_1.CharacterAnimationComponent)) return !1;
         if (!e.AddComponent(RoleLinkedAnimInstComponent_1.RoleLinkedAnimInstComponent)) return !1;
         if (!e.AddComponent(CharacterMoveComponent_1.CharacterMoveComponent)) return !1;
+        if (!e.AddComponent(BaseGravityComponent_1.BaseGravityComponent)) return !1;
         if (!e.AddComponent(CharacterSelfCenterComponent_1.CharacterSelfCenterComponent)) return !1;
         if (!e.AddComponent(CharacterPendulumComponent_1.CharacterPendulumComponent)) return !1;
         if (!e.AddComponent(CharacterThrowComponent_1.CharacterThrowComponent)) return !1;
@@ -674,7 +675,6 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterInteractivePerformComponent_1.CharacterInteractivePerformComponent)) return !1;
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
             e.SetParam(UeComponentTickManageComponent_1.UeComponentTickManageComponent, UE.TsCharacterDebugComponent_C.StaticClass())
         }
@@ -691,7 +691,6 @@ class WorldEntityHelper
     }
     static GetAutoRoleComponentRecord(e)
     {
-
         if (!e.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         if (!e.AddComponent(CharacterActorComponent_1.CharacterActorComponent)) return !1;
         if (!e.AddComponent(CharacterLogicStateSyncComponent_1.CharacterLogicStateSyncComponent)) return !1;
@@ -703,7 +702,6 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent)) return !1;
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
-
             if (!e.AddComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent)) return !1;
             if (!e.AddComponent(CharacterStatisticsComponent_1.CharacterStatisticsComponent)) return !1;
             if (!e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1
@@ -726,6 +724,7 @@ class WorldEntityHelper
         if (!e.AddComponent(RoleEnergyComponent_1.RoleEnergyComponent)) return !1;
         if (!e.AddComponent(CharacterAnimationComponent_1.CharacterAnimationComponent)) return !1;
         if (!e.AddComponent(CharacterMoveComponent_1.CharacterMoveComponent)) return !1;
+        if (!e.AddComponent(BaseGravityComponent_1.BaseGravityComponent)) return !1;
         if (!e.AddComponent(CharacterSelfCenterComponent_1.CharacterSelfCenterComponent)) return !1;
         if (!e.AddComponent(CharacterCaughtNewComponent_1.CharacterCaughtNewComponent)) return !1;
         if (!e.AddComponent(CharacterGaitComponent_1.CharacterGaitComponent)) return !1;
@@ -741,7 +740,6 @@ class WorldEntityHelper
         if (!e.AddComponent(UeActorTickManageComponent_1.UeActorTickManageComponent)) return !1;
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
             e.SetParam(UeComponentTickManageComponent_1.UeComponentTickManageComponent, UE.TsCharacterDebugComponent_C.StaticClass())
         }
@@ -749,17 +747,14 @@ class WorldEntityHelper
     }
     static GetSceneEntityComponentRecord(e)
     {
-
         return !!(e.AddComponent(CreatureDataComponent_1.CreatureDataComponent) && e.AddComponent(CharacterActorComponent_1.CharacterActorComponent) && e.AddComponent(CharacterAbilityComponent_1.CharacterAbilityComponent) && e.AddComponent(CharacterAttributeComponent_1.CharacterAttributeComponent) && e.AddComponent(CharacterBuffComponent_1.CharacterBuffComponent) && e.AddDebugComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent) && e.AddDebugComponent(CharacterStatisticsComponent_1.CharacterStatisticsComponent) && e.AddComponent(CharacterTriggerComponent_1.CharacterTriggerComponent) && e.AddComponent(CharacterDamageComponent_1.CharacterDamageComponent) && e.AddComponent(LevelTagComponent_1.LevelTagComponent) && e.AddComponent(CharacterRoleTransitionComponent_1.CharacterRoleTransitionComponent) && e.AddComponent(CharacterPassiveSkillComponent_1.CharacterPassiveSkillComponent) && e.AddComponent(CharacterFollowComponent_1.CharacterFollowComponent) && e.AddComponent(CharacterHitComponent_1.CharacterHitComponent) && e.AddComponent(CharacterTimeScaleComponent_1.CharacterTimeScaleComponent) && e.AddComponent(MonsterFlowComponent_1.MonsterFlowComponent) && e.AddComponent(CharacterCombatMessageComponent_1.CharacterCombatMessageComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent))
     }
     static GetPlayerComponentRecord(e)
     {
-
-        return !!(e.AddComponent(CreatureDataComponent_1.CreatureDataComponent) && e.AddComponent(PlayerLifeCycleComponent_1.PlayerLifeCycleComponent) && e.AddComponent(PlayerAttributeComponent_1.PlayerAttributeComponent) && e.AddComponent(PlayerTagComponent_1.PlayerTagComponent) && e.AddComponent(PlayerBuffComponent_1.PlayerBuffComponent) && e.AddComponent(PlayerFollowableComponent_1.PlayerFollowableComponent) && e.AddComponent(BaseSkillCdComponent_1.BaseSkillCdComponent) && e.AddComponent(PlayerGameplayCueComponent_1.PlayerGameplayCueComponent) && e.AddComponent(PlayerFlashLightComponent_1.PlayerFlashLightComponent) && e.AddDebugComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent))
+        return !!(e.AddComponent(CreatureDataComponent_1.CreatureDataComponent) && e.AddComponent(PlayerLifeCycleComponent_1.PlayerLifeCycleComponent) && e.AddComponent(PlayerAttributeComponent_1.PlayerAttributeComponent) && e.AddComponent(PlayerTagComponent_1.PlayerTagComponent) && e.AddComponent(PlayerBuffComponent_1.PlayerBuffComponent) && e.AddComponent(PlayerFollowableComponent_1.PlayerFollowableComponent) && e.AddComponent(BaseSkillCdComponent_1.BaseSkillCdComponent) && e.AddComponent(PlayerGameplayCueComponent_1.PlayerGameplayCueComponent) && e.AddComponent(PlayerFlashLightComponent_1.PlayerFlashLightComponent) && e.AddDebugComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent) && e.AddComponent(EntityCapabilityHostComponent_1.EntityCapabilityHostComponent))
     }
     static GetVisionComponentRecord(e)
     {
-
         if (!e.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         if (!e.AddComponent(CharacterActorComponent_1.CharacterActorComponent)) return !1;
         if (!e.AddComponent(CharacterLogicStateSyncComponent_1.CharacterLogicStateSyncComponent)) return !1;
@@ -772,7 +767,6 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent)) return !1;
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
-
             if (!e.AddComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent)) return !1;
             if (!e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1
         }
@@ -786,6 +780,7 @@ class WorldEntityHelper
         if (!e.AddComponent(MonsterDeathComponent_1.MonsterDeathComponent)) return !1;
         if (!e.AddComponent(CharacterAnimationComponent_1.CharacterAnimationComponent)) return !1;
         if (!e.AddComponent(CharacterMoveComponent_1.CharacterMoveComponent)) return !1;
+        if (!e.AddComponent(BaseGravityComponent_1.BaseGravityComponent)) return !1;
         if (!e.AddComponent(CharacterSelfCenterComponent_1.CharacterSelfCenterComponent)) return !1;
         if (!e.AddComponent(CharacterAiComponent_1.CharacterAiComponent)) return !1;
         if (!e.AddComponent(CharacterPatrolComponent_1.CharacterPatrolComponent)) return !1;
@@ -804,9 +799,9 @@ class WorldEntityHelper
         if (!e.AddComponent(UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent)) return !1;
         if (!e.AddComponent(UeMovementTickManageComponent_1.UeMovementTickManageComponent)) return !1;
         if (!e.AddComponent(UeActorTickManageComponent_1.UeActorTickManageComponent)) return !1;
+        if (!e.AddComponent(SubMeshComponent_1.SubMeshComponent)) return !1;
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
             e.SetParam(UeComponentTickManageComponent_1.UeComponentTickManageComponent, UE.TsCharacterDebugComponent_C.StaticClass())
         }
@@ -814,7 +809,6 @@ class WorldEntityHelper
     }
     static GetAnimalComponentRecord(e)
     {
-
         if (!e.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         if (!e.AddComponent(CharacterActorComponent_1.CharacterActorComponent)) return !1;
         if (Info_1.Info.IsBuildDevelopmentOrDebug && !e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1;
@@ -825,28 +819,29 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterAnimationComponent_1.CharacterAnimationComponent)) return !1;
         if (!e.AddComponent(AnimalStateMachineComponent_1.AnimalStateMachineComponent)) return !1;
         if (!e.AddComponent(CharacterMoveComponent_1.CharacterMoveComponent)) return !1;
+        if (!e.AddComponent(BaseGravityComponent_1.BaseGravityComponent)) return !1;
         if (!e.AddComponent(CharacterSelfCenterComponent_1.CharacterSelfCenterComponent)) return !1;
         if (!e.AddComponent(CharacterAudioComponent_1.CharacterAudioComponent)) return !1;
         if (!e.AddComponent(CharacterAiComponent_1.CharacterAiComponent)) return !1;
+        if (!e.AddComponent(BaseGroupAiComponent_1.BaseGroupAiComponent)) return !1;
+        if (!e.AddComponent(CharacterPatrolComponent_1.CharacterPatrolComponent)) return !1;
         if (!e.AddComponent(CharacterHitComponent_1.CharacterHitComponent)) return !1;
         if (!e.AddComponent(AnimalDeathSyncComponent_1.AnimalDeathSyncComponent)) return !1;
         if (!e.AddComponent(PawnPerceptionComponent_1.PawnPerceptionComponent)) return !1;
         var n = e.PbEntityInitData;
         if (n)
         {
-
             if (!e.AddComponent(PawnInteractNewComponent_1.PawnInteractNewComponent)) return !1;
             if (!e.AddComponent(InteractionSpotComponent_1.InteractionSpotComponent)) return !1
         }
         if (!e.AddComponent(PawnInfoManageComponent_1.PawnInfoManageComponent)) return !1;
         if (!e.AddComponent(PawnHeadInfoComponent_1.PawnHeadInfoComponent)) return !1;
+        if (!e.AddComponent(CharacterEmotionBubbleComponent_1.CharacterEmotionBubbleComponent)) return !1;
         if (n)
         {
-
             n = (0, IComponent_1.getComponent)(n.ComponentsData, "AnimalComponent");
             if (n)
             {
-
                 if (!e.AddComponent(AnimalPerformComponent_1.AnimalPerformComponent)) return !1;
                 e.SetParam(AnimalPerformComponent_1.AnimalPerformComponent, n)
             }
@@ -858,7 +853,6 @@ class WorldEntityHelper
         if (!e.AddComponent(UeActorTickManageComponent_1.UeActorTickManageComponent)) return !1;
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
             e.SetParam(UeComponentTickManageComponent_1.UeComponentTickManageComponent, UE.TsCharacterDebugComponent_C.StaticClass())
         }
@@ -866,7 +860,6 @@ class WorldEntityHelper
     }
     static GetCustomComponentRecord(e)
     {
-
         var n = e.PbEntityInitData?.ComponentsData;
         if (!n) return !1;
         var o = e.GetPbModelConfig();
@@ -877,12 +870,10 @@ class WorldEntityHelper
         if (!e.AddComponent(LevelTagComponent_1.LevelTagComponent)) return !1;
         for (const i of o)
         {
-
             var t = n[i];
             if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "初始化Custom Entity找不到对应的prefab配置", ["creatureDataId", e.CreatureDataId], ["pbDataId", e.PbDataId], ["componentType", i]), !1;
             if (!t.Disabled) switch (i)
             {
-
                 case "RangeComponent":
                     var r = (0, IComponent_1.getComponent)(n, "RangeComponent");
                     if (!r) return !1;
@@ -937,21 +928,17 @@ class WorldEntityHelper
     }
     static GetNpcComponentRecord(e)
     {
-
         if (!e.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         var n = e.GetPbModelConfig();
         if (n)
         {
-
             n = n.EntityType;
             if (IEntity_1.componentsByEntityAki[n])
             {
-
                 n = e.PbEntityInitData;
                 if (n)
                     if (n.ComponentsData)
                     {
-
                         var n = e.EntityData;
                         n = n.oys || 0;
                         o = this.For.get(n);
@@ -960,7 +947,6 @@ class WorldEntityHelper
                             if (!e.HasComponent(t) && !e.AddComponent(t)) return !1;
                         if (GlobalData_1.GlobalData.IsPlayInEditor)
                         {
-
                             if (!e.AddComponent(UeComponentTickManageComponent_1.UeComponentTickManageComponent)) return !1;
                             e.SetParam(UeComponentTickManageComponent_1.UeComponentTickManageComponent, UE.TsCharacterDebugComponent_C.StaticClass())
                         }
@@ -971,7 +957,6 @@ class WorldEntityHelper
     }
     static GetSceneItemComponentRecord(n)
     {
-
         var o = n.PbEntityInitData;
         if (n.EnableMovement = !1, !n.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         if (!n.AddComponent(SceneItemActorComponent_1.SceneItemActorComponent)) return !1;
@@ -987,10 +972,8 @@ class WorldEntityHelper
         if (!this.UIc(n; this.DIc; this.d11)) return !1;
         if (o?.ComponentsData)
         {
-
             if ((0, IComponent_1.getComponent)(o.ComponentsData, "InteractComponent"))
             {
-
                 if (!n.AddComponent(PawnInteractNewComponent_1.PawnInteractNewComponent)) return !1;
                 if (!n.AddComponent(InteractionSpotComponent_1.InteractionSpotComponent)) return !1;
                 if (!n.AddComponent(PanoramicPointComponent_1.PanoramicPointComponent)) return !1;
@@ -1008,20 +991,17 @@ class WorldEntityHelper
         if (CreateEntityData_1.CreateEntityData.HasScanInfo(n) && !n.AddComponent(ScanComponent_1.ScanComponent)) return !1;
         if (o)
         {
-
             let e = !1;
             t = (0, IComponent_1.getComponent)(o.ComponentsData, "WeaponComponent");
             if (t?.WeaponId && (e = !0, !n.AddComponent(AiWeaponMovementComponent_1.AiWeaponMovementComponent))) return !1;
             if (e)
             {
-
                 if (!n.AddComponent(SceneItemAiInteractionComponent_1.SceneItemAiInteractionComponent)) return !1;
                 n.EnableMovement = !0
             }
         }
         if (o)
         {
-
             t = (0, IComponent_1.getComponent)(o.ComponentsData, "AiGearStrategyComponent");
             if (t?.StrategyType.Type === IComponent_1.EAiGearStrategy.RaceStrategy && !n.AddComponent(SceneItemAiRacingMoveComponent_1.SceneItemAiRacingMoveComponent)) return !1
         }
@@ -1029,7 +1009,6 @@ class WorldEntityHelper
     }
     static GetVehicleComponentRecord(e)
     {
-
         var n = e.PbEntityInitData;
         if (!n) return !1;
         n = (0, IComponent_1.getComponent)(n.ComponentsData, "BaseInfoComponent");
@@ -1037,7 +1016,6 @@ class WorldEntityHelper
         if (!e.AddComponent(CreatureDataComponent_1.CreatureDataComponent)) return !1;
         switch (n.Category.VehicleType)
         {
-
             case "Motorcycle":
                 if (e.AddComponent(MotorcycleActorComponent_1.MotorcycleActorComponent) && (e.AddComponent(MotorcycleRailMoveComponent_1.MotorcycleRailMoveComponent) && e.AddComponent(MotorcycleAnimationComponent_1.MotorcycleAnimationComponent) && e.AddComponent(MotorcycleOutlookComponent_1.MotorcycleOutlookComponent) && e.AddComponent(MotorAnimationSyncComponent_1.MotorAnimationSyncComponent))) break;
                 return !1;
@@ -1049,80 +1027,69 @@ class WorldEntityHelper
         if (!e.AddComponent(VehicleTagComponent_1.VehicleTagComponent)) return !1;
         switch (n.Category.VehicleType)
         {
-
             case "Gongduola":
             case "AutoMoveGongduola":
-                if (e.AddComponent(GongduolaSplineMoveComponent_1.GongduolaSplineMoveComponent) && (e.AddComponent(GongduolaInputComponent_1.GongduolaInputComponent) && e.AddComponent(GongduolaPerformComponent_1.GongduolaPerformComponent) && e.AddComponent(GongduolaAudioComponent_1.GongduolaAudioComponent) && e.AddComponent(VehicleMoveComponent_1.VehicleMoveComponent))) break;
+                if (e.AddComponent(GongduolaSplineMoveComponent_1.GongduolaSplineMoveComponent) && (e.AddComponent(GongduolaInputComponent_1.GongduolaInputComponent) && e.AddComponent(GongduolaPerformComponent_1.GongduolaPerformComponent) && e.AddComponent(GongduolaAudioComponent_1.GongduolaAudioComponent) && e.AddComponent(VehicleMoveComponent_1.VehicleMoveComponent) && e.AddComponent(VehicleGravityComponent_1.VehicleGravityComponent))) break;
                 return !1;
             case "FishingBoat":
-                if (e.AddComponent(GongduolaSplineMoveComponent_1.GongduolaSplineMoveComponent) && (e.AddComponent(FishingBoatPerformComponent_1.FishingBoatPerformComponent) && e.AddComponent(FishingBoatInputComponent_1.FishingBoatInputComponent) && e.AddComponent(GongduolaAudioComponent_1.GongduolaAudioComponent) && e.AddComponent(CharacterAttributeComponent_1.CharacterAttributeComponent) && e.AddComponent(CharacterSkillCdComponent_1.CharacterSkillCdComponent) && e.AddComponent(CharacterBuffComponent_1.CharacterBuffComponent) && e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent) && e.AddComponent(VehicleSkillComponent_1.VehicleSkillComponent) && e.AddComponent(CharacterTriggerComponent_1.CharacterTriggerComponent) && e.AddComponent(CharacterPassiveSkillComponent_1.CharacterPassiveSkillComponent) && e.AddComponent(CharacterSkillTriggerComponent_1.CharacterSkillTriggerComponent) && e.AddComponent(CharacterTimeScaleComponent_1.CharacterTimeScaleComponent) && e.AddComponent(VehicleHitComponent_1.VehicleHitComponent) && e.AddComponent(BaseDamageComponent_1.BaseDamageComponent) && e.AddComponent(VehicleMontageComponent_1.VehicleMontageComponent) && e.AddComponent(FishingBoatDeathComponent_1.FishingBoatDeathComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent) && e.AddComponent(VehicleMoveComponent_1.VehicleMoveComponent))) break;
+                if (e.AddComponent(GongduolaSplineMoveComponent_1.GongduolaSplineMoveComponent) && (e.AddComponent(FishingBoatPerformComponent_1.FishingBoatPerformComponent) && e.AddComponent(FishingBoatInputComponent_1.FishingBoatInputComponent) && e.AddComponent(GongduolaAudioComponent_1.GongduolaAudioComponent) && e.AddComponent(CharacterAttributeComponent_1.CharacterAttributeComponent) && e.AddComponent(CharacterSkillCdComponent_1.CharacterSkillCdComponent) && e.AddComponent(CharacterBuffComponent_1.CharacterBuffComponent) && e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent) && e.AddComponent(VehicleSkillComponent_1.VehicleSkillComponent) && e.AddComponent(CharacterTriggerComponent_1.CharacterTriggerComponent) && e.AddComponent(CharacterPassiveSkillComponent_1.CharacterPassiveSkillComponent) && e.AddComponent(CharacterSkillTriggerComponent_1.CharacterSkillTriggerComponent) && e.AddComponent(CharacterTimeScaleComponent_1.CharacterTimeScaleComponent) && e.AddComponent(VehicleHitComponent_1.VehicleHitComponent) && e.AddComponent(BaseDamageComponent_1.BaseDamageComponent) && e.AddComponent(VehicleMontageComponent_1.VehicleMontageComponent) && e.AddComponent(FishingBoatDeathComponent_1.FishingBoatDeathComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent) && e.AddComponent(VehicleMoveComponent_1.VehicleMoveComponent) && e.AddComponent(VehicleGravityComponent_1.VehicleGravityComponent))) break;
                 return !1;
             case "NpcVehicle":
                 return !1;
             case "Motorcycle":
-                if (e.AddComponent(BaseDamageComponent_1.BaseDamageComponent) && (e.AddComponent(MotorcycleWindFieldComponent_1.MotorcycleWindFieldComponent) && e.AddComponent(MotorcylceConfigComponent_1.MotorcycleConfigComponent) && e.AddComponent(MotorcycleSplineMoveComponent_1.MotorcycleSplineMoveComponent) && e.AddComponent(MotorcycleInputComponent_1.MotorcycleInputComponent) && e.AddComponent(MotorcyclePerformComponent_1.MotorcyclePerformComponent) && e.AddComponent(MotorcycleAudioComponent_1.MotorcycleAudioComponent) && e.AddComponent(MotorcycleMoveComponent_1.MotorcycleMoveComponent) && e.AddComponent(MotorcycleWaterComponent_1.MotorcycleWaterComponent) && e.AddComponent(MotorcycleAttributeComponent_1.MotorcycleAttributeComponent) && e.AddComponent(VehicleLockOnComponent_1.VehicleLockOnComponent) && e.AddComponent(CharacterSkillCdComponent_1.CharacterSkillCdComponent) && e.AddComponent(MotorcycleTimeScaleComponent_1.MotorcycleTimeScaleComponent) && e.AddComponent(VehicleFrozenComponent_1.VehicleFrozenComponent) && e.AddComponent(VehicleBuffComponent_1.VehicleBuffComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent) && e.AddComponent(VehicleSkillComponent_1.VehicleSkillComponent) && e.AddComponent(MotorcycleExploreComponent_1.MotorcycleExploreComponent) && e.AddComponent(MotorcycleFreezeWaterComponent_1.MotorcycleFreezeWaterComponent) && e.AddComponent(VehicleCatapultComponent_1.VehicleCatapultComponent) && e.AddComponent(VehicleActionComponent_1.VehicleActionComponent) && e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent) && e.AddComponent(MotorcycleUiComponent_1.MotorcycleUiComponent) && e.AddComponent(MotorcycleStrengthComponent_1.MotorcycleStrengthComponent) && e.AddComponent(VehicleMontageComponent_1.VehicleMontageComponent) && e.AddComponent(BaseCrowdAiComponent_1.BaseCrowdAiComponent) && e.AddComponent(MotorcycleRoadwayComponent_1.MotorcycleRoadWayComponent))) break;
+                if (e.AddComponent(BaseDamageComponent_1.BaseDamageComponent) && (e.AddComponent(MotorcycleWindFieldComponent_1.MotorcycleWindFieldComponent) && e.AddComponent(MotorcylceConfigComponent_1.MotorcycleConfigComponent) && e.AddComponent(MotorcycleSplineMoveComponent_1.MotorcycleSplineMoveComponent) && e.AddComponent(MotorcycleInputComponent_1.MotorcycleInputComponent) && e.AddComponent(MotorcyclePerformComponent_1.MotorcyclePerformComponent) && e.AddComponent(MotorcycleAudioComponent_1.MotorcycleAudioComponent) && e.AddComponent(MotorcycleMoveComponent_1.MotorcycleMoveComponent) && e.AddComponent(VehicleGravityComponent_1.VehicleGravityComponent) && e.AddComponent(MotorcycleWaterComponent_1.MotorcycleWaterComponent) && e.AddComponent(MotorcycleAttributeComponent_1.MotorcycleAttributeComponent) && e.AddComponent(VehicleLockOnComponent_1.VehicleLockOnComponent) && e.AddComponent(CharacterSkillCdComponent_1.CharacterSkillCdComponent) && e.AddComponent(MotorcycleTimeScaleComponent_1.MotorcycleTimeScaleComponent) && e.AddComponent(VehicleFrozenComponent_1.VehicleFrozenComponent) && e.AddComponent(VehicleBuffComponent_1.VehicleBuffComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent) && e.AddComponent(VehicleSkillComponent_1.VehicleSkillComponent) && e.AddComponent(MotorcycleExploreComponent_1.MotorcycleExploreComponent) && e.AddComponent(MotorcycleFreezeWaterComponent_1.MotorcycleFreezeWaterComponent) && e.AddComponent(VehicleCatapultComponent_1.VehicleCatapultComponent) && e.AddComponent(VehicleActionComponent_1.VehicleActionComponent) && e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent) && e.AddComponent(MotorcycleUiComponent_1.MotorcycleUiComponent) && e.AddComponent(MotorcycleStrengthComponent_1.MotorcycleStrengthComponent) && e.AddComponent(VehicleMontageComponent_1.VehicleMontageComponent) && e.AddComponent(BaseCrowdAiComponent_1.BaseCrowdAiComponent) && e.AddComponent(MotorcycleRoadwayComponent_1.MotorcycleRoadWayComponent))) break;
                 return !1;
             default:
                 if (!e.AddComponent(VehicleSplineMoveComponent_1.VehicleSplineMoveComponent)) return !1;
                 if (!e.AddComponent(VehicleInputComponent_1.VehicleInputComponent)) return !1;
                 if (!e.AddComponent(VehiclePerformComponent_1.VehiclePerformComponent)) return !1;
                 if (!e.AddComponent(VehicleAudioComponent_1.VehicleAudioComponent)) return !1;
-                if (!e.AddComponent(VehicleMoveComponent_1.VehicleMoveComponent)) return !1
+                if (!e.AddComponent(VehicleMoveComponent_1.VehicleMoveComponent)) return !1;
+                if (!e.AddComponent(VehicleGravityComponent_1.VehicleGravityComponent)) return !1
         }
         if (!e.AddComponent(PawnSelfCenterComponent_1.PawnSelfCenterComponent)) return !1;
         if ("Motorcycle" === n.Category.VehicleType)
         {
-
             if (!e.AddComponent(MotorcycleMovementSyncComponent_1.MotorcycleMovementSyncComponent)) return !1
         }
         else if (!e.AddComponent(VehicleMovementSyncComponent_1.VehicleMovementSyncComponent)) return !1;
         if (Info_1.Info.IsBuildDevelopmentOrDebug)
         {
-
             if (!e.AddComponent(ActorDebugMovementComponent_1.ActorDebugMovementComponent)) return !1;
             if (!e.AddComponent(CharacterGasDebugComponent_1.CharacterGasDebugComponent)) return !1
         }
-        return !!e.AddComponent(PawnInteractNewComponent_1.PawnInteractNewComponent) && !(!e.AddComponent(InteractionSpotComponent_1.InteractionSpotComponent) || !e.AddComponent(PawnPerceptionComponent_1.PawnPerceptionComponent) || !e.AddComponent(PawnSensoryInfoComponent_1.PawnSensoryInfoComponent) || !e.AddComponent(UeActorTickManageComponent_1.UeActorTickManageComponent) || !e.AddComponent(UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent) || !e.AddComponent(UeVehicleMovementTickManageComponent_1.UeVehicleMovementTickManageComponent) || (this.UIc(e; this.BIc), 0))
+        return !!e.AddComponent(PawnInteractNewComponent_1.PawnInteractNewComponent) && !!(e.AddComponent(InteractionSpotComponent_1.InteractionSpotComponent) && e.AddComponent(PawnPerceptionComponent_1.PawnPerceptionComponent) && e.AddComponent(PawnSensoryInfoComponent_1.PawnSensoryInfoComponent) && e.AddComponent(UeActorTickManageComponent_1.UeActorTickManageComponent) && e.AddComponent(UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent) && e.AddComponent(UeVehicleMovementTickManageComponent_1.UeVehicleMovementTickManageComponent) && (this.UIc(e; this.BIc), e.AddComponent(CharacterCombatMessageComponent_1.CharacterCombatMessageComponent)))
     }
     static UIc(n, e, o)
     {
-
         var t = n.PbEntityInitData;
         r = t?.ComponentsData;
         if (t && r)
         {
-
             t = n.GetPbModelConfig();
             if (t)
             {
-
                 var m = t.EntityType;
                 t = IEntity_1.componentsByEntityAki[m];
                 if (t)
                     for (const l of t)
                     {
-
                         var C = r[l];
                         if (!C) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "初始化Entity找不到对应的prefab配置", ["entityType", m], ["creatureDataId", n.CreatureDataId], ["pbDataId", n.PbDataId], ["componentType", l]), !1;
                         if (!C.Disabled)
                         {
-
                             var a = e.get(l);
                             if (a)
                             {
-
                                 var i = o?.get(l);
                                 if (i && i.length !== a.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 79, "组件和条件配置数量不一致", ["ctorArrayLength", a.length], ["conditionFuncArrayLength", i.length], ["componentType", l]), !1;
                                 for (let e = 0; e < a.length; e++)
                                 {
-
                                     var p = a[e];
                                     if (!n.HasComponent(p))
                                     {
-
                                         if (void 0 !== i)
                                         {
-
                                             var c = i[e];
                                             if (void 0 !== c && !c(n)) continue
                                         }
@@ -1139,12 +1106,10 @@ class WorldEntityHelper
     }
     static Kor(e)
     {
-
         GlobalData_1.GlobalData.IsPlayInEditor && e.SetParam(UeComponentTickManageComponent_1.UeComponentTickManageComponent, UE.TsCharacterDebugComponent_C.StaticClass())
     }
     static Nor()
     {
-
         this.ComponentPriority.set(BaseActorComponent_1.BaseActorComponent, CharacterComponentPriorityDefine_1.ACTOR_TICK_PRIORITY);
         this.ComponentPriority.set(BaseMoveComponent_1.BaseMoveComponent, CharacterComponentPriorityDefine_1.MOVE_TICK_PRIORITY);
         this.ComponentPriority.set(BaseSplineMoveComponent_1.BaseSplineMoveComponent, CharacterComponentPriorityDefine_1.SPLINE_MOVE_TICK_PRIORITY);
@@ -1163,32 +1128,27 @@ class WorldEntityHelper
     }
     static Oor()
     {
-
-        this.For.set(3, [CharacterActorComponent_1.CharacterActorComponent, PawnSensoryInfoComponent_1.PawnSensoryInfoComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, CharacterPatrolComponent_1.CharacterPatrolComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, CharacterAnimationSyncComponent_1.CharacterAnimationSyncComponent, VehicleTagComponent_1.VehicleTagComponent, PawnSensoryComponent_1.PawnSensoryComponent, VehicleInputComponent_1.VehicleInputComponent, CommonNpcPerformComponent_1.CommonNpcPerformComponent, NpcVehiclePerformComponent_1.NpcVehiclePerformComponent, VehicleMovementSyncComponent_1.VehicleMovementSyncComponent, PawnInteractNewComponent_1.PawnInteractNewComponent, InteractionSpotComponent_1.InteractionSpotComponent, PawnPerceptionComponent_1.PawnPerceptionComponent, PawnInfoManageComponent_1.PawnInfoManageComponent, PawnHeadInfoComponent_1.PawnHeadInfoComponent, CharacterAiComponent_1.CharacterAiComponent, CharacterPlanComponent_1.CharacterPlanComponent, NpcFlowComponent_1.NpcFlowComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, CharacterAudioComponent_1.CharacterAudioComponent, ScanComponent_1.ScanComponent]);
-        this.For.set(0, [CharacterActorComponent_1.CharacterActorComponent, PawnSensoryInfoComponent_1.PawnSensoryInfoComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, CharacterPatrolComponent_1.CharacterPatrolComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, CharacterAnimationSyncComponent_1.CharacterAnimationSyncComponent, LevelTagComponent_1.LevelTagComponent, PawnSensoryComponent_1.PawnSensoryComponent, CommonNpcPerformComponent_1.CommonNpcPerformComponent, PawnInteractNewComponent_1.PawnInteractNewComponent, InteractionSpotComponent_1.InteractionSpotComponent, PawnPerceptionComponent_1.PawnPerceptionComponent, PawnInfoManageComponent_1.PawnInfoManageComponent, PawnHeadInfoComponent_1.PawnHeadInfoComponent, CharacterAiComponent_1.CharacterAiComponent, CharacterPlanComponent_1.CharacterPlanComponent, NpcFlowComponent_1.NpcFlowComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, CharacterAudioComponent_1.CharacterAudioComponent, ScanComponent_1.ScanComponent, NpcDriveVehicleComponent_1.NpcDriveVehicleComponent, CharacterHoldingHandsComponent_1.CharacterHoldingHandsComponent, NpcSitOnChairComponent_1.NpcSitOnChairComponent, CharacterCustomActionComponent_1.CharacterCustomActionComponent, CharacterGameplayCueComponent_1.CharacterGameplayCueComponent, CharacterInteractivePerformComponent_1.CharacterInteractivePerformComponent, CharacterSwingComponent_1.CharacterSwingComponent, CharacterLinkedAnimInstComponent_1.CharacterLinkedAnimInstComponent, BaseCrowdAiComponent_1.BaseCrowdAiComponent, CharacterTrailEffectComponent_1.CharacterTrailEffectComponent, NpcTimetableComponent_1.NpcTimetableComponent]);
+        this.For.set(3, [CharacterActorComponent_1.CharacterActorComponent, PawnSensoryInfoComponent_1.PawnSensoryInfoComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, BaseGravityComponent_1.BaseGravityComponent, CharacterPatrolComponent_1.CharacterPatrolComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, CharacterAnimationSyncComponent_1.CharacterAnimationSyncComponent, VehicleTagComponent_1.VehicleTagComponent, PawnSensoryComponent_1.PawnSensoryComponent, VehicleInputComponent_1.VehicleInputComponent, CommonNpcPerformComponent_1.CommonNpcPerformComponent, NpcVehiclePerformComponent_1.NpcVehiclePerformComponent, VehicleMovementSyncComponent_1.VehicleMovementSyncComponent, PawnInteractNewComponent_1.PawnInteractNewComponent, InteractionSpotComponent_1.InteractionSpotComponent, PawnPerceptionComponent_1.PawnPerceptionComponent, PawnInfoManageComponent_1.PawnInfoManageComponent, PawnHeadInfoComponent_1.PawnHeadInfoComponent, CharacterAiComponent_1.CharacterAiComponent, CharacterPlanComponent_1.CharacterPlanComponent, NpcFlowComponent_1.NpcFlowComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, CharacterAudioComponent_1.CharacterAudioComponent, ScanComponent_1.ScanComponent]);
+        this.For.set(0, [CharacterActorComponent_1.CharacterActorComponent, PawnSensoryInfoComponent_1.PawnSensoryInfoComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, BaseGravityComponent_1.BaseGravityComponent, CharacterPatrolComponent_1.CharacterPatrolComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, CharacterAnimationSyncComponent_1.CharacterAnimationSyncComponent, LevelTagComponent_1.LevelTagComponent, PawnSensoryComponent_1.PawnSensoryComponent, CommonNpcPerformComponent_1.CommonNpcPerformComponent, PawnInteractNewComponent_1.PawnInteractNewComponent, InteractionSpotComponent_1.InteractionSpotComponent, PawnPerceptionComponent_1.PawnPerceptionComponent, PawnInfoManageComponent_1.PawnInfoManageComponent, PawnHeadInfoComponent_1.PawnHeadInfoComponent, CharacterAiComponent_1.CharacterAiComponent, BaseGroupAiComponent_1.BaseGroupAiComponent, CharacterPlanComponent_1.CharacterPlanComponent, NpcFlowComponent_1.NpcFlowComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, CharacterAudioComponent_1.CharacterAudioComponent, ScanComponent_1.ScanComponent, NpcDriveVehicleComponent_1.NpcDriveVehicleComponent, CharacterHoldingHandsComponent_1.CharacterHoldingHandsComponent, NpcSitOnChairComponent_1.NpcSitOnChairComponent, CharacterCustomActionComponent_1.CharacterCustomActionComponent, CharacterGameplayCueComponent_1.CharacterGameplayCueComponent, CharacterInteractivePerformComponent_1.CharacterInteractivePerformComponent, CharacterSwingComponent_1.CharacterSwingComponent, CharacterLinkedAnimInstComponent_1.CharacterLinkedAnimInstComponent, BaseCrowdAiComponent_1.BaseCrowdAiComponent, CharacterTrailEffectComponent_1.CharacterTrailEffectComponent, NpcTimetableComponent_1.NpcTimetableComponent]);
         this.For.set(1, [SimpleNpcActorComponent_1.SimpleNpcActorComponent, SimpleNpcAnimationComponent_1.SimpleNpcAnimationComponent, PawnSensoryInfoComponent_1.PawnSensoryInfoComponent, CommonNpcPerformComponent_1.CommonNpcPerformComponent, PawnPerceptionComponent_1.PawnPerceptionComponent, PawnInfoManageComponent_1.PawnInfoManageComponent, PawnHeadInfoComponent_1.PawnHeadInfoComponent, NpcFlowComponent_1.NpcFlowComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, ScanComponent_1.ScanComponent, BaseCrowdAiComponent_1.BaseCrowdAiComponent, CharacterTrailEffectComponent_1.CharacterTrailEffectComponent]);
-        this.For.set(2, [CharacterActorComponent_1.CharacterActorComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, NpcPerformComponent_1.NpcPerformComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, NpcPasserbyComponent_1.NpcPasserbyComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, BaseCrowdAiComponent_1.BaseCrowdAiComponent, CharacterTrailEffectComponent_1.CharacterTrailEffectComponent]);
+        this.For.set(2, [CharacterActorComponent_1.CharacterActorComponent, BaseUnifiedStateComponent_1.BaseUnifiedStateComponent, NpcMoveComponent_1.NpcMoveComponent, BaseGravityComponent_1.BaseGravityComponent, NpcPerformComponent_1.NpcPerformComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, NpcPasserbyComponent_1.NpcPasserbyComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeMovementTickManageComponent_1.UeMovementTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, BaseCrowdAiComponent_1.BaseCrowdAiComponent, CharacterTrailEffectComponent_1.CharacterTrailEffectComponent]);
         this.For.set(4, [CharacterActorComponent_1.CharacterActorComponent, CharacterAnimationComponent_1.CharacterAnimationComponent, UeSkeletalTickManageComponent_1.UeSkeletalTickManageComponent, UeActorTickManageComponent_1.UeActorTickManageComponent, DangoPerformComponent_1.DangoPerformComponent]), Info_1.Info.IsBuildDevelopmentOrDebug && (this.For.get(0)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent); this.For.get(3)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent); this.For.get(2)?.push(ActorDebugMovementComponent_1.ActorDebugMovementComponent))
     }
     static xIc()
     {
-
         this.BIc.set("NearbyTrackingComponent", [SceneItemNearbyTrackingComponent_1.SceneItemNearbyTrackingComponent])
     }
     static u11()
     {
-
         this.d11.set("TriggerComponent", [void 0;
 e =>
             {
-
                 var n = e.PbEntityInitData?.ComponentsData;
                 return !!n && !(!(n = (0, IComponent_1.getComponent)(n, "TriggerComponent")) || !n.ClientPrePerformance && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 79, "TriggerComponent配置ClientPrePerformance为false时不添加ClientTriggerComponent", ["creatureDataId", e.CreatureDataId], ["pbDataId", e.PbDataId]), 1))
-}])
+            }])
     }
     static kor()
     {
-
         this.DIc.set("TreasureBoxComponent", [GamePlayTreasureBoxComponent_1.SceneItemTreasureBoxComponent]);
         this.DIc.set("TeleControl2", [SceneItemHitComponent_1.SceneItemHitComponent, SceneItemMovementSyncComponent_1.SceneItemMovementSyncComponent, SceneItemManipulatableComponent_1.SceneItemManipulatableComponent, SceneItemDynamicAttachTargetComponent_1.SceneItemDynamicAttachTargetComponent]);
         this.DIc.set("ItemFoundation2", [SceneItemOutletComponent_1.SceneItemOutletComponent]);
@@ -1283,11 +1243,14 @@ e =>
         this.DIc.set("ProceduralMaterialComponent", [SceneItemProceduralMaterialComponent_1.SceneItemProceduralMaterialComponent]);
         this.DIc.set("FlowerPollutionComponent", [FlowerPollutionComponent_1.FlowerPollutionComponent]);
         this.DIc.set("ProjectorComponent", [ProjectorComponent_1.ProjectorComponent]);
-        this.DIc.set("QuickHackComponent", [SceneItemQuickHackComponent_1.SceneItemQuickHackComponent])
+        this.DIc.set("QuickHackComponent", [SceneItemQuickHackComponent_1.SceneItemQuickHackComponent]);
+        this.DIc.set("DragActorPlayComponent", [DragActorPlayComponent_1.DragActorPlayComponent]);
+        this.DIc.set("DollGrabMachineComponent", [SceneItemDollGrabMachineComponent_1.SceneItemDollGrabMachineComponent]);
+        this.DIc.set("PathDrivenActorSpawnerComponent", [PathDrivenActorSpawnerComponent_1.PathDrivenActorSpawnerComponent]);
+        this.DIc.set("DollGrabShowcaseComponent", [SceneItemDollGrabShowcaseComponent_1.SceneItemDollGrabShowcaseComponent])
     }
     static yna()
     {
-
         this.Ina.set("CharacterConnectorComponent", [PawnSensoryComponent_1.PawnSensoryComponent, CommonConnectComponent_1.CommonConnectComponent]);
         this.Ina.set("HackManagementComponent", [HackManagementComponent_1.HackManagementComponent])
     }

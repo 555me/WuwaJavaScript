@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SurvivorsTabMainView = void 0;
@@ -21,10 +20,8 @@ TAB_STEP_LEFT = -1;
 TAB_STEP_RIGHT = 1;
 class SurvivorsTabMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jFd = void 0;
         this.HFd = [];
@@ -41,42 +38,35 @@ class SurvivorsTabMainView extends UiViewBase_1.UiViewBase
         this.ZFd = () => new SurvivorsTabMainTabItem_1.SurvivorsTabMainTabItem;
         this.eNd = () =>
         {
-
             this.b7e(TAB_STEP_LEFT)
         };
         this.tNd = () =>
         {
-
             this.b7e(TAB_STEP_RIGHT)
         };
         this.iNd = () =>
         {
-
             this.rNd(0);
             this.oNd(0)
         };
         this.nNd = () =>
         {
-
             this.rNd(2);
             this.oNd(2)
         };
         this.sNd = i =>
         {
-
             this.rNd(1);
             this.oNd(1);
             this.QFd?.RefreshByData(this.jFd[i].WeaponData)
         };
         this.I5t = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[6;
 this.tNd], [7;
@@ -84,38 +74,31 @@ this.eNd]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         i.push(this.sso()), i.push(this.C3d());
         this.Tqd = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.Tqd.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), i.push(ControllerHolder_1.ControllerHolder.SurvivorsRogueController.RequestWeaponInfoUpdate()), await Promise.all(i)
     }
     OnStart()
     {
-
         this.cQa();
         this.RefreshTabs();
         this.lNd()
     }
     OnBeforeDestroy()
     {
-
         this._Ba?.forEach(i =>
         {
-
             i.Clear()
         });
         this._Ba = void 0
     }
     lNd()
     {
-
         const e = this.OpenParam;
         if (e) switch (e.SkipTabType)
         {
-
             case 1:
             {
-
                 let i = void 0;
                 (i = e.SkipWeaponId ? this.jFd?.findIndex(i => i.WeaponData?.ConfigId === e.SkipWeaponId) : i) && -1 !== i || (i = e.SkipTabIndex);
                 this.JFd?.GetTabItemByIndex(i ?? 0)?.SetForceSwitch(1, !0)
@@ -131,7 +114,6 @@ this.eNd]]
     }
     async C3d()
     {
-
         var i = [];
         this.WFd = new SurvivorsRoleDetailTabView_1.SurvivorsRoleDetailTabView;
         this.HFd.push(this.WFd), i.push(this.WFd.CreateByResourceIdAsync("UiItem_SurvivorsRoleDetail"; this.GetItem(1)));
@@ -145,7 +127,6 @@ this.eNd]]
     }
     async sso()
     {
-
         var i = [];
         this.YFd = new SurvivorsTabMainTabItem_1.SurvivorsTabMainTabItem;
         this.YFd.SetSelectedCallBack(this.iNd);
@@ -158,11 +139,9 @@ this.eNd]]
     }
     RefreshTabs()
     {
-
         const s = this.JFd.GetTabItemMap();
         this.jFd?.forEach((i, e) =>
         {
-
             var t;
             e = s.get(e);
             i.IsDisable ? e?.RefreshTabState(0) : i.IsLock ? (e?.RefreshTabState(1), e?.RefreshUnlockWave(i.UnlockBatch)) : (t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(i.WeaponData.ConfigId), e?.RefreshInfo(t.Icon, i.WeaponData.Data.F6n), e?.RefreshTabState(2))
@@ -174,11 +153,9 @@ this.eNd]]
     }
     cQa()
     {
-
         this.Tqd?.SetCloseCallBack(this.I5t);
         this.Tqd?.SetHelpCallBack(() =>
         {
-
             ControllerHolder_1.ControllerHolder.SurvivorsRogueController.OpenRogueHelp()
         });
         var i = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData?.LocalConfig;
@@ -186,16 +163,13 @@ this.eNd]]
     }
     oNd(i)
     {
-
         var e;
         i !== this.$Fd && (0 <= (e = this.$Fd) && this.HFd[e].SetUiActive(!1); this.$Fd = i; this.HFd[i].SetUiActive(!0), (e = this._Ba?.[i])?.StopCurrentSequence(), e?.PlayLevelSequenceByName("Start"))
     }
     rNd(i)
     {
-
         if (void 0 !== this.XFd && this.XFd !== i) switch (this.XFd)
         {
-
             case 0:
                 this.YFd?.SetForceSwitch(0, !1);
                 break;
@@ -209,40 +183,33 @@ this.eNd]]
     }
     b7e(i)
     {
-
         var e = this.XFd;
         0 === e ? this.uNd(i) : 2 === e ? this.cNd(i) : this.dNd(i)
     }
     uNd(i)
     {
-
         i === TAB_STEP_LEFT ? this.zFd?.SetForceSwitch(1, !0) : i === TAB_STEP_RIGHT && (-1 === this.mNd() ? this.zFd?.SetForceSwitch(1, !0) : this.JFd?.SelectToggleByIndex(0))
     }
     cNd(i)
     {
-
         i === TAB_STEP_RIGHT ? this.YFd?.SetForceSwitch(1, !0) : i === TAB_STEP_LEFT && (-1 === (i = this.mNd()) ? this.YFd?.SetForceSwitch(1, !0) : this.JFd?.SelectToggleByIndex(i))
     }
     dNd(i)
     {
-
         var e = this.JFd.GetSelectedIndex();
         t = this.mNd();
         0 === e && i === TAB_STEP_LEFT ? (this.JFd?.ResetSelectIndex(); this.YFd?.SetForceSwitch(1, !0)) : t <= e && i === TAB_STEP_RIGHT ? (this.JFd?.ResetSelectIndex(); this.zFd?.SetForceSwitch(1, !0)) : this.JFd?.SelectToggleByIndex(e + i)
     }
     mNd()
     {
-
         let t = -1;
         return this.jFd?.forEach((i, e) =>
         {
-
             i.IsLock || i.IsDisable || (t = e)
         }), t
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-
         var e, t;
         if (!(i.length <= 1)) return e = i[0];
         i = i[1], "WeaponPage" === e ? (t = this.QFd?.GetGuideUiItem(i)) ? [t, t] : void 0 : "RolePage" === e ? (t = this.WFd?.GetGuideUiItem(i)) ? [t, t] : void 0 : "ItemPage" === e && (t = this.KFd?.GetGuideUiItem(i)) ? [t, t] : void 0

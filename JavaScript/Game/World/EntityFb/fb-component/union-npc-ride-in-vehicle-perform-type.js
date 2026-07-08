@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionNpcRideInVehiclePerformType = exports.unionToUnionNpcRideInVehiclePerformType = exports.UnionNpcRideInVehiclePerformType = void 0;
@@ -11,10 +10,8 @@ var UnionNpcRideInVehiclePerformType;
 
 function unionToUnionNpcRideInVehiclePerformType(e, n)
 {
-
     switch (UnionNpcRideInVehiclePerformType[e])
     {
-
         case "NONE":
             return;
         case "NpcRideInAutoGongduolaPerform":
@@ -28,10 +25,8 @@ function unionToUnionNpcRideInVehiclePerformType(e, n)
 
 function unionListToUnionNpcRideInVehiclePerformType(e, n, o)
 {
-
     switch (UnionNpcRideInVehiclePerformType[e])
     {
-
         case "NONE":
             return;
         case "NpcRideInAutoGongduolaPerform":
@@ -43,7 +38,6 @@ function unionListToUnionNpcRideInVehiclePerformType(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.NpcRideInAutoGongduolaPerform = 1] = "NpcRideInAutoGongduolaPerform";
     e[e.NpcRideInGongduolaPerform = 2] = "NpcRideInGongduolaPerform"

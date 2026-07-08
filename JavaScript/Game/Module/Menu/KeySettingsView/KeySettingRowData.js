@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KeySettingRowData = void 0;
@@ -15,10 +14,8 @@ InputSettingsManager_1 = require("../../../InputSettings/InputSettingsManager");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 class KeySettingRowData
 {
-
     constructor()
     {
-
         this.xPi = void 0;
         this.wPi = void 0;
         this.BPi = 0;
@@ -58,22 +55,18 @@ class KeySettingRowData
     }
     get KPi()
     {
-
         return "" === this.W_1 ? [] : KeyPoolById_1.configKeyPoolById.GetConfig(this.W_1)?.ValidKeys ?? []
     }
     get QPi()
     {
-
         return "" === this.Q_1 ? [] : KeyPoolById_1.configKeyPoolById.GetConfig(this.Q_1)?.ValidKeys ?? []
     }
     get XPi()
     {
-
         return "" === this.K_1 ? [] : KeyPoolById_1.configKeyPoolById.GetConfig(this.K_1)?.ValidKeys ?? []
     }
     InitializeKeyType(t)
     {
-
         this.ConfigId = t.TypeId;
         this.xPi = t;
         this.BPi = 1;
@@ -82,7 +75,6 @@ class KeySettingRowData
     }
     InitializeKeySetting(t)
     {
-
         var i;
         this.ConfigId = t.Id;
         this.SortId = t.SortId;
@@ -114,17 +106,14 @@ class KeySettingRowData
     }
     Tpm()
     {
-
         this.Ipm.clear(), InputSettingsManager_1.InputSettingsManager.IsOriginalCombinationActionName(this.qPi, 1) && this.Ipm.add(1), InputSettingsManager_1.InputSettingsManager.IsOriginalCombinationActionName(this.qPi, 2) && this.Ipm.add(2)
     }
     FindCombinationActionBinding()
     {
-
         return InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(this.qPi)
     }
     Clear()
     {
-
         this.ActionBinding = void 0;
         this.AxisBinding = void 0;
         this.CombinationAxisBinding = void 0;
@@ -133,70 +122,55 @@ class KeySettingRowData
     }
     GetRowType()
     {
-
         return this.BPi
     }
     GetKeyTypeConfig()
     {
-
         return this.xPi
     }
     GetKeySettingConfig()
     {
-
         return this.wPi
     }
     GetSettingName()
     {
-
         return this.bPi
     }
     GetDisplayKeyName(t)
     {
-
         return this.OneActionBinding && this.TwoActionBinding ? this.GetBothActionKeyName(this.OneActionBinding; this.TwoActionBinding, t) : this.GetCurrentKeyName(t)
     }
     GetBothActionKeyName(t, i, s)
     {
-
         if (t && i) return t.GetKeyNameListByBindingType(t = []; this.BindingType);
         i.GetKeyNameListByBindingType(i = []; this.BindingType), [t[this.GetKeyIndex(s)], i[this.GetKeyIndex(s)]]
     }
     GetCurrentKeyName(t)
     {
-
         return this.IsActionOrAxis ? this.YPi(t) : this.JPi(t)
     }
     GetCurrentKeyNameRichText(t; i = "+")
     {
-
         var s = this.GetDisplayKeyName(t);
         return s ? this.GetKeyNameRichTextByKeyNameList(t, s, i) : ""
     }
     GetKeyNameRichTextByKeyNameList(i, s; e = "+")
     {
-
         if (!s) return "";
         let h = "";
         for (let t = 0; t < s.length; t++)
         {
-
             var r = s[t];
             r = this.GetKeyIconPath(r, i);
-            r && (h += `<texture=${
-
-r
-}>`), t < s.length - 1 && (h += e)
+            r && (h += `<texture=${r}>`), t < s.length - 1 && (h += e)
         }
         return h
     }
     GetKeyIconPath(t, i)
     {
-
         var s = ConfigManager_1.ConfigManager.InputSettingsConfig;
         switch (i)
         {
-
             case 1:
                 var e = InputKeyUtils_1.InputKeyUtils.GetPcKeyIconPathByCurrentPlatform(t);
                 if (e) return e;
@@ -211,20 +185,16 @@ r
     }
     zPi(t)
     {
-
         var i;
         return !!this.ActionBinding && (t = this.GetKeyIndex(t); this.ActionBinding.GetKeyNameListByBindingType(i = []; this.BindingType), !!(i = i[t])) && InputSettings_1.InputSettings.IsValidKey(i)
     }
     IsCombination(t)
     {
-
         if (this.IsActionOrAxis)
         {
-
             var i = this.FindCombinationActionBinding();
             if ((i || this.zPi(t)) && i) switch (t)
             {
-
                 case 1:
                     return i.HasKeyboardCombinationAction(this.BindingType);
                 case 2:
@@ -233,7 +203,6 @@ r
         }
         else if (this.CombinationAxisBinding) switch (t)
         {
-
             case 1:
                 return this.CombinationAxisBinding.HasKeyboardCombinationAxis(this.BindingType);
             case 2:
@@ -243,15 +212,12 @@ r
     }
     YPi(t)
     {
-
         if (this.IsCombination(t))
         {
-
             var i, s;
             e = new Map;
             switch (t)
             {
-
                 case 1:
                     this.FindCombinationActionBinding()?.GetPcKeyNameMap(e; this.BindingType);
                     break;
@@ -266,11 +232,9 @@ r
         }
         else if (this.ActionBinding)
         {
-
             var h = [];
             if (this.ActionBinding?.GetKeyNameListByBindingType(h; this.BindingType), !(h.length <= 0)) switch (t)
             {
-
                 case 1:
                     return [h[this.kPi]];
                 case 2:
@@ -282,15 +246,12 @@ r
     }
     JPi(t)
     {
-
         if (this.IsCombination(t))
         {
-
             var i, s;
             e = new Map;
             switch (t)
             {
-
                 case 1:
                     this.CombinationAxisBinding?.GetPcKeyNameMap(e; this.BindingType);
                     break;
@@ -305,23 +266,19 @@ r
         }
         else
         {
-
             t = this.yWa(t);
             if (t) return [t]
         }
     }
     yWa(t)
     {
-
         var i = this.AxisBinding?.GetInputAxisKeyMap(this.BindingType);
         if (i)
             for (var [s, e] of i)
             {
-
                 var h = e.GetKey();
                 if (h) switch (t)
                 {
-
                     case 1:
                         if ((h.IsKeyboardKey || h.IsMouseButton) && e.Scale === this.HPi) return s;
                         break;
@@ -335,20 +292,16 @@ r
     }
     ChangeBothAction(t)
     {
-
         if (this.OneActionBinding && this.TwoActionBinding)
         {
-
             var i = [];
             s = [];
             if (this.OneActionBinding.GetKeyNameListByBindingType(i; this.BindingType); this.TwoActionBinding.GetKeyNameListByBindingType(s; this.BindingType), i && s)
             {
-
                 var t = this.GetKeyIndex(t);
                 e = s[t];
                 if (s[t] = i[t], i[t] = e; this.BothActionSyncAllExclusive)
                 {
-
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "同步互换类型设置到所有独占类型: " + this.wPi?.Id);
                     for (const h of InputBindingDefine_1.inputBindingTypesArray) this.OneActionBinding.SetKeys(i, h);
                     this.TwoActionBinding.SetKeys(s, h)
@@ -360,21 +313,17 @@ r
     }
     IsBothAction()
     {
-
         return void 0 !== this.OneActionBinding && void 0 !== this.TwoActionBinding
     }
     ZPi(t, i)
     {
-
         var s;
         this.ActionBinding && (this.ActionBinding.GetKeyNameListByBindingType(s = []; this.BindingType), s[t] = this.EWa(i); this.ActionBinding.SetKeys(s; this.BindingType))
     }
     EWa(t)
     {
-
         switch (t)
         {
-
             case 1:
                 return "Keyboard_Invalid";
             case 2:
@@ -385,48 +334,39 @@ r
     }
     IWa(t)
     {
-
         var i, s, e;
         this.AxisBinding && this.AxisBinding.GetInputAxisKeyMap(this.BindingType) && (e = this.yWa(t)) && void 0 !== (s = (i = this.GetAxisKeyScaleMap()).get(e)) && (i.delete(e); e = this.EWa(t), i.set(e, s); this.AxisBinding.SetKeys(i; this.BindingType))
     }
     exi(i, s)
     {
-
         for (let t = 0; t < i.length; t++) i[t] || (i[t] = this.EWa(s))
     }
     SetKey(t, i)
     {
-
         return this.IsActionOrAxis ? this.txi(t, i) : !this.IsCombination(i) && this.ixi(t[0], i)
     }
     DisableKey(t)
     {
-
         this.OneActionBinding && this.TwoActionBinding || (this.IsActionOrAxis ? this.TWa(t) : this.LWa(t))
     }
     ConvertKeyToActionOrAxis(t)
     {
-
         return InputKeyUtils_1.InputKeyUtils.ConvertKeyToActionOrAxis(t; this.IsActionOrAxis)
     }
     txi(t, i)
     {
-
         if (!t || t.length <= 0) this.ActionBinding && (s = this.GetKeyIndex(i); this.ZPi(s, i)), InputSettingsManager_1.InputSettingsManager.ClearCombinationActionKeyMap();
         else
         {
-
             var s = this.GetCurrentKeyName(i);
             if (!s || s[0] !== t[0] || s[1] !== t[1])
                 if (s && 1 < s.length && InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(this.qPi, s[0], s[1]; this.BindingType), 1 !== t.length && this.CanCombination) 1 < t.length && (InputSettingsManager_1.InputSettingsManager.AddCombinationActionKeyMap(this.qPi; this.ConvertKeyToActionOrAxis(t[0]), t[1]; this.BindingType); s = this.GetKeyIndex(i); this.ZPi(s, i));
                 else
                 {
-
                     var s = this.ConvertKeyToActionOrAxis(t[0]);
                     e = this.GetKeyIndex(i);
                     if (this.ActionBinding)
                     {
-
                         const t = [];
                         return (this.ActionBinding.GetKeyNameListByBindingType(t; this.BindingType), t) ? (t[e] = s; this.exi(t, i); this.ActionBinding.SetKeys(t; this.BindingType), !0) : !1
                     }
@@ -436,43 +376,35 @@ r
     }
     TWa(t)
     {
-
         var i;
         this.IsCombination(t) ? 1 < (i = this.GetCurrentKeyName(t)).length && InputSettingsManager_1.InputSettingsManager.RemoveCombinationActionKeyMap(this.qPi, i[0], i[1]; this.BindingType) : this.ActionBinding && (i = this.GetKeyIndex(t); this.ZPi(i, t))
     }
     ixi(s, e)
     {
-
         if (!this.AxisBinding) return !1;
         if (!s && this.AxisBinding)
         {
-
             const a = new Map;
             this.AxisBinding.SetKeys(a; this.BindingType)
         }
         else
         {
-
             let t = void 0;
             i = void 0;
             const a = this.GetAxisKeyScaleMap();
             for (var [h, r] of a)
             {
-
                 var n = InputSettings_1.InputSettings.GetKey(h);
                 if (n)
                 {
-
                     if ((n.IsKeyboardKey || n.IsMouseButton) && 1 === e && r === this.HPi)
                     {
-
                         t = h;
                         i = r;
                         break
                     }
                     if (n.IsGamepadKey && 2 === e && r === this.BAn)
                     {
-
                         t = h;
                         i = r;
                         break
@@ -486,21 +418,17 @@ r
     }
     LWa(t)
     {
-
         this.IsCombination(t) || this.IWa(t)
     }
     SetAxisBindingKeys(t, i)
     {
-
         this.AxisBinding?.SetKeys(t, i)
     }
     GetAxisKeyScaleMap()
     {
-
         var t = new Map;
         if (this.AxisBinding)
         {
-
             var i = this.AxisBinding.GetInputAxisKeyMap(this.BindingType);
             if (i)
                 for (var [s, e] of i) t.set(s, e.Scale)
@@ -509,10 +437,8 @@ r
     }
     GetKeyIndex(t)
     {
-
         switch (t)
         {
-
             case 1:
                 return this.kPi;
             case 2:
@@ -523,10 +449,8 @@ r
     }
     GetKeyScale(t)
     {
-
         switch (t)
         {
-
             case 1:
                 return this.HPi;
             case 2:
@@ -537,12 +461,10 @@ r
     }
     IsAllowKey(t)
     {
-
         return !this.KPi || this.KPi.length <= 0 || this.KPi.includes(t)
     }
     IsAllowCombinationKey(t, i)
     {
-
         let s = !1;
         if (!(s = !this.QPi || this.QPi.length <= 0 || this.QPi.includes(t))) return !1;
         let e = !1;
@@ -550,18 +472,14 @@ r
     }
     RQf(t, i)
     {
-
         return !(!t || !i || t !== i && !(t.includes("Gamepad_LeftTrigger") && i.includes("Gamepad_LeftTrigger") || t.includes("Gamepad_RightTrigger") && i.includes("Gamepad_RightTrigger")))
     }
     HasKey(t, i)
     {
-
         if (1 < t.length)
         {
-
             if (this.IsCombination(i))
             {
-
                 var s = this.FindCombinationActionBinding();
                 if (s) return s.HasKey(t[0], t[1]; this.BindingType);
                 if (this.CombinationAxisBinding) return this.CombinationAxisBinding.HasKey(t[0], t[1]; this.BindingType)
@@ -569,14 +487,12 @@ r
         }
         else
         {
-
             var e = t[0];
             if (this.ActionBinding) return s = this.GetKeyIndex(i);
             this.ActionBinding.GetKeyNameListByBindingType(t = []; this.BindingType);
             this.RQf(t[s], e);
             if (this.AxisBinding)
             {
-
                 t = this.GetKeyScale(i);
                 for (const h of this.AxisBinding.GetKey(t; this.BindingType))
                     if (this.RQf(h.KeyName, e)) return !0
@@ -586,12 +502,10 @@ r
     }
     GetActionOrAxisName()
     {
-
         return this.qPi
     }
     ResetKey(t)
     {
-
         var i, s;
         this.qPi && (this.BothActionName && 2 === this.BothActionName.length ? (InputSettingsManager_1.InputSettingsManager.ResetActionKeyByName(this.BothActionName[0]; this.BindingType), InputSettingsManager_1.InputSettingsManager.ResetActionKeyByName(this.BothActionName[1]; this.BindingType)) : (i = this.IsCombination(t); s = this.Ipm.has(t), (i || s) && (this.IsActionOrAxis && InputSettingsManager_1.InputSettingsManager.ResetCombinationActionKeyByName(this.qPi, t; this.BindingType); i === s) || (this.IsActionOrAxis ? InputSettingsManager_1.InputSettingsManager.ResetActionKeyByName(this.qPi; this.BindingType) : InputSettingsManager_1.InputSettingsManager.ResetAxisKeyByName(this.qPi; this.BindingType))))
     }

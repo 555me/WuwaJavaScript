@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionEntityBatchRefresh = exports.unionToUnionEntityBatchRefresh = exports.UnionEntityBatchRefresh = void 0;
@@ -12,10 +11,8 @@ var UnionEntityBatchRefresh;
 
 function unionToUnionEntityBatchRefresh(e, r)
 {
-
     switch (UnionEntityBatchRefresh[e])
     {
-
         case "NONE":
             return;
         case "RandomBatchPoolRefresh":
@@ -31,10 +28,8 @@ function unionToUnionEntityBatchRefresh(e, r)
 
 function unionListToUnionEntityBatchRefresh(e, r, n)
 {
-
     switch (UnionEntityBatchRefresh[e])
     {
-
         case "NONE":
             return;
         case "RandomBatchPoolRefresh":
@@ -48,7 +43,6 @@ function unionListToUnionEntityBatchRefresh(e, r, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.RandomBatchPoolRefresh = 1] = "RandomBatchPoolRefresh";
     e[e.RandomBatchRefresh = 2] = "RandomBatchRefresh";

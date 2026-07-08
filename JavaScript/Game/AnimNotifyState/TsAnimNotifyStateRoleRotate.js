@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ CharacterUnifiedStateTypes_1 = require("../NewWorld/Character/Common/Component/A
 GravityUtils_1 = require("../Utils/GravityUtils");
 class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.旋转速度 = 100;
         this.是否自动朝向目标 = !1;
@@ -26,26 +23,22 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
         this.TmpRotator = void 0
     }
     K2_NotifyBegin(t, i, e)
     {
-
         this.Init();
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-
             t = t.GetEntityNoBlueprint();
             if (!t?.Valid) return !1;
             if (this.在横板模式中禁用)
             {
-
-                if (t.GetComponent(120)?.Active) return !1
+                if (t.GetComponent(122)?.Active) return !1
             }
             else if (this.只在横板模式中生效)
-                if (!t.GetComponent(120)?.Active) return !1;
+                if (!t.GetComponent(122)?.Active) return !1;
             t = t.GetComponent(45);
             if (t?.Valid) return t.SetSkillRotateToTarget(this.是否自动朝向目标, !1, 0), !0
         }
@@ -53,28 +46,24 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState
     }
     K2_NotifyTick(t, i, e)
     {
-
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default && !t.AbilitySystemComponent.HasAnyGameplayTag(this.TagContainer))
         {
-
             var r = t.CharacterActorComponent?.Entity;
             if (!r?.Valid) return !1;
             if (this.在横板模式中禁用)
             {
-
-                if (r.GetComponent(120)?.Active) return !1
+                if (r.GetComponent(122)?.Active) return !1
             }
             else if (this.只在横板模式中生效)
-                if (!r.GetComponent(120)?.Active) return !1;
+                if (!r.GetComponent(122)?.Active) return !1;
             var s = r?.GetComponent(45);
             if (!s?.Valid) return !1;
-            if ((r?.GetComponent(188))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ride) return !1;
+            if ((r?.GetComponent(190))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ride) return !1;
             if (this.是否自动朝向目标) s.SetSkillRotateToTarget(s.GetSkillTargetForAns()?.Valid ?? !1, !1, 0);
             s.SetSkillRotateSpeed(this.旋转速度);
             else
             {
-
                 r = t.CharacterActorComponent;
                 s = r.InputDirectProxy;
                 if (!s.IsNearlyZero()) return t = r.ActorForwardProxy, GravityUtils_1.GravityUtils.RotatorInterpConstantToForActor(r, r.ActorRotationProxy, r.InputRotatorProxy, e, Math.acos(MathUtils_1.MathUtils.Clamp(t.DotProduct(s), -1, 1)) * MathUtils_1.MathUtils.RadToDeg / 180 * this.旋转速度; this.TmpRotator);
@@ -85,11 +74,9 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, i)
     {
-
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-
             t = t.CharacterActorComponent?.Entity?.GetComponent(45);
             if (t?.Valid) return t.SetSkillCanRotate(!1), !0
         }
@@ -97,7 +84,6 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState
     }
     Init()
     {
-
         this.TmpRotator = Rotator_1.Rotator.Create()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeaponResonanceSuccessView = void 0;
@@ -12,27 +11,22 @@ UiManager_1 = require("../../../Ui/UiManager");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class WeaponResonanceSuccessView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.qAt = () =>
         {
-
             UiManager_1.UiManager.CloseView("WeaponResonanceSuccessView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.qAt]]
     }
     OnBeforeShow()
     {
-
         var e = this.OpenParam;
         i = e.WeaponIncId;
         e = e.LastLevel;

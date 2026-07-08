@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ManipulateConfig = void 0;
@@ -14,10 +13,8 @@ MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 SECOND_TO_MICROSECOND = 1e3;
 class ManipulateConfig extends ConfigBase_1.ConfigBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this._nr = void 0;
         this.unr = -0;
@@ -37,19 +34,16 @@ class ManipulateConfig extends ConfigBase_1.ConfigBase
     }
     OnInit()
     {
-
         return this._nr = new Array("Manipulate_Precast_Line_L", "Manipulate_Precast_Line_R", "Manipulate_Precast_Line_F", "Manipulate_Precast_Line_B");
         this.unr = CommonParamById_1.configCommonParamById.GetIntConfig("ManipulatableItemDisconnectDistance");
         this.cnr = CommonParamById_1.configCommonParamById.GetIntConfig("ManipulatableItemSearchRange");
         this.mnr = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulatableItemPushFXAsset");
         this.gnr = new Array, CommonParamById_1.configCommonParamById.GetIntArrayConfig("ManipulatebleItemSearchAngle").forEach(t =>
         {
-
             this.gnr.push(t)
         });
         this.fnr = new Array, CommonParamById_1.configCommonParamById.GetIntArrayConfig("ManipulatebleItemSearchAngleWeight").forEach(t =>
         {
-
             this.fnr.push(t)
         });
         this.pnr = CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatePrecastTime") * SECOND_TO_MICROSECOND;
@@ -64,108 +58,88 @@ class ManipulateConfig extends ConfigBase_1.ConfigBase
     }
     get ManipulatePrecastLines()
     {
-
         return this._nr
     }
     get DisconnectDistance()
     {
-
         return this.unr
     }
     get SearchRange()
     {
-
         return this.cnr
     }
     get PushEffectPath()
     {
-
         return this.mnr
     }
     get SearchAnglesCos()
     {
-
         return this.gnr
     }
     get SearchAnglesWeight()
     {
-
         return this.fnr
     }
     get PrecastTime()
     {
-
         return this.pnr
     }
     get DontUseLineDistance()
     {
-
         return this.vnr
     }
     get CommonItemLine()
     {
-
         return this.Mnr
     }
     get LineFxNsPath()
     {
-
         return this.Enr
     }
     get MatControllerDaPath()
     {
-
         return this.Qsl
     }
     get HandFxPath()
     {
-
         return this.Snr
     }
     get ItemMass()
     {
-
         return this.Inr
     }
     get ItemLinearDamping()
     {
-
         return this.Tnr
     }
     get ItemAngularDampling()
     {
-
         return this.Lnr
     }
     GetPrecastLineValue(t, e)
     {
-
         var a = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(11, t);
         if (a) return this.Dnr(a.ManipulatePoints, a.Duration, e);
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "加载失败，Manipulate Precast表中没有该项", ["Row Name", t])
     }
     GetItemLineValue(t, e)
     {
-
         var a = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(10, t);
         if (a) return this.Dnr(a.ManipulatePoints, a.Duration, e);
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "加载失败，Manipulate Item表中没有该项", ["Row Name", t])
     }
     Dnr(t, e, a)
     {
-
         var i = t.Num();
         e = (i - 1) / e;
         return a <= 0 ? t.Get(0).Location : 1 <= a ? t.Get(i - 1).Location : (i = a * e; a = Math.floor(i); e = t.Get(a); t = t.Get(a + 1), 2 !== e.PointType ? (i = i - a; 0 === e.PointType ? MathUtils_1.MathUtils.LerpVectorOld(e.Location, t.Location, i) : this.Rnr(e.Location, e.LeaveTangent, t.Location, t.ArriveTangent, i)) : e.Location)
     }
     OnClear()
     {
-
         return this._nr = void 0, !(this.mnr = void 0)
     }
     Rnr(t, e, a, i, r)
     {
-
         var n = r * r;
         s = n * r;
         o = 2 * s - 3 * n + 1;

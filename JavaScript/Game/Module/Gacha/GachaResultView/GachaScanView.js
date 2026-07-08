@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GachaScanView = exports.SCENE_ROLE_TAG = exports.SCENE_CAMERA_TAG = void 0;
@@ -44,14 +43,13 @@ SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 GachaDefine_1 = require("../GachaDefine");
 GachaSceneView_1 = require("../GachaUiSceneManager/GachaSceneView");
+RenderUtil_1 = require("../../../Render/Utils/RenderUtil");
 exports.SCENE_CAMERA_TAG = new UE.FName("SequenceCamera");
 exports.SCENE_ROLE_TAG = new UE.FName("Role");
 class GachaScanView extends GachaSceneView_1.GachaSceneView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GachaResult = void 0;
         this.CurIndex = 0;
@@ -81,44 +79,39 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView
         this.mKt = 190;
         this.dKt = 190;
         this.CKt = !1;
+        this.r90 = !1;
         this.gKt = void 0;
         this.C4_ = !1;
         this.NHu = 0;
         this.OWt = () =>
         {
-
             var e;
             i = 5 <= this.lKt && ChannelController_1.ChannelController.CouldShare();
             this.GetItem(18)?.SetUIActive(i), i && (i = ShareRewardById_1.configShareRewardById.GetConfig(2 === ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(this.fKt().e9n.L8n) ? 4 : 3); e = ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(i.Id); this.GetItem(20)?.SetUIActive(e), e) && (e = [...i.Reward][0]; this.NWt?.SetItemInfo(e[0], e[1]))
         };
         this.pKt = () =>
         {
-
             ChannelController_1.ChannelController.ShareGacha([this.fKt()])
         };
         this.vKt = () =>
         {
-
             this._Kt = !0;
             this.AddIndex()
         };
         this.kWt = () =>
         {
-
             this.CKt && this.AddIndex()
         };
         this.MKt = void 0;
         this.EKt = void 0;
         this.OnSequenceEventByStringParam = e =>
         {
-
             var i = this.MKt;
             t = this.EKt;
             s = i.Model;
             r = t.Model;
             switch (e)
             {
-
                 case "Flash1":
                     this.eKt.NiagaraComponent.ReinitializeSystem();
                     break;
@@ -139,23 +132,23 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView
         };
         this.$An = e =>
         {
-
             this.$be && "GachaStart" === e && this.GetHorizontalLayout(6).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()).Play(""; this.$be.GetDisplayCount())
+        };
+        this.Rz0 = e =>
+        {
+            "Show" === e && this.r90 && (this.CKt = !0)
         }
     }
     fKt()
     {
-
         return this.GachaResult[this.CurIndex]
     }
     SKt()
     {
-
         if (!(this.LastIndex < 0)) return this.GachaResult[this.LastIndex]
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UITexture], [5, UE.UITexture], [6, UE.UIHorizontalLayout], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UITexture], [16, UE.UIText], [18, UE.UIItem], [19, UE.UIButtonComponent], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.vKt], [1;
@@ -164,13 +157,12 @@ this.pKt]]
     }
     async OnBeforeStartAsync()
     {
-
+        RenderUtil_1.RenderUtil.BeginPSOSyncMode();
         this.C4_ = 0 === UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.SkyBlending.AllowSettingLerpPerFrame");
         this.C4_ && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.SkyBlending.AllowSettingLerpPerFrame 1"), Info_1.Info.IsLowMemoryDevice && (this.NHu = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.DepthOfFieldQuality"), 0 !== this.NHu) && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.DepthOfFieldQuality 0");
         var e = this.OpenParam;
         if (void 0 !== e && e.SkipOnLoadResourceFinish)
         {
-
             var i = [];
             for (const t of ModelManager_1.ModelManager.GachaModel.CurGachaResult) i.push(t.e9n.L8n);
             await ModelManager_1.ModelManager.GachaModel.PreloadGachaSequence(i)
@@ -181,20 +173,17 @@ this.pKt]]
         this.GachaResult || (this.GachaResult = []);
         this.GetItem(12).SetUIActive(!1), void 0 !== this.GachaResult.find(e =>
         {
-
             e = e.e9n?.L8n ?? 0;
             return 5 === ModelManager_1.ModelManager.GachaModel.GetGachaQuality(e)
         }) && (e = (await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_FiveStar"; this.GetItem(12))).GetComponentByClass(UE.UIItem.StaticClass()); this.zWt = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.zWt.BindSequenceCloseEvent(() =>
         {
-
             this.GetItem(12).SetUIActive(!1);
             this.AfterFiveStarAnimation()
         }));
-        this.gKt = CameraController_1.CameraController.Model.CurrentCameraActor
+        this.gKt = CameraController_1.CameraController.MainModel.CurrentCameraActor
     }
     OnAfterOpenUiScene()
     {
-
         this.exe = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("SceneCamera1"), 0);
         this.eKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Flash1"), 0);
         this.tKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BurstGold"), 0);
@@ -220,7 +209,6 @@ this.pKt]]
     }
     yKt()
     {
-
         this.tKt?.SetActorHiddenInGame(!0);
         this.iKt?.SetActorHiddenInGame(!0);
         this.oKt?.SetActorHiddenInGame(!0);
@@ -230,7 +218,6 @@ this.pKt]]
     }
     IKt()
     {
-
         this.xWt = new SmallItemGrid_1.SmallItemGrid;
         this.xWt.Initialize(this.GetItem(8).GetOwner());
         this.JWt = new SmallItemGrid_1.SmallItemGrid;
@@ -238,31 +225,26 @@ this.pKt]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.OnSequenceEventByStringParam), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.OWt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam; this.OnSequenceEventByStringParam), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.OWt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An)
     }
     Refresh()
     {
-
         this.yKt();
         var e = this.fKt().e9n?.L8n ?? 0;
         e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "抽卡获得物品为空") : (3 === (e = ModelManager_1.ModelManager.GachaModel.GetGachaQuality(e)) ? AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "normal") : 4 === e ? AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "purple") : 5 === e && AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "golden"), AudioSystem_1.AudioSystem.PostEvent("ui_gacha_scan_next"); 5 === e ? (this.GetItem(12).SetUIActive(!0); this.zWt?.PlayLevelSequenceByName("Start", !0)) : this.AfterFiveStarAnimation())
     }
     AfterFiveStarAnimation()
     {
-
         this.RefreshModel();
         this.RefreshView();
         this.OWt()
     }
     RefreshView()
     {
-
         var e = this.fKt();
         i = e.e9n.L8n;
         t = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e.e9n.L8n);
@@ -278,11 +260,9 @@ this.pKt]]
         a = (this.GetButton(0).RootUIComp.SetUIActive(!i); this.$be.RebuildLayout(r), e.h9n);
         if (this.GetItem(11)?.SetUIActive(e.IsNew); this.GetItem(7).SetUIActive(!!a && 0 < a?.length), e.h9n && 0 < e.h9n?.length)
         {
-
             this.xWt.SetActive(!0);
             const o = e.h9n[0];
             var h = {
-
                 Type: 4,
                 ItemConfigId: o.L8n,
                 BottomText: o.n9n.toString(),
@@ -292,7 +272,6 @@ this.pKt]]
             this.xWt.BindOnCanExecuteChange(() => !1);
             this.xWt.BindOnExtendToggleRelease(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(o.L8n)
             })
         }
@@ -300,11 +279,9 @@ this.pKt]]
         t = e.a9n;
         if (this.GetItem(9).SetUIActive(0 < (t?.length ?? 0)), t && 0 < t?.length)
         {
-
             this.JWt.SetActive(!0);
             const n = t[0];
             s = {
-
                 Type: 4,
                 ItemConfigId: n.L8n,
                 BottomText: n.n9n.toString(),
@@ -314,7 +291,6 @@ this.pKt]]
             this.JWt.BindOnCanExecuteChange(() => !1);
             this.JWt.BindOnExtendToggleRelease(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(n.L8n)
             })
         }
@@ -325,15 +301,12 @@ this.pKt]]
     }
     RefreshModel()
     {
-
         var e = this.SKt();
         if (e)
         {
-
             e = e.e9n.L8n;
             switch (ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e))
             {
-
                 case 1:
                     this.TKt();
                     break;
@@ -344,7 +317,6 @@ this.pKt]]
         e = this.fKt();
         if (e)
         {
-
             var t = e.e9n.L8n;
             e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(t);
             s = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(t);
@@ -355,16 +327,13 @@ this.pKt]]
             o = h.Num();
             for (let e = 0; e < o; e++)
             {
-
                 var n = h.Get(e);
                 if (n)
                 {
-
                     var l = n.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
                     _ = l.Num();
                     for (let e = 0; e < _; e++)
                     {
-
                         var d = l.Get(e);
                         d && d.SetTickableWhenPaused(!0)
                     }
@@ -374,18 +343,15 @@ this.pKt]]
             this.CKt = !1;
             1 === s ? (this.SPe.OnPause.Add(() =>
             {
-
                 this.CKt = !0
-            }); a = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnFinished.Add(() =>
+            }); a = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnPause.Add(() =>
             {
-
-                this.CKt = !0
-            }); this.SPe.Play());
+                this.r90 || (this.r90 = !0; this.SPe?.Play())
+            }); this.r90 = !1; r = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(r, 0, "A", 2, 0)));
             this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0);
             let i = 120;
             switch (s)
             {
-
                 case 1:
                     this.lKt = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(t).QualityId;
                     i = this.mKt;
@@ -399,7 +365,6 @@ this.pKt]]
             this.ZWt.StopSequenceByKey("Show");
             this.cKt = TimerSystem_1.GameplayTimerSystem.Forever(() =>
             {
-
                 var e = this.SPe.GetCurrentTime().Time.FrameNumber.Value;
                 this.SPe.GetEndTime().Time.FrameNumber.Value - e < i && (this.ZWt.PlayLevelSequenceByName("Show", !1), TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0)
             }, 100)
@@ -407,50 +372,44 @@ this.pKt]]
     }
     LKt()
     {
-
         var e = this.MKt?.Model;
         i = this.EKt?.Model;
-        e && UiModelUtil_1.UiModelUtil.SetVisible(e, !1), i && UiModelUtil_1.UiModelUtil.SetVisible(i, !1)
+        e && UiModelUtil_1.UiModelUtil.SetVisible(e, !1), i && UiModelUtil_1.UiModelUtil.SetVisible(i, !1);
+        this.DKt()
     }
     RKt()
     {
-
         var e = this.fKt().e9n.L8n;
         e = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(e);
         5 === e.QualityId ? this.hKt?.UpdateGachaShowItem(e.Id, 4) : this.hKt?.UpdateGachaShowItem(e.Id, 3)
     }
     TKt()
     {
-
         this.DKt()
     }
     DKt()
     {
-
         this.SPe && (this.SPe.OnStop.Clear(); this.SPe.Stop(); this.SPe = void 0);
         this.b2t?.IsValid() && (this.b2t.ResetBindings(); this.b2t.SetSequence(void 0); this.b2t.K2_DestroyActor(); this.b2t = void 0)
     }
     UKt(e)
     {
-
         2 === ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) && this.Yjt(e)
     }
     Yjt(e)
     {
-
         var i = this.MKt;
         if (i)
         {
-
             var t = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e);
             let s = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.uKt, e.toString());
             s = s || ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponTransformConfig(t.WeaponType);
             const r = i.Model;
             e = r.CheckGetComponent(2);
             const a = r.CheckGetComponent(1);
-            e?.LoadModelByModelId(t.ModelId, !1, () =>
+            i = ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(t.BreachId);
+            UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(r, i), e?.LoadModelByModelId(t.ModelId, !1, () =>
             {
-
                 s.ShowScabbard || UiModelUtil_1.UiModelUtil.SetVisible(r, !0);
                 var e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(GachaDefine_1.GACHA_WEAPON_CASE), 1);
                 e = (a.Actor?.K2_AttachToActor(e, void 0, 2, 2, 2, !1), Transform_1.Transform.Create());
@@ -464,10 +423,9 @@ this.pKt]]
             });
             5 === t.QualityId ? this.hKt?.WeaponGolden() : 4 === t.QualityId ? this.hKt?.WeaponPurple() : 3 === t.QualityId && this.hKt?.WeaponNormal();
             const h = this.EKt.Model;
-            i = t.Models;
-            s.ShowScabbard && 1 < i.length ? (e = i[1], h.CheckGetComponent(2)?.LoadModelByModelId(e, !1, () =>
+            var e = t.Models;
+            s.ShowScabbard && 1 < e.length ? (t = e[1]; e = h.CheckGetComponent(2), UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(h, i), e?.LoadModelByModelId(t, !1, () =>
             {
-
                 var e = h.CheckGetComponent(1);
                 i = (e.Actor.K2_AttachToActor(a?.Actor, void 0, 2, 1, 1, !1), Transform_1.Transform.Create());
                 i.SetLocation(s.ScabbardOffset), e?.MainMeshComponent?.D_K2_SetRelativeTransform(i.ToUeTransform(), !1, void 0, !1), UiModelUtil_1.UiModelUtil.SetVisible(h, !0)
@@ -476,14 +434,11 @@ this.pKt]]
     }
     AddIndex()
     {
-
         if (this.CurIndex >= this.GachaResult.length - 1) this.Finish();
         else
         {
-
             if (this._Kt)
             {
-
                 var e = this.AKt();
                 if (!(0 < e)) return void this.Finish();
                 this.LastIndex = this.CurIndex;
@@ -496,10 +451,8 @@ this.pKt]]
     }
     AKt()
     {
-
         for (let e = this.CurIndex + 1; e < this.GachaResult.length; e++)
         {
-
             var i = this.GachaResult[e];
             t = i.e9n.L8n;
             t = ModelManager_1.ModelManager.GachaModel.GetGachaQuality(t);
@@ -509,13 +462,10 @@ this.pKt]]
     }
     Finish()
     {
-
         ModelManager_1.ModelManager.GachaModel.CanCloseView = !0, BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "GachaSkip").then(() =>
         {
-
             CameraController_1.CameraController.SetViewTarget(this.gKt, "GachaScanView.Finish"), UiManager_1.UiManager.OpenView("GachaResultView"; this.OpenParam, () =>
             {
-
                 UiManager_1.UiManager.CloseView(this.Info.Name)
             })
         }).finally(void 0);
@@ -523,7 +473,6 @@ this.pKt]]
     }
     OnBeforeShow()
     {
-
         super.OnBeforeShow(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "GachaSkip"), UiSceneManager_1.UiSceneManager.InitGachaItemObserver();
         this.MKt = UiSceneManager_1.UiSceneManager.GetGachaItemObserver(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(5);
         this.EKt = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver();
@@ -533,19 +482,18 @@ this.pKt]]
         this._Kt ? (this.CurIndex = -1; e = this.AKt(); this.CurIndex = 0 < e ? e : 0) : this.CurIndex = 0;
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(6));
         this.ZWt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        this.ZWt.BindSequenceCloseEvent(this.Rz0);
         this.mKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaRoleBeforeEndFrame") ?? this.mKt;
         this.dKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaWeaponBeforeEndFrame") ?? this.dKt;
         this.Refresh()
     }
     OnBeforeHideImplement()
     {
-
         GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.BLOOM);
         this.hKt?.IsValid() && this.hKt?.EndGachaScene(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(0)
     }
     OnBeforeDestroyImplementImplement()
     {
-
         this.uKt = void 0;
         this.zWt?.Clear();
         this.ZWt?.Clear(), UiSceneManager_1.UiSceneManager.DestroyGachaItemObserver(), UiSceneManager_1.UiSceneManager.DestroyWeaponScabbardObserver(this.EKt);
@@ -553,11 +501,10 @@ this.pKt]]
     }
     OnBeforeDestroy()
     {
-
         this.AddChild(this.xWt);
         this.AddChild(this.JWt);
         this.TKt(), ModelManager_1.ModelManager.GachaModel.ReleaseLoadGachaSequence(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("RefreshModel"), UE.KuroSequencePerformanceManager.CloseKuroPerformanceMode();
-        this.C4_ && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.SkyBlending.AllowSettingLerpPerFrame 0"), Info_1.Info.IsLowMemoryDevice && 0 !== this.NHu && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.DepthOfFieldQuality " + this.NHu), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1")
+        this.C4_ && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.SkyBlending.AllowSettingLerpPerFrame 0"), Info_1.Info.IsLowMemoryDevice && 0 !== this.NHu && UE.KuroSequencePerformanceManager.SimpleExecuteCommand("r.DepthOfFieldQuality " + this.NHu), Info_1.Info.IsMacPlatform() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1"), RenderUtil_1.RenderUtil.EndPSOSyncMode()
     }
 }
 exports.GachaScanView = GachaScanView;

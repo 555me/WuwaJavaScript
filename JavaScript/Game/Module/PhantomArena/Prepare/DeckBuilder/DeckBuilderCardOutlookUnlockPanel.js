@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DeckBuilderCardOutlookUnlockPanel = void 0;
@@ -16,10 +15,8 @@ CardOutlookPreviewItem_1 = require("../../Common/CardItem/Item/CardOutlookPrevie
 PhantomArenaController_1 = require("../../PhantomArenaController");
 class DeckBuilderCardOutlookUnlockPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.eVi = void 0;
@@ -27,18 +24,15 @@ class DeckBuilderCardOutlookUnlockPanel extends UiPanelBase_1.UiPanelBase
         this.$pt = void 0;
         this.Uiu = () =>
         {
-
             PhantomArenaController_1.PhantomArenaController.CardOutLookUpRequest(this.Pe.CardId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.eVi = new CardOutlookPreviewItem_1.CardOutlookPreviewItem;
         this.oY1 = new ButtonItem_1.ButtonItem;
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), await Promise.all([this.eVi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
@@ -47,14 +41,12 @@ this.oY1.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]);
     }
     Refresh(e)
     {
-
         this.Pe = e;
         this.eVi.Refresh(e.CardId);
         this.RefreshOutlookUnlockedState()
     }
     RefreshOutlookUnlockedState()
     {
-
         var e, t, i, r;
         o = ModelManager_1.ModelManager.PhantomArenaModel.IsCardOutlookUnlock(this.Pe.CardId);
         this.oY1.SetActive(!o);
@@ -62,12 +54,10 @@ this.oY1.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]);
     }
     PlaySwitchSequence()
     {
-
         this.$pt.PlayOrReplaySequenceByName("Switch")
     }
     PlayShowSequence()
     {
-
         this.$pt.PlayOrReplaySequenceByName("Start")
     }
 }

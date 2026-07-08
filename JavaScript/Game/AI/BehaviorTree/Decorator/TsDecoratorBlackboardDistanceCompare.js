@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -13,10 +12,8 @@ TsAiController_1 = require("../../Controller/TsAiController");
 MAX_ERROR = 10;
 class TsDecoratorBlackboardDistanceCompare extends UE.BTDecorator_BlueprintBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CompareType = 0;
         this.OtherLocationKey = "";
@@ -30,7 +27,6 @@ class TsDecoratorBlackboardDistanceCompare extends UE.BTDecorator_BlueprintBase
     }
     Constructor()
     {
-
         this.LocationCache = Vector_1.Vector.Create();
         this.OtherLocationCache = Vector_1.Vector.Create();
         this.IsInitTsVariables = !1;
@@ -40,12 +36,10 @@ class TsDecoratorBlackboardDistanceCompare extends UE.BTDecorator_BlueprintBase
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsCompareType = this.CompareType; this.TsOtherLocationKey = this.OtherLocationKey; this.TsCompareValue = this.CompareValue; this.LocationCache = Vector_1.Vector.Create(); this.OtherLocationCache = Vector_1.Vector.Create())
     }
     PerformConditionCheckAI(r, t)
     {
-
         if (!(r instanceof TsAiController_1.default)) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
 r.GetClass().GetName()]), !1;
         var e = r.GetEntity();
@@ -54,7 +48,6 @@ r.GetClass().GetName()]), !1;
         var s = r.AiController.CharActorComp;
         if (this.LocationCache.DeepCopy(s.ActorLocationProxy); this.TsOtherLocationKey)
         {
-
             e = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(e.Id; this.TsOtherLocationKey);
             if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "不存在BlackboardKey", ["Key";
 this.TsOtherLocationKey], ["Tree";
@@ -63,7 +56,6 @@ this.TreeAsset?.GetName()]), !1;
         }
         else
         {
-
             e = s.CreatureData.GetInitLocation();
             if (!e) return !1;
             this.OtherLocationCache.DeepCopy(e)
@@ -73,7 +65,6 @@ this.TreeAsset?.GetName()]), !1;
         o = this.TsCompareValue * this.TsCompareValue;
         switch (this.TsCompareType)
         {
-
             case 0:
                 return Math.abs(i - o) <= MAX_ERROR;
             case 1:

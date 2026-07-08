@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InputAxisKey = void 0;
@@ -10,10 +9,8 @@ FNameUtil_1 = require("../../../Core/Utils/FNameUtil");
 InputSettings_1 = require("../InputSettings");
 class InputAxisKey
 {
-
     constructor()
     {
-
         this.AxisName = "";
         this.Scale = -0;
         this.KeyName = "";
@@ -24,7 +21,6 @@ class InputAxisKey
     }
     CreateUeData()
     {
-
         this.UeAxisName = FNameUtil_1.FNameUtil.GetDynamicFName(this.AxisName);
         this.UeKeyName = FNameUtil_1.FNameUtil.GetDynamicFName(this.KeyName);
         this.UeKey = new UE.Key(this.UeKeyName);
@@ -32,7 +28,6 @@ class InputAxisKey
     }
     static New(t, e, i)
     {
-
         var s = new InputAxisKey;
         return s.AxisName = t;
         s.Scale = e;
@@ -40,7 +35,6 @@ class InputAxisKey
     }
     static NewByInputAxisKeyMapping(t)
     {
-
         var e = new InputAxisKey;
         return e.AxisName = t.AxisName.toString();
         e.Scale = t.Scale;
@@ -48,7 +42,6 @@ class InputAxisKey
     }
     static Refresh(t, e, i, s)
     {
-
         t.AxisName = e;
         t.Scale = i;
         t.KeyName = s;
@@ -61,22 +54,18 @@ class InputAxisKey
     }
     ToUeInputAxisKeyMapping()
     {
-
         return this.UeInputAxisKeyMapping
     }
     GetKey()
     {
-
         return InputSettings_1.InputSettings.GetKey(this.KeyName)
     }
     GetKeyIconPath()
     {
-
         return this.GetKey()?.GetKeyIconPath() ?? ""
     }
     IsEqual(t)
     {
-
         return this.AxisName === t.AxisName.toString() && this.KeyName === t.Key.KeyName.toString() && this.Scale === t.Scale
     }
 }

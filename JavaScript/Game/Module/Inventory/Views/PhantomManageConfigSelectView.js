@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomManageConfigSelectView = void 0;
@@ -13,27 +12,22 @@ GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 PhantomManageConfigSelectGroup_1 = require("./PhantomManageConfigSelectGroup");
 class PhantomManageConfigSelectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Scroll = void 0;
         this.C0t = void 0;
         this.sft = void 0;
         this.eGu = () =>
         {
-
             return new PhantomManageConfigSelectGroup_1.SelectGroup
         };
         this.tGu = () =>
         {
-
             for (const e of this.Scroll.GetScrollItemList()) e.ResetSelect()
         };
         this.iGu = () =>
         {
-
             var e = this.rGu();
             this.C0t.CallbackConfirm(e);
             this.CloseMe()
@@ -41,7 +35,6 @@ class PhantomManageConfigSelectView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent]];
         this.BtnBindInfo = [[1;
 this.tGu], [2;
@@ -49,12 +42,10 @@ this.iGu]]
     }
     OnBeforeCreate()
     {
-
         this.C0t = this.OpenParam
     }
     async OnCreateAsync()
     {
-
         var e = this.C0t.GridType;
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         t = await this.LoadPrefabAsync(i, void 0);
@@ -62,7 +53,6 @@ this.iGu]]
     }
     OnStart()
     {
-
         this.sft.SetUIParent(this.GetScrollViewWithScrollbar(0).ContentUIItem);
         this.Scroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.eGu; this.sft.GetOwner());
         var e = this.oGu();
@@ -70,7 +60,6 @@ this.iGu]]
     }
     oGu()
     {
-
         var e = this.C0t;
         i = e.RuleIdList;
         t = e.FilterId;
@@ -78,11 +67,9 @@ this.iGu]]
         a = [];
         for (const n of i)
         {
-
             var o = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(n);
             s = e.ValueMap.get(n) ?? [];
             o = {
-
                 FilterId: t,
                 FilterRuleId: n,
                 HasSelectAll: r,
@@ -95,12 +82,10 @@ this.iGu]]
     }
     rGu()
     {
-
         var e = this.Scroll.GetScrollItemList();
         i = new Map;
         for (const a of e)
         {
-
             var t = a.GetRuleId();
             r = a.GetSelectValueList();
             i.set(t, r)

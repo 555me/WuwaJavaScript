@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionJigsawCompleteCondition = exports.unionToUnionJigsawCompleteCondition = exports.UnionJigsawCompleteCondition = void 0;
@@ -13,10 +12,8 @@ var UnionJigsawCompleteCondition;
 
 function unionToUnionJigsawCompleteCondition(e, i)
 {
-
     switch (UnionJigsawCompleteCondition[e])
     {
-
         case "NONE":
             return;
         case "ActivateAllCorrectPiece":
@@ -34,10 +31,8 @@ function unionToUnionJigsawCompleteCondition(e, i)
 
 function unionListToUnionJigsawCompleteCondition(e, i, t)
 {
-
     switch (UnionJigsawCompleteCondition[e])
     {
-
         case "NONE":
             return;
         case "ActivateAllCorrectPiece":
@@ -53,7 +48,6 @@ function unionListToUnionJigsawCompleteCondition(e, i, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ActivateAllCorrectPiece = 1] = "ActivateAllCorrectPiece";
     e[e.ActivateSpecifiedPiece = 2] = "ActivateSpecifiedPiece";

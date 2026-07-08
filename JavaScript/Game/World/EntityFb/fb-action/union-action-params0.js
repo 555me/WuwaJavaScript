@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionActionParams0 = exports.unionToUnionActionParams0 = exports.UnionActionParams0 = void 0;
@@ -264,10 +263,8 @@ var UnionActionParams0;
 
 function unionToUnionActionParams0(e, t)
 {
-
     switch (UnionActionParams0[e])
     {
-
         case "NONE":
             return;
         case "Interact":
@@ -787,10 +784,8 @@ function unionToUnionActionParams0(e, t)
 
 function unionListToUnionActionParams0(e, t, r)
 {
-
     switch (UnionActionParams0[e])
     {
-
         case "NONE":
             return;
         case "Interact":
@@ -1308,7 +1303,6 @@ function unionListToUnionActionParams0(e, t, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.Interact = 1] = "Interact";
     e[e.AcceptCurrentQuest = 2] = "AcceptCurrentQuest";

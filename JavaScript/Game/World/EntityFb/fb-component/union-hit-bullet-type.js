@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionHitBulletType = exports.unionToUnionHitBulletType = exports.UnionHitBulletType = void 0;
@@ -14,10 +13,8 @@ var UnionHitBulletType;
 
 function unionToUnionHitBulletType(t, e)
 {
-
     switch (UnionHitBulletType[t])
     {
-
         case "NONE":
             return;
         case "HitBulletTypeAllCharacterAttack":
@@ -37,10 +34,8 @@ function unionToUnionHitBulletType(t, e)
 
 function unionListToUnionHitBulletType(t, e, l)
 {
-
     switch (UnionHitBulletType[t])
     {
-
         case "NONE":
             return;
         case "HitBulletTypeAllCharacterAttack":
@@ -58,7 +53,6 @@ function unionListToUnionHitBulletType(t, e, l)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.HitBulletTypeAllCharacterAttack = 1] = "HitBulletTypeAllCharacterAttack";
     t[t.HitBulletTypeCrystalAttack = 2] = "HitBulletTypeCrystalAttack";

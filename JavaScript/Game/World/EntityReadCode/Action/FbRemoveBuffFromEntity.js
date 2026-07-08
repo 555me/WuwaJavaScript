@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbRemoveBuffFromEntity = void 0;
 class FbRemoveBuffFromEntity
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.a_h = !1;
         this.I9o = 0;
@@ -21,21 +18,17 @@ class FbRemoveBuffFromEntity
     }
     static Create(t)
     {
-
         if (t) return new FbRemoveBuffFromEntity(t)
     }
     get EntityId()
     {
-
         return this.a_h || (this.a_h = !0; this.I9o = this.FbDataInternal.entityId());
         this.I9o
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var i = this.FbDataInternal.entityIdsLength();
@@ -47,10 +40,8 @@ class FbRemoveBuffFromEntity
     }
     get BuffIds()
     {
-
         if (!this.Vph)
         {
-
             this.Vph = !0;
             this.jph = new Array;
             var i = this.FbDataInternal.buffIdsLength();

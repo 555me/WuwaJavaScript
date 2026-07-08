@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -21,27 +20,22 @@ BulletController_1 = require("./BulletController");
 BulletUtil_1 = require("./BulletUtil");
 class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
 {
-
     Constructor()
     {}
     static CreateBulletForDebug(t, e)
     {
-
         return BulletController_1.BulletController.CreateBulletForDebug(t, e)
     }
     static GetSpecialBulletToSkillId(t, e)
     {
-
         return "" !== e ? e : (e = CharacterBuffIds_1.specialBulletToSkillIdMap.get(t)) ? e.toString() : ""
     }
     static CreateBulletFromGA(t, e, r, l; a = !0; o = void 0)
     {
-
         var i;
         l = BulletBlueprintFunctionLibrary.GetSpecialBulletToSkillId(e, l);
         return "" === l ? (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 35, "CreateBulletFromGA的SkillId为空", ["bullet", e]), -1) : (i = BulletUtil_1.BulletUtil.GetSkillContextId(t.GetEntityNoBlueprint(), Number(l)), (e = BulletController_1.BulletController.CreateBulletCustomTarget(t, e, r,
         {
-
             SkillId: Number(l),
             SkillContextId: i,
             SyncType: a ? 1 : 0,
@@ -51,37 +45,30 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetBulletActorById(t)
     {
-
         t = EntitySystem_1.EntitySystem.Get(t);
-        if (t?.Valid) return t.GetComponent(182).Owner
+        if (t?.Valid) return t.GetComponent(184).Owner
     }
     static DestroyBullet(t, e; r = !1)
     {
-
         return BulletController_1.BulletController.DestroyBullet(t, e, 0, r), !0
     }
     static DestroyAllBullet(t = !1)
     {
-
         BulletController_1.BulletController.DestroyAllBullet(t)
     }
     static DestroySpecifiedBullet(t, e; r = !1; l = 0; a = 0)
     {
-
         BulletController_1.BulletController.DestroySpecifiedBullet(t, e, r, l, a)
     }
     static GetSpecifiedBulletCount(t, e)
     {
-
         return BulletController_1.BulletController.GetSpecifiedBulletCount(t, e)
     }
     static GetCharacterLaunchedBulletIds(t)
     {
-
         t = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(t);
         if (t)
         {
-
             var e = UE.NewArray(UE.BuiltinInt);
             for (const r of t) e.Add(r.Id);
             return e
@@ -89,37 +76,30 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static DebugShowBulletCollision(t, e)
     {
-
         ModelManager_1.ModelManager.BulletModel.SetBulletCollisionDraw(e, t)
     }
     static DebugShowBulletTrace(t, e)
     {
-
         ModelManager_1.ModelManager.BulletModel.SetBulletTraceDraw(e, t)
     }
     static GetIsShowBulletCollision(t)
     {
-
         return ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(t)
     }
     static GetIsShowBulletTrace(t)
     {
-
         return ModelManager_1.ModelManager.BulletModel?.ShowBulletTrace(t) ?? !1
     }
     static FrozenBulletTimeByBulletName(t, e, r)
     {
-
         BulletUtil_1.BulletUtil.FrozenCharacterBullet(t.GetEntityIdNoBlueprint(), e, r)
     }
     static SetEntityIdByCustomKey(t, e, r)
     {
-
         ModelManager_1.ModelManager.BulletModel.SetEntityIdByCustomKey(t, e, r)
     }
     static GetAllBullet()
     {
-
         var t = UE.NewArray(UE.BuiltinInt);
         for (const e of ModelManager_1.ModelManager.BulletModel.GetAttackerBulletIterator())
             for (const r of e) t.Add(r.Id);
@@ -127,59 +107,48 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static GetBulletTransform(t)
     {
-
         return BulletBlueprintFunctionLibrary.GetBulletInfo(t)?.ActorComponent.ActorTransform
     }
     static GetBulletAttacker(t)
     {
-
         return BulletBlueprintFunctionLibrary.GetBulletInfo(t)?.AttackerActorComp.Owner
     }
     static GetBulletCollision(t)
     {
-
         return BulletBlueprintFunctionLibrary.GetBulletInfo(t)?.CollisionInfo.CollisionComponent
     }
     static GetBulletName(t)
     {
-
         return BulletBlueprintFunctionLibrary.GetBulletInfo(t)?.BulletDataMain.BulletName
     }
     static SetBulletStopHitTrue(t)
     {
-
         t = BulletBlueprintFunctionLibrary.GetBulletInfo(t)?.CollisionInfo;
         t && (t.StopHit = !0)
     }
     static SetBulletTarget(t, e)
     {
-
         t = BulletBlueprintFunctionLibrary.GetBulletInfo(t);
         e ? t?.SetTargetById(e.GetEntityIdNoBlueprint()) : t?.SetTargetById(0)
     }
     static SetBulletSummon(t)
     {
-
         BulletBlueprintFunctionLibrary.GetBulletInfo(t)?.ChildInfo?.SetIsActiveSummonChildBullet(!0)
     }
     static SetBulletTransform(t, e)
     {
-
         BulletBlueprintFunctionLibrary.GetBulletInfo(t)?.ActorComponent.SetActorTransform(e)
     }
     static SetBeginSpeed(t, e)
     {
-
         BulletController_1.BulletController.SetBulletSpeedRatio(t, e)
     }
     static GetBulletInfo(t)
     {
-
         return ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()
     }
     static CalSectorPoints(e, t, r, l, a, o, i)
     {
-
         t.Normalize(MathCommon_1.MathCommon.SmallNumber), r.Normalize(MathCommon_1.MathCommon.SmallNumber);
         var u = 0 < o ? l / o : l;
         let n = t.RotateAngleAxis(l / 2 * -1, r).op_Multiply(a);
@@ -187,7 +156,6 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         i.Add(t);
         for (let t = 0; t < o; t++)
         {
-
             n = n.RotateAngleAxis(u, r);
             var c = e.op_Addition(n);
             i.Add(c)
@@ -195,12 +163,10 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static RectangleTriangles(t, e, r, l, a)
     {
-
         a.Add(r), a.Add(l), a.Add(e), a.Add(r), a.Add(e), a.Add(t)
     }
     static CalcPipe(t, e, r, l, a, o, i, u, n)
     {
-
         e.Normalize(MathCommon_1.MathCommon.SmallNumber), r.Normalize(MathCommon_1.MathCommon.SmallNumber);
         var c = Vector_1.Vector.Create(r);
         o = (c.MultiplyEqual(o), Vector_1.Vector.Create(t));
@@ -214,7 +180,6 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         BulletBlueprintFunctionLibrary.CalSectorPoints(s.ToUeVectorOld(), e, r, 360, l, i, o);
         for (let t = 0; t < _ - 1; t++)
         {
-
             var M = C + t;
             p = C + t + 1;
             y = m + t;
@@ -236,12 +201,10 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static CircleTriangles(e, r, l, a, o)
     {
-
         for (let t = r; t < l; t++) a ? (o.Add(e), o.Add(t + 1), o.Add(t)) : (o.Add(e), o.Add(t), o.Add(t + 1))
     }
     static CalcSector(t, e, r, l, a, o, i, u, n)
     {
-
         e.Normalize(MathCommon_1.MathCommon.SmallNumber), r.Normalize(MathCommon_1.MathCommon.SmallNumber);
         var u = (0, puerts_1.$unref)(u);
         c = (0, puerts_1.$unref)(n);
@@ -254,7 +217,6 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         BulletBlueprintFunctionLibrary.CircleTriangles(0, 1, s, !1, c), BulletBlueprintFunctionLibrary.CircleTriangles(B, B + 1, o, !0, c), MathUtils_1.MathUtils.IsNearlyEqual(n, MathCommon_1.MathCommon.RoundAngle) || (BulletBlueprintFunctionLibrary.RectangleTriangles(1, B + 1, 0, B, c), BulletBlueprintFunctionLibrary.RectangleTriangles(0, B, s, o, c));
         for (let t = 1; t < s; t++)
         {
-
             var _ = t;
             C = t + 1;
             m = B + _;
@@ -264,12 +226,10 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static CalcBulletInitLocation(a, o, i)
     {
-
         var u = o.D_GetTransform();
         o = Quat_1.Quat.Create();
         if (Rotator_1.Rotator.Create(0, 90, 0).Quaternion(o); u.SetRotation(o.ToUeQuat()); 3 === a.移动设置.运动轨迹类型)
         {
-
             let t = void 0;
             e = 0;
             r = void 0;
@@ -283,7 +243,6 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         e = Vector_1.Vector.Create();
         switch (e.FromUeVector(a.基础设置.出生位置偏移), a.基础设置.出生位置基准)
         {
-
             case 0:
             case 6:
                 t.FromUeVector(u.TransformPosition(e.ToUeVector()));
@@ -303,18 +262,15 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static AttachToBone(t, e, r)
     {
-
         var l = r.移动设置.子弹跟随类型;
         0 === l ? e.K2_AttachToComponent(t, r.移动设置.骨骼名字, 1, 1, 1, !0) : 3 === l && (e.K2_AttachToComponent(t, r.移动设置.骨骼名字, 1, 1, 1, !0); l = UE.KismetMathLibrary.Conv_VectorToVectorDouble(r.基础设置.出生位置偏移), e.D_K2_SetActorRelativeLocation(l, !1, void 0, !1), e.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0))
     }
     static CalcBulletInitRotator(t, e, r, l, a)
     {
-
         var o = Rotator_1.Rotator.Create();
         if (3 === t.移动设置.运动轨迹类型) return e.K2_GetActorRotation();
         switch (t.移动设置.出生初速度方向基准)
         {
-
             case 0:
                 var i = e.GetActorForwardVector().RotateAngleAxis(90, Vector_1.Vector.UpVector);
                 o.FromUeRotator(i.Rotation());
@@ -342,12 +298,10 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static CalcBulletRotator(e, r, l, a, o)
     {
-
         var t = Rotator_1.Rotator.Create();
         i = Vector_1.Vector.Create();
         switch (e.移动设置.运动轨迹类型)
         {
-
             case 0:
                 t.FromUeRotator(r.K2_GetActorRotation());
                 break;
@@ -358,7 +312,6 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
                 break;
             case 3:
             {
-
                 var u = e.移动设置.运动轨迹参数数据.Get(0);
                 n = e.移动设置.移动速度 * o * MathCommon_1.MathCommon.RadToDeg / u.X;
                 i.Set(0, Math.sin(u.Z * MathCommon_1.MathCommon.DegToRad), Math.cos(u.Z * MathCommon_1.MathCommon.DegToRad));
@@ -373,29 +326,24 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static CalcBulletLocation(t, e, r)
     {
-
         return e.D_K2_GetActorLocation().op_Addition(e.D_GetActorForwardVector().op_Multiply(t.移动设置.移动速度 * r))
     }
     static GetCampRelationship(t, e)
     {
-
         return CampUtils_1.CampUtils.GetCampRelationship(t, e)
     }
     static GetCamp(t)
     {
-
         let e = -1;
         var t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t);
         return e = t?.Valid && (t = t.Entity.GetComponent(0)) ? t.GetEntityCamp() : e
     }
     static NotifyProcessKuroBulletOperationList()
     {
-
         ControllerHolder_1.ControllerHolder.BulletController.ProcessKuroBulletOperationList()
     }
     static NotifyExistedImmediatelyOperation(t)
     {
-
         ControllerHolder_1.ControllerHolder.BulletController.ProcessKuroBulletOperation(t)
     }
 }

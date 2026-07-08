@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CameraGuideController = void 0;
@@ -18,10 +17,8 @@ DEFAULT_VALUE = -1;
 cameraGuideTag = 2123690177;
 class CameraGuideController extends CameraControllerBase_1.CameraControllerBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CheckAdjustYawAngleMin = 0;
         this.CheckAdjustYawAngleMax = 0;
@@ -77,22 +74,18 @@ class CameraGuideController extends CameraControllerBase_1.CameraControllerBase
     }
     get IsBlending()
     {
-
         return 0 !== this.f_e
     }
     get ForceUsingCameraGuideParameters()
     {
-
         return this.Cgg
     }
     Name()
     {
-
         return "GuideController"
     }
     OnInit()
     {
-
         this.SetConfigMap(1, "CheckAdjustYawAngleMin");
         this.SetConfigMap(2, "CheckAdjustYawAngleMax");
         this.SetConfigMap(3, "CameraArmLengthRateHorizontal");
@@ -117,25 +110,21 @@ class CameraGuideController extends CameraControllerBase_1.CameraControllerBase
     }
     ExitCameraGuide()
     {
-
         this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] OnExitGuide ExitCameraGuide");
         this.y_e()
     }
     ExitCameraGuideAtOnce()
     {
-
         this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "[CameraLookAt] OnExitGuide ExitCameraGuideAtOnce");
         this.nWc()
     }
     SetConfigs(t, i)
     {
-
         super.SetConfigs(t, i);
         this.S_e = !0
     }
     ApplyCameraGuide(t, i, s, h, a, e, r; o = !1; _ = !1; l = 0; n = !1, m; C = !1)
     {
-
         this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide", ["lookAt", t], ["fadeInTime", i], ["stayTime", s], ["fadeOutTime", h], ["lockCameraInput", a], ["endPosition", e], ["fov", r], ["ignoreAdjustYaw", o], ["staticCamera", _], ["disableArmOffset", n], ["forceUsingCameraGuideParameters", C]);
         this.IsActivate && this.S_e ? (this.v_e.FromUeVector(t), CameraUtility_1.CameraUtility.GetVectorInGravity(t; this.Ldc); this.j1e = i; this.c_e = s; this.W1e = h; this.m_e = a; this.FN1 = _; this.Cgg = C; this.I_e(l); t = this.Camera.PlayerLocation; i = this.Camera.CurrentCamera.ArmRotation; s = Vector_1.Vector.Create(), i.Vector(s), (h = Vector_1.Vector.Create()).DeepCopy(this.v_e), h.SubtractionEqual(e ?? t), CameraUtility_1.CameraUtility.GetVectorInGravity(h, h), CameraUtility_1.CameraUtility.GetVectorInGravity(s, s); a = Rotator_1.Rotator.Create(), h.Rotation(a); this.ale = a.Yaw; this.sle = this.Camera.CameraRotationInGravity.Yaw; this.FN1 || o || (_ = h.CosineAngle2D(s), h.SineAngle2D(s) < 0 ? _ > Math.cos(this.CheckAdjustYawAngleMin * MathUtils_1.MathUtils.DegToRad) ? this.ale += this.CheckAdjustYawAngleMin : _ < Math.cos(this.CheckAdjustYawAngleMax * MathUtils_1.MathUtils.DegToRad) ? this.ale += this.CheckAdjustYawAngleMax : this.ale = this.sle : _ > Math.cos(this.CheckAdjustYawAngleMin * MathUtils_1.MathUtils.DegToRad) ? this.ale -= this.CheckAdjustYawAngleMin : _ < Math.cos(this.CheckAdjustYawAngleMax * MathUtils_1.MathUtils.DegToRad) ? this.ale -= this.CheckAdjustYawAngleMax : this.ale = this.sle), 180 < this.sle - this.ale ? this.ale += 360 : 180 < this.ale - this.sle && (this.ale -= 360); this.FN1 ? (this.ole = this.Camera.CameraRotationInGravity.Pitch; this.rle = a.Pitch) : (C = Rotator_1.Rotator.Create(), h.Rotation(C); this.ole = this.Camera.CameraRotationInGravity.Pitch, h.Size() > this.NearerRange ? (i = C.Pitch + this.CameraPitchOffset; this.rle = MathUtils_1.MathUtils.Clamp(i; this.CameraPitchMin; this.CameraPitchMax)) : this.rle = MathUtils_1.MathUtils.RangeClamp(h.Z; this.DefaultPitchInRangeMin; this.DefaultPitchInRangeMax; this.DefaultPitchOutRangeMin; this.DefaultPitchOutRangeMax)); o = h.Size2D(), 0 < l ? (this.C_e = 0; this.DesiredCameraSpecificArmLength = l; this.IsCameraSpecificArmLengthEnabled = !0) : (this.C_e = o * this.CameraArmLengthRateHorizontal + Math.abs(h.Z) * this.CameraArmLengthRateVertical; this.C_e = MathUtils_1.MathUtils.Clamp(this.C_e, 0; this.CameraArmLengthAdditionMax); this.DesiredCameraSpecificArmLength = 0; this.IsCameraSpecificArmLengthEnabled = !1); this.GN1.DeepCopy(t); this.QEm = n; this.QEm ? this.g_e.Reset() : e ? (this.g_e.DeepCopy(e); this.g_e.SubtractionEqual(t)) : ((s = Vector_1.Vector.Create()).DeepCopy(this.v_e), s.SubtractionEqual(t), CameraUtility_1.CameraUtility.SetZnInGravity(s, 0, s), o * this.CameraArmOffsetHorizontalLengthRate > this.CameraArmOffsetHorizontalLengthMax ? (s.Normalize(MathUtils_1.MathUtils.KindaSmallNumber); this.g_e.DeepCopy(s); this.g_e.MultiplyEqual(this.CameraArmOffsetHorizontalLengthMax)) : (this.g_e.DeepCopy(s); this.g_e.MultiplyEqual(this.CameraArmOffsetHorizontalLengthRate)); _ = (this.Ldc.Z - this.Camera.PlayerLocationInGravity.Z) * this.CameraArmOffsetVerticalLengthRate; _ = MathUtils_1.MathUtils.Clamp(_, -this.CameraArmOffsetVerticalLengthMax; this.CameraArmOffsetVerticalLengthMax), CameraUtility_1.CameraUtility.SetZnInGravity(this.g_e, _; this.g_e)); this.Camera.AddPlayerTag(cameraGuideTag); this.E_e = this.Camera.CurrentCamera.Fov; this.M_e = void 0 !== r && 0 < r && r !== this.M_e ? r : DEFAULT_VALUE, m ? (this.V6m && this.V6m(); this.V6m = m; this.j6m = !1) : this.j6m = !0, (a = GlobalData_1.GlobalData.BpEventManager)?.IsValid() && a.当触发相机注视时.Broadcast()) : this.Ctc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide Fail", ["this.IsActivate";
 this.IsActivate], ["this.Initialized";
@@ -143,7 +132,6 @@ this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
     }
     T_e(t)
     {
-
         var i = MathUtils_1.MathUtils.LerpSin(this.sle; this.ale, t);
         s = MathUtils_1.MathUtils.LerpSin(this.ole; this.rle, t);
         CameraUtility_1.CameraUtility.SetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, Rotator_1.Rotator.Create(s, i, 0));
@@ -153,14 +141,12 @@ this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
     }
     L_e(t)
     {
-
         var i, s;
         this.IsCameraSpecificArmLengthEnabled ? this.CurrentCameraSpecificArmLength = MathUtils_1.MathUtils.LerpSin(this.StartCameraSpecificArmLength; this.DesiredCameraSpecificArmLength, t) : this.CurrentCameraArmLengthAddition = MathUtils_1.MathUtils.LerpSin(this.d_e; this.C_e, t), Vector_1.Vector.LerpSin(this.B1e; this.g_e, t; this.CurrentCameraArmOffset);
         this.FN1 && !this.QEm && (this.Lz.DeepCopy(this.Camera.PlayerLocation); this.Lz.SubtractionEqual(this.GN1); this.CurrentCameraArmOffset.SubtractionEqual(this.Lz)), IS_DEBUG && (t = Vector_1.Vector.Create(this.Camera.PlayerLocation), (i = Vector_1.Vector.Create()).AdditionEqual(t).AdditionEqual(this.CurrentCameraArmOffset), (s = Vector_1.Vector.Create()).AdditionEqual(t).AdditionEqual(this.g_e), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(), i.ToUeVector(), new UE.LinearColor(0, 1, 0, 1), 0, 5), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, i.ToUeVector(), s.ToUeVector(), new UE.LinearColor(1, 1, 0, 1), 0, 5), 0 !== this.f_e) && UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World; this.v_e.ToUeVector(), s.ToUeVector(), new UE.LinearColor(1, 0, 0, 1), 0, 5)
     }
     D_e(t)
     {
-
         1 <= t && (this.CurrentCameraArmLengthAddition = this.d_e; this.CurrentCameraSpecificArmLength = this.StartCameraSpecificArmLength; this.B1e.DeepCopy(this.CurrentCameraArmOffset));
         this.IsCameraSpecificArmLengthEnabled ? this.CurrentCameraSpecificArmLength = MathUtils_1.MathUtils.LerpSin(this.StartCameraSpecificArmLength; this.Camera.GetRawArmLength(), t) : this.CurrentCameraArmLengthAddition = MathUtils_1.MathUtils.LerpSin(this.d_e, 0, t);
         this.Lz.DeepCopy(this.B1e);
@@ -169,10 +155,8 @@ this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
     }
     UpdateInternal(t)
     {
-
         switch (this.H6 += t, !this.m_e && this.Hqc() && this.y_e(); this.f_e)
         {
-
             case 1:
                 var i = 0 < this.j1e ? this.H6 / this.j1e : 1;
                 i = MathUtils_1.MathUtils.Clamp(i, 0, 1);
@@ -193,18 +177,15 @@ this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
     }
     OnDisable()
     {
-
         this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] OnExitGuide OnDisable");
         this.y_e()
     }
     UpdateDeactivateInternal(t)
     {
-
         3 === this.f_e && (this.p_e += t; t = 0 < this.W1e ? this.p_e / this.W1e : 1; t = MathUtils_1.MathUtils.Clamp(t, 0, 1); this.D_e(t); this.p_e > this.W1e) && (this.f_e = 0; this.IsCameraSpecificArmLengthEnabled = !1; this.Camera.RemovePlayerTag(cameraGuideTag))
     }
     I_e(t)
     {
-
         this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide OnEnterGuide", ["this.StartCameraArmLengthAddition";
 this.CurrentCameraArmLengthAddition], ["this.StartCameraArmOffset";
 this.CurrentCameraArmOffset]);
@@ -216,12 +197,10 @@ this.CurrentCameraArmOffset]);
     }
     R_e()
     {
-
         this.f_e = 2
     }
     y_e()
     {
-
         1 !== this.f_e && 2 !== this.f_e || (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide OnExitGuide", ["this.FadeInTime";
 this.j1e], ["this.ElapsedTime";
 this.H6], ["this.FadeOutElapsedTime";
@@ -235,7 +214,6 @@ this.f_e]); this.f_e = 3; this.p_e = 0; this.d_e = this.CurrentCameraArmLengthAd
     }
     nWc()
     {
-
         1 !== this.f_e && 2 !== this.f_e || (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "[CameraLookAt] 立马退出Guide", ["this.FadeInTime";
 this.j1e], ["this.ElapsedTime";
 this.H6], ["this.FadeOutElapsedTime";
@@ -252,23 +230,19 @@ this.f_e]); this.p_e = 0; this.d_e = this.CurrentCameraArmLengthAddition; this.S
     }
     IsLockCameraInput()
     {
-
         return this.m_e
     }
     Hqc()
     {
-
         var t;
-        return !!this.Camera.CharacterEntityHandle?.Valid && !!(t = this.Camera.CharacterEntityHandle.Entity.GetComponent(69))?.Valid && t.HasCameraInput()
+        return !!this.Camera.CharacterEntityHandle?.Valid && !!(t = this.Camera.CharacterEntityHandle.Entity.GetComponent(70))?.Valid && t.HasCameraInput()
     }
     CameraGuideFinishStaying()
     {
-
         this.j6m = !0
     }
     IsCameraGuideAvailable()
     {
-
         return this.IsActivate && this.S_e
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleTeamRoleSelectView = exports.RogueBattleTeamEditData = void 0;
@@ -25,10 +24,8 @@ RogueBattleTeamRoleGrid_1 = require("../Component/RogueBattleTeamRoleGrid");
 RogueBattleDefine_1 = require("../RogueBattleDefine");
 class RogueBattleTeamEditData extends UiPopViewData_1.UiPopViewData
 {
-
     constructor(e, t)
     {
-
         super();
         this.FormationIndex = e;
         this.OnTeamEditConfirm = t
@@ -38,10 +35,8 @@ exports.RogueBattleTeamEditData = RogueBattleTeamEditData;
 const BOND_ALLSELECT_INDEX = 0;
 class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.h8e = void 0;
         this.lqe = void 0;
@@ -60,25 +55,20 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         this.wu1 = !1;
         this.V2i = () =>
         {
-
             this.wu1 || (this.wu1 = !0; this.CloseMe())
         };
         this.p5t = () =>
         {
-
             var e;
             this.wu1 || (0 === (e = this.VLu()).length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RogueBattle_TeamEmpty_QuickSelect") : (this.wu1 = !0; this.Mke ? this.Mke(e).finally(() =>
             {
-
                 this.CloseMe()
             }) : this.CloseMe()))
         };
         this.jLu = () =>
         {
-
             if (!this.wu1 && this.NLu)
             {
-
                 var t = this.NLu.IsTrialRole();
                 let e = this.NLu.GetDataId();
                 t || (t = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(e)) && (e = t.TrialRoleId), ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(1, 0, [e], "RoleSkillTabView")
@@ -86,37 +76,31 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         };
         this.m8e = e =>
         {
-
             return new RogueBattleFilterDropDownItem_1.RogueBattleFilterDropDownItem(e)
         };
         this.c8e = e => new RogueBattleFilterDropDownTitle_1.RogueBattleFilterDropDownTitle(e);
         this.C8e = e =>
         {
-
             this.qLu = e;
             this.HLu()
         };
         this.g8e = e => e;
         this.cHe = () =>
         {
-
             var e = new RogueBattleTeamRoleGrid_1.RogueBattleTeamRoleGrid;
             return e.BindOnExtendToggleStateChanged(this.ToggleFunction), e.BindOnCanExecuteChange(this.CanExecuteChangeFunction), e
         };
         this.ToggleFunction = e =>
         {
-
             var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             i = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
             o = e.Data;
             r = o.RoleData;
             if (0 === e.State)
             {
-
                 for (const a of t)
                     if (a[1] === r)
                     {
-
                         t.delete(a[0]), i.delete(r.GetDataId());
                         break
                     }
@@ -125,7 +109,6 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
                 for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
                     if (!t.has(e))
                     {
-
                         t.set(e, r), i.add(r.GetDataId());
                         break
                     } e = this.FLu.indexOf(o);
@@ -134,36 +117,30 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         };
         this.CanExecuteChangeFunction = (e, t, i) =>
         {
-
             return !(this.wu1 || 0 === i && ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), 1))
         };
         this.$Lu = () =>
         {
-
             var e = new RogueBattleRoleSelectFetterItem_1.RogueBattleRoleSelectFetterItem;
             return e.OnToggleClick = this.WLu, e
         };
         this.WLu = e =>
         {
-
             this.kLu.DeselectCurrentGridProxy();
             this.kLu.SelectGridProxyByKey(e.v9n, !0);
             this.QLu(e.v9n)
         };
         this.EE1 = () =>
         {
-
             return new RogueBattleMapFetterItem_1.RogueBattleMapFetterInfoItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIHorizontalLayout], [6, UE.UIItem], [7, UE.UIVerticalLayout], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.OpenParam;
         e = (this.OLu = e.FormationIndex; this.Mke = e.OnTeamEditConfirm, []);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
@@ -179,18 +156,15 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         var e = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(this.OLu);
         t = (this.Vlo = ModelManager_1.ModelManager.RogueBattleModel.GetRoleList(); this.Vlo.sort((e, t) => t.GetRoleConfig().Priority - e.GetRoleConfig().Priority), e.Q6n);
         i = (ModelManager_1.ModelManager.RoleSelectModel.ClearData(), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap);
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && !(e > t.length); e++)
         {
-
             var o = t[e - 1];
             for (const r of this.Vlo)
                 if (r.GetDataId() === o)
                 {
-
                     i.set(e, r);
                     break
                 }
@@ -199,13 +173,11 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     aHi()
     {
-
         this.GLu.length = 0;
         this.GLu = ModelManager_1.ModelManager.RogueBattleModel.GetAllOwnedRoleBondData();
         this.GLu.sort(RogueBattleDefine_1.sortRogueBattleRoleBondInfo);
         this.GLu.unshift(
         {
-
             v9n: 0,
             Whc: 0,
             ef1: 0,
@@ -219,12 +191,10 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     VLu()
     {
-
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = new Array;
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
         {
-
             var o = t.get(e);
             o && (o = o.GetDataId(), i.push(o))
         }
@@ -232,12 +202,10 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     KLu()
     {
-
         var e = [];
         t = this.XLu();
         for (const s of this.Vlo)
         {
-
             var i = s.GetDataId();
             o = this.GLu[this.qLu];
             r = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(i);
@@ -245,7 +213,6 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
                 if (!ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(s.GetRoleId()).BondIds.includes(o.v9n)) continue;
             r = ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(i);
             o = {
-
                 RoleData: s,
                 RoleStarLv: r.F6n,
                 FormationIndex: this.OLu,
@@ -256,7 +223,6 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         const a = EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM + 1;
         return e.sort((e, t) =>
         {
-
             let i = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(e.RoleData.GetDataId());
             o = (0 === i && (i = a), ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(t.RoleData.GetDataId()));
             return 0 === o && (o = a);
@@ -265,30 +231,25 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     YLu(t, i)
     {
-
         for (let e = 0; e < t.length; e++)
             if (t[e].RoleData === i) return e;
         return -1
     }
     HLu()
     {
-
         const n = this.KLu();
         this.Flo.RefreshByData(n, !1, () =>
         {
-
             var e = n[0].RoleData;
             t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             for (const a of t.values())
             {
-
                 var i = this.YLu(this.FLu, a);
                 o = this.YLu(n, a);
                 0 <= this.Flo.Iei && i !== o && (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.delete(a.GetDataId()); this.Flo.IsGridDisplaying(i)) && this.Flo.UnsafeGetGridProxy(i)?.OnForceSelected(!1)
             }
             for (const s of t.values())
             {
-
                 var r = this.YLu(n, s);
                 ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(s.GetDataId());
                 this.Flo.IsGridDisplaying(r) && this.Flo.UnsafeGetGridProxy(r)?.OnForceSelected(!0)
@@ -299,14 +260,12 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     OnRoleSelect(e)
     {
-
         this.NLu = e;
         this.GetText(4).SetText(e.GetName());
         this.zLu(e)
     }
     zLu(e)
     {
-
         const t = this.GLu[this.qLu].v9n;
         let i = !1;
         this.kLu.DeselectCurrentGridProxy();
@@ -314,32 +273,26 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
         o = [];
         for (const a of ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(e.Id).BondIds)
         {
-
             var r = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(a);
             t === a && (i = !0), o.push(r)
         }
         o.sort(RogueBattleDefine_1.sortRogueBattleRoleBondInfo);
         this.kLu.RefreshByData(o, () =>
         {
-
             i ? this.kLu.SelectGridProxyByKey(t, !0) : this.kLu.SelectGridProxy(0, !0)
         })
     }
     QLu(e)
     {
-
         var t = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(e);
         i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e);
         o = new Array;
         i = Array.from(i.StarMap.entries()).sort((e, t) => e[0] - t[0]);
         if (0 < i.length)
         {
-
             for (var [r] of i.values())
             {
-
                 r = {
-
                     ConfigId: e,
                     Level: r,
                     IsReached: r <= t.F6n
@@ -353,50 +306,41 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     XLu()
     {
-
         var o = [];
         t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         i = [];
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
         {
-
             var r = t.get(e);
             r && i.push(r)
         }
         var e = ModelManager_1.ModelManager.RogueBattleModel.GetLinkIdByRoleList(i);
         if (!(0 < e))
         {
-
             let i = 0;
             e = ModelManager_1.ModelManager.RogueBattleModel.GetAllOwnedRoleBondData();
             e.sort(RogueBattleDefine_1.sortRogueBattleRoleBondInfo);
             for (const h of e)
                 if (ModelManager_1.ModelManager.RogueBattleModel.IsBondLinkCanActivate(h.v9n))
                 {
-
                     i = h.v9n;
                     break
                 } if (0 !== i)
             {
-
                 let t = 0;
                 for (let e = 0; e < this.GLu.length; e++)
                     if (i === this.GLu[e].v9n)
                     {
-
                         t = e;
                         break
                     } if (this.qLu === BOND_ALLSELECT_INDEX || this.qLu === t)
                 {
-
                     var a = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(i);
                     s = [];
                     for (const l of this.Vlo)
                     {
-
                         var n = l.GetDataId();
                         ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(l.GetRoleId())?.BondIds.includes(i) && (n = {
-
                             RoleId: n,
                             RoleStarLv: ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(n).F6n
                         }, s.push(n))

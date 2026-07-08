@@ -2,7 +2,6 @@
 var FreeCameraLogicComponent_1;
 __decorate = this && this.__decorate || function (t, i, s, h)
 {
-
     var e;
     r = arguments.length;
     o = r < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, s, h)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FreeCameraLogicComponent = void 0;
@@ -32,10 +30,8 @@ FOV_MIN = 0;
 FOV_MAX = 170;
 let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogicComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ZPr = void 0;
         this.qne = Vector_1.Vector.Create();
@@ -70,22 +66,18 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     get Ic()
     {
-
         return this.ZPr?.CameraActor
     }
     OnInit()
     {
-
-        return this.ZPr = this.Entity.GetComponent(323), !0
+        return this.ZPr = this.Entity.GetComponent(327), !0
     }
     InitConfig(t)
     {
-
         var i = Info_1.Info.IsMobileInputModel();
         let s = void 0;
         for (const e of t)
         {
-
             var h = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(25, e.toString());
             h && (!i && h.PC生效 || i && h.手机生效) && (s = h)
         }
@@ -93,17 +85,14 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     ResetToInit(t = 0, i, s)
     {
-
         this.ApplyCameraBlend(this.qne; this.jCn, 0, t, i; this.cn1, s)
     }
     ReceiveCameraInput(t, i, s, h, e, r; o = 0, a; _ = !1)
     {
-
         this.HandleCameraInput(t, i, s, h, e, r, o, a, _)
     }
     HandleCameraInput(t, i, s, h, e, r, o, a; _ = !1, n)
     {
-
         1 === this.n7i && this.li1();
         var c = this.Ic;
         C = c?.CameraComponent;
@@ -111,13 +100,11 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     ApplyCameraBlend(i, s, h, e, r; o = -1, a)
     {
-
         1 === this.n7i && this.li1();
         var _ = this.Ic;
         n = _?.CameraComponent;
         if (_?.IsValid() && n?.IsValid())
         {
-
             this.ZHa.Quaternion(this.e7o);
             this.e7o.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.LYe);
             this.e7o.RotateVector(Vector_1.Vector.RightVectorProxy; this.Bon);
@@ -133,7 +120,6 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     li1()
     {
-
         this.ai1 = -1;
         this.ni1 = !1;
         this.cwr = 0;
@@ -145,24 +131,20 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     OnAfterTick(t)
     {
-
         var i = this.Ic;
         s = i?.CameraComponent;
         i?.IsValid() && s?.IsValid() && (this.ni1 && (s.FieldOfView = this.E_e); i = t * MathUtils_1.MathUtils.MillisecondToSecond; this._i1(i); this.Ic?.D_K2_SetActorLocationAndRotation(this.Kxr.ToUeVector(!0); this.ZHa.ToUeRotator(), !1, void 0, !0))
     }
     _i1(t)
     {
-
         0 !== this.n7i && (this.ii1 >= this.cwr ? this.li1() : (this.ii1 += t; t = this.ri1.GetCurrentValue(this.ii1 / this.cwr), Vector_1.Vector.Lerp(this.Usr; this.hi1, t; this.Kxr), Rotator_1.Rotator.Lerp(this.nL1; this.sL1, t; this.ZHa); this.ni1 && (this.E_e = MathUtils_1.MathUtils.Lerp(this.si1; this.ai1, t))))
     }
     static TMapToMap(i)
     {
-
         var s = new Map;
         if (!(i.Num() < 0))
             for (let t = 0; t < i.Num(); t++)
             {
-
                 var h = i.GetKey(t);
                 s.set(h; i.Get(h))
             }
@@ -170,7 +152,6 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     CorrectLocation(t)
     {
-
         let i = !1;
         var s;
         return this.LimitConfigs.has(1) && (s = this.qne.X + this.LimitConfigs.get(1); t.X = Math.min(s, t.X); i = i || t.X === s);
@@ -182,7 +163,6 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     CorrectRotation(t)
     {
-
         var i = this.LimitConfigs.has(10) ? MathUtils_1.MathUtils.WrapAngle(this.LimitConfigs.get(10)) : YAW_MAX;
         s = this.LimitConfigs.has(9) ? MathUtils_1.MathUtils.WrapAngle(this.LimitConfigs.get(9)) : -YAW_MAX;
         s = (t.Yaw = MathUtils_1.MathUtils.Clamp(t.Yaw, s, i); this.LimitConfigs.has(12) ? MathUtils_1.MathUtils.WrapAngle(this.LimitConfigs.get(12)) : PITCH_MAX);
@@ -191,12 +171,11 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     }
     CorrectFOV(t)
     {
-
         var i = this.LimitConfigs.has(7) ? this.LimitConfigs.get(7) : FOV_MIN;
         s = this.LimitConfigs.has(8) ? this.LimitConfigs.get(8) : FOV_MAX;
         return MathUtils_1.MathUtils.Clamp(t, i, s)
     }
 };
-FreeCameraLogicComponent = FreeCameraLogicComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(324)], FreeCameraLogicComponent);
+FreeCameraLogicComponent = FreeCameraLogicComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(328)], FreeCameraLogicComponent);
 exports.FreeCameraLogicComponent = FreeCameraLogicComponent;
 //# sourceMappingURL=FreeCameraLogicComponent.js.map

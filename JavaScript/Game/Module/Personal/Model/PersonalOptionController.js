@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalOptionController = void 0;
@@ -23,10 +22,8 @@ ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController
 PersonalDefine_1 = require("./PersonalDefine");
 class PersonalOptionController extends UiControllerBase_1.UiControllerBase
 {
-
     static InitOptionMap()
     {
-
         this.v5i.set(1; this.M5i);
         this.v5i.set(2; this.M5i);
         this.v5i.set(3; this.E5i);
@@ -46,39 +43,32 @@ class PersonalOptionController extends UiControllerBase_1.UiControllerBase
     }
     static OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.cug)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestLookCard, PersonalOptionController.Vbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestReportPlayer, PersonalOptionController.Hbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestChangePlayerRemark, PersonalOptionController.cug)
     }
     static GetOptionFunc(e)
     {
-
         return 0 === this.v5i.size && this.InitOptionMap();
         this.v5i.get(e)
     }
-    static async En0()
+    static async AB0()
     {
-
         const e = PersonalOptionController.GetPersonalData();
         1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetUserGeneratedContentRestricted(e.ThirdUserId) ? ControllerHolder_1.ControllerHolder.KuroSdkController.OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 6, 3) : UiManager_1.UiManager.IsViewOpen("FriendProcessView") ? UiManager_1.UiManager.CloseViewAsync("FriendProcessView").then(() =>
         {
-
             UiManager_1.UiManager.OpenView("PersonalRootView", e)
         }, () =>
         {}) : UiManager_1.UiManager.IsViewOpen("OnlineProcessView") ? UiManager_1.UiManager.CloseViewAsync("OnlineProcessView").then(() =>
         {
-
             UiManager_1.UiManager.OpenView("PersonalRootView", e)
         }, () =>
         {}) : UiManager_1.UiManager.OpenView("PersonalRootView", e)
     }
     static GetPersonalData()
     {
-
         var e;
         o = new PersonalDefine_1.PersonalInfoData;
         r = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance();
@@ -88,108 +78,88 @@ class PersonalOptionController extends UiControllerBase_1.UiControllerBase
 exports.PersonalOptionController = PersonalOptionController, (_a = PersonalOptionController).v5i = new Map;
 PersonalOptionController.M5i = () =>
 {
-
     var e = (UiManager_1.UiManager.IsViewOpen("OnlineProcessView") ? ModelManager_1.ModelManager.OnlineModel : ModelManager_1.ModelManager.FriendModel).CachePlayerData;
     ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId) ? ModelManager_1.ModelManager.ChatModel.IsInMute(e.PlayerId) ? ChatController_1.ChatController.ChatMutePlayerRequest(e.PlayerId, !1) : ChatController_1.ChatController.ChatMutePlayerRequest(e.PlayerId, !0) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("NotFriendShieldTips")
 };
 PersonalOptionController.S5i = () =>
 {
-
     var e = (UiManager_1.UiManager.IsViewOpen("OnlineProcessView") ? ModelManager_1.ModelManager.OnlineModel : ModelManager_1.ModelManager.FriendModel).CachePlayerData;
     ReportController_1.ReportController.OpenReportView(e, 2)
 };
 PersonalOptionController.qHe = () =>
 {
-
     var e = ModelManager_1.ModelManager.FriendModel;
     const o = (UiManager_1.UiManager.IsViewOpen("OnlineProcessView") ? ModelManager_1.ModelManager.OnlineModel : e).CachePlayerData;
     e.HasFriend(o.PlayerId) || (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotOnFriendList"), UiManager_1.UiManager.CloseView("FriendProcessView"));
     e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(56);
     e.SetTextArgs(o.PlayerName), e.FunctionMap.set(2, () =>
     {
-
         FriendController_1.FriendController.RequestFriendDelete(o.PlayerId)
     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
 };
 PersonalOptionController.E5i = () =>
 {
-
     const e = ModelManager_1.ModelManager.FriendModel.CachePlayerData;
     var o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(57);
     o.SetTextArgs(e.PlayerName), o.FunctionMap.set(2, () =>
     {
-
         FriendController_1.FriendController.RequestBlockPlayer(e.PlayerId)
     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
 };
 PersonalOptionController.z7t = () =>
 {
-
     ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CopiedMyUid"), UE.LGUIBPLibrary.ClipBoardCopy(ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString())
 };
 PersonalOptionController.y5i = () =>
 {
-
     UiManager_1.UiManager.OpenView("PersonalEditView", 0)
 };
 PersonalOptionController.I5i = () =>
 {
-
     UiManager_1.UiManager.OpenView("PersonalEditView", 1)
 };
 PersonalOptionController.Kac = () =>
 {
-
     UiManager_1.UiManager.OpenView("PersonalEditView", 2)
 };
 PersonalOptionController.BEd = () =>
 {
-
     UiManager_1.UiManager.OpenView("PersonalRootView", ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData()), UiManager_1.UiManager.CloseView("PersonalOptionView")
 };
 PersonalOptionController.v0g = () =>
 {
-
     UiManager_1.UiManager.OpenView("FeedbackRewardMainView"), UiManager_1.UiManager.CloseView("PersonalOptionView")
 };
 PersonalOptionController.W0 = () =>
 {
-
     CommonInputViewController_1.CommonInputViewController.OpenSetRoleNameInputView()
 };
 PersonalOptionController.T5i = () =>
 {
-
     CommonInputViewController_1.CommonInputViewController.OpenPersonalSignInputView()
 };
 PersonalOptionController.L5i = () =>
 {
-
     ModelManager_1.ModelManager.FunctionModel.IsOpen(10084) ? UiManager_1.UiManager.OpenView("PersonalBirthView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BirthdaySet_OpenCondition_Tips")
 };
 PersonalOptionController.D5i = () =>
 {
-
-    _a.En0()
+    _a.AB0()
 };
 PersonalOptionController.R5i = () =>
 {
-
     CommonInputViewController_1.CommonInputViewController.OpenSetPlayerRemarkNameInputView()
 };
 PersonalOptionController.Vbf = () =>
 {
-
     _a.D5i()
 };
 PersonalOptionController.Hbf = e =>
 {
-
     _a.S5i()
 };
 PersonalOptionController.cug = e =>
 {
-
     ModelManager_1.ModelManager.FriendModel.SetCurrentOperationPlayerId(e), _a.R5i()
 };
 //# sourceMappingURL=PersonalOptionController.js.map

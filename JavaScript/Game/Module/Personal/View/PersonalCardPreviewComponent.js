@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PersonalCardPreviewComponent = void 0;
@@ -13,43 +12,35 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class PersonalCardPreviewComponent extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$8i = void 0;
         this.SPe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UITexture], [5, UE.UITexture], [6, UE.UITexture], [7, UE.UITexture], [8, UE.UIText]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow()
     {
-
         this.bco()
     }
     bco()
     {
-
         this.SPe?.PlaySequencePurely("Start")
     }
     async PlayCloseSequence()
     {
-
         var e = new CustomPromise_1.CustomPromise;
         await this.SPe.PlaySequenceAsync("Close", e)
     }
     Refresh(e)
     {
-
         this.$8i = e;
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetCardItemConfig(this.$8i.ConfigId);
         this.GetText(3).ShowTextNew(e.Title);
@@ -62,17 +53,14 @@ class PersonalCardPreviewComponent extends UiPanelBase_1.UiPanelBase
         e = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e);
         if (void 0 !== e)
         {
-
             const s = this.GetTexture(5);
             i = (s.SetUIActive(!1); this.SetTextureShowUntilLoaded(e.GetRoleHeadIconCircle(), s, () =>
             {
-
                 s.SetUIActive(!0)
             }); this.GetTexture(6));
             i.SetUIActive(!1);
             this.SetTextureShowUntilLoaded(e.GetRoleHeadIconCircle(), i, () =>
             {
-
                 i.SetUIActive(!0)
             });
             this.GetText(8).SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName())

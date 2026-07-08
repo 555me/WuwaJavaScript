@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoonChasingMemoryConfig = void 0;
@@ -11,20 +10,16 @@ TrackMoonMemoryById_1 = require("../../../../../../../Core/Define/ConfigQuery/Tr
 ConfigBase_1 = require("../../../../../../../Core/Framework/ConfigBase");
 class MoonChasingMemoryConfig extends ConfigBase_1.ConfigBase
 {
-
     GetMemoryByClassify(o)
     {
-
         return TrackMoonMemoryByClassify_1.configTrackMoonMemoryByClassify.GetConfigList(o) ?? []
     }
     GetMemoryById(o)
     {
-
         return TrackMoonMemoryById_1.configTrackMoonMemoryById.GetConfig(o)
     }
     GetAllMemoryInfo()
     {
-
         return TrackMoonMemoryAll_1.configTrackMoonMemoryAll.GetConfigList() ?? []
     }
 }

@@ -216,7 +216,7 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
         i = (0, puerts_1.$ref)(void 0);
         i = (UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t, i, !0), (0, puerts_1.$unref)(i));
         e = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler();
-        e = (this.xzi = e.ConvertPositionFromViewportToLGUICanvas(i); this.xzi.Y = UiLayer_1.UiLayer.UiRootItem.Height / 2, ModelManager_1.ModelManager.CameraModel.CameraLocation);
+        e = (this.xzi = e.ConvertPositionFromViewportToLGUICanvas(i); this.xzi.Y = UiLayer_1.UiLayer.UiRootItem.Height / 2, ModelManager_1.ModelManager.CameraModel.MainModel.CameraLocation);
         e && (i = Math.pow(e.X - t.X, 2) + Math.pow(e.Y - t.Y, 2) + Math.pow(e.Z - t.Z, 2), (i = Math.sqrt(i)) < ARM_LENGTH_MIN ? this.xzi.X -= (ARM_LENGTH_MIN - i) * HORI_DEC_RATIO : i > ARM_LENGTH_MAX && (this.xzi.X += (i - ARM_LENGTH_MAX) * HORI_INC_RATIO; e = MathUtils_1.MathUtils.Clamp(1 - (i - ARM_LENGTH_MAX) * SCALE_RATIO, .5, 1); this.wzi ? this.wzi.Set(e, e, e) : this.wzi = new UE.Vector(e)))
     }
     jzi(t)

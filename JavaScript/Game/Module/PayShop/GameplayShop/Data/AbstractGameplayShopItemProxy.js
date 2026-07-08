@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AbstractGameplayShopItemProxy = void 0;
@@ -9,10 +8,8 @@ const AbstractGameplayShopBaseItemProxy_1 = require("./AbstractGameplayShopBaseI
 GameplayShopTextData_1 = require("./GameplayShopTextData");
 class AbstractGameplayShopItemProxy extends AbstractGameplayShopBaseItemProxy_1.AbstractGameplayShopBaseItemProxy
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DiscountTextData = new GameplayShopTextData_1.GameplayShopTextData;
         this.DiscountItemVisible = !1;

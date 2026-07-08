@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.InfrastructureObservatoryPanel = void 0;
@@ -15,27 +14,22 @@ WorldMapSecondaryUiLayoutA_1 = require("../WorldMapSecondaryUiLayout/WorldMapSec
 WorldMapSecondaryUiLayoutHelper_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutHelper");
 class InfrastructureObservatoryPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
 {
-
     constructor()
     {
-
         super(...arguments);
         this.q_o = void 0
     }
     GetResourceId()
     {
-
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.q_o = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5), () => new MapVerticalLayoutItem_1.MapVerticalLayoutItem)
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         super.SetupWorldMapSecondaryUiLayout();
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
@@ -44,7 +38,6 @@ class InfrastructureObservatoryPanel extends WorldMapSecondaryUiLayoutA_1.WorldM
     }
     OnShowWorldMapSecondaryUi(e)
     {
-
         this.LayoutContext.MarkItem = e;
         this.Gxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext);
         this.GetText(4).ShowTextNew(e.GetLocaleDesc());
@@ -57,13 +50,11 @@ class InfrastructureObservatoryPanel extends WorldMapSecondaryUiLayoutA_1.WorldM
     }
     Gxm()
     {
-
         var e = this.LayoutContext.MarkItem;
         this.LayoutContext.SetConfirmBtnEnableClick(!e.IsLocked)
     }
     wHm()
     {
-
         var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetLevelConfigById(ModelManager_1.ModelManager.InfrastructureModel.FireLevel);
         r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel();
         e = Array.from(e.Requirement.entries());
@@ -73,18 +64,16 @@ class InfrastructureObservatoryPanel extends WorldMapSecondaryUiLayoutA_1.WorldM
     }
     LHm()
     {
-
         var e;
         return ModelManager_1.ModelManager.InfrastructureModel.FireLevel < ConfigManager_1.ConfigManager.InfrastructureConfig.GetMaxLevel() ? [] : (e = new Date(ModelManager_1.ModelManager.InfrastructureModel.FireLevelReachTime * TimeUtil_1.TimeUtil.InverseMillisecond), [
         {
-
             LeftTextId: "Build_CompleteTime",
             RightText: TimeUtil_1.TimeUtil.DateFormat3(e),
             ShowBtnHelp: !1,
             ShowIcon: !1,
             ShowSprite: !1,
             ShowScaleIcon: !1
-}])
+        }])
     }
 }
 exports.InfrastructureObservatoryPanel = InfrastructureObservatoryPanel;

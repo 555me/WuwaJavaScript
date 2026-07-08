@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryAttrItem = void 0;
@@ -10,21 +9,17 @@ GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 class HonamiStoryAttrItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Tzm = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText], [4, UE.UIText], [3, UE.UIItem], [5, UE.UIItem]]
     }
     Refresh(t, i, r)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Name);
         this.SetTextureByPath(t.IconPath; this.GetTexture(0));
         var s = t.NewValue !== t.OldValue;

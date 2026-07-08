@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionStateOption = exports.unionToUnionStateOption = exports.UnionStateOption = void 0;
@@ -12,10 +11,8 @@ var UnionStateOption;
 
 function unionToUnionStateOption(t, e)
 {
-
     switch (UnionStateOption[t])
     {
-
         case "NONE":
             return;
         case "NotifyMonsterPerception":
@@ -31,10 +28,8 @@ function unionToUnionStateOption(t, e)
 
 function unionListToUnionStateOption(t, e, n)
 {
-
     switch (UnionStateOption[t])
     {
-
         case "NONE":
             return;
         case "NotifyMonsterPerception":
@@ -48,7 +43,6 @@ function unionListToUnionStateOption(t, e, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.NotifyMonsterPerception = 1] = "NotifyMonsterPerception";
     t[t.NotifyMonsterPlayStandbyTags = 2] = "NotifyMonsterPlayStandbyTags";

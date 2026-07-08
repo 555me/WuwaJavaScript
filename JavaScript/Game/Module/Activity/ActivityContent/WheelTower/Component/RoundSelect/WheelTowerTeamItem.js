@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleItem = exports.WheelTowerTeamItem = void 0;
@@ -15,40 +14,33 @@ GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout");
 class WheelTowerTeamItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Mrf = void 0;
         this.ClickCallback = void 0;
         this.eTt = () =>
         {
-
             this.ClickCallback?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.eTt]]
     }
     OnStart()
     {
-
         this.Mrf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => new RoleItem)
     }
     Refresh(e)
     {
-
         this.Mrf?.RefreshByData(e);
         e = ModelManager_1.ModelManager.WheelTowerModel.CheckCurrentSelectConflict();
         let t = !1;
         e.forEach(e =>
         {
-
             0 < ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(e.RoleId) && (t = !0)
         });
         this.GetItem(3)?.SetUIActive(t)
@@ -57,27 +49,22 @@ this.eTt]]
 exports.WheelTowerTeamItem = WheelTowerTeamItem;
 class RoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsOnlyShowIcon = !1;
         this.CanClick = !0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem]]
     }
     Refresh(t, e, i)
     {
-
         var r = t.RoleId;
         s = 0 < r;
         if (this.GetTexture(1)?.SetUIActive(s); this.GetItem(2)?.SetUIActive(s && !this.IsOnlyShowIcon); this.GetText(3)?.SetUIActive(s); this.GetItem(4)?.SetUIActive(s && !this.IsOnlyShowIcon); this.GetItem(5)?.SetUIActive(s); this.GetItem(6)?.SetUIActive(!s && this.CanClick); this.GetItem(7)?.SetUIActive(s && !this.IsOnlyShowIcon); this.GetItem(8)?.SetUIActive(!s && !this.CanClick), s)
         {
-
             var s = ModelManager_1.ModelManager.WheelTowerModel;
             a = s.TryGetRealRoleId(r);
             let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r).SkinId;
@@ -92,7 +79,6 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     XxC(e)
     {
-
         var t = this.GetItem(9);
         e = UE.Rotator.MakeFromEuler(new UE.Vector(0, e ? 0 : 180, 0));
         t.SetUIRelativeRotation(e)

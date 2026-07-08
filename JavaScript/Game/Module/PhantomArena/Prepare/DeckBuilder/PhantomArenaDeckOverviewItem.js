@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaDeckOverviewItem = void 0;
@@ -14,10 +13,8 @@ CardElementItem_1 = require("../../Common/CardItem/Item/CardElementItem");
 PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 class PhantomArenaDeckOverviewItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DeckInfo = void 0;
         this.ActivityId = 0;
@@ -25,24 +22,20 @@ class PhantomArenaDeckOverviewItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnToggleSelect = void 0;
         this.DV1 = () =>
         {
-
             this.OnToggleSelect?.(this.GridIndex)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UISprite], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UISprite]];
         this.BtnBindInfo = [[0;
 this.DV1]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         for (let t = 10; t <= 11; t++)
         {
-
             var i = new CardElementItem_1.CardElementItem;
             this.ElementList.push(i), e.push(i.CreateByActorAsync(this.GetItem(t).GetOwner()))
         }
@@ -50,7 +43,6 @@ this.DV1]]
     }
     Refresh(t, e, i)
     {
-
         var r = (this.DeckInfo = t)?.GetElementList();
         s = r?.length ?? 0;
         for (let t = 0; t < this.ElementList.length; t++) t >= s ? this.ElementList[t].SetActive(!1) : (this.ElementList[t].SetActive(!0); this.ElementList[t].RefreshElement(r[t]));
@@ -65,12 +57,10 @@ this.DV1]]
     }
     OnSelected(t)
     {
-
         this.GetExtendToggle(0).SetToggleState(1, t)
     }
     OnDeselected(t)
     {
-
         this.GetExtendToggle(0).SetToggleState(0, t)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var h;
     o = arguments.length;
     r = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDriveVehicleComponent = void 0;
@@ -37,10 +35,8 @@ CharacterDriveVehicleComponent_1 = require("../../Common/Component/CharacterDriv
 STAND_UP_EXIT_DELAY_TIME = 1700;
 let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends CharacterDriveVehicleComponent_1.CharacterDriveVehicleComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ParaglidingDelayHandle = void 0;
         this.PlatformActorToIgnore = void 0;
@@ -49,77 +45,63 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
         this.SwimDelayHandle = void 0;
         this.OnParaglidingDelayFinish = () =>
         {
-
             var t;
             this.Entity?.Valid && (this.ParaglidingDelayHandle = void 0; this.TagComp?.RemoveTag(-1747001544); t = this.ActorComp.CreatureData.GetPlayerId(), ((ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t,
             {
-
                 ParamType: 2,
                 IsControl: !0
-            })?.EntityHandle?.Entity)?.GetComponent(191))?.TrySetGlide())
+            })?.EntityHandle?.Entity)?.GetComponent(193))?.TrySetGlide())
         };
         this.GuaranteeBounceSkillEnd = () =>
         {
-
             this.Entity?.Valid && (this.GuaranteeBounceSkillEndHandle = void 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd)) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd); this.RestoreSwimAndCollision())
         };
         this.OnBounceSkillEnd = (t, e) =>
         {
-
             var i;
             e === CharacterActionComponent_1.LEAVE_VEHICLE_BOUNCE_SKILL_ID && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd), Quat_1.Quat.FindBetween(this.ActorComp.ActorUpProxy; this.MoveComp.GravityUp; this.TmpQuat); e = Quat_1.Quat.Create(); this.TmpQuat.Multiply(this.ActorComp.ActorQuatProxy, e); i = Rotator_1.Rotator.Create(), e.Rotator(i); this.ActorComp.SetActorRotation(i.ToUeRotator(), "LeaveVehicle.BounceSkillEnd"); this.GuaranteeBounceSkillEndHandle) && (TimerSystem_1.TimerSystem.Remove(this.GuaranteeBounceSkillEndHandle); this.GuaranteeBounceSkillEndHandle = void 0; this.RestoreSwimAndCollision())
         };
         this.lFm = (t, e) =>
         {
-
             e && this.VehicleInfo && (CombatLog_1.CombatLog.Info("Vehicle"; this.Entity, "角色被抓取请求离开载具"); this.TryLeaveAndDisableVehicle("RoleDriveVehicleComponent.OnCaughtTagChange", !0))
         };
         this.OYm = t =>
         {
-
             this._Fm() && this.VehicleInfo && !t && (CombatLog_1.CombatLog.Info("Vehicle"; this.Entity, "角色被冻结结束请求离开载具"); this.TryLeaveAndDisableVehicle("RoleDriveVehicleComponent.OnFrozenChange", !0))
         };
         this.OnCharBeHitAnim = () =>
         {
-
             !this.VehicleInfo || this.TagComp?.HasTag(-1988938205) || (CombatLog_1.CombatLog.Info("Vehicle"; this.Entity, "角色被伤害请求离开载具"); this.TryLeaveAndDisableVehicle("RoleDriveVehicleComponent.OnCharBeHitAnim", !0))
         };
         this.OnRoleDead = () =>
         {
-
             this.VehicleInfo && this.TryLeaveAndDisableVehicle("RoleDriveVehicleComponent.OnRoleDead", !0)
         };
         this.OnBanMotorTag = (t, e) =>
         {
-
-            this.VehicleEntity && e && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.VehicleEntity, !1, "禁用摩托", !0); e = this.VehicleEntity.GetComponent(249)) && e.TryLeaveAllAtOnce(0, "OnBanMotorTag")
+            this.VehicleEntity && e && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.VehicleEntity, !1, "禁用摩托", !0); e = this.VehicleEntity.GetComponent(251)) && e.TryLeaveAllAtOnce(0, "OnBanMotorTag")
         };
-        this.OnEnterOrExitUnopenedArea = t =>
+        this.OnForbidVehicleInUnopenedArea = t =>
         {
-
             t ? this.TagComp?.AddTag(1558395960) : this.TagComp?.RemoveTag(1558395960)
         };
         this.OnMoveStateChanged = (t, e) =>
         {
-
             this.ForceStopAddMove()
         }
     }
     OnStart()
     {
-
-        return !!super.OnStart() && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChanged), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea; this.OnEnterOrExitUnopenedArea), !0)
+        return !!super.OnStart() && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChanged), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnForbidVehicleInUnopenedArea; this.OnForbidVehicleInUnopenedArea), !0)
     }
     OnTick(t)
     {
-
         super.OnTick(t);
         this.IsOnVehicle || (t = this.ActorComp.Actor.BasedMovement, BasePlatform_1.BasePlatformController.GetBasePlatformByBasedMovementInfo(t) instanceof BasePlatform_1.VehicleBasePlatform ? this.SetWaterEffect(!1) : this.SetWaterEffect(!0))
     }
     OnEnd()
     {
-
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChanged), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea; this.OnEnterOrExitUnopenedArea), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd);
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChanged), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnForbidVehicleInUnopenedArea; this.OnForbidVehicleInUnopenedArea), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd);
         this.ParaglidingDelayHandle && TimerSystem_1.TimerSystem.Remove(this.ParaglidingDelayHandle);
         this.ParaglidingDelayHandle = void 0;
         this.GuaranteeBounceSkillEndHandle && TimerSystem_1.TimerSystem.Remove(this.GuaranteeBounceSkillEndHandle);
@@ -127,10 +109,8 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     }
     LeaveVehiclePerform(t)
     {
-
         switch (t.ExitType)
         {
-
             case 0:
                 super.LeaveVehiclePerform(t);
                 this.JumpToAirAndParagliding(t);
@@ -143,7 +123,6 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
                 this.TagComp.AddTag(170413930);
                 this.IsLeavingVehicle = !0, InputDistributeController_1.InputDistributeController.RefreshInputTag(), TimerSystem_1.TimerSystem.Delay(() =>
                 {
-
                     super.LeaveVehiclePerform(t), InputDistributeController_1.InputDistributeController.RefreshInputTag();
                     this.TagComp?.RemoveTag(170413930)
                 }, STAND_UP_EXIT_DELAY_TIME);
@@ -154,41 +133,35 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     }
     LeaveVehiclePerformStandUp(t)
     {
-
         "Motorcycle" === t.VehicleType ? (super.LeaveVehiclePerform(t); this.LeaveVehiclePerformStandUpMotorcycle(t)) : super.LeaveVehiclePerform(t), Quat_1.Quat.FindBetween(this.ActorComp.ActorUpProxy; this.MoveComp.GravityUp; this.TmpQuat);
-        var t = this.Entity.GetComponent(190);
+        var t = this.Entity.GetComponent(192);
         e = Quat_1.Quat.Create();
         i = (this.TmpQuat.Multiply(this.ActorComp.ActorQuatProxy, e), Rotator_1.Rotator.Create());
         e.Rotator(i), t ? t.SetLocationAndRotatorWithModelBuffer(this.ActorComp.ActorLocation, i.ToUeRotator(), 300, "LeaveVehicle.StandUp") : this.ActorComp.SetActorRotation(i.ToUeRotator(), "LeaveVehicle.StandUp")
     }
     LeaveVehiclePerformStandUpMotorcycle(t)
     {
-
         var e, i;
-        s = t.VehicleEntity?.GetComponent(250);
-        t = t.VehicleEntity?.GetComponent(271);
+        s = t.VehicleEntity?.GetComponent(252);
+        t = t.VehicleEntity?.GetComponent(274);
         s && t && (e = t.LaunchSpeedFadeTime; i = t.LaunchSpeedFadeCurve; t = t.LaunchVehicleSpeedAddRatio; this.TmpVector1.FromUeVector(s.ActorVelocityProxy); this.TmpVector1.MultiplyEqual(t), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp; this.TmpVector1) < 0 && GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.TmpVector1); this.TmpVector1.IsNearlyZero() || (this.AddMoveHandle = this.MoveComp.SetAddMoveWorld(this.TmpVector1.ToUeVector(), e, i; this.AddMoveHandle, void 0, void 0 === i ? 3 : 0)))
     }
     async JumpToAirAndParagliding(t)
     {
-
         var e, i, s, h;
         o = t.PassengerEntity?.GetComponent(2);
         o && (o.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[RoleDriveVehicleComponent.JumpToAirAndParagliding]"
-        }); o = t.VehicleEntity?.GetComponent(249)) && (h = (o.Config?.BounceTime ?? VehicleConfig_1.DEFAULT_BOUNCE_TIME) * MathUtils_1.MathUtils.MillisecondToSecond; s = o.Config?.BounceHeight ?? VehicleConfig_1.DEFAULT_BOUNCE_HEIGHT; e = o.Config?.BounceCurve ?? VehicleConfig_1.DEFAULT_BOUNCE_CURVE; i = this.Entity.GetComponent(31), o?.GetVehicleVelocity(this.TmpVector1); this.TmpVector1.MultiplyEqual(.5 * h), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.TmpVector1), await i?.StartBounceWithHorizontalOffset(s; this.TmpVector1, h, e)) && this.Entity?.Valid && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd), "NpcVehicle" === o.VehicleType ? (i = t.VehicleEntity?.GetComponent(3); this.PlatformActorToIgnore = i?.Actor) : (s = t.VehicleEntity?.GetComponent(250); this.PlatformActorToIgnore = s?.Actor.PlatformActor); this.PlatformActorToIgnore?.IsValid() && this.ActorComp?.Actor.IgnoreActorWhenMoving(this.PlatformActorToIgnore, !0, !0); h = o.Config?.ParaglidingDelayTime ?? VehicleConfig_1.PARAGLIDING_DELAY_MILISECONDS; this.TagComp?.AddTag(-1747001544); this.ParaglidingDelayHandle = TimerSystem_1.TimerSystem.Delay(this.OnParaglidingDelayFinish, h); this.GuaranteeBounceSkillEndHandle = TimerSystem_1.TimerSystem.Delay(this.GuaranteeBounceSkillEnd, h))
+        }); o = t.VehicleEntity?.GetComponent(251)) && (h = (o.Config?.BounceTime ?? VehicleConfig_1.DEFAULT_BOUNCE_TIME) * MathUtils_1.MathUtils.MillisecondToSecond; s = o.Config?.BounceHeight ?? VehicleConfig_1.DEFAULT_BOUNCE_HEIGHT; e = o.Config?.BounceCurve ?? VehicleConfig_1.DEFAULT_BOUNCE_CURVE; i = this.Entity.GetComponent(31), o?.GetVehicleVelocity(this.TmpVector1); this.TmpVector1.MultiplyEqual(.5 * h), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp; this.TmpVector1), await i?.StartBounceWithHorizontalOffset(s; this.TmpVector1, h, e)) && this.Entity?.Valid && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillEnd; this.OnBounceSkillEnd), "NpcVehicle" === o.VehicleType ? (i = t.VehicleEntity?.GetComponent(3); this.PlatformActorToIgnore = i?.Actor) : (s = t.VehicleEntity?.GetComponent(252); this.PlatformActorToIgnore = s?.Actor.PlatformActor); this.PlatformActorToIgnore?.IsValid() && this.ActorComp?.Actor.IgnoreActorWhenMoving(this.PlatformActorToIgnore, !0, !0); h = o.Config?.ParaglidingDelayTime ?? VehicleConfig_1.PARAGLIDING_DELAY_MILISECONDS; this.TagComp?.AddTag(-1747001544); this.ParaglidingDelayHandle = TimerSystem_1.TimerSystem.Delay(this.OnParaglidingDelayFinish, h); this.GuaranteeBounceSkillEndHandle = TimerSystem_1.TimerSystem.Delay(this.GuaranteeBounceSkillEnd, h))
     }
     RestoreSwimAndCollision()
     {
-
         this.Entity?.Valid && this.PlatformActorToIgnore?.IsValid() && (this.ActorComp?.Actor.IgnoreActorWhenMoving(this.PlatformActorToIgnore, !1, !0); this.PlatformActorToIgnore = void 0)
     }
     ChangeCurrentState()
     {
-
         var t = this.Entity.GetComponent(45);
         800001 !== t.GetSkillIdWithGroupId(2) && t?.EndOwnerAndFollowSkills();
         this.ForceStopAddMove(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeCharActionWithTarget, 2);
@@ -199,17 +172,14 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     }
     RestoreState()
     {
-
         super.RestoreState();
         2 === this.VehicleInfo?.ExitType && (this.ActorComp.Actor.KuroSetMovementMode(
         {
-
             Mode: 1,
             Context: "[CharacterDriveVehicleComponent.RestoreState]"
         }), --this.ActorComp.MoveComp.GroundedTimeUe);
         this.SwimDelayHandle && (TimerSystem_1.TimerSystem.Remove(this.SwimDelayHandle); this.SwimDelayHandle = void 0), 0 !== this.VehicleInfo?.ExitType ? this.TagComp.RemoveTag(464607714) : this.SwimDelayHandle = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.TagComp.RemoveTag(464607714);
             this.SwimDelayHandle = void 0
         }, VehicleConfig_1.PARAGLIDING_DELAY_MILISECONDS);
@@ -217,35 +187,30 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     }
     ListenAutoLeave()
     {
-
         super.ListenAutoLeave();
         this.BuffComp?.HasBuffAuthority() && (this.TagComp?.AddTagAddOrRemoveListener(-648310348; this.lFm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange; this.OYm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim; this.OnCharBeHitAnim));
         this.ActorComp?.IsRoleAndCtrlByMe && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead), "Motorcycle" === this.VehicleType && this.TagComp?.AddTagAddOrRemoveListener(379437700; this.OnBanMotorTag)
     }
     RemoveListenAutoLeave()
     {
-
         super.RemoveListenAutoLeave();
         this.BuffComp?.HasBuffAuthority() && (this.TagComp?.RemoveTagAddOrRemoveListener(-648310348; this.lFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange; this.OYm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim; this.OnCharBeHitAnim)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead), "Motorcycle" === this.VehicleType && this.TagComp?.RemoveTagAddOrRemoveListener(379437700; this.OnBanMotorTag)
     }
     _Fm()
     {
-
         return FormationAttributeController_1.FormationAttributeController.GetValue(16) <= 0
     }
     TryLeaveAndDisableVehicle(t; e = !1)
     {
-
         var i, s;
-        this.VehicleInfo && "Motorcycle" === this.VehicleInfo.VehicleType && ((i = this.VehicleInfo.VehicleEntity) ? (CombatLog_1.CombatLog.Info("Vehicle"; this.Entity, t + ":请求离开载具"); s = i.GetComponent(249), e ? s?.TryLeaveAtOnce(this.Entity, 1, t) : s?.TryLeave(this.Entity, 1), FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), "Motorcycle")?.Entity?.Id === i.Id && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !1, t, !0)) : CombatLog_1.CombatLog.Error("Vehicle"; this.Entity, t + ":请求离开载具失败"))
+        this.VehicleInfo && "Motorcycle" === this.VehicleInfo.VehicleType && ((i = this.VehicleInfo.VehicleEntity) ? (CombatLog_1.CombatLog.Info("Vehicle"; this.Entity, t + ":请求离开载具"); s = i.GetComponent(251), e ? s?.TryLeaveAtOnce(this.Entity, 1, t) : s?.TryLeave(this.Entity, 1), FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), "Motorcycle")?.Entity?.Id === i.Id && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !1, t, !0)) : CombatLog_1.CombatLog.Error("Vehicle"; this.Entity, t + ":请求离开载具失败"))
     }
     ForceStopAddMove()
     {
-
         this.MoveComp?.StopAddMove(this.AddMoveHandle);
         this.AddMoveHandle = 0
     }
 };
-RoleDriveVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(246)], RoleDriveVehicleComponent);
+RoleDriveVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(248)], RoleDriveVehicleComponent);
 exports.RoleDriveVehicleComponent = RoleDriveVehicleComponent;
 //# sourceMappingURL=RoleDriveVehicleComponent.js.map

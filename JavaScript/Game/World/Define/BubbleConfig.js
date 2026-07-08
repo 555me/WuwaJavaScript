@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BubbleConfig = void 0;
@@ -14,38 +13,30 @@ IGlobal_1 = require("../../../UniverseEditor/Interface/IGlobal");
 PublicUtil_1 = require("../../Common/PublicUtil");
 class BubbleConfig extends ConfigBase_1.ConfigBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.uvr = void 0
     }
     OnInit()
     {
-
         return this.uvr = new Map, !0
     }
     OnClear()
     {
-
         return !(this.uvr = void 0)
     }
     cvr(e)
     {
-
         e = BubbleDataByActionGuid_1.configBubbleDataByActionGuid.GetConfig(e, !1);
         if (e) return e
     }
     GetBubbleData(e)
     {
-
         if (PublicUtil_1.PublicUtil.UseDbConfig())
         {
-
             if (!this.uvr.get(e))
             {
-
                 const t = this.cvr(e);
                 if (!t) return;
                 var i = JSON.parse(t.Params);
@@ -60,11 +51,9 @@ class BubbleConfig extends ConfigBase_1.ConfigBase
     }
     ver()
     {
-
         let e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.BubbleConfigPath);
         if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.BubbleConfigPath)), UE.BlueprintPathsLibrary.FileExists(e))
         {
-
             var i;
             t = (0, puerts_1.$ref)("");
             t = (UE.KuroStaticLibrary.LoadFileToString(t, e); t = (0, puerts_1.$unref)(t), JSON.parse(t));

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionVarRef = exports.unionToUnionVarRef = exports.UnionVarRef = void 0;
@@ -13,10 +12,8 @@ var UnionVarRef;
 
 function unionToUnionVarRef(r, e)
 {
-
     switch (UnionVarRef[r])
     {
-
         case "NONE":
             return;
         case "ConstVarRef":
@@ -34,10 +31,8 @@ function unionToUnionVarRef(r, e)
 
 function unionListToUnionVarRef(r, e, a)
 {
-
     switch (UnionVarRef[r])
     {
-
         case "NONE":
             return;
         case "ConstVarRef":
@@ -53,7 +48,6 @@ function unionListToUnionVarRef(r, e, a)
     }
 }! function (r)
 {
-
     r[r.NONE = 0] = "NONE";
     r[r.ConstVarRef = 1] = "ConstVarRef";
     r[r.GlobalVarRef = 2] = "GlobalVarRef";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSpawnConfig = exports.unionToUnionSpawnConfig = exports.UnionSpawnConfig = void 0;
@@ -10,10 +9,8 @@ var UnionSpawnConfig;
 
 function unionToUnionSpawnConfig(n, t)
 {
-
     switch (UnionSpawnConfig[n])
     {
-
         case "NONE":
             return;
         case "TemplateMatrix":
@@ -25,10 +22,8 @@ function unionToUnionSpawnConfig(n, t)
 
 function unionListToUnionSpawnConfig(n, t, e)
 {
-
     switch (UnionSpawnConfig[n])
     {
-
         case "NONE":
             return;
         case "TemplateMatrix":
@@ -38,7 +33,6 @@ function unionListToUnionSpawnConfig(n, t, e)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.TemplateMatrix = 1] = "TemplateMatrix"
 }(UnionSpawnConfig = exports.UnionSpawnConfig || (exports.UnionSpawnConfig = {}));

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MowingRiskModel = void 0;
@@ -23,10 +22,8 @@ StringUtils_1 = require("../../../../../../Core/Utils/StringUtils");
 TimeUtil_1 = require("../../../../../Common/TimeUtil");
 class MowingRiskModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.UVa = void 0;
         this.xVa = void 0;
@@ -34,7 +31,6 @@ class MowingRiskModel extends ModelBase_1.ModelBase
         this.RVd = !1;
         this.wVa = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.BuildActivityRewardViewData())
         };
         this.oth = (t, e) => t.BuffType === e.BuffType ? t.Id - e.Id : e.BuffType - t.BuffType;
@@ -42,113 +38,93 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     InitContext()
     {
-
         this.RVd || (this.RVd = !0; this.UVa = new MowingRiskConfigContext_1.MowingRiskConfigContext; this.xVa = new MowingRiskProtocolContext_1.MowingRiskProtocolContext; this.PVa = new MowingRiskUiContext_1.MowingRiskUiContext(this))
     }
     OnClear()
     {
-
         return this.UVa?.Dispose();
         this.xVa?.Dispose();
         this.PVa?.Dispose(), !0
     }
     SyncProtocolRiskHarvestEndNotify(t)
     {
-
         this.xVa?.ParseRiskHarvestEndNotify(t)
     }
     SyncProtocolRiskHarvestInstUpdateNotify(t)
     {
-
         this.xVa?.ParseRiskHarvestInstUpdateNotify(t)
     }
     SyncProtocolRiskHarvestArtifactNotify(t)
     {
-
         this.xVa?.ParseRiskHarvestArtifactNotify(t)
     }
     SyncProtocolRiskHarvestBuffUpdateNotify(t)
     {
-
         this.xVa?.ParseRiskHarvestBuffUpdateNotify(t);
         this.PVa?.SyncNewBuff(t.lE_)
     }
     SyncProtocolRiskHarvestBuffUnlockNotify(t)
     {
-
         this.xVa?.ParseRiskHarvestBuffUnlockNotify(t)
     }
     SyncProtocolRiskHarvestActivityUpdateNotify(t)
     {
-
         this.xVa?.ParseRiskHarvestActivityUpdateNotify(t)
     }
     ResetBuffViewCache()
     {
-
         this.CurrentBuffViewType = 0;
         this.CurrentChosenOverviewBuffId = void 0;
         this.CurrentChosenProgressIndex = void 0
     }
     ResetCacheInBattle()
     {
-
         this.xVa.ResetCacheInBattle();
         this.PVa.ResetCacheInBattle()
     }
     GetBuffTypeByBuffId(t)
     {
-
         return this.UVa.GetBuffTypeById(t)
     }
     GetRiskHarvestInstConfigByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         return RiskHarvestInstById_1.configRiskHarvestInstById.GetConfig(t)
     }
     GetDifficultyConfigByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         t = RiskHarvestInstById_1.configRiskHarvestInstById.GetConfig(t).Difficulty;
         return RiskHarvestDifficultyById_1.configRiskHarvestDifficultyById.GetConfig(t)
     }
     GetMonsterRatioByInstanceId(t)
     {
-
         return this.GetDifficultyConfigByInstanceId(t).MonsterRatio
     }
     GetRecordScoreById(t)
     {
-
         return this.xVa.GetScoreById(t)
     }
     GetMaxScoreByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         return this.GetMaxScoreById(t)
     }
     GetMaxScoreById(t)
     {
-
         t = RiskHarvestInstById_1.configRiskHarvestInstById.GetConfig(t);
         return t ? t.MaxScore : 0
     }
     GetProgressOverallPercentage(t, e)
     {
-
         return this.UVa.GetProgressOverallPercentage(t, e)
     }
     BuildBuffIntroduceDataInOverviewById(t)
     {
-
         var e = this.UVa;
         i = this.xVa.IsBuffUnlocked(t);
         r = this.xVa.GetBuffCountInBattleById(t);
         return {
-
             BackgroundPath: e.GetBuffIntroduceBackgroundPath(t),
             LevelTextId: i && void 0 !== r ? "RiskHarvest_LV" : void 0,
             LevelTextArgs: i && void 0 !== r ? [r.toString()] : void 0,
@@ -162,10 +138,8 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     BuildBuffIntroduceDataInProgressById(t)
     {
-
         var e = this.UVa;
         return {
-
             BackgroundPath: e.GetBuffIntroduceBackgroundPath(t),
             LevelTextId: void 0,
             LevelTextArgs: void 0,
@@ -179,11 +153,9 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     BuildBuffItemDataById(t)
     {
-
         var e = this.UVa;
         i = this.xVa.IsBuffUnlocked(t);
         return {
-
             BuffId: t,
             QualityPath: e.GetBuffQualityPathById(t),
             IconPath: i ? e.GetBuffIconPathById(t) : void 0,
@@ -196,18 +168,15 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     BuildSuperBuffUnitDataListById(e)
     {
-
         var i = this.xVa.ArtifactBasicBuffTotalCount;
         r = this.UVa;
         s = r.GetArtifactConfig(e).BuffGroup;
         n = [];
         for (let t = 0; t < s.length; t++)
         {
-
             var a = s[t];
             o = r.GetBuffThresholdByArtifactIdAndIndex(e, t);
             a = {
-
                 Index: t,
                 BuffId: a,
                 IsChosen: t === this.CurrentChosenProgressIndex,
@@ -222,38 +191,32 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     sbc(t)
     {
-
         var e = [];
         for (const i of t) e.push(this.BuildBuffItemDataById(i.Id));
         return e
     }
     BuildOverviewViewData()
     {
-
         var t, e, i;
         if (void 0 !== this.CurrentChosenOverviewBuffId) return t = [];
         e = 0 === this.CurrentBuffViewUsage, 0 < (i = this.GetSuperBuffConfigsAfterSort()).length && t.push(
         {
-
             GroupNameTextId: "riskharvest_superbuff",
             BuffItemList: this.sbc(i),
             ShowUnlockText: e
         }), 0 < (i = this.GetBasicBuffConfigsAfterSort()).length && t.push(
         {
-
             GroupNameTextId: "riskharvest_normalbuff",
             BuffItemList: this.sbc(i),
             ShowUnlockText: e
         }),
         {
-
             IntroduceData: this.BuildBuffIntroduceDataInOverviewById(this.CurrentChosenOverviewBuffId),
             BuffGroupData: t
         }
     }
     BuildProgressViewData()
     {
-
         var t = this.xVa;
         e = this.UVa;
         i = t.ArtifactId;
@@ -261,7 +224,6 @@ class MowingRiskModel extends ModelBase_1.ModelBase
         r = e.GetBuffMaxCountByArtifactId(i);
         s = e.GetBuffIdByArtifactIdAndIndex(i; this.CurrentChosenProgressIndex);
         return {
-
             ArtifactId: i,
             CurBasicBuffCount: t,
             MaxBasicBuffCount: r,
@@ -274,53 +236,43 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     BuildCaptionViewData()
     {
-
         var t = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(MowingRiskDefine_1.MOWING_RISK_ENTRANCE_ID);
         return {
-
             TitleTextId: t?.Name ?? "",
             IconPath: t?.TitleSprite ?? ""
         }
     }
     BuildInstanceDetailDataByInstanceId(t)
     {
-
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
         i = this.UVa.GetIdByInstanceId(t);
         return {
-
             TitleTextId: e?.MapName ?? "",
             ContentTextId: e?.DungeonDesc ?? "",
             AttributeList: [
             {
-
                 AttributeTextId: e?.MonsterTips
-}],
+            }],
             LockData: void 0 !== i && this.xVa.IsInstanceUnlockedById(i) ? void 0 : this.BuildInstanceLockDataByInstanceId(t)
         }
     }
     BuildInstanceDetailLockDataByInstanceId(t)
     {
-
         var e = this.UVa.GetIdByInstanceId(t);
         return void 0 !== e && this.xVa.IsInstanceUnlockedById(e) ? void 0 : this.BuildInstanceLockDataByInstanceId(t)
     }
     BuildInstanceLockDataByInstanceId(t)
     {
-
         var t = this.UVa.GetIdByInstanceId(t);
         e = {
-
             IsUnlock: !1
         };
         return void 0 !== t && (e.LockDescriptionTextId = this.hlh(t); e.LockDescriptionTextArgs = this.llh(t)), e
     }
     BuildInstanceRecommendDataByInstanceId(t)
     {
-
         t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(t, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
         return {
-
             TextId: "RecommendLevel",
             TextArgs: [t.toString()],
             RecommendLevel: t
@@ -328,42 +280,35 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     BuildInstanceTotalScore()
     {
-
         return "" + this.xVa.TotalScore
     }
     BuildInBattleBuffDataById(t)
     {
-
         var e = this.UVa;
         return {
-
             IconPath: e.GetBuffIconPathById(t),
             TitleTextId: e.GetBuffNameTextIdById(t)
         }
     }
     BuildInBattleRootData()
     {
-
         var t = this.xVa;
         e = this.UVa;
         i = t.ArtifactId;
         t = t.ArtifactBasicBuffTotalCount;
         return {
-
             LevelText: e.GetProgressLevel(i, t).toString(),
             ProgressPercentage: e.GetProgressPartialPercentage(i, t)
         }
     }
     BuildActivityRewardViewData()
     {
-
         var t = [];
         e = this.bVa(0);
         e = (e && t.push(e); this.bVa(1));
         e = (e && t.push(e); this.bVa(2));
         e = (e && t.push(e),
         {
-
             DataPageList: t,
             Source: "MowingRisk"
         });
@@ -371,59 +316,51 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     BuildNewBuffTipsDataById(t)
     {
-
         var e = this.UVa;
         return {
-
             IsGolden: e.IsNewBuffGoldenById(t),
             NameTextId: e.GetBuffNameTextIdById(t),
             NameHexColor: e.GetNewBuffNameHexColorById(t),
             IconPath: e.GetBuffIconPathById(t),
             DescriptionTextId: e.GetBuffDescriptionTextIdById(t),
             DescriptionArgs: e.GetBuffDescriptionArgsById(t),
-            QualityTexPath: e.GetNewBuffQualityTexPathById(t)
+            QualityTexPath: e.GetNewBuffQualityTexPathById(t),
+            QualityFlowPath: e.GetNewBuffQualityFlowTexPathById(t)
         }
     }
     BuildInstanceSubtitleTextIdByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         if (void 0 !== t) return this.hlh(t)
     }
     BuildInstanceSubtitleTextArgsByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         if (void 0 !== t) return this.llh(t)
     }
     CheckInstanceFinishedByInstanceId(t)
     {
-
         var e;
         t = this.UVa.GetIdByInstanceId(t);
         return void 0 !== t && !!this.xVa.IsInstanceUnlockedById(t) && (e = this.xVa.GetScoreById(t); this.GetMaxScoreById(t) <= e)
     }
     IsSuperBuffById(t)
     {
-
         return this.UVa.IsSuperBuffByBuffId(t)
     }
     IsBuffGottenInBattleById(t)
     {
-
         var e = this.xVa;
         i = this.UVa;
         return !!e.BasicBuffInfoInBattle.has(t) || !!i.IsSuperBuffByBuffId(t) && this.UVa.IsSuperBuffAvailable(e.ArtifactId, t, e.ArtifactBasicBuffTotalCount)
     }
     GetBasicBuffConfigListInBattle()
     {
-
         var t = this.xVa;
         e = this.UVa;
         i = [];
         for (const s of t.BasicBuffInfoInBattle.keys())
         {
-
             var r = e.GetBuffConfigById(s);
             r && i.push(r)
         }
@@ -431,7 +368,6 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     GetSuperBuffConfigListInBattle()
     {
-
         var t = this.xVa;
         e = this.UVa;
         i = [];
@@ -439,7 +375,6 @@ class MowingRiskModel extends ModelBase_1.ModelBase
         s = t.ArtifactBasicBuffTotalCount;
         for (let t = 0; t < r.BuffGroup.length; t++)
         {
-
             var n = r.BuffGroup[t];
             r.BasicBuffGroup[t] <= s && (n = e.GetBuffConfigById(n)) && i.push(n)
         }
@@ -447,45 +382,37 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     GetBuffConfigList()
     {
-
         return this.UVa.GetBuffConfigListByActivityId(this.xVa.Id)
     }
     GetBasicBuffConfigListBeforeBattle()
     {
-
         return this.GetBuffConfigList().filter(t => 0 < t.BuffProgress)
     }
     GetSuperBuffConfigListBeforeBattle()
     {
-
         return this.GetBuffConfigList().filter(t => 0 === t.BuffProgress)
     }
     IsBuffAvailableInActivity(t)
     {
-
         return this.xVa.Id === t.ActivityId
     }
     IsInstanceUnlockedByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         return void 0 !== t && this.xVa.IsInstanceUnlockedById(t)
     }
     IsInstanceNewById(t)
     {
-
         return this.UVa.IsInstanceNewCache.get(t) ?? !1
     }
     SetInstanceOldById(t)
     {
-
         var e = this.UVa.IsInstanceNewCache;
         e.set(t, !1);
         this.UVa.IsInstanceNewCache = e
     }
     SetCurrentInstancesOld()
     {
-
         var t;
         e = this.xVa.InstanceInfo;
         i = this.UVa.IsInstanceNewCache;
@@ -494,35 +421,28 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     RecordBuffId(t)
     {
-
         this.xVa.RecordBuffId(t)
     }
     GetRecordBuffIdSet()
     {
-
         return this.xVa.GetRecordBuffIdSet()
     }
     HasBuffIdRecord(t)
     {
-
         return this.GetRecordBuffIdSet().has(t)
     }
     RecordProgressPanelBasicBuffCount(t)
     {
-
         this.xVa.RecordProgressPanelBasicBuffCount(t)
     }
     GetProgressPanelBasicBuffCountRecord()
     {
-
         return this.xVa.GetProgressPanelBasicBuffCountRecord()
     }
     bVa(t)
     {
-
         var e = this.GVa(t);
         if (e && 0 !== e.length) return {
-
             TabName: this.qVa(t),
             TabTips: 1 === t ? this.OVa() : void 0,
             DataList: e
@@ -530,10 +450,8 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     GVa(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return this.kVa();
             case 1:
@@ -546,14 +464,11 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     kVa()
     {
-
         var t = [];
         for (const i of this.UVa.GetRiskHarvestInstByActivityId(this.xVa.Id))
         {
-
             var e = this.VVa(i);
             e = {
-
                 NameText: "",
                 NameTextId: i.Desc,
                 RewardList: ConfigManager_1.ConfigManager.RewardConfig?.GetDropPackagePreviewItemList(i.Reward),
@@ -562,7 +477,6 @@ class MowingRiskModel extends ModelBase_1.ModelBase
                 RewardButtonRedDot: 1 === e,
                 ClickFunction: () =>
                 {
-
                     ActivityMowingRiskController_1.ActivityMowingRiskController.Instance.RequestRiskHarvestInstRewardRequest(i.Id).then(this.wVa)
                 }
             };
@@ -572,14 +486,11 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     NVa()
     {
-
         var t = [];
         for (const i of this.UVa.GetRiskHarvestScoreRewardByActivityId(this.xVa.Id))
         {
-
             var e = this.HVa(i);
             e = {
-
                 NameText: "",
                 NameTextId: i.Desc,
                 RewardList: ConfigManager_1.ConfigManager.RewardConfig?.GetDropPackagePreviewItemList(i.Reward),
@@ -588,7 +499,6 @@ class MowingRiskModel extends ModelBase_1.ModelBase
                 RewardButtonRedDot: 1 === e,
                 ClickFunction: () =>
                 {
-
                     ActivityMowingRiskController_1.ActivityMowingRiskController.Instance.RequestRiskHarvestScoreRewardRequest(i.Id).then(this.wVa)
                 }
             };
@@ -598,21 +508,17 @@ class MowingRiskModel extends ModelBase_1.ModelBase
     }
     M6_()
     {
-
         var e = [];
         for (const o of this.UVa.GetRiskHarvestInstByActivityId(this.xVa.Id))
         {
-
             var i = o.StarRewardList;
             r = i.length;
             for (let t = 0; t < r; t++)
             {
-
                 var s = i[t];
                 n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(o.InstanceID);
                 a = this.E6_(o, t);
                 n = {
-
                     NameText: "",
                     NameTextId: o.StarRewardDesc,
                     NameTextArgs: [MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.MapName) ?? "";
@@ -623,7 +529,6 @@ this.sX_(o, t).toString()],
                     RewardButtonRedDot: 1 === a,
                     ClickFunction: () =>
                     {
-
                         ActivityMowingRiskController_1.ActivityMowingRiskController.Instance.RequestRiskHarvestStarRewardRequest(o.Id, t).then(this.wVa)
                     }
                 };
@@ -634,12 +539,10 @@ this.sX_(o, t).toString()],
     }
     GetRewardCount()
     {
-
         let e = 0;
         t = 0;
         for (const s of this.UVa.GetRiskHarvestInstByActivityId(this.xVa.Id))
         {
-
             2 === this.VVa(s) && e++, t++;
             var i = s.StarRewardList;
             r = i.length;
@@ -651,35 +554,29 @@ this.sX_(o, t).toString()],
     }
     VVa(t)
     {
-
         var e = this.xVa.InstanceInfo.get(t.Id);
         return void 0 === e || !e.K6n || e.SMs < t.RewardScore ? 0 : e.mLs ? 2 : 1
     }
     E6_(t, e)
     {
-
         var i;
         t = this.xVa.InstanceInfo.get(t.Id);
         return void 0 === t || !t.K6n || !(i = t.oX_) || e < 0 || e >= i.length || (e = (i = i[e]).rX_, t.SMs < e) ? 0 : i.mU_ === Protocol_1.Aki.Protocol.gU_.Proto_RiskHarvestRewarded ? 2 : 1
     }
     HVa(t)
     {
-
         var e = this.xVa;
         return e.TotalScore < t.Score ? 0 : e.HasScoreRewarded(t.Id) ? 2 : 1
     }
     sX_(t, e)
     {
-
         var t = this.xVa.InstanceInfo.get(t.Id);
         return void 0 === t || !(t = t.oX_) || e < 0 || e >= t.length ? 0 : t[e].rX_
     }
     Vea(t)
     {
-
         switch (t)
         {
-
             case 2:
             case 1:
                 return MultiTextLang_1.configMultiTextLang.GetLocalTextNew("TowerDefence_Getbt1") ?? "";
@@ -691,10 +588,8 @@ this.sX_(o, t).toString()],
     }
     qVa(t)
     {
-
         switch (t)
         {
-
             case 0:
                 return ConfigManager_1.ConfigManager.TextConfig?.GetTextById("BossRushLevelRewardText") ?? "";
             case 1:
@@ -707,45 +602,37 @@ this.sX_(o, t).toString()],
     }
     OVa()
     {
-
         return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RiskHarvest_InstanceToppoint"); this.xVa.TotalScore.toString())
     }
     wZa(t)
     {
-
         t = this.xVa.GetBuffCountInBattleById(t);
         if (void 0 !== t) return StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById("OverSeaServerLv"), t.toString())
     }
     hlh(t)
     {
-
         return this.xVa.IsInstanceUnlockedById(t) ? this.GetInstanceUnlockTextIdById(t) : this.GetInstanceLockTextIdById(t)
     }
     GetInstanceUnlockTextIdById(t)
     {
-
         return RiskHarvestInstById_1.configRiskHarvestInstById.GetConfig(t).Accumulate ? "RiskHarvest_TotleScore" : "RiskHarvest_InstanceToppoint"
     }
     GetInstanceLockTextIdByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         return void 0 === t ? "" : this.GetInstanceLockTextIdById(t)
     }
     GetInstanceLockTextIdById(t)
     {
-
         return this.xVa.IsInstancePassUnlockTimeById(t) ? "RiskHarvest_Unlock" : "Text_ActiveToOpenTime_Text"
     }
     llh(t)
     {
-
         var e, i;
         return this.xVa.IsInstanceUnlockedById(t) ? (e = this.xVa.GetScoreById(t), (i = []).push(e.toString()), i) : this.GetLockTextArgsById(t)
     }
     GetLockTextArgsById(t)
     {
-
         var e = [];
         i = this.xVa.GetInstanceUnlockTimestampById(t);
         r = TimeUtil_1.TimeUtil.GetServerTimeStamp();
@@ -753,68 +640,56 @@ this.sX_(o, t).toString()],
     }
     GetLockTextArgsByInstanceId(t)
     {
-
         t = this.UVa.GetIdByInstanceId(t);
         if (void 0 !== t) return this.GetLockTextArgsById(t)
     }
     get ActivityData()
     {
-
         return this.xVa
     }
     get CurrentBuffViewUsage()
     {
-
         return this.PVa.CurrentBuffViewUsage
     }
     set CurrentBuffViewUsage(t)
     {
-
         this.PVa.CurrentBuffViewUsage = t
     }
     get CurrentBuffViewType()
     {
-
         return this.PVa.CurrentBuffViewType
     }
     set CurrentBuffViewType(t)
     {
-
         this.PVa.CurrentBuffViewType = t
     }
     get CurrentChosenOverviewBuffId()
     {
-
         let t = this.PVa.CurrentChosenOverviewBuffId;
         return void 0 === t && (t = this.GetDefaultChosenOverviewBuffId(); this.PVa.CurrentChosenOverviewBuffId = t), t
     }
     set CurrentChosenOverviewBuffId(t)
     {
-
         this.PVa.CurrentChosenOverviewBuffId = t
     }
     GetDefaultChosenOverviewBuffId()
     {
-
         var t = this.GetBasicBuffConfigListBeforeBattle();
         return t && 0 < t.length || (t = this.GetSuperBuffConfigsAfterSort());
         this.wVd(t)
     }
     GetBasicBuffConfigsAfterSort()
     {
-
         var t = 1 === this.CurrentBuffViewUsage ? this.GetBasicBuffConfigListInBattle() : this.GetBasicBuffConfigListBeforeBattle();
         return t.sort(this.oth), t
     }
     GetSuperBuffConfigsAfterSort()
     {
-
         var t = 1 === this.CurrentBuffViewUsage ? this.GetSuperBuffConfigListInBattle() : this.GetSuperBuffConfigListBeforeBattle();
         return t.sort(this.oth), t
     }
     wVd(t)
     {
-
         if (0 === t.length) return 0;
         let e = t[0];
         for (const i of t)(i.BuffType > e.BuffType || i.BuffType === e.BuffType && i.Id < e.Id) && (e = i);
@@ -822,34 +697,28 @@ this.sX_(o, t).toString()],
     }
     get CurrentChosenProgressIndex()
     {
-
         let t = this.PVa.CurrentChosenProgressIndex;
         return void 0 === t && (t = 0; this.PVa.CurrentChosenProgressIndex = t), t
     }
     set CurrentChosenProgressIndex(t)
     {
-
         this.PVa.CurrentChosenProgressIndex = t
     }
     get CurrentHelpButtonId()
     {
-
         return this.xVa.GetHelpId()
     }
     get CurrentInstanceId()
     {
-
         return ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId
     }
     get IsNewInstanceOpen()
     {
-
         var t, e, i;
         r = this.UVa.IsInstanceNewCache;
         s = new Map;
         for ([t, e] of r)
         {
-
             var n = this.xVa.GetInstanceUnlockTimestampById(t);
             a = s.get(n) ?? !0;
             o = this.xVa.IsInstancePassUnlockTimeById(t);
@@ -861,49 +730,40 @@ this.sX_(o, t).toString()],
     }
     get IsPreQuestFinished()
     {
-
         return this.xVa.GetPreGuideQuestFinishState()
     }
     get UnFinishPreGuideQuestId()
     {
-
         return this.xVa.GetUnFinishPreGuideQuestId()
     }
     get ActivityTitleTextId()
     {
-
         return this.xVa.LocalConfig?.Title ?? ""
     }
     get ActivityDescriptionTextId()
     {
-
         return this.xVa.LocalConfig?.Desc ?? ""
     }
     get HasAnyReward()
     {
-
         return this.HasAnyInstanceReward || this.HasAnyScoreReward || this.HasAnyStarReward
     }
     get HasAnyInstanceReward()
     {
-
         for (const t of this.UVa.GetRiskHarvestInstByActivityId(this.xVa.Id))
             if (1 === this.VVa(t)) return !0;
         return !1
     }
     get HasAnyScoreReward()
     {
-
         for (const t of this.UVa.GetRiskHarvestScoreRewardByActivityId(this.xVa.Id))
             if (1 === this.HVa(t)) return !0;
         return !1
     }
     get HasAnyStarReward()
     {
-
         for (const i of this.UVa.GetRiskHarvestInstByActivityId(this.xVa.Id))
         {
-
             var e = i.StarRewardList.length;
             for (let t = 0; t < e; t++)
                 if (1 === this.E6_(i, t)) return !0
@@ -912,17 +772,14 @@ this.sX_(o, t).toString()],
     }
     get MapMarkId()
     {
-
         return MowingRiskDefine_1.MOWING_RISK_MAP_MARK_ID
     }
     get MapMarkType()
     {
-
         return 6
     }
     get NextNewBuffId()
     {
-
         return this.PVa.NewBuffToShowCache.shift()
     }
 }

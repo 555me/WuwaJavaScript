@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrainingItem = void 0;
@@ -11,21 +10,17 @@ UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../Util/LguiUtil");
 class TrainingItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite], [2, UE.UIText], [3, UE.UISprite], [4, UE.UISprite]]
     }
     SetData(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.NameId);
         this.GetSprite(1).SetFillAmount(e.FillAmount);
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.Icon);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeShop = void 0;
@@ -26,10 +25,8 @@ RogueInfoViewTokenDetail_1 = require("./RogueInfoViewTokenDetail");
 RoguelikeShopDetail_1 = require("./RoguelikeShopDetail");
 class RoguelikeShop extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LoopScrollView = void 0;
         this.ElementPanel = void 0;
@@ -40,11 +37,9 @@ class RoguelikeShop extends UiViewBase_1.UiViewBase
         this.CaptionItem = void 0;
         this.vlo = () =>
         {
-
             var e = this.Data.CostCurrency;
             if (0 < e.length)
             {
-
                 e = e[0];
                 if (!(ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.s5n) >= e.m9n)) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RogueSpecialRefreshCost_NotEnough")
             }
@@ -52,18 +47,15 @@ class RoguelikeShop extends UiViewBase_1.UiViewBase
         };
         this.Mlo = () =>
         {
-
             RoguelikeController_1.RoguelikeController.OpenRogueInfoView()
         };
         this.Elo = (e, i, t) =>
         {
-
             this.Slo(this.ShopIndex);
             this.CaptionItem?.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), UiManager_1.UiManager.OpenView("CommonSelectResultView", new RogueSelectResult_1.RogueSelectResult(ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.PhantomEntry, i, e, !0))
         };
         this.bho = (e, i) =>
         {
-
             ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = e;
             this.LoopScrollView.SelectGridProxy(i, !1);
             this.ShopDetailPanel.Refresh(e);
@@ -72,7 +64,6 @@ class RoguelikeShop extends UiViewBase_1.UiViewBase
         };
         this.Slo = e =>
         {
-
             this.ShopIndex = e;
             this.Data = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(e);
             this.UpdateItemList();
@@ -80,13 +71,11 @@ class RoguelikeShop extends UiViewBase_1.UiViewBase
         };
         this.Oho = () =>
         {
-
             return new RogueInfoViewTokenDetail_1.RogueInfoViewTokenDetailGrid
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[5, UE.UILoopScrollViewComponent], [6, UE.UIItem], [1, UE.UIItem], [3, UE.UIButtonComponent], [2, UE.UIItem], [0, UE.UIItem], [4, UE.UIText], [7, UE.UITexture], [8, UE.UIText], [9, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.vlo], [9;
@@ -94,25 +83,21 @@ this.Mlo]]
     }
     OnAfterShow()
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName("Show");
         this.Slo(this.ShopIndex)
     }
     async OnBeforeStartAsync()
     {
-
         this.ElementPanel = new ElementPanel_1.ElementPanel, await this.ElementPanel.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
         this.ShopDetailPanel = new RoguelikeShopDetail_1.RoguelikeShopDetail, await this.ShopDetailPanel.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(() =>
         {
-
             UiManager_1.UiManager.CloseView(this.Info.Name)
         }), await this.CaptionItem.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID])
     }
     OnStart()
     {
-
         this.ElementPanel.Refresh();
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetItem(6).GetOwner(); this.Oho);
         this.Data = this.OpenParam;
@@ -123,7 +108,6 @@ this.Mlo]]
     }
     UpdateItemList()
     {
-
         var e;
         i = this.Data.RogueGainEntryList;
         i.sort((e, i) => e.IsSell !== i.IsSell ? e.IsSell ? 1 : -1 : e.IsDiscounted() !== i.IsDiscounted() ? e.IsDiscounted() ? -1 : 1 : e.IsDiscounted() && i.IsDiscounted() ? e.CurrentPrice - i.CurrentPrice : e.IsDiscounted() || i.IsDiscounted() ? e.Index - i.Index : e.OriginalPrice - i.OriginalPrice);
@@ -131,7 +115,6 @@ this.Mlo]]
     }
     DDn()
     {
-
         var e = this.Data.UseTime;
         i = this.Data.MaxTime;
         e = (this.GetButton(3).RootUIComp.SetUIActive(0 < i), i - e);
@@ -140,7 +123,6 @@ this.Mlo]]
         e = this.Data.CostCurrency;
         if (0 < e.length)
         {
-
             i = e[0];
             const t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i.s5n) >= i.m9n ? "RogueSpecialRefreshCost" : "RogueSpecialRefreshCost_Not";
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t, i.m9n);
@@ -150,17 +132,14 @@ this.Mlo]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeInfoSelectedToken; this.bho), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeRefreshGain; this.Slo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeChooseDataResult; this.Elo)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeInfoSelectedToken; this.bho), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeRefreshGain; this.Slo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeChooseDataResult; this.Elo)
     }
     OnBeforeHide()
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName("Hide")
     }
 }

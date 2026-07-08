@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PerformPlayMontage = void 0;
@@ -11,39 +10,40 @@ ModelManager_1 = require("../../../../../../Manager/ModelManager");
 PerformActionBase_1 = require("./PerformActionBase");
 class PerformPlayMontage extends PerformActionBase_1.PerformActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.yj_ = 0;
         this.sDe = void 0;
-        this._j_ = e =>
+        this.jAv = void 0;
+        this.$Av = (t, e) =>
         {
-
+            this.jAv?.(t, e), (this.PerformComp?.Entity.GetComponent(49))?.GetMontageManager(this.Group).DetachWithoutStop(e)
+        };
+        this._j_ = t =>
+        {
             this.sDe && EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_);
-            this.yj_ === e && this.FinishExecute()
+            this.yj_ === t && this.FinishExecute()
         }
     }
     OnExecute()
     {
-
-        var e = this.PerformComp.Entity.GetComponent(49);
-        e && (this.yj_ = e.MontageManager.PlayMontage(this.Param), 0 < this.yj_) ? (this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.PerformComp.Entity.Id); this.sDe && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_)) : this.FinishExecute()
+        var t;
+        e = this.PerformComp.Entity.GetComponent(49);
+        e && ((t = this.Param).EndActionOnBlendOut && (this.jAv = t.OnBlendOutCallback; t.OnBlendOutCallback = this.$Av); this.yj_ = e.GetMontageManager(this.Group).PlayMontage(t), 0 < this.yj_) ? (this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.PerformComp.Entity.Id); this.sDe && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_)) : this.FinishExecute()
     }
     OnInterrupt()
     {
-
-        var e = this.PerformComp.Entity.GetComponent(49).MontageManager.GetRemainDuration(this.yj_);
-        this.Param.Duration = e;
+        var t = this.PerformComp.Entity.GetComponent(49).GetMontageManager(this.Group).GetRemainDuration(this.yj_);
+        this.Param.Duration = t;
         this.yj_ = 0, EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_)
     }
     OnReset()
     {
-
         this.sDe && EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this._j_);
         this.yj_ = 0;
-        this.sDe = void 0
+        this.sDe = void 0;
+        this.jAv = void 0
     }
 }
 exports.PerformPlayMontage = PerformPlayMontage;

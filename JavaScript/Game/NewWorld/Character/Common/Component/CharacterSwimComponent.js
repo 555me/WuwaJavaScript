@@ -2,7 +2,6 @@
 var CharacterSwimComponent_1;
 __decorate = this && this.__decorate || function (t, i, s, e)
 {
-
     var h;
     r = arguments.length;
     _ = r < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, i, s, e)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterSwimComponent = exports.CharacterSwimUtils = exports.SWIMMING_DECELERATION = exports.SWIMMING_BUOYANCY = exports.LEAVE_SWIM_LESS_THAN_THIS_AIR = exports.LEAVE_SWIM_LESS_THAN_THIS = void 0;
@@ -70,38 +68,31 @@ CharacterSwimUtils.DebugColor3 = new UE.LinearColor(MAX_BYTE, 0, 0, 1);
 CharacterSwimUtils.DebugColor4 = new UE.LinearColor(0, MAX_BYTE, MAX_BYTE, 1);
 let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsDebug = !1;
         this.sWr = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[游泳组件]设置游泳盒子保底入水检测");
             this.aWr = !0
         };
         this.hWr = (t, i) =>
         {
-
             this.Lie.RemoveTag(-104158548);
-            this.EnterSwimFromAirBuffIndex && (this.Entity.GetComponent(187)?.RemoveBuffByHandle(this.EnterSwimFromAirBuffIndex, -1, "空中入水结束"); this.EnterSwimFromAirBuffIndex = 0);
+            this.EnterSwimFromAirBuffIndex && (this.Entity.GetComponent(189)?.RemoveBuffByHandle(this.EnterSwimFromAirBuffIndex, -1, "空中入水结束"); this.EnterSwimFromAirBuffIndex = 0);
             i === CharacterUnifiedStateTypes_1.ECharMoveState.FastSwim ? (this.MaxSpeed = this.Gce.MovementData.FaceDirection.Standing.FastSwimSpeed; this.lWr = !0; this._Wr()) : i === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim ? (this.MaxSpeed = this.Gce.MovementData.FaceDirection.Standing.NormalSwimSpeed; this.lWr = !1; this._Wr()) : this.uWr()
         };
         this.cWr = (t, i) =>
         {
-
             t === CharacterUnifiedStateTypes_1.ECharPositionState.Water ? this.uWr() : i === CharacterUnifiedStateTypes_1.ECharPositionState.Water && this._Wr()
         };
         this.mWr = () =>
         {
-
             this._Wr()
         };
         this.dWr = t =>
         {
-
             var i = ((1 - MathUtils_1.MathUtils.Clamp(this.Gce.Speed / SWIMMING_FRICTION_MIN_SPEED, 0, 1)) * SWIMMING_FRICTION_RATION + 1) * SWIMMING_FRICTION;
             s = GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Hte);
             e = this.SwimAcceleratorCurve.GetFloatValue(s) * SWIMMING_ACCELERATOR;
@@ -156,33 +147,27 @@ let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimCompo
         this.rk_ = 0;
         this.Nkr = t =>
         {
-
             this.MWr.DeepCopy(this.Hte.ActorLocation)
         }
     }
     static get Dependencies()
     {
-
-        return [3, 191, 220]
+        return [3, 193, 222]
     }
     get BuffIndex()
     {
-
         return this.wWr
     }
     set BuffIndex(t)
     {
-
         this.wWr !== t && (this.wWr = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharSwimStrengthChanged; this.wWr))
     }
     get WaterType()
     {
-
         return this.rk_
     }
     set WaterType(t)
     {
-
         this.rk_ !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "当前游泳WaterType改变:", ["EntityId";
 this.Entity.Id], ["Actor";
 this.Hte?.Actor?.GetName()], ["NewType", t], ["LastType";
@@ -190,14 +175,12 @@ this.rk_]); this.rk_ = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, 
     }
     bWr()
     {
-
         var t;
         this.Hte.IsBoss || (this.cBe.StopAllSkills("CharacterSwimComponent.EnterSwimmingState"); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发入水,打断0组技能"));
         this.Gce.FallingIntoWater || (this.cz.DeepCopy(this.Gce.CharacterMovement.LastUpdateVelocity); t = GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz); t = MathUtils_1.MathUtils.Clamp(t, -MAX_SPEED_INTO_WATER, MAX_SPEED_INTO_WATER), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte; this.cz, t); this.Gce.CharacterMovement.LastUpdateVelocity = this.cz.ToUeVectorOld(); this.Gce.SetForceSpeed(this.cz); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发入水,入水速度过大，限制到", ["入水速度";
 this.cz]));
         this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM,
             Context: "[CharacterSwimComponent.EnterSwimmingState]"
@@ -205,7 +188,6 @@ this.cz]));
     }
     OnStart()
     {
-
         this.Depth = 0;
         this.MaxSpeed = 0;
         this.WaterSlope = 0;
@@ -221,7 +203,6 @@ this.cz]));
     }
     ewr()
     {
-
         this.Mao = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.Mao.WorldContextObject = this.Hte.Actor;
         this.Mao.Radius = 1;
@@ -233,12 +214,10 @@ this.cz]));
     }
     kWr()
     {
-
         this.Mao && (this.Mao.Dispose(); this.Mao = void 0)
     }
     oka()
     {
-
         if (this.Gce && !this.Gce.IsStandardGravity) this.rka = !0;
         this.ika = FIVE_HUNDRED_TO_FIND_SURFACE;
         this.WaterHeightAboveMe = 0;
@@ -247,7 +226,6 @@ this.cz]));
         this.WaterHeightAboveMe = 0;
         else
         {
-
             var i;
             s = (0, puerts_1.$ref)(0);
             let t = !1;
@@ -256,18 +234,15 @@ this.cz]));
     }
     uDn()
     {
-
         return this.rka
     }
     OnTick(t)
     {
-
         this.FWr();
         this.Hte.IsAutonomousProxy && (this.Lie.HasTag(464607714) || this.Lie.HasTag(-1523054094) ? this.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id && (this.fWr.DeepCopy(this.Hte.ActorLocation); this.oRe && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.fWr; this.oRe.IkMeshOffset); this.yV_.DeepCopy(GravityUtils_1.GravityUtils.GetGravityUpForActor(this.Hte)); this.jWr(!0); this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.oka(); this.IsRole ? 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM || this.uDn() || this.aWr ? (this.mie = t * MathUtils_1.MathUtils.MillisecondToSecond; this.fWr.DeepCopy(this.Hte.ActorLocation); this.oRe && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.fWr; this.oRe.IkMeshOffset); this.yV_.DeepCopy(GravityUtils_1.GravityUtils.GetGravityUpForActor(this.Hte)), Vector_1.Vector.DistSquared(this.MWr; this.fWr) > MAX_LAST_TICK_OFFSET_SQUARE && (this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]与上一帧位置差巨大,重新设置这一帧位置", ["LastTickLocation";
 this.MWr], ["PlayerLocation";
-this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (this.Depth = 1; this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.jWr(); this.WWr(this.mie); this.EWr = this.KWr(); this.QWr(); this.MWr.DeepCopy(this.Hte.ActorLocation); this.aWr = !1)) : (this.Gce.FallingIntoWater && Time_1.Time.Now > this.BWr && (this.Gce.FallingIntoWater = !1; this.Lie.RemoveTag(-104158548); this.EnterSwimFromAirBuffIndex) && (this.Entity.GetComponent(187)?.RemoveBuffByHandle(this.EnterSwimFromAirBuffIndex, -1, "空中入水结束"); this.EnterSwimFromAirBuffIndex = 0); this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.uDn() ? this.Hte?.ActorLocationProxy.Equals(this.Hte.LastActorLocation) || TickScoreController_1.TickScoreController.SwimTickScore.AddScore(this) : 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM && this.Hte?.Actor.KuroSetMovementMode(
+this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (this.Depth = 1; this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.jWr(); this.WWr(this.mie); this.EWr = this.KWr(); this.QWr(); this.MWr.DeepCopy(this.Hte.ActorLocation); this.aWr = !1)) : (this.Gce.FallingIntoWater && Time_1.Time.Now > this.BWr && (this.Gce.FallingIntoWater = !1; this.Lie.RemoveTag(-104158548); this.EnterSwimFromAirBuffIndex) && (this.Entity.GetComponent(189)?.RemoveBuffByHandle(this.EnterSwimFromAirBuffIndex, -1, "空中入水结束"); this.EnterSwimFromAirBuffIndex = 0); this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.uDn() ? this.Hte?.ActorLocationProxy.Equals(this.Hte.LastActorLocation) || TickScoreController_1.TickScoreController.SwimTickScore.AddScore(this) : 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM && this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.OnTick]"
@@ -275,19 +250,16 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     ScoreUpdate()
     {
-
         this.Active && this.Hte && (Vector_1.Vector.VectorCopy(this.Hte.ActorLocation; this.fWr); this.XWr())
     }
     OnEnd()
     {
-
         return this.$Wr();
         this.kWr();
         this.IsRole && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hWr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.cWr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSwim; this.dWr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.Nkr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.sWr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.sWr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.sWr)), !0
     }
     qWr()
     {
-
         this.UWr = Vector_1.Vector.Create(0, 0, 0);
         this.AWr = Vector_1.Vector.Create(0, 0, 0);
         this.cz = Vector_1.Vector.Create(0, 0, 0);
@@ -303,7 +275,6 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     $Wr()
     {
-
         this.cz = void 0;
         this.fz = void 0;
         this.pz = void 0;
@@ -319,44 +290,38 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     GWr()
     {
-
         this.Hte = this.Entity.GetComponent(3);
         var t = this.Hte.ActorLocationProxy;
-        t = (Vector_1.Vector.VectorCopy(t; this.fWr); this.Entity.GetComponent(220));
+        t = (Vector_1.Vector.VectorCopy(t; this.fWr); this.Entity.GetComponent(222));
         if (!t?.Valid) return !1;
         this.Lie = t;
-        this.I5r = this.Entity.GetComponent(188);
-        this.oRe = this.Entity.GetComponent(190);
+        this.I5r = this.Entity.GetComponent(190);
+        this.oRe = this.Entity.GetComponent(192);
         this.cBe = this.Entity.GetComponent(45);
         this.RWr = this.Entity.GetComponent(38);
-        t = this.Entity.GetComponent(191);
+        t = this.Entity.GetComponent(193);
         return !!t?.Valid && (this.Gce = t; this.vWr = this.Hte.HalfHeight, Vector_1.Vector.VectorCopy(this.Hte.ActorLocationProxy; this.MWr), !0)
     }
     lUr()
     {
-
         return !this.IsRole || (this.PWr = ConfigManager_1.ConfigManager.SwimConfig.GetSwimConfigByRoleBodyId(this.Hte.CreatureData.GetRoleConfig().RoleBody), !!this.PWr && (this.SprintSwimOffset = 0; this.SprintSwimOffsetLerpSpeed = this.PWr.SprintZOffsetSpeed, !0))
     }
     NWr()
     {
-
         return !(this.IsRole && (this.SwimAcceleratorCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SWIM_ACCELERATOR_CURVE_PATH, UE.CurveFloat); this.SwimRotationCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SWIM_ROTATOR_CURVE_PATH, UE.CurveFloat), !this.SwimAcceleratorCurve || !this.SwimRotationCurve)) || (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57, "游泳配置曲线加载失败，曲线为/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimAcceleratorStrength.CT_SwimAcceleratorStrength或者/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimRotateSpeed.CT_SwimRotateSpeed"), !1)
     }
     KWr()
     {
-
         var t;
         return this.Gce.HasSwimmingBlock ? (t = (0, puerts_1.$ref)(void 0); this.Gce.CharacterMovement.D_K2_FindFloor(this.fWr.ToUeVector(), t); t = (0, puerts_1.$unref)(t); this.Gce?.CharacterMovement?.IsWalkable(t.HitResult) ? 1 : 2) : 0
     }
     jWr(t = !1)
     {
-
         var i, s;
         (this.Lie.HasTag(855966206) || t) && (t = this.Lie.HasTag(401464757) ? VEHICLE_ADDITIONAL_HEIGHT : 0; s = this.Lie.HasTag(401464757) ? VEHICLE_ADDITIONAL_DEPTH : 0; i = this.cz; this.yV_.Multiply(2 * this.vWr + t, i); t = this.UWr; this.fWr.Addition(i, t); this.yV_.Multiply(this.vWr + s, i); s = this.AWr; this.fWr.Subtraction(i, s); this.Depth = this.YWr(t, s); this.LWr = this.Mao.HitResult.bBlockingHit; this.JWr(this.IWr))
     }
     zWr(i)
     {
-
         let s = !1;
         e = !1;
         h = (this.yWr.Reset(); this.IWr.Reset(); this.SWr.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.yWr, MIN_DEPTH), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.SWr, MIN_DEPTH), MIN_DEPTH);
@@ -365,7 +330,6 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
         for (let t = 0; t < _;
             ++t)
         {
-
             var o = i.Actors.Get(t);
             o?.IsValid() && (UE.KuroCollisionLibrary.ActorHasTag(o, CharacterSwimComponent_1.ZWr, i.ItemArray.Get(t)) ? (e = !0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, t; this.cz), (o = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.cz)) > r && (r = o; this.SWr.DeepCopy(this.cz))) : (s = !0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, t; this.cz), (o = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.cz)) > h && (h = o, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(i, t; this.IWr); this.yWr.DeepCopy(this.cz); this.TWr = i.TimeArray.Get(t))))
         }
@@ -373,12 +337,10 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     HWr()
     {
-
         return this.Gce.FallingIntoWater || this.Lie.HasTag(40422668) ? 1 : this.Lie.HasTag(504239013) ? 2 : this.Lie.HasTag(-1898186757) ? 3 : 0
     }
     eKr(t, i; s = this.Hte.ScaledRadius)
     {
-
         var e = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
         e.WorldContextObject = this.Hte.Actor;
         e.Radius = s, TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(e, i), e.ActorsToIgnore.Empty();
@@ -387,7 +349,6 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     tKr(t, i)
     {
-
         TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Mao, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Mao, i);
         let s = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Mao, PROFILE_DETECT_WATER_DEPTH);
         return s = s && this.zWr(this.Mao.HitResult);
@@ -395,21 +356,17 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     ok_()
     {
-
         var s = this.Mao.HitResult.PhysMaterials;
         t = this.Mao.HitResult.GetHitCount();
         for (let i = 0; i < t;
             ++i)
         {
-
             var e = this.Mao.HitResult.Components.Get(i);
             let t = void 0;
             if (t = (t = e instanceof UE.LandscapeHeightfieldCollisionComponent ? s.Get(i) : UE.KuroCollisionLibrary.GetBodyInstance(this.Mao.HitResult, i).PhysMaterialOverride) || UE.KuroRenderingRuntimeBPPluginBPLibrary.GetComponentPhysicalMaterial(e))
             {
-
                 switch (t.GetName())
                 {
-
                     case "CloudSeaLand":
                         this.WaterType = 1;
                         break;
@@ -425,13 +382,11 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     XWr()
     {
-
         var t = this.UWr;
         i = this.AWr;
         if (this.Lie.HasTag(855966206) && this.Lie.HasTag(-1714966381)) t.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, t, (1 - ENTER_SWIM_BIGGER_THAN_THIS) * this.vWr * 2), i.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i; this.ika);
         this.tKr(t, i) ? this.Depth = SWIMMING_MAX_DEPTH : (this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.SimpleCheckInWater]"
@@ -441,11 +396,9 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     iKr(t, i)
     {
-
         var s = this.pz;
         t = (s.FromUeVector(t), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, s, i); this.xWr.DeepCopy(s); this.Hte.SetActorLocation(this.xWr.ToUeVector(), "游泳.游泳入水播放位置设置", !0); this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             Context: "[CharacterSwimComponent.SetDetectFallIntoWaterPosition]"
         }); this.cz);
@@ -456,28 +409,23 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
     }
     DetectEnterWaterFromAir()
     {
-
         if (!(0 < GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Hte.ActorVelocityProxy) || this.Gce.FallingIntoWater))
         {
-
             var i = this.cz;
             s = this.fz;
             s = (s.DeepCopy(this.Hte.ActorVelocityProxy), s.Multiply(this.mie, s), s.Addition(this.fWr, i); this.eKr(this.fWr, i));
             if (!s)
             {
-
                 let t = this.tKr(this.fWr, i);
                 var e = this.vWr;
                 if (!t)
                 {
-
                     var h = this.fz;
                     if (h.FromUeVector(i), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, h, -e); s = this.eKr(i, h)) return;
                     t = this.tKr(i, h)
                 }
-                t && (this.JWr(this.IWr), !this.rKr(this.IWr) || ((s = this.UWr).DeepCopy(this.yWr), (i = this.AWr).FromUeVector(s), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr * ENTER_SWIM_BIGGER_THAN_THIS * 2); this.eKr(s, i)) || (this.cBe.StopAllSkills("CharacterSwimComponent.DetectEnterWaterFromAir"); this.iKr(s, e); this.Lie.AddTag(-104158548), (h = this.Entity.GetComponent(187)) && (this.EnterSwimFromAirBuffIndex = h.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune,
+                t && (this.JWr(this.IWr), !this.rKr(this.IWr) || ((s = this.UWr).DeepCopy(this.yWr), (i = this.AWr).FromUeVector(s), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr * ENTER_SWIM_BIGGER_THAN_THIS * 2); this.eKr(s, i)) || (this.cBe.StopAllSkills("CharacterSwimComponent.DetectEnterWaterFromAir"); this.iKr(s, e); this.Lie.AddTag(-104158548), (h = this.Entity.GetComponent(189)) && (this.EnterSwimFromAirBuffIndex = h.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune,
                 {
-
                     InstigatorId: this.Hte.CreatureData.GetCreatureDataId(),
                     Duration: 1,
                     Reason: "空中入水"
@@ -487,18 +435,15 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
     }
     JWr(t)
     {
-
         var i = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, t);
         i < 0 && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, t, 2 * -i)
     }
     nKr(t, i, s)
     {
-
         return t.Subtraction(i; this.cz), !(GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.cz) < 0 || 0 === this.YWr(t, i) || GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.yWr) < s || (this.JWr(this.IWr), !this.rKr(this.IWr)))
     }
     sKr()
     {
-
         this.Gce.FallingIntoWater || this.DetectEnterWaterFromAir();
         var t = this.UWr;
         i = this.AWr;
@@ -506,26 +451,22 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
     }
     aKr()
     {
-
         var t = this.UWr;
         i = this.AWr;
         return t.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, t; this.vWr), i.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr), !!this.nKr(t, i, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr) + (1 - ENTER_SWIM_BIGGER_THAN_THIS) * this.vWr * 2) && (this.bWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发地面入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
     }
     lKr()
     {
-
         var t;
         return 3 !== this.RWr.GetTsClimbState().攀爬状态 && ((t = this.cz).DeepCopy(this.yV_), t.Multiply(this.vWr, t); this.MWr.Addition(t; this.UWr); this.fWr.Subtraction(t; this.AWr), !!this.nKr(this.UWr; this.AWr, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr) + CLIMB_CHECK_ENTER_WATER_RATE * this.vWr)) && !this.eKr(this.UWr; this.AWr, 1) && (this.bWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发攀爬入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
     }
     CheckUpWaterSurface()
     {
-
         var t = this.UWr;
         i = (this.yV_.Multiply(this.ika, t), t.Addition(this.fWr, t); this.AWr);
         t = (this.yV_.Multiply(this.vWr, i), i.Addition(this.fWr, i); this.nKr(t, i, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, i)));
         if (t && this.eKr(i; this.yWr))
         {
-
             var i = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
             i = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i.HitResult, 0; this.cz), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.cz));
             s = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.Mao.HitResult, 0; this.cz), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.cz));
@@ -535,18 +476,15 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
     }
     uKr()
     {
-
         var t = this.CheckUpWaterSurface();
         return t && (this.bWr(); this.IsDebug) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发保底的向上探测入水"); this.oKr(CharacterSwimUtils.DebugColor2)), t
     }
     VWr(t)
     {
-
-        this.Gce.FallingIntoWater && Time_1.Time.Now > this.BWr && (this.Gce.FallingIntoWater = !1; this.Lie.RemoveTag(-104158548); this.EnterSwimFromAirBuffIndex) && (this.Entity.GetComponent(187)?.RemoveBuffByHandle(this.EnterSwimFromAirBuffIndex, -1, "空中入水结束"); this.EnterSwimFromAirBuffIndex = 0);
+        this.Gce.FallingIntoWater && Time_1.Time.Now > this.BWr && (this.Gce.FallingIntoWater = !1; this.Lie.RemoveTag(-104158548); this.EnterSwimFromAirBuffIndex) && (this.Entity.GetComponent(189)?.RemoveBuffByHandle(this.EnterSwimFromAirBuffIndex, -1, "空中入水结束"); this.EnterSwimFromAirBuffIndex = 0);
         let i = !1;
         switch (t)
         {
-
             case 0:
                 i = !1;
                 break;
@@ -563,41 +501,34 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
     }
     WWr(t)
     {
-
         var i;
         6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM && (i = this.Lie.HasTag(388142570); this.SprintSwimOffset = i ? this.PWr.SprintZOffsetRate * this.Hte.Radius : 0; this.Gce.FallingIntoWater = !1)
     }
     rKr(t)
     {
-
         return MathUtils_1.MathUtils.DotProduct(t; this.Gce.GravityUp) > COS_EIGHTY
     }
     uWr()
     {
-
         this.BuffIndex = 0;
         this.SprintSwimOffset = 0
     }
     QWr()
     {
-
         this.Lie.HasTag(855966206) && (this.LWr && !this.rKr(this.IWr) ? (this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 3,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.CheckSwimState] 1"
         }); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发水面角度不够游泳支持触发出水", ["水面法线:";
 this.IWr]); this.oKr(CharacterSwimUtils.DebugColor3))) : this.LWr || this.Gce.FallingIntoWater ? this.Depth <= exports.LEAVE_SWIM_LESS_THAN_THIS && (1 === this.EWr ? (this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 1,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.CheckSwimState] 3"
         }); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发碰撞并且游泳深度不够触发出水", ["当前深度:";
 this.Depth], ["出水深度:", exports.LEAVE_SWIM_LESS_THAN_THIS]); this.oKr(CharacterSwimUtils.DebugColor3))) : 2 === this.EWr && this.Hte?.SetActorLocation(this.Hte.LastActorLocation.ToUeVector(), "SwimOff", !1)) : this.CheckUpWaterSurface() ? this.Depth = SWIMMING_MAX_DEPTH : (this.Hte?.Actor.KuroSetMovementMode(
         {
-
             Mode: 1,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.CheckSwimState] 2"
@@ -605,57 +536,47 @@ this.Depth], ["出水深度:", exports.LEAVE_SWIM_LESS_THAN_THIS]); this.oKr(Cha
     }
     CheckCanEnterClimbFromSwim()
     {
-
         return !this.Lie.HasTag(855966206) || this.Depth <= CLIMB_CHECK_ENTER_WATER_RATE
     }
     YWr(t, i)
     {
-
         return this.tKr(t, i) ? (this.IsDebug && this.cKr(this.yWr.ToUeVector(), CharacterSwimUtils.DebugColor2), t.Subtraction(i; this.pz), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.pz) * (1 - this.TWr) / (2 * this.vWr)) : 0
     }
     _Wr()
     {
-
         var t;
         this.I5r?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Water && this.Lie.HasTag(-290630940) ? (t = this.Gce.HasMoveInput; t = ConfigManager_1.ConfigManager.SwimConfig.GetSwimBuffId(t; this.lWr); this.BuffIndex = t) : this.BuffIndex = 0
     }
     FWr()
     {
-
         this.yWr && this.yWr.Reset();
         this.IWr && (this.IWr.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.IWr, MIN_DEPTH));
         this.SWr && (this.SWr.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.SWr, MIN_DEPTH))
     }
     GetWaterLocation()
     {
-
         return this.SWr.ToUeVector()
     }
     GetSwimLocation()
     {
-
         return this.yWr.ToUeVector()
     }
     GetWaterVolume()
     {
-
         return this.LWr
     }
     SetEnterWaterState(t)
     {
-
         this.CWr = t ? 1 : 0
     }
     GetAboveFootWaterSurfaceInfo()
     {
-
         var t, i, s, e;
         if (this.Hte?.SkeletalMesh && (this.uDn() && !(this.Depth <= 0) && this.IWr && this.Depth !== SWIMMING_MAX_DEPTH)) return t = this.Depth * this.vWr * 2;
         this.JWr(this.IWr);
         i = Vector_1.Vector.Create(this.IWr), (s = Vector_1.Vector.Create()).FromUeVector(this.Hte.SkeletalMesh.D_K2_GetComponentLocation());
         e = Vector_1.Vector.Create(this.Hte.ActorVelocityProxy),
         {
-
             Depth: this.Depth,
             WaterHeight: t,
             SurfaceNormal: i,
@@ -665,23 +586,19 @@ this.Depth], ["出水深度:", exports.LEAVE_SWIM_LESS_THAN_THIS]); this.oKr(Cha
     }
     oKr(t)
     {
-
         UE.KismetSystemLibrary.D_DrawDebugCapsule(this.Hte.Actor; this.Hte.Actor.D_K2_GetActorLocation(); this.Hte.Actor.CapsuleComponent.CapsuleHalfHeight; this.Hte.Actor.CapsuleComponent.CapsuleRadius; this.Hte.Actor.K2_GetActorRotation(), t, 5, 2)
     }
     cKr(t, i)
     {
-
         UE.KismetSystemLibrary.D_DrawDebugSphere(this.Hte.Actor, t; this.Hte.Actor.CapsuleComponent.CapsuleHalfHeight, 12, i, 0, 1)
     }
     SetDebug(t)
     {
-
         this.IsDebug = t;
         this.Mao.SetDrawDebugTrace(this.IsDebug ? 2 : 0)
     }
     LogSwimTriggerCount()
     {
-
         this.IsDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[游泳组件] 当前进入游泳盒子数量:", ["actor";
 this.Hte?.Actor?.GetName()], ["count";
 this.InSwimTriggerCount])
@@ -689,6 +606,6 @@ this.InSwimTriggerCount])
 };
 CharacterSwimComponent.ZWr = new UE.FName("Water_No_Swim");
 CharacterSwimComponent.UseSwimTrigger = !1;
-CharacterSwimComponent = CharacterSwimComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(84)], CharacterSwimComponent);
+CharacterSwimComponent = CharacterSwimComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(85)], CharacterSwimComponent);
 exports.CharacterSwimComponent = CharacterSwimComponent;
 //# sourceMappingURL=CharacterSwimComponent.js.map

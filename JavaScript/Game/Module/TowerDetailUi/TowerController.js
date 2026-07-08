@@ -297,7 +297,7 @@ class TowerController extends ControllerBase_1.ControllerBase
     {
         for (const o of ModelManager_1.ModelManager.FormationDataModel.PlayerAggroSet)
         {
-            var e = EntitySystem_1.EntitySystem.Get(o)?.GetComponent(52)?.AiController?.AiHateList;
+            var e = EntitySystem_1.EntitySystem.Get(o)?.GetComponent(53)?.AiController?.AiHateList;
             e && e.ClearHatred(0)
         }
     }

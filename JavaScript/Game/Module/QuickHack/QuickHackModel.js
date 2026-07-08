@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuickHackModel = void 0;
 const ModelBase_1 = require("../../../Core/Framework/ModelBase");
 class QuickHackModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsQuickHacking = !1;
         this.DeviceConfig = void 0;
@@ -57,26 +54,21 @@ class QuickHackModel extends ModelBase_1.ModelBase
     }
     OnChangeMode()
     {
-
         return this.MarkManager?.Clear(), !(this.MarkManager = void 0)
     }
     OnLeaveLevel()
     {
-
         return this.MarkManager?.Clear(), !(this.MarkManager = void 0)
     }
     ClearQuickHack()
     {
-
         if (this.HighlightManagerList)
         {
-
             for (const i of this.HighlightManagerList) i.Clear();
             this.HighlightManagerList = void 0
         }
         if (this.SkillInstanceMap)
         {
-
             for (const s of this.SkillInstanceMap.values()) s.Clear();
             this.SkillInstanceMap = void 0
         }
@@ -111,7 +103,6 @@ class QuickHackModel extends ModelBase_1.ModelBase
     }
     ClearCameraControl()
     {
-
         this.IsCameraControlling = !1;
         this.CameraControlDeviceId = 0;
         this.CurrentCameraControlIndex = -1;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayAbilityVisionShow = void 0;
@@ -16,47 +15,38 @@ GameplayAbilityVisionBase_1 = require("./GameplayAbilityVisionBase");
 GameplayAbilityVisionMisc_1 = require("./GameplayAbilityVisionMisc");
 class GameplayAbilityVisionShow extends GameplayAbilityVisionBase_1.GameplayAbilityVisionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MZo = void 0;
         this.OZo = void 0;
         this.kZo = void 0;
         this.FZo = i =>
         {
-
             this.MZo && -1140906579 === i.BulletDataMain.Execution.SendGameplayEventTagToAttackerOnEnd.TagId && !this.GameplayTagComponent.HasTag(GameplayAbilityVisionMisc_1.morphTag) && this.VZo(i.MoveInfo.LastFramePosition.ToUeVector())
         }
     }
     OnCreate()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BulletDestroy; this.FZo)
     }
     OnDestroy()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BulletDestroy; this.FZo)
     }
     OnActivateAbility()
     {
-
         return !!this.HZo() && (this.SkillComponent.PlaySkillMontage(0, "", 0, () =>
         {
-
             this.SkillComponent.EndSkill(this.SkillComponent.CurrentSkill?.SkillId ?? 0, "GameplayAbilityVisionShow.OnActivateAbility")
         }), !0)
     }
     HZo()
     {
-
         return this.MZo = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.VisionComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision), !this.MZo.Entity.Active && (this.OZo = this.MZo.Entity.GetComponent(3); this.kZo = this.MZo.Entity.GetComponent(45), !0)
     }
     VZo(i)
     {
-
         let t = 1;
         var e = this.OZo.Actor;
         e = (e.IsA(UE.BP_BaseVision_C.StaticClass()) && (t = e.显像放大比例.Z), new UE.VectorDouble(0, 0; this.OZo.ScaledHalfHeight * t));
@@ -64,13 +54,11 @@ class GameplayAbilityVisionShow extends GameplayAbilityVisionBase_1.GameplayAbil
         this.aZo(!1);
         this.kZo.BeginSkillAsync(GameplayAbilityVisionMisc_1.EXPLORE_SKILL_ID,
         {
-
             Reason: "GameplayAbilityVisionShow.PostSummon"
         })
     }
     aZo(i)
     {
-
         CollisionUtils_1.CollisionUtils.SetCollisionResponseToPawn(this.OZo.Actor.CapsuleComponent, 2, i ? 2 : 0);
         this.OZo.Actor.CapsuleComponent.IgnoreActorWhenMoving(this.ActorComponent.Actor, !i);
         this.ActorComponent.Actor.CapsuleComponent.IgnoreActorWhenMoving(this.OZo.Actor, !i)

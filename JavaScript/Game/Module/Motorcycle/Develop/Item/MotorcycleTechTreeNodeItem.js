@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleTechTreeNodeItem = void 0;
@@ -14,10 +13,8 @@ MotorcycleTechTreeLevelItem_1 = require("./MotorcycleTechTreeLevelItem");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Node = void 0;
         this.GLl = void 0;
@@ -27,39 +24,32 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract
         this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem;
         this.vmf = () =>
         {
-
             this.OnClickToggleBack?.(this.Node; this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UISprite], [4, UE.UIItem], [3, UE.UITexture], [5, UE.UITexture], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIHorizontalLayout]];
         this.BtnBindInfo = [[0;
 this.vmf]]
     }
     OnStart()
     {
-
         this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8); this.j1a);
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow()
     {
-
         void 0 !== this.Node && (this.Hea.StopSequenceByKey("Start"); this.Hea.PlayLevelSequenceByName("Start"))
     }
     PlayNodeSequence()
     {
-
         this.Z6g || (this.Hea.StopSequenceByKey("Start"); this.Hea.PlayLevelSequenceByName("Start"); this.Z6g = !0)
     }
     RefreshNodeData(e)
     {
-
         if (e)
         {
-
             this.Node = e;
             var t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(e.NodeId);
             r = e.Status;
@@ -77,9 +67,7 @@ this.vmf]]
             u = [];
             for (let e = 0; e < t.TechLv.length; e++)
             {
-
                 var d = {
-
                     TargetLevel: e + 1,
                     CurLevel: l
                 };
@@ -92,12 +80,10 @@ this.vmf]]
     }
     Refresh(e, t, r)
     {
-
         this.RefreshNodeData(e)
     }
     SelectNode()
     {
-
         this.vmf()
     }
 }

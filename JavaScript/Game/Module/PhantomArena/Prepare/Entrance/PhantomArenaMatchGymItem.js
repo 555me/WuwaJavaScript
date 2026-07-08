@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MatchGymItem = void 0;
@@ -12,10 +11,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 PhantomArenaGymStarItem_1 = require("./PhantomArenaGymStarItem");
 class MatchGymItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Level = -1;
         this.ActivityId = 0;
@@ -23,33 +20,28 @@ class MatchGymItem extends GridProxyAbstract_1.GridProxyAbstract
         this.i_u = void 0;
         this.zbe = () =>
         {
-
             return new PhantomArenaGymStarItem_1.GymStarItem
         };
         this.kqe = () =>
         {
-
             var t;
             this.CallbackOnClick && this.Level && (t = this.GetExtendToggle(0).GetToggleState(); this.CallbackOnClick(this.Level; this.GridIndex, t))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UISprite], [4, UE.UISprite], [5, UE.UIHorizontalLayout], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UISprite], [10, UE.UISprite], [9, UE.UISprite], [11, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         this.GetItem(11).SetUIActive(!1);
         this.i_u = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.zbe);
         this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.kqe)
     }
     Refresh(t, e, i)
     {
-
         this.Level = t;
         var s, h, r;
         t = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomBattleGymConfigByLevel(t; this.ActivityId);
@@ -57,13 +49,11 @@ this.kqe]]
     }
     RefreshRedDot()
     {
-
         var t = 0 < this.Level && ModelManager_1.ModelManager.PhantomArenaModel.GetGymRedDotById(this.Level; this.ActivityId);
         this.GetItem(11).SetUIActive(t)
     }
     Oei(t)
     {
-
         var e = ModelManager_1.ModelManager.PhantomArenaModel.IsGymLock(this.Level; this.ActivityId);
         i = e ? 2 : !e && t ? 1 : 0;
         this.GetExtendToggle(0).SetToggleState(i, !1);
@@ -76,12 +66,10 @@ this.kqe]]
     }
     OnSelected(t)
     {
-
         this.Oei(!0)
     }
     OnDeselected(t)
     {
-
         this.Oei(!1)
     }
 }

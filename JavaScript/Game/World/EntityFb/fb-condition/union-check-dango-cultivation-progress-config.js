@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionCheckDangoCultivationProgressConfig = exports.unionToUnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig = void 0;
@@ -10,10 +9,8 @@ var UnionCheckDangoCultivationProgressConfig;
 
 function unionToUnionCheckDangoCultivationProgressConfig(o, n)
 {
-
     switch (UnionCheckDangoCultivationProgressConfig[o])
     {
-
         case "NONE":
             return;
         case "CountDangoOverTargetLevel":
@@ -25,10 +22,8 @@ function unionToUnionCheckDangoCultivationProgressConfig(o, n)
 
 function unionListToUnionCheckDangoCultivationProgressConfig(o, n, e)
 {
-
     switch (UnionCheckDangoCultivationProgressConfig[o])
     {
-
         case "NONE":
             return;
         case "CountDangoOverTargetLevel":
@@ -38,7 +33,6 @@ function unionListToUnionCheckDangoCultivationProgressConfig(o, n, e)
     }
 }! function (o)
 {
-
     o[o.NONE = 0] = "NONE";
     o[o.CountDangoOverTargetLevel = 1] = "CountDangoOverTargetLevel"
 }(UnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig || (exports.UnionCheckDangoCultivationProgressConfig = {}));

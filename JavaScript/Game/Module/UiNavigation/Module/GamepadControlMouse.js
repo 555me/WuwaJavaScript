@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GamepadControlMouse = void 0;
@@ -25,10 +24,8 @@ TWEEN_TIME = .3;
 BASE_FPS = 60;
 class GamepadControlMouse
 {
-
     constructor(t, i)
     {
-
         this.fIa = void 0;
         this.pIa = void 0;
         this.fLt = void 0;
@@ -57,14 +54,12 @@ class GamepadControlMouse
         this.gEm = Vector2D_1.Vector2D.Create();
         this.YFo = t =>
         {
-
             this.DIa.Set(t.X, t.Y);
             this.Q_t.Set(this.DIa.X; this.DIa.Y);
             this.RIa()
         };
         this.lqt = () =>
         {
-
             var t = Info_1.Info.IsInGamepad();
             LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SetIsOverrideMousePosition(t);
             this.vIa.SetAlpha(t ? 1 : 0);
@@ -86,25 +81,21 @@ class GamepadControlMouse
     }
     get Q_t()
     {
-
         var t;
         return this.fIa || (t = this.pIa.pointerPosition; this.fIa = Vector2D_1.Vector2D.Create(t.X, t.Y));
         this.fIa
     }
     get AIa()
     {
-
         return 0 !== this.EIa || 0 !== this.yIa
     }
     UIa()
     {
-
         var t;
-        return this.fLt ? (t = this.G10(this.Q_t.X; this.Q_t.Y), Vector2D_1.Vector2D.Create(t.X - this.MIa, t.Y - this.SIa)) : this.Q_t
+        return this.fLt ? (t = this.pev(this.Q_t.X; this.Q_t.Y), Vector2D_1.Vector2D.Create(t.X - this.MIa, t.Y - this.SIa)) : this.Q_t
     }
-    G10(t, i)
+    pev(t, i)
     {
-
         var e = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         s = e.X > this.Pbm ? (e.X - this.Pbm) / 2 : 0;
         e = e.Y > this.Abm ? (e.Y - this.Abm) / 2 : 0;
@@ -112,7 +103,6 @@ class GamepadControlMouse
     }
     RIa()
     {
-
         var t = this.UIa();
         let i = 0;
         e = 0;
@@ -122,23 +112,19 @@ class GamepadControlMouse
     }
     bKl()
     {
-
         var t = this.vIa.GetPositionInViewPort(!0);
         this.pIa.pointerPosition = new UE.Vector(t.X, t.Y, 0)
     }
     D9_(t)
     {
-
         this.AIa && (t = TimeUtil_1.TimeUtil.InverseMillisecond / t; t = BASE_FPS / t; this.EIa *= t; this.yIa *= t, (t = this.pIa?.pointerPosition ?? Vector2D_1.Vector2D.Create()).Y -= this.EIa, t.X += this.yIa; this.Q_t.Set(t.X, t.Y))
     }
     xIa()
     {
-
         this.AIa && (this.xCa(); this.IIa = !1; this.RIa(), LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SwitchToNavigationInputType())
     }
     muC()
     {
-
         var t = this.pIa?.pointerPosition ?? Vector2D_1.Vector2D.Create();
         this.Q_t.Set(t.X, t.Y);
         this.xCa();
@@ -146,7 +132,6 @@ class GamepadControlMouse
     }
     ISf()
     {
-
         var t = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent();
         let i = void 0;
         t && (t = t.GetOwner()?.GetComponentByClass(TsUiNavigationBehaviorListener_1.default.StaticClass())) && (i = t);
@@ -155,20 +140,17 @@ class GamepadControlMouse
     }
     xCa()
     {
-
         this.TCa && (this.TCa.Kill(); this.TCa = void 0)
     }
     PIa(t, i)
     {
-
         var e = i.RootUIComp.GetPositionInViewportWithPivot(!0, i.AdsorbedPivot);
-        s = this.G10(e.X, e.Y);
+        s = this.pev(e.X, e.Y);
         return this.LIa.Set(e.X, e.Y);
         this.gEm.Set(s.X, s.Y), !(Math.abs(this.gEm.X - t.X) > i.AdsorbedDistance || Math.abs(this.gEm.Y - t.Y) > i.AdsorbedDistance || Vector2D_1.Vector2D.Distance(this.gEm, t) > i.AdsorbedDistance)
     }
     wIa(t)
     {
-
         var i = Vector2D_1.Vector2D.Create(t);
         for (const e of this.TIa.GetPanelConfigMap().values())
             for (const s of e.GetPanelHandle().GetListenerSet().values())
@@ -176,7 +158,6 @@ class GamepadControlMouse
     }
     ypf(t)
     {
-
         if (t && t.IsUseDrag)
             for (const i of this.TIa.GetPanelConfigMap().values())
                 if (i.GetPanelHandle().GetListenerSet().has(t)) return !0;
@@ -184,28 +165,23 @@ class GamepadControlMouse
     }
     BIa()
     {
-
         var t;
-        this.AIa || this.IIa || (this.IIa = !0; t = this.G10(this.Q_t.X; this.Q_t.Y), (t = this.wIa(t)) !== this.AdsorbedListener && (this.AdsorbedListener = t; this.TIa.MarkRefreshHotKeyDirty()); this.AdsorbedListener && (this.xCa(); this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World; this.uGo; this.Q_t.ToUeVector2D(); this.LIa.ToUeVector2D(!0), TWEEN_TIME)))
+        this.AIa || this.IIa || (this.IIa = !0; t = this.pev(this.Q_t.X; this.Q_t.Y), (t = this.wIa(t)) !== this.AdsorbedListener && (this.AdsorbedListener = t; this.TIa.MarkRefreshHotKeyDirty()); this.AdsorbedListener && (this.xCa(); this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World; this.uGo; this.Q_t.ToUeVector2D(); this.LIa.ToUeVector2D(!0), TWEEN_TIME)))
     }
     MoveForwardByGamepad(t)
     {
-
         this.EIa = t * MOVE_SPEED_INTERVAL * this.U9_
     }
     MoveRightByGamepad(t)
     {
-
         this.yIa = t * MOVE_SPEED_INTERVAL * this.U9_
     }
     TriggerByGamepad(t)
     {
-
         t ? (this.$pt.StopSequenceByKey("Release"); this.$pt.PlaySequencePurely("Press")) : (this.$pt.StopSequenceByKey("Press"); this.$pt.PlaySequencePurely("Release"))
     }
     CanOverridePosition(t)
     {
-
         var i = t && Info_1.Info.IsInGamepad();
         LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SetIsOverrideMousePosition(i);
         this.vIa.SetAlpha(i ? 1 : 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "UiNavigation:GamepadControlMouse 手柄控制鼠标功能", ["是否开启", i], ["当前操作类型", Info_1.Info.InputControllerType]);
@@ -213,7 +189,6 @@ class GamepadControlMouse
     }
     UpdateMousePositionByItem(t)
     {
-
         t = t.GetPositionInViewportWithPivot(!0, new UE.Vector2D(.5, .5));
         this.Q_t.Set(t.X, t.Y);
         this.xCa();
@@ -221,68 +196,56 @@ class GamepadControlMouse
     }
     UpdateMousePositionForGuide(t)
     {
-
         this.GuideUiListener = t.GetOwner()?.GetComponentByClass(TsUiNavigationBehaviorListener_1.default.StaticClass());
         this.UpdateMousePositionByItem(t);
         this.TIa.MarkRefreshHotKeyDirty()
     }
     ResetNavigationFocusForGuide()
     {
-
         this.GuideUiListener = void 0
     }
     IsNearlyListenerUseDrag()
     {
-
         return !this.LockUseDrag && !!this.ypf(this.HitListener)
     }
     SetLockUseDragState(t)
     {
-
         this.LockUseDrag = t
     }
     GetHitComponentListener()
     {
-
         return this.HitListener
     }
     GetGuideUiListener()
     {
-
         return this.GuideUiListener
     }
     GetAdsorbedListener()
     {
-
         return this.AdsorbedListener
     }
     NotifyNavigationMousePositionDragState(t)
     {
-
         this.IsDragging !== t && this.TIa.MarkRefreshHotKeyDirty();
         this.IsDragging = t
     }
     IsNavigationMousePositionDragging()
     {
-
         return this.IsDragging
     }
     GetMouseViewportPosition()
     {
-
         return this.ViewportPosition.FromUeVector2D(this.vIa.GetPositionInViewPort(!0));
         this.ViewportPosition
     }
     Clear()
     {
-
         this.CanOverridePosition(!1);
         this.xCa();
         this.$pt.Clear(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo)
     }
     Tick(t)
     {
-
         !Info_1.Info.IsInGamepad() || UiNavigationGlobalData_1.UiNavigationGlobalData.IsBlockNavigation || (this.D9_(t); this.xIa(); this.BIa(); this.ISf())
     }
 }

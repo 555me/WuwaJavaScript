@@ -2,7 +2,6 @@
 var SceneItemInhaledItemComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-
     var n;
     o = arguments.length;
     h = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, i, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemInhaledItemComponent = void 0;
@@ -33,10 +31,8 @@ SENSORY_RANGE = 3e3;
 performanceStateTag = new Map([[0, 1854980392], [1, -600747586], [2, 213628921], [3, 1534204131]]);
 let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class SceneItemInhaledItemComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Lo = void 0;
         this.Lie = void 0;
@@ -54,34 +50,28 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
         this.IsInCooldown = !1;
         this.g_n = (t, e) =>
         {
-
             this.OTl()
         }
     }
     get IsHaling()
     {
-
         return 0 !== this.ac
     }
     get InhaledStrength()
     {
-
         return this.Lo?.InhaledStrength
     }
     get NTl()
     {
-
         return this.kTl
     }
     set NTl(t)
     {
-
         var e;
         this.kTl !== t && (void 0 !== (e = performanceStateTag.get(this.kTl)) && this.Lie?.RemoveTag(e); this.kTl = t, void 0 !== (e = performanceStateTag.get(this.kTl))) && this.Lie?.AddTag(e)
     }
     OnInitData(t)
     {
-
         t = t.GetParam(SceneItemInhaledItemComponent_1)[0];
         return this.Lo = t;
         this.etl = this.Lo.InhaledPerformance.InhaledTime * TimeUtil_1.TimeUtil.InverseMillisecond;
@@ -89,15 +79,13 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
     }
     OnStart()
     {
-
-        this.Lie = this.Entity.GetComponent(220);
-        this.Hte = this.Entity.GetComponent(217);
+        this.Lie = this.Entity.GetComponent(222);
+        this.Hte = this.Entity.GetComponent(219);
         this.Rne = this.Disable("SceneItemInhaledItemComponent 默认关闭Tick");
-        this.Entity.GetComponent(134).SetLogicRange(SENSORY_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n);
+        this.Entity.GetComponent(136).SetLogicRange(SENSORY_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n);
         var t = this.Hte.CreatureData.GetBaseInfo();
         switch (t.Category.InhaledItemType)
         {
-
             case "LonelyDollPollutant":
                 this.Lie.AddTag(36602954);
                 break;
@@ -111,15 +99,12 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), !0
     }
     OnTick(t)
     {
-
         switch (this.ac)
         {
-
             case 0:
                 break;
             case 1:
@@ -128,16 +113,13 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
     }
     itl(t)
     {
-
         -1 === this.ttl ? this.ttl = t : this.ttl += t;
         this.ttl >= this.etl && (this.StopInhalation(!1); this.rtl())
     }
     StartInhalation(t)
     {
-
         if (0 === this.ac)
         {
-
             this.ac = 1;
             this.Enable(this.Rne, "SceneItemInhaledItemComponent 开始吸入");
             this.Rne = -1;
@@ -146,7 +128,6 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
             var e = t.GetComponent(0);
             if (void 0 !== e) switch (e.GetEntityType())
             {
-
                 case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
                     this.e_l = e.GetCreatureDataId();
                     this.wmo = 0;
@@ -161,37 +142,31 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
     }
     StopInhalation(t = !0)
     {
-
         0 !== this.ac && (this.ac = 0; this.Rne = this.Disable("sceneItemInhaledItemComponent 停止吸入"); this.Lie?.RemoveTag(-729639866), t && (this.OTl(); this.dAl()); this.ttl = -1)
     }
     dAl()
     {
-
         void 0 !== this.cAl && TimerSystem_1.TimerSystem.Remove(this.cAl);
         this.mAl <= 0 || (this.IsInCooldown = !0; this.cAl = TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             this.IsInCooldown = !1;
             this.cAl = void 0
         }; this.mAl))
     }
     rtl()
     {
-
         var t;
         this.e_l < 0 || this.wmo < 0 || this.t_l < 0 || ((t = Protocol_1.Aki.Protocol.CC_.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t.h5n = this.t_l; t.i_l = MathUtils_1.MathUtils.NumberToLong(this.e_l); t.r5n = this.wmo; t.r_l = [MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId())], Net_1.Net.Call(29183, t; t =>
         {
-
             t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 20666)
         }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "成功吸取污染物"))
     }
     OTl()
     {
-
         var t = this.IsHaling;
         this.Lie?.HasTag(-1152559349) ? this.NTl = t ? 2 : 0 : this.Lie?.HasTag(-3775711) ? this.NTl = t ? 3 : 1 : this.Lie?.HasTag(-1278190765) && (this.NTl = 4)
     }
 };
-SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], SceneItemInhaledItemComponent);
+SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], SceneItemInhaledItemComponent);
 exports.SceneItemInhaledItemComponent = SceneItemInhaledItemComponent;
 //# sourceMappingURL=SceneItemInhaledItemComponent.js.map

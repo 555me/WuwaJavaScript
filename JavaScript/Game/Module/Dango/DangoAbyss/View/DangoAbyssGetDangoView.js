@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssGetDangoView = void 0;
@@ -17,10 +16,8 @@ HANDLEINDEX = 99;
 DANGOGET = "DangoGet";
 class DangoAbyssGetDangoView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this._s1 = void 0;
@@ -29,36 +26,30 @@ class DangoAbyssGetDangoView extends UiViewBase_1.UiViewBase
         this.dy1 = 0;
         this.OnClickBtnConfirm = () =>
         {
-
             this.us1++;
             var e = this.OpenParam.DataList.length;
             this.us1 >= e ? this.CloseMe() : this.ds1()
         };
         this.EVc = () =>
         {
-
             this._s1?.SetActive(!1);
             this.cs1?.SetActive(!0)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     OnHandleLoadScene()
     {
-
         DangoAbyssActorManager_1.DangoAbyssActorManager.InitIndexDangoSkeletalObserverHandle(HANDLEINDEX)
     }
     OnHandleReleaseScene()
     {
-
         DangoAbyssActorManager_1.DangoAbyssActorManager.DestroyDangoSkeletalObserverHandle(HANDLEINDEX)
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         this._s1 = new DangoGetTitlePanel, e.push(this._s1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
         this.cs1 = new DangoGetDetailPanel, e.push(this.cs1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
@@ -66,27 +57,22 @@ class DangoAbyssGetDangoView extends UiViewBase_1.UiViewBase
     }
     PushCameraHandle(e, i, t)
     {
-
         UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(DANGOGET; this.GetViewId(), !0)
     }
     PopCameraHandle(e, i, t, s)
     {
-
         UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(DANGOGET, i, t, s)
     }
     OnBeforeShow()
     {
-
         this.dy1 = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.NGX.DLSS.Enable"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 0");
         this.PushCameraHandle(DANGOGET; this.GetViewId(), !0);
         this.ds1()
     }
     ds1()
     {
-
         this.PlaySequence("Start01", () =>
         {
-
             this.EVc()
         });
         var e = this.OpenParam.DataList.length;
@@ -94,22 +80,18 @@ class DangoAbyssGetDangoView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable " + this.dy1)
     }
 }
 exports.DangoAbyssGetDangoView = DangoAbyssGetDangoView;
 class DangoGetTitlePanel extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UISprite]]
     }
     RefreshView(e)
     {
-
         this.GetText(0).SetText(e.UnlockTitle);
         this.GetText(1).SetText(e.UnlockSubTitle);
         this.SetSpriteByPath(e.UnlockWutheringWaveTitleSpritePath; this.GetSprite(2), !0)
@@ -117,28 +99,23 @@ class DangoGetTitlePanel extends UiPanelBase_1.UiPanelBase
 }
 class DangoGetDetailPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OnClickCallback = void 0;
         this.OnClickBtnConfirm = () =>
         {
-
             this.OnClickCallback?.()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.OnClickBtnConfirm]]
     }
     RefreshView(e)
     {
-
         this.GetText(1).SetText(e.DetailName);
         var i = "" !== e.DetailDialog;
         this.GetText(3).SetUIActive(i), i && this.GetText(3).SetText(e.DetailDialog), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "AbyssDangoLV", e.DangoLevel)

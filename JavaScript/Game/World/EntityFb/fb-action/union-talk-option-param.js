@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTalkOptionParam = exports.unionToUnionTalkOptionParam = exports.UnionTalkOptionParam = void 0;
@@ -14,10 +13,8 @@ var UnionTalkOptionParam;
 
 function unionToUnionTalkOptionParam(e, t)
 {
-
     switch (UnionTalkOptionParam[e])
     {
-
         case "NONE":
             return;
         case "TalkOptionQteFailed":
@@ -37,10 +34,8 @@ function unionToUnionTalkOptionParam(e, t)
 
 function unionListToUnionTalkOptionParam(e, t, n)
 {
-
     switch (UnionTalkOptionParam[e])
     {
-
         case "NONE":
             return;
         case "TalkOptionQteFailed":
@@ -58,7 +53,6 @@ function unionListToUnionTalkOptionParam(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.TalkOptionQteFailed = 1] = "TalkOptionQteFailed";
     e[e.TalkOptionQteFailedDelayExec = 2] = "TalkOptionQteFailedDelayExec";

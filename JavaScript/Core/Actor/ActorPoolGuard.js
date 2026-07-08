@@ -1,22 +1,18 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActorPoolGuard = void 0;
 const UE = require("ue");
 class ActorPoolGuard
 {
-
     static CleanActorBeforeEnPool(e, o)
     {
-
         if (o) o(e);
         else if (e instanceof UE.LevelSequenceActor) this.ClearSequenceActor(e);
         else
         {
-
             e.D_K2_SetActorTransform(new UE.TransformDouble, !1, void 0, !0), UE.KuroActorManager.ClearAcquiredComponents(e), UE.KuroActorManager.ResetDelegates(e), e.K2_DetachFromActor();
             e.SetActorHiddenInGame(!0);
             var r = e.K2_GetComponentsByClass(UE.ActorComponent.StaticClass());
@@ -28,12 +24,10 @@ class ActorPoolGuard
     }
     static PrepareActorBeforeDePool(e)
     {
-
         return !!UE.KuroActorManager.ResetActorToDefault(e) && (e.SetActorEnableCollision(!0), UE.KuroActorManager.ResetUberGraph(e), !0)
     }
     static ClearSequenceActor(e)
     {
-
         e.PlaybackSettings = new UE.MovieSceneSequencePlaybackSettings, e.ResetBindings(), e.SequencePlayer.OnFinished.Clear(), e.SequencePlayer.OnPlay.Clear(), e.SequencePlayer.OnStop.Clear(), e.SequencePlayer.OnPause.Clear(), e.SequencePlayer.OnPlayReverse.Clear(), e.SequencePlayer.OnCameraCut.Clear();
         e.bOverrideInstanceData = !1;
         var o = e.DefaultInstanceData;

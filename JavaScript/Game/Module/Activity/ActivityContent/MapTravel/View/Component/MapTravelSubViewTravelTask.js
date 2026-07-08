@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapTravelSubViewTravelTask = void 0;
@@ -30,10 +29,8 @@ MapTravelTaskItem_1 = require("./MapTravelTaskItem");
 LAYOUT_PADDING = 20;
 class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.ActivityBaseData = t;
         this.AreaLayoutList = void 0;
@@ -45,24 +42,20 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
         this.B5l = !1;
         this.sGe = () =>
         {
-
             return new AreaLayout(this.ActivityBaseData)
         };
         this.Hwn = (t, i, e) =>
         {
-
             var s = new MapTravelTabDynamicScrollItem_1.MapTravelTabDynamicScrollItem(this.ActivityBaseData);
             return s.BindSelectedCallBack(this.pVl), s.BindIsSelectedOn(this.IVl), s
         };
         this.OnMapTravelTaskNavigationNext = () =>
         {
-
             var t = this.AreaLayoutList.GetScrollItemByIndex(this.fVl).GetFirstItem();
             t && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t)
         };
         this.RefreshCurrent = () =>
         {
-
             this.MVl?.Refresh();
             var t = this.ActivityBaseData.GetAllAreaData().filter(t => 0 < t.TravelTaskIdSet.size);
             this.TabLayout.RefreshByData(t, !0, !1);
@@ -70,10 +63,8 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
         };
         this.TVl = () =>
         {
-
             if (!this.B5l)
             {
-
                 var i;
                 e = this.GetItem(6).GetAnchorOffsetY();
                 s = this.TabLayout.GetDisplayGridStartIndex();
@@ -84,7 +75,6 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
         };
         this.pVl = (t, i) =>
         {
-
             i !== this.fVl && this.XN(this.fVl, !1, !1);
             this.fVl = i;
             this.GetScrollViewWithScrollbar(3).StopMovement();
@@ -94,12 +84,10 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIDynScrollViewComponent], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         this.MVl = new RewardPanel(this.ActivityBaseData), t.push(this.MVl.CreateByActorAsync(this.GetItem(0).GetOwner()));
         this.AddChild(this.MVl);
@@ -110,25 +98,21 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapTravelTaskRefresh; this.RefreshCurrent), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapTravelTaskNavigationNext; this.OnMapTravelTaskNavigationNext)
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapTravelTaskRefresh; this.RefreshCurrent), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapTravelTaskNavigationNext; this.OnMapTravelTaskNavigationNext)
     }
     OnStart()
     {}
     async bl()
     {
-
         var i = this.ActivityBaseData.GetAllAreaData().filter(t => 0 < t.TravelTaskIdSet.size);
         let e = 0;
         for (let t = 0; t < i.length; t++)
             if (this.ActivityBaseData.GetAreaNewUnlockState(i[t].AreaId))
             {
-
                 e = t;
                 break
             } this.TabLayout.RefreshByData(i, !1), await this.AreaLayoutList.RefreshByDataAsync(i, !1);
@@ -141,14 +125,12 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
         this.XN(e, !0, !1);
         this.AreaLayoutList.BindLateUpdate(() =>
         {
-
             this.q5l(e);
             this.AreaLayoutList.UnBindLateUpdate()
         })
     }
     bVl(t)
     {
-
         this.EVl.length = 0;
         var i;
         e = this.GetScrollViewWithScrollbar(3).RootUIComp.GetHeight();
@@ -162,31 +144,26 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
     }
     XN(t, i, e)
     {
-
         this.TabLayout.GetScrollItemFromIndex(t)?.SetSelected(i, e)
     }
     q5l(t)
     {
-
         t = Math.max(this.EVl[t], 0);
         this.GetItem(6).SetAnchorOffsetY(t)
     }
     async PlayStartSequence()
     {
-
         this.B5l = !0;
         this.bl(), await this.LevelSequencePlayer.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise, !0);
         this.B5l = !1
     }
     async PlayCloseSequence()
     {
-
         await this.LevelSequencePlayer.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise, !0);
         this.yjl()
     }
     yjl()
     {
-
         this.XN(this.fVl, !1, !1);
         this.fVl = -1
     }
@@ -194,41 +171,34 @@ class MapTravelSubViewTravelTask extends UiPanelBase_1.UiPanelBase
 exports.MapTravelSubViewTravelTask = MapTravelSubViewTravelTask;
 class RewardPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t)
     {
-
         super();
         this.ActivityBaseData = t;
         this.gOe = void 0;
         this.UFe = () =>
         {
-
             ActivityMapTravelController_1.ActivityMapTravelController.RequestTakeTaskFinalReward()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIText]];
         this.BtnBindInfo = [[1;
 this.UFe]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = new ActivitySmallItemGrid_1.ActivitySmallItemGrid;
         await t.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.gOe = t
     }
     OnBeforeShow()
     {
-
         this.Refresh()
     }
     Refresh()
     {
-
         var t = this.ActivityBaseData.GetActivityConfig();
         i = this.ActivityBaseData.TaskFinalRewardData;
         t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.FinalRewardId)[0];
@@ -236,7 +206,6 @@ this.UFe]]
         s = i.IsReceived;
         i = (this.GetSprite(3).SetFillAmount(i.Current / i.Target), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MapTravelAllTaskProgress_Text", i.Current, i.Target); this.GetButton(1).RootUIComp.SetUIActive(e && !s); this.GetItem(4).SetUIActive(!e); this.GetItem(2).SetUIActive(s),
         {
-
             Item: t,
             HasClaimed: s
         });
@@ -245,10 +214,8 @@ this.UFe]]
 }
 class AreaLayout extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(t)
     {
-
         super();
         this.ActivityBaseData = t;
         this.TaskLayout = void 0;
@@ -259,11 +226,9 @@ class AreaLayout extends GridProxyAbstract_1.GridProxyAbstract
         this.LevelSequencePlayer = void 0;
         this.sGe = () =>
         {
-
             var t = new TaskNormalItem(this.ActivityBaseData);
             return t.SetBtnClickCallback(() =>
             {
-
                 var t = this.TaskLayout?.GetDatas().filter(t => 0 === t.Status).map(t => t.Id);
                 t && ActivityMapTravelController_1.ActivityMapTravelController.RequestMultiMapTravelTaskReward(t)
             }), t
@@ -271,23 +236,19 @@ class AreaLayout extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIVerticalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         this.fuo = new TaskLockItem(this.ActivityBaseData), await this.fuo.CreateByActorAsync(this.GetItem(3).GetOwner());
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnStart()
     {
-
         this.TaskLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.sGe)
     }
     Refresh(t)
     {
-
         this.v$e = !0;
         this.gQl = t.IsUnlock;
         var i = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(t.AreaId);
@@ -297,7 +258,6 @@ class AreaLayout extends GridProxyAbstract_1.GridProxyAbstract
         for (const a of t.TravelTaskIdSet)
             if (2 !== this.ActivityBaseData.AreaTaskMap.get(a).Status)
             {
-
                 s = !1;
                 break
             } this.GetText(0).SetChangeColor(!t.IsUnlock; this.GetText(0).changeColor);
@@ -308,11 +268,9 @@ class AreaLayout extends GridProxyAbstract_1.GridProxyAbstract
         this.fuo.SetActive(!t.IsUnlock), t.IsUnlock ? (this.LVl(t); r = this.ActivityBaseData.GetAreaTaskDataList(t.AreaId)) : ((i = new ActivityMapTravelDefine_1.MapTravelLockAreaData(t.AreaId)).ConditionGroupId = e.UnLockCondition; i.JumpId = e.UnlockAccessId; this.fuo.Refresh(i));
         this.TaskLayout.RefreshByData(r, () =>
         {
-
             this.v$e = !1;
             this.TaskLayout.BindLateUpdate(() =>
             {
-
                 this.TaskLayout.UnBindLateUpdate();
                 this.Sjl?.SetResult()
             })
@@ -320,44 +278,36 @@ class AreaLayout extends GridProxyAbstract_1.GridProxyAbstract
     }
     async WaitRefreshDone()
     {
-
         this.v$e && (this.Sjl = new CustomPromise_1.CustomPromise, await this.Sjl?.Promise)
     }
     LVl(t)
     {
-
         this.ActivityBaseData.GetAreaNewUnlockState(t.AreaId) && (this.ActivityBaseData.SaveFirstCheckRedDotState(5, t.AreaId); this.LevelSequencePlayer.PlayLevelSequenceByName("Unlock", !0))
     }
     GetFirstItem()
     {
-
         return this.gQl ? this.TaskLayout.GetItemByIndex(0) : this.fuo?.GetRootItem()
     }
 }
 class TaskNormalItem extends MapTravelTaskItem_1.TaskItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TaskData = void 0;
         this.D8u = void 0;
         this.OnClickedButton = () =>
         {
-
             var t = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetTravelTaskConfig(this.TaskData.Id);
             t.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.JumpId)
         };
         this.OnClickedRewardButton = () =>
         {
-
             this.D8u?.()
         }
     }
     Refresh(t)
     {
-
         this.TaskData = t;
         var i = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetTravelTaskConfig(this.TaskData.Id);
         e = 2 === t.Status;
@@ -373,13 +323,10 @@ class TaskNormalItem extends MapTravelTaskItem_1.TaskItemBase
     }
     SVl(t)
     {
-
         var i = [];
         for (const s of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t))
         {
-
             var e = {
-
                 Item: s,
                 HasClaimed: 2 === this.TaskData.Status
             };
@@ -389,27 +336,22 @@ class TaskNormalItem extends MapTravelTaskItem_1.TaskItemBase
     }
     SetBtnClickCallback(t)
     {
-
         this.D8u = t
     }
 }
 class TaskLockItem extends MapTravelTaskItem_1.TaskItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TaskData = void 0;
         this.OnClickedButton = () =>
         {
-
             this.TaskData.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.TaskData.JumpId)
         }
     }
     Refresh(t)
     {
-
         this.TaskData = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.ConditionGroupId) ?? "");
         this.GetText(1).SetUIActive(!1);
         this.ButtonItem.SetUiActive(0 < t.JumpId);

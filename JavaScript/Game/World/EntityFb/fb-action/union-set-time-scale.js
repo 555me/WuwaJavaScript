@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSetTimeScale = exports.unionToUnionSetTimeScale = exports.UnionSetTimeScale = void 0;
@@ -10,10 +9,8 @@ var UnionSetTimeScale;
 
 function unionToUnionSetTimeScale(e, t)
 {
-
     switch (UnionSetTimeScale[e])
     {
-
         case "NONE":
             return;
         case "SetGlobalTimeScale":
@@ -25,10 +22,8 @@ function unionToUnionSetTimeScale(e, t)
 
 function unionListToUnionSetTimeScale(e, t, n)
 {
-
     switch (UnionSetTimeScale[e])
     {
-
         case "NONE":
             return;
         case "SetGlobalTimeScale":
@@ -38,7 +33,6 @@ function unionListToUnionSetTimeScale(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.SetGlobalTimeScale = 1] = "SetGlobalTimeScale"
 }(UnionSetTimeScale = exports.UnionSetTimeScale || (exports.UnionSetTimeScale = {}));

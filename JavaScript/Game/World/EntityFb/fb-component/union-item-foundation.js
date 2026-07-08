@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionItemFoundation = exports.unionToUnionItemFoundation = exports.UnionItemFoundation = void 0;
@@ -13,10 +12,8 @@ var UnionItemFoundation;
 
 function unionToUnionItemFoundation(n, o)
 {
-
     switch (UnionItemFoundation[n])
     {
-
         case "NONE":
             return;
         case "BuildingBlockFoundation":
@@ -34,10 +31,8 @@ function unionToUnionItemFoundation(n, o)
 
 function unionListToUnionItemFoundation(n, o, t)
 {
-
     switch (UnionItemFoundation[n])
     {
-
         case "NONE":
             return;
         case "BuildingBlockFoundation":
@@ -53,7 +48,6 @@ function unionListToUnionItemFoundation(n, o, t)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.BuildingBlockFoundation = 1] = "BuildingBlockFoundation";
     n[n.CategoryMatchingFoundation = 2] = "CategoryMatchingFoundation";

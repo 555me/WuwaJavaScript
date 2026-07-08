@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AcquireView = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../Util/LguiUtil");
 GenericScrollView_1 = require("../Util/ScrollView/GenericScrollView");
 class AcquireView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OGe = void 0;
         this.kGe = void 0;
@@ -31,73 +28,60 @@ class AcquireView extends UiViewBase_1.UiViewBase
         this.WGe = void 0;
         this.KGe = i =>
         {
-
             var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("UseCount");
             return new LguiUtil_1.TableTextArgNew(t, i)
         };
         this.QGe = i =>
         {
-
             0 < this.jGe.GetRemainItemCount() ? this.jGe.SetAmount(i) : this.jGe.SetAmount(0)
         };
         this.XGe = () =>
         {
-
             this.ChildPopView?.HidePopView()
         };
         this.$Ge = i =>
         {
-
             "CommonRewardView" !== i && "CompositeRewardView" !== i && "ExploreRewardView" !== i || this.ChildPopView?.ShowPopView()
         };
         this.bl = i =>
         {
-
             i.GetRemainItemCount() <= 0 ? this.CloseMe() : (this.jGe = i; i = this.jGe.GetItemData(); this.kGe.RefreshByData(i); this.RefreshButtonState(); this.YGe(); this.WGe.Refresh(this.jGe.GetRemainItemCount()))
         };
         this.JGe = (i, t, e) =>
         {
-
             var s = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return s.Initialize(t.GetOwner()), s.Refresh(i),
             {
-
                 Key: e,
                 Value: s
             }
         };
         this.YGe = () =>
         {
-
             this.zGe();
             this.ZGe()
         };
         this.eNe = () =>
         {
-
             this.CloseMe()
         };
         this.tNe = () =>
         {
-
             var i = this.jGe.GetLeftButtonFunction();
             i ? i() : this.eNe()
         };
         this.iNe = () =>
         {
-
             var i = this.jGe.GetRightButtonFunction();
             i ? i() : this.eNe()
         };
         this.oNe = () =>
         {
-
             this.eNe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.iNe], [3;
@@ -107,10 +91,8 @@ this.tNe]]
     }
     rNe()
     {
-
         this.WGe = new NumberSelectComponent_1.NumberSelectComponent(this.GetItem(10));
         var i = {
-
             MaxNumber: this.jGe.GetMaxAmount(),
             GetExchangeTableText: this.KGe,
             ValueChangeFunction: this.QGe
@@ -120,13 +102,11 @@ this.tNe]]
     }
     Pam()
     {
-
         var i = this.jGe.GetConfigId();
         return 0 !== i && 11 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i).ItemType
     }
     OnStart()
     {
-
         this.jGe = this.OpenParam;
         this.OGe = this.GetText(5);
         this.VGe = this.GetText(7);
@@ -140,17 +120,14 @@ this.tNe]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshAcquireView; this.bl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowRewardView; this.XGe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshAcquireView; this.bl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowRewardView; this.XGe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     RefreshButtonState()
     {
-
         var i = this.jGe.GetLeftButtonFunction();
         t = this.jGe.GetRightButtonFunction();
         e = this.GetButton(3);
@@ -161,20 +138,17 @@ this.tNe]]
     }
     zGe()
     {
-
         var i = 0 === this.jGe.GetAcquireViewType();
         this.OGe.SetUIActive(i), i ? (this.OGe.SetText(this.jGe.GetNameText()), LguiUtil_1.LguiUtil.SetLocalText(this.HGe, "AcquireOpenCount")) : LguiUtil_1.LguiUtil.SetLocalText(this.HGe, "AcquireGetReward")
     }
     ZGe()
     {
-
         var i = this.jGe.GetLeftButtonTextTableId();
         i = (LguiUtil_1.LguiUtil.SetLocalText(this.FGe, i ?? "AcquireCancel"); this.jGe.GetRightButtonTextTableId());
         LguiUtil_1.LguiUtil.SetLocalText(this.VGe, i ?? "AcquireConfirm")
     }
     OnBeforeDestroy()
     {
-
         var i = this.jGe.GetMidButtonFunction();
         i && i(), ModelManager_1.ModelManager.InventoryModel.SetAcquireData(void 0);
         this.OGe = void 0;

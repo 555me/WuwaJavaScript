@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleSelectionMediumItemGrid = void 0;
@@ -10,29 +9,23 @@ LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMedi
 RoleDataBase_1 = require("../RoleData/RoleDataBase");
 class RoleSelectionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.f1a = !1
     }
     SetNeedShowTrial(e)
     {
-
         this.f1a = e
     }
     OnRefresh(e, t, o)
     {
-
         var i = e.GetDataId();
         i = void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(i,
         {
-
             ParamType: 0
         });
         i = {
-
             Type: 2,
             Data: e,
             ItemConfigId: e.GetDataId(),
@@ -49,14 +42,12 @@ class RoleSelectionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0);
         this.SetNewVisible(!1);
         this.Data instanceof RoleDataBase_1.RoleDataBase && this.Data.TryRemoveNewFlag()
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1, !0)
     }
 }

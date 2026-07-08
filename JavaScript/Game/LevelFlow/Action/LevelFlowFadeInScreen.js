@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowFadeInScreen = void 0;
@@ -13,33 +12,26 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowFadeInScreen extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jwu = void 0;
         this.yDe = () =>
         {
-
             this.FinishExecute(!0)
         }
     }
     Init(e)
     {
-
         return this.jwu = e, this
     }
     OnExecute()
     {
-
         if (this.jwu)
-            if (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent?.ExitCameraHook(!1), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== this.jwu.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType)
+            if (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && void 0 !== this.jwu.TypeOverride ? ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1 : ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; 0 === ModelManager_1.ModelManager.PlotModel.BlackScreenType)
             {
-
                 switch (this.jwu.ScreenType)
                 {
-
                     case IAction_1.EFadeInScreenShowType.White:
                         ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 2;
                         break;
@@ -48,7 +40,6 @@ class LevelFlowFadeInScreen extends LevelFlowActionBase_1.LevelFlowActionBase
                 }
                 ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "LevelFlowFadeInScreen", () =>
                 {
-
                     this.FinishExecute(!0)
                 }; this.jwu.Ease?.Duration; this.jwu.ScreenType, !0, !0, void 0)
             }

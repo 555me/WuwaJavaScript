@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const Log_1 = require("../../../../../Core/Common/Log");
@@ -15,10 +14,8 @@ TsTaskAbortImmediatelyBase_1 = require("../TsTaskAbortImmediatelyBase");
 DEFAULT_DISTANCE_ERROR_THRESHOLD = 100;
 class TsTaskAnimalMoveTo extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MoveState = 2;
         this.NavigationOn = !1;
@@ -41,7 +38,6 @@ class TsTaskAnimalMoveTo extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsLimitTime = -0;
@@ -57,18 +53,15 @@ class TsTaskAnimalMoveTo extends TsTaskAbortImmediatelyBase_1.default
     }
     static InitStaticVariables()
     {
-
         TsTaskAnimalMoveTo.AnimalValidMoveState = new Set, TsTaskAnimalMoveTo.AnimalValidMoveState.add(CharacterUnifiedStateTypes_1.ECharMoveState.Walk), TsTaskAnimalMoveTo.AnimalValidMoveState.add(CharacterUnifiedStateTypes_1.ECharMoveState.Run), TsTaskAnimalMoveTo.AnimalValidMoveState.add(CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim);
         TsTaskAnimalMoveTo.StaticVariablesInited = !0
     }
     InitTsVariables(i)
     {
-
         this.IsInitTsVariables || (this.TsMoveState = this.MoveState; this.TsNavigationOn = this.NavigationOn; this.TsTargetLocation = this.TargetLocation; this.TsLimitTime = this.LimitTime * TimeUtil_1.TimeUtil.InverseMillisecond; this.TsTurnSpeed = this.TurnSpeed; this.TargetCache = Vector_1.Vector.Create(); this.TsRootMotion = this.RootMotion; this.TsDistanceErrorThreshold = this.TsMoveState === CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim ? this.DistanceErrorThreshold : Math.max(DEFAULT_DISTANCE_ERROR_THRESHOLD; this.DistanceErrorThreshold); this.IsInitTsVariables = !0)
     }
     ReceiveExecuteAI(i, t)
     {
-
         TsTaskAnimalMoveTo.StaticVariablesInited || TsTaskAnimalMoveTo.InitStaticVariables();
         var e;
         s = i.AiController;
@@ -78,12 +71,10 @@ i.GetClass().GetName()]); this.FinishExecute(!1))
     }
     ReceiveTickAI(i, t, e)
     {
-
         if (0 < this.TsLimitTime && this.EndTime < Time_1.Time.WorldTime) this.AnimalMoveToController.Stop();
         this.Finish(!0);
         else switch (this.AnimalMoveToController.Update(e))
         {
-
             case 1:
                 this.Finish(!0);
                 break;
@@ -93,7 +84,6 @@ i.GetClass().GetName()]); this.FinishExecute(!1))
     }
     OnClear()
     {
-
         this.AnimalMoveToController?.Finish();
         this.AnimalMoveToController = void 0
     }

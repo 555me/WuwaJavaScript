@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionSwitchSubLevelsHelper = void 0;
@@ -11,13 +10,10 @@ FbSwitchPermission_1 = require("./FbSwitchPermission");
 FbSwitchSubLevelsDirectly_1 = require("./FbSwitchSubLevelsDirectly");
 class UnionSwitchSubLevelsHelper
 {
-
     static GetUnionSwitchSubLevelsObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionSwitchSubLevels.PreloadSubLevels:
                 return new fb_action_1.PreloadSubLevels;
             case fb_action_1.UnionSwitchSubLevels.SwitchPermission:
@@ -30,10 +26,8 @@ class UnionSwitchSubLevelsHelper
     }
     static ReadUnionSwitchSubLevels(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionSwitchSubLevels.PreloadSubLevels:
                 return FbPreloadSubLevels_1.FbPreloadSubLevels.Create(t);
             case fb_action_1.UnionSwitchSubLevels.SwitchPermission:

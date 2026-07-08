@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityMapExploreData = void 0;
@@ -15,71 +14,57 @@ ServerStorageUtil_1 = require("../../../../ServerStorage/ServerStorageUtil");
 ActivityData_1 = require("../../ActivityData");
 class ActivityMapExploreData extends ActivityData_1.ActivityBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ETt = 3;
         this.TaskList = []
     }
     OnInit(e)
     {
-
         ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.ExploreActivityFirstUnlock, Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock)
     }
     GetExDataRedPointShowState()
     {
-
         return !!this.IsFirstUnlockState(1) || this.IsCanGetReward()
     }
     GetExDataFinishShowState()
     {
-
         return !this.TaskList.some(e => !e.IsComplete)
     }
     IsCanGetReward()
     {
-
         return this.TaskList.some(e => e.IsCanGet)
     }
     soc()
     {
-
         var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock).Get();
         return void 0 === e ? 0 : e
     }
     SetFirstUnlockState(e)
     {
-
         ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock).Set(e)
     }
     IsFirstUnlockState(e)
     {
-
         return this.soc() === e
     }
     PhraseEx(e)
     {
-
         this.TaskList.length = 0;
         var t = e.ltc;
         if (t)
         {
-
             for (const o of ConfigManager_1.ConfigManager.ActivityMapExploreConfig.GetExploreTaskList(e.s5n))
             {
-
                 var r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(o.DropId);
                 const a = [];
                 r?.DropPreview.forEach((e, t) =>
                 {
-
                     a.push([t, e])
                 });
                 this.TaskList.push(
                 {
-
                     TaskId: o.TaskId,
                     RewardDesc: o.Desc,
                     RewardItemId: a[0][0] ?? this.ETt,
@@ -95,13 +80,10 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData
     }
     UpdateTaskState(e)
     {
-
         if (e)
         {
-
             for (const r of this.TaskList)
             {
-
                 var t = e[r.TaskId.toString()];
                 t && (r.IsComplete = t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken; r.IsCanGet = t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish; r.IsRunning = !r.IsComplete && !r.IsCanGet)
             }
@@ -110,7 +92,6 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData
     }
     aoc()
     {
-
         this.TaskList.sort((e, t) => e.IsCanGet !== t.IsCanGet ? e.IsCanGet ? -1 : 1 : e.IsRunning !== t.IsRunning ? e.IsRunning ? -1 : 1 : e.TaskId - t.TaskId)
     }
 }

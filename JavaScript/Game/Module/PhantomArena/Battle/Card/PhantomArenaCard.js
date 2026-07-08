@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaCard = void 0;
@@ -23,10 +22,8 @@ PhantomArenaCardTweenLogic_1 = require("./PhantomArenaCardTweenLogic");
 TICK_DURATION = 1e3;
 class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LCa = Vector2D_1.Vector2D.Create();
         this.xi1 = Vector2D_1.Vector2D.Create();
@@ -51,62 +48,51 @@ class PhantomArenaCard extends CommonBaseCardItem_1.CommonBaseCardItem
         this.CopyEffect = void 0;
         this.Ui1 = t =>
         {
-
             this.th1 ? (this.th1 = !1; this.SetToggleState(0, !1)) : this.Bi1()?.PointerClickCard?.(this.Data.CardId, t)
         };
         this.vK1 = t =>
         {
-
             ("Dissolve" === t || "MagicUse" === t) && this.Destroy()
         };
         this.r6 = t =>
         {
-
             this.ih1 && (this.e8 < TICK_DURATION ? this.e8 += t : (this.oh1(!1); this.Bi1()?.PointerLongPressCard?.(this.Data.CardId)))
         };
         this.ki1 = () =>
         {
-
             this.Bi1()?.PointerEnterCard?.(this.Data.CardId)
         };
         this.Ngo = () =>
         {
-
             this.oh1(!0);
             var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0);
             t && this.Bi1()?.PointerDownCard?.(this.Data.CardId, t)
         };
         this.GFo = () =>
         {
-
             this.oh1(!1)
         };
         this.nh1 = () =>
         {
-
             this.oh1(!1);
             this.th1 = !1;
             this.SetToggleState(0, !1)
         };
         this.pKe = t =>
         {
-
             return this.th1 = !0, t && this.Bi1()?.PointerBeginDrag?.(this.Data.CardId, t), !0
         };
         this.vKe = t =>
         {
-
             return t && this.Bi1()?.PointerDragCard?.(this.Data.CardId, t), !0
         };
         this.SKe = t =>
         {
-
             return t && this.Bi1()?.PointerEndDrag?.(this.Data.CardId, t), !0
         }
     }
     OnRegisterCardComponent()
     {
-
         ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.ComponentsRegisterInfoByItem = [[3;
 this.GetCardRootItem()]] : this.ComponentsRegisterInfoByItem = [[4;
 this.GetCardRootItem()]];
@@ -119,13 +105,11 @@ this.GetCardRootItem()]);
     }
     async OnBeforeChildStartAsync()
     {
-
         var t = this.Cqm();
         this.Data && (t.SetCardData(this.Data), await t.InitSpine(), await t.InitEffect())
     }
     OnStart()
     {
-
         this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.GetCardRootItem());
         this.Sequence.BindOnEndSequenceEvent(this.vK1);
         var t = this.Cqm();
@@ -140,7 +124,6 @@ this.GetCardRootItem()]);
     }
     OnBeforeDestroy()
     {
-
         this.CopyEffect && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.CopyEffect, !0); this.CopyEffect = void 0);
         this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe); this.sKe = TickSystem_1.TickSystem.InvalidId);
         this.Sequence.Clear();
@@ -148,76 +131,62 @@ this.GetCardRootItem()]);
     }
     oh1(t)
     {
-
         t !== this.wut && (this.e8 = 0; this.ih1 = t; this.wut = t)
     }
     Cqm()
     {
-
         return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetComponent(3) : this.GetComponent(4)
     }
     pqm(t)
     {
-
         this.Data = t
     }
     Bi1()
     {
-
         if (!this.rh1) return this.Di1 || void 0;
         this.rh1 = !1
     }
     async InitializePhantomArenaCard(t, i)
     {
-
         this.pqm(t);
         t = ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiItem_SoundRemnantItem" : "UiItem_SoundRemnantItemNew";
         await this.CreateByResourceIdAsync(t, i), await this.RefreshSelfAsync()
     }
     AddComponentsRegisterInfoByResourceId(t)
     {
-
         this.fD1.push(t)
     }
     Refresh(t)
     {
-
         this.RefreshAsync(t)
     }
     async RefreshAsync(t)
     {
-
         this.pqm(t), await this.RefreshSelfAsync()
     }
     async RefreshSelfAsync()
     {
-
         this.CardLogic?.Refresh(this.Data), await this.Cqm()?.RefreshAsync(this.Data)
     }
     RegisterCardLogic(t)
     {
-
         this.CardLogic = t
     }
     SetCardProxy(t)
     {
-
         this.Di1 !== t && (this.th1 && (this.rh1 = !0); this.Di1 = t)
     }
     RecordLastDragPos(t)
     {
-
         LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t; this.LCa)
     }
     MoveCard(t)
     {
-
         var i;
         this.RootItem && (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t; this.xi1), Vector2D_1.Vector2D.Create(this.xi1.X; this.xi1.Y).SubtractionEqual(this.LCa).IsNearlyZero(0) || (t = this.xi1.X - this.LCa.X; i = this.xi1.Y - this.LCa.Y; this.ZXl.FromUeVector2D(this.RootItem.GetAnchorOffset()); this.ZXl.X += t; this.ZXl.Y += i; this.RootItem.SetAnchorOffset(this.ZXl.ToUeVector2D()); this.LCa.DeepCopy(this.xi1)))
     }
     SetUiParent(t; i = !1)
     {
-
         this.TempWorldPos.FromUeVector(this.RootItem.D_K2_GetComponentLocation());
         this.ItemWorldTrans.FromUeTransform(t.K2_GetComponentToWorld());
         this.ItemWorldTrans.InverseTransformPosition(this.TempWorldPos; this.TempWorldPos);
@@ -227,131 +196,108 @@ this.GetCardRootItem()]);
     }
     GetWorldLocation()
     {
-
         return this.QTc.FromUeVector(this.RootItem.D_K2_GetComponentLocation());
         this.QTc
     }
     SetToggleState(t; i = !0)
     {
-
         this.Cqm().GetCardToggle().SetToggleState(t, i)
     }
     GetToggleState()
     {
-
         return this.Cqm().GetCardToggle().GetToggleState()
     }
     RefreshDebugText()
     {
-
         this.Cqm()?.SetDebugText()
     }
     OverrideCanvasSortOrder(t)
     {
-
         var i = this.GetOriginalItem()?.GetRenderCanvas();
         i && i.SetSortOrderNew(t ? 2 : 0)
     }
     async Dissolve()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Card Dissolve Start");
         var t = new CustomPromise_1.CustomPromise;
         await this.Sequence.PlaySequenceAsync("Dissolve", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Card Dissolve End")
     }
     async MagicUse()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Card Magic Use Start");
         var t = new CustomPromise_1.CustomPromise;
         await this.Sequence.PlaySequenceAsync("MagicUse", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Card Magic Use End")
     }
     PlayStateSequence(t)
     {
-
         this.Cqm()?.PlaySequence(t)
     }
     PlayLocationByItem(t, i, e)
     {
-
         this.TweenLogic.PlayLocationByItem(t, i, e)
     }
     StopSequence(t)
     {
-
         this.Sequence.StopSequenceByKey(t, !1, !0)
     }
     PlaySequence(t; i = !1)
     {
-
         this.Sequence.StopPrevSequence(!1, !0);
         this.Sequence.PlaySequencePurely(t, !1, i)
     }
     PlaySequenceWithoutStop(t; i = !1)
     {
-
         this.Sequence.PlaySequencePurely(t, !1, i)
     }
     async PlaySequenceAsync(t)
     {
-
         var i = new CustomPromise_1.CustomPromise;
         await this.Sequence.PlaySequenceAsync(t, i)
     }
     PlaySpineAnimAndEffect(t, i)
     {
-
         var e = this.Cqm();
         e?.PlaySpineAnim(t, i), e?.PlayEffect()
     }
     SetSelectedStateWithoutSequence()
     {
-
         this.GetComponent(8).SetComponentDisActiveWithoutSequence();
         this.CardLogic?.SetSelectedState(!1)
     }
     SetSelectedState(t)
     {
-
         this.GetComponent(8).SetComponentActive(t);
         this.CardLogic?.SetSelectedState(t)
     }
     SetSelectedStateByGamepad(t)
     {
-
         this.CardLogic?.SetSelectedState(t)
     }
     async RefreshEffect(t)
     {
-
         await this.CardLogic?.RefreshEffect(t)
     }
     async ShowCopyEffect()
     {
-
         this.CopyEffect || (this.CopyEffect = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_CardTemporary"; this.GetSpineRootItem())), await Promise.all([this.ShowAsync();
 this.PlaySequenceAsync("Copy");
 this.PlaySequenceAsync("PutDownHandtoTable")])
     }
     async PlayHitEffect(t)
     {
-
         AudioSystem_1.AudioSystem.PostEvent(PhantomArenaDefine_1.HIT_AUDIO), await Promise.all([this.PlaySequenceAsync("CardHit");
 this.Cqm()?.PlayHitEffect?.(t)])
     }
     GetPhantomArenaCardRootItem()
     {
-
         return this.GetCardRootItem()
     }
     GetPhantomArenaCardSpineRootItem()
     {
-
         return this.GetSpineRootItem()
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-
         var i;
         if (t && !(t.length <= 0)) return "BattleCardSkillById" === t[0] ? (i = (t = this.GetComponent(12))?.GetGuideUiItem("T_技能按钮"); t = t?.GetGuideUiItem("V_技能按钮"), i && t ? [i, t] : void 0) : (i = this.Cqm()?.GetRootItem()) ? [i, i] : void 0
     }

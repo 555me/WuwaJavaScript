@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiStateMachineTransition = void 0;
 const ModelManager_1 = require("../../Manager/ModelManager");
 class AiStateMachineTransition
 {
-
     constructor(t, i)
     {
-
         this.Conditions = void 0;
         this.HasTaskFinishCondition = !1;
         this.Node = t;
@@ -25,42 +22,34 @@ class AiStateMachineTransition
     }
     Enter()
     {
-
         this.Condition.Enter()
     }
     Exit()
     {
-
         this.Condition.Exit()
     }
     Tick()
     {
-
         this.Condition.Tick()
     }
     CheckPredictionCondition()
     {
-
         return !!(1 === this.TransitionPredictionType && this.Node.ActorComponent.IsAutonomousProxy || 2 === this.TransitionPredictionType) && this.Condition.Result
     }
     CanPrediction()
     {
-
         return 1 === this.TransitionPredictionType && this.Node.ActorComponent.IsAutonomousProxy || 2 === this.TransitionPredictionType
     }
     GetResult()
     {
-
         return this.Condition.Result
     }
     HandleServerDebugInfo(t)
     {
-
         this.Condition.HandleServerDebugInfo(t)
     }
     Clear()
     {
-
         this.Condition.Clear();
         this.Node = void 0;
         this.ConditionDatas = void 0;

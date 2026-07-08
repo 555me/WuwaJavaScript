@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CreateCharacterController = void 0;
@@ -13,15 +12,12 @@ LoginDefine_1 = require("../Login/Data/LoginDefine");
 UiLoginSceneManager_1 = require("../UiComponent/UiLoginSceneManager");
 class CreateCharacterController extends UiControllerBase_1.UiControllerBase
 {
-
     static TriggerInputName()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateRoleShowInputName)
     }
     static AddBurstEyeRenderingMaterial(e)
     {
-
         var n = ConfigManager_1.ConfigManager.CreateCharacterConfig.GetInitialRoles()[e ? LoginDefine_1.ELoginSex.Boy : LoginDefine_1.ELoginSex.Girl];
         e = e ? "RoleMaleBurstEyeMaterialController" : "RoleFemaleBurstEyeMaterialController";
         n = UiLoginSceneManager_1.UiLoginSceneManager.SetRoleRenderingMaterial(n, e);
@@ -29,7 +25,6 @@ class CreateCharacterController extends UiControllerBase_1.UiControllerBase
     }
     static RemoveBurstEyeRenderingMaterial(e)
     {
-
         var e = ConfigManager_1.ConfigManager.CreateCharacterConfig.GetInitialRoles()[e ? LoginDefine_1.ELoginSex.Boy : LoginDefine_1.ELoginSex.Girl];
         n = UiLoginSceneManager_1.UiLoginSceneManager.GetBurstEyeMaterialId();
         UiLoginSceneManager_1.UiLoginSceneManager.RemoveRoleRenderingMaterial(e, n)

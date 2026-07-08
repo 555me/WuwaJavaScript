@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LauncherTextLib = exports.NUMBER_GB = exports.NUMBER_MB = exports.NUMBER_KB = exports.bigIntGb = exports.bigIntMb = exports.bigIntKb = void 0;
@@ -15,23 +14,18 @@ exports.NUMBER_MB = 1048576;
 exports.NUMBER_GB = 1073741824;
 class LauncherTextLib
 {
-
     static DownloadSpeedFormat(e)
     {
-
         return e < exports.bigIntKb ? e + "B/s" : e < exports.bigIntMb ? (Number(e) / exports.NUMBER_KB).toFixed(1) + "KB/s" : (Number(e / exports.bigIntKb) / exports.NUMBER_KB).toFixed(1) + "MB/s"
     }
     static SpaceSizeFormat(e)
     {
-
         return e < exports.bigIntKb ? e + "B" : e < exports.bigIntMb ? (Number(e) / exports.NUMBER_KB).toFixed(2) + "K" : e < exports.bigIntGb ? (Number(e) / exports.NUMBER_MB).toFixed(2) + "M" : (Number(e) / exports.NUMBER_GB).toFixed(2) + "G"
     }
     static DownloadStateFormat(e)
     {
-
         switch (e)
         {
-
             case DownloadDefine_1.EDownloadState.None:
                 return LauncherConfigLib_1.LauncherConfigLib.GetHotPatchText("DownloadStateNone");
             case DownloadDefine_1.EDownloadState.HttpError:

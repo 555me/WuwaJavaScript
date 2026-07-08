@@ -2,26 +2,23 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FilterTypeFunctionLibrary = void 0;
 const MultiTextLang_1 = require("../../../../../../Core/Define/ConfigQuery/MultiTextLang");
 StringUtils_1 = require("../../../../../../Core/Utils/StringUtils");
+PublicUtil_1 = require("../../../../../Common/PublicUtil");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 FishingDefine_1 = require("../../../../Activity/ActivityContent/Fishing/FishingDefine");
 CalabashDefine_1 = require("../../../../Calabash/CalabashDefine");
 FilterData_1 = require("../Model/FilterData");
 class FilterTypeFunctionLibrary
 {
-
     static XLt(r, a)
     {
-
         var n = new Array;
         for (const i of r)
         {
-
             var e;
             t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(i);
             t && 0 !== t.length && ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(t[0].Rarity).Rare === a && (e = ConfigManager_1.ConfigManager.CalabashConfig.GetMonsterNameByMonsterId(i); t = t[0].SkillId; t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(t).BattleViewIcon; e = new FilterData_1.FilterItemData(i, e, t), n.push(e))
@@ -31,11 +28,9 @@ class FilterTypeFunctionLibrary
 }
 exports.FilterTypeFunctionLibrary = FilterTypeFunctionLibrary, (_a = FilterTypeFunctionLibrary).GetElementFilterData = r =>
 {
-
     var a = new Array;
     for (const e of ConfigManager_1.ConfigManager.ElementInfoConfig.GetConfigList(r))
     {
-
         var n = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name);
         a.push(new FilterData_1.FilterItemData(e.Id, n, e.Icon4))
     }
@@ -43,7 +38,6 @@ exports.FilterTypeFunctionLibrary = FilterTypeFunctionLibrary, (_a = FilterTypeF
 };
 FilterTypeFunctionLibrary.GetWeaponFilterData = r =>
 {
-
     var a;
     n = new Array;
     for (const e of ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfList()) r.includes(e.Value) && (a = ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfComment(e.Comment), n.push(new FilterData_1.FilterItemData(e.Value, a, e.Icon)));
@@ -51,11 +45,9 @@ FilterTypeFunctionLibrary.GetWeaponFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetPhantomFilterData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.CalabashConfig.GetMonsterNameByMonsterId(t);
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t)[0].SkillId;
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e).BattleViewIcon;
@@ -66,11 +58,9 @@ FilterTypeFunctionLibrary.GetPhantomFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetDetectFilterData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetLocalFilterTextById(e);
         n = new FilterData_1.FilterItemData(e, n, void 0);
         a.push(n)
@@ -79,11 +69,9 @@ FilterTypeFunctionLibrary.GetDetectFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetCookMenuFilterData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Recipe");
         n = new FilterData_1.FilterItemData(e, n, void 0);
         a.push(n)
@@ -92,11 +80,9 @@ FilterTypeFunctionLibrary.GetCookMenuFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetCookTypeFilterData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = 1 === e ? "Attack" : 2 === e ? "Defense" : "Explore";
         n = ConfigManager_1.ConfigManager.TextConfig.GetTextById(n);
         n = new FilterData_1.FilterItemData(e, n, void 0);
@@ -106,11 +92,9 @@ FilterTypeFunctionLibrary.GetCookTypeFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetComposeFilterData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Formula");
         n = new FilterData_1.FilterItemData(e, n, void 0);
         a.push(n)
@@ -119,11 +103,9 @@ FilterTypeFunctionLibrary.GetComposeFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetPhantomRarityFilterData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = "CalabashCatchGain_" + e.toString();
         n = ConfigManager_1.ConfigManager.TextConfig.GetTextById(n);
         n = new FilterData_1.FilterItemData(e, n, void 0);
@@ -133,11 +115,9 @@ FilterTypeFunctionLibrary.GetPhantomRarityFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetPhantomFettersEquipFilterData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = 1 === t ? "PhantomFettersEquip" : "PhantomFettersUnEquip";
         n = ConfigManager_1.ConfigManager.TextConfig.GetTextById(n);
         e = 1 === t ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFilterEquipTexture() : ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFilterNoEquipTexture();
@@ -148,11 +128,9 @@ FilterTypeFunctionLibrary.GetPhantomFettersEquipFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetPhantomFettersHasFilterData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = 1 === t ? "PhantomFettersHas" : "PhantomFettersUnHas";
         n = ConfigManager_1.ConfigManager.TextConfig.GetTextById(n);
         e = 1 === t ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFilterOwnTexture() : ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFilterNotOwnTexture();
@@ -167,11 +145,9 @@ FilterTypeFunctionLibrary.GetPhantomRarityTwoFilterData = r => _a.XLt(r, 2);
 FilterTypeFunctionLibrary.GetPhantomRarityThreeFilterData = r => _a.XLt(r, 3);
 FilterTypeFunctionLibrary.GetItemQualityFilterData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t);
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.Name);
         a.push(new FilterData_1.FilterItemData(t, e, n?.FilterIconPath))
@@ -180,17 +156,11 @@ FilterTypeFunctionLibrary.GetItemQualityFilterData = r =>
 };
 FilterTypeFunctionLibrary.GetVisionDestroyCostData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(t).Cost;
-        e = StringUtils_1.StringUtils.Format("Cost{
-
-            0
-        }
-        ",n.toString());
+        e = StringUtils_1.StringUtils.Format("Cost{0}", n.toString());
         e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(e);
         n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionDestroyCostSpriteByCost(n);
         e = new FilterData_1.FilterItemData(t, e, n);
@@ -200,11 +170,9 @@ FilterTypeFunctionLibrary.GetVisionDestroyCostData = r =>
 };
 FilterTypeFunctionLibrary.GetVisionDestroyQualityData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t);
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.Name);
         a.push(new FilterData_1.FilterItemData(t, e, n?.FilterIconPath))
@@ -213,11 +181,9 @@ FilterTypeFunctionLibrary.GetVisionDestroyQualityData = r =>
 };
 FilterTypeFunctionLibrary.GetVisionDestroyFetterGroupData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(t);
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.FetterGroupName);
         a.push(new FilterData_1.FilterItemData(t, e, n.FetterElementPath))
@@ -226,11 +192,9 @@ FilterTypeFunctionLibrary.GetVisionDestroyFetterGroupData = r =>
 };
 FilterTypeFunctionLibrary.GetVisionDestroyAttribute = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleAttributeId(t, 4);
         n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexIcon(n);
         e = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleName(t, 4);
@@ -240,11 +204,9 @@ FilterTypeFunctionLibrary.GetVisionDestroyAttribute = r =>
 };
 FilterTypeFunctionLibrary.GetRoleTagFilterList = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleTagConfig(t);
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.TagName);
         a.push(new FilterData_1.FilterItemData(t, e, n.TagIcon))
@@ -253,15 +215,12 @@ FilterTypeFunctionLibrary.GetRoleTagFilterList = r =>
 };
 FilterTypeFunctionLibrary.GetItemDeprecateFilterList = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         let r = "";
         switch (t)
         {
-
             case CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE:
                 r = "EchoAbandoned";
                 break;
@@ -280,11 +239,9 @@ FilterTypeFunctionLibrary.GetItemDeprecateFilterList = r =>
 };
 FilterTypeFunctionLibrary.GetVisionGroupAttributeFilterList = r =>
 {
-
     var a = new Array;
     for (const o of r)
     {
-
         var n = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleAttributeId(o, 15);
         e = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleAddType(o, 15);
         t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(n).Icon;
@@ -296,11 +253,9 @@ FilterTypeFunctionLibrary.GetVisionGroupAttributeFilterList = r =>
 };
 FilterTypeFunctionLibrary.GetFishingTechData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Fishing_TagName" + e);
         n = new FilterData_1.FilterItemData(e, n, void 0);
         a.push(n)
@@ -309,11 +264,9 @@ FilterTypeFunctionLibrary.GetFishingTechData = r =>
 };
 FilterTypeFunctionLibrary.GetFishingTimeData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FishingDefine_1.fishingItemTimeText[e]);
         n = new FilterData_1.FilterItemData(e, n, void 0);
         a.push(n)
@@ -322,11 +275,9 @@ FilterTypeFunctionLibrary.GetFishingTimeData = r =>
 };
 FilterTypeFunctionLibrary.GetFishingAreaData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Area_" + e + "_Title");
         n = new FilterData_1.FilterItemData(e, n, void 0);
         a.push(n)
@@ -335,11 +286,9 @@ FilterTypeFunctionLibrary.GetFishingAreaData = r =>
 };
 FilterTypeFunctionLibrary.GetFishingTypeData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FishingDefine_1.fishingItemTypeText[e]);
         n = new FilterData_1.FilterItemData(e, n, void 0);
         a.push(n)
@@ -348,11 +297,9 @@ FilterTypeFunctionLibrary.GetFishingTypeData = r =>
 };
 FilterTypeFunctionLibrary.GetDangoAbyssPluginQualityData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(t);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name);
         e = new FilterData_1.FilterItemData(t, e, n?.FilterIconPath);
@@ -362,11 +309,9 @@ FilterTypeFunctionLibrary.GetDangoAbyssPluginQualityData = r =>
 };
 FilterTypeFunctionLibrary.GetDangoAbyssPluginPropData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name);
         e = new FilterData_1.FilterItemData(t, e, n.Icon);
@@ -376,11 +321,9 @@ FilterTypeFunctionLibrary.GetDangoAbyssPluginPropData = r =>
 };
 FilterTypeFunctionLibrary.GetDangoAbyssPluginTagData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoPluginPropDescById(t);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name);
         e = new FilterData_1.FilterItemData(t, e, n.Icon);
@@ -390,11 +333,9 @@ FilterTypeFunctionLibrary.GetDangoAbyssPluginTagData = r =>
 };
 FilterTypeFunctionLibrary.GetDangoAbyssPluginLockStateData = r =>
 {
-
     var a = new Array;
     for (const e of r)
     {
-
         var n = 1 === e ? "AbyssItem_Lock1" : "AbyssItem_UnLock1";
         n = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n);
         n = new FilterData_1.FilterItemData(e, n, void 0);
@@ -404,11 +345,9 @@ FilterTypeFunctionLibrary.GetDangoAbyssPluginLockStateData = r =>
 };
 FilterTypeFunctionLibrary.GetPhantomManageFirstMainPropData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleAttributeId(t, 4);
         n = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexIcon(n);
         e = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleName(t, 4);
@@ -418,16 +357,10 @@ FilterTypeFunctionLibrary.GetPhantomManageFirstMainPropData = r =>
 };
 FilterTypeFunctionLibrary.GetPhantomManageCostData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
-        var n = StringUtils_1.StringUtils.Format("Cost{
-
-            0
-        }
-        ",t.toString());
+        var n = StringUtils_1.StringUtils.Format("Cost{0}", t.toString());
         n = ConfigManager_1.ConfigManager.TextConfig.GetTextById(n);
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionDestroyCostSpriteByCost(t);
         n = new FilterData_1.FilterItemData(t, n, e);
@@ -437,11 +370,9 @@ FilterTypeFunctionLibrary.GetPhantomManageCostData = r =>
 };
 FilterTypeFunctionLibrary.GetPinballRoleBdData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(t);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.BdName);
         e = new FilterData_1.FilterItemData(t, e, n?.Icon);
@@ -451,11 +382,9 @@ FilterTypeFunctionLibrary.GetPinballRoleBdData = r =>
 };
 FilterTypeFunctionLibrary.GetPinballRoleClassData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballClassConfigById(t);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.PinballClassName);
         e = new FilterData_1.FilterItemData(t, e, n?.Icon);
@@ -465,11 +394,9 @@ FilterTypeFunctionLibrary.GetPinballRoleClassData = r =>
 };
 FilterTypeFunctionLibrary.GetPinballWeaponTypeData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponTypeConfigById(t);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name);
         e = new FilterData_1.FilterItemData(t, e, n?.Icon3);
@@ -479,15 +406,24 @@ FilterTypeFunctionLibrary.GetPinballWeaponTypeData = r =>
 };
 FilterTypeFunctionLibrary.GetPinballWeaponQualityData = r =>
 {
-
     var a = new Array;
     for (const t of r)
     {
-
         var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponQualityConfigById(t);
         e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name);
         e = new FilterData_1.FilterItemData(t, e);
         e.ChangeColor = n?.Color, a.push(e)
+    }
+    return a
+};
+FilterTypeFunctionLibrary.GetRoleLangCustomData = r =>
+{
+    var a = new Array;
+    for (const e of r)
+    {
+        var n = ConfigManager_1.ConfigManager.MenuBaseConfig.GetRoleLangCustomConfigById(e);
+        n = PublicUtil_1.PublicUtil.GetConfigTextByKey(n.Text);
+        a.push(new FilterData_1.FilterItemData(e, n))
     }
     return a
 };

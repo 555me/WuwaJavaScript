@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PerformModel = void 0;
@@ -11,10 +10,8 @@ Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 class PerformModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.iX_ = new Map;
         this.cXf = void 0;
@@ -22,32 +19,26 @@ class PerformModel extends ModelBase_1.ModelBase
     }
     set PlayerSightTarget(e)
     {
-
         this.cXf = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 26, "设置主角看向", ["target", e])
     }
     get PlayerSightTarget()
     {
-
         return this.cXf
     }
     SetSightTarget(e)
     {
-
         var r = e.s6n;
         switch (r)
         {
-
             case 0:
                 this.iX_.set(e.F4n,
                 {
-
                     Type: 0
                 });
                 break;
             case 2:
                 this.iX_.set(e.F4n,
                 {
-
                     Type: 2,
                     Pos: Vector_1.Vector.Create(e.CIl)
                 });
@@ -55,7 +46,6 @@ class PerformModel extends ModelBase_1.ModelBase
             case 1:
                 this.iX_.set(e.F4n,
                 {
-
                     Type: 1,
                     EntityId: e.TVn
                 });
@@ -63,7 +53,6 @@ class PerformModel extends ModelBase_1.ModelBase
             case 3:
                 this.iX_.set(e.F4n,
                 {
-
                     Type: 3
                 });
                 break;
@@ -74,19 +63,16 @@ class PerformModel extends ModelBase_1.ModelBase
     }
     HasSightTarget(e)
     {
-
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
         return !!e && this.iX_.has(e.PbDataId)
     }
     GetSightTarget(e)
     {
-
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
         r = this.iX_.get(e.PbDataId);
         let t = void 0;
         switch (r.Type)
         {
-
             case 2:
                 t = r.Pos;
                 break;

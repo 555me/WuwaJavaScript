@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionSetNpcGroupPerform = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionSetNpcGroupPerform extends FlowActionBase_1.FlowActionBase
 {
-
     OnExecute()
     {
-
         var e = this.ActionInfo.Params;
         o = (e && e.PerformType || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "FlowActionSetNpcGroupPerform"), e.PerformType.Key);
         r = new UE.FName(o);
@@ -25,12 +22,10 @@ class FlowActionSetNpcGroupPerform extends FlowActionBase_1.FlowActionBase
     }
     OnInterruptExecute()
     {
-
         this.OnExecute()
     }
     OnBackgroundExecute()
     {
-
         this.OnExecute()
     }
 }

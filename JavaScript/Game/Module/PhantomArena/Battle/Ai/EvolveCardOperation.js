@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EvolveCardOperation = void 0;
@@ -10,16 +9,13 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 NpcAiOperation_1 = require("./NpcAiOperation");
 class EvolveCardOperation extends NpcAiOperation_1.NpcAiOperation
 {
-
     constructor(e)
     {
-
         super();
         this.Info = e
     }
     async ExecuteAiOperation(e)
     {
-
         var r = this.Info.cC1.Gg1;
         o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行进化卡牌操作", ["进化索引", r.Qg1], ["CardId", r.$g1]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData);
         o.RefreshCanEvolveNum(this.Info.eC1);

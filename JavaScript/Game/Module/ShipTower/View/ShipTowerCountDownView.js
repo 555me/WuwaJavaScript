@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ShipTowerCountDownView = void 0;
@@ -14,10 +13,8 @@ TimeUtil_1 = require("../../../Common/TimeUtil");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 class ShipTowerCountDownView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.t9_ = void 0;
@@ -25,93 +22,75 @@ class ShipTowerCountDownView extends UiViewBase_1.UiViewBase
         this.vZc = !1;
         this.aq_ = (e, t) =>
         {
-
             var i = Math.floor(e % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute);
             s = Math.floor(e % TimeUtil_1.TimeUtil.Minute);
             e = Math.floor(100 * (e - Math.floor(e)));
             i = this.hq_(i);
             s = this.hq_(s);
             e = this.hq_(e);
-            this.GetText(0)?.SetText(i + `:${
-
-s
-}:` + e)
+            this.GetText(0)?.SetText(i + `:${s}:` + e)
         };
         this.lq_ = e =>
         {
-
             this.pZc.push(e);
             this.yZc()
         };
         this._q_ = () =>
         {
-
             this.GetItem(1)?.SetUIActive(!1);
             this.vZc = !1;
             this.yZc()
         };
         this.r9_ = () =>
         {
-
             this.o9_()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIText]]
     }
     Es_()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
     {
-
         this.Es_(), await super.OnBeforeStartAsync()
     }
     OnStart()
     {
-
         this._q_()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGamePlayCdChanged; this.aq_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerBattleTip; this.lq_)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGamePlayCdChanged; this.aq_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerBattleTip; this.lq_)
     }
     OnBeforeDestroy()
     {
-
         this.i9_()
     }
     hq_(e)
     {
-
         return (e < 10 ? "0" : "") + e
     }
     yZc()
     {
-
         var e;
         this.vZc || 0 === this.pZc.length || (e = this.pZc.shift(); this.vZc = !0; this.GetItem(1)?.SetUIActive(!0); this.GetText(2)?.ShowTextNew(e); this.i9_(); this.t9_ = TimerSystem_1.TimerSystem.Delay(this.r9_, 3e3); this.PlaySequence("WaveIn"))
     }
     async o9_()
     {
-
         await this.PlaySequenceAsync("WaveOut");
         this._q_()
     }
     i9_()
     {
-
         void 0 !== this.t9_ && TimerSystem_1.TimerSystem.Has(this.t9_) && TimerSystem_1.TimerSystem.Remove(this.t9_);
         this.t9_ = void 0
     }

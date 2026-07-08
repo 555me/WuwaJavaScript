@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotRoguelikeAchievement = void 0;
@@ -11,15 +10,12 @@ ActivityRogueController_1 = require("../../../Module/Activity/ActivityContent/Ro
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotRoguelikeAchievement extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RefreshAchievementRedPoint]
     }
     OnCheck()
     {
-
         return ActivityRogueController_1.ActivityRogueController.RefreshActivityRedDot(), ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeAchievementRedDot()
     }
 }

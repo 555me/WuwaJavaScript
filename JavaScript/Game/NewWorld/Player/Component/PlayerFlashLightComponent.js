@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, s, h)
 {
-
     var e;
     r = arguments.length;
     o = r < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, s, h)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlayerFlashLightComponent = void 0;
@@ -35,10 +33,8 @@ FLASH_LIGHT_CONFIG_PATH = "/Game/Aki/Character/Role/Common/Data/DA/DA_FlashLight
 INVALID_PITCH_RAD = 360;
 class FlashLightConfig
 {
-
     constructor()
     {
-
         this.RelativeTrans = Transform_1.Transform.Create();
         this.Intensity = 0;
         this.AttenuationRadius = 0;
@@ -66,7 +62,6 @@ class FlashLightConfig
     }
     Init(t)
     {
-
         this.RelativeTrans.FromUeTransform(t.RelativeTrans);
         this.Intensity = t.Intensity;
         this.AttenuationRadius = t.AttenuationRadius;
@@ -94,22 +89,18 @@ class FlashLightConfig
     }
     IsValid()
     {
-
         return !(this.Intensity < 0 || this.AttenuationRadius < 0 || this.MaxTurnSpeed < this.MinTurnSpeed || this.MinTurnSpeed <= 0 || this.OuterConeAngle < this.InnerConeAngle || this.InnerConeAngle <= 0 || this.IsUsePitchLerp && !this.LerpCurve && !this.LerpPow)
     }
     GetLerpDegAlpha(t)
     {
-
         t = MathUtils_1.MathUtils.Clamp(t, 0, 1);
         return this.LerpCurve?.IsValid() ? MathUtils_1.MathUtils.Clamp(this.LerpCurve.GetFloatValue(t), 0, 1) : Math.pow(t; this.LerpPow)
     }
 }
 let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TagComp = void 0;
         this.sxr = void 0;
@@ -127,60 +118,48 @@ let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityCo
         this.TmpQuat2 = Quat_1.Quat.Create();
         this.OnClearWorld = () =>
         {
-
             this.IsEnabled && this.FlashLightActor && (ActorSystem_1.ActorSystem.Put("FlashLightComp.OnClearWorld"; this.FlashLightActor); this.FlashLightActor = void 0)
         };
         this.OnWorldDone = () =>
         {
-
             this.IsEnabled && (this.FlashLightActor && (ActorSystem_1.ActorSystem.Put("FlashLightComp.OnWorldDone"; this.FlashLightActor); this.FlashLightActor = void 0); this.InitFlashLightParams(this.Config))
         }
     }
     OnStart()
     {
-
-        return this.TagComp = this.Entity.CheckGetComponent(215);
+        return this.TagComp = this.Entity.CheckGetComponent(217);
         this.sxr = this.Disable("OnStart");
         this.tWC = this.TagComp.ListenForTagAddOrRemove(-1745505476, (t, i) =>
         {
-
             this.EnableFlashLight(i)
         }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.OnWorldDone), !0
     }
     OnTick(t)
     {
-
         this.IsEnabled && this.UpdateFlashLightTransform(t * MathUtils_1.MathUtils.MillisecondToSecond)
     }
     OnEnd()
     {
-
         return this.tWC?.EndTask(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.OnWorldDone), !0
     }
     OnEnable()
     {
-
         this.EnableFlashLight(!0)
     }
     OnDisable(t)
     {
-
         this.EnableFlashLight(!1)
     }
     EnableFlashLight(t)
     {
-
         this.IsEnabled !== t && ((this.IsEnabled = t) && this.sxr ? (this.LoadAndInitFlashLightActor(); this.Enable(this.sxr, "EnableFlashLight"); this.sxr = void 0) : t || this.sxr || (ActorSystem_1.ActorSystem.Put("DisableFlashLight"; this.FlashLightActor); this.FlashLightActor = void 0; this.sxr = this.Disable("DisableFlashLight")))
     }
     LoadAndInitFlashLightActor()
     {
-
         ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_FlashLightConfig_C", () =>
         {
-
             ResourceSystem_1.ResourceSystem.LoadAsync(FLASH_LIGHT_CONFIG_PATH, UE.BP_FlashLightConfig_C; t =>
             {
-
                 var i;
                 t?.IsValid() && this.IsEnabled && ((i = new FlashLightConfig).Init(t), i.IsValid()) && this.InitFlashLightParams(i)
             })
@@ -188,18 +167,15 @@ let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityCo
     }
     async InitFlashLightParams(t)
     {
-
         var i;
         await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise;
         this.IsEnabled && ((i = ActorSystem_1.ActorSystem.Get(UE.SpotLight.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble)).SpotLightComponent.SetMobility(2), i.SpotLightComponent.SetIntensity(t.Intensity), i.SpotLightComponent.SetAttenuationRadius(t.AttenuationRadius), i.SpotLightComponent.SetInnerConeAngle(t.InnerConeAngle), i.SpotLightComponent.SetOuterConeAngle(t.OuterConeAngle), i.SpotLightComponent.SetSpecularScale(t.SpecularScale), i.SpotLightComponent.SetLightFalloffExponent(t.LightFalloffExponent), i.SpotLightComponent.SetVolumetricScatteringIntensity(t.VolumetricScatteringIntensity), i.SpotLightComponent.SetLightColor(t.LightColor), i.SpotLightComponent.SetToonPointLightFallOff(t.ToonPointLightFallOff), i.SpotLightComponent.SetToonDistanceBlendIntensity(t.ToonDistanceBlendIntensity), i.SpotLightComponent.SetToonIntensity(t.ToonIntensity), i.SpotLightComponent.SetLightToonColor(t.LightToonColor), i.SpotLightComponent.SetToonShadowColorIntensity(t.ToonShadowColorIntensity), i.SpotLightComponent.SetToonRealTimeShadowIntensity(t.ToonRealTimeShadowIntensity), i.SpotLightComponent.SetToonLightingPriority(t.ToonLightingPriority), i.SpotLightComponent.SetIESTexture(t.IESTexture), i.SpotLightComponent.SetLightQualityType(3); this.Config = t; this.LastPitchRad = INVALID_PITCH_RAD; this.FlashLightActor = i; this.UpdateFlashLightTransform(0))
     }
     UpdateFlashLightTransform(i)
     {
-
         var s = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
         if (s && this.Config?.IsValid() && this.FlashLightActor?.IsValid())
         {
-
             var s = s.GetComponent(1);
             h = (this.TmpTrans1.FromUeTransform(s.ActorTransform); this.Config.RelativeTrans.ComposeTransforms(this.TmpTrans1; this.TmpTrans2); this.TmpTrans1.Reset(); this.TmpTrans1.SetLocation(this.TmpTrans2.GetLocation()); this.TmpVector1.DeepCopy(s.ActorForwardProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(s; this.TmpVector1), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(s; this.TmpQuat1); this.TmpQuat1.Inverse(this.TmpQuat2); this.TmpQuat2.RotateVector(this.TmpVector1; this.TmpVector2); this.TmpVector2.GetSafeNormal(this.TmpVector1); this.TmpVector1.HeadingAngle());
             let t = Math.PI / 2;
@@ -216,6 +192,6 @@ let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityCo
         }
     }
 };
-PlayerFlashLightComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(363)], PlayerFlashLightComponent);
+PlayerFlashLightComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(369)], PlayerFlashLightComponent);
 exports.PlayerFlashLightComponent = PlayerFlashLightComponent;
 //# sourceMappingURL=PlayerFlashLightComponent.js.map

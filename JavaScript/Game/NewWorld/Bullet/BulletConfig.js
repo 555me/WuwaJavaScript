@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletConfig = exports.BulletDataCacheInfo = exports.PreloadBulletConfig = void 0;
@@ -20,10 +19,8 @@ BulletDataMain_1 = require("./BulletConf/BulletDataMain");
 bulletDtPath = [void 0, void 0, "/Game/Aki/Data/Fight/DT_CommonBulletDataMain_Rogue.DT_CommonBulletDataMain_Rogue"];
 class PreloadBulletConfig
 {
-
     constructor()
     {
-
         this.ModelId = 0;
         this.DataTable = void 0;
         this.RowNames = void 0;
@@ -34,10 +31,8 @@ exports.PreloadBulletConfig = PreloadBulletConfig;
 const preloadCommonBulletRowNames = ["100121", "100122"];
 class BulletDataCacheInfo
 {
-
     constructor()
     {
-
         this.BulletDataMap = new Map;
         this.DataTable = void 0;
         this.DataTableExtraList = void 0;
@@ -47,29 +42,24 @@ class BulletDataCacheInfo
 exports.BulletDataCacheInfo = BulletDataCacheInfo;
 class BulletConfig extends ConfigBase_1.ConfigBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.q9o = [];
         this.G9o = void 0
     }
     static RemoveCacheBulletDataByEntityId(t)
     {
-
         var e;
         l = BulletConfig.N9o.get(t);
         l && (BulletConfig.N9o.delete(t), (e = BulletConfig.O9o.get(l)) ? (e.EntityCount--; 0 === e.EntityCount && BulletConfig.O9o.delete(l)) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "删除实体时，子弹缓存里没有对应的数据", ["entityId", t], ["modelId", l]))
     }
     static ClearBulletDataCache()
     {
-
         BulletConfig.O9o.clear(), BulletConfig.k9o.clear(), BulletConfig.N9o.clear()
     }
     GetBulletData(t, e; l = !0; o = -1)
     {
-
         var a = t.GetComponent(44);
         i = t.Id;
         let n = BulletConfig.N9o.get(i);
@@ -77,7 +67,6 @@ class BulletConfig extends ConfigBase_1.ConfigBase
         u = (n || (n = t.CheckGetComponent(0).GetModelId(); r = !1), BulletConfig.O9o.get(n));
         if (u)
         {
-
             var f = u.BulletDataMap.get(e);
             if (f) return r || (BulletConfig.N9o.set(i, n), u.EntityCount++), f
         }
@@ -89,7 +78,6 @@ class BulletConfig extends ConfigBase_1.ConfigBase
         g = u.DataTableExtraList;
         else if (C = a?.DtBulletInfo, a?.DtBulletInfoExtraList && 0 < a?.DtBulletInfoExtraList.length)
         {
-
             g = [];
             for (const _ of a.DtBulletInfoExtraList) g.push(_)
         }
@@ -99,7 +87,6 @@ class BulletConfig extends ConfigBase_1.ConfigBase
                 if (B = DataTableUtil_1.DataTableUtil.GetDataTableRow(d, e)) break;
         if (B)
         {
-
             const s = new BulletDataMain_1.BulletDataMain(B, e, BulletConfig.oag(n, e));
             return s.CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || (u || ((u = new BulletDataCacheInfo).DataTable = C; u.DataTableExtraList = g; u.EntityCount = 0, BulletConfig.O9o.set(n, u)), u.BulletDataMap.set(e, s), r) || (BulletConfig.N9o.set(i, n), u.EntityCount++), s) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e])
         }
@@ -108,26 +95,21 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     static oag(t, e)
     {
-
         return t === BulletConfig.nag && BulletConfig.sag.has(e)
     }
     F9o(t, e)
     {
-
         if (-1 === t)
             for (const a of BulletConfig.k9o.values())
             {
-
                 var l = a.BulletDataMap.get(e);
                 if (l) return l
             }
         else if (0 !== t)
         {
-
             const a = BulletConfig.k9o.get(t);
             if (a)
             {
-
                 var o = a.BulletDataMap.get(e);
                 if (o) return o
             }
@@ -136,22 +118,18 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     V9o(t, e, l)
     {
-
         if (-1 === t)
             for (const a of BulletConfig.k9o.values())
             {
-
                 const i = DataTableUtil_1.DataTableUtil.GetDataTableRow(a.DataTable, e);
                 var o;
                 if (i) return (o = new BulletDataMain_1.BulletDataMain(i, e, BulletConfig.oag(l, e))).CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || a.BulletDataMap.set(e, o), o) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e])
             }
         else
         {
-
             const a = BulletConfig.k9o.get(t);
             if (a)
             {
-
                 const i = DataTableUtil_1.DataTableUtil.GetDataTableRow(a.DataTable, e);
                 return i ? (t = new BulletDataMain_1.BulletDataMain(i, e, BulletConfig.oag(l, e))).CheckValid() ? (GlobalData_1.GlobalData.IsPlayInEditor || a.BulletDataMap.set(e, t), t) : void CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置非法", ["", e]) : void 0
             }
@@ -159,10 +137,8 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     GetBulletHitData(e, l)
     {
-
         if (!FNameUtil_1.FNameUtil.IsNothing(l))
         {
-
             var e = e.GetComponent(44);
             o = l.toString();
             let t = void 0;
@@ -174,7 +150,6 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     PreloadCommonBulletData()
     {
-
         this.H9o(1), ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelikeOnly() && this.H9o(2);
         var t = ConfigManager_1.ConfigManager.WorldConfig.GetCommonBulletData();
         return BulletConfig.j9o.Start();
@@ -182,32 +157,26 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     H9o(e)
     {
-
         var l;
         o = BulletConfig.k9o.get(e);
         if (!o)
         {
-
             let t = void 0;
             1 === e ? t = ConfigManager_1.ConfigManager.WorldConfig.GetCommonBulletData() : (l = bulletDtPath[e]) && (t = ResourceSystem_1.ResourceSystem.Load(l, UE.DataTable)), t && ((o = new BulletDataCacheInfo).DataTable = t, BulletConfig.k9o.set(e, o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Bullet", 17, "预加载通用子弹DT", ["dtType", e])
         }
     }
     PreloadBulletData(t)
     {
-
         var e, l;
         t?.GetComponent(0)?.IsRole() && (BulletConfig.j9o.Start(); e = t.CheckGetComponent(44); l = t.CheckGetComponent(0).GetModelId(); this.W9o(e.DtBulletInfo, e.DtBulletInfoExtraList, l, t.Id), BulletConfig.j9o.Stop())
     }
     W9o(e, l, o, a; i = void 0)
     {
-
         if (!GlobalData_1.GlobalData.IsPlayInEditor && e && void 0 !== o && !BulletConfig.O9o.has(o))
         {
-
             let t = i;
             if (!t)
             {
-
                 t = [];
                 i = new Array;
                 DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, i);
@@ -216,7 +185,6 @@ class BulletConfig extends ConfigBase_1.ConfigBase
             var n = new BulletDataCacheInfo;
             if (n.DataTable = e, l)
             {
-
                 n.DataTableExtraList = [];
                 for (const u of l) n.DataTableExtraList.push(u)
             }
@@ -231,13 +199,10 @@ class BulletConfig extends ConfigBase_1.ConfigBase
     }
     TickPreload()
     {
-
         if (this.G9o)
         {
-
             if (this.G9o.RowNames.length <= this.G9o.CurIndex)
             {
-
                 if (0 === this.q9o.length) return void(this.G9o = void 0);
                 if (this.G9o = this.q9o.pop(); this.G9o.RowNames.length <= this.G9o.CurIndex) return
             }
@@ -251,7 +216,6 @@ this.G9o?.CurIndex]); this.G9o.CurIndex++) : this.G9o.CurIndex = this.G9o.RowNam
     }
     ClearPreload()
     {
-
         this.G9o = void 0;
         this.q9o.length = 0
     }

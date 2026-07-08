@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LordGymConfig = void 0;
@@ -15,45 +14,36 @@ LordGymFilterTypeAll_1 = require("../../../Core/Define/ConfigQuery/LordGymFilter
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class LordGymConfig extends ConfigBase_1.ConfigBase
 {
-
     GetLordGymConfig(r)
     {
-
         return LordGymById_1.configLordGymById.GetConfig(r)
     }
     GetLordGymAllConfig()
     {
-
         return LordGymAll_1.configLordGymAll.GetConfigList()
     }
     GetLordGymAllConfigByDifficulty(r)
     {
-
         return LordGymByDifficulty_1.configLordGymByDifficulty.GetConfigList(r)
     }
     GetLordGymEntranceAllConfig()
     {
-
         return LordGymEntranceAll_1.configLordGymEntranceAll.GetConfigList()
     }
     GetLordGymEntranceConfig(r)
     {
-
         return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)
     }
     GetLordGymEntranceLordList(r)
     {
-
         return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)?.LordGymList
     }
     GetLordGymEntranceName(r)
     {
-
         return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)?.EntranceTitle
     }
     GetAllLordGymFilterTypeConfig()
     {
-
         let r = ConfigCommon_1.ConfigCommon.ToList(LordGymFilterTypeAll_1.configLordGymFilterTypeAll.GetConfigList());
         return r && (r = r.filter(r => r.IsEnable)).sort((r, e) => r.Id - e.Id), r
     }

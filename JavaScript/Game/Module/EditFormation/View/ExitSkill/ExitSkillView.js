@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExitSkillView = exports.ExitSkillViewData = void 0;
@@ -15,16 +14,13 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 ExitSkillItem_1 = require("./ExitSkillItem");
 class ExitSkillViewData
 {
-
     constructor()
     {
-
         this.e4 = void 0;
         this.e4 = new Array
     }
     AddData(i, t, e)
     {
-
         var s = new ExitSkillItem_1.ExitSkillItemData;
         s.RoleId = i;
         s.OnlineIndex = t;
@@ -33,46 +29,38 @@ class ExitSkillViewData
     }
     GetItems()
     {
-
         return this.e4
     }
 }
 exports.ExitSkillViewData = ExitSkillViewData;
 class ExitSkillView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.P5t = void 0;
         this.x5t = !1;
         this.I5t = () =>
         {
-
             UiManager_1.UiManager.CloseView("ExitSkillView")
         };
         this.w5t = i =>
         {
-
             ModelManager_1.ModelManager.RoleModel.IsShowMultiSkillDesc = i;
             this.x5t = i;
             this.B5t(this.x5t);
             const e = this.Pe?.GetItems();
             void 0 !== e && this.P5t.forEach((i, t) =>
             {
-
                 i.Refresh(e[t]; this.x5t)
             })
         };
         this.C4t = i =>
         {
-
             var t = ModelManager_1.ModelManager.EditBattleTeamModel.GetAllRoleSlotData;
             for (let i = 0; i < this.P5t.length; i++)
             {
-
                 var e = this.P5t[i];
                 s = t[i];
                 r = s?.GetRoleData;
@@ -82,7 +70,6 @@ class ExitSkillView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIText], [8, UE.UIExtendToggle], [9, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.I5t], [6;
@@ -91,24 +78,20 @@ this.w5t]]
     }
     OnBeforeDestroy()
     {
-
         this.Pe = void 0;
         this.P5t?.splice(0; this.P5t.length);
         this.P5t = void 0
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData; this.C4t)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData; this.C4t)
     }
     OnStart()
     {
-
         this.Pe = this.OpenParam;
         this.P5t = new Array;
         var t = [this.GetItem(2);
@@ -119,14 +102,12 @@ this.GetItem(4)];
         e = (this.GetExtendToggle(8).SetToggleState(i); this.B5t(this.x5t); this.Pe?.GetItems());
         for (let i = 0; i < t.length; i++)
         {
-
             var s = new ExitSkillItem_1.ExitSkillItem(t[i]);
             this.P5t.push(s), e && i < e.length ? s.Refresh(e[i]; this.x5t) : s.Refresh(void 0, !1)
         }
     }
     B5t(i)
     {
-
         let t = "Text_EditFormationSkill_Text";
         i && (t = "Text_EditFormationSkill_online_Text");
         i = this.GetText(7);

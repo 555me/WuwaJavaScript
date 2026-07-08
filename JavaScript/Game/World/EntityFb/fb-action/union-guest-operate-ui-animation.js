@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionGuestOperateUiAnimation = exports.unionToUnionGuestOperateUiAnimation = exports.UnionGuestOperateUiAnimation = void 0;
@@ -11,10 +10,8 @@ var UnionGuestOperateUiAnimation;
 
 function unionToUnionGuestOperateUiAnimation(i, t)
 {
-
     switch (UnionGuestOperateUiAnimation[i])
     {
-
         case "NONE":
             return;
         case "PlayGuestUiAnimation":
@@ -28,10 +25,8 @@ function unionToUnionGuestOperateUiAnimation(i, t)
 
 function unionListToUnionGuestOperateUiAnimation(i, t, n)
 {
-
     switch (UnionGuestOperateUiAnimation[i])
     {
-
         case "NONE":
             return;
         case "PlayGuestUiAnimation":
@@ -43,7 +38,6 @@ function unionListToUnionGuestOperateUiAnimation(i, t, n)
     }
 }! function (i)
 {
-
     i[i.NONE = 0] = "NONE";
     i[i.PlayGuestUiAnimation = 1] = "PlayGuestUiAnimation";
     i[i.StopGuestUiAnimation = 2] = "StopGuestUiAnimation"

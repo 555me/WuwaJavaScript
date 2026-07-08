@@ -148,7 +148,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static uSe()
     {
-        void 0 === KuroSdkController.cSe && (Platform_1.Platform.IsAndroidPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroid_1.PlatformSdkAndroid : Platform_1.Platform.IsAndroidPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroidGlobal_1.PlatformSdkAndroidGlobal : Platform_1.Platform.IsIOSPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIosGlobal_1.PlatformSdkIosGlobal : Platform_1.Platform.IsIOSPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIos_1.PlatformSdkIos : Platform_1.Platform.IsWindowsPlatform() && !this.GetIfGlobalSdk() ? Platform_1.Platform.IsCloudGame() ? CloudGameManager_1.CloudGameManager.IsWebPlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Web SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkWeb_1.PlatformCloudSdkWeb) : "Android" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Android SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkAndroid_1.PlatformCloudSdkAndroid) : "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Ios SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkIos_1.PlatformCloudSdkIos) : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : Platform_1.Platform.IsWindowsPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkWindowsGlobal_1.PlatformSdkWindowsGlobal : Platform_1.Platform.IsMacPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMac_1.PlatformSdkMac : Platform_1.Platform.IsMacPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMacGlobal_1.PlatformSdkMacGlobal : (Platform_1.Platform.IsXSXPlatform() || Platform_1.Platform.IsWinGDKPlatform()) && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformXSXGlobal_1.PlatformXSXGlobal : Platform_1.Platform.IsOpenHarmonyPlatform() ? KuroSdkController.cSe = new PlatformSdkOpenHarmony_1.PlatformSdkOpenHarmony : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "未找到合适的PlatformSdk实例"))
+        void 0 === KuroSdkController.cSe && (Platform_1.Platform.IsAndroidPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroid_1.PlatformSdkAndroid : Platform_1.Platform.IsAndroidPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroidGlobal_1.PlatformSdkAndroidGlobal : Platform_1.Platform.IsIOSPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIosGlobal_1.PlatformSdkIosGlobal : Platform_1.Platform.IsIOSPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIos_1.PlatformSdkIos : Platform_1.Platform.IsWindowsOnlyPlatform() && !this.GetIfGlobalSdk() ? Platform_1.Platform.IsCloudGame() ? CloudGameManager_1.CloudGameManager.IsWebPlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Web SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkWeb_1.PlatformCloudSdkWeb) : "Android" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Android SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkAndroid_1.PlatformCloudSdkAndroid) : "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Ios SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkIos_1.PlatformCloudSdkIos) : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : Platform_1.Platform.IsWindowsOnlyPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkWindowsGlobal_1.PlatformSdkWindowsGlobal : Platform_1.Platform.IsMacPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMac_1.PlatformSdkMac : Platform_1.Platform.IsMacPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMacGlobal_1.PlatformSdkMacGlobal : (Platform_1.Platform.IsXSXPlatform() || Platform_1.Platform.IsWinGDKPlatform()) && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformXSXGlobal_1.PlatformXSXGlobal : Platform_1.Platform.IsOpenHarmonyPlatform() ? KuroSdkController.cSe = new PlatformSdkOpenHarmony_1.PlatformSdkOpenHarmony : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "未找到合适的PlatformSdk实例"))
     }
     static GetIfGlobalSdk()
     {
@@ -724,14 +724,17 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static async Qvi(e)
     {
-        var r;
-        e.LoginCode >= LoginDefine_1.ESdkLoginCode.LoginSuccess && ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() && ((r = await KuroSdkController.cSe?.GetOnlyRegionInfo(e)) === KuroSdkDefine_1.EMPTY_REGION ? e.LoginCode = LoginDefine_1.ESdkLoginCode.LoginFailed : ModelManager_1.ModelManager.LoginServerModel.SetOnlyRegion(r)), ControllerHolder_1.ControllerHolder.LoginController.OnSdkLogin(e)
+        e.LoginCode >= LoginDefine_1.ESdkLoginCode.LoginSuccess && ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() && await KuroSdkController.cSe?.GetOnlyRegionInfo(e) === KuroSdkDefine_1.EMPTY_REGION && (e.LoginCode = LoginDefine_1.ESdkLoginCode.LoginFailed), ControllerHolder_1.ControllerHolder.LoginController.OnSdkLogin(e)
+    }
+    static async QuerySingleServerRegion(e)
+    {
+        return await KuroSdkController.cSe?.GetOnlyRegionInfo(e) ?? KuroSdkDefine_1.EMPTY_REGION
     }
     static async GetUserGeneratedContentRestricted(e)
     {
         return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestrictedAsync(e) : KuroSdkController.cSe ? KuroSdkController.cSe?.CheckPrivilege(3) ? 0 : 1 : Promise.resolve(0)
     }
-    static wr0()
+    static CA0()
     {
         var e;
         Info_1.Info.IsXboxPlatform() && (e = KuroSdkController.CheckPrivilege(4); this.RequestChangeServerXboxPlayOnlyState(!e))
@@ -743,6 +746,10 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static GetExternalToken()
     {
         return KuroSdkController.cSe?.GetExternalToken() ?? ""
+    }
+    static async GetExternalCollectionId()
+    {
+        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? "" : Promise.resolve(KuroSdkController.cSe?.GetExternalCollectionId() ?? "")
     }
 }
 exports.KuroSdkController = KuroSdkController, (_a = KuroSdkController).cSe = void 0;
@@ -848,7 +855,7 @@ KuroSdkController.FWe = () =>
 };
 KuroSdkController.xkt = () =>
 {
-    _a.RequestServerPlayOnlyState(), _a.RequestUpdatePlatformBlockAccount(), _a.RequestWebSign(), _a.wr0(), _a.TryInitIntroductionParam()
+    _a.RequestServerPlayOnlyState(), _a.RequestUpdatePlatformBlockAccount(), _a.RequestWebSign(), _a.CA0(), _a.TryInitIntroductionParam()
 };
 KuroSdkController.lqt = () =>
 {

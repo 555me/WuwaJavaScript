@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleDiyDecorationPreviewView = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 MotorcycleUiModelUtil_1 = require("../../../Model/MotorcycleUiModelUtil");
 class MotorcycleDiyDecorationPreviewView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dIf = !0;
         this.lqe = void 0;
@@ -28,19 +25,16 @@ class MotorcycleDiyDecorationPreviewView extends UiViewBase_1.UiViewBase
         this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent;
         this.B6e = () =>
         {
-
             UiManager_1.UiManager.CloseView("MotorcycleDiyDecorationPreviewView")
         };
         this.tSf = () =>
         {
-
             this.dIf = !this.dIf;
             this.GetItem(5).SetUIActive(!this.dIf);
             const i = this.dIf;
             i ? (this.GetItem(5).SetUIActive(i); this.PlaySequence("UiIn", () =>
             {}, !0); this.CameraInputComponent.End()) : (this.PlaySequence("UiOut", () =>
             {
-
                 this.GetItem(5).SetUIActive(i)
             }, !0); this.CameraInputComponent.Start(); this.CameraInputComponent.TryActivate());
             this.I4g()
@@ -48,14 +42,12 @@ class MotorcycleDiyDecorationPreviewView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIDraggableComponent], [1, UE.UIItem], [2, UE.UIExtendToggle], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.tSf]]
     }
     OnStart()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1));
         this.lqe.SetCloseCallBack(this.B6e);
         this.lqe.SetHelpBtnActive(!1);
@@ -67,27 +59,22 @@ this.tSf]]
     }
     OnHandleLoadScene()
     {
-
         this.H7f()
     }
     OnBeforeShow()
     {
-
         this.F3f(this.E4g.FreeCameraConfig), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0);
         this.I4g()
     }
     OnHandleReleaseScene()
     {
-
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()
     }
     H7f()
     {
-
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor();
         var i = this.E4g;
         i = {
-
             FrameId: i.Frame,
             DecorationIds: i.Decorations
         };
@@ -95,11 +82,9 @@ this.tSf]]
     }
     F3f(i)
     {
-
         var i = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(i);
         e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation();
         i = {
-
             DragComponent: this.GetDraggable(0),
             CameraSettingConfig: i,
             SourceLocation: e
@@ -108,7 +93,6 @@ this.tSf]]
     }
     I4g()
     {
-
         var i = this.dIf ? this.E4g.CameraId : this.E4g.FreeCamera;
         this.E4g.IsFree || (this.CameraInputComponent.CanCameraInput = !this.dIf), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "1001")
     }

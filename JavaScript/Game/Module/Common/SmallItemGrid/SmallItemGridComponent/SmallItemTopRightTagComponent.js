@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SmallItemTopRightTagComponent = void 0;
@@ -11,15 +10,12 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 SmallItemGridComponent_1 = require("./SmallItemGridComponent");
 class SmallItemTopRightTagComponent extends SmallItemGridComponent_1.SmallItemGridComponent
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText]]
     }
     OnRefresh(t)
     {
-
         var e = t.TopRightTextId;
         i = t.TopRightText;
         r = StringUtils_1.StringUtils.IsEmpty(e);
@@ -29,12 +25,10 @@ class SmallItemTopRightTagComponent extends SmallItemGridComponent_1.SmallItemGr
     }
     GetResourceId()
     {
-
         return "UiItem_ItemTopRightText"
     }
     GetLayoutLevel()
     {
-
         return 1
     }
 }

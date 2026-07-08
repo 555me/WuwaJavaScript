@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomManageMediumItemGrid = void 0;
@@ -13,38 +12,31 @@ TICK_COLOR_HEX = "663738";
 RED_TICK_ALPHA = .9;
 class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.VJu = () =>
         {
-
             this.Data && PhantomManageMediumItemGrid.CallbackListenerFocus && PhantomManageMediumItemGrid.CallbackListenerFocus(this.Data)
         }
     }
     OnStart()
     {
-
         super.OnStart();
         this.GetItemGridExtendToggle().FocusListenerDelegate.Bind(this.VJu)
     }
     OnBeforeDestroy()
     {
-
         super.OnBeforeDestroy();
         this.GetItemGridExtendToggle().FocusListenerDelegate.Unbind()
     }
     OnRefresh(e, t, r)
     {
-
         this.Data = e;
         this.MRu(e)
     }
     MRu(e)
     {
-
         var t = e.GetConfig();
         r = e.GetUniqueId();
         t = t.QualityId;
@@ -52,7 +44,6 @@ class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
         a = this.Oqu(e);
         o = this.Y3u(e);
         d = {
-
             Type: 4,
             Data: e,
             StarLevel: t,
@@ -66,13 +57,11 @@ class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
         i = e.GetCurrentSlotData();
         if (d.ItemConfigId = e.GetConfigId(!0); d.QualityId = t; d.Level = e.GetCost(); d.IsLevelTextUseChangeColor = !0; d.BottomText = "+" + e.GetPhantomLevel().toString(); d.IsOmitBottomText = !0, 0 < i.length)
         {
-
             var s = i[0]?.SlotState ?? 0;
             n = i[1]?.SlotState ?? 0;
             m = i[2]?.SlotState ?? 0;
             switch (t)
             {
-
                 case 3:
                     d.VisionSlotStateList = [s];
                     break;
@@ -83,7 +72,6 @@ class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
                     d.VisionSlotStateList = [s, n, m]
             }
         }!a && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(r) && (i = e.GetUniqueId(); t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(i); r = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(i); d.VisionRoleHeadInfo = {
-
             RoleConfigId: t,
             VisionUniqueId: i
         }; d.IsMainVisionVisible = r);
@@ -94,22 +82,18 @@ class PhantomManageMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
     }
     RefreshByView(e)
     {
-
         this.MRu(e)
     }
     Y3u(e)
     {
-
         return !!PhantomManageMediumItemGrid.CallbackCheckTips && PhantomManageMediumItemGrid.CallbackCheckTips(e)
     }
     Oqu(e)
     {
-
         return !!PhantomManageMediumItemGrid.CallbackCheckSelect && PhantomManageMediumItemGrid.CallbackCheckSelect(e)
     }
     GetKey(e, t)
     {
-
         return e.GetUniqueId()
     }
 }(exports.PhantomManageMediumItemGrid = PhantomManageMediumItemGrid).CallbackCheckSelect = void 0;

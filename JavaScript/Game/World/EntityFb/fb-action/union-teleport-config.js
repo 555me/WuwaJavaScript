@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTeleportConfig = exports.unionToUnionTeleportConfig = exports.UnionTeleportConfig = void 0;
@@ -13,10 +12,8 @@ var UnionTeleportConfig;
 
 function unionToUnionTeleportConfig(e, n)
 {
-
     switch (UnionTeleportConfig[e])
     {
-
         case "NONE":
             return;
         case "FixedPos":
@@ -34,10 +31,8 @@ function unionToUnionTeleportConfig(e, n)
 
 function unionListToUnionTeleportConfig(e, n, s)
 {
-
     switch (UnionTeleportConfig[e])
     {
-
         case "NONE":
             return;
         case "FixedPos":
@@ -53,7 +48,6 @@ function unionListToUnionTeleportConfig(e, n, s)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.FixedPos = 1] = "FixedPos";
     e[e.GravityFlipFixedPos = 2] = "GravityFlipFixedPos";

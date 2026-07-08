@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionWorldLevelBonus = exports.unionToUnionWorldLevelBonus = exports.UnionWorldLevelBonus = void 0;
@@ -11,10 +10,8 @@ var UnionWorldLevelBonus;
 
 function unionToUnionWorldLevelBonus(e, o)
 {
-
     switch (UnionWorldLevelBonus[e])
     {
-
         case "NONE":
             return;
         case "AreaBouns":
@@ -28,10 +25,8 @@ function unionToUnionWorldLevelBonus(e, o)
 
 function unionListToUnionWorldLevelBonus(e, o, n)
 {
-
     switch (UnionWorldLevelBonus[e])
     {
-
         case "NONE":
             return;
         case "AreaBouns":
@@ -43,7 +38,6 @@ function unionListToUnionWorldLevelBonus(e, o, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AreaBouns = 1] = "AreaBouns";
     e[e.WorldLevelTable = 2] = "WorldLevelTable"

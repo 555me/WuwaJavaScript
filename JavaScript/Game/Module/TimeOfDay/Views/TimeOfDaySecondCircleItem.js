@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TimeOfDaySecondCircleItem = void 0;
@@ -31,10 +30,8 @@ STONE2_BORDER_LEFT = .3;
 STONE2_BORDER_RIGHT = .7;
 class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionItemAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.rai = void 0;
@@ -45,17 +42,14 @@ class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExh
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UITexture], [5, UE.UIItem]];
         this.BtnBindInfo = [[3, () =>
         {
-
             this.MLo()
-}]]
+        }]]
     }
     RefreshItem(E)
     {
-
         this.CurrentShowItemIndex = E;
         this.rai = this.Pe[E];
         this.l7e();
@@ -63,16 +57,13 @@ class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExh
     }
     l7e()
     {
-
         var E;
         this.rai && (this.GetText(2).SetText(this.rai.ShowName); E = TimeOfDayModel_1.TodDayTime.ConvertToHourMinuteString(this.rai.SetTime); this.GetText(1).SetText(E))
     }
     gsi()
     {
-
         if (this.rai)
         {
-
             let E = this.rai.SetTime / TimeOfDayDefine_1.TOD_SECOND_PER_HOUR;
             E > MIDDLE_TIME && (E -= MIDDLE_TIME);
             var R = FULL_ANGLE - ONE_HOUR_ANGLE * E;
@@ -83,12 +74,10 @@ class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExh
     }
     SetData(E)
     {
-
         this.Pe = E
     }
     OnMoveItem(E)
     {
-
         var R;
         _ = this.GetAttachItem().ExhibitionView.ItemActor.GetWidth();
         t = this.GetRootItem();
@@ -105,7 +94,6 @@ class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExh
     {}
     OnSelect()
     {
-
         ModelManager_1.ModelManager.TimeOfDayModel.CurrentSelectTimeItemSt = this.rai, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectTimeItem)
     }
 }

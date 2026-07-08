@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonCardItem = void 0;
@@ -11,10 +10,8 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 CommonBaseCardItem_1 = require("./CommonBaseCardItem");
 class CommonCardItem extends CommonBaseCardItem_1.CommonBaseCardItem
 {
-
     OnRegisterCardComponent()
     {
-
         ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.ComponentsRegisterInfoByItem = [[0;
 this.GetRootItem()]] : this.ComponentsRegisterInfoByItem = [[1;
 this.GetRootItem()]];
@@ -23,13 +20,11 @@ this.GetSpineRootItem()]]
     }
     Refresh(e)
     {
-
         var o = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e);
         a = o.InitAttack;
         r = ModelManager_1.ModelManager.PhantomArenaModel.CreateCardSpineData(e);
         t = ModelManager_1.ModelManager.PhantomArenaModel.GetCardFaceType(e);
         a = {
-
             CardId: e,
             Cost: o.Cost,
             Attack: a.get(Protocol_1.Aki.Protocol.GC1.Proto_AttackAbility),
@@ -41,7 +36,6 @@ this.GetSpineRootItem()]]
         };
         o = (this.lOm()?.Refresh(a),
         {
-
             CardSpineData: r,
             ShowSpine: 1 === t
         });
@@ -49,7 +43,6 @@ this.GetSpineRootItem()]]
     }
     lOm()
     {
-
         return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetComponent(0) : this.GetComponent(1)
     }
 }

@@ -1,15 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRogueGridPath = void 0;
 const UE = require("ue");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 shapeTypeMap = {
-
-[34]: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraight1.SP_RoadStraight1",
+    [34]: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraight1.SP_RoadStraight1",
     43: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraight1.SP_RoadStraight1",
     12: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraight2.SP_RoadStraight2",
     21: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraight2.SP_RoadStraight2",
@@ -23,8 +21,7 @@ shapeTypeMap = {
     14: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadCorner2.SP_RoadCorner2"
 };
 shapeArrowTypeMap = {
-
-[34]: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraightArrow1.SP_RoadStraightArrow1",
+    [34]: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraightArrow1.SP_RoadStraightArrow1",
     43: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraightArrow2.SP_RoadStraightArrow2",
     12: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraightArrow4.SP_RoadStraightArrow4",
     21: "/Game/Aki/UI/UIResources/UiRogue/Atlas/RogueMap/MapArrow/SP_RoadStraightArrow3.SP_RoadStraightArrow3",
@@ -39,22 +36,18 @@ shapeArrowTypeMap = {
 };
 class MapRogueGridPath extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     OnStart()
     {}
     SetShape(r, o)
     {
-
         o ? this.SetBgSprite(shapeArrowTypeMap[r]) : this.SetBgSprite(shapeTypeMap[r])
     }
     SetBgSprite(r)
     {
-
         var o = this.GetSprite(0);
         this.SetSpriteByPath(r, o, !1)
     }

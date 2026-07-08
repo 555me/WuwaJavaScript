@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbCombinedVisibleGroupComponent = void 0;
 class FbCombinedVisibleGroupComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -23,21 +20,17 @@ class FbCombinedVisibleGroupComponent
     }
     static Create(t)
     {
-
         if (t) return new FbCombinedVisibleGroupComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get AreaIds()
     {
-
         if (!this.g5h)
         {
-
             this.g5h = !0;
             this.f5h = new Array;
             var i = this.FbDataInternal.areaIdsLength();
@@ -49,16 +42,13 @@ class FbCombinedVisibleGroupComponent
     }
     get IncludeSubArea()
     {
-
         return this.p5h || (this.p5h = !0; this.v5h = this.FbDataInternal.includeSubArea());
         this.v5h
     }
     get EntityIds()
     {
-
         if (!this.V1h)
         {
-
             this.V1h = !0;
             this.j1h = new Array;
             var i = this.FbDataInternal.entityIdsLength();

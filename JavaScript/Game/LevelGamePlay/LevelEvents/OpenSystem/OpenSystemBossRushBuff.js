@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpenSystemBossRushBuff = void 0;
@@ -13,10 +12,8 @@ BossRushController_1 = require("../../../Module/Activity/ActivityContent/BossRus
 OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemBossRushBuff extends OpenSystemBase_1.OpenSystemBase
 {
-
     async ExecuteOpenView(e, r)
     {
-
         var e = e.BoardId;
         o = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
         s = BossRushController_1.BossRushController.GetBossRushSelectedBuffId(o);
@@ -24,7 +21,6 @@ class OpenSystemBossRushBuff extends OpenSystemBase_1.OpenSystemBase
     }
     GetViewName(e)
     {
-
         return "SoundAreaPlayTips"
     }
 }

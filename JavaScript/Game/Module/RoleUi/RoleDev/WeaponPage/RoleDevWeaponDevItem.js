@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevWeaponDevItem = void 0;
@@ -18,10 +17,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 RoleDevDetailItem_1 = require("../Item/RoleDevDetailItem");
 class RoleDevWeaponDevItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sft = void 0;
         this.pnd = void 0;
@@ -32,18 +29,15 @@ class RoleDevWeaponDevItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnClickBtnSwitch = void 0;
         this.hJs = () =>
         {
-
             var t, e;
             this.Pe && (t = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.dFe)?.GetIncId() ?? 0; e = this.Pe?.WeaponConfigId, 0 < t ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(t, e) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
         };
         this.vnd = () => new RoleDevDetailItem_1.RoleDevDetailItem;
         this.uko = () =>
         {
-
             var t;
             e = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.dFe);
             e && (t = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(e.GetRoleId()); e = {
-
                 WeaponIncId: e.GetIncId(),
                 WeaponSkinId: t,
                 IsFromRoleRootView: !1
@@ -51,25 +45,21 @@ class RoleDevWeaponDevItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.oad = () =>
         {
-
             this.OnClickBtnSwitch && this.OnClickBtnSwitch()
         };
         this.dSd = () =>
         {
-
             var t = this.Pe.WeaponLevel === this.Pe.WeaponGoalUpgradeLevel && !this.Pe.WeaponIsMaxLevel || this.Pe.WeaponIsMaxLevel;
             ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.dFe, 2, t ? 15 : 11);
             this.uko()
         };
         this.y8i = () =>
         {
-
             UiManager_1.UiManager.OpenView("GachaMainView"; this.Pe.GachaId)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIVerticalLayout], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.oad], [11;
@@ -77,7 +67,6 @@ this.y8i]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         this.sft = new SmallItemGrid_1.SmallItemGrid;
         this.sft.Initialize(this.GetItem(4).GetOwner());
@@ -89,7 +78,6 @@ this.y8i]]
     }
     Refresh(t)
     {
-
         this.Pe = t;
         this.dFe = t.RoleId;
         this.RefreshItemGrid(t);
@@ -97,24 +85,20 @@ this.y8i]]
     }
     RefreshItemGrid(t)
     {
-
         t = t.WeaponConfigId ?? 0;
         this.sft?.SetExtendToggleEnable(0 < t);
         this.sft?.SetToggleInteractive(0 < t), 0 < t && this.sft?.BindOnExtendToggleClicked(this.hJs)
     }
     RefreshWeaponViewItem(t)
     {
-
         this.TYd(t);
         this.mSd(t);
         this.pnd.RefreshByData(t.DetailItems)
     }
     TYd(t)
     {
-
         switch (t.RoleType)
         {
-
             case 0:
                 this.bYd(t);
                 break;
@@ -127,7 +111,6 @@ this.y8i]]
     }
     RYd(t)
     {
-
         this.GetItem(12).SetUIActive(!1);
         var e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(t.RoleId);
         e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(e.WeaponType);
@@ -136,7 +119,6 @@ this.y8i]]
     }
     bYd(t)
     {
-
         this.GetItem(12).SetUIActive(!0);
         var e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(t.WeaponConfigId);
         this.AYd(e, t);
@@ -145,7 +127,6 @@ this.y8i]]
     }
     wYd(t)
     {
-
         this.GetItem(12).SetUIActive(!1);
         var e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t.RoleId);
         e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(e.WeaponType);
@@ -154,14 +135,12 @@ this.y8i]]
     }
     LYd(t, e)
     {
-
         this.sft.SetIconByPath(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e);
         this.sft.SetBottomTextVisible(!1);
         this.sft.SetQuality()
     }
     PYd(t)
     {
-
         t = 2 === t.RoleType;
         this.GetButton(11).RootUIComp.SetUIActive(!1);
         this.GetItem(0).SetUIActive(!t);
@@ -170,9 +149,7 @@ this.y8i]]
     }
     AYd(t, e)
     {
-
         t = {
-
             Type: 4,
             ItemConfigId: t.ItemId,
             BottomTextId: "Text_LevelShow_Text",
@@ -183,12 +160,10 @@ this.y8i]]
     }
     DYd(t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t)
     }
     UYd(t)
     {
-
         this.GetButton(11).RootUIComp.SetUIActive(t.IsCall);
         this.fSd(t);
         t = t.IsHighQuality;
@@ -196,14 +171,12 @@ this.y8i]]
     }
     mSd(t)
     {
-
         var e = this.GetText(6);
         t.WeaponLevel !== t.WeaponGoalUpgradeLevel || t.WeaponIsMaxLevel ? LguiUtil_1.LguiUtil.SetLocalTextNew(e, "RoleProject_TargetLevel", [t.WeaponGoalUpgradeLevel]) : LguiUtil_1.LguiUtil.SetLocalTextNew(e, "RoleProject_Tips04");
         e.SetUIActive(!t.WeaponIsMaxLevel)
     }
     fSd(t)
     {
-
         var e = t.WeaponLevel === t.WeaponGoalUpgradeLevel && !t.WeaponIsMaxLevel || t.WeaponIsMaxLevel;
         i = e ? "RoleProject_Button02" : "RoleProject_Button01";
         this.vpm?.SetLocalTextNew(i);

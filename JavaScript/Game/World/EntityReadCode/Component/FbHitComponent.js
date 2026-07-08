@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbHitComponent = void 0;
@@ -11,10 +10,8 @@ FbHitTimeScaleRatio_1 = require("./FbHitTimeScaleRatio");
 UnionHitBulletTypeHelper_1 = require("./UnionHitBulletTypeHelper");
 class FbHitComponent
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.q_h = !1;
         this.k_h = !1;
@@ -29,40 +26,33 @@ class FbHitComponent
     }
     static Create(t)
     {
-
         if (t) return new FbHitComponent(t)
     }
     get Disabled()
     {
-
         return this.q_h || (this.q_h = !0; this.k_h = this.FbDataInternal.disabled());
         this.k_h
     }
     get HitBullet()
     {
-
         var t, i;
         return !this.jGh && (this.jGh = !0; t = this.FbDataInternal.hitBulletType(); i = UnionHitBulletTypeHelper_1.UnionHitBulletTypeHelper.GetUnionHitBulletTypeObject(t)) && (this.HGh = UnionHitBulletTypeHelper_1.UnionHitBulletTypeHelper.ReadUnionHitBulletType(t; this.FbDataInternal.hitBullet(i)));
         this.HGh
     }
     get AttackerHitTimeScaleRatio()
     {
-
         return this.WGh || (this.WGh = !0; this.QGh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this.FbDataInternal.attackerHitTimeScaleRatio()));
         this.QGh
     }
     get VictimHitTimeScaleRatio()
     {
-
         return this.KGh || (this.KGh = !0; this.$Gh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this.FbDataInternal.victimHitTimeScaleRatio()));
         this.$Gh
     }
     get AimParts()
     {
-
         if (!this.XGh)
         {
-
             this.XGh = !0;
             this.YGh = new Array;
             var i = this.FbDataInternal.aimPartsLength();
@@ -70,7 +60,6 @@ class FbHitComponent
                 for (let t = 0; t < i;
                     ++t)
                 {
-
                     var e = this.FbDataInternal.aimParts(t, new fb_component_1.AimPart);
                     this.YGh.push(FbAimPart_1.FbAimPart.Create(e))
                 }

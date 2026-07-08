@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PositionPanel = void 0;
@@ -19,6 +18,7 @@ LoadModeManager_1 = require("../../../../../Core/Performance/LoadMode/LoadModeMa
 Macro_1 = require("../../../../../Core/Preprocessor/Macro");
 BaseConfigController_1 = require("../../../../../Launcher/BaseConfig/BaseConfigController");
 Platform_1 = require("../../../../../Launcher/Platform/Platform");
+CameraController_1 = require("../../../../Camera/CameraController");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 PublicUtil_1 = require("../../../../Common/PublicUtil");
@@ -42,10 +42,8 @@ WARNING_COLOR = "red";
 budgetName = ["Normal", "Fighting", "Cutscene"];
 class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pet = void 0;
         this.zva = void 0;
@@ -64,32 +62,32 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.tMa = 0;
         this.Lac = new Date;
         this.Hwu = "";
+        this.gfv = !1;
         this.wQe = () =>
         {
-
             this.lhh();
             this.wac()
         };
         this.Kju = () =>
         {
-
             this.lhh()
         };
         this.ShowPlayerPosition = () =>
         {
-
             this.Met = !this.Met;
             this.pet.SetUIActive(this.Met)
         }
     }
+    SetShowCameraRot(e)
+    {
+        this.gfv = e
+    }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem]]
     }
     OnStart()
     {
-
         this.ola = FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check();
         this.pet = this.GetText(0);
         this.zva = this.GetText(2);
@@ -109,61 +107,49 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
     }
     AddEvents()
     {
-
         this.ChildViewData.AddCallback(0; this.wQe);
         this.ChildViewData.AddCallback(26; this.Kju), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowPlayerPosition; this.ShowPlayerPosition)
     }
     RemoveEvents()
     {
-
         this.ChildViewData.RemoveCallback(0; this.wQe);
         this.ChildViewData.RemoveCallback(26; this.Kju), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlayerPosition; this.ShowPlayerPosition)
     }
     lhh()
     {
-
         var e = this.ChildViewData.GetChildVisible(0);
         t = this.ChildViewData.GetChildVisible(26);
         this.vet?.SetUIActive(e && t)
     }
     wac()
     {
-
         var e = this.ChildViewData.GetChildVisible(0);
         this.bac?.SetUIActive(e)
     }
     OnBeforeDestroy()
     {
-
         this.pet = void 0;
         this.zva = void 0
     }
     OnAfterTickBattleChildViewPanel(e)
     {
-
         PositionPanel.vJe.Start();
         this.Rac(e);
         this.Aac(e), PositionPanel.vJe.Stop()
     }
     Rac(e)
     {
-
         var t, i;
-        Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, [e, t, i] = (this.Met && this.Iet(t, e), [(t.X / 100).toFixed(0), (t.Y / 100).toFixed(0), (t.Z / 100).toFixed(0)]); this.vet.SetText(e + `,${
-
-t
-},` + i))
+        Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, [e, t, i] = (this.Met && this.Iet(t, e), [(t.X / 100).toFixed(0), (t.Y / 100).toFixed(0), (t.Z / 100).toFixed(0)]); this.vet.SetText(e + `,${t},` + i))
     }
     Aac(e)
     {
-
         this.Lac.setTime(Date.now());
         var t = TimeUtil_1.TimeUtil.DateFormat8(this.Lac; this.Hwu);
         this.bac.SetText(t)
     }
     Iet(t, i)
     {
-
         var r = t.X.toFixed(0);
         o = t.Y.toFixed(0);
         t = t.Z.toFixed(0);
@@ -178,189 +164,56 @@ t
         _ = BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("Stream");
         c = ModelManager_1.ModelManager.BulletModel?.GetBulletEntityMap().size;
         i = (this.pk += i; this.pk > this.yet && (this.pk = 0; this.UpdateEffectState(); this.oMa()), []);
-        if (i.push(`Fps:${
-
-l
-} Pos: (${
-
-r
-},${
-
-o
-},${
-
-t
-})`), !this.ola && 0 < this.SH.size && i.push("  " + this.Zva), i.push(` 
-CTime:${
-
-s
-}${
-
-this.Hwu
-}
-STime:${
-
-a
-}
+        l = (i.push(`Fps:${l} Pos: (${r},${o},${t})`), CameraController_1.CameraController.MainModel?.CameraRotator?.ToUeRotator());
+        if (l && this.gfv && i.push(` 
+CameraRot: ` + l.ToString()), !this.ola && 0 < this.SH.size && i.push("  " + this.Zva), i.push(` 
+CTime:${s}${this.Hwu}
+STime:${a}
 GTime:` + ModelManager_1.ModelManager.TimeOfDayModel.GameTime.HourMinuteString), !this.ola)
         {
-
-            var l = Global_1.Global.BaseCharacter?.CharacterActorComponent?.MoveComp;
-            r = (l && i.push("  Gravity:" + l.GravityDirect.ToString()), UE.CSharpBlueprintFunctionLibrary.HasEnableCSharpEnv());
-            o = UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleGreyBoxHit();
-            t = UE.CSharpBlueprintFunctionLibrary.HasCSharpEnvironmentInitialized();
+            var r = Global_1.Global.BaseCharacter?.CharacterActorComponent?.MoveComp;
+            o = (r && i.push("  Gravity:" + r.GravityDirect.ToString()), UE.CSharpBlueprintFunctionLibrary.HasEnableCSharpEnv());
+            t = UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleGreyBoxHit();
+            l = UE.CSharpBlueprintFunctionLibrary.HasCSharpEnvironmentInitialized();
             i.push(`
-C# Enable:${
-
-r
-} Inited:${
-
-t
-} Hit:` + o);
+C# Enable:${o} Inited:${l} Hit:` + t);
             let e = "";
             var s = ModelManager_1.ModelManager.GameModeModel;
-            o = (s && ((a = s.MapPath) && 0 < (l = a.split(/[\\/]/).filter(e => 0 < e.length)).length && (r = l[l.length - 1]; e = r.replace(/\.[^/.]+$/, "")), e || (t = s.MapConfig) && (e = t.MapId.toString())), BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("PatchVersion"));
+            t = (s && ((a = s.MapPath) && 0 < (r = a.split(/[\\/]/).filter(e => 0 < e.length)).length && (o = r[r.length - 1]; e = o.replace(/\.[^/.]+$/, "")), e || (l = s.MapConfig) && (e = l.MapId.toString())), BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("PatchVersion"));
             a = BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("Changelist", "");
-            l = BaseConfigController_1.BaseConfigController.GetPublicValue("AppTag");
-            r = cpp_1.KuroApplication.IsWithEditor();
+            r = BaseConfigController_1.BaseConfigController.GetPublicValue("AppTag");
+            o = cpp_1.KuroApplication.IsWithEditor();
             i.push(`
-Editor: ` + r), i.push(" Branch: " + _), r || (i.push(`
-PatchVer: ` + o), i.push(" Changelist: " + a), i.push(" Tag: " + l)), s?.UseWorldPartition && 0 < (t = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(2)) && (r = ModelManager_1.ModelManager.AreaModel.GetArea(t), i.push(`
-Second Map Name: ` + r?.ActorLabel));
+Editor: ` + o), i.push(" Branch: " + _), o || (i.push(`
+PatchVer: ` + t), i.push(" Changelist: " + a), i.push(" Tag: " + r)), s?.UseWorldPartition && 0 < (l = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(2)) && (o = ModelManager_1.ModelManager.AreaModel.GetArea(l), i.push(`
+Second Map Name: ` + o?.ActorLabel));
             e = e || "Unknown", i.push(`
 Map Name: ` + e)
         }
-        if (this.ola || (o = PublicUtil_1.PublicUtil.IsUseTempData() ? "正在使用本地可视化配置" : "<color=yellow>未使用本地可视化配置</color>"; a = KscEnv_1.KscEnv.KscWorld?.Entities_.Num() ?? 0; l = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld()?.BulletEntityMap.Num() ?? 0; s = 0 < a || 0 < l ? `
-Ksc:Entity${
-
-a
-},Bullet` + l : "", i.push(` ServerIp:${
-
-ModelManager_1.ModelManager.LoginModel.Platform
-}${
-
-e
-}${
-
-s
-}${
-
-this.Eet
-}  Bullet:${
-
-c
-}
-Actor:${
-
-n
-}/${
-
-h
-} (${
-
-_
-}) Load:${
-
-LoadModeManager_1.LoadModeManager.GetLoadMode()
-} Budge:${
-
-budgetName[GameBudgetInterfaceController_1.GameBudgetInterfaceController.CurrentGlobalMode]
-}
-` + o)); 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() && UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.RayTracing.Enable"))
+        if (this.ola || (t = PublicUtil_1.PublicUtil.IsUseTempData() ? "正在使用本地可视化配置" : "<color=yellow>未使用本地可视化配置</color>"; a = KscEnv_1.KscEnv.KscWorld?.Entities_.Num() ?? 0; r = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld()?.BulletEntityMap.Num() ?? 0; s = 0 < a || 0 < r ? `
+Ksc:Entity${a},Bullet` + r : "", i.push(` ServerIp:${ModelManager_1.ModelManager.LoginModel.Platform}${e}${s}${this.Eet}  Bullet:${c}
+Actor:${n}/${h} (${_}) Load:${LoadModeManager_1.LoadModeManager.GetLoadMode()} Budge:${budgetName[GameBudgetInterfaceController_1.GameBudgetInterfaceController.CurrentGlobalMode]}
+` + t)); 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() && UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.RayTracing.Enable"))
         {
-
             let e = "";
             t = !1;
             0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Lumen.Reflections.Allow") && (e += " Reflections"; t = !0), 0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Lumen.DiffuseIndirect.Allow") && (t && (e += " /"), e += " GI"; t = !0), 0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.RayTracing.Shadows") && (t && (e += " /"), e += " Shadows"; t = !0), t || (e = "off"), i.push(`
- RayTracing Feature: <color=green>${
-
-e
-}</color>`)
+ RayTracing Feature: <color=green>${e}</color>`)
         }
-        t = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Streaming.DetailPanel");
-        r = UE.StreamableRenderAsset.GetStreamingBudgetInfo();
-        0 < t && (0 < r.X || 0 < r.Z) && (a = r.X < r.Y ? "green" : "#ff0000ff"; l = r.Z < r.W ? "green" : "#ff0000ff"; e = 1 < t; s = t < 3 ? 6 : 6 * (t - 1); c = r.X < r.Y ? 0 : s; n = r.Z < r.W ? 0 : s, i.push(`
-StreamingPool: `); h = e ? "Require " : ""; _ = e ? "Budget " : "", 0 < r.W ? (0 < r.X && i.push(`<color=${
-
-a
-}><size=+${
-
-c
-}> Texture ${
-
-h
-}${
-
-r.X
-}/${
-
-_
-}${
-
-r.Y
-}, </size></color>`), 0 < r.Z && i.push(`<color=${
-
-l
-}><size=+${
-
-n
-}> Mesh ${
-
-h
-}${
-
-r.Z
-}/${
-
-_
-}${
-
-r.W
-}</size></color>`)) : 0 < r.X && i.push(`<color=${
-
-a
-}><size=+${
-
-c
-}> Texture + Mesh ${
-
-h
-}${
-
-r.X
-}/${
-
-_
-}${
-
-r.Y
-}</size></color>`), e) && (o = UE.StreamableRenderAsset.GetStreamingRenderAssetsInfo(), i.push(`
-RenderAssetNum: Texture ${
-
-o.X
-} Mesh ` + o.Y), i.push(`
-CurrentTextureMem:${
-
-o.Z
-} RTMem:` + o.W); t = UE.StreamableRenderAsset.GetStreamingPoolInfo(), i.push(`
-TextureStreamingPoolSize:${
-
-t.X
-} NonStreaming:` + t.Y), 0 < t.Z && i.push(`
-AvailableStreamingVRAM:${
-
-t.Z
-} UsableVRAM:${
-
-t.W
-})`), i.push(`
+        l = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Streaming.DetailPanel");
+        o = UE.StreamableRenderAsset.GetStreamingBudgetInfo();
+        0 < l && (0 < o.X || 0 < o.Z) && (a = o.X < o.Y ? "green" : "#ff0000ff"; r = o.Z < o.W ? "green" : "#ff0000ff"; e = 1 < l; s = l < 3 ? 6 : 6 * (l - 1); c = o.X < o.Y ? 0 : s; n = o.Z < o.W ? 0 : s, i.push(`
+StreamingPool: `); h = e ? "Require " : ""; _ = e ? "Budget " : "", 0 < o.W ? (0 < o.X && i.push(`<color=${a}><size=+${c}> Texture ${h}${o.X}/${_}${o.Y}, </size></color>`), 0 < o.Z && i.push(`<color=${r}><size=+${n}> Mesh ${h}${o.Z}/${_}${o.W}</size></color>`)) : 0 < o.X && i.push(`<color=${a}><size=+${c}> Texture + Mesh ${h}${o.X}/${_}${o.Y}</size></color>`), e) && (t = UE.StreamableRenderAsset.GetStreamingRenderAssetsInfo(), i.push(`
+RenderAssetNum: Texture ${t.X} Mesh ` + t.Y), i.push(`
+CurrentTextureMem:${t.Z} RTMem:` + t.W); l = UE.StreamableRenderAsset.GetStreamingPoolInfo(), i.push(`
+TextureStreamingPoolSize:${l.X} NonStreaming:` + l.Y), 0 < l.Z && i.push(`
+AvailableStreamingVRAM:${l.Z} UsableVRAM:${l.W})`), i.push(`
 
 `));
         this.pet.SetText(i.join(""))
     }
     UpdateNiagaraGlobalWindow()
     {
-
         let e = "";
         t = !1;
         var i = UE.NiagaraFunctionLibrary.GetGlobalInfo();
@@ -372,28 +225,15 @@ t.W
         l = 1;
         n = 1;
         h = 1;
-        h = Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsHomeConsolePlatform() ? (a = 1e3; l = 1e3; n = 4e3, 600) : (a = 1e3; l = 1e3; n = 4e3, 400), r > a && (e += ` TotalActive超标,当前值是:${
-
-r
-}
-`; t = !0), o > l && (e += ` TotalScalability超标,当前值是:${
-
-o
-}
-`; t = !0), s > n && (e += ` TotalParticles超标,当前值是:${
-
-s
-}
-`; t = !0), i > h && (e += ` TotalEmitters超标,当前值是:${
-
-i
-}
+        h = Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsHomeConsolePlatform() ? (a = 1e3; l = 1e3; n = 4e3, 600) : (a = 1e3; l = 1e3; n = 4e3, 400), r > a && (e += ` TotalActive超标,当前值是:${r}
+`; t = !0), o > l && (e += ` TotalScalability超标,当前值是:${o}
+`; t = !0), s > n && (e += ` TotalParticles超标,当前值是:${s}
+`; t = !0), i > h && (e += ` TotalEmitters超标,当前值是:${i}
 `; t = !0), t ? (e += ` 请联系客户端 wanglingjie
 `; this.lYa?.SetUIActive(!0); this.lYa?.SetText(e); 1 === ModelManager_1.ModelManager.GameModeModel?.MapConfig?.PakRule ? this.csu?.SetUIActive(!0) : this.csu?.SetUIActive(!1)) : (this.lYa?.SetUIActive(!1); this.csu?.SetUIActive(!1))
     }
     UpdateEffectState()
     {
-
         var e = EffectSystem_1.EffectSystem.GetEffectCount();
         t = EffectSystem_1.EffectSystem.GetActiveEffectCount();
         i = EffectSystem_1.EffectSystem.GetEffectLruSize();
@@ -403,95 +243,47 @@ i
         a = EffectSystem_1.EffectSystem.GetPlayerEffectLruSize(2);
         l = EffectSystem_1.EffectSystem.GetPlayerEffectLruSize(3);
         this.Eet = `
-Effect: ${
-
-e
-}(${
-
-t
-}) Pool:${
-
-i
-}/${
-
-r
-}(${
-
-o
-})(${
-
-s
-})(${
-
-a
-})(${
-
-l
-})`
+Effect: ${e}(${t}) Pool:${i}/${r}(${o})(${s})(${a})(${l})`
     }
     oMa()
     {
-
         if (0 !== this.SH.size)
         {
-
             var r = Math.floor(this.eMa / this.tMa);
             let e = WARNING_COLOR;
             t = "";
             i = "";
-            this.zva.SetUIActive(!1), r < LOW_SCORE_THRESHOLD ? e = LOW_SCORE_COLOR : r < MID_SCORE_THRESHOLD ? (e = MID_SCORE_COLOR; t = "<b>"; i = "</b>") : r < HIGH_SCORE_THRESHOLD ? (e = HIGH_SCORE_COLOR; t = "<size=+6><b>"; i = "</b></size>") : r >= HIGH_SCORE_THRESHOLD && (e = WARNING_COLOR; t = "<size=+18><b>"; i = "</b></size>"; this.zva.SetUIActive(!0); this.zva.SetText(`<size=+28><b><color=red>Warning!!!此处Aoi范围内可Tick实体过多，有性能问题。TickScore:${
-
-r
-}</color></b></size>`));
-            this.Zva = `<color=${
-
-e
-}>${
-
-t
-}TickScore:${
-
-r
-}${
-
-i
-}</color>`;
+            this.zva.SetUIActive(!1), r < LOW_SCORE_THRESHOLD ? e = LOW_SCORE_COLOR : r < MID_SCORE_THRESHOLD ? (e = MID_SCORE_COLOR; t = "<b>"; i = "</b>") : r < HIGH_SCORE_THRESHOLD ? (e = HIGH_SCORE_COLOR; t = "<size=+6><b>"; i = "</b></size>") : r >= HIGH_SCORE_THRESHOLD && (e = WARNING_COLOR; t = "<size=+18><b>"; i = "</b></size>"; this.zva.SetUIActive(!0); this.zva.SetText(`<size=+28><b><color=red>Warning!!!此处Aoi范围内可Tick实体过多，有性能问题。TickScore:${r}</color></b></size>`));
+            this.Zva = `<color=${e}>${t}TickScore:${r}${i}</color>`;
             this.eMa = 0;
             this.tMa = 0
         }
     }
     get rMa()
     {
-
         let i = 0;
         return ModelManager_1.ModelManager.CreatureModel.GetAllEntities().forEach(e =>
         {
-
             var t;
             e.Entity.LastTickFrame === Time_1.Time.Frame && (t = (e = e.Entity.GetComponent(0)).GetPbDataId(), e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player) && e?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Vision && 14000169 !== t && (t = e?.GetPbEntityInitData()) && (i += this.nMa(t.BlueprintType))
         }), Math.floor(i)
     }
     nMa(e)
     {
-
         return e.includes("SimpleNPC") ? SIMPLE_NPC_PERFORMANCE_SCORE : void 0 === (e = this.SH.get(e)) ? 0 : e
     }
     iMa()
     {
-
         var e = (0, PublicUtil_1.getConfigPath)(ENTITY_SCORE_PATH);
         t = (0, puerts_1.$ref)("");
         if (UE.KuroStaticLibrary.LoadFileToString(t, e); e = (0, puerts_1.$unref)(t))
         {
-
             t = JSON.parse(e);
             if (t)
             {
-
                 e = t.EntityTypeScore;
                 if (e)
                 {
-
                     this.SH.clear();
                     for (const i of e) this.SH.set(i.BlueprintType, Math.floor(10 * i.Score) / 10)
                 }

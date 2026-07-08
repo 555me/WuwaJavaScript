@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAwakePosOption = exports.unionToUnionAwakePosOption = exports.UnionAwakePosOption = void 0;
@@ -10,10 +9,8 @@ var UnionAwakePosOption;
 
 function unionToUnionAwakePosOption(n, o)
 {
-
     switch (UnionAwakePosOption[n])
     {
-
         case "NONE":
             return;
         case "AwakeWithTransformVar":
@@ -25,10 +22,8 @@ function unionToUnionAwakePosOption(n, o)
 
 function unionListToUnionAwakePosOption(n, o, t)
 {
-
     switch (UnionAwakePosOption[n])
     {
-
         case "NONE":
             return;
         case "AwakeWithTransformVar":
@@ -38,7 +33,6 @@ function unionListToUnionAwakePosOption(n, o, t)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.AwakeWithTransformVar = 1] = "AwakeWithTransformVar"
 }(UnionAwakePosOption = exports.UnionAwakePosOption || (exports.UnionAwakePosOption = {}));

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExtraEffectAddSkillLimitCount = void 0;
@@ -12,10 +11,8 @@ BaseBuffComponent_1 = require("../BaseBuffComponent");
 ExtraEffectBase_1 = require("./ExtraEffectBase");
 class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NXo = void 0;
         this.OXo = void 0;
@@ -23,25 +20,20 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
         this.WQo = [];
         this.yvi = () =>
         {
-
             for (const e of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0))
             {
-
-                var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e)?.Entity?.CheckGetComponent(223);
+                var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e)?.Entity?.CheckGetComponent(225);
                 for (let e = 0; e < this.NXo.length; e++)
                 {
-
                     var s = Number(this.NXo[e]);
                     t?.AddLimitCount(s; this.OXo[e])
                 }
             }
             for (const o of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1))
             {
-
-                var r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(223);
+                var r = ModelManager_1.ModelManager.CharacterModel?.GetHandle(o)?.Entity?.CheckGetComponent(225);
                 for (let e = 0; e < this.NXo.length; e++)
                 {
-
                     var i = Number(this.NXo[e]);
                     r?.AddLimitCount(i, -this.OXo[e])
                 }
@@ -51,7 +43,6 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
     }
     InitParameters(e)
     {
-
         e = e.ExtraEffectParameters;
         this.NXo = e[0].split("#");
         this.OXo = e[1].split("#").map(e => Number(e));
@@ -59,12 +50,10 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
     }
     OnCreated()
     {
-
-        var e = this.FXo().CheckGetComponent(225);
-        for (const s of e?.GetTargetComponents(223) ?? [])
+        var e = this.FXo().CheckGetComponent(227);
+        for (const s of e?.GetTargetComponents(225) ?? [])
             for (let e = 0; e < this.NXo.length; e++)
             {
-
                 var t = Number(this.NXo[e]);
                 s.AddLimitCount(t; this.OXo[e])
             }
@@ -72,12 +61,10 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
     }
     OnRemoved()
     {
-
-        var e = this.FXo().CheckGetComponent(225);
-        for (const s of e?.GetTargetComponents(223) ?? [])
+        var e = this.FXo().CheckGetComponent(227);
+        for (const s of e?.GetTargetComponents(225) ?? [])
             for (let e = 0; e < this.NXo.length; e++)
             {
-
                 var t = Number(this.NXo[e]);
                 s.AddLimitCount(t, -this.OXo[e])
             }
@@ -87,7 +74,6 @@ class ExtraEffectAddSkillLimitCount extends ExtraEffectBase_1.BuffEffect
     {}
     FXo()
     {
-
         return 0 !== this.kXo ? this.InstigatorEntity.Entity : this.ExactOwnerEntity
     }
 }

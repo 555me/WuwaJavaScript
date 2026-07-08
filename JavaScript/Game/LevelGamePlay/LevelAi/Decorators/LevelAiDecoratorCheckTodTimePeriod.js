@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiDecoratorCheckTodTimePeriod = void 0;
@@ -14,15 +13,12 @@ NIGHT_HOUR_START = 18;
 NIGHT_HOUR_END = 6;
 class LevelAiDecoratorCheckTodTimePeriod extends LevelAiDecorator_1.LevelAiDecorator
 {
-
     OnExecutionStart()
     {
-
         this.CheckConditionOnTick = !0
     }
     CheckCondition(e)
     {
-
         var r = this.Params;
         if (!r) return !1;
         let i = 0;

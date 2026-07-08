@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionMoveOperation = exports.unionToUnionMoveOperation = exports.UnionMoveOperation = void 0;
@@ -11,10 +10,8 @@ var UnionMoveOperation;
 
 function unionToUnionMoveOperation(e, o)
 {
-
     switch (UnionMoveOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableMoveOperation":
@@ -28,10 +25,8 @@ function unionToUnionMoveOperation(e, o)
 
 function unionListToUnionMoveOperation(e, o, n)
 {
-
     switch (UnionMoveOperation[e])
     {
-
         case "NONE":
             return;
         case "DisableMoveOperation":
@@ -43,7 +38,6 @@ function unionListToUnionMoveOperation(e, o, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.DisableMoveOperation = 1] = "DisableMoveOperation";
     e[e.EnableMoveOperation = 2] = "EnableMoveOperation"

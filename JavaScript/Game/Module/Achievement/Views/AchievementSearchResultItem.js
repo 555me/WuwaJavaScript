@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AchievementSearchResultItem = void 0;
@@ -11,10 +10,8 @@ AchievementDataItem_1 = require("./AchievementDataItem");
 AchievementSearchDescItem_1 = require("./AchievementSearchDescItem");
 class AchievementSearchResultItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.SGe = void 0;
@@ -23,39 +20,32 @@ class AchievementSearchResultItem extends UiPanelBase_1.UiPanelBase
     }
     async Init(e)
     {
-
         await super.CreateByActorAsync(e.GetOwner(), void 0, !0)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         void 0 === this.SGe && (this.SGe = new AchievementSearchDescItem_1.AchievementSearchDescItem(this.GetItem(0)), await this.SGe.Init()), void 0 === this.yGe && (this.yGe = new AchievementDataItem_1.AchievementDataItem, await this.yGe.Init(this.GetItem(1)))
     }
     GetUsingItem(e)
     {
-
         return e.AchievementSearchGroupData ? this.GetItem(0).GetOwner() : e.AchievementData ? this.GetItem(1).GetOwner() : void 0
     }
     Update(e, t)
     {
-
         this.Data = e;
         this.SGe.SetActive(!1);
         this.yGe.SetActive(!1), e.AchievementSearchGroupData ? (this.SGe.SetActive(!0); this.SGe.Update(e)) : e.AchievementData && (this.yGe.SetActive(!0); this.yGe.RefreshUi(e.AchievementData))
     }
     ClearItem()
     {
-
         this.Destroy()
     }
     OnBeforeDestroy()
     {
-
         this.SGe && this.SGe.ClearItem();
         this.yGe && this.yGe.ClearItem();
         this.IGe && (this.IGe = void 0)

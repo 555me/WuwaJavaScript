@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CiacconaActivitySubView = void 0;
@@ -22,10 +21,8 @@ ActivityQuestTipsItem_1 = require("../UniversalComponents/Functional/ActivityQue
 CiacconaActivityInfoPanel_1 = require("./CiacconaActivityInfoPanel");
 class CiacconaActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.P4c = void 0;
         this.x4c = void 0;
@@ -35,34 +32,28 @@ class CiacconaActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.B4c = () => new CiacconaEndingIcon;
         this.k4c = () =>
         {
-
             ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenEndingView()
         };
         this.O4c = () =>
         {
-
             ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenRewardViewByActivityId(this.ActivityBaseData.Id)
         };
         this.qP1 = () =>
         {
-
             var e = ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(this.ActivityBaseData.Id);
             0 < e.RecommendQuestId && UiManager_1.UiManager.OpenView("QuestView", e.RecommendQuestId)
         };
         this.AOe = () =>
         {
-
             this.bl()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIText], [6, UE.UISprite], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.P4c = new CiacconaActivityInfoPanel_1.CiacconaActivityInfoPanel(this.ActivityBaseData);
         this.U4c = new ActivityCircleButtonItem_1.ActivityCircleButtonItem;
         this.D4c = new ActivityCircleButtonItem_1.ActivityCircleButtonItem;
@@ -76,39 +67,32 @@ class CiacconaActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnStart()
     {
-
         this.bl()
     }
     OnBeforeDestroy()
     {
-
         this.U4c?.UnBindRedDot();
         this.D4c?.UnBindRedDot()
     }
     OnRefreshView()
     {
-
         this.bl()
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCiacconaActivityStateUpdate; this.AOe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate; this.AOe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCiacconaEndingDataUpdate; this.AOe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCiacconaRewardDataUpdate; this.AOe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCiacconaActivityStateUpdate; this.AOe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate; this.AOe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCiacconaEndingDataUpdate; this.AOe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCiacconaRewardDataUpdate; this.AOe)
     }
     OnTimer()
     {
-
         var e = ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(this.ActivityBaseData?.Id ?? 0);
         e && (this.D4c?.SetUiActive(e.IsInRewardTime && e.State2Unlock); this.GetItem(8)?.SetUIActive(e.State2Unlock && e.IsInRewardTime); this.gj1())
     }
     bl()
     {
-
         this.P4c.SetTitle(this.ActivityBaseData.GetTitle());
         var e = this.ActivityBaseData.LocalConfig;
         e = (this.P4c.SetSubTitle(!StringUtils_1.StringUtils.IsEmpty(e?.DescTheme), e?.DescTheme ?? ""); this.P4c.SetDesc(!StringUtils_1.StringUtils.IsEmpty(e?.Desc), e?.Desc ?? ""); this.P4c.SetReward(!0; this.ActivityBaseData.GetPreviewReward()); this.sSt(), ModelManager_1.ModelManager.CiacconaGalModel.GetActivityDataById(this.ActivityBaseData.Id));
@@ -122,34 +106,28 @@ class CiacconaActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     sSt()
     {
-
         var [, e] = this.GetTimeVisibleAndRemainTime();
         this.P4c?.SetTimer(!1, e)
     }
     gj1()
     {
-
         var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Xkjsx_Rewards_Timeless") + " " + ModelManager_1.ModelManager.CiacconaGalModel.ActivityData.RewardRemainTimeStr;
         this.GetText(12)?.SetText(e)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         if (0 !== e.length) return this.P4c?.GetGuideUiItemAndUiItemForShowEx(e)
     }
 }
 exports.CiacconaActivitySubView = CiacconaActivitySubView;
 class CiacconaEndingIcon extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite]]
     }
     Refresh(e, t, i)
     {
-
         let s = "SP_PlotReasoningLock";
         e.IsFinished && (s = 1 === e.Type ? "SP_PlotReasoningFinishMain" : "SP_PlotReasoningFinishBranch");
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s);

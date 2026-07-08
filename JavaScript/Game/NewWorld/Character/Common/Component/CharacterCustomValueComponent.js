@@ -2,7 +2,6 @@
 var CharacterCustomValueComponent_1;
 __decorate = this && this.__decorate || function (t, e, o, r)
 {
-
     var a;
     i = arguments.length;
     n = i < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, o) : r;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, e, o, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterCustomValueComponent = void 0;
@@ -32,25 +30,20 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ConditionFormula_1 = require("../../../../Utils/Trigger/ConditionFormula");
 let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class CharacterCustomValueComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.H4_ = void 0;
         this.nK_ = new Map;
         this.$4_ = (t, e) =>
         {
-
             if (t)
             {
-
                 this.H4_ = t;
                 t = new Array;
                 DataTableUtil_1.DataTableUtil.GetDataTableAllRowWithKeysFromTable(this.H4_, t);
                 for (const a of t)
                 {
-
                     var o;
                     r = a[0];
                     void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]配置错误 key是空的", ["Actor";
@@ -68,7 +61,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()], ["Path", e])
     }
     OnStart()
     {
-
         var t = this.Entity.GetComponent(3);
         t = UE.KismetSystemLibrary.Conv_ClassToSoftClassReference(t.Actor.GetClass());
         t = UE.KismetSystemLibrary.Conv_SoftClassReferenceToString(t);
@@ -78,100 +70,80 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]), !0
     }
     W4_()
     {
-
         0 < CharacterCustomValueComponent_1.Q4_.size || (CharacterCustomValueComponent_1.Q4_.set("MClamp", (t, e, o) => MathCommon_1.MathCommon.Clamp(t, e, o)), CharacterCustomValueComponent_1.Q4_.set("MMax", (...t) => Math.max(...t)), CharacterCustomValueComponent_1.Q4_.set("MMin", (...t) => Math.min(...t)), CharacterCustomValueComponent_1.Q4_.set("VAdd", (t, e) =>
         {
-
             var o = Vector_1.Vector.Create();
             return t.Addition(e, o), o
         }), CharacterCustomValueComponent_1.Q4_.set("VSub", (t, e) =>
         {
-
             var o = Vector_1.Vector.Create();
             return t.Subtraction(e, o), o
         }), CharacterCustomValueComponent_1.Q4_.set("VMulti", (t, e) =>
         {
-
             var o = Vector_1.Vector.Create();
             return t.Multiply(e, o), o
         }), CharacterCustomValueComponent_1.Q4_.set("VDiv", (t, e) =>
         {
-
             var o = Vector_1.Vector.Create();
             return t.Division(e, o), o
         }), CharacterCustomValueComponent_1.Q4_.set("VDotProduct", (t, e) => Vector_1.Vector.DotProduct(t, e)), CharacterCustomValueComponent_1.Q4_.set("VCrossProduct", (t, e) =>
         {
-
             var o = Vector_1.Vector.Create();
             return Vector_1.Vector.CrossProduct(t, e, o), o
         }), CharacterCustomValueComponent_1.Q4_.set("VNormal"; t =>
         {
-
             var e = Vector_1.Vector.Create();
             return t.GetSafeNormal(e), e
         }), CharacterCustomValueComponent_1.Q4_.set("VDist", (t, e) => Vector_1.Vector.Dist(t, e)), CharacterCustomValueComponent_1.Q4_.set("VDistXY", (t, e) => Vector_1.Vector.DistXY(t, e)), CharacterCustomValueComponent_1.Q4_.set("VDistSquared", (t, e) => Vector_1.Vector.DistSquared(t, e)), CharacterCustomValueComponent_1.Q4_.set("VDistSquaredXY", (t, e) => Vector_1.Vector.DistSquaredXY(t, e)), CharacterCustomValueComponent_1.Q4_.set("VGetClampedToSize", (t, e, o) =>
         {
-
             var r = Vector_1.Vector.Create();
             return t.GetClampedToSize(e, o, r), r
         }), CharacterCustomValueComponent_1.Q4_.set("VGetClampedToSize2D", (t, e, o) =>
         {
-
             var r = Vector_1.Vector.Create();
             return t.GetClampedToSize2D(e, o, r), r
         }), CharacterCustomValueComponent_1.Q4_.set("VMax"; t => t.GetMax()), CharacterCustomValueComponent_1.Q4_.set("VMin"; t => t.GetMin()), CharacterCustomValueComponent_1.Q4_.set("VAbsMax"; t => t.GetAbsMax()), CharacterCustomValueComponent_1.Q4_.set("VAbsMin"; t => t.GetAbsMin()), CharacterCustomValueComponent_1.Q4_.set("VRotation"; t =>
         {
-
             var e = Rotator_1.Rotator.Create();
             return t.Rotation(e), e
         }), CharacterCustomValueComponent_1.Q4_.set("VSetX", (t, e) =>
         {
-
             t = Vector_1.Vector.Create(t);
             return t.X = e, t
         }), CharacterCustomValueComponent_1.Q4_.set("VSetY", (t, e) =>
         {
-
             t = Vector_1.Vector.Create(t);
             return t.Y = e, t
         }), CharacterCustomValueComponent_1.Q4_.set("VSetZ", (t, e) =>
         {
-
             t = Vector_1.Vector.Create(t);
             return t.Z = e, t
         }), CharacterCustomValueComponent_1.Q4_.set("VRotateAngleAxis", (t, e, o) =>
         {
-
             var r = Vector_1.Vector.Create();
             return t.RotateAngleAxis(e, o, r), r
         }), CharacterCustomValueComponent_1.Q4_.set("RAdd", (t, e) =>
         {
-
             var o = Rotator_1.Rotator.Create();
             return o.FromUeRotator(t), o.AdditionEqual(e), o
         }), CharacterCustomValueComponent_1.Q4_.set("RSub", (t, e) =>
         {
-
             var o = Rotator_1.Rotator.Create();
             return o.FromUeRotator(t), o.SubtractionEqual(e), o
         }), CharacterCustomValueComponent_1.Q4_.set("RMulti", (t, e) =>
         {
-
             var o = Rotator_1.Rotator.Create();
             return o.FromUeRotator(t), o.MultiplyEqual(e), o
         }), CharacterCustomValueComponent_1.Q4_.set("RVector"; t =>
         {
-
             var e = Vector_1.Vector.Create();
             return t.Vector(e), e
         }), CharacterCustomValueComponent_1.Q4_.set("IsNull"; t => void 0 === this.Yre.get(t)))
     }
     GetBlackboard(t; e = void 0)
     {
-
         if (GlobalData_1.GlobalData.IsPlayInEditor)
         {
-
             var o = this.nK_.get(t);
             if (!o) return void 0 !== e ? e : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]AN配置的key在DT表中找不到对应的行", ["Key", t], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]));
@@ -182,7 +154,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]));
         o = this.Yre.get(t);
         if (void 0 === o)
         {
-
             if (void 0 !== e) return e;
             Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "[自定义值]Blackboard值获取不到", ["Key", t])
         }
@@ -190,50 +161,40 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]));
     }
     UpdateCustomValue(r)
     {
-
         var a = this.nK_.get(r);
         if (a)
         {
-
             let o = void 0;
             if (0 === a.ReturnType && 0 === a.NumSource || 1 === a.ReturnType && 0 === a.VecSource || 2 === a.ReturnType && 0 === a.RotSource) Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]固定值不能更新值", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]);
             else if (0 === a.ReturnType && 1 === a.NumSource || 1 === a.ReturnType && 1 === a.VecSource || 2 === a.ReturnType && 1 === a.RotSource)
             {
-
                 var t = a.FormulaList.Num();
                 for (let e = 0; e < t; e++)
                 {
-
                     var i = a.FormulaList.Get(e);
                     let t = !0;
                     if (!StringUtils_1.StringUtils.IsEmpty(i.Condition))
                     {
-
                         var n = new ConditionFormula_1.Formula(i.Condition).SetBuiltinFunctions(CharacterCustomValueComponent_1.Q4_);
                         try
                         {
-
                             t = n.Evaluate(Object.fromEntries(this.Yre.entries())), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]条件表达式计算结果", ["Key", r], ["表达式序号", e], ["Value", t])
                         }
                         catch (t)
                         {
-
                             Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]条件表达式计算出现异常", ["Key", r], ["表达式序号", e], ["表达式", i.Condition], ["Value", t instanceof Error ? t.message : t])
                         }
                         finally
                         {
-
                             n.Dispose()
                         }
                     }
                     if (t)
                     {
-
                         n = new ConditionFormula_1.Formula(i.Value).SetBuiltinFunctions(CharacterCustomValueComponent_1.Q4_);
                         try
                         {
-
                             if (void 0 === (o = n.Evaluate(Object.fromEntries(this.Yre.entries())))) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]取值失败", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]));
                             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]表达式计算结果", ["Key", r], ["表达式序号", e], ["Value", o]);
@@ -241,12 +202,10 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]));
                         }
                         catch (t)
                         {
-
                             Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]表达式计算出现异常", ["Key", r], ["表达式序号", e], ["表达式", i.Value], ["Value", t instanceof Error ? t.message : t])
                         }
                         finally
                         {
-
                             n.Dispose()
                         }
                         if (!i.IsContinueFormula) break
@@ -255,14 +214,11 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]));
             }
             else
             {
-
                 if (1 === a.ReturnType)
                 {
-
                     if (3 === a.VecSource) o = Vector_1.Vector.Create(this.Entity.GetComponent(1)?.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]使用者位置 计算结果", ["Key", r], ["Value", o]);
                     else if (2 === a.VecSource)
                     {
-
                         var e = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
@@ -270,7 +226,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                     }
                     else if (4 === a.VecSource)
                     {
-
                         e = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
@@ -282,7 +237,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                     }
                     else if (5 === a.VecSource)
                     {
-
                         e = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
@@ -295,25 +249,21 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                     }
                     else if (6 === a.VecSource)
                     {
-
                         u = this.Entity.GetComponent(1)?.ActorForwardProxy;
                         u && (o = Vector_1.Vector.Create(u), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     }
                     else if (7 === a.VecSource)
                     {
-
                         _ = this.Entity.GetComponent(1)?.ActorRightProxy;
                         _ && (o = Vector_1.Vector.Create(_), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     }
                     else if (8 === a.VecSource)
                     {
-
                         e = this.Entity.GetComponent(1)?.ActorUpProxy;
                         e && (o = Vector_1.Vector.Create(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     }
                     else if (9 === a.VecSource)
                     {
-
                         u = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!u?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
@@ -322,7 +272,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                     }
                     else if (10 === a.VecSource)
                     {
-
                         e = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
@@ -331,7 +280,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                     }
                     else if (11 === a.VecSource)
                     {
-
                         _ = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!_?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
@@ -343,7 +291,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                     if (3 === a.RotSource) o = Rotator_1.Rotator.Create(this.Entity.GetComponent(1)?.ActorRotationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]使用者朝向 计算结果", ["Key", r], ["Value", o]);
                     else if (2 === a.RotSource)
                 {
-
                     u = this.Entity.GetComponent(45)?.SkillTarget;
                     if (!u?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor";
 this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
@@ -358,6 +305,6 @@ this.Entity.GetComponent(1)?.Owner?.GetName()])
     }
 };
 CharacterCustomValueComponent.Q4_ = new Map;
-CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(313)], CharacterCustomValueComponent);
+CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(317)], CharacterCustomValueComponent);
 exports.CharacterCustomValueComponent = CharacterCustomValueComponent;
 //# sourceMappingURL=CharacterCustomValueComponent.js.map

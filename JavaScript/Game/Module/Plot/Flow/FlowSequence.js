@@ -61,7 +61,7 @@ class FlowSequence
             this.nx.CurOptionId = -1;
             this.nx.CurSubActionId = 0;
             this.nx.CurShowTalk = void 0;
-            this.nx.CurShowTalkActionId = 0, ModelManager_1.ModelManager.PlotModel.GrayOptionMap.clear();
+            this.nx.CurShowTalkActionId = 0, ModelManager_1.ModelManager.PlotModel.ClearOptionReadState();
             ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0;
             ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay; this.owt);
             this.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] 停止"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotEndShowTalk), ControllerHolder_1.ControllerHolder.FlowController.RunNextAction()
@@ -133,7 +133,7 @@ class FlowSequence
         if (this.IsInit && !this.IsPlaying)
         {
             this.p$i = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] 开始"), "LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (ModelManager_1.ModelManager.SequenceModel.Type = 1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EmitPlotStartShowTalk(this.v$i);
-            ModelManager_1.ModelManager.PlotModel.CurShowTalk = this.v$i;
+            ModelManager_1.ModelManager.PlotModel.CurShowTalk = this.v$i, ModelManager_1.ModelManager.PlotModel.ResetOptionReadState(this.v$i);
             const i = new Array;
             o = (this.v$i.TalkFrameEvents?.forEach(t =>
             {

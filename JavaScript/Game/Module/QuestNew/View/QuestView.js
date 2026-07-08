@@ -15,7 +15,6 @@ TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
-GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
@@ -42,6 +41,7 @@ FocusModeToggle_1 = require("./FocusModeToggle");
 QuestTypeItem_1 = require("./QuestTypeItem");
 QuestViewButton_1 = require("./QuestViewButton");
 QuestViewStep_1 = require("./QuestViewStep");
+FastReturnUtil_1 = require("../FastReturnUtil");
 ALL_QUEST_TYPE = 0;
 LEVEL_HELP = 49;
 TEMP_CYBERPUNK_TAG_ID = 12;
@@ -55,7 +55,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         this.Hmu = new QuestViewButton_1.QuestViewButton;
         this.$mu = new QuestViewButton_1.QuestViewButton;
         this.AH1 = new FocusModeToggle_1.FocusModeToggle;
-        this.su0 = 0;
+        this.xcv = 0;
         this.Nno = !1;
         this.Ono = !1;
         this.kno = 0;
@@ -207,7 +207,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
                     {
                         QuestController_1.QuestNewController.RequestSetQuestFocusMode(this.kno, () =>
                         {
-                            this.qF1(0), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableAFME("QuestFocusMode")
+                            this.qF1(0)
                         })
                     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
             }
@@ -316,6 +316,8 @@ this.kno]))
             {
                 var t = e.GetCurrentTrackCustomBoard();
                 if (QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t)) return !0;
+                t = FastReturnUtil_1.FastReturnUtil.Resolve(e.Tree);
+                if (t?.TrackReturnDungeon) return FastReturnUtil_1.FastReturnUtil.Trigger(e.Tree, t), !0;
                 t = e.GetCurrentActiveChildQuestNodes();
                 if (t && 0 !== t.length)
                 {
@@ -448,7 +450,7 @@ this.xDd]]
         this.AH1.BindToggleCallback(this.PH1; this.xH1);
         this.AH1.Hide();
         var e = this.GetSprite(24);
-        e = (this.su0 = e?.GetHeight() ?? 0, new LogReportDefine_1.QuestViewEnterLogEvent);
+        e = (this.xcv = e?.GetHeight() ?? 0, new LogReportDefine_1.QuestViewEnterLogEvent);
         ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
     }
     OnAfterShow()
@@ -483,22 +485,29 @@ this.xDd]]
     }
     nso()
     {
-        const t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
-        var e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfigs()?.filter(e =>
+        let e = [];
+        if (ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstType === Protocol_1.Aki.Protocol.i4s.Proto_QuestRecall) e.push(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(15));
+        else
         {
-            return !!e.IsShowInQuestPanel || !!t && void 0 !== e.MapId.find(e => e === t)
-        });
-        i = (e.sort((e, t) =>
+            const r = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
+            e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfigs()?.filter(e =>
+            {
+                return !!e.IsShowInQuestPanel || !!r && void 0 !== e.MapId.find(e => e === r)
+            })
+        }
+        e.sort((e, t) =>
         {
             e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(e.MainId);
             t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(t.MainId);
             return e && t ? e.SortValue - t.SortValue : 0
-        }); this.Vno.length = 0, new Map);
+        });
+        this.Vno.length = 0;
+        var t = new Map;
         for (const n of e)
         {
-            var s, o;
-            r = n.MainId;
-            i.get(r) || (i.set(r, !0); s = this.GetItem(9); s = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(16), s), (o = new QuestTypeItem_1.QuestTypeItem).Init(s, r; this.Oei); this.Hno.push(o); 7 === r && o.IsQuestEmpty()) || this.Vno.push(n)
+            var i, s;
+            o = n.MainId;
+            t.get(o) || (t.set(o, !0); i = this.GetItem(9); i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(16), i), (s = new QuestTypeItem_1.QuestTypeItem).Init(i, o; this.Oei); this.Hno.push(s); 7 === o && s.IsQuestEmpty()) || this.Vno.push(n)
         }
     }
     Yno(e)
@@ -706,15 +715,18 @@ this.kno])), e
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         e && e.HasBehaviorTree() ? (t.SetUIActive(!0); this.jno || (this.jno = new QuestViewStep_1.QuestViewStep(0, -1), await this.jno.CreateThenShowByActorAsync(t.GetOwner(), 1)); e = e.Tree?.GetBlackBoard()?.CreateShowData(!1), await this.jno.Update(e); this.jno.SetActive(!0)) : t.SetUIActive(!1)
     }
+    s1v(e)
+    {
+        var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
+        return !!t && 15 !== t.Type && !(!(t = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e)) || 0 === t.length)
+    }
     rso(e)
     {
-        this.Wno.splice(0; this.Wno.length);
-        var e = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e);
-        t = this.GetItem(18);
-        if (e && 0 !== e.length)
+        if (this.Wno.splice(0; this.Wno.length); this.s1v(e))
         {
-            t.SetUIActive(!0), e && (this.Wno = e);
-            const o = this.GetItem(3);
+            e = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e);
+            const t = this.GetItem(18);
+            o = (t.SetUIActive(!0), e && (this.Wno = e); this.GetItem(3));
             for (const i of this.sOe) i.SetActive(!1);
             this.Wno.forEach((e, t) =>
             {
@@ -724,7 +736,11 @@ this.kno])), e
                 i.SetActive(!0)
             })
         }
-        else t.SetUIActive(!1)
+        else
+        {
+            const t = this.GetItem(18);
+            void t.SetUIActive(!1)
+        }
     }
     $Ma(e)
     {
@@ -732,7 +748,7 @@ this.kno])), e
         s = this.GetSprite(24);
         o = this.GetItem(23);
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
-        e && o && s && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? (s?.SetStretchLeft(0), s?.SetStretchRight(0), s?.SetHeight(this.su0), (i = this.GetText(25)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text); i.SetUIActive(!0)); o.SetUIActive(!0); e.TagId === TEMP_CYBERPUNK_TAG_ID && (s?.SetStretchLeft(TEMP_CYBERPUNK_TAG_STRETCH_LEFT), s?.SetHeight(TEMP_CYBERPUNK_TAG_HEIGHT)); this.SetSpriteByPath(t.BgSpritePath, s, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : o.SetUIActive(!1))
+        e && o && s && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? (s?.SetStretchLeft(0), s?.SetStretchRight(0), s?.SetHeight(this.xcv), (i = this.GetText(25)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text); i.SetUIActive(!0)); o.SetUIActive(!0); e.TagId === TEMP_CYBERPUNK_TAG_ID && (s?.SetStretchLeft(TEMP_CYBERPUNK_TAG_STRETCH_LEFT), s?.SetHeight(TEMP_CYBERPUNK_TAG_HEIGHT)); this.SetSpriteByPath(t.BgSpritePath, s, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : o.SetUIActive(!1))
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {

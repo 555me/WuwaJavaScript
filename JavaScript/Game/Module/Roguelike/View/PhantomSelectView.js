@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomSelectView = void 0;
@@ -25,10 +24,8 @@ RogueSelectBaseView_1 = require("./RogueSelectBaseView");
 TopPanel_1 = require("./TopPanel");
 class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RoguelikeChooseData = void 0;
         this.TopPanel = void 0;
@@ -41,7 +38,6 @@ class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView
         this.KqC = -1;
         this.Ko1 = () =>
         {
-
             this.yho.DeselectCurrentGridProxy();
             this.HRu - 1 < 0 ? this.HRu = this.RoguelikeChooseData.RogueGainEntryList.length - 1 : this.HRu--;
             this.yho.SelectGridProxy(this.HRu);
@@ -50,7 +46,6 @@ class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView
         };
         this.Xo1 = () =>
         {
-
             this.yho.DeselectCurrentGridProxy();
             this.HRu + 1 >= this.RoguelikeChooseData.RogueGainEntryList.length ? this.HRu = 0 : this.HRu++;
             this.yho.SelectGridProxy(this.HRu);
@@ -59,54 +54,45 @@ class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView
         };
         this.ConfirmBtn = () =>
         {
-
             var e;
             this.HRu < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 8, "当前没有选中的声骸") : (e = this.RoguelikeChooseData.RogueGainEntryList[this.HRu]; ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = e, RoguelikeController_1.RoguelikeController.RogueChooseDataResultRequest(1))
         };
         this.RefreshBtnEnableClick = () =>
         {
-
             var e = this.RoguelikeChooseData.RogueGainEntryList[this.HRu];
             e.IsValid ? (this.ButtonItem.SetUiActive(!0); this.fuo.SetUiActive(!1)) : (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(e.ConfigId); this.ButtonItem.SetUiActive(!1); this.fuo.SetTextByTextId(e.UnlockTips); this.fuo.SetUiActive(!0))
         };
         this.I2C = e => !1;
         this.QqC = () =>
         {
-
             var e = new RoguelikePhantomSelectDragItem_1.RoguelikePhantomSelectDragItem;
             return e.OnSelectCallback = this.Wvt, e
         };
         this.Wvt = (e, t) =>
         {
-
             t && (this.yho.DeselectCurrentGridProxy(); this.HRu = e.Index; this.yho.SelectGridProxy(this.HRu); this.F7i(!0); this.RefreshBtnEnableClick())
         };
         this.RoguelikeChooseDataResult = (e, t, i, s) =>
         {
-
             i && s === this.RoguelikeChooseData?.Index && (this.IsShowChooseTips ? (i = this.RoguelikeChooseData.RogueGainEntryList[this.HRu], UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, "RoguePhantomSelectResultView", new RogueSelectResult_1.RogueSelectResult(e, t, i))) : UiManager_1.UiManager.CloseView(this.Info.Name))
         };
         this.OnDescModelChange = () =>
         {
-
             this.bl()
         }
     }
     set HRu(e)
     {
-
         this.KqC = e;
         e = this.RoguelikeChooseData.RogueGainEntryList[e].ConfigId;
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeSelectPhantomId, e)
     }
     get HRu()
     {
-
         return this.KqC
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.Ko1], [5;
@@ -114,7 +100,6 @@ this.Xo1]]
     }
     async OnBeforeStartAsync()
     {
-
         ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = void 0;
         this.RoguelikeChooseData = this.OpenParam;
         this.ElementPanel = new ElementPanel_1.ElementPanel, await this.ElementPanel.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
@@ -127,10 +112,8 @@ this.Xo1]]
         var t = [];
         for (let e = 0; e < this.RoguelikeChooseData.RogueGainEntryList.length; e++)
         {
-
             var i = this.RoguelikeChooseData.RogueGainEntryList[e];
             i = {
-
                 PhantomId: i.ConfigId,
                 Index: e,
                 IsLock: !i.IsValid
@@ -144,36 +127,30 @@ this.Xo1]]
     }
     OnStart()
     {
-
         this.KqC = this.XqC() ?? 0;
         this.yho.SelectGridProxy(this.HRu, !0)
     }
     XqC()
     {
-
         const t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeSelectPhantomId);
         if (t)
         {
-
             var e = this.RoguelikeChooseData.RogueGainEntryList.findIndex(e => e.ConfigId === t);
             if (0 <= e) return e
         }
     }
     OnBeforeShow()
     {
-
         this.bl()
     }
     OnBeforeDestroy()
     {
-
         this.TopPanel.Destroy();
         this.ElementPanel.Destroy();
         this.RecycleUiPoolActor()
     }
     bl()
     {
-
         this.RefreshTopPanel();
         this.F7i();
         this.RefreshElementPanel();
@@ -181,17 +158,14 @@ this.Xo1]]
     }
     RefreshTopPanel()
     {
-
         this.TopPanel.RefreshTitle(RoguelikeDefine_1.ROGUELIKEVIEW_5_TEXT);
         this.TopPanel.RefreshSelectTipsText(RoguelikeDefine_1.ROGUELIKEVIEW_6_TEXT);
         this.TopPanel.RefreshTabBtn()
     }
     F7i(e = !1)
     {
-
         var t = this.RoguelikeChooseData.RogueGainEntryList[this.HRu];
         i = {
-
             RogueGainEntry: t,
             RoguelikeInfo: ModelManager_1.ModelManager.RoguelikeModel.RogueInfo
         };
@@ -200,24 +174,19 @@ this.Xo1]]
     }
     RefreshElementPanel()
     {
-
         this.ElementPanel.Refresh()
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         if (2 === e.length || isNaN(Number(e[0])))
         {
-
             var t = this.Xao;
             if (t)
             {
-
                 if ("All" === e[1]) return [t.GetRootItem();
 t.GetRootItem()];
                 if ("Sub" === e[1])
                 {
-
                     t = this.Xao?.GetSubItem();
                     if (t) return [t, t]
                 }

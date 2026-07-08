@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionEntityBatchRefreshHelper = void 0;
@@ -11,13 +10,10 @@ FbRandomBatchRefresh_1 = require("./FbRandomBatchRefresh");
 FbSequenceBatchRefresh_1 = require("./FbSequenceBatchRefresh");
 class UnionEntityBatchRefreshHelper
 {
-
     static GetUnionEntityBatchRefreshObject(e)
     {
-
         switch (e)
         {
-
             case fb_component_1.UnionEntityBatchRefresh.RandomBatchPoolRefresh:
                 return new fb_component_1.RandomBatchPoolRefresh;
             case fb_component_1.UnionEntityBatchRefresh.RandomBatchRefresh:
@@ -30,10 +26,8 @@ class UnionEntityBatchRefreshHelper
     }
     static ReadUnionEntityBatchRefresh(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_component_1.UnionEntityBatchRefresh.RandomBatchPoolRefresh:
                 return FbRandomBatchPoolRefresh_1.FbRandomBatchPoolRefresh.Create(t);
             case fb_component_1.UnionEntityBatchRefresh.RandomBatchRefresh:

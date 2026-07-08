@@ -15,6 +15,7 @@ MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
 IQuest_1 = require("../../../../../UniverseEditor/Interface/IQuest");
 GlobalData_1 = require("../../../../GlobalData");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 SceneTeamController_1 = require("../../../SceneTeam/SceneTeamController");
@@ -63,17 +64,18 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
         e = e.Condition;
         if (e.Type !== IQuest_1.EChildQuest.ReachArea) return !1;
         if (!this.Blackboard) return !1;
+        var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.Blackboard.DungeonId);
+        if (!t) return !1;
         this.wDe = e.EntityId;
         this.a$t = e.MatchRoleOption;
         this.ConditionGrop = e.PreConditions;
         this.EffectPathKey = e.EffectPath;
-        var t = 125000120 === this.Blackboard.TreeConfigId ? this.Blackboard.DungeonId : void 0;
-        i = e.RangeEntityId ? ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.RangeEntityId, t) : void 0;
+        var i = e.RangeEntityId ? ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.RangeEntityId, t.MapConfigId) : void 0;
         t = e.RangeEntities;
         if (this.OJa = void 0 !== t && 0 < t.length; this.OJa)
         {
             this.vFu = [];
-            for (const l of t) this.vFu.push(l)
+            for (const _ of t) this.vFu.push(_)
         }
         if (i)
         {
@@ -89,15 +91,15 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
                     break;
                 case "Box":
                     var h = i.Transform.Rot;
-                    o = r.Shape.Center;
-                    a = r.Shape.Size;
+                    a = r.Shape.Center;
+                    o = r.Shape.Size;
                     n = r.Shape.Rotator;
                     h = Rotator_1.Rotator.Create(h?.Y ?? 0 + (n?.Y ?? 0), h?.Z ?? 0 + (n?.Z ?? 0), h?.X ?? 0 + (n?.X ?? 0)).Quaternion();
-                    n = Vector_1.Vector.Create(s.X + (o?.X ?? 0), s.Y + (o?.Y ?? 0), s.Z + (o?.Z ?? 0));
-                    o = Transform_1.Transform.Create(h, n, Vector_1.Vector.OneVector);
+                    n = Vector_1.Vector.Create(s.X + (a?.X ?? 0), s.Y + (a?.Y ?? 0), s.Z + (a?.Z ?? 0));
+                    a = Transform_1.Transform.Create(h, n, Vector_1.Vector.OneVector);
                     this.l$t = n;
-                    this.d$t = Vector_1.Vector.Create(a.X ?? 0, a.Y ?? 0, a.Z ?? 0);
-                    this.C$t = o;
+                    this.d$t = Vector_1.Vector.Create(o.X ?? 0, o.Y ?? 0, o.Z ?? 0);
+                    this.C$t = a;
                     break;
                 case "Cylinder":
                     h = r.Shape.Center;

@@ -2,13 +2,11 @@
 var ECharPositionState, ECharMoveState, ECharDirectionState, ECharPositionSubState;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ECharPositionSubState = exports.ECharDirectionState = exports.legalMoveStates = exports.ECharMoveState = exports.ECharPositionState = void 0,
     function (t)
     {
-
         t[t.Ground = 0] = "Ground";
         t[t.Climb = 1] = "Climb";
         t[t.Air = 2] = "Air";
@@ -20,7 +18,6 @@ exports.ECharPositionSubState = exports.ECharDirectionState = exports.legalMoveS
     }(ECharPositionState = exports.ECharPositionState || (exports.ECharPositionState = {})),
     function (t)
     {
-
         t[t.Other = 0] = "Other";
         t[t.Stand = 1] = "Stand";
         t[t.Walk = 2] = "Walk";
@@ -64,7 +61,6 @@ exports.ECharPositionSubState = exports.ECharDirectionState = exports.legalMoveS
 exports.legalMoveStates = new Map([[ECharPositionState.Ground, new Set([ECharMoveState.Other, ECharMoveState.Stand, ECharMoveState.Walk, ECharMoveState.WalkStop, ECharMoveState.Run, ECharMoveState.RunStop, ECharMoveState.Sprint, ECharMoveState.SprintStop, ECharMoveState.Dodge, ECharMoveState.LandRoll, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.NormalClimb, ECharMoveState.FastClimb, ECharMoveState.Glide, ECharMoveState.KnockUp, ECharMoveState.Captured, ECharMoveState.Flying, ECharMoveState.StandUp, ECharMoveState.BreakWeakness])], [ECharPositionState.Climb, new Set([ECharMoveState.Other, ECharMoveState.NormalClimb, ECharMoveState.FastClimb, ECharMoveState.ExitClimb, ECharMoveState.EnterClimb])], [ECharPositionState.Air, new Set([ECharMoveState.Other, ECharMoveState.Dodge, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.Glide, ECharMoveState.KnockUp, ECharMoveState.Swing, ECharMoveState.Captured, ECharMoveState.Slide, ECharMoveState.Flying, ECharMoveState.Soar, ECharMoveState.Roll, ECharMoveState.Kite, ECharMoveState.WalkOnAir, ECharMoveState.BreakWeakness])], [ECharPositionState.Water, new Set([ECharMoveState.Other, ECharMoveState.FastSwim, ECharMoveState.NormalSwim])], [ECharPositionState.Ski, new Set([ECharMoveState.Other, ECharMoveState.NormalSki])], [ECharPositionState.Ride, new Set([ECharMoveState.Other, ECharMoveState.Gongduola, ECharMoveState.NpcVehicle])], [ECharPositionState.RailSlide, new Set([ECharMoveState.Other, ECharMoveState.Stand, ECharMoveState.Walk, ECharMoveState.Run])], [ECharPositionState.Floating, new Set([ECharMoveState.Other, ECharMoveState.KnockDown, ECharMoveState.Parry, ECharMoveState.SoftKnock, ECharMoveState.HeavyKnock, ECharMoveState.KnockUp, ECharMoveState.Captured, ECharMoveState.Floating, ECharMoveState.Rise, ECharMoveState.Drop, ECharMoveState.FloatingGround])]]),
     function (t)
     {
-
         t[t.LockDirection = 0] = "LockDirection";
         t[t.AimDirection = 1] = "AimDirection";
         t[t.FaceDirection = 2] = "FaceDirection";
@@ -73,7 +69,6 @@ exports.legalMoveStates = new Map([[ECharPositionState.Ground, new Set([ECharMov
     }(ECharDirectionState = exports.ECharDirectionState || (exports.ECharDirectionState = {})),
     function (t)
     {
-
         t[t.None = 0] = "None";
         t[t.WaterSurface = 1] = "WaterSurface";
         t[t.WalkOnAir = 2] = "WalkOnAir";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkinObtainView = exports.SkinObtainViewData = void 0;
@@ -18,10 +17,8 @@ GenericLayout_1 = require("../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../Util/LguiUtil");
 class SkinObtainViewData
 {
-
     constructor()
     {
-
         this.ObtainSkinData = void 0;
         this.OtherRewardData = void 0
     }
@@ -29,45 +26,36 @@ class SkinObtainViewData
 exports.SkinObtainViewData = SkinObtainViewData;
 class SkinObtainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Vyl = void 0;
         this.Hyl = void 0;
         this.s4e = void 0;
         this.W2e = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.Awe = () =>
         {
-
             this.CloseMe()
         };
         this.L3e = () =>
         {
-
             let e = this.Vyl.GetRoleId();
             i = this.Vyl.GetIfHaveRole();
             var t;
             ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && (e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(); i = !0), i ? (BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "OpenRoleSkinView"); this.CloseMe(() =>
             {
-
                 ControllerHolder_1.ControllerHolder.SkinController.SkipToSkinView(e, "RoleSkinTabView", !0; this.Vyl.GetItemId(), () =>
                 {
-
                     BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "OpenRoleSkinView")
                 })
             })) : (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(233), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(t))
         };
         this.JWi = () =>
         {
-
             var e = {
-
                 ScreenShot: !1,
                 IsHiddenBattleView: !1,
                 HandBookPhotoData: void 0,
@@ -78,7 +66,6 @@ class SkinObtainView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.SpineSkeletonAnimationComponent], [2, UE.UIText], [3, UE.UIText], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UITexture], [9, UE.UITexture], [11, UE.UIItem], [12, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.Awe], [6;
@@ -87,29 +74,24 @@ this.JWi]]
     }
     OnStart()
     {
-
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.W2e);
         var e = this.OpenParam;
         i = e.ObtainSkinData[0].ConfigId;
         i = (this.Vyl = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i), e.OtherRewardData);
         if (i)
         {
-
             this.Hyl = [];
             for (const r of i)
             {
-
                 var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(r.ConfigId);
                 if (10 !== t)
                 {
-
                     let e = 0;
                     t = [
                         {
-
                             IncId: 0,
                             ItemId: r.ConfigId
-};
+                        };
 e = 5 === t ? r.Count : e];
                     this.Hyl.push(t)
                 }
@@ -118,7 +100,6 @@ e = 5 === t ? r.Count : e];
     }
     OnBeforeShow()
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "ObtainRoleSkin");
         this.Og()
     }
@@ -126,7 +107,6 @@ e = 5 === t ? r.Count : e];
     {}
     Og()
     {
-
         this.P5e(this.Vyl);
         this.jyl(this.Vyl);
         this.v4e(this.Vyl);
@@ -136,34 +116,28 @@ e = 5 === t ? r.Count : e];
     }
     P5e(e)
     {
-
         e ? (e = e.GetTitleName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e)) : this.GetText(2).SetText("")
     }
     jyl(e)
     {
-
         e ? (e = e.GetSubTitle(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)) : this.GetText(3).SetText("")
     }
     v4e(e)
     {
-
         var i;
         this.Hyl ? (i = this.Hyl; this.s4e?.SetActive(0 !== i.length); this.s4e?.RefreshByData(i)) : this.s4e?.SetActive(!1)
     }
     async P3l(e)
     {
-
         var i;
         e && (i = e.GetSmallSpineAtlas(); e = e.GetSpineSkeletonData(), await this.SetSpineAssetByPath(i, e; this.GetSpine(1)); this.GetSpine(1).SetAnimation(0, "idle", !0))
     }
     Wyl(e)
     {
-
         e ? (this.GetTexture(8).SetUIActive(!0); e = e.GetObtainFrameColor1(); e = UE.Color.FromHex(e); this.GetTexture(8).SetColor(e)) : this.GetTexture(8).SetUIActive(!1)
     }
     Qyl(e)
     {
-
         e ? (this.GetTexture(9).SetUIActive(!0); e = e.GetObtainFrameColor2(); e = UE.Color.FromHex(e); this.GetTexture(9).SetColor(e)) : this.GetTexture(9).SetUIActive(!1)
     }
 }

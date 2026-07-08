@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BeginnerCarnivalTaskItem = void 0;
@@ -18,10 +17,8 @@ ConditionGroupData_1 = require("../../ConditionGroupData");
 BeginnerCarnivalController_1 = require("./BeginnerCarnivalController");
 class BeginnerCarnivalTaskItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BOe = 0;
         this.Gy1 = 0;
@@ -29,29 +26,24 @@ class BeginnerCarnivalTaskItem extends GridProxyAbstract_1.GridProxyAbstract
         this.xqe = void 0;
         this.JGe = () =>
         {
-
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         };
         this.Fy1 = () =>
         {
-
             BeginnerCarnivalController_1.BeginnerCarnivalController.NewbieCarnivalAwardRequest(this.BOe)
         };
         this.wsu = () =>
         {
-
             var e = [];
             i = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalTask(this.BOe);
             for (const o of i.JumpConditionGroups)
                 for (const s of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(o))
                 {
-
                     var r;
                     t = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(s);
                     let i = -1;
                     t.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(t.AccessId); i = r.SkipName);
                     const n = {
-
                         ConditionId: s,
                         ConditionTextId: t.Description,
                         IsFinished: this.Teu(s),
@@ -65,13 +57,11 @@ class BeginnerCarnivalTaskItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.Wpa = () =>
         {
-
             this.Gy1 <= 0 || SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Gy1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [1, UE.UIButtonComponent], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.Fy1], [8;
@@ -80,12 +70,10 @@ this.Wpa]]
     }
     OnStart()
     {
-
         this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.JGe)
     }
     Refresh(i, e, r)
     {
-
         this.BOe = i;
         var i = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData();
         t = i.GetTaskDataById(this.BOe);
@@ -104,7 +92,6 @@ this.Wpa]]
     }
     Teu(i)
     {
-
         return this.Whu.includes(i)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionLevelAiCycleOption = exports.unionToUnionLevelAiCycleOption = exports.UnionLevelAiCycleOption = void 0;
@@ -10,10 +9,8 @@ var UnionLevelAiCycleOption;
 
 function unionToUnionLevelAiCycleOption(e, o)
 {
-
     switch (UnionLevelAiCycleOption[e])
     {
-
         case "NONE":
             return;
         case "LevelAiCycleLooply":
@@ -25,10 +22,8 @@ function unionToUnionLevelAiCycleOption(e, o)
 
 function unionListToUnionLevelAiCycleOption(e, o, l)
 {
-
     switch (UnionLevelAiCycleOption[e])
     {
-
         case "NONE":
             return;
         case "LevelAiCycleLooply":
@@ -38,7 +33,6 @@ function unionListToUnionLevelAiCycleOption(e, o, l)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.LevelAiCycleLooply = 1] = "LevelAiCycleLooply"
 }(UnionLevelAiCycleOption = exports.UnionLevelAiCycleOption || (exports.UnionLevelAiCycleOption = {}));

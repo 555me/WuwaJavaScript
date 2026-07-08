@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.trialRoleSkipCheckInstanceType = exports.DUNGEON_ARCHIVE_HELP_ID = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeeklyRogueRoleGridItem = void 0;
@@ -9,15 +8,12 @@ const ModelManager_1 = require("../../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class WeeklyRogueRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     OnRefresh(e, o, t)
     {
-
         var r = e.GetDataId();
         d = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(r);
         i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(r);
         d = {
-
             Type: 2,
             ItemConfigId: r,
             SkinId: e.GetRoleSkinId(),
@@ -34,22 +30,18 @@ class WeeklyRogueRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
     OnForceSelected(e)
     {
-
         this.SetSelected(e, !0)
     }
     GetKey(e, o)
     {
-
         return e.GetDataId()
     }
 }

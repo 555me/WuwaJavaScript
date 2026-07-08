@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ BaseLockOnComponent_1 = require("../../NewWorld/Character/Common/Component/LockO
 ActorUtils_1 = require("../../Utils/ActorUtils");
 class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MinDistance = -0;
         this.MaxDistance = 1e3;
@@ -24,21 +21,17 @@ class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
-
         this.LockOnMap = new Map
     }
     K2_NotifyBegin(e, t, r)
     {
-
         e = e?.GetOwner();
         if (e instanceof TsBaseCharacter_1.default && !this.LockOnMap.has(e.EntityId))
         {
-
             var a = ActorUtils_1.ActorUtils.GetEntityByActor(e);
             s = e.GetEntityNoBlueprint();
             if (s?.Valid)
             {
-
                 var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
                 if (!o) return !1;
                 var s = s.GetComponent(1)?.ActorLocationProxy;
@@ -53,14 +46,12 @@ class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(e, t)
     {
-
         var r, a;
         e = e?.GetOwner();
         return e instanceof TsBaseCharacter_1.default && !(!(r = this.LockOnMap.get(e.EntityId)) || !e?.IsValid() || !(a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || ((a = a.Entity?.GetComponent(36)) && a.ForceLookAt(r, !1); this.LockOnMap.delete(e.EntityId), 0))
     }
     GetNotifyName()
     {
-
         return "强制锁定目标"
     }
 }

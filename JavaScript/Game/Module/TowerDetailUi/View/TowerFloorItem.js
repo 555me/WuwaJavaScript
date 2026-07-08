@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerFloorItem = void 0;
@@ -17,10 +16,8 @@ TowerRoleSimpleItem_1 = require("./TowerRoleSimpleItem");
 TowerStarsSimpleItem_1 = require("./TowerStarsSimpleItem");
 class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super();
         this.IDo = void 0;
         this.TDo = -1;
@@ -30,37 +27,31 @@ class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract
         this.tFe = void 0;
         this.kqe = e =>
         {
-
             this.IDo && 1 === e && this.IDo(this.TDo; this.Rjt)
         };
         this.vke = () =>
         {
-
             return new TowerStarsSimpleItem_1.TowerStarsSimpleItem
         };
         this.nFe = () =>
         {
-
             return new TowerRoleSimpleItem_1.TowerRoleSimpleItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIHorizontalLayout], [5, UE.UIExtendToggle], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.vke);
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.nFe);
         this.SetToggleState(0)
     }
     Refresh(e, t, i)
     {
-
         this.TDo = e;
         this.Rjt = !ModelManager_1.ModelManager.TowerModel.GetFloorIsUnlock(this.TDo);
         var r = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e);
@@ -80,19 +71,16 @@ this.kqe]]
     }
     BindOnClickToggle(e)
     {
-
         this.IDo = e
     }
     OnBeforeDestroy()
     {
-
         this.IDo = void 0;
         this.$be = void 0;
         this.tFe = void 0
     }
     SetToggleState(e)
     {
-
         this.GetExtendToggle(0).SetToggleState(e)
     }
 }

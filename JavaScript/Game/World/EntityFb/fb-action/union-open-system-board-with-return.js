@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionOpenSystemBoardWithReturn = exports.unionToUnionOpenSystemBoardWithReturn = exports.UnionOpenSystemBoardWithReturn = void 0;
@@ -12,10 +11,8 @@ var UnionOpenSystemBoardWithReturn;
 
 function unionToUnionOpenSystemBoardWithReturn(e, n)
 {
-
     switch (UnionOpenSystemBoardWithReturn[e])
     {
-
         case "NONE":
             return;
         case "OpenConfirmBoxWithReturn":
@@ -31,10 +28,8 @@ function unionToUnionOpenSystemBoardWithReturn(e, n)
 
 function unionListToUnionOpenSystemBoardWithReturn(e, n, t)
 {
-
     switch (UnionOpenSystemBoardWithReturn[e])
     {
-
         case "NONE":
             return;
         case "OpenConfirmBoxWithReturn":
@@ -48,7 +43,6 @@ function unionListToUnionOpenSystemBoardWithReturn(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.OpenConfirmBoxWithReturn = 1] = "OpenConfirmBoxWithReturn";
     e[e.OpenFishingItemDeliveryWithReturn = 2] = "OpenFishingItemDeliveryWithReturn";

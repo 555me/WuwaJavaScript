@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityCacheData = exports.ActivityExData = exports.ActivityBaseData = void 0;
@@ -19,10 +18,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 ACTIVITYFORCECLOSETIME = -1;
 class ActivityBaseData
 {
-
     constructor()
     {
-
         this.FFe = 0;
         this.R4e = void 0;
         this.Bel = 0;
@@ -51,88 +48,71 @@ class ActivityBaseData
     }
     get Id()
     {
-
         return this.FFe
     }
     GetCacheKey()
     {
-
         return this.q4e
     }
     get Type()
     {
-
         return this.R4e
     }
     get TimeType()
     {
-
         return this.Bel
     }
     get OpenType()
     {
-
         return this.Yud
     }
     get Sort()
     {
-
         return void 0 === this.LocalConfig ? -1 : 1 !== this.TimeType || -1 === this.LocalConfig.PermanentSort ? this.LocalConfig.Sort : this.LocalConfig.PermanentSort
     }
     get BeginShowTime()
     {
-
         return this.U4e
     }
     get EndShowTime()
     {
-
         return this.EndShowTimeInternal
     }
     get BeginOpenTime()
     {
-
         return this.WFe
     }
     get EndOpenTime()
     {
-
         return this.EndOpenTimeInternal
     }
     get BeginLimitTime()
     {
-
         return this.BeginLimitTimeInternal
     }
     get EndLimitTime()
     {
-
         return this.EndLimitTimeInternal
     }
     get BeginRewardTime()
     {
-
         return this.BeginRewardTimeInternal
     }
     get EndRewardTime()
     {
-
         return this.EndRewardTimeInternal
     }
     get FinishShowState()
     {
-
         if (!this.LocalConfig) return !1;
         if (!this.LocalConfig.ShowTabFinish) return !1;
         if (!this.IsUnLock()) return !1;
         try
         {
-
             if (!this.GetExDataFinishShowState()) return !1
         }
         catch (t)
         {
-
             ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Id; this.Type), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动完成状态异常", t, ["id";
 this.Id], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity] 活动完成状态异常", ["id";
 this.Id])
@@ -141,25 +121,20 @@ this.Id])
     }
     get FinishSinkState()
     {
-
         return !!this.LocalConfig && this.LocalConfig.SinkTabFinish && this.FinishShowState
     }
     get RedPointShowState()
     {
-
         if (this.CheckIfInShowTime() && !this.IsHiddenByConfig())
         {
-
             if (this.x4e) return !0;
             var t = this.Dk_ && this.HasPreOpenCondition();
             if (this.P4e || t) try
             {
-
                 if (this.GetExDataRedPointShowState()) return !0
             }
             catch (t)
             {
-
                 ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Id; this.Type), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动红点异常", t, ["id";
 this.Id], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity] 活动红点异常", ["id";
 this.Id])
@@ -169,108 +144,87 @@ this.Id])
     }
     get BubbleEndShowTime()
     {
-
         return 0 < this.CTg ? this.CTg : 0 < this.EndOpenTimeInternal ? this.EndOpenTimeInternal : this.EndShowTimeInternal
     }
     get BubbleEndShowTimeText()
     {
-
         return this.fTg
     }
     get BubbleType()
     {
-
         return this.mTg
     }
     IsHiddenByConfig()
     {
-
         return this.LocalConfig?.HideActivity ?? !1
     }
     UpdateImportantBubble()
     {
-
         var t, i, e;
         !this.FinishShowState && this.CheckIfInOpenTime() && ([i, t, e] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this); this.CTg = e; this.fTg = t, i) && !(e <= 0) && (t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTimeShow(this.LocalConfig.TimeShowId)) ? (i = TimeUtil_1.TimeUtil.GetServerTime(); e = Math.max(e - i, 1); i = TimeUtil_1.TimeUtil.CalculateRemainingTime(e, 3)?.TimeValue ?? 0; e = ModelManager_1.ModelManager.ActivityModel.GetBubbleTypeByTimeInterval(t, i); this.mTg = e; this.gTg = 3 === e) : this.gTg = !1
     }
     get IsShowImportantBubble()
     {
-
         return this.gTg
     }
     GetExternalButtonRedPointName()
     {}
     GetExternalButtonRedPointId()
     {
-
         return 0
     }
     GetExternalButtonRedPointState()
     {
-
         return !1
     }
     get ConditionGroupId()
     {
-
         return this.b4e
     }
     get PreOpenConditionGroupId()
     {
-
         return this.Bk_
     }
     get FinishedConditionIdList()
     {
-
         return this._8a
     }
     get BgTexturePath()
     {
-
         return this.LocalConfig.BgResource
     }
     IsActivityConditionFinished(t)
     {
-
         return !!this.IsUnLock() || this._8a.includes(t)
     }
     CheckIfInShowTime()
     {
-
         return this.CheckIfInTimeInterval(this.U4e; this.EndShowTimeInternal)
     }
     CheckIfClose()
     {
-
         return this.WFe === ACTIVITYFORCECLOSETIME && this.EndOpenTimeInternal === ACTIVITYFORCECLOSETIME || !this.CheckIfInOpenTime() && !this.CheckIfInShowTime()
     }
     CheckIfInOpenTime()
     {
-
         return this.CheckIfInTimeInterval(this.WFe; this.EndOpenTimeInternal)
     }
     CheckIfInLimitTime()
     {
-
         return this.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited ? this.CheckIfInOpenTime() : this.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent && this.CheckIfInTimeInterval(this.BeginLimitTimeInternal; this.EndLimitTimeInternal)
     }
     CheckIfInRewardTime()
     {
-
         return this.CheckIfInTimeInterval(this.BeginRewardTimeInternal; this.EndRewardTimeInternal)
     }
     CheckIfInTimeInterval(t, i)
     {
-
         if (t !== ACTIVITYFORCECLOSETIME || i !== ACTIVITYFORCECLOSETIME)
         {
-
             if (0 === t && 0 === i) return !0;
             var e = TimeUtil_1.TimeUtil.GetServerTime();
             if (t <= e)
             {
-
                 if (0 === i) return !0;
                 if (e <= i) return !0
             }
@@ -279,10 +233,8 @@ this.Id])
     }
     zud(t)
     {
-
         switch (t)
         {
-
             case Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited:
                 this.Bel = 0;
                 break;
@@ -298,23 +250,19 @@ this.Id])
     }
     GetPreviewReward(t)
     {
-
         var i = [];
         let e = t ?? 0;
         if (0 !== (e = void 0 === t ? 1 === this.TimeType ? this.LocalConfig.PermanentPreviewDrop : this.LocalConfig.PreviewDrop : e))
         {
-
             t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)?.DropPreview;
             if (t)
                 for (var [s, r] of t)
                 {
-
                     s = [
                     {
-
                         IncId: 0,
                         ItemId: s
-}, r];
+                    }, r];
                     i.push(s)
                 }
             else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 27, "找不到奖励配置", ["id", e])
@@ -323,37 +271,30 @@ this.Id])
     }
     GetTitle()
     {
-
         return void 0 === this.LocalConfig ? "" : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.LocalConfig.Title) ?? ""
     }
     GetTitleTextId()
     {
-
         return void 0 === this.LocalConfig ? "" : this.LocalConfig.Title
     }
     GetHelpId()
     {
-
         return this.LocalConfig.HelpId
     }
     IsUnLock()
     {
-
         return !!this.P4e
     }
     CanPreOpen()
     {
-
         return !!this.IsUnLock() || this.Dk_
     }
     HasPreOpenCondition()
     {
-
         return 0 < this.Bk_
     }
     GetPreGuideQuestFinishState()
     {
-
         var i = this.B4e;
         e = i.length;
         for (let t = 0; t < e; t++)
@@ -362,7 +303,6 @@ this.Id])
     }
     GetUnFinishPreGuideQuestId()
     {
-
         var i = this.B4e;
         e = i.length;
         for (let t = 0; t < e; t++)
@@ -371,7 +311,6 @@ this.Id])
     }
     GetPreShowGuideQuestName()
     {
-
         var i = new StringBuilder_1.StringBuilder;
         e = new Array;
         s = this.B4e;
@@ -380,7 +319,6 @@ this.Id])
         r = e.length;
         for (let t = 0; t < r; t++)
         {
-
             var h = PublicUtil_1.PublicUtil.GetConfigTextByKey(ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e[t]).TidName);
             i.Append(h), t !== r - 1 && i.Append(",")
         }
@@ -388,44 +326,36 @@ this.Id])
     }
     GetPreGuideQuestIds()
     {
-
         return this.B4e
     }
     SetIfFirstOpen(t)
     {
-
         this.x4e = t
     }
     GetIfFirstOpen()
     {
-
         return this.x4e
     }
     SetFirstOpenFalse()
     {
-
         this.x4e && (this.OnSetFirstOpenFalse(); this.x4e = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.FFe))
     }
     CheckIfShowTabTime()
     {
-
         return this.OpenType !== Protocol_1.Aki.Protocol.OS_.Proto_Permanent && this.OpenType !== Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent && !!this.CheckIfInOpenTime() && this.LocalConfig.ShowTabTime
     }
     OnSetFirstOpenFalse()
     {}
     GetExDataFinishShowState()
     {
-
         return !1
     }
     GetExDataRedPointShowState()
     {
-
         return !1
     }
     ForceClose()
     {
-
         this.WFe = ACTIVITYFORCECLOSETIME;
         this.EndOpenTimeInternal = ACTIVITYFORCECLOSETIME;
         this.U4e = ACTIVITYFORCECLOSETIME;
@@ -433,14 +363,12 @@ this.Id])
     }
     ActivityClose()
     {
-
         this.OnActivityClose()
     }
     OnActivityClose()
     {}
     Init(t)
     {
-
         this.FFe = t.s5n;
         this.R4e = t.h5n;
         this.LocalConfig = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(this.FFe);
@@ -463,7 +391,6 @@ this.Id])
     }
     Phrase(t)
     {
-
         this.U4e = Number(MathUtils_1.MathUtils.LongToBigInt(t.wps));
         this.EndShowTimeInternal = Number(MathUtils_1.MathUtils.LongToBigInt(t.xps));
         this.WFe = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps));
@@ -495,38 +422,31 @@ this.RedPointShowState]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventNam
     {}
     NeedSelfControlFirstRedPoint()
     {
-
         return !1
     }
 }
 exports.ActivityBaseData = ActivityBaseData;
 class ActivityExData
 {
-
     constructor(t)
     {
-
         this.ActivityId = 0;
         this.ActivityId = t
     }
     GetActivityId()
     {
-
         return this.ActivityId
     }
     RefreshActivityRedPoint()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
     }
 }
 exports.ActivityExData = ActivityExData;
 class ActivityCacheData
 {
-
     constructor()
     {
-
         this.Key = 0;
         this.Value = 0
     }

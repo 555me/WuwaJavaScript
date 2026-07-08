@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, e, s)
 {
-
     var h;
     o = arguments.length;
     r = o < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, e, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VehicleSkillComponent = void 0;
@@ -24,10 +22,8 @@ Global_1 = require("../../../Global");
 BaseSkillComponent_1 = require("../../Character/Common/Component/Skill/BaseSkillComponent");
 let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillComponent_1.BaseSkillComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Jzr = Stats_1.Stat.Create("Vehicle DoSkillBegin Target&Rotation");
         this.oRe = void 0;
@@ -36,22 +32,18 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
     }
     static get Dependencies()
     {
-
-        return [250]
+        return [252]
     }
     OnInit()
     {
-
-        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(251); this.Gce = this.Entity.GetComponent(252); this.fBf = this.ActorComp, !0)
+        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(253); this.Gce = this.Entity.GetComponent(254); this.fBf = this.ActorComp, !0)
     }
     GetMainAnimInstance()
     {
-
         return this.oRe.MainAnimInstance
     }
     DoSkillBeginMoveAction(t, i)
     {
-
         this.TagComp?.HasTag(1616400338) && this.Gce?.SetForceSpeed(Vector_1.Vector.ZeroVector);
         this.Jzr.Start();
         this.SetSkillTargetDirection(i.SkillDirection, i.SkillTarget.SkillTargetPriority);
@@ -60,10 +52,8 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
     }
     SetSkillTargetDirection(t; i = 0)
     {
-
         if (this.LockOnComp?.Valid) switch (t)
         {
-
             case 0:
                 this.SkillTarget?.Valid ? this.ZZr() : 6 === i ? this.ten() : this.een();
                 break;
@@ -79,18 +69,15 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
     }
     een()
     {
-
         this.fBf.IsAutonomousProxy && this.IsHasInputDir() && (MathUtils_1.MathUtils.LookRotationUpFirst(this.fBf.InputDirectProxy; this.Gce.GravityUp; this.TmpRotator); this.TmpTransform.Set(this.fBf.ActorLocationProxy; this.TmpRotator.Quaternion(); this.fBf.ActorScaleProxy); this.fBf.SetActorTransform(this.TmpTransform.ToUeTransform(), "载具.释放技能.转向输入方向", !1, 1))
     }
     IsHasInputDir()
     {
-
         var t;
         return !!this.CheckIsLoaded() && (t = this.fBf.InputDirectProxy, 0 < Math.abs(t.X) || 0 < Math.abs(t.Y))
     }
     ten()
     {
-
         this.TmpRotator.FromUeRotator(Global_1.Global.CharacterCameraManager.GetCameraRotation());
         this.TmpRotator.Vector(this.TmpVector), MathUtils_1.MathUtils.LookRotationUpFirst(this.TmpVector; this.fBf?.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy; this.TmpRotator);
         this.TmpTransform.Set(this.fBf.ActorLocationProxy; this.TmpRotator.Quaternion(); this.fBf.ActorScaleProxy);
@@ -98,12 +85,10 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
     }
     ZZr()
     {
-
         this.SkillTarget && (this.TmpVector.FromUeVector(this.GetTargetTransform().GetLocation()); this.TmpVector.SubtractionEqual(this.fBf.ActorLocationProxy), MathUtils_1.MathUtils.LookRotationUpFirst(this.TmpVector; this.fBf?.MoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy; this.TmpRotator); this.fBf.SetActorRotation(this.TmpRotator.ToUeRotator(), "载具.释放技能.转向技能目标", !1))
     }
     DoSkillEndMoveAction(t)
     {
-
         this.oRe?.CancelForceDisableAnimOptimization(4)
     }
 };

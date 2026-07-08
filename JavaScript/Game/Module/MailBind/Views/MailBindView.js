@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MailBindView = void 0;
@@ -24,10 +23,8 @@ HelpController_1 = require("../../Help/HelpController");
 MailBindController_1 = require("../MailBindController");
 class MailBindView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNe = void 0;
         this.DNe = void 0;
@@ -37,48 +34,40 @@ class MailBindView extends UiViewBase_1.UiViewBase
         this.KZs = !1;
         this.ail = () =>
         {
-
             MailBindController_1.MailBindController.MailBindRequest();
             this.KZs ? KuroSdkController_1.KuroSdkController.PostKuroSdkEvent(13) : ControllerHolder_1.ControllerHolder.ChannelController.OpenKuroStreet(), MailBindController_1.MailBindController.RecordMailBindJumpToWebView()
         };
         this.B6e = () =>
         {
-
             this.CloseMe()
         };
         this.Nwn = () =>
         {
-
             MailBindController_1.MailBindController.MailBindRewardRequest()
         };
         this.lil = () =>
         {
-
             var i = this.KZs ? "Mail_Activity_HelpId02" : "Mail_Activity_HelpId01";
             i = CommonParamById_1.configCommonParamById.GetIntConfig(i);
             HelpController_1.HelpController.OpenHelpById(i)
         };
         this.oil = () =>
         {
-
             this.Refresh()
         }
     }
     async OnCreateAsync()
     {
-
         await MailBindController_1.MailBindController.MailBindInfoRequestAsync()
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
 this.Nwn]]
     }
     async OnBeforeStartAsync()
     {
-
         void 0 === this.OpenParam && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "邮箱绑定界面必须传入参数");
         this.KZs = this.OpenParam;
         var i = this.GetItem(0);
@@ -93,7 +82,6 @@ this.ANe.CreateThenShowByActorAsync(n.GetOwner())])
     }
     OnStart()
     {
-
         var i = this.KZs ? "Mail_Activity_Function_Entry02" : "Mail_Activity_Function_Entry01";
         i = (this.lqe.SetTitleByTextIdAndArgNew(i); this.lqe.SetCloseCallBack(this.B6e); this.lqe?.SetHelpCallBack(this.lil); this.KZs ? "SP_MailBindIcon" : "SP_KuroStreetIcon");
         i = (this.lqe.SetTitleIconByResourceId(i); this.KZs ? "Mail_Activity_Title02" : "Mail_Activity_Title");
@@ -106,35 +94,29 @@ this.ANe.CreateThenShowByActorAsync(n.GetOwner())])
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMailBindInfoNotify; this.oil)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMailBindInfoNotify; this.oil)
     }
     OnBeforeShow()
     {
-
         this.Refresh()
     }
     Refresh()
     {
-
         this.FNe();
         this._Oe()
     }
     FNe()
     {
-
         var i = ModelManager_1.ModelManager.MailBindModel;
         t = this.KZs && i.GetIsReward();
         this.LNe.SetTimeTextVisible(t), t && (t = i.GetRemainTimeText(i.GetCloseTime()) ?? ""; this.LNe.SetTimeTextByText(t))
     }
     _Oe()
     {
-
         var i = ModelManager_1.ModelManager.MailBindModel.GetState();
         this.GetItem(6)?.SetUIActive(0 === i);
         this.GetButton(7)?.RootUIComp.SetUIActive(1 === i);

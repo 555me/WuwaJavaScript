@@ -1,40 +1,48 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCheckEntitiesExist = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager");
+const Log_1 = require("../../../Core/Common/Log");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+ModelManager_1 = require("../../Manager/ModelManager");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
+LevelGeneralContextDefine_1 = require("../LevelGeneralContextDefine");
 class LevelConditionCheckEntitiesExist extends LevelGeneralBase_1.LevelConditionBase
 {
-
-    CheckNew(e, r)
+    CheckNew(e, n, ...t)
     {
-
-        var a = e;
-        if (!a) return !1;
-        let t = !0;
-        for (const i of a.EntityIds)
+        var i = e;
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 79, "[CheckEntitiesExist] conditionInfo为空"), !1;
+        var r;
+        e = t[0];
+        o = this.YEv(e);
+        let a = !0;
+        for (const l of i.EntityIds)
         {
-
-            var n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
-            s = (n?.Valid && n?.Entity?.Valid) ?? !1;
-            if (s !== a.IsExist)
+            let e = !1;
+            if ((e = o !== l && (((r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l))?.Valid && r?.Entity?.Valid) ?? !1)) !== i.IsExist)
             {
-
-                t = !1;
+                a = !1;
                 break
             }
-            if (s && a.IsFinishLoading && !n?.Entity?.IsInit)
-            {
-
-                t = !1;
-                break
-            }
+            if (e && i.IsFinishLoading)
+                if (!ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l)?.Entity?.IsInit)
+                {
+                    a = !1;
+                    break
+                }
         }
-        return t
+        return a
+    }
+    YEv(e)
+    {
+        if (e)
+        {
+            e = LevelGeneralContextDefine_1.GeneralContext.ExtractContext(e, 10);
+            if (e && e.EventName === EventDefine_1.EEventName.RemoveEntity) return e.Params?.[1]?.PbDataId
+        }
     }
 }
 exports.LevelConditionCheckEntitiesExist = LevelConditionCheckEntitiesExist;

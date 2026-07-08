@@ -2,18 +2,15 @@
 
 function getTipsByNodeType(e)
 {
-
     return exports.nodeTips[e]
 }
 var EInformationViewType, EInformationBoardType, ESpecialGamePlayConfigType, EEnableSystemType, EGradingSystemVarType, EQuestScheduleType, EQuestScheduleUiType, EStatisticsEventType, EPlayerHitStatisticsType, EPlayerDamageInfoType, EChildQuest, ESkillType, ESkillCategory, EUseSkillCheckType, ETargetBattleAttribute, EAttributeToTarget;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.repeatBanList = exports.getSkillTypeFromCnName = exports.getSkillTypesCn = exports.flatBehaviorTree = exports.questRegionToCnName = exports.questCnNameToRegion = exports.questRegionCNMapper = exports.defaultQuestRegion = exports.questTypeToCnName = exports.questCnNameToType = exports.questTypeCNMapper = exports.defaultQuestType = exports.questSubTypeBinding = exports.questSubTypeCnMapper = exports.questFailedConfigs = exports.EAttributeToTarget = exports.ETargetBattleAttribute = exports.combatStateConfig = exports.EUseSkillCheckType = exports.elementGenreCnMap = exports.skillTypeCnMap = exports.skillGenreCnMap = exports.ESkillCategory = exports.ESkillType = exports.childQuestsForTest = exports.childQuestConfigs = exports.childQuestForLevelPlay = exports.childQuestForQuest = exports.EChildQuest = exports.EPlayerDamageInfoType = exports.EPlayerHitStatisticsType = exports.EStatisticsEventType = exports.EQuestScheduleUiType = exports.EQuestScheduleType = exports.EGradingSystemVarType = exports.EEnableSystemType = exports.ESpecialGamePlayConfigType = exports.EInformationBoardType = exports.EInformationViewType = exports.getTipsByNodeType = exports.nodeTips = void 0;
 exports.nodeTips = {
-
     Start: "",
     QuestSucceed: "任务完成，终止行为树",
     QuestFailed: "任务失败，终止行为树",
@@ -31,14 +28,12 @@ exports.nodeTips = {
 exports.getTipsByNodeType = getTipsByNodeType,
     function (e)
     {
-
         e.LevelPlay = "LevelPlay";
         e.BossRushBuffInfo = "BossRushBuffInfo";
         e.DangoAbyss = "DangoAbyss"
     }(EInformationViewType = exports.EInformationViewType || (exports.EInformationViewType = {})), (EInformationBoardType = exports.EInformationBoardType || (exports.EInformationBoardType = {})).DangoAbyss = "DangoAbyss", (ESpecialGamePlayConfigType = exports.ESpecialGamePlayConfigType || (exports.ESpecialGamePlayConfigType = {})).Stalking = "Stalking", (EEnableSystemType = exports.EEnableSystemType || (exports.EEnableSystemType = {})).GradingSystem = "GradingSystem",
     function (e)
     {
-
         e.Score = "Score";
         e.Grade = "Grade";
         e.Wave = "Wave";
@@ -46,7 +41,6 @@ exports.getTipsByNodeType = getTipsByNodeType,
     }(EGradingSystemVarType = exports.EGradingSystemVarType || (exports.EGradingSystemVarType = {})),
     function (e)
     {
-
         e.None = "None";
         e.ChildQuestCompleted = "ChildQuestCompleted";
         e.EntityHP = "EntityHP";
@@ -61,13 +55,11 @@ exports.getTipsByNodeType = getTipsByNodeType,
     }(EQuestScheduleType = exports.EQuestScheduleType || (exports.EQuestScheduleType = {})),
     function (e)
     {
-
         e.Task = "Task";
         e.LevelPlay = "LevelPlay"
     }(EQuestScheduleUiType = exports.EQuestScheduleUiType || (exports.EQuestScheduleUiType = {})),
     function (e)
     {
-
         e.Collect = "Collect";
         e.UseSkill = "UseSkill";
         e.UseSkillNew = "UseSkillNew";
@@ -80,19 +72,16 @@ exports.getTipsByNodeType = getTipsByNodeType,
     }(EStatisticsEventType = exports.EStatisticsEventType || (exports.EStatisticsEventType = {})),
     function (e)
     {
-
         e.HitCount = "HitCount";
         e.BeDamage = "BeDamage"
     }(EPlayerHitStatisticsType = exports.EPlayerHitStatisticsType || (exports.EPlayerHitStatisticsType = {})),
     function (e)
     {
-
         e.DamagePoint = "DamagePoint";
         e.DamagePercentage = "DamagePercentage"
     }(EPlayerDamageInfoType = exports.EPlayerDamageInfoType || (exports.EPlayerDamageInfoType = {})),
     function (e)
     {
-
         e.DoInteract = "DoInteract";
         e.ReachArea = "ReachArea";
         e.Kill = "Kill";
@@ -137,11 +126,9 @@ const childQuestAll = Object.values(EChildQuest);
 
 function createQuestTypeCnNameMap()
 {
-
     var e = new Map;
     for (const o in exports.questTypeCNMapper)
     {
-
         var t = Number(o);
         e.set(exports.questTypeCNMapper[t], t)
     }
@@ -150,15 +137,12 @@ function createQuestTypeCnNameMap()
 exports.childQuestForQuest = new Set(childQuestAll);
 exports.childQuestForLevelPlay = new Set(childQuestAll.filter(e => e !== EChildQuest.EnterDungeon && e !== EChildQuest.FinishDungeon));
 exports.childQuestConfigs = {
-
     DoInteract:
     {
-
         OnlineParticipateRule: "AnyPlayer"
     },
     ReachArea:
     {
-
         OnlineParticipateRule: "AnyPlayer"
     },
     Kill:
@@ -167,7 +151,6 @@ exports.childQuestConfigs = {
     {},
     UseSkill:
     {
-
         OnlineParticipateRule: "AnyPlayer"
     },
     GetSkill:
@@ -242,14 +225,12 @@ exports.childQuestConfigs = {
 exports.childQuestsForTest = [],
     function (e)
     {
-
         e.NormalSkill = "NormalSkill";
         e.VisionSkill = "VisionSkill";
         e.CharacterFightSkill = "CharacterFightSkill"
     }(ESkillType = exports.ESkillType || (exports.ESkillType = {})),
     function (e)
     {
-
         e[e.NoCategory = -1] = "NoCategory";
         e[e.Normal = 0] = "Normal";
         e[e.Accumulating = 1] = "Accumulating";
@@ -266,8 +247,7 @@ exports.childQuestsForTest = [],
         e[e.SwitchSkill = 12] = "SwitchSkill"
     }(ESkillCategory = exports.ESkillCategory || (exports.ESkillCategory = {}));
 exports.skillGenreCnMap = {
-
-[ESkillCategory.Normal]: "普通攻击",
+    [ESkillCategory.Normal]: "普通攻击",
     [ESkillCategory.Accumulating]: "蓄力攻击",
     [ESkillCategory.ESkill]: "E技能",
     [ESkillCategory.RSkill]: "大招",
@@ -283,14 +263,12 @@ exports.skillGenreCnMap = {
     [ESkillCategory.NoCategory]: "无类型"
 };
 exports.skillTypeCnMap = {
-
     NormalSkill: "角色通用技能",
     VisionSkill: "战斗幻象",
     CharacterFightSkill: "角色战斗技能"
 };
 exports.elementGenreCnMap = {
-
-[0]: "物理",
+        [0]: "物理",
         1: "冷凝",
         2: "热熔",
         3: "导电",
@@ -300,7 +278,6 @@ exports.elementGenreCnMap = {
     },
     function (e)
     {
-
         e.CheckSkillGenre = "CheckBySkillGenre";
         e.CheckSkillId = "CheckBySkillId";
         e.CheckVisionSummonId = "CheckVisionSummonId";
@@ -308,33 +285,27 @@ exports.elementGenreCnMap = {
         e.CheckFollowShooterSkillId = "CheckFollowShooterSkillId"
     }(EUseSkillCheckType = exports.EUseSkillCheckType || (exports.EUseSkillCheckType = {}));
 exports.combatStateConfig = {
-
         "无冠者":
         {
-
             "濒死": "怪物.MB1Wuguanzhe00601.濒死触发",
             "二阶段": "怪物.MB1Wuguanzhe00601.转二阶段镜头",
             "三阶段": "怪物.MB1Wuguanzhe00601.转三阶段镜头"
         },
         "路迟":
         {
-
             "半血演出": "怪物.common.状态标识.可以表演"
         },
         "控物":
         {
-
             "被控中": "关卡.Common.属性.被控中"
         }
     },
     function (e)
     {
-
         e.Player = "Player";
         e.Monster = "Monster"
     }(ETargetBattleAttribute = exports.ETargetBattleAttribute || (exports.ETargetBattleAttribute = {})), (EAttributeToTarget = exports.EAttributeToTarget || (exports.EAttributeToTarget = {})).Health = "Health";
 exports.questFailedConfigs = {
-
     Timer:
     {},
     TimeRange:
@@ -349,7 +320,6 @@ exports.questFailedConfigs = {
     {},
     IsTeamDeathFailure:
     {
-
         OnlineParticipateRule: "AllPlayers"
     },
     IsNonAiTeamDeathFailure:
@@ -360,19 +330,16 @@ exports.questFailedConfigs = {
     {},
     RangeLimiting:
     {
-
         OnlineParticipateRule: "AllPlayers"
     },
     EntityAlert:
     {},
     EntityDistanceLimiting:
     {
-
         OnlineParticipateRule: "AllPlayers"
     },
     EntityDeathCondition:
     {
-
         OnlineParticipateRule: "AllPlayers"
     },
     EntityStateCondition:
@@ -395,14 +362,12 @@ exports.questFailedConfigs = {
     {}
 };
 exports.questSubTypeCnMapper = {
-
-[1]: "2.3团子活动任务"
+    [1]: "2.3团子活动任务"
 };
 exports.questSubTypeBinding = new Map([[10, new Set([1])]]);
 exports.defaultQuestType = 2;
 exports.questTypeCNMapper = {
-
-[100]: "测试",
+    [100]: "测试",
     1: "主线",
     2: "支线",
     3: "角色",
@@ -417,23 +382,19 @@ const questTypeCnNameMap = createQuestTypeCnNameMap();
 
 function questCnNameToType(e)
 {
-
     return questTypeCnNameMap.get(e) ?? 1
 }
 
 function questTypeToCnName(e)
 {
-
     return exports.questTypeCNMapper[e]
 }
 
 function createQuestRegionCnNameMap()
 {
-
     var e = new Map;
     for (const o in exports.questRegionCNMapper)
     {
-
         var t = Number(o);
         e.set(exports.questRegionCNMapper[t], t)
     }
@@ -443,8 +404,7 @@ exports.questCnNameToType = questCnNameToType;
 exports.questTypeToCnName = questTypeToCnName;
 exports.defaultQuestRegion = 1;
 exports.questRegionCNMapper = {
-
-[100]: "测试",
+    [100]: "测试",
     1: "云陵谷",
     2: "中曲台地",
     3: "荒石高地",
@@ -473,27 +433,22 @@ const questRegionCnNameMap = createQuestRegionCnNameMap();
 
 function questCnNameToRegion(e)
 {
-
     return questRegionCnNameMap.get(e) ?? 1
 }
 
 function questRegionToCnName(e)
 {
-
     return exports.questRegionCNMapper[e]
 }
 
 function flatNode(t, o, e)
 {
-
     switch (o.set(t.Id,
         {
-
             ...t,
             ParentNodeId: e?.Id
         }), t.Type)
     {
-
         case "Start":
         case "AlwaysTrue":
         case "AlwaysFalse":
@@ -511,14 +466,12 @@ function flatNode(t, o, e)
         case "ParallelSelect":
             t.Children.forEach(e =>
             {
-
                 flatNode(e, o, t)
             });
             break;
         case "ConditionSelector":
             t.Slots.forEach(e =>
             {
-
                 flatNode(e.Node, o, t)
             })
     }
@@ -526,25 +479,21 @@ function flatNode(t, o, e)
 
 function flatBehaviorTree(e)
 {
-
     var t = new Map;
     return flatNode(e.Root, t), t
 }
 
 function getSkillTypesCn()
 {
-
     const t = [];
     return Object.keys(ESkillType).forEach(e =>
     {
-
         t.push(exports.skillTypeCnMap[e])
     }), t
 }
 
 function getSkillTypeFromCnName(e)
 {
-
     for (const t of Object.keys(exports.skillTypeCnMap))
         if (exports.skillTypeCnMap[t] === e) return t
 }

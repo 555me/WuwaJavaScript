@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FRIEND_ALL_UPDATE_INTERVAL_MINUTES = exports.FRIEND_BUTTON_MASK_MILLISECONDS = exports.SENSITIVITYTIPS_DISPLAY_MILISECOND = exports.OFFLINETIME_DAYSHOW_LIMIT = void 0;

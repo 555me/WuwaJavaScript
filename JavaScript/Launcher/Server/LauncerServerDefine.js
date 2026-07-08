@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LauncherServerDefine = void 0;
 class LauncherServerDefine
 {
-
     static GetServerLimitConfig(e)
     {
-
         return 0 === this.Iff.size && (this.Iff.set("America"; this.Tff); this.Iff.set("Asia"; this.bff); this.Iff.set("Europe"; this.Rff); this.Iff.set("HMT"; this.wff); this.Iff.set("SEA"; this.Lff));
         this.Iff.get(e) ?? []
     }

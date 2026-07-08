@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, o, e)
 {
-
     var a;
     s = arguments.length;
     n = s < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, o) : e;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, o, e)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchEntityDataComponent = void 0;
@@ -26,10 +24,8 @@ FloroRanchComponentDefine_1 = require("../FloroRanchComponentDefine");
 FloroRanchEntityDataBaseComponent_1 = require("./FloroRanchEntityDataBaseComponent");
 let FloroRanchEntityDataComponent = class FloroRanchEntityDataComponent extends FloroRanchEntityDataBaseComponent_1.FloroRanchEntityDataBaseComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EntityId = 0;
         this.EntityType = 1;
@@ -50,7 +46,6 @@ let FloroRanchEntityDataComponent = class FloroRanchEntityDataComponent extends 
     }
     RefreshEntityData(t)
     {
-
         this.EntityId = t.Tru;
         this.EntityType = t.h5n;
         this.LastPoint = this.Point;
@@ -60,21 +55,19 @@ let FloroRanchEntityDataComponent = class FloroRanchEntityDataComponent extends 
         this.StartDay = t.Rru;
         this.TagId = t.m5n;
         this.TagData.SetTagId(this.TagId);
-        var i = t.UJp;
-        i && this.TagData.SetDynamicParams(Number(MathUtils_1.MathUtils.LongToBigInt(i.DJp)), Number(MathUtils_1.MathUtils.LongToBigInt(i.xJp)), Number(MathUtils_1.MathUtils.LongToBigInt(i.BJp)));
+        var i = t.bc0;
+        i && this.TagData.SetDynamicParams(Number(MathUtils_1.MathUtils.LongToBigInt(i.Pc0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Ac0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Uc0)));
         this.BJ1(t.Uru);
         this.Count = t.D8n;
         this.DailySaleData.SetAmount(Number(MathUtils_1.MathUtils.LongToBigInt(t.a7u)))
     }
     BJ1(t)
     {
-
         this.BuffMap.clear();
         this.TipShowBuffList.length = 0;
         this.$Hu.length = 0;
         for (const o of t)
         {
-
             var i = new FloroRanchBuffData_1.FloroRanchBuffData;
             i.RefreshBuffData(o);
             this.BuffMap.set(i.GetInstanceId(), i);
@@ -83,12 +76,10 @@ let FloroRanchEntityDataComponent = class FloroRanchEntityDataComponent extends 
     }
     UpdateBuff(t)
     {
-
         t.h5n === Protocol_1.Aki.Protocol.GSu.Proto_BuffOpAdd ? this.AddBuff(t.C7c) : t.h5n === Protocol_1.Aki.Protocol.GSu.Proto_BuffOpRemove ? this.RemoveBuff(t.C7c) : this.RefreshBuff(t.C7c)
     }
     AddBuff(t)
     {
-
         var i = this.BuffMap.get(t.Tru);
         i ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "Buff is already exist!", ["Entity";
 this.Info()], ["BuffId";
@@ -97,55 +88,38 @@ i.GetInstanceId()], ["AddBuffInstanceId", t.Tru]) : ((i = new FloroRanchBuffData
     }
     RemoveBuff(t)
     {
-
         var i = this.BuffMap.get(t.Tru);
         i ? (this.BuffMap.delete(i.GetInstanceId()), i.IsShowOnTip && this.TipShowBuffList.splice(this.TipShowBuffList.indexOf(i), 1), i.IsShowEffect && this.$Hu.splice(this.$Hu.indexOf(i), 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "Buff is not exist!", ["Entity";
 this.Info()], ["BuffId", t.s5n], ["BuffInstanceId", t.Tru])
     }
     RefreshBuff(t)
     {
-
         var i = this.BuffMap.get(t.Tru);
         i ? i.RefreshBuffData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "Buff is not exist!", ["Entity";
 this.Info()], ["BuffId", t.s5n], ["BuffInstanceId", t.Tru])
     }
     AddBuffDataToShowList(t)
     {
-
         t.IsShowOnTip && this.TipShowBuffList.push(t), t.IsShowEffect && this.$Hu.push(t)
     }
     GetMinRemindDayBuff()
     {
-
         if (0 !== this.$Hu.length) return this.$Hu.reduce((t, i) => i.RemindDay < t.RemindDay ? i : t; this.$Hu[0])
     }
     Info()
     {
-
-        return `EntityId: ${
-
-this.EntityId
-}, EntityType: ${
-
-this.EntityType
-}, Point: ${
-
-this.Point
-}, TagId: ` + this.TagId
+        return `EntityId: ${this.EntityId}, EntityType: ${this.EntityType}, Point: ${this.Point}, TagId: ` + this.TagId
     }
     DebugInfo()
     {
-
         return "EntityId: " + this.EntityId
     }
     Remove()
     {
-
         this.Tld = !0
     }
     get IsValid()
     {
-
         return !this.Tld
     }
 };

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, i, o)
 {
-
     var s;
     n = arguments.length;
     r = n < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, i, o)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiDangoOddsComponent = void 0;
@@ -27,10 +25,8 @@ UiModelUtil_1 = require("../../UiModelUtil");
 UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiDangoOddsComponent = class UiDangoOddsComponent extends UiModelComponentBase_1.UiModelComponentBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.UiModelActorComponent = void 0;
         this.UiModelDataComponent = void 0;
@@ -39,13 +35,11 @@ let UiDangoOddsComponent = class UiDangoOddsComponent extends UiModelComponentBa
         this.xzi = Vector_1.Vector.Create(0, 0, 120);
         this.Fwr = () =>
         {
-
             this.Fjs()
         }
     }
     OnInit()
     {
-
         this.UiOddsItem = new RacingBetsOddsItem_1.RacingBetsOddsItem;
         this.UiOddsItem.CreateByResourceIdAsync("UiItem_RoleBetNum", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop));
         this.NeedTick = !0;
@@ -54,42 +48,35 @@ let UiDangoOddsComponent = class UiDangoOddsComponent extends UiModelComponentBa
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Fwr)
     }
     OnTick(e)
     {
-
         this.Fjs()
     }
     OnEnd()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Fwr);
         this.UiOddsItem.Destroy()
     }
     Fjs()
     {
-
         var e, t;
         this.UiModelActorComponent && (e = this.UiModelActorComponent.GetActor(); t = this.UiModelActorComponent.Actor.GetActorScale3D().Z; this.bDc.Multiply(t; this.xzi); t = UiModelUtil_1.UiModelUtil.GetActorLguiPos(e; this.xzi); this.UiOddsItem.SetItemOffset(t))
     }
     SetOffset(e)
     {
-
         0 !== e && (this.bDc.Z = e)
     }
     Refresh(e, t, i)
     {
-
         this.UiOddsItem.RefreshUi(e, t, i)
     }
     SetVisible(e)
     {
-
         this.UiOddsItem.SetVisible(e)
     }
 };
-UiDangoOddsComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(29)], UiDangoOddsComponent);
+UiDangoOddsComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(30)], UiDangoOddsComponent);
 exports.UiDangoOddsComponent = UiDangoOddsComponent;
 //# sourceMappingURL=UiDangoOddsComponent.js.map

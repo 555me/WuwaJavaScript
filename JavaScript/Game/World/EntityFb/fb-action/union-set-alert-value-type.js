@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSetAlertValueType = exports.unionToUnionSetAlertValueType = exports.UnionSetAlertValueType = void 0;
@@ -13,10 +12,8 @@ var UnionSetAlertValueType;
 
 function unionToUnionSetAlertValueType(e, t)
 {
-
     switch (UnionSetAlertValueType[e])
     {
-
         case "NONE":
             return;
         case "AddOrSubAlertValue":
@@ -34,10 +31,8 @@ function unionToUnionSetAlertValueType(e, t)
 
 function unionListToUnionSetAlertValueType(e, t, r)
 {
-
     switch (UnionSetAlertValueType[e])
     {
-
         case "NONE":
             return;
         case "AddOrSubAlertValue":
@@ -53,7 +48,6 @@ function unionListToUnionSetAlertValueType(e, t, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AddOrSubAlertValue = 1] = "AddOrSubAlertValue";
     e[e.CustomAlertValue = 2] = "CustomAlertValue";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PrizeDrawingTearCoverItem = exports.PrizeDrawingTearCoverItemBase = void 0;
@@ -29,35 +28,28 @@ AUDIO_FADE_OUT_TIME = 1e3;
 DRAG_START_DISTANCE = .1;
 class PrizeDrawingTearCoverItemBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TearItem = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     AttachTearItemToContent(i)
     {
-
         this.TearItem && this.TearItem.Destroy(), (this.TearItem = i).GetRootItem().K2_AttachTo(this.GetItem(0))
     }
     GetTearItem()
     {
-
         return this.TearItem
     }
 }
 class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = PrizeDrawingTearCoverItemBase)
 {
-
     constructor()
     {
-
         super(...arguments);
         this.a7d = [];
         this.iqm = [];
@@ -86,12 +78,10 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UINiagara], [3, UE.UINiagara], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UINiagara], [11, UE.UITexture], [12, UE.UINiagara], [13, UE.UINiagara], [14, UE.UIItem], [15, UE.UIItem]]
     }
     OnStart()
     {
-
         this.eAm = this.GetItem(1);
         this.sqm = this.GetItem(5);
         var t = this.eAm.GetAttachUIChildren();
@@ -101,7 +91,6 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
         this.rqm.push(this.GetItem(6); this.GetItem(7); this.GetItem(8); this.GetItem(9));
         this.rqm.forEach(i =>
         {
-
             this.oqm.push(new LevelSequencePlayer_1.LevelSequencePlayer(i))
         });
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
@@ -109,20 +98,16 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     OnBeforeDestroy()
     {
-
         this.SPe?.Clear();
         this.oqm.forEach(i =>
         {
-
             i.Clear()
         }), void 0 !== this.PGm && AudioSystem_1.AudioSystem.ExecuteAction(this.PGm, 0)
     }
     OnTick(t)
     {
-
         if (!this.l7d)
         {
-
             t > DRAG_START_DISTANCE && !this.LGm && (this.LGm = !0; this.AGm());
             var s = 1 / this.a7d.length;
             e = Math.abs(t % s) / s;
@@ -132,12 +117,10 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     IsUnOpened()
     {
-
         return !this.l7d
     }
     m7d(i)
     {
-
         this.a7d[this.h7d]?.SetUIActive(!1);
         this.a7d[i]?.SetUIActive(!0);
         this.iqm[this.h7d]?.SetUIActive(!1);
@@ -146,22 +129,18 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     aqm(i)
     {
-
         this.rqm[this.nqm]?.SetUIActive(!1);
         this.rqm[i]?.SetUIActive(!0);
         this.nqm = i
     }
     SetTearShadowActive(i)
     {
-
         this.sqm?.SetUIActive(i)
     }
     Open(i)
     {
-
         if (this.l7d = !0; this.eAm?.SetUIActive(!1); this.sqm?.SetUIActive(!1); this.aqm(-1); this.OnOpened(), i) switch (0 !== this.wGm && (void 0 !== this.PGm && (AudioSystem_1.AudioSystem.ExecuteAction(this.PGm, 0); this.PGm = void 0), AudioSystem_1.AudioSystem.SetRtpcValue(AUDIO_RTPC_TEAR, 0), AudioSystem_1.AudioSystem.PostEvent(AUDIO_TEAR_LOOP_STOP)); this.wGm)
         {
-
             case 2:
                 AudioSystem_1.AudioSystem.PostEvent(AUDIO_TEAR_OPEN);
                 break;
@@ -174,36 +153,29 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     PlayRevelAnimation()
     {
-
         this.TearItem?.PlayRevelAnimation()
     }
     AGm()
     {
-
         2 === this.wGm ? this.rAm?.SetUIActive(!0) : 1 === this.wGm && this.Nqm?.SetUIActive(!0), 0 !== this.wGm && AudioSystem_1.AudioSystem.PostEvent(AUDIO_TEAR_START)
     }
     OnStartDragging()
     {
-
         0 !== this.wGm && (this.PGm = AudioSystem_1.AudioSystem.PostEvent(AUDIO_TEAR_LOOP))
     }
     OnStopDragging()
     {
-
         0 !== this.wGm && (void 0 !== this.PGm && (AudioSystem_1.AudioSystem.ExecuteAction(this.PGm, 0,
         {
-
             TransitionDuration: AUDIO_FADE_OUT_TIME
         }); this.PGm = void 0), AudioSystem_1.AudioSystem.PostEvent(AUDIO_TEAR_LOOP_STOP))
     }
     OnOpened()
     {
-
         this.OpenedCallback?.()
     }
     Reset()
     {
-
         this.l7d = !1;
         this.eAm.SetUIActive(!0);
         this.m7d(0);
@@ -221,7 +193,6 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     RefreshEffectVisible(i)
     {
-
         this.wGm = i;
         this.sqm.SetUIActive(0 === i);
         this.jqm?.SetUIActive(2 === i);
@@ -231,11 +202,9 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     async CreateTearItem(i, t)
     {
-
         let s = void 0;
         switch (this.TearItem = void 0, t)
         {
-
             case 0:
                 this.TearItem = new PrizeDrawingTearItem_1.PrizeDrawingTearItemSingle;
                 s = "UiItem_PrizeTearItemA";
@@ -256,17 +225,14 @@ class PrizeDrawingTearCoverItem extends(exports.PrizeDrawingTearCoverItemBase = 
     }
     GetFxControl()
     {
-
         return this.jqm
     }
     GetFxControlMinor()
     {
-
         return this.Hqm
     }
     $qm()
     {
-
         this.tAm = this.GetUiNiagara(3);
         this.iAm = this.GetTexture(4);
         this.rAm = this.GetUiNiagara(2);

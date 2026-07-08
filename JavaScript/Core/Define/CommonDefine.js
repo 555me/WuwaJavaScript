@@ -1,10 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
-exports.TRILLION = exports.BILLION = exports.MILLION = exports.THOUSAND = exports.FOUR = exports.THREE = exports.TWO = exports.ONE = exports.ZERO = exports.NEGATIVEONE = exports.INDEX_NONE = exports.MATERIAL_NEED_SELECT_TEXT_PATTERN = exports.MATERIAL_ENOUGHT_TEXT_PATTERN = exports.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN = exports.RATE_10000 = exports.remainTimeTextIdFormat3 = exports.remainTimeTextIdFormat2 = exports.remainTimeTextId = exports.INVALID_VALUE = exports.AVAILABLE_LANGUAGES = exports.PUBLICATION_TYPE = exports.CHS_AUDIO = exports.THAILAND_ISO639_1 = exports.VIETNAM_ISO639_1 = exports.FRANCE_ISO639_1 = exports.INDONESIA_ISO639_1 = exports.PORTUGAL_ISO639_1 = exports.SPAIN_ISO639_1 = exports.GERMANY_ISO639_1 = exports.RUSSIA_ISO639_1 = exports.KOREAN_ISO639_1 = exports.JAPANESE_ISO639_1 = exports.ENGLISH_ISO639_1 = exports.CHINESE_ISO639_1 = exports.CHT = exports.CHS = exports.PACKAGE_LANGUAGE = exports.PERCENTAGE_FACTOR = exports.MTOCM = exports.DAY_PER_MONTH = exports.DAY_PER_WEEK = exports.SECOND_PER_DAY = exports.SECOND_PER_HOUR = exports.MINUTE_PER_DAY = exports.HOUR_PER_DAY = exports.MINUTE_PER_HOUR = exports.SECOND_PER_MINUTE = exports.SECOND_PER_MILLIONSECOND = exports.MILLIONSECOND_PER_SECOND = void 0;
+exports.PATH_SPLIT_LENGTH = exports.TRILLION = exports.BILLION = exports.MILLION = exports.THOUSAND = exports.FOUR = exports.THREE = exports.TWO = exports.ONE = exports.ZERO = exports.NEGATIVEONE = exports.INDEX_NONE = exports.MATERIAL_NEED_SELECT_TEXT_PATTERN = exports.MATERIAL_ENOUGHT_TEXT_PATTERN = exports.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN = exports.RATE_10000 = exports.remainTimeTextIdFormat3 = exports.remainTimeTextIdFormat2 = exports.remainTimeTextId = exports.INVALID_VALUE = exports.AVAILABLE_LANGUAGES = exports.PUBLICATION_TYPE = exports.CHS_AUDIO = exports.THAILAND_ISO639_1 = exports.VIETNAM_ISO639_1 = exports.FRANCE_ISO639_1 = exports.INDONESIA_ISO639_1 = exports.PORTUGAL_ISO639_1 = exports.SPAIN_ISO639_1 = exports.GERMANY_ISO639_1 = exports.RUSSIA_ISO639_1 = exports.KOREAN_ISO639_1 = exports.JAPANESE_ISO639_1 = exports.ENGLISH_ISO639_1 = exports.CHINESE_ISO639_1 = exports.CHT = exports.CHS = exports.PACKAGE_LANGUAGE = exports.PERCENTAGE_FACTOR = exports.MTOCM = exports.DAY_PER_MONTH = exports.DAY_PER_WEEK = exports.SECOND_PER_DAY = exports.SECOND_PER_HOUR = exports.MINUTE_PER_DAY = exports.HOUR_PER_DAY = exports.MINUTE_PER_HOUR = exports.SECOND_PER_MINUTE = exports.SECOND_PER_MILLIONSECOND = exports.MILLIONSECOND_PER_SECOND = void 0;
 exports.MILLIONSECOND_PER_SECOND = 1e3;
 exports.SECOND_PER_MILLIONSECOND = .001;
 exports.SECOND_PER_MINUTE = 60;
@@ -37,50 +36,27 @@ exports.PUBLICATION_TYPE = "Publication";
 exports.AVAILABLE_LANGUAGES = [exports.CHS, exports.ENGLISH_ISO639_1, exports.JAPANESE_ISO639_1, exports.KOREAN_ISO639_1, exports.RUSSIA_ISO639_1, exports.CHT, exports.GERMANY_ISO639_1, exports.SPAIN_ISO639_1, exports.PORTUGAL_ISO639_1, exports.INDONESIA_ISO639_1, exports.FRANCE_ISO639_1, exports.VIETNAM_ISO639_1, exports.THAILAND_ISO639_1];
 exports.INVALID_VALUE = -1;
 exports.remainTimeTextId = {
-
-[3]: "ShopDayText",
+    [3]: "ShopDayText",
     2: "ShopHourText",
     1: "ShopMinuteText",
     0: "ShopSecondText"
 };
 exports.remainTimeTextIdFormat2 = {
-
-[3]: "ShopDayText",
+    [3]: "ShopDayText",
     2: "ShopHourText2",
     1: "ShopMinuteText2",
     0: "ShopSecondText"
 };
 exports.remainTimeTextIdFormat3 = {
-
-[3]: "UnitTimeText_1",
+    [3]: "UnitTimeText_1",
     2: "UnitTimeText_2",
     1: "UnitTimeText_3",
     0: "UnitTimeText_4"
 };
 exports.RATE_10000 = 1e4;
-exports.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN = "<color=#f55e66>{
-
-0
-} < /color>/
-{
-
-    1
-}
-";
-exports.MATERIAL_ENOUGHT_TEXT_PATTERN = "<color=#f7eba6>{
-
-0
-} < /color>/
-{
-
-    1
-}
-";
-exports.MATERIAL_NEED_SELECT_TEXT_PATTERN = "--/{
-
-0
-}
-";
+exports.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN = "<color=#f55e66>{0}</color>/{1}";
+exports.MATERIAL_ENOUGHT_TEXT_PATTERN = "<color=#f7eba6>{0}</color>/{1}";
+exports.MATERIAL_NEED_SELECT_TEXT_PATTERN = "--/{0}";
 exports.INDEX_NONE = -1;
 exports.NEGATIVEONE = -1;
 exports.ZERO = 0;
@@ -92,4 +68,5 @@ exports.THOUSAND = 1e3;
 exports.MILLION = 1e6;
 exports.BILLION = 1e9;
 exports.TRILLION = 1e12;
+exports.PATH_SPLIT_LENGTH = 3;
 //# sourceMappingURL=CommonDefine.js.map

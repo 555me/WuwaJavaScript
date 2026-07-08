@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const cpp_1 = require("cpp");
@@ -10,10 +9,8 @@ Stats_1 = require("../../../../Core/Common/Stats");
 TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
 class AnimNotifyStopEffectFromEntity extends UE.KuroEffectMakerAN
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EffectDataAssetRef = void 0;
         this.Immediately = !1
@@ -22,7 +19,6 @@ class AnimNotifyStopEffectFromEntity extends UE.KuroEffectMakerAN
     {}
     K2_Notify(t, e)
     {
-
         AnimNotifyStopEffectFromEntity.NotifyStat.Start();
         var t = t.GetOwner();
         let r = 0;

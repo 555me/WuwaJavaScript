@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DrinksData = void 0;
@@ -11,32 +10,12 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 prevStep = [0, 0, 1, 1, 2];
 nextStep = [1, 2, 4, 4];
-BUBBLE_DRINK_LIKE = "Dialog_{
-
-0
-}
-_Like0
-{
-
-    1
-}
-";
-BUBBLE_DRINK_DISLIKE = "Dialog_{
-
-0
-}
-_Dislike0
-{
-
-    1
-}
-";
+BUBBLE_DRINK_LIKE = "Dialog_{0}_Like0{1}";
+BUBBLE_DRINK_DISLIKE = "Dialog_{0}_Dislike0{1}";
 class DrinksData
 {
-
     constructor()
     {
-
         this.CurStep = 0;
         this.Data = void 0;
         this.RoleId = 0;
@@ -47,11 +26,9 @@ class DrinksData
     }
     Init(t, i)
     {
-
         this.CurStep = 0;
         this.RoleId = t;
         this.Data = {
-
             RequireId: 0,
             DrinkBase: [0, 0],
             Ornament: 0
@@ -63,12 +40,10 @@ class DrinksData
     }
     GetCurData()
     {
-
         return this.Data
     }
     UpdateFlavorValue()
     {
-
         var t, i, e, r, s, a;
         h = [0, 0, 0];
         n = ModelManager_1.ModelManager.DrinksModel.GetCurStep();
@@ -84,22 +59,18 @@ class DrinksData
     }
     GetFlavorValue()
     {
-
         return this.FlavorValue
     }
     GetRequireId()
     {
-
         return this.RequireId
     }
     GetRequireConfig()
     {
-
         return ConfigManager_1.ConfigManager.DrinksConfig.GetRequireList(this.RequireId)
     }
     GetCurFlavor(t = !1)
     {
-
         var i, e, r, s, a, h;
         n = [0, 0, 0];
         if ((this.SelectedEndMap.get(0) || t) && 0 !== this.Data.DrinkBase[0])
@@ -113,20 +84,16 @@ class DrinksData
     }
     UpdateBase(i, t)
     {
-
         if (this.Data)
         {
-
             this.Data.DrinkBase[i] = t;
             for (let t = i + 1; t < this.Data.DrinkBase.length; t++) this.Data.DrinkBase[t] = 0
         }
     }
     UpdateBatching(t)
     {
-
         if (this.Data && !(2 < t.size))
         {
-
             var i = [];
             for (const e of t) i.push(e);
             this.Data.Batching = i
@@ -134,30 +101,25 @@ class DrinksData
     }
     UpdateOrnament(t)
     {
-
         var i, e;
         this.Data && (this.Data.Ornament = t; i = ModelManager_1.ModelManager.DrinksModel.GetSceneController(); e = ModelManager_1.ModelManager.DrinksModel.GetRoleId(), i.OnSetOrnament(t, e))
     }
     GetCurStep()
     {
-
         return this.CurStep
     }
     EnterNextStep()
     {
-
         this.CurStep = nextStep[this.CurStep]
     }
     BackToPrevStep()
     {
-
         1 === this.CurStep ? (this.SelectedEndMap.set(0, !1); this.UpdateBase(0; this.GetDrinkBaseShowId(this.Data.DrinkBase[0]))) : 2 === this.CurStep ? (this.SelectedEndMap.set(1, !1); this.UpdateBatching(new Set); this.UpdateBase(1; this.GetDrinkBaseShowId(this.Data.DrinkBase[1]))) : 4 === this.CurStep && (this.UpdateOrnament(0); this.SelectedEndMap.set(2, !1)), ModelManager_1.ModelManager.DrinksModel.GetSceneController().OnBackToBeforeOrnament();
         this.CurStep = prevStep[this.CurStep];
         this.UpdateFlavorValue()
     }
     RestartGame()
     {
-
         var t;
         this.Data.DrinkBase = [0, 0];
         this.Data.Ornament = 0;
@@ -168,28 +130,22 @@ class DrinksData
     }
     GetDrinkBaseShowId(t)
     {
-
         return ModelManager_1.ModelManager.DrinksModel.GetDrinksByBaseId(t).GetMenuBaseId()
     }
     GetDialogBubbleInfo(t)
     {
-
         if (4 !== this.CurStep || 0 !== t)
         {
-
             var i = {
-
                 ConfigId: "",
                 IsLike: !1
             };
             for (const g of this.GetRequireConfig().RoleLikeSetting)
             {
-
                 var e, r, s, a;
                 h = ConfigManager_1.ConfigManager.DrinksConfig.GetRoleLikeDrink(g);
                 if (this.CurStep <= 1)
                 {
-
                     var n, o;
                     f = ModelManager_1.ModelManager.DrinksModel.GetDrinksByBaseId(t).Id;
                     for (const _ of h.LinkDrinkBase)
@@ -200,7 +156,6 @@ class DrinksData
                 }
                 else if (2 === this.CurStep)
                 {
-
                     for (const l of h.LinkBatching)
                         if (l === t) return e = h.LikeStatus ? BUBBLE_DRINK_LIKE : BUBBLE_DRINK_DISLIKE;
                     r = this.Azf();
@@ -218,39 +173,32 @@ class DrinksData
     }
     GetDialogHintBubbleInfo()
     {
-
         if (4 === this.CurStep) return this.HDg()
     }
     HDg()
     {
-
         let t = "";
         for (const e of ConfigManager_1.ConfigManager.DrinksConfig.GetRequireList(this.RequireId).RoleLikeSetting)
         {
-
             var i = ConfigManager_1.ConfigManager.DrinksConfig.GetRoleLikeDrink(e);
             "" !== i.OrnamentHintId && (t = i.OrnamentHintId)
         }
         if ("" !== t) return {
-
             ConfigId: t,
             IsLike: !0
         }
     }
     UpdateStepEnd(t, i)
     {
-
         this.SelectedEndMap.set(t, i)
     }
     h3g()
     {
-
         this.RandomSort.length = 0;
         this.RandomSort = MathUtils_1.MathUtils.Shuffle([1, 2, 3])
     }
     Azf()
     {
-
         0 === this.RandomSort.length && this.h3g();
         var t = this.RandomSort.shift();
         return String(t)

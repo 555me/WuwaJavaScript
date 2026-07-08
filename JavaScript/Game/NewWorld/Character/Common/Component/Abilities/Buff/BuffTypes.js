@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BuffDefinition = exports.actionTagRemove = void 0;
@@ -9,10 +8,8 @@ const CharacterAttributeTypes_1 = require("../CharacterAttributeTypes");
 exports.actionTagRemove = new Set([2, 1, 4, 3, 102, 101, 104, 103]);
 class BuffDefinition
 {
-
     constructor()
     {
-
         this.Id = void 0;
         this.Desc = "";
         this.FormationPolicy = 0;

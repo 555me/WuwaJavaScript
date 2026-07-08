@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BigStuffedRingItem = void 0;
@@ -28,10 +27,8 @@ COMMON_LIGHT = "Light01";
 PERFECT_LIGHT = "Light02";
 class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(t, i)
     {
-
         super();
         this.Id = -1;
         this.Pfl = void 0;
@@ -52,10 +49,8 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
         this.Ibl = -1;
         this.owt = t =>
         {
-
             switch (t)
             {
-
                 case BLANK_QTE_ANIM:
                 case GOODAREA_QTE_ANIM:
                 case BONUSAREA_QTE_ANIM:
@@ -64,10 +59,8 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
         };
         this.yct = t =>
         {
-
             switch (t)
             {
-
                 case BLANK_QTE_ANIM:
                 case GOODAREA_QTE_ANIM:
                 case BONUSAREA_QTE_ANIM:
@@ -81,24 +74,20 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
     }
     get Config()
     {
-
         return this.Pfl
     }
     async InitAsync()
     {
-
         await this.CreateThenShowByActorAsync(this.wfl);
         var t = this.Pfl.Offset;
         t && (0 < t.length && this.RootItem.SetAnchorOffsetX(this.Pfl.Offset[0]), 1 < t.length) && this.RootItem.SetAnchorOffsetY(this.Pfl.Offset[1])
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = this.GetItem(3);
         t = (await this.Bfl.CreateThenShowByActorAsync(t.GetOwner()); this.GetItem(4));
         t = (await this.bfl.CreateThenShowByActorAsync(t.GetOwner()); this.GetItem(5));
@@ -113,20 +102,17 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         this.LevelSequencePlayer?.Clear();
         this.LevelSequencePlayer = void 0
     }
     OnAreaClick(t, i)
     {
-
         this.RDl = t;
         this.Ibl = i?.ContinuousIndex ?? -1;
         let e = void 0;
         s = void 0;
         switch (t)
         {
-
             case 0:
                 e = BLANK_QTE_ANIM;
                 break;
@@ -143,7 +129,6 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnArrowEnter()
     {
-
         this.Gfl = !0;
         this.Yrn?.SetUIActive(!0);
         this.LevelSequencePlayer.StopCurrentSequence(!0, !0);
@@ -151,7 +136,6 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnArrowExit()
     {
-
         this.Gfl = !1;
         this.Yrn?.SetUIActive(!1);
         this.LevelSequencePlayer.StopCurrentSequence(!0, !0);
@@ -159,20 +143,16 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnArrowStayAreaUpdate(t)
     {
-
         if (this.Gfl)
         {
-
             var i = this.Ebl.GetValidAreas();
             if (i)
                 if (t < 0 || t >= i?.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]初始化Arrow时：相对有效区域索引越界", ["relativeValidAreaIndex", t]);
                 else
                 {
-
                     i = i[t];
                     switch (this.XZh = -Math.max(i.StartCellIndex - 1, 0) * BigStuffedDefine_1.SINGLECELL_ANGLE; this.YZh = -i.EndCellIndex * BigStuffedDefine_1.SINGLECELL_ANGLE; this.YZh >= this.XZh && (this.YZh -= 360), i.ArrowDirection)
                     {
-
                         case 0:
                             this.cce.Yaw = this.XZh;
                             break;
@@ -187,19 +167,15 @@ this.Id])
     }
     OnTick(e)
     {
-
         var s = ModelManager_1.ModelManager.BigStuffedDollModel;
         if (this.Gfl && this.Pfl && 2 === s.GetGameStage())
         {
-
             var h = s.GetArrowSpeed(this.Pfl);
             if (h)
             {
-
                 let t = -1;
                 switch (s.CurrentArrowDirection)
                 {
-
                     case 0:
                         t = -1;
                         break;
@@ -216,12 +192,10 @@ this.Id])
     }
     SpawnContinuousArea(t)
     {
-
         this.bfl.SpawnSingleContinuousArea(t)
     }
     GetCurrentArrowStayCellIndex()
     {
-
         var t;
         return this.Gfl ? (t = Math.abs(this.cce.Yaw) % 360, Math.floor(t / BigStuffedDefine_1.SINGLECELL_ANGLE) + 1) : 0
     }

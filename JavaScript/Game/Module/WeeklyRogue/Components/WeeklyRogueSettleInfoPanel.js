@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeeklyRogueSettleInfoPanelItem = exports.WeeklyRogueSettleInfoPanel = void 0;
@@ -14,55 +13,45 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class WeeklyRogueSettleInfoPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eGe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIVerticalLayout]]
     }
     OnStart()
     {
-
         this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), () => new WeeklyRogueSettleInfoPanelItem)
     }
     UpdateData(e)
     {
-
         const t = [];
         t.push(
         {
-
             Title: "WeeklyRogueSettleProgressTitle",
             Content: e.iqs + "/" + e.rqs,
             IsScoreUp: !1
         }), 0 !== e.v9u && (t.push(
         {
-
             Title: "WeRogueNewSettleScore",
             Content: e.SMs.toString(),
             IsScoreUp: !1
         }), t.push(
         {
-
             Title: "WeRogueNewSettleExtraRoomScore",
             Content: e.v9u.toString(),
             IsScoreUp: !1
         })), t.push(
         {
-
             Title: "WeRogueNewSettleTotalScore",
             Content: (e.SMs + e.v9u).toString(),
             IsScoreUp: e.y9u
         });
         e = new UiAsyncTask_1.UiAsyncTask("WeeklyRogueSettleInfoPanel.UpdateData", async () =>
         {
-
             await this.eGe?.RefreshByDataAsync(t)
         });
         this.RunAsyncTask(e)
@@ -71,18 +60,14 @@ class WeeklyRogueSettleInfoPanel extends UiPanelBase_1.UiPanelBase
 exports.WeeklyRogueSettleInfoPanel = WeeklyRogueSettleInfoPanel;
 class WeeklyRogueSettleInfoPanelItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText]]
     }
     Refresh(e, t, r)
     {
-
         if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title); this.GetText(2).SetText(e.Content), e.IsScoreUp)
         {
-
             var i = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
             if (!i) return;
             if (!i.GetCycleConfig()) return;

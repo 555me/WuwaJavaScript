@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionDynamicPortalCreate = exports.unionToUnionDynamicPortalCreate = exports.UnionDynamicPortalCreate = void 0;
@@ -10,10 +9,8 @@ var UnionDynamicPortalCreate;
 
 function unionToUnionDynamicPortalCreate(t, n)
 {
-
     switch (UnionDynamicPortalCreate[t])
     {
-
         case "NONE":
             return;
         case "DynamicPortalByBullet":
@@ -25,10 +22,8 @@ function unionToUnionDynamicPortalCreate(t, n)
 
 function unionListToUnionDynamicPortalCreate(t, n, e)
 {
-
     switch (UnionDynamicPortalCreate[t])
     {
-
         case "NONE":
             return;
         case "DynamicPortalByBullet":
@@ -38,7 +33,6 @@ function unionListToUnionDynamicPortalCreate(t, n, e)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.DynamicPortalByBullet = 1] = "DynamicPortalByBullet"
 }(UnionDynamicPortalCreate = exports.UnionDynamicPortalCreate || (exports.UnionDynamicPortalCreate = {}));

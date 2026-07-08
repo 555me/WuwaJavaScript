@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GridEventChoice = void 0;
@@ -16,10 +15,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class GridEventChoice extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(i; t = 2)
     {
-
         super();
         this.StepId = i;
         this.StepType = t;
@@ -31,41 +28,34 @@ class GridEventChoice extends UiPanelBase_1.UiPanelBase
         this.J6u = !1;
         this.Ao1 = () =>
         {
-
             var i = new GridEventChoiceToggle;
             return i.OnExtendToggleStateChanged = this.Jgt;
             i.OnCanExecuteChangeFunc = this.TKi, i
         };
         this.Jgt = (i, t) =>
         {
-
             i && (i = this.ToggleDataMap.get(t); this.FinishItem.Refresh(i); this.ToggleLayout.GetRootUiItem()?.SetUIActive(!1); this.FinishItem.SetActive(!0); this.ExecuteStep?.(this.StepId, t))
         };
         this.TKi = (i, t) => this.J6u
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIText], [5, UE.UIVerticalLayout], [6, UE.UIItem], [7, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.FinishItem = new GridEventChoiceFinish, await this.FinishItem.CreateByActorAsync(this.GetItem(7).GetOwner())
     }
     OnStart()
     {
-
         this.ToggleLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5); this.Ao1)
     }
     async Refresh(s)
     {
-
         this.J6u = !1;
         var i = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEventStepById(this.StepId);
         if (i)
         {
-
             var e = !StringUtils_1.StringUtils.IsEmpty(i.TitleKey);
             r = !StringUtils_1.StringUtils.IsEmpty(i.TextKey);
             e = (this.GetItem(0).SetUIActive(e || r); this.RDt(i.TitleKey, i.TagColor); this.GetText(4));
@@ -73,13 +63,11 @@ class GridEventChoice extends UiPanelBase_1.UiPanelBase
             let t = -1;
             for (let i = 0; i < s.length; i++)
             {
-
                 var n, o;
                 a = s[i];
                 U = a.v9n;
                 l = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEventStepById(U);
                 l && (a.go1 && (t = i); o = !(n = 0 < (a.ZI1?.s5n ?? 0)) || a.ZI1.lMs >= a.ZI1.j6n; o = {
-
                     Id: U,
                     Icon: l.Icon,
                     TitleId: l.TitleKey,
@@ -94,7 +82,6 @@ class GridEventChoice extends UiPanelBase_1.UiPanelBase
             await this.ToggleLayout.RefreshByDataAsync(h, !0);
             this.SetActive(!0), TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 this.J6u = !0;
                 this.CanInteractCallback?.(this.StepId; this.StepType)
             }, CommonParamById_1.configCommonParamById.GetIntConfig("MapRogueEventChoiceForbiddenDuration") ?? 100)
@@ -102,7 +89,6 @@ class GridEventChoice extends UiPanelBase_1.UiPanelBase
     }
     RDt(i, t)
     {
-
         var s = this.GetText(2);
         e = this.GetSprite(3);
         r = this.GetItem(1);
@@ -112,41 +98,34 @@ class GridEventChoice extends UiPanelBase_1.UiPanelBase
 exports.GridEventChoice = GridEventChoice;
 class GridEventChoiceToggle extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LVi = 0;
         this.OnExtendToggleStateChanged = void 0;
         this.OnCanExecuteChangeFunc = void 0;
         this.N8e = () =>
         {
-
             this.OnExtendToggleStateChanged?.(this.GetExtendToggle(0).GetToggleState(); this.LVi)
         };
         this.Lke = () => !this.OnCanExecuteChangeFunc || this.OnCanExecuteChangeFunc(this.GetExtendToggle(0).GetToggleState(); this.LVi)
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIExtendToggleSpriteTransition], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.N8e]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(0).CanExecuteChange.Bind(this.Lke)
     }
     OnBeforeDestroy()
     {
-
         this.GetExtendToggle(0).CanExecuteChange.Unbind()
     }
     Refresh(i, t, s)
     {
-
         this.LVi = i.Id;
         var e = this.GetText(5);
         r = this.GetText(3);
@@ -156,7 +135,6 @@ this.N8e]]
         const o = this.GetSprite(1);
         this.SetSpriteByPath(i.Icon, o, !1, void 0, () =>
         {
-
             this.GetUiExtendToggleSpriteTransition(2).SetAllStateSprite(o.GetSprite())
         }), LguiUtil_1.LguiUtil.SetLocalTextNew(r, i.TitleId);
         h.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(i.DescId)), i.DescId && (i.DescParams ? LguiUtil_1.LguiUtil.SetLocalTextNew(h, i.DescId, ...i.DescParams) : LguiUtil_1.LguiUtil.SetLocalTextNew(h, i.DescId));
@@ -167,23 +145,18 @@ this.N8e]]
 }
 class GridEventChoiceFinish extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite], [2, UE.UIExtendToggleSpriteTransition], [3, UE.UIItem]]
     }
     Refresh(i)
     {
-
         var t = this.GetText(0);
         if (!StringUtils_1.StringUtils.IsEmpty(i.Icon))
         {
-
             const s = this.GetSprite(1);
             this.SetSpriteByPath(i.Icon, s, !1, void 0, () =>
             {
-
                 this.GetUiExtendToggleSpriteTransition(2).SetAllStateSprite(s.GetSprite())
             })
         }

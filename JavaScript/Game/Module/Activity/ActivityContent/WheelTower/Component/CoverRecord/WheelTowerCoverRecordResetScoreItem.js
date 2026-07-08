@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WheelTowerCoverRecordResetScoreItem = void 0;
@@ -11,15 +10,12 @@ ModelManager_1 = require("../../../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 class WheelTowerCoverRecordResetScoreItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIText], [4, UE.UITexture]]
     }
     Refresh(e, r)
     {
-
         var e = e.TotalScore;
         r = r.TotalScore;
         a = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(e);

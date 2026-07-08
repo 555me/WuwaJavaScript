@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TaskTrackedMarkItem = void 0;
@@ -16,13 +15,10 @@ MapUtil_1 = require("../../MapUtil");
 ONE_HUNDRED = 100;
 class TaskTrackedMarkItem
 {
-
     constructor(t, i)
     {
-
         if (this.MarkRange = 0; this.RangeMarkShowDisUp = 0; this.RangeMarkShowDisDown = 0; this.RangeMarkShowDis = 0; this.BtType = void 0; this.TreeIncId = void 0; this.TreeConfigId = 0; this.Tree = void 0; this.NodeId = 0; this.TrackTarget = void 0; this.MarkPointInfo = void 0; this.Qza = !1; this.ECt = 2; this.NRi = !1; this.ige = !1; this.MarkPointInfo = t; this.TrackTarget = t.TrackTarget; this.NodeId = t.NodeId; this.ECt = i; this.NodeId)
         {
-
             if (this.TreeIncId = t.TreeId; this.Tree = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId), !this.Tree) return;
             this.BtType = this.Tree.BtType;
             this.TreeConfigId = this.Tree.TreeConfigId;
@@ -38,16 +34,13 @@ class TaskTrackedMarkItem
     }
     Update()
     {
-
         var t;
         this.NRi && !this.TargetInDiffWorld() && (t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()) && this.HRi(t)
     }
     HRi(s)
     {
-
         if (this.NRi)
         {
-
             var h;
             r = this.RangeMarkShowDis;
             n = r + 2;
@@ -60,28 +53,23 @@ class TaskTrackedMarkItem
     }
     get WorldPosition()
     {
-
         return MapUtil_1.MapUtil.GetTrackPositionByTrackTarget(this.TrackTarget, !1, void 0; this.MarkPointInfo.MapId)
     }
     get InstanceDungeonId()
     {
-
         return this.Tree?.DungeonId
     }
     vNa(t)
     {
-
         this.NRi && this.Qza !== t && (this.Qza = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.ECt; this.TreeIncId; this.MarkPointInfo.NodeId; this.MarkPointInfo.MarkId, t))
     }
     TargetInDiffWorld()
     {
-
         var t, i;
         return !!this.Tree && (t = this.Tree.DungeonId; i = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !(!ModelManager_1.ModelManager.WorldMapModel.IsPlayerInStoryInstanceDungeon() || !this.AW_()) || !0 === MapUtil_1.MapUtil.IsDungeonDiffWorld(i, t))
     }
     AW_()
     {
-
         return 0 !== this.InstanceDungeonId && void 0 !== this.InstanceDungeonId && this.InstanceDungeonId !== ModelManager_1.ModelManager.CreatureModel.GetInstanceId()
     }
 }

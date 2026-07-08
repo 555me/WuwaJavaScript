@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MapRogueGridEventView = void 0;
@@ -26,10 +25,8 @@ MapRogueMoodBar_1 = require("./MapRogueMoodBar");
 SPINE_DEFAULT_ANIM_NAME = "idle";
 class MapRogueGridEventView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Xju = 0;
         this.lqe = void 0;
@@ -45,35 +42,29 @@ class MapRogueGridEventView extends UiViewBase_1.UiViewBase
         this.CurrentBgmId = 0;
         this.ehr = () =>
         {
-
             this.qo1 = !this.qo1;
             this.GetItem(7).SetUIActive(this.qo1);
             this.GetItem(1).SetUIActive(this.qo1)
         };
         this.XT1 = () =>
         {
-
             var t = this.Kn1();
             t && 1 === t.StepType && (this.AutoState = !0; 2 === this.ViewState ? (this.XTt(); this.XTt()) : 3 === this.ViewState && this.XTt())
         };
         this.B6e = () =>
         {
-
             0 !== this.ViewState && ControllerHolder_1.ControllerHolder.MapRogueController.OpenExploreEnd()
         };
         this.$An = t =>
         {
-
             "Change" === t && this.WNe()
         };
         this.pyu = t =>
         {
-
             this.$P1(!0)
         };
         this.vyu = () =>
         {
-
             this.yyu(!0)
         };
         this.bzt = !1;
@@ -81,14 +72,11 @@ class MapRogueGridEventView extends UiViewBase_1.UiViewBase
         this.b8i = t => !(this.bzt = !1);
         this.XTt = () =>
         {
-
             if (!this.bzt)
             {
-
                 var t = this.Kn1();
                 if (t) switch (t.StepType)
                 {
-
                     case 1:
                         2 === this.ViewState ? t.MaskClick?.() : 3 === this.ViewState && (this.GetItem(5).SetUIActive(!1); this.GetItem(6).SetUIActive(!1); this.GetButton(8).RootUIComp.SetUIActive(!1); this.Vo1(t.StepId, 0));
                         break;
@@ -101,10 +89,8 @@ class MapRogueGridEventView extends UiViewBase_1.UiViewBase
         };
         this.Xn1 = (t, i) =>
         {
-
             switch (i)
             {
-
                 case 1:
                     this.GetItem(5).SetUIActive(!1);
                     this.GetItem(6).SetUIActive(!0);
@@ -117,13 +103,11 @@ class MapRogueGridEventView extends UiViewBase_1.UiViewBase
         };
         this.Vo1 = (t, i) =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] 步骤执行", ["StepId", t], ["OptionId", i]);
             this.OpData?.ExecuteStep(t, i)
         };
         this.Ho1 = t =>
         {
-
             this.QCa(this.OpData.CurrentPlotBgId, !0);
             this.uB1(this.OpData.CurrentPlotBgmId);
             this.$o1(t)
@@ -131,7 +115,6 @@ class MapRogueGridEventView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIVerticalLayout], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.SpineSkeletonAnimationComponent], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem]];
         this.BtnBindInfo = [[4;
 this.ehr], [8;
@@ -140,7 +123,6 @@ this.XT1]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Go1 = this.OpenParam;
         this.OpData = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.Go1);
         this.OpData.EventStepUpdateFunc = this.Ho1;
@@ -154,57 +136,47 @@ this.XT1]]
     }
     OnBeforeShow()
     {
-
         this.$P1(!1);
         this.yyu(!1)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResTeamLvChange; this.pyu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMoodChange; this.vyu)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResTeamLvChange; this.pyu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMoodChange; this.vyu)
     }
     OnBeforeDestroy()
     {
-
         this.OpData && (this.OpData.EventStepUpdateFunc = void 0; this.OpData = void 0);
         this.ko1.length = 0
     }
     async zDn()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
         this.lqe.SetCloseCallBack(this.B6e);
         this.lqe.SetCurrencyItemList([ModelManager_1.ModelManager.MapRogueModel.GetRogueCurrencyItemId()])
     }
     QCa(t, i)
     {
-
         0 !== t && this.CurrentBgId !== t && (this.CurrentBgId = t, !i || this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.WNe() : this.UiViewSequence.PlaySequence("Switch"))
     }
     $P1(t)
     {
-
         var i = ModelManager_1.ModelManager.MapRogueModel.GameInfo;
         i && this.gyu.SetLv(i.TeamLv, t)
     }
     yyu(t)
     {
-
         var i = ModelManager_1.ModelManager.MapRogueModel.GameInfo;
         i && (this.Cyu.SetLimit(i.MoodMin, i.MoodMax), t ? (t = i.Mood - this.Xju; this.Cyu.ShowPreviewValue(t, i.Mood); this.Xju = i.Mood) : (this.Xju = i.Mood; this.Cyu.SetCurrentValue(i.Mood)))
     }
     WNe()
     {
-
         var t = ConfigManager_1.ConfigManager.MapRogueConfig.GetEventBgById(this.CurrentBgId);
         if (t)
         {
-
             const n = this.GetTexture(0);
             var i;
             e = this.GetItem(11);
@@ -213,7 +185,6 @@ this.XT1]]
             r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
             h ? (i = 0 === r ? t.BgFemalePath : t.BgPath; this.SetTextureByPath(i, n, void 0, () =>
             {
-
                 n.SetSizeFromTexture()
             })) : (i = 0 === r ? t.BgSpineAtlasFemalePath : t.BgSpineAtlasPath; r = 0 === r ? t.BgSpineSkeletonFemalePath : t.BgSpineSkeletonPath; this.SetSpineAssetByPath(i, r, s); s.SetAnimation(0, SPINE_DEFAULT_ANIM_NAME, !0));
             n.SetUIActive(h);
@@ -222,44 +193,36 @@ this.XT1]]
     }
     uB1(t)
     {
-
         0 !== t && this.CurrentBgmId !== t && (this.CurrentBgmId = t; t = ConfigManager_1.ConfigManager.MapRogueConfig.GetEventBgmById(t)) && (t = t.BgmPath, AudioSystem_1.AudioSystem.PostEvent(t))
     }
     set ViewState(t)
     {
-
         this.Oo1 !== t && (this.Oo1 = t)
     }
     get ViewState()
     {
-
         return this.Oo1
     }
     Wo1()
     {
-
         return this.GetVerticalLayout(3).RootUIComp
     }
     Kn1()
     {
-
         var t = this.ko1.length;
         if (0 < t) return this.ko1[t - 1]
     }
     fze(t)
     {
-
         const i = this.GetScrollViewWithScrollbar(2);
         e = (0, puerts_1.$ref)(new UE.Vector2D(i.ContentUIItem.RelativeLocation));
         TimerSystem_1.TimerSystem.Delay(() =>
         {
-
             i.ScrollToBottom(e, t, !1)
         }, 100)
     }
     async CreateComponentChoice(t, i)
     {
-
         t = new GridEventCompChoice_1.GridEventChoice(t);
         t.CanInteractCallback = this.Xn1;
         t.ExecuteStep = this.Vo1;
@@ -267,35 +230,28 @@ this.XT1]]
     }
     async CreateComponentDesc(t)
     {
-
         t = new GridEventCompDesc_1.GridEventCompDesc(t);
         t.CanInteractCallback = this.Xn1;
         this.ko1.push(t), await t.CreateByResourceIdAsync("UiItem_RandomEventDesc"; this.Wo1()), t.Refresh(this.AutoState)
     }
     async CreateComponentEnding(t)
     {
-
         t = new GridEventCompEnding_1.GridEventCompEnding(t);
         t.CanInteractCallback = this.Xn1;
         this.ko1.push(t), await t.CreateByResourceIdAsync("UiItem_RandomEventEnd"; this.Wo1()), t.Refresh()
     }
     async $o1(t)
     {
-
         if (0 !== t)
         {
-
             var i = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEventStepById(t);
             if (i)
             {
-
                 switch (this.ViewState = 1; this.GetButton(8).RootUIComp.SetUIActive(!0), i.Type)
                 {
-
                     case 1:
                         if (await this.CreateComponentDesc(t); this.AutoState)
                         {
-
                             const e = this.Kn1()?.GetOriginalItem?.();
                             return e && this.fze(e), void this.Vo1(t, 0)
                         }

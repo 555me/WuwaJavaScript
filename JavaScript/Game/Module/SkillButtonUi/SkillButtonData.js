@@ -119,8 +119,8 @@ class SkillButtonData
         this.IsExploreAsFight = !1;
         this.IsEnableSlideControl = !1;
         this.HoldRingFxRestoreFxNum = 0;
-        this.vLp = 0;
-        this.yLp = 0
+        this.wAp = 0;
+        this.PAp = 0
     }
     get bSo()
     {
@@ -152,15 +152,15 @@ class SkillButtonData
         this.ConfigVehicle && (this.AttributeUsageMode = this.ConfigVehicle.AttributeUsageMode; this.AttributeUsageParams = this.ConfigVehicle.AttributeUsageParams; this.kY_(this.ConfigVehicle));
         this.vSo = i.IsLongPressControlCamera;
         this.TSo = t.GetComponent(44);
-        this.LSo = t.GetComponent(223);
-        this.GameplayTagComponent = t.GetComponent(220);
-        this.BuffComponent = t.GetComponent(225);
+        this.LSo = t.GetComponent(225);
+        this.GameplayTagComponent = t.GetComponent(222);
+        this.BuffComponent = t.GetComponent(227);
         this.u1t = t.GetComponent(0);
-        this.RSo = t.GetComponent(69);
-        this.$te = t.GetComponent(185);
+        this.RSo = t.GetComponent(70);
+        this.$te = t.GetComponent(187);
         this.USo = t.GetComponent(48);
-        this.Cvl = t.GetComponent(245);
-        this.pWu = t.GetComponent(330);
+        this.Cvl = t.GetComponent(247);
+        this.pWu = t.GetComponent(334);
         this.InitCustomHandle();
         this.InitVehicleHandle();
         this.qSo();
@@ -811,14 +811,14 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     }
     IsVehicleSkillInCd()
     {
-        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(263))?.IsSprintSkillInCd())) return !0;
+        if (this.Cvl?.IsOnVehicle && (this.Cvl.IsVehicleType("Gongduola") && (this.Cvl.VehicleEntity?.GetComponent(266))?.IsSprintSkillInCd())) return !0;
         return !1
     }
     GetVehicleSkillCd()
     {
         if (this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola"))
         {
-            var t = this.Cvl.VehicleEntity?.GetComponent(263)?.GetSprintSkillRemainingCd();
+            var t = this.Cvl.VehicleEntity?.GetComponent(266)?.GetSprintSkillRemainingCd();
             if (t) return t
         }
         return [0, 0]
@@ -857,7 +857,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
         var t;
         this.IsLimitCountVehicleSkill = !1;
         this.RemainingCountVehicleSkill = 0;
-        5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0; t = this.Cvl.VehicleEntity?.GetComponent(263)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
+        5 === this.CSo && this.Cvl?.IsOnVehicle && this.Cvl.IsVehicleType("Gongduola") && (this.IsLimitCountVehicleSkill = !0; t = this.Cvl.VehicleEntity?.GetComponent(266)) && (this.RemainingCountVehicleSkill = t.GetSprintSkillUsableCount())
     }
     IsEnableLongPress()
     {
@@ -889,7 +889,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     {
         let t = void 0;
         var i;
-        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(256)?.GetHoldConfig(this.RO); this.fvl = i ? i[1] : 0);
+        this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && this.Cvl?.IsEnableLongPressLeave() && (t = this.Cvl?.VehicleEntity), t && (i = t?.GetComponent(259)?.GetHoldConfig(this.RO); this.fvl = i ? i[1] : 0);
         this.pWu && 0 < (i = this.pWu.GetLongPressDuration(this.RO)) && (this.fvl = i)
     }
     GetLongPressDuration()
@@ -916,7 +916,7 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     {
         let t = void 0;
         this.ConfigVehicle ? t = this.sDe?.Entity : this.Cvl?.IsOnVehicle && (t = this.Cvl?.VehicleEntity);
-        var i = !!t?.GetComponent(256)?.IsHoldingAction(this.RO);
+        var i = !!t?.GetComponent(259)?.IsHoldingAction(this.RO);
         s = !!this.pWu?.IsHoldingAction(this.RO);
         return i || s
     }
@@ -945,17 +945,17 @@ i.GetBuffItemTotalCdTime(t)]) : [0, 0]
     }
     UpdateHoldRingFxRestoreTime(t; i = !1)
     {
-        this.vLp = i ? Time_1.Time.WorldTime : 0;
-        this.yLp = this.HoldRingFxRestoreMap?.get(t) ?? 0
+        this.wAp = i ? Time_1.Time.WorldTime : 0;
+        this.PAp = this.HoldRingFxRestoreMap?.get(t) ?? 0
     }
     GetHoldRingFxRestoreInfo()
     {
-        return [(Time_1.Time.WorldTime - this.vLp) / this.yLp;
-this.yLp]
+        return [(Time_1.Time.WorldTime - this.wAp) / this.PAp;
+this.PAp]
     }
     HasHoldRingFxRestore()
     {
-        return Time_1.Time.WorldTime < this.vLp + this.yLp
+        return Time_1.Time.WorldTime < this.wAp + this.PAp
     }
 }
 exports.SkillButtonData = SkillButtonData;

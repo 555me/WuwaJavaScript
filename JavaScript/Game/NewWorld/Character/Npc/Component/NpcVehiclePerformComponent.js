@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, r, t, i)
 {
-
     var n;
     o = arguments.length;
     s = o < 3 ? r : null === i ? i = Object.getOwnPropertyDescriptor(r, t) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, r, t, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NpcVehiclePerformComponent = void 0;
@@ -22,21 +20,17 @@ BaseVehiclePerformComponent_1 = require("../../../Vehicle/Common/BaseVehiclePerf
 VehicleConfig_1 = require("../../../Vehicle/Common/VehicleConfig");
 let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVehiclePerformComponent_1.BaseVehiclePerformComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActorComp = void 0
     }
     OnStart()
     {
-
         return !!super.OnStart() && (this.ActorComp = this.Entity.GetComponent(3); this.CanBeenManipulated = !1, !!this.InitVehicleConfig())
     }
     InitVehicleConfig()
     {
-
         var e = this.LoadVehicleConfigAsset();
         return this.Config = new VehicleConfig_1.VehicleConfig(this.Entity, e);
         this.ConfigInternal = this.Config.DeepCopy();
@@ -44,24 +38,19 @@ let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVe
     }
     TryEnter(e, r)
     {
-
         return "Thunderbird" === this.VehicleType ? super.TryEnter(e, r) : !!this.EnterConditionCheck(e, r) && (this.Enter(e, r), !0)
     }
     TryEnterAtOnce(e, r; t = 0, i)
     {
-
         return this.EnterConditionCheck(e, r) ? (this.Enter(e, r), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
     }
     Enter(e, r; t = !1)
     {
-
         if ("Thunderbird" !== this.VehicleType)
         {
-
             var i = e.GetComponent(0);
             if (i?.IsRole())
             {
-
                 var n = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(i.GetPlayerId());
                 if (!n) return;
                 n = n.DeepCopy();
@@ -74,24 +63,19 @@ let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVe
     }
     TryLeave(e; r = 0)
     {
-
         return "Thunderbird" === this.VehicleType ? super.TryLeave(e, r) : !!this.LeaveConditionCheck(e) && (this.Leave(e, r), !0)
     }
     TryLeaveAtOnce(e; r = 0, t, i)
     {
-
         return this.LeaveConditionCheck(e) ? (this.Leave(e, r), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
     }
     Leave(e; r = 0; t = !1)
     {
-
         if ("Thunderbird" !== this.VehicleType)
         {
-
             var i = e.GetComponent(0);
             if (i?.IsRole())
             {
-
                 i = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(i.GetPlayerId());
                 if (!i) return;
                 i = i.DeepCopy();
@@ -103,10 +87,9 @@ let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVe
     }
     GetVehicleVelocity(e)
     {
-
         this.ActorComp && e.DeepCopy(this.ActorComp.ActorVelocityProxy)
     }
 };
-NpcVehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(248)], NpcVehiclePerformComponent);
+NpcVehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], NpcVehiclePerformComponent);
 exports.NpcVehiclePerformComponent = NpcVehiclePerformComponent;
 //# sourceMappingURL=NpcVehiclePerformComponent.js.map

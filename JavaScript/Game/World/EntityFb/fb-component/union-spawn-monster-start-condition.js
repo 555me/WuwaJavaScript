@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSpawnMonsterStartCondition = exports.unionToUnionSpawnMonsterStartCondition = exports.UnionSpawnMonsterStartCondition = void 0;
@@ -11,10 +10,8 @@ var UnionSpawnMonsterStartCondition;
 
 function unionToUnionSpawnMonsterStartCondition(t, n)
 {
-
     switch (UnionSpawnMonsterStartCondition[t])
     {
-
         case "NONE":
             return;
         case "ImmediateStartCondition":
@@ -28,10 +25,8 @@ function unionToUnionSpawnMonsterStartCondition(t, n)
 
 function unionListToUnionSpawnMonsterStartCondition(t, n, o)
 {
-
     switch (UnionSpawnMonsterStartCondition[t])
     {
-
         case "NONE":
             return;
         case "ImmediateStartCondition":
@@ -43,7 +38,6 @@ function unionListToUnionSpawnMonsterStartCondition(t, n, o)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.ImmediateStartCondition = 1] = "ImmediateStartCondition";
     t[t.TriggerRangeStartCondition = 2] = "TriggerRangeStartCondition"

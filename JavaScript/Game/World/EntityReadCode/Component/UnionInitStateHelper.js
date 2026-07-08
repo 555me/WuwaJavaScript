@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionInitStateHelper = void 0;
@@ -13,13 +12,10 @@ FbInitStateStandby_1 = require("./FbInitStateStandby");
 FbInitStateWuYinQu_1 = require("./FbInitStateWuYinQu");
 class UnionInitStateHelper
 {
-
     static GetUnionInitStateObject(t)
     {
-
         switch (t)
         {
-
             case fb_component_1.UnionInitState.InitStateBarrierLock:
                 return new fb_component_1.InitStateBarrierLock;
             case fb_component_1.UnionInitState.InitStateBirth:
@@ -36,10 +32,8 @@ class UnionInitStateHelper
     }
     static ReadUnionInitState(t, e)
     {
-
         if (void 0 !== e) switch (t)
         {
-
             case fb_component_1.UnionInitState.InitStateBarrierLock:
                 return FbInitStateBarrierLock_1.FbInitStateBarrierLock.Create(e);
             case fb_component_1.UnionInitState.InitStateBirth:

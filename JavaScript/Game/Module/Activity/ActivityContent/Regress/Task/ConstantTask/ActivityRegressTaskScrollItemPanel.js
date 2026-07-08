@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressTaskScrollItemPanel = void 0;
@@ -18,10 +17,8 @@ ActivityControllerHolder_1 = require("../../../../ActivityControllerHolder");
 ActivityRegressHelper_1 = require("../../Misc/ActivityRegressHelper");
 class ActivityRegressTaskScrollItemPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sft = void 0;
         this.Pe = void 0;
@@ -29,14 +26,12 @@ class ActivityRegressTaskScrollItemPanel extends UiPanelBase_1.UiPanelBase
         this.uPa = void 0;
         this.tWt = () =>
         {
-
             var e = this.Pe.Config;
             i = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(e.Id);
             0 === i ? ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.JumpByQuestConfig(this.Pe.Config) : 1 === i && (ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsRegressTaskScoreOverExp() && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RecallActivity_Task_Max"), ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestClaimTaskReward(e.Id))
         };
         this.q3e = () =>
         {
-
             var e = this.Pe.Config;
             e = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressTaskRewardItemInfo(e).ItemInfo.Id;
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
@@ -44,12 +39,10 @@ class ActivityRegressTaskScrollItemPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem]]
     }
     OnStart()
     {
-
         this.sft = new SmallItemGrid_1.SmallItemGrid;
         this.sft.Initialize(this.GetItem(4).GetOwner());
         this.sft.BindOnCanExecuteChange(() => !1);
@@ -61,7 +54,6 @@ class ActivityRegressTaskScrollItemPanel extends UiPanelBase_1.UiPanelBase
     }
     RefreshByData(e)
     {
-
         var i = (this.Pe = e).Config;
         t = this.A_1();
         r = this.GetText(1);
@@ -80,7 +72,6 @@ class ActivityRegressTaskScrollItemPanel extends UiPanelBase_1.UiPanelBase
     }
     P_1()
     {
-
         var e = this.Pe.Config;
         i = e.Id, [t, r] = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskProgressTuple(i);
         l = this.GetText(3);
@@ -91,23 +82,15 @@ class ActivityRegressTaskScrollItemPanel extends UiPanelBase_1.UiPanelBase
     }
     x_1()
     {
-
         var e = this.Pe.Config.Id,
             [e, i] = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskProgressTuple(e);
         t = this.GetText(3);
         t.SetUIActive(!0);
-        t.SetText(`(${
-
-e
-}/${
-
-i
-})`);
+        t.SetText(`(${e}/${i})`);
         this.GetText(8).SetText("")
     }
     A_1()
     {
-
         var e;
         i = this.Pe.Config;
         t = i.Id;

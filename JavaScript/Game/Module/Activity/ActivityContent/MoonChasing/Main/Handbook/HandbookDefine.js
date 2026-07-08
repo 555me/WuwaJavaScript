@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HandbookRewardData = void 0;
 const ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
 class HandbookRewardData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Goal = 0;
         this.Achieved = !1;
@@ -20,10 +17,8 @@ class HandbookRewardData
     }
     GetPreviewReward()
     {
-
         if (0 === this.cbe.length)
         {
-
             var t = [];
             if (0 === this.DropId) return t;
             var r, e;
@@ -31,13 +26,11 @@ class HandbookRewardData
             if (!a) return t;
             for ([r, e] of a)
             {
-
                 var i = [
                 {
-
                     IncId: 0,
                     ItemId: r
-}, e];
+                }, e];
                 t.push(i)
             }
             this.cbe = t
@@ -46,7 +39,6 @@ class HandbookRewardData
     }
     GetState(t)
     {
-
         return this.Achieved ? 2 : t < this.Goal ? 0 : 1
     }
 }

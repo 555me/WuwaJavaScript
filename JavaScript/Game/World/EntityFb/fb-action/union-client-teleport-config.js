@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionClientTeleportConfig = exports.unionToUnionClientTeleportConfig = exports.UnionClientTeleportConfig = void 0;
@@ -10,10 +9,8 @@ var UnionClientTeleportConfig;
 
 function unionToUnionClientTeleportConfig(e, t)
 {
-
     switch (UnionClientTeleportConfig[e])
     {
-
         case "NONE":
             return;
         case "ClientTpRelativeEntityPos":
@@ -25,10 +22,8 @@ function unionToUnionClientTeleportConfig(e, t)
 
 function unionListToUnionClientTeleportConfig(e, t, n)
 {
-
     switch (UnionClientTeleportConfig[e])
     {
-
         case "NONE":
             return;
         case "ClientTpRelativeEntityPos":
@@ -38,7 +33,6 @@ function unionListToUnionClientTeleportConfig(e, t, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.ClientTpRelativeEntityPos = 1] = "ClientTpRelativeEntityPos"
 }(UnionClientTeleportConfig = exports.UnionClientTeleportConfig || (exports.UnionClientTeleportConfig = {}));

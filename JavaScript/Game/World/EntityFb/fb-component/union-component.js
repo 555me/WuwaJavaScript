@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionComponent = exports.unionToUnionComponent = exports.UnionComponent = void 0;
@@ -155,10 +154,8 @@ var UnionComponent;
 
 function unionToUnionComponent(e, n)
 {
-
     switch (UnionComponent[e])
     {
-
         case "NONE":
             return;
         case "AirWallSpawnerComponent":
@@ -460,10 +457,8 @@ function unionToUnionComponent(e, n)
 
 function unionListToUnionComponent(e, n, o)
 {
-
     switch (UnionComponent[e])
     {
-
         case "NONE":
             return;
         case "AirWallSpawnerComponent":
@@ -763,7 +758,6 @@ function unionListToUnionComponent(e, n, o)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.AirWallSpawnerComponent = 1] = "AirWallSpawnerComponent";
     e[e.ActorStateComponent = 2] = "ActorStateComponent";

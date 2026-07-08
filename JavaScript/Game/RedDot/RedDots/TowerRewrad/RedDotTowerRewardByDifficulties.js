@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotTowerRewardByDifficulties = void 0;
@@ -11,18 +10,14 @@ TowerData_1 = require("../../../Module/TowerDetailUi/TowerData");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotTowerRewardByDifficulties extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.OnTowerRewardReceived, EventDefine_1.EEventName.RedDotTowerRewardByDifficulties]
     }
     OnCheck(e)
     {
-
         switch (e)
         {
-
             case 2:
                 return ModelManager_1.ModelManager.TowerModel.CanGetRewardByDifficulties(TowerData_1.HIGH_RISK_DIFFICULTY);
             case 1:

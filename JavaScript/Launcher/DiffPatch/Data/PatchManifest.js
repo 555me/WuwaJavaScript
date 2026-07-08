@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PatchManifestJson = exports.PatchManifest = exports.PatchInfo = exports.IdenticalPair = exports.ResFileInfo = void 0;
 class ResFileInfo
 {
-
     constructor()
     {
-
         this.Name = "";
         this.Size = 0n;
         this.Hash = ""
@@ -19,10 +16,8 @@ class ResFileInfo
 exports.ResFileInfo = ResFileInfo;
 class IdenticalPair
 {
-
     constructor()
     {
-
         this.SrcFile = "";
         this.DestFile = ""
     }
@@ -30,10 +25,8 @@ class IdenticalPair
 exports.IdenticalPair = IdenticalPair;
 class PatchInfo
 {
-
     constructor()
     {
-
         this.Group = !1;
         this.GroupName = "";
         this.DiffFile = void 0;
@@ -47,10 +40,8 @@ class PatchInfo
 exports.PatchInfo = PatchInfo;
 class PatchManifest
 {
-
     constructor()
     {
-
         this.BaseFiles = new Array;
         this.PatchFiles = new Array;
         this.BaseDiffMap = new Map;
@@ -61,10 +52,8 @@ class PatchManifest
 exports.PatchManifest = PatchManifest;
 class PatchManifestJson
 {
-
     constructor()
     {
-
         this.DiffPatch = void 0
     }
 }

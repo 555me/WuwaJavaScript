@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreMissionItem = void 0;
@@ -12,10 +11,8 @@ SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ExploreMissionItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ScrollViewDelegate = void 0;
         this.GridIndex = 0;
@@ -23,20 +20,17 @@ class ExploreMissionItem extends UiPanelBase_1.UiPanelBase
         this.zHs = void 0;
         this.ZHs = () =>
         {
-
             this.zHs && (SkipTaskManager_1.SkipTaskManager.Run(7; this.zHs.QuestId), UiManager_1.UiManager.CloseView("ExploreMissionView"))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UIText]];
         this.BtnBindInfo = [[3;
 this.ZHs]]
     }
     Refresh(i, e, s)
     {
-
         var t = (this.zHs = i).IsBranchQuest();
         r = i.IsQuestVisible();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.QuestNameId);
@@ -51,7 +45,6 @@ this.ZHs]]
     {}
     GetKey(i, e)
     {
-
         return this.GridIndex
     }
 }

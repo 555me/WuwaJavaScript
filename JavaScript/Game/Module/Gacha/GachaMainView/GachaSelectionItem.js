@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GachaSelectionItem = void 0;
@@ -18,10 +17,8 @@ LguiUtil_1 = require("../../Util/LguiUtil");
 WeaponTrialData_1 = require("../../Weapon/Data/WeaponTrialData");
 class GachaSelectionItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$be = void 0;
         this.Pe = void 0;
@@ -32,24 +29,20 @@ class GachaSelectionItem extends GridProxyAbstract_1.GridProxyAbstract
         this.CanToggleChange = void 0;
         this.N8e = () =>
         {
-
             this.ToggleCallBack?.(this.GridIndex)
         };
         this.Ijt = () =>
         {
-
             var i;
             e = this.Qjt.ShowIdList[0];
             e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
             this.Xjt ? (i = [e.TrialId], RoleController_1.RoleController.OpenRoleMainView(1, 0, i)) : ((i = new WeaponTrialData_1.WeaponTrialData).SetTrialId(e.TrialId); e = {
-
                 WeaponDataList: [i],
                 SelectedIndex: 0
             }, UiManager_1.UiManager.OpenView("WeaponPreviewView", e))
         };
         this.RefreshLeftTime = () =>
         {
-
             this.TDe && (TimerSystem_1.RealTimeTimerSystem.Remove(this.TDe); this.TDe = void 0);
             var i = this.GetText(6);
             e = this.Pe.GachaInfo;
@@ -60,7 +53,6 @@ class GachaSelectionItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIHorizontalLayout], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.Ijt], [0;
@@ -68,13 +60,11 @@ this.N8e]]
     }
     OnStart()
     {
-
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(4));
         this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex))
     }
     Refresh(i, e, t)
     {
-
         var r = (this.Pe = i).GachaInfo;
         s = i.PoolInfo.Id;
         r = (this.GetItem(9)?.SetUIActive(r.UsePoolId === s), ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(s));
@@ -88,17 +78,14 @@ this.N8e]]
     }
     OnSelected(i)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(1)
     }
     OnDeselected(i)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(0)
     }
     $jt()
     {
-
         var i = this.Qjt.ShowIdList[0];
         i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(i);
         e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i.Name); this.GetItem(2)?.SetUIActive(!0), ConfigManager_1.ConfigManager.GachaConfig.GetGachaElementTexturePath(i.ElementId));
@@ -107,7 +94,6 @@ this.N8e]]
     }
     Yjt()
     {
-
         var i, e;
         t = this.Qjt;
         t = (this.GetItem(2)?.SetUIActive(!0); t.ShowIdList[0]);
@@ -116,7 +102,6 @@ this.N8e]]
     }
     OnBeforeDestroy()
     {
-
         this.TDe && (TimerSystem_1.RealTimeTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
 }

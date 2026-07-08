@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseSubView = void 0;
@@ -25,10 +24,8 @@ WorldMapController_1 = require("../../WorldMap/WorldMapController");
 TowerDefenceController_1 = require("../TowerDefenceController");
 class TowerDefenseSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNe = void 0;
         this.DNe = void 0;
@@ -37,11 +34,9 @@ class TowerDefenseSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Dsc = void 0;
         this.kZs = () =>
         {
-
             var e;
             ModelManager_1.ModelManager.TowerDefenseModel.IsEnterInActivityClicked = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id);
             this.ActivityBaseData.GetPreGuideQuestFinishState() ? 0 !== (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigByActivityId(this.ActivityBaseData.Id)).EntranceId ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e.EntranceId) : (e = {
-
                 MarkId: TowerDefenceController_1.TowerDefenseController.GetMarkIdByActivityId(this.ActivityBaseData.Id),
                 MarkType: 0,
                 OpenFogId: 0
@@ -49,34 +44,28 @@ class TowerDefenseSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.ZPa = () =>
         {
-
             this.Dsc.SetRedDotVisible(TowerDefenceController_1.TowerDefenseController.CheckHasReward())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.ZPa)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; this.ZPa)
     }
     async Bsc()
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_LordGymBg01");
         await this.LoadPrefabAsync(e; this.GetItem(4))
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));
         i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA; this.GetItem(2));
@@ -93,37 +82,31 @@ this.Bsc()]);
     }
     OnRefreshView()
     {
-
         this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.FNe(); this.jqe(); this.VNe(); this.Eyn(); this.ZPa(); this.ewa())
     }
     OnTimer(e)
     {
-
         this.FNe();
         this.VNe()
     }
     Eyn()
     {
-
         var e;
         TowerDefenceController_1.TowerDefenseController.GetIsFirstOpen() && ((e = new DifficultUnlockTipView_1.DifficultUnlockTipsData).Text = "BossRushUnlockTips", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", e))
     }
     mGe()
     {
-
         var e = TowerDefenceController_1.TowerDefenseController.GetActivitySubViewTitle();
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(e)
     }
     FNe()
     {
-
         var [e, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(e), e && this.LNe.SetTimeTextByText(t)
     }
     Pqe()
     {
-
         var e = TowerDefenceController_1.TowerDefenseController.GetActivityCfg();
         t = e.DescTheme;
         e = e.Desc;
@@ -133,7 +116,6 @@ this.Bsc()]);
     }
     jqe()
     {
-
         var e = TowerDefenceController_1.TowerDefenseController.GetActivityPreviewReward();
         this.UNe.SetTitleByTextId("FragmentMemoryCollectReward");
         this.UNe.InitGridLayout(this.UNe.InitCommonGridItem);
@@ -141,13 +123,11 @@ this.Bsc()]);
     }
     VNe()
     {
-
         var e, t;
         TowerDefenceController_1.TowerDefenseController.CheckActivityUnlockByMulti() ? (e = TowerDefenceController_1.TowerDefenseController.CheckActivityUnlockByCondition(); this.ANe.SetPanelConditionVisible(!e); this.ANe.FunctionButton.SetUiActive(e), e ? (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("BossRushEnterText"); this.ANe.FunctionButton.SetText(t)) : this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId; this.ActivityBaseData.Id); t = ModelManager_1.ModelManager.TowerDefenseModel.GetPreviewRewardCount(); this.Dsc.SetText(t[0] + "/" + t[1]); this.Dsc.SetUiActive(e)) : (this.ANe.SetPanelConditionVisible(!0); this.ANe.SetLockTextByTextId("TowerDefence_Cantplay"); this.Dsc.SetUiActive(!1); this.ANe.FunctionButton.SetUiActive(!1))
     }
     ewa()
     {
-
         this.ANe.SetFunctionRedDotVisible(TowerDefenceController_1.TowerDefenseController.CheckHasNewStage())
     }
 }

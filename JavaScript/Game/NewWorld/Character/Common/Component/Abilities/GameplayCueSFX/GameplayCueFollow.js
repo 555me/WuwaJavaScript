@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayCueFollow = void 0;
@@ -15,10 +14,8 @@ GameplayCueEffect_1 = require("./GameplayCueEffect");
 MAGIC_NUMBER = .1;
 class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.L$o = Vector_1.Vector.Create();
         this.fgt = Vector_1.Vector.Create();
@@ -45,7 +42,6 @@ class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect
     }
     OnInit()
     {
-
         super.OnInit();
         this.A$o = this.CueConfig.bLockRevolution;
         this.w$o = this.CueConfig.InterpSpeed;
@@ -58,18 +54,15 @@ class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect
     }
     OnTick(t)
     {
-
         super.OnTick(t);
         this.eja(t)
     }
     AttachEffect(t = 0)
     {
-
         this.eja()
     }
     SetTargetMeshAndSocket()
     {
-
         super.SetTargetMeshAndSocket();
         this.SocketTransform.FromUeTransform(this.TargetMesh.D_GetSocketTransform(this.TargetSocket));
         this.RelativeTransform.ComposeTransforms(this.SocketTransform; this.TargetTransform);
@@ -78,15 +71,12 @@ class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect
     }
     eja(t)
     {
-
         if (EffectSystem_1.EffectSystem.IsValid(this.EffectViewHandle))
         {
-
             var i;
             s = EffectSystem_1.EffectSystem.GetEffectActor(this.EffectViewHandle);
-            if (this.I1e.FromUeVector(s.D_K2_GetActorLocation()); this.oAo.FromUeRotator(s.K2_GetActorRotation()); this.A$o ? (this.fuc() ? (this.Due.FromUeVector(this.TargetMesh.D_GetSocketLocation(this.TargetSocket)); this.Due.AdditionEqual(this.RelativeTransform.GetLocation())) : (this.Due.FromUeVector(this.TargetMesh.D_GetSocketLocation(this.TargetSocket)); this.UQ1 || (this.UQ1 = Vector_1.Vector.Create()); h = this.RelativeTransform.GetLocation(), (i = CameraController_1.CameraController.Model.FightCamera?.LogicComponent?.GravityQuat) ? i.RotateVector(h; this.UQ1) : this.UQ1.FromUeVector(h); this.Due.AdditionEqual(this.UQ1)); this.U$o.FromUeRotator(this.TargetMesh.GetSocketRotation(this.TargetSocket))) : (this.SocketTransform.FromUeTransform(this.TargetMesh.D_GetSocketTransform(this.TargetSocket)); this.JHa && (this.fuc() ? (this.ZHa.Pitch = 0; this.ZHa.Yaw = CameraController_1.CameraController.CameraRotator.Yaw; this.ZHa.Roll = 0) : void 0 !== (i = CameraController_1.CameraController.Model.FightCamera?.LogicComponent?.CameraRotationInGravity.Yaw) && (this.DQ1 || (this.DQ1 = Rotator_1.Rotator.Create(0, 0, 0)); this.DQ1.Yaw = i, CameraUtility_1.CameraUtility.GetRotatorInNormal(this.DQ1; this.ZHa)); this.SocketTransform.SetRotation(this.ZHa.Quaternion())); this.RelativeTransform.ComposeTransforms(this.SocketTransform; this.TargetTransform); this.Due = this.TargetTransform.GetLocation(); this.U$o = this.TargetTransform.GetRotation().Rotator()), t)
+            if (this.I1e.FromUeVector(s.D_K2_GetActorLocation()); this.oAo.FromUeRotator(s.K2_GetActorRotation()); this.A$o ? (this.fuc() ? (this.Due.FromUeVector(this.TargetMesh.D_GetSocketLocation(this.TargetSocket)); this.Due.AdditionEqual(this.RelativeTransform.GetLocation())) : (this.Due.FromUeVector(this.TargetMesh.D_GetSocketLocation(this.TargetSocket)); this.UQ1 || (this.UQ1 = Vector_1.Vector.Create()); h = this.RelativeTransform.GetLocation(), (i = CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.GravityQuat) ? i.RotateVector(h; this.UQ1) : this.UQ1.FromUeVector(h); this.Due.AdditionEqual(this.UQ1)); this.U$o.FromUeRotator(this.TargetMesh.GetSocketRotation(this.TargetSocket))) : (this.SocketTransform.FromUeTransform(this.TargetMesh.D_GetSocketTransform(this.TargetSocket)); this.JHa && (this.fuc() ? (this.ZHa.Pitch = 0; this.ZHa.Yaw = CameraController_1.CameraController.MainModel.CameraRotator.Yaw; this.ZHa.Roll = 0) : void 0 !== (i = CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.CameraRotationInGravity.Yaw) && (this.DQ1 || (this.DQ1 = Rotator_1.Rotator.Create(0, 0, 0)); this.DQ1.Yaw = i, CameraUtility_1.CameraUtility.GetRotatorInNormal(this.DQ1; this.ZHa)); this.SocketTransform.SetRotation(this.ZHa.Quaternion())); this.RelativeTransform.ComposeTransforms(this.SocketTransform; this.TargetTransform); this.Due = this.TargetTransform.GetLocation(); this.U$o = this.TargetTransform.GetRotation().Rotator()), t)
             {
-
                 var h = Vector_1.Vector.Distance(this.I1e; this.Due);
                 if (h < MAGIC_NUMBER) return void(this._Ke = !1);
                 this.N$o(this.I1e; this.Due);
@@ -97,26 +87,22 @@ class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect
     }
     N$o(t, i)
     {
-
         var s, h;
         !this._Ke && (i.X = MathUtils_1.MathUtils.Clamp(t.X, i.X - this.B$o.X, i.X + this.B$o.X); s = i.X !== t.X; i.Y = MathUtils_1.MathUtils.Clamp(t.Y, i.Y - this.B$o.Y, i.Y + this.B$o.Y); h = i.Y !== t.Y; i.Z = MathUtils_1.MathUtils.Clamp(t.Z, i.Z - this.B$o.Z, i.Z + this.B$o.Z); i = i.Z !== t.Z, s || h || i) && (this._Ke = !0)
     }
     O$o(t, i, s, h, e)
     {
-
         e = this.b$o / Math.max(e, MAGIC_NUMBER);
         e < 1 && (Vector_1.Vector.Lerp(i, t, e; this.D$o), Rotator_1.Rotator.Lerp(h, s, e; this.R$o), t.DeepCopy(this.D$o), s.DeepCopy(this.R$o))
     }
     fuc()
     {
-
         return !this.Gce || this.Gce.IsStandardGravity
     }
     kQ1()
     {
-
         var t;
-        return !this.fuc() && (t = CameraController_1.CameraController.Model.FightCamera?.LogicComponent?.GravityQuat) ? (this.BQ1 || (this.BQ1 = Rotator_1.Rotator.Create()), t.Rotator(this.BQ1); this.BQ1.AdditionEqual(this.x$o); this.BQ1) : this.x$o
+        return !this.fuc() && (t = CameraController_1.CameraController.MainModel.FightCamera?.LogicComponent?.GravityQuat) ? (this.BQ1 || (this.BQ1 = Rotator_1.Rotator.Create()), t.Rotator(this.BQ1); this.BQ1.AdditionEqual(this.x$o); this.BQ1) : this.x$o
     }
 }
 exports.GameplayCueFollow = GameplayCueFollow;

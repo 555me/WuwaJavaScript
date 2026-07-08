@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SunSpiritOccupiedByPlayerState = void 0;
@@ -16,33 +15,27 @@ SunSpiritCrowdPerform_1 = require("../SunSpiritPerform/SunSpiritCrowdPerform");
 SunSpiritBaseState_1 = require("./SunSpiritBaseState");
 class SunSpiritOccupiedByPlayerState extends SunSpiritBaseState_1.SunSpiritBaseState
 {
-
     constructor(r)
     {
-
         super(4, r)
     }
     OnEnter()
     {
-
         var r = this.SunSpiritData.GetSunSpiritPerform();
         return r instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (r.UpdateCtrlByCrowdAi(!0), r.UpdateForceSpawn(!1)) : (r = Transform_1.Transform.Create(); this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritCrowdPerform_1.SunSpiritCrowdPerform(this.SunSpiritData; this.Ceg(r) ? r : void 0, !0, !1))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged), !0
     }
     OnExit()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritOccupiedByPlayerChanged)
     }
     peg(r)
     {
-
         var e;
         t = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
         return !!t && !(!r || r.GetLocation().IsZero() || !Global_1.Global.BaseCharacter?.CharacterActorComponent || !(e = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem) || e.QueryUsablePositionForBoid(r.GetLocation().ToUeVectorOld(), 0, t.AroundPlayerPosQueryBoidRadius, t.AroundPlayerPosQueryMaxTryCount).IsZero())
     }
     Ceg(e)
     {
-
         var t = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig();
         if (!t) return !1;
         var i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
@@ -51,7 +44,6 @@ class SunSpiritOccupiedByPlayerState extends SunSpiritBaseState_1.SunSpiritBaseS
         if (n && this.peg(n)) e.Set(n.GetLocation(); n.GetRotation(); n.GetScale3D());
         else
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 当前位置不合法，重新查询角色附近的可用位置", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]);
             let r = !1;

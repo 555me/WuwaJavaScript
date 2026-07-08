@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionRecoverySelectableComponent = void 0;
@@ -12,21 +11,17 @@ SelectableComponent_1 = require("./SelectableComponent");
 SelectablePropVisionRecoveryItemGrid_1 = require("./SelectablePropVisionRecoveryItemGrid");
 class VisionRecoverySelectableComponent extends SelectableComponent_1.SelectableComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.InitItem = () =>
         {
-
             var e = new SelectablePropVisionRecoveryItemGrid_1.SelectablePropVisionRecoveryItemGrid;
             return e.BindLongPress(1; this.AddFunction; this.CanItemLongPress), e.BindReduceLongPress(this.ReduceFunction), e.BindAfterApply(this.OnAfterApplyMediumItemGrid), e.BindOnCanExecuteChange(this.OnCanExecuteChange), e
         }
     }
     CanAddMaterial(e; o = !1)
     {
-
         var r;
         l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.IncId);
         return 0 < l.GetPhantomLevel() || 0 < l.GetExp() ? (o && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_EchoFull_Text"), !1) : e.GetIsLock() ? (o && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WeaponLockTipsText"), !1) : !((r = this.GetSelectedData(e))?.SelectedCount && r.SelectedCount === e.Count || (!r && this.SelectedDataList.length >= this.MaxSize ? (o && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Text_EchoLimit_Text"), 1) : e.OnlyGold && l.GetQuality() < CalabashDefine_1.VISION_GOLD_QUALITY ? (o && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("DirectionalFusion_OnlyGold"), 1) : this.Data.CheckIfCanAddFunction && !this.Data.CheckIfCanAddFunction(this.SelectedDataList, e.IncId, e.ItemId, 1)))

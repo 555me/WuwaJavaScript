@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SignalItem = void 0;
@@ -21,10 +20,8 @@ NIAGARA_GREEN_COLOR = "E0FCDEFF";
 NIAGARA_ORANGE_COLOR = "FFBCA4FF";
 class SignalItem extends SignalItemBase_1.SignalItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.i0o = void 0;
         this.CEo = void 0;
@@ -40,7 +37,6 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     Init(t, i)
     {
-
         this.SetRootActor(t.GetOwner(), !0);
         this.Width = this.RootItem.Width;
         this.RootItem.SetAnchorOffsetX(i);
@@ -51,12 +47,10 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UINiagara], [2, UE.UINiagara], [3, UE.UISprite], [4, UE.UISprite]]
     }
     OnStart()
     {
-
         this.i0o = this.GetSprite(0);
         this.CEo = this.GetSprite(4);
         this.gEo = this.GetUiNiagara(1);
@@ -66,7 +60,6 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     OnReset()
     {
-
         this.i0o.SetFillAmount(1);
         this.i0o.SetAlpha(1);
         this.i0o.SetUIActive(!0);
@@ -90,7 +83,6 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     InitByGameplayType(t)
     {
-
         super.InitByGameplayType(t);
         let i = 2 === t ? "SP_SignalNoteSolidLineGreen" : "SP_SignalNoteSolidLineYellow";
         3 === t && (i = "SP_SignalNoteSolidLineOrange");
@@ -100,28 +92,23 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     SEo()
     {
-
         let t = 2 === this.GameplayType ? NIAGARA_GREEN_COLOR : NIAGARA_YELLOW_COLOR;
         3 === this.GameplayType && (t = NIAGARA_ORANGE_COLOR);
         this.fEo.SetColor(UE.Color.FromHex(t))
     }
     OnUpdate()
     {
-
         return !!super.OnUpdate() && (this.UpdateState(); 1 === this.ac && this.yEo(), !0)
     }
     UpdateState()
     {
-
         var t = -this.StartDecisionSize / 2;
         this.CurrentRelativeX < t ? this.Owt(0) : (this.EndDecisionSize / 2 < this.CurrentRelativeX - this.Width && 2 !== this.ac || (t = this.StartDecisionSize / 2; this.CurrentRelativeX > t && 0 === this.ac)) && this.Owt(3)
     }
     Owt(t)
     {
-
         if (this.ac !== t) switch (this.ac = t)
         {
-
             case 1:
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalCatchStart);
                 break;
@@ -134,7 +121,6 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     yEo()
     {
-
         var t = this.GetProgress();
         this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 1 - t);
         this.CEo.SetUIActive(!0);
@@ -143,10 +129,8 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     eEo()
     {
-
         switch (this.Type)
         {
-
             case 1:
                 this.IEo();
                 break;
@@ -155,7 +139,6 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
                 this.fEo.SetColor(UE.Color.FromHex(NIAGARA_RED_COLOR));
                 else if (2 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType)
                 {
-
                     this.IEo();
                     break
                 }
@@ -164,7 +147,6 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     zMo()
     {
-
         this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 0);
         this.fEo.SetUIActive(!0);
         this.gEo.SetUIActive(!1);
@@ -174,27 +156,23 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     OnCatchBtnDown()
     {
-
         super.OnCatchBtnDown();
         0 === this.ac && this.TEo() && this.Owt(1)
     }
     OnCatchBtnUp()
     {
-
         var t;
         super.OnCatchBtnUp();
         1 === this.ac && (t = this.LEo(); this.Owt(t ? 2 : 3))
     }
     TEo()
     {
-
         var t = -this.StartDecisionSize / 2;
         i = this.StartDecisionSize / 2;
         return this.RelativeXWhenCatchDown > t && this.RelativeXWhenCatchDown < i
     }
     LEo()
     {
-
         var t = this.EndDecisionSize / 2;
         i = -this.EndDecisionSize / 2;
         e = this.RelativeXWhenCatchUp - this.Width;
@@ -202,18 +180,15 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     GetProgress()
     {
-
         var t = -this.DecisionShowSize / 2;
         t = this.CurrentRelativeX - t;
         return MathCommon_1.MathCommon.Clamp(t / this.Width, 0, 1)
     }
     GetCompleteness()
     {
-
         let t = 0;
         switch (this.ac)
         {
-
             case 1:
                 t = this.GetProgress();
                 break;
@@ -228,7 +203,6 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     IEo()
     {
-
         this.CEo.SetUIActive(!1);
         this.fEo.SetUIActive(!1);
         this.gEo.SetUIActive(!1);
@@ -237,13 +211,11 @@ class SignalItem extends SignalItemBase_1.SignalItemBase
     }
     TestCanBtnDown()
     {
-
         var t, i;
         return 0 === this.ac && (t = -this.StartDecisionSize / 2; i = this.StartDecisionSize / 2; this.CurrentRelativeX > t) && this.CurrentRelativeX < i
     }
     TestCanBtnUp()
     {
-
         var t, i;
         return 1 === this.ac && (t = this.EndDecisionSize / 2, -this.EndDecisionSize / 2 < (i = this.CurrentRelativeX - this.Width)) && i < t
     }

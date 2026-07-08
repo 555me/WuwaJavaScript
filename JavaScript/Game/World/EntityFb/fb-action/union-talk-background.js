@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionTalkBackground = exports.unionToUnionTalkBackground = exports.UnionTalkBackground = void 0;
@@ -14,10 +13,8 @@ var UnionTalkBackground;
 
 function unionToUnionTalkBackground(a, n)
 {
-
     switch (UnionTalkBackground[a])
     {
-
         case "NONE":
             return;
         case "TalkBackgroundClean":
@@ -37,10 +34,8 @@ function unionToUnionTalkBackground(a, n)
 
 function unionListToUnionTalkBackground(a, n, e)
 {
-
     switch (UnionTalkBackground[a])
     {
-
         case "NONE":
             return;
         case "TalkBackgroundClean":
@@ -58,7 +53,6 @@ function unionListToUnionTalkBackground(a, n, e)
     }
 }! function (a)
 {
-
     a[a.NONE = 0] = "NONE";
     a[a.TalkBackgroundClean = 1] = "TalkBackgroundClean";
     a[a.TalkBackgroundIcon = 2] = "TalkBackgroundIcon";

@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiNavigationViewManager = void 0;
@@ -20,59 +19,48 @@ UiNavigationLogic_1 = require("./UiNavigationLogic");
 UiNavigationViewHandle_1 = require("./UiNavigationViewHandle");
 class UiNavigationViewManager
 {
-
     static Initialize()
     {
-
         this.dde();
         this.v0t()
     }
     static Clear()
     {
-
         this.Cde();
         this.S0t()
     }
     static v0t()
     {
-
         this.s4_ = TickSystem_1.TickSystem.Add(UiNavigationViewManager.a4_, "UiNavigationViewManager", 0, !0, void 0, !0).Id;
         this.h4_ = TickSystem_1.TickSystem.Add(UiNavigationViewManager.l4_, "UiNavigationViewManager", 3, !0, void 0, !0).Id
     }
     static S0t()
     {
-
         this.s4_ !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.s4_); this.s4_ = TickSystem_1.TickSystem.InvalidId);
         this.h4_ !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.h4_); this.h4_ = TickSystem_1.TickSystem.InvalidId)
     }
     static dde()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationViewCreate; this.Bbo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigationViewDestroy; this.bbo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetNavigationListener; this.qbo)
     }
     static Cde()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationViewCreate; this.Bbo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigationViewDestroy; this.bbo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResetNavigationListener; this.qbo)
     }
     static Gbo(a, t)
     {
-
         if (t.ViewName !== UiNavigationDefine_1.POP_TAG) UiNavigationViewManager.Nbo(a, t);
         else
         {
-
             var i;
             e = UE.LGUIBPLibrary.GetComponentsInChildren(t.GetOwner(), UE.TsUiNavigationPanelConfig_C.StaticClass(), !1);
             if (e.Num() <= 0) return 0 < UiNavigationViewManager.kbo.size ? void((i = UiNavigationLogic_1.UiNavigationLogic.FindUiNavigationPanelConfig(t.GetOwner())) && UiNavigationViewManager.kbo.set([a, t], i)) : void(UiNavigationViewManager.Nbo(a, t) || (i = UiNavigationLogic_1.UiNavigationLogic.FindUiNavigationPanelConfig(t.GetOwner())) && UiNavigationViewManager.kbo.set([a, t], i));
             for (let i = e.Num() - 1; 0 <= i;
                 --i)
             {
-
                 var n = e.Get(i);
                 if (n.Independent && n.ViewName === UiNavigationDefine_1.POP_TAG)
                 {
-
                     UiNavigationViewManager.Obo(n) ? UiNavigationViewManager.Nbo(a, t) : UiNavigationViewManager.kbo.set([a, t], n);
                     break
                 }
@@ -81,7 +69,6 @@ class UiNavigationViewManager
     }
     static Fbo(i, a)
     {
-
         var t = new UiNavigationViewHandle_1.UiNavigationViewHandle(i, a);
         t.AddPanelConfig(i, a);
         this.Vbo.set(i, t);
@@ -89,36 +76,30 @@ class UiNavigationViewManager
     }
     static Obo(i)
     {
-
         for (const a of this.Vbo.values())
             if (a.MainPanel === i) return !0;
         return !1
     }
     static Hbo(i, a)
     {
-
         let t = void 0;
         for (const e of this.Vbo.values()) e.ViewName === a.ViewName && (t = e);
         return !!t && (t.AddPanelConfig(i, a); this.hbo.set(i, t), !0)
     }
     static Nbo(i, a)
     {
-
         return UiNavigationGlobalData_1.UiNavigationGlobalData.NeedCalculateCurrentPanel ? (this.jbo.set(i, a), !0) : this.Hbo(i, a)
     }
     static Wbo(i)
     {
-
         var a = this.hbo.get(i);
         return !!a && (this.hbo.delete(i), a.DeletePanelConfig(i); i === a.TagId)
     }
     static Kbo(i)
     {
-
         var a = this.Vbo.get(i);
         if (a)
         {
-
             this.Vbo.delete(i);
             for (const t of a.GetPanelConfigMap().keys()) this.hbo.delete(t);
             return a.ClearPanelConfig(), !0
@@ -127,43 +108,35 @@ class UiNavigationViewManager
     }
     static Qbo(i)
     {
-
         this.Xbo ? this.Xbo.TagId === i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "当前导航面板销毁,将导航对象置为空"), UiNavigationLogic_1.UiNavigationLogic.UpdateNavigationListener(void 0); this.Xbo = void 0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "当前导航面板不存在,将导航对象置为空"), UiNavigationLogic_1.UiNavigationLogic.UpdateNavigationListener(void 0))
     }
     static MarkCalculateCurrentPanelDirty()
     {
-
         UiNavigationGlobalData_1.UiNavigationGlobalData.NeedCalculateCurrentPanel = !0
     }
     static $bo()
     {
-
         UiNavigationGlobalData_1.UiNavigationGlobalData.NeedCalculateCurrentPanel && (UiNavigationGlobalData_1.UiNavigationGlobalData.NeedCalculateCurrentPanel = !1; this.Ybo())
     }
     static Jbo(i, a)
     {
-
         i = i.GetDepth();
         a = a.GetDepth();
         return -1 !== i && -1 !== a
     }
     static Ybo()
     {
-
         if (this.Vbo.size <= 0) this.Xbo = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "当前没有导航面板,将导航对象置为空"), UiNavigationLogic_1.UiNavigationLogic.UpdateNavigationListener(void 0);
         else
         {
-
             let i = void 0;
             a = !0;
             for (const t of this.Vbo.values())
                 if (t.GetIsActive() && t.GetIsUsable())
                     if (i)
                     {
-
                         if (!this.Jbo(t, i))
                         {
-
                             a = !1;
                             break
                         }
@@ -175,30 +148,24 @@ class UiNavigationViewManager
     }
     static zbo()
     {
-
         this.Xbo && this.Xbo.FindDefaultNavigation()
     }
     static Zbo()
     {
-
-        0 !== UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId && (this.Xbo && this.Xbo.TagId === UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId ? (UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId = 0; this.Xbo && (this.Xbo.HasAnyPanelActive() ? this.Xbo.FindAddPanelConfigNavigation() : this.MarkCalculateCurrentPanelDirty())) : UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId = 0)
+        0 === UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId || this.NeedSkipFindNavigationByCache() || (this.Xbo && this.Xbo.TagId === UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId ? (UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId = 0; this.Xbo && (this.Xbo.HasAnyPanelActive() ? this.Xbo.FindAddPanelConfigNavigation() : this.MarkCalculateCurrentPanelDirty())) : UiNavigationGlobalData_1.UiNavigationGlobalData.NeedRefreshPanelId = 0)
     }
     static eqo()
     {
-
         if (!(this.jbo.size <= 0))
         {
-
             for (var [i, a] of this.jbo) this.Hbo(i, a);
             this.jbo.clear()
         }
     }
     static tqo()
     {
-
         if (!(this.kbo.size <= 0) && this.Xbo)
         {
-
             var i, a;
             t = [];
             for ([i, a] of this.kbo) a === this.Xbo.MainPanel && (t.push(i); this.Nbo(i[0], i[1]));
@@ -207,38 +174,41 @@ class UiNavigationViewManager
     }
     static iqo(i)
     {
-
         this.Xbo && this.Xbo.TickViewHandle(i)
     }
     static GetCurrentViewHandle()
     {
-
         return this.Xbo
     }
     static RefreshCurrentHotKey()
     {
-
         this.Xbo && this.Xbo.MarkRefreshHotKeyDirty()
     }
     static RefreshCurrentHotKeyTextId()
     {
-
         this.Xbo && this.Xbo.MarkRefreshHotKeyTextIdDirty()
     }
     static CanFocusViewHandle(i)
     {
-
         return !this.Xbo?.HasGamepadControlMouse() || this.Xbo === i
+    }
+    static NeedSkipFindNavigationByCache()
+    {
+        return void 0 !== this.CacheUiItem && this.CacheSuppressDefaultFind
+    }
+    static SLv()
+    {
+        this.CacheUiItem = void 0;
+        this.CacheCheckDirty = !1;
+        this.CacheSuppressDefaultFind = !1
     }
     static Lkm(i; a = !1)
     {
-
-        Info_1.Info.IsInTouch() || i?.IsValid() && (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i, a); this.CacheUiItem = void 0; this.CacheCheckDirty = !1)
+        Info_1.Info.IsInTouch() || i && (i.IsValid() ? (i = ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i, a); this.SLv(), i ? a || this.Xbo?.DiscardSwallowedRefreshNavigation() : this.Xbo?.RestoreSwallowedRefreshNavigation()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 108, "缓存的导航对象已无效,放弃本次设置"); this.SLv(); this.Xbo?.RestoreSwallowedRefreshNavigation()))
     }
-    static SetNavigationFocusForView(i; a = !1)
+    static SetNavigationFocusForView(i; a = !1; t = !1)
     {
-
-        Info_1.Info.IsInTouch() || (this.CacheUiItem = i; this.CacheCheckDirty = a)
+        Info_1.Info.IsInTouch() || (this.CacheUiItem = i; this.CacheCheckDirty = a; this.CacheSuppressDefaultFind = t)
     }
 }
 exports.UiNavigationViewManager = UiNavigationViewManager, (_a = UiNavigationViewManager).Xbo = void 0;
@@ -250,30 +220,26 @@ UiNavigationViewManager.s4_ = TickSystem_1.TickSystem.InvalidId;
 UiNavigationViewManager.h4_ = TickSystem_1.TickSystem.InvalidId;
 UiNavigationViewManager.a4_ = () =>
 {
-
-    UiNavigationViewManager.zbo()
+    UiNavigationViewManager.NeedSkipFindNavigationByCache() || UiNavigationViewManager.zbo()
 };
 UiNavigationViewManager.l4_ = i =>
 {
-
     UiNavigationViewManager.Zbo(), UiNavigationViewManager.iqo(i), UiNavigationViewManager.$bo(), UiNavigationViewManager.eqo(), UiNavigationViewManager.tqo(), UiNavigationViewManager.Lkm(_a.CacheUiItem, _a.CacheCheckDirty)
 };
 UiNavigationViewManager.Bbo = (i, a) =>
 {
-
     a = a.GetComponentByClass(UE.TsUiNavigationPanelConfig_C.StaticClass());
     a && (Info_1.Info.IsInTouch() ? Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "移动端出现PC配置", ["ViewName", a.ViewName]) : a.Independent ? (UiNavigationViewManager.Fbo(i, a), UiNavigationViewManager.MarkCalculateCurrentPanelDirty()) : _a.Gbo(i, a))
 };
 UiNavigationViewManager.bbo = (i, a) =>
 {
-
     a && UiNavigationViewManager.Wbo(i) && (UiNavigationViewManager.Kbo(i), UiNavigationViewManager.Qbo(i), UiNavigationViewManager.MarkCalculateCurrentPanelDirty())
 };
 UiNavigationViewManager.qbo = () =>
 {
-
     _a.Xbo && (_a.Xbo.ResetNavigationListener(), ModelManager_1.ModelManager.UiNavigationModel.MarkMoveInstantly())
 };
 UiNavigationViewManager.CacheUiItem = void 0;
 UiNavigationViewManager.CacheCheckDirty = !1;
+UiNavigationViewManager.CacheSuppressDefaultFind = !1;
 //# sourceMappingURL=UiNavigationViewManager.js.map

@@ -14,13 +14,13 @@ class RoleDevelopProjectWeaponPanel extends RoleDevelopProjectBasePanel_1.RoleDe
     constructor()
     {
         super(...arguments);
-        this.XGp = void 0;
+        this.VVp = void 0;
         this.gSd = void 0;
         this.CSd = void 0;
         this.M7e = () =>
         {
-            this.XGp = 1 === this.XGp ? 2 : 1;
-            this.zGp()
+            this.VVp = 1 === this.VVp ? 2 : 1;
+            this.jVp()
         }
     }
     OnRegisterComponent()
@@ -40,18 +40,18 @@ class RoleDevelopProjectWeaponPanel extends RoleDevelopProjectBasePanel_1.RoleDe
     }
     OnRefreshView(e)
     {
-        this.JGp(e);
-        this.zGp()
+        this.$Vp(e);
+        this.jVp()
     }
-    JGp(e = !1)
+    $Vp(e = !1)
     {
-        void 0 !== this.XGp && !e || ((e = this.Data.GetDevelopRoleData().GetWeaponInstance()) && !ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(e) ? this.XGp = 2 : this.XGp = 1)
+        void 0 !== this.VVp && !e || ((e = this.Data.GetDevelopRoleData().GetWeaponInstance()) && !ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(e) ? this.VVp = 2 : this.VVp = 1)
     }
-    zGp()
+    jVp()
     {
         var e = this.Data;
-        this.gSd.SetUiActive(1 === this.XGp);
-        this.CSd.SetUiActive(2 === this.XGp), (1 === this.XGp ? this.gSd : this.CSd).RefreshByData(e)
+        this.gSd.SetUiActive(1 === this.VVp);
+        this.CSd.SetUiActive(2 === this.VVp), (1 === this.VVp ? this.gSd : this.CSd).RefreshByData(e)
     }
 }
 exports.RoleDevelopProjectWeaponPanel = RoleDevelopProjectWeaponPanel;

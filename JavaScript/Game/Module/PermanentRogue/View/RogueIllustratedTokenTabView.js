@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueIllustratedTokenTabView = void 0;
@@ -24,10 +23,8 @@ RogueIllustratedTokenItem_1 = require("./RogueIllustratedTokenItem");
 RogueIllustratedTokenMediumItemGrid_1 = require("./RogueIllustratedTokenMediumItemGrid");
 class RogueIllustratedTokenTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.JPt = void 0;
         this.cdi = [];
@@ -37,19 +34,16 @@ class RogueIllustratedTokenTabView extends UiTabViewBase_1.UiTabViewBase
         this.N5c = void 0;
         this.cHe = () =>
         {
-
             var e = new RogueIllustratedTokenMediumItemGrid_1.RogueIllustratedTokenMediumItemGrid;
             return e.BindOnItemButtonClickedCallback(this.BTt), e
         };
         this.BTt = e =>
         {
-
             var t;
             this.Kci === e ? (t = this.cdi.indexOf(e); this.JPt.DeselectCurrentGridProxy(!1); this.JPt.SelectGridProxy(t)) : this.Xpt(e)
         };
         this.V5c = () =>
         {
-
             var e = this.Params.Config;
             t = [];
             for (const i of ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTokenIndexSet(e)) ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(i) === Protocol_1.Aki.Protocol.zps.CMs && t.push(i);
@@ -57,12 +51,10 @@ class RogueIllustratedTokenTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.j5c = () =>
         {
-
             this.Kci && (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this.Kci.GetCollectionIndex()) !== Protocol_1.Aki.Protocol.zps.CMs ? ItemController_1.ItemController.OpenItemTipsByItemId(this.$21) : ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueRes).RequestIllustrationAward([this.Kci.GetCollectionIndex()]))
         };
         this.H5c = () =>
         {
-
             this.$5c();
             var e = this.Params.Config;
             t = this.Kci?.GetConfigId();
@@ -70,7 +62,6 @@ class RogueIllustratedTokenTabView extends UiTabViewBase_1.UiTabViewBase
             for (const i of this.cdi)
                 if (t === i.GetConfigId())
                 {
-
                     this.Kci = i;
                     break
                 } this.JPt.UpdateData(this.cdi);
@@ -79,7 +70,6 @@ class RogueIllustratedTokenTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UILoopScrollViewComponent], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIText], [9, UE.UITexture], [10, UE.UINiagara]];
         this.BtnBindInfo = [[2;
 this.V5c], [6;
@@ -87,7 +77,6 @@ this.j5c]]
     }
     async OnBeforeStartAsync()
     {
-
         this.nCi();
         this.N5c = new SmallItemGrid_1.SmallItemGrid, await this.N5c.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.N5c.BindOnCanExecuteChange(() => !1);
@@ -96,59 +85,48 @@ this.j5c]]
     }
     OnBeforeShow()
     {
-
         this.Q5c()
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.H5c)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PermanentRogueRewardUpdate; this.H5c)
     }
     OnStart()
     {
-
         this.$5c()
     }
     OnBeforeDestroy()
     {
-
         this.Kci = void 0;
         this.JPt = void 0;
         this.N5c = void 0
     }
     nCi()
     {
-
         this.JPt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(7).GetOwner(); this.cHe)
     }
     Q5c()
     {
-
         var e = this.Params.Config;
         e = (this.cdi = this.W5c(e); this.JPt.RefreshByData(this.cdi, void 0, () =>
         {
-
             this.BTt(this.cdi[0])
         }, !0), ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTokenCount(e ? e.Id : 0));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "RogueRes_UnlockProgress", e[0] + "/" + e[1])
     }
     W5c(e)
     {
-
         var e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTokenIndexSet(e);
         t = [];
         e = Array.from(e.values());
         const a = e =>
         {
-
             switch (e)
             {
-
                 case Protocol_1.Aki.Protocol.zps.Z6n:
                     return 2;
                 case Protocol_1.Aki.Protocol.zps.CMs:
@@ -159,7 +137,6 @@ this.j5c]]
         };
         e.sort((e, t) =>
         {
-
             var i, o;
             r = a(ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(e));
             s = a(ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(t));
@@ -167,7 +144,6 @@ this.j5c]]
         });
         for (const o of e)
         {
-
             var i = this.K5c(o);
             t.push(i)
         }
@@ -175,12 +151,10 @@ this.j5c]]
     }
     Xpt(e)
     {
-
         e && this.PCi(e)
     }
     PCi(e)
     {
-
         this.Kci && this.JPt.DeselectCurrentGridProxy();
         var t = this.cdi.indexOf(e);
         t = (this.JPt.IsGridDisplaying(t) || this.JPt.ScrollToGridIndex(t); this.Kci = e; this.JPt.SelectGridProxy(t, !0); this.JPt.RefreshGridProxy(t); this.RefreshItemTipsComp(e), RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e.GetCollectionIndex()));
@@ -190,17 +164,14 @@ this.j5c]]
     }
     RefreshItemTipsComp(e)
     {
-
         e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTokenTipsData(e.GetConfigId());
         this.xKt?.Refresh(e, !0, 0)
     }
     K5c(e)
     {
-
         var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e);
         i = ModelManager_1.ModelManager.ActivityPermanentRogueModel?.GetCollectItemState(e);
         t = {
-
             ConfigId: t.Id,
             CollectionIndex: e,
             IsLock: i === Protocol_1.Aki.Protocol.zps.Z6n,
@@ -211,14 +182,11 @@ this.j5c]]
     }
     X5c(e, t)
     {
-
         e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e);
         if (!e) return !1;
         for (const r of e.DropPreview)
         {
-
             var i = {
-
                 Data: void 0,
                 Type: 4,
                 ItemConfigId: r[0],
@@ -238,7 +206,6 @@ this.j5c]]
     }
     $5c()
     {
-
         var e = this.Params.Config;
         e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveTokenAward(e ? e.Id : 0);
         this.GetButton(2)?.RootUIComp.SetUIActive(e)

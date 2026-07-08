@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AutoPilotModel = void 0;
@@ -28,10 +27,8 @@ AutoPilotFindPathResult_1 = require("./AutoPilotFindPathResult");
 AutoPilotUtil_1 = require("./AutoPilotUtil");
 class AutoPilotModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.A8m = !1;
         this.D8m = !1;
@@ -53,7 +50,6 @@ class AutoPilotModel extends ModelBase_1.ModelBase
         this.MapIdToCirclePathMap = new Map;
         this.EnterCircleRoadId = 0;
         this.n8m = {
-
             Value: 0
         };
         this.RideShareBtnProgress = 0;
@@ -75,15 +71,12 @@ class AutoPilotModel extends ModelBase_1.ModelBase
         this.MovieModeCameraRowNameArray = [];
         this.RefreshFindPath = () =>
         {
-
             if (this.ActorComp)
             {
-
                 let t = !1;
                 if (this.x8m || (this.x8m = new AutoPilotFindPathResult_1.AutoPilotFindPathResult; t = !0); this.A8m) this.x8m.RefreshDataInAutoPilot();
                 else if (t || this.x8m.IsNeedRefreshByFindPath(this.ActorComp.ActorLocationProxy))
                 {
-
                     var e = this.Ygf.TargetPos;
                     let t = void 0;
                     Vector_1.Vector.DistSquared2D(this.ActorComp.ActorLocationProxy, e) > this.k8m && !(t = TransportNetworkController_1.TransportNetworkController.FindPath(this.ActorComp.ActorLocationProxy, e, !0, !1, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode)) ? Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 87, "TransportNetworkController.FindPath return null") : this.x8m.RefreshData(this.Ygf.MapId; this.ActorComp.ActorLocationProxy, e, t)
@@ -93,34 +86,28 @@ class AutoPilotModel extends ModelBase_1.ModelBase
         this.Hqg = 0;
         this.n21 = t =>
         {
-
             !this.U8m || ModelManager_1.ModelManager.TrackModel?.IsTracking(this.U8m.TrackSource; this.U8m.MarkId) || this.SetTrackingMarkItem(void 0)
         };
         this.s0f = (t, e) =>
         {
-
             (t ? this.EnterRideSharePromise : this.ExitMovieModeWithRideShareQuitPromise)?.SetResult(e)
         }
     }
     get ActorComp()
     {
-
         return ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(3)
     }
     OnInit()
     {
-
         return this.rRf();
         this.Ore(), !0
     }
     Ore()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark; this.n21), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse; this.s0f)
     }
     rRf()
     {
-
         this.k8m = Math.pow(CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotPlayerToTargetDistanceThreshold") ?? 0, 2);
         this.q8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotSplineDistanceThreshold") ?? 0;
         this.O8m = CommonParamById_1.configCommonParamById.GetIntConfig("AutoPilotSkillHighLightTime") ?? -1;
@@ -140,11 +127,9 @@ class AutoPilotModel extends ModelBase_1.ModelBase
     }
     UpdateCirclePathData()
     {
-
         this.MapIdToCirclePathMap.clear();
         this.MapIdToCirclePathMap.set(105,
         {
-
             RoadBuildIdArray: [0],
             CircleIds: [0]
         });
@@ -153,17 +138,14 @@ class AutoPilotModel extends ModelBase_1.ModelBase
         if (o && !(o.length <= 0))
             for (const r of o) this.VDf(r.RoadBuildIdArray) && (t = r.MapId; e = r.AutoPilotCirclePathId; this.MapIdToCirclePathMap.has(t) ? (i = this.MapIdToCirclePathMap.get(t), r.RoadBuildIdArray.length > i.RoadBuildIdArray.length ? (i.RoadBuildIdArray = Array.from(r.RoadBuildIdArray); i.CircleIds.length = 0, i.CircleIds.push(e)) : r.RoadBuildIdArray.length === i.RoadBuildIdArray.length && i.CircleIds.push(e)) : this.MapIdToCirclePathMap.set(t,
             {
-
                 RoadBuildIdArray: Array.from(r.RoadBuildIdArray),
                 CircleIds: [e]
             }))
     }
     VDf(t)
     {
-
         for (const i of t)
         {
-
             var e = ModelManager_1.ModelManager.InfrastructureModel?.GetRoadDataByRoadId(i);
             if (!e || e.Status !== Protocol_1.Aki.Protocol.g4m.Proto_InfrStatusComplete) return !1
         }
@@ -171,200 +153,161 @@ class AutoPilotModel extends ModelBase_1.ModelBase
     }
     GetIsTracking(t)
     {
-
         return this.U8m?.MarkId === t
     }
     SetTrackingMarkItem(t)
     {
-
         var e;
         this.U8m?.MarkId !== t?.MarkId && (this.ClearTrackingData(); e = this.U8m; this.U8m = t; this.U8m && (this.SetTrackingData(
         {
-
             TargetPos: this.U8m.WorldPosition,
             MapId: this.U8m.MapId
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemAutoPilotTrackStateChange; this.U8m.MarkType; this.U8m.MarkId)), e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemAutoPilotTrackStateChange, e.MarkType, e.MarkId)
     }
     ClearData()
     {
-
         this.ClearTrackingData();
         this.ClearCirclePathResult()
     }
     ClearFindPathResult()
     {
-
         this.x8m?.Clear();
         this.x8m = void 0
     }
     ClearCirclePathResult()
     {
-
         this.Xgf = void 0
     }
     SetTrackingData(t)
     {
-
         this.Ygf = t;
         this.RefreshFindPath(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUpdateAutoPilotLine), ControllerHolder_1.ControllerHolder.AutoPilotController.AddTick(this.RefreshFindPath)
     }
     ClearTrackingData()
     {
-
         ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("ClearTrackingData");
         this.Ygf = void 0;
         this.ClearFindPathResult(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUpdateAutoPilotLine), ControllerHolder_1.ControllerHolder.AutoPilotController.RemoveTick(this.RefreshFindPath)
     }
     GetSplineDistanceThreshold()
     {
-
         return this.q8m
     }
     GetFindPathResult()
     {
-
         return this.x8m
     }
     GetCirclePathResult()
     {
-
         return this.Xgf
     }
     RefreshCirclePath(t, e)
     {
-
         this.Xgf || (this.Xgf = new AutoPilotCirclePathResult_1.AutoPilotCirclePathResult(t, e));
         this.Xgf.RefreshPathToCircleData()
     }
     GetIsInAutoPilot()
     {
-
         return this.A8m
     }
     GetAutoPilotState()
     {
-
         return this.ZZf
     }
     SetAutoPilotState(t)
     {
-
         var e;
         t = 0 !== (this.ZZf = t);
-        this.A8m !== t && (this.A8m = t; e = ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(245))?.VehicleEntity?.GetComponent(220), t ? e?.HasTag(AutoPilotDefine_1.autoPilotTag) || e?.AddTag(AutoPilotDefine_1.autoPilotTag) : e?.HasTag(AutoPilotDefine_1.autoPilotTag) && e?.RemoveTag(AutoPilotDefine_1.autoPilotTag), AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_moto_autopilot_tips_enter" : "play_ui_moto_autopilot_tips_exit"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotStateChange, t))
+        this.A8m !== t && (this.A8m = t; e = ((ModelManager_1.ModelManager.AutoPilotModel?.ActorComp?.Entity)?.GetComponent(247))?.VehicleEntity?.GetComponent(222), t ? e?.HasTag(AutoPilotDefine_1.autoPilotTag) || e?.AddTag(AutoPilotDefine_1.autoPilotTag) : e?.HasTag(AutoPilotDefine_1.autoPilotTag) && e?.RemoveTag(AutoPilotDefine_1.autoPilotTag), AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_moto_autopilot_tips_enter" : "play_ui_moto_autopilot_tips_exit"), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotStateChange, t))
     }
     GetIsInMovieMode()
     {
-
         return this.D8m
     }
     SetIsInMovieMode(t)
     {
-
         this.D8m = t, InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorInMovieModeChange, t)
     }
     GetPlayerToTargetDistanceThreshold()
     {
-
         return this.k8m
     }
     GetEnterMovieModeTimeThreshold()
     {
-
         return this.G8m
     }
     GetEnterMovieModeDistanceThreshold()
     {
-
         return this.F8m
     }
     GetCanSkipTimeThreshold()
     {
-
         return this.N8m
     }
     GetCanSkipDistanceThreshold()
     {
-
         return this.V8m
     }
     GetSkillHighLightTime()
     {
-
         return this.O8m
     }
     GetAutoPilotTime()
     {
-
         return this.j8m
     }
     AddAutoPilotTime(t)
     {
-
         this.j8m += t
     }
     ResetAutoPilotTime()
     {
-
         this.j8m = 0
     }
     get AutoPilotAreaId()
     {
-
         return this.Hqg
     }
     set AutoPilotAreaId(t)
     {
-
         this.Hqg !== t && (this.Ygf && this.SetTrackingMarkItem(void 0); this.Hqg = t)
     }
     GetIsCanShowSkipBtn()
     {
-
         return this.zgf
     }
     SetIsCanShowSkipBtn(t)
     {
-
         this.zgf = t
     }
     GetEnableAutoPilot()
     {
-
         return this.n8m
     }
     SetEnableAutoPilot(t, e)
     {
-
         this.n8m?.Value === t && this.n8m?.DisableReason === e || (this.n8m.Value = t; this.n8m.DisableReason = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "设置可巡航的状态", ["value", t], ["reason", e]), ControllerHolder_1.ControllerHolder.AutoPilotController.RefreshHighLightExploreSkill(); 1 === t && ModelManager_1.ModelManager.FunctionModel?.IsOpen(10098) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AutoPilot_RoutePointTips"))
     }
     CheckCommonConditions()
     {
-
         var t;
         return this.A8m ? (this.SetEnableAutoPilot(0, 4), !1) : (t = this.ActorComp?.CreatureData.GetRoleId()) && !ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)?.IsTrialRole() || (this.SetEnableAutoPilot(0, 3), !1)
     }
     CheckCircleAutoPilotConditions()
     {
-
         if (this.CheckCommonConditions())
         {
-
             var t = this.MapIdToCirclePathMap.get(ModelManager_1.ModelManager.MapModel.CurrentWorldMapConfigId);
             if (t)
             {
-
-                var e = this.VehicleEntity?.GetComponent(358);
+                var e = this.VehicleEntity?.GetComponent(364);
                 if (e?.GetIsOnNearestRoadway())
                 {
-
                     var i = (e?.GetNearestRoadway())?.Roadway;
                     if (i)
                     {
-
                         for (const r of t.CircleIds)
                         {
-
                             var o = AutoPilotCirclesById_1.configAutoPilotCirclesById.GetConfig(r)?.WaySplines;
                             if (o && o.includes(i.Id)) return this.RefreshCirclePath(r, !0), void this.SetEnableAutoPilot(2)
                         }
@@ -380,27 +323,22 @@ class AutoPilotModel extends ModelBase_1.ModelBase
     }
     yAg(t, e)
     {
-
         var i = ControllerHolder_1.ControllerHolder.TransportController.GetTransportSystem();
         t = i.GetIntersectionId(t);
         if (t)
         {
-
             var o = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt));
             r = (i.GetRoadwaysAtSameIntersection(t, o), (0, puerts_1.$unref)(o));
             s = r.Num();
             for (let t = 0; t < s; t++)
             {
-
                 var h = i.GetRoadWay(r.Get(t));
                 if (h)
                     for (const l of e)
                     {
-
                         var n = AutoPilotCirclesById_1.configAutoPilotCirclesById.GetConfig(l)?.WaySplines;
                         if (n)
                         {
-
                             var a = ModelManager_1.ModelManager.AutoPilotModel?.ActorComp;
                             if (n.includes(h.Id) && a && AutoPilotUtil_1.AutoPilotUtil.IsNearRoadWay(h, a.ActorLocationProxy)) return ModelManager_1.ModelManager.AutoPilotModel?.RefreshCirclePath(l, !0), !0
                         }
@@ -411,14 +349,11 @@ class AutoPilotModel extends ModelBase_1.ModelBase
     }
     SAg(t)
     {
-
         for (const o of t)
         {
-
             var e = AutoPilotCirclesById_1.configAutoPilotCirclesById.GetConfig(o)?.WaySplines;
             if (e)
             {
-
                 var i = ModelManager_1.ModelManager.AutoPilotModel?.ActorComp;
                 if (i && this.Zwf(i.ActorLocationProxy, e)) return ModelManager_1.ModelManager.AutoPilotModel?.RefreshCirclePath(o, !1), !0
             }
@@ -427,24 +362,19 @@ class AutoPilotModel extends ModelBase_1.ModelBase
     }
     Zwf(t, e)
     {
-
         var i = ControllerHolder_1.ControllerHolder.TransportController.GetTransportSystem().GetRoadWay(e[0]);
         if (i)
         {
-
             i = i?.RoadSpline?.D_GetLocationAtSplinePoint(1, 1);
             if (i)
             {
-
                 MathUtils_1.MathUtils.CommonTempVector.DeepCopy(i);
                 var o = ControllerHolder_1.ControllerHolder.TransportController.FindPath(t, MathUtils_1.MathUtils.CommonTempVector, !0, !1, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode);
                 if (o)
                 {
-
                     var r = o.Roadways.Num();
                     for (let t = 0; t < r; t++)
                     {
-
                         var s = o.Roadways.Get(t);
                         if (ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AutoPilot", 87, "检查路径是否包含环路", ["RoadWayId", s.Id]), e.includes(s.Id)) return ModelManager_1.ModelManager.AutoPilotModel.EnterCircleRoadId = s.Id, !0
                     }
@@ -455,12 +385,10 @@ class AutoPilotModel extends ModelBase_1.ModelBase
     }
     kre()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark; this.n21), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeResponse; this.s0f)
     }
     OnClear()
     {
-
         return this.ClearData();
         this.MapIdToCirclePathMap.clear();
         this.kre();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionAssembleDropDownItem = void 0;
@@ -12,27 +11,22 @@ DropDownItemBase_1 = require("../../../../Common/DropDown/Item/DropDownItemBase"
 VisionFetterSuitItem_1 = require("../VisionFetterSuitItem");
 class VisionAssembleDropDownItem extends DropDownItemBase_1.DropDownItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.bxt = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText]];
         this.BtnBindInfo = []
     }
     GetDropDownToggle()
     {
-
         return this.GetExtendToggle(0)
     }
     OnShowDropDownItemBase(e)
     {
-
         this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(2));
         this.bxt.Init();
         var t = e;
@@ -46,7 +40,6 @@ class VisionAssembleDropDownItem extends DropDownItemBase_1.DropDownItemBase
     }
     OnBeforeDestroy()
     {
-
         this.bxt?.Destroy()
     }
 }

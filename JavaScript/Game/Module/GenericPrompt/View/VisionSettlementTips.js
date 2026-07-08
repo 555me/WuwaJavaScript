@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionSettlementTips = void 0;
@@ -10,17 +9,14 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 GenericPromptFloatTipsBase_1 = require("./GenericPromptFloatTipsBase");
 class VisionSettlementTips extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase
 {
-
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos.push([3, UE.UITexture]);
         this.ComponentRegisterInfos.push([2, UE.UITexture])
     }
     OnStart()
     {
-
         super.OnStart();
         var e;
         t = this.OpenParam;

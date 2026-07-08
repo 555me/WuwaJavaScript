@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UiLayer = exports.EInitState = void 0;
@@ -22,40 +21,32 @@ UiLayerType_1 = require("./Define/UiLayerType");
 var EInitState;
 ! function (i)
 {
-
     i[i.None = 0] = "None";
     i[i.Initializing = 1] = "Initializing";
     i[i.Inited = 2] = "Inited"
 }(EInitState = exports.EInitState || (exports.EInitState = {}));
 class UiLayer
 {
-
     static get UiRoot()
     {
-
         return this.CCr
     }
     static get UiRootItem()
     {
-
         return this.gCr
     }
     static get WorldSpaceUiRoot()
     {
-
         return this.fCr
     }
     static get WorldSpaceUiRootItem()
     {
-
         return this.pCr
     }
     static async Zjg(i, e)
     {
-
         if (this.e$g.has(i))
         {
-
             var t = this.e$g.get(i);
             if (0 < t.length && void 0 !== t[0]) return
         }
@@ -66,7 +57,6 @@ class UiLayer
     }
     static async t$g(i, e, t, a)
     {
-
         var r = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", e, void 0, 100, "Ui");
         o = (LguiUtil_1.LguiUtil.SetActorIsPermanent(r, !0, !1), r.RootComponent);
         o = (t.push(o), Info_1.Info.IsPlayInEditor && (r.SetActorLabel(r = "Unit_" + i); o.SetDisplayName(r)), i + 1);
@@ -74,14 +64,12 @@ class UiLayer
     }
     static GetFloatUnit(i, e)
     {
-
         i = this.e$g.get(i);
         if (i) return e >= i.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10, "索引大于生成单元节点列表,返回当前最大值节点"), i[i.length - 1]) : i[e];
         Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10, "索引大于生成单元节点列表,返回当前最大值节点")
     }
     static async pGl(i)
     {
-
         var e = UiLayer.GetLayerRootUiItem(i);
         t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", e, void 0, 100, "Ui");
         t = LguiUtil_1.LguiUtil.DuplicateActor(t, e);
@@ -92,38 +80,32 @@ class UiLayer
     }
     static GetPureModeFloatUnit(i)
     {
-
         var e = this.fGl.get(i);
         if (e) return e;
         Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 17, "该层级没有纯净模式的节点", ["layer", i])
     }
     static GetLayerRootUiItem(i)
     {
-
         var e = this.SCr.get(i);
         if (e) return e;
         Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10, "找不到对应的UiLayer, 此时UiLayer可能还未初始化", ["层级名称", UiLayerType_1.ELayerType[i]])
     }
     static GetBattleViewUnit(i)
     {
-
         return this.yCr[i]
     }
     static SetLayerActive(i, e)
     {
-
         var t = this.GetLayerRootUiItem(i);
         t ? (t.SetUIActive(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiLayer", 10, "有操作设置层级的显隐状态", ["层级类型", i], ["显示状态", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("UiLayer", 10, "找不到对应的uiLayer：", ["type", i])
     }
     static SetLayerRenderable(i, e, t)
     {
-
         var a = this.GetLayerRootUiItem(i);
         a ? (a = a, UE.LGUIBPLibrary.SetUIRenderable(a, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiLayer", 10, "有操作设置层级的可渲染状态", ["层级类型", i], ["可渲染状态", e], ["reason", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("UiLayer", 10, "找不到对应的uiLayer：", ["type", i])
     }
     static async Initialize()
     {
-
         UiLayer.ZCe || (UiLayer.ZCe = !0, await Promise.all([this.ICr();
 this.TCr()]), await this.LCr(), await Promise.all([this.DCr();
 this.Zjg(UiLayerType_1.ELayerType.BattleFloat, UiLayerType_1.TIP_LAYER_UNIT_COUNT);
@@ -133,7 +115,6 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
     }
     static Iym()
     {
-
         var i;
         e = [];
         t = (e.push(this.CCr), e.push(this.fCr), []);
@@ -147,11 +128,9 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
     }
     static async ICr()
     {
-
         var i;
         this.CCr ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 1, "界面根节点已存在") : (this.CCr = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_Root_Prefab", void 0, void 0, 100, "Ui"); this.CCr && (this.gCr = this.CCr.GetComponentByClass(UE.UIItem.StaticClass()); this.gCr) ? ((i = this.gCr.GetCanvasScaler()) ? i.OnViewportSizeChanged.Bind(this.ZL1) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 17, "界面根节点获取不到canvasScaler, 无法监听ViewportSizeChanged"); this.CCr.OnPreDestroyed.Add(() =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 1, "UiRoot被销毁");
             this.SCr.clear();
             var i = this.gCr?.GetCanvasScaler();
@@ -162,27 +141,22 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
     }
     static async LCr()
     {
-
         var i = [];
         for (const e of UiLayerType_1.LayerTypeEnumValues) i.push(this.RCr(e));
         await Promise.all(i).then(() =>
         {
-
             let i = 0;
             for (const e of UiLayerType_1.LayerTypeEnumValues) Info_1.Info.IsBuildShipping && e === UiLayerType_1.ELayerType.Debug || this.GetLayerRootUiItem(e).SetHierarchyIndex(++i)
         })
     }
     static async RCr(e)
     {
-
         if (this.SCr.has(e)) Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiLayer", 16, "重复加载UI层级", ["层级类型", UiLayerType_1.ELayerType[e]]);
         else if (!Info_1.Info.IsBuildShipping || e !== UiLayerType_1.ELayerType.Debug)
         {
-
             let i = "UiItem_Layer_Prefab";
             switch (e)
             {
-
                 case UiLayerType_1.ELayerType.HUD:
                     i = "UiItem_LayerHud_Prefab";
                     break;
@@ -198,10 +172,8 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
     }
     static async DCr()
     {
-
         if (!this.yCr)
         {
-
             var t;
             a = UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD);
             r = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", a, void 0, 100, "Ui");
@@ -209,7 +181,6 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
             this.yCr = [];
             for (let i = 0; i < UiLayerType_1.BATTLE_VIEW_UNIT_COUNT; i++)
             {
-
                 e = e || LguiUtil_1.LguiUtil.DuplicateActor(r, a), LguiUtil_1.LguiUtil.SetActorIsPermanent(e, !0, !1);
                 const o = e.RootComponent;
                 Info_1.Info.IsPlayInEditor && (t = "Unit_" + i; e.SetActorLabel(t); o.SetDisplayName(t));
@@ -224,10 +195,8 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
     }
     static async TCr()
     {
-
         this.fCr ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 1, "空间界面根节点已存在") : (this.fCr = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_WorldSpace_Prefab", void 0, void 0, 100, "Ui"); this.fCr && (this.pCr = this.fCr.GetComponentByClass(UE.UIItem.StaticClass()); this.fCr) ? (this.fCr.OnPreDestroyed.Add(() =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 1, "WorldSpaceUiRoot被销毁");
             this.fCr = void 0;
             this.pCr = void 0
@@ -235,71 +204,59 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
     }
     static SetUiRootActive(i)
     {
-
         var e;
         this.IsForceHideUi() || (e = UiLayer.gCr) && UE.KismetSystemLibrary.IsValid(e) && (e.SetUIActive(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUiScreenRootVisibleChange, i))
     }
     static IsUiActive()
     {
-
         var i = UiLayer.gCr;
         return !(!i || !UE.KismetSystemLibrary.IsValid(i)) && i.IsUIActiveInHierarchy()
     }
     static ForceHideUi()
     {
-
         ModelManager_1.ModelManager.SundryModel.GmBlueprintGmIsOpen && (this.SetUiRootActive(!1); this.SetWorldUiActive(!1); this.UCr = !0)
     }
     static ForceShowUi()
     {
-
         this.IsForceHideUi() && (this.UCr = !1; this.SetUiRootActive(!0); this.SetWorldUiActive(!0))
     }
     static IsForceHideUi()
     {
-
         return this.UCr
     }
     static SetForceHideUiState(i)
     {
-
         this.UCr = !i
     }
     static SetWorldUiActive(i)
     {
-
         var e;
         this.IsForceHideUi() || (e = UiLayer.pCr) && UE.KismetSystemLibrary.IsValid(e) && e.SetUIActive(i)
     }
     static SetShowMaskLayer(i, e)
     {
-
         var t;
         a = UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Mask);
         a && (e ? UiLayer.ACr.add(i) : UiLayer.ACr.delete(i); t = UiLayer.ACr.size, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Mask遮罩", ["tag", i], ["show", e], ["size", t]), a?.SetRaycastTarget(0 < t))
     }
     static GmClearMask()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "Gm执行Mask遮罩清除"), UiLayer.ACr.clear();
         UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Mask)?.SetRaycastTarget(!1)
     }
     static IsInMask()
     {
-
         var i = UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Mask);
         return !!i && i.IsRaycastTarget()
     }
     static SetShowNormalMaskLayer(i; e = "")
     {
-
         var t;
         (StringUtils_1.StringUtils.IsEmpty(this.PCr) || this.PCr === e && !i) && (t = UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.NormalMask)) && (t?.SetRaycastTarget(i), i && StringUtils_1.StringUtils.IsEmpty(this.PCr) && e ? this.PCr = e : i || e !== this.PCr || (this.PCr = ""), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiCore", 16, "设置Normal层点击遮罩", ["是否显示", i], ["上次来源";
 this.PCr], ["当前来源", e])
     }
     static GetViewportSize()
     {
-
         return ObjectUtils_1.ObjectUtils.IsValid(UiLayer.UiRootItem) ? Vector2D_1.Vector2D.Create(UiLayer.UiRootItem.GetWidth(), UiLayer.UiRootItem.GetHeight()) : Vector2D_1.Vector2D.Create()
     }
 }(exports.UiLayer = UiLayer).ZCe = !1;
@@ -315,7 +272,6 @@ UiLayer.ACr = new Set, UiLayer.e$g = new Map;
 UiLayer.fGl = new Map;
 UiLayer.ZL1 = i =>
 {
-
     Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 17, "UIRootItem OnViewPortSizeChange"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UIViewPortSizeChanged)
 };
 //# sourceMappingURL=UiLayer.js.map

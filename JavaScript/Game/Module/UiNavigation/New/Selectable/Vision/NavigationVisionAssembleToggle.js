@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NavigationVisionAssembleToggle = void 0;
@@ -9,10 +8,8 @@ const ModelManager_1 = require("../../../../../Manager/ModelManager");
 NavigationToggle_1 = require("../NavigationToggle");
 class NavigationVisionAssembleToggle extends NavigationToggle_1.NavigationToggle
 {
-
     OnFindLoopScrollViewNavigationComponent(o, e)
     {
-
         var t = this.Listener.LoopScrollViewGridIndex;
         i = ModelManager_1.ModelManager.VisionEquipGroupModel.FilterDataLength;
         r = 0 < o.X;
@@ -20,16 +17,13 @@ class NavigationVisionAssembleToggle extends NavigationToggle_1.NavigationToggle
     }
     n4_()
     {
-
         return this.Listener.GetNavigationGroup()?.ActiveListenerList[0].GetSelectableComponent()
     }
     r4_()
     {
-
         for (const o of this.Listener.GetNavigationGroup().ActiveListenerList)
             if (o.HasLoopScrollView())
             {
-
                 (o.ScrollProxy?.ScrollView).ScrollToGridIndex(0);
                 break
             } for (const e of this.Listener.GetNavigationGroup().ActiveListenerList)
@@ -37,12 +31,10 @@ class NavigationVisionAssembleToggle extends NavigationToggle_1.NavigationToggle
     }
     o4_()
     {
-
         var o = ModelManager_1.ModelManager.VisionEquipGroupModel.FilterDataLength;
         for (const e of this.Listener.GetNavigationGroup().ActiveListenerList)
             if (e.HasLoopScrollView())
             {
-
                 (e.ScrollProxy?.ScrollView).ScrollToGridIndex(o - 1);
                 break
             } for (const t of this.Listener.GetNavigationGroup().ActiveListenerList)

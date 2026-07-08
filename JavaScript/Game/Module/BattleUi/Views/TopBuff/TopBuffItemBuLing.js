@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TopBuffItemBuLing = void 0;
@@ -15,10 +14,8 @@ HIDE_ANIM_TIME = 500;
 iconList = ["T_BulingBuffBlueNor", "T_BulingBuffBlueA", "T_BulingBuffOrangeNor", "T_BulingBuffOrangeA"];
 class TopBuffItemBuLing extends TopBuffItem_1.TopBuffItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ATm = 0;
         this.DTm = 0;
@@ -29,12 +26,10 @@ class TopBuffItemBuLing extends TopBuffItem_1.TopBuffItem
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
     }
     OnStart()
     {
-
         this.InitTweenAnim(1);
         this.InitTweenAnim(2);
         this.InitTweenAnim(3);
@@ -46,7 +41,6 @@ class TopBuffItemBuLing extends TopBuffItem_1.TopBuffItem
     }
     Refresh(s, t, i; e = !1)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "卜灵能量条图标变化", ["oldId";
 this.DTm], ["newId", s], ["old";
 this._ii], ["new", t], ["usedType", i]);
@@ -56,30 +50,25 @@ this._ii], ["new", t], ["usedType", i]);
     }
     SetIcon(s)
     {
-
         this.GetTexture(0).SetUIActive(!1), s && (this.Cdt = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Texture; s =>
         {
-
             var t;
             this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId, s && (t = this.GetTexture(0)) && (t.SetUIActive(!0); t.SetTexture(s))
         }, 103))
     }
     OnBeforeDestroyImplement()
     {
-
         super.OnBeforeDestroyImplement();
         this.Cdt !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Cdt); this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     PlayTweenAnimOnly(s)
     {
-
         0 <= this.ETm && this.StopTweenAnim(this.ETm);
         this.ETm = s;
         this.PlayTweenAnim(s)
     }
     TickHiding(s)
     {
-
         this.UTm <= 0 || this.UTm > Time_1.Time.Now || (this.SetVisible(1, !1); this.UTm = 0)
     }
 }

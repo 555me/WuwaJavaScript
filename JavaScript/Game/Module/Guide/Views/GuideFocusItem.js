@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GuideFocusItem = void 0;
@@ -23,10 +22,8 @@ GuideFocusItemText_1 = require("./GuideFocusItemText");
 CANVAS_CLIP_FEATHER = 10;
 class GuideFocusItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e, t, i)
     {
-
         super();
         this.Pzt = void 0;
         this.Owner = void 0;
@@ -46,16 +43,13 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         this.eXg = !1;
         this.Fr = () =>
         {
-
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick enter");
             var e = this.Nzt;
             if (this.kzt(); this.eXg) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "引导框连点，不重复执行点击回调");
             else if (this.eXg = !0, e?.IsInteractable() && this.xzt.bIsUIActive)
             {
-
                 if (e.IsA(UE.UIExtendButtonComponent.StaticClass()))
                 {
-
                     var t = e;
                     if (!t.OnClickCallBack.IsBound() && 0 < t.HelpGroupId) return GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonClick execute parent SetDelegateForHelpClick UIExtendButtonComponent"), void ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t.HelpGroupId)
                 }
@@ -64,13 +58,11 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         };
         this.Fzt = () =>
         {
-
             var e, t;
             this.Bzt || (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonPointerDownCallBack enter"), (e = this.Nzt)?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonPointerDownCallBack execute self"); this.qzt = !0, e.IsA(UE.UIButtonComponent.StaticClass()) ? (t = e).OnPointDownCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonPointerDownCallBack execute parent UIButtonComponent"), t.OnPointDownCallBack.Execute()) : e.IsA(UE.UIExtendToggle.StaticClass()) && (t = e).OnPointDownCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonPointerDownCallBack execute parent UIExtendToggle"), t.OnPointDownCallBack.Execute(1))))
         };
         this.Vzt = () =>
         {
-
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonPointerUpCallBack enter");
             var e;
             t = this.Nzt;
@@ -78,7 +70,6 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         };
         this.b91 = () =>
         {
-
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonHover enter");
             var e;
             t = this.Nzt;
@@ -86,7 +77,6 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         };
         this.R91 = () =>
         {
-
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonUnHover enter");
             var e;
             t = this.Nzt;
@@ -94,39 +84,33 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         };
         this.Hzt = e =>
         {
-
             var t;
             this.Bzt || (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerDownCallBack enter"), (t = this.Gzt)?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerDownCallBack execute self"), t.OnPointerDownCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerDownCallBack execute parent"), t.OnPointerDownCallBack.Execute(e)))
         };
         this.jzt = e =>
         {
-
             var t;
             this.Bzt || (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerBeginDragCallBack enter"), (t = this.Gzt)?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerBeginDragCallBack execute self"); this.bzt = !0, t.OnPointerBeginDragCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerBeginDragCallBack execute parent"), t.OnPointerBeginDragCallBack.Execute(e)))
         };
         this.Wzt = e =>
         {
-
             var t;
             this.Bzt || (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerDragCallBack enter"), (t = this.Gzt)?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerDragCallBack execute self"); this.Ozt = e, t.OnPointerDragCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerDragCallBack execute parent"), t.OnPointerDragCallBack.Execute(e)))
         };
         this.Kzt = e =>
         {
-
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerEndDragCallBack enter");
             var t = this.Gzt;
             t?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerEndDragCallBack execute self"); this.bzt = !1, t.OnPointerEndDragCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerEndDragCallBack execute parent"), t.OnPointerEndDragCallBack.Execute(e))
         };
         this.Qzt = e =>
         {
-
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerUpCallBack enter");
             var t = this.Gzt;
             t?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerUpCallBack execute self"), t.OnPointerUpCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerUpCallBack execute parent"), t.OnPointerUpCallBack.Execute(e), GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnDraggablePointerUpCallBack execute TryFinishByClick"); this.kzt())
         };
         this.OnTouch = (e, t) =>
         {
-
             var e = Number(e);
             i = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(e)?.GetPointerEventData()?.pressComponent;
             i && i.GetOwner() === this.GetButton(0).GetOwner() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideTouchIdInject, e; this.xzt.GetOwner())
@@ -138,26 +122,22 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
     }
     Init(e)
     {
-
         e && this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.Fr]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.GetItem(3);
         this.Pzt = new GuideFocusItemText_1.FocusItemText(this), await this.Pzt.OnlyCreateByActorAsync(e.GetOwner());
         this.AddChild(this.Pzt)
     }
     OnStart()
     {
-
         var e = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(this.GetOriginalActor()).GetComponentByClass(UE.LGUICanvas.StaticClass());
         this.Config.OnlyFrame ? this.GetItem(3).SetUIActive(!1) : (this.GetItem(3).SetUIActive(!0); this.Pzt.ShowText());
         this.Config.OnlyText ? (this.GetItem(2).SetUIActive(!1); e.clipFeatherNew.Bottom = 0; e.clipFeatherNew.Top = 0; e.clipFeatherNew.Left = 0; e.clipFeatherNew.Right = 0) : (this.GetItem(2).SetUIActive(!0); e.clipFeatherNew.Bottom = CANVAS_CLIP_FEATHER; e.clipFeatherNew.Top = CANVAS_CLIP_FEATHER; e.clipFeatherNew.Left = CANVAS_CLIP_FEATHER; e.clipFeatherNew.Right = CANVAS_CLIP_FEATHER);
@@ -170,96 +150,77 @@ this.Fr]]
         i.SetUIActive(!1);
         this.Config.ClickAnywhere && 0 < (e = this.Config.ClickAnywhereShowTime) && (t.RootUIComp.SetRaycastTarget(!1), TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-
             i.SetUIActive(!0), t.RootUIComp.SetRaycastTarget(!0)
         }, e));
         this.Gzt = this.xzt.GetOwner().GetComponentByClass(UE.UIDraggableComponent.StaticClass());
         e = t.RootUIComp.GetOwner().GetComponentByClass(UE.UIDraggableComponent.StaticClass());
         e.OnPointerDownCallBack.Bind(e =>
         {
-
             this.Hzt(e)
         }), e.OnPointerBeginDragCallBack.Bind(e =>
         {
-
             this.jzt(e)
         }), e.OnPointerDragCallBack.Bind(e =>
         {
-
             this.Wzt(e)
         }), e.OnPointerEndDragCallBack.Bind(e =>
         {
-
             this.Kzt(e)
         }), e.OnPointerUpCallBack.Bind(e =>
         {
-
             this.Qzt(e)
         }), InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2, InputMappingsDefine_1.touchIdMappings.Touch3, InputMappingsDefine_1.touchIdMappings.Touch4, InputMappingsDefine_1.touchIdMappings.Touch5, InputMappingsDefine_1.touchIdMappings.Touch6, InputMappingsDefine_1.touchIdMappings.Touch7, InputMappingsDefine_1.touchIdMappings.Touch8, InputMappingsDefine_1.touchIdMappings.Touch9, InputMappingsDefine_1.touchIdMappings.Touch10]; this.OnTouch)
     }
     OnBeforeShow()
     {
-
         this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt) : UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : this.Nzt?.FocusListenerDelegate.Bind(() =>
         {
-
             this.kzt()
         })
     }
     OnAfterHide()
     {
-
         this.Owner?.Config?.UseMask ? (UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("GuideFocus"), UiNavigationNewController_1.UiNavigationNewController.ResetNavigationFocusForGuide()) : this.Nzt?.FocusListenerDelegate.Unbind()
     }
     OnAfterShow()
     {
-
         this.Owner.ReadyToShow = !0
     }
     kzt()
     {
-
         !this.Config.UseClick || this.Bzt || (this.Bzt = !0, GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "TryFinishByClick done"); this.Owner.DoCloseByFinished(), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
-
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "DoCloseByFinished")
         }))
     }
     OnBaseViewCloseWhenFinish()
     {
-
         this.Pzt.OnBaseViewCloseWhenFinish()
     }
     OnBeforeDestroy()
     {
-
         this.Bzt = !0;
         this.bzt && (this.Kzt(this.Ozt); this.Qzt(this.Ozt); this.bzt = !1; this.Ozt = void 0);
         this.qzt && (this.Vzt(); this.qzt = !1), InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2, InputMappingsDefine_1.touchIdMappings.Touch3, InputMappingsDefine_1.touchIdMappings.Touch4, InputMappingsDefine_1.touchIdMappings.Touch5, InputMappingsDefine_1.touchIdMappings.Touch6, InputMappingsDefine_1.touchIdMappings.Touch7, InputMappingsDefine_1.touchIdMappings.Touch8, InputMappingsDefine_1.touchIdMappings.Touch9, InputMappingsDefine_1.touchIdMappings.Touch10]; this.OnTouch)
     }
     OnTick(e)
     {
-
         this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.Pzt?.OnTick(e))
     }
     OnDurationChange(e)
     {
-
         this.GetActive() && this.Pzt?.OnDurationChange(e)
     }
     ApplyButtonFollow()
     {
-
         var e = this.wzt;
         t = e.D_K2_GetComponentScale();
         if (this.Owner.GetGuideStepInfo().ViewData.IsMultiAttach)
         {
-
             var i = [1e4, 1e4];
             o = [0, 0];
             for (const g of this.Owner.GetGuideStepInfo().ViewData.GetMultiAttachItems() ?? [])
             {
-
                 var [n, s, u, a] = this.bwm(g);
                 i[0] = Math.min(i[0], n), i[1] = Math.min(i[1], s), o[0] = Math.max(o[0], u), o[1] = Math.max(o[1], a)
             }
@@ -280,13 +241,11 @@ this.Fr]]
     }
     ApplyBgFollow()
     {
-
         var e;
         this.Config.UseMask && ((e = this.tYe).D_K2_SetWorldLocation(UiLayer_1.UiLayer.UiRootItem.D_K2_GetComponentLocation(), !1, void 0, !1); e.SetPivot(UiLayer_1.UiLayer.UiRootItem.GetPivot()); e.SetHeight(UiLayer_1.UiLayer.UiRootItem.Height); e.SetWidth(UiLayer_1.UiLayer.UiRootItem.Width))
     }
     bwm(e)
     {
-
         var t = e.GetLGUISpaceCenterAbsolutePosition();
         i = e.D_K2_GetComponentScale();
         o = e.Width * i.X;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FEIXUE_NO_QUEST_TIPS_ID = exports.FEIXUE_UNLOCK_BTN_TEXT_ID = exports.FEIXUE_TIME_LEFT_TEXT_ID = exports.FEIXUE_CHECK_DETAIL_TEXT_ID = exports.FEIXUE_RECOMMEND_TEXT_ID = exports.FEIXUE_RECOMMEND_QUEST_ID = exports.FEIXUE_JUMP_ITEM_ID = void 0;

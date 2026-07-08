@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionShowCenterText = void 0;
@@ -13,24 +12,19 @@ UiManager_1 = require("../../../Ui/UiManager");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionShowCenterText extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.sYi = () =>
         {
-
             this.Runner.FinishShowCenterTextAction(() =>
             {
-
                 this.FinishExecute(!0)
             })
         }
     }
     OnExecute()
     {
-
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "黑屏白字行为不再维护，请策划使用ShowTalk形式的黑幕白字", ["id";
 this.Context.FormatId], ["action";
 this.ActionInfo.ActionId]);
@@ -39,7 +33,6 @@ this.ActionInfo.ActionId]);
     }
     OnInterruptExecute()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlotTransitionRemoveCallback), UiManager_1.UiManager.IsViewShow("PlotTransitionView") && UiManager_1.UiManager.CloseView("PlotTransitionView");
         this.FinishExecute(!0)
     }

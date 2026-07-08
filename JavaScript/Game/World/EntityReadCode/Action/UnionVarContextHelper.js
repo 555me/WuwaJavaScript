@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionVarContextHelper = void 0;
@@ -12,13 +11,10 @@ FbLevelPlayVarContext_1 = require("./FbLevelPlayVarContext");
 FbQuestVarContext_1 = require("./FbQuestVarContext");
 class UnionVarContextHelper
 {
-
     static GetUnionVarContextObject(t)
     {
-
         switch (t)
         {
-
             case fb_action_1.UnionVarContext.EntityTemplateContext:
                 return new fb_action_1.EntityTemplateContext;
             case fb_action_1.UnionVarContext.EntityVarContext:
@@ -33,10 +29,8 @@ class UnionVarContextHelper
     }
     static ReadUnionVarContext(t, e)
     {
-
         if (void 0 !== e) switch (t)
         {
-
             case fb_action_1.UnionVarContext.EntityTemplateContext:
                 return FbEntityTemplateContext_1.FbEntityTemplateContext.Create(e);
             case fb_action_1.UnionVarContext.EntityVarContext:

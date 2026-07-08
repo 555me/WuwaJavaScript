@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionBlackBoard = exports.unionToUnionBlackBoard = exports.UnionBlackBoard = void 0;
@@ -16,10 +15,8 @@ var UnionBlackBoard;
 
 function unionToUnionBlackBoard(a, r)
 {
-
     switch (UnionBlackBoard[a])
     {
-
         case "NONE":
             return;
         case "BlackBoardBoolean":
@@ -43,10 +40,8 @@ function unionToUnionBlackBoard(a, r)
 
 function unionListToUnionBlackBoard(a, r, o)
 {
-
     switch (UnionBlackBoard[a])
     {
-
         case "NONE":
             return;
         case "BlackBoardBoolean":
@@ -68,7 +63,6 @@ function unionListToUnionBlackBoard(a, r, o)
     }
 }! function (a)
 {
-
     a[a.NONE = 0] = "NONE";
     a[a.BlackBoardBoolean = 1] = "BlackBoardBoolean";
     a[a.BlackBoardEntityId = 2] = "BlackBoardEntityId";

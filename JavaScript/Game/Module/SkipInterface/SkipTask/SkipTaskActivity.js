@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SkipTaskActivity = void 0;
@@ -10,10 +9,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 SkipTask_1 = require("./SkipTask");
 class SkipTaskActivity extends SkipTask_1.SkipTask
 {
-
     OnRun(e)
     {
-
         var r;
         e = "string" == typeof e ? Number(e) : e;
         0 < e && ((r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && r.CheckIfInShowTime() || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ActivityAdvice")), ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(e);

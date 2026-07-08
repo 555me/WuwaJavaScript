@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionMoveOperationHelper = void 0;
@@ -10,13 +9,10 @@ FbDisableMoveOperation_1 = require("./FbDisableMoveOperation");
 FbEnableMoveOperation_1 = require("./FbEnableMoveOperation");
 class UnionMoveOperationHelper
 {
-
     static GetUnionMoveOperationObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionMoveOperation.DisableMoveOperation:
                 return new fb_action_1.DisableMoveOperation;
             case fb_action_1.UnionMoveOperation.EnableMoveOperation:
@@ -27,10 +23,8 @@ class UnionMoveOperationHelper
     }
     static ReadUnionMoveOperation(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionMoveOperation.DisableMoveOperation:
                 return FbDisableMoveOperation_1.FbDisableMoveOperation.Create(t);
             case fb_action_1.UnionMoveOperation.EnableMoveOperation:

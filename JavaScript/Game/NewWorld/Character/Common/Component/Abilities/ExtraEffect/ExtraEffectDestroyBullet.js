@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExtraEffectDestroyBullet = void 0;
@@ -12,10 +11,8 @@ ModelManager_1 = require("../../../../../../Manager/ModelManager");
 ExtraEffectBase_1 = require("./ExtraEffectBase");
 class ExtraEffectDestroyBullet extends ExtraEffectBase_1.BuffEffect
 {
-
     constructor()
     {
-
         super(...arguments);
         this.XDl = void 0;
         this.YDl = 0;
@@ -25,12 +22,10 @@ class ExtraEffectDestroyBullet extends ExtraEffectBase_1.BuffEffect
     }
     CheckExecutable()
     {
-
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
     InitParameters(t)
     {
-
         var e;
         void 0 === t.ExtraEffectParameters ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "销毁子弹额外效果参数为空", ["Buff";
 this.BuffId]) : !(e = Number(t.ExtraEffectParameters[0])) || isNaN(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "第一个参数错误", ["Buff";
@@ -41,20 +36,16 @@ this.BuffId]) : (this.YDl = Number(t.ExtraEffectParameters[0]); this.XDl = t.Ext
     {}
     OnRemoved()
     {
-
         if (0 !== this.YDl && this.XDl)
         {
-
             var t = 1 === this.YDl ? this.InstigatorEntity?.Entity : this.OwnerEntity;
             e = t?.Id;
             if (e)
             {
-
                 var s = ModelManager_1.ModelManager.BulletModel;
                 e = s.GetBulletSetByAttacker(e);
                 if (e)
                 {
-
                     var i;
                     r = (0 === this.e6c ? t.GetComponent(1) : ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1))?.ActorLocationProxy;
                     if (this.Tq_ <= 0 || !r)

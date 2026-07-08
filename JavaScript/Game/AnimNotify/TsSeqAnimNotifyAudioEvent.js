@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 SequenceUtils_1 = require("../Module/Plot/Sequence/SequenceUtils");
 class TsSeqAnimNotifyAudioEvent extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AudioEvent = void 0;
         this.SocketName = void 0;
@@ -23,17 +20,14 @@ class TsSeqAnimNotifyAudioEvent extends TsAnimNotifyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
     GetNotifyName()
     {
-
         return this.AudioEvent ? "AudioEvent: " + (0, AudioSystem_1.parseAudioEventPath)(this.AudioEvent) : "AudioEvent"
     }
     K2_Notify(e, i)
     {
-
         if (!e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "不存在的MeshComp", ["AnimNotify";
 this.GetName()]), !1;
         if (e.bHiddenInGame) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "隐藏的MeshComp", ["AnimNotify";
@@ -53,10 +47,8 @@ e.GetName()]), !1;
         if (!SequenceUtils_1.SequenceUtils.CheckIfUseAudioSeq(n)) return !1;
         if (this.Follow)
         {
-
             n = AudioSystem_1.AudioSystem.GetAkComponent(e,
             {
-
                 SocketName: this.SocketName
             });
             if (!n?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 45, "[Game.AnimNotify] 无效的 akComponent", ["EventName", t], ["AnimNotify";
@@ -67,7 +59,6 @@ this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)])
         }
         else
         {
-
             n = e.D_GetSocketTransform(this.SocketName);
             e = AudioSystem_1.AudioSystem.PostEvent(t, n);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "[Game.AnimNotify] PostEvent", ["EventName", t], ["Handle", e], ["AnimNotify";

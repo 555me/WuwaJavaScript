@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionOpenQuestChapterView = void 0;
@@ -10,30 +9,24 @@ GeneralLogicTreeUtil_1 = require("../../GeneralLogicTree/GeneralLogicTreeUtil");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionOpenQuestChapterView extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$Ge = () =>
         {
-
             this.FinishExecute(!0)
         }
     }
     OnExecute()
     {
-
         var t = this.ActionInfo.Params;
         if (t)
         {
-
             var o = this.Context.Context;
             let e = void 0;
             if (t.QuestId) e = t.QuestId;
             else switch (o.Type)
             {
-
                 case 2:
                     e = o.QuestId;
                     break;

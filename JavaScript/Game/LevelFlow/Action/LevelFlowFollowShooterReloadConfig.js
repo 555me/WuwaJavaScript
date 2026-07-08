@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelFlowFollowShooterReloadConfig = void 0;
@@ -13,31 +12,23 @@ FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Fol
 LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowFollowShooterReloadConfig extends LevelFlowActionBase_1.LevelFlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ueh = StringUtils_1.EMPTY_STRING
     }
     Init(o)
     {
-
         return this.Ueh = o, this
     }
     OnExecute()
     {
-
         var o = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
-        e = o.GetComponent(245);
-        e && e.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.Entity?.GetComponent(238)) ? (e.AsyncReloadConfig(this.Ueh); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "LevelFlowFollowShooterReloadConfig: shooterComp is null"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFollowShooterReloadConfig OnExecute entityId: ${
-
-o.Id
-} not found CharacterDriveVehicleComponent`); this.FinishExecute(!1))
+        e = o.GetComponent(247);
+        e && e.VehicleEntity ? (e = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.Entity?.GetComponent(240)) ? (e.AsyncReloadConfig(this.Ueh); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "LevelFlowFollowShooterReloadConfig: shooterComp is null"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowFollowShooterReloadConfig OnExecute entityId: ${o.Id} not found CharacterDriveVehicleComponent`); this.FinishExecute(!1))
     }
     LogExecuteInfo()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["ConfigPath";

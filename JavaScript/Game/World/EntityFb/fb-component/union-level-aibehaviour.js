@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionLevelAibehaviour = exports.unionToUnionLevelAibehaviour = exports.UnionLevelAIBehaviour = void 0;
@@ -11,10 +10,8 @@ var UnionLevelAIBehaviour;
 
 function unionToUnionLevelAibehaviour(e, i)
 {
-
     switch (UnionLevelAIBehaviour[e])
     {
-
         case "NONE":
             return;
         case "InteractBehaviourActions":
@@ -28,10 +25,8 @@ function unionToUnionLevelAibehaviour(e, i)
 
 function unionListToUnionLevelAibehaviour(e, i, n)
 {
-
     switch (UnionLevelAIBehaviour[e])
     {
-
         case "NONE":
             return;
         case "InteractBehaviourActions":
@@ -43,7 +38,6 @@ function unionListToUnionLevelAibehaviour(e, i, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.InteractBehaviourActions = 1] = "InteractBehaviourActions";
     e[e.LevelAIBehaviourSpline = 2] = "LevelAIBehaviourSpline"

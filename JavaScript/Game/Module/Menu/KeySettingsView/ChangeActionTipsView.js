@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChangeActionTipsView = void 0;
@@ -10,10 +9,8 @@ UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 ChangeActionRowView_1 = require("./ChangeActionRowView");
 class ChangeActionTipsView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.JGt = void 0;
         this.uPi = void 0;
@@ -22,18 +19,15 @@ class ChangeActionTipsView extends UiViewBase_1.UiViewBase
         this.dPi = !1;
         this.CPi = () =>
         {
-
             this.JGt && this.JGt(this.dPi);
             this.CloseMe()
         };
         this.gPi = () =>
         {
-
             this.CloseMe()
         };
         this.fPi = (i, t) =>
         {
-
             this.cPi.SetSelected(this.cPi.IsRevert === t);
             this.mPi.SetSelected(this.mPi.IsRevert === t);
             this.dPi = t
@@ -41,7 +35,6 @@ class ChangeActionTipsView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.CPi], [1;
@@ -49,7 +42,6 @@ this.gPi]]
     }
     async OnBeforeStartAsync()
     {
-
         this.cPi = new ChangeActionRowView_1.ChangeActionRowView;
         this.mPi = new ChangeActionRowView_1.ChangeActionRowView;
         this.cPi.BindOnSelected(this.fPi);
@@ -60,7 +52,6 @@ this.gPi]]
     }
     OnStart()
     {
-
         var i = this.OpenParam;
         t = i.InputControllerType;
         this.JGt = i.OnConfirmCallback;
@@ -73,7 +64,6 @@ this.gPi]]
     }
     OnBeforeDestroy()
     {
-
         this.cPi = void 0;
         this.mPi = void 0;
         this.JGt = void 0

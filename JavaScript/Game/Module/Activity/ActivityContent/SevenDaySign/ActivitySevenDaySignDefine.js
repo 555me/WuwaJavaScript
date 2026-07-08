@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VersionSignRewardItem = exports.NormalRewardItem = exports.ImportantRewardItem = exports.SignRewardItemBase = exports.openSignActivityRewardPreviewWhenLocked = void 0;
@@ -17,10 +16,8 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 
 function openSignActivityRewardPreviewWhenLocked(e)
 {
-
     if (26 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e))
     {
-
         var t = ItemMotorPreviewByItemId_1.configItemMotorPreviewByItemId.GetConfig(e);
         if (t && 0 < t.PreviewId) return void ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(t.PreviewId)
     }
@@ -29,17 +26,14 @@ function openSignActivityRewardPreviewWhenLocked(e)
 exports.openSignActivityRewardPreviewWhenLocked = openSignActivityRewardPreviewWhenLocked;
 class SignRewardItemBase extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Index = 0;
         this.CanGetReward = !1;
         this.OnClickToGet = void 0;
         this.OnClickToggle = () =>
         {
-
             this.OnClickToGet?.(this.Index)
         }
     }
@@ -47,10 +41,8 @@ class SignRewardItemBase extends UiPanelBase_1.UiPanelBase
     {}
     GetRewardStateTextId(e)
     {
-
         switch (e)
         {
-
             case Protocol_1.Aki.Protocol.zps.Z6n:
                 return "NeedSign";
             case Protocol_1.Aki.Protocol.zps.CMs:
@@ -63,39 +55,32 @@ class SignRewardItemBase extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroyImplement()
     {
-
         this.OnClickToGet = void 0
     }
 }
 class ImportantRewardItem extends(exports.SignRewardItemBase = SignRewardItemBase)
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BigIconPath = ""
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIExtendToggle], [6, UE.UIItem], [7, UE.UISprite], [8, UE.UIItem], [9, UE.UIItem]];
         this.BtnBindInfo = [[5;
 this.OnClickToggle]]
     }
     SetDayText(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "DayNum", e)
     }
     SetStateText(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e)
     }
     RefreshByData(e, t, i)
     {
-
         this.Index = i;
         this.SetDayText(i + 1);
         this.SetStateText(this.GetRewardStateTextId(t));
@@ -110,29 +95,24 @@ this.OnClickToggle]]
 exports.ImportantRewardItem = ImportantRewardItem;
 class NormalRewardItem extends SignRewardItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.b3e = void 0;
         this.Mne = 0;
         this.q3e = () =>
         {
-
             this.CanGetReward ? this.OnClickToGet?.(this.Index) : openSignActivityRewardPreviewWhenLocked(this.Mne)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIExtendToggle], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.OnClickToggle]]
     }
     async OnBeforeStartAsync()
     {
-
         this.b3e = new SmallItemGrid_1.SmallItemGrid;
         this.b3e.SkipDestroyActor = !0, await this.b3e.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.b3e.GetItemGridExtendToggle().CanExecuteChange.Bind(() => !1);
@@ -140,22 +120,18 @@ this.OnClickToggle]]
     }
     OnBeforeDestroy()
     {
-
         this.b3e && this.AddChild(this.b3e)
     }
     SetDayText(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "DayNum", e)
     }
     SetStateText(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e)
     }
     RefreshByData(e, t, i)
     {
-
         this.Index = i;
         this.Mne = e.ItemId;
         this.SetDayText(i + 1);
@@ -170,7 +146,6 @@ this.OnClickToggle]]
     }
     cNe(e, t)
     {
-
         var i = e.Count;
         s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Mne);
         r = t === Protocol_1.Aki.Protocol.zps.CMs;
@@ -178,11 +153,9 @@ this.OnClickToggle]]
         a = t === Protocol_1.Aki.Protocol.zps.ovs;
         switch (s)
         {
-
             case 1:
                 var h = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Mne);
                 h = {
-
                     Data: e,
                     ElementId: h.ElementId,
                     Type: 2,
@@ -197,7 +170,6 @@ this.OnClickToggle]]
                 break;
             case 3:
                 h = {
-
                     Data: e,
                     Type: 3,
                     ItemConfigId: this.Mne,
@@ -210,7 +182,6 @@ this.OnClickToggle]]
                 break;
             default:
                 h = {
-
                     Data: e,
                     Type: 4,
                     ItemConfigId: this.Mne,
@@ -226,29 +197,24 @@ this.OnClickToggle]]
 exports.NormalRewardItem = NormalRewardItem;
 class VersionSignRewardItem extends SignRewardItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this._Ne = void 0;
         this.Mne = 0;
         this.G3e = () =>
         {
-
             this.CanGetReward ? this.OnClickToGet?.(this.Index) : openSignActivityRewardPreviewWhenLocked(this.Mne)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.OnClickToggle]]
     }
     OnStart()
     {
-
         this._Ne = new SmallItemGrid_1.SmallItemGrid;
         this._Ne.Initialize(this.GetItem(4).GetOwner());
         this._Ne.BindOnCanExecuteChange(() => !1);
@@ -256,7 +222,6 @@ this.OnClickToggle]]
     }
     RefreshByData(e, t, i)
     {
-
         this.Index = i;
         this.Mne = e.ItemId;
         this.N3e(i + 1);
@@ -270,17 +235,14 @@ this.OnClickToggle]]
     }
     N3e(e)
     {
-
         this.GetText(5).SetText("0" + e.toString())
     }
     O3e(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)
     }
     cNe(e, t)
     {
-
         var i = e.Count;
         s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Mne);
         r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Mne)?.QualityId ?? 1;
@@ -289,11 +251,9 @@ this.OnClickToggle]]
         h = t === Protocol_1.Aki.Protocol.zps.ovs;
         switch (s)
         {
-
             case 1:
                 var n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Mne);
                 n = {
-
                     Data: e,
                     ElementId: n.ElementId,
                     Type: 2,
@@ -308,7 +268,6 @@ this.OnClickToggle]]
                 break;
             case 3:
                 n = {
-
                     Data: e,
                     Type: 3,
                     ItemConfigId: this.Mne,
@@ -321,7 +280,6 @@ this.OnClickToggle]]
                 break;
             default:
                 n = {
-
                     Data: e,
                     Type: 4,
                     ItemConfigId: this.Mne,

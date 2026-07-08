@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BossPilingBuffView = void 0;
@@ -15,10 +14,8 @@ BossPilingBuffItem_1 = require("./Item/BossPilingBuffItem");
 BossPilingBuffTipsPanel_1 = require("./Item/BossPilingBuffTipsPanel");
 class BossPilingBuffView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.DataInfo = void 0;
         this.CaptionItem = void 0;
@@ -30,7 +27,6 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase
         this.Scg = [];
         this.OZt = i =>
         {
-
             this.CurSelect = i.BuffId;
             this.CurInfo = i;
             this.RefreshTips();
@@ -39,18 +35,15 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase
         this.t4C = i => i === this.CurSelect;
         this.J2i = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIMultiTemplateScrollViewComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(this.J2i);
         this.CaptionItem.SetHelpBtnActive(!1);
@@ -59,7 +52,6 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
         this.DataInfo = this.OpenParam;
         var i = ModelManager_1.ModelManager.BossPilingModel.GetBuffList(this.DataInfo.LevelId; this.DataInfo.InGame);
@@ -69,16 +61,13 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase
     }
     InitScrollDataList(i)
     {
-
         for (var [e, s] of i)
         {
-
             var t = new BossPilingBuffItem_1.BossPilingBuffTitleItemData;
             t.Data = e;
             this.Scg.push(t);
             for (const o of s)
             {
-
                 -1 === this.CurSelect && (this.CurSelect = o.BuffId; this.CurInfo = o);
                 var h = new BossPilingBuffItem_1.BossPilingBuffItemData;
                 h.Data = o;
@@ -90,7 +79,6 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase
     }
     RefreshTips()
     {
-
         this.LevelSequence.PlayOrReplaySequenceByName("Switch");
         this.DetailPanel.Refresh(this.CurInfo)
     }

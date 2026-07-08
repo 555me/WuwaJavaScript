@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DropCatchGameplayProxy = void 0;
@@ -19,10 +18,8 @@ DropCatchGameplayViewModel_1 = require("./DropCatchGameplayViewModel");
 DropCatchGameplayLogic_1 = require("./Logic/DropCatchGameplayLogic");
 class DropCatchGameplayProxy
 {
-
     constructor()
     {
-
         this.xWg = void 0;
         this.BWg = void 0;
         this.kWg = void 0;
@@ -30,32 +27,26 @@ class DropCatchGameplayProxy
         this.P$C = void 0;
         this.IJt = (e, t) =>
         {
-
             this.PauseGameplay("Guide_" + e)
         };
         this.W7f = e =>
         {
-
             this.ResumeGameplay("Guide_" + e)
         };
         this.BYC = i =>
         {
-
             UiManager_1.UiManager.IsViewOpen("GuideTutorialView") || UiManager_1.UiManager.IsViewOpen("GuideTutorialPopView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "引导组重置,需要等待引导界面关闭", ["groupId", i]), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.CloseView, (e, t) =>
             {
-
                 "GuideTutorialView" !== e && "GuideTutorialPopView" !== e || this.ResumeGameplay("Guide_" + i)
             })) : this.ResumeGameplay("Guide_" + i)
         }
     }
     RegisterView(e)
     {
-
         this.BWg = e
     }
     async StartGameplay(e)
     {
-
         this.Ore();
         this.kWg ? (this.kWg.GetCurGameplayId() === e && 3 !== this.xWg?.GetGameplayState() && this.Y6C(2); this.kWg.Reset()) : this.kWg = new DropCatchGameplayViewModel_1.DropCatchGameplayViewModel;
         this.kWg.SetCurGameplayId(e);
@@ -67,42 +58,35 @@ class DropCatchGameplayProxy
         this.xWg?.Ready();
         this.BWg?.PlayCountDown(() =>
         {
-
             0 === this.xWg?.GetGameplayState() && this.xWg?.Play()
         });
         this.z6C()
     }
     PauseGameplay(e)
     {
-
         this.xYC.add(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "外部调用暂停游戏", ["reason", e], ["PauseCount";
 this.xYC.size]);
         1 === this.xYC.size && (this.P$C = new CustomPromise_1.CustomPromise; this.xWg?.Pause(); this.BWg?.Pause(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 87, "暂停游戏逻辑")
     }
     ResumeGameplay(e)
     {
-
         this.xYC.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "外部调用恢复游戏", ["reason", e], ["PauseCount";
 this.xYC.size]);
         0 === this.xYC.size && (this.P$C?.SetResult(void 0); this.xWg?.Resume(); this.BWg?.Resume(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 87, "恢复游戏逻辑")
     }
     SettleGameplay(e)
     {
-
         this.xWg?.End(), UiManager_1.UiManager.OpenView("DropCatchGameplayResultView", this), ControllerHolder_1.ControllerHolder.DropCatchGameplayController.SettleGameplay(
         {
-
             GameplayId: this.kWg.GetCurGameplayId(),
             Score: this.kWg.GetCurScore()
         }, () =>
         {
-
             this.Y6C(e)
         })
     }
     OnGameplayViewDestroyed()
     {
-
         this.kre();
         this.xWg?.Destroy();
         this.xWg = void 0;
@@ -111,93 +95,75 @@ this.xYC.size]);
     }
     EndGameplay()
     {
-
         this.BWg && (UiManager_1.UiManager.CloseView("DropCatchGameplayView"); this.BWg = void 0)
     }
     UseRoleSkill()
     {
-
         this.xWg?.UseRoleSkill();
         this.kWg?.AddSkillTimes()
     }
     AddScore(e)
     {
-
         e *= this.xWg.GetAddScoreRate();
         this.kWg?.AddScore(e);
         this.BWg?.UpdateScore()
     }
     GetCurScore()
     {
-
         return this.kWg?.GetCurScore() ?? 0
     }
     GetCurGameplayId()
     {
-
         return this.kWg?.GetCurGameplayId() ?? 0
     }
     GetDropItemRecord()
     {
-
         return this.kWg?.GetDropItemRecord()
     }
     AddDropItemRecord(e)
     {
-
         this.kWg?.AddDropItemRecord(e)
     }
     GetGameplayConfig()
     {
-
         var e = this.kWg?.GetCurGameplayId();
         if (e) return ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchGameplayById(e)
     }
     GetGameplayLogic()
     {
-
         return this.xWg
     }
     GetGameplayViewModel()
     {
-
         return this.kWg
     }
     GetGameplayView()
     {
-
         return this.BWg
     }
     GetEnableDebug()
     {
-
         return ControllerHolder_1.ControllerHolder.DropCatchGameplayController.EnableDebug
     }
     z6C()
     {
-
         if (this.kWg)
         {
-
             var e = this.kWg.GetCurGameplayId();
             t = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchGameplayById(e)?.ActivityId;
             if (t)
             {
-
                 var i = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(t);
                 if (i)
                 {
-
                     var r = i.GetLevelData(e);
                     if (r)
                     {
-
                         var o = new LogReportDefine_1.DropCatchGameplayStartReport;
                         t = (o.i_activity_id = t; o.i_inst_id = e, ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(i.Id, 0, e, 0, 0));
                         if (0 === t) o.i_first_pass = -1;
                         else
                         {
-
                             var a = r.HighestScore;
                             let e = 0;
                             for (const s of this.kWg.GetScoreLevels()) a >= s && e++;
@@ -211,23 +177,18 @@ this.xYC.size]);
     }
     Y6C(i)
     {
-
         if (this.kWg && this.xWg)
         {
-
             var r = this.kWg.GetCurGameplayId();
             o = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchGameplayById(r)?.ActivityId;
             if (o)
             {
-
                 var a = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(o);
                 if (a)
                 {
-
                     var s = a.GetLevelData(r);
                     if (s)
                     {
-
                         var n = new LogReportDefine_1.DropCatchGameplayEndReport;
                         h = (n.i_activity_id = o; n.i_inst_id = r, s.HighestScore);
                         _ = this.kWg.GetCurScore();
@@ -254,24 +215,19 @@ this.xYC.size]);
     }
     async A$C()
     {
-
         this.P$C && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "等待暂停状态"), await this.P$C.Promise; this.P$C = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 87, "暂停状态结束")
     }
     Ore()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupOpening; this.IJt) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupOpening; this.IJt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupFinished; this.W7f) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupFinished; this.W7f), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupRest; this.BYC) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupRest; this.BYC)
     }
     kre()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupOpening; this.IJt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupOpening; this.IJt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupFinished; this.W7f) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupFinished; this.W7f), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupRest; this.BYC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupRest; this.BYC)
     }
     PlayFlow(e)
     {
-
         e = {
-
             FlowId: e,
             ParentViewId: this.BWg?.GetViewId()
         };

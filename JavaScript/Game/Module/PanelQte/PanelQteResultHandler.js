@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PanelQteResultHandler = void 0;
@@ -14,60 +13,50 @@ RUSH_SKILL_ID = 100001;
 HOOK_SKILL_ID = 100020;
 class PanelQteResultHandler
 {
-
     Handle(r)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 17, "通用界面QTE结算", ["qteId", r.QteId], ["success", r.Success]);
         var a = r.Success ? r.Config.SuccessActions : r.Config.FailActions;
         t = a.Num();
         for (let e = 0; e < t; e++)
         {
-
             var o = a.Get(e);
             this.kUe(o, r)
         }
     }
     kUe(e, t)
     {
-
         let o = void 0;
         if (o = 0 === e.Target ? t.GetSourceEntity() : this.TOi())
         {
-
             let r = void 0;
             a = void 0;
             var l = e.AddTags;
             i = l.Num();
             for (let e = 0; e < i; e++)
             {
-
                 var n = l.Get(e);
-                (r = r ?? o.GetComponent(220)).AddTag(n.TagId)
+                (r = r ?? o.GetComponent(222)).AddTag(n.TagId)
             }
             var s = e.RemoveTags;
             _ = s.Num();
             for (let e = 0; e < _; e++)
             {
-
                 var d = s.Get(e);
-                (r = r ?? o.GetComponent(220)).RemoveTag(d.TagId)
+                (r = r ?? o.GetComponent(222)).RemoveTag(d.TagId)
             }
             var v = e.AddBuffs;
             u = v.Num();
             if (0 < u)
             {
-
                 var c = t.GetSourceEntity()?.GetComponent(0).GetCreatureDataId();
                 f = t.PreMessageId;
                 if (c)
                     if (0 <= t.BuffIndex)
                     {
-
                         var C = Number(v.Get(t.BuffIndex));
-                        (a = a ?? o.GetComponent(187)).AddBuff(C,
+                        (a = a ?? o.GetComponent(189)).AddBuff(C,
                         {
-
                             InstigatorId: c,
                             Reason: "界面QTE结算时添加",
                             PreMessageId: f
@@ -76,11 +65,9 @@ class PanelQteResultHandler
                 else
                     for (let e = 0; e < u; e++)
                     {
-
                         var p = Number(v.Get(e));
-                        (a = a ?? o.GetComponent(187)).AddBuff(p,
+                        (a = a ?? o.GetComponent(189)).AddBuff(p,
                         {
-
                             InstigatorId: c,
                             Reason: "界面QTE结算时添加",
                             PreMessageId: f
@@ -91,7 +78,6 @@ class PanelQteResultHandler
             g = I.Num();
             for (let e = 0; e < g; e++)
             {
-
                 var h = I.Get(e);
                 this.LOi(h, t, o)
             }
@@ -99,12 +85,10 @@ class PanelQteResultHandler
     }
     LOi(e, r, a)
     {
-
         switch (e)
         {
-
             case 0:
-                var t = a.GetComponent(187);
+                var t = a.GetComponent(189);
                 t && t.RemoveBuffByEffectType(36, "界面QTE解除冰冻buff");
                 break;
             case 1:
@@ -112,11 +96,9 @@ class PanelQteResultHandler
                 break;
             case 2:
             {
-
                 const a = this.TOi();
-                (a?.GetComponent(188))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (t = a?.GetComponent(190))?.Valid && t.ClimbDash() : a?.GetComponent(45)?.BeginSkill(RUSH_SKILL_ID,
+                (a?.GetComponent(190))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (t = a?.GetComponent(192))?.Valid && t.ClimbDash() : a?.GetComponent(45)?.BeginSkill(RUSH_SKILL_ID,
                 {
-
                     Reason: "PanelQteResultHandler.HandleCustomAction.Rush"
                 });
                 break
@@ -124,27 +106,23 @@ class PanelQteResultHandler
             case 3:
                 this.TOi()?.GetComponent(45)?.BeginSkill(HOOK_SKILL_ID,
                 {
-
                     Reason: "PanelQteResultHandler.HandleCustomAction.Hook"
                 });
                 break;
             case 4:
-                this.TOi()?.GetComponent(191)?.TryJumpInFreeRunning()
+                this.TOi()?.GetComponent(193)?.TryJumpInFreeRunning()
         }
     }
     DOi()
     {
-
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
-        if (!e?.EntityHandle?.Entity?.GetComponent(220)?.HasTag(-1697149502))
+        if (!e?.EntityHandle?.Entity?.GetComponent(222)?.HasTag(-1697149502))
         {
-
             var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
             t = a.length;
             o = a.indexOf(e);
             for (let r = 1; r < t; r++)
             {
-
                 let e = o + r;
                 e >= t && (e -= t);
                 var l = a[e];
@@ -154,7 +132,6 @@ class PanelQteResultHandler
     }
     TOi()
     {
-
         var e = Global_1.Global.BaseCharacter;
         if (e?.IsValid()) return e.CharacterActorComponent?.Entity
     }

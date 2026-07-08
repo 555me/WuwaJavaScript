@@ -1,24 +1,19 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballAvgUtils = void 0;
 const PinballPlotDefine_1 = require("./PinballPlotDefine");
 class PinballAvgUtils
 {
-
     static GetSpineAnimation(e, t)
     {
-
         switch (e)
         {
-
             case 0:
                 switch (t)
                 {
-
                     case "Idle":
                         return "Idle_Fight_B";
                     case "Victory":
@@ -32,7 +27,6 @@ class PinballAvgUtils
             case 1:
                 switch (t)
                 {
-
                     case "Idle":
                         return "Idle_Fight";
                     case "Victory":
@@ -55,10 +49,8 @@ class PinballAvgUtils
     }
     static GetSpineAnimationAkEvent(e)
     {
-
         switch (e)
         {
-
             case "victor_B":
             case "victor":
                 return "play_ui_catapultstory_avg_role_win";
@@ -78,7 +70,6 @@ class PinballAvgUtils
     }
     static GetMoveAkEvent(e)
     {
-
         return e < PinballPlotDefine_1.PINBALL_PLOT_AVG_CHARACTER_QUICK_MOVE_MIN_SPEED ? "play_ui_catapultstory_avg_role_move_slow" : "play_ui_catapultstory_avg_role_move_fast"
     }
 }

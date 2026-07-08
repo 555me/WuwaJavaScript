@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleDiyEditPresetPanel = void 0;
@@ -15,81 +14,67 @@ MotorcycleDiyPresetDecorationItem_1 = require("./MotorcycleDiyPresetDecorationIt
 MotorcycleDiyPresetStickerItem_1 = require("./MotorcycleDiyPresetStickerItem");
 class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Gyf = void 0;
         this.KEg = void 0;
         this.a2f = () =>
         {
-
             var e = new MotorcycleDiyPresetStickerItem_1.MotorcycleDiyPresetStickerItem;
-            return e.OnClickToggleBack = this.C7p, e
+            return e.OnClickToggleBack = this.NQp, e
         };
         this.JEg = () =>
         {
-
             var e = new MotorcycleDiyPresetDecorationItem_1.MotorcycleDiyPresetDecorationItem;
-            return e.OnClickToggleBack = this.p7p, e
+            return e.OnClickToggleBack = this.VQp, e
         };
-        this.C7p = e =>
+        this.NQp = e =>
         {
-
-            this.v7p("MotorcycleDiyEditStickerTabView", e.Part)
+            this.HQp("MotorcycleDiyEditStickerTabView", e.Part)
         };
-        this.p7p = e =>
+        this.VQp = e =>
         {
-
-            this.v7p("MotorcycleDiyEditDecorationTabView", e.Part)
+            this.HQp("MotorcycleDiyEditDecorationTabView", e.Part)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIScrollViewWithScrollbarComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIScrollViewWithScrollbarComponent], [9, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Gyf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5); this.a2f);
         this.KEg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8); this.JEg)
     }
     Refresh(e, t, r, i)
     {
-
         let o = !!i && i.FrameId !== e;
         const s = [];
         c = [];
         i && (o = i.FrameId !== e, i.StickerIds.forEach((e, i) =>
         {
-
             e !== t[i] && s.push(i + 1)
         }), i.DecorateIds.forEach((e, i) =>
         {
-
             e !== r[i] && c.push(i + 1)
         }));
-        this.awp(e, o);
+        this.gDp(e, o);
         this._2f(t, s);
-        this.hwp(r, c)
+        this.fDp(r, c)
     }
-    awp(e, i)
+    gDp(e, i)
     {
-
         var t;
         0 < e && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e); t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFramePartConfig(); this.SetTextureByPath(t.Icon; this.GetTexture(1)); this.SetTextureByPath(e.ModelIconPath; this.GetTexture(3)));
         this.GetItem(2).SetUIActive(i)
     }
     _2f(i, t)
     {
-
         var r = [];
         let o = void 0;
         for (let e = 0; e < i.length; e++)
         {
-
             var s = i[e];
             c = (0 < s && (o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(s)), new MotorcycleDiyDefine_1.MotorcycleDiyEditStickerDecoItemData);
             c.Part = e + 1;
@@ -101,22 +86,18 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase
         }
         this.Gyf.RefreshByData(r, () =>
         {
-
             this.Gyf.GetScrollItemList().forEach(e =>
             {
-
                 e.SetEnableClick(!0)
             })
         })
     }
-    hwp(i, t)
+    fDp(i, t)
     {
-
         var r = [];
         let o = void 0;
         for (let e = 0; e < i.length; e++)
         {
-
             var s = i[e];
             c = (0 < s && (o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(s)), new MotorcycleDiyDefine_1.MotorcycleDiyEditStickerDecoItemData);
             c.Part = e + 1;
@@ -128,17 +109,14 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase
         }
         this.KEg.RefreshByData(r, () =>
         {
-
             this.KEg.GetScrollItemList().forEach(e =>
             {
-
                 e.SetEnableClick(!0)
             })
         })
     }
-    v7p(e, i)
+    HQp(e, i)
     {
-
         UiManager_1.UiManager.GetViewByName("MotorcycleDiyEditRootView")?.SwitchToTabPart(e, i)
     }
 }

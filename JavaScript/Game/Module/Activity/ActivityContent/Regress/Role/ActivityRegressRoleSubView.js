@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressRoleSubView = void 0;
@@ -20,10 +19,8 @@ ActivityRegressTabGroupPanel_1 = require("../Panels/ActivityRegressTabGroupPanel
 ActivityRegressRoleActivityInfoPanel_1 = require("./ActivityRegressRoleActivityInfoPanel");
 class ActivityRegressRoleSubView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.tma = void 0;
         this.Oda = void 0;
@@ -36,7 +33,6 @@ class ActivityRegressRoleSubView extends ActivityRegressMainSubViewBase_1.Activi
         this.XQl = 0;
         this.Wwn = e =>
         {
-
             var i, t;
             e = this.Gda[e].Config;
             s = (this.ima.RefreshData(e), ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e.GachaId));
@@ -44,21 +40,18 @@ class ActivityRegressRoleSubView extends ActivityRegressMainSubViewBase_1.Activi
         };
         this.rma = () =>
         {
-
             var e = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaTrialRoleId(this.Lo.GachaId);
             RoleController_1.RoleController.OpenRoleMainView(1, 0, [e])
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = ActivityRegressDefine_1.activityRegressMainViewComponentsInfo;
         this.BtnBindInfo = [[2;
 this.rma]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Xda = this.OpenParam;
         var e = this.GetItem(4);
         this.XQl = e.GetAnchorOffsetX();
@@ -69,7 +62,6 @@ this.rma]]
     }
     OnStart()
     {
-
         super.OnStart();
         var e = this.GetHorizontalLayout(0);
         i = this.GetItem(5);
@@ -79,18 +71,15 @@ this.rma]]
     }
     OnBeforeDestroy()
     {
-
         this.Oda.Destroy();
         this.Oda = void 0
     }
     OnUpdate(e)
     {
-
         var i = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetSortedOpenRegressBaseConfigList();
         this.Gda = [];
         for (const a of i)
         {
-
             var t = new ActivityRegressDefine_1.ActivityRegressTabSwitchItemCommonData;
             s = (t.RecallEntryType = this.Xda; t.Config = a, ModelManager_1.ModelManager.ActivityRegressModel.GetRoleConfigByGachaId(a.GachaId));
             t.Title = s.Name;
@@ -101,13 +90,11 @@ this.rma]]
     }
     OnParentShow()
     {
-
         super.OnParentShow();
         this.oCa?.PlayStartSeq()
     }
     async YQl(e, i)
     {
-
         var t;
         e = new GachaDefine_1.GachaPoolData(e, i);
         i = i.Id;

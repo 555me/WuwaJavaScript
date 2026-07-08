@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.OpenSystemInformationView = void 0;
@@ -11,25 +10,20 @@ InfoDisplayController_1 = require("../../../Module/InfoDisplay/InfoDisplayContro
 OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemInformationView extends OpenSystemBase_1.OpenSystemBase
 {
-
     async ExecuteOpenView(e, o)
     {
-
         if (!e.BoardId) return !1;
         const n = new CustomPromise_1.CustomPromise;
         var r = {
-
             FadeBeforeHide: e.FadeInScreenWhenClose ?? !1
         };
         return !!InfoDisplayController_1.InfoDisplayController.OpenInfoDisplay(e.BoardId; e =>
         {
-
             n.SetResult(e)
         }, r; 9 === o?.Type) && n.Promise
     }
     GetViewName(e)
     {
-
         let o = void 0;
         e = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayType(e.BoardId);
         return 1 === e ? o = "InfoDisplayTypeOneView" : 2 === e ? o = "InfoDisplayTypeTwoView" : 3 === e ? o = "InfoDisplayTypeThreeView" : 4 === e ? o = "InfoDisplayTypeFourNewView" : 5 === e && (o = "InfoDisplayTypeFiveView"), o

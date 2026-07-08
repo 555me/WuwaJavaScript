@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SortResultData = exports.SortViewData = void 0;
@@ -10,10 +9,8 @@ ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 FilterSortDefine_1 = require("../../FilterSortDefine");
 class SortViewData
 {
-
     constructor(t, e)
     {
-
         this.UniqueId = t;
         this.ConfirmFunction = e
     }
@@ -21,10 +18,8 @@ class SortViewData
 exports.SortViewData = SortViewData;
 class SortResultData
 {
-
     constructor()
     {
-
         this.B0h = 0;
         this.gUt = void 0;
         this.fUt = void 0;
@@ -34,47 +29,38 @@ class SortResultData
     }
     get ConfigId()
     {
-
         return this.B0h
     }
     SetConfigId(t)
     {
-
         this.B0h = t
     }
     SetSelectBaseSort(t)
     {
-
         this.gUt = t
     }
     SetSelectAttributeSort(t)
     {
-
         this.fUt = t
     }
     GetSelectBaseSort()
     {
-
         return this.gUt
     }
     GetSelectAttributeSort()
     {
-
         return this.fUt
     }
     SetIsAscending(t)
     {
-
         this.pUt = t
     }
     GetIsAscending()
     {
-
         return this.pUt
     }
     GetAllSelectRuleSet()
     {
-
         var t = new Set;
         e = ConfigManager_1.ConfigManager.SortConfig.GetSortConfig(this.ConfigId);
         for (const r of e.FrontSortList) t.add(r);
@@ -85,7 +71,6 @@ class SortResultData
     }
     ShowAllSortContent()
     {
-
         var t = new StringBuilder_1.StringBuilder;
         if (t.Append(this.gUt[1]), t.Append(","); this.fUt)
             for (const e of this.fUt.values()) t.Append(e), t.Append(",");
@@ -93,9 +78,7 @@ class SortResultData
     }
     ConvertToStorageData()
     {
-
         var t = {
-
             ConfigId: this.ConfigId,
             IsAscending: this.pUt
         };

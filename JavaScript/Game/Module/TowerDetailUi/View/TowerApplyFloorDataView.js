@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerApplyFloorDataView = void 0;
@@ -16,26 +15,21 @@ TowerData_1 = require("../TowerData");
 TowerRoleComplexItem_1 = require("./TowerRoleComplexItem");
 class TowerApplyFloorDataView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eDo = () =>
         {
-
             this.CloseMe()
         };
         this.sOt = () =>
         {
-
             TowerController_1.TowerController.TowerApplyFloorDataRequest(!0);
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UIItem], [9, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.eDo], [7;
@@ -43,16 +37,13 @@ this.sOt]]
     }
     OnStart()
     {
-
         this.SHe()
     }
     SHe()
     {
-
         var r = ModelManager_1.ModelManager.TowerModel.CurrentNotConfirmedFloor;
         if (r)
         {
-
             var o = ModelManager_1.ModelManager.TowerModel.GetFloorData(r.TowerId);
             t = this.GetItem(8);
             i = this.GetItem(5);
@@ -66,12 +57,10 @@ this.sOt]]
             for (const u of r.Formation) _.push(u.Q6n);
             for (const h of _)
             {
-
                 var n = LguiUtil_1.LguiUtil.CopyItem(l, s);
                 const x = new TowerRoleComplexItem_1.TowerRoleComplexItem;
                 x.CreateThenShowByActorAsync(n.GetOwner()).finally(() =>
                 {
-
                     x.RefreshRoleId(h)
                 })
             }
@@ -80,12 +69,10 @@ this.sOt]]
             for (const M of o.Formation) w.push(M.Q6n);
             for (const f of w)
             {
-
                 var T = LguiUtil_1.LguiUtil.CopyItem(l, g);
                 const c = new TowerRoleComplexItem_1.TowerRoleComplexItem;
                 c.CreateThenShowByActorAsync(T.GetOwner()).finally(() =>
                 {
-
                     c.RefreshRoleId(f)
                 })
             }
@@ -99,7 +86,6 @@ this.sOt]]
     }
     OnBeforeDestroy()
     {
-
         ModelManager_1.ModelManager.TowerModel.ClearNotConfirmedData()
     }
 }

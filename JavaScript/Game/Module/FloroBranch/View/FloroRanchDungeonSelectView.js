@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchDungeonSelectView = void 0;
@@ -23,10 +22,8 @@ FloroRanchDungeonItem_1 = require("./Item/FloroRanchDungeonItem");
 FloroRanchSkillItem_1 = require("./Item/FloroRanchSkillItem");
 class FloroRanchDungeonSelectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.XAu = 0;
@@ -39,7 +36,6 @@ class FloroRanchDungeonSelectView extends UiViewBase_1.UiViewBase
         this.xpd = !1;
         this.Og = (e, i) =>
         {
-
             this.aHu.LateScrollTo(this.aHu.GetItemByKey(e.Id));
             this.aHu.SelectGridProxy(this.aHu.GetScrollItemByKey(e.Id)?.GridIndex);
             this.GetItem(4)?.SetUIActive(e.IsUnLock);
@@ -48,23 +44,19 @@ class FloroRanchDungeonSelectView extends UiViewBase_1.UiViewBase
         };
         this.RefreshRaceList = e =>
         {
-
             this.YAu = e;
             this.JAu?.RefreshRaceList(e)
         };
         this.D5C = (e, i) =>
         {
-
             0 === e && this.RefreshSkillItem(i)
         };
-        this.XVp = e =>
+        this.h$p = e =>
         {
-
             0 === e && this.RefreshSkillItemRedDot()
         };
         this.ZAu = e =>
         {
-
             this.XAu = e;
             var e = this.CNe.GetFloroRanchSubDungeonData(e);
             i = (this.YAu = e.SelectedRaceIds; this.GetButton(2)?.RootUIComp.SetUIActive(e.IsUnLock); this.GetItem(10)?.SetUIActive(!e.IsUnLock), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "FloroRanchDayNum", e.MaxDays), e.MaxCoin);
@@ -74,21 +66,17 @@ class FloroRanchDungeonSelectView extends UiViewBase_1.UiViewBase
         };
         this.ePu = () =>
         {
-
             var e = new FloroRanchDungeonItem_1.FloroRanchDungeonItem;
             return e.SetToggleCallBack(this.Og), e
         };
         this.AMo = () =>
         {
-
             this.xpd || this.CloseMe()
         };
         this.tPu = () =>
         {
-
             this.xpd || (ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.YAu.includes(0) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ChooseRace") : 0 === this.wmo ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ChooseSkill") : (this.xpd = !0; this.GetButton(2)?.RootUIComp.SetUIActive(!1); this.GetItem(11)?.SetUIActive(!0), FloroRanchController_1.FloroRanchController.SendFloroRanchStartPlayRequest(this.CNe.Id; this.XAu; this.YAu; this.wmo, () =>
             {
-
                 this.xpd = !1;
                 this.GetButton(2)?.RootUIComp.SetUIActive(!0);
                 this.GetItem(11)?.SetUIActive(!1);
@@ -98,7 +86,6 @@ class FloroRanchDungeonSelectView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.SpineSkeletonAnimationComponent], [8, UE.UIItem], [9, UE.UIScrollViewWithScrollbarComponent], [10, UE.UIItem], [11, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.tPu], [1;
@@ -106,7 +93,6 @@ this.AMo]]
     }
     async OnBeforeStartAsync()
     {
-
         this.CNe = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         var e = [];
         i = (this.aHu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(9); this.ePu); this.CNe.GetFloroRanchDungeonDataList());
@@ -123,28 +109,23 @@ this.AMo]]
     }
     OnAddEventListener()
     {
-
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchRaceRedDot; this.RefreshRaceList), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.XVp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchRaceRedDot; this.RefreshRaceList), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.h$p)
     }
     OnRemoveEventListener()
     {
-
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchRaceRedDot; this.RefreshRaceList), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.XVp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchRaceRedDot; this.RefreshRaceList), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillChange; this.D5C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.h$p)
     }
     RefreshSkillItem(e)
     {
-
         this.wmo = e;
         this.lat?.Refresh(e)
     }
     RefreshSkillItemRedDot()
     {
-
         this.lat?.RefreshRedDot()
     }
     OnBeforeDestroy()
     {
-
         this.xpd = !1
     }
 }

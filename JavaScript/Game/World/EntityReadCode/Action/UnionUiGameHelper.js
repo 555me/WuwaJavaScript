@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionUiGameHelper = void 0;
@@ -19,13 +18,10 @@ FbSignalDevice2_1 = require("./FbSignalDevice2");
 FbSundialPuzzleGameplay_1 = require("./FbSundialPuzzleGameplay");
 class UnionUiGameHelper
 {
-
     static GetUnionUiGameObject(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionUiGame.BrokenRock:
                 return new fb_action_1.BrokenRock;
             case fb_action_1.UnionUiGame.CipherGameplay:
@@ -54,10 +50,8 @@ class UnionUiGameHelper
     }
     static ReadUnionUiGame(e, n)
     {
-
         if (void 0 !== n) switch (e)
         {
-
             case fb_action_1.UnionUiGame.BrokenRock:
                 return FbBrokenRock_1.FbBrokenRock.Create(n);
             case fb_action_1.UnionUiGame.CipherGameplay:

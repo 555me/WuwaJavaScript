@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FbCompassTracking = void 0;
 const FbIconNearByTrackingConfig_1 = require("./FbIconNearByTrackingConfig");
 class FbCompassTracking
 {
-
     constructor(t)
     {
-
         this.FbDataInternal = t;
         this.u_h = !1;
         this.f8o = void 0;
@@ -26,39 +23,32 @@ class FbCompassTracking
     }
     static Create(t)
     {
-
         if (t) return new FbCompassTracking(t)
     }
     get Type()
     {
-
         return this.u_h || (this.u_h = !0; this.f8o = this.FbDataInternal.type());
         this.f8o
     }
     get ShowRange()
     {
-
         return this.Rjh || (this.Rjh = !0; this.wjh = this.FbDataInternal.showRange());
         this.wjh
     }
     get HideRange()
     {
-
         return this.Pjh || (this.Pjh = !0; this.Ujh = this.FbDataInternal.hideRange());
         this.Ujh
     }
     get IconTrackingConfig()
     {
-
         return this.nJl || (this.nJl = !0; this.sJl = FbIconNearByTrackingConfig_1.FbIconNearByTrackingConfig.Create(this.FbDataInternal.iconTrackingConfig()));
         this.sJl
     }
     get VehicleTypes()
     {
-
         if (!this.t5_)
         {
-
             this.t5_ = !0;
             this.i5_ = new Array;
             var i = this.FbDataInternal.vehicleTypesLength();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ForecastRoleDisplayModel = void 0;
@@ -10,22 +9,18 @@ RoleDevUtils_1 = require("../RoleDevUtils");
 RoleDevDisplayModelBase_1 = require("./RoleDevDisplayModelBase");
 class ForecastRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.JGi = 0
     }
     InitByRoleId(e)
     {
-
         this.JGi = e;
         var s = RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(e);
         l = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e);
         this.InitBase(
         {
-
             Id: e,
             Name: l.RoleName,
             SkinId: 0,
@@ -39,12 +34,10 @@ class ForecastRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayMode
     }
     get RoleId()
     {
-
         return this.JGi
     }
     get SourceType()
     {
-
         return 1
     }
     get OriginRoleData()

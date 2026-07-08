@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueBattleMapRoleAttributeBuffsItem = exports.RougeBattleAttributeBuffItem = void 0;
@@ -14,30 +13,25 @@ GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class RougeBattleAttributeBuffItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eHr = 0;
         this.OnClickCall = void 0;
         this.eTt = () =>
         {
-
             this.GetExtendToggle(11)?.SetToggleState(0);
             this.OnClickCall && this.OnClickCall(this.eHr)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UISprite], [10, UE.UIItem], [11, UE.UIExtendToggle], [12, UE.UIItem]];
         this.BtnBindInfo = [[11;
 this.eTt]]
     }
     Refresh(e, t, i)
     {
-
         this.eHr = e;
         this.GetItem(10)?.SetUIActive(!1);
         e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResCharacterBuff(e);
@@ -47,25 +41,20 @@ this.eTt]]
 exports.RougeBattleAttributeBuffItem = RougeBattleAttributeBuffItem;
 class RogueBattleMapRoleAttributeBuffsItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ay1 = void 0;
         this.QC1 = [];
         this.dFe = 0;
         this.Fao = () =>
         {
-
             var e = new RougeBattleAttributeBuffItem;
             return e.OnClickCall = this.Os_, e
         };
         this.Os_ = e =>
         {
-
             e = {
-
                 Index: this.QC1.indexOf(e),
                 AffixIds: this.QC1,
                 RoleId: this.dFe
@@ -75,22 +64,18 @@ class RogueBattleMapRoleAttributeBuffsItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIGridLayout], [2, UE.UIItem], [3, UE.UIItem]]
     }
     OnStart()
     {
-
         this.Ay1 = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.Fao)
     }
     OnBeforeDestroy()
     {
-
         this.Ay1 = void 0
     }
     Refresh(e)
     {
-
         this.dFe = e;
         e = ModelManager_1.ModelManager.RogueBattleModel.GetIncIdByRoleId(e);
         e = ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(e).Ol1;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionModifyActorMaterialType = exports.unionToUnionModifyActorMaterialType = exports.UnionModifyActorMaterialType = void 0;
@@ -11,10 +10,8 @@ var UnionModifyActorMaterialType;
 
 function unionToUnionModifyActorMaterialType(a, t)
 {
-
     switch (UnionModifyActorMaterialType[a])
     {
-
         case "NONE":
             return;
         case "ChangeActorMaterialData":
@@ -28,10 +25,8 @@ function unionToUnionModifyActorMaterialType(a, t)
 
 function unionListToUnionModifyActorMaterialType(a, t, e)
 {
-
     switch (UnionModifyActorMaterialType[a])
     {
-
         case "NONE":
             return;
         case "ChangeActorMaterialData":
@@ -43,7 +38,6 @@ function unionListToUnionModifyActorMaterialType(a, t, e)
     }
 }! function (a)
 {
-
     a[a.NONE = 0] = "NONE";
     a[a.ChangeActorMaterialData = 1] = "ChangeActorMaterialData";
     a[a.ChangeActorMPC = 2] = "ChangeActorMPC"

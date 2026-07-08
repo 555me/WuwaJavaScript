@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionBlackBoardHelper = void 0;
@@ -15,13 +14,10 @@ FbBlackBoardString_1 = require("./FbBlackBoardString");
 FbBlackBoardVector_1 = require("./FbBlackBoardVector");
 class UnionBlackBoardHelper
 {
-
     static GetUnionBlackBoardObject(r)
     {
-
         switch (r)
         {
-
             case fb_var_1.UnionBlackBoard.BlackBoardBoolean:
                 return new fb_var_1.BlackBoardBoolean;
             case fb_var_1.UnionBlackBoard.BlackBoardEntityId:
@@ -42,10 +38,8 @@ class UnionBlackBoardHelper
     }
     static ReadUnionBlackBoard(r, a)
     {
-
         if (void 0 !== a) switch (r)
         {
-
             case fb_var_1.UnionBlackBoard.BlackBoardBoolean:
                 return FbBlackBoardBoolean_1.FbBlackBoardBoolean.Create(a);
             case fb_var_1.UnionBlackBoard.BlackBoardEntityId:

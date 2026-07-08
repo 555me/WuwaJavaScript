@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseMonsterView = void 0;
@@ -21,10 +20,8 @@ TrapDefenseMonsterWaveDynamicItem_1 = require("./TrapDefenseMonsterWaveDynamicIt
 TrapDefenseMonsterWaveItem_1 = require("./TrapDefenseMonsterWaveItem");
 class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ORd = !0;
         this.PopupCaption = void 0;
@@ -36,22 +33,18 @@ class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
         this.ViewModel = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster;
         this.OnBtnHelp = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdMonster();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         };
         this.OnBtnClose = () =>
         {
-
             this.CloseMe()
         };
         this.CreateTabItem = () => new ShipTowerTeamTabItem_1.ShipTowerTeamTabItem;
         this.OnClickTabItem = e =>
         {
-
             switch (this.TabDataList[e].TabType)
             {
-
                 case 0:
                     this.ShowMonsterType();
                     break;
@@ -61,36 +54,30 @@ class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
         };
         this.CreateItemMonsterType = () =>
         {
-
             var e = new TrapDefenseMonsterTypeItem_1.TrapDefenseMonsterTypeItem;
             return e.OnSelectMonsterCallBack = this.OnSelectMonsterTypeMonster, e
         };
         this.CreateItemMonsterWave = () =>
         {
-
             var e = new TrapDefenseMonsterWaveItem_1.TrapDefenseMonsterWaveItem;
             return e.OnSelectMonsterCallBack = this.OnSelectMonsterWaveMonster, e
         };
         this.OnSelectMonsterTypeMonster = e =>
         {
-
             this.PanelMonsterDesc.UpdateData(e)
         };
         this.OnSelectMonsterWaveMonster = (e, t) =>
         {
-
             this.SetWaveSelectMonsterData(t, e);
             this.UpdateWaveSelectState()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIDynScrollViewComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.PopupCaption.SetCloseCallBack(this.OnBtnClose);
@@ -107,19 +94,16 @@ class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.InitTab()
     }
     InitTab()
     {
-
         var e, t;
         for ([e, t] of this.TabComponent.GetTabItemMap()) t.UpdateName(this.TabDataList[e].TabNameKey), t.UpdateRedDotVisible(!1);
         this.TabComponent.SelectToggleByIndex(this.GetJumpTabIndex(), !0)
     }
     GetJumpTabIndex()
     {
-
         const t = this.ViewModel.JumpTabType;
         return t ? this.TabDataList.findIndex(e => e.TabType === t) : 0
     }
@@ -131,25 +115,21 @@ class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
     {}
     OnBeforeDestroy()
     {
-
         this.ViewModel.OnViewClose()
     }
     OnAfterDestroy()
     {}
     SetTabItemContentShow(e)
     {
-
         for (const t of [2, 5]) this.GetItem(t)?.SetUIActive(e === t)
     }
     ShowMonsterType()
     {
-
         this.SetTabItemContentShow(2);
         const e = this.ScrollMonsterType.GetSelectedIndex();
         var t = this.ViewModel.GetMonsterTypeDataList();
         t = (this.ScrollMonsterType.RefreshByData(t, () =>
         {
-
             this.ScrollMonsterType.SelectGridProxy(Math.max(e, 0))
         }, !0), 0 < t.length);
         this.SetEmptyInfoVisible(!t);
@@ -157,7 +137,6 @@ class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
     }
     ShowMonsterWaveDynamic()
     {
-
         this.ViewModel.GetMonsterTypeDataList(!1);
         this.SetTabItemContentShow(5);
         var e = this.ViewModel.GetMonsterWaveDataList();
@@ -167,10 +146,8 @@ class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
     }
     ScrollToCheckDynamic(e)
     {
-
         if (this.ORd)
         {
-
             this.ORd = !1;
             const i = e.find(e => e.IsInTheCurrentWave());
             if (i) return t = e.findIndex(e => e === i);
@@ -182,31 +159,25 @@ class TrapDefenseMonsterView extends UiViewBase_1.UiViewBase
     }
     LateScrollToDynamic(e)
     {
-
         this.ScrollMonsterWaveDynamic?.BindLateUpdate(() =>
         {
-
             this.ScrollMonsterWaveDynamic?.ScrollToItemIndex(e);
             this.ScrollMonsterWaveDynamic?.UnBindLateUpdate()
         })
     }
     SetEmptyInfoVisible(e)
     {
-
         this.GetItem(8)?.SetUIActive(e)
     }
     SetWaveSelectMonsterData(e, t)
     {
-
         this.ViewModel.SetWaveSelectMonsterData(e, t);
         this.PanelMonsterDesc.UpdateData(t)
     }
     UpdateWaveSelectState()
     {
-
         this.ScrollMonsterWaveDynamic.GetScrollItemItems().forEach(e =>
         {
-
             e.UpdateSelectState()
         })
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressTabSwitchItemPanel = void 0;
@@ -11,27 +10,22 @@ UiTabSequence_1 = require("../../../../DynamicTab/UiTabViewBehavior/UiTabSequenc
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 class ActivityRegressTabSwitchItemPanel extends CommonTabItemBase_1.CommonTabItemBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.hHe = e =>
         {
-
             1 === e && this.SelectedCallBack(this.GridIndex)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIExtendToggle], [2, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.hHe]]
     }
     Refresh(e, t, i)
     {
-
         this.CurrentData = e;
         this.OnRefresh(e, t, i);
         this.GetTabToggle().RootUIComp.SetUIActive(!1);
@@ -39,35 +33,29 @@ this.hHe]]
     }
     OnStart()
     {
-
         super.OnStart();
         this.GetExtendToggle(1).SetToggleState(0)
     }
     RegisterViewModule(e)
     {
-
         e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
     }
     OnSetToggleState(e, t)
     {
-
         this.GetExtendToggle(1).SetToggleStateForce(e, t)
     }
     OnRefresh(e, t, i)
     {
-
         e.Data && this.UpdateTabIcon(e.Data.GetIcon())
     }
     OnUpdateTabIcon(e)
     {}
     GetTabToggle()
     {
-
         return this.GetExtendToggle(1)
     }
     UpdateView(e)
     {
-
         var t = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.Title)
     }

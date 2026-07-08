@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, n, i)
 {
-
     var r;
     s = arguments.length;
     o = s < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, n) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, n, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemAiInteractionComponent = void 0;
@@ -25,10 +23,8 @@ AiInteractionItemQueryManager_1 = require("./AiInteraction/AiInteractionItemQuer
 AI_USED_COLD_DOWN = 2e3;
 let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsSearchByAi = void 0;
         this.SearchEntity = void 0;
@@ -40,75 +36,63 @@ let SceneItemAiInteractionComponent = class SceneItemAiInteractionComponent exte
     }
     static get Dependencies()
     {
-
-        return [217]
+        return [219]
     }
     OnStart()
     {
-
         this.LastUsedTime = -AI_USED_COLD_DOWN;
         this.IsUsingByAi = !1;
         this.Emn();
         this.OnEntityDeadEvent = () =>
         {
-
             this.OnEntityDead()
         };
         var e = this.Entity.GetComponent(0).GetVisible();
         return this.EnableHandler = e ? -1 : this.Entity.Disable("[SceneItemAiInteractionComponent.OnStart] visible为false");
-        this.MoveComp = this.Entity.GetComponent(136), AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().RegisterItem(this.Entity), !0
+        this.MoveComp = this.Entity.GetComponent(138), AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().RegisterItem(this.Entity), !0
     }
     OnEnd()
     {
-
         return AiInteractionItemQueryManager_1.AiInteractionItemQueryManager.Get().UnRegisterItem(this.Entity), !0
     }
     Emn()
     {
-
         this.IsSearchByAi = !1;
         this.SearchEntity = void 0
     }
     OnEntityDead()
     {
-
         EventSystem_1.EventSystem.RemoveWithTarget(this.SearchEntity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnEntityDeadEvent);
         this.Emn()
     }
     SetSearched(e)
     {
-
         this.IsSearchByAi || (this.IsSearchByAi = !0; this.SearchEntity = e, EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnEntityDeadEvent))
     }
     SetUnSearched()
     {
-
         this.IsSearchByAi && this.OnEntityDead()
     }
     OnLastUsed()
     {
-
         this.SetUnSearched();
         this.LastUsedTime = Time_1.Time.WorldTime
     }
     CanBeUsed()
     {
-
         return this.MoveComp ? !this.MoveComp.EnableMovement : Time_1.Time.WorldTime - this.LastUsedTime > AI_USED_COLD_DOWN
     }
     HiddenItem(e)
     {
-
         return e !== (-1 !== this.EnableHandler) && (e ? this.EnableHandler = this.Entity.Disable("[SceneItemAiInteractionComponent.HiddenItem] bHidden为true") : (this.Entity.Enable(this.EnableHandler, "[SceneItemAiInteractionComponent.HiddenItem] bHidden为false"); this.EnableHandler = -1), !0)
     }
     ItemAttachEntity(e)
     {}
     IsSearchByOther(e)
     {
-
         return !!this.IsSearchByAi && this.SearchEntity.Id !== e
     }
 };
-SceneItemAiInteractionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(157)], SceneItemAiInteractionComponent);
+SceneItemAiInteractionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(159)], SceneItemAiInteractionComponent);
 exports.SceneItemAiInteractionComponent = SceneItemAiInteractionComponent;
 //# sourceMappingURL=SceneItemAiInteractionComponent.js.map

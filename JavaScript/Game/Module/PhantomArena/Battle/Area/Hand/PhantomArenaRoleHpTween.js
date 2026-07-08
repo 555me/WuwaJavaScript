@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaRoleHpTween = void 0;
@@ -13,10 +12,8 @@ LoadAsyncPromise_1 = require("../../../../UiComponent/LoadAsyncPromise");
 PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 class PhantomArenaRoleHpTween
 {
-
     constructor()
     {
-
         this.RoleItem = void 0;
         this.MaxLifeNum = 0;
         this.CurveDamage = void 0;
@@ -24,31 +21,26 @@ class PhantomArenaRoleHpTween
         this.Delegate = void 0;
         this.vCu = e =>
         {
-
             this.RoleItem.RefreshLifeNumTween(e; this.MaxLifeNum)
         };
         this.Mmu = () =>
         {
-
             this.Tweener && (this.Tweener = void 0)
         };
         this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.vCu)
     }
     SetRoleItem(e)
     {
-
         this.RoleItem = e
     }
     async InitCurveDamage()
     {
-
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleDamage");
         e = new LoadAsyncPromise_1.LoadAsyncPromise(e, UE.CurveFloat);
         this.CurveDamage = await e.Promise
     }
     PlayHpTween(e, t, i)
     {
-
         this.MaxLifeNum = i;
         this.RoleItem.RefreshLifeNumTweenStart(t, i);
         this.RoleItem.RefreshLifeNumTween(e; this.MaxLifeNum);
@@ -57,7 +49,6 @@ class PhantomArenaRoleHpTween
     }
     Clear()
     {
-
         (0, puerts_1.releaseManualReleaseDelegate)(this.vCu);
         this.CurveDamage = void 0
     }

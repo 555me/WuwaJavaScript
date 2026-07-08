@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RewardGridCardItem = exports.PhantomArenaCardsRewardView = void 0;
@@ -18,10 +17,8 @@ CommonGridCardItem_1 = require("../CardItem/Item/CommonGridCardItem");
 MAX_CARD_NUM = 5;
 class PhantomArenaCardsRewardView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eVi = void 0;
         this.kau = void 0;
@@ -30,31 +27,26 @@ class PhantomArenaCardsRewardView extends UiViewBase_1.UiViewBase
         this.nYm = !1;
         this.Y5i = () =>
         {
-
             var e = new RewardGridCardItem;
             return e.IsNewPhantomArenaActivity = this.nYm, e
         };
         this.C0u = e =>
         {
-
             "CardChange" === e && this.RefreshCardList()
         };
         this.dV1 = () =>
         {
-
             0 < this.kRu.length ? this.PlaySequence("Switch", void 0, !0) : this.CloseMe(this.Vnu)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIHorizontalLayout]];
         this.BtnBindInfo = [[1;
 this.dV1]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.OpenParam;
         e = (this.Vnu = e.CallbackOnClose; this.kRu = e.CardIdList, ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.kRu[0]).ActivityId);
         this.nYm = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomBattle_1089");
@@ -64,7 +56,6 @@ this.dV1]]
     }
     async RefreshCardList()
     {
-
         var e = this.kRu.splice(0, MAX_CARD_NUM);
         e = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectCardDataListByIdList(e);
         this.kau?.GetRootUiItem()?.SetUIActive(1 < e.length);
@@ -74,40 +65,33 @@ this.dV1]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.C0u)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.C0u)
     }
     GetExtraResourceId(e)
     {
-
         return e?.IsNewPhantomArenaActivity ? "UiView_CardUnlockNew" : "UiView_CardUnlock"
     }
 }
 exports.PhantomArenaCardsRewardView = PhantomArenaCardsRewardView;
 class RewardGridCardItem extends CommonGridCardItem_1.CommonGridCardItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Data = void 0;
         this.IsNewPhantomArenaActivity = !1;
         this.GFo = () =>
         {
-
             PhantomArenaController_1.PhantomArenaController.OpenDeckBuilderCardInfoViewWithoutOutlookTab(this.Data.CardId)
         };
         this.Bpt = () => !1
     }
     OnRegisterCardComponent()
     {
-
         this.IsNewPhantomArenaActivity ? this.ComponentsRegisterInfoByItem = [[1;
 this.GetRootItem()]] : this.ComponentsRegisterInfoByItem = [[0;
 this.GetRootItem()]];
@@ -116,9 +100,7 @@ this.GetSpineRootItem()]]
     }
     Refresh(e)
     {
-
         var t = {
-
             CardId: (this.Data = e).CardId,
             Attack: e.Attack,
             Life: e.Life,
@@ -133,7 +115,6 @@ this.GetSpineRootItem()]]
         i = this.IsNewPhantomArenaActivity ? 1 : 0;
         i = (this.GetComponent(i)?.Refresh(t),
         {
-
             CardSpineData: e.CardSpineData,
             ShowSpine: 1 === e.CardFaceType
         });
@@ -141,7 +122,6 @@ this.GetSpineRootItem()]]
     }
     GetKey(e, t)
     {
-
         return e.CardId
     }
 }

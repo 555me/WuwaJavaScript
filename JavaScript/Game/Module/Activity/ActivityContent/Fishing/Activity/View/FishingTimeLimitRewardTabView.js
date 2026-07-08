@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingTimeLimitRewardTabView = void 0;
@@ -23,10 +22,8 @@ FishingRewardTargetTabItem_1 = require("./Components/FishingRewardTargetTabItem"
 FishingRewardTaskItem_1 = require("./Components/FishingRewardTaskItem");
 class FishingTimeLimitRewardTabView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.B7t = void 0;
         this.qoh = void 0;
@@ -37,7 +34,6 @@ class FishingTimeLimitRewardTabView extends UiTabViewBase_1.UiTabViewBase
         this.fqe = () => new FishingRewardTargetTabItem_1.FishingRewardTargetTabItem;
         this.Wwn = e =>
         {
-
             this.Cua !== e && -1 !== this.Cua && this.B7t.GetLayoutItemByIndex(this.Cua)?.SetToggleState(!1, !1);
             this.Cua = e;
             this.Ooh(this.Cua, !0)
@@ -45,18 +41,15 @@ class FishingTimeLimitRewardTabView extends UiTabViewBase_1.UiTabViewBase
         this._x_ = () => new FishingRewardTaskItem_1.FishingRewardTaskItem;
         this.cx_ = () =>
         {
-
             for (const e of this.B7t.GetLayoutItemList()) e.RefreshRedDot();
             this.Ooh(this.Cua, !1)
         };
         this.ux_ = e =>
         {
-
             ActivityFishingController_1.ActivityFishingController.FishingActivityLimitRewardRequest(e)
         };
         this.dx_ = () =>
         {
-
             var e = this.boh.GetAllMilestoneReward();
             i = this.boh.MilestoneRewardMaxCount;
             t = this.boh.MilestoneRewardItemAccumulate;
@@ -64,26 +57,22 @@ class FishingTimeLimitRewardTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.mx_ = () =>
         {
-
             var e = this.boh.GetAllAvailableGetMilestoneRewardIds();
             0 < e.length && ActivityFishingController_1.ActivityFishingController.FishingActivityMilestoneRewardRequest(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e, i;
         this.boh = this.ExtraParams;
         this.boh && (e = []; this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.fqe); this.qoh = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this._x_); i = this.boh.GetRewardTargetTabList(), e.push(this.B7t.RefreshByDataAsync(this.cOn(i))); this.hfl = new FishingRewardProgressPanel_1.FishingRewardProgressPanel, e.push(this.hfl.CreateByActorAsync(this.GetItem(5).GetOwner())); this.hfl.OnClickToGet = this.mx_; this.AddChild(this.hfl); this.fcl = new ActivityWeaponDescribeComponent_1.ActivityWeaponDescribeComponent, e.push(this.fcl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e); this.B7t.GetLayoutItemByIndex(0).SetToggleState(!0, !0); this.dx_())
     }
     OnStart()
     {
-
         var e = this.boh.GetActivityConfig();
         i = new WeaponTrialData_1.WeaponTrialData;
         i.SetTrialId(e.PreviewWeaponId);
@@ -93,31 +82,25 @@ class FishingTimeLimitRewardTabView extends UiTabViewBase_1.UiTabViewBase
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingTimeLimitRewardListRefresh; this.cx_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingTimeLimitRewardProgressRefresh; this.dx_)
     }
     OnBeforeShow()
     {
-
         (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer())?.PlayLevelSequenceByName("Start")
     }
     OnBeforeHide()
     {
-
         (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer())?.PlayLevelSequenceByName("Close")
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingTimeLimitRewardListRefresh; this.cx_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingTimeLimitRewardProgressRefresh; this.dx_)
     }
     cOn(i)
     {
-
         var t = [];
         for (let e = 0; e < i.length; e++)
         {
-
             var s = new ActivityFishingDefine_1.FishingRewardTargetTabData;
             s.NameTextId = i[e].GroupName;
             s.Index = e;
@@ -128,21 +111,17 @@ class FishingTimeLimitRewardTabView extends UiTabViewBase_1.UiTabViewBase
     }
     Ooh(e, i)
     {
-
         e = this.boh.GetTimeLimitTasksByGroupId(e + 1);
         this.qoh.RefreshByData(this.fx_(e), () =>
         {
-
             i && this.qoh.ScrollToTop(0)
         }, !0)
     }
     fx_(e)
     {
-
         var i = [];
         for (const n of e)
         {
-
             var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingActivityLimitTask(n.Id);
             s = new FishingTaskData_1.FishingTaskData;
             s.TaskId = n.Id;

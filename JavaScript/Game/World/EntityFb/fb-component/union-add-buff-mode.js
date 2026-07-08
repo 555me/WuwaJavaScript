@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAddBuffMode = exports.unionToUnionAddBuffMode = exports.UnionAddBuffMode = void 0;
@@ -12,10 +11,8 @@ var UnionAddBuffMode;
 
 function unionToUnionAddBuffMode(d, e)
 {
-
     switch (UnionAddBuffMode[d])
     {
-
         case "NONE":
             return;
         case "AdsorbAddBuff":
@@ -31,10 +28,8 @@ function unionToUnionAddBuffMode(d, e)
 
 function unionListToUnionAddBuffMode(d, e, f)
 {
-
     switch (UnionAddBuffMode[d])
     {
-
         case "NONE":
             return;
         case "AdsorbAddBuff":
@@ -48,7 +43,6 @@ function unionListToUnionAddBuffMode(d, e, f)
     }
 }! function (d)
 {
-
     d[d.NONE = 0] = "NONE";
     d[d.AdsorbAddBuff = 1] = "AdsorbAddBuff";
     d[d.FireBulletAddBuff = 2] = "FireBulletAddBuff";

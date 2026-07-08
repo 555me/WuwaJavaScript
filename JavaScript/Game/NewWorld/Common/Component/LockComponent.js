@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, i)
 {
-
     var s;
     r = arguments.length;
     n = r < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, i)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LockComponent = void 0;
@@ -21,10 +19,8 @@ EntityComponent_1 = require("../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent");
 let LockComponent = class LockComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.inn = void 0;
         this.u1t = void 0;
@@ -32,13 +28,11 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
     }
     OnStart()
     {
-
-        this.inn = this.Entity.GetComponent(211);
+        this.inn = this.Entity.GetComponent(213);
         this.u1t = this.Entity.GetComponent(0);
         var t = this.u1t.GetEntityEnterComponentState();
         if (void 0 !== t) switch (t)
         {
-
             case Protocol_1.Aki.Protocol.U3s.Proto_NotUnlock:
                 this.onn = -421801185;
                 break;
@@ -56,12 +50,11 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
     }
     ChangeLockTag(t)
     {
-
         var e = this.onn;
         this.onn = t;
         this.inn.ChangeLocalLevelTag(this.onn, e)
     }
 };
-LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(116)], LockComponent);
+LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(118)], LockComponent);
 exports.LockComponent = LockComponent;
 //# sourceMappingURL=LockComponent.js.map

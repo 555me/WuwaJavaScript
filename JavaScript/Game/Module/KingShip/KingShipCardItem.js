@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KingShipCardItem = void 0;
@@ -29,10 +28,8 @@ MATERIAL_LAYG = -.01;
 CLICK_AUDIO_EVENT = "play_ui_com_slider_tick";
 class KingShipCardItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Gco = Rotator_1.Rotator.Create();
         this.UFu = Rotator_1.Rotator.Create();
@@ -81,18 +78,15 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIText], [3, UE.UIText], [4, UE.UITexture], [5, UE.UITexture], [18, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UISprite], [12, UE.UIText], [13, UE.UITexture], [14, UE.UITexture], [15, UE.UITexture], [16, UE.UITexture], [20, UE.UITexture], [17, UE.UITexture], [21, UE.UITexture], [19, UE.UIItem], [22, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("ReginsCard_RotatorA");
         const s = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveVector; t =>
         {
-
             this.L$c = t;
             s.SetResult(void 0)
         }, 100; this.MemoryTag), t.push(s);
@@ -100,7 +94,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         const h = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat; t =>
         {
-
             this.sMu = t;
             h.SetResult(void 0)
         }, 100; this.MemoryTag), t.push(h);
@@ -108,7 +101,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         const e = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat; t =>
         {
-
             this.A$c = t;
             e.SetResult(void 0)
         }, 100; this.MemoryTag), t.push(e);
@@ -116,7 +108,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         const o = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat; t =>
         {
-
             this.fWc = t;
             o.SetResult(void 0)
         }, 100; this.MemoryTag), t.push(o);
@@ -124,7 +115,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         const r = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat; t =>
         {
-
             this.mWc = t;
             r.SetResult(void 0)
         }, 100; this.MemoryTag), t.push(r);
@@ -132,7 +122,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         const a = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat; t =>
         {
-
             this.gWc = t;
             a.SetResult(void 0)
         }, 100; this.MemoryTag), t.push(a);
@@ -140,20 +129,17 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         const _ = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat; t =>
         {
-
             this.tMu = t?.GetFloatValue(0) ?? 10;
             _.SetResult(void 0)
         }, 100; this.MemoryTag), t.push(_), await Promise.all(t)
     }
     OnBeforeDestroy()
     {
-
         this.SPe?.Clear();
         this.SPe = void 0
     }
     OnStart()
     {
-
         this.rMu = this.GetItem(19);
         this.qZc = this.GetItem(18);
         this.rMu?.SetUIRelativeRotation(this.Gco.ToUeRotator());
@@ -179,21 +165,18 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.BindSequenceCloseEvent(t =>
         {
-
             "DropL" !== t && "DropR" !== t || (this.OnCallBackDropSequence?.("DropR" === t); this.B$c++; this.JXc ? this.SPe?.PlayLevelSequenceByName("FlipB") : (this.GetItem(9).SetUIActive(!1); this.GetItem(22).SetUIActive(!1); this.SPe?.PlayLevelSequenceByName("Flip")); this.ClearCardItemRotation()), "ResetL" !== t && "ResetR" !== t || this.ClearCardItemRotation();
             this.B$c--
         })
     }
     RefreshCardItemByShowTalk(t, i)
     {
-
         this.JXc = !1, i && this.xYc(i);
         i = t ? SpeakerById_1.configSpeakerById.GetConfig(t) : void 0;
         i && (t = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, i.Id) ?? ""; this.GetText(2)?.SetText(t), i.Title || this.GetText(3)?.SetUIActive(!1); this.GetText(3)?.SetUIActive(!0); t = PublicUtil_1.PublicUtil.GetConfigTextByTable(1, i.Id) ?? ""; this.GetText(3)?.SetText(t); this.GetText(0).SetUIActive(!0); this.GetText(1).SetUIActive(!0))
     }
     RefreshCardItemByCallCard(t)
     {
-
         this.JXc = !1;
         this.GetItem(9).SetUIActive(!0);
         this.GetText(0).SetUIActive(!1);
@@ -205,7 +188,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshCardItemByBuffCard(t)
     {
-
         this.JXc = !0;
         this.GetItem(9).SetUIActive(!0);
         this.GetText(0).SetUIActive(!1);
@@ -219,7 +201,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     xYc(t)
     {
-
         this.P$c?.SetUIActive(!1);
         this.D$c?.SetUIActive(!1);
         this.x$c?.SetUIActive(!1);
@@ -228,7 +209,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
         this.DYc?.SetUIActive(!1);
         this.Ard(t).finally(() =>
         {
-
             this.P$c?.SetUIActive(!0);
             this.D$c?.SetUIActive(!0);
             this.x$c?.SetUIActive(!0);
@@ -239,7 +219,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     async Ard(t)
     {
-
         var i = [];
         s = (i.push(this.SetTextureAsync(t; this.P$c)), t.replace("_A", "_B").replace("_A", "_B"));
         s = (i.push(this.SetTextureAsync(s; this.D$c)), t.replace("_A", "_C").replace("_A", "_C"));
@@ -250,18 +229,15 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     SetCardItemInputPitch(t)
     {
-
         this.dUo = t
     }
     SetCardItemPitchByPercentage(t)
     {
-
         t = MathUtils_1.MathUtils.Clamp(t, -this.eMu; this.eMu);
         this.aMu = -(t / this.eMu) * this.tMu
     }
     ClearCardItemRotation()
     {
-
         this.Gco.Pitch = 0;
         this.Gco.Yaw = 0;
         this.Gco.Roll = 0;
@@ -275,30 +251,25 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     ClearTargetRotation()
     {
-
         this.aMu = 0
     }
     Update(t)
     {
-
         0 < this.B$c || !this.IsShowOrShowing || (MathUtils_1.MathUtils.IsNearlyZero(this.aMu) ? this.TUo(t) : this.qPr(t); this.LUo(); this.cMu(); this.dMu())
     }
     TUo(t)
     {
-
         let i = this.dUo;
         this.dUo = 0, Info_1.Info.IsInGamepad() ? i *= this.eUo : Info_1.Info.IsInTouch() && (i *= this.tUo);
         i = i * this.rUo * t, MathUtils_1.MathUtils.IsNearlyZero(i) || (this.Gco.Pitch -= i)
     }
     qPr(t)
     {
-
         var i, s, h, e, o, r;
         MathUtils_1.MathUtils.IsNearlyEqual(this.aMu; this.Gco.Pitch) || (i = Math.abs(this.Gco.Pitch - this.aMu); s = Math.abs(this.Gco.Pitch); h = Math.sign(this.Gco.Pitch); e = Math.abs(this.aMu); o = Math.sign(this.aMu); r = this.sMu?.GetFloatValue(s / e) ?? 0, 0 <= o ? s < e ? i <= r ? this.Gco.Pitch = this.aMu : this.Gco.Pitch += r : i <= r ? this.Gco.Pitch = this.aMu : this.Gco.Pitch -= (0 <= h ? 1 : -1) * r : s < e ? i <= r ? this.Gco.Pitch = this.aMu : this.Gco.Pitch -= r : i <= r ? this.Gco.Pitch = this.aMu : (this.Gco.Pitch += (0 <= h ? -1 : 1) * r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 5, "targetSign < 0-计算赋值: " + this.Gco.Pitch)); this.aMu = 0)
     }
     LUo()
     {
-
         var t = this.Gco.Pitch;
         t = 180 < (t %= 360) ? t - 360 : t;
         t = MathUtils_1.MathUtils.Clamp(t, -this.tMu; this.tMu);
@@ -306,7 +277,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     cMu()
     {
-
         var t = this.Gco.Pitch / this.tMu;
         i = this.L$c?.GetVectorValue(t);
         this.Gco.Roll = i?.X ?? 0;
@@ -329,14 +299,12 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     dMu()
     {
-
         var t;
         i = this.Gco.Pitch;
         Math.abs(i) < 1 ? (this.YGl?.SetUIActive(!1); this.L8e?.SetUIActive(!1)) : 0 < i ? (this.YGl?.SetUIActive(!1); this.L8e?.SetUIActive(!0); t = i / this.tMu; this.ZSu.X = this.gWc?.GetFloatValue(t) ?? 0; this.nMu?.SetUIRelativeLocation(this.ZSu.ToUeVectorOld()); this.L8e?.SetAlpha(this.fWc?.GetFloatValue(t) ?? 0); this.dWc.X = this.mWc?.GetFloatValue(t) ?? 0; this.L8e?.SetUIRelativeLocation(this.dWc.ToUeVectorOld()), i >= this.tMu ? (this.LeftEnd || (this.OnPostionMaxCallBack?.(!1), AudioSystem_1.AudioSystem.PostEvent(CLICK_AUDIO_EVENT)); this.LeftEnd = !0; this.RightEnd = !1) : (this.RightEnd = !1; this.LeftEnd = !1; this.OnClearPostionMax?.())) : (this.YGl?.SetUIActive(!0); this.L8e?.SetUIActive(!1); t = i / this.tMu; this.ZSu.X = this.gWc?.GetFloatValue(t) ?? 0; this.oMu?.SetUIRelativeLocation(this.ZSu.ToUeVectorOld()); this.YGl?.SetAlpha(this.fWc?.GetFloatValue(t) ?? 0); this.dWc.X = this.mWc?.GetFloatValue(t) ?? 0; this.YGl?.SetUIRelativeLocation(this.dWc.ToUeVectorOld()), i <= -this.tMu ? (this.RightEnd || (this.OnPostionMaxCallBack?.(!0), AudioSystem_1.AudioSystem.PostEvent(CLICK_AUDIO_EVENT)); this.RightEnd = !0; this.LeftEnd = !1) : (this.RightEnd = !1; this.LeftEnd = !1; this.OnClearPostionMax?.()))
     }
     SetLeftAndRight(t, i)
     {
-
         t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t);
         this.GetText(0).SetText(t ?? "");
         t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(i);
@@ -344,7 +312,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     PlaySequenceByName(t)
     {
-
         this.SPe?.StopCurrentSequence(!0, !0);
         this.SPe?.PlayLevelSequenceByName(t);
         this.B$c++;
@@ -353,7 +320,6 @@ class KingShipCardItem extends UiPanelBase_1.UiPanelBase
     }
     PlayReSetSequence()
     {
-
         this.YGl?.IsUIActiveSelf() ? (this.B$c++; this.SPe?.StopCurrentSequence(!0, !0); this.SPe?.PlayLevelSequenceByName("ResetR")) : this.L8e?.IsUIActiveSelf() && (this.B$c++; this.SPe?.StopCurrentSequence(!0, !0); this.SPe?.PlayLevelSequenceByName("ResetL"))
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionPortalConfig = exports.unionToUnionPortalConfig = exports.UnionPortalConfig = void 0;
@@ -11,10 +10,8 @@ var UnionPortalConfig;
 
 function unionToUnionPortalConfig(t, o)
 {
-
     switch (UnionPortalConfig[t])
     {
-
         case "NONE":
             return;
         case "DynamicPortal":
@@ -28,10 +25,8 @@ function unionToUnionPortalConfig(t, o)
 
 function unionListToUnionPortalConfig(t, o, n)
 {
-
     switch (UnionPortalConfig[t])
     {
-
         case "NONE":
             return;
         case "DynamicPortal":
@@ -43,7 +38,6 @@ function unionListToUnionPortalConfig(t, o, n)
     }
 }! function (t)
 {
-
     t[t.NONE = 0] = "NONE";
     t[t.DynamicPortal = 1] = "DynamicPortal";
     t[t.StaticPortal = 2] = "StaticPortal"

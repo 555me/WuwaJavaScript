@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.DangoAbyssAttributeTagItem = exports.DangoAbyssAttributeItem = exports.DangoAbyssAttributeTitleItem = void 0;
@@ -15,20 +14,16 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class DangoAbyssAttributeTitleItem extends UiPanelBase_1.UiPanelBase
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite]]
     }
     Initialize(e)
     {
-
         this.CreateByActorAsync(e.GetOwner())
     }
     Refresh(e)
     {
-
         var t = this.GetText(0);
         i = this.GetSprite(1);
         s = e.IsValid ? "Text_AttributeValid_Text" : "Text_AttributeNotValid_Text";
@@ -41,31 +36,25 @@ class DangoAbyssAttributeTitleItem extends UiPanelBase_1.UiPanelBase
 exports.DangoAbyssAttributeTitleItem = DangoAbyssAttributeTitleItem;
 class DangoAbyssAttributeItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Sequence = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIText]]
     }
     Initialize(e)
     {
-
         this.CreateByActorAsync(e.GetOwner())
     }
     OnStart()
     {
-
         this.Sequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e)
     {
-
         var t = e.Attribute;
         i = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t.Id);
         i = (this.GetText(1).ShowTextNew(i.Name); this.SetTextureShowUntilLoaded(i.Icon; this.GetTexture(0)), AttributeModel_1.TipsDataTool.GetPropRatioValue(t.AddValue, t.IsRatio));
@@ -75,7 +64,6 @@ class DangoAbyssAttributeItem extends UiPanelBase_1.UiPanelBase
     }
     async PlaySequence(e)
     {
-
         var t = new CustomPromise_1.CustomPromise;
         await this.Sequence?.PlaySequenceAsync(e, t)
     }
@@ -83,31 +71,25 @@ class DangoAbyssAttributeItem extends UiPanelBase_1.UiPanelBase
 exports.DangoAbyssAttributeItem = DangoAbyssAttributeItem;
 class DangoAbyssAttributeTagItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Sequence = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIText]]
     }
     Initialize(e)
     {
-
         this.CreateByActorAsync(e.GetOwner())
     }
     OnStart()
     {
-
         this.Sequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e)
     {
-
         var t = e.Tag;
         i = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoPluginPropDescById(t.TagId);
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Name), UE.Color.FromHex(i.BgColor));
@@ -117,7 +99,6 @@ class DangoAbyssAttributeTagItem extends UiPanelBase_1.UiPanelBase
     }
     async PlaySequence(e)
     {
-
         var t = new CustomPromise_1.CustomPromise;
         await this.Sequence?.PlaySequenceAsync(e, t)
     }

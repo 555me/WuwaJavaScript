@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballLevelRecordData = void 0;
 class PinballLevelRecordData
 {
-
     constructor()
     {
-
         this.LevelId = 0;
         this.ChapterId = 0;
         this.LevelStarConditionIds = [];

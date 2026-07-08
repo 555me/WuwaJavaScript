@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAlertSystemOption = exports.unionToUnionAlertSystemOption = exports.UnionAlertSystemOption = void 0;
@@ -13,10 +12,8 @@ var UnionAlertSystemOption;
 
 function unionToUnionAlertSystemOption(e, t)
 {
-
     switch (UnionAlertSystemOption[e])
     {
-
         case "NONE":
             return;
         case "EnableAlertArea":
@@ -34,10 +31,8 @@ function unionToUnionAlertSystemOption(e, t)
 
 function unionListToUnionAlertSystemOption(e, t, r)
 {
-
     switch (UnionAlertSystemOption[e])
     {
-
         case "NONE":
             return;
         case "EnableAlertArea":
@@ -53,7 +48,6 @@ function unionListToUnionAlertSystemOption(e, t, r)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.EnableAlertArea = 1] = "EnableAlertArea";
     e[e.EnableAlertUi = 2] = "EnableAlertUi";

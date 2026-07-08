@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -18,10 +17,8 @@ MATERIAL_ID_WAT = 6;
 MATERIAL_ID_SHR = 14;
 class TsSeqAnimNotifyFootstepAudioEvent extends TsAnimNotifyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Variant = 0;
         this.FootstepEvent = void 0;
@@ -30,12 +27,10 @@ class TsSeqAnimNotifyFootstepAudioEvent extends TsAnimNotifyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor()
     }
     K2_Notify(e, t)
     {
-
         if (!e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "不存在的MeshComp", ["AnimNotify";
 this.GetName()]), !1;
         if (e.bHiddenInGame) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "隐藏的MeshComp", ["AnimNotify";
@@ -49,12 +44,10 @@ this.GetName()]), !1;
         var o = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(e);
         if (1 !== o && 3 !== o)
         {
-
             o = SequenceUtils_1.SequenceUtils.GetSelectedSequenceInEditor();
             if (o && (i = o.GetAnimAudio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "存在Seq", ["seq";
 o.GetName()], ["AnimAudio", i]), i))
             {
-
                 AudioSystem_1.AudioSystem.SetSwitch("footstep_texture", "DirtSurface", e);
                 const s = this.FootstepEvent && (0, AudioSystem_1.parseAudioEventPath)(this.FootstepEvent);
                 if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "[Game.AnimNotify] eventName为空", ["EventName", s], ["AnimNotify";
@@ -94,12 +87,10 @@ this.GetName()]), !1)
     }
     GetNotifyName()
     {
-
         return "SeqAnimNotifyFootstepAudioEvent"
     }
     GetFootstepTexture()
     {
-
         var e = this.FootTraceElement?.HitResult;
         if (!e?.IsValid()) return "DirtSurface";
         let t = !1;
@@ -115,10 +106,8 @@ this.GetName()]), !1)
     }
     CheckWaterSurfaceType(t)
     {
-
         if (t)
         {
-
             var i = t.GetHitCount();
             for (let e = 0; e < i;
                 ++e)

@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, i, n)
 {
-
     var s;
     o = arguments.length;
     r = o < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, i, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleElementComponent = void 0;
@@ -29,10 +27,8 @@ RoleQteComponent_1 = require("./RoleQteComponent");
 var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 let RoleElementComponent = class RoleElementComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.n$t = void 0;
         this.$te = void 0;
@@ -44,44 +40,37 @@ let RoleElementComponent = class RoleElementComponent extends EntityComponent_1.
         this.jAl = 0;
         this.o$e = (t, e, i) =>
         {
-
             this.Fin(e);
             var n = this.RoleElementType;
             EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnElementEnergyChanged, n, e, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnElementEnergyChanged, n, e, i)
         };
         this.I3r = t =>
         {
-
             FormationDataController_1.FormationDataController.GlobalIsInFight && (this.Nin = !0)
         };
         this.Zpe = t =>
         {
-
             (this.Nin = t) || (this.kin = !1)
         };
         this.Vin = () =>
         {
-
             this.Nin && (this.Fin(this.RoleElementEnergy); this.Nin = !1)
         };
         this.g7r = () =>
         {
-
             this.n$t?.IsAutonomousProxy && this.ClearElementEnergy(this.Entity)
         };
         this.Jze = () =>
         {
-
             this.n$t?.IsAutonomousProxy && this.ClearElementEnergy(this.Entity)
         }
     }
     OnStart()
     {
-
         this.n$t = this.Entity.GetComponent(3);
-        this.$te = this.Entity.GetComponent(185);
-        this.m1t = this.Entity.GetComponent(187);
-        this.Xte = this.Entity.CheckGetComponent(220);
+        this.$te = this.Entity.GetComponent(187);
+        this.m1t = this.Entity.GetComponent(189);
+        this.Xte = this.Entity.CheckGetComponent(222);
         this.$te.AddListener(EAttributeId.Proto_ElementEnergy; this.o$e, "RoleElementComponent"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.g7r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Vin), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.Vin);
         this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom);
         var t = this.Gin?.Entity;
@@ -90,60 +79,48 @@ let RoleElementComponent = class RoleElementComponent extends EntityComponent_1.
     }
     OnEnd()
     {
-
         return this.$te.RemoveListener(EAttributeId.Proto_ElementEnergy; this.o$e), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive; this.g7r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Jze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal; this.Vin), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal; this.Vin);
         this.Gin?.Valid && EventSystem_1.EventSystem.RemoveWithTarget(this.Gin.Entity, EventDefine_1.EEventName.CharHitLocal; this.Vin);
         this.Gin = void 0, !(this.Nin = !1)
     }
     set kin(t)
     {
-
         this.kin !== t && this.n$t?.IsAutonomousProxy && (t ? (t = (0, FormationDataController_1.isBattleMulti)(); this.jAl = t ? CharacterBuffIds_1.buffId.ActivateMultiQte : CharacterBuffIds_1.buffId.ActivateQte; this.m1t.AddBuff(this.jAl,
         {
-
             InstigatorId: this.m1t.CreatureDataId,
             Reason: "RoleElementComponent获取激活QTE的Tag"
         }), t && this.JPa()) : this.m1t.RemoveBuff(this.jAl, -1, "RoleElementComponent移除激活QTE的Tag"))
     }
     get kin()
     {
-
         return this.Xte.HasExactTag(166024319)
     }
     get RoleElementType()
     {
-
         return this.$te.GetCurrentValue(EAttributeId.Proto_ElementPropertyType)
     }
     get RoleElementEnergy()
     {
-
         return this.$te.GetCurrentValue(EAttributeId.Proto_ElementEnergy)
     }
     get RoleElementEnergyMax()
     {
-
         return this.$te.GetCurrentValue(EAttributeId.Proto_ElementEnergyMax)
     }
     Fin(t)
     {
-
         t >= this.TriggerEnergy - Number.EPSILON ? (t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(this.Entity.Id,
         {
-
             ParamType: 1
         })?.IsControl(), !this.kin && t && FormationDataController_1.FormationDataController.GlobalIsInFight && (this.kin = !0; this.m1t.TriggerEvents(9; this.m1t,
         {
-
             ElementType: this.RoleElementType
         }))) : this.kin = !1
     }
     TriggerEvents(t)
     {
-
-        var t = t.GetComponent(101);
+        var t = t.GetComponent(102);
         e = {
-
             ElementType: this.RoleElementType,
             ElementType2: t
         };
@@ -151,25 +128,21 @@ let RoleElementComponent = class RoleElementComponent extends EntityComponent_1.
     }
     ClearElementEnergy(t; e = CharacterBuffIds_1.buffId.ElementClean)
     {
-
         this.m1t.AddBuff(e,
         {
-
             InstigatorId: t.GetComponent(0).GetCreatureDataId(),
             Reason: "ClearElementEnergy消耗元素能量"
         })
     }
     JPa()
     {
-
-        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsInRange(this.n$t.ActorLocationProxy, RoleQteComponent_1.MAX_MULTI_QTE_DISTANCE).filter(t => !t.IsMyRole())) t.EntityHandle?.Entity?.GetComponent(187)?.AddBuff(CharacterBuffIds_1.buffId.MultiQteGuide,
+        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsInRange(this.n$t.ActorLocationProxy, RoleQteComponent_1.MAX_MULTI_QTE_DISTANCE).filter(t => !t.IsMyRole())) t.EntityHandle?.Entity?.GetComponent(189)?.AddBuff(CharacterBuffIds_1.buffId.MultiQteGuide,
         {
-
             InstigatorId: this.m1t.CreatureDataId,
             Reason: "用于联机QTE引导提示"
         })
     }
 };
-RoleElementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(101)], RoleElementComponent);
+RoleElementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(102)], RoleElementComponent);
 exports.RoleElementComponent = RoleElementComponent;
 //# sourceMappingURL=RoleElementComponent.js.map

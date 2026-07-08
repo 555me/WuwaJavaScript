@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ItemRewardView = void 0;
@@ -20,10 +19,8 @@ ItemHintController_1 = require("../ItemHintController");
 MAX_LENGTH = 3;
 class ItemRewardView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.eGe = void 0;
         this.tGe = void 0;
@@ -33,12 +30,10 @@ class ItemRewardView extends UiTickViewBase_1.UiTickViewBase
         this.nGe = [];
         this.sGe = (e, i, t) =>
         {
-
             var r = new CommonItemDropGrid_1.CommonItemDropGrid;
             return r.Initialize(i.GetOwner());
             this.nGe.push(r.AsyncRefreshByItemInfo(e.ItemId, e.ItemCount)),
             {
-
                 Key: t,
                 Value: r
             }
@@ -47,18 +42,15 @@ class ItemRewardView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[1, UE.UIItem], [0, UE.UILayoutBase], [2, UE.UIText]]
     }
     OnStart()
     {
-
         this.aGe();
         this.sqe()
     }
     aGe()
     {
-
         var e;
         this.oGe = 0;
         this.eGe = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(0); this.sGe; this.GetItem(1));
@@ -66,35 +58,29 @@ class ItemRewardView extends UiTickViewBase_1.UiTickViewBase
     }
     sqe()
     {
-
         var e;
         this.nGe = [];
         this.rGe.length <= 0 ? (this.oGe = 0; this.CloseMe()) : (this.SetUiActive(!1); e = Math.min(this.rGe.length, MAX_LENGTH); e = this.rGe.splice(0, e); this.eGe.RebuildLayoutByDataNew(e), Promise.all(this.nGe).then(() =>
         {
-
             this.SetUiActive(!0)
         }))
     }
     OnBeforeDestroy()
     {
-
         this.a0i(!1);
         this.eGe.ClearChildren();
         this.tGe = void 0
     }
     a0i(e)
     {
-
         "ItemRewardView" !== this.Info.Name && UiLayer_1.UiLayer.SetShowNormalMaskLayer(e)
     }
     OnAfterPlayStartSequence()
     {
-
         this.SetResetTime()
     }
     SetResetTime()
     {
-
         var e = this.iGe.ShowTime;
         e < TimerSystem_1.MIN_TIME && Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 8, "ItemRewardView ShowTime 小于100", ["DropGroupId";
 this.iGe.Id], ["ShowTime", e]);
@@ -102,7 +88,6 @@ this.iGe.Id], ["ShowTime", e]);
     }
     OnTick(e)
     {
-
         this.oGe <= 0 || (this.TickDelta += e; this.TickDelta >= this.oGe && (this.TickDelta = 0; this.oGe = 0; this.SetResetTime(); this.sqe()))
     }
 }

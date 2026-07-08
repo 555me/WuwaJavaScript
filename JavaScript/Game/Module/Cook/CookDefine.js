@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.cookEntityCanChangeList = exports.INVENTORY_DEACTIVE_COLOR = exports.INVENTORY_ACTIVE_COLOR = exports.COOK_TYPE_TEXTURE_KEY = exports.COOK_SEQUENCE_TIME_LENGTH = void 0;

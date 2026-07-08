@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityDailyAdventureData = exports.rewardStateResolver = void 0;
@@ -15,17 +14,14 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 ActivityData_1 = require("../../ActivityData");
 ActivityDailyAdventureDefine_1 = require("./ActivityDailyAdventureDefine");
 DAILY_TIME_FLAG = (exports.rewardStateResolver = {
-
-[Protocol_1.Aki.Protocol.pks.Proto_DailyAdventureTaskRunning]: 1,
+    [Protocol_1.Aki.Protocol.pks.Proto_DailyAdventureTaskRunning]: 1,
     [Protocol_1.Aki.Protocol.pks.Proto_DailyAdventureTaskFinish]: 0,
     [Protocol_1.Aki.Protocol.pks.Proto_DailyAdventureTaskTaken]: 2
 }, 1);
 class ActivityDailyAdventureData extends ActivityData_1.ActivityBaseData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ProgressPoint = 0;
         this.QNe = new Map;
@@ -33,27 +29,22 @@ class ActivityDailyAdventureData extends ActivityData_1.ActivityBaseData
     }
     SetProgressPoint(t)
     {
-
         this.ProgressPoint = t;
         for (const e of this.QNe.values()) e.RefreshState(2 === e.RewardState; this.ProgressPoint)
     }
     PhraseEx(t)
     {
-
         var e = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetActivityDailyAdventureConfig(this.Id);
         if (e)
         {
-
             this.$Ne(e.RewardList);
             var i = t.jps;
             if (i)
             {
-
                 this.ProgressPoint = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ActivityDailyAdventureDefine_1.DAILY_ADVENTURE_PT_CONFIGID);
                 this.XNe.clear();
                 for (const n of i._Ms)
                 {
-
                     var r = new ActivityDailyAdventureDefine_1.DailyAdventureTaskData;
                     r.TaskId = n.s5n;
                     r.CurrentProgress = n.lMs;
@@ -63,7 +54,6 @@ class ActivityDailyAdventureData extends ActivityData_1.ActivityBaseData
                 }
                 for (const a of this.QNe.values())
                 {
-
                     var o = i.uMs.includes(a.RewardId);
                     a.RefreshState(o; this.ProgressPoint)
                 }
@@ -74,11 +64,9 @@ this.Id])
     }
     $Ne(t)
     {
-
         this.QNe.clear();
         for (const r of t)
         {
-
             var e = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetDailyAdventurePointConfig(r);
             i = (e || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[日常探险活动] 积分奖励数据不存在", ["Id", r]), new ActivityDailyAdventureDefine_1.DailyAdventureRewardData);
             i.RewardId = r;
@@ -88,75 +76,62 @@ this.Id])
     }
     GetAllPointReward()
     {
-
         return Array.from(this.QNe.values()).sort((t, e) => t.RewardId - e.RewardId)
     }
     GetAllTaskInfo()
     {
-
         return Array.from(this.XNe.values()).sort((t, e) => t.TaskState === e.TaskState ? t.TaskId - e.TaskId : t.TaskState - e.TaskState)
     }
     SetPointReward(t, e)
     {
-
         t = this.QNe.get(t);
         t && t.RefreshState(e; this.ProgressPoint)
     }
     SetTaskInfo(t, e, i)
     {
-
         t = this.XNe.get(t);
         t && (void 0 !== e && (t.TaskState = e), void 0 !== i) && (t.CurrentProgress = i)
     }
     GetDefaultMapMarkId()
     {
-
         var t = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetActivityDailyAdventureConfig(this.Id);
         return t ? t.AreaDefaultMarkId : 0
     }
     GetExDataRedPointShowState()
     {
-
         return !this.YNe() && (this.IsTaskHasReward() || this.IsPointHasReward() || this.IsDailyTips())
     }
     GetExDataFinishShowState()
     {
-
         return this.YNe()
     }
     NeedSelfControlFirstRedPoint()
     {
-
         return !1
     }
     IsTaskHasReward()
     {
-
         for (const t of this.XNe.values())
             if (0 === t.TaskState) return !0;
         return !1
     }
     IsPointHasReward()
     {
-
         for (const t of this.QNe.values())
             if (0 === t.RewardState) return !0;
         return !1
     }
     IsDailyTips()
     {
-
         return TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp() !== ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, DAILY_TIME_FLAG, 0, 0)
     }
     ReadDailyTips()
     {
-
         var t = TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp();
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, DAILY_TIME_FLAG, 0, 0, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
     YNe()
     {
-
         for (const t of this.QNe.values())
             if (2 !== t.RewardState) return !1;
         return !0

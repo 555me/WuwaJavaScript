@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TINE_LEFT_COLOR = exports.RECEIVE_TIPS_B = exports.RECEIVE_TIPS_A = void 0;

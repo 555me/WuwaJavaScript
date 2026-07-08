@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FrozenQteView = void 0;
@@ -21,10 +20,8 @@ STOP_ANIM_TIME = 100;
 LOOP_ANIM_TIME = 230;
 class FrozenQteView extends PanelQteView_1.PanelQteView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.AOi = 0;
         this.$Xt = 0;
@@ -34,28 +31,23 @@ class FrozenQteView extends PanelQteView_1.PanelQteView
         this.wOi = void 0;
         this.BOi = (t, e) =>
         {
-
             this.IsQteEnd || (0 < e ? (this.POi[0].PressAnim(); this.bOi(1)) : e < 0 && (this.POi[0].PressAnim(); this.bOi(0)))
         }
     }
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.IsMobile ? this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem]] : this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     OnStart()
     {
-
         var t, e;
         super.OnStart();
         this.IsMobile ? (e = this.GetButton(0); t = this.GetButton(1), e.OnPointDownCallBack.Bind(() =>
         {
-
             this.qOi(0)
         }), t.OnPointDownCallBack.Bind(() =>
         {
-
             this.qOi(1)
         }), (e = new QteAnimItem_1.QteAnimItem).Init(this.GetItem(2)), e.StartAnim(), (t = new QteAnimItem_1.QteAnimItem).Init(this.GetItem(3)), t.StartAnim(LOOP_ANIM_TIME); this.POi.push(e, t)) : ((e = new QteAnimItem_1.QteAnimItem).Init(this.GetItem(2)), e.StartAnim(0); this.POi.push(e); this.InputControllerChangeInner());
         this.wOi = new QteTipItem_1.QteTipItem;
@@ -65,12 +57,10 @@ class FrozenQteView extends PanelQteView_1.PanelQteView
     }
     OnBeforeShow()
     {
-
         super.OnBeforeShow(), ModelManager_1.ModelManager.PanelQteModel.IsInQte || (Log_1.Log.CheckInfo() && Log_1.Log.Info("PanelQte", 17, "界面打开时qte已经结束了"); this.CloseMe())
     }
     OnBeforeDestroy()
     {
-
         var t, e;
         super.OnBeforeDestroy();
         this.IsMobile && (t = this.GetButton(0); e = this.GetButton(1), t.OnPointDownCallBack.Unbind(), e.OnPointDownCallBack.Unbind());
@@ -81,12 +71,10 @@ class FrozenQteView extends PanelQteView_1.PanelQteView
     }
     NOi()
     {
-
         this.xOi && (TimerSystem_1.TimerSystem.Remove(this.xOi); this.xOi = void 0)
     }
     GOi()
     {
-
         this.AOi = 0;
         var t, e;
         i = this.OpenParam;
@@ -95,19 +83,16 @@ this.$Xt])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PanelQte", 17, "界面�
     }
     OnAddEventListener()
     {
-
         super.OnAddEventListener();
         this.IsMobile || InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.BOi)
     }
     OnRemoveEventListener()
     {
-
         super.OnRemoveEventListener();
         this.IsMobile || InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.BOi)
     }
     InputControllerChangeInner()
     {
-
         var t = Info_1.Info.IsInGamepad();
         e = this.GetItem(0);
         i = this.GetItem(1);
@@ -116,12 +101,10 @@ this.$Xt])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PanelQte", 17, "界面�
     }
     qOi(t)
     {
-
         this.IsQteEnd || (this.POi[t].PressAnim(); this.bOi(t))
     }
     bOi(t)
     {
-
         this.$G[t] = !0;
         this.$G[0] && this.$G[1] && (this.$G[0] = !1; this.$G[1] = !1; this.AOi++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 17, "冰冻Qte中", ["已按次数";
 this.AOi]); this.AOi === this.$Xt) && (t = this.OpenParam, ModelManager_1.ModelManager.PanelQteModel.SetQteResult(t, !0), PanelQteController_1.PanelQteController.StopQte(t));
@@ -130,14 +113,11 @@ this.AOi]); this.AOi === this.$Xt) && (t = this.OpenParam, ModelManager_1.ModelM
     }
     HandleQteEnd()
     {
-
         if (!this.xOi)
         {
-
             for (const t of this.POi) t.StopAnim();
             this.xOi = TimerSystem_1.TimerSystem.Delay(() =>
             {
-
                 this.xOi = void 0;
                 this.CloseMe()
             }, STOP_ANIM_TIME)

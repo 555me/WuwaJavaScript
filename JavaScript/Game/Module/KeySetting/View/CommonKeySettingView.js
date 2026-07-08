@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CommonKeySettingView = void 0;
@@ -12,26 +11,21 @@ PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 CommonKeySettingPanel_1 = require("./CommonKeySettingPanel");
 class CommonKeySettingView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Qyi = void 0;
         this.Owi = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem;
         this.Qyi.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         var e = this.OpenParam?.Type ?? 0;
@@ -42,12 +36,10 @@ class CommonKeySettingView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.UR1()
     }
     UR1()
     {
-
         var e = this.OpenParam;
         e?.BgSourceId && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.BgSourceId); this.SetTextureByPath(e; this.GetTexture(2)))
     }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PinballBattleInputData = void 0;
@@ -10,10 +9,8 @@ InputDistributeDefine_1 = require("../../Ui/InputDistribute/InputDistributeDefin
 BattleInputData_1 = require("./BattleInputData");
 class PinballBattleInputData extends BattleInputData_1.BattleInputData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.dYu = new Map([]);
         this.mYu = new Map([]);
@@ -21,22 +18,18 @@ class PinballBattleInputData extends BattleInputData_1.BattleInputData
     }
     OnGetActionMap()
     {
-
         return this.dYu
     }
     OnGetAxisMap()
     {
-
         return this.mYu
     }
     OnCheckActionInAllowFightActionNameList(t, e)
     {
-
         return !!this.dYu.has(t) || !(t = e.GetInputDistributeTag()) || !ModelManager_1.ModelManager.InputDistributeModel.IsTagMatchInputDistributeTags(t; this._Qc, !0)
     }
     OnCheckAxisInAllowFightAxisNameList(t, e)
     {
-
         return !!this.mYu.has(t) || !(t = e.GetInputDistributeTag()) || !ModelManager_1.ModelManager.InputDistributeModel.IsTagMatchInputDistributeTags(t; this._Qc, !0)
     }
 }

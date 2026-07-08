@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerDefenseHeadStateView = void 0;
@@ -10,10 +9,8 @@ Vector_1 = require("../../../../Core/Utils/Math/Vector");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class TowerDefenseHeadStateView extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.nKu = void 0;
         this.sKu = void 0;
@@ -24,12 +21,10 @@ class TowerDefenseHeadStateView extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite]]
     }
     OnStart()
     {
-
         this.nKu = this.GetSprite(0);
         this.sKu = this.GetSprite(1);
         this.aKu = this.GetSprite(2);
@@ -37,14 +32,12 @@ class TowerDefenseHeadStateView extends UiPanelBase_1.UiPanelBase
     }
     sYu()
     {
-
         var s = UE.LGUIBPLibrary.GetComponentsInChildrenWithHirerarchyIndex(this.RootActor, UE.UITextAdditionalUVModifier.StaticClass(), !1);
         i = s.Num();
         for (let t = 0; t < i; t++) this.nYu.push(s.Get(t))
     }
     Refresh(t, s)
     {
-
         t.Position.Subtraction(s; this.Lz);
         this.CTn.Set(this.Lz.X; this.Lz.Y);
         for (const r of this.nYu) r.SetAdditionalUV(0; this.CTn);
@@ -52,7 +45,6 @@ class TowerDefenseHeadStateView extends UiPanelBase_1.UiPanelBase
         for (const o of this.nYu) o.SetAdditionalUV(1; this.CTn);
         for (const a of this.nYu)
         {
-
             var i = a.GetOwner();
             let t = i.GetUIItem()?.GetPivot().X;
             s = (null == t && (t = 0); i.GetUIItem()?.GetWidth());

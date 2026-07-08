@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivitySubViewTurntable = void 0;
@@ -27,10 +26,8 @@ ActivityTurntableItem_1 = require("./ActivityTurntableItem");
 titleIdNameList = [[1, 2, 3], [2, 1, 3], [3, 1, 2]];
 class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityTurntableData = void 0;
         this.LNe = void 0;
@@ -46,46 +43,38 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
         this.zTl = !1;
         this.wNe = t =>
         {
-
             t === this.ActivityTurntableData.Id && 1 === this.ActivityTurntableData.TurntableType && this.e2n()
         };
         this.Dwa = () =>
         {
-
             var t;
             this.PKt();
             this.ActivityTurntableData.CheckIfInShowTime() && 2 === this.ActivityTurntableData.TurntableType && !this.zTl && this.ActivityTurntableData.IsActivityUnFinished() && (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(234), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
         };
         this.oLn = () =>
         {
-
             var t = new ActivityTurntableItem_1.ActivityTurntableToggleGroupItem;
             return t.ToggleCallBack = this.pqe, t
         };
         this.pqe = (t, i) =>
         {
-
             i && (0 <= this.iLn && this.iLn !== t && this.tLn.GetLayoutItemByIndex(this.iLn).SetToggleState(!1); this.rLn(t; this.iLn); this.MUn())
         };
         this.nLn = () =>
         {
-
             this.ActivityTurntableData.GetActivityCurrencyCount() >= this.ActivityTurntableData.TurntableCostCount && ActivityTurntableController_1.ActivityTurntableController.RequestTurntableRun(this.ActivityTurntableData.Id)
         };
         this.Xqn = [];
         this.$qn = [];
         this.sLn = t =>
         {
-
             const i = this.ActivityTurntableData.GetCurrentRoundId();
             e = this.iLn;
             this.zTl = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !1, 1, !0);
             this.eLn.RunTurntableByRewardId(t, () =>
             {
-
                 ActivityTurntableController_1.ActivityTurntableController.ShowTurntableItemObtain(this.ActivityTurntableData.GetRunResult(), () =>
                 {
-
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !0, 1, !0);
                     this.zTl = !1, i !== e && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("TurntableActivity_Tips01")
                 });
@@ -96,17 +85,14 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIHorizontalLayout], [6, UE.UIItem], [5, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UISprite], [10, UE.UISprite], [11, UE.UISprite], [12, UE.UISprite], [13, UE.UISprite], [14, UE.UIItem]]
     }
     OnSetData()
     {
-
         this.ActivityTurntableData = this.ActivityBaseData
     }
     async OnBeforeStartAsync()
     {
-
         var t = [];
         i = this.GetItem(1);
         i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, t.push(this.LNe.CreateThenShowByActorAsync(i.GetOwner())); this.GetItem(3));
@@ -119,7 +105,6 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnStart()
     {
-
         this.LNe.SetActivityBaseData(this.ActivityBaseData);
         this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
         this.vUn.FunctionButton.SetFunction(this.nLn);
@@ -130,17 +115,14 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TurntableStartRun; this.sLn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityCrossDayRefresh; this.Dwa)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TurntableStartRun; this.sLn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityCrossDayRefresh; this.Dwa)
     }
     OnRefreshView()
     {
-
         this.PKt();
         this.aLn(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, [this.ActivityTurntableData.TurntableCostConfigId]);
         this.ActivityTurntableData.IsUnLock() && this.ActivityTurntableData.SaveUnlockRedDot();
@@ -148,35 +130,29 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnBeforeDestroy()
     {
-
         this.Xqn.length = 0;
         this.$qn.length = 0
     }
     OnTimer(t)
     {
-
         this.FNe()
     }
     PKt()
     {
-
         1 === this.ActivityTurntableData.TurntableType ? this.hLn() : 2 === this.ActivityTurntableData.TurntableType && this.JTl()
     }
     e2n()
     {
-
         var t = this.ActivityTurntableData.IsHasNewQuestRedDot();
         this.ZTn?.SetRedDot(t)
     }
     hLn()
     {
-
         this.PNe = !1;
         var i = this.ActivityTurntableData.GetCurrentQuestProgress();
         e = this.ActivityTurntableData.QuestList.length;
         if (this.GetItem(2).SetUIActive(i < e); this.ZTn.SetActive(i < e), i !== e)
         {
-
             this.ZTn.SetTitle("TurntableActivity_Progress", i.toString(), e.toString());
             var s = this.ActivityTurntableData.GetCurrentQuestIndex();
             i = this.ActivityTurntableData.QuestList[s];
@@ -185,15 +161,12 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
             h = r?.RewardId;
             if (0 !== h)
             {
-
                 h = this.ActivityTurntableData.GetPreviewReward(h);
                 if (!(h.length < 1))
                 {
-
                     let t = !1;
                     switch (e.QuestState)
                     {
-
                         case 1:
                         case 2:
                             var n = r?.TidName;
@@ -216,14 +189,12 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     FNe()
     {
-
         var [t, i] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(i);
         this.PNe && this.ZTn.SetTxtById("TurntableActivity_TaskDesc"; this.lLn(this.xNe))
     }
     lLn(t)
     {
-
         var i = TimeUtil_1.TimeUtil.GetServerTime();
         t = Math.max(t - i, 1);
         i = this.jNe(t);
@@ -231,18 +202,15 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     jNe(t)
     {
-
         return t > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : t > CommonDefine_1.SECOND_PER_HOUR ? [2, 1] : t > CommonDefine_1.SECOND_PER_MINUTE ? [1, 0] : [0, 0]
     }
     JTl()
     {
-
         var t = this.ActivityTurntableData.IsActivityUnFinished();
         this.YTl.SetActive(t), t && this.YTl.Refresh()
     }
     MUn()
     {
-
         var t = this.ActivityTurntableData.GetCurrentRoundId() === this.iLn;
         i = this.ActivityTurntableData.IsRoundUnFinished(this.iLn);
         e = this.ActivityTurntableData.IsHasRewardRedDot();
@@ -250,14 +218,12 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     yUn()
     {
-
         this.vUn.FunctionButton.SetActive(!1);
         this.vUn.SetPanelConditionVisible(!1);
         this.vUn.SetActivatePanelConditionVisible(!0)
     }
     SUn(t)
     {
-
         this.vUn.FunctionButton.SetActive(!1);
         this.vUn.SetPanelConditionVisible(!0);
         this.vUn.SetLockTextByTextId(t);
@@ -265,22 +231,18 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     EUn()
     {
-
         this.vUn.FunctionButton.SetActive(!0);
         this.vUn.SetPanelConditionVisible(!1);
         this.vUn.SetActivatePanelConditionVisible(!1)
     }
     aLn()
     {
-
         this.tLn.RefreshByData(this.ActivityTurntableData.RoundIdList, () =>
         {
-
             var i = this.ActivityTurntableData.GetCurrentRoundId();
             e = this.tLn.GetLayoutItemList();
             for (let t = 0; t < this.ActivityTurntableData.RoundIdList.length; t++)
             {
-
                 var s = this.ActivityTurntableData.RoundIdList[t];
                 r = this.ActivityTurntableData.IsRoundUnFinished(s);
                 r = (e[t].SetToggleDisable(!r); s === i);
@@ -292,14 +254,11 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     Yqn()
     {
-
         for (const s of titleIdNameList)
         {
-
             var t = [];
             for (const r of s)
             {
-
                 var i = "SP_TurntableTitleRound" + r;
                 i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
                 t.push(i)
@@ -308,9 +267,7 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
         }
         for (const h of [[9, 0, !0], [10, 0, !1], [11, 1, !0], [12, 2, !0], [13, 0, !0]])
         {
-
             var e = {
-
                 Sprite: this.GetSprite(h[0]),
                 Index: h[1],
                 IsCurrent: h[2]
@@ -320,17 +277,14 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     async mGe(t, i)
     {
-
         let e = 0;
         const s = new CustomPromise_1.CustomPromise;
         var r = () =>
         {
-
             ++e === this.Xqn.length && s.SetResult()
         };
         for (const n of this.Xqn)
         {
-
             var h = n.IsCurrent ? t : i;
             h = this.$qn[h][n.Index];
             this.SetSpriteByPath(h, n.Sprite, !1, void 0, r)
@@ -339,7 +293,6 @@ class ActivitySubViewTurntable extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     async rLn(t, i; e = !0)
     {
-
         this.iLn = t;
         var e = e && 0 <= i;
         s = (e && (await this.Jqn(i; this.Qqn); this.Qqn.SetUiActive(!0); this.eLn.SetUiActive(!1)), [this.Jqn(t; this.eLn);
@@ -348,11 +301,9 @@ this.mGe(t, 0 <= i ? i : t)]);
     }
     async Jqn(t, i)
     {
-
         var e = [];
         for (const r of this.ActivityTurntableData.RoundRewardIdMap.get(t))
         {
-
             var s = this.ActivityTurntableData.AllRewardInfo.get(r);
             e.push(s)
         }
@@ -360,7 +311,6 @@ this.mGe(t, 0 <= i ? i : t)]);
     }
     OnCommonViewStateChange(t)
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName(t ? "TurnTableOut" : "TurnTableIn", !0)
     }
 }

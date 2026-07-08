@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventTriggerCameraShake = void 0;
@@ -17,30 +16,23 @@ LevelGeneralBase_1 = require("../LevelGeneralBase");
 MAX_SHAKE_DURATION = CommonDefine_1.SECOND_PER_MINUTE;
 class LevelEventTriggerCameraShake extends LevelGeneralBase_1.LevelEventBase
 {
-
     ExecuteNew(e, r, o)
     {
-
         if (e)
         {
-
             const a = e.CameraShakeConfig;
             ResourceSystem_1.ResourceSystem.LoadAsync(e.CameraShakeBp + "_C", UE.Class; r =>
             {
-
                 if (r?.IsValid())
                 {
-
                     var o = (0, puerts_1.$ref)(void 0);
                     if (UE.KuroStaticLibrary.GetCameraShakeInfo(r, o))
                     {
-
                         o = (0, puerts_1.$unref)(o);
                         if (1 === o.Duration.Type || o.Duration.Duration > MAX_SHAKE_DURATION) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "振荡类型为无限或时长过长，取消振荡", ["时长类型", o.Duration.Type], ["时长", o.Duration.Duration], ["限制最大时长", MAX_SHAKE_DURATION]);
-                        else if ("Constant" === a.Type) ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(r, ControllerHolder_1.ControllerHolder.CameraController.Model.ShakeModify);
+                        else if ("Constant" === a.Type) ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(r, ControllerHolder_1.ControllerHolder.CameraController.MainModel.ShakeModify);
                         else if ("LinearOverRange" === a.Type)
                         {
-
                             var l;
                             o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.CenterEntityId);
                             let e = void 0;

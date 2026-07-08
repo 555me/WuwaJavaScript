@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PilotThrowView = void 0;
@@ -20,16 +19,13 @@ PilotThrowTargetItem_1 = require("./PilotThrowTargetItem");
 NUMBERIN_ANIM = "Number_In";
 class PilotThrowView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Kti = [];
         this.$pt = void 0;
         this.B6e = () =>
         {
-
             ControllerHolder_1.ControllerHolder.PilotThrowController.RequestChangePilotState(!1), ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint(), 4, void 0, 1);
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
             e && e.Entity && e.Entity.GetComponent(45)?.StopAllSkills("铁驭中断,停止技能");
@@ -39,7 +35,6 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase
         };
         this.jZd = () =>
         {
-
             ControllerHolder_1.ControllerHolder.PilotThrowController.RequestChangePilotState(!0), ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint(), 4, void 0, 2);
             for (const e of this.Kti) e.Close();
             this.Kti.length = 0;
@@ -47,14 +42,12 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase
         };
         this.bpr = () =>
         {
-
             for (const e of this.Kti) e.Close();
             this.Kti.length = 0;
             this.CloseMeAsync()
         };
         this.Fef = e =>
         {
-
             this.$pt?.StopSequenceByKey("Ready_In");
             this.$pt?.StopSequenceByKey("Ready_Out");
             this.$pt?.PlayLevelSequenceByName(e ? "Ready_In" : "Ready_Out")
@@ -62,7 +55,6 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIArtText], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.B6e], [2;
@@ -70,7 +62,6 @@ this.jZd]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = ModelManager_1.ModelManager.PilotThrowModel.GetPilotThrowTargets();
         this.GetArtText(1)?.SetText(e.length.toString());
         this.kyr(), await this.WZd(e);
@@ -78,38 +69,31 @@ this.jZd]]
     }
     OnStart()
     {
-
         this.$pt?.PlayLevelSequenceByName(NUMBERIN_ANIM);
         this.Fk1()
     }
     OnBeforeShow()
     {
-
         super.OnBeforeShow(), ControllerHolder_1.ControllerHolder.PilotThrowController.GenerateProjectilePoints(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr)
     }
     OnBeforeHide()
     {
-
-        super.OnBeforeHide(), ControllerHolder_1.ControllerHolder.PilotThrowController.ClearProjectilePoints(), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitSpecialGameplayCamera(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr)
+        super.OnBeforeHide(), ControllerHolder_1.ControllerHolder.PilotThrowController.ClearProjectilePoints(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitSpecialGameplayCamera(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr)
     }
     OnBeforeDestroy()
     {
-
         this.Vk1()
     }
     kyr()
     {
-
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     async WZd(e)
     {
-
         this.Kti.length = 0;
         var t = [];
         for (const r of e)
         {
-
             var i = new PilotThrowTargetItem_1.PilotThrowTargetItem(r);
             i.OnTargetInOutRange = this.Fef;
             let e = "UiItem_IronCrossbowPoint";
@@ -120,27 +104,22 @@ this.jZd]]
     }
     OnTick(e)
     {
-
         for (const t of this.Kti) t.OnTick(e)
     }
     CheckCondition()
     {
-
         return !0
     }
     GetDistributeTags()
     {
-
         return [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.CameraInput.CameraRotationTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag]
     }
     Fk1()
     {
-
         UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this)
     }
     Vk1()
     {
-
         UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData(this.Info.Name)
     }
 }

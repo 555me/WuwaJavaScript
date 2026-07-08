@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BabelTowerBuffDetailItem = void 0;
@@ -15,36 +14,29 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 BabelTowerBuffStarAndDescItem_1 = require("./BabelTowerBuffStarAndDescItem");
 class BabelTowerBuffDetailItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.muc = void 0;
         this.Pe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [2, UE.UITexture], [1, UE.UITexture], [4, UE.UIItem], [3, UE.UINiagara]]
     }
     async OnBeforeStartAsync()
     {
-
         this.muc = new BabelTowerBuffStarAndDescItem_1.BabelTowerBuffStarAndDescItem, await this.muc.CreateThenShowByResourceIdAsync("UiItem_TipsBuff"; this.GetItem(4))
     }
     Update(e)
     {
-
         this.Pe = e;
         this.Refresh()
     }
     Refresh()
     {
-
         if (this.Pe)
         {
-
             let e = void 0;
             i = void 0;
             r = void 0;

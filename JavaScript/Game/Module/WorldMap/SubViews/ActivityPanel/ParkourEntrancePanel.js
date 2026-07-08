@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ParkourEntrancePanel = void 0;
@@ -16,57 +15,47 @@ SCORE_KEY = "score";
 LINE_NUMBER_KEY = "line";
 class ParkourEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
 {
-
     constructor()
     {
-
         super(...arguments);
         this.u2o = void 0;
         this.c2o = void 0;
         this.OnConfirmBtnClick = () =>
         {
-
             this.HandleTrack()
         }
     }
     GetResourceId()
     {
-
         return "UiView_Huodong_Prefab"
     }
     OnStart()
     {
-
         this.c2o = new TipsListView_1.TipsListView;
         this.c2o.Initialize(this.GetVerticalLayout(5)), super.OnStart()
     }
     OnBeforeDestroy()
     {
-
         this.c2o.Clear(), super.OnBeforeDestroy()
     }
     SetupWorldMapSecondaryUiLayout()
     {
-
         super.SetupWorldMapSecondaryUiLayout();
         this.GetItem(14).SetUIActive(!1);
         this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e)
     {
-
         this.u2o = e;
         this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithTrackStyle(this.LayoutContext);
         this.l3e()
     }
     OnCloseWorldMapSecondaryUi()
     {
-
         this.c2o.Clear()
     }
     l3e()
     {
-
         var e = ModelManager_1.ModelManager.ActivityRunModel.GetChallengeDataByMarkId(this.u2o.MarkConfigId);
         r = ParkourChallengeByMarkId_1.configParkourChallengeByMarkId.GetConfig(this.u2o.MarkId);
         t = this.c2o.AddItemByKey(LINE_NUMBER_KEY);

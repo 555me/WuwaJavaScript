@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressMainView = void 0;
@@ -34,10 +33,8 @@ ActivityRegressSignInSubView_1 = require("./SignIn/ActivityRegressSignInSubView"
 TAB_CD = 600;
 class ActivityRegressMainView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CNe = void 0;
         this.KXf = 0;
@@ -50,28 +47,23 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
         this.Ftl = "";
         this.kOe = () =>
         {
-
             var e;
             this.CNe?.CheckIfInShowTime() ? (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime; this.Ftl); this.GetText(5).SetText(e)) : this.CloseMe()
         };
         this.itt = () =>
         {
-
             this.Og()
         };
         this.jdi = (e, i) =>
         {
-
             return new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel
         };
         this.zno = e =>
         {
-
             this.lBa ? this.lBa = !1 : (this.L6e = Time_1.Time.Now; this.mda(this._$f[e]))
         };
         this.yqe = e =>
         {
-
             var e = this._$f[e];
             i = this.u$f(e) ?? "";
             e = this.c$f(e);
@@ -81,25 +73,21 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
         this.L6e = 0;
         this.CanToggleChange = e =>
         {
-
             var i;
             return !!Info_1.Info.IsInGamepad() || (i = TAB_CD, !this.L6e) || Time_1.Time.Now - this.L6e >= i
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
         var e = this.OpenParam;
         i = e.SubView;
         switch (this.KXf = e.OpenType, e.OpenType)
         {
-
             case 0:
                 this.CNe = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData;
                 break;
@@ -115,7 +103,6 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         var e;
         i = this._da.get(this.uda);
         i && (e = i.IsShowOrShowing; i.SetActive(!0), e || (this.UiViewSequence.StopSequenceByKey("Switch"); this.PlaySequenceAsync("Switch", !0), i.OnParentShow()));
@@ -124,22 +111,18 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     jm()
     {
-
         TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0)
     }
     OnAfterHide()
     {
-
         this.jm();
         var e = this._da.get(this.uda);
         e && e.SetActive(!1)
     }
     OnBeforeDestroy()
     {
-
         if (this.Cda(); this.cda)
         {
-
             var e;
             for ([, e] of this.cda?.GetTabItemMap()) e.Clear();
             this.cda.Destroy();
@@ -148,20 +131,16 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate; this.itt)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate; this.itt)
     }
     async gda(i, e)
     {
-
         this._da.has(i) || await this.vda(i).then(e =>
         {
-
             e && this._da.set(i, e)
         });
         var t = this._da.get(i);
@@ -169,27 +148,22 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     async pda(e)
     {
-
         this._da.has(e) && await this._da.get(e).HideAsync()
     }
     Cda()
     {
-
         this._da.forEach(e =>
         {
-
             e.UnBindPassRecallBaseCallBack(), e.CloseMeAsync()
         });
         this._da.clear()
     }
     async vda(e)
     {
-
         let i = void 0;
         var t = this.GetItem(2);
         switch (e)
         {
-
             case 6:
                 await (i = new ActivityRegressSignInSubView_1.ActivityRegressSignInSubView).CreateThenShowByResourceIdAsync("UiItem_CircumfluenceSignin", t);
                 break;
@@ -215,12 +189,10 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     async mda(e; i = 0)
     {
-
         e !== this.uda && (void 0 !== this.uda && await this.pda(this.uda), await this.gda(e, i); this.uda = e; this.qEi(); 1 === e && ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.SetRecommendRedDotChecked(); 2 === e && ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.SetDoubleDropRedDotChecked(); 3 === e && (ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.SetAdventureRedDotChecked(), ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.NotifyRedDotRefresh()); 4 === this.uda || 5 === this.uda ? this.GetItem(4).SetUIActive(!1) : this.GetItem(4).SetUIActive(!0))
     }
     qEi()
     {
-
         let e = void 0;
         6 === this.uda && (e = "RecallActivity_Sign_Title");
         var i = this.gTa();
@@ -230,10 +202,8 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     c$f(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return "SP_IconCircumfluence1";
             case 1:
@@ -252,10 +222,8 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     u$f(e)
     {
-
         switch (e)
         {
-
             case 0:
                 return "Regress_BattlePass_Title";
             case 1:
@@ -274,10 +242,8 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     gTa()
     {
-
         switch (this.uda)
         {
-
             case 0:
                 return "SP_IconCircumfluence1";
             case 1:
@@ -296,31 +262,26 @@ class ActivityRegressMainView extends UiViewBase_1.UiViewBase
     }
     Og()
     {
-
         var e = this._da.get(this.uda);
         e && e.Update()
     }
     async sso()
     {
-
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.jdi; this.zno; this.yqe);
         this.cda = new ActivityRegressMainCaptionListPanel_1.ActivityRegressMainCaptionListPanel;
         var i = this.GetItem(0).GetOwner();
         this.cda.Init(e), await this.cda.CreateThenShowByActorAsync(i), await this.Tfa();
         this.cda.BindTabTitleCallBack(() =>
         {
-
             UiManager_1.UiManager.CloseView("ActivityRegressMainView")
         })
     }
     async Tfa()
     {
-
         this._$f = ModelManager_1.ModelManager.ActivityRegressModel.GetNewRegressSubView(6 === this.OpenParam.SubView; this.KXf);
         var i = new Array;
         for (let e = 0; e < this._$f.length; e++)
         {
-
             var t = new CommonTabItemBase_1.CommonTabItemData;
             t.Index = e;
             t.Data = this.cda.GetTabComponentData(e), i.push(t);

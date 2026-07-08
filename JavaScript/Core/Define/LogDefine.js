@@ -1,13 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.logAuthorInfo = void 0;
 exports.logAuthorInfo = {
-
-[0]: ["C++", !0],
+    [0]: ["C++", !0],
     1: ["LCC", !0],
     2: ["LZP", !0],
     3: ["LFJW", !0],
@@ -113,6 +111,9 @@ exports.logAuthorInfo = {
     103: ["LWW", !0],
     104: ["ZJL", !0],
     105: ["HF", !0],
-    106: ["LSH", !0]
+    106: ["CCJ", !0],
+    107: ["LSH", !0],
+    108: ["SYB", !0],
+    109: ["BLZ", !0]
 };
 //# sourceMappingURL=LogDefine.js.map

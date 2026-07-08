@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowAction = exports.FlowActionCenter = void 0;
@@ -62,26 +61,21 @@ FlowActionUnlockEntity_1 = require("../FlowActions/FlowActionUnlockEntity");
 FlowActionWait_1 = require("../FlowActions/FlowActionWait");
 class FlowActionCenter extends ControllerAssistantBase_1.ControllerAssistantBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EXi = new Map
     }
     OnInit()
     {
-
         this.LTe()
     }
     OnDestroy()
     {
-
         this.EXi?.clear()
     }
     LTe()
     {
-
         this.SXi("ShowTalk", FlowActionShowTalk_1.FlowActionShowTalk);
         this.SXi("ChangeState", FlowActionChangeState_1.FlowActionChangeState);
         this.SXi("FinishState", FlowActionFinishState_1.FlowActionFinishState);
@@ -148,23 +142,19 @@ class FlowActionCenter extends ControllerAssistantBase_1.ControllerAssistantBase
     }
     SXi(o, t; e = !1)
     {
-
         var i;
         this.EXi.has(o) || ((i = new FlowAction).Init(o, t, e); this.EXi.set(o, i))
     }
     GetFlowAction(o)
     {
-
         return this.EXi.get(o)
     }
 }
 exports.FlowActionCenter = FlowActionCenter;
 class FlowAction
 {
-
     constructor()
     {
-
         this.Type = "";
         this.ActionClass = void 0;
         this.IsAutoFinish = !1;
@@ -172,7 +162,6 @@ class FlowAction
     }
     Init(o, t; e = !1)
     {
-
         this.Type = o;
         this.ActionClass = t;
         this.IsAutoFinish = e;
@@ -182,24 +171,20 @@ class FlowAction
     }
     dZ()
     {
-
         var o = new this.ActionClass;
         return o.Type = this.Type, o
     }
     GetAction()
     {
-
         var o = this.yXi();
         return o.Owner = this, o
     }
     yXi()
     {
-
         return this.IsAutoFinish ? this.ActionInstanceList[0] : this.ActionInstanceList.length <= 0 ? this.dZ() : this.ActionInstanceList.pop()
     }
     RecycleAction(o)
     {
-
         o.Owner = void 0;
         this.IsAutoFinish || this.ActionInstanceList.push(o)
     }

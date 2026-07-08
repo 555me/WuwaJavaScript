@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BabelTowerBuffSelectItem = void 0;
@@ -12,10 +11,8 @@ GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class BabelTowerBuffSelectItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BuffId = 0;
         this.LevelId = 0;
@@ -24,14 +21,11 @@ class BabelTowerBuffSelectItem extends GridProxyAbstract_1.GridProxyAbstract
         this.CanClickCallBack = void 0;
         this.kqe = t =>
         {
-
             1 === t ? this.OnClickToggleCallBack?.(this.BuffId) : this.OnCancelClickToggleCallBack?.(this.BuffId)
         };
         this.yMa = () =>
         {
-
             var t = {
-
                 IsDeTerm: !1,
                 ConfigId: this.BuffId,
                 ShowWays: !0
@@ -41,20 +35,17 @@ class BabelTowerBuffSelectItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIText], [3, UE.UITexture], [4, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.kqe]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(0).CanExecuteChange.Bind(() => 1 === this.GetExtendToggle(0).GetToggleState() || !this.CanClickCallBack || this.CanClickCallBack(this.BuffId));
         this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.yMa)
     }
     Refresh(t, i, e)
     {
-
         this.BuffId = t.Id;
         this.LevelId = t.LevelId ?? 0;
         var s;
@@ -63,7 +54,6 @@ this.kqe]]
     }
     RefreshState(t)
     {
-
         var i = this.GetText(1);
         e = this.GetText(2);
         e.SetUIActive(0 !== t);
@@ -73,7 +63,6 @@ this.kqe]]
     }
     SetToggleState(t)
     {
-
         this.GetExtendToggle(0).SetToggleStateForce(t, !1)
     }
 }

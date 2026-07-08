@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhantomArenaAreaProxyBase = void 0;
@@ -13,10 +12,8 @@ EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 PhantomArenaDefine_1 = require("../../PhantomArenaDefine");
 class PhantomArenaAreaProxyBase
 {
-
     constructor(t, e)
     {
-
         this.Distance = PhantomArenaDefine_1.DISTANCE_MAX;
         this.Index = -1;
         this.Card = void 0;
@@ -28,68 +25,56 @@ class PhantomArenaAreaProxyBase
     }
     SetCardResetPosition(t)
     {
-
         t.SetUiParent(this.GetCardRootItem(), !0), t.PlayStateSequence("SeleClose")
     }
     DestroyCard()
     {
-
         this.Card && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "Card Destroy"); this.Card.Destroy(); this.Card = void 0)
     }
     SetAreaItem(t)
     {
-
         this.AreaItem = t;
         this.AreaItem.SetProxy(this)
     }
     async SetCard(t)
     {
-
         t && (t.SetCardProxy(this); t.SetSelectedState(!1); this.SetCardResetPosition(t));
         this.Card = t;
         this.AreaItem.Refresh(t), await this.Card?.RefreshSelfAsync(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaBattleCardNumChange)
     }
     async ChangeCard(t)
     {
-
         t.SetCardProxy(this);
         this.Card = t;
         this.AreaItem.Refresh(t), await this.Card.RefreshSelfAsync(), await this.PlayChangeCardTween(t.GetRootItem())
     }
     async DissolveByLibrary()
     {
-
         this.Card?.PlayStateSequence("SeleClose"), await Promise.all([this.Card?.Dissolve();
 this.SetCard(void 0)])
     }
     IsCanSettingCard(t)
     {
-
         return !!this.CheckSettingCardCondition(t) && this.IsCardNearlyAreaItem(t)
     }
     SetHoverStateActive(t)
     {
-
         this.AreaItem.SetHoverStateActive(t)
     }
     SetCanUseStateActive(t)
     {
-
         this.AreaItem.SetCanUseStateActive(t)
     }
     async HandleCardSetting(t)
     {
-
         return this.OnHandleCardSetting(t)
     }
     ResetCardSelectState()
     {
-
         this.Card?.SetToggleState(0, !1)
     }
     IsCardNearlyAreaItem(t)
     {
-
         var e = this.AreaItem.GetWorldLocation();
         t = t.GetWorldLocation();
         return this.Distance = Vector_1.Vector.Distance(e, t);
@@ -97,28 +82,22 @@ this.SetCard(void 0)])
     }
     GetSettingFailReason()
     {
-
         return this.SettingFailReason
     }
     ResetSettingFailReason()
     {
-
         this.SettingFailReason = ""
     }
     SetCardSelectedState(t)
     {
-
         this.Card?.SetSelectedState(t)
     }
     async PlayResetPositionTween()
     {
-
         const t = new CustomPromise_1.CustomPromise;
         var e = {
-
             CompleteCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.GetCardRootItem(), !0);
                 this.Card?.PlayStateSequence("SeleClose");
                 t.SetResult()
@@ -132,23 +111,18 @@ this.SetCard(void 0)])
     }
     async PlayChangeCardTween(t)
     {
-
         const e = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.ParentArea.ParentArea.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.GetCardRootItem(), !0);
                 this.Card?.StopSequence("DragUpTabletoHand");
                 this.Card?.PlaySequenceAsync("PutDownHandtoTable").finally(() =>
                 {
-
                     e.SetResult()
                 })
             },
@@ -161,23 +135,18 @@ this.SetCard(void 0)])
     }
     async PlaySetCardTween()
     {
-
         const t = new CustomPromise_1.CustomPromise;
         var e = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.ParentArea.ParentArea.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.GetCardRootItem(), !0);
                 this.Card?.StopSequence("DragUpTabletoHand");
                 this.Card?.PlaySequenceAsync("PutDownHandtoTable").finally(() =>
                 {
-
                     t.SetResult()
                 })
             },
@@ -190,18 +159,14 @@ this.SetCard(void 0)])
     }
     async PlayFunctionalCardToFunctionalTopTween(t, e)
     {
-
         const i = new CustomPromise_1.CustomPromise;
         var a = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.ParentArea.ParentArea.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 i.SetResult()
             },
             LocationCurveX: this.ParentArea.ParentArea.RecycleCurve,
@@ -212,23 +177,18 @@ this.SetCard(void 0)])
     }
     async PlayFunctionalCardToRecycleTween()
     {
-
         this.IsInCardTween = !0;
         var t = this.ParentArea.ParentArea.ViewProxy.CardRecycle.GetRootItem();
         const e = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.ParentArea.ParentArea.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.DissolveByLibrary().finally(() =>
                 {
-
                     this.IsInCardTween = !1;
                     e.SetResult()
                 })
@@ -241,23 +201,18 @@ this.SetCard(void 0)])
     }
     async PlayCardToLibraryTween()
     {
-
         this.IsInCardTween = !0;
         var t = this.ParentArea.ParentArea.ViewProxy.GetOwnCardLibraryItem();
         const e = new CustomPromise_1.CustomPromise;
         var i = {
-
             StartCallback: () =>
             {
-
                 this.Card?.SetUiParent(this.ParentArea.ParentArea.ViewProxy.GetDragRootItem())
             },
             CompleteCallback: () =>
             {
-
                 this.DissolveByLibrary().finally(() =>
                 {
-
                     this.IsInCardTween = !1;
                     e.SetResult()
                 })

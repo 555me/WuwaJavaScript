@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.getRoadwayAutopilotSprintConfig = exports.getRoadZoneData = void 0;
@@ -10,7 +9,6 @@ RoadZoneConfigByMapId_1 = require("../../../Core/Define/ConfigQuery/RoadZoneConf
 
 function getRoadZoneData(o)
 {
-
     var e = [];
     t = RoadZoneConfigByMapId_1.configRoadZoneConfigByMapId.GetConfig(o);
     if (t)
@@ -20,10 +18,8 @@ function getRoadZoneData(o)
 
 function getRoadwayAutopilotSprintConfig(o)
 {
-
     if (o && o.bEnable) switch (o.PavedRoadConfig)
     {
-
         case 0:
             return 0;
         case 1:

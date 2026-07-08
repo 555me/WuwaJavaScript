@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CelebrationAwardSubView = void 0;
@@ -21,10 +20,8 @@ ActivityTimePointRewardController_1 = require("../TimePointReward/ActivityTimePo
 ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class CelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ActivityTimePointRewardData = void 0;
         this.LNe = void 0;
@@ -34,36 +31,30 @@ class CelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.qO1 = !1;
         this.L11 = () =>
         {
-
             var i = this.ActivityTimePointRewardData.GetRewardDataList();
             1 === i[0].RewardState && ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, i[0].Id)
         };
         this.u6e = i =>
         {
-
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(i.Data[0].ItemId)
         };
         this.wNe = i =>
         {
-
             this.ActivityBaseData.Id === i && (this.sqe(); this.Nda())
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [3, UE.UIText], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [4, UE.UIText], [5, UE.UIText], [0, UE.UIItem], [6, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem], [11, UE.SpineSkeletonAnimationComponent], [12, UE.SpineSkeletonAnimationComponent]];
         this.BtnBindInfo = [[7;
 this.L11]]
     }
     OnSetData()
     {
-
         this.ActivityTimePointRewardData = this.ActivityBaseData
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         t = this.GetItem(0);
         this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, i.push(this.LNe.CreateThenShowByActorAsync(t.GetOwner()));
@@ -74,23 +65,19 @@ this.L11]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     OnStart()
     {
-
         var i = this.ActivityTimePointRewardData.LocalConfig;
         t = (this.LNe.SetActivityBaseData(this.ActivityBaseData); this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()); this.gxl(), !StringUtils_1.StringUtils.IsEmpty(i?.DescTheme));
         this.LNe.SetSubTitleVisible(t), t && this.LNe.SetSubTitleByTextId(i.DescTheme);
         this.GetSpine(11).SetAnimation(0, "start", !1).AnimationComplete.Add(() =>
         {
-
             this.GetSpine(11).SetAnimation(0, "idle", !0)
         });
         this.sqe();
@@ -98,25 +85,20 @@ this.L11]]
     }
     OnBeforeShow()
     {
-
         this.qO1 ? this.PlaySubViewSequence("ShowView") : (this.PlaySubViewSequence("Start1"); this.qO1 = !0)
     }
     sqe()
     {
-
         var i = this.ActivityTimePointRewardData.GetRewardDataList();
         t = [];
         for (const r of ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(i[0].Id).Rewards)
         {
-
             var e = [
             {
-
                 IncId: 0,
                 ItemId: r.Item1
-}, r.Item2];
+            }, r.Item2];
             e = {
-
                 Data: e,
                 Type: 4,
                 ItemConfigId: e[0].ItemId,
@@ -133,7 +115,6 @@ this.L11]]
     }
     Nda()
     {
-
         var i = this.ActivityTimePointRewardData.GetRewardDataList();
         t = 0 === i[0].RewardState;
         this.GetText(4).SetUIActive(t);
@@ -141,47 +122,22 @@ this.L11]]
         this.GetText(3).SetUIActive(t);
         this.GetItem(6).SetUIActive(!t), t ? (t = i[0].RewardTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(); this.w11(t), t <= 1 && (i[0].HasUnlock = !0)) : (t = 1 === i[0].RewardState; this.GetText(8).SetUIActive(!t); this.GetButton(7).RootUIComp.SetUIActive(t); this.wM1 || (this.GetSpine(12).SetAnimation(0, "start", !1).AnimationComplete.Add(() =>
         {
-
             this.GetSpine(12).SetAnimation(0, "idle", !0)
         }); this.wM1 = !0))
     }
     w11(i)
     {
-
         var t, e;
         i = i * TimeUtil_1.TimeUtil.Millisecond;
-        i >= CommonDefine_1.SECOND_PER_DAY ? (e = i / TimeUtil_1.TimeUtil.Hour; t = Math.floor(e / TimeUtil_1.TimeUtil.OneDayHourCount); e = Math.ceil(e - t * TimeUtil_1.TimeUtil.OneDayHourCount), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeDay", `<color=#f39233>${
-
-t
-}</color>`, `<color=#f39233>${
-
-e
-}</color>`)) : i >= CommonDefine_1.SECOND_PER_HOUR ? (t = i / TimeUtil_1.TimeUtil.Minute; e = Math.floor(t / TimeUtil_1.TimeUtil.Minute); t = Math.ceil(t - e * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeHour", `<color=#f39233>${
-
-e
-}</color>`, `<color=#f39233>${
-
-t
-}</color>`)) : i >= CommonDefine_1.SECOND_PER_MINUTE ? (e = i; t = Math.floor(i / TimeUtil_1.TimeUtil.Minute); e = Math.ceil(e - t * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeSecond", `<color=#f39233>${
-
-t
-}</color>`, `<color=#f39233>${
-
-e
-}</color>`)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeLessSecond", `<color=#f39233>${
-
-Math.max(Math.floor(i),1)
-}</color>`)
+        i >= CommonDefine_1.SECOND_PER_DAY ? (e = i / TimeUtil_1.TimeUtil.Hour; t = Math.floor(e / TimeUtil_1.TimeUtil.OneDayHourCount); e = Math.ceil(e - t * TimeUtil_1.TimeUtil.OneDayHourCount), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeDay", `<color=#f39233>${t}</color>`, `<color=#f39233>${e}</color>`)) : i >= CommonDefine_1.SECOND_PER_HOUR ? (t = i / TimeUtil_1.TimeUtil.Minute; e = Math.floor(t / TimeUtil_1.TimeUtil.Minute); t = Math.ceil(t - e * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeHour", `<color=#f39233>${e}</color>`, `<color=#f39233>${t}</color>`)) : i >= CommonDefine_1.SECOND_PER_MINUTE ? (e = i; t = Math.floor(i / TimeUtil_1.TimeUtil.Minute); e = Math.ceil(e - t * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeSecond", `<color=#f39233>${t}</color>`, `<color=#f39233>${e}</color>`)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "CelebrationAwardLeftTimeLessSecond", `<color=#f39233>${Math.max(Math.floor(i),1)}</color>`)
     }
     gxl()
     {
-
         var [i, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.ActivityTimePointRewardData);
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
     OnTimer(i)
     {
-
         this.Nda();
         this.gxl()
     }

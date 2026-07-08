@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GPUnlockAchievementDataParams = exports.GPUnlockAchievementData = exports.AchievementContentData = exports.AchievementData = exports.NoticeReadData = exports.NoticeContentData = exports.NoticeRedDotData = exports.NoticeData = exports.IntroductionData = exports.PostWebViewEntryPointData = exports.KuroSdkControllerTool = exports.AndroidGlobalProductContentPriceData = exports.GlobalProductContentData = exports.GlobalProductData = exports.SdkAgreementLinkData = exports.AndroidSdkAgreementData = exports.GameWindowStateData = exports.ShareData = exports.SetFontParamWindows = exports.SetFontParamAndroid = exports.QueryProductInfoParamWindows = exports.CloudSDKPayResult = exports.QueryProductInfoParamAndroid = exports.RoleInfoWindows = exports.AndroidSdkPayRole = exports.RoleInfoSdk = exports.SdkPayObject = exports.PayInfoXSXGlobal = exports.PayInfoWindowsGlobal = exports.PayInfoWindows = exports.PayInfoMacIosGlobal = exports.PayInfoCloudIos = exports.PayInfoMacIos = exports.PayInfoAndroid = exports.OpenWebViewParamAndroid = exports.OpenWebViewParamWindows = exports.OpenSdkUrlWndParamWindows = exports.OpenSdkUrlWndParam = exports.OpenPostWebViewParam = exports.OpenWebViewParamCloudGame = exports.OpenCustomerServiceParamWindows = exports.OpenCustomerServiceParamMac = exports.OpenCustomerServiceExtendsInfoData = exports.OpenCustomerServiceExtendsInfo = exports.OpenCustomerServiceParamIos = exports.OpenCustomerServiceParamAndroid = exports.InitializePostWebViewParam = void 0;
@@ -12,10 +11,8 @@ CloudGameManager_1 = require("../Manager/CloudGameManager");
 ModelManager_1 = require("../Manager/ModelManager");
 class InitializePostWebViewParam extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.language = "";
         this.cdn = [];
@@ -25,10 +22,8 @@ class InitializePostWebViewParam extends Json_1.JsonObjBase
 exports.InitializePostWebViewParam = InitializePostWebViewParam;
 class OpenCustomerServiceParamAndroid extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsLogin = "";
         this.FromLogin = "";
@@ -41,10 +36,8 @@ class OpenCustomerServiceParamAndroid extends Json_1.JsonObjBase
 exports.OpenCustomerServiceParamAndroid = OpenCustomerServiceParamAndroid;
 class OpenCustomerServiceParamIos extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.islogin = 0;
         this.from = 0;
@@ -65,10 +58,8 @@ class OpenCustomerServiceParamIos extends Json_1.JsonObjBase
 exports.OpenCustomerServiceParamIos = OpenCustomerServiceParamIos;
 class OpenCustomerServiceExtendsInfo extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.data = void 0
     }
@@ -76,10 +67,8 @@ class OpenCustomerServiceExtendsInfo extends Json_1.JsonObjBase
 exports.OpenCustomerServiceExtendsInfo = OpenCustomerServiceExtendsInfo;
 class OpenCustomerServiceExtendsInfoData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.key = "";
         this.value = "";
@@ -89,10 +78,8 @@ class OpenCustomerServiceExtendsInfoData extends Json_1.JsonObjBase
 exports.OpenCustomerServiceExtendsInfoData = OpenCustomerServiceExtendsInfoData;
 class OpenCustomerServiceParamMac extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.islogin = 0;
         this.from = 0;
@@ -113,10 +100,8 @@ class OpenCustomerServiceParamMac extends Json_1.JsonObjBase
 exports.OpenCustomerServiceParamMac = OpenCustomerServiceParamMac;
 class OpenCustomerServiceParamWindows extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.islogin = !1;
         this.from = 0;
@@ -127,10 +112,8 @@ class OpenCustomerServiceParamWindows extends Json_1.JsonObjBase
 exports.OpenCustomerServiceParamWindows = OpenCustomerServiceParamWindows;
 class OpenWebViewParamCloudGame extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.title = "";
         this.url = "";
@@ -143,10 +126,8 @@ class OpenWebViewParamCloudGame extends Json_1.JsonObjBase
 exports.OpenWebViewParamCloudGame = OpenWebViewParamCloudGame;
 class OpenPostWebViewParam extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.playerId = "";
         this.playerLevel = "";
@@ -159,10 +140,8 @@ class OpenPostWebViewParam extends Json_1.JsonObjBase
 exports.OpenPostWebViewParam = OpenPostWebViewParam;
 class OpenSdkUrlWndParam extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.title = "";
         this.wndUrl = "";
@@ -172,10 +151,8 @@ class OpenSdkUrlWndParam extends Json_1.JsonObjBase
 exports.OpenSdkUrlWndParam = OpenSdkUrlWndParam;
 class OpenSdkUrlWndParamWindows extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.title = "";
         this.url = ""
@@ -184,10 +161,8 @@ class OpenSdkUrlWndParamWindows extends Json_1.JsonObjBase
 exports.OpenSdkUrlWndParamWindows = OpenSdkUrlWndParamWindows;
 class OpenWebViewParamWindows extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.title = "";
         this.url = "";
@@ -201,10 +176,8 @@ class OpenWebViewParamWindows extends Json_1.JsonObjBase
 exports.OpenWebViewParamWindows = OpenWebViewParamWindows;
 class OpenWebViewParamAndroid extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.title = "";
         this.url = "";
@@ -220,10 +193,8 @@ class OpenWebViewParamAndroid extends Json_1.JsonObjBase
 exports.OpenWebViewParamAndroid = OpenWebViewParamAndroid;
 class PayInfoAndroid extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cpOrderId = "";
         this.callbackUrl = "";
@@ -237,10 +208,8 @@ class PayInfoAndroid extends Json_1.JsonObjBase
 exports.PayInfoAndroid = PayInfoAndroid;
 class PayInfoMacIos extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RoleId = "";
         this.RoleName = "";
@@ -258,10 +227,8 @@ class PayInfoMacIos extends Json_1.JsonObjBase
 exports.PayInfoMacIos = PayInfoMacIos;
 class PayInfoCloudIos
 {
-
     constructor()
     {
-
         this.RoleId = "";
         this.RoleName = "";
         this.ServerId = "";
@@ -272,10 +239,8 @@ class PayInfoCloudIos
 exports.PayInfoCloudIos = PayInfoCloudIos;
 class PayInfoMacIosGlobal extends PayInfoMacIos
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ExtraParams = ""
     }
@@ -283,10 +248,8 @@ class PayInfoMacIosGlobal extends PayInfoMacIos
 exports.PayInfoMacIosGlobal = PayInfoMacIosGlobal;
 class PayInfoWindowsBase extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.roleId = "";
         this.roleName = "";
@@ -298,10 +261,8 @@ class PayInfoWindowsBase extends Json_1.JsonObjBase
 }
 class PayInfoWindows extends PayInfoWindowsBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cpOrderId = "";
         this.product_id = "";
@@ -313,10 +274,8 @@ class PayInfoWindows extends PayInfoWindowsBase
 exports.PayInfoWindows = PayInfoWindows;
 class PayInfoWindowsGlobal extends PayInfoWindowsBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.cpOrder = "";
         this.goodsId = "";
@@ -329,10 +288,8 @@ class PayInfoWindowsGlobal extends PayInfoWindowsBase
 exports.PayInfoWindowsGlobal = PayInfoWindowsGlobal;
 class PayInfoXSXGlobal extends PayInfoWindowsBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.goodsId = ""
     }
@@ -340,10 +297,8 @@ class PayInfoXSXGlobal extends PayInfoWindowsBase
 exports.PayInfoXSXGlobal = PayInfoXSXGlobal;
 class SdkPayObject extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OrderInfo = void 0;
         this.RoleInfo = void 0
@@ -352,10 +307,8 @@ class SdkPayObject extends Json_1.JsonObjBase
 exports.SdkPayObject = SdkPayObject;
 class RoleInfoSdk extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RoleId = "";
         this.RoleName = "";
@@ -378,10 +331,8 @@ class RoleInfoSdk extends Json_1.JsonObjBase
 exports.RoleInfoSdk = RoleInfoSdk;
 class AndroidSdkPayRole extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.serverId = "";
         this.serverName = "";
@@ -397,10 +348,8 @@ class AndroidSdkPayRole extends Json_1.JsonObjBase
 exports.AndroidSdkPayRole = AndroidSdkPayRole;
 class RoleInfoWindows extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.roleId = "";
         this.roleName = "";
@@ -418,10 +367,8 @@ class RoleInfoWindows extends Json_1.JsonObjBase
 exports.RoleInfoWindows = RoleInfoWindows;
 class QueryProductInfoParamAndroid extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GoodIdList = "";
         this.ChannelId = ""
@@ -430,10 +377,8 @@ class QueryProductInfoParamAndroid extends Json_1.JsonObjBase
 exports.QueryProductInfoParamAndroid = QueryProductInfoParamAndroid;
 class CloudSDKPayResult extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.paymentType = 0;
         this.sdkOrderId = "";
@@ -445,10 +390,8 @@ class CloudSDKPayResult extends Json_1.JsonObjBase
 exports.CloudSDKPayResult = CloudSDKPayResult;
 class QueryProductInfoParamWindows extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.goodsIds = "";
         this.payChannel = ""
@@ -457,10 +400,8 @@ class QueryProductInfoParamWindows extends Json_1.JsonObjBase
 exports.QueryProductInfoParamWindows = QueryProductInfoParamWindows;
 class SetFontParamAndroid extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fontType = "";
         this.fontPath = ""
@@ -469,10 +410,8 @@ class SetFontParamAndroid extends Json_1.JsonObjBase
 exports.SetFontParamAndroid = SetFontParamAndroid;
 class SetFontParamWindows extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.name = "";
         this.path = ""
@@ -481,10 +420,8 @@ class SetFontParamWindows extends Json_1.JsonObjBase
 exports.SetFontParamWindows = SetFontParamWindows;
 class ShareData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.platform = "";
         this.title = "";
@@ -496,10 +433,8 @@ class ShareData extends Json_1.JsonObjBase
 exports.ShareData = ShareData;
 class GameWindowStateData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.status = void 0
     }
@@ -507,10 +442,8 @@ class GameWindowStateData extends Json_1.JsonObjBase
 exports.GameWindowStateData = GameWindowStateData;
 class AndroidSdkAgreementData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.init = void 0;
         this.gameInit = void 0;
@@ -525,10 +458,8 @@ class AndroidSdkAgreementData extends Json_1.JsonObjBase
 exports.AndroidSdkAgreementData = AndroidSdkAgreementData;
 class SdkAgreementLinkData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.link = "";
         this.title = ""
@@ -537,10 +468,8 @@ class SdkAgreementLinkData extends Json_1.JsonObjBase
 exports.SdkAgreementLinkData = SdkAgreementLinkData;
 class GlobalProductData
 {
-
     constructor()
     {
-
         this.code = 0;
         this.message = "";
         this.data = void 0
@@ -549,10 +478,8 @@ class GlobalProductData
 exports.GlobalProductData = GlobalProductData;
 class GlobalProductContentData
 {
-
     constructor()
     {
-
         this.local = "";
         this.coin = "";
         this.price = void 0;
@@ -562,10 +489,8 @@ class GlobalProductContentData
 exports.GlobalProductContentData = GlobalProductContentData;
 class AndroidGlobalProductContentPriceData
 {
-
     constructor()
     {
-
         this.key = 0;
         this.value = 0
     }
@@ -573,17 +498,14 @@ class AndroidGlobalProductContentPriceData
 exports.AndroidGlobalProductContentPriceData = AndroidGlobalProductContentPriceData;
 class KuroSdkControllerTool
 {
-
     static GetCreateRoleInfo()
     {
-
         var s = this.GetCreateRoleInfoData();
         s = Json_1.Json.Stringify(s) ?? "";
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkGetRoleInfo", ["data", s]), s
     }
     static GetCreateRoleInfoData()
     {
-
         var s = ModelManager_1.ModelManager.LoginModel;
         t = new RoleInfoSdk;
         return t.RoleId = this.ISe();
@@ -605,12 +527,10 @@ class KuroSdkControllerTool
     }
     static ISe()
     {
-
         return ModelManager_1.ModelManager.PlayerInfoModel.GetId() ? ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString() : ModelManager_1.ModelManager.LoginModel.GetCreatePlayerId() ? ModelManager_1.ModelManager.LoginModel.GetCreatePlayerId().toString() : ""
     }
     static GetRoleInfoData()
     {
-
         var s = ModelManager_1.ModelManager.FunctionModel;
         t = ModelManager_1.ModelManager.LoginModel;
         e = new RoleInfoSdk;
@@ -633,24 +553,20 @@ class KuroSdkControllerTool
     }
     static GetRoleInfo()
     {
-
         var s = this.GetRoleInfoData();
         s = Json_1.Json.Stringify(s) ?? "";
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkGetRoleInfo", ["data", s]), s
     }
     static GetPaymentInfo(s, t)
     {
-
         var e;
         return 4 === Info_1.Info.PlatformType || 1 === Info_1.Info.PlatformType || CloudGameManager_1.CloudGameManager.IsCloudGame ? ((e = new PayInfoMacIos).RoleId = t.roleId.toString(); e.RoleName = t.roleName.toString(); e.ServerId = t.serverId.toString(); e.ServerName = t.serverName.toString(); e.CpOrder = s.cpOrderId.toString(); e.CallbackUrl = s.callbackUrl.toString(); e.GamePropID = s.product_id.toString(); e.GoodsName = s.goodsName.toString(); e.GoodsDesc = s.goodsDesc.toString(); e.Price = s.price.toString(); e.GoodsCurrency = "", Json_1.Json.Stringify(e) ?? "") : ((e = new SdkPayObject).RoleInfo = t; e.OrderInfo = s; t = Json_1.Json.Stringify(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", t]), t ?? "")
     }
     static GetSdkPayProduct(s, t, e, o, r)
     {
-
         var i = ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString();
         n = ModelManager_1.ModelManager.RechargeModel.GetPayIdAmount(s);
         return {
-
             product_id: ModelManager_1.ModelManager.RechargeModel.GetPayIdProductId(s),
             cpOrderId: t,
             price: n,
@@ -663,11 +579,9 @@ class KuroSdkControllerTool
     }
     static GetSdkPayRoleInfo()
     {
-
         var s = ModelManager_1.ModelManager.FunctionModel;
         t = ModelManager_1.ModelManager.LoginModel;
         return {
-
             roleId: this.ISe(),
             roleName: s.GetPlayerName() ? s.GetPlayerName() : "",
             roleLevel: s.GetPlayerLevel() ? s.GetPlayerLevel().toString() : "1",
@@ -681,7 +595,6 @@ class KuroSdkControllerTool
     }
     static GetSdkOpenUrlWndInfo(s, t)
     {
-
         var e = new OpenSdkUrlWndParam;
         s = (e.title = s; e.wndUrl = t, Json_1.Json.Stringify(e));
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", s ?? ""]), s
@@ -690,10 +603,8 @@ class KuroSdkControllerTool
 exports.KuroSdkControllerTool = KuroSdkControllerTool;
 class PostWebViewEntryPointData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.h5AppUrl = [];
         this.contentUrl = [];
@@ -704,10 +615,8 @@ class PostWebViewEntryPointData extends Json_1.JsonObjBase
 exports.PostWebViewEntryPointData = PostWebViewEntryPointData;
 class IntroductionData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.version = ""
     }
@@ -715,10 +624,8 @@ class IntroductionData extends Json_1.JsonObjBase
 exports.IntroductionData = IntroductionData;
 class NoticeData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.game = [];
         this.activity = []
@@ -727,10 +634,8 @@ class NoticeData extends Json_1.JsonObjBase
 exports.NoticeData = NoticeData;
 class NoticeRedDotData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.code = 0;
         this.message = "";
@@ -740,10 +645,8 @@ class NoticeRedDotData extends Json_1.JsonObjBase
 exports.NoticeRedDotData = NoticeRedDotData;
 class NoticeContentData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.id = "";
         this.red = 0;
@@ -758,10 +661,8 @@ class NoticeContentData extends Json_1.JsonObjBase
 exports.NoticeContentData = NoticeContentData;
 class NoticeReadData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.code = 0;
         this.message = "";
@@ -771,10 +672,8 @@ class NoticeReadData extends Json_1.JsonObjBase
 exports.NoticeReadData = NoticeReadData;
 class AchievementData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Achievements = []
     }
@@ -782,10 +681,8 @@ class AchievementData extends Json_1.JsonObjBase
 exports.AchievementData = AchievementData;
 class AchievementContentData
 {
-
     constructor()
     {
-
         this.AchievementId = "";
         this.Progress = 0
     }
@@ -793,10 +690,8 @@ class AchievementContentData
 exports.AchievementContentData = AchievementContentData;
 class GPUnlockAchievementData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.func = "";
         this.params = void 0
@@ -805,10 +700,8 @@ class GPUnlockAchievementData extends Json_1.JsonObjBase
 exports.GPUnlockAchievementData = GPUnlockAchievementData;
 class GPUnlockAchievementDataParams extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.achievement = ""
     }

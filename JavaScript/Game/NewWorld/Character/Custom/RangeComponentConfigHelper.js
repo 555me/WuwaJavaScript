@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RangeComponentConfigHelper = void 0;
 const IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent");
 class CompConfig
 {
-
     constructor()
     {
-
         this.NeedReqEntityAccessRange = !1;
         this.NeedReqPlayerAccessRange = !1;
         this.NeedPendingEmitEvent = !1;
@@ -21,26 +18,21 @@ class CompConfig
 }
 class RangeComponentConfigHelper
 {
-
     constructor()
     {
-
         this.Bql = new Map;
         this.bql = t =>
         {
-
             t = (0, IComponent_1.getComponent)(t.ComponentsData, "TriggerComponent");
             return !(!t || t.Match.OnlyPlayer && !t.ChangeRoleTrigger && !t.Match.AllCharacter && !t.Match.Categories?.length)
         };
         this.gPg = t =>
         {
-
             t = (0, IComponent_1.getComponent)(t.ComponentsData, "ClientTriggerComponent");
             if (!t) return !1;
             var o = t.TriggerMatch.EntityMatch;
             switch (o.Type)
             {
-
                 case "AllCharacter":
                 case "DynamicEntityMatch":
                     return !0;
@@ -53,18 +45,15 @@ class RangeComponentConfigHelper
     }
     static get Instance()
     {
-
         return void 0 === this.cj && (this.cj = new RangeComponentConfigHelper; this.cj.Init());
         this.cj
     }
     get CompConfig()
     {
-
         return this.Bql
     }
     qql(t, o, n)
     {
-
         let e = this.Bql.get(t);
         e || (e = new CompConfig; this.Bql.set(t, e));
         e.NeedReqEntityAccessRange = o;
@@ -72,14 +61,12 @@ class RangeComponentConfigHelper
     }
     Gql(t, o)
     {
-
         let n = this.Bql.get(t);
         n || (n = new CompConfig; this.Bql.set(t, n));
         n.NeedPendingEmitEvent = o
     }
     QKl(t, o, n)
     {
-
         let e = this.Bql.get(t);
         e || (e = new CompConfig; this.Bql.set(t, e));
         e.NeedDisablePassiveCollision = o;
@@ -87,14 +74,12 @@ class RangeComponentConfigHelper
     }
     Init()
     {
-
         this.kql();
         this.Oql();
         this.KKl()
     }
     kql()
     {
-
         this.qql("TrampleComponent", !0, !1);
         this.qql("EffectAreaComponent", !1, !0);
         this.qql("SkyboxComponent", !1, !1);
@@ -122,7 +107,6 @@ class RangeComponentConfigHelper
     }
     Oql()
     {
-
         this.Gql("TrampleComponent", !1);
         this.Gql("EffectAreaComponent", !1);
         this.Gql("SkyboxComponent", !1);
@@ -150,7 +134,6 @@ class RangeComponentConfigHelper
     }
     KKl()
     {
-
         this.QKl("TrampleComponent", !1, !0);
         this.QKl("EffectAreaComponent", !1, !1);
         this.QKl("SkyboxComponent", !1, !1);

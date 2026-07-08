@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotMoraleAreaBuff = void 0;
@@ -10,20 +9,16 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotMoraleAreaBuff extends RedDotBase_1.RedDotBase
 {
-
     OnGetParentName()
     {
-
         return "MoraleBuff"
     }
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RedDotUpdateMoraleAreaBuff]
     }
     OnCheck()
     {
-
         return ModelManager_1.ModelManager.MoraleModel.RedDotAreaBuff()
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CalabashCollectSort = void 0;
@@ -9,14 +8,11 @@ const ModelManager_1 = require("../../../../../../Manager/ModelManager");
 CommonSort_1 = require("./CommonSort");
 class CalabashCollectSort extends CommonSort_1.CommonSort
 {
-
     constructor()
     {
-
         super(...arguments);
         this.KDt = (e, t, r) =>
         {
-
             e = e.DevelopRewardData.MonsterId;
             e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterRarity(e);
             t = t.DevelopRewardData.MonsterId;
@@ -25,21 +21,18 @@ class CalabashCollectSort extends CommonSort_1.CommonSort
         };
         this.XDt = (e, t, r) =>
         {
-
             e = e.DevelopRewardData.SortId;
             t = t.DevelopRewardData.SortId;
             return e !== t ? (e - t) * (r ? -1 : 1) : 0
         };
         this.$Dt = (e, t, r) =>
         {
-
             e = e.DevelopRewardData.MonsterId;
             t = t.DevelopRewardData.MonsterId;
             return e !== t ? (e - t) * (r ? -1 : 1) : 0
         };
         this.YDt = (e, t, r) =>
         {
-
             e = e.DevelopRewardData.MonsterId;
             t = t.DevelopRewardData.MonsterId;
             e = ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardExpByMonsterId(e);
@@ -48,7 +41,6 @@ class CalabashCollectSort extends CommonSort_1.CommonSort
         };
         this.JDt = (e, t, r) =>
         {
-
             e = e.DevelopRewardData.MonsterId;
             t = t.DevelopRewardData.MonsterId;
             e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(e)?.length ?? 0;
@@ -58,7 +50,6 @@ class CalabashCollectSort extends CommonSort_1.CommonSort
     }
     OnInitSortMap()
     {
-
         this.SortMap.set(1; this.KDt);
         this.SortMap.set(2; this.XDt);
         this.SortMap.set(3; this.$Dt);

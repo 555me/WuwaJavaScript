@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelAiTaskPlayBubble = void 0;
@@ -10,10 +9,8 @@ DynamicFlowController_1 = require("../../../NewWorld/Character/Common/Component/
 LevelAiTask_1 = require("../LevelAiTask");
 class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
 {
-
     ExecuteTask()
     {
-
         var e;
         r = this.Params;
         if (!r) return 1;
@@ -22,10 +19,8 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
     }
     gig(e, r)
     {
-
         var o = new DynamicFlowController_1.CharacterDynamicFlowData;
         r = {
-
             EntityIds: [e],
             Flow: r,
             WaitTime: 0,
@@ -38,16 +33,13 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
         o.Type = 1;
         o.Callback = () =>
         {
-
             ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(l)
         }, o
     }
     Cig(e, r)
     {
-
         var o = new DynamicFlowController_1.CharacterDynamicFlowData;
         r = {
-
             EntityIds: [],
             Flow: r,
             WaitTime: 0
@@ -59,7 +51,6 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask
         o.Type = 2;
         o.Callback = () =>
         {
-
             ControllerHolder_1.ControllerHolder.DynamicFlowController.RemoveDynamicFlow(l)
         }, o
     }

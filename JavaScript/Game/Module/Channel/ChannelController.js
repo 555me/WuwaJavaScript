@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ChannelController = void 0;
@@ -21,60 +20,48 @@ UiManager_1 = require("../../Ui/UiManager");
 LogReportDefine_1 = require("../LogReport/LogReportDefine");
 class ChannelController extends UiControllerBase_1.UiControllerBase
 {
-
     static OnRegisterNetEvent()
     {
-
         Net_1.Net.Register(24800; this.dEt)
     }
     static OnUnRegisterNetEvent()
     {
-
         Net_1.Net.UnRegister(24800)
     }
     static OnAddEvents()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShareResult; this.CEt)
     }
     static OnRemoveEvents()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShareResult; this.CEt)
     }
     static CheckShareChannelOpen(e)
     {
-
         return ModelManager_1.ModelManager.ChannelModel.CheckShareChannelOpen(e)
     }
     static CheckKuroStreetOpen()
     {
-
         return ModelManager_1.ModelManager.ChannelModel.CheckKuroStreetOpen()
     }
     static CheckAccountSettingOpen(e)
     {
-
         return ModelManager_1.ModelManager.ChannelModel.CheckAccountSettingOpen(e)
     }
     static CheckCustomerServiceOpen()
     {
-
         return ModelManager_1.ModelManager.ChannelModel.CheckCustomerServiceOpen()
     }
     static OpenKuroStreet()
     {
-
         ModelManager_1.ModelManager.ChannelModel.OpenKuroStreet()
     }
     static ProcessAccountSetting(e)
     {
-
         ModelManager_1.ModelManager.ChannelModel.ProcessAccountSetting(e)
     }
     static OpenGameIntroduction()
     {
-
         let e = ModelManager_1.ModelManager.ChannelModel.GameIntroductionUrl;
         "" === e && (e = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionGlobalUrl() : ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionUrl());
         var r = PublicUtil_1.PublicUtil.GetExternalUrl(e, 2) ?? "";
@@ -83,7 +70,6 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
     }
     static OpenGameIntroductionByRoleId(e)
     {
-
         let r = ModelManager_1.ModelManager.ChannelModel.GameIntroductionUrl;
         "" === r && (r = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionGlobalUrl() : ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionUrl());
         var e = (PublicUtil_1.PublicUtil.GetExternalUrl(r, 2) ?? "") + "&role_id=" + e;
@@ -92,32 +78,26 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
     }
     static RequestFirstShareReward(r)
     {
-
         var e = new Protocol_1.Aki.Protocol.BCs;
         e.x8n = r, Net_1.Net.Call(28082, e; e =>
         {
-
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFirstShare))
         })
     }
     static GetOpenedShareIds()
     {
-
         return ModelManager_1.ModelManager.ChannelModel.GetOpenedShareIds()
     }
     static CouldShare()
     {
-
         return 0 < ModelManager_1.ModelManager.ChannelModel.GetOpenedShareIds().length
     }
     static ShareChannel(e, r, o, t)
     {
-
         r ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 53, "分享图片", ["channel", e], ["shareConfigId", t], ["arraySize", r.Num()]); ModelManager_1.ModelManager.ChannelModel.SharingActionId = o; ModelManager_1.ModelManager.ChannelModel.SharingConfigId = t, (o = new KuroSdkData_1.ShareData).platform = String(e), ControllerHolder_1.ControllerHolder.KuroSdkController.ShareByteData(o, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 53, "分享图片数据为空")
     }
     static CL1(e, r, o)
     {
-
         var t = new LogReportDefine_1.ShareEvent;
         t.i_share_channel = r;
         t.i_share_result = o ? 1 : 0;
@@ -125,9 +105,7 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
     }
     static ShareGacha(e)
     {
-
         e = {
-
             ScreenShot: !1,
             IsHiddenBattleView: !1,
             HandBookPhotoData: void 0,
@@ -138,12 +116,10 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
 }
 exports.ChannelController = ChannelController, (_a = ChannelController).dEt = e =>
 {
-
     for (const r of e.mGs) ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r)
 };
 ChannelController.CEt = e =>
 {
-
     var r = ModelManager_1.ModelManager.ChannelModel.SharingActionId;
     o = ModelManager_1.ModelManager.ChannelModel.SharingConfigId;
     e && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(r) && _a.RequestFirstShareReward(r), _a.CL1(r, o, e)

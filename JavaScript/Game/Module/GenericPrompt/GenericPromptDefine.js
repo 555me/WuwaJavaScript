@@ -1,13 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.genericPromptView = void 0;
 exports.genericPromptView = {
-
-[0]: "EventConditionFloatTips",
+    [0]: "EventConditionFloatTips",
     1: "DungeonClearanceFloatTips",
     2: "DungeonAutoExitFloatTips",
     3: "ChallengeSuccessFloatTips",
@@ -45,6 +43,7 @@ exports.genericPromptView = {
     34: "PhantomArenaActivityOpen",
     36: "FightPhotoEventTipView",
     37: "VisionSettlementFloatTips",
-    38: "FlagChallengePrompt"
+    38: "FlagChallengePrompt",
+    39: "ChallengeWantedAchieveFloatTips"
 };
 //# sourceMappingURL=GenericPromptDefine.js.map

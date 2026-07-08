@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoonChasingMemoryDetailView = void 0;
@@ -12,10 +11,8 @@ GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout");
 MemoryContentItem_1 = require("./MemoryContentItem");
 class MoonChasingMemoryDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.C7s = void 0;
@@ -25,16 +22,13 @@ class MoonChasingMemoryDetailView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIGridLayout], [2, UE.UIItem], [3, UE.UIHorizontalLayout], [4, UE.UIItem]]
     }
     OnStart()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         });
         this.C7s = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.f7s);
@@ -42,7 +36,6 @@ class MoonChasingMemoryDetailView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-
         var e = this.OpenParam;
         t = e.filter(e => 0 === e.Classify);
         t = (this.C7s.RefreshByData(t), e.filter(e => 1 === e.Classify));

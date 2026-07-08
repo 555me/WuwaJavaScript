@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BigStuffedRingBgItem = void 0;
@@ -12,10 +11,8 @@ BigStuffedDefine_1 = require("../BigStuffedDefine");
 BigStuffedRingSubItem_1 = require("./BigStuffedRingSubItem");
 class BigStuffedRingBgItem extends BigStuffedRingSubItem_1.BigStuffedRingSubItem
 {
-
     constructor(t, i, e)
     {
-
         super(t, i);
         this.Ebl = void 0;
         this.Type = 0;
@@ -23,13 +20,11 @@ class BigStuffedRingBgItem extends BigStuffedRingSubItem_1.BigStuffedRingSubItem
     }
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos.push([2, UE.UIItem], [3, UE.UITexture])
     }
     OnStart()
     {
-
         super.OnStart();
         this.TextureRing.SetTextureType(4);
         this.TextureRing.SetFillMethod(4);
@@ -40,7 +35,6 @@ class BigStuffedRingBgItem extends BigStuffedRingSubItem_1.BigStuffedRingSubItem
     }
     xfl(s)
     {
-
         var f = this.Ebl.GetValidAreas();
         r = (this.Ebl.ClearValidAreas(); this.RingConfig.InvalidBox);
         let u = this.GetTexture(3);
@@ -49,7 +43,6 @@ class BigStuffedRingBgItem extends BigStuffedRingSubItem_1.BigStuffedRingSubItem
         this.Ebl.AddValidArea(1, BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT);
         else
         {
-
             var o;
             g = [];
             for (const l of r) Array.isArray(l) ? (o = l) && g.push([o[0], o[1]]) : (o = l) && g.push([o.ArrayInt[0], o.ArrayInt[1]]);
@@ -58,7 +51,6 @@ class BigStuffedRingBgItem extends BigStuffedRingSubItem_1.BigStuffedRingSubItem
             i = -1;
             for (const U of g)
             {
-
                 var h = U[0];
                 n = U[1];
                 t < h && (this.Ebl.AddValidArea(t, h - 1); 1 === t) && (i = f.length - 1);
@@ -69,7 +61,6 @@ class BigStuffedRingBgItem extends BigStuffedRingSubItem_1.BigStuffedRingSubItem
             var _ = this.GetItem(2);
             for (let t = 0; t < f.length; t++)
             {
-
                 var a = f[t].StartCellIndex;
                 d = f[t].EndCellIndex;
                 S = (0 !== t && (S = LguiUtil_1.LguiUtil.DuplicateActor(e.GetOwner(); this.RootItem); e = S.GetComponentByClass(UE.UITexture.StaticClass()); S = LguiUtil_1.LguiUtil.DuplicateActor(u.GetOwner(); this.RootItem); u = S.GetComponentByClass(UE.UITexture.StaticClass())), Math.max(a - 1, 0) * BigStuffedDefine_1.SINGLECELL_ANGLE);

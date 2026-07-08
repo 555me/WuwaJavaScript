@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FailedFinishPanel = void 0;
@@ -15,32 +14,26 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class FailedFinishPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LevelSequencePlayer = void 0;
         this.AMo = () =>
         {
-
             UiManager_1.UiManager.CloseView("SignalDecodeView")
         };
         this.PMo = () =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalCatchStartAgain);
             this.Close()
         };
         this.yct = e =>
         {
-
             "Close" === e && this.SetUiActive(!1)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.AMo], [1;
@@ -48,20 +41,17 @@ this.PMo]]
     }
     OnStart()
     {
-
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct);
         3 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType && (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "SignalMusicFailTips2"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "SignalMusicFailTips"))
     }
     Open()
     {
-
         this.SetUiActive(!0);
         this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
     }
     Close()
     {
-
         this.LevelSequencePlayer.PlayLevelSequenceByName("Close")
     }
 }

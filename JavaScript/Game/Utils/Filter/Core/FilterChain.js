@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FilterChain = void 0;
@@ -13,10 +12,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 Filter_1 = require("./Filter");
 class FilterChain
 {
-
     constructor()
     {
-
         this.AllTypeFilters = new Map;
         this.fOc = new Map;
         this.gOc = new Map;
@@ -25,7 +22,6 @@ class FilterChain
         this.vOc = Stats_1.Stat.Create("FilterChain.AddFilter");
         this.yOc = t =>
         {
-
             var e = t;
             t = (e || Log_1.Log.CheckDebug() && Log_1.Log.Debug("FilterWithState", 72, "[FilterChain] FilterCriteriaChanged", ["AllTypeFilters";
 this.AllTypeFilters]); this.gOc.get(e));
@@ -36,7 +32,6 @@ this.AllTypeFilters]); this.gOc.get(e));
     }
     Init()
     {
-
         for (const t of Filter_1.filterTypePriority) this.AllTypeFilters.set(t, new Set);
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FilterCriteriaChanged; this.yOc), (0, Filter_1.tryCatchWrapper)(this.OnInit.bind(this), "[FilterChain] OnInit执行出错"; this.constructor.name)
     }
@@ -44,10 +39,8 @@ this.AllTypeFilters]); this.gOc.get(e));
     {}
     Cleanup()
     {
-
         for (const t of this.AllTypeFilters.values())
         {
-
             for (const e of t) e.Cleanup();
             t.clear()
         }
@@ -60,11 +53,9 @@ this.AllTypeFilters]); this.gOc.get(e));
     {}
     AddFilter(e)
     {
-
         if (this.gOc.has(e)) Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 72, "FilterChain中已经有了这个Filter，不需要重复添加", ["Filter", e]);
         else
         {
-
             this.AllTypeFilters.get(e.FilterType).add(e);
             this.gOc.set(e, new Set);
             this.vOc.Start();
@@ -72,11 +63,9 @@ this.AllTypeFilters]); this.gOc.get(e));
             for (; t < Filter_1.filterTypePriority.length; t++)
                 for (const s of this.AllTypeFilters.get(Filter_1.filterTypePriority[t]))
                 {
-
                     var i = this.gOc.get(s);
                     for (const h of i)
                     {
-
                         var r = e.ExecuteCriteria(h);
                         r === Filter_1.filterResult[e.FilterType] && (i.delete(h); this.fOc.set(h, e); this.gOc.get(e).add(h), r ? this.SOc(h, !0) : this.SOc(h, !1))
                     }
@@ -86,10 +75,8 @@ this.AllTypeFilters]); this.gOc.get(e));
     }
     RemoveFilter(t)
     {
-
         if (this.AllTypeFilters.get(t.FilterType)?.delete(t))
         {
-
             var e = this.gOc.get(t);
             this.gOc.delete(t);
             for (const i of e) Filter_1.filterResult[t.FilterType] && this.SOc(i, !1);
@@ -102,12 +89,10 @@ this.AllTypeFilters], ["FilterChain", this]), !1
     }
     AddTarget(t; e = 0)
     {
-
         let i = !0;
         r = e;
         for (this.pOc.Start(); r < Filter_1.filterTypePriority.length; r++)
         {
-
             for (const s of this.AllTypeFilters.get(r))(i = s.ExecuteCriteria(t)) === Filter_1.filterResult[s.FilterType] && (this.fOc.set(t, s); this.gOc.get(s).add(t));
             if (this.fOc.has(t)) break
         }
@@ -116,14 +101,12 @@ this.fOc.get(t)], ["Target", t]), !1)
     }
     GetAllFilters()
     {
-
         var t = [];
         for (const e of this.AllTypeFilters.values()) t.push(...e);
         return t
     }
     RemoveTarget(t)
     {
-
         let e = !1;
         var i;
         return this.fOc.has(t) && (i = this.fOc.get(t); this.gOc.get(i)?.delete(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 72, "[FilterChain] RemoveTarget，FilterHoldTargets和TargetsWithFilter不匹配", ["Filter", i], ["Target", t], ["TargetsPassed";
@@ -136,10 +119,8 @@ this.fOc]), !1)
     {}
     SOc(t, e)
     {
-
         if (e)
         {
-
             if (!this.COc.has(t)) return this.COc.add(t);
             this.OnPassedTargetModified(t, !0), !0
         }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TrapDefenseRougeLevelView = void 0;
@@ -17,10 +16,8 @@ TrapDefenseLevelTargetPanel_1 = require("./TrapDefenseLevelTargetPanel");
 TrapDefenseRougeLevelTabPanel_1 = require("./TrapDefenseRougeLevelTabPanel");
 class TrapDefenseRougeLevelView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ViewModel = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelRougeLevel;
         this.PopupCaption = void 0;
@@ -30,29 +27,24 @@ class TrapDefenseRougeLevelView extends UiViewBase_1.UiViewBase
         this.PanelTargetInfo = void 0;
         this.OnClickBtnKeyboardSet = () =>
         {
-
             this.ViewModel.Model.OpenViewKeySetting()
         };
         this.OnClickBtnSave = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdLevelSaveProgress();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         };
         this.OnBtnHelp = () =>
         {
-
             var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdRougeLevel();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         };
         this.OnBtnClose = () =>
         {
-
             this.CloseMe()
         };
         this.OnSelectLevelItem = e =>
         {
-
             this.PanelNameInfo.UpdateData(e);
             this.PanelMapInfo.UpdateData(e);
             this.PanelTargetInfo.UpdateData(e);
@@ -65,7 +57,6 @@ class TrapDefenseRougeLevelView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UISprite], [8, UE.UIText], [9, UE.UITexture]];
         this.BtnBindInfo = [[1;
 this.OnClickBtnKeyboardSet], [6;
@@ -73,7 +64,6 @@ this.OnClickBtnSave]]
     }
     async OnBeforeStartAsync()
     {
-
         await super.OnBeforeStartAsync();
         this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.PopupCaption.SetCloseCallBack(this.OnBtnClose);
@@ -87,7 +77,6 @@ this.OnClickBtnSave]]
     }
     OnStart()
     {
-
         ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.CheckModeOpenRedDotState();
         this.InitData()
     }
@@ -97,30 +86,25 @@ this.OnClickBtnSave]]
     {}
     OnBeforeShow()
     {
-
         this.UpdateData()
     }
     OnBeforeDestroy()
     {}
     OnBeforeHide()
     {
-
         this.ViewModel.Model.RougeModeData.SaveCacheReachOpenTimeLevels()
     }
     InitData()
     {
-
         this.ViewModel.JumpLevelData && this.PanelLevelTab.InitSelectLevel(this.ViewModel.JumpLevelData)
     }
     UpdateData()
     {
-
         this.PanelLevelTab.UpdateModeData();
         this.UpdateSaveState()
     }
     UpdateSaveState()
     {
-
         var e = this.PanelLevelTab.CurSelectLevel;
         t = !!e?.Config.IsCanSave;
         this.GetButton(6)?.RootUIComp.SetUIActive(t), t && (t = e.IsLeaved ? "TrapDefenseLevelExistSaveTitle" : "TrapDefenseLevelCanSaveTitle"; this.GetText(8)?.ShowTextNew(t))

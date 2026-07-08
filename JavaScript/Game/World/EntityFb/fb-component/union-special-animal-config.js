@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionSpecialAnimalConfig = exports.unionToUnionSpecialAnimalConfig = exports.UnionSpecialAnimalConfig = void 0;
@@ -10,10 +9,8 @@ var UnionSpecialAnimalConfig;
 
 function unionToUnionSpecialAnimalConfig(n, i)
 {
-
     switch (UnionSpecialAnimalConfig[n])
     {
-
         case "NONE":
             return;
         case "CollectAnimalConfig":
@@ -25,10 +22,8 @@ function unionToUnionSpecialAnimalConfig(n, i)
 
 function unionListToUnionSpecialAnimalConfig(n, i, o)
 {
-
     switch (UnionSpecialAnimalConfig[n])
     {
-
         case "NONE":
             return;
         case "CollectAnimalConfig":
@@ -38,7 +33,6 @@ function unionListToUnionSpecialAnimalConfig(n, i, o)
     }
 }! function (n)
 {
-
     n[n.NONE = 0] = "NONE";
     n[n.CollectAnimalConfig = 1] = "CollectAnimalConfig"
 }(UnionSpecialAnimalConfig = exports.UnionSpecialAnimalConfig || (exports.UnionSpecialAnimalConfig = {}));

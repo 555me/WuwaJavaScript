@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingNormalTechView = void 0;
@@ -20,10 +19,8 @@ TECH_NODE_AREA_TWO = 2;
 TECH_NODE_AREA_THREE = 3;
 class FishingNormalTechView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.ja_ = void 0;
         this.Ha_ = void 0;
@@ -36,7 +33,6 @@ class FishingNormalTechView extends UiTabViewBase_1.UiTabViewBase
         this.z9_ = 0;
         this.jbe = (i, e) =>
         {
-
             !this.z9_ || ModelManager_1.ModelManager.FishingModel.GetFishingTechUnlock(this.z9_) ? this.ebl?.SetToggleState(0) : this.ebl?.SetToggleState(2);
             this.ebl = e;
             this.z9_ = i.ConfigId;
@@ -45,18 +41,15 @@ class FishingNormalTechView extends UiTabViewBase_1.UiTabViewBase
         };
         this.sGe = () =>
         {
-
             return new FishingNormalTechCostItem_1.FishingNormalTechCostItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIScrollViewWithScrollbarComponent], [9, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         this.Ha_ = new FishingTechAreaItem_1.FishingTechAreaItem, i.push(this.Ha_.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
         this.Wa_ = new FishingTechAreaItem_1.FishingTechAreaItem, i.push(this.Wa_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()));
@@ -70,14 +63,12 @@ class FishingNormalTechView extends UiTabViewBase_1.UiTabViewBase
     }
     OnStart()
     {
-
         var i, e;
         this.Ha_.OnClickToggleBack = this.jbe;
         this.Wa_.OnClickToggleBack = this.jbe;
         this.Qa_.OnClickToggleBack = this.jbe;
         for ([i, e] of ModelManager_1.ModelManager.FishingModel.NormalTechNodeMap) switch (i)
         {
-
             case TECH_NODE_AREA_ONE:
                 this.Ha_?.RefreshNodeList(e);
                 break;
@@ -93,10 +84,8 @@ class FishingNormalTechView extends UiTabViewBase_1.UiTabViewBase
         let h = void 0;
         (h = this.ExtraParams ? ModelManager_1.ModelManager.FishingModel.GetNormalTechNodeById(this.ExtraParams) : ModelManager_1.ModelManager.FishingModel.GetFirstUnlockNode()) && (h.Area === FishingDefine_1.FISHING_TECH_FIRST_NODE_AREA ? this.ja_.SelectNode() : h.Area === FishingDefine_1.FISHING_TECH_LAST_NODE_AREA ? this.Ka_.SelectNode() : (this.Ha_?.FindAndSelectNode(h); this.Wa_?.FindAndSelectNode(h); this.Qa_?.FindAndSelectNode(h)), h.Area >= FishingDefine_1.FISHING_TECH_BEHIND_NODE_AREA) && this.GetScrollViewWithScrollbar(8).OnLateUpdate.Bind(() =>
         {
-
             TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-
                 this.GetScrollViewWithScrollbar(8).ScrollTo(this.Ka_.GetRootItem())
             });
             this.GetScrollViewWithScrollbar(8).OnLateUpdate.Unbind()
@@ -104,12 +93,10 @@ class FishingNormalTechView extends UiTabViewBase_1.UiTabViewBase
     }
     OnBeforeShow()
     {
-
         this.Og()
     }
     Og()
     {
-
         this.Xa_?.RefreshByData([FishingDefine_1.FISHING_TECH_SHOW_ITEM_ONE, FishingDefine_1.FISHING_TECH_SHOW_ITEM_TWO, FishingDefine_1.FISHING_TECH_SHOW_ITEM_THREE, FishingDefine_1.FISHING_TECH_SHOW_ITEM_FOUR, FishingDefine_1.FISHING_TECH_SHOW_ITEM_FIVE])
     }
 }

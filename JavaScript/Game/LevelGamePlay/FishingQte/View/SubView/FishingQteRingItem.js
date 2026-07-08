@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingQteRingItem = void 0;
@@ -18,10 +17,8 @@ FishingQteRingQteItem_1 = require("./Ring/FishingQteRingQteItem");
 YAW_MAX_ANGLE = 2 * FishingQteDefine_1.FISHINGQTE_RING_ANGLE;
 class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RingConfig = void 0;
         this.GameInfo = void 0;
@@ -39,7 +36,6 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     Init(i, t)
     {
-
         this.GameInfo = t;
         this.RingConfig = i;
         this.RingInfo = t.GetRingInfo();
@@ -48,12 +44,10 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
-
         var i = [];
         t = this.GetItem(1);
         t = (this.RingBg = new FishingQteRingBgItem_1.FishingQteRingBgItem(this.RingInfo; this.RingConfig), i.push(this.RingBg.CreateThenShowByActorAsync(t.GetOwner())); this.GetItem(2));
@@ -63,18 +57,15 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy()
     {
-
         this.LevelSequencePlayer?.Clear();
         this.LevelSequencePlayer = void 0
     }
     InitRing()
     {
-
         this.RingInfo.ClearValidAreas();
         this.RingBg.SpawnBgArea();
         this.RingQte.InitAllQteAreas();
@@ -84,10 +75,8 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnAreaClick(i, t)
     {
-
         switch (i)
         {
-
             case 0:
                 this.RingBg.PlayAnim("Fail");
                 this.RingQte.PlayAnim("Fail");
@@ -103,15 +92,12 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnArrowStayAreaUpdate(i)
     {
-
         var t = this.RingInfo.GetValidAreas();
         if (!(i < 0 || i >= t.length))
         {
-
             t = t[i];
             switch (this.XZh = -Math.max(t.StartCellIndex - 1, 0) * FishingQteDefine_1.FISHINGQTE_SINGLECELL_ANGLE; this.YZh = -t.EndCellIndex * FishingQteDefine_1.FISHINGQTE_SINGLECELL_ANGLE; this.YZh >= this.XZh && (this.YZh -= 360), t.ArrowDirection)
             {
-
                 case 0:
                     this.cce.Yaw = this.XZh;
                     break;
@@ -123,10 +109,8 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     OnTick(i)
     {
-
         if (!this.GameInfo.IsGamePause())
         {
-
             var t = this.GameInfo.CursorSpeed;
             e = this.GameInfo.RingSpeed;
             t = 0 === this.RotateMode ? t : e;
@@ -134,7 +118,6 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
             s = i / CommonDefine_1.MILLIONSECOND_PER_SECOND;
             switch (this.cce.Yaw = this.Gt_(e, t, s); this.RotateMode)
             {
-
                 case 0:
                     this.Yrn?.SetUIRelativeRotation(this.cce.ToUeRotator());
                     this.RingInfo.CurrentArrowStayCellIndex = this.Ft_();
@@ -145,7 +128,6 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
             }
             if (0 < this.PeriodAlphaTotalTime)
             {
-
                 var h = this.Nt_(this.PeriodAlphaCurrentTime);
                 for (const n of this.RingInfo.GetQteAreas().keys()) this.RingQte.GetQteAreaTexture(n).SetAlpha(h);
                 for (const r of this.RingInfo.GetPerfectAreas().keys()) this.RingQte.GetPerfectAreaTexture(r).SetAlpha(h);
@@ -156,19 +138,16 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     Gt_(i, t, e)
     {
-
         let s = this.cce.Yaw;
         return this.RingInfo.IsWholeRing ? s += i * (t * e) : ((s += i * (t * e)) < this.YZh && (s = this.YZh + 1; this.RingInfo.OnArrowDirectionReverse()), s > this.XZh && (s = this.XZh; this.RingInfo.OnArrowDirectionReverse())), 0 < s && (s -= FishingQteDefine_1.FISHINGQTE_RING_ANGLE), s % YAW_MAX_ANGLE
     }
     Ft_()
     {
-
         var i = Math.abs(this.cce.Yaw) % FishingQteDefine_1.FISHINGQTE_RING_ANGLE;
         return Math.floor(i / FishingQteDefine_1.FISHINGQTE_SINGLECELL_ANGLE) + 1
     }
     Nt_(i)
     {
-
         var t = this.RingConfig.HiddenInterval[0];
         e = this.RingConfig.HiddenInterval[1];
         s = this.RingConfig.HiddenInterval[2];
@@ -177,10 +156,8 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     Ot_(i)
     {
-
         switch (this.RotateMode = i; this.RotateMode)
         {
-
             case 0:
                 break;
             case 1:
@@ -191,7 +168,6 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
     }
     SpawnContinuousArea(i; t = 1)
     {
-
         this.RingQte.SpawnContinuousArea(i, t)
     }
 }

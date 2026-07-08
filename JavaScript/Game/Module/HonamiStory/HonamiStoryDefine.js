@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HONAMI_HELP_COLLECT = exports.HONAMI_HELP_SHOP = exports.HONAMI_HELP_WANTED = exports.HONAMI_HELP_TALENT = exports.HONAMI_HELP_READYGO = exports.HONAMI_HELP_WEAPONSELECT = exports.HONAMI_HELP_BACKPACK = exports.HONAMI_HELP_MAIN = exports.honamiWeaponTypeMap = exports.honamiCollectStateMap = exports.collectStateToScoreRewardMap = exports.HonamiBackpackTypeMap = exports.honamiItemTypeMap = exports.RICHTXT_QUEST = exports.HONAMI_MAX_SHOW_REVENUE = exports.HONAMI_MAIN_QUEST_ID = exports.HONAMI_DUNGEON_ID = exports.HONAMI_BAKCPACK_CLICK_CD = exports.HONAMI_DISABLE_ALPHA = exports.HONAMI_ENABLE_ALPHA = exports.HONAMI_DUNGEON_ENTRANCE_ID = exports.HONAMI_MASCOT_EMPTY_BIG_PATH = exports.HONAMI_MASCOT_EMPTY_PATH = exports.HONAMI_EMPTY_GRID_BG = exports.HONAMI_ROLE_VIRTUAL_SCORE = exports.HONAMI_DUNGEON_DEFAULT_AREA_ID = exports.HONAMI_ROLE_SLOT_MAX = exports.HONAMI_ROLE_SLOT_OFFSET = exports.HONAMI_ROLE_TEAM_COUNT = exports.HONAMI_GRID_ITEM_VERTICAL_INTERVAL_MOBILE = exports.HONAMI_GRID_ITEM_HORIZONTAL_INTERVAL_MOBILE = exports.HONAMI_GRID_ITEM_VERTICAL_INTERVAL = exports.HONAMI_GRID_ITEM_HORIZONTAL_INTERVAL = exports.HONAMI_GRID_ITEM_HEIGHT_MOBILE = exports.HONAMI_GRID_ITEM_WIDTH_MOBILE = exports.HONAMI_GRID_ITEM_HEIGHT = exports.HONAMI_GRID_ITEM_WIDTH = void 0;
@@ -28,10 +27,7 @@ exports.HONAMI_BAKCPACK_CLICK_CD = 300;
 exports.HONAMI_DUNGEON_ID = 8760;
 exports.HONAMI_MAIN_QUEST_ID = 880000044;
 exports.HONAMI_MAX_SHOW_REVENUE = 99999999;
-exports.RICHTXT_QUEST = "<color=#b3dffa>{
-
-0
-} < /color>";
+exports.RICHTXT_QUEST = "<color=#b3dffa>{0}</color>";
 exports.honamiItemTypeMap = new Map([[1, "HonamiStory_ItemType_Plugin"], [2, "HonamiStory_ItemType_Normal"]]);
 exports.HonamiBackpackTypeMap = new Map([[0, 1], [1, 2], [2, 3], [3, 4]]);
 exports.collectStateToScoreRewardMap = new Map([[0, "SP_HonamiStoryScoreReward_Unfinished"], [1, "SP_HonamiStoryScoreReward_Finished"], [2, "SP_HonamiStoryScoreReward_GotReward"]]);

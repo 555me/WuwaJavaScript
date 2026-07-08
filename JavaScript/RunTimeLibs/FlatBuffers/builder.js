@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: true
 });
 exports.Builder = void 0;
@@ -11,13 +10,11 @@ require("./../text-encoding/encoding");
 // Kuro add：用于 import TextEncoder， 由于在./byte-buffer.js中删掉了，所以这里需要重新引入
 class Builder
 {
-
     /**
      * Create a FlatBufferBuilder.
      */
     constructor(opt_initial_size)
     {
-
         /** Minimum alignment encountered so far. */
         this.minalign = 1;
         /** The vtable for the current table. */
@@ -39,19 +36,14 @@ class Builder
         let initial_size;
         if (!opt_initial_size)
         {
-
             initial_size = 1024;
         }
         else
         {
-
             initial_size = opt_initial_size;
         }
         /**
-         * @type {
-
-ByteBuffer
-}
+         * @type {ByteBuffer}
          * @private
          */
         this.bb = byte_buffer_js_1.ByteBuffer.allocate(initial_size);
@@ -59,7 +51,6 @@ ByteBuffer
     }
     clear()
     {
-
         this.bb.clear();
         this.space = this.bb.capacity();
         this.minalign = 1;
@@ -81,7 +72,6 @@ ByteBuffer
      */
     forceDefaults(forceDefaults)
     {
-
         this.force_defaults = forceDefaults;
     }
     /**
@@ -91,7 +81,6 @@ ByteBuffer
      */
     dataBuffer()
     {
-
         return this.bb;
     }
     /**
@@ -100,7 +89,6 @@ ByteBuffer
      */
     asUint8Array()
     {
-
         return this.bb.bytes().subarray(this.bb.position(); this.bb.position() + this.offset());
     }
     /**
@@ -114,11 +102,9 @@ ByteBuffer
      */
     prep(size, additional_bytes)
     {
-
         // Track the biggest thing we've ever aligned to.
         if (size > this.minalign)
         {
-
             this.minalign = size;
         }
         // Find the amount of alignment needed such that `size` is properly
@@ -127,7 +113,6 @@ ByteBuffer
         // Reallocate the buffer if needed.
         while (this.space < align_size + size + additional_bytes)
         {
-
             const old_buf_size = this.bb.capacity();
             this.bb = Builder.growByteBuffer(this.bb);
             this.space += this.bb.capacity() - old_buf_size;
@@ -136,41 +121,33 @@ ByteBuffer
     }
     pad(byte_size)
     {
-
         for (let i = 0; i < byte_size; i++)
         {
-
             this.bb.writeInt8(--this.space, 0);
         }
     }
     writeInt8(value)
     {
-
         this.bb.writeInt8(this.space -= 1, value);
     }
     writeInt16(value)
     {
-
         this.bb.writeInt16(this.space -= 2, value);
     }
     writeInt32(value)
     {
-
         this.bb.writeInt32(this.space -= 4, value);
     }
     writeInt64(value)
     {
-
         this.bb.writeInt64(this.space -= 8, value);
     }
     writeFloat32(value)
     {
-
         this.bb.writeFloat32(this.space -= 4, value);
     }
     writeFloat64(value)
     {
-
         this.bb.writeFloat64(this.space -= 8, value);
     }
     /**
@@ -179,7 +156,6 @@ ByteBuffer
      */
     addInt8(value)
     {
-
         this.prep(1, 0);
         this.writeInt8(value);
     }
@@ -189,7 +165,6 @@ ByteBuffer
      */
     addInt16(value)
     {
-
         this.prep(2, 0);
         this.writeInt16(value);
     }
@@ -199,7 +174,6 @@ ByteBuffer
      */
     addInt32(value)
     {
-
         this.prep(4, 0);
         this.writeInt32(value);
     }
@@ -209,7 +183,6 @@ ByteBuffer
      */
     addInt64(value)
     {
-
         this.prep(8, 0);
         this.writeInt64(value);
     }
@@ -219,7 +192,6 @@ ByteBuffer
      */
     addFloat32(value)
     {
-
         this.prep(4, 0);
         this.writeFloat32(value);
     }
@@ -229,76 +201,61 @@ ByteBuffer
      */
     addFloat64(value)
     {
-
         this.prep(8, 0);
         this.writeFloat64(value);
     }
     addFieldInt8(voffset, value, defaultValue)
     {
-
         if (this.force_defaults || value != defaultValue)
         {
-
             this.addInt8(value);
             this.slot(voffset);
         }
     }
     addFieldInt16(voffset, value, defaultValue)
     {
-
         if (this.force_defaults || value != defaultValue)
         {
-
             this.addInt16(value);
             this.slot(voffset);
         }
     }
     addFieldInt32(voffset, value, defaultValue)
     {
-
         if (this.force_defaults || value != defaultValue)
         {
-
             this.addInt32(value);
             this.slot(voffset);
         }
     }
     addFieldInt64(voffset, value, defaultValue)
     {
-
         if (this.force_defaults || value !== defaultValue)
         {
-
             this.addInt64(value);
             this.slot(voffset);
         }
     }
     addFieldFloat32(voffset, value, defaultValue)
     {
-
         if (this.force_defaults || value != defaultValue)
         {
-
             this.addFloat32(value);
             this.slot(voffset);
         }
     }
     addFieldFloat64(voffset, value, defaultValue)
     {
-
         if (this.force_defaults || value != defaultValue)
         {
-
             this.addFloat64(value);
             this.slot(voffset);
         }
     }
     addFieldOffset(voffset, value, defaultValue)
     {
-
         if (this.force_defaults || value != defaultValue)
         {
-
             this.addOffset(value);
             this.slot(voffset);
         }
@@ -308,10 +265,8 @@ ByteBuffer
      */
     addFieldStruct(voffset, value, defaultValue)
     {
-
         if (value != defaultValue)
         {
-
             this.nested(value);
             this.slot(voffset);
         }
@@ -323,10 +278,8 @@ ByteBuffer
      */
     nested(obj)
     {
-
         if (obj != this.offset())
         {
-
             throw new TypeError('FlatBuffers: struct must be serialized inline.');
         }
     }
@@ -336,10 +289,8 @@ ByteBuffer
      */
     notNested()
     {
-
         if (this.isNested)
         {
-
             throw new TypeError('FlatBuffers: object serialization must not be nested.');
         }
     }
@@ -348,7 +299,6 @@ ByteBuffer
      */
     slot(voffset)
     {
-
         if (this.vtable !== null)
             this.vtable[voffset] = this.offset();
     }
@@ -357,7 +307,6 @@ ByteBuffer
      */
     offset()
     {
-
         return this.bb.capacity() - this.space;
     }
     /**
@@ -368,24 +317,16 @@ ByteBuffer
      * @returns A new byte buffer with the old data copied
      * to it. The data is located at the end of the buffer.
      *
-     * uint8Array.set() formally takes {
-
-Array<number>|ArrayBufferView
-}, so to pass
+     * uint8Array.set() formally takes {Array<number>|ArrayBufferView}, so to pass
      * it a uint8Array we need to suppress the type check:
-     * @suppress {
-
-checkTypes
-}
+     * @suppress {checkTypes}
      */
     static growByteBuffer(bb)
     {
-
         const old_buf_size = bb.capacity();
         // Ensure we don't grow beyond what fits in an int.
         if (old_buf_size & 0xC0000000)
         {
-
             throw new Error('FlatBuffers: cannot grow buffer beyond 2 gigabytes.');
         }
         const new_buf_size = old_buf_size << 1;
@@ -401,7 +342,6 @@ checkTypes
      */
     addOffset(offset)
     {
-
         this.prep(constants_js_1.SIZEOF_INT, 0);
         // Ensure alignment is already done.
         this.writeInt32(this.offset() - offset + constants_js_1.SIZEOF_INT);
@@ -413,17 +353,14 @@ checkTypes
      */
     startObject(numfields)
     {
-
         this.notNested();
         if (this.vtable == null)
         {
-
             this.vtable = [];
         }
         this.vtable_in_use = numfields;
         for (let i = 0; i < numfields; i++)
         {
-
             this.vtable[i] = 0;
             // This will push additional elements as needed
         }
@@ -437,10 +374,8 @@ checkTypes
      */
     endObject()
     {
-
         if (this.vtable == null || !this.isNested)
         {
-
             throw new Error('FlatBuffers: endObject called without startObject');
         }
         this.addInt32(0);
@@ -454,7 +389,6 @@ checkTypes
         // Write out the current vtable.
         for (; i >= 0; i--)
         {
-
             // Offset relative to the start of the table.
             this.addInt16(this.vtable[i] != 0 ? vtableloc - this.vtable[i] : 0);
         }
@@ -468,17 +402,13 @@ checkTypes
         const vt1 = this.space;
         outer_loop: for (i = 0; i < this.vtables.length; i++)
         {
-
             const vt2 = this.bb.capacity() - this.vtables[i];
             if (len == this.bb.readInt16(vt2))
             {
-
                 for (let j = constants_js_1.SIZEOF_SHORT; j < len; j += constants_js_1.SIZEOF_SHORT)
                 {
-
                     if (this.bb.readInt16(vt1 + j) != this.bb.readInt16(vt2 + j))
                     {
-
                         continue outer_loop;
                     }
                 }
@@ -488,7 +418,6 @@ checkTypes
         }
         if (existing_vtable)
         {
-
             // Found a match:
             // Remove the current vtable.
             this.space = this.bb.capacity() - vtableloc;
@@ -497,7 +426,6 @@ checkTypes
         }
         else
         {
-
             // No match:
             // Add the location of the current vtable to the list of vtables.
             this.vtables.push(this.offset());
@@ -512,23 +440,19 @@ checkTypes
      */
     finish(root_table, opt_file_identifier, opt_size_prefix)
     {
-
         const size_prefix = opt_size_prefix ? constants_js_1.SIZE_PREFIX_LENGTH : 0;
         if (opt_file_identifier)
         {
-
             const file_identifier = opt_file_identifier;
             this.prep(this.minalign, constants_js_1.SIZEOF_INT +
                 constants_js_1.FILE_IDENTIFIER_LENGTH + size_prefix);
             if (file_identifier.length != constants_js_1.FILE_IDENTIFIER_LENGTH)
             {
-
                 throw new TypeError('FlatBuffers: file identifier must be length ' +
                     constants_js_1.FILE_IDENTIFIER_LENGTH);
             }
             for (let i = constants_js_1.FILE_IDENTIFIER_LENGTH - 1; i >= 0; i--)
             {
-
                 this.writeInt8(file_identifier.charCodeAt(i));
             }
         }
@@ -536,7 +460,6 @@ checkTypes
         this.addOffset(root_table);
         if (size_prefix)
         {
-
             this.addInt32(this.bb.capacity() - this.space);
         }
         this.bb.setPosition(this.space);
@@ -546,7 +469,6 @@ checkTypes
      */
     finishSizePrefixed(root_table, opt_file_identifier)
     {
-
         this.finish(root_table, opt_file_identifier, true);
     }
     /**
@@ -555,7 +477,6 @@ checkTypes
      */
     requiredField(table, field)
     {
-
         const table_start = this.bb.capacity() - table;
         const vtable_start = table_start - this.bb.readInt32(table_start);
         const ok = field < this.bb.readInt16(vtable_start) &&
@@ -563,7 +484,6 @@ checkTypes
         // If this fails, the caller will show what field needs to be set.
         if (!ok)
         {
-
             throw new TypeError('FlatBuffers: field ' + field + ' must be set');
         }
     }
@@ -578,7 +498,6 @@ checkTypes
      */
     startVector(elem_size, num_elems, alignment)
     {
-
         this.notNested();
         this.vector_num_elems = num_elems;
         this.prep(constants_js_1.SIZEOF_INT, elem_size * num_elems);
@@ -594,7 +513,6 @@ checkTypes
      */
     endVector()
     {
-
         this.writeInt32(this.vector_num_elems);
         return this.offset();
     }
@@ -607,20 +525,16 @@ checkTypes
      */
     createSharedString(s)
     {
-
         if (!s)
         {
-
             return 0;
         }
         if (!this.string_maps)
         {
-
             this.string_maps = new Map();
         }
         if (this.string_maps.has(s))
         {
-
             return this.string_maps.get(s);
         }
         const offset = this.createString(s);
@@ -636,21 +550,17 @@ checkTypes
      */
     createString(s)
     {
-
         if (s === null || s === undefined)
         {
-
             return 0;
         }
         let utf8;
         if (s instanceof Uint8Array)
         {
-
             utf8 = s;
         }
         else
         {
-
             utf8 = this.text_encoder.encode(s);
         }
         this.addInt8(0);
@@ -658,7 +568,6 @@ checkTypes
         this.bb.setPosition(this.space -= utf8.length);
         for (let i = 0; offset = this.space; bytes = this.bb.bytes(); i < utf8.length; i++)
         {
-
             bytes[offset++] = utf8[i];
         }
         return this.endVector();
@@ -670,20 +579,16 @@ checkTypes
      */
     createObjectOffset(obj)
     {
-
         if (obj === null)
         {
-
             return 0;
         }
         if (typeof obj === 'string')
         {
-
             return this.createString(obj);
         }
         else
         {
-
             return obj.pack(this);
         }
     }
@@ -694,21 +599,17 @@ checkTypes
      */
     createObjectOffsetList(list)
     {
-
         const ret = [];
         for (let i = 0; i < list.length;
             ++i)
         {
-
             const val = list[i];
             if (val !== null)
             {
-
                 ret.push(this.createObjectOffset(val));
             }
             else
             {
-
                 throw new TypeError('FlatBuffers: Argument for createObjectOffsetList cannot contain null.');
             }
         }
@@ -716,7 +617,6 @@ checkTypes
     }
     createStructOffsetList(list, startFunc)
     {
-
         startFunc(this, list.length);
         this.createObjectOffsetList(list.slice().reverse());
         return this.endVector();

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionRecoveryDirectionalFusionItem = void 0;
@@ -13,27 +12,22 @@ UiManager_1 = require("../../../../Ui/UiManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class VisionRecoveryDirectionalFusionItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.nqe = () =>
         {
-
             UiManager_1.UiManager.IsViewOpen("VisionDirectionalFusionSelectTargetView") || UiManager_1.UiManager.OpenView("VisionDirectionalFusionSelectTargetView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.nqe]]
     }
     RefreshItem()
     {
-
         var e;
         i = this.GetTexture(2);
         r = this.GetText(3);

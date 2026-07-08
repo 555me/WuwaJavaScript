@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BossRushModel = exports.BossRushTeamInfo = exports.BossRushBuffInfo = exports.BossRushRoleInfo = void 0;
@@ -12,10 +11,8 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 class BossRushRoleInfo
 {
-
     constructor()
     {
-
         this.RoleId = 0;
         this.Slot = 0
     }
@@ -23,10 +20,8 @@ class BossRushRoleInfo
 exports.BossRushRoleInfo = BossRushRoleInfo;
 class BossRushBuffInfo
 {
-
     constructor()
     {
-
         this.BuffId = 0;
         this.Slot = 0;
         this.ChangeAble = !0;
@@ -36,10 +31,8 @@ class BossRushBuffInfo
 exports.BossRushBuffInfo = BossRushBuffInfo;
 class BossRushTeamInfo
 {
-
     constructor()
     {
-
         this.ActivityId = 0;
         this.uyn = void 0;
         this.tyn = [];
@@ -53,51 +46,41 @@ class BossRushTeamInfo
     }
     GetCurrentSelectLevel()
     {
-
         return this.uyn
     }
     GetCurrentSelectBuff()
     {
-
         return this.tyn
     }
     GetPrepareSelectBuff()
     {
-
         return this.myn
     }
     GetCurrentSelectScoreBuff()
     {
-
         return this._ll
     }
     GetCurrentOptionScoreBuff()
     {
-
         return this.ull
     }
     GetPrepareSelectScoreBuff()
     {
-
         return this.cll
     }
     GetCurrentTeamMembers()
     {
-
         return this.dyn
     }
     SetCurrentSelectLevel(e)
     {
-
         this.uyn = e
     }
     InitLevelBuff(e, t, s, r, o)
     {
-
         this.tyn = [];
         for (const n of e)
         {
-
             const e = new BossRushBuffInfo;
             e.BuffId = n.BuffId;
             e.Slot = n.Slot;
@@ -110,7 +93,6 @@ class BossRushTeamInfo
         for (const h of s) 0 < h.BuffId && this.cyn.push(h);
         for (const u of r)
         {
-
             const e = new BossRushBuffInfo;
             e.BuffId = u.BuffId;
             e.Slot = u.Slot;
@@ -122,12 +104,10 @@ class BossRushTeamInfo
     }
     GetIndexBuff(e)
     {
-
         if (!(e >= this.tyn.length)) return this.tyn[e]
     }
     GetOptionBuff()
     {
-
         var e = [];
         if (0 === ModelManager_1.ModelManager.BossRushModel.CurrentSelectBuffTabName)
             for (const t of this.cyn)(0 < t.BuffId && t.State === Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked || t.Slot < 0) && -1 === e.findIndex(e => e.BuffId === t.BuffId) && e.push(t);
@@ -137,56 +117,46 @@ class BossRushTeamInfo
     }
     InitPrepareSelectBuff()
     {
-
         this.myn = [];
         for (const e of this.tyn) this.myn.push(e)
     }
     InitPrepareSelectScoreBuff()
     {
-
         this.cll = [];
         for (const e of this._ll) this.cll.push(e)
     }
     SetIndexPrepareSelectBuff(e, t)
     {
-
         this.myn[e] = t
     }
     GetIndexPrepareSelectBuff(e)
     {
-
         return this.myn[e]
     }
     GetIndexPrepareSelectScoreBuff(e)
     {
-
         return this.cll[e]
     }
     SetPrepareSelectBuff(e)
     {
-
         this.myn = [];
         for (const t of e) this.myn.push(t)
     }
     SetPrepareSelectScoreBuff(e)
     {
-
         this.cll = [];
         for (const t of e) this.cll.push(t)
     }
     GetBuffMaxCount()
     {
-
         return this.tyn.length
     }
     SetIndexTeamMembers(e, t)
     {
-
         this.dyn.length <= e ? this.dyn.push(t) : this.dyn[e] = t
     }
     ReSortTeamMembers()
     {
-
         var t = [];
         for (const e of this.dyn) 0 < e && t.push(e);
         for (let e = t.length; e < this.dyn.length; e++) t.push(0);
@@ -194,22 +164,18 @@ class BossRushTeamInfo
     }
     SetCurrentTeamMembers(e)
     {
-
         this.dyn = e
     }
     GetRecommendLevel()
     {
-
         return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.LevelInfo.GetConfig().InstId, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
     }
     GetIfLevelTooLow()
     {
-
         let e = 0;
         t = 0;
         for (const r of this.dyn)
         {
-
             var s = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r);
             s = (s && (e += s.GetLevelData().GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r));
             s && (e += s.GetLevelData().GetLevel(), t++)
@@ -218,23 +184,19 @@ class BossRushTeamInfo
     }
     Clear()
     {
-
         this.tyn = [];
         this.dyn = []
     }
     ClearTeamInfo()
     {
-
         this.dyn = []
     }
 }
 exports.BossRushTeamInfo = BossRushTeamInfo;
 class BossRushModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CurrentSelectLevelDetailData = void 0;
         this.CurrentTeamInfo = void 0;
@@ -250,25 +212,21 @@ class BossRushModel extends ModelBase_1.ModelBase
     }
     GetFullScore(e)
     {
-
         let t = 0;
         for (const s of ModelManager_1.ModelManager.ActivityModel.GetActivityById(e).GetBossRushLevelDetailInfo()) t += s.GetScore();
         return t
     }
     GetBossRushTeamInfoByActivityId(e)
     {
-
         let t = this.gyn.get(e);
         return t || (t = new BossRushTeamInfo; this.gyn.set(e, t)), t
     }
     GetHaveUnTakeRewardIds(e)
     {
-
         var t = this.GetFullScore(e);
         s = [];
         for (const o of [])
         {
-
             var r;
             0 <= t && (r = this.fyn.get(e)) && !r.includes(o) && s.push(o)
         }
@@ -276,12 +234,10 @@ class BossRushModel extends ModelBase_1.ModelBase
     }
     GetLevelSelectRoleIds(e)
     {
-
         return e.GetCurrentTeamMembers()
     }
     CheckInBossRush()
     {
-
         return 20 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.CreatureModel.GetInstanceId())?.InstSubType && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()
     }
 }

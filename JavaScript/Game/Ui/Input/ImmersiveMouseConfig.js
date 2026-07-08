@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ImmersiveMouseConfig = void 0;
@@ -10,15 +9,12 @@ ImmersiveMouseByViewName_1 = require("../../../Core/Define/ConfigQuery/Immersive
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class ImmersiveMouseConfig extends ConfigBase_1.ConfigBase
 {
-
     GetAllImmersiveMouseViewConfig()
     {
-
         return ImmersiveMouseAll_1.configImmersiveMouseAll.GetConfigList()
     }
     GetImmersiveMouseViewConfigByViewName(e)
     {
-
         return ImmersiveMouseByViewName_1.configImmersiveMouseByViewName.GetConfig(e)
     }
 }

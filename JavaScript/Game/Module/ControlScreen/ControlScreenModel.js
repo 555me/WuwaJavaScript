@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ControlScreenModel = void 0;
@@ -13,10 +12,8 @@ CharacterUnifiedStateTypes_1 = require("../../NewWorld/Character/Common/Componen
 ControlScreenDefine_1 = require("./ControlScreenDefine");
 class ControlScreenModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Dqt = ControlScreenDefine_1.DEFAULT_COMMON_ROTATION_RATE;
         this.Rqt = ControlScreenDefine_1.DEFAULT_ARM_ROTATION_RATE;
@@ -34,7 +31,6 @@ class ControlScreenModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return this.MinTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MinTouchMoveDifference");
         this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTouchMoveDifference");
         this.MaxTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MaxTouchMoveValue");
@@ -45,68 +41,55 @@ class ControlScreenModel extends ModelBase_1.ModelBase
     }
     SetCurrentTouchTimeStamp(e)
     {
-
         this.Aqt = e
     }
     SetCurrentTouchId(e)
     {
-
         this.Pqt = e
     }
     SetCurrentEnterComponent(e)
     {
-
         this.Bqt = e
     }
     SetCurrentPressComponent(e)
     {
-
         this.bqt = e
     }
     IsDoubleTouch(e)
     {
-
         return 1 === this.GetTouchEmptyFingerDataCount() && e === this.Pqt && TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.Aqt <= this.xqt
     }
     IsDoubleTouchResetCameraComponent(e, t)
     {
-
         return !(!this.Bqt?.IsValid() || !this.bqt?.IsValid() || !this.Bqt.ComponentHasTag(t) && !this.bqt.ComponentHasTag(t)) && e.IsTouchComponentContainTag(t)
     }
     AddTouchEmptyFingerData(e)
     {
-
         var t = e.GetFingerIndex();
         this.wqt.set(t, e)
     }
     RemoveTouchEmptyFingerData(e)
     {
-
         e = e.GetFingerIndex();
         this.wqt.delete(e)
     }
     GetTouchEmptyFingerDataCount()
     {
-
         return this.wqt.size
     }
     get IsTouching()
     {
-
         return 0 < this.wqt.size
     }
     IsTouchEmpty(e)
     {
-
         return this.wqt.has(e)
     }
     GetTouchEmptyFingerDataByCount(e)
     {
-
         var t = [];
         for (const o of this.wqt.values())
         {
-
             if (e <= t.length) break;
             t.push(o)
         }
@@ -114,23 +97,19 @@ class ControlScreenModel extends ModelBase_1.ModelBase
     }
     SetCommonRotationScreenRate(e)
     {
-
         this.Dqt = e
     }
     SetArmRotationScreenRate(e)
     {
-
         this.Rqt = e
     }
     RefreshRotationScreenRate()
     {
-
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e && e.Entity.GetComponent(188).DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.Uqt = this.Rqt : this.Uqt = this.Dqt
+        e && e.Entity.GetComponent(190).DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.Uqt = this.Rqt : this.Uqt = this.Dqt
     }
     GetRotationScreenRate()
     {
-
         return this.Uqt
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionAkEventType = exports.unionToUnionAkEventType = exports.UnionAkEventType = void 0;
@@ -12,10 +11,8 @@ var UnionAkEventType;
 
 function unionToUnionAkEventType(e, n)
 {
-
     switch (UnionAkEventType[e])
     {
-
         case "NONE":
             return;
         case "BoxAkEvent":
@@ -31,10 +28,8 @@ function unionToUnionAkEventType(e, n)
 
 function unionListToUnionAkEventType(e, n, t)
 {
-
     switch (UnionAkEventType[e])
     {
-
         case "NONE":
             return;
         case "BoxAkEvent":
@@ -48,7 +43,6 @@ function unionListToUnionAkEventType(e, n, t)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.BoxAkEvent = 1] = "BoxAkEvent";
     e[e.DefaultAkEvent = 2] = "DefaultAkEvent";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LoadingViewBase = void 0;
@@ -20,10 +19,8 @@ BackToGameDefine_1 = require("../../Login/BackToGameDefine");
 LoadingShowData_1 = require("../Data/LoadingShowData");
 class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Uvi = 0;
         this.ttd = 0;
@@ -32,35 +29,29 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
         this.fla = void 0;
         this.eu1 = e =>
         {
-
             this.OnLevelSequencePlayerBandStateChange(e)
         }
     }
     OnBeforeCreate()
     {
-
         ModelManager_1.ModelManager.LoadingModel.SetIsLoadingView(!0)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelSequencePlayerBandStateChange; this.eu1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelSequencePlayerBandStateChange; this.eu1)
     }
     GetGenderImage(e)
     {
-
         var i = ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
         e = ConfigManager_1.ConfigManager.LoadingConfig.GetBroadcastImageConfig(e);
         if (e) return 0 === i ? e.ImageF : e.ImageM
     }
     PPc()
     {
-
         this.ShowData = new LoadingShowData_1.LoadingShowData;
         this.ShowData.Initialize();
         let e = this.GetGenderImage(this.ShowData.GetImageId());
@@ -70,7 +61,6 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
     {}
     OnStart()
     {
-
         var e;
         HotFixSceneManager_1.HotFixSceneManager.StopHotPatchBgm();
         this.PPc();
@@ -79,7 +69,6 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
     }
     ChangeShowTips()
     {
-
         this.Uvi = 0;
         var e = this.ShowData.GetNextTip();
         e && (ModelManager_1.ModelManager.LoadingModel.SetLoadingTitle(e.Title), ModelManager_1.ModelManager.LoadingModel.SetLoadingTips(e.TipsText); this.UpdateShowTipsUi(e.Title, e.TipsText))
@@ -88,12 +77,10 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
     {}
     OnAfterShow()
     {
-
         this.fla && this.GetRootItem().SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadingViewOnAfterShow)
     }
     OnTick(e)
     {
-
         e /= TimeUtil_1.TimeUtil.InverseMillisecond;
         this.ttd += e;
         this.kvi(e);
@@ -102,10 +89,8 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
     }
     kvi(e)
     {
-
         if (!this.wvi)
         {
-
             var i = ModelManager_1.ModelManager.LoadingModel;
             t = MathCommon_1.MathCommon.ProgressTotalValue;
             e = i.CurrentProgress + i.Speed * i.SpeedRate * e;
@@ -113,7 +98,6 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
             e = a / t;
             for (i.CurrentProgress = a; this.cEo(e, a); i.ReachHandleQueue.Size;)
             {
-
                 var r = i.ReachHandleQueue.Front;
                 if (r[0] > a) break;
                 i.ReachHandleQueue.Pop(), r[1](), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16, "TickProgress", ["progress", a])
@@ -124,14 +108,12 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
     }
     Nvi()
     {
-
         var e = ModelManager_1.ModelManager.LoadingModel.CurrentProgress;
         i = e / MathCommon_1.MathCommon.ProgressTotalValue;
         this.cEo(i, e)
     }
     cEo(e, i)
     {
-
         this.fla?.SetProgress(e);
         this.UpdateProgressRate(e);
         this.UpdateProgressValue(i)
@@ -140,25 +122,21 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase
     {}
     OnBeforeDestroyImplement()
     {
-
         var e = ModelManager_1.ModelManager.LoadingModel;
         if (e)
             for (e.SetIsLoadingView(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor); e.ReachHandleQueue.Size;) e.ReachHandleQueue.Pop()[1](), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16, "OnBeforeDestroyImplement", ["loadingModel.ReachHandleQueue.Size", e.ReachHandleQueue.Size])
     }
     OnAfterDestroy()
     {
-
         this.fla?.Close()
     }
     SetTextProgressValue(e, i; t = "")
     {
-
         i = Math.round(i);
         this.GetText(e).SetText("" + i + t)
     }
     SetTextureProgressRate(e, i)
     {
-
         this.GetTexture(e).SetFillAmount(i)
     }
 }

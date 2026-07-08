@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.WeeklyRogueResultCheckView = void 0;
@@ -14,10 +13,8 @@ ButtonItem_1 = require("../../Common/Button/ButtonItem");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class WeeklyRogueResultCheckView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BYd = 0;
         this.kYd = 0;
@@ -25,34 +22,28 @@ class WeeklyRogueResultCheckView extends UiViewBase_1.UiViewBase
         this.qYd = void 0;
         this.Vho = () =>
         {
-
             this.CloseMe()
         };
         this.Hho = () =>
         {
-
             UiManager_1.UiManager.CloseView(this.Info.Name; t =>
             {
-
                 ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueWeekly)?.InstanceSettleRequest()
             })
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText]]
     }
     OnBeforeCreate()
     {
-
         var t = this.OpenParam;
         this.BYd = t?.CurrentInGameScore ?? 0;
         this.kYd = t?.MaxInGameScore ?? 0
     }
     OnStart()
     {
-
         this.OYd = new ButtonItem_1.ButtonItem(this.GetItem(1));
         this.qYd = new ButtonItem_1.ButtonItem(this.GetItem(2));
         this.OYd.SetFunction(this.Vho);

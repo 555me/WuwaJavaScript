@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityRegressSignPanel = void 0;
@@ -17,10 +16,8 @@ ActivityTitleTypeA_1 = require("../../UniversalComponents/Title/ActivityTitleTyp
 ActivityRegressSignInRewardItem_1 = require("./ActivityRegressSignInRewardItem");
 class ActivityRegressSignPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.LNe = void 0;
         this.oma = [];
@@ -28,24 +25,20 @@ class ActivityRegressSignPanel extends UiPanelBase_1.UiPanelBase
         this.$pt = void 0;
         this.kOe = e =>
         {
-
             this.mGe()
         };
         this.u6e = e =>
         {
-
             e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetSignRewardEntityId(e + 1);
             ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestClaimSignReward(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA;
         var e = this.GetItem(0);
         i = [this.GetItem(1);
@@ -57,7 +50,6 @@ this.GetItem(6);
 this.GetItem(7)];
         await Promise.all([this.LNe.CreateThenShowByActorAsync(e.GetOwner()), i.map(async e =>
         {
-
             var i = new ActivityRegressSignInRewardItem_1.ActivityRegressSignInRewardItem;
             i.RegisterItemClickCallBack(this.u6e), await i.CreateThenShowByActorAsync(e.GetOwner());
             this.oma.push(i)
@@ -67,34 +59,28 @@ this.GetItem(7)];
     }
     OnBeforeShow()
     {
-
         this.$pt.PlaySequence("Start")
     }
     async OnBeforeHideAsync()
     {
-
         await this.$pt.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
     OnAfterHide()
     {
-
         this.jm()
     }
     OnBeforeDestroy()
     {
-
         this.jm(), ModelManager_1.ModelManager.ActivityRegressModel.ClearSignRewardConfig()
     }
     RefreshView()
     {
-
         ModelManager_1.ModelManager.ActivityRegressModel.SetupSignRewardConfig();
         this.mGe();
         this.ama()
     }
     mGe()
     {
-
         this.LNe.SetTitleByTextId("RecallActivity_Sign_Title");
         var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData,
             [e, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(e);
@@ -103,12 +89,10 @@ this.GetItem(7)];
     }
     ama()
     {
-
         for (var [e, i] of this.oma.entries()) i.RefreshByData(e)
     }
     jm()
     {
-
         TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma); this.sma = void 0)
     }
 }

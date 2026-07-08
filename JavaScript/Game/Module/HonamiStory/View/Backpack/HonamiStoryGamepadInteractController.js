@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.HonamiStoryGamepadInteractController = void 0;
@@ -11,10 +10,8 @@ HonamiStoryDefine_1 = require("../../HonamiStoryDefine");
 HonamiStoryInteractOperateAgent_1 = require("./HonamiStoryInteractOperateAgent");
 class HonamiStoryGamepadInteractController
 {
-
     constructor()
     {
-
         this.PanelBaseList = [];
         this.Tgd = new HonamiStoryInteractOperateAgent_1.HonamiStoryInteractOperateAgent;
         this.ykm = -1;
@@ -22,22 +19,18 @@ class HonamiStoryGamepadInteractController
     }
     RegisterPanel(t)
     {
-
         this.PanelBaseList.push(t)
     }
     ClearPanel()
     {
-
         this.PanelBaseList = []
     }
     get lbi()
     {
-
         return ModelManager_1.ModelManager.HonamiStoryModel.GetGamepadLogic()
     }
     CheckOverflowByLeftOrRight(t, e, i, r)
     {
-
         t %= i;
         let s = 0;
         e = e.GetData();
@@ -46,42 +39,35 @@ class HonamiStoryGamepadInteractController
     }
     HasFallingPile()
     {
-
         return 2 < this.PanelBaseList.length
     }
     ZKm(t)
     {
-
         t = HonamiStoryDefine_1.HonamiBackpackTypeMap.get(t);
         if (t) return ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(t)
     }
     GetBackpackCapacity(t)
     {
-
         let e = 0;
         t = this.ZKm(t);
         return e = t ? t.GetCapacity() : e
     }
     GetBackpackWidth(t)
     {
-
         let e = 0;
         t = this.ZKm(t);
         return e = t ? t.GetWidthCount() : e
     }
     eXm(t, e)
     {
-
         return Math.floor(t / e)
     }
     tXm(t, e)
     {
-
         return t % e
     }
     Mkm(t, e, i, r)
     {
-
         var s, a;
         o = this.tXm(t, r);
         t = this.eXm(t, r);
@@ -91,7 +77,6 @@ class HonamiStoryGamepadInteractController
     }
     Ekm(t, e)
     {
-
         let i = 0;
         r = 0;
         s = 0;
@@ -101,26 +86,21 @@ class HonamiStoryGamepadInteractController
     }
     GetGridItemListByBackpackType(t)
     {
-
         let e = [];
         for (const i of this.PanelBaseList)
             if (i.GetBackpackType() === t)
             {
-
                 e = i.GetCurrentGridListGamepad();
                 break
             } return e
     }
     GetGridItemByPosition(t, e)
     {
-
         for (const r of this.GetGridItemListByBackpackType(e))
         {
-
             var i = r.GetData();
             if (i)
             {
-
                 if (i.GetPosition() === t || i.GetGridFillPositionList().includes(t)) return r
             }
             else if (r.GetEmptyPosition() === t) return r
@@ -128,37 +108,31 @@ class HonamiStoryGamepadInteractController
     }
     GetPanelByBackpackType(t)
     {
-
         let e = void 0;
         for (const i of this.PanelBaseList)
             if (i.GetBackpackType() === t)
             {
-
                 e = i;
                 break
             } return e
     }
     GetPanelByGridItem(t)
     {
-
         let e = void 0;
         for (const i of this.PanelBaseList)
             for (const r of i.GetCurrentGridListGamepad())
                 if (r === t)
                 {
-
                     e = i;
                     break
                 } return e
     }
     GetPanelIndexByGridItem(t)
     {
-
         let e = 0;
         t = this.GetPanelByGridItem(t);
         if (t) switch (t.GetBackpackType())
         {
-
             case 3:
                 e = 1;
                 break;
@@ -173,13 +147,11 @@ class HonamiStoryGamepadInteractController
     }
     GetEquipIndexByGridItem(t)
     {
-
         var e = this.PanelBaseList.find(t => 3 === t.GetBackpackType());
         let i = 0;
         if (e)
             for (const r of e.GetCurrentGridListGamepad())
             {
-
                 if (r === t) break;
                 i++
             }
@@ -187,7 +159,6 @@ class HonamiStoryGamepadInteractController
     }
     OnPickUp(t)
     {
-
         var e;
         i = this.GetPanelByGridItem(t);
         !i || 0 !== (e = i.GetBackpackType()) && 2 !== e && 1 !== e || (this.ykm = this.GetBackpackWidth(i.GetBackpackType()); this.Skm = this.Ekm(t; this.ykm));
@@ -200,33 +171,27 @@ class HonamiStoryGamepadInteractController
     }
     OnMove(t)
     {
-
         var e = this.GetPanelByGridItem(t);
         e ? this.Tgd.TargetOperateBackpack !== e ? (this.Tgd.TargetOperateBackpack?.OnHoverEnd(); this.Tgd.TargetOperateBackpack = e; this.Tgd.TargetOperateBackpack?.OnHoverGamepad(t; this.Skm; this.Tgd)) : this.Tgd.TargetOperateBackpack.OnHoverGamepad(t; this.Skm; this.Tgd) : (this.Tgd.TargetOperateBackpack?.OnHoverEnd(); this.Tgd.TargetOperateBackpack = void 0; this.Tgd.TargetPosition = -1)
     }
     OnPutDown(t)
     {
-
         this.bgd(t);
         this.Tgd.TargetOperateBackpack && this.Tgd.TargetOperateBackpack.OnHoverEnd()
     }
     bgd(t)
     {
-
         if (this.Tgd.TargetOperateBackpack && this.Tgd.StartOperateBackpack)
         {
-
             var e = [];
             if (this.Tgd.TargetOperateBackpack === this.Tgd.StartOperateBackpack)
             {
-
                 var i = this.Tgd.TargetOperateBackpack.GetUpdateInfoInSameBackpackGamepad(t; this.Tgd.OperateData);
                 if (!i) return void this.lbi.Reset();
                 e.push(i)
             }
             else
             {
-
                 i = this.Tgd.TargetOperateBackpack.GetExchangeItemSetGamepad(t; this.Tgd.OperateData);
                 if (!i) return void this.lbi.Reset();
                 var r = this.Tgd.TargetOperateBackpack.GetUpdateInfoInReceiveBackpackGamepad(t; this.Tgd.OperateData, i);
@@ -241,7 +206,6 @@ class HonamiStoryGamepadInteractController
     }
     Reset()
     {
-
         this.ykm = -1;
         this.Skm = -1;
         for (const t of this.PanelBaseList) t.OnHoverEnd()

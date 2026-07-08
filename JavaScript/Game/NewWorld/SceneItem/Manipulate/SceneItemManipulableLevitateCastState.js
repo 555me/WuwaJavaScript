@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SceneItemManipulableLevitateCastState = void 0;
@@ -22,10 +21,8 @@ SPHERE_TRACE_RADIUS = 50;
 PROFILE_KEY = "[SceneItemManipulableLevitateCastState.GetTraceResult]";
 class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastState_1.SceneItemManipulableCastState
 {
-
     constructor(t, e, i)
     {
-
         super(t, e, i);
         this.xVs = void 0;
         this.Anr = -0;
@@ -42,7 +39,6 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
         this.xsr = Vector_1.Vector.Create();
         this.BVs = (t, e) =>
         {
-
             this.SceneItem?.SetState(1, "LevitateCastState OnHit")
         };
         this.xVs = this.SceneItem.Config.ThrowCfg.MotionConfig;
@@ -53,7 +49,6 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
         this.wsr = this.Anr * this.bnr;
         this.PVs = this.wsr, StringUtils_1.StringUtils.IsEmpty(this.xVs.VelocityCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(this.xVs.VelocityCurve, UE.CurveFloat; t =>
         {
-
             this.$We = t;
             t = this.GetCastPath(!0);
             this.PVs = Vector_1.Vector.Dist(t[0], t[t.length - 1])
@@ -61,7 +56,6 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     OnEnter()
     {
-
         super.OnEnter();
         this.Bnr = 0;
         this.Gnr.DeepCopy(this.Asr);
@@ -71,35 +65,29 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     OnExit()
     {
-
         this.SceneItem.ActorComp.Owner.OnActorHit.Remove(this.BVs);
         this.SceneItem.ForceMoving = !1;
         this._Qs()
     }
     _Qs()
     {
-
         var t = Protocol_1.Aki.Protocol._$s.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(this.SceneItem.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Call(17680, t; t =>
         {
-
             t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29629)
         })
     }
     SetVelocityDirection(t)
     {
-
         this.XWe.DeepCopy(t)
     }
     OnTick(t)
     {
-
         return this.UpdateLocation(t);
         this.UpdateRotationAccordingToVelocity(), !0
     }
     UpdateLocation(t)
     {
-
         this.Bnr += t;
         this.Bnr = Math.min(this.Bnr; this.bnr);
         t = this.wVs(this.Gnr, t);
@@ -107,7 +95,6 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     wVs(t, e)
     {
-
         let i = Vector_1.Vector.Create();
         this.xsr.Multiply(this.Anr * e, i);
         this.$We?.IsValid() && i.MultiplyEqual(this.$We.GetFloatValue(this.Bnr));
@@ -117,15 +104,13 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     GetCastPath(t = !1)
     {
-
-        t ? (CameraController_1.CameraController.CameraRotator.Vector(this.xsr); this.Asr = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocation)) : this.bVs();
+        t ? (CameraController_1.CameraController.MainModel.CameraRotator.Vector(this.xsr); this.Asr = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocation)) : this.bVs();
         var e = [];
         let i = Vector_1.Vector.Create(this.Asr);
         e.push(i);
         var s = this.bnr;
         for (let t = this.Bnr = 0; t < s; t += this.qnr)
         {
-
             this.Bnr += this.qnr;
             var a = this.wVs(i; this.qnr);
             if (i = a, e.push(a), a.Equals(this.Psr)) break
@@ -134,7 +119,6 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     koe()
     {
-
         SceneItemManipulableLevitateCastState.bsr = UE.NewObject(UE.TraceSphereElement.StaticClass());
         SceneItemManipulableLevitateCastState.bsr.WorldContextObject = this.SceneItem.ActorComp.Owner;
         SceneItemManipulableLevitateCastState.bsr.bIsSingle = !0;
@@ -147,10 +131,9 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     bVs()
     {
-
         this.Asr = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocation);
         var t = Vector_1.Vector.Create(0, 0, 0);
-        e = (CameraController_1.CameraController.CameraRotator.Vector(t), void 0 === SceneItemManipulableLevitateCastState.bsr && this.koe(), Vector_1.Vector.Create(CameraController_1.CameraController.CameraLocation));
+        e = (CameraController_1.CameraController.MainModel.CameraRotator.Vector(t), void 0 === SceneItemManipulableLevitateCastState.bsr && this.koe(), Vector_1.Vector.Create(CameraController_1.CameraController.MainModel.CameraLocation));
         i = Vector_1.Vector.Create(e);
         t = (i.AdditionEqual(t.MultiplyEqual(this.PVs)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(SceneItemManipulableLevitateCastState.bsr, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(SceneItemManipulableLevitateCastState.bsr, i), TraceElementCommon_1.TraceElementCommon.SphereTrace(SceneItemManipulableLevitateCastState.bsr, PROFILE_KEY));
         this.Psr = Vector_1.Vector.Create(i), t && SceneItemManipulableLevitateCastState.bsr.HitResult.bBlockingHit && TraceElementCommon_1.TraceElementCommon.GetHitLocation(SceneItemManipulableLevitateCastState.bsr.HitResult, 0; this.Psr);
@@ -161,7 +144,6 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     }
     IsNoLockCasting()
     {
-
         return !0
     }
 }(exports.SceneItemManipulableLevitateCastState = SceneItemManipulableLevitateCastState).bsr = void 0;

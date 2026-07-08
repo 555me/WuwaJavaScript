@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TutorialModel = void 0;
@@ -12,10 +11,8 @@ ConfigManager_1 = require("../../Manager/ConfigManager");
 TutorialDefine_1 = require("./TutorialDefine");
 class TutorialModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.RewardInfo = void 0;
         this.RewardList = [];
@@ -25,10 +22,8 @@ class TutorialModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         for (const t in TutorialDefine_1.ETutorialType)
         {
-
             var e = Number(t);
             isNaN(e) || this.bRo.set(e, new Map)
         }
@@ -36,10 +31,8 @@ class TutorialModel extends ModelBase_1.ModelBase
     }
     InitTutorialTotalData()
     {
-
         for (const r of Array.from(this.qRo.values()))
         {
-
             var e = new TutorialDefine_1.TutorialSaveData;
             t = (e.TimeStamp = r.TimeStamp; e.TutorialId = r.TutorialId; e.HasRedDot = r.HasRedDot, e.TutorialData.TutorialType);
             i = e.TutorialData.Id;
@@ -50,16 +43,13 @@ class TutorialModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         for (const e of this.bRo.values()) e.clear();
         return this.bRo.clear(), !0
     }
     InitUnlockTutorials(e)
     {
-
         for (const r of e)
         {
-
             var t = new TutorialDefine_1.TutorialSaveData;
             i = (t.TimeStamp = r.aws; t.TutorialId = r.s5n; t.HasRedDot = !r.nOs, t.TutorialData.TutorialType);
             Object.values(TutorialDefine_1.ETutorialType).includes(i) && (this.bRo.get(i).has(t.TutorialId) || (this.bRo.get(i).set(t.TutorialId, t); this.qRo.set(t.TutorialId, t)); this.InvokeTutorialRedDot(t))
@@ -67,24 +57,20 @@ class TutorialModel extends ModelBase_1.ModelBase
     }
     InitDefaultUnlockTutorials()
     {
-
         var e, t;
         for (const i of ConfigManager_1.ConfigManager.GuideConfig.GetAllTutorial()) i.DefaultUnlock && ((e = new TutorialDefine_1.TutorialSaveData).TimeStamp = 0; e.TutorialId = i.Id; e.HasRedDot = !1; t = i.TutorialType, Object.values(TutorialDefine_1.ETutorialType).includes(t)) && (this.bRo.get(t).set(e.TutorialId, e); this.qRo.set(e.TutorialId, e))
     }
     UpdateUnlockTutorials(e)
     {
-
         var t = new TutorialDefine_1.TutorialSaveData;
         e = (t.TimeStamp = e.aws; t.TutorialId = e.s5n; t.HasRedDot = !e.nOs, t.TutorialData.TutorialType);
         Object.values(TutorialDefine_1.ETutorialType).includes(e) && !this.bRo.get(e).has(t.TutorialId) && (this.bRo.get(e).set(t.TutorialId, t); this.bRo.get(TutorialDefine_1.ETutorialType.All).set(t.TutorialId, t); this.qRo.set(t.TutorialId, t); this.InvokeUpdateTutorials(); this.InvokeTutorialRedDot(t))
     }
     GetUnlockedTutorialDataByType(o; e = 0)
     {
-
         var t, i, r;
         a = [];
         for (const s of this.bRo.get(o).values()) s.IsExcludedFromWiki || s.TutorialData?.ExclusiveType === e && (t = {
-
             IsTypeTitle: !1,
             TextId: s.TutorialData.GroupName,
             SavedData: s,
@@ -92,7 +78,6 @@ class TutorialModel extends ModelBase_1.ModelBase
         }, s.HasRedDot && this.InvokeTutorialRedDot(s), a.push(t));
         if (a.sort((e, t) =>
             {
-
                 var i, r;
                 return e.SavedData.HasRedDot && !t.SavedData.HasRedDot ? -1 : !e.SavedData.HasRedDot && t.SavedData.HasRedDot ? 1 : e.SavedData.HasRedDot && t.SavedData.HasRedDot || o === TutorialDefine_1.ETutorialType.All ? t.SavedData.TimeStamp - e.SavedData.TimeStamp : (i = e.SavedData.TutorialData; r = t.SavedData.TutorialData, e.SavedData.TimeStamp !== t.SavedData.TimeStamp ? e.SavedData.TimeStamp - t.SavedData.TimeStamp : i.TutorialOrder !== r.TutorialOrder ? i.TutorialOrder - r.TutorialOrder : i.Id - r.Id)
             }), o !== TutorialDefine_1.ETutorialType.All || 0 !== e) return a;
@@ -100,35 +85,29 @@ class TutorialModel extends ModelBase_1.ModelBase
         for ([i, r] of a.entries())
             if (!r.SavedData.HasRedDot)
             {
-
                 n = i + TutorialDefine_1.TutorialUtils.MaxLatestTutorial;
                 break
             } return a.slice(0, n)
     }
     RemoveRedDotTutorialId(e)
     {
-
         this.qRo.has(e) && ((e = this.qRo.get(e)).HasRedDot = !1; this.InvokeTutorialRedDot(e))
     }
     RedDotCheckIsNewTutorial(e)
     {
-
         return this.qRo.get(e)?.HasRedDot ?? !1
     }
     InvokeUpdateTutorials()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTutorialUpdate)
     }
     InvokeTutorialRedDot(e)
     {
-
         var t = e ? e.TutorialId : 0;
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotNewTutorial, t), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotNewTutorialType, TutorialDefine_1.ETutorialType.All)
     }
     RedDotCheckIsNewTutorialType(e)
     {
-
         if (this.bRo.has(e))
             for (const t of this.bRo.get(e).values())
                 if (t.TutorialData?.ExclusiveType === this.CurrentExclusiveType && t.HasRedDot && !t.IsExcludedFromWiki) return !0;
@@ -136,19 +115,15 @@ class TutorialModel extends ModelBase_1.ModelBase
     }
     MakeSearchList(e, t; i = 0)
     {
-
         let r = void 0;
         var o = [];
         try
         {
-
             r = new RegExp(e, "i")
         }
         catch
         {
-
             return {
-
                 ItemData: o,
                 HasTutorial: !1
             }
@@ -157,11 +132,9 @@ class TutorialModel extends ModelBase_1.ModelBase
         for (const u of Array.from(this.bRo.keys()).sort(e => e === t ? -1 : 1))
             if (u !== TutorialDefine_1.ETutorialType.All)
             {
-
                 var n;
                 s = [];
                 for (const l of this.bRo.get(u).values()) l.IsExcludedFromWiki || l.TutorialData?.ExclusiveType !== i || (n = l.GetTutorialTitle()).search(r) < 0 || (n = {
-
                     IsTypeTitle: !1,
                     TextId: l.TutorialData.GroupName,
                     SavedData: l,
@@ -169,19 +142,16 @@ class TutorialModel extends ModelBase_1.ModelBase
                 }; a = !0, s.push(n));
                 t === TutorialDefine_1.ETutorialType.All ? o.push(...s) : s.length && (o.push(
                 {
-
                     IsTypeTitle: !0,
                     TextId: TutorialDefine_1.TutorialUtils.GetTutorialTypeTxt(u)
                 }), o.push(...s))
             } return {
-
             ItemData: o,
             HasTutorial: a
         }
     }
     GetSavedDataById(e)
     {
-
         return this.qRo.get(e)
     }
 }

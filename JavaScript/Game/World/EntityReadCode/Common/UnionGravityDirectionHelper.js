@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionGravityDirectionHelper = void 0;
@@ -12,13 +11,10 @@ FbGravityDirectionVectorInfo_1 = require("./FbGravityDirectionVectorInfo");
 FbGravityDirectionWorldAxis_1 = require("./FbGravityDirectionWorldAxis");
 class UnionGravityDirectionHelper
 {
-
     static GetUnionGravityDirectionObject(t)
     {
-
         switch (t)
         {
-
             case fb_common_1.UnionGravityDirection.GravityDirectionByEntityGravity:
                 return new fb_common_1.GravityDirectionByEntityGravity;
             case fb_common_1.UnionGravityDirection.GravityDirectionSelfRotation:
@@ -33,10 +29,8 @@ class UnionGravityDirectionHelper
     }
     static ReadUnionGravityDirection(t, i)
     {
-
         if (void 0 !== i) switch (t)
         {
-
             case fb_common_1.UnionGravityDirection.GravityDirectionByEntityGravity:
                 return FbGravityDirectionByEntityGravity_1.FbGravityDirectionByEntityGravity.Create(i);
             case fb_common_1.UnionGravityDirection.GravityDirectionSelfRotation:

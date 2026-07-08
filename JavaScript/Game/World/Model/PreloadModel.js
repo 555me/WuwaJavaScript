@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PreloadModel = exports.EntityAssetElement = exports.CommonAssetElement = exports.AssetElement = exports.preloadAssetTypeForName = void 0;
@@ -15,10 +14,8 @@ ModelManager_1 = require("../../Manager/ModelManager");
 exports.preloadAssetTypeForName = new Map([[0, "Animation"], [5, "AnimationBlueprint"], [2, "Audio"], [1, "Effect"], [4, "Material"], [3, "Mesh"], [6, "Other"]]);
 class AssetElement
 {
-
     constructor()
     {
-
         this.AssetForIndexMap = new Map;
         this.HasError = !1;
         this.AssetPathSet = new Set;
@@ -33,59 +30,48 @@ class AssetElement
     }
     CheckPath(t)
     {
-
         return !(!t || 0 === t.length) || (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "搜集资源失败，asset=undefined或asset.length=0。"), !1)
     }
     AddPath(t)
     {
-
         return !this.AssetPathSet.has(t) && (this.AssetPathSet.add(t), !0)
     }
     AddObject(t, e)
     {}
     AddMajorAsset(t)
     {
-
         this.CheckPath(t) && this.AddPath(t) && this.MajorAssets.add(t)
     }
     AddAnimationAsset(t)
     {
-
         this.CheckPath(t) && this.AddPath(t) && this.AnimationAssetSet.add(t)
     }
     AddEffectAsset(t)
     {
-
         return !!this.CheckPath(t) && !!this.AddPath(t) && (this.EffectAssetSet.add(t), !0)
     }
     AddAudioAsset(t)
     {
-
         this.CheckPath(t) && this.AddPath(t) && this.AudioAssetSet.add(t)
     }
     AddMeshAsset(t)
     {
-
         this.CheckPath(t) && this.AddPath(t) && this.MeshAssetSet.add(t)
     }
     AddMaterialAsset(t)
     {
-
         this.CheckPath(t) && this.AddPath(t) && this.MaterialAssetSet.add(t)
     }
     AddOtherAsset(t)
     {
-
         this.CheckPath(t) && this.AddPath(t) && this.OtherAssetSet.add(t)
     }
     AddAnimationBlueprintClassAsset(t)
     {
-
         this.CheckPath(t) && this.AddPath(t) && this.AnimationBlueprintClassAssetSet.add(t)
     }
     NeedLoadCount()
     {
-
         var t = this.OtherAssetSet.size;
         e = this.AnimationAssetSet.size;
         s = this.AudioAssetSet.size;
@@ -93,7 +79,6 @@ class AssetElement
     }
     Clear()
     {
-
         this.AssetPathSet.clear();
         this.OtherAssetSet.clear();
         this.MaterialAssetSet.clear();
@@ -105,7 +90,6 @@ class AssetElement
     }
     GetLoadPriority()
     {
-
         return 100
     }
     PrintDebugInfo()
@@ -113,27 +97,22 @@ class AssetElement
 }
 class CommonAssetElement extends(exports.AssetElement = AssetElement)
 {
-
     AddObject(t, e)
     {
-
         ModelManager_1.ModelManager.PreloadModel.HoldPreloadObject.AddCommonAsset(e)
     }
     PrintDebugInfo()
     {}
     Clear()
     {
-
         ModelManager_1.ModelManager.PreloadModel.HoldPreloadObject.ClearCommonAsset(), super.Clear()
     }
 }
 exports.CommonAssetElement = CommonAssetElement;
 class EntityAssetElement extends AssetElement
 {
-
     constructor(t)
     {
-
         super();
         this.IEr = 100;
         this.uar = 0;
@@ -151,82 +130,66 @@ class EntityAssetElement extends AssetElement
     }
     get LoadState()
     {
-
         return this.uar
     }
     set LoadState(t)
     {
-
         this.uar = t
     }
     get CollectMinorAsset()
     {
-
         return this.car
     }
     set CollectMinorAsset(t)
     {
-
         this.car = t
     }
     get Entity()
     {
-
         return this.Kpo?.Entity
     }
     get EntityHandle()
     {
-
         return this.Kpo
     }
     get BlueprintClassPath()
     {
-
         return this.mar
     }
     set BlueprintClassPath(t)
     {
-
         this.mar = t
     }
     get CharacterPath()
     {
-
         return this.TEr
     }
     set CharacterPath(t)
     {
-
         this.TEr = t
     }
     get PartHitEffectPath()
     {
-
         return this.LEr
     }
     set PartHitEffectPath(t)
     {
-
         this.LEr = t
     }
     get SkillDataTable()
     {
-
         return this.DEr
     }
     set SkillDataTable(t)
     {
-
         this.DEr = t
     }
     AddObject(t, e)
     {
-
         this.Kpo?.Valid && ModelManager_1.ModelManager.PreloadModel.HoldPreloadObject.AddEntityAsset(this.Kpo.Id, e)
     }
     Clear()
     {
-
         ModelManager_1.ModelManager.PreloadModel.HoldPreloadObject.RemoveEntityAssets(this.Entity.Id);
         this.MajorAssets.clear();
         this.DEr = void 0;
@@ -240,7 +203,6 @@ class EntityAssetElement extends AssetElement
     }
     GetLoadPriority()
     {
-
         return this.IEr
     }
     PrintDebugInfo()
@@ -249,10 +211,8 @@ class EntityAssetElement extends AssetElement
 exports.EntityAssetElement = EntityAssetElement;
 class PreloadModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PreCreateEffect = new PreCreateEffect_1.PreCreateEffect;
         this.CommonAssetElement = new CommonAssetElement;
@@ -267,7 +227,6 @@ class PreloadModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         return GlobalData_1.GlobalData.IsPlayInEditor || (this.UEr = !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载信息", ["是否开启预加载";
 this.UEr], ["是否使用LoadOneByOne";
 this.LoadAssetOneByOneState]);
@@ -277,7 +236,6 @@ this.LoadAssetOneByOneState]);
     }
     OnClear()
     {
-
         return this.ResourcesLoadTime.length = 0;
         this.REr.Clear();
         this.REr?.IsValid() && this.REr.Clear();
@@ -287,18 +245,15 @@ this.LoadAssetOneByOneState]);
     }
     get HoldPreloadObject()
     {
-
         return this.REr
     }
     AddPreloadResource(t)
     {
-
         var e;
         this.PreloadAssetMap.has(t) ? (e = this.PreloadAssetMap.get(t); this.PreloadAssetMap.set(t, e + 1)) : this.PreloadAssetMap.set(t, 1)
     }
     RemovePreloadResource(t)
     {
-
         if (!this.PreloadAssetMap.has(t)) return !1;
         let e = this.PreloadAssetMap.get(t);
         return 0 < e && (e--; this.PreloadAssetMap.set(t, e));
@@ -306,54 +261,44 @@ this.LoadAssetOneByOneState]);
     }
     ClearPreloadResource()
     {
-
         this.PreloadAssetMap.clear();
         this.REr.Clear();
         this.LoadingNeedWaitEntitySet.clear()
     }
     AddEntityAsset(t, e)
     {
-
         return !this.AllEntityAssetMap.has(t) && (this.AllEntityAssetMap.set(t, e), !0)
     }
     RemoveEntityAsset(t)
     {
-
         return this.AllEntityAssetMap.delete(t)
     }
     ClearEntityAsset()
     {
-
         this.AllEntityAssetMap.clear()
     }
     get IsUsePreload()
     {
-
         return this.UEr
     }
     set IsUsePreload(t)
     {
-
         this.UEr = t
     }
     AddResourcesLoadTime(t)
     {
-
         this.ResourcesLoadTime.push(t)
     }
     ClearResourcesLoadTime()
     {
-
         this.ResourcesLoadTime.length = 0
     }
     AddNeedWaitEntity(t)
     {
-
         this.LoadingNeedWaitEntitySet.add(t)
     }
     RemoveNeedWaitEntity(t)
     {
-
         this.LoadingNeedWaitEntitySet.delete(t)
     }
 }

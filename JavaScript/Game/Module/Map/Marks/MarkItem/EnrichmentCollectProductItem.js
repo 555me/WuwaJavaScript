@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EnrichmentCollectProductItem = void 0;
@@ -10,30 +9,24 @@ EnrichmentCollectProductItemView_1 = require("../MarkItemView/EnrichmentCollectP
 ServerMarkItem_1 = require("./ServerMarkItem");
 class EnrichmentCollectProductItem extends ServerMarkItem_1.ServerMarkItem
 {
-
     get MarkType()
     {
-
         return 23
     }
     constructor(e, r, t, i)
     {
-
         super(e, r, t, i)
     }
     GetMarkItemViewType()
     {
-
         return 8
     }
     CreateView()
     {
-
         return new EnrichmentCollectProductItemView_1.EnrichmentCollectProductItemView(this)
     }
     OnInitialize()
     {
-
         super.OnInitialize();
         var e = this.ServerMarkInfo;
         this.SetTrackData(e.TrackTarget);
@@ -42,16 +35,13 @@ class EnrichmentCollectProductItem extends ServerMarkItem_1.ServerMarkItem
     }
     SetConfigId(e)
     {
-
         this.OnSetConfigId(e)
     }
     OnSetConfigId(e)
     {
-
         e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
         this.OnAfterSetConfigId(
         {
-
             ShowRange: e.ShowRange,
             MarkPic: e.UnlockMarkPic,
             ShowPriority: e.ShowPriority,
@@ -61,7 +51,6 @@ class EnrichmentCollectProductItem extends ServerMarkItem_1.ServerMarkItem
     }
     GetInteractiveFlag()
     {
-
         return !1
     }
 }

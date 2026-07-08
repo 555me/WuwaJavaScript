@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SunSpiritData = void 0;
@@ -21,10 +20,8 @@ SunSpiritOccupiedByGearState_1 = require("./SunSpiritState/SunSpiritOccupiedByGe
 SunSpiritOccupiedByPlayerState_1 = require("./SunSpiritState/SunSpiritOccupiedByPlayerState");
 class SunSpiritData
 {
-
     constructor(t)
     {
-
         this.SunSpiritId = t;
         this.InstId = 0;
         this.ConfigId = 0;
@@ -46,49 +43,40 @@ class SunSpiritData
     }
     get StateType()
     {
-
         return this.ac.StateType
     }
     StopCurrentSunSpiritState()
     {
-
         this.ac.IsFinished = !0
     }
     StopAllSunSpiritState()
     {
-
         this.ac.IsFinished = !0;
         this.nsm.Clear()
     }
     SetNextSunSpiritState(t)
     {
-
         this.nsm.Push(t)
     }
     StopAllAndSetNextSunSpiritState(t; i = !1)
     {
-
         !i && 0 === this.nsm.Size && this.ac.IsSameState(t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 当前状态和目标状态相同，不执行切换") : (this.StopAllSunSpiritState(); this.SetNextSunSpiritState(t))
     }
     GetSunSpiritState()
     {
-
         return this.ac
     }
     TickState(t)
     {
-
         this.ac.IsFinished && (this.ac.Exit(), 0 < this.nsm.Size ? this.ac = this.nsm.Pop() : this.ac = new SunSpiritNoneState_1.SunSpiritNoneState(this); this.ac.Enter() || (this.ac.IsFinished = !0));
         this.ac.IsFinished || this.ac.Tick(t)
     }
     GetSunSpiritPerform()
     {
-
         return this.wQm
     }
     ChangeSunSpiritPerform(t)
     {
-
         var i = this.wQm;
         t = (this.wQm = t, Transform_1.Transform.Create());
         i = (i.GetTransform(t), i.Destroy(); this.wQm.Init());
@@ -96,7 +84,6 @@ class SunSpiritData
     }
     SetOrUpdateSunSpiritBasicDataByProto(t)
     {
-
         this.PbData = t;
         this.ConfigId = t.A5n;
         this.PlayerId = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
@@ -105,15 +92,12 @@ class SunSpiritData
     }
     RefreshSunSpiritStateByCachedProto(t)
     {
-
         this.PbData && (ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable() ? this.PbData.oom?.rom ? this.StopAllAndSetNextSunSpiritState(new SunSpiritOccupiedByGearState_1.SunSpiritOccupiedByGearState(this; this.PbData.oom?.rom ?? 0; this.PbData.oom?.c5n ?? 0), t) : this.StopAllAndSetNextSunSpiritState(new SunSpiritOccupiedByPlayerState_1.SunSpiritOccupiedByPlayerState(this), t) : this.StopAllAndSetNextSunSpiritState(new SunSpiritNoneState_1.SunSpiritNoneState(this), t))
     }
     get Location()
     {
-
         if (this.asm < Time_1.Time.Frame)
         {
-
             if (this.LHo || (this.LHo = Vector_1.Vector.Create()), !this.wQm.GetTransformData(this.LHo)) return;
             this.asm = Time_1.Time.Frame
         }
@@ -121,10 +105,8 @@ class SunSpiritData
     }
     get Rotator()
     {
-
         if (this.lsm < Time_1.Time.Frame)
         {
-
             if (this.zti || (this.zti = Rotator_1.Rotator.Create()); this.hsm || (this.hsm = Quat_1.Quat.Create()), !this.wQm.GetTransformData(void 0; this.zti)) return;
             this.zti.Quaternion(this.hsm);
             this.lsm = Time_1.Time.Frame
@@ -133,15 +115,12 @@ class SunSpiritData
     }
     get Quaternion()
     {
-
         return this.Rotator?.Quaternion(this.hsm)
     }
     get Scale3D()
     {
-
         if (this.PQm < Time_1.Time.Frame)
         {
-
             if (this.LQm || (this.LQm = Vector_1.Vector.Create()), !this.wQm.GetTransformData(void 0, void 0; this.LQm)) return;
             this.PQm = Time_1.Time.Frame
         }
@@ -149,10 +128,8 @@ class SunSpiritData
     }
     get Transform()
     {
-
         if (this.DQm < Time_1.Time.Frame)
         {
-
             if (this.AQm || (this.AQm = Transform_1.Transform.Create()), !this.wQm.GetTransform(this.AQm)) return;
             this.DQm = Time_1.Time.Frame
         }
@@ -160,7 +137,6 @@ class SunSpiritData
     }
     SetLocation(t)
     {
-
         this.LHo || (this.LHo = Vector_1.Vector.Create());
         this.LHo.FromUeVector(t);
         this.asm = Time_1.Time.Frame;
@@ -168,7 +144,6 @@ class SunSpiritData
     }
     SetRotation(t)
     {
-
         this.zti || (this.zti = Rotator_1.Rotator.Create());
         this.hsm || (this.hsm = Quat_1.Quat.Create());
         var i = t;
@@ -179,7 +154,6 @@ class SunSpiritData
     }
     SetLocationAndRotation(t, i)
     {
-
         this.zti || (this.zti = Rotator_1.Rotator.Create());
         this.hsm || (this.hsm = Quat_1.Quat.Create());
         this.LHo || (this.LHo = Vector_1.Vector.Create());
@@ -192,7 +166,6 @@ class SunSpiritData
     }
     SetScale3D(t)
     {
-
         this.LQm || (this.LQm = Vector_1.Vector.Create());
         this.LQm.FromUeVector(t);
         this.PQm = Time_1.Time.Frame;
@@ -200,7 +173,6 @@ class SunSpiritData
     }
     SetTransform(t)
     {
-
         this.AQm || (this.AQm = Transform_1.Transform.Create());
         this.AQm.Set(t.GetLocation(); t.GetRotation(); t.GetScale3D());
         this.DQm = Time_1.Time.Frame;

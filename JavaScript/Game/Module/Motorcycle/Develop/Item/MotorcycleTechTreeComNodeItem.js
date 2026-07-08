@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleTechTreeComNodeItem = void 0;
@@ -13,10 +12,8 @@ GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 MotorcycleTechTreeLevelItem_1 = require("./MotorcycleTechTreeLevelItem");
 class MotorcycleTechTreeComNodeItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Node = void 0;
         this.GLl = void 0;
@@ -24,33 +21,27 @@ class MotorcycleTechTreeComNodeItem extends GridProxyAbstract_1.GridProxyAbstrac
         this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem;
         this.vmf = () =>
         {
-
             this.OnClickToggleBack?.(this.Node; this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [9, UE.UISprite], [3, UE.UIItem], [2, UE.UITexture], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.vmf]]
     }
     OnStart()
     {
-
         this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.j1a)
     }
     Refresh(e, t, r)
     {
-
         this.RefreshNodeAsyncByData(e)
     }
     async RefreshNodeAsyncByData(e)
     {
-
         if (e)
         {
-
             this.Node = e;
             var t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(e.NodeId);
             r = e.Status;
@@ -67,9 +58,7 @@ this.vmf]]
             M = [];
             for (let e = 0; e < t.TechLv.length; e++)
             {
-
                 var d = {
-
                     TargetLevel: e + 1,
                     CurLevel: l
                 };
@@ -83,7 +72,6 @@ this.GLl.RefreshByDataAsync(M)];
     }
     SelectNode()
     {
-
         this.vmf()
     }
 }

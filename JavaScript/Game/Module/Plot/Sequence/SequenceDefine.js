@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SequenceRenderSettings = exports.PlotSubtitleConfig = exports.SequenceEntityInfo = exports.FEMALE_DEFAULT = exports.MALE_DEFAULT = exports.MAX_FRAME = exports.DEFAULT_LAST_SUBTITLE_TIME = exports.PLOT_WAIT_ENTITY_TIME = exports.FEMALE_SEQ_MODEL_ID = exports.MALE_SEQ_MODEL_ID = exports.DEFAULT_SEQ_SLOT = exports.MOTOR_TAG = exports.FINAL_POS_TAG = exports.SeqStreamingSourceProxy_TAG = exports.ABP_Mouth_Slot_Name = exports.ABP_Seq_Slot_Name = exports.ABP_Base_Name = exports.FREEATTACH_TAG = exports.TALK_NPC_TAG = exports.CAMERA_TAG = exports.BOSS_TAG = exports.HERO_TAG = exports.FEMALE_TAG = exports.MALE_TAG = exports.FRAME_PER_MILLISECOND = void 0;
@@ -33,10 +32,8 @@ exports.MALE_DEFAULT = "/Game/Aki/Character/Role/MaleM/Nanzhu/Seq/BP_Nanzhu_Seq_
 exports.FEMALE_DEFAULT = "/Game/Aki/Character/Role/FemaleM/Nvzhu/Seq/BP_Nvzhu_Seq_V2.BP_Nvzhu_Seq_V2_C";
 class SequenceEntityInfo
 {
-
     constructor(e = -1; t = -1; s = 0; o = !1; r = Vector_1.Vector.Create(); i = Rotator_1.Rotator.Create(); n = !1; h = !1)
     {
-
         this.MoveCompDisableHandle = e;
         this.UeMoveCompDisableHandle = t;
         this.CacheMovementMode = s;
@@ -50,10 +47,8 @@ class SequenceEntityInfo
 exports.SequenceEntityInfo = SequenceEntityInfo;
 class PlotSubtitleConfig
 {
-
     constructor()
     {
-
         this.Subtitles = void 0;
         this.GuardTime = 0;
         this.AudioDelay = 0;
@@ -62,7 +57,6 @@ class PlotSubtitleConfig
     }
     CopyFrom(e)
     {
-
         this.Subtitles = e.Subtitles;
         this.GuardTime = e.GuardTime;
         this.AudioDelay = e.AudioDelay;
@@ -71,7 +65,6 @@ class PlotSubtitleConfig
     }
     Clear()
     {
-
         this.Subtitles = void 0;
         this.GuardTime = 0;
         this.AudioDelay = 0;
@@ -82,10 +75,8 @@ class PlotSubtitleConfig
 exports.PlotSubtitleConfig = PlotSubtitleConfig;
 class SequenceRenderSettings
 {
-
     static SetupSequenceSetting()
     {
-
         this.Znu.set(0, !0);
         this.Znu.set(1, !0);
         this.Znu.set(2, !0);
@@ -113,7 +104,6 @@ class SequenceRenderSettings
     }
     static GetTexureStreamingEnable(e)
     {
-
         return Info_1.Info.IsPcPlatform() ? this.esu.get(e) ?? !0 : Info_1.Info.IsAndroidPlatform() ? !UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.Znu.get(e) ?? !0) : Info_1.Info.IsIosPlatform() ? !UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.tsu.get(e) ?? !0) : !Info_1.Info.IsGamepadPlatform() || (this.isu.get(e) ?? !0)
     }
 }(exports.SequenceRenderSettings = SequenceRenderSettings).esu = new Map;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AiWeaponNet = void 0;
@@ -15,51 +14,43 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 MAX_SPEED_SIZE = 600;
 class AiWeaponNet
 {
-
     RegisterNet()
     {
-
         Net_1.Net.Register(23654; e =>
         {
-
             this.yje(e)
         })
     }
     UnRegisterNet()
     {
-
         Net_1.Net.UnRegister(23654)
     }
     yje(e)
     {
-
         var t = MathUtils_1.MathUtils.LongToNumber(e.F4n);
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-        t && (t = t.Entity.GetComponent(88)) && (0 !== e.nRs ? (t.RegisterCharacterDropWeaponEvent(e.nRs), t.ChangeWeaponByWeaponByConfigId(e.nRs)) : t.ClearWeaponForAi())
+        t && (t = t.Entity.GetComponent(89)) && (0 !== e.nRs ? (t.RegisterCharacterDropWeaponEvent(e.nRs), t.ChangeWeaponByWeaponByConfigId(e.nRs)) : t.ClearWeaponForAi())
     }
     SendHoldWeaponPushOnSafe(e, t)
     {
-
         var r = EntitySystem_1.EntitySystem.Get(t);
-        return !!r && !!r.GetComponent(157).CanBeUsed() && this.SendHoldWeaponPush(e, t)
+        return !!r && !!r.GetComponent(159).CanBeUsed() && this.SendHoldWeaponPush(e, t)
     }
     SendHoldWeaponPush(e, t)
     {
-
         var r = new Protocol_1.Aki.Protocol.Jcs;
         return r.F4n = this.Ije(e);
         r.d8n = this.Ije(t), Net_1.Net.Send(24977, r), !0
     }
     SendDiscardWeaponPush(e)
     {
-
         if (0 === e.AiWeaponConfigId) return !1;
         var t = ModelManager_1.ModelManager.AiWeaponModel.GetWeaponConfigByConfigId(e.AiWeaponConfigId, e.Entity);
         if (!t) return !1;
         var r = new Protocol_1.Aki.Protocol.Zcs;
         o = new Protocol_1.Aki.Protocol.C8n;
         a = (r.F4n = this.Ije(e.Entity.Id), e.Entity.GetComponent(3));
-        e = e.Entity.GetComponent(68);
+        e = e.Entity.GetComponent(69);
         let i = void 0;
         e.GetHitData() ? i = Vector_1.Vector.Create(e.GetHitData().HitPosition) : (i = Vector_1.Vector.Create(a.ActorLocation)).Z -= 50;
         e = Vector_1.Vector.Create(a.ActorLocation), e.SubtractionEqual(i), e.X *= 100, e.Y *= 100, e.Z *= 5;
@@ -83,13 +74,11 @@ class AiWeaponNet
     }
     Ije(e)
     {
-
         e = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e);
         return MathUtils_1.MathUtils.NumberToLong(e)
     }
     CalculateWeight(e)
     {
-
         var t = Math.abs(e);
         e = 0 < e ? 1 : -1;
         r = MAX_SPEED_SIZE;

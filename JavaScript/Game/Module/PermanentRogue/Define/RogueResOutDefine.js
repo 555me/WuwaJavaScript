@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RogueTaskRewardTabData = exports.RogueDungeonParam = exports.RogueIllustratedTabData = void 0;
 class RogueIllustratedTabData
 {
-
     constructor()
     {
-
         this.TabType = 0;
         this.Icon = "";
         this.TabName = "";
@@ -21,10 +18,8 @@ class RogueIllustratedTabData
 exports.RogueIllustratedTabData = RogueIllustratedTabData;
 class RogueDungeonParam
 {
-
     constructor()
     {
-
         this.SeasonId = 0;
         this.DungeonList = []
     }
@@ -32,10 +27,8 @@ class RogueDungeonParam
 exports.RogueDungeonParam = RogueDungeonParam;
 class RogueTaskRewardTabData
 {
-
     constructor()
     {
-
         this.NameTextId = void 0;
         this.Index = -1;
         this.ClickedCallback = void 0;

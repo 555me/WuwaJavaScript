@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SplineCurve = exports.InterpCurvePointNumber = exports.InterpCurvePointQuat = exports.InterpCurvePointVector = void 0;
@@ -20,16 +19,13 @@ SAMPLE_STEP_DIST = 50;
 
 function getTsInterpCurveMode(e)
 {
-
     return e
 }
 
 function fromConfigCurveMode(e)
 {
-
     switch (e)
     {
-
         case IComponent_1.ESplineLine.Linear:
             return 0;
         case IComponent_1.ESplineLine.Curve:
@@ -45,10 +41,8 @@ function fromConfigCurveMode(e)
 
 function splinePointTypeToCurveMode(e)
 {
-
     switch (e)
     {
-
         case 0:
             return 0;
         case 1:
@@ -65,10 +59,8 @@ function splinePointTypeToCurveMode(e)
 }
 class InterpCurvePointVector
 {
-
     constructor(e)
     {
-
         this.InVal = 0;
         this.OutVal = Vector_1.Vector.Create();
         this.ArriveTangent = Vector_1.Vector.Create();
@@ -78,7 +70,6 @@ class InterpCurvePointVector
     }
     DeepCopy(e)
     {
-
         this.InVal = e.InVal;
         this.OutVal.DeepCopy(e.OutVal);
         this.ArriveTangent.DeepCopy(e.ArriveTangent);
@@ -87,7 +78,6 @@ class InterpCurvePointVector
     }
     Clear()
     {
-
         this.InVal = 0;
         this.ArriveTangent.Reset();
         this.LeaveTangent.Reset();
@@ -97,10 +87,8 @@ class InterpCurvePointVector
 exports.InterpCurvePointVector = InterpCurvePointVector;
 class InterpCurvePointQuat
 {
-
     constructor(e)
     {
-
         this.InVal = 0;
         this.OutVal = Quat_1.Quat.Create();
         this.ArriveTangent = Quat_1.Quat.Create();
@@ -110,7 +98,6 @@ class InterpCurvePointQuat
     }
     DeepCopy(e)
     {
-
         this.InVal = e.InVal;
         this.OutVal.DeepCopy(e.OutVal);
         this.ArriveTangent.DeepCopy(e.ArriveTangent);
@@ -119,7 +106,6 @@ class InterpCurvePointQuat
     }
     Clear()
     {
-
         this.InVal = 0;
         this.ArriveTangent.Reset();
         this.LeaveTangent.Reset();
@@ -129,10 +115,8 @@ class InterpCurvePointQuat
 exports.InterpCurvePointQuat = InterpCurvePointQuat;
 class InterpCurvePointNumber
 {
-
     constructor(e)
     {
-
         this.InVal = 0;
         this.OutVal = 0;
         this.ArriveTangent = 0;
@@ -142,7 +126,6 @@ class InterpCurvePointNumber
     }
     DeepCopy(e)
     {
-
         this.InVal = e.InVal;
         this.OutVal = e.OutVal;
         this.ArriveTangent = e.ArriveTangent;
@@ -151,7 +134,6 @@ class InterpCurvePointNumber
     }
     Clear()
     {
-
         this.InVal = 0;
         this.ArriveTangent = 0;
         this.LeaveTangent = 0;
@@ -161,10 +143,8 @@ class InterpCurvePointNumber
 exports.InterpCurvePointNumber = InterpCurvePointNumber;
 class SplineCurve
 {
-
     constructor(e = REPARAM_STEPS)
     {
-
         this.yXs = 0;
         this.SplineTransform = Transform_1.Transform.Create();
         this.gih = [];
@@ -178,13 +158,11 @@ class SplineCurve
     }
     InitPoints(t, i)
     {
-
         this.SplineTransform.Set(Vector_1.Vector.ZeroVectorProxy, Quat_1.Quat.IdentityProxy, Vector_1.Vector.OneVectorProxy);
         for (let e = this.vXs.length; e < t.length; e++) this.vXs[e] = new InterpCurvePointVector(3);
         for (let e = t.length; e < this.vXs.length; e++) this.vXs.pop();
         for (let e = 0; e < t.length; e++)
         {
-
             var r = t[e];
             r instanceof InterpCurvePointVector ? (this.vXs[e].InterpMode = r.InterpMode; this.vXs[e].OutVal.FromConfigVector(r.OutVal)) : (this.vXs[e].InterpMode = fromConfigCurveMode(r.LineType); this.vXs[e].OutVal.FromConfigVector(r.Position));
             this.vXs[e].InVal = e;
@@ -193,13 +171,11 @@ class SplineCurve
         }
         if (i)
         {
-
             this.SXs || (this.SXs = []);
             for (let e = this.SXs.length; e < i.length; e++) this.SXs[e] = new InterpCurvePointQuat(1);
             for (let e = i.length; e < this.SXs.length; e++) this.SXs.pop();
             for (let e = 0; e < i.length; e++)
             {
-
                 var n = i[e];
                 this.SXs[e].InterpMode = n.InterpMode;
                 this.SXs[e].OutVal.FromUeQuat(n.OutVal);
@@ -214,11 +190,9 @@ class SplineCurve
     }
     InitPointsWithRotation(t, e)
     {
-
         this.SplineTransform.Set(Vector_1.Vector.ZeroVectorProxy, Quat_1.Quat.IdentityProxy, Vector_1.Vector.OneVectorProxy), void 0 === this.SXs && (this.SXs = []);
         for (let e = this.vXs.length = 0; e < t.length; e++)
         {
-
             var i = t[e];
             r = (this.vXs[e] = new InterpCurvePointVector(fromConfigCurveMode(i.LineType)); this.vXs[e].OutVal.FromConfigVector(i.Position); this.vXs[e].InVal = e; this.vXs[e].ArriveTangent.FromConfigVector(i.ArriveTangent); this.vXs[e].LeaveTangent.FromConfigVector(i.LeaveTangent), new InterpCurvePointQuat(1));
             i = (r.InVal = e, SplineCurve.Gue.Reset(), i.Rotation && SplineCurve.Gue.Set(i.Rotation.Y ?? 0, i.Rotation.Z ?? 0, i.Rotation.X ?? 0), SplineCurve.Gue.ToUeRotator().Quaternion());
@@ -230,21 +204,17 @@ class SplineCurve
     }
     Init(t, i, r, n)
     {
-
         if (this.SplineTransform.Set(Vector_1.Vector.ZeroVectorProxy, Quat_1.Quat.IdentityProxy, Vector_1.Vector.OneVectorProxy), t instanceof UE.InterpCurveVector)
         {
-
             for (let e = this.vXs.length; e < t.Points.Num(); e++) this.vXs[e] = new InterpCurvePointVector(3);
             for (let e = 0; e < t.Points.Num(); e++) this.vXs[e].DeepCopy(t.Points.Get(e))
         }
         else
         {
-
             for (let e = this.vXs.length; e < t.Num(); e++) this.vXs[e] = new InterpCurvePointVector(3);
             for (let e = t.Num(); e < this.vXs.length; e++) this.vXs.pop();
             for (let e = 0; e < t.Num(); e++)
             {
-
                 var s = t.Get(e);
                 this.vXs[e].InVal = s.InputKey;
                 this.vXs[e].ArriveTangent.DeepCopy(s.ArriveTangent);
@@ -255,7 +225,6 @@ class SplineCurve
         }
         if (i)
         {
-
             for (let e = this.MXs.length; e < i.Num(); e++) this.MXs[e] = new InterpCurvePointNumber(0);
             for (let e = i.Num(); e < this.MXs.length; e++) this.MXs.pop();
             for (let e = 0; e < i.Num(); e++) this.MXs[e].DeepCopy(i.Get(e))
@@ -263,7 +232,6 @@ class SplineCurve
         else this.UpdateSplineCurves();
         if (r)
         {
-
             this.SXs || (this.SXs = []);
             for (let e = this.SXs.length; e < r.Points.Num(); e++) this.SXs[e] = new InterpCurvePointQuat(1);
             for (let e = r.Points.Num(); e < this.SXs.length; e++) this.SXs.pop();
@@ -272,7 +240,6 @@ class SplineCurve
         else this.SXs = void 0;
         if (n)
         {
-
             this.EXs || (this.EXs = []);
             for (let e = this.EXs.length; e < n.Points.Num(); e++) this.EXs[e] = new InterpCurvePointVector(1);
             for (let e = n.Points.Num(); e < this.EXs.length; e++) this.EXs.pop();
@@ -282,11 +249,9 @@ class SplineCurve
     }
     GetPointsWithSampling()
     {
-
         var r = [];
         for (let e = 0; i = this.GetSplinePointsNum(); e < i; e++)
         {
-
             var n = new InterpCurvePointVector(3);
             n.DeepCopy(this.vXs[e]);
             n.InVal = r.length, r.push(n);
@@ -294,12 +259,10 @@ class SplineCurve
             let t = SplineCurve.jye;
             if (e < i - 1)
             {
-
                 var n = this.GetDistanceAlongSplineAtSplinePoint(e);
                 s = this.GetDistanceAlongSplineAtSplinePoint(e + 1);
                 for (let e = n + SAMPLE_STEP_DIST; e < s; e += SAMPLE_STEP_DIST)
                 {
-
                     this.GetDirectionAtDistanceAlongSpline(e, 0, SplineCurve.RTe);
                     var o = SplineCurve.RTe;
                     MathUtils_1.MathUtils.GetAngleByVectorDot(t, o) < SAMPLE_ANGLE_LIMIT || (t = o; o = new InterpCurvePointVector(3); this.GetLocationAtDistanceAlongSpline(e, 0, SplineCurve.sqn); o.InVal = r.length, o.ArriveTangent.DeepCopy(SplineCurve.RTe), o.LeaveTangent.DeepCopy(SplineCurve.RTe), o.OutVal.DeepCopy(SplineCurve.sqn), r.push(o))
@@ -310,51 +273,41 @@ class SplineCurve
     }
     GetSplinePointsNum()
     {
-
         return this.Position.length
     }
     SetSplineTransform(e, t)
     {
-
         var i;
         e instanceof Transform_1.Transform ? this.SplineTransform.Set(e.GetLocation(); e.GetRotation(); e.GetScale3D()) : (i = Vector_1.Vector.Create(e.Pos.X ?? 0, e.Pos.Y ?? 0, e.Pos.Z ?? 0); this.SplineTransform.SetLocation(i); i = Rotator_1.Rotator.Create(e.Rot?.Y ?? 0, e.Rot?.Z ?? 0, e.Rot?.X ?? 0); this.SplineTransform.SetRotation(i.Quaternion()); i = Vector_1.Vector.Create(e.Scale?.X ?? 1, e.Scale?.Y ?? 1, e.Scale?.Z ?? 1); this.SplineTransform.SetScale3D(i)), t && this.UpdateSplineCurves()
     }
     SetReferenceUp(e)
     {
-
         e.Normalize();
         this.Q8c.DeepCopy(e)
     }
     get Position()
     {
-
         return this.vXs
     }
     get Rotation()
     {
-
         return this.SXs
     }
     get Scale()
     {
-
         return this.EXs
     }
     get ReparamTable()
     {
-
         return this.MXs
     }
     get WorldPositionList()
     {
-
         if (!(0 < this.gih.length))
         {
-
             this.gih = [];
             for (let e = 0; e < this.GetSplinePointsNum(); e++)
             {
-
                 var t = Vector_1.Vector.Create();
                 this.GetWorldLocationAtSplinePoint(e, t);
                 this.gih.push(t)
@@ -364,7 +317,6 @@ class SplineCurve
     }
     UpdateSplineCurves(e = 0)
     {
-
         var t = this.Position.length;
         i = t - 1;
         r = i * this.yXs + 1;
@@ -377,10 +329,8 @@ class SplineCurve
         0 < e && (s = e * this.yXs, n += this.ReparamTable[s].InVal);
         for (let t = e; t < i; t++)
         {
-
             for (let e = 0; e < this.yXs; e++)
             {
-
                 var o = e / this.yXs;
                 u = 0 === e ? 0 : this.IXs(t, o);
                 const h = this.ReparamTable[s];
@@ -395,7 +345,6 @@ class SplineCurve
     }
     IXs(e, t)
     {
-
         var i = this.Position.length;
         r = this.Position[e];
         i = this.Position[e === i - 1 ? 0 : e + 1];
@@ -410,7 +359,6 @@ class SplineCurve
         let u = -0;
         for (const l of LegendreGaussCoefficients)
         {
-
             var h = o * (1 + l[0]);
             SplineCurve.Lz.DeepCopy(SplineCurve.CXs), SplineCurve.Lz.MultiplyEqual(h), SplineCurve.Lz.AdditionEqual(SplineCurve.gXs), SplineCurve.Lz.MultiplyEqual(h), SplineCurve.Lz.AdditionEqual(SplineCurve.pHo), u += SplineCurve.Lz.Size() * l[1]
         }
@@ -418,85 +366,71 @@ class SplineCurve
     }
     GetSplineLength()
     {
-
         var e;
         return 0 < this.Position.length ? (e = this.ReparamTable.length - 1; this.ReparamTable[e].InVal) : 0
     }
     GetSplineLengthAtPoint(e)
     {
-
         return 0 < this.Position.length ? (e = this.yXs * e; this.ReparamTable[e].InVal) : 0
     }
     GetSplineLengthAtPointRange(e, t)
     {
-
         return this.Position.length > t ? (e = this.yXs * e; t = this.yXs * t; this.ReparamTable[t].InVal - this.ReparamTable[e].InVal) : 0
     }
     GetWorldLocationAtSplinePoint(e, t)
     {
-
         e = this.Position[e];
         SplineCurve.jye.DeepCopy(e.OutVal);
         this.SplineTransform.TransformPosition(SplineCurve.jye, t)
     }
     GetWorldLocationAtDistanceAlongSpline(e, t)
     {
-
         e = this.TXs(this.ReparamTable, e);
         this.GetLocationAtSplineInputKey(e, 1, t)
     }
     GetLocationAtSplinePoint(e, t, i)
     {
-
         e = this.Position[e];
         SplineCurve.jye.DeepCopy(e.OutVal);
         1 === t ? this.SplineTransform.TransformPosition(SplineCurve.jye, i) : i.DeepCopy(SplineCurve.jye)
     }
     GetLocationAtDistanceAlongSpline(e, t, i)
     {
-
         e = this.TXs(this.ReparamTable, e);
         this.GetLocationAtSplineInputKey(e, t, i)
     }
     SetLocationAtSplinePoint(e, t, i, r)
     {
-
         var n = this.Position.length;
         0 <= e && e < n && (1 === i ? this.SplineTransform.InverseTransformPosition(t, SplineCurve.jye) : SplineCurve.jye.DeepCopy(t); this.Position[e].OutVal.X = SplineCurve.jye.X; this.Position[e].OutVal.Y = SplineCurve.jye.Y; this.Position[e].OutVal.Z = SplineCurve.jye.Z), r && this.UpdateSplineCurves(e - 1)
     }
     GetTransformAtSplineIndex(e, t, i)
     {
-
         e = this.ReparamTable[e * this.yXs].InVal;
         e = this.TXs(this.ReparamTable, e);
         this.fih(e, t, i)
     }
     GetTransformAtRateAlongSpline(e, t, i)
     {
-
         var r = this.ReparamTable[this.ReparamTable.length - 1].InVal;
         r = this.TXs(this.ReparamTable, r * e);
         this.fih(r, t, i)
     }
     GetTransformAtDistanceAlongSpline(e, t, i)
     {
-
         e = this.TXs(this.ReparamTable, e);
         this.fih(e, t, i)
     }
     GetInputKeyAtDistanceAlongSpline(e)
     {
-
         return this.TXs(this.ReparamTable, e)
     }
     GetNearestPositionIndexAtInputKey(e)
     {
-
         return this.PXs(this.Position, e)
     }
     fih(e, t, i)
     {
-
         this.GetLocationAtSplineInputKey(e, 0, SplineCurve.jye);
         this.AXs(e, 0, SplineCurve.RTe);
         this.DXs(e, 0, SplineCurve.jJo), SplineCurve.Z_e.SetLocation(SplineCurve.jye), SplineCurve.Z_e.SetRotation(SplineCurve.jJo), SplineCurve.Z_e.SetScale3D(SplineCurve.RTe);
@@ -504,38 +438,32 @@ class SplineCurve
     }
     GetDistanceAlongSplineAtSplinePoint(e)
     {
-
         e *= this.yXs;
         return this.ReparamTable.length <= e ? 0 : this.ReparamTable[e].InVal
     }
     GetDistanceAlongSplineAtSplineInputKey(e)
     {
-
         var t, i;
         r = this.Position.length - 1;
         return 0 <= e && e < r ? (i = (t = MathUtils_1.MathUtils.GetFloatPointFloor(e)) * this.yXs; this.ReparamTable[i].InVal + this.IXs(t, e - t)) : r <= e ? this.GetSplineLength() : 0
     }
     GetDirectionAtSplinePoint(e, t, i)
     {
-
         1 === t ? this.SplineTransform.TransformVector(this.Position[e].LeaveTangent, i) : i.DeepCopy(this.Position[e].LeaveTangent), i.Normalize()
     }
     GetDirectionAtDistanceAlongSpline(e, t, i)
     {
-
         e = this.TXs(this.ReparamTable, e);
         this.GetDirectionAtSplineInputKey(e, t, i)
     }
     GetDirectionAtRateAlongSpline(e, t, i)
     {
-
         var r = this.ReparamTable[this.ReparamTable.length - 1].InVal;
         r = this.TXs(this.ReparamTable, r * e);
         this.GetDirectionAtSplineInputKey(r, t, i)
     }
     GetDirectionAtSplineInputKey(e, t, i)
     {
-
         var r;
         this.xXs(this.Position, e, i);
         1 === t && this.SplineTransform.TransformVector(i, i), i.Normalize() || (i = Vector_1.Vector.Create(); r = Vector_1.Vector.Create(), 0 < this.vXs.length && (this.SplineTransform.TransformPosition(this.vXs[0].OutVal, i); this.SplineTransform.TransformPosition(this.vXs[this.vXs.length - 1].OutVal, r)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 39, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", ["Input", e], ["Type", t], ["SplineLoc";
@@ -543,62 +471,52 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
     }
     GetLocationAtSplineInputKey(e, t, i)
     {
-
         this.UXs(this.Position, e, i);
         1 === t && this.SplineTransform.TransformPosition(i, i)
     }
     AXs(e, t, i)
     {
-
         this.Scale ? this.UXs(this.Scale, e, i) : i.DeepCopy(Vector_1.Vector.OneVectorProxy);
         1 === t && this.SplineTransform.TransformPosition(i, i)
     }
     GetQuaternionAtDistanceAlongSpline(e, t, i)
     {
-
         e = this.TXs(this.ReparamTable, e);
         this.DXs(e, t, i)
     }
     GetRotationAtDistanceAlongSpline(e, t, i)
     {
-
         e = this.TXs(this.ReparamTable, e);
         this.GetRotationAtSplineInputKey(e, t, i)
     }
     GetQuaternionAtRateAlongSpline(e, t, i)
     {
-
         var r = this.ReparamTable[this.ReparamTable.length - 1].InVal;
         r = this.TXs(this.ReparamTable, r * e);
         this.DXs(r, t, i)
     }
     DXs(e, t, i)
     {
-
         this.xXs(this.Position, e, SplineCurve.sqn), SplineCurve.sqn.GetSafeNormal(SplineCurve.sqn);
         this.Rotation ? (this.RXs(this.Rotation, e, SplineCurve.pXs), SplineCurve.pXs.Normalize(), SplineCurve.Lz.DeepCopy(Vector_1.Vector.UpVectorProxy), SplineCurve.pXs.RotateVector(SplineCurve.Lz, SplineCurve.Lz)) : (this.SplineTransform.GetRotation().Inverse(SplineCurve.KJ), SplineCurve.KJ.RotateVector(this.Q8c, SplineCurve.Lz)), MathUtils_1.MathUtils.LookRotationForwardFirst(SplineCurve.sqn, SplineCurve.Lz, i);
         1 === t && this.SplineTransform.GetRotation().Multiply(i, i)
     }
     GetRotationAtSplineInputKey(e, t, i)
     {
-
         this.DXs(e, t, SplineCurve.SRm), SplineCurve.SRm.Rotator(i)
     }
     RXs(e, t, i; r = Quat_1.Quat.IdentityProxy)
     {
-
         var n = e.length;
         s = n - 1;
         if (0 === n) i.DeepCopy(r);
         else
         {
-
             var o, u;
             n = this.PXs(e, t);
             if (n < 0) i.DeepCopy(e[0].OutVal);
             else
             {
-
                 if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : 0 === r.InterpMode ? (SplineCurve.az.DeepCopy(r.OutVal), SplineCurve.KJ.DeepCopy(o.OutVal), void Quat_1.Quat.Slerp(SplineCurve.az, SplineCurve.KJ, t, i)) : (SplineCurve.az.DeepCopy(r.OutVal), SplineCurve.KJ.DeepCopy(r.LeaveTangent), SplineCurve.KJ.Multiply(u, SplineCurve.KJ), SplineCurve.QJ.DeepCopy(o.OutVal), SplineCurve.fXs.DeepCopy(o.ArriveTangent), SplineCurve.fXs.Multiply(u, SplineCurve.fXs), void Quat_1.Quat.Squad(SplineCurve.az, SplineCurve.KJ, SplineCurve.QJ, SplineCurve.fXs, t, i)) : void i.DeepCopy(e[n].OutVal);
                 i.DeepCopy(e[s].OutVal)
             }
@@ -606,19 +524,16 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
     }
     UXs(e, t, i; r = Vector_1.Vector.ZeroVectorProxy)
     {
-
         var n = e.length;
         s = n - 1;
         if (0 === n) i.DeepCopy(r);
         else
         {
-
             var o, u;
             n = this.PXs(e, t);
             if (n < 0) i.DeepCopy(e[0].OutVal);
             else
             {
-
                 if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : 0 === r.InterpMode ? (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(o.OutVal), void Vector_1.Vector.Lerp(SplineCurve.Lz, SplineCurve.Tz, t, i)) : (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(r.LeaveTangent), SplineCurve.Tz.MultiplyEqual(u), SplineCurve.fHo.DeepCopy(o.OutVal), SplineCurve.pHo.DeepCopy(o.ArriveTangent), SplineCurve.pHo.MultiplyEqual(u), void Vector_1.Vector.LerpCubic(SplineCurve.Lz, SplineCurve.Tz, SplineCurve.fHo, SplineCurve.pHo, t, i)) : void i.DeepCopy(e[n].OutVal);
                 i.DeepCopy(e[s].OutVal)
             }
@@ -626,7 +541,6 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
     }
     TXs(e, t; i = 0)
     {
-
         var r, n;
         s = e.length;
         o = s - 1;
@@ -634,19 +548,16 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
     }
     xXs(e, t, i; r = Vector_1.Vector.ZeroVectorProxy)
     {
-
         var n = e.length;
         s = n - 1;
         if (0 === n) i.DeepCopy(r);
         else
         {
-
             var o, u;
             n = this.PXs(e, t);
             if (n < 0) i.DeepCopy(e[0].LeaveTangent);
             else
             {
-
                 if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? 0 === r.InterpMode ? (SplineCurve.Lz.DeepCopy(r.OutVal), i.DeepCopy(o.OutVal), i.SubtractionEqual(SplineCurve.Lz), void i.DivisionEqual(u)) : (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(r.LeaveTangent), SplineCurve.Tz.MultiplyEqual(u), SplineCurve.fHo.DeepCopy(o.OutVal), SplineCurve.pHo.DeepCopy(o.ArriveTangent), SplineCurve.pHo.MultiplyEqual(u), Vector_1.Vector.LerpCubicDerivative(SplineCurve.Lz, SplineCurve.Tz, SplineCurve.fHo, SplineCurve.pHo, t, i), void i.DivisionEqual(u)) : void i.DeepCopy(e[n].OutVal);
                 i.DeepCopy(e[s].ArriveTangent)
             }
@@ -654,7 +565,6 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
     }
     PXs(e, t)
     {
-
         var i = e.length;
         r = i - 1;
         if (t < e[0].InVal) return -1;
@@ -667,27 +577,23 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
     }
     FindInputKeyClosestToWorldLocation(e)
     {
-
         this.SplineTransform.InverseTransformPosition(e, SplineCurve.jye);
         var [e] = this.i1g(this.Position, SplineCurve.jye);
         return e
     }
     i1g(n, s)
     {
-
         let e = 0;
         o = 0;
         var t = n.length;
         u = t - 1;
         if (1 < t)
         {
-
             let [t, i] = this.InterpVectorInaccurateFindNearestOnSegment(n, s, 0);
             r = 0;
             for (let e = 1; e < u;
                 ++e)
             {
-
                 var [h, l] = this.InterpVectorInaccurateFindNearestOnSegment(n, s, e);
                 l < i && (i = l; t = h; r = e)
             }
@@ -698,7 +604,6 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
     }
     InterpVectorInaccurateFindNearestOnSegment(r, n, s)
     {
-
         let e = 0;
         var t = r.length;
         o = s + 1;
@@ -721,14 +626,12 @@ e = u];
         for (let i = 0; i < 3;
             ++i)
         {
-
             var a = SplineCurve.pHo;
             a.DeepCopy(v[i]);
             let t = 1;
             for (let e = 0; e < 3;
                 ++e)
             {
-
                 var c = SplineCurve.vHo;
                 _ = (Vector_1.Vector.LerpCubicDerivative(r[s].OutVal, p, r[o].OutVal, S, l[i], c), SplineCurve.CXs);
                 _ = (n.Subtraction(a, _), c.DotProduct(_) / c.SizeSquared());

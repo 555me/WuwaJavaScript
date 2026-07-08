@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.UnionPos2Helper = void 0;
@@ -11,13 +10,10 @@ FbEntityPos2_1 = require("./FbEntityPos2");
 FbPlayerPos2_1 = require("./FbPlayerPos2");
 class UnionPos2Helper
 {
-
     static GetUnionPos2Object(e)
     {
-
         switch (e)
         {
-
             case fb_action_1.UnionPos2.AbsolutePos2:
                 return new fb_action_1.AbsolutePos2;
             case fb_action_1.UnionPos2.EntityPos2:
@@ -30,10 +26,8 @@ class UnionPos2Helper
     }
     static ReadUnionPos2(e, t)
     {
-
         if (void 0 !== t) switch (e)
         {
-
             case fb_action_1.UnionPos2.AbsolutePos2:
                 return FbAbsolutePos2_1.FbAbsolutePos2.Create(t);
             case fb_action_1.UnionPos2.EntityPos2:

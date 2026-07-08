@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotPhantomArenaGym = void 0;
@@ -10,25 +9,20 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotPhantomArenaGym extends RedDotBase_1.RedDotBase
 {
-
     OnGetParentName()
     {
-
         return "RedDotPhantomArenaActivity"
     }
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.OnPhantomArenaChallengeUpdate]
     }
     IsMultiple()
     {
-
         return !0
     }
     OnCheck(e)
     {
-
         return 0 !== e && ModelManager_1.ModelManager.PhantomArenaModel.GetGymRedDot(e)
     }
 }

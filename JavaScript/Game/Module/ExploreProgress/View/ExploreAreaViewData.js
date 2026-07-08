@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ExploreAreaViewData = void 0;
 class ExploreAreaViewData
 {
-
     constructor()
     {
-
         this.CountryId = 0;
         this.AreaId = 0;
         this.NameId = "";
@@ -20,7 +17,6 @@ class ExploreAreaViewData
     }
     RefreshCountry(s, t, i)
     {
-
         this.CountryId = s;
         this.AreaId = 0;
         this.NameId = t;
@@ -30,7 +26,6 @@ class ExploreAreaViewData
     }
     RefreshArea(s, t, i)
     {
-
         this.CountryId = 0;
         this.AreaId = s;
         this.NameId = t;

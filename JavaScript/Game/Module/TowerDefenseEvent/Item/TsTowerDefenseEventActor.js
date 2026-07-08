@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -16,10 +15,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 TWEEN_DURATION = .1;
 class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TrapData = void 0;
         this.PrefabPath = "";
@@ -33,7 +30,6 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     Constructor()
     {
-
         this.TrapData = void 0;
         this.PrefabPath = "";
         this.TrapSize = Vector2D_1.Vector2D.Create(0, 0);
@@ -46,41 +42,33 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     static GetTrapActor(e)
     {
-
         return TsTowerDefenseEventActor.AllTrapActors.get(e)
     }
     static UpdateTrapRangeState()
     {
-
         TsTowerDefenseEventActor.AllTrapActors.forEach(e =>
         {
-
             e.UpdateRangeState()
         })
     }
     get IsVisible()
     {
-
         return this.IsVisibleInternal
     }
     GetTapModel()
     {
-
         return this.TrapData
     }
     Init(e, t)
     {
-
         this.TrapData = e;
         this.UpdateGridLevel();
         var s = e;
         let r = this.OccupiedGrid?.IsValid();
         if (!r || e.IsValid() && this.TrapSize.Equals(e.GridSize) && this.OccupiedGrid === t && this.Coords.Equals(s.Coords) || (this.OccupiedGrid.UnoccupyTarget(this); r = !1), e.IsValid())
         {
-
             if (!r && t)
             {
-
                 if (TsTowerDefenseEventActor.BuildingGridCellVectorTemp.X = s.Coords.X; TsTowerDefenseEventActor.BuildingGridCellVectorTemp.Y = s.Coords.Y, !t.OccupyTarget(TsTowerDefenseEventActor.BuildingGridCellVectorTemp, this, e.Degree)) return "占用格子失败";
                 this.Coords.Set(s.Coords.X, s.Coords.Y)
             }
@@ -90,7 +78,6 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     Destroy(e)
     {
-
         this.OccupiedGrid?.IsValid() && this.OccupiedGrid.UnoccupyTarget(this);
         this.TrapData?.IsValid() && TsTowerDefenseEventActor.AllTrapActors.delete(this.TrapData.Uid);
         this.TrapData = void 0;
@@ -99,7 +86,6 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     UpdateGridLevel()
     {
-
         let e = "";
         t = 0;
         s = 0;
@@ -109,7 +95,6 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     UpdateBuildState(e, t, s, r, o, n)
     {
-
         TsTowerDefenseEventActor.UpdateBuildStateStat.Start();
         this.UpdateBuildPosition(r, o);
         let i = 0;
@@ -123,10 +108,8 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     UpdateBuildPosition(s, r)
     {
-
         if (this.TrapData)
         {
-
             let e = !1;
             t = !1;
             var o;
@@ -135,7 +118,6 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     GetPollutedCellNum(s, r, e)
     {
-
         var o;
         n = s.GetBuildingGridGuidString();
         i = TsTowerDefenseEventActor.GridSizeTemp;
@@ -149,45 +131,38 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     UpdateSizeByDegree(e, t)
     {
-
         var s = this.TrapData.GridSize;
         45 < t && t < 135 || -135 < t && t < -45 ? (e.X = s.Y; e.Y = s.X) : (e.X = s.X; e.Y = s.Y)
     }
     PrepareRemove()
     {
-
         this.IsPreRemove = !0;
         this.IsLevelShown() && this.SetMaterialState(TsTowerDefenseEventActor.PreviewRemove)
     }
     OnLevelShown()
     {
-
         super.OnLevelShown();
         this.IsPreRemove && this.PrepareRemove()
     }
     ResetRemove()
     {
-
         this.IsPreRemove = !1;
         this.SetMaterialState(TsTowerDefenseEventActor.Normal)
     }
     Hide()
     {
-
         this.SetRangeState(TsTowerDefenseEventActor.Attack);
         this.SetMaterialState(TsTowerDefenseEventActor.Normal);
         this.SetNormalState(TsTowerDefenseEventActor.Hidden)
     }
     Built()
     {
-
         this.SetMaterialState(TsTowerDefenseEventActor.Normal);
         this.SetNormalState(TsTowerDefenseEventActor.Idle);
         this.UpdateRangeState()
     }
     SetNormalState(e)
     {
-
         this.CurrentLayerStates.set(TsTowerDefenseEventActor.NormalLayer, e);
         this.SetLayerState(TsTowerDefenseEventActor.NormalLayer, e);
         this.IsVisibleInternal = e !== TsTowerDefenseEventActor.Hidden;
@@ -195,20 +170,17 @@ class TsTowerDefenseEventActor extends UE.KuroGridLevelActor
     }
     SetMaterialState(e)
     {
-
         if (this.CurrentLayerStates.has(TsTowerDefenseEventActor.MaterialLayer) && this.CurrentLayerStates.get(TsTowerDefenseEventActor.MaterialLayer) === e) return;
         this.CurrentLayerStates.set(TsTowerDefenseEventActor.MaterialLayer, e);
         this.SetLayerState(TsTowerDefenseEventActor.MaterialLayer, e)
     }
     UpdateRangeState()
     {
-
         var e;
         this.TrapData?.IsValid() && (e = ControllerHolder_1.ControllerHolder.TowerDefenseEventController.IsFighting() ? TsTowerDefenseEventActor.Attack : TsTowerDefenseEventActor.HaveMoneyRange; this.SetRangeState(e))
     }
     SetRangeState(e)
     {
-
         if (this.CurrentLayerStates.has(TsTowerDefenseEventActor.RangeLayer) && this.CurrentLayerStates.get(TsTowerDefenseEventActor.RangeLayer) === e) return;
         this.CurrentLayerStates.set(TsTowerDefenseEventActor.RangeLayer, e);
         this.SetLayerState(TsTowerDefenseEventActor.RangeLayer, e)
@@ -234,7 +206,6 @@ TsTowerDefenseEventActor.GridCellIndex = (0, puerts_1.$ref)(0);
 TsTowerDefenseEventActor.AllTrapActors = new Map;
 TsTowerDefenseEventActor.ClearPooledActor = e =>
 {
-
     UE.KuroActorManager.ClearAcquiredComponents(e), UE.KuroActorManager.ResetDelegates(e), e.K2_DetachFromActor();
     e.SetActorHiddenInGame(!0);
     var t = e.K2_GetComponentsByClass(UE.ActorComponent.StaticClass());

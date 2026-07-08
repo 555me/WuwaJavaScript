@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FishingTechLevelUpSuccessEffectView = void 0;
@@ -13,29 +12,24 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
 class FishingTechLevelUpSuccessEffectView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.Xuo = void 0;
         this.nqe = () =>
         {
-
             var e = this.Pe.ClickFunction;
             e && e();
             this.CloseMe()
         };
         this.$uo = () =>
         {
-
             return new SuccessDescriptionItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent]];
         this.BtnBindInfo = [[4;
 this.nqe], [5;
@@ -43,43 +37,36 @@ this.nqe]]
     }
     OnBeforeCreate()
     {
-
         void 0 !== this.OpenParam && (this.Pe = this.OpenParam; this.Dbt())
     }
     OnStart()
     {
-
         var e = this.GetItem(1);
         this.Xuo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.$uo; e.GetOwner())
     }
     OnBeforeShow()
     {
-
         this.RDt();
         this.Yuo();
         this.uuo()
     }
     Dbt()
     {
-
         var e = this.Pe.AudioId;
         e && (e = ConfigManager_1.ConfigManager.AudioConfig.GetAudioPath(e).Path; this.SetAudioEvent(e))
     }
     uuo()
     {
-
         var e = this.Pe.ClickText ?? "Text_BackToView_Text";
         this.GetText(3).ShowTextNew(e)
     }
     RDt()
     {
-
         var e = this.Pe.Title ?? "Text_ActivedSucceed_Text";
         this.GetText(2).ShowTextNew(e)
     }
     Yuo()
     {
-
         var e;
         this.Xuo && (void 0 !== (e = this.Pe.TextList) ? (this.GetScrollViewWithScrollbar(0).RootUIComp.SetUIActive(!0); this.Xuo.RefreshByData(e)) : this.GetScrollViewWithScrollbar(0).RootUIComp.SetUIActive(!1))
     }
@@ -87,20 +74,16 @@ this.nqe]]
 exports.FishingTechLevelUpSuccessEffectView = FishingTechLevelUpSuccessEffectView;
 class SuccessDescriptionItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
     SetDescriptionText(e)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TextId, ...e.Params)
     }
     Refresh(e, i, t)
     {
-
         this.SetDescriptionText(e)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TowerFloorView = void 0;
@@ -25,10 +24,8 @@ TowerStarsComplexItem_1 = require("./TowerStarsComplexItem");
 TowerTitleItem_1 = require("./TowerTitleItem");
 class TowerFloorView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.TDo = -1;
         this.bDo = void 0;
@@ -41,7 +38,6 @@ class TowerFloorView extends UiViewBase_1.UiViewBase
         this.qDo = [];
         this.GDo = () =>
         {
-
             this.Og(this.TDo, !ModelManager_1.ModelManager.TowerModel.GetFloorIsUnlock(this.TDo));
             var e = ModelManager_1.ModelManager.TowerModel.GetDifficultyAreaAllFloor(ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties; this.OpenParam);
             ModelManager_1.ModelManager.TowerModel.DefaultFloor = this.TDo;
@@ -49,48 +45,39 @@ class TowerFloorView extends UiViewBase_1.UiViewBase
         };
         this.PDo = () =>
         {
-
             var e = new TowerFloorItem_1.TowerFloorItem;
             return e.BindOnClickToggle((e, t) =>
             {
-
                 this.Og(e, t)
             }), e
         };
         this.xDo = () =>
         {
-
             return new TowerBuffShowItem_1.TowerBuffShowItem
         };
         this.wDo = () =>
         {
-
             return new TowerStarsComplexItem_1.TowerStarsComplexItem
         };
         this.n8i = () =>
         {
-
             return new TowerMonsterItem_1.TowerMonsterItem
         };
         this.NDo = () =>
         {
-
             return new TowerElementItem_1.TowerElementItem
         };
         this.ODo = () =>
         {
-
             UiManager_1.UiManager.OpenView("TowerResetView"; this.TDo)
         };
         this.kDo = () =>
         {
-
             ModelManager_1.ModelManager.TowerModel.OpenTowerFormationView(this.TDo)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIVerticalLayout], [3, UE.UIVerticalLayout], [4, UE.UIGridLayout], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UITexture], [9, UE.UIItem], [10, UE.UIItem], [12, UE.UIItem], [13, UE.UIHorizontalLayout], [14, UE.UIItem], [15, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.ODo], [7;
@@ -98,28 +85,23 @@ this.kDo]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTowerRefresh; this.GDo)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTowerRefresh; this.GDo)
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties;
         t = (this.bDo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.PDo); ModelManager_1.ModelManager.TowerModel.DefaultFloor = -1, ModelManager_1.ModelManager.TowerModel.GetDifficultyAreaAllFloor(e; this.OpenParam));
         if (ModelManager_1.ModelManager.TowerModel.NeedOpenConfirmView) ModelManager_1.ModelManager.TowerModel.DefaultFloor = ModelManager_1.ModelManager.TowerModel.NeedOpenConfirmViewTowerId;
         else
         {
-
             for (const i of t)
                 if (!ModelManager_1.ModelManager.TowerModel.GetHaveChallengeFloorAndFormation(i))
                 {
-
                     ModelManager_1.ModelManager.TowerModel.DefaultFloor = i;
                     break
                 } - 1 === ModelManager_1.ModelManager.TowerModel.DefaultFloor && (ModelManager_1.ModelManager.TowerModel.DefaultFloor = t[0])
@@ -130,12 +112,10 @@ this.kDo]]
         this.H1i = new GenericLayout_1.GenericLayout(this.GetGridLayout(4); this.n8i);
         this.gLt = new TowerTitleItem_1.TowerTitleItem(this.GetItem(0), () =>
         {
-
             var e = UiManager_1.UiManager.GetViewByName("TowerNormalView");
             t = UiManager_1.UiManager.GetViewByName("TowerVariationView");
             !ModelManager_1.ModelManager.TowerModel.CheckInTower() || e || t ? this.CloseMe() : TowerController_1.TowerController.BackToTowerView(() =>
             {
-
                 this.CloseMe()
             })
         });
@@ -149,16 +129,13 @@ this.kDo]]
     }
     _rm()
     {
-
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {
-
             ModelManager_1.ModelManager.TowerModel.CheckInTower() && await TowerController_1.TowerController.LeaveTower()
         })
     }
     OnBeforeDestroy()
     {
-
         this.bDo = void 0;
         this.UDo = void 0;
         this.ADo = void 0;
@@ -170,19 +147,16 @@ this.kDo]]
     }
     Og(e, t)
     {
-
         this.TDo = e;
         ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor = e;
         var r = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e);
         i = (this.UDo.RefreshByData(r.ShowBuffs); this.H1i.RefreshByData(r.ShowMonsters, () =>
         {
-
             this.GetItem(14).SetAnchorOffsetY(0)
         }), 0 < r.RecommendElement?.length ? (this.GetItem(12)?.SetUIActive(!0); this.Mli.RefreshByData(r.RecommendElement)) : this.GetItem(12)?.SetUIActive(!1), []);
         o = ModelManager_1.ModelManager.TowerModel.GetFloorStarsIndex(e);
         for (let e = 0; e < TowerModel_1.FLOOR_STAR; e++)
         {
-
             var a = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTargetConfig(r.TargetConfig[e]);
             a = [!(!o || !o.includes(e)), a];
             i.push(a)

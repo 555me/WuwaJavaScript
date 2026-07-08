@@ -1,16 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameBudgetAllocatorConfig = exports.TsGameBudgetAllocatorTickIntervalDetailConfig = exports.TsGameBudgetGroupConfigCache = exports.TsGameBudgetGroupConfig = void 0;
 class TsGameBudgetGroupConfig
 {
-
     constructor(t, s)
     {
-
         this.GroupName = t;
         this.SignificanceGroup = s
     }
@@ -18,10 +15,8 @@ class TsGameBudgetGroupConfig
 exports.TsGameBudgetGroupConfig = TsGameBudgetGroupConfig;
 class TsGameBudgetGroupConfigCache
 {
-
     constructor(t)
     {
-
         this.ueGroupConfig = t;
         this.GroupName = t.GroupName;
         this.SignificanceGroup = t.SignificanceGroup;
@@ -32,10 +27,8 @@ class TsGameBudgetGroupConfigCache
 exports.TsGameBudgetGroupConfigCache = TsGameBudgetGroupConfigCache;
 class TsGameBudgetAllocatorTickIntervalDetailConfig
 {
-
     constructor(t, s, o, i, e; r = 0; h = 0)
     {
-
         this.GlobalMode = t;
         this.ActorMode = s;
         this.MaxInterval = o;
@@ -48,10 +41,8 @@ class TsGameBudgetAllocatorTickIntervalDetailConfig
 exports.TsGameBudgetAllocatorTickIntervalDetailConfig = TsGameBudgetAllocatorTickIntervalDetailConfig;
 class GameBudgetAllocatorConfig
 {
-
     constructor()
     {
-
         this.Default = void 0;
         this.Normal_Render = void 0;
         this.Normal_NotRendered = void 0;

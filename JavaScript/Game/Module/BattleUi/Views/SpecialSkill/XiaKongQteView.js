@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.XiaKongQteView = void 0;
@@ -19,10 +18,8 @@ XIA_KONG_ROLE_ID = 1407;
 inputTypeList = [1, 2];
 class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.det = [];
         this.Vwc = void 0;
@@ -33,27 +30,22 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
         this.bU1 = !1;
         this.Kco = () =>
         {
-
             this.Hwc()
         };
         this.Etl = (t, i) =>
         {
-
             for (const e of this.det) e.RefreshOnInputControllerMainTypeChange();
             this.Vwc?.RefreshOnInputControllerMainTypeChange()
         };
         this.Dwc = (t, i, e) =>
         {
-
             1407 !== i || e || this.CloseMe()
         };
         this.bMe = (t, i) =>
         {
-
             i = 0 === i;
             if (i && this.hBa) switch (t)
             {
-
                 case InputMappingsDefine_1.actionMappings.向左移动:
                     this.hBa.SetInputType(2);
                     break;
@@ -66,23 +58,19 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
         };
         this.f1c = t =>
         {
-
             this.hBa && this.hBa.SetInputType(t)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         await this.fet(1), await this.fet(4), await this.cw1(), await this.$wc(0), await this.$wc(3)
     }
     async $wc(t)
     {
-
         var t = this.GetItem(t).GetOwner();
         i = new XiaKongQteBar_1.XiaKongQteBar;
         await i.CreateThenShowByActorAsync(t);
@@ -90,7 +78,6 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
     }
     async fet(t)
     {
-
         var t = this.GetItem(t).GetOwner();
         i = new XiaKongQteSkillItem_1.XiaKongQteSkillItem;
         await i.NewByRootActorAsync(t), await i.ShowAsync();
@@ -98,7 +85,6 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
     }
     async cw1()
     {
-
         var t = this.GetItem(2).GetOwner();
         i = new XiaKongQteSkillItem_1.XiaKongQteSkillItem;
         await i.NewByRootActorAsync(t), await i.ShowAsync();
@@ -106,7 +92,6 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
     }
     OnStart()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.Kco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiSpecialSkillEnableChanged; this.Dwc);
         for (let t = 0; t < this.det.length; t++) this.VY1[t].Init(this.det[t]);
         this.det[t].SetPressCallback(this.f1c);
@@ -118,11 +103,9 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
     }
     Hwc()
     {
-
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
         if (t?.RoleConfig?.Id !== XIA_KONG_ROLE_ID)
         {
-
             this.Wst = void 0;
             this.hBa = void 0;
             for (const i of this.VY1) i.Refresh(void 0);
@@ -130,12 +113,10 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
         }
         else
         {
-
             this.Wst = t;
-            t = this.Wst.EntityHandle?.Entity?.GetComponent(286);
+            t = this.Wst.EntityHandle?.Entity?.GetComponent(289);
             if (this.hBa = t?.SpecialSkill; this.hBa.GetIsUltraSkillState())
             {
-
                 this.ehr(!0);
                 for (const e of this.VY1) e.Refresh(this.hBa)
             }
@@ -144,22 +125,18 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
     }
     ehr(t)
     {
-
         this.Lrt !== t && (this.Lrt = t; this.SetActive(t), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(13, [9, 10, 17], !t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "夏空QTE界面可见性改变", ["visible", t])
     }
     OnAddEventListener()
     {
-
         ControllerHolder_1.ControllerHolder.InputDistributeController.BindActions([InputMappingsDefine_1.actionMappings.向左移动, InputMappingsDefine_1.actionMappings.向右移动, InputMappingsDefine_1.actionMappings.大招]; this.bMe)
     }
     OnRemoveEventListener()
     {
-
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActions([InputMappingsDefine_1.actionMappings.向左移动, InputMappingsDefine_1.actionMappings.向右移动, InputMappingsDefine_1.actionMappings.大招]; this.bMe)
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiSpecialSkillEnableChanged; this.Dwc);
         for (const t of this.VY1) t.Destroy();
         this.VY1.length = 0;
@@ -169,7 +146,6 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase
     }
     OnTick(t)
     {
-
         for (const i of this.VY1) i.Tick(t);
         for (const e of this.det) e.Tick(t);
         this.Vwc?.Tick(t);

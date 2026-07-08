@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoadBookLevelTipsView = void 0;
@@ -20,10 +19,8 @@ LguiFloatTween_1 = require("../../../../Util/Lgui/LguiFloatTween");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.PAt = 0;
         this.UQa = 0;
@@ -40,17 +37,14 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
         this.BHm = 0;
         this.$An = t =>
         {
-
             "TipsChange" === t && this.o4l()
         };
         this.kHm = t =>
         {
-
             this.GLl.GetRootUiItem()?.SetAnchorOffsetX(t)
         };
         this.qHm = () =>
         {
-
             this.GLl.GetLayoutItemByIndex(this.zVl)?.PlayLevelUpAnim()
         };
         this.oWi = () => new LevelItemGrid;
@@ -64,18 +58,15 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
         this.BarAnimPromise = new CustomPromise_1.CustomPromise;
         this.Refresh = t =>
         {
-
             this.RunBarAnim && (this.RunBarAnimTime += t; t = MathUtils_1.MathUtils.Lerp(this.StartValue; this.TargetValue; this.RunBarAnimTime / this.BarAnimTime); this.n4l(t; this.EndValue); this.RunBarAnimTime >= this.BarAnimTime) && this.s4l()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UISprite], [5, UE.UISprite]]
     }
     OnStart()
     {
-
         this.xHm = new LguiFloatTween_1.LguiFloatTween;
         this.xHm.BindUpdateTween(this.kHm);
         this.xHm.BindCompleteTween(this.qHm);
@@ -91,20 +82,16 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An)
     }
     OnBeforeShow()
     {
-
         switch (this.TickHandle = TimerSystem_1.GameplayTimerSystem.Forever(this.Refresh, TimerSystem_1.MIN_TIME); this.n4l(0, 1); this.PAt)
         {
-
             case 2:
                 this.a4l(this.ZVl - this.JVl);
                 this.h4l(!0);
@@ -122,10 +109,8 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
     }
     OnAfterShow()
     {
-
         switch (this.PAt)
         {
-
             case 2:
                 this.l4l();
                 break;
@@ -138,37 +123,31 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-
         this.S0t();
         this.xHm?.Destroy()
     }
     v4e(i)
     {
-
         var s = [];
         for (let t = 0; t <= i; t++) s.push(t);
         this.GLl.RefreshByData(s, () =>
         {
-
             this.GLl.SelectGridProxy(this.UQa)
         });
         this.GLl.GetRootUiItem()?.SetAnchorOffsetX(this.OHm(this.UQa))
     }
     OHm(t)
     {
-
         return -(t * (this.UHm + this.BHm) + .5 * this.UHm)
     }
     async _4l()
     {
-
         var t = this.i4l >= this.r4l;
         await this.c4l(this.t4l; this.i4l; this.r4l), t && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise);
         this.CloseMe()
     }
     async l4l()
     {
-
         await this.c4l(this.t4l; this.e4l; this.e4l);
         this.UiViewSequence.PlaySequence("LevelChange");
         this.xHm?.PlayTween(this.GLl.GetRootUiItem().GetAnchorOffsetX(); this.OHm(this.zVl), 1);
@@ -181,7 +160,6 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
     }
     async c4l(t, i, s)
     {
-
         this.StartValue = t;
         this.TargetValue = Math.min(i, s);
         this.EndValue = s;
@@ -194,34 +172,28 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
     }
     s4l()
     {
-
         this.RunBarAnim = !1;
         this.BarAnimPromise.SetResult()
     }
     S0t()
     {
-
         this.TickHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TickHandle); this.TickHandle = void 0)
     }
     n4l(t, i)
     {
-
         t = MathUtils_1.MathUtils.Clamp(t / i, 0, 1);
         this.GetSprite(5).SetFillAmount(t)
     }
     h4l(t)
     {
-
         this.GetText(1).SetUIActive(t)
     }
     a4l(t)
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoadBookLevelUpTipsExp_Text", t)
     }
     o4l()
     {
-
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoadBookLevelCanUp_Text");
         this.h4l(!0)
     }
@@ -229,56 +201,46 @@ class RoadBookLevelTipsView extends UiViewBase_1.UiViewBase
 exports.RoadBookLevelTipsView = RoadBookLevelTipsView;
 class LevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SPe = void 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIArtText], [2, UE.UIItem], [3, UE.UIArtText]]
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(t, i, s)
     {
-
         this.GetArtText(1)?.SetText(t.toString());
         this.GetArtText(3)?.SetText(t.toString());
         this.SetIsCurrentLevelItem(i)
     }
     SetIsCurrentLevelItem(t)
     {
-
         this.GetItem(0)?.SetUIActive(t);
         this.GetItem(2)?.SetUIActive(!t)
     }
     OnSelected(t)
     {
-
         this.SetIsCurrentLevelItem(!0)
     }
     PlayLevelUpAnim()
     {
-
         this.SPe?.PlayLevelSequenceByName("LevelUp")
     }
     PlayBigAnim()
     {
-
         this.GetItem(0)?.SetUIActive(!0);
         this.GetItem(2)?.SetUIActive(!0);
         this.SPe?.PlayLevelSequenceByName("TtoA")
     }
     PlaySmallAnim()
     {
-
         this.GetItem(0)?.SetUIActive(!0);
         this.GetItem(2)?.SetUIActive(!0);
         this.SPe?.PlayLevelSequenceByName("AtoT")

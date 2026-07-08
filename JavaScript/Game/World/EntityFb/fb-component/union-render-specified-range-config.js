@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.unionListToUnionRenderSpecifiedRangeConfig = exports.unionToUnionRenderSpecifiedRangeConfig = exports.UnionRenderSpecifiedRangeConfig = void 0;
@@ -12,10 +11,8 @@ var UnionRenderSpecifiedRangeConfig;
 
 function unionToUnionRenderSpecifiedRangeConfig(e, r)
 {
-
     switch (UnionRenderSpecifiedRangeConfig[e])
     {
-
         case "NONE":
             return;
         case "RenderBookPage":
@@ -31,10 +28,8 @@ function unionToUnionRenderSpecifiedRangeConfig(e, r)
 
 function unionListToUnionRenderSpecifiedRangeConfig(e, r, n)
 {
-
     switch (UnionRenderSpecifiedRangeConfig[e])
     {
-
         case "NONE":
             return;
         case "RenderBookPage":
@@ -48,7 +43,6 @@ function unionListToUnionRenderSpecifiedRangeConfig(e, r, n)
     }
 }! function (e)
 {
-
     e[e.NONE = 0] = "NONE";
     e[e.RenderBookPage = 1] = "RenderBookPage";
     e[e.RenderFlowerBridge = 2] = "RenderFlowerBridge";

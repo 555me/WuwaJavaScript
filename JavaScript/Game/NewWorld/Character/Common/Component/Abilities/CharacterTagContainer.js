@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TagContainer = exports.channelDebugName = void 0;
@@ -10,8 +9,7 @@ Stats_1 = require("../../../../../../Core/Common/Stats");
 GameplayTagUtils_1 = require("../../../../../../Core/Utils/GameplayTagUtils");
 StatDefine_1 = require("../../../../../Common/StatDefine");
 exports.channelDebugName = {
-
-[1]: "Tag",
+    [1]: "Tag",
     2: "Buff",
     3: "关卡服务器",
     4: "动画",
@@ -21,10 +19,8 @@ exports.channelDebugName = {
 };
 class TagContainer
 {
-
     constructor()
     {
-
         this.PQo = new Map;
         this.xQo = new Map;
         this.wQo = new Map;
@@ -34,23 +30,18 @@ class TagContainer
     }
     GetAllExactTags()
     {
-
         return this.xQo.keys()
     }
     GetAllChannels()
     {
-
         return this.PQo.keys()
     }
     BindTsTagContainer(t)
     {
-
         if (this.qQo = t)
         {
-
             for (const r of this.xQo.keys())
             {
-
                 var a = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r);
                 a && t.UpdateTagMap(a; this.xQo.get(r) ?? 0)
             }
@@ -60,7 +51,6 @@ this.xQo])
     }
     Clear()
     {
-
         return this.xQo.clear();
         this.PQo.clear();
         this.wQo.clear();
@@ -69,12 +59,10 @@ this.xQo])
     }
     ClearObject()
     {
-
         return this.Clear()
     }
     GQo(t, a)
     {
-
         if (TagContainer.P__.Start(), !a) return TagContainer.P__.Stop(), [];
         TagContainer.w__.Start();
         const r = this.xQo.get(t) ?? 0;
@@ -84,7 +72,6 @@ this.xQo])
         let n = GameplayTagUtils_1.GameplayTagUtils.GetParentTag(t);
         for (var i = [[t, e, r, !0, t]]; n;)
         {
-
             const r = this.wQo.get(n) ?? 0;
             var s = this.xQo.get(n) ?? 0;
             const e = Math.max(0, r + a);
@@ -97,33 +84,26 @@ this.xQo])
     }
     NQo(t)
     {
-
         if (t && !(t.length <= 0))
         {
-
             TagContainer.D__.Start();
             for (var [a, r, e, n, i] of t)
             {
-
                 if (n)
                     for (const s of this.bQo) try
                     {
-
                         s(a, r, e, i)
                     }
                 catch (t)
                 {
-
                     t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
                 }
                 for (const o of this.BQo) try
                 {
-
                     o(a, r, e, i)
                 }
                 catch (t)
                 {
-
                     t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
                 }
             }
@@ -132,7 +112,6 @@ this.xQo])
     }
     AddExactTag(t, a)
     {
-
         let r = this.PQo.get(t);
         r || this.PQo.set(t; r = new Map), r.set(a, (r.get(a) ?? 0) + 1);
         t = this.GQo(a, 1);
@@ -140,22 +119,18 @@ this.xQo])
     }
     RemoveTag(t, a)
     {
-
         var r = this.PQo.get(t);
         if (r)
         {
-
             const s = r.get(a) ?? 0;
             r.delete(a);
             var e = this.GQo(a, -s) ?? [];
             if (0 < this.wQo.get(a))
             {
-
                 var n = [];
                 for (const o of r.keys()) GameplayTagUtils_1.GameplayTagUtils.IsChildTag(o, a) && n.push(o);
                 for (const g of n)
                 {
-
                     const s = r.get(g) ?? 0;
                     r.delete(g);
                     var i = this.GQo(g, -s);
@@ -168,11 +143,9 @@ this.xQo])
     }
     RemoveExactTag(a, r)
     {
-
         var e = this.PQo.get(a);
         if (e)
         {
-
             var n = e.get(r) ?? 0;
             let t = void 0;
             0 < n && (t = this.GQo(r, -n), e.delete(r));
@@ -182,12 +155,10 @@ this.xQo])
     }
     UpdateExactTag(t, a, r)
     {
-
         TagContainer.B__.Start();
         let e = this.PQo.get(t);
         if (!e)
         {
-
             if (!(0 < r)) return void TagContainer.B__.Stop();
             this.PQo.set(t; e = new Map)
         }
@@ -199,72 +170,53 @@ this.xQo])
     }
     ContainsTag(t)
     {
-
         return this.xQo.has(t) || this.wQo.has(t)
     }
     ContainsExactTag(t)
     {
-
         return this.xQo.has(t)
     }
     GetRawTagCount(t, a)
     {
-
         return this.PQo.get(t)?.get(a) ?? 0
     }
     GetTagCount(t)
     {
-
         return (this.xQo.get(t) ?? 0) + (this.wQo.get(t) ?? 0)
     }
     GetExactTagCount(t)
     {
-
         return this.xQo.get(t) ?? 0
     }
     AddAnyTagListener(t)
     {
-
         this.BQo.add(t)
     }
     RemoveAnyTagListener(t)
     {
-
         this.BQo.delete(t)
     }
     AddAnyExactTagListener(t)
     {
-
         this.bQo.add(t)
     }
     RemoveExactAnyTagListener(t)
     {
-
         this.bQo.delete(t)
     }
     GetDebugString()
     {
-
         var t = "汇总tag:\n";
-        return t + this.GetExactTagsDebugString() + "\n\n父tag:\n" + [...this.wQo.entries()].map(([t, a]) => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` * ${
-
-a
-}
+        return t + this.GetExactTagsDebugString() + "\n\n父tag:\n" + [...this.wQo.entries()].map(([t, a]) => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` * ${a}
 `).sort((t, a) => t.localeCompare(a)).join("")
     }
     GetExactTagsDebugString()
     {
-
         return [...this.xQo.entries()].map(([t, a]) =>
         {
-
-            let r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${
-
-a
-}(`;
+            let r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${a}(`;
             for (const n of this.PQo.keys())
             {
-
                 var e = this.PQo.get(n)?.get(t);
                 e && (r += exports.channelDebugName[n] + " x " + e)
             }
@@ -273,28 +225,24 @@ a
     }
     HasAnyTag(t)
     {
-
         for (const a of t.GetAllExactTags())
             if (this.ContainsTag(a)) return !0;
         return !1
     }
     HasAllTag(t)
     {
-
         for (const a of t.GetAllExactTags())
             if (!this.ContainsTag(a)) return !1;
         return !0
     }
     NotHasAnyTag(t)
     {
-
         for (const a of t.GetAllExactTags())
             if (!this.ContainsTag(a)) return !0;
         return !1
     }
     NotHasAllTag(t)
     {
-
         for (const a of t.GetAllExactTags())
             if (this.ContainsTag(a)) return !1;
         return !0

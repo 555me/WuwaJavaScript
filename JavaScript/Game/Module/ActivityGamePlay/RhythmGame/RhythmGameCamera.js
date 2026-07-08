@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RhythmGameCamera = void 0;
@@ -17,10 +16,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 CAMERA_INTERPOLATION_DURATION = 1;
 class RhythmGameCamera
 {
-
     constructor()
     {
-
         this.Ic = void 0;
         this.Q_C = void 0;
         this.tVC = void 0;
@@ -29,21 +26,17 @@ class RhythmGameCamera
         this.pIC = void 0;
         this.rVC = t =>
         {
-
             .02 < t.Time && this.oVC(t.TargetLoc, t.TargetRot, t.Fov, t.Time)
         };
         this.nVC = t =>
         {
-
             .02 < t.Time && this.sVC(t.TargetLoc, t.TargetRot, t.Fov, t.Time)
         };
         this.aVC = t =>
         {
-
             var i = ModelManager_1.ModelManager.RhythmGameModel.RhythmGameConfig.FreeFlyCameraConfig;
             s = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig();
             i && s && (s = {
-
                 Pos: i.TargetLoc,
                 Rot: i.TargetRot,
                 Fov: s.Fov,
@@ -53,18 +46,15 @@ class RhythmGameCamera
             }, t ? this.hVC(s, i.EnterTime) : this.lVC(i.ExitTime))
         }
     }
-    OnInit(t)
+    OnInit(t, i)
     {
-
         this.Ic = t;
         this.pIC = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController();
         this.z_C(), cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(this.Ic), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameStartPhase; this.rVC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameEndPhase; this.nVC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameFreePhase; this.aVC)
     }
     z_C()
     {
-
         this.Q_C = {
-
             StartPos: Vector_1.Vector.Create(0, 0, 0),
             StartRot: Rotator_1.Rotator.Create(0, 0, 0),
             StartFov: 90,
@@ -80,7 +70,6 @@ class RhythmGameCamera
             PrevConfig: void 0
         };
         this.tVC = {
-
             PhaseType: 0,
             StartPos: Vector_1.Vector.Create(0, 0, 0),
             StartRot: Rotator_1.Rotator.Create(0, 0, 0),
@@ -92,14 +81,12 @@ class RhythmGameCamera
             ElapsedTime: 0,
             PerformancePos:
             {
-
                 X: 0,
                 Y: 0,
                 Z: 0
             },
             PerformanceRot:
             {
-
                 Pitch: 0,
                 Yaw: 0,
                 Roll: 0
@@ -109,48 +96,39 @@ class RhythmGameCamera
     }
     Z_C(t, i, s)
     {
-
         return t + (i - t) * s
     }
     euC(t)
     {
-
         var i, s, h;
         this.Q_C && this.Q_C.IsInterpolating && (this.Q_C.ElapsedTime += t; t = Math.min(this.Q_C.ElapsedTime / this.Q_C.InterpolationDuration, 1), Vector_1.Vector.Lerp(this.Q_C.StartPos; this.Q_C.TargetPos, t; this.Q_C.CurrentPos); s = this.Q_C.StartRot.Quaternion(); h = this.Q_C.TargetRot.Quaternion(); i = Quat_1.Quat.Create(), Quat_1.Quat.Slerp(s, h, t, i), i.Rotator(this.Q_C.CurrentRot); this.Q_C.CurrentFov = this.Z_C(this.Q_C.StartFov; this.Q_C.TargetFov, t), 1 <= t) && (this.Q_C.CurrentPos.DeepCopy(this.Q_C.TargetPos); this.Q_C.CurrentRot.DeepCopy(this.Q_C.TargetRot); this.Q_C.CurrentFov = this.Q_C.TargetFov; this.Q_C.IsInterpolating = !1; this.iVC?.IsExiting) && (s = ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex; this.X_C = s, (h = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig()) && ControllerHolder_1.ControllerHolder.RhythmGameController.SetShipSpeed(h.Speed); this.tVC.PhaseType = 0; this.iVC = void 0; this.Q_C.PrevConfig = void 0)
     }
     tuC(t, i, s)
     {
-
         this.Q_C && (this.Q_C.TargetPos.DeepCopy(t); this.Q_C.TargetRot.DeepCopy(i); this.Q_C.TargetFov = s)
     }
     iuC(t, i, s, h; e = .5)
     {
-
         this.Q_C && (this.Q_C.StartPos.FromUeVector(this.Ic.K2_GetActorLocation()); this.Q_C.StartRot.FromUeRotator(this.Ic.K2_GetActorRotation()); this.Q_C.StartFov = this.Ic.CameraComponent.FieldOfView; this.Q_C.CurrentPos.DeepCopy(this.Q_C.StartPos); this.Q_C.CurrentRot.DeepCopy(this.Q_C.StartRot); this.Q_C.CurrentFov = this.Q_C.StartFov; this.Q_C.PrevConfig = h; this.tuC(t, i, s); this.Q_C.InterpolationDuration = e; this.Q_C.ElapsedTime = 0; this.Q_C.IsInterpolating = !0)
     }
     oVC(t, i, s, h)
     {
-
         var e, r, o, a, _;
         this.tVC && this.Q_C && (this.tVC.PerformancePos = t; this.tVC.PerformanceRot = i; this.tVC.PerformanceFov = s; e = Rotator_1.Rotator.Create(this.pIC.GetShipRotation()); _ = Vector_1.Vector.Create(this.pIC.GetShipPosition()); r = Vector_1.Vector.Create(); o = Rotator_1.Rotator.Create(), (a = new UE.RhythmGameSpeedLevelConfig).Pos = t; a.Rot = i; a.Fov = s; this.ruC(_, e, a, r, o); this.Ic.K2_SetActorLocationAndRotation(r.ToUeVectorOld(), o.ToUeRotator(), !1, void 0, !1); this.Ic.CameraComponent.SetFieldOfView(s); this.Q_C.CurrentPos.DeepCopy(r); this.Q_C.CurrentRot.DeepCopy(o); this.Q_C.CurrentFov = s; t = Vector_1.Vector.Create(); i = Rotator_1.Rotator.Create(); a = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig()) && (this.X_C = ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex; _ = this.ruC(_, e, a, t, i); this.tVC.StartPos.DeepCopy(r); this.tVC.StartRot.DeepCopy(o); this.tVC.StartFov = s; this.tVC.TargetPos.DeepCopy(t); this.tVC.TargetRot.DeepCopy(i); this.tVC.TargetFov = _; this.tVC.PhaseType = 1; this.tVC.Duration = h; this.tVC.ElapsedTime = 0; this.Q_C) && (this.Q_C.IsInterpolating = !1)
     }
     sVC(t, i, s, h)
     {
-
         var e, r, o, a, _;
         this.tVC && this.Q_C && (this.tVC.PerformancePos = t; this.tVC.PerformanceRot = i; this.tVC.PerformanceFov = s; e = Rotator_1.Rotator.Create(this.pIC.GetShipRotation()); r = Vector_1.Vector.Create(this.pIC.GetShipPosition()); o = Vector_1.Vector.Create(); a = Rotator_1.Rotator.Create(), (_ = new UE.RhythmGameSpeedLevelConfig).Pos = t; _.Rot = i; _.Fov = s; this.ruC(r, e, _, o, a); this.tVC.StartPos.DeepCopy(this.Q_C.CurrentPos); this.tVC.StartRot.DeepCopy(this.Q_C.CurrentRot); this.tVC.StartFov = this.Q_C.CurrentFov; this.tVC.TargetPos.DeepCopy(o); this.tVC.TargetRot.DeepCopy(a); this.tVC.TargetFov = s; this.tVC.PhaseType = 2; this.tVC.Duration = h; this.tVC.ElapsedTime = 0; this.Q_C) && (this.Q_C.IsInterpolating = !1)
     }
     _VC()
     {
-
         this.tVC && (this.tVC.PhaseType = 0; this.tVC.ElapsedTime = 0; this.X_C = ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameStartNormalPhase))
     }
     uVC(t)
     {
-
         if (this.tVC) switch (this.tVC.PhaseType)
         {
-
             case 3:
                 this.cVC(t);
                 break;
@@ -161,16 +139,13 @@ class RhythmGameCamera
     }
     dVC(t)
     {
-
         var i, s, h, e, r, o, a;
         this.tVC && (e = Rotator_1.Rotator.Create(this.pIC.GetShipRotation()); h = Vector_1.Vector.Create(this.pIC.GetShipPosition()); i = Vector_1.Vector.Create(); s = Rotator_1.Rotator.Create(), (o = new UE.RhythmGameSpeedLevelConfig).Pos = this.tVC.PerformancePos; o.Rot = this.tVC.PerformanceRot; o.Fov = this.tVC.PerformanceFov; this.ruC(h, e, o, i, s); o = Vector_1.Vector.Create(); a = Rotator_1.Rotator.Create(); r = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig()) && (h = this.ruC(h, e, r, o, a); 1 === this.tVC.PhaseType ? (this.tVC.StartPos.DeepCopy(i); this.tVC.StartRot.DeepCopy(s); this.tVC.StartFov = this.tVC.PerformanceFov; this.tVC.TargetPos.DeepCopy(o); this.tVC.TargetRot.DeepCopy(a); this.tVC.TargetFov = h) : 2 === this.tVC.PhaseType && (this.tVC.StartPos.DeepCopy(o); this.tVC.StartRot.DeepCopy(a); this.tVC.StartFov = h; this.tVC.TargetPos.DeepCopy(i); this.tVC.TargetRot.DeepCopy(s); this.tVC.TargetFov = this.tVC.PerformanceFov); this.tVC.ElapsedTime += t; e = Math.min(this.tVC.ElapsedTime / this.tVC.Duration, 1), Vector_1.Vector.Lerp(this.tVC.StartPos; this.tVC.TargetPos, e; this.Q_C.CurrentPos); r = this.tVC.StartRot.Quaternion(); o = this.tVC.TargetRot.Quaternion(); a = Quat_1.Quat.Create(), Quat_1.Quat.Slerp(r, o, e, a), a.Rotator(this.Q_C.CurrentRot); this.Q_C.CurrentFov = this.Z_C(this.tVC.StartFov; this.tVC.TargetFov, e), 1 <= e) && (1 === this.tVC.PhaseType ? this._VC() : 2 === this.tVC.PhaseType && (this.tVC.ElapsedTime = this.tVC.Duration))
     }
     hVC(t, i)
     {
-
         var s, h, e, r, o;
         this.tVC && this.Q_C && (this.tVC.PhaseType = 3; this.iVC = {
-
             Config: t,
             Timer: 0,
             LastDirection: 1,
@@ -182,10 +157,8 @@ class RhythmGameCamera
     }
     lVC(t = .5)
     {
-
         if (3 === this.tVC?.PhaseType && this.tVC && this.Q_C)
         {
-
             this.iVC.IsExiting = !0;
             var i = Vector_1.Vector.Create();
             s = (i.FromUeVector(this.Ic.K2_GetActorLocation()), Vector_1.Vector.Create(this.pIC.GetShipPosition()));
@@ -201,7 +174,6 @@ class RhythmGameCamera
             s = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig();
             if (this.iVC.ExitFollowConfigIndex = h, s)
             {
-
                 const o = Rotator_1.Rotator.Create(this.pIC.GetShipRotation());
                 var i = Vector_1.Vector.Create(this.pIC.GetShipPosition());
                 e = Vector_1.Vector.Create();
@@ -214,20 +186,16 @@ class RhythmGameCamera
     }
     cVC(t)
     {
-
         if (this.iVC && this.Q_C)
         {
-
             var i = Rotator_1.Rotator.Create(this.pIC.GetShipRotation());
             s = Vector_1.Vector.Create(this.pIC.GetShipPosition());
             if (this.Q_C.IsInterpolating)
                 if (this.iVC.IsExiting)
                 {
-
                     var h = ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex;
                     if (this.iVC.ExitRelativePos && this.iVC.ExitRelativeRot)
                     {
-
                         var e = Vector_1.Vector.Create();
                         const a = i.Quaternion();
                         a.RotateVector(this.iVC.ExitRelativePos, e);
@@ -239,10 +207,8 @@ class RhythmGameCamera
                     e = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig();
                     if (e)
                     {
-
                         if (this.iVC.ExitFollowConfigIndex !== h)
                         {
-
                             this.iVC.ExitFollowConfigIndex = h, ControllerHolder_1.ControllerHolder.RhythmGameController.SetShipSpeed(e.Speed);
                             var r = Math.max(.01; this.Q_C.InterpolationDuration - this.Q_C.ElapsedTime);
                             h = (this.Q_C.StartPos.DeepCopy(this.Q_C.CurrentPos); this.Q_C.StartRot.DeepCopy(this.Q_C.CurrentRot); this.Q_C.StartFov = this.Q_C.CurrentFov; this.Q_C.ElapsedTime = 0; this.Q_C.InterpolationDuration = r, Vector_1.Vector.Create());
@@ -264,7 +230,6 @@ class RhythmGameCamera
                 }
             else
             {
-
                 h = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig();
                 h && (o = Vector_1.Vector.Create(); e = Rotator_1.Rotator.Create(); this.ruC(s, i, h, o, e); this.Q_C.StartPos.DeepCopy(o); this.Q_C.StartRot.DeepCopy(e));
                 const c = new UE.RhythmGameSpeedLevelConfig;
@@ -280,7 +245,6 @@ class RhythmGameCamera
             }
             else
             {
-
                 this.iVC.IsInterpolating || (this.iVC.Timer += t; this.iVC.Timer >= this.iVC.Config.Interval && (this.iVC.Timer = 0; h = -this.iVC.LastDirection; this.iVC.StartDirection = this.iVC.LastDirection; this.iVC.TargetDirection = h; this.iVC.LastDirection = h; this.iVC.IsInterpolating = !0; this.iVC.InterpolationElapsedTime = 0));
                 const c = new UE.RhythmGameSpeedLevelConfig;
                 v = (c.Pos = this.iVC.Config.Pos; c.Rot = this.iVC.Config.Rot; c.Fov = this.iVC.Config.Fov, Vector_1.Vector.Create());
@@ -301,7 +265,6 @@ class RhythmGameCamera
     }
     ruC(t, i, s, h, e)
     {
-
         var i = i.Quaternion();
         r = Vector_1.Vector.Create(s.Pos);
         t = (i.RotateVector(r, r), t.Addition(r, h), Rotator_1.Rotator.Create(s.Rot).Quaternion());
@@ -310,13 +273,11 @@ class RhythmGameCamera
     }
     Update(t)
     {
-
         var i, s, h, e, r, o, a, _;
         ControllerHolder_1.ControllerHolder.RhythmGameController.GetIsPause() || (i = Rotator_1.Rotator.Create(this.pIC.GetShipRotation()); s = Vector_1.Vector.Create(this.pIC.GetShipPosition()), (h = ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig()) && this.Q_C && this.tVC && (e = this.tVC.PhaseType, 0 !== this.tVC.PhaseType && (this.uVC(t); this.euC(t)); 0 === this.tVC.PhaseType && 0 === e && (e = Vector_1.Vector.Create(); r = Rotator_1.Rotator.Create(); o = this.ruC(s, i, h, e, r), (a = ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex) !== this.X_C && (_ = ModelManager_1.ModelManager.RhythmGameModel.GetSpeedLevelConfigByIndex(this.X_C); this.X_C = a, _ && this.iuC(e, r, o, _, CAMERA_INTERPOLATION_DURATION), ControllerHolder_1.ControllerHolder.RhythmGameController.SetShipSpeed(h.Speed)); this.Q_C.IsInterpolating && this.Q_C.PrevConfig ? (a = Vector_1.Vector.Create(); _ = Rotator_1.Rotator.Create(); this.ruC(s, i; this.Q_C.PrevConfig, a, _); this.Q_C.StartPos.DeepCopy(a); this.Q_C.StartRot.DeepCopy(_); this.tuC(e, r, o); this.euC(t)) : this.Q_C.IsInterpolating || (this.Q_C.CurrentPos.DeepCopy(e); this.Q_C.CurrentRot.DeepCopy(r); this.Q_C.CurrentFov = o)); this.Ic.K2_SetActorLocationAndRotation(this.Q_C.CurrentPos.ToUeVectorOld(); this.Q_C.CurrentRot.ToUeRotator(), !1, void 0, !1); this.Ic.CameraComponent.SetFieldOfView(this.Q_C.CurrentFov)))
     }
     OnDestroy()
     {
-
         cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(this.Ic);
         this.Ic = void 0;
         this.Q_C = void 0;
