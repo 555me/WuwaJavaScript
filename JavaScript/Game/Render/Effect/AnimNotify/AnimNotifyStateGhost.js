@@ -52,9 +52,8 @@ class AnimNotifyStateGhost extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, e)
     {
-        var s = this.EffectHandleMap.get(t);
-        return s && EffectSystem_1.EffectSystem.IsValid(s) && EffectSystem_1.EffectSystem.StopEffectById(s, "[AnimNotifyStateGhost.K2_NotifyEnd]", !1);
-        this.EffectHandleMap.delete(t), !0
+        var s;
+        return this.EffectHandleMap && ((s = this.EffectHandleMap.get(t)) && EffectSystem_1.EffectSystem.IsValid(s) && EffectSystem_1.EffectSystem.StopEffectById(s, "[AnimNotifyStateGhost.K2_NotifyEnd]", !1); this.EffectHandleMap.delete(t)), !0
     }
 }
 exports.default = AnimNotifyStateGhost;

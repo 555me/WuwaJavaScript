@@ -48,7 +48,8 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         this.PhoneMsgChatData = void 0;
         this.LevelSequencePlayer = void 0;
         this.OnItemClickDelegate = void 0;
-        this.vJ = void 0;
+        this.VBv = void 0;
+        this._dv = void 0;
         this.KIv = void 0;
         this.QIv = void 0;
         this.Ylf = () =>
@@ -188,21 +189,22 @@ this.IFc]]
         this.HideAllItemsExceptInputtingItem();
         this.LevelSequencePlayer.PlaySequencePurely(SEQ_SEND_TEXT_1);
         this.KIv = new CustomPromise_1.CustomPromise;
-        this.vJ = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.VBv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.KIv.SetResult(!0)
+            this.KIv.SetResult(!0);
+            this.KIv = void 0;
+            this.VBv = void 0
         }, t), await this.KIv.Promise
     }
     async PlayVoicePlayingAnimationAsync()
     {
-        this.SkipVoicePlayingAnimation();
         this.LevelSequencePlayer.PlaySequencePurely(SEQ_VOICE_PLAY);
         this.QIv = new CustomPromise_1.CustomPromise;
-        this.vJ = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this._dv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.QIv?.SetResult(!0);
             this.QIv = void 0;
-            this.vJ = void 0;
+            this._dv = void 0;
             this.StopVoicePlayingAnimation()
         }; this.PhoneMsgChatData.VoiceDuration), await this.QIv.Promise
     }
@@ -226,13 +228,13 @@ this.IFc]]
     {
         this.KIv && (this.KIv.SetResult(!1); this.KIv = void 0);
         this.StopInputtingAnimation();
-        this.vJ && (TimerSystem_1.GameplayTimerSystem.Remove(this.vJ); this.vJ = void 0)
+        this.VBv && (TimerSystem_1.GameplayTimerSystem.Remove(this.VBv); this.VBv = void 0)
     }
     SkipVoicePlayingAnimation()
     {
         this.QIv && (this.QIv.SetResult(!1); this.QIv = void 0);
         this.StopVoicePlayingAnimation();
-        this.vJ && (TimerSystem_1.GameplayTimerSystem.Remove(this.vJ); this.vJ = void 0)
+        this._dv && (TimerSystem_1.GameplayTimerSystem.Remove(this._dv); this._dv = void 0)
     }
     StopInputtingAnimation()
     {

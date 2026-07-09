@@ -109,7 +109,7 @@ class WuWaGoGameData
     RelocateGridKey(t, i)
     {
         var o = WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(t.Coordinate);
-        o !== WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(i) && this.Girds.delete(o);
+        o !== WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(i) && t === this.Girds.get(o) && this.Girds.delete(o);
         this.RegisterRelocatedGrid(t, i)
     }
     RebuildGirdsMap()

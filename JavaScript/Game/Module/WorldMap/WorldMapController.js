@@ -88,7 +88,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
         a = o.CurrentFocalMarkId;
         t === e && a === r || (UiManager_1.UiManager.IsViewShow("ItemTipsView") && UiManager_1.UiManager.CloseView("ItemTipsView"), UiManager_1.UiManager.IsViewShow("CommonRewardView") && UiManager_1.UiManager.CloseView("CommonRewardView"));
         o.CurrentFocalMarkType = e;
-        o.CurrentFocalMarkId = r, UiManager_1.UiManager.IsViewShow("WorldMapView") ? (UiManager_1.UiManager.CloseAllPopView(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseAllExtraUiFromMap), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, e, r)) : (t = {
+        o.CurrentFocalMarkId = r, UiManager_1.UiManager.CloseAllPopView(), UiManager_1.UiManager.IsViewShow("WorldMapView") ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseAllExtraUiFromMap), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, e, r)) : (t = {
             MarkType: e,
             MarkId: r,
             OpenFogId: 0

@@ -444,19 +444,43 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         _.i_old_level = i;
         _.i_new_level = s, LogReportController_1.LogReportController.LogReport(_)
     }
+    static QBv(e, r)
+    {
+        if (e.length !== r.length) return !1;
+        var t = new Map;
+        for (const a of e) t.set(a, (t.get(a) ?? 0) + 1);
+        for (const l of r)
+        {
+            var o = t.get(l) ?? 0;
+            if (o <= 0) return !1;
+            t.set(l, o - 1)
+        }
+        return !0
+    }
     static DPv(e, r, t)
     {
         var o = new LogReportDefine_1.BabelTowerEnterSelectionLogEvent;
         t = t.filter(e => 0 < e);
         r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(r);
         const a = r?.RecommendBuff ?? [];
-        var l = 0 < t.length && t.every(e => a.includes(e));
-        l = (o.s_buff_selection = l; o.o_buff_selection = t, ModelManager_1.ModelManager.BabelTowerModel.GetAllActiveDeTermList());
-        t = (o.o_debuff_selection = l, ModelManager_1.ModelManager.BabelTowerModel?.CurrentQuickIndex ?? -1);
-        l = ModelManager_1.ModelManager.BabelTowerModel.GetAllActiveDeTermList();
-        let n = "非预设";
-        0 <= t && r && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerQuickByInstId(r.InstId)?.[t]) && l.length === r.BuffGroup.length && (n = r.DifficultyTextKey);
-        o.s_debuff_selection = n;
+        var l, n;
+        i = 0 < t.length && t.every(e => a.includes(e));
+        i = (o.s_buff_selection = i; o.o_buff_selection = t.map(e =>
+        {
+            var r = new LogReportDefine_1.BuffSelectionData;
+            return r.i_buff_id = e, r
+        }), ModelManager_1.ModelManager.BabelTowerModel.GetAllActiveDeTermList());
+        s = new Set;
+        for ([l, n] of ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo) 0 === l || 2 !== n.State && 3 !== n.State || s.add(l);
+        o.o_debuff_selection = [...s].map(e =>
+        {
+            var r = new LogReportDefine_1.DeBuffSelectionData;
+            return r.i_debuff_id = e, r
+        });
+        t = ModelManager_1.ModelManager.BabelTowerModel?.CurrentQuickIndex ?? -1;
+        let _ = "非预设";
+        0 <= t && r && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerQuickByInstId(r.InstId)?.[t]) && BabelTowerController.QBv(i, r.BuffGroup) && (_ = r.DifficultyTextKey);
+        o.s_debuff_selection = _;
         o.s_trace_id = e;
         o.s_battle_id = e, LogReportController_1.LogReportController.LogReport(o)
     }

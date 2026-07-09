@@ -147,7 +147,7 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     }
     static async mXa()
     {
-        1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetUserGeneratedContentRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(3)) : 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(2)) : UiManager_1.UiManager.OpenView("FriendView")
+        1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(2)) : UiManager_1.UiManager.OpenView("FriendView")
     }
     static async O3a(o)
     {
@@ -156,7 +156,7 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     static async dXa()
     {
         var o, n;
-        ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetUserGeneratedContentRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(3)) : 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(2)) : (o = ModelManager_1.ModelManager.GameModeModel.IsMulti; n = ModelManager_1.ModelManager.OnlineModel.IsOnlineDisabled(), !o && n ? ControllerHolder_1.ControllerHolder.OnlineController.ShowTipsWhenOnlineDisabled() : (Info_1.Info.IsXboxPlatform() && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Xbox_MultiPlatform_Tips"), UiManager_1.UiManager.OpenView("OnlineWorldHallView"))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "多人在线权限不足，拒绝申请"); this.O3a(1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(2)) : (o = ModelManager_1.ModelManager.GameModeModel.IsMulti; n = ModelManager_1.ModelManager.OnlineModel.IsOnlineDisabled(), !o && n ? ControllerHolder_1.ControllerHolder.OnlineController.ShowTipsWhenOnlineDisabled() : (Info_1.Info.IsXboxPlatform() && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Xbox_MultiPlatform_Tips"), UiManager_1.UiManager.OpenView("OnlineWorldHallView"))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "多人在线权限不足，拒绝申请"); this.O3a(1))
     }
     static OpenFunctionRelateView(o)
     {

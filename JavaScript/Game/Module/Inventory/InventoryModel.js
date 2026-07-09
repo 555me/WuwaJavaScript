@@ -585,6 +585,8 @@ class InventoryModel extends ModelBase_1.ModelBase
                 return this.bBd(e);
             case 21:
                 return this.v3f(e);
+            case 27:
+                return this.$Bv(e);
             case 24:
                 return this.M1g(e);
             case 28:
@@ -653,6 +655,10 @@ class InventoryModel extends ModelBase_1.ModelBase
     {
         e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e);
         return 1 === e || 2 === e ? 1 : 0
+    }
+    $Bv(e)
+    {
+        return ModelManager_1.ModelManager.MotorcycleDiyModel.HasSkin(e) ? 1 : 0
     }
     cYu(e)
     {

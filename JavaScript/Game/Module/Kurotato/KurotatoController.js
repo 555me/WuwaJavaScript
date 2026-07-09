@@ -38,11 +38,11 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoPlayerOneHpLeft; this._20), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoPlayerOneHpLeft; this._20), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     static OnAddOpenViewCheckFunction()
     {
@@ -151,7 +151,7 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase
     {
         var t = Protocol_1.Aki.Protocol.pp0.create();
         e = (t.yp0 = e, await Net_1.Net.CallAsync(18264, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21500)
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21500) && (ModelManager_1.ModelManager.KurotatoModel.ClearInGameData(), !0)
     }
     static async RequestKurotatoSellWeapon(e)
     {
@@ -263,20 +263,13 @@ KurotatoController.nye = () =>
 KurotatoController.jUc = (e, t) =>
 {
     e = 0 < e ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e) : void 0;
-    t = 51 === (0 < t ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t) : void 0)?.InstSubType;
-    t ? ControllerHolder_1.ControllerHolder.SkillButtonUiController.AddEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData) : ControllerHolder_1.ControllerHolder.SkillButtonUiController.RemoveEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData), 51 !== e?.InstSubType || t || (KurotatoController.H0v(), ModelManager_1.ModelManager.KurotatoModel.ClearInGameData())
+    t = 51 === (0 < t ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t) : void 0)?.InstSubType, t ? ControllerHolder_1.ControllerHolder.SkillButtonUiController.AddEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData) : ControllerHolder_1.ControllerHolder.SkillButtonUiController.RemoveEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData);
+    e = 51 === e?.InstSubType;
+    e && !t && KurotatoController.H0v(), e && ModelManager_1.ModelManager.KurotatoModel.ClearInGameData()
 };
 KurotatoController.yy0 = e =>
 {
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnPropertyUpdate, e.VIC), ModelManager_1.ModelManager.KurotatoModel.UpdateSystemPropertyValues(e.VIC, e.HIC)
-};
-KurotatoController._20 = () =>
-{
-    var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(532);
-    e.FunctionMap.set(2, () =>
-    {
-        KurotatoController.RequestKurotatoEndSpecialWaveCombat()
-    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
 };
 KurotatoController.dR0 = e =>
 {

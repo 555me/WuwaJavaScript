@@ -105,7 +105,7 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
             }
             e.length = 0
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "聊天气泡&背景未初始化完成，不能弹出短信弹窗提示")
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhoneSystem", 43, "[仅警告，无需处理] 聊天气泡&背景未初始化完成，不能弹出短信弹窗提示，已缓存等待初始化完成后会正常弹出")
     }
     static TopPanelCheckAndPlayPhoneSequence()
     {

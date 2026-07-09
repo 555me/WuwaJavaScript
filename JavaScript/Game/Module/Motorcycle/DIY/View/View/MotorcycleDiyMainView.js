@@ -94,7 +94,7 @@ this.Zyf.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())];
     OnAfterShow()
     {
         this.CameraInputComponent.Start();
-        this.CameraInputComponent.TryActivate(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorDiyViewShow)
+        this.CameraInputComponent.TryActivate(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "MotorDiyViewShow")
     }
     OnBeforeHide()
     {

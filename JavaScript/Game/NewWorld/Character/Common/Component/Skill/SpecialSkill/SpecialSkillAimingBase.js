@@ -160,7 +160,7 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
             if (s !== Number.MAX_VALUE)
             {
                 var r = i.Entity.GetComponent(1).Owner;
-                if (!r?.IsValid() || r.WasRecentlyRenderedOnScreen(.1)) return {
+                if (!r?.IsValid() || r.WasRecentlyPassVisibilityTest(.1)) return {
                     Handle: i,
                     SocketName: e,
                     Score: s,

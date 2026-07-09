@@ -223,6 +223,10 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
         e = Json_1.Json.Stringify(e);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
     }
+    OnPaymentCallBack(e, r, o)
+    {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OnPaymentCallBack", ["payment", e]), o(0 === Number(e.PaymentType), r)
+    }
     OnShareResult(e, r, o)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OnShareResult", ["code", e], ["platform", r], ["msg", o]);

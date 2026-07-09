@@ -144,11 +144,8 @@ class KurotatoEnemyDetailBookMainView extends UiViewBase_1.UiViewBase
             case 1:
                 this.wMp = t
         }
-        for (const e of this.BigItemDataListMap.get(this.IMp))
-        {
-            e.CurSelectedGridItemData = void 0;
-            for (const i of e.GetMonsterGridItemDataList()) i === t && (e.CurSelectedGridItemData = t)
-        }
+        for (const e of this.BigItemDataListMap.get(this.IMp)) e.CurSelectedGridItemData = void 0;
+        e.GetMonsterGridItemDataList().includes(t) && (e.CurSelectedGridItemData = t)
     }
     Og()
     {

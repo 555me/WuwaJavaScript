@@ -41,6 +41,7 @@ this.Obp]]
     async RefreshComponent(i)
     {
         this.Si_ = i;
+        this.SetClickable(QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentClickable(i));
         var t = new UE.Vector2D(this.Si_.Location.X; this.Si_.Location.Y);
         t = (this.RootItem.SetAnchorOffset(t), QuestMultiLineUtils_1.QuestMultiLineUtils.IsMultiPersonAvatar(i));
         const e = this.GetTexture(0);

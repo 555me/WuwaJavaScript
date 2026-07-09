@@ -444,11 +444,8 @@ this.RNa]);
     }
     static IsFsrDevice()
     {
-        var e = GameSettingsDeviceRender.IsDlssGpuDevice();
-        t = GameSettingsDeviceRender.IsXess2Supported();
-        i = GameSettingsDeviceRender.IsMetalFxDevice();
-        s = GameSettingsDeviceRender.IsFsr3Supported() && UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn();
-        return !(e || t || i || s)
+        var e, t, i, s;
+        return Info_1.Info.IsPs5Platform() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "PS5不支持Fsr"), !1) : (e = GameSettingsDeviceRender.IsDlssGpuDevice(); t = GameSettingsDeviceRender.IsXess2Supported(); i = GameSettingsDeviceRender.IsMetalFxDevice(); s = GameSettingsDeviceRender.IsFsr3Supported() && UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn(), !(e || t || i || s))
     }
     static IsXess2Supported()
     {
@@ -727,7 +724,8 @@ this.bWd])
     {
         this.Jgv = e;
         0 == this.Zgv.size && this.ApplyXefg(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 0, "EnableXefg", ["XefgMode";
-this.Jgv])
+this.Jgv], ["XefgDisableTemporaryKeys";
+this.Zgv])
     }
     static TemporaryDisableXefg(e)
     {
@@ -736,7 +734,7 @@ this.Zgv.size])
     }
     static CancelTemporaryDisableXefg(e)
     {
-        this.Zgv.has(e) && GameSettingsDeviceRender.IsXess2Supported() && (this.Zgv.delete(e); 0 == this.Zgv.size && this.ApplyXefg(this.Jgv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 47, "enable Xefg temporary", ["key", e], ["value";
+        (this.Zgv.has(e) || "CursorVisialbe" === e) && GameSettingsDeviceRender.IsXess2Supported() && (this.Zgv.delete(e); 0 == this.Zgv.size && this.ApplyXefg(this.Jgv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 47, "enable Xefg temporary", ["key", e], ["value";
 this.Jgv], ["num";
 this.Zgv.size])
     }

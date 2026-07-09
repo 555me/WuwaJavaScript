@@ -165,7 +165,7 @@ this.EIe.GetPlayerId()]); this.srp(); this.Een?.OnTriggerVolumeRemoveFromSubsyst
             this.Entity.IsEnd || this.EIe?.GetRemoveState() || "ActorCollision" === this.bjo?.Type && (e = this.bjo.ActorRef.PathName.split(".")[1] + "." + this.bjo.ActorRef.PathName.split(".")[2], t?.toString() === e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 31, "[RangeComponent] Actor已加载", ["Key", e], ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()], ["PlayerId";
-this.EIe.GetPlayerId()]); e = this.aln?.GetActor(t); this.Ken(!!e && this.Uhl(e)); this.aln?.OnAddToSubsystem.Remove(this.Rhl); this.aln?.OnRemoveFromSubsystem.Remove(this.arp); this.aln?.OnRemoveFromSubsystem.Remove(this.arp), e?.IsValid()) && (this._zd = RangeComponent_1.uzd(e; this.lzd, !0))
+this.EIe.GetPlayerId()]); e = this.aln?.GetActor(t); this.Ken(!!e && this.Uhl(e)); this.aln?.OnAddToSubsystem.Remove(this.Rhl); this.aln?.OnRemoveFromSubsystem.Remove(this.arp); this.aln?.OnRemoveFromSubsystem.Add(this.arp), e?.IsValid()) && (this._zd = RangeComponent_1.uzd(e; this.lzd, !0))
         };
         this.arp = t =>
         {

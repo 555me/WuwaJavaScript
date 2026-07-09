@@ -70,7 +70,8 @@ class KurotatoResidentWaveTipsPanel extends UiPanelBase_1.UiPanelBase
         var e = ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate;
         e.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Batch; this.YNd), e.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.MaxBatch; this._av), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An);
         this.tHd = !0;
-        this.bl(!1)
+        this.bl(!1);
+        this.GetItem(4).SetUIActive(!1)
     }
     OnBeforeHide()
     {
@@ -125,8 +126,8 @@ class KurotatoResidentWaveTipsPanel extends UiPanelBase_1.UiPanelBase
         for (let e = 0; e < WAVE_POINT_COUNT; e++)
         {
             var n, _;
-            o = this.Ybd[e].GetRootItem();
-            e < r ? o.SetUIActive(!1) : (n = e - r; _ = s - (WAVE_POINT_CENTER_INDEX - r) + n; o.SetUIActive(_ < t); this.Ybd[e].SetLightVisible(_ <= s); o.SetAnchorOffsetX(this.eRd * (r - WAVE_POINT_CENTER_INDEX + n + a)))
+            h = this.Ybd[e].GetRootItem();
+            e < r ? h.SetUIActive(!1) : (n = e - r; _ = s - (WAVE_POINT_CENTER_INDEX - r) + n; h.SetUIActive(_ < t); this.Ybd[e].SetLightVisible(_ <= s); h.SetAnchorOffsetX(this.eRd * (r - WAVE_POINT_CENTER_INDEX + n + a)))
         }
     }
 }

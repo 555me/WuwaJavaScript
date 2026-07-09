@@ -858,7 +858,7 @@ class PlotUiAssetManager
     {
         this.ukp = new Map;
         this.fCv = new Set;
-        this.CCv = () =>
+        this.XBv = () =>
         {
             var t = [];
             for (const s of this.fCv) t.push(this.PreloadPlotUiAsset(...s.split(","))), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 74, "[预加载][Plot] 场景加载完成，重启挂起的剧情预加载任务", ["PlotId", s]);
@@ -867,7 +867,7 @@ class PlotUiAssetManager
     }
     Init()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.CCv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RestartHangingPreloadTask; this.XBv)
     }
     GetPlotUiAsset(t)
     {
@@ -876,7 +876,7 @@ class PlotUiAssetManager
     Clear()
     {
         this.ukp.clear();
-        this.fCv.clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.CCv)
+        this.fCv.clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RestartHangingPreloadTask; this.XBv)
     }
     async PreloadPlotUiAsset(t, s, e)
     {
@@ -914,6 +914,10 @@ class PlotUiAssetManager
         for (const s of this.ukp.values())
             if (s.HasPreloadQte(t)) return !0;
         return !1
+    }
+    CancelHangingTask(t)
+    {
+        this.IsHanging(t) && (this.fCv.delete(t), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Preload", 74, "[预加载][Plot] 挂起的剧情预加载任务取消", ["PlotId", t])
     }
 }
 exports.PlotUiAssetManager = PlotUiAssetManager;

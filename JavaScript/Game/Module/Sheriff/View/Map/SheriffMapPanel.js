@@ -130,7 +130,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         {
             var t;
             i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e).MarkId;
-            a = this.ExtraUiPanelComponent.WorldMapUiComponent.Map?.GetMarkItem(49, i);
+            const a = this.ExtraUiPanelComponent.WorldMapUiComponent.Map?.GetMarkItem(49, i);
             a ? ModelManager_1.ModelManager.SheriffModel.CheckInBehaviorTreeRange(e) ? ((t = ModelManager_1.ModelManager.MapModel.GetCurTrackMark()) && ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
             {
                 MarkType: t.MarkType,
@@ -145,13 +145,13 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
             })) : (t = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(this.ExtraUiPanelComponent.WorldMapUiComponent.Map, a)) ? (TrackHelper_1.TrackHelper.SetMarkItemTrack(a, () =>
             {
                 this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
-            }), t instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem && (ControllerHolder_1.ControllerHolder.MapController.RequestTeleportToTargetByTemporaryTeleport(t.TeleportId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt)), t instanceof ConfigMarkItem_1.ConfigMarkItem && (ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(t.MarkConfigId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt))) : (TrackHelper_1.TrackHelper.SetMarkItemTrack(a, () =>
+            }), t instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem && (ControllerHolder_1.ControllerHolder.MapController.RequestTeleportToTargetByTemporaryTeleport(t.TeleportId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt)), t instanceof ConfigMarkItem_1.ConfigMarkItem && (ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(t.MarkConfigId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt))) : UiManager_1.UiManager.ResetToBattleView(e =>
             {
-                this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
-            }), UiManager_1.UiManager.ResetToBattleView(e =>
-            {
-                ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_17")
-            })) : Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "获取不到异常事件标记", ["MarkId", i])
+                ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_17"), TrackHelper_1.TrackHelper.SetMarkItemTrack(a, () =>
+                {
+                    this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
+                })
+            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "获取不到异常事件标记", ["MarkId", i])
         };
         this.Ilt = () =>
         {

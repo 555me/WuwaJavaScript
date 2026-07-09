@@ -86,11 +86,11 @@ class BaseCameraGravityLerpExecutor
         this.HasFlatAngleGravityQuatAxis = !1;
         this.HasStableModelBufferAxis = !1;
         this.FlatAngleGravityQuatAxis.DeepCopy(Vector_1.Vector.RightVectorProxy);
-        this.FlatAngleGravityQuatSign = 1;
-        this.InitInternal(), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]插值设置重力方向[开始]", ["config";
+        this.FlatAngleGravityQuatSign = 1, BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]插值设置重力方向[开始]", ["config";
 this.LerpConfig.ToString()], ["GravityDirect";
 this.Owner.GetCurrentCameraGravityDirect().ToString()], ["FlatAngleGravityQuatSign";
-this.FlatAngleGravityQuatSign])
+this.FlatAngleGravityQuatSign]);
+        this.InitInternal()
     }
     Update(t)
     {
@@ -173,7 +173,8 @@ class CameraGravityLerpByTimeExecutor extends BaseCameraGravityLerpExecutor
     }
     InitInternal()
     {
-        this.LerpTime = 0
+        this.LerpTime = 0;
+        this.LerpConfig.LerpTime <= 0 && this.Finish()
     }
     UpdateInternal(t)
     {
@@ -203,15 +204,9 @@ this.LerpConfig.ToString()]), e
 exports.CameraGravityLerpByAngleExecutor = CameraGravityLerpByAngleExecutor;
 class CameraGravityLerpByImmediatelySetExecutor extends BaseCameraGravityLerpExecutor
 {
-    constructor()
+    InitInternal()
     {
-        super(...arguments);
-        this.wXt = 1
-    }
-    UpdateInternal(t)
-    {
-        return this.InternalSetCameraGravityDirect(this.Owner.GetGravityEndLerpVector(); this.FlatAngleGravityQuatAxis);
-        this.wXt
+        this.Finish()
     }
 }
 exports.CameraGravityLerpByImmediatelySetExecutor = CameraGravityLerpByImmediatelySetExecutor;

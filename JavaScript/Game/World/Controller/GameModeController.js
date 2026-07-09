@@ -281,7 +281,7 @@ class GameModeController extends ControllerBase_1.ControllerBase
                         {})), ModelManager_1.ModelManager.GameModeModel.MapConfig.IgnoreWorldOrigin ? (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", Vector_1.Vector.ZeroVector), WorldController_1.WorldController.SetEnableWorldOrigin(!1)) : (WorldController_1.WorldController.SetEnableWorldOrigin(!0), WorldController_1.WorldController.EndWorldOriginInLoadingMode("JoinScene", ModelManager_1.ModelManager.GameModeModel.RoleLocation)), PerfSightController_1.PerfSightController.MarkLevelLoadCompleted();
                         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !0;
                         _.WorldDoneAndLoadingClosed = !0;
-                        _.LoadingPhase = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldDoneAndCloseLoading), _.ResetPromise();
+                        _.LoadingPhase = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldDoneAndCloseLoading), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RestartHangingPreloadTask), _.ResetPromise();
                         this.m6("GameModeController.Load: End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "加载场景:加载完成");
                         let e = "Unknown";
                         o = ModelManager_1.ModelManager.KuroSdkModel.GetBasicInfo();

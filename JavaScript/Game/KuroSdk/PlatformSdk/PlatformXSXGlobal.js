@@ -145,6 +145,7 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         this.CB0 = void 0;
         this.yA0 = void 0;
         this.Tgv = new Map;
+        this.HBv = new Map;
         this.pB0 = "";
         this.OnAnnounceInitCallBack = e =>
         {};
@@ -217,7 +218,8 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         this.vA0 = (0, puerts_1.toManualReleaseDelegate)(this.IA0), UE.KuroStaticXSXLibrary.RegisterXboxAchievementsCallback(this.vA0);
         this.CB0 = (0, puerts_1.toManualReleaseDelegate)(this.vB0);
         this.EB0();
-        this.QueryExternalAchievement()
+        this.QueryExternalAchievement();
+        this.jBv()
     }
     OpenWebView(e, t, r, o, i, s)
     {
@@ -384,18 +386,25 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase
         var t = this.TA0();
         UE.KuroStaticXSXLibrary.ShowXboxPlayerProfileCard(t, BigInt(e))
     }
+    jBv()
+    {
+        const e = t =>
+        {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "CacheBlockList", ["result", t]), (0, puerts_1.releaseManualReleaseDelegate)(e);
+            var r = t.Xuids.Num();
+            for (let e = 0; e < r; e++)
+            {
+                var o = t.Xuids.Get(e);
+                this.HBv.set(o.toString(), !0)
+            }
+        };
+        var t = (0, puerts_1.toManualReleaseDelegate)(e);
+        r = this.TA0();
+        UE.KuroStaticXSXLibrary.GetXboxAvoidListAsync(r, t)
+    }
     async GetSdkBlockingUser()
     {
-        var e = this.TA0();
-        t = UE.KuroStaticXSXLibrary.GetXboxAvoidList(e);
-        r = new Map;
-        o = t.Xuids.Num();
-        for (let e = 0; e < o; e++)
-        {
-            var i = t.Xuids.Get(e);
-            r.set(i.toString(), !0)
-        }
-        return Promise.resolve(r)
+        return Promise.resolve(this.HBv)
     }
     NeedCheckPlayOnly()
     {

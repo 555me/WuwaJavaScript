@@ -129,13 +129,15 @@ class AiControllerLibrary
     {
         if (10 === Info_1.Info.PlatformType && ModelManager_1.ModelManager.GameModeModel.MapId === BUG_FIX_3_5_PATCH_RLG_MAP_ID)
         {
-            var t = t.GetWorld();
-            n = (0, puerts_1.$ref)(UE.NewArray(UE.Actor));
-            e = (UE.GameplayStatics.GetAllActorsOfClass(t, UE.RecastNavMesh.StaticClass(), n), (0, puerts_1.$unref)(n));
-            for (let t = 0; t < e.Num(); t++)
+            var n = t.GetWorld();
+            e = UE.NavigationSystemV1.GetNavigationSystem(t);
+            i = e ? e.MainNavData : void 0;
+            t = (0, puerts_1.$ref)(UE.NewArray(UE.Actor));
+            r = (UE.GameplayStatics.GetAllActorsOfClass(n, UE.RecastNavMesh.StaticClass(), t), (0, puerts_1.$unref)(t));
+            for (let t = 0; t < r.Num(); t++)
             {
-                var i = e.Get(t);
-                if ("RecastNavMesh-Default-Mobile" === i.GetName()) return i
+                var a = r.Get(t);
+                if ("RecastNavMesh-Default-Mobile" === a.GetName()) return i || (e.MainNavData = a), a
             }
         }
     }

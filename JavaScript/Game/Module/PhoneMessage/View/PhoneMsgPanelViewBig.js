@@ -161,7 +161,7 @@ this.kD0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())], await Promise.
     RefreshTargetChatItemText(e)
     {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e)?.WhichChat;
-        t && (t = this.Elf?.GetScrollItemByKey(t)) && t.RefreshShowChatText(e, 0)
+        t && (t = this.Elf?.GetScrollItemByKey(t)) && t.RefreshShowChatText(e, 1)
     }
     async UpdateChatPanel(e)
     {

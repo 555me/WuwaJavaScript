@@ -67,7 +67,7 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase
     static RefreshWorldFormationInputType()
     {
         var e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData;
-        e && (ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() ? e.SetInputType(2) : e.SetInputType(0))
+        e && (ModelManager_1.ModelManager.FishingModel?.GetShipData().IsShipDriving() ? e.SetInputType(1) : ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() ? e.SetInputType(2) : e.SetInputType(0))
     }
     static async PreloadBattleViewFromLoading(e)
     {
@@ -242,8 +242,8 @@ BattleUiControl.RQe = (e, t) =>
 };
 BattleUiControl.AQe = (e, t, n) =>
 {
-    var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-    i?.Valid && i.Id === e && (i = t.Id, n ? (e = BattleUiControl.AddFullScreenEffect(t.Path, BigInt(i))) && (n = UiLayer_1.UiLayer.UiRootItem; e.SetFloatParameter("Sprite_X", n.Width); e.SetFloatParameter("Sprite_Y", n.Height)) : BattleUiControl.RemoveFullScreenEffectByUniqueId(BigInt(i)))
+    var a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+    a?.Valid && a.Id === e && (a = t.Id, n ? (e = BattleUiControl.AddFullScreenEffect(t.Path, BigInt(a))) && (n = UiLayer_1.UiLayer.UiRootItem; e.SetFloatParameter("Sprite_X", n.Width); e.SetFloatParameter("Sprite_Y", n.Height)) : BattleUiControl.RemoveFullScreenEffectByUniqueId(BigInt(a)))
 };
 BattleUiControl.mWe = () =>
 {

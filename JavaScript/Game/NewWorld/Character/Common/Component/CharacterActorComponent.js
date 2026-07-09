@@ -975,7 +975,7 @@ this.Actor.GetName()])
         this.IsRoleAndCtrlByMe && (this.Actor.Mesh?.SetRenderInKuroXRayPass(e); this.poa?.forEach(t =>
         {
             t?.SetRenderInKuroXRayPass(e)
-        }))
+        }), CharacterActorComponent_1.KBv !== e) && (CharacterActorComponent_1.KBv = e, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, e ? "r.KuroXRay.SkipTranslucent 0" : "r.KuroXRay.SkipTranslucent 1"))
     }
     SetActorXRayColor(e)
     {
@@ -1067,6 +1067,7 @@ this.CreatureData.GetPbDataId()]);
     }
 };
 CharacterActorComponent.az = Quat_1.Quat.Create();
+CharacterActorComponent.KBv = !1;
 CharacterActorComponent.pFr = Stats_1.Stat.Create("OnHitEffectLoaded");
 CharacterActorComponent.d6 = void 0;
 CharacterActorComponent.Lz = Vector_1.Vector.Create();

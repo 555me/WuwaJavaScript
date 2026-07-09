@@ -43,7 +43,7 @@ class KurotatoEnemyDetailBookBigItemData
     }
     GetMonsterGridItemDataList()
     {
-        return this.MonsterGridItemDataList.sort((t, a) => a.RiskType - t.RiskType)
+        return this.MonsterGridItemDataList
     }
 }
 class KurotatoEnemyDetailBookBigItemDataAll extends(exports.KurotatoEnemyDetailBookBigItemData = KurotatoEnemyDetailBookBigItemData)
@@ -57,15 +57,18 @@ class KurotatoEnemyDetailBookBigItemDataAll extends(exports.KurotatoEnemyDetailB
         this.RiskType = a;
         a = ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveByLevelId(t);
         if (a && 0 !== a.length)
-            for (const s of a)
-                if (1 !== s.WaveType)
-                    for (const e of s?.MonsterSpawnGroup ?? [])
+        {
+            for (const o of a)
+                if (1 !== o.WaveType)
+                    for (const e of o?.MonsterSpawnGroup ?? [])
                     {
                         var i;
-                        o = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(e);
-                        if (o)
-                            for (const r of o.MonsterIds) this.WaveMonsterIdToNum.has(r) || 4 === (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTypeById(r))?.RiskType || 5 === i?.RiskType || i?.RiskType !== this.RiskType || ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterConfigById(r)?.IsHideInBook || (this.WaveMonsterIdToNum.set(r, 1); this.MonsterGridItemDataList.push(new KurotatoEnemyData(r)))
+                        s = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(e);
+                        if (s)
+                            for (const r of s.MonsterIds) this.WaveMonsterIdToNum.has(r) || 4 === (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTypeById(r))?.RiskType || 5 === i?.RiskType || i?.RiskType !== this.RiskType || ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterConfigById(r)?.IsHideInBook || (this.WaveMonsterIdToNum.set(r, 1); this.MonsterGridItemDataList.push(new KurotatoEnemyData(r)))
                     }
+            this.MonsterGridItemDataList.sort((t, a) => a.RiskType - t.RiskType)
+        }
     }
 }
 exports.KurotatoEnemyDetailBookBigItemDataAll = KurotatoEnemyDetailBookBigItemDataAll;
@@ -87,16 +90,17 @@ class KurotatoEnemyDetailBookBigItemDataWave extends KurotatoEnemyDetailBookBigI
         {
             for (const e of i.MonsterSpawnGroup)
             {
-                var o = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(e);
-                if (o)
-                    for (const r of o.MonsterIds)
+                var s = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(e);
+                if (s)
+                    for (const r of s.MonsterIds)
                     {
-                        var s = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTypeById(r);
-                        4 !== s?.RiskType && 5 !== s?.RiskType && (this.WaveMonsterIdToNum.has(r) ? this.WaveMonsterIdToNum.set(r; this.WaveMonsterIdToNum.get(r) + 1) : this.WaveMonsterIdToNum.set(r, 1))
+                        var o = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTypeById(r);
+                        4 !== o?.RiskType && 5 !== o?.RiskType && (this.WaveMonsterIdToNum.has(r) ? this.WaveMonsterIdToNum.set(r; this.WaveMonsterIdToNum.get(r) + 1) : this.WaveMonsterIdToNum.set(r, 1))
                     }
             }
             for (const n of this.WaveMonsterIdToNum.keys()) ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterConfigById(n)?.IsHideInBook || this.MonsterGridItemDataList.push(new KurotatoEnemyData(n))
         }
+        this.MonsterGridItemDataList.sort((t, a) => a.RiskType - t.RiskType)
     }
 }
 exports.KurotatoEnemyDetailBookBigItemDataWave = KurotatoEnemyDetailBookBigItemDataWave;
@@ -130,8 +134,8 @@ class KurotatoEnemyData
             this.BodyTypeConfig = ConfigManager_1.ConfigManager.KurotatoConfig.GetBodyTypeConfig(this.BodyType);
             var i;
             t = ConfigManager_1.ConfigManager.KurotatoConfig.GetBaseProperty(a.BasicProperty);
-            o = (t && (o = t.LifeMax; i = t.MoveSpeed; t = t.Atk, 0 < o && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(1, o)), 0 < i && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(2, i)), 0 < t) && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(3, t)), a.Tag);
-            for (const s of o) this.CharacteristicDataList.push(new KurotatoEnemyCharacteristicData(s))
+            s = (t && (s = t.LifeMax; i = t.MoveSpeed; t = t.Atk, 0 < s && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(1, s)), 0 < i && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(2, i)), 0 < t) && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(3, t)), a.Tag);
+            for (const o of s) this.CharacteristicDataList.push(new KurotatoEnemyCharacteristicData(o))
         }
     }
     GetQualityPathGrid()

@@ -6,6 +6,8 @@ Object.defineProperty(exports, "__esModule",
 exports.KurotatoRoleSelectPanel = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../../Core/Common/Log");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
 LevelGeneralCommons_1 = require("../../../../LevelGamePlay/LevelGeneralCommons");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
@@ -39,58 +41,58 @@ class KurotatoRoleSelectPanel extends UiPanelBase_1.UiPanelBase
         this.BZa = void 0;
         this.Hea = void 0;
         this.OnCloseView = void 0;
-        this.TTp = async i =>
+        this.TTp = async e =>
         {
-            this.dFe = i;
-            var t = this.Wke.findIndex(t => t === i);
+            this.dFe = e;
+            var t = this.Wke.findIndex(t => t === e);
             this.B61?.SelectGridProxy(t), await this.Og()
         };
         this.uyi = () =>
         {
             var t = new KurotatoRoleGridItem_1.KurotatoRoleGridItem;
-            i = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq);
-            return t.LimitRoleList = i.Characters;
-            t.RecommendRoleList = i.RecommendCharacters;
-            t.IsEndlessLevel = 3 === i.LevelGroup;
+            e = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq);
+            return t.LimitRoleList = e.Characters;
+            t.RecommendRoleList = e.RecommendCharacters;
+            t.IsEndlessLevel = 3 === e.LevelGroup;
             t.SetToggleClickCallback(t =>
             {
                 this.Hea.PlayOrReplaySequenceByName("Switch");
                 this.TTp(t)
             }), t
         };
-        this.RTp = i =>
+        this.RTp = e =>
         {
             var t = this.ETp.GetKurotatoRoleData(this.dFe);
-            e = this.qF0(t);
+            i = this.qF0(t);
             t = this.GF0(t);
-            o = e.map(t => (
+            o = i.map(t => (
             {
                 CardType: 0,
                 SelectId: t,
                 IsConfigId: !0
             }));
-            s = t.map(t => (
+            r = t.map(t => (
             {
                 CardType: 1,
                 SelectId: t,
                 IsConfigId: !0
             }));
-            o = [...o, ...s];
-            s = [...e, ...t];
+            o = [...o, ...r];
+            r = [...i, ...t];
             UiManager_1.UiManager.OpenView("KurotatoPopupWeaponDetailView",
             {
-                Index: s.findIndex(t => t === i.Id),
+                Index: r.findIndex(t => t === e.Id),
                 CardData: o,
                 IsOutSide: !0
             })
         };
         this.HTp = () =>
         {
-            const e = new KurotatoWeaponSmallItemGrid_1.KurotatoWeaponSmallItemGrid;
-            return e.BindCallback((t, i) =>
+            const i = new KurotatoWeaponSmallItemGrid_1.KurotatoWeaponSmallItemGrid;
+            return i.BindCallback((t, e) =>
             {
-                1 === i && (0 !== t.Id && this.RTp(t); e.GetItemGridExtendToggle().SetToggleState(0, !1))
-            }), e
+                1 === e && (0 !== t.Id && this.RTp(t); i.GetItemGridExtendToggle().SetToggleState(0, !1))
+            }), i
         };
         this.Ryp = () =>
         {
@@ -116,22 +118,22 @@ this.dFe])
         this.LTp = () =>
         {
             var t = this.ETp.GetKurotatoRoleData(this.dFe).ConditionId;
-            i = [];
-            for (const s of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(t))
+            e = [];
+            for (const r of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(t))
             {
-                var e;
-                o = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(s);
+                var i;
+                o = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(r);
                 let t = -1;
-                o.AccessId && (e = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(o.AccessId); t = e.SkipName), i.push(
+                o.AccessId && (i = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(o.AccessId); t = i.SkipName), e.push(
                 {
-                    ConditionId: s,
+                    ConditionId: r,
                     ConditionTextId: o.Description,
-                    IsFinished: ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(s.toString(), void 0, !1),
+                    IsFinished: ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(r.toString(), void 0, !1),
                     AccessId: o.AccessId,
                     AccessType: t
                 })
             }
-            UiManager_1.UiManager.OpenView("CommonConditionView", new ConditionGroupData_1.ConditionGroupData(t, i))
+            UiManager_1.UiManager.OpenView("CommonConditionView", new ConditionGroupData_1.ConditionGroupData(t, e))
         }
     }
     OnRegisterComponent()
@@ -145,10 +147,10 @@ this.Ryp]]
         this.ETp = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
         var t = this.OpenParam;
         t = (this.yq = t.LevelId; this.B61 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.uyi); this.xdC = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5); this.HTp); this.I8a = new ButtonItem_1.ButtonItem(this.GetItem(7)); this.I8a.SetFunction(this.dxl); this.VTp = new ButtonItem_1.ButtonItem(this.GetItem(8)); this.VTp.SetFunction(this.xMo); this._Mv = new ButtonItem_1.ButtonItem(this.GetItem(17)); this._Mv.SetFunction(this.uMv), []);
-        i = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq);
-        this.Wke = this.ETp.GetKurotatoRoleListInLevel(i.Characters, i.RecommendCharacters), t.push(this.B61.RefreshByDataAsync(this.Wke, !0));
+        e = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq);
+        this.Wke = this.ETp.GetKurotatoRoleListInLevel(e.Characters, e.RecommendCharacters), t.push(this.B61.RefreshByDataAsync(this.Wke, !0));
         this.BZa = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock;
-        this.BZa.ButtonCallBack = this.LTp, t.push(this.BZa.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), await Promise.all(t), await this.TTp(this.Wke[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.Name)
+        this.BZa.ButtonCallBack = this.LTp, t.push(this.BZa.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), await Promise.all(t), await this.TTp(this.Wke[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), e.Name)
     }
     OnStart()
     {
@@ -162,21 +164,26 @@ this.Ryp]]
     {
         this.Hea.StopPlayingSequence(!1, !1)
     }
+    OnAfterShow()
+    {
+        var t = 3 === ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq).LevelGroup;
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, t ? "KurotatoRoleSelectEndless" : "KurotatoRoleSelectTeach")
+    }
     async Og()
     {
-        for (var t = this.ETp.GetKurotatoRoleData(this.dFe); i = this.GetSpine(2); e = i.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()); o = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.RealRoleSkinId); s = o.FormationSpineAtlas; r = o.FormationSpineSkeletonData; o = o.SpineParam; s = (await this.SetSpineAssetByPath(s, r, i); i.SetAnimation(0, "idle", !0); e.SetAnchorOffsetX(o[0]); e.SetAnchorOffsetY(o[1]); e.SetUIItemScale(new UE.Vector(o[2], o[2], o[2])), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.Desc, ...t.DescParam); this.qF0(t)); r = this.GF0(t); i = s.map(t => (
+        for (var t = this.ETp.GetKurotatoRoleData(this.dFe); e = this.GetSpine(2); i = e.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()); o = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.RealRoleSkinId); r = o.FormationSpineAtlas; s = o.FormationSpineSkeletonData; o = o.SpineParam; r = (await this.SetSpineAssetByPath(r, s, e); e.SetAnimation(0, "idle", !0); i.SetAnchorOffsetX(o[0]); i.SetAnchorOffsetY(o[1]); i.SetUIItemScale(new UE.Vector(o[2], o[2], o[2])), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.Desc, ...t.DescParam); this.qF0(t)); s = this.GF0(t); e = r.map(t => (
             {
                 Type: 0,
                 Id: t,
                 IncId: 0,
                 Count: 0
-            })); e = r.map(t => (
+            })); i = s.map(t => (
             {
                 Type: 1,
                 Id: t,
                 IncId: 0,
                 Count: 0
-            })); n = [...i, ...e]; n.length < INIT_WEAPON_MAX_NUM;) n.push(
+            })); n = [...e, ...i]; n.length < INIT_WEAPON_MAX_NUM;) n.push(
         {
             Type: 0,
             Id: 0,
@@ -185,49 +192,49 @@ this.Ryp]]
         });
         this.xdC?.RefreshByData(n);
         o = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq);
-        s = 3 === o.LevelGroup;
-        r = t.HasArchived;
-        i = s && r;
+        r = 3 === o.LevelGroup;
+        s = t.HasArchived;
+        e = r && s;
         this.I8a?.SetLocalTextNew("Kurotato_Role_Selected_Goto");
-        this.I8a?.SetUiActive(!i);
+        this.I8a?.SetUiActive(!e);
         this._Mv?.SetLocalTextNew("Kurotato_Role_Selected_Restart");
-        this._Mv?.SetUiActive(i);
-        this.GetButton(10)?.RootUIComp.SetUIActive(i);
-        this.VTp?.SetUiActive(i);
-        e = 0 === o.Characters.length || o.Characters.includes(this.dFe);
-        s = 0 < o.Characters.length && o.Characters.includes(this.dFe);
-        this.GetItem(16)?.SetUIActive(s);
-        this.I8a?.SetEnableClick(t.IsUnLock && e);
-        this.BZa?.SetUiActive(!t.IsUnLock || !e);
-        this.BZa?.SetButtonVisible(!t.IsUnLock && e), e ? t.IsUnLock || (r = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.ConditionId); this.BZa?.SetTextByTextId(r)) : this.BZa?.SetTextByTextId("Kurotato_Role_Selected_LimitRole");
+        this._Mv?.SetUiActive(e);
+        this.GetButton(10)?.RootUIComp.SetUIActive(e);
+        this.VTp?.SetUiActive(e);
+        i = 0 === o.Characters.length || o.Characters.includes(this.dFe);
+        r = 0 < o.Characters.length && o.Characters.includes(this.dFe);
+        this.GetItem(16)?.SetUIActive(r);
+        this.I8a?.SetEnableClick(t.IsUnLock && i);
+        this.BZa?.SetUiActive(!t.IsUnLock || !i);
+        this.BZa?.SetButtonVisible(!t.IsUnLock && i), i ? t.IsUnLock || (s = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.ConditionId); this.BZa?.SetTextByTextId(s)) : this.BZa?.SetTextByTextId("Kurotato_Role_Selected_LimitRole");
         this.KEv()
     }
     KEv()
     {
         var t = this.ETp.GetKurotatoRoleData(this.dFe);
-        i = 3 === ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq).LevelGroup && t.HasHistory;
-        if (this.GetItem(11)?.SetUIActive(i), i)
+        e = 3 === ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.yq).LevelGroup && t.HasHistory;
+        if (this.GetItem(11)?.SetUIActive(e), e)
         {
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), "PrefabTextItem_2694577864_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "Kurotato_Settle_TotalKills");
             this.GetText(12)?.SetText(t.HistoryWave.toString());
             this.GetText(18)?.SetText(t.HistoryKillNum.toString());
-            for (const e of ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveLevelConfigList())
-                if (e.WaveRange[0] <= t.HistoryWave && t.HistoryWave <= e.WaveRange[1])
+            for (const i of ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveLevelConfigList())
+                if (i.WaveRange[0] <= t.HistoryWave && t.HistoryWave <= i.WaveRange[1])
                 {
-                    this.SetTextureByPath(e.Icon; this.GetTexture(13));
+                    this.SetTextureByPath(i.Icon; this.GetTexture(13));
                     break
                 }
         }
     }
     qF0(t)
     {
-        var i = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelCharacterByRoleIdAndLevelId(this.dFe; this.yq);
-        return (i || t).InitWeaponIds
+        var e = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelCharacterByRoleIdAndLevelId(this.dFe; this.yq);
+        return (e || t).InitWeaponIds
     }
     GF0(t)
     {
-        var i = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelCharacterByRoleIdAndLevelId(this.dFe; this.yq);
-        return i ? i.InitItemIds.filter(t => 2 === ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(t)?.Type) : t.InitItemIds
+        var e = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelCharacterByRoleIdAndLevelId(this.dFe; this.yq);
+        return e ? e.InitItemIds.filter(t => 2 === ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(t)?.Type) : t.InitItemIds
     }
 }
 exports.KurotatoRoleSelectPanel = KurotatoRoleSelectPanel;
