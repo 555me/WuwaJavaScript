@@ -577,14 +577,14 @@ this.Z_e], ["NowTime", (Info_1.Info.EnableForceTick ? this : this.ZFr).BufferNow
     SetTransformWithModelBuffer(t, i; s = void 0; h = !0)
     {
         var e;
-        this.Mesh ? i < exports.MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
+        this.Mesh ? i < exports.MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", i]); this.ActorComp.SetActorTransform(t, "移动表现优化，Mesh缓动.没有缓动", !0, s); this.StopModelBuffer()) : Math.abs(i) < MAX_BUFFER_TIME_LENGTH ? (Info_1.Info.EnableForceTick ? (this.BufferNowTime = 0; this.BufferTimeLength = i) : (this.ZFr.BufferNowTime = 0; this.ZFr.BufferTimeLength = i / 1e3; this.ZFr?.SetComponentTickEnabled(!0)); this.BufferNowScale = this.O0d(); e = this.Mesh.D_K2_GetComponentToWorld(); this.ActorComp.SetActorTransformExceptMesh(t, "移动表现优化，Mesh缓动", h, s); this.G3r(e; this.ActorComp; this.BufferModelTransform); this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Long", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", i]) : this.ActorComp.SetActorTransform(t, "移动表现优化，Mesh缓动", h, s)
     }
     SetLocationAndRotatorWithModelBuffer(t, i, s, h; e = 2; r = !0)
     {
         var o;
-        this.Mesh ? s < exports.MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
+        this.Mesh ? s < exports.MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", s]); this.ActorComp.SetActorLocationAndRotation(t, i, h + ".移动表现优化.Mesh缓动.没有缓动", r, e); this.StopModelBuffer()) : Math.abs(s) < MAX_BUFFER_TIME_LENGTH ? (Info_1.Info.EnableForceTick ? (this.BufferNowTime = 0; this.BufferTimeLength = s) : this.ZFr && (this.ZFr.BufferNowTime = 0; this.ZFr.BufferTimeLength = s / 1e3; this.ZFr.SetComponentTickEnabled(!0)); this.BufferNowScale = this.O0d(); o = this.Mesh.D_K2_GetComponentToWorld(); this.ActorComp.SetActorLocationAndRotationExceptMesh(t, i, h + "移动表现优化，Mesh缓动", r, e); this.G3r(o; this.ActorComp; this.BufferModelTransform); this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Long", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", s]) : this.ActorComp.SetActorLocationAndRotation(t, i, h + "移动表现优化，Mesh缓动", r, e)
     }
@@ -595,7 +595,7 @@ this.ActorComp?.Actor.GetName()], ["timeLength", s]) : this.ActorComp.SetActorLo
     SetModelBuffer(t, i)
     {
         var s;
-        this.Mesh && (s = this.O0d(), i < exports.MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
+        this.Mesh && (s = this.O0d(), i < exports.MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", i]); this.StopModelBuffer()) : Math.abs(i) < MAX_BUFFER_TIME_LENGTH ? (Info_1.Info.EnableForceTick ? (this.BufferNowTime = 0; this.BufferTimeLength = i) : (this.LastRemainBufferFrame !== Time_1.Time.Frame && (this.RemainBufferTime = this.ZFr.BufferTimeLength - this.ZFr.BufferNowTime; this.LastRemainBufferFrame = Time_1.Time.Frame); this.ZFr.BufferNowTime = 0; this.ZFr.BufferTimeLength = i / 1e3, 0 < this.RemainBufferTime && (this.ZFr.BufferTimeLength += this.RemainBufferTime / this.BufferNowScale * s * MODEL_BUFFER_SMOOTH_FACTOR); this.ZFr?.SetComponentTickEnabled(!0)); this.BufferNowScale = this.O0d(); this.Mesh.D_K2_SetWorldTransform(t, !1, void 0, !0); this.Mesh.KuroRefreshCacheLocalTransform(); this.G3r(t; this.ActorComp; this.BufferModelTransform); this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Long", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", i]))
     }

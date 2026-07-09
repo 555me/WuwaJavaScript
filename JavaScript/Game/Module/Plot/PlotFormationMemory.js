@@ -113,11 +113,12 @@ o.GetCreatureDataId()]), o)
                 ModelManager_1.ModelManager.CreatureModel.ExistEntity(t) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[编队内存优化] 还原时实体已在场，跳过重建", ["creatureDataId", t]) : (r = ControllerHolder_1.ControllerHolder.CreatureController.CreateEntity(n, "PlotFormationMemory.Restore")) ? ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[编队内存优化] 还原时实体创建失败，跳过该角色", ["creatureDataId", t])
             }
             var a = this.iDv(o.yRs);
-            ModelManager_1.ModelManager.SceneTeamModel.UpdateAllPlayerData(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 服务端快照已应用", ["entityCount", o.gEv.length], ["playerCount", a.length]);
+            ModelManager_1.ModelManager.SceneTeamModel.UpdateAllPlayerData(a);
+            ModelManager_1.ModelManager.PlotModel.IsFormationMemoryShrunk = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[编队内存优化] Restore 服务端快照已应用", ["entityCount", o.gEv.length], ["playerCount", a.length]);
             let e = !1;
             const l = o =>
             {
-                e || (e = !0; this.YAv?.Remove(); this.YAv = void 0; this.eDv(o); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1; ModelManager_1.ModelManager.PlotModel.IsFormationMemoryShrunk = !1)
+                e || (e = !0; this.YAv?.Remove(); this.YAv = void 0; this.eDv(o); ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1)
             };
             a = ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise;
             a ? (this.YAv = TimerSystem_1.RealTimeTimerSystem.Delay(() =>
@@ -133,7 +134,8 @@ o.GetCreatureDataId()]), o)
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[编队内存优化] 还原编队请求失败", ["errorCode", o?.Q4n]);
         this.eDv("PlotFormationMemory.Restore");
-        ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1
+        ModelManager_1.ModelManager.PlotModel.FormationMemoryNeedMask = !1;
+        ModelManager_1.ModelManager.PlotModel.IsFormationMemoryShrunk = !1
     }
     iDv(o)
     {

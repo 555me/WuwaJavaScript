@@ -67,6 +67,8 @@ let SceneItemDollGrabMachineComponent = SceneItemDollGrabMachineComponent_1 = cl
         this.jU0 = 0;
         this.$U0 = new Map;
         this.mQo = !1;
+        this.at_ = !1;
+        this.fkv = !1;
         this.Bln = void 0;
         this.fll = -1;
         this.Hbv = void 0;
@@ -215,6 +217,10 @@ i.GetName()]), (this.pLp.CheckActorInClawPart(i) || i.IsA(UE.BP_DollActor_C.Stat
     get IsMachineActive()
     {
         return this.mQo
+    }
+    get IsMachinePause()
+    {
+        return this.at_
     }
     get EndlessRewardData()
     {
@@ -403,6 +409,8 @@ this.EIe?.GetPbDataId()]), !1)
             for (const s of this.$hp.values()) this.Whp.includes(s.ItemId) ? void 0 !== s.AddTime && 0 < s.AddTime && this.Whp.splice(this.Whp.indexOf(s.ItemId), 1) : void 0 !== s.ItemActor && (this.vLp(s.ItemActor, !i, !1, !1), s.OriginLocation && s.ItemActor.D_K2_SetActorLocation(this.Hte.ActorTransform.TransformPosition(s.OriginLocation.ToUeVector()), !1, void 0, !0), s.OriginRotation) && s.ItemActor.K2_SetActorRotation(s.OriginRotation.ToUeRotator(), !1);
             this.StopClawTriggerOverlap();
             this.mQo = !1;
+            this.at_ = !1;
+            this.fkv = !1;
             0 === this.LeaveDollCount ? this.SwitchLightGroup(1) : this.SwitchLightGroup(2);
             for (const e of this.L10) e.OnActorBeginOverlap.Remove(this.tNp);
             for (const h of this.QZ0) h.SetActorEnableCollision(!1), h.OnActorBeginOverlap.Remove(this.zZ0);
@@ -446,6 +454,7 @@ this.EIe?.GetPbDataId()]), !1)
             for (const h of s) this.vLp(h.ItemActor, !1, !1, !1);
             this.yLp(h, !0)
         }
+        else this.at_ && (this.fkv = !0)
     }
     get ClawState()
     {
@@ -526,6 +535,11 @@ this.EIe?.GetPbDataId()], ["ItemId", h.Id], ["CategoryId", t])
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrDollGarbTimeOut:
                     ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("TimeUp");
                     break;
+                case Protocol_1.Aki.Protocol.Q4n.Proto_ErrDollGrabAlreadyPaused:
+                    e.OriginLocation && e.ItemActor.D_K2_SetActorLocation(this.Hte.ActorTransform.TransformPosition(e.OriginLocation.ToUeVector()), !1, void 0, !0);
+                    this.vLp(e.ItemActor, !0, !1, !1);
+                    this.Lgp.push(e.ItemActor);
+                    break;
                 default:
                     Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[DollGrabMachineComp] 抓取时间球请求失败", ["errorCode", t.Q4n])
             }
@@ -551,6 +565,10 @@ this.EIe?.GetPbDataId()], ["ItemId", h.Id], ["CategoryId", t])
                     break;
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrDollGarbTimeOut:
                     ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("TimeUp");
+                    break;
+                case Protocol_1.Aki.Protocol.Q4n.Proto_ErrDollGrabAlreadyPaused:
+                    e.OriginLocation && e.ItemActor.D_K2_SetActorLocation(this.Hte.ActorTransform.TransformPosition(e.OriginLocation.ToUeVector()), !1, void 0, !0);
+                    this.vLp(e.ItemActor, !0, !1, !1);
                     break;
                 default:
                     Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[DollGrabMachineComp] 投入物品请求失败", ["errorCode", t.Q4n])
@@ -709,6 +727,7 @@ i.GetName()])
         if (this.mQo)
         {
             this.mQo = !1;
+            this.at_ = !0;
             this.b10.forEach(t =>
             {
                 t.ToggleEnableConveyorBelt(!1)
@@ -722,6 +741,7 @@ i.GetName()])
     ResumeDollGrabMachine()
     {
         this.mQo = !0;
+        this.at_ = !1;
         this.b10.forEach(t =>
         {
             t.ToggleEnableConveyorBelt(!0)
@@ -729,6 +749,7 @@ i.GetName()])
         this.RDv <= 0 && (this.RDv = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CONVEYOR_BELT_EVENT_NAME));
         this.pLp?.CurrentState && this.pLp.CurrentState.Resume();
         for (const t of this.$hp.values()) t.ItemActor && !this.Whp.includes(t.ItemId) && this.vLp(t.ItemActor, !0, !0, !0);
+        this.fkv && (this.CheckTouchGetItemInClawTrigger(); this.fkv = !1);
         this.DDv()
     }
     SwitchLightGroup(t)

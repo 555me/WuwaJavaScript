@@ -179,7 +179,7 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
                         this.TLe(s, noAimGameplayTag), ControllerHolder_1.ControllerHolder.CameraController.SetHideHeadEnable(!0, 0; this.BL0.CameraName), s.Option.HidePlayer && this.BL0.SetHidePlayer(!0);
                         break;
                     case IAction_1.EAdjustPlayerCamera.FixedLookAt:
-                        !this.X6m() && (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 74, "当前不能调整相机!"); this.FinishExecute(!1));
+                        !this.X6m() && (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 74, "当前不能调整相机!"), ControllerHolder_1.ControllerHolder.PanoramicController.RemoveTempOpenViewLimit(); this.FinishExecute(!1));
                         r = !0;
                         break;
                     case IAction_1.EAdjustPlayerCamera.ZoneFollow:
@@ -221,9 +221,9 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
         };
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction; this.Type; this.BaseContext, e, !0)
     }
-    eag(e, t, i, o, r, s, a; n = !1; l = !1; _ = 0; h = !1, v; m = !1)
+    eag(e, t, i, o, r, s, a; n = !1; l = !1; _ = 0; h = !1, v; C = !1)
     {
-        ControllerHolder_1.ControllerHolder.PanoramicController.CheckCanEnterCameraGuide() ? (this.BL0.FightCamera.LogicComponent.ApplyCameraGuide(e, t, i, o, r, s, a, n, l, _, h, v, m); this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id); this.Zsg = void 0); this.Zsg = TickSystem_1.TickSystem.Add(e =>
+        ControllerHolder_1.ControllerHolder.PanoramicController.CheckCanEnterCameraGuide() ? (this.BL0.FightCamera.LogicComponent.ApplyCameraGuide(e, t, i, o, r, s, a, n, l, _, h, v, C); this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id); this.Zsg = void 0); this.Zsg = TickSystem_1.TickSystem.Add(e =>
         {
             var t = this.BL0.FightCamera?.LogicComponent;
             t && t.CameraCollision?.GetIsMiddleCollision() && (t.ExitCameraGuideAtOnce(), v?.(); this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id); this.Zsg = void 0), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Panoramic", 74, "[环视]检测到相机碰撞, 退出CameraGuide")

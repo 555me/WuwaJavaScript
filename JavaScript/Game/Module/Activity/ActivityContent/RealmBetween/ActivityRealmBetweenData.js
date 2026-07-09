@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.ActivityRealmBetweenData = void 0;
+exports.ActivityRealmBetweenData = exports.PHANTOM_ID_OFFSET = void 0;
 const EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
@@ -11,6 +11,7 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 ActivityCommonDefine_1 = require("../../ActivityCommonDefine");
 ActivityData_1 = require("../../ActivityData");
 ActivityRealmBetweenDefine_1 = require("./ActivityRealmBetweenDefine");
+exports.PHANTOM_ID_OFFSET = 6e6;
 class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
 {
     constructor()
@@ -306,6 +307,7 @@ class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
     }
     GetPhantomNewUnlockState(t)
     {
+        t -= exports.PHANTOM_ID_OFFSET;
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 4, t, 0)
     }
     DHm()

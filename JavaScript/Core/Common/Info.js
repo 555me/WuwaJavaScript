@@ -269,7 +269,7 @@ this.rEa], ["Reason", s])
     }
     static SwitchInputControllerType(t, s)
     {
-        0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Platform", 10, "传入了EInputControllerType.None类型", ["Reason", s]) : this.IsGmLockGamepad || this.IsMobileInputModel() && 1 === t || this.IsPcInputModel() && 5 === t || (this.SetInputControllerType(t, s); this.hEa(t))
+        0 === t ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 10, "传入了EInputControllerType.None类型", ["Reason", s]) : this.IsGmLockGamepad || this.IsMobileInputModel() && 1 === t || this.IsPcInputModel() && 5 === t || (this.SetInputControllerType(t, s); this.hEa(t))
     }
     static SetInputTypeChangeFunc(t)
     {

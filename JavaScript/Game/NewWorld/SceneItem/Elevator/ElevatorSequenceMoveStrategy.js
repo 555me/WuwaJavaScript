@@ -33,9 +33,12 @@ class ElevatorSequenceMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveS
         this.Ov0 = 0;
         this.dxv = void 0;
         this.Nv0 = !1;
-        this.Vv0 = 0
+        this.Vv0 = 0;
+        this.rkv = !1;
+        this.okv = [];
+        this.nkv = new Map
     }
-    InitFromConfig(e, t, i, s, o)
+    InitFromConfig(e, t, i, s, r)
     {
         this.Ctx = t, e.StayPositions && 0 < e.StayPositions.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "Sequence电梯不应配置StayPositions, 已跳过", ["EntityConfigId", t.EntityConfigId])
     }
@@ -53,6 +56,8 @@ class ElevatorSequenceMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveS
     OnClear()
     {
         super.OnClear();
+        this.skv();
+        this.okv.length = 0;
         this.Kv0()
     }
     TickMove(e)
@@ -133,7 +138,7 @@ this.Ctx.EntityConfigId])
         var t;
         this.Uv0 = this.Dv0;
         this.NBv(this.Dv0);
-        this.Nv0 && (this.Nv0 = !1; t = this.ry0(); this.Uv0 = t; this.Dv0 = this.Vv0; this.FBv = 0; this.Qxv(t), !this.Zv0(this.Uv0; this.Dv0)) || e()
+        this.Nv0 && (this.Nv0 = !1; t = this.ry0(); this.Uv0 = t; this.Dv0 = this.Vv0; this.FBv = 0; this.Qxv(t), !this.Zv0(this.Uv0; this.Dv0)) || (this.skv(), e())
     }
     ny0(e)
     {
@@ -159,8 +164,8 @@ this.Dv0]), !1)
             if (s.Numerator)
                 for (let e = 0; e < i.MarkedFrames.Num(); e++)
                 {
-                    var o = i.MarkedFrames.Get(e);
-                    if (o.Label === t) return o.FrameNumber.Value * s.Denominator / s.Numerator
+                    var r = i.MarkedFrames.Get(e);
+                    if (r.Label === t) return r.FrameNumber.Value * s.Denominator / s.Numerator
                 }
         }
     }
@@ -188,6 +193,60 @@ this.Dv0]), !1)
     Zv0(e, t)
     {
         return Math.abs(e - t) <= SEQUENCE_TIME_EPSILON
+    }
+    akv()
+    {
+        this.okv.length = 0;
+        var t = this.Pv0?.SequencePlayer;
+        i = this.Av0;
+        if (t && i)
+        {
+            const a = new Set;
+            var s = e =>
+            {
+                if (e?.IsValid() && e instanceof UE.Actor)
+                {
+                    var t = e.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
+                    for (let e = 0; e < t.Num(); e++)
+                    {
+                        var i = t.Get(e);
+                        i instanceof UE.SkeletalMeshComponent && a.add(i)
+                    }
+                }
+            };
+            r = t.GetAllSpawnedObjects();
+            if (r)
+                for (let e = 0; e < r.Num(); e++) s(r.Get(e));
+            var o = UE.MovieSceneSequenceExtensions.GetBindings(i);
+            if (o)
+                for (let e = 0; e < o.Num(); e++)
+                {
+                    var h = UE.MovieSceneSequenceExtensions.MakeBindingID(i; o.Get(e));
+                    n = t.GetBoundObjects(h);
+                    if (n)
+                        for (let e = 0; e < n.Num(); e++) s(n.Get(e))
+                }
+            for (const e of a) e.SetTickGroup(5);
+            this.okv.push(e)
+        }
+    }
+    hkv()
+    {
+        if (!this.rkv)
+        {
+            this.rkv = !0;
+            this.nkv.clear();
+            for (const e of this.okv) e?.IsValid() && (this.nkv.set(e, e.VisibilityBasedAnimTickOption); e.VisibilityBasedAnimTickOption = 0)
+        }
+    }
+    skv()
+    {
+        if (this.rkv)
+        {
+            this.rkv = !1;
+            for (var [e, t] of this.nkv) e?.IsValid() && (e.VisibilityBasedAnimTickOption = t);
+            this.nkv.clear()
+        }
     }
     Kv0()
     {
@@ -229,7 +288,8 @@ this.Ctx.EntityConfigId]), !1;
             this.Pv0.SetSequence(e);
             e = this.Pv0.SequencePlayer;
             e && (e.Play(); e.SetPlayRate(0), e.Pause());
-            this.ly0()
+            this.ly0();
+            this.akv()
         }
         return !0
     }
@@ -275,14 +335,14 @@ this.Ctx.EntityConfigId])
     $v0(i)
     {
         const s = this.Ctx.CurFloor;
-        o = this.Gv0[s - 1];
-        o ? this._y0(t =>
+        r = this.Gv0[s - 1];
+        r ? this._y0(t =>
         {
             this.gxv(() =>
             {
                 var e;
-                this.uy0(t) && (void 0 === (e = this.sy0(t, o)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "JumpElevatorSequenceToInitFloor Mark配置非法", ["EntityConfigId";
-this.Ctx.EntityConfigId], ["Mark", o]) : (this.Uv0 = e; this.Dv0 = e; this.NBv(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "JumpElevatorSequenceToInitFloor 完成", ["EntityConfigId";
+                this.uy0(t) && (void 0 === (e = this.sy0(t, r)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "JumpElevatorSequenceToInitFloor Mark配置非法", ["EntityConfigId";
+this.Ctx.EntityConfigId], ["Mark", r]) : (this.Uv0 = e; this.Dv0 = e; this.NBv(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "JumpElevatorSequenceToInitFloor 完成", ["EntityConfigId";
 this.Ctx.EntityConfigId], ["InitFloor", s], ["TargetTime", e]))), i?.()
             })
         }) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "JumpElevatorSequenceToInitFloor 找不到初始楼层对应Mark", ["EntityConfigId";
@@ -309,6 +369,10 @@ this.Gv0.length])
 this.Ctx.EntityConfigId], ["CurFloor";
 this.Ctx.CurFloor], ["TargetFloor", e], ["FloorSeqMarkCount";
 this.Gv0.length]), !1)
+    }
+    OnEnterMovePhase()
+    {
+        this.hkv()
     }
 }
 exports.ElevatorSequenceMoveStrategy = ElevatorSequenceMoveStrategy;

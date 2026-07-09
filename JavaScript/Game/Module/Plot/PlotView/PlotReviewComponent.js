@@ -44,6 +44,7 @@ class PlotReviewComponent
     }
     UpdateImmersiveInputWakeState(t)
     {
+        t && !this.xPC && this.dce && this.Ouc.SetUIActive(!0);
         this.xPC = t
     }
 }

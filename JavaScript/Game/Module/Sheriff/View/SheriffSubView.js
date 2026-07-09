@@ -28,15 +28,18 @@ class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         {
             var e = ModelManager_1.ModelManager.SheriffModel,
                 {
-                    Spent: t,
-                    AllNum: i
+                    Spent: i,
+                    AllNum: t
                 } = e.GetShopGoodsPriceInfo();
-            LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Sheriff_Shop_2", t, i);
+            LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Sheriff_Shop_2", i, t);
             this.GetItem(3).SetUIActive(e.CheckShopRedDot())
         };
         this.jho = () =>
         {
-            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView")
+            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, i) =>
+            {
+                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(i)
+            })
         };
         this.tWt = () =>
         {

@@ -290,15 +290,15 @@ this.Lto], ["ownerId", s]);
         this.Rjt ? this.Nto(new ViewHandle(t, e, i, s)) : this.Lto === t ? (void 0 !== s && (this.$yv = s); this.RunWhenCurrentViewReady("UpdatePlotUiParam", () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePlotUiParam, e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 重复打开"); this.WaitOpenCallback(i)) : this.Lto ? this.Bq0(t, e, i, s) : (this.Rjt = !0; this.Rto = !0; this.Lto = t; this.$yv = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 重复打开"); this.WaitOpenCallback(i); this.YBv()) : this.Lto ? this.Bq0(t, e, i, s) : (this.Rjt = !0; this.Rto = !0; this.Lto = t; this.$yv = s; this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
     }
     tpi(t)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 请求关闭界面", ["current";
 this.Lto], ["ownerId", t], ["currentOwnerId";
 this.$yv]);
-        this.Wyv("ClosePlotView", t) && (this.Rjt ? this.Nto(new ViewHandle(void 0, void 0, void 0, t)) : this.Lto && (this.Rjt = !0; this.Rto = !1; this.bq0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 关闭", ["close";
-this.Lto]), UiManager_1.UiManager.CloseView(this.Lto)))
+        this.Wyv("ClosePlotView", t) ? this.Rjt ? this.Nto(new ViewHandle(void 0, void 0, void 0, t)) : this.Lto ? (this.Rjt = !0; this.Rto = !1; this.bq0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 关闭", ["close";
+this.Lto]), UiManager_1.UiManager.CloseView(this.Lto)) : this.YBv() : this.YBv()
     }
     Bq0(t, e, i, s)
     {
@@ -322,6 +322,10 @@ this.Rq0]); this.kq0(t, e))
     {
         var t;
         this.Rjt = !1, 0 !== this.Ato.length && ((t = this.Ato.shift()).ViewName ? this.Ao(t.ViewName, t.Param, t.Callback, t.OwnerId) : this.tpi(t.OwnerId))
+    }
+    YBv()
+    {
+        this.Rjt || this.bto()
     }
     Nto(t)
     {

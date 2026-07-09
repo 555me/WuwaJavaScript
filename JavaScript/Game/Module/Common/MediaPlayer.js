@@ -17,6 +17,11 @@ class MediaPlayer
         this.VideoName = void 0;
         this.MUe = ResourceSystem_1.ResourceSystem.InvalidId;
         this.Jja = void 0;
+        this.UVu = () =>
+        {
+            this.MediaPlayer?.Play(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 37, "[MediaPlayer] 视频打开完成,开始播放", ["视频名称";
+this.VideoName])
+        };
         this.KNo = () =>
         {
             this.Jja?.(this.VideoName), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 37, "[MediaPlayer] 视频播放结束", ["视频名称";
@@ -30,11 +35,12 @@ this.VideoName])
         this.CgTexture = i;
         i = this.CgTexture.GetTexture();
         this.MediaPlayer = i?.GetMediaPlayer();
-        this.MediaPlayer ? (this.MediaPlayer.OnEndReached.Add(this.KNo); this.MediaPlayer.OnMediaOpenFailed.Add(this.QNo)) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] 获取MediaPlayer异常")
+        this.MediaPlayer ? (this.MediaPlayer.OnMediaOpened.Add(this.UVu); this.MediaPlayer.OnEndReached.Add(this.KNo); this.MediaPlayer.OnMediaOpenFailed.Add(this.QNo)) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] 获取MediaPlayer异常")
     }
     Clear()
     {
         this.bra();
+        this.MediaPlayer?.OnMediaOpened.Remove(this.UVu);
         this.MediaPlayer?.OnEndReached.Remove(this.KNo);
         this.MediaPlayer?.OnMediaOpenFailed.Remove(this.QNo);
         this.MediaPlayer?.Close();

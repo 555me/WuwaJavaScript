@@ -28,7 +28,25 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         this.bxv = t => this.f6m === t.Type && (0 === t.Type ? this.KO1 === (this.IdC.IsOutside ? t.Id : t.IncId) : this.KO1 === t.Id);
         this.ywf = (t, e) =>
         {
-            e && (this.Xpt?.SetSelected(!1); e = t.Data; this.f6m = e.Type; 0 === e.Type ? (this.KO1 = this.IdC.IsOutside ? e.Id : e.IncId; this.I10 = e.PreWaveDealtDamage) : (this.KO1 = e.Id; this.I10 = void 0), (this.Xpt = t).SetSelected(!0); this.bdC())
+            if (e)
+            {
+                e = t.Data;
+                if (-1 !== e.Type)
+                {
+                    for (let t = 0; t < this.Scg.length; t++)
+                    {
+                        var i = this.Mcg?.GetProxyByGridIndex(t);
+                        if (i instanceof WeaponGridItem && this.bxv(i.Data))
+                        {
+                            i.SetSelected(!1);
+                            break
+                        }
+                    }
+                    this.f6m = e.Type;
+                    0 === e.Type ? (this.KO1 = this.IdC.IsOutside ? e.Id : e.IncId; this.I10 = e.PreWaveDealtDamage) : (this.KO1 = e.Id; this.I10 = void 0), (this.Xpt = t).SetSelected(!0);
+                    this.bdC()
+                }
+            }
         }
     }
     OnRegisterComponent()
@@ -82,23 +100,23 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
             t = s.get(t.ItemId) ?? 0;
             return (s.get(e.ItemId) ?? 0) - t
         }), ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig()?.WeaponCount ?? e.length);
-        o = new GridTitleItemData;
-        o.Data = ["Kurotato_prefabTilte_weapon", e.length + "/" + a];
-        this.Scg.push(o);
+        h = new GridTitleItemData;
+        h.Data = ["Kurotato_prefabTilte_weapon", e.length + "/" + a];
+        this.Scg.push(h);
         for (const d of e)
         {
             t || (t = !0; this.KO1 = this.IdC.IsOutside ? d.WeaponId : d.IncId; this.f6m = 0; this.I10 = d.PreWaveDealtDamage);
-            var h = new OverviewGridItemData;
-            h.Data = {
+            var o = new OverviewGridItemData;
+            o.Data = {
                 Type: 0,
                 Id: d.WeaponId,
                 IncId: d.IncId,
                 Count: 1,
                 PreWaveDealtDamage: d.PreWaveDealtDamage
             };
-            h.OnClickCb = this.ywf;
-            h.IsSelectedCb = this.bxv;
-            this.Scg.push(h)
+            o.OnClickCb = this.ywf;
+            o.IsSelectedCb = this.bxv;
+            this.Scg.push(o)
         }
         for (let t = e.length; t < a; t++)
         {
@@ -109,12 +127,14 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
                 IncId: 0,
                 Count: 0
             };
+            n.OnClickCb = this.ywf;
+            n.IsSelectedCb = this.bxv;
             this.Scg.push(n)
         }
-        o = new GridTitleItemData;
+        h = new GridTitleItemData;
         e = r.reduce((t, e) => t + e.Count, 0);
-        o.Data = ["Kurotato_prefabTilte_item", e.toString()];
-        this.Scg.push(o);
+        h.Data = ["Kurotato_prefabTilte_item", e.toString()];
+        this.Scg.push(h);
         for (const c of r)
         {
             t || (t = !0; this.KO1 = c.ItemId; this.f6m = 1);
@@ -235,7 +255,7 @@ class OverviewGridItemData
         const e = new WeaponGridItem;
         return e.OnClickCb = t =>
         {
-            this.OnClickCb(e, t)
+            this.OnClickCb?.(e, t)
         };
         e.IsSelectedCb = this.IsSelectedCb, e
     }

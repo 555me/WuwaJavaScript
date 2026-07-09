@@ -303,11 +303,14 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
     {
         var i;
         t = this.GetTexture(1);
+        t?.SetUIActive(!0);
         0 === e.CardType ? (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponGroupConfigByWeaponId(e.Id).Icon; this.SetTextureByPath(i, t); this.SetBottomTextId(e.BottomTextId); this.SetBottomText(e.BottomText); this.SetSkinQuality(void 0)) : (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(e.Id).Icon; this.SetTextureByPath(i, t); this.SetBottomTextId(e.BottomTextId); this.SetBottomText(e.BottomText); this.SetSkinQuality(void 0); this.SetRightTopValueInfo(e.RightTopValue));
         this.SetNewVisible(e.IsNewVisible);
         this.SetIsDisable(e.IsDisable);
         this.SetLevelAndLock(void 0, e.IsDisable);
         this._cC(e);
+        this.SetBottomTextVisible(!0);
+        this.Cwt(!0);
         this.SetExtendToggleEnable(!0)
     }
     _cC(e)

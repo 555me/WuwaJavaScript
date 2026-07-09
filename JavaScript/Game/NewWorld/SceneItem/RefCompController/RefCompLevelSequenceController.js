@@ -187,7 +187,7 @@ this.PbDataId], ["Path", e.Path]);
         var t;
         if (!StringUtils_1.StringUtils.IsBlank(e) && "None" !== e) return t = new SplineConstrainedDragSequenceProgressController;
         this.G2_(e, UE.LevelSequence, t.OnSequenceLoaded), t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[SplineConstrainedDragSequenceProgressController] Sequence 路径无效", ["Path", e])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 72, "[SplineConstrainedDragSequenceProgressController] Sequence 路径无效", ["Path", e])
     }
 }(exports.RefCompLevelSequenceController = RefCompLevelSequenceController).MJ = Stats_1.Stat.Create("RefCompLevelSequenceController");
 //# sourceMappingURL=RefCompLevelSequenceController.js.map

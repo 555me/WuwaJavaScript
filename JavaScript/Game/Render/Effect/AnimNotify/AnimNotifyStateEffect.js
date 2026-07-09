@@ -62,6 +62,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS
         this.IgnoreWhenInvisible = !1;
         this.IgnoreWhenEntityNotInit = !1;
         this.DisableOnVehicle = !1;
+        this.InPlotIgnoreEffectURO = !1;
         this.ParamsMap = new Map;
         this.IsInited = !1;
         this.LastMeshComp = void 0;
@@ -146,7 +147,7 @@ t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
         s = t.GetOwner();
         let f = void 0;
         r = (s.IsA(TsBaseCharacter_1.default.StaticClass()) && s.CharacterActorComponent?.Entity ? f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.CharacterActorComponent?.Entity.Id) : s.IsA(TsBaseVehicle_1.default.StaticClass()) && s.VehicleActorComponent?.Entity ? f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.VehicleActorComponent?.Entity.Id) : s.IsA(UE.TsEffectActor_C.StaticClass()) ? (f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.OwnerEntityId)).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : s.IsA(UE.EffectSystemActor.StaticClass()) ? (f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.GetOwnerEntityId())).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0); f.SkeletalMeshComp = t; f.SourceObject = s; f.CreateFromType = 1; f.AnsSlotName = this.EffectSlotName; f.IsSyncEventTimeToEffectTime = this.SyncEventTimeToEffectTime, s?.ActorHasTag(AnimNotifyStateEffect.TagFlagNoNiagara) && (f.PlayFlag |= 1), Info_1.Info.IsGameRunning() ? 3 : 0);
-        Info_1.Info.IsInCg() && (r = 0), GlobalData_1.GlobalData.IsUiSceneOpen || s.Tags.Contains(RenderConfig_1.RenderConfig.UIName) ? r = 1 : (s instanceof TsBaseCharacter_1.default && s.CharacterActorComponent?.Entity?.GetComponent(44) || s instanceof TsEffectActor_1.default && 0 === s.GetEffectType() || s?.IsA(UE.EffectSystemActor.StaticClass()) && 0 === s.GetEffectType()) && (r = 0), EffectSystem_1.EffectSystem.InitializeWithPreview(!1);
+        Info_1.Info.IsInCg() && (r = 0), GlobalData_1.GlobalData.IsUiSceneOpen || s.Tags.Contains(RenderConfig_1.RenderConfig.UIName) ? r = 1 : (s instanceof TsBaseCharacter_1.default && s.CharacterActorComponent?.Entity?.GetComponent(44) || s instanceof TsEffectActor_1.default && 0 === s.GetEffectType() || s?.IsA(UE.EffectSystemActor.StaticClass()) && 0 === s.GetEffectType() || this.InPlotIgnoreEffectURO && ModelManager_1.ModelManager.PlotModel?.IsInPlot) && (r = 0), EffectSystem_1.EffectSystem.InitializeWithPreview(!1);
         e = this.EffectDataAssetRef.ToAssetPathName();
         let h = void 0;
         n = (Info_1.Info.IsGameRunning() ? s instanceof TsBaseCharacter_1.default ? h = s.CharacterActorComponent?.GetReplaceEffect(e) : s instanceof TsBaseVehicle_1.default && (h = s.VehicleActorComponent?.GetReplaceEffect(e)) : h = EffectUtil_1.EffectUtil.GetPreviewReplaceEffectPath(e), 0);

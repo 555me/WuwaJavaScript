@@ -352,22 +352,22 @@ this.Entity.Id]); this.TemporaryHiddenHandle = void 0; this.ActorComp.Actor.Mesh
     }
     SetTransformWithModelBuffer(t, i; s = void 0)
     {
-        i < MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
+        i < MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", i]); this.ActorComp.SetActorTransform(t, "移动表现优化，Mesh缓动.没有缓动", !0, s)) : (Info_1.Info.EnableForceTick ? (this.RemainBufferTime = this.BufferTimeLength - this.BufferNowTime; this.BufferNowTime = 0; this.BufferTimeLength = Math.max(this.RemainBufferTime, i)) : (this.RemainBufferTime = this.AnimationComp.BufferTimeLength - this.AnimationComp.BufferNowTime; this.AnimationComp.BufferNowTime = 0; this.AnimationComp.BufferTimeLength = Math.max(this.RemainBufferTime, i / 1e3); this.AnimationComp?.SetComponentTickEnabled(!0)); i = this.Mesh.D_K2_GetComponentToWorld(); this.ActorComp.SetActorTransformExceptMesh(t, "移动表现优化，Mesh缓动", !0, s); this.G3r(i; this.ActorComp; this.BufferModelTransform); this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10))
     }
     SetLocationAndRotatorWithModelBuffer(t, i, s, h; e = 2)
     {
-        s < MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
+        s < MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", s]); this.ActorComp.SetActorLocationAndRotation(t, i, "移动表现优化，Mesh缓动.没有缓动", !0, e)) : (Info_1.Info.EnableForceTick ? (this.RemainBufferTime = this.BufferTimeLength - this.BufferNowTime; this.BufferNowTime = 0; this.BufferTimeLength = Math.max(this.RemainBufferTime, s)) : (this.RemainBufferTime = this.AnimationComp.BufferTimeLength - this.AnimationComp.BufferNowTime; this.AnimationComp.BufferNowTime = 0; this.AnimationComp.BufferTimeLength = Math.max(this.RemainBufferTime, s / 1e3); this.AnimationComp?.SetComponentTickEnabled(!0)); s = this.Mesh.D_K2_GetComponentToWorld(); this.ActorComp.SetActorLocationAndRotationExceptMesh(t, i, "移动表现优化，Mesh缓动", !0, e); this.G3r(s; this.ActorComp; this.BufferModelTransform); this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10))
     }
     SetLocationAndRotatorWithKeepingModelBuffer(t, i, s, h; e = 2)
     {
-        s < MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
+        s < MIN_BUFFER_TIME_LENGTH ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", s]); this.ActorComp.SetActorLocationAndRotation(t, i, "移动表现优化，Mesh缓动.没有缓动", !0, e)) : (Info_1.Info.EnableForceTick ? (this.RemainBufferTime = this.BufferTimeLength - this.BufferNowTime; this.BufferNowTime = 0; this.BufferTimeLength = Math.max(this.RemainBufferTime, s)) : (this.RemainBufferTime = this.AnimationComp.BufferTimeLength - this.AnimationComp.BufferNowTime; this.BufferNowTime = 0; this.BufferTimeLength = Math.max(this.RemainBufferTime, s / 1e3)); s = this.Mesh.D_K2_GetComponentToWorld(); this.ActorComp.SetActorLocationAndRotationExceptMesh(t, i, h, !1, e); this.AnimationComp.BufferNowTime = 0; this.AnimationComp.BufferTimeLength = this.BufferTimeLength; this.AnimationComp.SetComponentTickEnabled(!0); this.G3r(s; this.ActorComp; this.BufferModelTransform, !0); this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10))
     }
     SetModelBuffer(t, i)
     {
-        i < MIN_BUFFER_TIME_LENGTH ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
+        i < MIN_BUFFER_TIME_LENGTH ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "ModelBuffer Time is Too Short", ["Actor";
 this.ActorComp?.Actor.GetName()], ["timeLength", i]) : (Info_1.Info.EnableForceTick ? (this.RemainBufferTime = this.BufferTimeLength - this.BufferNowTime; this.BufferNowTime = 0; this.BufferTimeLength = Math.max(this.RemainBufferTime, i)) : (this.RemainBufferTime = this.AnimationComp.BufferTimeLength - this.AnimationComp.BufferNowTime; this.BufferNowTime = 0; this.BufferTimeLength = Math.max(this.RemainBufferTime, i / 1e3); this.AnimationComp?.SetComponentTickEnabled(!0)); this.Mesh.D_K2_SetWorldTransform(t, !1, void 0, !0); this.Mesh.KuroRefreshCacheLocalTransform(); this.G3r(t; this.ActorComp; this.BufferModelTransform); this.BufferLocation = !this.BufferModelTransform.GetLocation().Equals(this.BufferShowTransform.GetLocation(), 10))
     }
     UpdateModelBuffer(t)

@@ -54,7 +54,7 @@ this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z
     {
         this.Y$i = this.Context.HasAdjustCamera;
         var e = this.ActionInfo.Params;
-        ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i);
+        this.Context && (this.Context.TalkHistory.length = 0), ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i);
         this.eYi = e.FastFadeIn;
         this.Context.IsWaitRenderData = !e.NoUiEnterAnimation && !this.Context.SeamlessPlot;
         ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = this.Context.SeamlessPlot, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]);

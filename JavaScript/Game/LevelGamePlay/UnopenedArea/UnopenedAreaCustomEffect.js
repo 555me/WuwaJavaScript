@@ -26,6 +26,7 @@ class UnopenedAreaCustomEffect
     {
         this.ForbidVehicleOnEnter = !1;
         this.pMv = void 0;
+        this.lkv = "";
         this.vMv = void 0;
         this.yMv = 0;
         this.SMv = !1;
@@ -88,7 +89,8 @@ class UnopenedAreaCustomEffect
         if (e)
             if (e.Data) try
             {
-                return JSON.parse(e.Data)
+                var r = JSON.parse(e.Data);
+                return this.lkv = `OutAreaBorderConfig_${t}_TipText`, r
             }
         catch (e)
         {
@@ -115,7 +117,7 @@ class UnopenedAreaCustomEffect
     {
         var e = e.OutAreaBorderTipOption;
         e && e.Type === ICommon_1.EOutAreaBorderTipType.DownTimeTextTip && !this.Fdv && (e = {
-            TidCountDownTip: e.TipText
+            TidCountDownTip: this.lkv
         }, UiManager_1.UiManager.OpenView("UnOpenedAreaCountDownFloatTips", e); this.Fdv = !0)
     }
     Ndv()
@@ -150,16 +152,16 @@ class UnopenedAreaCustomEffect
             if (t?.Valid)
             {
                 var i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t.Id);
-                o = t.GetComponent(189);
-                if (o && i)
+                r = t.GetComponent(189);
+                if (r && i)
                 {
                     this.MMv = [];
-                    for (const r of e.BuffIdList) o.AddBuff(r,
+                    for (const o of e.BuffIdList) r.AddBuff(o,
                     {
                         InstigatorId: i,
                         Reason: "UnOpenedAreaBorderEffect"
                     });
-                    this.MMv.push(r);
+                    this.MMv.push(o);
                     this.SMv = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "添加未开放区域buff特效", ["BuffIds";
 this.MMv])
                 }
@@ -193,7 +195,7 @@ this.MMv]);
             var t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e.Id);
             i = e.GetComponent(189);
             if (i && t)
-                for (const o of this.MMv) i.AddBuff(o,
+                for (const r of this.MMv) i.AddBuff(r,
                 {
                     InstigatorId: t,
                     Reason: "UnOpenedAreaBorderEffect_RoleChange"
@@ -211,7 +213,8 @@ this.MMv]);
         this.vMv && TimerSystem_1.FlowTimeTimerSystem.Has(this.vMv) && TimerSystem_1.FlowTimeTimerSystem.Remove(this.vMv);
         this.vMv = void 0;
         this.yMv = 0;
-        this.pMv = void 0
+        this.pMv = void 0;
+        this.lkv = ""
     }
 }
 exports.UnopenedAreaCustomEffect = UnopenedAreaCustomEffect;

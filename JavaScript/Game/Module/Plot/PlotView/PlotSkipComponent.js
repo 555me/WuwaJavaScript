@@ -17,7 +17,7 @@ UiManager_1 = require("../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 class PlotSkipComponent
 {
-    constructor(i, t, e, s, r, h, o)
+    constructor(i, t, e, s, h, r, o)
     {
         this.dce = !1;
         this.Zzi = void 0;
@@ -71,9 +71,9 @@ this.uCa]); i = {
         this.oZi = i.RootUIComp;
         this.nZi = t;
         this.NTt = e;
-        this.rsa = r;
+        this.rsa = h;
         this.iZi = s;
-        this.xnp = h;
+        this.xnp = r;
         this.bAp = o;
         this.dce = !1;
         this.uCa = void 0;
@@ -116,6 +116,7 @@ this.uCa]); i = {
     }
     UpdateImmersiveInputWakeState(i)
     {
+        i && !this.xPC && this.dce && this.oZi?.SetUIActive(!0);
         this.xPC = i
     }
 }

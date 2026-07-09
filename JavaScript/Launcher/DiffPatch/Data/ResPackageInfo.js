@@ -341,13 +341,10 @@ this.igc]);
         this.N2C.length = 0;
         this.$2C();
         this.Igc(this.sgc.DiffPatch.BaseDiffMap; this.tgc.RecordPackageVersion; this.tgc.GetPackageVersion(), !0, e);
-        let t = this.MustRevertVersion();
-        t && !this.agc && (LauncherLog_1.LauncherLog.Warn("need revert but RevertManifest is missing, skip revert and use CurDiffMap.", ["res";
-this.tgc.GetResType()]); t = !1);
-        this.Igc(t ? this.agc.DiffPatch.RevertMap : this.sgc.DiffPatch.CurDiffMap, t ? this.tgc.RecordVersion : this.tgc.LatestVersion; this.tgc.LatestVersion, !1, e, t);
+        this.Igc(this.MustRevertVersion() ? this.agc.DiffPatch.RevertMap : this.sgc.DiffPatch.CurDiffMap; this.tgc.RecordVersion; this.tgc.LatestVersion, !1, e; this.MustRevertVersion());
         this.W2C();
-        var [e, i, s, r, n, a, o, h, f] = this.K2C();
-        return [e, i, s, r, n, a, o, h, f]
+        var [e, t, i, s, r, n, a, o, h] = this.K2C();
+        return [e, t, i, s, r, n, a, o, h]
     }
     NeedPatch()
     {
@@ -625,21 +622,21 @@ this.igc]);
                         var f = new Map;
                         c = [];
                         if (UE.BlueprintPathsLibrary.DirectoryExists(h))
-                            for (const m of k.ModFiles)
+                            for (const E of k.ModFiles)
                             {
-                                var u = this.Y2C(r ? LauncherEnum_1.BASE_RES_DIR : s, m);
-                                u = (f.set(m, u), "" + h + m);
-                                u = new RequireFileInfo_1.LocalFileInfo(m, u, 0n);
+                                var u = this.Y2C(r ? LauncherEnum_1.BASE_RES_DIR : s, E);
+                                u = (f.set(E, u), "" + h + E);
+                                u = new RequireFileInfo_1.LocalFileInfo(E, u, 0n);
                                 u.IsCompleteFile() && (e++, u.IsChunk0or1 || c.push(u))
                             }
                         if (p = 0 < e, LauncherLog_1.LauncherLog.Info("2nd. use bin patch or not in each group?", ["useDiff", p], ["group", k.GroupName], ["res";
 this.tgc.GetResType()], ["preDownload";
 this.igc]), p)
                         {
-                            for (const E of k.NewFiles)
+                            for (const m of k.NewFiles)
                             {
-                                var l = this.Y2C(r ? LauncherEnum_1.BASE_RES_DIR : s, E);
-                                f.set(E, l)
+                                var l = this.Y2C(r ? LauncherEnum_1.BASE_RES_DIR : s, m);
+                                f.set(m, l)
                             }
                             let t = 0n;
                             if (!this.igc)

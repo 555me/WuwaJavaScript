@@ -50,7 +50,7 @@ let MotorcycleWaterComponent = class MotorcycleWaterComponent extends EntityComp
         this.u3m = !1;
         this.ntg = e =>
         {
-            e.IsDriver && (void 0 !== this.Rne && this.Enable(this.Rne, WATER_COMP_DISABLE_REASON); this.Rne = void 0)
+            e.IsDriver && (void 0 !== this.Rne && this.Enable(this.Rne, WATER_COMP_DISABLE_REASON); this.Rne = void 0; this.oka())
         };
         this.IVf = e =>
         {

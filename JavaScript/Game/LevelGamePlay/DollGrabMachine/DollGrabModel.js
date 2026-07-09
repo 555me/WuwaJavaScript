@@ -82,7 +82,9 @@ class DollGrabModel extends ModelBase_1.ModelBase
         MathUtils_1.MathUtils.CommonTempVector.FromUeVector(t.CameraLocation), e.ActorRotationProxy.Quaternion().RotateVector(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempVector), e.ActorLocationProxy.Addition(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempRotator.DeepCopy(e.ActorRotationProxy), MathUtils_1.MathUtils.CommonTempRotator.AdditionEqual(t.CameraRotation), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator, t.Fov, t.FadeInTime, t.FadeOutTime, 2, () =>
         {
             o?.(1)
-        }, 0, 0, 0, 0, !1, void 0, !1, void 0, r)
+        }, 0, 0, 0, 0, !1, void 0, !1, void 0, r);
+        e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent?.CurSceneSubCamera?.Camera?.GetCineCameraComponent();
+        e && (e.FocusSettings.ManualFocusDistance = 300)
     }
     ExecuteRestorePlayerCamera(e, t)
     {
@@ -140,15 +142,15 @@ this.DollGrabMachineGlobalConfig.阿布展示Seq.ToAssetPathName()])
                 }
             }
         }
-        for (const M of t)
+        for (const d of t)
         {
-            var l = M.r6n;
+            var l = d.r6n;
             let e = this.DollMapInfoData.get(l);
             e || (e = new Map; this.DollMapInfoData.set(l, e));
-            for (const d of M.tuv)
+            for (const C of d.tuv)
             {
-                var s = this.sgv(d.F4n, l);
-                s && (s = e.get(s.BelongType)) && (s.CurrentScore = d.c10)
+                var s = this.sgv(C.F4n, l);
+                s && (s = e.get(s.BelongType)) && (s.CurrentScore = C.c10)
             }
         }
     }

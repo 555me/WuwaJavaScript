@@ -40,17 +40,17 @@ class GravityHookController
                         t = r.GetComponent(51);
                         if (t?.Valid)
                         {
-                            if (t.SetGravityByPriority(0, v, !0, e * MathUtils_1.MathUtils.SecondToMillisecond), i)
+                            if (i)
                             {
                                 a = 0 < e ? e : l * MathUtils_1.MathUtils.DegToRad / Math.PI * .5;
                                 o = (CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset(); CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 2; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1; CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = a, ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent);
                                 if (!o?.Valid) return;
                                 o.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
                             }
-                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 更新重力方向", ["GravityDirect", v], ["SmoothSecond", e]);
+                            t.SetGravityByPriority(0, v, !0, e * MathUtils_1.MathUtils.SecondToMillisecond), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 更新重力方向", ["GravityDirect", v], ["SmoothSecond", e]);
                             r = _.Entity.GetComponent(1);
-                            t = new Protocol_1.Aki.Protocol.DIf;
-                            t.F4n = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, t; r =>
+                            i = new Protocol_1.Aki.Protocol.DIf;
+                            i.F4n = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, i; r =>
                             {
                                 r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 请求更新重力方向失败")
                             })
@@ -78,27 +78,22 @@ class GravityHookController
                         let r = -1;
                         e = -1;
                         C && (C = MathUtils_1.MathUtils.GetAngleByVectorDot(C, n); a = MathUtils_1.MathUtils.RangeClamp(C, a, o, i, l); r = a * MathUtils_1.MathUtils.SecondToMillisecond; e = 0 < a ? a : C * MathUtils_1.MathUtils.DegToRad / Math.PI * .5);
-                        t.GetComponent(255)?.SetGravityDirectForVehicle(0, n, !1, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 载具更新重力方向", ["GravityDirect", n], ["OverrideSmoothTime", r]);
-                        o = v.Driver;
-                        if (o && Global_1.Global.BaseCharacter && o.Id === Global_1.Global.BaseCharacter.EntityId)
+                        o = t.GetComponent(255);
+                        i = v.Driver;
+                        if (i && Global_1.Global.BaseCharacter && i.Id === Global_1.Global.BaseCharacter.EntityId && _)
                         {
-                            if (_)
-                            {
-                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset();
-                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 2;
-                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1;
-                                CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = e;
-                                i = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
-                                if (!i?.Valid) return;
-                                i.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
-                            }
-                            l = o.GetComponent(1);
-                            a = new Protocol_1.Aki.Protocol.DIf;
-                            a.F4n = MathUtils_1.MathUtils.NumberToLong(l.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, a; r =>
-                            {
-                                r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 载具请求更新驾驶员重力方向失败")
-                            })
+                            CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.Reset();
+                            CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.GravityMode = 2;
+                            CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpMode = 1;
+                            CameraGravityController_1.CameraGravityController.TempCameraGravityConfig.LerpTime = e;
+                            l = ModelManager_1.ModelManager?.CameraModel?.MainModel.FightCamera?.LogicComponent;
+                            if (!l?.Valid) return;
+                            l.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
                         }
+                        o?.SetGravityDirectForVehicle(0, n, !1, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 载具更新重力方向", ["GravityDirect", n], ["OverrideSmoothTime", r]), i && Global_1.Global.BaseCharacter && i.Id === Global_1.Global.BaseCharacter.EntityId && (a = i.GetComponent(1), (C = new Protocol_1.Aki.Protocol.DIf).F4n = MathUtils_1.MathUtils.NumberToLong(a.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, C; r =>
+                        {
+                            r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 载具请求更新驾驶员重力方向失败")
+                        }))
                     }
                 }
             }

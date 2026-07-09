@@ -23,16 +23,15 @@ class DgmClawGrabState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
         this.jio = void 0;
         this.gCv = !1;
         this.vDv = -1;
-        this.X2n = !1;
         this.uwa = () =>
         {
             this.Owner.CheckTouchGetItemInClawTrigger();
-            this.End(), (this.Owner.IsMachineActive || this.X2n) && this.Owner.ChangeClawState(0)
+            this.End(), (this.Owner.IsMachineActive || this.Owner.IsMachinePause) && this.Owner.ChangeClawState(0)
         };
         this.StateInternal = 3;
         this.NextStateMap.set(2, () => 1 === this.Owner.LastClawState);
-        this.NextStateMap.set(0, () => 4 === this.Owner.LastClawState && this.Owner.IsMachineActive);
-        this.NextStateMap.set(5, () => 4 === this.Owner.LastClawState && !this.Owner.IsMachineActive)
+        this.NextStateMap.set(0, () => 4 === this.Owner.LastClawState && (this.Owner.IsMachineActive || this.Owner.IsMachinePause));
+        this.NextStateMap.set(5, () => 4 === this.Owner.LastClawState && !this.Owner.IsMachineActive && !this.Owner.IsMachinePause)
     }
     Enter()
     {
@@ -49,17 +48,11 @@ class DgmClawGrabState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
     }
     Exit()
     {
-        this.Rhp && this.Rhp.SequencePlayer && this.Rhp.SequencePlayer.OnFinished.Remove(this.uwa), 0 < this.vDv && (AudioSystem_1.AudioSystem.ExecuteAction(this.vDv, 0); this.vDv = -1);
-        this.X2n = !1
+        this.Rhp && this.Rhp.SequencePlayer && this.Rhp.SequencePlayer.OnFinished.Remove(this.uwa), 0 < this.vDv && (AudioSystem_1.AudioSystem.ExecuteAction(this.vDv, 0); this.vDv = -1)
     }
     Pause()
     {
-        0 < this.vDv && (AudioSystem_1.AudioSystem.ExecuteAction(this.vDv, 0); this.vDv = -1);
-        this.X2n = !0
-    }
-    Resume()
-    {
-        this.X2n = !1
+        0 < this.vDv && (AudioSystem_1.AudioSystem.ExecuteAction(this.vDv, 0); this.vDv = -1)
     }
 }
 exports.DgmClawGrabState = DgmClawGrabState;

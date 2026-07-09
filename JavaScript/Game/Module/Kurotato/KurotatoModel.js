@@ -81,7 +81,8 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.kcC = 0;
         this.dFe = 10001;
         this.AUv = Protocol_1.Aki.Protocol.Hz0.Proto_KurotatoNextWaveTypeDefault;
-        this.Txv = 0
+        this.Txv = 0;
+        this.S$p = void 0
     }
     SetStepData(t)
     {
