@@ -152,6 +152,7 @@ class RoleLangCustomModel extends ModelBase_1.ModelBase
         o = LanguageSystem_1.LanguageSystem.PackageAudio;
         a = LanguageSystem_1.LanguageSystem.GetLanguageTypeByAudioCode(o);
         t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleVoiceMap) ?? new Map;
+        t = this.vkv(t);
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 77, "PlayerVoice CheckAndApplyPlayerVoiceAll 进入", ["coverAll", e], ["CanSetCustom";
 this.CanSetCustom], ["StartLoadingInited";
 this.KDp], ["NeedCoverAllPlayer";
@@ -176,6 +177,14 @@ this.NeedCoverAllPlayer], ["packageAudioCode", o], ["packageLangType", a], ["rol
             }
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 77, "PlayerVoice CheckAndApplyPlayerVoiceAll 完成", ["allRoleCount", o.length], ["coverRoleCount", i.length], ["coverRoleList", JSON.stringify(i)], ["fallbackLangType", r]), 0 < i.length && this.SystemSettingLogReport(r, 2; i.length === o.length)
         }
+    }
+    vkv(e)
+    {
+        let o = !1;
+        var a, t;
+        r = new Map;
+        for ([a, t] of e) void 0 === LanguageSystem_1.LanguageSystem.GetLanguageDefineByType(t) ? o = !0 : r.set(a, t);
+        return o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 77, "PlayerVoice 清理旧格式 RoleVoiceMap"), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleVoiceMap, r)), r
     }
     CheckAudioPackageValid(e)
     {
