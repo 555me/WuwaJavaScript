@@ -775,7 +775,7 @@ this.Zgv.size])
     {
         e ? this.ApplyFrameRate(0) : this.ApplyFrameRate(this.BNa);
         var t = UE.GameUserSettings.GetGameUserSettings();
-        1 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.PCVSYNC) && (t.SetVSyncEnabled(!e), t.ApplySettings(!0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyUnlimitedFrameRate", ["value", e])
+        1 === GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.PCVSYNC) && (t.SetVSyncEnabled(!e), t.ApplySettings(!0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyUnlimitedFrameRate", ["value", e])
     }
     static get FrameRate()
     {

@@ -341,6 +341,17 @@ this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Act
     {
         this.Fzp.push(e)
     }
+    GetAllRefActors()
+    {
+        var e = [];
+        if (this.aln)
+            for (const i of this.Xvn)
+            {
+                var t = this.aln.GetActor(new UE.FName(i));
+                t && e.push(t)
+            }
+        return e
+    }
     AddOnRefActorReadyCallback(e)
     {
         this.Nzp.add(e)

@@ -25,7 +25,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         this.IdC = new KurotatoItemInfoTipPanel_1.KurotatoItemInfoTipPanel;
         this.Mcg = void 0;
         this.Scg = [];
-        this.bxv = t => this.f6m === t.Type && (0 === t.Type ? this.KO1 === (this.IdC.IsOutside ? t.Id : t.IncId) : this.KO1 === t.Id);
+        this.bxv = t => this.f6m === t.Type && (0 === t.Type ? this.KO1 === t.IncId : this.KO1 === t.Id);
         this.ywf = (t, e) =>
         {
             if (e)
@@ -43,7 +43,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
                         }
                     }
                     this.f6m = e.Type;
-                    0 === e.Type ? (this.KO1 = this.IdC.IsOutside ? e.Id : e.IncId; this.I10 = e.PreWaveDealtDamage) : (this.KO1 = e.Id; this.I10 = void 0), (this.Xpt = t).SetSelected(!0);
+                    0 === e.Type ? (this.KO1 = e.IncId; this.I10 = e.PreWaveDealtDamage) : (this.KO1 = e.Id; this.I10 = void 0), (this.Xpt = t).SetSelected(!0);
                     this.bdC()
                 }
             }
@@ -105,7 +105,7 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         this.Scg.push(h);
         for (const d of e)
         {
-            t || (t = !0; this.KO1 = this.IdC.IsOutside ? d.WeaponId : d.IncId; this.f6m = 0; this.I10 = d.PreWaveDealtDamage);
+            t || (t = !0; this.KO1 = d.IncId; this.f6m = 0; this.I10 = d.PreWaveDealtDamage);
             var o = new OverviewGridItemData;
             o.Data = {
                 Type: 0,
@@ -174,7 +174,17 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
     }
     bdC()
     {
-        this.KO1 <= 0 ? this.IdC.SetUiActive(!1) : (this.IdC.SetUiActive(!0); this.IdC.Refresh(this.f6m; this.KO1, !0, !1; this.I10))
+        if (this.KO1 <= 0) this.IdC.SetUiActive(!1);
+        else if (this.IdC.SetUiActive(!0); this.IdC.IsOutside && 0 === this.f6m)
+        {
+            for (const t of this.Scg)
+                if (t instanceof OverviewGridItemData && t.Data.IncId === this.KO1)
+                {
+                    this.IdC.Refresh(this.f6m, t.Data.Id, !0, !1; this.I10);
+                    break
+                }
+        }
+        else this.IdC.Refresh(this.f6m; this.KO1, !0, !1; this.I10)
     }
 }
 exports.KurotatoWeaponOverviewTabView = KurotatoWeaponOverviewTabView;

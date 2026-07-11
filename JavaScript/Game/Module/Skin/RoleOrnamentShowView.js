@@ -35,10 +35,10 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase
         this.OpenParam = void 0;
         this.BIl = void 0;
         this.$XC = void 0;
+        this.vkv = void 0;
         this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent;
         this.lqe = void 0;
         this.dmo = void 0;
-        this.aAv = !1;
         this.ryp = void 0;
         this.qWt = void 0;
         this.Tu_ = 0;
@@ -88,8 +88,8 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase
         };
         this.t3i = (i, e, t) =>
         {
-            var r = this.ryp?.GetPayShopGoods()?.GetGoodsId();
-            r && i === r && this.Og()
+            var s = this.ryp?.GetPayShopGoods()?.GetGoodsId();
+            s && i === s && this.Og()
         }
     }
     get C70()
@@ -110,6 +110,10 @@ this.zSl]]
     OnRemoveEventListener()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.t3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy; this.syp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess; this.USe)
+    }
+    async OnHandlePostLoadSceneAsync(i)
+    {
+        this.dmo || (this.dmo = await ControllerHolder_1.ControllerHolder.RoleController.LoadUiSceneRoleActorByConfigIdAsync(12; this.vkv; this.BIl); this.IsDestroyOrDestroying) || ((this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"), UiSceneManager_1.UiSceneManager.AddUiShowRoomShowActor(this.dmo, !0); this.g4C(); this.F3f())
     }
     OnStart()
     {
@@ -139,16 +143,11 @@ this.zSl]]
         this.GetButton(17).RootUIComp.SetUIActive(!1);
         this.qWt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10); this.oyp)
     }
-    OnHandlePostLoadScene(i)
-    {
-        this.dmo || (this.WXC(); this.F3f())
-    }
     OnBeforeDestroy()
     {
         var i;
-        this.dmo && ((i = this.dmo.Model) && UiModelUtil_1.UiModelUtil.RefreshRoleOrnaments(i, void 0, !0); this.aAv) && UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo);
-        this.dmo = void 0;
-        this.aAv = !1
+        this.dmo && ((i = this.dmo.Model) && UiModelUtil_1.UiModelUtil.RefreshRoleOrnaments(i, void 0, !0), UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo));
+        this.dmo = void 0
     }
     OnHandleReleaseScene()
     {
@@ -156,11 +155,16 @@ this.zSl]]
     }
     OnBeforeShow()
     {
+        this.dmo?.Model && UiModelUtil_1.UiModelUtil.SetVisible(this.dmo.Model, !0);
         this.x11(!1);
         this.Og();
         this.CameraInputComponent.Start();
         this.CameraInputComponent.TryActivate();
         this.ZZC()
+    }
+    OnAfterHide()
+    {
+        this.dmo?.Model && UiModelUtil_1.UiModelUtil.SetVisible(this.dmo.Model, !1)
     }
     OnBeforeHide()
     {
@@ -174,49 +178,39 @@ this.zSl]]
         if (void 0 === i)
         {
             var e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(this.$XC).GetRoleSkinIds();
-            for (const r of e)
+            for (const s of e)
             {
-                var t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(r).GetRoleId();
+                var t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(s).GetRoleId();
                 if (!ModelManager_1.ModelManager.RoleModel.IsMainRole(t))
                 {
-                    i = r;
+                    i = s;
                     break
                 }
                 if (t === ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId())
                 {
-                    i = r;
+                    i = s;
                     break
                 }
             }
             this.BIl = i ?? e[0]
         }
-        else this.BIl = i
-    }
-    WXC()
-    {
-        UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() ? (this.dmo = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(); this.aAv = !1) : (this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(12); this.aAv = !0);
-        (this.dmo?.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase");
-        var i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.BIl);
-        e = i.GetRoleId();
-        (this.dmo?.Model?.CheckGetComponent(13))?.RoleConfigId === e ? this.g4C() : ControllerHolder_1.ControllerHolder.RoleController.RefreshUiSceneRoleActorByConfigId(e; i.GetItemId(), () =>
-        {
-            this.g4C()
-        })
+        else this.BIl = i;
+        this.vkv = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.BIl).GetRoleId(), void 0 === this.OpenParam.SkinId && UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()?.Model?.CheckGetComponent(13)) && e.RoleConfigId === this.vkv && (this.BIl = e.RoleSkinId)
     }
     x11(i = !0)
     {
         let e = "";
         var t = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(this.$XC);
-        r = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.BIl);
+        s = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.BIl);
         t = this.eep() ? t.HideUiCamera : t.UiCamera;
-        e = !ModelManager_1.ModelManager.RoleModel.IsMainRole(r.RoleId) || 1 === ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(r.RoleId).Gender ? t[0] : t[1];
-        const s = "RoleOrnamentShowView";
-        r = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(e);
-        r.ViewName = e;
-        r.OwnerViewName = s, i ? (UiLayer_1.UiLayer.SetShowMaskLayer(s, !0), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(r, !0, !0, "1001", !0, () =>
+        e = !ModelManager_1.ModelManager.RoleModel.IsMainRole(s.RoleId) || 1 === ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(s.RoleId).Gender ? t[0] : t[1];
+        const r = "RoleOrnamentShowView";
+        s = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(e);
+        s.ViewName = e;
+        s.OwnerViewName = r, i ? (UiLayer_1.UiLayer.SetShowMaskLayer(r, !0), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(s, !0, !0, "1001", !0, () =>
         {
-            UiLayer_1.UiLayer.SetShowMaskLayer(s, !1)
-        })) : UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(r, !1, !1)
+            UiLayer_1.UiLayer.SetShowMaskLayer(r, !1)
+        })) : UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(s, !1, !1)
     }
     U9m()
     {
@@ -226,12 +220,12 @@ this.zSl]]
         var i = this.eep() ? i.HideUiCameraOffsetConfig : i.UiCameraOffsetConfig;
         t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(e);
         i = i ? ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraOffsetConfig(i) : void 0;
-        r = this.dmo.D_K2_GetActorLocation();
+        s = this.dmo.D_K2_GetActorLocation();
         return {
             DragComponent: this.GetDraggable(29),
             CameraSettingConfig: t,
             CameraOffsetConfig: i,
-            SourceLocation: r
+            SourceLocation: s
         }
     }
     F3f()
@@ -255,15 +249,15 @@ this.zSl]]
     {
         var i = this.ryp;
         e = [];
-        for (const s of i?.GetOtherReward() ?? [])
+        for (const r of i?.GetOtherReward() ?? [])
         {
             var t = new SkinRewardItemGrid_1.SkinRewardData;
-            t.ItemData = s;
+            t.ItemData = r;
             t.FinishState = !!i && !i.GetIfCanBuy(), e.push(t)
         }
-        var r = 0 !== e.length;
-        this.qWt?.SetActive(r);
-        this.GetItem(9).SetUIActive(r), r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(50), "PrefabTextitem_RoleSkinExtraAcquisition_Text"); this.qWt?.RefreshByData(e))
+        var s = 0 !== e.length;
+        this.qWt?.SetActive(s);
+        this.GetItem(9).SetUIActive(s), s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(50), "PrefabTextitem_RoleSkinExtraAcquisition_Text"); this.qWt?.RefreshByData(e))
     }
     hyp()
     {
@@ -292,11 +286,11 @@ this.zSl]]
     }
     OnTick(i)
     {
-        var e, t, r;
-        this.C70 && (t = this.ryp.GetCurrentGoodsData()) && (r = t.GetGoodsData()?.Id ?? 0; e = t.HasDiscount(); t = t.InSellTime(); this.Tu_ !== r && (this.Tu_ = r; this.Iu_ = e; this.f70 = t); this.Iu_ === e && this.f70 === t || (this.Iu_ = e; this.f70 = t, (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131)).FunctionMap.set(1, () =>
+        var e, t, s;
+        this.C70 && (t = this.ryp.GetCurrentGoodsData()) && (s = t.GetGoodsData()?.Id ?? 0; e = t.HasDiscount(); t = t.InSellTime(); this.Tu_ !== s && (this.Tu_ = s; this.Iu_ = e; this.f70 = t); this.Iu_ === e && this.f70 === t || (this.Iu_ = e; this.f70 = t, (s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131)).FunctionMap.set(1, () =>
         {
             this.CloseMe()
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)))
+        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s)))
     }
     nyp()
     {

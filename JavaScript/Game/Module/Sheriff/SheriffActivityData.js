@@ -36,7 +36,7 @@ class SheriffActivityData extends ActivityData_1.ActivityBaseData
     }
     IsTerminalFirstOpenRedDotActive()
     {
-        return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, SHERIFF_TERMINAL_FIRST_OPEN_RED_DOT_CACHE_KEY, 0, 0)
+        return !!this.IsUnLock() && 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, SHERIFF_TERMINAL_FIRST_OPEN_RED_DOT_CACHE_KEY, 0, 0)
     }
     IsUnlockRedDotActive()
     {

@@ -818,7 +818,7 @@ UiNavigationNewController.cEa = (i, t) =>
 };
 UiNavigationNewController.XBo = (i, t) =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "[InputChange]输入类型改变!", ["last", i], ["now", t]), ModelManager_1.ModelManager.UiNavigationModel.InputControllerModeChange(), UiNavigationLogic_1.UiNavigationLogic.HandleInputControllerTypeChange(), UiNavigationLogic_1.UiNavigationLogic.ForceChangeInputType()
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "[InputChange]输入类型改变!", ["last", i], ["now", t]), ModelManager_1.ModelManager.UiNavigationModel.InputControllerModeChange(), UiNavigationLogic_1.UiNavigationLogic.HandleInputControllerTypeChange(), UiNavigationLogic_1.UiNavigationLogic.ForceChangeInputType(), UiNavigationViewManager_1.UiNavigationViewManager.RefreshCurrentHotKey()
 }, UiNavigationNewController.$Bo = i =>
 {
     Info_1.Info.IsInGamepad() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "[InputChange]输入类型改变!", ["InputType", i]), UiNavigationLogic_1.UiNavigationLogic.HandleInputControllerTypeChange())

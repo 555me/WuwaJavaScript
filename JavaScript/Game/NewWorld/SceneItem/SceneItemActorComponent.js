@@ -397,11 +397,14 @@ this.ActorLocation])) : this.SetIsSceneInteractionLoadCompleted()
     }
     PBv()
     {
-        var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
-        if (t)
+        if (this.CreatureData.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n)
         {
-            t = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(t.BlueprintType);
-            if (t) return sceneInteractionLoadPriorityOverrides.get(t.EntityType)
+            var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
+            if (t)
+            {
+                t = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(t.BlueprintType);
+                if (t) return sceneInteractionLoadPriorityOverrides.get(t.EntityType)
+            }
         }
     }
     SetupSceneInteractionWhenLoadCompleted()
