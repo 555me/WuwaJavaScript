@@ -125,7 +125,8 @@ class ElevatorSequenceMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveS
                 this.NBv(this.Uv0);
                 else
                 {
-                    var s = 0 < GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds : DEFAULT_NOMINAL_FRAME_SECONDS;
+                    var s = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds;
+                    s = Number.isFinite(s) && 0 < s ? s : DEFAULT_NOMINAL_FRAME_SECONDS;
                     e = s * MIN_STEP_FRAME_RATIO;
                     s = s * MAX_STEP_FRAME_RATIO;
                     if (this.FBv += t, !(this.FBv < e))
