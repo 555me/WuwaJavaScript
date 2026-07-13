@@ -81,6 +81,17 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
             t = Math.floor(i / 10);
             this.lq0.has(e) ? this.lq0.get(e).add(t) : this.lq0.set(e, new Set([t]))
         }
+        this.Mkv()
+    }
+    Mkv()
+    {
+        var e = this.lq0?.get(0);
+        if (e)
+        {
+            var t = [];
+            for (const i of e) this.PAf.has(i) || this.AAf.has(i) || t.push(i);
+            for (const r of t) this.dq0(0, r)
+        }
     }
     uq0(e, t)
     {

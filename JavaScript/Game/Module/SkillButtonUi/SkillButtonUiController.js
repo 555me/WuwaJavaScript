@@ -143,7 +143,8 @@ SkillButtonUiController.Qzm = () =>
 };
 SkillButtonUiController.M6l = e =>
 {
-    e.IsRolePassenger(!0) && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.VehicleEntity?.Id ?? 0))?.Valid && ModelManager_1.ModelManager.SkillButtonUiModel.CreateSkillButtonVehicleEntityData(e)
+    var t;
+    e.IsRolePassenger(!0) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.VehicleEntity?.Id ?? 0))?.Valid && ModelManager_1.ModelManager.SkillButtonUiModel.CreateSkillButtonVehicleEntityData(t, e.VehicleType)
 };
 SkillButtonUiController.E6l = e =>
 {

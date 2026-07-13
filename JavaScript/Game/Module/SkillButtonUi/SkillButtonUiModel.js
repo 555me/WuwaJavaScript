@@ -126,11 +126,11 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
     {
         this.Gxa && (this.Gxa.IsEnable && this.Gxa.SetEnable(!1); this.Gxa.Clear(); this.Gxa = void 0)
     }
-    CreateSkillButtonVehicleEntityData(t)
+    CreateSkillButtonVehicleEntityData(t, i)
     {
         this.ClearSkillButtonVehicleEntityData();
         this.m3_ = new SkillButtonVehicleEntityData_1.SkillButtonVehicleEntityData;
-        this.m3_.Init(t);
+        this.m3_.Init(t, i);
         this.Feh?.RefreshSkillButtonData(2)
     }
     ClearSkillButtonVehicleEntityData()
@@ -276,7 +276,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
             var i = this.Gxa.GetSkillButtonDataByButton(t);
             if (i?.IsOccupy()) return i
         }
-        if (this.m3_ && ModelManager_1.ModelManager.BattleUiModel.MotorcycleData?.IsDriving)
+        if (this.m3_ && ("Motorcycle" !== this.m3_.VehicleType || !0 === ModelManager_1.ModelManager.BattleUiModel.MotorcycleData?.IsDriving))
         {
             i = this.m3_.GetSkillButtonDataByButton(t);
             if (i) return i

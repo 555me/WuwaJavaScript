@@ -17,6 +17,7 @@ class SkillButtonVehicleEntityData
     constructor()
     {
         this.EntityHandle = void 0;
+        this.VehicleType = void 0;
         this.AttributeComponent = void 0;
         this.TagComponent = void 0;
         this.SkillComponent = void 0;
@@ -181,16 +182,18 @@ class SkillButtonVehicleEntityData
             }
         }
     }
-    Init(t)
+    Init(t, i)
     {
-        var t = (this.EntityHandle = t).Entity;
-        i = t.GetComponent(0).GetTemplateId();
-        this.AttributeComponent = t.GetComponent(187);
-        this.TagComponent = t.GetComponent(222);
-        this.SkillComponent = t.GetComponent(45);
-        t = ConfigManager_1.ConfigManager.SkillButtonConfig.GetAllSkillVehicleButtonConfig(i);
-        if (this.SkillButtonConfigList = t)
-            for (const o of t)
+        this.EntityHandle = t;
+        this.VehicleType = i;
+        i = t.Entity;
+        t = i.GetComponent(0).GetTemplateId();
+        this.AttributeComponent = i.GetComponent(187);
+        this.TagComponent = i.GetComponent(222);
+        this.SkillComponent = i.GetComponent(45);
+        i = ConfigManager_1.ConfigManager.SkillButtonConfig.GetAllSkillVehicleButtonConfig(t);
+        if (this.SkillButtonConfigList = i)
+            for (const o of i)
             {
                 var s = o.ButtonType;
                 h = new SkillButtonData_1.SkillButtonData;
@@ -277,6 +280,7 @@ class SkillButtonVehicleEntityData
         this.CustomHandleSkillButtonMapping = void 0;
         this.ShowLongPressTagSkillButtonMapping = void 0;
         this.EntityHandle = void 0;
+        this.VehicleType = void 0;
         this.AttributeComponent = void 0;
         this.TagComponent = void 0;
         this.SkillComponent = void 0;
