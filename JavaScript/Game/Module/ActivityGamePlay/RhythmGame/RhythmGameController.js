@@ -190,7 +190,7 @@ this.CVC]); this.fVC = AudioSystem_1.AudioSystem.PostEvent(this.CVC, void 0,
     static GetOffsetFromMusic()
     {
         var t, e, i;
-        this.RVC && this.fVC && 0 !== this.fVC && !this.X2n && (t = 1e3 * this.CurrentPlayedTime(), void 0 === (e = AudioSystem_1.AudioSystem.GetSourcePlayPositionWithExtrapolation(this.fVC, !0)) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RhythmGame", 31, "audioTime is undefined") : (i = e - t, 500 < Math.abs(i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "GetOffsetFromMusic Offset too large", ["Offset", i]); this.XQC = 0; this.QQC = !1; this.h7g.GameplayTimeOffset += i / 1e3) : this.ApplyAudioTimeOffset(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "MusicSyncBeat", ["GameMusicTime", t], ["AudioTime", e], ["Offset", i])))
+        this.RVC && this.fVC && 0 !== this.fVC && !this.X2n && (t = 1e3 * this.CurrentPlayedTime(), void 0 === (e = AudioSystem_1.AudioSystem.GetSourcePlayPositionWithExtrapolation(this.fVC, !0)) || 0 === e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RhythmGame", 31, "audioTime is undefined") : (i = e - t, 500 < Math.abs(i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "GetOffsetFromMusic Offset too large", ["Offset", i]); this.XQC = 0; this.QQC = !1; this.h7g.GameplayTimeOffset += i / 1e3) : this.ApplyAudioTimeOffset(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "MusicSyncBeat", ["GameMusicTime", t], ["AudioTime", e], ["Offset", i])))
     }
     static GetRhythmGameShipController()
     {

@@ -361,19 +361,21 @@ class PlotTemplate
         if (0 !== t.length)
         {
             var e = new Array;
-            for (const o of t)
-                for (const s of o.TalkItems)
-                    if (s.ActorMontageArray)
-                        for (const r of s.ActorMontageArray)
+            i = new Set;
+            for (const s of t)
+                for (const r of s.TalkItems)
+                    if (r.ActorMontageArray)
+                        for (const a of r.ActorMontageArray)
                         {
-                            var i = this.wup(r.MontageId, r.IsAbpMontage; r.ActorIndex === this.dJi);
-                            if (i?.ActionMontage)
+                            var o = this.wup(a.MontageId, a.IsAbpMontage; a.ActorIndex === this.dJi);
+                            if (o?.ActionMontage && !i.has(o.ActionMontage))
                             {
-                                const a = new CustomPromise_1.CustomPromise;
-                                e.push(a.Promise), ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(i.ActionMontage, UE.AnimMontage, (t, e) =>
+                                i.add(o.ActionMontage);
+                                const _ = new CustomPromise_1.CustomPromise;
+                                e.push(_.Promise), ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(o.ActionMontage, UE.AnimMontage, (t, e) =>
                                 {
                                     t?.IsValid() && this.NP1.set(e, t);
-                                    a.SetResult()
+                                    _.SetResult()
                                 })
                             }
                         }
@@ -1028,16 +1030,19 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
     {
         let o = void 0;
         if (t)
-        {
-            if (o = e ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(t, i) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(t, i)) return o;
-            ControllerHolder_1.ControllerHolder.FlowController.LogError("模板蒙太奇库中没有该资源", ["isAbp", e], ["Id", t])
-        }
+            if (o = e ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(t, i) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(t, i))
+            {
+                if (o.ActionMontage) return o;
+                ControllerHolder_1.ControllerHolder.FlowController.LogError("模板蒙太奇资源路径为空", ["isAbp", e], ["Id", t])
+            }
+        else ControllerHolder_1.ControllerHolder.FlowController.LogError("模板蒙太奇库中没有该资源", ["isAbp", e], ["Id", t])
     }
     ZJi(e, t)
     {
         var i;
         void 0 !== t.MontageId && (i = this.wup(t.MontageId, t.IsAbpMontage; t.ActorIndex === this.dJi)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "模板演出蒙太奇播放", ["演员", e.PbDataId], ["蒙太奇", i]); e.BodyMontagePath = i.ActionMontage; e.MontageLooping = t.IsLoop ?? !1; e.MontageKeeping = t.KeepPose ?? !1; e.FaceExpressionId = t.FaceExpressionId; this.ij_(e,
         {
+            MontagePath: e.BodyMontagePath,
             MontageAsset: this.NP1.get(e.BodyMontagePath),
             IsLoop: e.MontageLooping,
             InSectionToStartMontageAt: t.StartFromLoop ? CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION : void 0,

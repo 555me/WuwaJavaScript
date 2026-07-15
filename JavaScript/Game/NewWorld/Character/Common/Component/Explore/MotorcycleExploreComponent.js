@@ -291,9 +291,7 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
     }
     stg()
     {
-        "MotorPullInteract" === this.PullingTarget?.GetHookInteractType() && this.PullingTarget.StopPullMove();
-        this.PullingTarget?.ChangeHookPointState(0);
-        this.SendHookEndRequest(this.PullingTarget);
+        this.PullingTarget?.Valid && ("MotorPullInteract" === this.PullingTarget?.GetHookInteractType() && this.PullingTarget.StopPullMove(); this.PullingTarget?.ChangeHookPointState(0); this.SendHookEndRequest(this.PullingTarget));
         this.PullingTarget = void 0
     }
     atg()

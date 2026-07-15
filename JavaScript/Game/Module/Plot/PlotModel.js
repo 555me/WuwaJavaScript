@@ -840,24 +840,38 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     GetAbpMontageConfig(t; e = !1)
     {
         e = e && 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
-        if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.WZ || this.QZ();
-        i = this.WZ.get(t), e && i && (i.ActionMontage = i.MaleVariant ?? ""), i;
+        if (!PublicUtil_1.PublicUtil.UseDbConfig())
+        {
+            this.WZ || this.QZ();
+            const r = this.WZ.get(t);
+            return r ?
+            {
+                ...r,
+                ActionMontage: e ? r.MaleVariant ?? "" : r.ActionMontage
+            } : void 0
+        }
         if (this.WZ || (this.WZ = new Map), !this.WZ.get(t))
         {
             var i = ConfigManager_1.ConfigManager.PlotMontageConfig.GetPlotAbpMontageConfig(t);
             if (!i) return;
-            e = {
+            const r = {
                 Id: i.Id,
-                ActionMontage: e ? i.MaleVariant : i.Montage,
+                ActionMontage: i.Montage,
                 ExpressionMontage: "",
                 MouthSequence: "",
                 InitState: i.InitState,
                 EndState: i.EndState,
-                DisableBlinkCurve: i.DisableBlinkCurve
+                DisableBlinkCurve: i.DisableBlinkCurve,
+                MaleVariant: i.MaleVariant
             };
-            this.WZ.set(t, e)
+            this.WZ.set(t, r)
         }
-        return this.WZ.get(t)
+        const r = this.WZ.get(t);
+        return r ?
+        {
+            ...r,
+            ActionMontage: e ? r.MaleVariant ?? "" : r.ActionMontage
+        } : void 0
     }
     Rmu()
     {

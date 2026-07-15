@@ -97,20 +97,20 @@ this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
     }
     VolatileMontagePlayByLoad(t, e, o, r, i; n = 0; s = 0; a = !1; h = !1; m = !1)
     {
-        let u = !1;
-        f = void 0;
-        return f = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.AnimMontage; e =>
+        let f = !1;
+        u = void 0;
+        return u = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.AnimMontage; e =>
         {
-            u = !0;
-            this.VolatileMontagePlay(t, e, r, i, o, n, s, a, h, m), void 0 !== f && (this.$mv.delete(f); this.Kmv(this.Wmv).CurrentVolatileLoadId = f)
-        }), u ? this.Kmv(this.Wmv).CurrentVolatileLoadId = f : this.$mv.add(f), f
+            f = !0;
+            this.VolatileMontagePlay(t, e, r, i, o, n, s, a, h, m), void 0 !== u && (this.$mv.delete(u); this.Kmv(this.Wmv).CurrentVolatileLoadId = u)
+        }), f ? this.Kmv(this.Wmv).CurrentVolatileLoadId = u : this.$mv.add(u), u
     }
     VolatileMontagePlay(e, t, o, r, i; n = 0; s = 0; a = !1; h = !1; m = !1)
     {
-        var u = t.CompositeSections.Num();
-        let f = 0;
+        var f = t.CompositeSections.Num();
+        let u = 0;
         l = !0;
-        1 === u ? 0 < s ? f = s * t.SequenceLength * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === s && (l = !1) : 3 === u && (0 < n ? f = n * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === n && (l = !1));
+        1 === f ? 0 < s ? u = s * t.SequenceLength * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === s && (l = !1) : 3 === f && (0 < n ? u = n * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === n && (l = !1));
         s = this.PlayPerformMontage(e,
         {
             MontageAsset: t,
@@ -122,7 +122,7 @@ this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
             OnPlayCallback: o,
             OnEndCallback: r,
             EndActionOnBlendOut: m,
-            Duration: 0 < f ? f : void 0,
+            Duration: 0 < u ? u : void 0,
             AnimStateParam: i,
             KeepOtherMontage: h
         }, void 0, void 0, a);
@@ -225,6 +225,8 @@ this.Vwm.length]);
     }
     egv(e)
     {
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[BasePerformComponent] 蒙太奇资产为空,强制分到DefaultGroup", ["EntityId";
+this.AnimComp?.Actor?.EntityId]), 0;
         var t = e.SlotAnimTracks;
         if (t && 0 !== t.Num())
         {
@@ -253,6 +255,8 @@ e.GetName()])
     }
     PlayPerformMontage(e, t, o, r; i = !1)
     {
+        t.MontagePath || t.MontageAsset || Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[BasePerformComponent] PlayPerformMontage蒙太奇路径和资产皆为空", ["EntityId";
+this.AnimComp?.Actor?.EntityId]);
         var n = t.MontagePath ?? t.MontageAsset?.GetName();
         return this.DoAction(e, 3,
         {
