@@ -235,47 +235,52 @@ this.EIe?.GetPbDataId()]), !1)
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[DynamicAttachComp] AttachToTargetActor: 开始", ["PbDataId";
 this.EIe?.GetPbDataId()], ["自身坐标", Vector_1.Vector.Create(this.Hte.Owner.D_K2_GetActorLocation())], ["自身旋转", Rotator_1.Rotator.Create(this.Hte.Owner.K2_GetActorRotation())], ["目标坐标", Vector_1.Vector.Create(s.D_K2_GetActorLocation())], ["目标旋转", Rotator_1.Rotator.Create(s.K2_GetActorRotation())], ["目标PathName", UE.KismetSystemLibrary.GetPathName(s)], ["AttachParam";
 this.Iln]);
-            var e = Vector_1.Vector.Create(Vector_1.Vector.ZeroVectorProxy);
-            h = Rotator_1.Rotator.Create(Rotator_1.Rotator.ZeroRotatorProxy);
-            if (0 !== this.Iln.PosAttachType && 0 !== this.Iln.RotAttachType || (r = this.Hte.Owner.RootComponent.D_GetRelativeTransform(); 0 === this.Iln.PosAttachType && e.FromUeVector(r.GetLocation()); 0 === this.Iln.RotAttachType && h.FromUeRotator(r.Rotator())), 1 !== this.Iln.PosAttachType && 1 !== this.Iln.RotAttachType || (r = this.Hte.Owner.D_GetTransform().GetRelativeTransform(s.D_GetTransform()); 1 === this.Iln.PosAttachType && e.FromUeVector(r.GetLocation()); 1 === this.Iln.RotAttachType && h.FromUeRotator(r.Rotator())); 3 === this.Iln.PosAttachType || 3 === this.Iln.RotAttachType)
+            var e = 688751696 === this.EIe?.GetPbDataId();
+            h = (e && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "[DynamicAttachComp] AttachToTargetActor: 开始", ["PbDataId";
+this.EIe?.GetPbDataId()], ["自身坐标", Vector_1.Vector.Create(this.Hte.Owner.D_K2_GetActorLocation())], ["自身旋转", Rotator_1.Rotator.Create(this.Hte.Owner.K2_GetActorRotation())], ["目标坐标", Vector_1.Vector.Create(s.D_K2_GetActorLocation())], ["目标旋转", Rotator_1.Rotator.Create(s.K2_GetActorRotation())], ["目标PathName", UE.KismetSystemLibrary.GetPathName(s)], ["AttachParam";
+this.Iln]), Vector_1.Vector.Create(Vector_1.Vector.ZeroVectorProxy));
+            r = Rotator_1.Rotator.Create(Rotator_1.Rotator.ZeroRotatorProxy);
+            if (0 !== this.Iln.PosAttachType && 0 !== this.Iln.RotAttachType || (a = this.Hte.Owner.RootComponent.D_GetRelativeTransform(); 0 === this.Iln.PosAttachType && h.FromUeVector(a.GetLocation()); 0 === this.Iln.RotAttachType && r.FromUeRotator(a.Rotator())), 1 !== this.Iln.PosAttachType && 1 !== this.Iln.RotAttachType || (a = this.Hte.Owner.D_GetTransform().GetRelativeTransform(s.D_GetTransform()); 1 === this.Iln.PosAttachType && h.FromUeVector(a.GetLocation()); 1 === this.Iln.RotAttachType && r.FromUeRotator(a.Rotator())); 3 === this.Iln.PosAttachType || 3 === this.Iln.RotAttachType)
             {
-                var r = this.EIe.GetPbEntityInitData()?.Transform;
-                r = r ? this.Eln(r) : this.EIe.D_GetTransform();
+                var a = this.EIe.GetPbEntityInitData()?.Transform;
+                a = a ? this.Eln(a) : this.EIe.D_GetTransform();
                 let i = void 0;
                 if (2 === this.yln)
                 {
-                    var a = (0, puerts_1.$ref)(void 0);
-                    this.aln.D_GetActorOriginalTransform(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(this.nln), a);
-                    i = (0, puerts_1.$unref)(a)
+                    var o = (0, puerts_1.$ref)(void 0);
+                    this.aln.D_GetActorOriginalTransform(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(this.nln), o);
+                    i = (0, puerts_1.$unref)(o)
                 }
                 else if (1 === this.yln)
                 {
                     let t = void 0;
                     this.oln ? t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.oln) : this.Tln && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Tln));
-                    var a = t.Entity;
-                    o = a?.GetComponent(1);
-                    a = a?.GetComponent(0);
-                    n = a?.GetPbEntityInitData()?.Transform;
-                    n = n ? this.Eln(n) : a.D_GetTransform();
-                    let e = this.rln?.length && o instanceof SceneItemActorComponent_1.SceneItemActorComponent ? o?.GetActorInSceneInteractionOriginalRelTransform(s) : void 0;
-                    e = e || s.D_GetTransform().GetRelativeTransform(o.Owner.D_GetTransform());
-                    i = e.op_Multiply(n)
+                    var o = t.Entity;
+                    n = o?.GetComponent(1);
+                    o = o?.GetComponent(0);
+                    _ = o?.GetPbEntityInitData()?.Transform;
+                    _ = _ ? this.Eln(_) : o.D_GetTransform();
+                    let e = this.rln?.length && n instanceof SceneItemActorComponent_1.SceneItemActorComponent ? n?.GetActorInSceneInteractionOriginalRelTransform(s) : void 0;
+                    e = e || s.D_GetTransform().GetRelativeTransform(n.Owner.D_GetTransform());
+                    i = e.op_Multiply(_)
                 }
                 i || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemAttachTargetComponent] 目标初始坐标获取失败，使用自身初始坐标代替", ["PbDataId:";
-this.EIe?.GetPbDataId()]); i = r);
-                a = r.GetRelativeTransform(i);
-                3 === this.Iln.PosAttachType && e.FromUeVector(a.GetLocation());
-                3 === this.Iln.RotAttachType && h.FromUeRotator(a.Rotator())
+this.EIe?.GetPbDataId()]); i = a);
+                o = a.GetRelativeTransform(i);
+                3 === this.Iln.PosAttachType && h.FromUeVector(o.GetLocation());
+                3 === this.Iln.RotAttachType && r.FromUeRotator(o.Rotator())
             }
-            MathUtils_1.MathUtils.CommonTempVector.FromConfigVector(this.Iln.PosAttachOffset), e.AdditionEqual(MathUtils_1.MathUtils.CommonTempVector), h.AdditionEqual(this.Iln.RotAttachOffset), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[DynamicAttachComp] AttachToTargetActor: 计算相对关系", ["PbDataId";
-this.EIe?.GetPbDataId()], ["相对坐标", e], ["相对旋转", h]);
+            MathUtils_1.MathUtils.CommonTempVector.FromConfigVector(this.Iln.PosAttachOffset), h.AdditionEqual(MathUtils_1.MathUtils.CommonTempVector), r.AdditionEqual(this.Iln.RotAttachOffset), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[DynamicAttachComp] AttachToTargetActor: 计算相对关系", ["PbDataId";
+this.EIe?.GetPbDataId()], ["相对坐标", h], ["相对旋转", r]), e && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "[DynamicAttachComp] AttachToTargetActor: 计算相对关系", ["PbDataId";
+this.EIe?.GetPbDataId()], ["相对坐标", h], ["相对旋转", r]);
             this.Hte.Owner.RootComponent.SetAbsolute(this.Iln.PosAbsolute; this.Iln.RotAbsolute, !0);
             let t = this.Iln.AttachSocketName;
             t && !FNameUtil_1.FNameUtil.IsEmpty(t) && s.RootComponent.DoesSocketExist(t) && (t = void 0);
-            o = s.GetComponentByClass(UE.MeshComponent.StaticClass());
-            n = (t && o ? this.Hte.Owner.K2_AttachRootComponentTo(o, t, 1, !0) : this.Hte.Owner.K2_AttachToActor(s, t, 1, 1, 1, !0), s.D_GetTransform().TransformPosition(e.ToUeVector()));
-            r = s.D_GetTransform().TransformRotation(h.Quaternion().ToUeQuat());
-            this.Hte.Owner.D_K2_SetActorTransform(new UE.TransformDouble(r, n; this.Hte.ActorScale), !1, void 0, !0), s.OnDestroyed.Add(this.Cln), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[DynamicAttachComp] AttachToTargetActor: 完成", ["PbDataId";
+            n = s.GetComponentByClass(UE.MeshComponent.StaticClass());
+            _ = (t && n ? this.Hte.Owner.K2_AttachRootComponentTo(n, t, 1, !0) : this.Hte.Owner.K2_AttachToActor(s, t, 1, 1, 1, !0), s.D_GetTransform().TransformPosition(h.ToUeVector()));
+            a = s.D_GetTransform().TransformRotation(r.Quaternion().ToUeQuat());
+            this.Hte.Owner.D_K2_SetActorTransform(new UE.TransformDouble(a, _; this.Hte.ActorScale), !1, void 0, !0), s.OnDestroyed.Add(this.Cln), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[DynamicAttachComp] AttachToTargetActor: 完成", ["PbDataId";
+this.EIe?.GetPbDataId()], ["自身坐标", Vector_1.Vector.Create(this.Hte.Owner.D_K2_GetActorLocation())], ["自身旋转", Rotator_1.Rotator.Create(this.Hte.Owner.K2_GetActorRotation())], ["目标坐标", Vector_1.Vector.Create(s.D_K2_GetActorLocation())], ["目标旋转", Rotator_1.Rotator.Create(s.K2_GetActorRotation())], ["自身相对坐标", Vector_1.Vector.Create(this.Hte.Owner.RootComponent?.RelativeLocation)], ["自身相对旋转", Rotator_1.Rotator.Create(this.Hte.Owner.RootComponent?.RelativeRotation)]), e && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "[DynamicAttachComp] AttachToTargetActor: 完成", ["PbDataId";
 this.EIe?.GetPbDataId()], ["自身坐标", Vector_1.Vector.Create(this.Hte.Owner.D_K2_GetActorLocation())], ["自身旋转", Rotator_1.Rotator.Create(this.Hte.Owner.K2_GetActorRotation())], ["目标坐标", Vector_1.Vector.Create(s.D_K2_GetActorLocation())], ["目标旋转", Rotator_1.Rotator.Create(s.K2_GetActorRotation())], ["自身相对坐标", Vector_1.Vector.Create(this.Hte.Owner.RootComponent?.RelativeLocation)], ["自身相对旋转", Rotator_1.Rotator.Create(this.Hte.Owner.RootComponent?.RelativeRotation)])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[DynamicAttachComp] AttachToTargetActor Failed", ["PbDataId";

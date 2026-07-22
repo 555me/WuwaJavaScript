@@ -61,6 +61,10 @@ class BattleUiChildViewData
         for (let t = 0; t < 46; t++) this.SetChildVisible(i, t, !0, !1);
         this.IQe()
     }
+    GetVisibleByReason(t, i)
+    {
+        return VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[t], i)
+    }
     AddCallback(t, i)
     {
         let e = this.SQe.get(t);

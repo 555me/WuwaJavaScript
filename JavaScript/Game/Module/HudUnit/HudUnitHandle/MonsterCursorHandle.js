@@ -93,8 +93,11 @@ class MonsterCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         this.Fri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMaxScaleDistance");
         this.Vri = CommonParamById_1.configCommonParamById.GetIntConfig("MonsterCursorMinScaleDistance");
         this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
+        this.NewHudEntitySet();
+        this.rni();
+        this.nni();
         this.CurrentEntity = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1); t = this.CurrentEntity.Entity.GetComponent(222); this.p7e = t.HasTag(1996802261); this.tip = t.HasTag(-92344892); this.NewHudEntitySet(); this.rni(); this.nni(); this.iip(this.CurrentEntity); this.rip(this.CurrentEntity); this.Kri() || this.$ri())
+        this.CurrentEntity?.Valid && (this.dri = this.CurrentEntity.Entity.GetComponent(1); t = this.CurrentEntity.Entity.GetComponent(222); this.p7e = t.HasTag(1996802261); this.tip = t.HasTag(-92344892); this.iip(this.CurrentEntity); this.rip(this.CurrentEntity); this.Kri() || this.$ri())
     }
     OnDestroyed()
     {

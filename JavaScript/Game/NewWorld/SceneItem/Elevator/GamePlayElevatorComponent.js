@@ -197,6 +197,9 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "EnterState", ["EntityConfigId";
 this.HYo], ["Before";
 this.ac], ["After", t]);
+        688751696 === this.HYo && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "EnterState", ["EntityConfigId";
+this.HYo], ["Before";
+this.ac], ["After", t], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?.D_K2_GetActorLocation())], ["角色坐标", Vector_1.Vector.Create(Global_1.Global.BaseCharacter?.D_K2_GetActorLocation())]);
         var e = this.ac;
         switch (this.ac = t; this.Ub0.State = t)
         {
@@ -342,6 +345,8 @@ this.ac]); this.bv0 = t, !1))
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "MoveToTargetFloor", ["EntityConfigId";
 this.HYo], ["TargetFloor", t], ["Reason", e]);
+        688751696 === this.HYo && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "MoveToTargetFloor", ["EntityConfigId";
+this.HYo], ["TargetFloor", t], ["Reason", e], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?.D_K2_GetActorLocation())], ["角色坐标", Vector_1.Vector.Create(Global_1.Global.BaseCharacter?.D_K2_GetActorLocation())]);
         this.Db0 instanceof ElevatorSequenceMoveStrategy_1.ElevatorSequenceMoveStrategy && this.Db0.IsInitializing ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "MoveToTargetFloor 电梯正在初始化, 忽略移动请求", ["EntityConfigId";
 this.HYo], ["TargetFloor", t], ["Reason", e]) : this.Nb0(t) && (this.Db0 instanceof ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy && this.Db0.StartMoveByDefault(); this.Vb0(t))
     }

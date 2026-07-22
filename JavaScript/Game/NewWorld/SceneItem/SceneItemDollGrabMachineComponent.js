@@ -489,7 +489,7 @@ this.EIe?.GetPbDataId()]), !1)
     {
         var t;
         i = this.Lo?.InfiniteModeData?.ScoreReward;
-        if (i) return t = this.EndlessRewardData?.HighestScore ?? 0,
+        if (i) return t = this.EndlessRewardData?.CurrentAccumulatedScore ?? 0,
         {
             DropId: i.RewardId,
             GetRewardIndex: i.TargetScore > t ? 0 : 1,

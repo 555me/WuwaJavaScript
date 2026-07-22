@@ -62,7 +62,8 @@ class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
         for (const r of t.E$s) this.RefreshTravelTaskData(r);
         this.TaskFinalRewardData.IsReceived = t.mE_;
         for (const i of t.dE_) this.UnlockPhantom(i);
-        for (const s of t.gE_) this.RefreshMotorChallengePlayData(s)
+        for (const s of t.gE_) this.RefreshMotorChallengePlayData(s);
+        for (const a of this.MotorChallengePlayDataMap.keys()) this.RefreshMotorChallengeUnlockState(a)
     }
     GetExDataRedPointShowState()
     {

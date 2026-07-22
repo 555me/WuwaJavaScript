@@ -99,12 +99,13 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
         {
             this.Aan(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "进入感知范围，开启交互Tick", ["EntityId";
 this.Entity.Id]);
+            688751696 === this.fan?.GetPbDataId() && Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 79, "进入感知范围", ["实体坐标", Vector_1.Vector.Create(this.Can?.Owner?.D_K2_GetActorLocation())], ["角色坐标", Vector_1.Vector.Create(this.H4r?.Owner?.D_K2_GetActorLocation())]);
             this.eOi = !0
         };
         this.vzr = () =>
         {
             ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity === this.Entity.Id ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "离开交互锁定实体的感知范围时不关闭Tick") : (this.CloseInteract("离开感知范围"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "离开感知范围，关闭交互Tick", ["EntityId";
-this.Entity.Id]); this.eOi = !1)
+this.Entity.Id]); 688751696 === this.fan?.GetPbDataId() && Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 79, "离开感知范围", ["实体坐标", Vector_1.Vector.Create(this.Can?.Owner?.D_K2_GetActorLocation())], ["角色坐标", Vector_1.Vector.Create(this.H4r?.Owner?.D_K2_GetActorLocation())]); this.eOi = !1)
         };
         this.Pan = !1;
         this.xan = () =>

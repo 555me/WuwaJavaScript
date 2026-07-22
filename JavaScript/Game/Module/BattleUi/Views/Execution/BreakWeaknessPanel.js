@@ -329,7 +329,7 @@ this.Jrv])
     {
         if (!Info_1.Info.IsInTouch())
         {
-            if (!this.IsShowOrShowing && !this.IsHiding) return this.dXf() ? (this.Woi(), void(this.Htf && this.ehr(!0))) : void 0;
+            if (!this.IsShowOrShowing && !this.IsHiding) return this.dXf() && this.mat ? (this.Woi(), void(this.Htf && this.ehr(!0))) : void 0;
             this.Woi(), !this.Htf && this.Lti && this.ehr(!1)
         }
     }
@@ -351,7 +351,7 @@ this.Jrv])
     }
     Lri()
     {
-        this.dXf() && (Info_1.Info.IsInTouch() ? this.Htf = !0 : this.Woi(); this.Htf) ? this.ehr(!0) : this.ehr(!1)
+        this.dXf() && this.mat && (Info_1.Info.IsInTouch() ? this.Htf = !0 : this.Woi(); this.Htf) ? this.ehr(!0) : this.ehr(!1)
     }
     ehr(i)
     {
@@ -381,7 +381,11 @@ this.Jrv])
     }
     dXf()
     {
-        return this.FGf && this.mat && this.Kvf && this.Jrv
+        return this.FGf && this.Ekv() && this.Kvf && this.Jrv
+    }
+    Ekv()
+    {
+        return this.cat.GetVisibleByReason(childType, 2)
     }
     Lrg()
     {

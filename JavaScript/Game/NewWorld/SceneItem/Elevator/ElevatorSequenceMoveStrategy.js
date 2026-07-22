@@ -11,8 +11,10 @@ Log_1 = require("../../../../Core/Common/Log");
 CommonDefine_1 = require("../../../../Core/Define/CommonDefine");
 ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
+Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender");
+Global_1 = require("../../../Global");
 IElevatorMoveStrategy_1 = require("./IElevatorMoveStrategy");
 SEQUENCE_TIME_EPSILON = .001;
 MIN_STEP_FRAME_RATIO = .5;
@@ -345,7 +347,8 @@ this.Ctx.EntityConfigId])
                 var e;
                 this.uy0(t) && (void 0 === (e = this.sy0(t, o)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "JumpElevatorSequenceToInitFloor Mark配置非法", ["EntityConfigId";
 this.Ctx.EntityConfigId], ["Mark", o]) : (this.Uv0 = e; this.Dv0 = e; this.NBv(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "JumpElevatorSequenceToInitFloor 完成", ["EntityConfigId";
-this.Ctx.EntityConfigId], ["InitFloor", s], ["TargetTime", e]))), i?.()
+this.Ctx.EntityConfigId], ["InitFloor", s], ["TargetTime", e]); 688751696 === this.Ctx.EntityConfigId && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "JumpElevatorSequenceToInitFloor 完成", ["EntityConfigId";
+this.Ctx.EntityConfigId], ["InitFloor", s], ["TargetTime", e], ["实体坐标", Vector_1.Vector.Create(this.Ctx.ActorComp?.Owner?.D_K2_GetActorLocation())], ["角色坐标", Vector_1.Vector.Create(Global_1.Global.BaseCharacter?.D_K2_GetActorLocation())]))), i?.()
             })
         }) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "JumpElevatorSequenceToInitFloor 找不到初始楼层对应Mark", ["EntityConfigId";
 this.Ctx.EntityConfigId], ["InitFloor", s]), i?.())

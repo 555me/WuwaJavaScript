@@ -20,7 +20,7 @@ class WheelTowerEnhanceRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrol
     {
         this.GetItemGridExtendToggle().bLockStateOnSelect = !0
     }
-    OnRefresh(e, t, o)
+    OnRefresh(e, t, i)
     {
         if (0 === e)
         {
@@ -33,23 +33,24 @@ class WheelTowerEnhanceRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrol
         else
         {
             this.dFe = e;
-            var i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
+            var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
             const r = {
                 Type: 2,
-                Data: i,
+                Data: o,
                 ItemConfigId: e,
-                SkinId: i.SkinId,
-                BottomTextId: i.Name,
-                ElementId: i.ElementId
+                SkinId: o.SkinId,
+                BottomTextId: o.Name,
+                ElementId: o.ElementId
             };
-            i = ModelManager_1.ModelManager.WheelTowerModel.GetSpecialUpRoleAddEnergy(e);
-            0 < i && (r.ShowCostData = {
-                Text: "+" + i,
+            o = ModelManager_1.ModelManager.WheelTowerModel.GetSpecialUpRoleAddEnergy(e);
+            0 < o && (r.ShowCostData = {
+                Text: "+" + o,
                 Cost: 0,
                 Color: TowerData_1.highColor
             });
             this.SetUseFixedAsync(!0);
-            this.Apply(r)
+            this.Apply(r);
+            this.SetSelected(t, !0)
         }
     }
     SetToggleClickCallback(e)

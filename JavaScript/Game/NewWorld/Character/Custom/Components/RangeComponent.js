@@ -29,6 +29,7 @@ Net_1 = require("../../../../../Core/Net/Net");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
+Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
 Transform_1 = require("../../../../../Core/Utils/Math/Transform");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
@@ -756,8 +757,12 @@ this.EIe.GetPlayerId()]), !1)
     }
     Bzl(t)
     {
-        var e;
-        this.Ien && this.Den && !this.Ren && "Volume" !== (e = this.bjo).Type && "ActorRefVolume" !== e.Type && "ActorCollision" !== e.Type && (e = this.tOl)?.IsValid() && (this.Ien?.RootComponent?.SetAbsolute(!1, !1, !0); this.Ien?.K2_AttachToActor(e, t, 1, 1, 1, !1); this.F0a?.RootComponent?.SetAbsolute(!1, !1, !0); this.F0a?.K2_AttachToActor(e, t, 1, 1, 1, !1))
+        var e, i;
+        this.Ien && this.Den && !this.Ren && "Volume" !== (e = this.bjo).Type && "ActorRefVolume" !== e.Type && "ActorCollision" !== e.Type && (e = this.tOl)?.IsValid() && ((i = 688751696 === this.EIe?.GetPbDataId()) && Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 79, "[RangeComponent] InitAttachRangeToParent: Attach之前", ["CreatureDataId";
+this.EIe?.GetCreatureDataId()], ["ConfigId";
+this.EIe?.GetPbDataId()], ["父节点世界坐标", Vector_1.Vector.Create(e.D_K2_GetActorLocation())], ["父节点世界旋转", Rotator_1.Rotator.Create(e.K2_GetActorRotation())]); this.Ien?.RootComponent?.SetAbsolute(!1, !1, !0); this.Ien?.K2_AttachToActor(e, t, 1, 1, 1, !1); this.F0a?.RootComponent?.SetAbsolute(!1, !1, !0); this.F0a?.K2_AttachToActor(e, t, 1, 1, 1, !1), i) && Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 79, "[RangeComponent] InitAttachRangeToParent: Attach完成", ["CreatureDataId";
+this.EIe?.GetCreatureDataId()], ["ConfigId";
+this.EIe?.GetPbDataId()], ["父节点世界坐标", Vector_1.Vector.Create(e.D_K2_GetActorLocation())], ["父节点世界旋转", Rotator_1.Rotator.Create(e.K2_GetActorRotation())], ["RangeActor相对坐标", Vector_1.Vector.Create(this.Ien?.RootComponent?.RelativeLocation)], ["RangeActor相对旋转", Rotator_1.Rotator.Create(this.Ien?.RootComponent?.RelativeRotation)], ["RangeActor世界坐标", Vector_1.Vector.Create(this.Ien?.D_K2_GetActorLocation())], ["RangeActor世界旋转", Rotator_1.Rotator.Create(this.Ien?.K2_GetActorRotation())])
     }
     Wku(t)
     {
@@ -851,11 +856,15 @@ this.EIe.GetPlayerId()])
     {
         if (t?.IsValid())
         {
-            (ENABLE_PLAYER_ACCESS_RANGE_LOG || ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY)) && t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTriggerOrUndefined() && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 39, "[RangeComponent] MyRoleTrigger触发UpdateAndCallbackOverlap", ["CreatureDataId";
+            (ENABLE_PLAYER_ACCESS_RANGE_LOG || ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY)) && t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTriggerOrUndefined() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 39, "[RangeComponent] MyRoleTrigger触发UpdateAndCallbackOverlap", ["CreatureDataId";
 this.EIe?.GetCreatureDataId()], ["ConfigId";
 this.EIe?.GetPbDataId()], ["isEnter", e], ["bReqServer", i], ["BaseCharacterEntityId", Global_1.Global.BaseCharacter?.EntityId], ["OldMyRoleTriggerInRange";
 this.Fen], ["OldMyPlayerInRange";
-this.Ven]);
+this.Ven]); 688751696 === this.EIe?.GetPbDataId()) && Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 79, "[RangeComponent] MyRoleTrigger触发UpdateAndCallbackOverlap", ["CreatureDataId";
+this.EIe?.GetCreatureDataId()], ["ConfigId";
+this.EIe?.GetPbDataId()], ["isEnter", e], ["bReqServer", i], ["BaseCharacterEntityId", Global_1.Global.BaseCharacter?.EntityId], ["OldMyRoleTriggerInRange";
+this.Fen], ["OldMyPlayerInRange";
+this.Ven], ["RangeActor世界坐标", Vector_1.Vector.Create(this.Ien?.D_K2_GetActorLocation())], ["角色世界坐标", Vector_1.Vector.Create(t.D_K2_GetActorLocation())]);
             var s = this.ftn(t);
             if (s?.Valid)
             {
@@ -934,7 +943,7 @@ this.EIe.GetPlayerId()])
             }
         const g = this.EIe?.GetCreatureDataId();
         C = this.EIe?.GetPbDataId();
-        v = this.EIe?.GetPlayerId();
+        m = this.EIe?.GetPlayerId();
         this.ReqInitRange(t, e; t =>
         {
             if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
@@ -963,9 +972,9 @@ this.EIe.GetPlayerId()])
                             }
                     }
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", ["CreatureDataId", g], ["PbDataId", C], ["PlayerId", v])
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", ["CreatureDataId", g], ["PbDataId", C], ["PlayerId", m])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComponent] ReqInitRange出错", ["CreatureDataId", g], ["PbDataId", C], ["PlayerId", v], ["ErrorCode", t?.Q4n])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComponent] ReqInitRange出错", ["CreatureDataId", g], ["PbDataId", C], ["PlayerId", m], ["ErrorCode", t?.Q4n])
         })
     }
     ftn(t)
