@@ -39,6 +39,7 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
         this.SPe = void 0;
         this.i8i = 0;
         this.dFe = 0;
+        this.Ioy = [];
         this.o8i = 0;
         this.r8i = !1;
         this.ruv = !1;
@@ -67,10 +68,11 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
             i = (this.t8i = [], t.length);
             for (let e = 0; e < i; e++)
             {
-                var r = new PhantomBattleItemView_1.PhantomFetterItemData;
-                r.PhantomFetterGroup = t[e];
-                r.RoleId = this.dFe;
-                this.t8i.push(r)
+                var s = new PhantomBattleItemView_1.PhantomFetterItemData;
+                s.PhantomFetterGroup = t[e];
+                s.RoleId = this.dFe;
+                s.RecommendGroupIds = this.Ioy;
+                this.t8i.push(s)
             }
             this.FVv();
             this.Esi();
@@ -148,37 +150,19 @@ this.Mo_])
     }
     FVv()
     {
-        if (this.t8i && 0 !== this.t8i.length)
+        if (this.t8i && 0 !== this.t8i.length && 0 !== this.Ioy.length)
         {
-            var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.dFe);
-            if (e && 0 !== e.length)
+            const i = new Map;
+            this.Ioy.forEach((e, t) =>
             {
-                const s = new Set;
-                o = new Set;
-                for (const i of e)
-                {
-                    var t = i.GetRecommendFetterGroupId();
-                    s.add(t);
-                    1 === i.GetFetterType() && o.add(t)
-                }
-                this.t8i.sort((e, t) =>
-                {
-                    var e = e.PhantomFetterGroup.Id;
-                    t = t.PhantomFetterGroup.Id;
-                    i = s.has(e);
-                    r = s.has(t);
-                    if (i && !r) return -1;
-                    if (!i && r) return 1;
-                    if (i && r)
-                    {
-                        i = o.has(e);
-                        r = o.has(t);
-                        if (i && !r) return -1;
-                        if (!i && r) return 1
-                    }
-                    return 0
-                })
-            }
+                i.set(e, t)
+            });
+            this.t8i.sort((e, t) =>
+            {
+                e = i.get(e.PhantomFetterGroup.Id);
+                t = i.get(t.PhantomFetterGroup.Id);
+                return void 0 !== e && void 0 !== t ? e - t : void 0 !== e ? -1 : void 0 !== t ? 1 : 0
+            })
         }
     }
     s8i(e)
@@ -189,22 +173,22 @@ this.Mo_])
     l8i(t)
     {
         var i = t.length;
-        r = new Map;
+        s = new Map;
         for (let e = 0; e < i; e++)
         {
-            var s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t[e])[0].Rarity;
-            s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(s).Cost;
-            o = r.get(s) ?? [];
-            o.push(new VisionDetailMonsterItemData(t[e], 0; this.dFe)), r.set(s, o)
+            var r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(t[e])[0].Rarity;
+            r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(r).Cost;
+            o = s.get(r) ?? [];
+            o.push(new VisionDetailMonsterItemData(t[e], 0; this.dFe)), s.set(r, o)
         }
         const a = ModelManager_1.ModelManager.CalabashModel.OnlyMonsterCostShowMaxLevel;
-        n = new Array;
-        r.forEach((e, t) =>
+        h = new Array;
+        s.forEach((e, t) =>
         {
             var i;
-            void 0 !== a && a < t || ((i = new VisionFetterMonsterItem_1.VisionFetterMonsterData).Cost = t; i.MonsterList = e, n.push(i))
-        }), n.sort((e, t) => t.Cost - e.Cost);
-        0 < n.length && this.H1i.RefreshByData(n);
+            void 0 !== a && a < t || ((i = new VisionFetterMonsterItem_1.VisionFetterMonsterData).Cost = t; i.MonsterList = e, h.push(i))
+        }), h.sort((e, t) => t.Cost - e.Cost);
+        0 < h.length && this.H1i.RefreshByData(h);
         var e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArray(t);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Illustration_Progress_Iteration", e, t.length)
     }
@@ -216,6 +200,10 @@ this.Mo_])
     SetSelectRoleId(e)
     {
         this.dFe = e
+    }
+    SetRecommendGroupIds(e)
+    {
+        this.Ioy = e
     }
     a8i(e)
     {
@@ -234,14 +222,14 @@ this.Mo_])
     }
     nOe(e)
     {
-        const r = new Array;
+        const s = new Array;
         e.forEach((e, t) =>
         {
             var i = new VisionFetterDescItem_1.VisionFetterDescData;
             i.Key = t;
-            i.Value = e, r.push(i)
+            i.Value = e, s.push(i)
         });
-        this.eGe.RefreshByData(r, void 0, !0), "Switch" === this.SPe?.GetCurrentSequence() ? this.SPe?.ReplaySequenceByKey("Switch") : (this.SPe?.StopCurrentSequence(); this.SPe?.PlayLevelSequenceByName("Switch"))
+        this.eGe.RefreshByData(s, void 0, !0), "Switch" === this.SPe?.GetCurrentSequence() ? this.SPe?.ReplaySequenceByKey("Switch") : (this.SPe?.StopCurrentSequence(); this.SPe?.PlayLevelSequenceByName("Switch"))
     }
     _8i(e)
     {
@@ -303,16 +291,16 @@ class VisionDetailMonsterItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
         this.u8i = t.MonsterId;
         var i = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1; this.u8i);
         e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(t.RoleId);
-        r = e?.GetPhantomData()?.GetDataMap();
-        let s = 0;
-        if (r)
-            for (var [, o] of r)
+        s = e?.GetPhantomData()?.GetDataMap();
+        let r = 0;
+        if (s)
+            for (var [, o] of s)
                 if (o?.GetConfig().MonsterId === this.u8i)
                 {
-                    s = e?.GetRoleId();
+                    r = e?.GetRoleId();
                     break
-                } r = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(this.u8i);
-        if (r)
+                } s = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(this.u8i);
+        if (s)
         {
             i = void 0 !== i;
             let e = void 0;
@@ -323,10 +311,10 @@ class VisionDetailMonsterItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 ItemConfigId: e,
                 BottomText: "",
                 IsNotFoundVisible: !i,
-                MonsterId: r.MonsterInfoId,
+                MonsterId: s.MonsterInfoId,
                 IconHidden: !i
             };
-            a.VisionRoleHeadInfo = s;
+            a.VisionRoleHeadInfo = r;
             this.Apply(a)
         }
     }

@@ -186,9 +186,9 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 28, "手动探测怪物", ["探测Id", t]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster, e, t)
         }
     }
-    static async OpenPhantomBattleFetterView(e, t; o = !0)
+    static async OpenPhantomBattleFetterView(e, t; o = !0, r)
     {
-        await HandBookController_1.HandBookController.SendIllustratedInfoRequestAsync([1]), UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [e, t, o])
+        await HandBookController_1.HandBookController.SendIllustratedInfoRequestAsync([1]), UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [e, t, o, r])
     }
     static e6i()
     {

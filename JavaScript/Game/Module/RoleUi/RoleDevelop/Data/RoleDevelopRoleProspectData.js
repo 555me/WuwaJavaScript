@@ -122,7 +122,7 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
     {
         return []
     }
-    GetRecommendFetterGroupId()
+    GetRecommendPlanId()
     {
         return 0
     }

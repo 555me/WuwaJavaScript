@@ -164,7 +164,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         this.pqe = i =>
         {
             this.O5t = this.t7i[i];
-            this.Ko_.ChangeCost(this.O5t; this.dFe; 0 === this.b9i)
+            this.Ko_.ChangeCost(this.O5t; this.dFe)
         };
         this.h7i = i =>
         {
@@ -893,7 +893,8 @@ this.b5v.CreateThenShowByActorAsync(this.GetItem(37).GetOwner())])
         this.X9i.forEach(i =>
         {
             i.SetScrollViewItem(this.GetLoopScrollViewComponent(6).RootUIComp)
-        })
+        });
+        this.n7i || (this.n7i = !0; this._7i(this.B9i?.GetUniqueId() ?? 0))
     }
     OnAfterHide()
     {

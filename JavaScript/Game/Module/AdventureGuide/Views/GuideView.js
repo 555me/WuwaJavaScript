@@ -196,7 +196,7 @@ this.R5p]]
     }
     SetTabViewOpenData(e)
     {
-        this.T6e = e
+        (this.T6e = e).OpenTabViewName && (this.I6e = this.x6e(e.OpenTabViewName))
     }
     OnBeforeDestroy()
     {

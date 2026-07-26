@@ -60,7 +60,7 @@ this.N8e]]
     }
     GetKey(e, t)
     {
-        return e.GetRecommendFetterGroupId()
+        return e.GetPlanId()
     }
 }
 exports.VisionNewRecommendFetterItem = VisionNewRecommendFetterItem;

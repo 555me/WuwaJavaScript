@@ -5,11 +5,14 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.SpecialEnergyBarJingRanSlot = void 0;
 const UE = require("ue");
+MathUtils_1 = require("../../../../../../Core/Utils/MathUtils");
 TimeUtil_1 = require("../../../../../Common/TimeUtil");
 SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 SpecialEnergyBarSlotItem_1 = require("../SpecialEnergyBarSlotItem");
 BASE_BG_EFFECT_LENGTH = .4;
 DEFAULT_CONSUME_SPEED = 2;
+DEFAULT_FADE_OUT_THRESHOLD = .2;
+DEFAULT_FADE_OUT_LOWEST_ALPHA = .25;
 class SpecialEnergyBarJingRanSlotItem extends SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem
 {
     constructor()
@@ -23,9 +26,9 @@ class SpecialEnergyBarJingRanSlotItem extends SpecialEnergyBarSlotItem_1.Special
     {
         super.OnStart();
         this.GetUiNiagara(9).SetUIActive(!1);
-        this.GetUiNiagara(3).SetUIActive(!0);
-        this.GetUiNiagara(4).SetUIActive(!0);
-        this.GetUiNiagara(10).SetUIActive(!0);
+        this.GetUiNiagara(3).SetUIActive(!1);
+        this.GetUiNiagara(4).SetUIActive(!1);
+        this.GetUiNiagara(10).SetUIActive(!1);
         this.IJv = this.GetUiNiagara(9).GetAnchorOffsetX()
     }
     OnRegisterComponent()
@@ -40,7 +43,17 @@ class SpecialEnergyBarJingRanSlotItem extends SpecialEnergyBarSlotItem_1.Special
     }
     EnableFullEffect(t)
     {
-        this.soy !== t && (this.soy = t; this.GetUiNiagara(3).SetUIActive(t); this.GetUiNiagara(4).SetUIActive(t); this.GetSprite(0).SetUIActive(!t); this.GetSprite(7).SetUIActive(!0); this.GetSprite(8).SetUIActive(!t); this.GetSprite(1).SetUIActive(!t); this.State = 3)
+        this.soy !== t && (this.soy = t; this.GetUiNiagara(3).SetUIActive(t); this.GetUiNiagara(4).SetUIActive(t); this.GetUiNiagara(10).SetUIActive(t); this.SetFullEffectAlpha(t ? 1 : 0); this.SetConsumeEffectAlpha(t ? 1 : 0); this.GetSprite(0).SetUIActive(!t); this.GetSprite(7).SetUIActive(!0); this.GetSprite(8).SetUIActive(!t); this.GetSprite(1).SetUIActive(!t); this.State = 3)
+    }
+    SetFullEffectAlpha(t)
+    {
+        this.GetUiNiagara(3).SetAlpha(t);
+        this.GetUiNiagara(4).SetAlpha(t);
+        this.GetUiNiagara(10).SetAlpha(t)
+    }
+    SetConsumeEffectAlpha(t)
+    {
+        this.GetUiNiagara(9).SetAlpha(t)
     }
     UpdateTextEffectPercent(t)
     {
@@ -67,6 +80,8 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         this.Thp = !1;
         this.RJv = 0;
         this.LJv = DEFAULT_CONSUME_SPEED;
+        this.Soy = DEFAULT_FADE_OUT_THRESHOLD;
+        this.Moy = DEFAULT_FADE_OUT_LOWEST_ALPHA;
         this.TJv = !1;
         this.NO0 = 0
     }
@@ -80,7 +95,9 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     {
         super.OnInitData();
         this.NO0 = this.GetTargetAttributePercent();
-        this.LJv = this.Config?.ExtraFloatParams[0] ?? DEFAULT_CONSUME_SPEED
+        this.LJv = this.Config?.ExtraFloatParams[0] ?? DEFAULT_CONSUME_SPEED;
+        this.Soy = this.Config?.ExtraFloatParams[1] ?? DEFAULT_FADE_OUT_THRESHOLD;
+        this.Moy = this.Config?.ExtraFloatParams[2] ?? DEFAULT_FADE_OUT_LOWEST_ALPHA
     }
     OnStart()
     {
@@ -114,18 +131,22 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     }
     Tick(t)
     {
-        super.Tick(t);
-        var i = this.NO0;
-        if (this.RJv <= i) this.RefreshBarPercent(!1);
-        else
+        if (super.Tick(t); this.TJv)
         {
-            this.RJv = this.RJv - t / TimeUtil_1.TimeUtil.InverseMillisecond * this.LJv;
-            this.RJv < i && (this.RJv = i);
-            for (let t = 0; t < this.SlotItemList.length; t++)
+            var i = this.NO0;
+            if (this.RJv <= i) this.RefreshBarPercent(!1);
+            else
             {
-                var s = this.SlotItemList[t];
-                e = this.wJv(t);
-                s.UpdateConsumePercent(e)
+                this.RJv = this.RJv - t / TimeUtil_1.TimeUtil.InverseMillisecond * this.LJv;
+                this.RJv < i && (this.RJv = i);
+                for (let t = 0; t < this.SlotItemList.length; t++)
+                {
+                    var s = this.SlotItemList[t];
+                    e = this.wJv(t);
+                    e = (s.UpdateConsumePercent(e); this.Eoy());
+                    s.SetFullEffectAlpha(e);
+                    s.SetConsumeEffectAlpha(e)
+                }
             }
         }
     }
@@ -135,12 +156,18 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         e = (this.RJv <= s ? (this.bJv(!1); this.RJv = s) : this.bJv(!0); this.GetKeyEnable());
         for (let t = 0; t < this.SlotItemList.length; t++)
         {
-            var h = this.SlotItemList[t];
-            r = s * this.SlotNum - t;
-            a = (h.EnableFullEffect(e || this.TJv), e || this.TJv ? h.UpdatePercentWithFullEffect(r, r * BASE_BG_EFFECT_LENGTH, i) : h.UpdatePercentWithFullEffectEnable(r, !1), h.UpdateTextEffectPercent(r); h.SetConsumeEffectOffsetX(r); this.wJv(t));
-            h.UpdateConsumePercent(a), h.UpdateUseEffectByMode(r, i)
+            var h;
+            r = this.SlotItemList[t];
+            E = s * this.SlotNum - t;
+            r.EnableFullEffect(e || this.TJv), e || this.TJv ? (r.UpdatePercentWithFullEffect(E, E * BASE_BG_EFFECT_LENGTH, i), r.UpdateTextEffectPercent(E); r.SetConsumeEffectOffsetX(E); h = this.wJv(t), r.UpdateConsumePercent(h)) : r.UpdatePercentWithFullEffectEnable(E, !1), r.UpdateUseEffectByMode(E, i)
         }
         this.KeyItem?.RefreshKeyEnable(e, i)
+    }
+    Eoy()
+    {
+        var t = this.NO0;
+        t = this.RJv - t;
+        return t > this.Soy ? 1 : MathUtils_1.MathUtils.Clamp(t / this.Soy; this.Moy, 1)
     }
     bJv(i)
     {
@@ -155,6 +182,10 @@ class SpecialEnergyBarJingRanSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         this.Thp = t;
         this.KeyItem?.RefreshKeyEnable(t, !0);
         this.RefreshBarPercent(!1)
+    }
+    IsPlayingConsumeAnim()
+    {
+        return this.TJv
     }
     GetKeyEnable()
     {

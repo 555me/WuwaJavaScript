@@ -25,30 +25,30 @@ class RoleDevViewModel
         this.sMm = new Set;
         this.EMm = new Map;
         this.IMm = new Map;
-        this.oRm = new Map
+        this.zoy = new Map
     }
     InitHotRoleDataList()
     {
         this.byd.length = 0;
         var e, t;
-        o = ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig();
-        for (const a of o) 6 !== a.TypeId && 0 !== a.TypeId && (e = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(a.Id); t = RoleDevUtils_1.RoleDevUtils.IsGachaValid(a.GachaId), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RoleDev", 89, "角色配置信息", ["roleId", a.Id], ["typeId", a.TypeId], ["gachaId", a.GachaId], ["isForecastValid", e], ["isGachaValid", t]);
-        o = o.filter(e =>
+        a = ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig();
+        for (const o of a) 6 !== o.TypeId && 0 !== o.TypeId && (e = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(o.Id); t = RoleDevUtils_1.RoleDevUtils.IsGachaValid(o.GachaId), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RoleDev", 89, "角色配置信息", ["roleId", o.Id], ["typeId", o.TypeId], ["gachaId", o.GachaId], ["isForecastValid", e], ["isGachaValid", t]);
+        a = a.filter(e =>
         {
             var t;
             return 6 !== e.TypeId && 0 !== e.TypeId && (t = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(e.Id); e = RoleDevUtils_1.RoleDevUtils.IsGachaValid(e.GachaId), t || e)
         }).map(e => e.Id).map(e => RoleDisplayModelFactory_1.RoleDisplayModelFactory.Instance.BuildRoleDisplayModel(e));
-        this.byd.push(...o);
+        this.byd.push(...a);
         this.wyd()
     }
     wyd()
     {
-        const o = e =>
+        const a = e =>
         {
             e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProsListConfig(e.Id);
             return e ? e.SortId : Number.MAX_SAFE_INTEGER
         };
-        this.byd.sort((e, t) => o(e) - o(t))
+        this.byd.sort((e, t) => a(e) - a(t))
     }
     SetRoleDataList(e)
     {
@@ -80,14 +80,13 @@ class RoleDevViewModel
     {
         this.IMm.set(e, t)
     }
-    GetRoleRecommendFetterGroupId(e)
+    GetRoleRecommendPlanId(e)
     {
-        e = this.oRm.get(e);
-        return void 0 === e ? 0 : e
+        return this.zoy.get(e) ?? 0
     }
-    SetRoleRecommendFetterGroupId(e, t)
+    SetRoleRecommendPlanId(e, t)
     {
-        this.oRm.set(e, t)
+        this.zoy.set(e, t)
     }
     get RoleDataList()
     {

@@ -31,7 +31,7 @@ class VisionNewRecommendView extends UiViewBase_1.UiViewBase
         this.eRm = void 0;
         this.b7e = () =>
         {
-            this.eRm?.(this.MSr.CurrentSelectRoleId; this.MSr.CurrentSelectFetterRecommendInfo.GetRecommendFetterGroupId(); this.MSr.CurrentSelectFirstVisionMonsterId);
+            this.eRm?.(this.MSr.CurrentSelectRoleId; this.MSr.CurrentSelectFetterRecommendInfo.GetPlanId(); this.MSr.CurrentSelectFirstVisionMonsterId);
             this.CloseMe()
         };
         this.Usa = () =>
@@ -41,7 +41,7 @@ class VisionNewRecommendView extends UiViewBase_1.UiViewBase
         this.OnClickGuideBtn = () =>
         {
             var e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.MSr.CurrentSelectRoleId);
-            ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(this.MSr.CurrentSelectFetterRecommendInfo.GetRecommendFetterGroupId(); this.MSr.CurrentSelectRoleId, e)
+            ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(this.MSr.CurrentSelectFetterRecommendInfo.GetRecommendFetterGroupId(); this.MSr.CurrentSelectRoleId, e; this.MSr.CurrentSelectFetterRecommendInfo.BuildFetterList())
         };
         this.OnClickTrackBtn = () =>
         {
@@ -86,7 +86,7 @@ this.m6v()])
     GPd()
     {
         this.e0t = new ButtonItem_1.ButtonItem(this.GetItem(4));
-        this.OpenParam.IsFromRoleDev ? this.e0t.SetFunction(this.b7e) : this.e0t.SetFunction(this.OnClickPreviewBtn)
+        this.OpenParam.IsFromRoleDev ? (this.e0t.TrySetLocalTextNew("PhantomRecommend_Button05"); this.e0t.SetFunction(this.b7e)) : (this.e0t.TrySetLocalTextNew("PhantomRecommend_Button03"); this.e0t.SetFunction(this.OnClickPreviewBtn))
     }
     U3e()
     {
@@ -118,11 +118,6 @@ this.m6v()])
         this.yil && this.yil.HandleReleaseScene();
         this.yil = void 0
     }
-    G5p()
-    {
-        var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
-        e && (e = e.Model, UiModelUtil_1.UiModelUtil.StopFade(e), UiModelUtil_1.UiModelUtil.SetDitherEffect(e, 1), UiModelUtil_1.UiModelUtil.SetVisible(e, !0))
-    }
     q5p()
     {
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
@@ -134,8 +129,7 @@ this.m6v()])
     }
     OnBeforeDestroy()
     {
-        this.Vhv();
-        this.G5p()
+        this.Vhv()
     }
     OnStart()
     {
@@ -150,7 +144,7 @@ this.m6v()])
     {
         var e = this.OpenParam;
         this.eRm = e.SuccessCallBack;
-        this.MSr.GetSelectedFetterGroupIdCallBack = e.GetSelectedFetterGroupIdCallBack;
+        this.MSr.GetSelectedPlanIdCallBack = e.GetSelectedPlanIdCallBack;
         this.MSr.GetSelectedFirstVisionMonsterIdCallBack = e.GetSelectedFirstVisionMonsterIdCallBack;
         this.MSr.IsFromRoleDev = e.IsFromRoleDev
     }

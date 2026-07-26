@@ -248,10 +248,10 @@ class RoleDevelopUtil
         o.RoleState = 1;
         e.RoleStatePlayContextOnHide = o, ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("WeaponReplaceView", e)
     }
-    static GetDefaultRecommendFetterGroupId(e)
+    static GetDefaultRecommendPlanId(e)
     {
         e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(e);
-        return e ? (RoleDevelopUtil.SortVisionFetterRecommendInfo(e), e[0].GetRecommendFetterGroupId()) : 0
+        return e ? (RoleDevelopUtil.SortVisionFetterRecommendInfo(e), e[0].GetPlanId()) : 0
     }
     static GetDefaultRecommendFetterGroupIdList(e)
     {
@@ -274,41 +274,41 @@ class RoleDevelopUtil
     {
         return e.sort((e, o) => o.GetUsage() - e.GetUsage()), e
     }
-    static CreatePhantomSuitDataList(e, o, t, r)
+    static CreatePhantomSuitDataList(o, t, r, n)
     {
-        var n = [];
-        if (o && 0 !== o.length)
+        var i = [];
+        if (t && 0 !== t.length)
         {
-            var i = o.find(e => e.GetRecommendFetterGroupId() === t);
-            if (i)
+            let e = t.find(e => e.GetPlanId() === r);
+            if (e = e || t.find(e => e.GetRecommendFetterGroupId() === r))
             {
-                var o = i.GetRecommendFetterGroupId();
-                a = i.GetFetterType();
+                var t = e.GetRecommendFetterGroupId();
+                a = e.GetFetterType();
                 l = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig();
-                if (l.PhantomSpecialGroupList.includes(o))
-                    for (const s of i.GetFetterCountList()) n.push(
+                if (l.PhantomSpecialGroupList.includes(t))
+                    for (const s of e.GetFetterCountList()) i.push(
                     {
-                        DevelopRoleId: e,
+                        DevelopRoleId: o,
                         FetterGroupId: s.GroupId,
-                        VisionFetterRecommendInfo: i,
-                        FirstVisionMonsterId: r
+                        VisionFetterRecommendInfo: e,
+                        FirstVisionMonsterId: n
                     });
-                else ConfigManager_1.ConfigManager.RoleDevConfig?.GetPhantomJumpGroupConfig(o) && (n.push(
+                else ConfigManager_1.ConfigManager.RoleDevConfig?.GetPhantomJumpGroupConfig(t) && (i.push(
                 {
-                    DevelopRoleId: e,
-                    FetterGroupId: o,
-                    VisionFetterRecommendInfo: i,
-                    FirstVisionMonsterId: r
-                }); 1 === a) && 0 < (l = i.GetSpecialFetterSubGroupId()) && ConfigManager_1.ConfigManager.RoleDevConfig?.GetPhantomJumpGroupConfig(l) && n.push(
+                    DevelopRoleId: o,
+                    FetterGroupId: t,
+                    VisionFetterRecommendInfo: e,
+                    FirstVisionMonsterId: n
+                }); 1 === a) && 0 < (l = e.GetSpecialFetterSubGroupId()) && ConfigManager_1.ConfigManager.RoleDevConfig?.GetPhantomJumpGroupConfig(l) && i.push(
                 {
-                    DevelopRoleId: e,
+                    DevelopRoleId: o,
                     FetterGroupId: l,
-                    VisionFetterRecommendInfo: i,
-                    FirstVisionMonsterId: r
+                    VisionFetterRecommendInfo: e,
+                    FirstVisionMonsterId: n
                 })
             }
         }
-        return n
+        return i
     }
     static CreateFetterGroupVisionSuitItem(e, o, t)
     {

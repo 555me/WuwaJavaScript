@@ -27,6 +27,10 @@ class RoleDevPhantomSuitItemData
     {
         return this.JGi
     }
+    get RecommendGroupIds()
+    {
+        return this.MMm?.BuildFetterList() ?? []
+    }
     get UseRate()
     {
         return this.MMm?.GetUsage() ?? 0

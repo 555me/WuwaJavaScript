@@ -62,23 +62,29 @@ class VisionNewRecommendLeftPanelView extends UiPanelBase_1.UiPanelBase
     }
     SelectDefaultFetterItem()
     {
-        this.MSr.IsFromRoleDev ? (this.MSr.IsFromRoleDevFirstSelect = !0; this.XVv?.SelectGridProxyByKey(this.MSr.GetSelectedFetterGroupIdCallBack(this.MSr.CurrentSelectRoleId), !0)) : this.XVv?.SelectGridProxy(0, !0)
+        var e;
+        this.MSr.IsFromRoleDev ? (this.MSr.IsFromRoleDevFirstSelect = !0; e = this.MSr.GetSelectedPlanIdCallBack(this.MSr.CurrentSelectRoleId); this.XVv?.GetLayoutItemByKey(e) ? this.XVv?.SelectGridProxyByKey(e, !0) : this.YVv?.GetLayoutItemByKey(e) && this.YVv?.SelectGridProxyByKey(e, !0)) : ((e = this.MSr.GetUsageRecommendInfoList()) && 0 < e.length ? this.YVv : this.XVv)?.SelectGridProxy(0, !0)
     }
     RefreshRoleInfo()
     {
         this.lyl();
         this.tje()
     }
+    Woy()
+    {
+        var e = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(this.MSr.CurrentSelectRoleId);
+        return e ? e.GetRoleSkinConfig() : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.MSr.CurrentSelectRoleId)) ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.SkinId) : void 0
+    }
     lyl()
     {
         var e;
-        t = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(this.MSr.CurrentSelectRoleId);
-        t && (t = t.GetRoleSkinConfig()) && (e = ConfigManager_1.ConfigManager.ComponentConfig.GetRoleSkinConfigParam("RoleIcon1")) && this.SetTextureByPath(t[e]; this.GetTexture(0))
+        t = this.Woy();
+        t && (e = ConfigManager_1.ConfigManager.ComponentConfig.GetRoleSkinConfigParam("RoleIcon1")) && this.SetTextureByPath(t[e]; this.GetTexture(0))
     }
     tje()
     {
-        var e = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(this.MSr.CurrentSelectRoleId);
-        e && (e = e.GetRoleSkinConfig()) && this.GetText(1)?.SetText(ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name))
+        var e = this.Woy();
+        e && this.GetText(1)?.SetText(ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name))
     }
 }
 exports.VisionNewRecommendLeftPanelView = VisionNewRecommendLeftPanelView;

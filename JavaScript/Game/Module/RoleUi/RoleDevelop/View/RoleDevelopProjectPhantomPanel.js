@@ -22,7 +22,7 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
         super(...arguments);
         this.IVp = [];
         this.wvd = void 0;
-        this.SelectFetterGroupId = 0;
+        this.SelectPlanId = 0;
         this.SelectFirstVisionMonsterId = 0;
         this.zCv = 0;
         this.RVp = void 0;
@@ -33,7 +33,7 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
                 RoleId: this.Data.GetId(),
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.eRm,
-                GetSelectedFetterGroupIdCallBack: this.LVp,
+                GetSelectedPlanIdCallBack: this.Zoy,
                 GetSelectedFirstVisionMonsterIdCallBack: this.v6v
             }, UiManager_1.UiManager.OpenView("VisionNewRecommendView", e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Data.GetId(), 3, 17))
         };
@@ -45,12 +45,12 @@ class RoleDevelopProjectPhantomPanel extends RoleDevelopProjectBasePanel_1.RoleD
         this.wVp = () => new RoleDevelopProjectPhantomSuitItem_1.RoleDevelopProjectPhantomSuitItem;
         this.eRm = (e, t, i) =>
         {
-            this.SelectFetterGroupId = t;
+            this.SelectPlanId = t;
             this.SelectFirstVisionMonsterId = i;
             this.bVp(!0);
             ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === e && ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 2, t, i)
         };
-        this.LVp = e => this.SelectFetterGroupId;
+        this.Zoy = e => this.SelectPlanId;
         this.v6v = e => this.SelectFirstVisionMonsterId
     }
     OnRegisterComponent()
@@ -87,11 +87,11 @@ this.M7e]]
     OnRefreshView(e)
     {
         var t, i;
-        RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Data.GetId()) ? this.RootItem.SetUIActive(!1) : (this.RootItem.SetUIActive(!0); t = this.Data.GetDevelopRoleData(); i = this.Data.GetId(); this.zCv !== i && (this.SelectFetterGroupId = t.GetRecommendFetterGroupId(); this.SelectFirstVisionMonsterId = t.GetRecommendFirstVisionMonsterId(); this.zCv = i); i = this.GetItem(0); this.bVp(e), t.CanDevelopPhantom() ? (i.SetUIActive(!0); this.GetItem(2).SetUIActive(!1); this.had()) : i.SetUIActive(!1))
+        RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Data.GetId()) ? this.RootItem.SetUIActive(!1) : (this.RootItem.SetUIActive(!0); t = this.Data.GetDevelopRoleData(); i = this.Data.GetId(); this.zCv !== i && (this.SelectPlanId = t.GetRecommendPlanId(); this.SelectFirstVisionMonsterId = t.GetRecommendFirstVisionMonsterId(); this.zCv = i); i = this.GetItem(0); this.bVp(e), t.CanDevelopPhantom() ? (i.SetUIActive(!0); this.GetItem(2).SetUIActive(!1); this.had()) : i.SetUIActive(!1))
     }
     bVp(e)
     {
-        !e && 0 < this.RVp.GetDisplayGridNum() ? this.RVp.RefreshWithoutDataSync() : (e = this.Data.GetDevelopRoleData().GetRecommendPhantomSuits(this.SelectFetterGroupId; this.SelectFirstVisionMonsterId); this.RVp.RefreshByData(e))
+        !e && 0 < this.RVp.GetDisplayGridNum() ? this.RVp.RefreshWithoutDataSync() : (0 < (e = this.Data.GetDevelopRoleData().GetRecommendPhantomSuits(this.SelectPlanId; this.SelectFirstVisionMonsterId)).length && (e[0].IsNeedFetterButton = !0); this.RVp.RefreshByData(e))
     }
     had()
     {

@@ -35650,7 +35650,7 @@ $root.Aki = function ()
 
     function g2r(r)
     {
-        if (this.PGs = 0; this.Gwu = []; this.N3v = [], r)
+        if (this.PGs = 0; this.Gwu = []; this.N3v = []; this.fam = [], r)
             for (var t = Object.keys(r); e = 0; e < t.length;
                 ++e) null != r[t[e]] && (this[t[e]] = r[t[e]])
     }
@@ -35685,7 +35685,7 @@ $root.Aki = function ()
 
     function p2r(r)
     {
-        if (this.hL_ = []; this.lL_ = []; this.fam = [], r)
+        if (this.hL_ = []; this.lL_ = [], r)
             for (var t = Object.keys(r); e = 0; e < t.length;
                 ++e) null != r[t[e]] && (this[t[e]] = r[t[e]])
     }
@@ -161712,6 +161712,9 @@ $root.Aki = function ()
         if (t.N3v)
             for (o = 0; o < t.N3v.length;
                 ++o) $root.Aki.Protocol.H3v.encode(t.N3v[o], e.uint32(34).fork()).ldelim();
+        if (t.fam)
+            for (o = 0; o < t.fam.length;
+                ++o) $root.Aki.Protocol.gam.encode(t.fam[o], e.uint32(42).fork()).ldelim();
         return e
     }; g2r.decode = function r(t, e)
     {
@@ -161729,6 +161732,9 @@ $root.Aki = function ()
                     break;
                 case 4:
                     n.N3v && n.N3v.length || (n.N3v = []), n.N3v.push($root.Aki.Protocol.H3v.decode(t, t.uint32()));
+                    break;
+                case 5:
+                    n.fam && n.fam.length || (n.fam = []), n.fam.push($root.Aki.Protocol.gam.decode(t, t.uint32()));
                     break;
                 default:
                     t.skipType(7 & i)
@@ -161858,9 +161864,6 @@ $root.Aki = function ()
         if (t.lL_)
             for (o = 0; o < t.lL_.length;
                 ++o) $root.Aki.Protocol.jR_.encode(t.lL_[o], e.uint32(18).fork()).ldelim();
-        if (t.fam)
-            for (o = 0; o < t.fam.length;
-                ++o) $root.Aki.Protocol.gam.encode(t.fam[o], e.uint32(26).fork()).ldelim();
         return e
     }; p2r.decode = function r(t, e)
     {
@@ -161875,9 +161878,6 @@ $root.Aki = function ()
                     break;
                 case 2:
                     n.lL_ && n.lL_.length || (n.lL_ = []), n.lL_.push($root.Aki.Protocol.jR_.decode(t, t.uint32()));
-                    break;
-                case 3:
-                    n.fam && n.fam.length || (n.fam = []), n.fam.push($root.Aki.Protocol.gam.decode(t, t.uint32()));
                     break;
                 default:
                     t.skipType(7 & i)

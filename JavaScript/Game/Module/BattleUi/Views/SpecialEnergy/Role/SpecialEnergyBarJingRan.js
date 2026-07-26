@@ -51,13 +51,15 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.CJv = 0;
         this.eoy = !1;
         this.toy = !1;
+        this.poy = !1;
+        this.voy = !1;
         this.pJv = (t, i) =>
         {
-            this.Owt(i ? 0 : 1)
+            this.voy = !0
         };
         this.vJv = (t, i) =>
         {
-            this.Owt(i ? 1 : 0)
+            this.voy = !0
         };
         this.yJv = (t, i, s) =>
         {
@@ -112,7 +114,7 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     Tick(t)
     {
-        super.Tick(t);
+        super.Tick(t), (this.poy || this.voy) && this._Oe();
         this.dJv?.Tick(t);
         this.mJv?.Tick(t);
         this.MJv(t)
@@ -130,9 +132,21 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         var t = 0 < this.AttributeComponent.GetCurrentValue(this.AttributeId);
         t !== this.eoy && (this.eoy = t; this.GetItem(19)?.SetUIActive(t); this.GetItem(17)?.SetUIActive(t); this.roy())
     }
+    yoy()
+    {
+        switch (this._ii)
+        {
+            case 1:
+                return this.dJv?.IsPlayingConsumeAnim() ?? !1;
+            case 0:
+                return this.mJv?.IsPlayingConsumeAnim() ?? !1;
+            default:
+                return !1
+        }
+    }
     _Oe()
     {
-        this.TagComponent?.HasTag(StateYangTagId) ? this.Owt(1) : this.Owt(0)
+        this.yoy() ? this.poy = !0 : (this.TagComponent?.HasTag(StateYangTagId) ? this.Owt(1) : this.Owt(0); this.voy = !1; this.poy = !1)
     }
     Owt(t)
     {
@@ -141,21 +155,21 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     SJv()
     {
         var s = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_ATTR_ID) ?? 0;
-        e = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_MAX_ATTR_ID) ?? 0;
-        if (0 !== e)
+        h = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_MAX_ATTR_ID) ?? 0;
+        if (0 !== h)
         {
-            var h = e / MAX_FISH_NUM / 2;
-            t = s / (e / MAX_FISH_NUM);
+            var e = h / MAX_FISH_NUM / 2;
+            t = s / (h / MAX_FISH_NUM);
             i = this.fJv;
-            a = (this.fJv = t; 0 === s || 0 === e);
-            r = 0 < e && e === s;
-            _ = Math.floor(t) > Math.floor(i);
-            this.ooy(_, a, r);
+            a = (this.fJv = t; 0 === s || 0 === h);
+            r = 0 < h && h === s;
+            n = Math.floor(t) > Math.floor(i);
+            this.ooy(n, a, r);
             for (let i = 0; i < MAX_FISH_NUM;
                 ++i)
             {
                 let t = 0;
-                0 === e ? t = 0 : s === (2 * i + 1) * h ? t = 1 : s >= 2 * (i + 1) * h && (t = 2);
+                0 === h ? t = 0 : s === (2 * i + 1) * e ? t = 1 : s >= 2 * (i + 1) * e && (t = 2);
                 this.EJv(i, t)
             }
             this.noy(t, i);
@@ -166,15 +180,15 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     roy(t = !1)
     {
-        var i = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_ATTR_ID) ?? 0;
-        s = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_MAX_ATTR_ID) ?? 0;
-        s = 0 < s && s <= i;
-        i = s && this.eoy;
-        i === this.toy && !t || (this.GetItem(21)?.SetUIActive(s && this.eoy); this.GetItem(20)?.SetUIActive(s && this.eoy); this.toy = i)
+        var i = this.eoy;
+        i === this.toy && !t || (this.GetItem(21)?.SetUIActive(this.eoy); this.GetItem(20)?.SetUIActive(this.eoy); this.toy = i)
     }
     ooy(t, i, s)
     {
-        (0 === this._ii ? (this.GetUiNiagara(8)?.SetUIActive(t); this.GetUiNiagara(9)) : (this.GetUiNiagara(15)?.SetUIActive(t); this.GetUiNiagara(14)))?.SetUIActive(!i && s)
+        this.GetUiNiagara(8)?.SetUIActive(0 === this._ii && t);
+        this.GetUiNiagara(9)?.SetUIActive(0 === this._ii && !i && s);
+        this.GetUiNiagara(15)?.SetUIActive(1 === this._ii && t);
+        this.GetUiNiagara(14)?.SetUIActive(1 === this._ii && !i && s)
     }
     noy(t, i)
     {

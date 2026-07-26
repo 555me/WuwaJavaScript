@@ -45,16 +45,16 @@ class RoleDevPhantomViewItem extends UiPanelBase_1.UiPanelBase
                 RoleId: this.Pe.RoleId,
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.iRm,
-                GetSelectedFetterGroupIdCallBack: this.rRm
+                GetSelectedPlanIdCallBack: this.Yoy
             };
             UiManager_1.UiManager.OpenView("VisionNewRecommendView", e)
         };
-        this.iRm = (e, t) =>
+        this.iRm = (e, t, i) =>
         {
-            this.Pe?.RoleDevViewModel?.SetRoleRecommendFetterGroupId(e, t);
+            this.Pe?.RoleDevViewModel?.SetRoleRecommendPlanId(e, t);
             this.OnChangeFetterGroupSuccessCallBack?.(e, t)
         };
-        this.rRm = e => this.Pe?.RoleDevViewModel?.GetRoleRecommendFetterGroupId(e) ?? 0
+        this.Yoy = e => this.Pe?.RoleDevViewModel?.GetRoleRecommendPlanId(e) ?? 0
     }
     OnRegisterComponent()
     {

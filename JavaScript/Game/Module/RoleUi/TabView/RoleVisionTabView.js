@@ -20,6 +20,7 @@ UiManager_1 = require("../../../Ui/UiManager");
 PhantomUtil_1 = require("../../Phantom/PhantomUtil");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 UiSceneManager_1 = require("../../UiComponent/UiSceneManager");
+UiModelUtil_1 = require("../../UiModel/UiModelUtil");
 RoleController_1 = require("../RoleController");
 RoleVisionDragHeadItem_1 = require("./VisionSubView/RoleVisionDragHeadItem");
 RoleVisionInfoPanel_1 = require("./VisionSubView/RoleVisionInfoPanel");
@@ -210,7 +211,8 @@ this.Ql_]]
     OnBeforeShow()
     {
         ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex();
-        this.CCo ? (UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(); this.PlayMontageStart(!0); this.CCo = !1) : this.mCo ? (UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(); this.PlayMontageStart(!0); this.mCo = !1) : this.PlayMontageStart();
+        this.eny();
+        this.CCo ? (this.PlayMontageStart(!0); this.CCo = !1) : this.mCo ? (this.PlayMontageStart(!0); this.mCo = !1) : this.PlayMontageStart();
         this.b9i = 0;
         this.Og();
         this.MCo();
@@ -354,6 +356,11 @@ this.Ql_]]
         });
         this.A9i = -1;
         this.P9i = -1
+    }
+    eny()
+    {
+        var i = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
+        i && (i = i.Model, UiModelUtil_1.UiModelUtil.StopFade(i), UiModelUtil_1.UiModelUtil.SetDitherEffect(i, 1), UiModelUtil_1.UiModelUtil.SetVisible(i, !0))
     }
     yCo(i)
     {

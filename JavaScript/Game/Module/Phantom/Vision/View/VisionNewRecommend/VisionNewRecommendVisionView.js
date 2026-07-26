@@ -29,7 +29,7 @@ class VisionNewRecommendVisionView extends GridProxyAbstract_1.GridProxyAbstract
         this.Iep = new VisionNewRecommendVisionItem_1.VisionNewRecommendVisionItem;
         this.Iep.OnSelectedCallback = this.f6v, await this.Iep.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
-    Refresh(e, i, s)
+    Refresh(e, i, t)
     {
         this.$8i = e;
         this.Iep?.SetData(e);
@@ -51,6 +51,10 @@ class VisionNewRecommendVisionView extends GridProxyAbstract_1.GridProxyAbstract
     OnDeselected(e)
     {
         this.Iep?.SetToggleState(0, e)
+    }
+    GetKey(e, i)
+    {
+        return e.VisionMonsterId
     }
 }
 exports.VisionNewRecommendVisionView = VisionNewRecommendVisionView;

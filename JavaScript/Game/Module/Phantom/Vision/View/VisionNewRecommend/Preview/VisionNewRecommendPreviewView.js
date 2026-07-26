@@ -12,8 +12,6 @@ UiViewBase_1 = require("../../../../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../../../../Ui/Common/PopupCaptionItem");
 ButtonItem_1 = require("../../../../../Common/Button/ButtonItem");
 CommonComponentDefine_1 = require("../../../../../Common/CommonComponentDefine");
-UiSceneManager_1 = require("../../../../../UiComponent/UiSceneManager");
-RoleViewViewModel_1 = require("../../../../../RoleUi/View/ViewData/RoleViewViewModel");
 GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollViewNew");
 VisionEquipGroupModel_1 = require("../../../../PhantomBattle/VisionEquipGroupModel");
 VisionAssembleSuitItem_1 = require("../../VisionAssemble/VisionAssembleSuitItem");
@@ -33,11 +31,11 @@ class VisionNewRecommendPreviewView extends UiViewBase_1.UiViewBase
         this.O5v = void 0;
         this.nvt = void 0;
         this.F5v = void 0;
-        this.yil = void 0;
         this.N5v = void 0;
         this.V5v = void 0;
         this.H5v = !1;
         this.j5v = !1;
+        this.$oy = void 0;
         this.Usa = () =>
         {
             this.CloseMe()
@@ -68,35 +66,14 @@ this.Usa]]
     }
     async OnBeforeStartAsync()
     {
+        this.Fq();
+        this.U3e();
+        this.$5v();
         var e = [];
         this.k5v = new VisionNewRecommendPreviewEquipItem_1.VisionNewRecommendPreviewEquipItem, e.push(this.k5v.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()));
         this.G5v = new VisionNewRecommendPreviewEquipItem_1.VisionNewRecommendPreviewEquipItem, e.push(this.G5v.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()));
         this.q5v = new VisionNewRecommendPreviewTopItem_1.VisionNewRecommendPreviewTopItem, e.push(this.q5v.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()));
-        this.O5v = new VisionNewRecommendPreviewTopItem_1.VisionNewRecommendPreviewTopItem, e.push(this.O5v.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e)
-    }
-    OnHandlePostLoadScene(e)
-    {
-        var i;
-        this.SceneLoaded && !UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (i = this.OpenParam.Proxy.CurrentSelectRoleId; this.yil = new RoleViewViewModel_1.RoleViewViewModel(i, !0); this.yil.HandleLoadScene())
-    }
-    OnHandleReleaseScene()
-    {
-        this.Vhv()
-    }
-    Vhv()
-    {
-        this.yil && this.yil.HandleReleaseScene();
-        this.yil = void 0
-    }
-    OnBeforeDestroy()
-    {
-        this.Vhv()
-    }
-    OnStart()
-    {
-        this.Fq();
-        this.U3e();
-        this.$5v();
+        this.O5v = new VisionNewRecommendPreviewTopItem_1.VisionNewRecommendPreviewTopItem, e.push(this.O5v.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e);
         this.U5t();
         this.W5v();
         this.K5v();
@@ -109,19 +86,23 @@ this.Usa]]
     {
         this.N5v = Array.from(ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.OpenParam.Proxy.CurrentSelectRoleId).GetIncrIdList());
         this.V5v = ModelManager_1.ModelManager.VisionRecommendModel.GetRecommendEquipUniqueIdListNew(this.OpenParam.Proxy.CurrentSelectRoleId; this.OpenParam.Proxy.CurrentSelectFirstVisionMonsterId; this.OpenParam.Proxy.GetCurrentSelectRecommendInfo());
-        this.j5v = 0 === this.N5v.length && 0 === this.V5v.length;
-        this.H5v = this.Y5v(this.N5v; this.V5v)
+        this.j5v = this.N5v.every(e => 0 === e) && this.V5v.every(e => 0 === e);
+        this.H5v = this.Y5v(this.N5v; this.V5v);
+        this.$oy = this.e6v(this.OpenParam.Proxy.CurrentSelectRoleId)
     }
-    Y5v(i, t)
+    Y5v(e, i)
     {
-        if (i.length !== t.length) return !1;
-        for (let e = 0; e < i.length; e++)
-            if (i[e] !== t[e]) return !1;
+        if (e[0] !== i[0]) return !1;
+        var t = e.slice(1).sort((e, i) => e - i);
+        r = i.slice(1).sort((e, i) => e - i);
+        for (let e = 0; e < t.length; e++)
+            if (t[e] !== r[e]) return !1;
         return !0
     }
     X6d()
     {
-        this.j5v ? (this.F5v?.SetActive(!1); this.GetButton(11).RootUIComp.SetUIActive(!0)) : (this.F5v = new ButtonItem_1.ButtonItem(this.GetItem(10)); this.H5v ? (this.F5v.SetEnableClick(!1); this.F5v.TrySetLocalTextNew("PhantomRecommend_Tips05")) : (this.F5v.SetEnableClick(!0); this.F5v.TrySetLocalTextNew("PhantomRecommend_Button05"); this.F5v.SetFunction(this.OnClickApplyBtn)))
+        this.F5v = new ButtonItem_1.ButtonItem(this.GetItem(10));
+        this.j5v ? (this.F5v?.SetActive(!1); this.GetButton(11).RootUIComp.SetUIActive(!0)) : this.H5v ? (this.F5v.SetEnableClick(!1); this.F5v.TrySetLocalTextNew("PhantomRecommend_Tips05")) : (this.F5v.SetEnableClick(!0); this.F5v.TrySetLocalTextNew("PhantomRecommend_Button05"); this.F5v.SetFunction(this.OnClickApplyBtn))
     }
     U3e()
     {
@@ -135,19 +116,23 @@ this.Usa]]
     }
     U5t()
     {
-        this.lyl();
-        this.tje()
+        var e = this.Woy();
+        e && (this.lyl(e); this.tje(e))
     }
-    lyl()
+    Woy()
     {
-        var e;
-        i = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(this.OpenParam.Proxy.CurrentSelectRoleId);
-        i && (i = i.GetRoleSkinConfig()) && (e = ConfigManager_1.ConfigManager.ComponentConfig.GetRoleSkinConfigParam("RoleIcon1")) && this.SetTextureByPath(i[e]; this.GetTexture(1))
+        var e = this.OpenParam.Proxy.CurrentSelectRoleId;
+        i = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(e);
+        return i ? i.GetRoleSkinConfig() : (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)) ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i.SkinId) : void 0
     }
-    tje()
+    lyl(e)
     {
-        var e = ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(this.OpenParam.Proxy.CurrentSelectRoleId);
-        e && (e = e.GetRoleSkinConfig()) && this.GetText(2)?.SetText(ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name))
+        var i = ConfigManager_1.ConfigManager.ComponentConfig.GetRoleSkinConfigParam("RoleIcon1");
+        i && this.SetTextureByPath(e[i]; this.GetTexture(1))
+    }
+    tje(e)
+    {
+        this.GetText(2)?.SetText(ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name))
     }
     W5v()
     {
@@ -165,7 +150,8 @@ this.Usa]]
                 PhantomId: t.GetConfigId(!0),
                 FetterGroupId: t.GetFetterGroupId(),
                 Cost: t.GetCost(),
-                UniqueId: r
+                UniqueId: r,
+                Level: t.GetPhantomLevel()
             })
         }
         return i
@@ -187,7 +173,8 @@ this.Usa]]
                 PhantomId: i.GetConfigId(!0),
                 FetterGroupId: i.GetFetterGroupId(),
                 Cost: i.GetCost(),
-                UniqueId: t
+                UniqueId: t,
+                Level: i.GetPhantomLevel()
             })
         }
         return e
@@ -252,7 +239,7 @@ this.Usa]]
     }
     tl_(i)
     {
-        var t = this.e6v(this.OpenParam.Proxy.CurrentSelectRoleId);
+        var t = this.$oy;
         r = new Array;
         o = i.length;
         for (let e = 0; e < o; e++)
@@ -260,33 +247,33 @@ this.Usa]]
             var s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i[e]);
             if (s)
             {
-                for (const d of s.GetPhantomMainProp())
+                for (const v of s.GetPhantomMainProp())
                 {
                     var n;
-                    a = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(d.Yws);
+                    a = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(v.Yws);
                     h = a.AddType === CommonComponentDefine_1.RATIO;
                     let e = !1;
-                    for (const l of r)
-                        if (l.AttrId === a.PropId && l.IfPercentage === h)
+                    for (const d of r)
+                        if (d.AttrId === a.PropId && d.IfPercentage === h)
                         {
-                            l.CurrentValue += d.e5n;
+                            d.CurrentValue += v.e5n;
                             e = !0;
                             break
-                        } e || ((n = new VisionEquipGroupModel_1.VisionAssembleAttrData).AttrId = a.PropId; n.IfPercentage = h, n.CurrentValue += d.e5n; n.IsHighLight = t.has(a.PropId), r.push(n))
+                        } e || ((n = new VisionEquipGroupModel_1.VisionAssembleAttrData).AttrId = a.PropId; n.IfPercentage = h, n.CurrentValue += v.e5n; n.IsHighLight = t.has(a.PropId), r.push(n))
                 }
-                for (const v of s.GetPhantomSubProp())
+                for (const p of s.GetPhantomSubProp())
                 {
                     var _;
-                    m = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(v.Yws);
+                    m = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(p.Yws);
                     u = m.AddType === CommonComponentDefine_1.RATIO;
                     let e = !1;
-                    for (const p of r)
-                        if (p.AttrId === m.PropId && p.IfPercentage === u)
+                    for (const l of r)
+                        if (l.AttrId === m.PropId && l.IfPercentage === u)
                         {
-                            p.CurrentValue += v.e5n;
+                            l.CurrentValue += p.e5n;
                             e = !0;
                             break
-                        } e || ((_ = new VisionEquipGroupModel_1.VisionAssembleAttrData).AttrId = m.PropId; _.IfPercentage = u, _.CurrentValue += v.e5n; _.IsHighLight = t.has(m.PropId), r.push(_))
+                        } e || ((_ = new VisionEquipGroupModel_1.VisionAssembleAttrData).AttrId = m.PropId; _.IfPercentage = u, _.CurrentValue += p.e5n; _.IsHighLight = t.has(m.PropId), r.push(_))
                 }
             }
         }

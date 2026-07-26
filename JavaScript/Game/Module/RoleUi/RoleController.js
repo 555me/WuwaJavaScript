@@ -197,7 +197,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase
         for (const o of ModelManager_1.ModelManager.RoleDevelopModel.GetNormalRoleDevelopData())
         {
             var e = o.GetId();
-            VisionRecommendController_1.VisionRecommendController.RequestRoleVisionRecommendData(e), VisionRecommendController_1.VisionRecommendController.RequestRoleVisionRecommendAttr(e), VisionRecommendController_1.VisionRecommendController.RequestRoleVisionMainPhantom(e)
+            VisionRecommendController_1.VisionRecommendController.RequestRoleVisionRecommendData(e), VisionRecommendController_1.VisionRecommendController.RequestRoleVisionRecommendAttr(e)
         }
     }
     static OnRegisterNetEvent()
@@ -824,7 +824,7 @@ RoleController.JXp = e =>
 RoleController.eVp = e =>
 {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 98, "共鸣者培养目标更新", ["RoleId", e.Q6n]);
-    ModelManager_1.ModelManager.RoleDevelopModel.SelectFetterGroupId = e.O3v;
+    ModelManager_1.ModelManager.RoleDevelopModel.SelectPlanId = e.O3v;
     ModelManager_1.ModelManager.RoleDevelopModel.SelectFirstVisionMonsterId = e.F3v;
     var o;
     e = e.Q6n;

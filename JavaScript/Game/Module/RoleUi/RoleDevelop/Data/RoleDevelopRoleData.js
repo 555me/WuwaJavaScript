@@ -156,26 +156,27 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
         var r = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.Id);
         if (!r) return [];
         RoleDevelopUtil_1.RoleDevelopUtil.SortVisionFetterRecommendInfo(r);
-        e = e ?? RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendFetterGroupId(this.Id);
+        e = e ?? RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendPlanId(this.Id);
         return RoleDevelopUtil_1.RoleDevelopUtil.CreatePhantomSuitDataList(this.Id, r, e, t)
     }
-    GetRecommendFetterGroupId()
+    GetRecommendPlanId()
     {
         if (ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === this.Id)
         {
-            var e = ModelManager_1.ModelManager.RoleDevelopModel.SelectFetterGroupId;
+            var e = ModelManager_1.ModelManager.RoleDevelopModel.SelectPlanId;
             if (0 !== e) return e
         }
-        return RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendFetterGroupId(this.Id)
+        return RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendPlanId(this.Id)
     }
     GetRecommendFirstVisionMonsterId()
     {
-        if (ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === this.Id)
-        {
-            var e = ModelManager_1.ModelManager.RoleDevelopModel.SelectFirstVisionMonsterId;
-            if (0 !== e) return e
-        }
-        return ModelManager_1.ModelManager.VisionRecommendModel.GetRoleMainPhantomRecommendInfo(this.Id).GetMainPhantomInfo()[0].GetMonsterId()
+        var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.Id);
+        if (!e || 0 === e.length) return 0;
+        if (RoleDevelopUtil_1.RoleDevelopUtil.SortVisionFetterRecommendInfo(e), ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId !== this.Id) return e[0].GetMainPhantomList()[0]?.GetMonsterId() ?? 0;
+        const t = this.GetRecommendPlanId();
+        e = (e.find(e => e.GetPlanId() === t) ?? e.find(e => e.GetRecommendFetterGroupId() === t) ?? e[0]).GetMainPhantomList();
+        const r = ModelManager_1.ModelManager.RoleDevelopModel.SelectFirstVisionMonsterId;
+        return 0 !== r && e.some(e => e.GetMonsterId() === r) ? r : e[0]?.GetMonsterId() ?? 0
     }
 }
 exports.RoleDevelopRoleData = RoleDevelopRoleData;

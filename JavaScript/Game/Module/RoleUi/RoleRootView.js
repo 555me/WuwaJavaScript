@@ -350,7 +350,8 @@ this.zug()]); this.InitTabComponent(); this.jzv(), await this.N5p(); this.d1o.Ro
     OnBeforeShow()
     {
         this.ADn();
-        this.RefreshRoleList()
+        this.RefreshRoleList();
+        this.TabViewComponent?.SetCurrentTabViewState(!0)
     }
     RefreshRoleList()
     {

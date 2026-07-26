@@ -32,7 +32,7 @@ class RoleDevelopModel extends ModelBase_1.ModelBase
         this.xQp = new Set;
         this.BQp = void 0;
         this.kQp = !1;
-        this.SelectFetterGroupId = 0;
+        this.SelectPlanId = 0;
         this.SelectFirstVisionMonsterId = 0;
         this.lVp = e =>
         {

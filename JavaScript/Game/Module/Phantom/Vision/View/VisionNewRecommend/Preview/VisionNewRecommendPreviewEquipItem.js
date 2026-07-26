@@ -55,7 +55,7 @@ class PhantomItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIButtonComponent]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UISprite], [6, UE.UITexture], [7, UE.UIText], [8, UE.UIButtonComponent], [9, UE.UIText]];
         this.BtnBindInfo = [[8;
 this.B5v]]
     }
@@ -78,7 +78,8 @@ this.B5v]]
         this.mFe();
         this.m8i();
         this.ol_();
-        this.q7i()
+        this.q7i();
+        this.Olt()
     }
     mFe()
     {
@@ -99,6 +100,10 @@ this.B5v]]
     q7i()
     {
         this.GetText(7).SetText(this.$8i.Cost.toString())
+    }
+    Olt()
+    {
+        this.GetText(9).SetText("+" + this.$8i.Level.toString())
     }
 }
 //# sourceMappingURL=VisionNewRecommendPreviewEquipItem.js.map

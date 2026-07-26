@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.VisionNewRecommendRightPanelView = void 0;
 const UE = require("ue");
+StringUtils_1 = require("../../../../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
@@ -23,6 +24,7 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
         this.r6v = void 0;
         this.o6v = void 0;
         this.n6v = [];
+        this.wLf = 0;
         this.s6v = () =>
         {
             var e = new VisionNewRecommendVisionView_1.VisionNewRecommendVisionView;
@@ -31,7 +33,7 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
         this.a6v = (e, i) =>
         {
             var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(i.VisionMonsterId)[0];
-            t && (this.o6v?.SelectGridProxy(e); this.MSr.CurrentSelectFirstVisionMonsterId = i.VisionMonsterId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.MonsterName); e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(t.SkillId)) && (i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescStringBySkillIdAndQuality(e.Id); this.GetText(8)?.SetText(i))
+            t && (this.o6v?.SelectGridProxy(e); this.MSr.CurrentSelectFirstVisionMonsterId = i.VisionMonsterId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.MonsterName); this.wLf = t.SkillId; this.Koy())
         };
         this.n5v = e =>
         {
@@ -39,26 +41,23 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
             if (i)
             {
                 this.n6v.length = 0;
-                var t = i.GetFetterCountList();
-                for (let e = 0; e < t.length; e++)
+                for (const s of i.GetFetterCountList()) this.n6v.push(
                 {
-                    var r = t[e];
-                    this.n6v.push(
-                    {
-                        FetterData: r,
-                        IsNeedLine: e < t.length - 1
-                    })
-                }
+                    FetterData: s,
+                    IsNeedLine: !1
+                });
                 this.n6v.sort((e, i) =>
                 {
-                    e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e.FetterData.GroupId);
-                    i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.FetterData.GroupId);
-                    return e.FetterType !== i.FetterType ? e.FetterType - i.FetterType : e.SortId - i.SortId
+                    var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e.FetterData.GroupId);
+                    s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.FetterData.GroupId);
+                    return t.FetterType !== s.FetterType ? s.FetterType - t.FetterType : i.FetterData.GroupId - e.FetterData.GroupId
+                });
+                this.n6v.forEach((e, i) =>
+                {
+                    e.IsNeedLine = i < this.n6v.length - 1
                 });
                 this.r6v?.RefreshByData(this.n6v);
-                const s = 0 === i.GetUsage();
-                let e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleMainPhantomRecommendInfo(this.MSr.CurrentSelectRoleId)?.GetMainPhantomInfo() ?? [];
-                const n = (e = (e = s ? e : e.filter(e => 1e3 <= e.GetUsage())).slice(0, 2)).map(e =>
+                const t = i.GetMainPhantomList().slice(0, 2).map(e =>
                 {
                     var i = e.GetMonsterId();
                     t = (ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(i)?.[0])?.Rarity ?? 0;
@@ -68,10 +67,10 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
                         FetterGroupId: e.GetFetterGroupId(),
                         Cost: t,
                         Obtained: ModelManager_1.ModelManager.PhantomBattleModel.GetIfHasMonsterInInventory(i),
-                        Usage: s ? 0 : e.GetUsage()
+                        Usage: e.GetUsage()
                     }
                 });
-                this.o6v?.RefreshByData(n, () =>
+                this.o6v?.RefreshByData(t, () =>
                 {
                     if (this.MSr.IsFromRoleDevFirstSelect) this.o6v?.SelectGridProxyByKey(this.MSr.GetSelectedFirstVisionMonsterIdCallBack(this.MSr.CurrentSelectRoleId), !0);
                     this.MSr.IsFromRoleDevFirstSelect = !1;
@@ -79,7 +78,7 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
                     {
                         let e = 0;
                         var i;
-                        this.MSr.CurrentSelectFirstVisionMonsterId && 0 <= (i = n.findIndex(e => e.VisionMonsterId === this.MSr.CurrentSelectFirstVisionMonsterId)) && (e = i);
+                        this.MSr.CurrentSelectFirstVisionMonsterId && 0 <= (i = t.findIndex(e => e.VisionMonsterId === this.MSr.CurrentSelectFirstVisionMonsterId)) && (e = i);
                         this.o6v?.SelectGridProxy(e, !0)
                     }
                 })
@@ -94,7 +93,7 @@ class VisionNewRecommendRightPanelView extends UiPanelBase_1.UiPanelBase
         {
             var e;
             i = this.MSr.GetCurrentSelectRecommendInfo();
-            i && (e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.MSr.CurrentSelectRoleId); i = i.GetRecommendFetterGroupId(), ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(i; this.MSr.CurrentSelectRoleId, e))
+            i && (e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.MSr.CurrentSelectRoleId), ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(i.GetRecommendFetterGroupId(); this.MSr.CurrentSelectRoleId, e, i.BuildFetterList()))
         };
         this.OnClickTrackBtn = () =>
         {
@@ -118,12 +117,18 @@ this.OnClickTrackBtn]]
         this.r6v = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.h6v; this.GetItem(2).GetOwner());
         this.o6v = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3); this.s6v)
     }
+    Koy()
+    {
+        var e, i, t;
+        0 !== this.wLf && (e = this.GetText(8); i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(this.wLf); this.MSr.IsSimpleMode ? StringUtils_1.StringUtils.IsEmpty(i?.SimplyDescription) ? e?.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.SimplyDescription) : (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExBySkillIdAndQuality(i.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.DescriptionEx, ...t)))
+    }
     RefreshSimpleMode()
     {
         this.r6v?.GetScrollItemList().forEach(e =>
         {
             e.SetSimpleMode(this.MSr.IsSimpleMode)
-        })
+        });
+        this.Koy()
     }
 }
 exports.VisionNewRecommendRightPanelView = VisionNewRecommendRightPanelView;

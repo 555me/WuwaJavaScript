@@ -25,7 +25,7 @@ class RoleDevelopProjectPhantomSuitItem extends GridProxyAbstract_1.GridProxyAbs
         this.y6v = () =>
         {
             var e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.DevelopRoleId);
-            ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(this.Pe.FetterGroupId; this.Pe.DevelopRoleId, e)
+            ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(this.Pe.FetterGroupId; this.Pe.DevelopRoleId, e; this.Pe.VisionFetterRecommendInfo.BuildFetterList())
         };
         this.xMm = () => new RoleDevelopProjectPhantomVisionSuitItem_1.RoleDevelopProjectPhantomVisionSuitItem
     }
@@ -54,7 +54,8 @@ this.y6v]]
                 var n = RoleDevelopUtil_1.RoleDevelopUtil.CreateDungeonVisionSuitItem(a, e.DevelopRoleId);
                 n && s.push(n)
             }
-        this.AVp.RefreshByData(s)
+        this.AVp.RefreshByData(s);
+        this.GetButton(4).RootUIComp.SetUIActive(e.IsNeedFetterButton ?? !1)
     }
     GetKey(e, t)
     {

@@ -100,7 +100,7 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
             var e = this.o5p.GetId();
             e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === e ? 0 : e;
             t = this._5p.get(3);
-            ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 2, t.SelectFetterGroupId, t.SelectFirstVisionMonsterId)
+            ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 2, t.SelectPlanId, t.SelectFirstVisionMonsterId)
         };
         this.S9d = () =>
         {

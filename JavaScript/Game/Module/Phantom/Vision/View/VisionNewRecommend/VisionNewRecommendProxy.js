@@ -14,7 +14,7 @@ class VisionNewRecommendProxy
         this.CurrentSelectFetterRecommendInfo = void 0;
         this.IsSimpleMode = !0;
         this.CurrentSelectFirstVisionMonsterId = 0;
-        this.GetSelectedFetterGroupIdCallBack = void 0;
+        this.GetSelectedPlanIdCallBack = void 0;
         this.GetSelectedFirstVisionMonsterIdCallBack = void 0;
         this.RefreshSelectedRecommendDetail = void 0;
         this.IsFromRoleDevFirstSelect = !1;
